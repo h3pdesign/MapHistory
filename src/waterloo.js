@@ -16,6 +16,7 @@ import {battleOf,unarmed,yearText} from './battles/index.js'
 import {openLink} from './links.js'
 import {gunsOf} from './battles/guns.js'
 import {along} from './battles/path.js'
+import {locate} from './files.js'
 import './waterloo.css'
 
 // Play one battle. Data modules live in src/battles.
@@ -191,7 +192,7 @@ export function createBattle(data,battles,choose){
     if(row)openLink('#history?event='+encodeURIComponent(row[0]+' '+row[9]))
   }
   const field=get('.field'),scene=document.createElement('div')
-  scene.innerHTML=`<img alt="${data.plan.alt}" src="${data.plan.image}" draggable="false">${sea?`<svg viewBox="0 0 1200 ${height}" preserveAspectRatio="none" class="paper"><path fill-rule="evenodd" d="M9 9H1191V${height-9}H9Z${sea.keep.map(([x,y,w,h])=>`M${x} ${y}h${w}v${h}h${-w}Z`).join('')}"/></svg>`:''}
+  scene.innerHTML=`<img alt="${data.plan.alt}" crossorigin="anonymous" src="${locate(data.plan.image)}" draggable="false">${sea?`<svg viewBox="0 0 1200 ${height}" preserveAspectRatio="none" class="paper"><path fill-rule="evenodd" d="M9 9H1191V${height-9}H9Z${sea.keep.map(([x,y,w,h])=>`M${x} ${y}h${w}v${h}h${-w}Z`).join('')}"/></svg>`:''}
     <svg viewBox="0 0 1200 ${height}" preserveAspectRatio="none" class="formations">
       <g class="pursuit" pointer-events="none">${(data.campaign?['French retreat','Prussian pursuit']:[]).map((name,i)=>`<g><path fill="${colours[i+1]}" stroke="white" d="M-5 -25h10v30h8L0 25 -13 5h8Z"/><text y="-31">${name}</text></g>`).join('')}</g>
       ${areas.length?`<g class="held">${armies.map((_,army)=>`<g fill="${colours[army]}" stroke="${colours[army]}">${areas.map(([side],i)=>side===army?`<path data-held="${i}"/>`:'').join('')}</g>`).join('')}</g>`:''}
