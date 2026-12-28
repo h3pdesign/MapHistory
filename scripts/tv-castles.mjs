@@ -30,11 +30,12 @@ export async function packCastles(out){
   const list=[]
   for(const c of castles3d){
     const castle=await c.load(),view=([at,from,up,far])=>({at,from,up,far})
-    // A whole region needs the palaces of src/castles/regionView.js in it, which the app does not draw yet. Its palaces stand there one by one.
-    if(castle.region===c.id)continue
+    // A whole region needs the palaces of src/castles/regionView.js in it, which the app does not draw yet. Its palaces stand there one by one,
+    // without the places of their park.
+    if(castle.region===c.id&&!castle.survey)continue
     list.push({id:c.id,name:c.name,place:c.place,years:c.years,text:c.about,usual:castle.usual,
       stages:castle.stages.map(([year,name,text])=>({year,name,text})),home:view(castle.home),
-      sights:castle.sights.map(([name,at,from,up,far,year,sun])=>({name,...view([at,from,up,far]),year,sun})),
+      sights:castle.sights.filter(s=>s[7]!=='park').map(([name,at,from,up,far,year,sun])=>({name,...view([at,from,up,far]),year,sun})),
       cuts:castle.cuts.map(([name,way,place,look])=>({name,way,place,look:view(look)})),
       parts:parts.filter(p=>p.castle===c).map(({id,sight,name,text})=>{
         const own=rows=>{const i=rows.findIndex(row=>row[0][0]===sight);return i<0?undefined:i},at=own(castle.sights),cut=at===undefined?own(castle.cuts):undefined
