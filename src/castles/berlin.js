@@ -87,7 +87,8 @@ export const castle={
   soil:{uGrass:'#586f3b',uDry:'#78854c',uSoil:'#8b857a',uRock:'#8f8a7f',uTree:'#3a5230',uPath:'#9c988f'},land:(x,z,natural)=>natural,themes:[['A',['Germany','Deutschland']]],cuts:[],
   lawns:[[0,0,60]],marks:[[['Victory Column','Siegessäule'],[.8,66,0]]],
   about:['Land, waters, streets, trees and the outlines and heights of the houses come from the survey of Berlin and OpenStreetMap, for 7.8 by 3.4 km. The houses are plain boxes with painted windows and simple roofs; bridges, railways and the arches of the city line are missing. Charlottenburg Palace with its park and the Reichstag are drawn by hand, and so is the Victory Column, after its measured size and photographs. Its reliefs and mosaic are shown only by example. Everything stands as today.','Gelände, Gewässer, Straßen, Bäume sowie Umrisse und Höhen der Häuser stammen aus der Vermessung von Berlin und von OpenStreetMap, auf 7,8 mal 3,4 km. Die Häuser sind einfache Körper mit gemalten Fenstern und schlichten Dächern; Brücken, Eisenbahnen und die Bögen der Stadtbahn fehlen. Schloss Charlottenburg mit seinem Park und der Reichstag sind von Hand gezeichnet, ebenso die Siegessäule nach ihren gemessenen Maßen und nach Fotografien. Ihre Reliefs und das Mosaik sind nur angedeutet. Alles steht wie heute da.'],
-  home:[[0,30,0],262,17,420],mini:{view:[[.8,34,0],250,6,120],foot:1.4},cover:[[0,34,0],262,15,330],table:[0,0,60,250],
+  stages:[[2025,['Today','Heute'],['The city as it was measured in 2025 and 2026.','Die Stadt, wie sie 2025 und 2026 vermessen wurde.']]],
+  home:[[0,30,0],262,17,420],mini:{view:[[.8,36,0],250,6,150],foot:1.4},cover:[[0,34,0],262,15,330],table:[0,0,60,250],
   sights:[
     [['Victory Column','Siegessäule'],[.8,34,0],262,4,120],
     [['Victoria','Viktoria'],[.5,59,.2],285,-6,26],
