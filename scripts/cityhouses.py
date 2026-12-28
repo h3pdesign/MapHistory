@@ -25,8 +25,9 @@ which also need pyshp and pyproj. SOURCES/paris_old.json holds the buildings of 
 Ouverte 2.0; date_d_apparition and hauteur). Elsewhere each street gets a row of narrow houses on both sides, most with a wing or a second
 house in the yard behind. Those are invented; only the streets, squares and the outline of the settled ground are known.
 
-A city with `timed` in its file, so far Dresden, grows and is built anew within its years: each monument, street and rampart
-clears the houses on its ground when it comes, and gives the ground free when it goes. See quarters().
+A city with `timed` in its file, so far Dresden and Lisbon, grows and is built anew within its years: each monument, street and rampart
+clears the houses on its ground when it comes, and gives the ground free when it goes. See quarters(). With `standing` the houses
+of today stand on their own outlines (SOURCES/<city>_building.parquet), in the quarters that the text file names. See outlines().
 """
 import json
 import math
@@ -538,7 +539,8 @@ class Town:
         # What an old map shows of houses leaves room only for water, walls and the buildings that have a model of their own.
         real = None
         built = [s for s in self.shapes if s[0] in 'hfw' or s[4] in self.city['models'] and s[0] not in 'rgoija']
-        if self.sheet:
+        mapped = self.sheet or self.city.get('standing')
+        if mapped:
             for kind, rank, start, end, name, shape in built:
                 if shape.area or kind in 'hfw':
                     claim(shape, 9 if kind == 'h' and shape.area else 3 if kind in 'hw' else .5, start, end)
@@ -571,7 +573,7 @@ class Town:
                 return False
             if stop < 9999:
                 since[j, i] = np.maximum(since[j, i], stop)
-            elif self.sheet and start > first:
+            elif mapped and start > first:
                 until[j, i] = np.minimum(until[j, i], start)
             else:
                 taken[j, i] = True
@@ -622,6 +624,8 @@ class Town:
 
         if self.sheet:
             real = self.known(put, front, outline)
+        elif mapped:
+            real = self.outlines(put)
         others()
         self.sure = 3
         # The larger ground first. What is too narrow for two rows becomes one house after the other.
@@ -640,6 +644,46 @@ class Town:
         print(len(houses), 'on surveyed blocks')
         self.taken = taken | (until < 9999) | (since > 0)
         return houses
+
+    def outlines(self, put):
+        """Houses of today on their own outlines, for a city that kept its streets. Each belongs to the first quarter (C) that holds it, which
+        says when it came and how high it is where no height is known. Returns the ground of all."""
+        import pyarrow.parquet as pq
+        random, ground = self.random, []
+        quarters = [b for b in self.blocks if b[0] == 'C']
+        for _, shape, *_ in quarters:
+            shapely.prepare(shape)
+        # What stood in the lower city before it fell, with room around it.
+        lost = unary_union([q[5] for q in self.shapes if q[0] in 'ab' and q[3] == 1755 and q[5].area]).buffer(6)
+        rows = pq.read_table(Path(SOURCES) / f'{self.name}_building.parquet').to_pylist()
+        for row in sorted(rows, key=lambda r: r['id']):
+            shape = shapely.from_wkb(row['geometry'])
+            if 'Polygon' not in shape.geom_type:
+                continue
+            shape = shapely.make_valid(self.flat(shape))
+            at = shape.representative_point()
+            quarter = next((q for q in quarters if q[1].contains(at)), None)
+            old = row['class'] in ('church', 'chapel', 'monastery', 'religious', 'palace', 'house') or (row['names'] or {}).get('primary')
+            # Halls and large blocks came later.
+            if not quarter or shape.area < 18 or shape.area > (9000 if old else 1300 if quarter[4] > 1850 else 5000):
+                continue
+            _, _, _, since, until, usual, how = quarter
+            measured = row['height'] or (row['num_floors'] and row['num_floors'] * 3.15 + .8)
+            fits = measured and usual * .45 < measured < usual * 1.55
+            level = usual * random.uniform(.8, 1.16) if shape.area > 55 else random.uniform(3, 6)
+            start = int(random.integers(since, until + 1))
+            for x, z, ux, uz, long, broad in self.split(shape):
+                self.sure = 0 if fits else 1
+                tall = measured if fits else level
+                if how == 'quake':
+                    self.sure = 2
+                    lost.intersects(shape) or put(x, z, ux, uz, long, broad, usual * random.uniform(.7, 1.1), start, 1755, .2)
+                    self.sure = 0 if fits else 1
+                    put(x, z, ux, uz, long, broad, max(tall, 11), int(random.triangular(1760, 1772, 1805)), None, .2)
+                else:
+                    put(x, z, ux, uz, long, broad, tall, start, None, .2)
+            ground.append(shape)
+        return unary_union([s.buffer(1) for s in ground])
 
     def known(self, put, front, outline):
         """The houses that an old map shows: those that still stand as they were measured, the others as they are drawn, and blocks of closed
@@ -784,6 +828,8 @@ class Town:
 
     def save(self, houses, trees):
         known = self.sheet is not None
+        if self.city.get('standing'):
+            print([sum(h[10] == k for h in houses) for k in range(4)], 'measured, on an outline of today, the same before 1755, invented')
         # What is known of each house beyond its size needs two more bytes. The highest bit of the count says so.
         more = any(len(h) > 9 for h in houses)
         rows = np.zeros(len(houses), dtype=[('x', '<i2'), ('z', '<i2'), ('turn', 'u1'), ('l', 'u1'), ('w', 'u1'), ('h', 'u1'), ('first', 'u1'), ('last', 'u1'), *([('rise', 'u1'), ('sure', 'u1')] if more else [])])
