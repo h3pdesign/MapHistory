@@ -65,7 +65,7 @@ export function flames(b){
 }
 
 // Heat set free by a mole of the metal in much water, in kJ, from the heats of formation in the CRC Handbook.
-const wild={Li:[223,.42],Na:[184,1],K:[197,1.5],Rb:[196,3],Cs:[203,4]}
+const wild={Li:[223,.42],Na:[184,1],K:[197,1.5],Rb:[195,3],Cs:[203,4]}
 export function alkali(b){
   let sign='Na',lump=null,t=0,pink=0,sparks=[],waves=[],flash=0
   const gas=bubbles(240)

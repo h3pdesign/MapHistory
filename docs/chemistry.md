@@ -37,7 +37,11 @@
 | Distil alcohol | Antoine's equations and van Laar's, the second constant set so that the azeotrope lies at 95.6 % by mass | Ideal plates |
 | Grow crystals | Solubility tables | Number of crystals |
 | A reaction in balance | ΔH 57.2 kJ, ΔS 175.8 J/K | Slowed a million times |
-| Fast and slow reactions | Hard discs that react above an energy | Scale of energy |
+| Fast and slow reactions | Hard discs that react above an energy | Scale of energy: a hit has 12 kJ/mol on average, in reality 2.5 |
+| The iodine clock | Time = 0.005 / (iodate × hydrogen sulphite) at 23 °C, 29 kJ/mol, measured by a [school class in Salamanca](https://revistas.usal.es/cinco/index.php/2445-1355/article/download/34301/31158/131646); never blue with three times as much sulphite | Course of the sulphite curve. Their runs with thin iodate took up to 1.8 times as long |
+| Waves in a dish | Oregonator with two variables (ε 0.05, f 1.4, q 0.002); speed 24 mm/min × √(acid × bromate) after Field and Noyes, as given in a [report of UC San Diego](https://neurophysics.ucsd.edu/courses/physics_173_273/bz_paper.PDF) | Distance between waves; the store never runs out |
+| A garden of salts | Height, speed and width of the tubes after [Physics Today](https://physicstoday.aip.org/features/the-fertile-physics-of-chemical-gardens), growth without weight after [American Scientist](https://www.americanscientist.org/article/gardening-in-space) | Path of each tube is chance; a third of the speed without weight is an estimate |
+| The silver tree | Standard potentials, charges of the ions, particles that wander until they touch metal | Time |
 
 The solubility of saltpetre and table salt and the standard potentials are textbook values that were not compared with a second source.
 

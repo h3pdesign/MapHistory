@@ -17,7 +17,7 @@ export function kepler(b){
     c.fillStyle=ink.soft;c.fillText(say('Sun in one focus','Sonne in einem Brennpunkt'),12,18);if(e>.12)c.fillText(say('second focus, empty','zweiter Brennpunkt, leer'),w/2-a*e+9,cy+20)
   })
   const far=b.reading(say('Distance from the Sun','Abstand von der Sonne')),fast=b.reading(say('Speed','Geschwindigkeit'))
-  const show=()=>{const r=Math.hypot(...spot(at));far(num(r,2)+say(' of the mean',' des Mittelwerts'));fast(num(Math.sqrt(2/r-1),2)+say(' of the mean',' des Mittelwerts'));redraw()}
+  const show=()=>{const r=Math.hypot(...spot(at));far(num(r,2)+say(' of half the long axis',' der halben Längsachse'));fast(num(Math.sqrt(2/r-1),2)+say(' of that on a circle',' von der auf einem Kreis'));redraw()}
   const slide=b.slider(say('Eccentricity e','Exzentrizität e'),{min:0,max:.97,step:.01,value:e,show:v=>num(v,2)},v=>{e=v;show()})
   b.choice(say('Real orbits','Echte Bahnen'),real,null,v=>{e=v;slide.value=v;show()})
   b.clock(past=>{at=(at+past*.8)%(2*Math.PI);show()})
