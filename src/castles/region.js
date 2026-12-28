@@ -10,6 +10,8 @@ import {castle as marmorpalais} from './marmorpalais.js'
 import {castle as cecilienhof} from './cecilienhof.js'
 import {castle as babelsberg} from './babelsberg.js'
 import {castle as glienicke} from './glienicke.js'
+import {castle as hanstein} from './hanstein.js'
+import {castle as ludwigstein} from './ludwigstein.js'
 import {castle as berlin} from './berlin.js'
 import {castle as charlottenburg} from './charlottenburg.js'
 import {castle as charlottenburgPark} from './charlottenburgPark.js'
@@ -28,7 +30,7 @@ import {castle as ehrenburg} from './ehrenburg.js'
 // comes from public/castles/<region>.region.dem, see scripts/castle_region.py; the castles are built from their own files. All of this
 // is plain numbers, so that a worker can do it (regionWorker.js) while the castle can already be looked at. regionView.js draws it.
 // What is drawn in the park of a palace may be a second member with the same id and `garden`.
-export const members={potsdam:[potsdam,sanssouci,orangerieschloss,neuespalais,charlottenhof,marmorpalais,cecilienhof,babelsberg,glienicke],berlin:[berlin,charlottenburg,charlottenburgPark,reichstag],bergpark:[bergpark,herkules,wilhelmshoehe],grossergarten:[grossergarten],herrenhausen:[herrenhausen],woerlitz:[woerlitz],coburghofgarten:[coburghofgarten,coburg,ehrenburg]}
+export const members={potsdam:[potsdam,sanssouci,orangerieschloss,neuespalais,charlottenhof,marmorpalais,cecilienhof,babelsberg,glienicke],berlin:[berlin,charlottenburg,charlottenburgPark,reichstag],bergpark:[bergpark,herkules,wilhelmshoehe],grossergarten:[grossergarten],herrenhausen:[herrenhausen],woerlitz:[woerlitz],coburghofgarten:[coburghofgarten,coburg,ehrenburg],werra:[hanstein,ludwigstein]}
 /** Smaller regions with finer land that lie within a larger one, by the palace that their .region.dem is measured from. */
 export const insets={berlin:['charlottenburg']}
 /** Half the side of the square around a castle that its own survey covers, and the metres over which it passes into the land of the region. */
@@ -40,7 +42,7 @@ export function apart([a,b],[c,d]){
   const m=(b+d)/2*rad,s=1-.00669438*Math.sin(m)**2
   return [(c-a)*rad*6378137/Math.sqrt(s)*Math.cos(m),(b-d)*rad*6378137*(1-.00669438)/s**1.5]
 }
-/** Reads a .region.dem. Places are metres from the spot of the castle that bears the name of the region. */
+/** Reads a .region.dem. Places are metres from the spot of the first castle of the region. */
 export function parse(buffer){
   const all=new Int16Array(buffer),[step,cols,rows,x0,z0]=all,h=new Float32Array(cols*rows)
   let i=5,sum=0
@@ -187,7 +189,7 @@ function garden({lawns,lines,areas,beds},ground,small){
  * Gives the grid of heights, a patch for each palace with its own survey, land, models, town, trees and what the ways are painted from.
  */
 export function layOut(name,id,buffers,{small=false}={}){
-  const all=members[name],here=all.find(c=>c.id===id),middle=all.find(c=>c.id===name),far=natural(buffers[id],here.zero)
+  const all=members[name],here=all.find(c=>c.id===id),middle=all[0],far=natural(buffers[id],here.zero)
   /** A .region.dem in the frame of the castle shown. */
   const set=(buffer,from)=>{
     const raw=parse(buffer),[ox,oz]=apart(here.spot,from.spot),move=ring=>ring.map(([x,z])=>[x+ox,z+oz])
@@ -225,11 +227,11 @@ export function layOut(name,id,buffers,{small=false}={}){
   // inset: the finer land that a tile belongs to, or none.
   const spread=([a,b,c,d],step,holes,inset)=>{
     const xs=linesOf(a,c,step,edges('x',a,c,holes.flatMap(h=>[h[0],h[2]]))),zs=linesOf(b,d,step,edges('z',b,d,holes.flatMap(h=>[h[1],h[3]]))),skip=(x,z)=>!outside(x,z)||holes.some(h=>x>h[0]&&x<h[2]&&z>h[1]&&z<h[3])
-    for(let j=0;j<zs.length-1;j+=T)for(let i=0;i<xs.length-1;i+=T){const p=piece(xs.slice(i,i+T+1),zs.slice(j,j+T+1),ground,{skip});if(p.index.length>12*(xs.slice(i,i+T+1).length+zs.slice(j,j+T+1).length-2))tiles.push({...p,inset})}
+    for(let j=0;j<zs.length-1;j+=T)for(let i=0;i<xs.length-1;i+=T){const p=piece(xs.slice(i,i+T+1),zs.slice(j,j+T+1),ground,{skip,hang:30});if(p.index.length>12*(xs.slice(i,i+T+1).length+zs.slice(j,j+T+1).length-2))tiles.push({...p,inset})}
   }
   spread([grid.x0,grid.z0,x1,z1],grid.step*(small?2.5:1.5),boxes)
   boxes.forEach((b,i)=>spread(b,inner[i].grid.step*(small?2.5:1.5),[],i))
-  const out=(a,b)=>{const l=[];for(let v=b,s=60;v<12760;v+=s,s*=1.16)l.push(v);const r=[];for(let v=a,s=60;v>-12760;v-=s,s*=1.16)r.unshift(v);return [-12760,...r,...linesOf(a,b,240).slice(1,-1),...l,12760]}
+  const out=(a,b)=>{const l=[];for(let v=b,s=60;v<12760;v+=s,s*=1.16)l.push(v);const r=[];for(let v=a,s=60;v>-12760;v-=s,s*=1.16)r.unshift(v);return [-12760,...r,...linesOf(a,b,80).slice(1,-1),...l,12760]}
   tiles.push(piece(out(grid.x0,x1),out(grid.z0,z1),ground,{skip:(x,z)=>x>grid.x0&&x<x1&&z>grid.z0&&z<z1,hang:300}))
   const plots=patches.map(p=>({id:p.id,...piece(linesOf(p.x-REACH,p.x+REACH,p.step),linesOf(p.z-REACH,p.z+REACH,p.step),ground,{hang:2.5})}))
   const houses=parts.flatMap(({raw,ox,oz})=>raw.houses.filter(([x,z,l,w])=>!small||l*w>220||chance(x,z)<.3).map(([x,z,...o])=>[x+ox,z+oz,...o]))

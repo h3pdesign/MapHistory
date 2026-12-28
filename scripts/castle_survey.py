@@ -222,6 +222,7 @@ BAVARIA, SAXONY = 'https://download1.bayernwolke.de/a/', 'https://geocloud.lande
 SWABIA, MARK = 'https://opengeodata.lgl-bw.de/data/', 'https://data.geobasis-bb.de/geobasis/daten/'
 RHINE, COAST = 'https://geobasis-rlp.de/data/', 'https://www.geodaten-mv.de/dienste/'
 BERLIN = 'https://gdi.berlin.de/'
+WOODS = 'https://www.geoproxy.geoportal-th.de/geoproxy/services/'
 LOWER = 'https://opendata.geoservices.lgln.niedersachsen.de/'
 COVER = '?SERVICE=WCS&VERSION=2.0.1&REQUEST=GetCoverage&COVERAGEID={}&FORMAT=image/tiff&SUBSET=x({{w}},{{e}})&SUBSET=y({{s}},{{n}})'
 MAP = '?SERVICE=WMS&VERSION=1.1.1&REQUEST=GetMap&LAYERS={}&STYLES=&SRS=EPSG:{}&BBOX={{w}},{{s}},{{e}},{{n}}&WIDTH={{size}}&HEIGHT={{size}}&FORMAT=image/png'
@@ -248,7 +249,8 @@ def rhine(kind, start, x, y, reach, size=1):
 
 # Hesse packs each kind of data by municipality: its name there, and about where its castle lies, in kilometres. Add a line for a new one; the names stand at
 # https://gds.hessen.de/INTERSHOP/rest/WFS/HLBG-Geodaten-Site/-/downloadcenter?path=3D-Daten and further down its links.
-HESSE = {'Landkreis Kassel/Calden': (529, 5694), 'Kreisfreie Stadt Kassel/Kassel': (530, 5685), 'Landkreis Hersfeld-Rotenburg/Friedewald': (561, 5637)}
+HESSE = {'Landkreis Kassel/Calden': (529, 5694), 'Kreisfreie Stadt Kassel/Kassel': (530, 5685), 'Landkreis Hersfeld-Rotenburg/Friedewald': (561, 5637),
+         'Werra-Meißner-Kreis/Witzenhausen': (563, 5686)}
 
 
 def hesse(kind, end, x, y, reach):
@@ -256,10 +258,16 @@ def hesse(kind, end, x, y, reach):
     place = min(HESSE, key=lambda p: math.hypot(HESSE[p][0] - x / 1000, HESSE[p][1] - y / 1000))
     assert math.hypot(HESSE[place][0] - x / 1000, HESSE[place][1] - y / 1000) < 12, 'add the municipality to HESSE'
     day = datetime.now(ZoneInfo('Europe/Berlin')).strftime('%Y%m%d')
-    url = 'https://gds.hessen.de/downloadcenter/' + urllib.parse.quote(f'{day}/{kind}/{place}{end}.zip')
+    # The houses of this district lie under another spelling.
+    url = 'https://gds.hessen.de/downloadcenter/' + urllib.parse.quote(f'{day}/{kind}/{place}{end}.zip'.replace('Meißner', 'Meissner' if 'LoD2' in end else 'Meißner'))
     # Names begin in many ways, but an archive holds one kind of file; houses lie in a single one.
     pick = [f'_32_{e}_{n}_' for e, n in each(x, y, reach, 1)] if reach else ['.gml']
     return [seated(f, 25832) if f.suffix == '.jpg' else f for f in packed(url, pick, f'_{x:.0f}_{y:.0f}_{reach}')]
+
+
+def drawn_land(kind):
+    """Tiles beyond the reach of Hesse's survey, made by scripts/castle_shade.py."""
+    return sorted(cache.glob(f'shade_{kind}_*.tif'))
 
 
 def swiss(collection, ending, x, y, reach):
@@ -300,6 +308,10 @@ OFFICES = {
            lambda x, y: hesse('3D-Daten/Digitales Geländemodell (DGM1)', '-DGM1', x, y, 270),
            lambda x, y: hesse('3D-Daten/Digitales Oberflächenmodell (DOM1)', '-DOM1', x, y, 255),
            lambda x, y: hesse('Luftbildinformationen/Digitale Orthophotos DOP20', ' - DOP20', x, y, 255)),
+    # Thuringia along the border: Hesse's tiles as far as they reach, beyond them scripts/castle_shade.py. The state's own downloads did not answer in December 2026.
+    'thhe': (25832, lambda x, y, r: [], lambda x, y: drawn_land('ground') + hesse('3D-Daten/Digitales Geländemodell (DGM1)', '-DGM1', x, y, 270),
+           lambda x, y: drawn_land('surface') + hesse('3D-Daten/Digitales Oberflächenmodell (DOM1)', '-DOM1', x, y, 255),
+           lambda x, y: [pictured(WOODS + 'DOP' + MAP.format('th_dop', 25832), 'dop_th', x, y, 25832)]),
     'mv': (25833, lambda x, y, r: [f for e, n in each(x, y, r, 2) for f in packed(f'{COAST}gebaeude_download?index=0&dataset=8397b554-5cb9-4274-8be8-c20490d9a6e8&file=lod2_33_{e}_{n}_2_gml.zip', ['.gml', '.xml'])],
            lambda x, y: [window(COAST + 'dgm_wcs' + COVER.format('mv_dgm'), 'dgm_mv', x, y)], lambda x, y: [window(COAST + 'ndom_wcs' + COVER.format('mv_ndom'), 'ndom_mv', x, y)],
            lambda x, y: [pictured(COAST + 'adv_dop' + MAP.format('mv_dop', 25833), 'dop_mv', x, y, 25833)]),
