@@ -187,6 +187,18 @@ Berlin opens with the link `#berlin-3d` and shows the years 1690 to 1940, first 
 
 `scripts/city3d.py berlin` makes the ground and the far river, `scripts/cityhouses.py SOURCES berlin` the houses.
 
+### Kassel in 3D
+
+Kassel opens with the link `#kassel-3d` and shows the years 1770 to 1943, first 1930, from the Fulda over the avenue Wilhelmshöher Allee to Wilhelmshöhe Palace, the Bergpark and the Hercules. It ends before the night of 22 October 1943, in which most of the inner city burnt.
+
+- **Plan of 1925** (Plan der Stadt Cassel, university library of Kassel, [ORKA](https://orka.bibliothek.uni-kassel.de/)): `scripts/kasselmap.py` reads its blocks and single houses and keeps apart those that Hesse's 3D survey still shows. About 1,700 houses are measured, 2,300 drawn one by one, 13,300 stand along the edges of the blocks.
+- **Great buildings** (`src/kasselModels.js`): lost and old ones, among them the White and the Red Palace, Fridericianum, St Elizabeth's, landgraves' castle, Chattenburg ruin, both theatres, government building, Karlskirche, Town Hall, Orangerie, station and Henschel works. They follow views on the border of Koppen's plan of about 1840 and photographs that were only looked at. Lengths come from the plan of 1925; heights are mostly estimated.
+- **Timber-framed houses** (`src/kasselHouses.js`) fill the Old Town, the Unterneustadt and the villages. Their pattern is invented.
+- **Palace, park and Hercules** are the models of the museum of castles. `node scripts/kassel-park.mjs kassel` writes their largest triangles to `public/plans/kassel-park.dem`; run it again when one of the three castles changes. The trees of the park come from the same survey.
+- **Weak points:** years of the smaller public buildings (post offices, railway directorate, trade hall, prison, orphanage and small churches) are estimates; streets run as in 1925 in every year; no trams; the lost churches are simple bodies.
+
+`src/kassel3d.js` describes the city. `scripts/city3d.py kassel` makes the ground and the far river, `scripts/cityhouses.py SOURCES kassel` the houses and trees.
+
 ### Lisbon in 3D
 
 Lisbon opens with the link `#lisbon-3d` and shows the years 1520 to 1910, first 1900, from the castle to the Tower of Belém. On 1 November 1755 an earthquake, waves and fire destroyed the lower city; the view stands on both sides of that day, and in 1757 the ground between the hills is empty.

@@ -221,7 +221,7 @@ function neptune(k,{block,loose,arch,wall,crags,curtain,fall,pool,people}){
 }
 const inPlan=(x,z)=>{const [u,v]=AXIS(x,z);return Math.hypot(u,v)<47||u>-5&&u<113&&Math.abs(v)<32||u>=112&&u<300&&Math.abs(v)<44||Math.hypot((u-331)/38,v/65)<1||u>330&&u<385&&Math.abs(v)<24}
 export const castle=surveyed({
-  id:'herkules',region:'bergpark',name:['Hercules, Kassel','Herkules, Kassel'],place:['Bergpark Wilhelmshöhe, Germany','Bergpark Wilhelmshöhe, Deutschland'],spot:[9.395564,51.315984],zero:417,survey:235,office:'he',usual:2025,
+  id:'herkules',city:['#kassel-3d?year=1930&at=9.3965,51.3160',['In old Kassel, in 3D','Im alten Kassel, in 3D']],region:'bergpark',name:['Hercules, Kassel','Herkules, Kassel'],place:['Bergpark Wilhelmshöhe, Germany','Bergpark Wilhelmshöhe, Deutschland'],spot:[9.395564,51.315984],zero:417,survey:235,office:'he',usual:2025,
   clear:inPlan,level:[[grow(ccw(HEAD),2.2),62.5],[box(88.6,-13.5,97,13.5),62.5],[grow(ccw(POOL),2.2),-1.6],...PONDS.map(([u,y])=>[disc(u,0,6.6,11.6),y-1.6]),[TERRACE,92.3],[box(40.5,-9,48,9),92.3],[SHELF,82.9],[box(83,-6,96,6),64],...STRETCHES.map(way=>[box(way[0]-1,-6.3,way[1]+1,6.3),(x,z)=>down(AXIS(x,z)[0],way)-2])],
   look:{wall:['#cfc6b2'],trim:'#b3a891',eaves:.2,windows:{kind:'rect',wide:1,high:1.4,every:3,story:3},without:box(-45,-50,112,50)},
   more,
