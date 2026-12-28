@@ -142,7 +142,8 @@ export function artStage(host,model,{label='',still=false,free=still,tap}={}){
       const to=walk.meet(ray.ray);if(!tap(ray.ray,to?.far??30)&&to)walk.walkTo(to)
     })
   }
-  const lost=e=>e.preventDefault(),again=()=>{settle();renderer.shadowMap.needsUpdate=true;request()}
+  // Only a stage that stays asks for its context back. Safari keeps the memory of a closed one otherwise.
+  const lost=e=>{gone||e.preventDefault()},again=()=>{settle();renderer.shadowMap.needsUpdate=true;request()}
   canvas.addEventListener('webglcontextlost',lost);canvas.addEventListener('webglcontextrestored',again)
   const watch=new ResizeObserver(resize),sight=new IntersectionObserver(([e])=>{shown=e.isIntersecting;if(shown)request()});watch.observe(host);sight.observe(host)
   setFree(free);resize();model.ready?.(again)
