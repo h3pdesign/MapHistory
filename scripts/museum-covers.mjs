@@ -82,6 +82,14 @@ const rooms={
     {x:372,top:806,high:225,volumes:[{w:56,h:222,colour:'#3b2a20',label:'#5b1512',title:'Omar/ibn Said',author:'1831'},{w:50,h:208,colour:'#24405e',title:'Baquaqua',author:'1854',kind:'cloth'}]},
     {x:800,top:810,high:150,lying:true,volumes:[{w:52,h:330,colour:'#5e2c18',label:'#3a0f0c',title:'Olaudah Equiano'},{w:42,h:290,colour:'#22452f',title:'Mary Prince',kind:'cloth',shift:8}]},
     {x:1240,top:806,high:225,volumes:[{w:54,h:216,colour:'#4b1f2d',label:'#1d1a18',title:'Frederick/Douglass',author:'1845'},{w:48,h:204,colour:'#6b4a1f',label:'#1d2a3d',title:'Harriet/Jacobs',author:'1861'}]}]},
+  // The flag from heaven between Christian IV and an evening at Skagen, before them Haithabu, Kronborg and the redoubts of Dybbøl.
+  denmark:{wall:['#a23a3c','#3d1216'],floor:['#6b5038','#22160e'],plinth:stone,light:'#fff0d2',table:true,pieces:[
+    {image:'countries/denmark/christian4.webp',frame:true,x:330,top:170,high:300},
+    {image:'countries/denmark/dannebrog.webp',frame:true,x:760,top:150,high:340},
+    {image:'countries/denmark/skagen.webp',frame:true,x:1235,top:190,high:250},
+    {image:'castles/tables/haithabu.webp',x:360,top:812,high:250},
+    {image:'castles/tables/kronborg.webp',x:800,top:830,high:270},
+    {image:'castles/tables/dybbol.webp',x:1240,top:812,high:250}]},
   battlefields:{wall:['#7d5a45','#2a1d1b'],floor:['#6b4a35','#22150f'],plinth:stone,light:'#fff0d2',pieces:[
     {image:'battles/tables/trafalgar.webp',x:410,top:560,high:215,wide:500},
     {image:'battles/tables/gettysburg.webp',x:1190,top:560,high:225,wide:500},

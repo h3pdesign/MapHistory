@@ -1,0 +1,115 @@
+/* The museums of a country's history. museum.css has the halls, plinths and labels. Here stand the entrance with the map of the borders, the frames, the figures and doors of a hall, and the page of an exhibit. */
+.countryMuseum{inset:0;width:100vw;height:100dvh;max-width:none;max-height:none;margin:0;border-radius:0;background:var(--surface)}
+.countryMuseum[open]{display:flex;flex-direction:column}
+.countryMuseum [hidden]{display:none!important}
+.countryMuseum>:is(header,nav,.cmTools,.hallPlan){flex:none}
+.countryMuseum h1{margin:0;font-size:16px;font-weight:650;letter-spacing:-.3px}
+.countryMuseum.tabbed>header h1{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+.countryMuseum section{padding:0;border:0}
+.countryMuseum .hallHead h2{display:block}
+.cmTools{display:flex;align-items:center;gap:10px;padding:10px 20px;border-bottom:1px solid var(--line)}
+.cmTools input{flex:0 1 280px;min-width:0;height:36px;padding:0 11px;border:1px solid var(--edge);border-radius:8px;background:var(--surface);font-size:13px}
+.cmTools [role=status]{font-size:12.5px;color:var(--muted);font-variant-numeric:tabular-nums}
+.cmWall{position:relative;flex:1;min-height:0;overflow:auto;overscroll-behavior:contain;background:light-dark(#d5d3ce,#131414)}
+.cmNone{margin:0;padding:60px 20px;text-align:center;color:var(--muted)}
+
+/* The entrance: words on the left, the map of the borders with its slider below. */
+.cmDoor{color:#efece5;background:linear-gradient(#1d2226,#2a3136)}
+.cmDoor>*{width:min(1160px,100% - 48px);margin:auto}
+.cmSay{padding:38px 0 8px}
+.countryMuseum .cmDoor h2{display:block;height:auto;margin:0 0 12px;font:normal 44px/1.08 var(--serif);letter-spacing:-.9px;color:inherit}
+.cmSay p{max-width:760px;margin:0;font-size:15.5px;line-height:1.6;text-wrap:pretty}
+.cmWaysIn{display:flex;flex-wrap:wrap;gap:8px;padding:18px 0 20px}
+.countryMuseum .cmWaysIn button{height:38px;padding:0 15px;border:1px solid #ffffff4d;border-radius:19px;background:#ffffff12;color:#f3f0e9;font-size:13px;font-weight:570}
+.countryMuseum .cmWaysIn button:hover{background:#ffffff26;border-color:#ffffff80}
+.cmBorders{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(300px,1fr);gap:34px;align-items:center;padding-bottom:40px!important}
+.cmSheet{padding:12px;background:#f1eee7;border:5px solid #14181a;box-shadow:0 14px 26px -8px #000b;line-height:0}
+.cmSheet img{display:block;width:100%;height:auto;background:#d9e0de}
+.countryMuseum .cmYears h3{height:auto;margin:0;font:normal 24px/1.2 var(--serif);color:inherit}
+.cmYear{display:grid;gap:2px;margin:14px 0 14px;min-height:92px;align-content:start}
+.cmYear strong{font:normal 46px/1.05 var(--serif);font-variant-numeric:lining-nums tabular-nums}
+.cmYear span{font-size:15px;line-height:1.35;color:#ffffffc4}
+.cmYears input[type=range]{width:100%;margin:0 0 14px;--track:#ffffff3d}
+.cmTicks{display:flex;flex-wrap:wrap;gap:5px}
+.countryMuseum .cmTicks button{height:30px;padding:0 8px;border:1px solid #ffffff2e;border-radius:6px;background:none;color:#ffffffd9;font-size:12px;font-variant-numeric:tabular-nums}
+.countryMuseum .cmTicks button:hover{background:#ffffff1f}
+.countryMuseum .cmTicks button[aria-pressed=true]{background:#f1eee7;color:#1d2226}
+.countryMuseum .cmDoor .cmLink{border-color:#ffffff4d;background:none;color:#f3f0e9}
+.countryMuseum .cmDoor .cmLink:hover{background:#ffffff1f;border-color:#ffffff80}
+
+/* Dark frames with a light mount, all pictures with about the same area. --ratio is width by height. */
+.cmFrame{box-sizing:border-box;padding:12px;background:#f1eee7;border:5px solid #23211f;box-shadow:0 10px 18px -5px #0009,0 1px 2px #0007;line-height:0}
+.cmFrame img{display:block;width:100%;height:auto}
+.cmMap{padding:7px;border-color:#5a4630}
+.hall .cmFrame{width:calc(clamp(170px,290px*pow(var(--ratio),.5),440px)*var(--show));max-width:calc(100vw - 40px)}
+.hall .cmPortrait{width:calc(clamp(120px,200px*pow(var(--ratio),.5),200px)*var(--show))}
+.cmWall .hallWall>.exhibit>img.exhibitThing{width:auto;height:auto;max-width:min(calc(320px*var(--show)),calc(100vw - 40px));max-height:calc(330px*var(--show));object-fit:contain;filter:drop-shadow(0 6px 5px #0006)}
+.countryMuseum .hallWall .exhibitLabel{max-width:max(190px,calc(230px*var(--show)))}
+.countryMuseum .hallFloor{--row:380px;--floorTone:#6b5c4c}
+.cmWall .hallFloor img.exhibitThing{width:auto;height:auto;max-width:min(calc(280px*var(--show)),calc(100vw - 40px));max-height:calc(var(--high) - var(--base));object-fit:contain;object-position:bottom}
+.countryMuseum .hallFloor .exhibitLabel{align-self:center;width:calc(210px*var(--show));max-width:calc(100vw - 32px);min-width:0}
+/* A hall of victims has no lamps, only the pictures. */
+.countryMuseum .cmQuiet .exhibit::before{display:none}
+
+.cmFacts{display:flex;flex-wrap:wrap;gap:12px 34px;margin:0;padding:12px 40px 6px;list-style:none}
+.cmFacts li{display:grid;gap:3px;max-width:230px;padding-left:13px;border-left:2px solid var(--quiet)}
+.cmFacts strong{font:normal 25px/1.1 var(--serif);font-variant-numeric:lining-nums}
+.cmFacts span{font-size:13px;line-height:1.4;color:var(--ink)}
+.cmDoors{display:flex;flex-wrap:wrap;justify-content:center;gap:12px;margin:0;padding:0 40px 40px;list-style:none}
+.cmDoors li{width:290px}
+.countryMuseum .cmDoors a{display:block;box-sizing:border-box;height:100%;padding:12px 15px 13px;border:1px solid var(--line);border-radius:10px;background:var(--surface);color:var(--text);text-decoration:none}
+.countryMuseum .cmDoors a:hover{border-color:var(--accent)}
+.cmDoors strong{display:flex;align-items:center;justify-content:space-between;gap:8px;font-size:14px;font-weight:620;line-height:1.3;color:var(--accent)}
+.cmDoors span{display:block;margin-top:3px;font-size:13px;line-height:1.4;color:var(--muted)}
+.cmDoors svg{flex:none;width:15px;height:15px}
+.countryMuseum :is(button,input,a):focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.cmDoor :is(button,input,a):focus-visible{outline-color:#fff3d8}
+
+.cmPiece{display:grid;grid-template-columns:minmax(0,1fr) minmax(340px,430px);height:100%;background:var(--surface)}
+.cmShow{display:grid;place-items:center;min-width:0;min-height:0;container-type:size;background:linear-gradient(color-mix(in oklab,var(--wall),#000 30%),color-mix(in oklab,var(--wall),#000 52%))}
+.cmFrame.large{padding:clamp(10px,2cqw,24px);width:min(92cqw,calc(88cqh*var(--ratio)));max-width:1440px}
+.cmFrame.cmPortrait.large{width:min(86cqw,calc(82cqh*var(--ratio)),540px)}
+.cmTold{overflow:auto;padding:16px 26px 26px}
+.cmWays{display:flex;align-items:center;gap:4px;margin:0 -8px 16px}
+.countryMuseum .cmHome{height:auto;min-height:34px;padding:4px 10px 4px 5px;gap:8px;font-size:12.5px;font-weight:570;text-align:left}
+.cmHome i{display:grid;place-items:center;flex:none;min-width:24px;height:24px;border-radius:2px;background:var(--wall);color:#fff;font:normal 14px/1 var(--serif)}
+.countryMuseum .cmTold h2{display:block;height:auto;margin:0;font:normal 33px/1.12 var(--serif);letter-spacing:-.6px;overflow-wrap:break-word;text-wrap:balance}
+.cmTold p{margin:13px 0 0;font-size:15.5px;line-height:1.62;text-wrap:pretty}
+.countryMuseum .cmTold .cmWhat{margin-top:9px;font-size:13.5px;color:var(--muted)}
+.countryMuseum .cmTold .cmUnsure{padding:9px 13px;border-left:3px solid var(--edge);background:var(--tint);font-size:14px;line-height:1.5}
+.cmLinks{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}
+.countryMuseum .cmLink{display:inline-flex;align-items:center;gap:8px;height:auto;min-height:38px;box-sizing:border-box;padding:6px 13px;border:1px solid var(--edge);border-radius:9px;background:none;color:var(--accent);font-size:13px;font-weight:570;text-decoration:none}
+.countryMuseum .cmLink:hover{border-color:var(--accent);background:var(--tint)}
+.cmLink svg{width:16px;height:16px}
+.countryMuseum .cmTold .cmSource{margin-top:24px;font-size:12.5px;line-height:1.55;color:var(--muted)}
+.cmSource a{color:inherit;overflow-wrap:anywhere}
+.cmSource svg{width:11px;height:11px;margin-left:3px}
+
+@media(max-width:900px){.cmBorders{grid-template-columns:minmax(0,1fr);gap:20px}}
+@media(max-width:700px){
+  .cmTools{padding:8px 12px}
+  .cmTools input{flex:1}
+  .cmDoor>*{width:calc(100% - 32px)}
+  .cmSay{padding:26px 0 4px}
+  .countryMuseum .cmDoor h2{font-size:33px}
+  .cmSay p{font-size:14.5px}
+  .cmSheet{padding:6px;border-width:4px}
+  .cmYear{min-height:0}
+  .countryMuseum .cmTicks button{height:36px}
+  .hall .cmFrame{padding:7px;border-width:4px;width:calc(clamp(140px,205px*pow(var(--ratio),.5),320px)*var(--show))}
+  .hall .cmPortrait{width:calc(clamp(96px,140px*pow(var(--ratio),.5),150px)*var(--show))}
+  .cmWall .hallWall>.exhibit>img.exhibitThing{max-width:min(calc(180px*var(--show)),calc(100vw - 40px));max-height:calc(210px*var(--show))}
+  .countryMuseum .hallWall .exhibitLabel{max-width:max(142px,calc(160px*var(--show)))}
+  .countryMuseum .hallFloor{--row:300px}
+  .cmWall .hallFloor img.exhibitThing{max-width:min(calc(158px*var(--show)),calc(100vw - 40px))}
+  .countryMuseum .hallFloor .exhibitLabel{width:calc(158px*var(--show))}
+  .cmFacts{gap:12px 18px;padding:12px 18px 4px}
+  .cmFacts li{max-width:150px}
+  .cmFacts strong{font-size:21px}
+  .cmDoors{padding:0 12px 28px}
+  .cmDoors li{width:100%}
+  .cmPiece{display:block;height:auto}
+  .cmShow{height:min(52dvh,420px)}
+  .cmTold{padding:12px 18px 26px}
+  .countryMuseum .cmTold h2{font-size:28px}
+}
