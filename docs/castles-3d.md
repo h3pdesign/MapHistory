@@ -70,7 +70,7 @@ Notre-Dame shows how one drawing serves the gallery and a city in 3D. `notredame
 
 `voelkerschlachtdenkmal.js` is the example for a monument with halls inside. `body` there opens the floors and lids of stacked solids where a hall passes through them, so that a cut shows a hollow. Its statues are carved by `carve.js`: rounded limbs and slabs melt into one closed skin, which `statue` sets down as often as needed. The figures are in `leipzigfigures.js`. A memorial on a battlefield gets a line in `memorials` in `src/battleMuseum/halls.js`, and the page of the battle then links to it.
 
-`pharos.js` is the example for a building that is gone and is known from descriptions, coins and finds: the tower with eight stages, `pharosCity.js` with the shores and the city of antiquity, `pharosFort.js` with the ruin and the fort of 1477, `pharosFigures.js` with carved statues (heads on a finer grid than bodies). `fires:[[x,y,z,metres across,first year,last year]]` lays a glow around a beacon at night, and `GLASS` in the ink `#ff9422` burns as a flame. `roam:[west,north,east,south]` lets the view wander further than 900 metres. Years before Christ carry a minus sign in `data/castles.txt`.
+`pharos.js` is the example for a building that is gone and is known from descriptions, coins and finds: the tower with eight stages, `pharosCity.js` with the shores and the city of antiquity, `pharosFort.js` with the ruin and the fort of 1477, `pharosFigures.js` with carved statues (heads on a finer grid than bodies). `fires:[[x,y,z,metres across,first year,last year]]` lays a glow around a beacon at night, and `GLASS` in the ink `#ff9422` burns as a flame. `pan:[west,north,east,south]` lets the view wander further than 900 metres. Years before Christ carry a minus sign in `data/castles.txt`.
 
 ## Ancient Egypt
 
@@ -191,6 +191,16 @@ Coburg is a further landscape: `coburghofgarten` shows the court garden (its sma
 - `rooms:true` in a castle names the rooms as soon as it is cut open, instead of its outer parts.
 - A hollow in the ground (`pit` in `gizaTemples.js`) is drawn by hand; `land` presses the coarse ground down below it and a strip around it hides the step.
 - Egyptian places have no line in `data/castles.txt`; `scripts/castle_around.py` reads `spot` from the castle's file for their small map.
+
+## Field works
+
+`src/castles/lists/forts.js` holds works of earth that are no castles, with their plan in `src/plans.js`. The hall "Ramparts against guns" takes the whole list.
+
+- `src/castles/earthworks.js`, `earthworks(k,G)`: `redoubt` lays ditch and rampart around an outline, straight into the land; `strip` leads the cross-section of a trench or bank along a line; `palisade`, `gun`, `mortar`, `soldier`, `flag`, `crater`, `blockhouse`, `magazine`, `gabion`, `battery`. `TURF` is the surface for turf and heaped earth.
+- A stage can have words in place of its year as its fourth entry, `['17 Apr 1864','17. Apr. 1864']`. The years inside must then count on by one: Dybbøl uses 1864, 1865 and 1866 for February, 17 April and 18 April 1864.
+- `mini` takes `loose:true` to show thin parts too, and `year` for its stage. Dybbøl's is the mill of 1864.
+- `pan:[west,north,east,south]` sets how far one may move from the middle, else 900 m.
+- Dybbøl: `python3 scripts/castle_dybbol.py EXTRACTS` writes `dybbolLand.js` from `data/dybbol.txt` and Overture extracts: works, trenches and farms of 1864, houses and roads of today, and a coarse grid of the land around.
 
 ## Credits
 
