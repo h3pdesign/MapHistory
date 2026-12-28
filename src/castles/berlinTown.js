@@ -85,8 +85,8 @@ export function town(k,p){
     if(Math.hypot(a,b)>640||chance(n+.7)>share||free(a,b)||!inside(areas,a,b))continue
     p.tree(a,b,{y:GROUND-.1,h:11+chance(n)*8,kind:'crown',ink:pick(leaves,n+.4)})
   }})}
-  // The square of the kings had flower beds and hedges, not trees.
-  const square=(x,z)=>x>-450&&z>-235&&z<78
+  // Königsplatz has trees of its own, see reichstagGarden.js.
+  const square=(x,z)=>Math.hypot(x+272,z+7)<100||x>-172&&z>-74&&z<72
   wood(d.parks,-EVER,RUIN-1,14,(x,z)=>square(x,z)||x>75);wood(d.parks,RUIN,AGAIN-1,27,(x,z)=>square(x,z)||x>75,.4)
   return {loose,wood,inside,green:d.green,houses:d.now}
 }
