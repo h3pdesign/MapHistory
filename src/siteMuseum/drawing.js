@@ -1,17 +1,22 @@
 import {stands} from '../plans.js'
+import {soften} from '../planEdges.js'
 
 // Draws a ground plan of src/plans.js as an excavation sheet, the text of an SVG: for the walls of the museum of sites, where
 // scripts/site-plans.mjs turns it into small pictures, and live on the page of a site, in any year.
-const fills={g:'#e8d8b3',i:'#efe3c4',j:'#dcc391',a:'#efe0b6',A:'#cfd6a4',o:'#b3c48d',h:'#8fb9ba',k:'#d3bf92',d:'#a9a272',x:'#a98d62',b:'#a3705f',m:'#5f9a9c',s:'#8a6a9c',f:'#7c6a5a',n:'#8f7049',t:'#b5503a',p:'#d9a63f',F:'#d8cdb4',T:'#8a4634',c:'#4a3527',u:'#73777b',l:'#3f6a94'}
-const lines={r:'#fffaf0',h:'#6fa3a6',q:'#3f8288',w:'#7a2a1c',k:'#b59d6b',d:'#8b8455'}
-const order='giohjkdaArqFxbmsnftpTculw',built='xbmsnftpTul'
+const fills={g:'#e8d8b3',i:'#efe3c4',j:'#dcc391',a:'#efe0b6',A:'#cfd6a4',o:'#b3c48d',h:'#8fb9ba',k:'#d3bf92',d:'#a9a272',x:'#a98d62',b:'#a3705f',m:'#5f9a9c',s:'#8a6a9c',f:'#7c6a5a',n:'#8f7049',t:'#b5503a',p:'#d9a63f',F:'#f1e6cb',V:'#f8f0dc',P:'#4a2a1e',R:'#c4a878',T:'#8a4634',c:'#4a3527',u:'#73777b',l:'#3f6a94'}
+const lines={r:'#fffaf0',h:'#6fa3a6',q:'#3f8288',w:'#7a2a1c',k:'#b59d6b',d:'#8b8455',L:'#5b4332',R:'#7d6248'}
+const order='giohjkdaArqRxbmsnftpculwFVLPT',built='xbmsnftpTul',indoors='FVLP'
 const paper='#f5edda',ink='#33211a'
 const flat=(numbers,unit)=>{let x=0,y=0;return numbers.map((v,i)=>(i%2?y+=v:x+=v)/unit)}
 
-/** The parts of a plan in metres from its middle, east and south, the lower ones first. at is the middle of a part, all that is known of some. */
-export function metric({items,unit=1e6,view:[lon,lat]}){
-  const kx=111195*Math.cos(lat*Math.PI/180),metres=list=>list.map(r=>flat(r,unit).map((v,i)=>i%2?(lat-v)*111195:(v-lon)*kx))
-  return items.map(row=>({row,kind:row[0],rank:row[1],at:[(row[7]-lon)*kx,(lat-row[8])*111195],areas:metres(row[10]),lines:metres(row[11])})).filter(p=>order.includes(p.kind)).sort((a,b)=>order.indexOf(a.kind)-order.indexOf(b.kind))
+/** The parts of a plan in metres from its middle, east and south, the lower ones first. at is the middle of a part, all that is known of some.
+ *  The remains of houses without a name, ruins, come as parts of the kind R. Walls, shores and grounds are rounded as on the map. */
+export function metric({items,ruins=[],unit=1e6,straight=false,view:[lon,lat]}){
+  const kx=111195*Math.cos(lat*Math.PI/180),metres=list=>list.map(r=>r.map((v,i)=>i%2?(lat-v)*111195:(v-lon)*kx)),flats=(list,by)=>list.map(r=>flat(r,by))
+  const rows=items.map(row=>({row,kind:row[0],rank:row[1],certainty:row[4],name:[row[5]],areas:flats(row[10],unit),lines:flats(row[11],unit)}))
+  soften(rows,straight)
+  const remains=ruins.flatMap(([years,rings,walls])=>[...rings.map(r=>[r,[]]),[[],walls]].map(([rings,walls])=>({row:['R',9,...years,0,'','',lon,lat,0],kind:'R',rank:9,areas:flats(rings,1e6),lines:flats(walls,1e6)})))
+  return [...rows,...remains].map(({row,kind,rank,areas,lines})=>({row,kind,rank,at:[(row[7]-lon)*kx,(lat-row[8])*111195],areas:metres(areas),lines:metres(lines)})).filter(p=>order.includes(p.kind)).sort((a,b)=>order.indexOf(a.kind)-order.indexOf(b.kind))
 }
 /** What the sheet shows: the box around buildings and walls, at least as far as the usual view of the plan needs. [west, north, east, south] in metres. */
 export function extent(parts,zoom){
@@ -45,7 +50,8 @@ export function sheet(parts,{box,year,W=560,H=420,live=false,over=''}){
   }
   let body=''
   parts.forEach(({row,kind,rank,at,areas,lines:ways},i)=>{
-    if(!stands(row,year))return
+    // Columns and seats need room.
+    if(!stands(row,year)||(kind==='P'||kind==='F')&&metre<.35||kind==='L'&&metre<1.1||kind==='R'&&metre<.25)return
     // A place without an outline is a dot, a quarter without one only its name.
     if(!areas.length&&!ways.length){
       const x=(at[0]-mx)*metre+W/2,y=(at[1]-my)*metre+cy
@@ -54,13 +60,13 @@ export function sheet(parts,{box,year,W=560,H=420,live=false,over=''}){
     }
     const area=kind==='w'?'':areas.map(p=>path(p,true)).join(''),way=lines[kind]?ways.map(p=>path(p)).join('')+(kind==='w'?areas.map(p=>path(p,true)).join(''):''):''
     if(!area&&!way)return
-    const dash=row[4]===2?' stroke-dasharray="3 2"':'',part=live&&row[5]&&!'ghi'.includes(kind)?` data-part="${i}"`:''
+    const dash=row[4]===2?' stroke-dasharray="3 2"':'',part=live&&row[5]&&!'ghi'.includes(kind)&&!indoors.includes(kind)?` data-part="${i}"`:''
     let svg=''
-    if(area)svg+=`<path fill="${fills[kind]||fills.x}" fill-rule="evenodd"${kind==='j'?' fill-opacity=".45"':''}${built.includes(kind)?` stroke="${ink}" stroke-width=".7"${dash}`:kind==='g'?' stroke="#b89a63" stroke-width=".8"':''} d="${area}"/>`
+    if(area)svg+=`<path fill="${fills[kind]||fills.x}" fill-rule="evenodd"${kind==='j'?' fill-opacity=".45"':kind==='R'?' fill-opacity=".7"':''}${built.includes(kind)?` stroke="${ink}" stroke-width=".7"${dash}`:kind==='g'?' stroke="#b89a63" stroke-width=".8"':''} d="${area}"/>`
     if(way){
-      const wide=kind==='r'?Math.max(1,Math.min(10,[14,8,5,4][rank]*metre||0)):kind==='h'?Math.max(1.6,Math.min(9,12*metre)):kind==='w'?Math.max(1.3,Math.min(5,3.5*metre)):Math.max(1.2,Math.min(8,6*metre))
+      const wide=kind==='r'?Math.max(1,Math.min(10,[14,8,5,4][rank]*metre||0)):kind==='h'?Math.max(1.6,Math.min(9,12*metre)):kind==='w'?Math.max(1.3,Math.min(5,3.5*metre)):kind==='L'||kind==='R'?Math.max(.4,Math.min(1.2,.35*metre)):Math.max(1.2,Math.min(8,6*metre))
       if(kind==='r')svg+=`<path fill="none" stroke="#c9b386" stroke-width="${(wide+1).toFixed(1)}" d="${way}"/>`
-      svg+=`<path fill="none" stroke="${lines[kind]}" stroke-width="${wide.toFixed(1)}"${kind==='q'?' stroke-dasharray="7 3"':dash} d="${way}"/>`
+      svg+=`<path fill="none" stroke="${lines[kind]}" stroke-width="${wide.toFixed(1)}"${kind==='q'?' stroke-dasharray="7 3"':kind==='L'?' stroke-opacity=".45"':dash} d="${way}"/>`
     }
     body+=part?`<g${part}>${svg}</g>`:svg
   })

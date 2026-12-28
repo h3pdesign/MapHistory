@@ -18,7 +18,8 @@ x|0|-350|||Porta Rosa|Porta Rosa|osm:Porta Rosa
 x|1|-500|||Porta Marina Sud|Porta Marina Süd|rect:15.15887,40.15857,12,10,128
 x|1|-500||~|Porta Marina Nord|Porta Marina Nord|l:15.15468,40.16414
 t|0|-480||~|Temple on the acropolis|Tempel auf der Akropolis|rect:15.15445,40.16052,32,19,129
-s|1|-300||~|Theatre|Theater|theatre:15.15485,40.16085,36,45
+s|1|-300||~|Theatre|Theater|theatre:15.15485,40.16085,36,45,12
+=|seats at=15.15485,40.16085 az=45 orchestra=6 to=18 rows=12 wedges=5 about
 t|1|-400||~|Sanctuary of Poseidon Asphaleios|Heiligtum des Poseidon Asphaleios|l:15.1566,40.1620
 t|0|-350|||Terrace of Zeus|Zeusterrasse|rect:15.16313,40.16432,98,91,60
 a|1|-300||~|Agora or sanctuary of Asklepios|Agora oder Heiligtum des Asklepios|l:15.1606,40.1612

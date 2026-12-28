@@ -21,13 +21,18 @@ r|3|-63|||-||road:Via dei Grandi Horrea+road:Via dei Vigili+road:Via dei Misurat
 a|0|14|||Forum|Forum|osm:Forum
 t|0|120|||Capitolium|Kapitol|osm:Capitolium
 t|1|14||~|Temple of Rome and Augustus|Tempel der Roma und des Augustus|rect:12.28902,41.75340,32,20,150
+=|temple az=330 porch=6p pd=7 d=1.1 cella=28x15 t=1.2 about
 x|1|100||~|Basilica|Basilika|rect:12.28808,41.75385,48,24,150
+=|basilica nave=33x10 cols=10x4 d=.9 t=.9 about
 t|1|230||~|Round Temple|Rundtempel|circle:12.28806,41.75332,22,14
+=|tholos wall=18 t=1.6 rings=14:14:.7 about
 m|0|160||~|Forum Baths|Forumsthermen|rect:12.28962,41.75365,62,50,150
 # Theatre and trade
 s|0|-12|||Theatre|Theater|osm:Teatro romano di Ostia
+=|seats at=12.291350,41.755945 az=329 orchestra=12 to=40 rows=26 gap=15 wedges=5 open=90 stage=46x9 about
 a|0|-12|||Square of the Corporations|Platz der Korporationen|osm:Piazzale delle Corporazioni
 t|2|80||~|Temple of the square|Tempel des Platzes|rect:12.29101,41.75639,24,12,150
+=|temple az=330 steps=3 porch=2 pd=4 d=.85 cella=20x11 t=1 about
 t|2|-80|||Four small temples|Vier kleine Tempel|poly:12.290371,41.755634 12.290719,41.755785 12.290786,41.755699 12.290438,41.755548
 m|0|139||~|Baths of Neptune|Neptunsthermen|rect:12.29270,41.75633,66,58,60
 f|1|132||~|Barracks of the fire brigade|Kaserne der Feuerwehr|rect:12.29212,41.75697,70,40,150

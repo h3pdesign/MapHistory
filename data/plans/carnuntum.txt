@@ -9,6 +9,7 @@ f|0|50|430|~|Legionary fortress|Legionslager|court:16.88830,48.12290,490,360,42,
 f|1|85|400|~|Fort of the cavalry|Reiterkastell|court:16.87300,48.11250,207,178,60,10
 s|0|140|400||Civilian amphitheatre|Amphitheater der Zivilstadt|osm:Amphitheater Carnuntum
 s|0|80|400|~|Military amphitheatre|Amphitheater der Militärstadt|oval:16.89262,48.12690,98,76,30,72,44
+=|arena arena=72x44 rows=9 wedges=14 about
 x|0|150|350|~|Gladiator school|Gladiatorenschule|l:16.84930,48.11040
 m|0|110|430||Forum baths (Palace ruin)|Forumsthermen (Palastruine)|osm:Römische Forumstherme
 a|1|110|430|~|Forum||rect:16.85650,48.11430,145,65,2

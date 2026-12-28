@@ -12,8 +12,10 @@ a|0|-90|||Forum||poly:13.365688,45.774126 13.365680,45.774171 13.365696,45.77422
 x|0|90||~|Civil basilica|Forumsbasilika|rect:13.36660,45.77275,90,29,71
 x|0|40|||River port|Flusshafen|way:13.36930,45.77560 13.36965,45.77400 13.37030,45.77210,15
 s|0|80|300|~|Amphitheatre|Amphitheater|oval:13.36420,45.76950,148,112,158,72,40
+=|arena arena=72x40 rows=16 bays=72 wedges=16 about
 s|1|-20|400|?|Theatre|Theater|l:13.36490,45.77050
 s|0|300|460|~|Circus|Circus|circus:13.36150,45.77600,470,90,158
+=|stands deep=14 rows=6 about
 m|0|310||~|Great Baths|Große Thermen|rect:13.36430,45.76720,200,130,158
 t|0|313|||Basilica of Theodore|Basilika des Theodorus|osm:Basilica di Santa Maria Assunta
 t|2|400|||Baptistery|Baptisterium|osm:Battistero

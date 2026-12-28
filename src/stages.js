@@ -3,7 +3,8 @@ import {stands} from './plans.js'
 // Divides the history of a city plan into stages, only from the years that its parts carry.
 // A part is a row of public/plans: [kind, rank, first year, last year, certainty, English, German, …].
 const next=year=>year+1||1
-const weigh=([kind,rank,,,,name])=>kind==='g'||kind==='v'?3:name?[3,2,1][rank]??.5:.5
+// The columns and seats of a building, rank 5, count with it.
+const weigh=([kind,rank,,,,name])=>kind==='g'||kind==='v'?3:name?[3,2,1][rank]??.5:rank===5?0:.5
 const byRank=(a,b)=>a[1]-b[1]||(b[9]||0)-(a[9]||0)
 // Each name once, the most important part first.
 const named=rows=>[...new Map(rows.filter(row=>row[5]).sort(byRank).reverse().map(row=>[row[5],row])).values()].reverse()

@@ -10,7 +10,8 @@ r|1|-300|||Cardo III|Cardo III|road:Cardo III Superiore
 r|1|-300|||Cardo IV|Cardo IV|road:Cardo IV Superiore+road:Cardo IV Inferiore
 r|1|-300|||Cardo V|Cardo V|road:Cardo V Inferiore
 # Public buildings
-s|0|-20||?|Theatre (underground)|Theater (unter der Erde)|theatre:14.34776,40.80823,54,235
+s|0|-20||?|Theatre (underground)|Theater (unter der Erde)|theatre:14.34776,40.80823,54,235,17,40,10
+=|seats at=14.34776,40.80823 az=235 orchestra=8.5 to=26 rows=19 gap=16 wedges=6 open=90 stage=40x10 about
 x|1|-20||?|Basilica Noniana|Basilica Noniana|l:14.34660,40.80690
 x|1|41||?|Augusteum|Augusteum|l:14.34797,40.80690
 x|1|-20|||College of the Augustales|Kollegium der Augustalen|osm:Collegio degli Augustali

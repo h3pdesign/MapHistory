@@ -647,8 +647,8 @@ const asked={},planFile=name=>asked[name]??=read('plans/'+name).catch(error=>{de
 // A plan with its parts as they stand in its file.
 export async function withParts(plan){
   if(plan.items)return plan
-  const {items,unit}=await planFile(plan.id)
-  return {...plan,items,unit}
+  const {items,unit,ruins}=await planFile(plan.id)
+  return {...plan,items,unit,ruins}
 }
 // The same for the smaller sites of Egypt, which arrive with their file.
 export async function siteOf({points:[lon,lat]}){
@@ -697,16 +697,18 @@ export function cutSince({items,unit=1e6},box){
 // What the card of a part says.
 export const openPart=(row,unit)=>({...unpack([row],unit)[0],theme})
 // faded: also with the ends of streets apart, see landscape.js.
+// Columns, walls and seats of scripts/building_plans.py follow the row of their building.
+export const inner=row=>row?.[1]===5&&!row[5]&&indoors.includes(row[0])
 export function unpack(items,unit=1e6,straight=false,faded=false,wide=false){
   let quarter=0
   const outline=points=>measured(points,unit)
   // Water lies on the tint of a quarter, but where a plan has ancient land in the water, the tint covers both.
   const land=items.some(([kind])=>kind==='i'),depth=({kind,areas})=>kind==='j'&&areas.length&&!land?order.indexOf('v')+.5:order.indexOf(kind)
-  const made=soften(items.map(row=>{
+  const made=soften(items.map((row,at)=>{
     const [kind,rank,from,to,certainty,en,de,lon,lat,half,areas,lines,note]=row
     return {row,kind,rank,certainty,tint:kind==='j'&&areas.length?quarters[quarter++%quarters.length]:null,name:[en,de],points:[lon,lat],half,
       areas:areas.map(r=>flat(r,unit)),lines:lines.map(r=>flat(r,unit)),
-      about:{names:[en,de],dates:spell(from,to),text:[0,1].map(i=>[what[kind]?.[i],sure[certainty]?.[i],note?.[i]].filter(Boolean).join(' · ')),colour:fills[kind]||ink.wall}}
+      about:{names:[en,de],dates:spell(from,to),text:[0,1].map(i=>[what[kind]?.[i],sure[certainty]?.[i],inner(items[at+1])&&!inner(row)&&items[at+1][4]&&['Inside partly estimated','Inneres teils geschätzt'][i],note?.[i]].filter(Boolean).join(' · ')),colour:fills[kind]||ink.wall}}
   }),straight,wide)
   return (faded?openEnds(made,unit):made).map(item=>({...item,areas:item.areas.map(outline),lines:item.lines.map(outline)})).sort((a,b)=>depth(a)-depth(b))
 }
@@ -760,7 +762,7 @@ export function plans(draw){
   let sorted={}
   function certain({id,year,rows}){
     const items=files[id]?.items||[]
-    if(sorted.items!==items||sorted.year!==year||sorted.rows!==rows)sorted={items,year,rows,list:items.filter(i=>rows?rows.has(i.row):stands(i.row,year)).map(i=>i.certainty)}
+    if(sorted.items!==items||sorted.year!==year||sorted.rows!==rows)sorted={items,year,rows,list:items.filter(i=>!inner(i.row)&&(rows?rows.has(i.row):stands(i.row,year))).map(i=>i.certainty)}
     return sorted.list
   }
   // The city whose plan is drawn, and how far it has arrived. Once drawn it stays while a part of it is in view, and a file that

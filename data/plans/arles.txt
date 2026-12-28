@@ -10,8 +10,11 @@ w|0|-30||~|City wall|Stadtmauer|line:4.6310,43.6797 4.6328,43.6785 4.6330,43.676
 x|0|-30|||Gate of Augustus|Augustustor|osm:Porte d'Auguste
 x|0|-10||~|Bridge of boats|Schiffbrücke|way:4.62770,43.67960 4.62610,43.68170,8
 s|0|90|||Amphitheatre|Amphitheater|osm:Arènes d'Arles
+=|arena size=136x107 arena=69x39 az=170 rows=16 bays=60 wedges=16
 s|0|-12|||Theatre|Theater|osm:Théâtre antique
+=|seats at=4.629731,43.676481 az=270 orchestra=15 to=51 rows=33 gap=20 wedges=6 open=90 stage=62x9 about
 s|0|149|550|~|Circus|Circus|circus:4.61900,43.67470,450,101,225
+=|stands deep=16 rows=7 about
 a|0|-30||~|Forum||rect:4.62700,43.67710,110,75,102
 x|0|-30|||Cryptoporticus|Kryptoportikus|road:Cryptoportiques d'Arles
 t|1|330||~|Temple on the forum|Tempel am Forum|l:4.62690,43.67755

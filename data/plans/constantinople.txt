@@ -24,6 +24,7 @@ a|1|203|330|~|Tetrastoon|Tetrastoon|court:28.97850,41.00780,110,75,35,8
 x|1|269|||Column of the Goths|Gotensäule|circle:28.98510,41.01490,7
 m|1|203|532|~|Baths of Zeuxippus|Zeuxippos-Thermen|rect:28.97780,41.00690,85,65,35
 s|0|203|1450||Hippodrome|Hippodrom|circus:28.97505,41.00558,440,120,219
+=|stands deep=19 rows=7 about
 x|2|390|||Obelisk of Theodosius|Obelisk des Theodosius|rect:28.97540,41.00593,6,6,39
 x|2|330|||Serpent Column|Schlangensäule|circle:28.97511,41.00566,4
 x|3|950|||Walled Obelisk|Gemauerter Obelisk|rect:28.97480,41.00530,5,5,39

@@ -20,6 +20,7 @@ r|0|-20||~|Colonnaded main street|Hauptstraße mit Säulenhallen|road:Kurtuluş 
 x|1|20||~|Roman bridge|Römische Brücke|osm:Ata Köprüsü
 # Buildings
 s|0|-67|540|?|Hippodrome|Hippodrom|circus:36.16880,36.22200,520,80,15
+=|stands deep=13 rows=6 about
 b|1|290|540|?|Imperial palace|Kaiserpalast|l:36.16500,36.21900
 t|0|341|588|?|Great Church (Golden Octagon)|Große Kirche (Goldenes Oktogon)|l:36.16820,36.21600
 a|0|375|540|?|Forum of Valens|Forum des Valens|l:36.16800,36.20350

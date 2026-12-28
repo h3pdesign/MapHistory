@@ -13,9 +13,9 @@ const named=process.argv.slice(2),root=new URL('../public/',import.meta.url)
 await mkdir(new URL('sites/',root),{recursive:true})
 const browser=await chromium.launch(),page=await browser.newPage()
 let sum=0
-for(const {id,at} of sites.filter(s=>!named.length||named.includes(s.id))){
-  const {view,usual}=cities.find(c=>c.id===id),parts=metric({...JSON.parse(await readFile(new URL(`plans/${id}.json`,root),'utf8')),view})
-  const svg=sheet(parts,{box:at?around(at,view):extent(parts.filter(p=>stands(p.row,usual)),view[2]),year:usual})
+for(const {id,at,near=at} of sites.filter(s=>!named.length||named.includes(s.id))){
+  const {view,usual,straight}=cities.find(c=>c.id===id),parts=metric({...JSON.parse(await readFile(new URL(`plans/${id}.json`,root),'utf8')),view,straight})
+  const svg=sheet(parts,{box:near?around(near,view):extent(parts.filter(p=>stands(p.row,usual)),view[2]),year:usual})
   const url=await page.evaluate(async svg=>{
     const image=Object.assign(new Image(),{src:'data:image/svg+xml,'+encodeURIComponent(svg.replace('<svg ','<svg width="640" height="480" '))})
     await image.decode()
