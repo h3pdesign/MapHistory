@@ -218,7 +218,7 @@ struct Workspace<Panel:View,Stage:View,Dock:View>: View {
                         .frame(maxWidth:.infinity).background(Color.surface)
                         .focusSection()
                 }
-            }
+            }.focusSection()
         }
         .foregroundStyle(Color.ink)
         .background(Color.surface)

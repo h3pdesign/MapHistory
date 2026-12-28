@@ -190,8 +190,8 @@ struct StoneTV: View {
                     }.lineLimit(1).minimumScaleFactor(0.7).frame(maxWidth:.infinity,minHeight:74,alignment:.leading)
                     if word>=0 {Text("\(word+1) / \(stone.words.count)").font(.small).monospacedDigit().foregroundStyle(Color.quiet)}
                     IconButton(title:tr("The next word","Das nächste Wort"),icon:"chevron.right") {word=word+1==stone.words.count ? -1:word+1}.accessibilityIdentifier("wordNext")
-                }.frame(width:1040).focusSection()
-            }.frame(width:1040,alignment:.leading)
+                }.frame(width:1040)
+            }.frame(width:1040,alignment:.leading).focusSection()
             ScrollView {
                 VStack(alignment:.leading,spacing:18) {
                     Button {painted.toggle()} label: {Label(tr("Paint the letters red","Buchstaben rot ausmalen"),systemImage:"paintbrush")}.buttonStyle(.tv(on:painted)).accessibilityIdentifier("paintLetters")
@@ -257,8 +257,8 @@ struct LessonsWing: View {
                             }.padding(.horizontal,-16).padding(.top,12)
                         }
                     }.padding(.horizontal,16).padding(.bottom,60).frame(maxWidth:.infinity,alignment:.leading)
-                }.focusSection()
-            }.padding(.leading,90).padding(.trailing,60)
+                }
+            }.padding(.leading,90).padding(.trailing,60).focusSection()
         }
     }
 }

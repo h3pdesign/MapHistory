@@ -57,6 +57,11 @@ struct CityTableTV: View {
                 ZStack {
                     DrawingImage(file:now.picture,size:1200,ground:.clear).frame(width:1080,height:720).id(now.picture).transition(.opacity)
                 }.frame(width:1080,height:720).accessibilityElement().accessibilityLabel(tr(city.name)+", "+tr(now.when)+", "+tr(now.name))
+                HStack(spacing:0) {
+                    Spacer()
+                    NavigationLink(value:Destination.city(city.id,year:now.year)) {Label(tr("Fly through it in 3D","In 3D hindurchfliegen"),systemImage:"cube")}.buttonStyle(.tv).accessibilityIdentifier("flyCity")
+                    Spacer()
+                }.focusSection()
                 HStack(alignment:.firstTextBaseline,spacing:18) {
                     Text(tr(now.when)).font(.story(46)).monospacedDigit().accessibilityIdentifier("tableYear")
                     Text(tr(now.name)).font(.system(size:27))
@@ -70,14 +75,13 @@ struct CityTableTV: View {
                     }.padding(.vertical,10).padding(.horizontal,40)
                 }.scrollIndicators(.hidden).focusSection().onChange(of:at,initial:true) {withAnimation {reader.scrollTo(at,anchor:.center)}}
                 }
-            }.frame(width:1180).frame(maxHeight:.infinity).foregroundStyle(.white)
+            }.frame(width:1180).frame(maxHeight:.infinity).foregroundStyle(.white).focusSection()
             .background {LinearGradient(colors:[Color(hex:city.wall).mix(with:.white,by:0.06),Color(hex:city.wall).mix(with:.black,by:0.3)],startPoint:.top,endPoint:.bottom)}
             ScrollView {
                 VStack(alignment:.leading,spacing:16) {
                     Text(tr(city.years)).font(.system(size:23)).foregroundStyle(Color.quiet)
                     Text(tr(city.name)).font(.story(48)).accessibilityAddTraits(.isHeader).accessibilityIdentifier("tableCity")
                     Reading {Text(tr(city.about))}.padding(.horizontal,-16)
-                    NavigationLink(value:Destination.city(city.id,year:now.year)) {Label(tr("Fly through it in 3D","In 3D hindurchfliegen"),systemImage:"cube")}.buttonStyle(.tv).accessibilityIdentifier("flyCity")
                     if !now.sights.isEmpty {
                         Text(tr("Stand before it in 3D","In 3D davorstehen")).font(.story(30)).padding(.top,12)
                         ForEach(now.sights,id:\.at) { s in NavigationLink(tr(s.name),value:Destination.city(city.id,year:now.year,sight:s.at)).buttonStyle(.tv(.row)).accessibilityIdentifier("sight \(s.at)") }

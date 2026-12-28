@@ -8,4 +8,4 @@
 - **On the map**: `#history?area=ű&plan=ID` opens any plan of `src/plans.js` on the map of a theme.
 - The cover on the start page: `node scripts/museum-covers.mjs sites`.
 
-Texts of halls and sites are our own and carry no separate sources. Those of the plans stand in the documents on city plans. Whole cities that are still lived in belong elsewhere, castles to `#castles`. The Apple TV app does not have this museum yet.
+Texts of halls and sites are our own and carry no separate sources. Those of the plans stand in the documents on city plans. Whole cities that are still lived in belong elsewhere, castles to `#castles`. The Apple TV app has the museum too; `scripts/tv-sites.mjs` packs it.

@@ -229,7 +229,13 @@ struct Halls: View {
                     if let note=wing.note {Reading {Text(tr(note)).foregroundStyle(Color.quiet)}.padding(.horizontal,74).padding(.vertical,30)}
                 }.padding(.bottom,40)
             }.focusSection()
-            .onAppear {if let start {reader.scrollTo(Room(index:start-1).id,anchor:.top)}}
+            .task {
+                // The halls have to stand before the page can go to one of them.
+                guard let start else {return}
+                try? await Task.sleep(for:.milliseconds(300))
+                reader.scrollTo(start-1,anchor:.leading)
+                reader.scrollTo(Room(index:start-1).id,anchor:.top)
+            }
         }
     }
 }
@@ -289,7 +295,7 @@ private struct HallView: View {
                     let key="\(number) \(row) \(i)"
                     NavigationLink(value:items[i].page) {Exhibit(item:items[i],row:row,tr:tr)}
                         .buttonStyle(ExhibitButton()).focused($focused,equals:key)
-                        .accessibilityLabel(([items[i].name]+items[i].lines).map { tr($0) }.joined(separator:", ")).accessibilityIdentifier("exhibit "+items[i].go[1])
+                        .accessibilityLabel(([items[i].name]+items[i].lines).map { tr($0) }.joined(separator:", ")).accessibilityIdentifier("exhibit "+(items[i].go[0]=="piece" ? items[i].go.last ?? "":items[i].go[1]))
                 }
             }.frame(height:Exhibit.shelf(items,row),alignment:.bottom).padding(.horizontal,90).padding(.vertical,24)
         }.scrollIndicators(.hidden).scrollClipDisabled().padding(.vertical,-12).focusSection()
