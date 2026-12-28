@@ -6,14 +6,18 @@ import {props} from './props.js'
 // The survey has no windows, cornices, dormers or chimneys. They are added here by rule, from the style of the castle's own file.
 export const CLOSE=201,NEAR=2.5
 const HEAD=97*97+65*65
+/** For a whole town: heights of its ground at the end of the file, OUTER x OUTER, every SPREAD metres. */
+export const OUTER=91,SPREAD=16
 /** The buildings of a .dem: [{points: [[x, y, z]], faces: [[kind, rings of points]], base, top, foot: [ring]}]. */
 export function survey(buffer){
   const all=new Int16Array(buffer),out=[]
   let i=HEAD+CLOSE*CLOSE
   if(all.length<=i)return out
   const next=()=>all[i++],times=(n,f)=>Array.from({length:n},f)
-  times(next(),()=>{
-    const [np,nf]=[next(),next()],points=times(np,()=>{const x=next()/100,z=next()/100,y=next()/100;return [x,y,z]})
+  // A negative number marks a whole town, whose points come in steps of 2 cm.
+  const many=next(),fine=many<0?50:100
+  times(Math.abs(many),()=>{
+    const [np,nf]=[next(),next()],points=times(np,()=>{const x=next()/fine,z=next()/fine,y=next()/fine;return [x,y,z]})
     const faces=times(nf,()=>{const kind=next();return [kind,times(next(),()=>times(next(),()=>points[next()]))]})
     const base=Math.min(...points.map(p=>p[1])),foot=faces.filter(f=>f[0]===2).map(f=>f[1][0].map(p=>[p[0],p[2]]))
     // The foot goes deeper, so that no gap opens on a slope.
@@ -82,7 +86,7 @@ export function measured(k,ground,data,{parts=[],without,openings,inks,...style}
   }
 }
 /** The roof: that of the style, else tiles or slate with the colour seen from above, darker and clearer than in the hazy picture. */
-function roofOf(b,own,vivid=1){
+export function roofOf(b,own,vivid=1){
   if(own)return {ink:own[0],kind:own[1]??TILES}
   const [r,g,v]=b.above||[150,95,75],warm=r-v>18&&r>g*1.08,mean=(r+g+v)/3,ink=[r,g,v].map(c=>Math.round(Math.max(30,Math.min(200,warm?mean*.42+42+(c-mean)*.72*vivid:mean*.42+42+(c-mean)*.4))))
   return {ink:'#'+ink.map(c=>c.toString(16).padStart(2,'0')).join(''),kind:warm?TILES:SLATE}
