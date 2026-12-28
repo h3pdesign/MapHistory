@@ -9,7 +9,7 @@ a-stone-garden-at-karnak|m|castles/tables/karnak.webp
 geometry-for-fire-altars|c|grab 8,44 11,36 28,36 20,30 24,23 43,18 46,28 57,29 62,48 40,50 42,60 47,68 53,83 26,84 11,64 key 215,225,240 45
 the-diolkos-a-track-for-ships|m|inventions/track-stone.svg
 columns-that-roll-to-the-building-site|s
-eupalinus-digs-a-tunnel-through-a-mountain|c|only 4,10 20,2 45,4 70,1 95,8 99,40 96,80 85,97 55,99 25,96 5,88 1,50
+eupalinus-digs-a-tunnel-through-a-mountain|m|science/drawings/two-ended-tunnel.svg
 pythagoras-finds-numbers-in-music|s
 sushruta-rebuilds-noses|c|flood
 anaxagoras-explains-eclipses|g

@@ -13,7 +13,7 @@
 .sciGallery .exhibit{white-space:normal}
 .sciGallery .exhibitLabel .sciDate{display:flex;align-items:center;gap:6px;font-weight:600;font-variant-numeric:tabular-nums}
 .sciGallery .hallFloor .sciDate{justify-content:center}
-.sciGallery .hallFloor .exhibitLabel{width:calc(190px*var(--stand));box-sizing:border-box}
+.sciGallery .hallFloor .exhibitLabel{align-self:center;width:calc(190px*var(--stand));box-sizing:border-box}
 .sciSign{display:grid;place-items:center;flex:none;width:19px;height:19px;border-radius:50%;color:#fff}
 .sciSign svg{width:11px;height:11px}
 
