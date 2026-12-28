@@ -223,7 +223,7 @@ s|0|1875|||Opera|Oper|osm:Opéra Garnier
 x|0|1889|||Eiffel Tower|Eiffelturm|osm:Tour Eiffel
 x|0|1900|||Grand Palais||osm:Grand Palais
 x|1|1900|||Petit Palais||osm:Petit Palais, Musée des beaux-arts de la Ville de Paris
-t|0|1914|||Sacré-Cœur||osm:Basilique du Sacré-Cœur
+t|0|1875|||Sacré-Cœur||osm:Basilique du Sacré-Cœur
 x|1|1900|||Gare d’Orsay (Musée d’Orsay)||osm:Musée d'Orsay
 x|1|1889|||Gare Saint-Lazare||osm:Gare Saint-Lazare
 x|1|1864|||Gare du Nord||osm:Gare du Nord

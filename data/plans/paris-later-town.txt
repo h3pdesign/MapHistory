@@ -1,0 +1,20 @@
+# What the 3D view of Paris shows from 1889 to today beyond its plan (paris.txt). scripts/parislater.py reads it.
+# Lines are those of data/plans/paris-town.txt; rank 9 means painted ground without a body.
+b|0|1756|||École militaire||at:2.30284,48.85182,9000
+b|1|1612|||Hôpital Saint-Louis||rect:2.36790,48.87395,122,122,42 - rect:2.36790,48.87395,98,98,42
+b|0|1882|||City Hall (Hôtel de Ville)|Rathaus (Hôtel de Ville)|rect:2.35256,48.85644,144,89,20
+b|2|1702|||Hôtels of the Place Vendôme|Hôtels der Place Vendôme|rect:2.32944,48.86747,176,166,26 - rect:2.32944,48.86747,146,136,26
+b|2|1612|||Pavilions of the Place Royale|Pavillons der Place Royale|rect:2.36549,48.85560,160,160,17 - rect:2.36549,48.85560,138,138,17
+a|1|1612|||Place des Vosges||rect:2.36549,48.85560,138,138,17
+a|2|1686|||Place des Victoires||circle:2.34117,48.86574,78
+a|1|1772|||Place de la Concorde||rect:2.32120,48.86556,250,170,26
+a|1|1854|||Place Charles-de-Gaulle||circle:2.29504,48.87378,240
+a|2|1200|||Place de l’Hôtel-de-Ville||rect:2.35100,48.85660,95,60,18
+a|3|1865|||Parvis of Notre-Dame|Vorplatz von Notre-Dame|rect:2.34830,48.85352,130,95,26
+o|9|1765|||-||rect:2.29860,48.85600,560,190,135
+a|9|1889|||-||rect:2.29450,48.85826,170,170,135
+o|9|1878|||-||rect:2.29050,48.86088,200,190,135
+h|9|1937|||-||rect:2.29060,48.86082,130,24,135
+o|9|1889|||-||rect:2.33140,48.86215,95,215,26
+b|2|1808|||Arc de Triomphe du Carrousel||rect:2.33293,48.86176,20,7,116
+o|9|1889|||-||rect:2.34302,48.88570,120,80,0
