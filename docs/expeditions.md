@@ -10,6 +10,15 @@ Edit [the bilingual records](../data/expeditions.txt) and run `python3 scripts/e
 
 Use **EN / DE** to switch languages in the viewer or Mac app. The website opens in German in Germany, Austria, Switzerland and Liechtenstein (told by the time zone, without a lookup) and for German browsers, otherwise in English, until you choose. Original records retain source names. Imported images preserve proportions by default. Supply geographic bounds and adjust rotation for scans without georeferencing.
 
+## Overview of the leaders
+
+The section Expeditions opens with `#leaders`: a map of all journeys, statistics, everyone who led one by period, and a page for each expedition (`#leaders?journey=ID`). “Open the globe first” there makes the globe open instead, on this device (`src/expeditionLeaders/first.js`). `#forster?globe` and `#forster?route=ID` always show the globe.
+
+- `src/expeditionLeaders.js` builds the view, `charts.js` and `map.js` in `src/expeditionLeaders/` draw. A leader is the first name in `people` of a journey.
+- `src/expeditionLeaders/records.js` holds crew, supplies and results. Enter a figure only after reading it in the source that you name with it, and say in `note` who is counted and where sources differ. Journeys without an entry say on their page that figures are missing.
+- `node scripts/expedition-overview.mjs` measures the drawn routes and writes `public/expeditions/overview.json`. Run it after changing a route.
+- Photographs and statues stand without their background, paintings and prints hang in a frame. `scripts/leaders_cut.py` holds the list of the first. A picture that cannot be freed gives way to the line of its journey.
+
 ## Ships
 
 Every journey by water or air shows the vessel that made it, drawn from the side with a pale edge and a shadow so that it stands out from the map. It sails along the route during playback, turns its bow into the direction of travel and changes where the travellers changed ships, as Columbus did after the Santa María was lost, or Shackleton after the Endurance sank. In still views it lies beside its route and keeps clear of the stops and their names. Stops are round beads in the colour of the route, hollow while they still lie ahead. The same ships appear with the voyages in History of the World and in the hunt for the Bismarck and the voyage of the Titanic.

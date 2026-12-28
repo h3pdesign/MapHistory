@@ -17,7 +17,7 @@ const tabs=[
 ]
 const studies=[['research',['Site map','Fundkarte']],['questions',['Questions','Fragen']]]
 // Views that belong to a tab without being its own.
-const belongs={battlefields:'battles',writers:'art',aufklaerung:'art',questions:'research',music:'art',ships:'models',castles:'models',cities:'models',sites:'models',denmark:'history',germany:'history',compare:'models'}
+const belongs={leaders:'expeditions',battlefields:'battles',writers:'art',aufklaerung:'art',questions:'research',music:'art',ships:'models',castles:'models',cities:'models',sites:'models',denmark:'history',germany:'history',compare:'models'}
 let current
 const buttons=[],menus=[]
 export function markSection(id){

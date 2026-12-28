@@ -41,7 +41,7 @@ import {app,macApp} from './app.js'
 import {withPro} from './pro.js'
 import {leaving} from './trail.js'
 import {detailOpen} from './closeDetail.js'
-import {cityLink,openLink} from './links.js'
+import {cityLink,links,openLink} from './links.js'
 import {fetch,onTheWay} from './files.js'
 import {travellers} from './travellers.js'
 import {sheetCard} from './planSheets.js'
@@ -139,7 +139,7 @@ export function createAtlas(){
         <div id="tripChapters"></div>
         <p>Die Etappen dauern in der Animation gleich lang. Positionen und Entfernungen folgen der schematischen Route. Die Daten gelten für die Stationen.</p>
       </div>
-      <div class="atlasLayers"><div class="voyageActions"><button id="chooseRoutes"></button><button id="showEveryRoute"></button></div>
+      <div class="atlasLayers"><div class="voyageActions"><button id="chooseRoutes"></button><button id="showEveryRoute"></button></div><a class="voyageOverview" href="${links.leaders}"></a>
       <div id="comparison" hidden></div><div id="baseJourneys"><div class="cookHeading"><div class="atlasHeading">Cooks Weltreisen</div><button id="allCook">Alle drei</button></div>
       <div class="voyageList" id="cookList"></div>
       <div class="atlasHeading">Weitere Reisen Forsters</div>
@@ -1521,6 +1521,7 @@ export function createAtlas(){
   get('showEveryRoute').onclick=()=>browse(true)
   onLanguage(()=>{
     get('chooseRoutes').textContent=language==='de'?'Expeditionen wählen':'Choose expeditions'
+    el.querySelector('.voyageOverview').textContent=language==='de'?'Übersicht der Expeditionsleiter':'Overview of the leaders'
     get('showEveryRoute').textContent=language==='de'?'Alle zeigen':'Show all'
   })
 
