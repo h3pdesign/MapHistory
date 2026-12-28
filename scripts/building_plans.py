@@ -422,7 +422,7 @@ def inside(text, outline):
     front = min(ways, key=lambda a: abs((a - wish + 180) % 360 - 180))
     if name in ('seats', 'tholos', 'pantheon', 'arena') and 'az' in o or 'size' in o and long / wide < 1.15 and 'az' in o:
         front = wish
-    if name == 'court' and abs((front - along) % 180) > 45:
+    if name == 'court' and 45 < (front - along) % 180 < 135:
         long, wide = wide, long
     if 'size' in o:
         long, wide = pair(o['size'])
@@ -433,6 +433,9 @@ def inside(text, outline):
         parts = {'seats': seats, 'stands': stands, 'walls': walls}[name](o, back)
     else:
         parts = SCHEMES[name](o, long, wide)
+    parts = [*parts]
     off = o.get('off', 0.)
     put = lambda s: shapely.transform(turn(s), lambda c: (c + [off * math.sin(a), off * math.cos(a)]) / [METRES * k, METRES] + [lon, lat])
+    # Half columns are one with their wall.
+    parts[0] = [unary_union(parts[0])] if parts[0] else []
     return [[put(s) for s in part] for part in parts]
