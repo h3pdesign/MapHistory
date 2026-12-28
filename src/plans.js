@@ -257,7 +257,7 @@ export const cities=[
   {id:'belgrade',region:'eastern',name:['Belgrade','Belgrad'],old:[[600,'Singidunum','Singidunum']],view:[20.456,44.821,2800],box:[20.407,44.788,20.509,44.846],span:[-279,2026],usual:1730},
   {id:'valletta',region:'malta',name:['Valletta','Valletta'],view:[14.5135,35.8955,2300],box:[14.487,35.874,14.54,35.911],span:[1274,2026],usual:1750},
   {id:'mdina',region:'malta',name:['Mdina','Mdina'],old:[[870,'Melite','Melite']],view:[14.4015,35.8845,4000],box:[14.387,35.874,14.414,35.892],span:[-700,2026],usual:1750},
-  {id:'flensburg',region:'nordic',name:['Flensburg','Flensburg'],view:[9.4365,54.7886,5700],box:[9.395,54.765,9.477,54.809],span:[1170,2026],usual:1600},
+  {id:'flensburg',region:'nordic',name:['Flensburg','Flensburg'],view:[9.4365,54.7886,5700],box:[9.395,54.765,9.477,54.809],span:[1170,2026],usual:1600,relief:[1600,1939]},
   {id:'gdansk',region:'hansecoast',name:['Gdańsk','Gdańsk'],old:[[1945,'Danzig','Danzig']],led:true,view:[18.6531,54.3497,5000],box:[18.601,54.324,18.699,54.374],span:[980,2026],usual:1400},
   {id:'bremen',region:'hansecoast',name:['Bremen','Bremen'],view:[8.8028,53.0773,7500],box:[8.690,53.045,8.860,53.145],land:'#829b67',span:[787,2026],usual:1400,also:[['The harbours','Die Häfen',8.768,53.099,3600]]},
   {id:'visby',region:'nordic',name:['Visby','Visby'],view:[18.2937,57.6408,6600],box:[18.242,57.617,18.35,57.667],span:[950,2026],usual:1400},

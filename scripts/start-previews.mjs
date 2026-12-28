@@ -91,7 +91,7 @@ for(const chart of ['spruner500','janvier1762','europe1812','sduk1844','rand1912
 // Themes without a map of their own that would show the routes of every war.
 const crowded=['steam','diesel','rockets']
 // The view of each city, a button of its page.
-const sights={'city-paris':'Île de la Cité','city-rome':'Forum','city-athens':'Acropolis','city-dresden':'Old town from the Elbe','city-berlin':'Palace and cathedral','city-lisbon':'Praça do Comércio from the river','city-kassel':'Friedrichsplatz','city-munich':'Marienplatz'}
+const sights={'city-paris':'Île de la Cité','city-rome':'Forum','city-athens':'Acropolis','city-dresden':'Old town from the Elbe','city-berlin':'Palace and cathedral','city-lisbon':'Praça do Comércio from the river','city-kassel':'Friedrichsplatz','city-munich':'Marienplatz','city-flensburg':'Harbour from the east shore'}
 // Rome stands in the year with most of the columns on its Forum.
 const years={'city-rome':320}
 lists.cities=startCities.map(([hash,id])=>[id,years[id]?`${hash}?year=${years[id]}`:hash,sights[id]])
