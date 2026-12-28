@@ -12,12 +12,13 @@ import france from './lists/france.js'
 import south from './lists/south.js'
 import east from './lists/east.js'
 import north from './lists/north.js'
+import caribbean from './lists/caribbean.js'
 import monasteries from './lists/monasteries.js'
 import vikings from './lists/vikings.js'
 
 /** Lists whose plans stand in src/plans.js, for they are no castles: the map that shows them, and what one of them is called. */
 export const planned={monasteries:{map:'ú',kind:['Monastery in 3D','Kloster in 3D'],show:['Show the monastery in 3D','Kloster in 3D zeigen'],whole:['Whole monastery','Ganzes Kloster']},vikings:{map:'V',kind:['Viking place in 3D','Wikingerort in 3D'],show:['Show it in 3D','In 3D zeigen'],whole:['Whole place','Ganzer Ort']}}
 const first=['krak','neuschwanstein','bodiam','conwy'],place=id=>first.includes(id)?first.indexOf(id):first.length
-export const castles3d=Object.entries({crusaders,bavaria,britain,germany,rhine,france,south,east,north,monasteries,vikings}).flatMap(([list,all])=>all.map(c=>[...c,list])).sort((a,b)=>place(a[0])-place(b[0]))
+export const castles3d=Object.entries({crusaders,bavaria,britain,germany,rhine,france,south,east,north,caribbean,monasteries,vikings}).flatMap(([list,all])=>all.map(c=>[...c,list])).sort((a,b)=>place(a[0])-place(b[0]))
   .map(([id,plan,name,place,years,about,load,list])=>({id,plan,name,place,list,years:[years[0],years.at(-1)],about,load:()=>load().then(m=>m.castle),picture:`./start/castle-${id}.webp`,table:`./castles/tables/${id}.webp`,link:'#castles?castle='+id}))
 export const castleOf=plan=>castles3d.find(c=>c.plan===plan)
