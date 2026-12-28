@@ -1,5 +1,7 @@
 import {of,t} from '../biology/parts.js'
 import {fetch} from '../files.js'
+import {language} from '../i18n.js'
+import {spanText} from '../lineageData.js'
 
 // What a museum of a country shows of the other parts of the site, written KIND:ID in its halls. Each kind loads its list only when a hall asks for it.
 // A kind gives for an id: name, lines of the label, the link, and thing(), its picture.
@@ -46,7 +48,21 @@ export const kinds={
   },
   async city(){
     const [{startCities},{cityLink}]=await Promise.all([import('../startCities.js'),import('../links.js')])
-    return id=>{const [go,picture,years,name]=find(startCities.map(row=>Object.assign([...row],{id:row[0]})),cityLink(id),'city');return {name,lines:()=>[years.join('–'),t('City in 3D','Stadt in 3D')],go,thing:()=>framed(`./start/${picture}.webp`,960,600)}}
+    return id=>{const [go,picture,years,name]=find(startCities.map(row=>Object.assign([...row],{id:row[0]})),cityLink(id),'city');return {name,lines:()=>[spanText(...years.map(String),language),t('City in 3D','Stadt in 3D')],go,thing:()=>framed(`./start/${picture}.webp`,960,600)}}
+  },
+  // A bust of the museum of rulers: an emperor or statesman of Rome, and a historian.
+  async ruler(){
+    const [{rome:shapes},data,{held}]=await Promise.all([(await fetch('./lineages/cut/museum.json')).json(),(await import('../lineage.js')).load('rome'),import('../rulersRome.js')])
+    return id=>{const p=data.people.get(id),[,w,h]=shapes[id];return {name:p.name,lines:()=>[held(data,p)],go:'#rulers?person='+id,thing:()=>image(`./lineages/cut/rome/${id}.webp`,w,h)}}
+  },
+  async historian(){
+    const [{historians:shapes},{people}]=await Promise.all([(await fetch('./lineages/cut/museum.json')).json(),(await fetch('./historians/map.json')).json()])
+    return id=>{const p=people.find(([key])=>key===id),[,w,h]=shapes[id];return {name:[p[4],p[5]],lines:()=>[of(p[11].dates)],go:'#rulers?wing=historians&person='+id,thing:()=>image(`./lineages/cut/historians/${id}.webp`,w,h)}}
+  },
+  // The ground plan of an ancient place in the museum of sites.
+  async site(){
+    const {sites}=await import('../siteMuseum/halls.js')
+    return id=>{const s=sites.get(id);return {name:s.name,lines:()=>[t('Ground plan','Grundriss')],go:'#sites?site='+id,thing:()=>framed(s.picture,640,480)}}
   }
 }
 export const kindOf=id=>id.includes(':')?id.slice(0,id.indexOf(':')):''

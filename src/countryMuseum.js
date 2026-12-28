@@ -6,7 +6,7 @@ import {closeButton} from './closeDetail.js'
 import {openLink} from './links.js'
 import {exhibit,hall,hallPlan,museumNav} from './museum.js'
 import {button,make,of,plain,t} from './biology/parts.js'
-import {borders,mapLink,mapPicture} from './countries/borders.js'
+import {borders,mapLink,mapPicture,yearText} from './countries/borders.js'
 import {borrow,kindOf} from './countries/borrowed.js'
 import {countries} from './countries/index.js'
 import {frame,link,piecePage,yearOf} from './countries/page.js'
@@ -54,12 +54,14 @@ export function createCountryMuseum(id,leave){
     }
     const hanging=own.hang.map(hung).filter(Boolean)
     if(own.map!==undefined){
-      const name=t(`The borders in ${own.map}`,`Die Grenzen ${own.map}`)
-      hanging.unshift(put(exhibit({thing:mapPicture(country,own.map,name),label:[name,t('Open the map','Karte öffnen')],open:()=>openLink(mapLink(country,own.map))}),name,'map karte borders grenzen'))
+      const name=t(`The borders in ${yearText(own.map)}`,`Die Grenzen ${yearText(own.map)}`)
+      hanging.unshift(put(exhibit({thing:mapPicture(country,own.map,name),label:[name,t('Open the map','Karte öffnen')],open:()=>openLink(mapLink(country,own))}),name,'map karte borders grenzen'))
     }
     const box=hall({number:own.number,title:of(own.title),dates:typeof own.dates==='string'?own.dates:of(own.dates),text:of(own.text),wall:own.wall,hanging,standing:own.stand.map(hung).filter(Boolean)})
     box.classList.toggle('cmQuiet',!!own.quiet)
     if(own.facts)box.querySelector('.hallHead').after(make('ul','cmFacts',own.facts.map(([figure,words])=>make('li','',make('strong','',typeof figure==='string'?figure:of(figure)),make('span','',of(words))))))
+    // What else a hall has of its own, such as the guide to inscriptions.
+    if(own.extra)box.querySelector('.hallHead').after(put(own.extra(pieces,visit),own.title,own.text))
     if(own.doors){
       const doors=make('ul','cmDoors',own.doors.map(([href,words,note])=>put(make('li','',link('',href,make('strong','',of(words),createElement(ArrowRight)),make('span','',of(note)))),words,note)))
       doors.setAttribute('aria-label',t('Go on from here','Von hier aus weiter'))

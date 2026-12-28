@@ -4,6 +4,8 @@ A museum of this kind tells the history of one country hall by hall: pictures wi
 
 [`#germany`](https://orbiseum.com/#germany) is the museum of German history. Its 24 halls lead from the Nebra sky disc to the present. `#germany?hall=reformation` opens a hall, `#germany?piece=goethe` an exhibit.
 
+[`#antiquity`](https://orbiseum.com/#antiquity) is the Roman and Greek museum. It covers two civilisations instead of a country: 16 halls that gather what the site has on them, 20 inscribed stones and a guide to reading them, `#antiquity?hall=reading`.
+
 | What | Where |
 | --- | --- |
 | Page of the museum, search, plan of the halls | `src/countryMuseum.js`, `src/countryMuseum.css` |
@@ -13,6 +15,7 @@ A museum of this kind tells the history of one country hall by hall: pictures wi
 | List of the museums | `src/countries/index.js` |
 | One country: halls, exhibits, pictures | `src/countries/ID/index.js`, `halls.js`, `works.js`, `pictures.json` |
 | Files on Wikimedia Commons | `data/country-museum-ID.txt` |
+| Inscriptions: letters, carved stone, reading page, guide | `src/stones` |
 | Pictures and maps | `public/countries/ID` |
 | Tests, for every country | `src/countryMuseum.test.js` |
 
@@ -21,18 +24,46 @@ A museum of this kind tells the history of one country hall by hall: pictures wi
 A **hall** has `id`, `wall` (colour), `title`, `dates`, `text`, and if you like:
 
 - `map`: the year of its map of the borders.
-- `hang` on the wall and `stand` on the floor: the id of an exhibit from `works.js`, or `KIND:ID` for something from another part of the site. The kinds are `ww` (World Wars), `napoleon`, `art`, `battle`, `unit`, `plane`, `castle` and `city`.
+- `hang` on the wall and `stand` on the floor: the id of an exhibit from `works.js`, or `KIND:ID` for something from another part of the site. The kinds are `ww` (World Wars), `napoleon`, `art`, `battle`, `unit`, `plane`, `castle`, `city`, `ruler` and `historian` (busts of the museum of rulers) and `site` (ground plans).
 - `facts`: `[number, words]`, shown large. Name the source of each below.
 - `doors`: `[link, title, line]` to a theme or another museum.
+- `area` and `frame`: the theme of History that its map shows, and the part of the world, `[west, south, east, north]`, where they differ from the museum’s own.
+- `extra`: a name; the function `extra` of the museum builds what stands there, such as the guide to inscriptions.
 - `quiet: true`: a sober hall. The tests let no soldiers, aircraft or battles stand there.
 
-An **exhibit** has `id`, `year`, `name`, `text`, and if you like `unsure` (what is uncertain), `event` (`YEAR English title` of an event on the map), `links` and `source`. Texts are pairs, English first.
+An **exhibit** has `id`, `year`, `name`, `text`, and if you like `unsure` (what is uncertain), `event` (`YEAR English title` of an event on the map), `links`, `source`, `place` (where it is kept), `shot` (`[name, address]` of a picture that is not from Wikimedia Commons) and `stone` (its inscription, see below). Texts are pairs, English first.
 
 **To add a picture**, write a line in `data/country-museum-ID.txt`, run `python3 scripts/country_museum.py ID FOLDER NAME`, add it to `works.js` and hang it in one hall. Only free pictures are taken; author and licence go into `pictures.json`.
 
 **To draw the maps**, run `node scripts/country-maps.mjs ID`. It photographs the map of History for each year that has no map yet. With years it draws those again.
 
 **To add a country**, make its folder in `src/countries`, then add a line in `src/countries/index.js`, `src/links.js`, `src/museums.js`, the icons of `src/siteMenu.js`, `pages` of `src/searchIndex.js` and the table in the README. The picture for the start page comes from `node scripts/museum-covers.mjs ID`.
+
+## Inscriptions
+
+`cut: true` in the museum’s `index.js` shows all its own pictures without a background. `scripts/antiquity_cut.py` cuts them out; it holds the outlines drawn by hand.
+
+`stone` in `works.js` holds an inscription word by word: `[letters, full form, English, German, how Greek sounds]`, and `'/'` where a line ends. The page draws the letters from this, so nothing is typed twice. In the letters:
+
+| Written | Means |
+| --- | --- |
+| `(NT)` | letters cut as one; the shape stands in `joined` of `src/stones/letters.js` |
+| `[AB]` | lost, added by scholars, drawn dashed. Close and open the brackets of a gap in the words where they stand, and put words that lie wholly within it in brackets of their own |
+| dot below (U+0323) | damaged |
+| line above (U+0305) | a number |
+| `/` | the line ends within the word |
+| `·` `❦` `—` `>` `Ɔ` | signs on the stone |
+
+`set` places each line: `f` over the full width, `l`, `c` or `r`. `high` is the height of each line, `ground` the kind of stone, `broken` its broken edges, `traces` that ancient paint was found. Compare the letters with a photograph as well as an edition: editions rarely note joined or small letters.
+
+## Greece and Rome: sources and limits
+
+- Each stone names its edition on its page: Roman Inscriptions of Britain, the dataset LIST (Latin Inscriptions in Space and Time, CC BY 4.0), Attic Inscriptions Online and others. Letters and line ends were compared with the photographs.
+- The altar from Mainz follows Ulrike Ehmig, [Acta Classica Mediterranea 9 (2026)](https://actaclassicamediterranea.com/2026/12/11/aclassmed-ix/), who also gives the picture its credit. Translations are our own.
+- The letters are drawn with one set of strokes for all stones. They show which letters stand where, joined, small, damaged or lost, and not the hand of each stonecutter. The surface and the broken edges are invented.
+- The red paint is a reconstruction and says so. Only where `traces` is set was paint found.
+- The song of Seikilos stands without its musical notes.
+- The texts of the halls were written from general knowledge.
 
 ## German history: sources
 

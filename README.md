@@ -108,6 +108,7 @@ Orbiseum is an interactive atlas and a set of museums for the browser and Apple 
 | [Castles and palaces](https://orbiseum.com/#castles) | Nearly 300 models on tables in halls by age, and what each part of a castle was for |
 | [Cities in 3D](https://orbiseum.com/#cities) | Great cities from Athens to Berlin as models on tables, each in several years, and old towns of today |
 | [Archaeological sites](https://orbiseum.com/#sites) | Temples, tombs and lost cities from Stonehenge to Angkor, in 3D and as 123 ground plans that grow stage by stage |
+| [Greece and Rome](https://orbiseum.com/#antiquity) | 16 halls from Knossos to Constantine, and 20 inscribed stones drawn letter by letter, translated, with a [guide to reading them](https://orbiseum.com/#antiquity?hall=reading) |
 | [Danish history](https://orbiseum.com/#denmark) | 18 halls from the Ice Age to today with 114 pictures, castles in 3D, maps of the borders and the wars of 1848 and 1864 |
 | [Napoleon](https://orbiseum.com/#napoleon) | Paintings, objects in 3D, the 26 marshals, the march on Moscow and the wars of liberation |
 | [Rulers and historians](https://orbiseum.com/#rulers) | Rome’s consuls and emperors, the shoguns, and the [writers from Herodotus to Procopius](https://orbiseum.com/#history?area=ģ&historians=cards) ([sources and limits](docs/historical-maps.md#greek-and-roman-historians)) |
@@ -194,7 +195,7 @@ The app has no API keys. Imports and annotations live in the current tab until a
 | [Art and music](docs/art-and-music.md) | Works, artists and musicians: choice, sources, limits and format |
 | [Museum of battles](docs/battles.md#museum-of-battles) | Table models of all battles: how they are made, halls and pictures |
 | [Napoleon museum](docs/napoleon-museum.md) | Halls from Corsica to St Helena: pictures, objects, the march on Moscow, sources, and how to add a piece |
-| [Museums of a country’s history](docs/country-museums.md) | German history: its halls, sources and limits, and how to add an exhibit, a map or another country |
+| [Museums of a country’s history](docs/country-museums.md) | German history, and Greece and Rome with its inscribed stones: halls, sources and limits, and how to add an exhibit, a map or another country |
 | [Museum of the World Wars](docs/world-wars-museum.md) | Its halls, the numbers of the dead, sources, rules, and how to add a picture or a theme |
 | [Museum of the slave trade](docs/slave-trade-museum.md) | Numbers, their sources and ranges, how counted and estimated ones are drawn, and how to add a chart or a person |
 | [Museum of chemistry](docs/chemistry.md) | The elements, the laboratory and the table for combining: sources of all values, how the specimens are made, and how to add an experiment |
