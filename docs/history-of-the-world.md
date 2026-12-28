@@ -233,6 +233,17 @@ Weimar opens with the link `#weimar-3d` and shows the years 1775, when Goethe ca
 
 `src/weimar3d.js` describes the town, `data/plans/weimar-town.txt` lists towers, monuments, bridges and trees. Houses and trees: `python3 -I scripts/weimartown.py SOURCES`, then `python3 scripts/cityhouses.py SOURCES weimar`.
 
+### Jena in 3D
+
+Jena opens with the link `#jena-city-3d`, because `#jena-3d` belongs to the battle of 1806. It shows the years 1775 to today, first 1799, when Goethe, Schiller and the Romantics met here, in the valley of the Saale from the Landgrafenberg to the Fuchsturm. The theme of Goethe and Schiller, the room of their circle in the Museum of the Enlightenment and the battle of Jena lead there.
+
+- **Houses** (`scripts/jenatown.py`): 22,900 houses of today with outline, use and storeys come from the land register of Thuringia (GDI-Th, CC BY 4.0). 2,500 gone ones fill the ground that the plans of 1836 and 1914 (Wikimedia Commons, out of copyright) show as built; how it was divided into houses is derived. The air raids of 1945 and the clearing of 1968 for the round tower empty the middle of the town. `src/thuringianHouses.js` draws them all.
+- **Ground** (`scripts/relief_ground.py`, `scripts/city3d.py jena`): the height files could not be downloaded, so the ground fits the light and shade, the height lines and the printed heights of the state's maps. Half of the printed heights are met within 0.8 metres, 95 of 100 within 2.1.
+- **Great buildings** (`src/jenaModels.js`): town church (also as a ruin), town hall, gates and towers, palace, the old and the new university, Schiller's Garden House, the works and high-rises of Zeiss, Volkshaus, Abbe Monument, planetarium, JenTower, Schott, Fuchsturm, Bismarck Tower and more, on the outlines of the register and after photographs that were only looked at. In 1806 Napoleon's tent and the fires of his guard stand on the Landgrafenberg; how they stood is invented.
+- **Weak points:** heights are mostly estimated from storeys; the palace, pulled down until 1904, and the lost gates are simplified; for the years before 1813 the plan of 1836 serves too; most years of houses are guessed; streets run as today in every year.
+
+`src/jena3d.js` describes the town, `data/plans/jena-town.txt` lists the great buildings and trees. Houses and trees: `python3 -I scripts/jenatown.py SOURCES`, then `python3 scripts/cityhouses.py SOURCES jena`.
+
 ### Munich in 3D
 
 Munich opens with the link `#munich-3d` and shows the years 1700 to 1942, first 1910, from the Theresienwiese to the Maximilianeum and from the Au to Schwabing. It ends before the great raids of 1943.

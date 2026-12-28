@@ -216,5 +216,58 @@ export function maya(k,G){
     if(k.plant({x,y,z,h,kind:['beech','linden','oak'][Math.floor(Math.abs(chance(x,z,9))*2.99)],ink}))return
     const r=h*.27;loose(ink,LEAVES,()=>{cone(x,z,r*.45,r,y+h*.3,y+h*.62,6,{under:false,over:false});cone(x,z,r,0,y+h*.62,y+h,6,{under:false})})
   }
-  return {strip,jungle,plan,pyramid,stair,ruler,mask,comb,shrine,palace,court,stela,hut,palm,mound,way,floor,canopy,scroll,box:(f,a,b,l,w,y0,y1,o)=>box(f,a,b,l,w,y0,y1,o),paint,loose,spot,arc,CLOTH,PAVING,roll}
+  /** The head of a feathered serpent with open jaws, looking along f from the place a, b. s: its height. */
+  function serpent(f,a,b,y,s,look){
+    const g=frame(...at(f,a,b),f.turn),part=(u,v,l,w,y0,y1,o)=>box(g,u*s,v*s,l*s,w*s,y+y0*s,y+y1*s,o)
+    loose(look.skin,PLAIN,()=>{part(.3,0,1.3,.62,0,.24,{out:.03*s});part(.1,0,.75,.66,.2,.86,{out:.05*s});part(.72,0,.75,.56,.58,.86,{out:.09*s});part(1.02,0,.3,.42,.78,1)})
+    loose(look.high,PLAIN,()=>{for(const v of [-.36,.36]){part(.2,v,.22,.09,.6,.8);part(-.12,v,.4,.08,.24,.92)}part(.9,0,.3,.2,.24,.32)})
+    loose(look.comb,PLAIN,()=>{for(const v of [-.2,.2]){part(.98,v,.09,.09,.36,.6);part(.8,v,.08,.09,.24,.42)}})
+  }
+  /** A column in the form of a feathered serpent: the head on the ground, the tail bent up over the lintel. */
+  function serpentColumn(f,a,b,y,h,look,w=.8){
+    serpent(f,a+w*.3,b,y,w*1.15,look);paint(look.body,look.kind,()=>box(f,a-w*.2,b,w,w,y,y+h));paint(look.trim,look.kind,()=>{box(f,a+w*.35,b,w*2.1,w,y+h-.02,y+h+w*.7);box(f,a+w*1.1,b,w*.6,w*.9,y+h+w*.65,y+h+w*1.7)})
+  }
+  /** A reclining figure with a bowl on its belly, before the door of a temple. */
+  function chacmool(f,a,b,y,look){
+    const p=(u,v,h)=>spot(f)(a+h,b+u,y+v);loose(look.body,PLAIN,()=>{box(f,a,b,.8,1.6,y,y+.16);beam(p(-.6,.35,0),p(.25,.4,0),.5,.34);for(const s of [-1,1]){beam(p(.2,.4,s*.15),p(.55,.85,s*.15),.2);beam(p(.55,.85,s*.15),p(.72,.16,s*.15),.2);beam(p(-.5,.5,s*.28),p(-.35,.16,s*.32),.14)}beam(p(-.55,.4,0),p(-.62,.8,0),.24,.24)});loose(look.skin,PLAIN,()=>box(f,a+.08,b-.62,.34,.34,y+.78,y+1.14));loose(look.high,PLAIN,()=>cone(...at(f,a,b-.05),.2,.24,y+.58,y+.68,8))
+  }
+  /** Rows of columns: rows stand da apart along the frame, cols db apart across it. roof: with beams, a vaulted roof and battlements, else as a ruin with some broken. */
+  function columns(f,rows,cols,da,db,y,h,{look=LOOKS.red,roof=true,round=true,r=.42}={}){
+    const l=(rows-1)*da,w=(cols-1)*db
+    loose(look.body,look.kind,()=>{for(let i=0;i<rows;i++)for(let j=0;j<cols;j++){const p=at(f,-l/2+i*da,-w/2+j*db),t=roof?1:Math.abs(chance(...p))<.3?.35+Math.abs(chance(p[1],p[0]))*.4:1;if(round)cone(...p,r,r,y-.2,y+h*t,8,{under:false});else solid(rect(frame(...p,f.turn),r*1.75,r*1.75),y-.2,y+h*t,{under:false});if(t===1)k.using({ink:look.trim},()=>solid(rect(frame(...p,f.turn),r*2.4,r*2.4),y+h,y+h+.32))}})
+    if(!roof)return
+    const v=y+h+.3
+    paint(look.trim,look.kind,()=>box(f,0,0,l+2.2,w+2.2,v,v+.4));paint(look.body,look.kind,()=>box(f,0,0,l+1.5,w+1.5,v+.38,v+1.7,{top:[look.floor,look.kind]}));paint(look.comb,look.kind,()=>box(f,0,0,l+2,w+2,v+1.68,v+2,{top:[look.floor,look.kind]}))
+    merlons(f,l+1.8,w+1.8,v+2,look)
+  }
+  /** Carved battlements along the rim of a flat roof. */
+  function merlons(f,l,w,y,look,step=2.6,h=.9){loose(look.high,PLAIN,()=>{for(const [g,len] of [[frame(...at(f,l/2,0),f.turn),w],[frame(...at(f,-l/2,0),f.turn+180),w],[frame(...at(f,0,w/2),f.turn+90),l],[frame(...at(f,0,-w/2),f.turn-90),l]]){const n=Math.max(2,Math.round(len/step));for(let i=0;i<n;i++){const b=(i+.5)*len/n-len/2;box(g,0,b,.24,h*.8,y-.05,y+h*.5);box(g,0,b,.24,h*.45,y+h*.45,y+h)}}})}
+  /** The mask of the rain god as on buildings of the Puuc, with its long hooked nose. */
+  function rainmask(f,a,b,y,w,h,look){
+    const part=(u,v0,v1,wide,d)=>box(f,a+d*w/2-.05,b+u*w,d*w+.1,wide*w,y+v0*h,y+v1*h)
+    loose(look.skin,PLAIN,()=>{part(0,0,.16,.9,.1);part(0,.86,1,.96,.12);for(const s of [-1,1]){part(s*.24,.42,.78,.26,.1);part(s*.44,.2,.84,.1,.14)}})
+    loose(look.high,PLAIN,()=>{for(const s of [-1,1])part(s*.24,.52,.68,.12,.17);for(const u of [-.24,-.08,.08,.24])part(u,.16,.32,.07,.12)})
+    loose(look.trim,PLAIN,()=>{const p=spot(f);beam(p(a,b,y+.55*h),p(a+.42*w,b,y+.42*h),.13*w);beam(p(a+.42*w,b,y+.42*h),p(a+.6*w,b,y+.6*h),.11*w);beam(p(a+.6*w,b,y+.6*h),p(a+.5*w,b,y+.72*h),.09*w)})
+  }
+  /**
+   * The forest of today over an area: its roof as a sheet of leaves and, on the website, every tree. free as in canopy; W(x, z): the ground, h: height
+   * of the trees, step: their distance, rim: metres over which the sheet comes down to the land beyond, count: trees at the clearings where the website does not draw.
+   */
+  function woods(area,free,W,{h=20,step=15,size=12,rim=0,count=600,inks=['#4a672f','#567335','#3f5a2a','#66833f','#527038']}={}){
+    const [x0,z0,x1,z1]=area,away=(x,z)=>Math.max(x0-x,x-x1,z0-z,z-z1),web=!!k.trees
+    canopy(area,size,free,(x,z)=>W(x,z)+h*(web?.74:.98)*(rim?soft(rim,-20,away(x,z)):1),{hem:h*.25})
+    if(web)for(let x=x0+step/2;x<x1;x+=step)for(let z=z0+step/2;z<z1;z+=step){const a=x+chance(x,z,1)*step*.45,b=z+chance(x,z,2)*step*.45,c=Math.abs(chance(x,z,4));if(free(a,b)>1&&away(a,b)<0)jungle(a,b,W(a,b)-.3,h*(.92+c*.42+(c>.93?.25:0)),inks[Math.floor(Math.abs(chance(x,z,5))*4.99)])}
+    else for(let i=0,c=0;i<count*40&&c<count;i++){const x=x0+Math.abs(chance(i,81))*(x1-x0),z=z0+Math.abs(chance(i,82))*(z1-z0),d=free(x,z);if(d<1.5||d>16&&i%9)continue;c++;jungle(x,z,W(x,z)-.3,h*(1+Math.abs(chance(i,83))*.4),inks[i%5])}
+  }
+  /** A level floor of plaster over a ring that follows the ground H, in squares of `step` metres; own: how it is kept, see loose in kit.js. */
+  function tiles(ring,ink,up=.12,step=12,kind=PLASTER,H=G,own=true){
+    const xs=ring.map(p=>p[0]),zs=ring.map(p=>p[1]),cut=(r,v,side,e)=>r.flatMap((p,i)=>{const q=r[(i+1)%r.length],a=(p[e]-v)*side,b=(q[e]-v)*side,t=a/(a-b);return [...a>=0?[p]:[],...a*b<0?[p.map((u,j)=>j===e?v:u+(q[j]-u)*t)]:[]]})
+    k.using({ink,kind,loose:own},()=>{for(let x=Math.min(...xs);x<Math.max(...xs);x+=step)for(let z=Math.min(...zs);z<Math.max(...zs);z+=step){const r=cut(cut(cut(cut(ring,x,1,0),x+step,-1,0),z,1,1),z+step,-1,1);if(r.length>2)k.lid(r,(a,b)=>H(a,b)+up)}})
+  }
+  /** A person of the time: cotton, brown skin, noble ones with a cloak and long feathers. */
+  function folk(person,x,z,turn,i,noble=false,y=G(x,z)+.16){
+    const g=frame(x,z,turn);person(x,z,turn,{y,coat:['#efe6d2','#d8c39a','#a8452f','#e8dcc0','#4f7d6b','#efe6d2'][Math.abs(Math.round(i))%6],cloak:noble?'#c08a35':undefined,skin:'#8f5b3a',size:.92})
+    if(noble)loose('#2f8262',CLOTH,()=>{for(let j=-3;j<=3;j++){const a=j*.32,p=(s,h)=>{const [u,v]=at(g,-.12-h*.18,Math.sin(a)*s);return [u,y+1.6+Math.cos(a)*s,v]};beam(p(.05,0),p(.75,1),.11,.03)}})
+  }
+  return {serpent,serpentColumn,chacmool,columns,merlons,rainmask,woods,tiles,folk,strip,jungle,plan,pyramid,stair,ruler,mask,comb,shrine,palace,court,stela,hut,palm,mound,way,floor,canopy,scroll,box:(f,a,b,l,w,y0,y1,o)=>box(f,a,b,l,w,y0,y1,o),paint,loose,spot,arc,CLOTH,PAVING,roll}
 }
