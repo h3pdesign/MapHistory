@@ -18,6 +18,7 @@ import {halls as castleHalls,parts as castleParts} from '../src/castles/halls.js
 import {landModels,landPicture} from '../src/land/register.js'
 import {halls as napoleonHalls,maps as onMap,march,pieces} from '../src/napoleonMuseum/halls.js'
 import {chart} from '../src/napoleonMuseum/march.js'
+import {marshals,rate,tally} from '../src/napoleonMuseum/marshals.js'
 import {experiments} from '../src/chemistry/labList.js'
 import {elements,halls as elementHalls} from '../src/chemistry/elements.js'
 import {chemistryOf,mixShelf} from './tv-mix.mjs'
@@ -51,7 +52,7 @@ async function battles(out){
   const stills=await load('../src/battleMuseum/stills.json'),wings=[['land','On land and at sea','An Land und auf See'],['sea','At sea','Zur See']]
   await Promise.all(battleHalls.flatMap(hall=>hall.battles).map(({id})=>copyFile(`public/battles/tables/${id}.webp`,`${out}/museums/battles/${id}.webp`)))
   const count=battleHalls.reduce((sum,hall)=>sum+hall.battles.length,0)
-  return {title:['Battles','Schlachten'],views:wings.map(([id,...tab])=>({id,tab,text:id==='sea'?undefined:[`${count} battles from antiquity to the Second World War, as table models with measured hills, tin soldiers and ships. Choose one to follow it phase by phase.`,`${count} Schlachten von der Antike bis zum Zweiten Weltkrieg, als Tischmodelle mit gemessenen Hügeln, Zinnsoldaten und Schiffen. Wählen Sie eine, um sie Phase für Phase zu verfolgen.`],
+  return {title:['Battles','Schlachten'],views:wings.map(([id,...tab])=>({id,tab,ways:id==='sea'?undefined:[{name:['How the fleets came there','Wie die Flotten dorthin kamen'],go:['link','#fleets']}],text:id==='sea'?undefined:[`${count} battles from antiquity to the Second World War, as table models with measured hills, tin soldiers and ships. Choose one to follow it phase by phase.`,`${count} Schlachten von der Antike bis zum Zweiten Weltkrieg, als Tischmodelle mit gemessenen Hügeln, Zinnsoldaten und Schiffen. Wählen Sie eine, um sie Phase für Phase zu verfolgen.`],
     halls:battleHalls.map(({title,dates,text,wall,battles})=>({title,dates,text,wall,standing:battles.filter(b=>id!=='sea'||b.sea).map(b=>({picture:`museums/battles/${b.id}.webp`,ratio:+(stills[b.id][0]/stills[b.id][1]).toFixed(3),name:b.name,lines:[b.date,b.sides],go:['battle',b.id]}))})).filter(hall=>hall.standing.length)}))}
 }
 /** A piece of land with every castle on its table, and in the first hall what the parts of a castle were for. */
@@ -151,10 +152,17 @@ async function napoleon(out,save,known,run,sips){
       halls:napoleonHalls.map(({title,dates,text,wall,hang,stand,battles})=>({title,dates:same(dates),text,wall,course:battles.length?battles.map(fight):undefined,hanging:hang.map(item),standing:stand.map(item)}))},
     {id:'march',tab:march.name,halls:[]}
   ]})
+  // The battles and the result of a marshal in one line, as beside his portrait on the website.
+  const rated=id=>{
+    const m=marshals.get(id)
+    if(!m)return []
+    const {won,open,lost}=tally(m),led=tally(m,'led'),{total}=rate(m)
+    return [[`Battles: ${won} won, ${open} undecided, ${lost} lost. In command: ${led.won}, ${led.open}, ${led.lost}. Our rating: ${total} of 100`,`Schlachten: ${won} gewonnen, ${open} unentschieden, ${lost} verloren. Selbst geführt: ${led.won}, ${led.open}, ${led.lost}. Unsere Wertung: ${total} von 100`]]
+  }
   await save('museums/napoleon-pieces',[...pieces.values()].filter(p=>p.kind==='person'||p.kind==='work').map(p=>{
     const [w,h,,author,licence]=pictures[p.id],work=p.kind==='work',size=n=>n.toFixed(2)
     return {id:p.id,hall:[p.hall.number,p.hall.title],wall:p.hall.wall,name:p.name,picture:folder+(work?`large/${p.id}.avif`:p.id+'.webp'),ratio:+(w/h).toFixed(3),work:work||undefined,
-      about:work?[both(l=>p.painter[+(l==='de')]+', '+when(p.year)[+(l==='de')]),p.where,p.size&&both(l=>{const text=`${size(p.size[0])} × ${size(p.size[1])} m`;return l==='de'?text.replaceAll('.',','):text})].filter(Boolean):[same(p.years),p.role],
+      about:work?[both(l=>p.painter[+(l==='de')]+', '+when(p.year)[+(l==='de')]),p.where,p.size&&both(l=>{const text=`${size(p.size[0])} × ${size(p.size[1])} m`;return l==='de'?text.replaceAll('.',','):text})].filter(Boolean):[same(p.years),p.role,...rated(p.id)],
       text:p.text,links:links(p),credit:both((l,t)=>t('Picture: ','Bild: ')+(author?author+', ':'')+(licence==='Public domain'?t('public domain','gemeinfrei'):licence)+', Wikimedia Commons')}
   }))
   await save('napoleon/tables',of('object').map(p=>({kind:'object',id:p.id,halls:['napoleon'],name:p.name,ask:p.what,when:p.what,entries:[],picture:`${folder}object-${p.id}.webp`,text:p.text,note:p.note,links:links(p)})))

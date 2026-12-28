@@ -309,7 +309,7 @@ export function inventionGallery(host,{records,t,make,title,date,place,line,norm
   // The model of an invention on its stand. The picture stays until the model stands, and for good where there is no WebGL.
   async function turn(box,item){
     const {model,row}=item,name=t(...item.names),small=innerWidth<=900,still=box.firstChild
-    const label=t(`Model: ${name}. Turn it with the arrow keys, plus and minus bring it closer.`,`Modell: ${name}. Mit den Pfeiltasten drehen, mit Plus und Minus näher heran oder weiter weg.`)
+    const label=t(`Model: ${name}. Turn it with the arrow keys, plus and minus bring it closer, Shift and the arrow keys move it.`,`Modell: ${name}. Mit den Pfeiltasten drehen, mit Plus und Minus näher heran oder weiter weg, mit Umschalt und Pfeiltasten verschieben.`)
     try{
       let made
       const drive=model.tools&&await engineOf(model),stand=()=>({title:name,sub:date(row),year:row[0],label,...drive?.arms&&{arms:drive.arms}})

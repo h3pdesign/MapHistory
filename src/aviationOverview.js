@@ -107,7 +107,7 @@ export function openAviationOverview(root,{visit},start='aircraft'){
   const journey=p=>p.trip&&Object.assign(make('a','momentLink',t('Follow the flight stop by stop','Den Flug Station für Station verfolgen')),{href:'#forster?route='+p.trip})
   const chips=list=>make('div','raidCraft',...list.map(p=>press('',()=>visitPage(p),image(p),make('span','',nameOf(p)))))
   function planePage(p){
-    const host=make('div','planeStage',image(p,t(`Model of the ${p.name}`,`Modell: ${nameOf(p)}`))),hint=make('figcaption','',createElement(Rotate3d),t('Drag to turn, scroll or pinch to come closer.','Ziehen zum Drehen, scrollen oder zwei Finger zum Heranholen.'))
+    const host=make('div','planeStage',image(p,t(`Model of the ${p.name}`,`Modell: ${nameOf(p)}`))),hint=make('figcaption','',createElement(Rotate3d),t('Drag to turn, scroll or pinch to come closer. Close up, two fingers or the right mouse button move it.','Ziehen zum Drehen, scrollen oder zwei Finger zum Heranholen. Aus der Nähe verschieben es zwei Finger oder die rechte Maustaste.'))
     const about=make('div','personPage orderPage planePage'),makers=p.firms.map(firmOf),flyers=crewOf(p.id)
     hint.hidden=true
     about.append(...personPage({portrait:[host,hint],dates:`${p.year} · ${t(...p.role)}`,name:nameOf(p),text:t(...p.text),
@@ -122,7 +122,7 @@ export function openAviationOverview(root,{visit},start='aircraft'){
     import('./airRegister.js').then(({planeSure})=>about.querySelector('h2').after(sureMark(...planeSure(p.id))))
     Promise.all([import('./modelTools.js'),import('./motors.js'),import('./planeStage.js'),import('./earlyPlaneModel.js')]).then(([{modelTools},{motorOf},{planeStage},{buildEarlyPlane}])=>{
       if(own!==turn||!host.isConnected)return
-      stage=planeStage(host,buildEarlyPlane(p.id),{title:nameOf(p),sub:[p.year,p.span&&metres(p.span)].filter(Boolean).join(' · '),label:t(`Model of the ${p.name}. Turn it with the arrow keys, plus and minus bring it closer.`,`Modell: ${nameOf(p)}. Mit den Pfeiltasten drehen, mit Plus und Minus heranholen.`)})
+      stage=planeStage(host,buildEarlyPlane(p.id),{title:nameOf(p),sub:[p.year,p.span&&metres(p.span)].filter(Boolean).join(' · '),label:t(`Model of the ${p.name}. Turn it with the arrow keys, plus and minus bring it closer, Shift and the arrow keys move it.`,`Modell: ${nameOf(p)}. Mit den Pfeiltasten drehen, mit Plus und Minus heranholen, mit Umschalt und Pfeiltasten verschieben.`)})
       host.append(modelTools(stage,{id:'air-'+p.id,drive:motorOf('air-'+p.id)}),fullScreenButton(host));host.classList.add('ready');hint.hidden=false
     }).catch(error=>console.warn('The picture stays, the model cannot be shown.',error))
   }

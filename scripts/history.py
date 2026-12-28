@@ -39,8 +39,9 @@ INDEX,NOTES = 2048,64
 # ŭ U-boats in both World Wars, ł famous ocean liners, ĉ bombing of Germany, ž Zeppelins and airships, ă early aviation.
 # ť world trade.
 # ľ finding the longitude.
+# ű archaeological sites of all ages.
 # þ Norse sagas. Þ is no region but marks what only a saga tells.
-AREAS = 'EGRMUSCYZIDVNW12PLKBHJFOTQ345X70689rgpasiecdhfbkmnzuvqyojtwñäöüélåçøêóôúîëûßáõòíàùèïìãæâýŵœŝŷŧđřāĥħţðďĝēŕþÞŏŭąģĉłžśńăťľ'
+AREAS = 'EGRMUSCYZIDVNW12PLKBHJFOTQ345X70689rgpasiecdhfbkmnzuvqyojtwñäöüélåçøêóôúîëûßáõòíàùèïìãæâýŵœŝŷŧđřāĥħţðďĝēŕþÞŏŭąģĉłžśńăťľű'
 snapshot = root / 'data/history-vision.json'
 parser = argparse.ArgumentParser()
 parser.add_argument('--vision',type=Path)

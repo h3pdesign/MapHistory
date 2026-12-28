@@ -1,5 +1,7 @@
 import {parisian} from './parisModels.js'
 import {parisHouse} from './parisHouses.js'
+import {inCity} from './castles/inCity.js'
+import {cathedral} from './castles/notredameChurch.js'
 
 // Paris from above between Henri IV and the Revolution, first of all around 1700. See src/rome3d.js for what each entry means.
 // The outlines and years come from data/plans/paris.txt, what the plan leaves out from data/plans/paris-town.txt, the ground
@@ -9,7 +11,7 @@ import {parisHouse} from './parisHouses.js'
 //   labels  'light' writes the names in white with a dark edge
 //   models  as in Rome; more: axis  direction of the choir, clockwise from north
 //                             towers [along, across, width, height, top, since]: along and across as parts of the length and width
-//                             facade  the west front of Notre-Dame     front  see src/parisModels.js     block  [half width, height] of the church below a dome     round  windows with round heads
+//                             front  see src/parisModels.js     block  [half width, height] of the church below a dome     round  windows with round heads
 //                             rider  first year of a king on horseback at `at`, ride his direction, tall his height
 //                             dome   [longitude, latitude, radius, height]     tint  colour of the walls     roof  'slate' or 'tile'
 const known={
@@ -20,7 +22,7 @@ const known={
 }
 const tile={roof:'tile'},parish=(axis,towers=[],more)=>({axis,towers,...more})
 export const paris3d={
-  id:'paris',name:['Paris','Paris'],span:[1610,1789],usual:1700,shapes:parisian,town:true,fields:true,labels:'light',
+  id:'paris',name:['Paris','Paris'],span:[1610,1789],usual:1700,shapes:{...parisian,notredame:inCity(k=>cathedral(k,{fine:false}))},town:true,fields:true,labels:'light',
   ground:{file:'plans/paris.dem',west:2.275,south:48.815,east:2.405,north:48.897,nx:394,ny:377,far:{cells:72,reach:110}},
   river:26.5,water:'',waterName:['Seine','Seine'],waterAt:[2.3735,48.8437],beyond:'plans/paris-river',heart:[2.3470,48.8580],country:'#a9ad6c',haze:'#d3d8c8',fog:[9000,30000],
   streams:{'Bièvre':5},
@@ -54,6 +56,7 @@ export const paris3d={
   // The houses around this square, the Place Dauphine, are of brick and stone.
   brick:[[2.34196,48.85676],[2.34300,48.85655],[2.34283,48.85625]],
   walls:{default:[8,null,'limestone',70],'Wall of the Farmers-General':[3.3,null,'limestone',0]},
+  table:[2.3468,48.8557,500,230],
   sights:[
     [['Whole city','Ganze Stadt'],2.3415,48.8570,6900,-3,,.82],
     [['Île de la Cité','Île de la Cité'],2.3470,48.8553,900,40],
@@ -73,7 +76,7 @@ export const paris3d={
   ],
   periods:[[1615,['Henri IV and Marie de Médicis','Heinrich IV. und Maria von Medici']],[1650,['Mazarin','Mazarin']],[1700,['Louis XIV','Ludwig XIV.']],[1750,['Louis XV','Ludwig XV.']],[1789,['Revolution','Revolution']]],
   models:{
-    'Notre-Dame':['church',69,known.notredame,parish(116,[[-.44,-.27,.26,1,'flat'],[-.44,.27,.26,1,'flat']],{ridge:43,buttress:true,facade:true,spire:[.08,78]})],
+    'Notre-Dame':['notredame',69,known.notredame,{at:[2.34991,48.85297]}],
     'Sainte-Chapelle':['chapelle',42],
     'Palais de la Cité':['cite',48],
     'Saint-Germain-des-Prés':['church',44,null,parish(99,[[-.42,0,.3,1,'spire']],{ridge:24})],

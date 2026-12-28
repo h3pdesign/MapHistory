@@ -30,19 +30,20 @@ export async function packCastles(out){
   const list=[]
   for(const c of castles3d){
     const castle=await c.load(),view=([at,from,up,far])=>({at,from,up,far})
-    // A whole region needs the palaces of src/castles/regionView.js in it, which the app does not draw yet. Its palaces stand there one by one.
-    if(castle.region===c.id)continue
+    // A whole region needs the palaces of src/castles/regionView.js in it, which the app does not draw yet. Its palaces stand there one by one,
+    // without the places of their park and the sights of their neighbours.
+    if(castle.region===c.id&&!castle.survey)continue
     list.push({id:c.id,name:c.name,place:c.place,years:c.years,text:c.about,usual:castle.usual,
-      stages:castle.stages.map(([year,name,text])=>({year,name,text})),home:view(castle.home),
-      sights:castle.sights.map(([name,at,from,up,far,year,sun])=>({name,...view([at,from,up,far]),year,sun})),
+      stages:castle.stages.map(([year,name,text,when])=>({year,name,text,when})),home:view(castle.home),
+      sights:castle.sights.filter(s=>!s[7]).map(([name,at,from,up,far,year,sun])=>({name,...view([at,from,up,far]),year,sun})),
       cuts:castle.cuts.map(([name,way,place,look])=>({name,way,place,look:view(look)})),
       parts:parts.filter(p=>p.castle===c).map(({id,sight,name,text})=>{
         const own=rows=>{const i=rows.findIndex(row=>row[0][0]===sight);return i<0?undefined:i},at=own(castle.sights),cut=at===undefined?own(castle.cuts):undefined
         if(at===undefined&&cut===undefined)throw Error(`No place for ${id} in ${c.id}`)
         return {id,name,text,sight:at,cut}
       }),
-      story:castle.story||[],about:castle.about,measured:!!castle.survey,sources:castle.sources.map(s=>s[0]),
-      reach:castle.reach||150,farthest:castle.farthest||1500,bright:castle.bright||.98,haze:castle.haze||.000115,air:castle.air||['#8fb4d6','#dfe3dd'],sun:castle.sun||[232,38],shade:castle.shade||undefined,field:castle.field||undefined,
+      story:castle.story||[],about:castle.about,measured:!!(castle.survey||castle.unit),sources:castle.sources.map(s=>s[0]),
+      reach:castle.reach||150,farthest:castle.farthest||1500,bright:castle.bright||.98,haze:castle.haze||.000115,air:castle.air||['#8fb4d6','#dfe3dd'],sun:castle.sun||[232,38],shade:castle.shade||undefined,field:castle.field||undefined,pan:castle.pan,
       soil:{...soil,...castle.soil},fields:castle.fields??1,side:SIDE,sea:castle.sea&&{y:castle.sea.y,ink:castle.sea.ink||'#3f6470'},cutStone:castle.cutStone||undefined,cutEarth:castle.cutEarth||undefined})
     await copyFile(new URL(`public/castles/${c.id}.dem`,root),`${out}/castles/${c.id}.hull`)
   }

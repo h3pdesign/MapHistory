@@ -30,7 +30,7 @@
 | Experiment | Calculated from | Not to be taken literally |
 | --- | --- | --- |
 | Build a molecule | Free arms of the atoms, repulsion of electron pairs | Lengths of bonds are rounded |
-| Colours in the flame | Lines of the free atoms (NIST) | Bands of molecules are missing |
+| Colours in the flame | Lines of the free atoms (NIST), bands of molecules (`bands` in `lines.js` names the sources), colours after [webmineral](https://webmineral.com/help/FlameTest.shtml) and [CAMEO](https://cameo.mfa.org/wiki/Flame_test) | Strengths of the bands of boron and phosphorus are estimates; the glow of Mn, Mo, Zn, Sb, Te, Pb, As and Se (`haze` in `fire.js`) is drawn after the colour |
 | Metals that burn on water | Heats of formation (CRC Handbook) | The course is drawn after films |
 | Take water apart | Faraday's law, 24.06 l per mole at 20 °C | Gas that dissolves is left out |
 | Electricity from two metals | Standard potentials (CRC Handbook), Nernst's law | No resistance inside, wear of the metals sped up, concentrations stand in for activities, magnesium gives less in water. Liquids: sulphates, but nitrates for lead and silver; salt bridge of potassium nitrate, since chloride would precipitate lead and silver |

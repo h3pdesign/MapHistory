@@ -27,7 +27,7 @@ from rasterio.transform import from_origin
 from rasterio.warp import reproject
 from scipy import ndimage
 
-from castle_land import tile
+from castle_land import summits, tile
 
 root = Path(__file__).resolve().parents[1]
 NEAR, STEP = 141, 20
@@ -138,6 +138,18 @@ def main(names):
     for name in names or re.findall(r'(\w+):{', listed):
         lon, lat = (float(v) for v in re.search(r'spot:\[([-\d.]+),([-\d.]+)\]', (root / f'src/castles/{name}.js').read_text()).groups())
         land, look = rings(lon, lat, heights), rings(lon, lat, colours)
+        for i, (reach, step, high) in enumerate(land[:2]):
+            line = -reach + (np.arange(len(high)) + .5) * step
+            land[i] = reach, step, summits(name, *np.meshgrid(line, line), high)
+        if re.search(name + r':{[^}]*cliffs:true', listed):
+            for i, (reach, step, (ink, wood)) in enumerate(look):
+                high = ndimage.gaussian_filter(land[i][2], 1)
+                steep = np.hypot(*np.gradient(high, step))
+                rough = high - ndimage.gaussian_filter(high, 40 / step + 1)
+                # Rock shows in streaks between shrubs that hold on to ledges.
+                shrubs = ndimage.gaussian_filter(np.random.default_rng(5).standard_normal(high.shape), 25 / step + .5)
+                bare = smooth(1.0, 1.9, steep + rough / 40 + .3 * shrubs / shrubs.std())[..., None] * .75 * (ink[..., 2:] < .7)
+                look[i] = reach, step, (ink * .9 * (1 - bare) + np.array([.47, .455, .4], 'float32') * bare, wood * (1 - .7 * bare[..., 0]))
         line = (np.arange(NEAR) - (NEAR - 1) / 2) * STEP
         x, z = np.meshgrid(line, line)
         wood = around(look, x, z, lambda d: d[1])

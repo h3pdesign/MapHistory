@@ -11,6 +11,11 @@ areas (kind 1 water, 2 wood, 3 flower bed, 10 and more a house 10 less high, num
 and of trees (x, z, height). Last the ways and yards on PAVED x PAVED squares of half a metre: lengths of runs, row by row,
 starting with grass, each row filled up.
 All are little-endian 16-bit numbers. src/castles/survey.js draws them.
+A whole town reaches further: with `survey` over 325 the number of buildings is negative, points come in steps of 2 cm, so that 650 m
+fit into the numbers, trees and roof colours are read as far as that, and at the very end stand OUTER x OUTER heights of the ground
+every SPREAD metres, in decimetres, as differences. Only for offices whose lines in OFFICES take a reach (mv).
+Buildings that the survey holds twice are then drawn once, and those of the map (<castle>_building.parquet in CASTLE_AROUND) that it
+lacks are added with the heights of the surface model.
 
 Sources: the open 3D buildings (LoD2), the terrain model, the surface model and the aerial pictures of the surveying office of
 the state that `office` names in src/castles/<castle>.js, else of Bavaria; OFFICES below reads them. The tiles stay in the folder CASTLE_TILES, else /tmp/castle-tiles. Waters, and ways under trees: Overture Maps
@@ -53,6 +58,7 @@ cache = Path(os.environ.get('CASTLE_TILES', '/tmp/castle-tiles'))
 HEAD = 97 * 97 + 65 * 65
 CLOSE, STEP = 201, 2.5
 PAVED = 1000
+OUTER, SPREAD = 91, 16
 
 
 def fetch(url, name=None):
@@ -60,7 +66,8 @@ def fetch(url, name=None):
     if not file.exists():
         cache.mkdir(exist_ok=True, parents=True)
         part = file.with_name(file.name + '.part')
-        with urllib.request.urlopen(url, timeout=300) as answer, part.open('wb') as out:
+        # Lower Saxony turns away clients that do not name themselves.
+        with urllib.request.urlopen(urllib.request.Request(url, headers={'User-Agent': 'castle-survey/1.0'}), timeout=300) as answer, part.open('wb') as out:
             while block := answer.read(1 << 20):
                 out.write(block)
         part.rename(file)
@@ -122,7 +129,7 @@ def packed(url, wanted, mark=''):
 def window(url, name, x, y, reach=265):
     """An answer of a map or coverage service for a square around a place."""
     box_ = dict(w=x - reach, s=y - reach, e=x + reach, n=y + reach)
-    return fetch(url.format(**{k: round(v) for k, v in box_.items()}), f'{name}_{x:.0f}_{y:.0f}.tif')
+    return fetch(url.format(**{k: round(v) for k, v in box_.items()}), f'{name}_{x:.0f}_{y:.0f}{"" if reach == 265 else f"_{reach}"}.tif')
 
 
 def placed(file, zone):
@@ -174,6 +181,43 @@ def pictured(url, name, x, y, zone, reach=265, size=1325):
     return file
 
 
+# The colours in which Berlin draws the height of its trees, and the metres in the middle of each class.
+CROWNS = {(163, 255, 115): 2, (85, 255, 0): 4, (76, 230, 0): 7.5, (56, 168, 0): 12.5, (112, 168, 0): 17.5, (38, 115, 0): 22.5, (125, 112, 68): 27}
+
+
+def crowns(x, y, east, north):
+    """The height of the trees in summer around a place in Berlin, whose surface model was flown before the leaves came out: squares of 500 m."""
+    files = []
+    for e in range(int((x - east) // 500), int((x + east) // 500) + 1):
+        for n in range(int((y - north) // 500), int((y + north) // 500) + 1):
+            w, s = e * 500, n * 500
+            url = BERLIN + 'services/wms/ua_vegetationshoehen_2020' + MAP.format('c_vegetationshoehe_2020_raster', 25833)
+            raw = fetch(url.format(w=w, s=s, e=w + 500, n=s + 500, size=500), f'crowns_be_{w}_{s}.png')
+            file = raw.with_suffix('.tif')
+            if not file.exists():
+                # The picture comes with a list of its colours.
+                with rasterio.open(raw) as data, rasterio.open(file, 'w', driver='GTiff', width=500, height=500, count=1, dtype='float32', crs=25833, transform=from_origin(w, s + 500, 1, 1)) as out:
+                    out.write(np.array([CROWNS.get(data.colormap(1).get(i, ())[:3], 0) for i in range(256)], 'float32')[data.read(1)], 1)
+            files.append(file)
+    return files
+
+
+def planted(tall, metres, least=2.6, room=.43):
+    """Trees that fill the crowns of a wood seen from above, the highest first, each with room for its own crown, a part of its height: rows, columns and heights."""
+    rows, cols = np.nonzero(tall > least)
+    order = np.argsort(-(tall[rows, cols] + np.random.default_rng(5).random(len(rows)) * 3))
+    free, out = np.ones(tall.shape, bool), []
+    for i, j in zip(rows[order].tolist(), cols[order].tolist()):
+        if free[i, j]:
+            out.append((i, j, float(tall[i, j])))
+            reach = max(2.2, room * tall[i, j]) / metres
+            k = math.ceil(reach)
+            a, b = max(0, i - k), max(0, j - k)
+            y, x = np.ogrid[a:min(tall.shape[0], i + k + 1), b:min(tall.shape[1], j + k + 1)]
+            free[a:i + k + 1, b:j + k + 1] &= (y - i) ** 2 + (x - j) ** 2 > reach ** 2
+    return out
+
+
 def listed(folder, start):
     """A file whose name goes on with the year of its flight."""
     index = fetch(folder, re.sub(r'\W', '_', folder) + '.html').read_text()
@@ -184,12 +228,15 @@ BAVARIA, SAXONY = 'https://download1.bayernwolke.de/a/', 'https://geocloud.lande
 SWABIA, MARK = 'https://opengeodata.lgl-bw.de/data/', 'https://data.geobasis-bb.de/geobasis/daten/'
 RHINE, COAST = 'https://geobasis-rlp.de/data/', 'https://www.geodaten-mv.de/dienste/'
 BERLIN = 'https://gdi.berlin.de/'
+WOODS = 'https://www.geoproxy.geoportal-th.de/geoproxy/services/'
+LOWER = 'https://opendata.geoservices.lgln.niedersachsen.de/'
 COVER = '?SERVICE=WCS&VERSION=2.0.1&REQUEST=GetCoverage&COVERAGEID={}&FORMAT=image/tiff&SUBSET=x({{w}},{{e}})&SUBSET=y({{s}},{{n}})'
 MAP = '?SERVICE=WMS&VERSION=1.1.1&REQUEST=GetMap&LAYERS={}&STYLES=&SRS=EPSG:{}&BBOX={{w}},{{s}},{{e}},{{n}}&WIDTH={{size}}&HEIGHT={{size}}&FORMAT=image/png'
 
 TYROL = 'https://geoservices9.civis.bz.it/geoserver/ows?service=WCS&version=2.0.1&request=GetCoverage&coverageId=p_bz-Elevation__Digital{}Model-0.5m&format=image/tiff&subset=E({{w}},{{e}})&subset=N({{s}},{{n}})'
 CZECH = 'https://ags.cuzk.gov.cz/arcgis{0}?bbox={{w}},{{s}},{{e}},{{n}}&bboxSR=5514&imageSR=5514&size={1},{1}&format={2}&f=image'
 
+NORWAY = 'https://hoydedata.no/arcgis/rest/services/{0}/ImageServer/exportImage?bbox={{w}},{{s}},{{e}},{{n}}&bboxSR=25832&imageSR=25832&size={1},{1}&format=tiff&pixelType=F32&interpolation=RSP_BilinearInterpolation&f=image'
 
 def each(x, y, reach, size, odd=0):
     return sorted((e + odd, n) for e, n in tiles(x - odd * 1000, y, reach, size))
@@ -208,7 +255,8 @@ def rhine(kind, start, x, y, reach, size=1):
 
 # Hesse packs each kind of data by municipality: its name there, and about where its castle lies, in kilometres. Add a line for a new one; the names stand at
 # https://gds.hessen.de/INTERSHOP/rest/WFS/HLBG-Geodaten-Site/-/downloadcenter?path=3D-Daten and further down its links.
-HESSE = {'Landkreis Kassel/Calden': (529, 5694), 'Kreisfreie Stadt Kassel/Kassel': (530, 5685), 'Landkreis Hersfeld-Rotenburg/Friedewald': (561, 5637)}
+HESSE = {'Landkreis Kassel/Calden': (529, 5694), 'Kreisfreie Stadt Kassel/Kassel': (530, 5685), 'Landkreis Hersfeld-Rotenburg/Friedewald': (561, 5637),
+         'Werra-Meißner-Kreis/Witzenhausen': (563, 5686), 'Kreisfreie Stadt Frankfurt am Main/Frankfurt_am_Main': (477, 5551)}
 
 
 def hesse(kind, end, x, y, reach):
@@ -216,10 +264,16 @@ def hesse(kind, end, x, y, reach):
     place = min(HESSE, key=lambda p: math.hypot(HESSE[p][0] - x / 1000, HESSE[p][1] - y / 1000))
     assert math.hypot(HESSE[place][0] - x / 1000, HESSE[place][1] - y / 1000) < 12, 'add the municipality to HESSE'
     day = datetime.now(ZoneInfo('Europe/Berlin')).strftime('%Y%m%d')
-    url = 'https://gds.hessen.de/downloadcenter/' + urllib.parse.quote(f'{day}/{kind}/{place}{end}.zip')
+    # The houses of this district lie under another spelling.
+    url = 'https://gds.hessen.de/downloadcenter/' + urllib.parse.quote(f'{day}/{kind}/{place}{end}.zip'.replace('Meißner', 'Meissner' if 'LoD2' in end else 'Meißner'))
     # Names begin in many ways, but an archive holds one kind of file; houses lie in a single one.
     pick = [f'_32_{e}_{n}_' for e, n in each(x, y, reach, 1)] if reach else ['.gml']
     return [seated(f, 25832) if f.suffix == '.jpg' else f for f in packed(url, pick, f'_{x:.0f}_{y:.0f}_{reach}')]
+
+
+def drawn_land(kind):
+    """Tiles beyond the reach of Hesse's survey, made by scripts/castle_shade.py."""
+    return sorted(cache.glob(f'shade_{kind}_*.tif'))
 
 
 def swiss(collection, ending, x, y, reach):
@@ -260,9 +314,19 @@ OFFICES = {
            lambda x, y: hesse('3D-Daten/Digitales Geländemodell (DGM1)', '-DGM1', x, y, 270),
            lambda x, y: hesse('3D-Daten/Digitales Oberflächenmodell (DOM1)', '-DOM1', x, y, 255),
            lambda x, y: hesse('Luftbildinformationen/Digitale Orthophotos DOP20', ' - DOP20', x, y, 255)),
+    # Thuringia along the border: Hesse's tiles as far as they reach, beyond them scripts/castle_shade.py. The state's own downloads did not answer in December 2026.
+    'thhe': (25832, lambda x, y, r: [], lambda x, y: drawn_land('ground') + hesse('3D-Daten/Digitales Geländemodell (DGM1)', '-DGM1', x, y, 270),
+           lambda x, y: drawn_land('surface') + hesse('3D-Daten/Digitales Oberflächenmodell (DOM1)', '-DOM1', x, y, 255),
+           lambda x, y: [pictured(WOODS + 'DOP' + MAP.format('th_dop', 25832), 'dop_th', x, y, 25832)]),
     'mv': (25833, lambda x, y, r: [f for e, n in each(x, y, r, 2) for f in packed(f'{COAST}gebaeude_download?index=0&dataset=8397b554-5cb9-4274-8be8-c20490d9a6e8&file=lod2_33_{e}_{n}_2_gml.zip', ['.gml', '.xml'])],
-           lambda x, y: [window(COAST + 'dgm_wcs' + COVER.format('mv_dgm'), 'dgm_mv', x, y)], lambda x, y: [window(COAST + 'ndom_wcs' + COVER.format('mv_ndom'), 'ndom_mv', x, y)],
-           lambda x, y: [pictured(COAST + 'adv_dop' + MAP.format('mv_dop', 25833), 'dop_mv', x, y, 25833)]),
+           lambda x, y, r=265: [window(COAST + 'dgm_wcs' + COVER.format('mv_dgm'), 'dgm_mv', x, y, r)], lambda x, y, r=265: [window(COAST + 'ndom_wcs' + COVER.format('mv_ndom'), 'ndom_mv', x, y, r)],
+           lambda x, y, r=265: [pictured(COAST + 'adv_dop' + MAP.format('mv_dop', 25833), 'dop_mv', x, y, 25833, r, r * 5 if r < 300 else r * 3)]),
+    'ni': (25832, lambda x, y, r: [fetch(f'https://lod2.opengeodata.lgln.niedersachsen.de/LoD2_32_{e}_{n}_1_ni.gml') for e, n in each(x, y, r, 1)],
+           lambda x, y: [window(LOWER + 'dgm_wcs' + COVER.format('ni_dgm1'), 'dgm_ni', x, y)], lambda x, y: [window(LOWER + 'dom_wcs' + COVER.format('ni_dom1'), 'dom_ni', x, y)],
+           lambda x, y: [pictured(LOWER + 'dop_wcs' + COVER.format('ni_dop').replace('tiff', 'jpeg'), 'dop_ni', x, y, 25832, size=2650)]),
+    # Norway: laser survey, ground and surface; the castles are drawn by hand.
+    'no': (25832, lambda x, y, r: [], lambda x, y: [placed(window(NORWAY.format('DTM', 1060), 'dtm_no', x, y), 25832)],
+           lambda x, y: [placed(window(NORWAY.format('DOM', 1060), 'dom_no', x, y), 25832)], lambda x, y: []),
     # Czechia (its grid is turned by up to 8 degrees, hence 300 m): the land, and a surface model of half a metre, after which castles are drawn by hand.
     'cz': (5514, lambda x, y, r: [], lambda x, y: [placed(window(CZECH.format('2/rest/services/dmr5g/ImageServer/exportImage', 600, 'tiff&pixelType=F32'), 'dmr_cz', x, y, 300), 5514)],
            lambda x, y: [placed(window(CZECH.format('2/rest/services/dmp/ImageServer/exportImage', 1200, 'tiff&pixelType=F32'), 'dmp_cz', x, y, 300), 5514)],
@@ -314,13 +378,13 @@ def buildings(files, x, y, reach):
 WAYS = {'footway': 22, 'path': 16, 'steps': 24, 'track': 28, 'service': 34, 'cycleway': 24, 'pedestrian': 45, 'living_street': 50, 'residential': 55}
 
 
-def above(files, zone, here, bands, how):
-    """A picture of the land around, 1250 x 1250 squares of 40 cm, from the tiles there."""
+def above(files, zone, here, bands, how, half=250):
+    """A picture of the land around, 1250 x 1250 squares of 40 cm, or wider ones to reach `half` metres, from the tiles there."""
     out = np.full((len(bands), 1250, 1250), np.nan, 'float32')
     for file in files:
         part = np.full_like(out, np.nan)
         with rasterio.open(file, **({'overview_level': 0} if str(file).endswith('.jp2') else {})) as data:
-            reproject(rasterio.band(data, bands), part, src_crs=zone, dst_transform=from_origin(-250, 250, .4, .4), dst_crs=here, dst_nodata=np.nan, resampling=how)
+            reproject(rasterio.band(data, bands), part, src_crs=zone, dst_transform=from_origin(-half, half, half / 625, half / 625), dst_crs=here, dst_nodata=np.nan, resampling=how)
         out = np.where(np.isfinite(part), part, out)
     return out
 
@@ -388,13 +452,22 @@ def around(name, office, lon, lat, x, y, feet, close, reach):
     house = drawn([houses.buffer(1.6)])
     # Trees: tops of what stands higher than 3 m beside the buildings, one every six metres.
     leafy = np.where(house | ~np.isfinite(high) | (high > 45), 0, high)
-    leafy = np.where(colour[1] * 1.02 >= colour[0], leafy, 0)
+    if office == 'be':
+        # The bare branches only tell the crowns of one class apart.
+        crown = above(crowns(x, y, 255, 255), zone, frame_, [1], Resampling.bilinear)[0]
+        leafy = np.where(house | ~(crown > 2.5), 0, crown * .85 + leafy * .15)
+    else:
+        leafy = np.where(colour[1] * 1.02 >= colour[0], leafy, 0)
     smooth = ndimage.gaussian_filter(leafy, 3)
     tops = np.argwhere((smooth == ndimage.maximum_filter(smooth, 15)) & (smooth > 2.4))
     if len(tops) > 1500:
         far = np.hypot(tops[:, 0] - 625, tops[:, 1] - 625) / 625
         tops = tops[np.argsort(far + np.random.default_rng(5).random(len(tops)) * .9)[:1500]]
     trees = [(round(j * 4 - 2500), round(i * 4 - 2500), round(min(30, max(3.5, smooth[i, j] * 1.15)) * 10)) for i, j in tops]
+    if reach > 325:
+        trees += beyond(office, x, y, frame_, houses)
+    if office == 'be':
+        trees = [(round(j * 4 - 2500), round(i * 4 - 2500), round(max(3.5, tall) * 10)) for i, j, tall in planted(ndimage.gaussian_filter(leafy, 2), .4, 4.5)]
     # Ways: bright and pale from above; under trees and in shadow the map decides.
     light, pale = colour.mean(0), colour.max(0) - colour.min(0)
     grass = np.maximum(colour[1] - colour[0], 0) + np.maximum(colour[1] - colour[2], 0) * .35
@@ -415,6 +488,9 @@ def around(name, office, lon, lat, x, y, feet, close, reach):
             turns.append(PAVED)
         runs += [len(turns) - 1, *np.diff(turns).tolist()]
     roofs = []
+    if reach > 325:
+        colour = above(picture(x, y, WIDE), zone, frame_, [1, 2, 3], Resampling.bilinear, 650)
+        grid = from_origin(-650, 650, 1.04, 1.04)
     for each in feet:
         inside = drawn([unary_union(each).buffer(-.5)])
         seen = colour[:, inside & np.isfinite(light)]
@@ -430,6 +506,73 @@ def around(name, office, lon, lat, x, y, feet, close, reach):
         return [len(points), *(v for p in points for v in p)]
     return [*roofs, len(areas), *(v for kind, rings in areas for v in [kind, len(rings), *(w for r in rings for w in flat(list(r.coords)[:-1]))]),
             len(streams), *(v for width, points in streams for v in [width, *flat(points)]), len(trees), *(v for t in trees for v in t), *runs]
+
+
+WIDE = 670
+
+
+def beyond(office, x, y, here, houses):
+    """Trees between the close grid and 650 m, the tops of green things higher than 3 m beside the buildings."""
+    zone, _, _, top, picture = OFFICES[office]
+    colour = above(picture(x, y, WIDE), zone, here, [1, 2, 3], Resampling.bilinear, 650)
+    high = above(top(x, y, WIDE), zone, here, [1], Resampling.max, 650)[0]
+    house = rasterize([houses.buffer(2)], high.shape, transform=from_origin(-650, 650, 1.04, 1.04)).astype(bool)
+    leafy = np.where(house | ~np.isfinite(high) | (high > 45) | (colour[1] * 1.02 < colour[0]), 0, high)
+    smooth = ndimage.gaussian_filter(leafy, 1.4)
+    tops = [(j * 1.04 - 650, i * 1.04 - 650, smooth[i, j]) for i, j in np.argwhere((smooth == ndimage.maximum_filter(smooth, 7)) & (smooth > 2.8))]
+    # The highest, at least 10 m apart: a wood stays a wood with fewer trees.
+    kept = []
+    for a, b, h in sorted(tops, key=lambda t: -t[2]):
+        if len(kept) < 650 and max(abs(a), abs(b)) > 247 and all(math.hypot(a - c, b - d) > 10 for c, d, _ in kept):
+            kept.append((a, b, h))
+    return [(round(a * 10), round(b * 10), round(min(30, max(3.5, h * 1.15)) * 10)) for a, b, h in kept]
+
+
+def absent(name, x, y, zone, ground, top, reach, feet):
+    """Buildings of the map that the survey of a town lacks, as plain bodies: a saddle roof where the heights above ground show one, else a flat top."""
+    known, out = unary_union(feet).buffer(.3), []
+    to_zone = Transformer.from_crs(4326, zone, always_xy=True)
+    with rasterio.open(top) as data, rasterio.open(ground) as soil:
+        high, low = (d.read(1, masked=True).astype(float).filled(np.nan) for d in (data, soil))
+
+        def value(band, tile, points):
+            col, row = ~tile.transform * np.asarray(points, float).T
+            return band[row.astype(int).clip(0, band.shape[0] - 1), col.astype(int).clip(0, band.shape[1] - 1)]
+        for row in parquet.read_table(Path(os.environ['CASTLE_AROUND']) / f'{name}_building.parquet').to_pylist():
+            shape = make_valid(transform(to_zone.transform, shapely.from_wkb(row['geometry'])))
+            place = shape.centroid
+            if shape.geom_type != 'Polygon' or shape.area < 30 or math.hypot(place.x - x, place.y - y) > reach or shape.difference(known).area < .5 * shape.area:
+                continue
+            block = shape.minimum_rotated_rectangle
+            corner = np.array(block.exterior.coords)[:4]
+            a, b = corner[1] - corner[0], corner[3] - corner[0]
+            u, v = np.meshgrid((np.arange(24) + .5) / 24, (np.arange(24) + .5) / 24)
+            heights = value(high, data, corner[0] + u.reshape(-1, 1) * a + v.reshape(-1, 1) * b).reshape(24, 24)
+            foot = float(np.nanmedian(value(low, soil, corner)))
+            best = None
+            for turned in (False, True):
+                line = np.nanmedian(heights if turned else heights.T, axis=1)
+                eaves, ridge = float(np.mean([line[2], line[-3]])), float(np.mean(line[10:14]))
+                if best is None or ridge - eaves > best[1] - best[0]:
+                    best = eaves, ridge, turned
+            eaves, ridge, turned = best
+            level = float(np.nanmedian(heights))
+            if not level > 2.2 and not ridge > 2.8:
+                continue
+            if shape.area > .8 * block.area and ridge - eaves > 1.5 and eaves > 1.5:
+                o, long, across = (corner[0], a, b) if turned else (corner[0], b, a)
+                at = lambda s, t, h: (*(o + s * long + t * across), foot + h)
+                p, q = [at(0, 0, eaves), at(1, 0, eaves), at(1, 1, eaves), at(0, 1, eaves)], [at(0, .5, ridge), at(1, .5, ridge)]
+                faces = [(0, [p[0], p[1], q[1], q[0]]), (0, [p[2], p[3], q[0], q[1]]), (1, [at(0, 0, 0), at(1, 0, 0), p[1], p[0]]), (1, [at(1, 0, 0), at(1, 1, 0), p[2], q[1], p[1]]),
+                         (1, [at(1, 1, 0), at(0, 1, 0), p[3], p[2]]), (1, [at(0, 1, 0), at(0, 0, 0), p[0], q[0], p[3]]), (2, [at(0, 0, 0), at(0, 1, 0), at(1, 1, 0), at(1, 0, 0)])]
+                if long[0] * across[1] - long[1] * across[0] < 0:
+                    faces = [(kind, ring[::-1]) for kind, ring in faces]
+            else:
+                ring = list(shapely.geometry.polygon.orient(shape.simplify(.4)).exterior.coords)[:-1]
+                up = lambda ring, h: [(px, py, foot + h) for px, py in ring]
+                faces = [(0, up(ring, level)), *((1, [*up([p, q], 0), *up([q, p], level)]) for p, q in zip(ring, ring[1:] + ring[:1])), (2, up(ring[::-1], 0))]
+            out.append([(kind, [ring]) for kind, ring in faces])
+    return out
 
 
 def main(names):
@@ -459,8 +602,22 @@ def main(names):
         out = list(np.diff(np.round(close.ravel() * 10).astype(int), prepend=0))
         found = buildings(houses(x, y, reach + 60), x, y, reach)
         # Long walls of a town may leave the space that the numbers cover.
-        found = [faces for faces in found if all(math.hypot(p[0] - x, p[1] - y) < 325 for _, rings in faces for p in rings[0])]
-        out.append(len(found))
+        wide = reach > 325
+        found = [faces for faces in found if all(math.hypot(p[0] - x, p[1] - y) < (650 if wide else 325) for _, rings in faces for p in rings[0])]
+        # A few buildings of Ulm carry heights above the ground instead of above the sea.
+        found = [faces for faces in found if all(abs(p[2] - zero) < 320 for _, rings in faces for p in rings[0])]
+        if wide:
+            # Some buildings stand in the survey twice, as a whole and as parts: the later one goes.
+            single, plans = [], []
+            for faces in found:
+                shape = unary_union([make_valid(Polygon([p[:2] for p in rings[0]])) for kind, rings in faces if kind == 2 and len(rings[0]) > 2])
+                if not any(shape.intersects(other) and shape.intersection(other).area > .9 * max(shape.area, other.area) for other in plans):
+                    single.append(faces)
+                    plans.append(shape)
+            found = single
+            found += absent(name, x, y, zone, land(x, y, 760)[0], OFFICES[office][3](x, y, WIDE)[0], reach, [make_valid(Polygon([p[:2] for p in rings[0]])) for faces in found for kind, rings in faces if kind == 2 and len(rings[0]) > 2])
+        out.append(-len(found) if wide else len(found))
+        fine = 50 if wide else 100
         for faces in found:
             points, body = {}, []
             for kind, rings in faces:
@@ -469,11 +626,22 @@ def main(names):
                     numbers = []
                     for px, py, pz in ring:
                         a, b = local.transform(px, py)
-                        numbers.append(points.setdefault((round(a * 100), round(-b * 100), round((pz - zero) * 100)), len(points)))
+                        numbers.append(points.setdefault((round(a * fine), round(-b * fine), round((pz - zero) * fine)), len(points)))
                     body += [len(ring), *numbers]
             out += [len(points), len(faces), *(v for p in points for v in p), *body]
         feet = [[make_valid(Polygon([local.transform(*p[:2]) for p in rings[0]])) for kind, rings in faces if kind == 2 and len(rings[0]) > 2] for faces in found]
         out += around(name, office, lon, lat, x, y, feet, close, reach)
+        if wide:
+            side = (np.arange(OUTER) - (OUTER - 1) / 2) * SPREAD
+            east, south = np.meshgrid(side, side)
+            gx, gy = grid.transform(east, -south)
+            outer = np.zeros(gx.shape)
+            for tile in land(x, y, 760):
+                with rasterio.open(tile) as data:
+                    col, row = ~data.transform * (gx, gy)
+                    band = data.read(1, masked=True).astype(float).filled(zero)
+                    outer = ndimage.map_coordinates(ndimage.uniform_filter(band, 5), [row - .5, col - .5], order=1, mode='nearest')
+            out += list(np.diff(np.round(outer.ravel() * 10).astype(int), prepend=0))
         file = root / f'public/castles/{name}.dem'
         base = np.fromfile(file, '<i2')[:HEAD]
         assert max(map(abs, out)) < 32768, 'too far from the middle'

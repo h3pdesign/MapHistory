@@ -51,7 +51,8 @@ m|1|150|||Upper Baths|Obere Thermen|osm:Thermes and Gymnasium
 m|1|200|||East Gymnasium|Ostgymnasium|osm:East Gymnasium
 n|3|200|||So-called tomb of Luke|Sogenanntes Lukasgrab|osm:Tomb of Saint Luke (misleading)
 # Outside the city
-t|0|-560|401|~|Temple of Artemis|Tempel der Artemis|temple:27.36390,37.94970,125,65,284
+t|0|-560|401|~|Temple of Artemis|Tempel der Artemis|rect:27.36390,37.94970,125,65,284
+=|temple az=284 size=115.14x55.1 cols=8x21 rows=2 d=1.84 cella=78x24 pd=14 in=2x4 adyton=10 about
 t|0|565||~|Basilica of Saint John|Johannesbasilika|rect:27.36795,37.95175,130,50,94
 f|1|600||~|Fortress of Ayasuluk|Festung Ayasuluk|osm:Ayasolouk
 j|2|250|||Cave of the Seven Sleepers|Siebenschläferhöhle|l:27.35260,37.94290

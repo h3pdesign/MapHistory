@@ -3,7 +3,7 @@ import {ShapeUtils,Vector2} from 'three'
 // Masonry for the castles in 3D. Everything is in metres: x to the east, z to the south, y up. Every wall, tower and vault is a
 // closed body, a room is a body turned inside out within the wall. So a cut through the castle can be filled exactly, see
 // view.js. Rooms and the pillars in them (core) stand in sheets of their own, drawn only where the castle is cut open. Courses, joints, tiles and boards are painted by the shader there, from the kind and from u and v in metres.
-export const PLAIN=0,ASHLAR=1,RUBBLE=2,TILES=3,SLATE=4,WOOD=5,PLASTER=6,BRICK=7,PAVING=8,CLOTH=9,IRON=10,EARTH=11,TIMBER=12,DARK=13,LEAVES=14,GLASS=15,WATER=16,FACADE=17,ROCK=18
+export const PLAIN=0,ASHLAR=1,RUBBLE=2,TILES=3,SLATE=4,WOOD=5,PLASTER=6,BRICK=7,PAVING=8,CLOTH=9,IRON=10,EARTH=11,TIMBER=12,DARK=13,LEAVES=14,GLASS=15,WATER=16,FACADE=17,ROCK=18,FIELD=19,COBBLE=20,THATCH=21,HAUSSMANN=22,WATTLE=23,DAUB=24,SOIL=25,GLYPH=26,CASING=27,TURF=28
 const linear=v=>v<=.04045?v/12.92:((v+.055)/1.055)**2.4
 const inks=new Map()
 const light=hex=>{
@@ -41,6 +41,8 @@ export function outline(kind,w,h){
   const a=w/2
   if(kind==='slit')return [[-a,0],[a,0],[a,h],[-a,h]]
   if(kind==='rect')return [[-a,0],[a,0],[a,h],[-a,h]]
+  // Doors, windows and niches of the Inca are narrower above.
+  if(kind==='inca')return [[-a,0],[a,0],[a*.8,h],[-a*.8,h]]
   // A shallow arch over a straight opening.
   if(kind==='segment'){const r=w*.2,R=(a*a+r*r)/2/r,e=Math.asin(a/R);return [[-a,0],[a,0],...Array.from({length:7},(_,i)=>{const t=e*(1-i/3);return [R*Math.sin(t),h-R+R*Math.cos(t)]})]}
   // A round window that stands on y.
@@ -107,7 +109,7 @@ export function castleKit(seed=7,{forest=false}={}){
   // Two faces of different colour in one plane would flicker, as the depth of both is the same. So the later one is moved SPLIT metres
   // before the other. But masonry stays behind trimmings, windows, paving and roofs, and on an upright face a roof stays behind all.
   // The faces are kept by plane and place, in squares of PLACE metres.
-  const planes=new Map(),SPLIT=.015,PLACE=24,rank=(kind,up)=>kind===ASHLAR||kind===RUBBLE||kind===PLASTER||kind===BRICK?1:!up&&(kind===TILES||kind===SLATE)?0:2
+  const planes=new Map(),SPLIT=.015,PLACE=24,rank=(kind,up)=>kind===ASHLAR||kind===RUBBLE||kind===FIELD||kind===PLASTER||kind===BRICK?1:!up&&(kind===TILES||kind===SLATE)?0:2
   const apartIn=(s,t)=>{const [a,b]=s.split(','),[c,d]=t.split(',');return +b<=+c||+d<=+a}
   function apart(a,b,c){
     const ux=b[0]-a[0],uy=b[1]-a[1],uz=b[2]-a[2],vx=c[0]-a[0],vy=c[1]-a[1],vz=c[2]-a[2];let x=uy*vz-uz*vy,y=uz*vx-ux*vz,z=ux*vy-uy*vx;const l=Math.sqrt(x*x+y*y+z*z)
@@ -137,10 +139,10 @@ export function castleKit(seed=7,{forest=false}={}){
               const pe=t&1?Math.min(e1,o.e1):Math.max(e0,o.e0),pf=t&2?Math.min(f1,o.f1):Math.max(f0,o.f0),w=[0,0,0];w[e]=pe;w[f]=pf;w[i]=(d-ne*pe-nf*pf)/ni
               const h=(o.a[0]-w[0])*o.x+(o.a[1]-w[1])*o.y+(o.a[2]-w[2])*o.z;lo=Math.min(lo,h);hi=Math.max(hi,h)
             }
-            if(lo>.008||hi<-.008||hi-lo>(kind===FACADE?1:.3))continue
+            if(lo>.008||hi<-.008||hi-lo>(kind===FACADE||kind===HAUSSMANN?1:.3))continue
             by=low<o.low?lo:hi
           }
-          if(by<-.1||by>(kind===FACADE?1:.3)||o.span!==span&&o.span&&span&&apartIn(o.span,span)||!meet(mine,o,turn)||!meet(o,mine,turn))continue
+          if(by<-.1||by>(kind===FACADE||kind===HAUSSMANN?1:.3)||o.span!==span&&o.span&&span&&apartIn(o.span,span)||!meet(mine,o,turn)||!meet(o,mine,turn))continue
           // Within reach are also faces that this one would come upon where it is moved to.
           near??=[];near.push(by+o.move)
           if(lean<=.001&&(by>.008||by<-Math.max(0,o.move)-.008))continue
@@ -254,9 +256,9 @@ export function castleKit(seed=7,{forest=false}={}){
   /**
    * A body over a ring. out: metres by which its foot stands out, a sloping foot up to the height `foot`. openings: [[bearing or
    * [x, z], height, kind, wide, high, deep, back]], bearing in degrees from its middle or a place close by; yard: those of the first
-   * hole. top and floor: ink and kind of its lid.
+   * hole. top and floor: ink and kind of its lid. over and under: whether it is closed there.
    */
-  function solid(ring,y0,y1,{out=0,holes=[],openings=[],top,under=true,inside=false,centre,yard=[]}={}){
+  function solid(ring,y0,y1,{out=0,holes=[],openings=[],top,under=true,over=true,inside=false,centre,yard=[]}={}){
     if(area(ring)<0)ring=[...ring].reverse()
     holes=holes.map(h=>area(h)>0?[...h].reverse():h)
     const base=out?grow(ring,out):ring,mid=centre||middle(ring)
@@ -307,7 +309,7 @@ export function castleKit(seed=7,{forest=false}={}){
     }
     wall(ring,base,openings)
     holes.forEach((h,i)=>wall(h,h,i?[]:yard))
-    if(top)holding({ink:top[0],kind:top[1]??PAVING},()=>lid(ring,y1,holes));else lid(ring,y1,holes)
+    if(over)holding(top?{ink:top[0],kind:top[1]??PAVING}:{},()=>lid(ring,y1,holes))
     if(under)lid(base,y0,holes,true)
   }
   function flip(from){

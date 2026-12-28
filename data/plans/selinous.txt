@@ -21,18 +21,28 @@ r|1|-580|-250||East-west street|Ost-West-Straße|line:12.82651,37.58260 12.82406
 r|3|-400|-250|~|-||line:12.82598,37.58208 12.82486,37.58217+line:12.82540,37.58384 12.82342,37.58399+line:12.82565,37.58411 12.82362,37.58427+line:12.82548,37.58441 12.82382,37.58454+line:12.82550,37.58470 12.82401,37.58481+line:12.82556,37.58499 12.82414,37.58509+line:12.82561,37.58527 12.82427,37.58537
 # Temples of the acropolis. Their gods are known for few of them, so scholars use letters
 t|0|-550|||Temple C|Tempel C|osm:Tempio C
+=|temple size=63.76x23.93 cols=6x17 fore=3 d=1.9 cella=41.6x10.4 shift=-3 pd=5 adyton=6.5
 t|0|-535|||Temple D|Tempel D|osm:Tempio D
+=|temple size=55.96x23.63 cols=6x13 d=1.67 cella=39.28x9.87 shift=-1 porch=2 pd=6 adyton=6 about
 t|1|-460|||Temple A|Tempel A|osm:Tempio A
+=|temple size=40.31x16.13 cols=6x14 d=1.39 cella=28.6x8.7 porch=2 back=2 adyton=4 about
 t|1|-460|||Temple O|Tempel O|osm:Tempio O
+=|temple size=38.5x15.6 cols=6x14 d=1.35 cella=27.5x8.5 porch=2 back=2 adyton=4 about
 t|2|-300|||Temple B|Tempel B|osm:Tempio B
+=|temple t=.5 porch=4p pd=2.6 d=.5 about
 t|3|-580|||Temple R|Tempel R|rect:12.82544,37.58295,17.9,5.5,95
+=|temple t=.6 pd=4 adyton=3 about
 x|2|-550|-250|~|Altar of temple C|Altar von Tempel C|rect:12.82595,37.58312,20,8,4
 # Temples on the eastern hill
 t|0|-460|||Temple E (Hera)|Tempel E (Hera)|osm:Tempio di Hera
-t|0|-530|||Temple F|Tempel F|osm:Tempio F
-t|0|-520|||Temple G, never finished|Tempel G, nie vollendet|osm:Tempio G
+=|temple size=67.74x25.30 cols=6x15 d=2.23 cella=49.9x14.2 porch=2 back=2 adyton=6.5
+t|0|-530|||Temple F|Tempel F|rect:12.834935,37.587274,61.88,24.37,95
+=|temple cols=6x14 fore=3 d=1.79 engaged=.25 cella=40x9.2 shift=-4 pd=6 adyton=7
+t|0|-520|||Temple G, never finished|Tempel G, nie vollendet|rect:12.834934,37.588137,109.12,49.97,93
+=|temple cols=8x17 d=3.1 cella=69.1x22.5 porch=4p pd=13 back=2 in=2x9 di=1.2 about
 # Sanctuaries west of the river
 t|0|-580|||Sanctuary of Demeter Malophoros|Heiligtum der Demeter Malophoros|osm:Tempio di Demetra
+=|temple t=.9 pd=4 adyton=4 about
 x|2|-580|-250|~|Altar of Demeter|Altar der Demeter|rect:12.81708,37.58683,16.3,3.2,154
 x|2|-410|-250|~|Gateway of the sanctuary|Torbau des Heiligtums|rect:12.81738,37.58692,12,7,64
 t|3|-350|-250|~|Precinct of Zeus Meilichios|Bezirk des Zeus Meilichios|rect:12.81690,37.58716,17,17,64

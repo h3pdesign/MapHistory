@@ -5,7 +5,7 @@ export const packable=/\.(json|geojson|dem|sqlite|gpkg)$/
 // The folders that take the most space. The website loads their large files from a second site, as far as they are
 // there already (see vite.config.js). In the apps, while developing and in tests every file lies beside the page.
 // The workflow of h3pdesign/MapHistory-media names the same folders.
-export const movable=/^((earth|music|art|battles|castles|moon|research|expeditions|genealogy)\/.+\.(webp|avif|png|mp3|dem|tif|bin)|plans\/.+\.json)$/
+export const movable=/^((earth|music|art|castles|moon|expeditions|genealogy)\/.+\.(webp|avif|png|mp3|dem|tif|bin)|plans\/.+\.json)$/
 export const locate=(url,media=typeof __MEDIA__==='undefined'?null:__MEDIA__)=>{
   const file=media&&typeof url==='string'?url.replace(/^\.\//,''):''
   return movable.test(file)&&!media.here.includes(file)?media.site+file:url

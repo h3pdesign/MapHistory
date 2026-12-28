@@ -1,38 +1,68 @@
 import {disc,ink,lightColour,line,num,say,shine} from '../../labs/bench.js'
 import {elementOf} from '../elements.js'
-import {lines} from '../lines.js'
+import {bands,lines} from '../lines.js'
 import {beaker,blend,bubbles,burner,flame as fire,frame,hex,shape,TAU,top} from './glass.js'
 
 // Experiments with fire and light: the flame test and the alkali metals on water.
 const nameOf=sign=>say(...elementOf(sign).name)
 const glow={Li:['#ff2747',['crimson','Karminrot']],Na:['#ffb21f',['bright yellow','leuchtendes Gelb']],K:['#c39bff',['pale lilac','blasses Violett']],Rb:['#e0559a',['reddish violet','rötliches Violett']],Cs:['#7f92ff',['blue violet','Blauviolett']],
-  Ca:['#ff7038',['brick red','Ziegelrot']],Sr:['#ff1d2d',['deep red','tiefes Rot']],Ba:['#b9e64c',['apple green','Apfelgrün']],Cu:['#2fdcae',['blue green','Blaugrün']],In:['#6a63ff',['indigo blue','Indigoblau']]}
-const signs=Object.keys(glow)
+  Ca:['#ff7038',['brick red','Ziegelrot']],Sr:['#ff1d2d',['deep red','tiefes Rot']],Ba:['#b9e64c',['apple green','Apfelgrün']],Cu:['#2fdcae',['blue green','Blaugrün']],In:['#6a63ff',['indigo blue','Indigoblau']],
+  Ga:['#9a6cff',['violet','Violett']],Tl:['#2cf565',['pure green','reines Grün']],B:['#6cec4e',['bright green','leuchtendes Grün']],Mn:['#cfe06a',['pale yellow green','blasses Gelbgrün']],Mo:['#bfe874',['pale yellow green','blasses Gelbgrün']],
+  P:['#9cebc2',['pale bluish green','blasses Blaugrün']],Zn:['#86e8d2',['bluish green','Blaugrün']],Sb:['#b5e8b4',['pale green','blasses Grün']],Te:['#a2eeb0',['pale green','blasses Grün']],
+  Pb:['#a9c6f5',['pale blue','blasses Blau']],As:['#8caeff',['pale blue','blasses Blau']],Se:['#4c8bff',['azure blue','Azurblau']]}
+export const signs=Object.keys(glow)
+// Elements whose measured bands are not at hand: a wide glow drawn after the colour of the flame, as [middle, strength, half its width] in nanometres.
+export const haze={Mn:[[560,.5,60]],Mo:[[555,.5,85]],Zn:[[505,.45,70]],Sb:[[530,.35,95]],Te:[[525,.35,90]],Pb:[[470,.35,80]],As:[[465,.4,80]],Se:[[462,.55,60]]}
+const notes={
+  Ca:['The broad bands come from calcium hydroxide, a molecule that forms in the flame.','Die breiten Banden stammen von Calciumhydroxid, einem Molekül, das in der Flamme entsteht.'],
+  Sr:['The red comes from strontium hydroxide, a molecule in the flame. The free atoms alone would shine blue.','Das Rot stammt von Strontiumhydroxid, einem Molekül in der Flamme. Die freien Atome allein würden blau leuchten.'],
+  Ba:['Most of the green comes from the bands of barium hydroxide, a molecule in the flame.','Das meiste Grün stammt von den Banden des Bariumhydroxids, eines Moleküls in der Flamme.'],
+  Cu:['Most of the green comes from the bands of copper hydroxide, a molecule in the flame. With chlorine the flame turns blue.','Das meiste Grün stammt von den Banden des Kupferhydroxids, eines Moleküls in der Flamme. Mit Chlor wird die Flamme blau.'],
+  Ga:['Two violet lines at the edge of what the eye can see. By them Lecoq de Boisbaudran found the element in 1875.','Zwei violette Linien am Rand des Sichtbaren. An ihnen fand Lecoq de Boisbaudran 1875 das Element.'],
+  Tl:['One single green line. Crookes saw it in 1861 and named the element after a green shoot, in Greek thallos. Its salts are very poisonous.','Eine einzige grüne Linie. Crookes sah sie 1861 und benannte das Element nach einem grünen Zweig, griechisch thallos. Seine Salze sind sehr giftig.'],
+  B:['No lines of atoms here: the bands come from boron dioxide, a molecule in the flame. Chemists know boric acid by this green.','Hier leuchten keine Atome: Die Banden stammen von Bordioxid, einem Molekül in der Flamme. An diesem Grün erkennen Chemiker Borsäure.'],
+  Mn:['The strong lines lie in the violet, where the eye is weak. The yellow green comes from its oxide.','Die starken Linien liegen im Violett, wo das Auge schwach ist. Das Gelbgrün stammt vom Oxid.'],
+  Mo:['Shown by its oxide and its sulfide. No sharp lines, only a wide glow.','Oxid und Sulfid zeigen es. Keine scharfen Linien, nur ein breites Leuchten.'],
+  P:['Phosphates show it faintly. The light comes from a short-lived molecule of hydrogen, phosphorus and oxygen.','Phosphate zeigen es schwach. Das Licht stammt von einem kurzlebigen Molekül aus Wasserstoff, Phosphor und Sauerstoff.'],
+  Zn:['Bright streaks in the flame. The lines of zinc need more heat than a Bunsen burner gives.','Helle Streifen in der Flamme. Die Linien des Zinks brauchen mehr Hitze, als ein Bunsenbrenner gibt.'],
+  Sb:['Faint and easily mistaken. Chemists use other tests for antimony.','Schwach und leicht zu verwechseln. Chemiker weisen Antimon anders nach.'],
+  Te:['Faint and easily mistaken. Chemists use other tests for tellurium.','Schwach und leicht zu verwechseln. Chemiker weisen Tellur anders nach.'],
+  Pb:['One line at the edge of the violet, and a faint blue glow. Lead is poisonous.','Eine Linie am Rand des Violetts und ein schwaches blaues Leuchten. Blei ist giftig.'],
+  As:['The flame smells of garlic, and the smoke is very poisonous.','Die Flamme riecht nach Knoblauch, und der Rauch ist sehr giftig.'],
+  Se:['A clear blue, with a smell of rotten radish. The smoke is poisonous.','Ein klares Blau, dazu ein Geruch nach faulem Rettich. Der Rauch ist giftig.']
+}
 
 export function flames(b){
   let own='Na',secret=null,blue=false,t=0,dip=1,told=''
-  const now=()=>secret||own
+  // Only what lines or measured bands tell apart can be an unknown sample.
+  const now=()=>secret||own,clear=s=>bands[s]||lines[s]&&!haze[s]
   const words=()=>{
-    if(secret)return told||say('A salt from a jar without a label. Compare its lines with those of the metals, then press the name.','Ein Salz aus einem Glas ohne Etikett. Vergleichen Sie seine Linien mit denen der Metalle und drücken Sie dann den Namen.')
+    if(secret)return told||say('A salt from a jar without a label. Compare its spectrum with those of the elements, then press the name.','Ein Salz aus einem Glas ohne Etikett. Vergleichen Sie sein Spektrum mit denen der Elemente und drücken Sie dann den Namen.')
     const [,colour]=glow[own]
     if(own==='K')return blue?say('The blue glass swallows the yellow of the sodium. Now the lilac of the potassium shows, as Bunsen’s pupils learned to look for it.','Das blaue Glas verschluckt das Gelb des Natriums. Jetzt zeigt sich das Violett des Kaliums. So lernten es Bunsens Schüler.'):say('Potassium gives a pale lilac, but the smallest trace of sodium outshines it. Hold the blue cobalt glass before it.','Kalium leuchtet blass violett, doch die kleinste Spur Natrium überstrahlt es. Halten Sie das blaue Kobaltglas davor.')
+    if(notes[own])return `${nameOf(own)}: ${say(...colour)}. ${say(...notes[own])}`
     return say(`${nameOf(own)}: ${colour[0]}. The heat lifts electrons in the atoms, and falling back they send out light of a few exact colours.`,`${nameOf(own)}: ${colour[1]}. Die Hitze hebt Elektronen in den Atomen an, und beim Zurückfallen senden sie Licht weniger, genauer Farben aus.`)
   }
-  const keys=b.choice(say('Salt of a metal','Salz eines Metalls'),signs.map(s=>[s,nameOf(s)]),own,sign=>{
+  const keys=b.choice(say('Element in the flame','Element in der Flamme'),signs.map(s=>[s,nameOf(s)]),own,sign=>{
     if(secret){
       told=sign===secret?say(`Right, it is ${nameOf(sign)}. This is how Bunsen and Kirchhoff found caesium and rubidium in 1860 and 1861: by lines that fitted no known metal.`,`Richtig, es ist ${nameOf(sign)}. So fanden Bunsen und Kirchhoff 1860 und 1861 Caesium und Rubidium: an Linien, die zu keinem bekannten Metall passten.`)
-        :say(`${nameOf(sign)} has other lines, shown below for comparison. Try again.`,`${nameOf(sign)} hat andere Linien, unten zum Vergleich gezeigt. Versuchen Sie es noch einmal.`)
+        :say(`${nameOf(sign)} gives another spectrum, shown below for comparison. Try again.`,`${nameOf(sign)} hat ein anderes Spektrum, unten zum Vergleich gezeigt. Versuchen Sie es noch einmal.`)
       own=sign;if(sign===secret)secret=null
     }else{own=sign;dip=0;told=''}
     b.tell(told||words());draw()
   })
   const glassKey=b.button(say('Hold up cobalt glass','Kobaltglas vorhalten'),()=>{blue=!blue;glassKey.setAttribute('aria-pressed',String(blue));if(!told)b.tell(words());draw()})
   glassKey.setAttribute('aria-pressed','false')
-  b.button(say('Unknown sample','Unbekannte Probe'),()=>{const rest=signs.filter(s=>s!==own&&s!==secret);secret=rest[Math.random()*rest.length|0];told='';own='';keys.set('');dip=0;b.tell(words());draw()})
+  b.button(say('Unknown sample','Unbekannte Probe'),()=>{const rest=signs.filter(s=>s!==own&&s!==secret&&clear(s));secret=rest[Math.random()*rest.length|0];told='';own='';keys.set('');dip=0;b.tell(words());draw()})
   const light=b.reading(say('Strongest line','Stärkste Linie')),energy=b.reading(say('Energy of one light particle','Energie eines Lichtteilchens'))
-  const strip=(c,sheet,x,y,w,h,own,title)=>{
+  const strip=(c,sheet,x,y,w,h,own,wide,title)=>{
     const X=nm=>x+(nm-385)/(785-385)*w
     c.fillStyle='#030506';c.fillRect(x,y,w,h);c.save();c.beginPath();c.rect(x,y,w,h);c.clip();c.globalCompositeOperation='lighter'
+    for(const [nm,power,half] of wide){
+      const g=c.createLinearGradient(X(nm-half),0,X(nm+half),0)
+      for(let i=0;i<=12;i++){const q=nm+(i/6-1)*half,k=.8*power*Math.sin(i/12*Math.PI)**2*(blue&&q>490&&q<680?.04:1);g.addColorStop(i/12,lightColour(q).replace(')',`,${k.toFixed(3)})`))}
+      c.globalAlpha=1;c.fillStyle=g;c.fillRect(X(nm-half),y,X(nm+half)-X(nm-half),h)
+    }
     for(const [nm,power] of own){
       // Cobalt glass lets blue and deep red pass.
       const p=power*(blue&&nm>490&&nm<680?.04:1);c.fillStyle=lightColour(nm);c.globalAlpha=.25*p;c.fillRect(X(nm)-5,y,10,h);c.globalAlpha=Math.min(1,.3+.8*p)*(p<.06?p*5:1);c.fillRect(X(nm)-1.2,y,2.4,h)
@@ -40,7 +70,9 @@ export function flames(b){
     c.restore();c.strokeStyle='#ffffff30';c.lineWidth=1;c.strokeRect(x,y,w,h);sheet.words(title,x,y-8)
     return X
   }
-  const linesOf=sign=>[...(lines[sign]||[]),...(sign==='K'?[[589,.85],[589.6,.8]]:[])]
+  // The lines of zinc need more heat than this flame gives. Potassium always carries a trace of sodium.
+  const linesOf=sign=>sign==='Zn'?[]:[...(lines[sign]||[]),...(sign==='K'?[[589,.85],[589.6,.8]]:[])]
+  const wideOf=sign=>[...(bands[sign]||[]).map(([nm,k])=>[nm,k,9]),...(haze[sign]||[])]
   const draw=b.sheet((c,w,h)=>{
     const sheet=frame(c,w,h),{W}=sheet,sign=now(),x=Math.max(104,W*.17),mouth=burner(c,x,352),ready=Math.min(1,dip)
     top(c,W)
@@ -52,13 +84,13 @@ export function flames(b){
     // the spectroscope takes in the light at its slit
     const left=Math.max(x+116,W*.33),wide=W-left-22
     shine(c,x,mouth-96,60,seen)
-    const X=strip(c,sheet,left,74,wide,110,linesOf(sign),secret?say('Spectrum of the unknown sample','Spektrum der unbekannten Probe'):say(`Spectrum of ${nameOf(sign).toLowerCase()}`,`Spektrum: ${nameOf(sign)}`))
-    if(secret&&own)strip(c,sheet,left,240,wide,62,linesOf(own),say(`${nameOf(own)} for comparison`,`${nameOf(own)} zum Vergleich`))
+    const X=strip(c,sheet,left,74,wide,110,linesOf(sign),wideOf(sign),secret?say('Spectrum of the unknown sample','Spektrum der unbekannten Probe'):say(`Spectrum of ${nameOf(sign).toLowerCase()}`,`Spektrum: ${nameOf(sign)}`))
+    if(secret&&own)strip(c,sheet,left,240,wide,62,linesOf(own),wideOf(own),say(`${nameOf(own)} for comparison`,`${nameOf(own)} zum Vergleich`))
     else{const g=c.createLinearGradient(left,0,left+wide,0);for(let nm=385;nm<=785;nm+=20)g.addColorStop((nm-385)/400,lightColour(nm));c.globalAlpha=.8;c.fillStyle=g;c.fillRect(left,240,wide,62);c.globalAlpha=1;sheet.words(wide>330?say('Glowing iron: all colours','Glühendes Eisen: alle Farben'):say('Glowing iron','Glühendes Eisen'),left,232)}
     for(const nm of wide>330?[400,450,500,550,600,650,700,750]:[400,500,600,700]){sheet.words(String(nm),X(nm),322,{align:'center',big:.88});c.strokeStyle='#ffffff40';c.lineWidth=1;line(c,[X(nm),302],[X(nm),307])}
     sheet.words('nm',left+wide,322,{align:'right',big:.88})
-    const first=[...lines[sign]].sort((p,q)=>q[1]-p[1])[0][0]
-    light(secret?'?':num(first,1)+' nm');energy(secret?'?':num(1239.842/first,2)+' eV')
+    const first=[...(linesOf(sign).length?lines[sign]:bands[sign]||[])].sort((p,q)=>q[1]-p[1])[0]?.[0]
+    light(secret?'?':first?num(first,1)+' nm'+(linesOf(sign).length?'':say(' (band)',' (Bande)')):'—');energy(secret?'?':first?num(1239.842/first,2)+' eV':'—')
   })
   b.clock(dt=>{t+=dt;dip+=dt*1.6;draw()},{button:false});b.tell(words());b.onEnd(()=>{})
   if(b.calm)dip=1

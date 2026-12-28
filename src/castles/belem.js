@@ -18,7 +18,8 @@ export function land(x,z,natural){
   return Math.max(-4,-.35+d*.02-(z>17?(z-17)*.12:0)-(Math.abs(x)>75?1.5:0))
 }
 
-export function build(k,ground){
+// alone: only the tower with its bastion and footbridge, for the city of Lisbon in 3D.
+export function build(k,ground,alone){
   const {person,tree,rock,boat,banner}=props(k,ground),{palm}=southern(k,ground),{roll}=k,u=k.using
   const STONE='#e2ddd0',TRIM='#ece8dd',WET='#8a8376',m=mason(k,{stone:STONE,trim:TRIM,roof:STONE,metal:'#4a4640'}),{block,arch,loose,figure}=m
   const named=(name,text,draw)=>u({item:{name,text}},draw),stone=draw=>u({ink:STONE,kind:ASHLAR},draw),lit=draw=>loose(TRIM,PLAIN,draw)
@@ -60,6 +61,8 @@ export function build(k,ground){
     TOP.forEach(([x,z],i)=>watch(x,z,.95,28.3,31.6,0,1.15,{stem:1.9,tip:1.5,look:i*90+10}));watch(.4,-15.9,1.35,29.3,32,0,1.3,{stem:.5,tip:1.6})
     // Corner turrets at the height of the rope on the landward side, with figures above them.
     for(const [[x,z],b] of [[TOWER[0],54],[TOWER[1],324]]){watch(x,z,1.25,6.9,11.2,0,1.55,{stem:2.7,tip:1.6,look:b});const a=b/57.3;figure(x+Math.sin(a)*.3,17,z-Math.cos(a)*.3,1.9,{ink:TRIM,turn:b});lit(()=>{k.cone(x+Math.sin(a)*.25,z-Math.cos(a)*.25,.1,.5,16,17,8);k.cone(x+Math.sin(a)*.25,z-Math.cos(a)*.25,.55,.1,19.2,20.6,8)})}
+    // The rhinoceros below the north-western turret: head and shoulders, worn by the weather.
+    {const [x,z]=TOWER[1],b=324/57.3,[sx,sz]=[Math.sin(b),-Math.cos(b)],q=(o,y,s=0)=>[x+sx*o-sz*s,y,z+sz*o+sx*s];loose('#c9c2b2',PLAIN,()=>{k.beam(q(-.1,3.75),q(.55,3.72),.95,.95);k.beam(q(.45,3.8),q(1,3.55),.72,.7);k.beam(q(.95,3.52),q(1.42,3.3),.5,.46);k.beam(q(1.3,3.45),q(1.52,3.95),.14,.14);for(const s of [-.26,.26]){k.beam(q(.62,4.05,s),q(.6,4.4,s*1.25),.14,.1);k.beam(q(.35,3.4,s*1.2),q(.55,2.75,s*1.2),.26,.26)}k.beam(q(-.1,2.68),q(.8,2.68),1,.16)})}
     // Balconies with two arches, twin windows and the plain window below, on three sides.
     for(const [f,c] of [[N,6.3],[W,7.2],[E,7.2]]){dark(f,c,9.7,1.15,2.5);lit(()=>arch(f,c,9.7,11.62,.6,.3,.09,10))
       const w=1.55,y=13.7;lit(()=>{for(const s of [-1.2,-.4,.4,1.2])for(let i=0;i<3;i++)block(f,c+s-.16,c+s+.16,y-1.25+i*.4,y-.83+i*.4,.35*(i+1));block(f,c-w,c+w,y-.05,y+.18,1.25);for(const [a,b] of [[-w,-w+.14],[w-.14,w]])block(f,c+a,c+b,y+.15,y+1.15,1.2,0);block(f,c-w,c+w,y+1.05,y+1.2,1.25,1.05);for(const s of [-.76,.76]){for(const [a,b,g,h] of [[-.62,.62,.52,.72],[-.1,.1,.2,1.05]])block(f,c+s+a,c+s+b,y+g,y+h,1.18,1.08);for(let j=0;j<8;j++){const a=j*.785,b=(j+1)*.785;k.beam(p3(f,c+s+Math.cos(a)*.56,y+.62+Math.sin(a)*.42,1.13),p3(f,c+s+Math.cos(b)*.56,y+.62+Math.sin(b)*.42,1.13),.09)}}
@@ -76,8 +79,11 @@ export function build(k,ground){
       for(let i=0;i<=n;i++){const q=f.at(a+i*e,o-.1);k.column(q[0],q[1],.12,12.85,15,{n:8});k.cone(q[0],q[1],.13,.27,14.85,15.12,8)}for(let i=0;i<n;i++){const v=a+(i+.5)*e,g=f.frame(v,o-.12);k.plate(g,[[-e/2,15.1],...Array.from({length:9},(_,j)=>[-Math.cos(j/8*Math.PI)*(e/2-.14),15.1+Math.sin(j/8*Math.PI)*(e/2-.14)]),[e/2,15.1],[e/2,16.4],[-e/2,16.4]],[],.3);for(let j=0;j<3;j++){const x=v+(j-1)*e*.3;for(const s of [-1,1]){k.beam(p3(f,x-s*e*.15,12.9,o-.05),p3(f,x+s*e*.15,13.7,o-.05),.08,.1)}}}
       block(f,-.1,f.long+.1,16.35,16.6,o+.12)});const q=(v,y,d)=>p3(f,v,y,d);loose(STONE,PLAIN,()=>{k.quad(q(-.1,16.6,o+.1),q(f.long+.1,16.6,o+.1),q(f.long+.1,17.4,.02),q(-.1,17.4,.02));k.polygon([q(-.1,16.6,0),q(-.1,16.6,o+.1),q(-.1,17.4,0)]);k.polygon([q(f.long+.1,16.6,o+.1),q(f.long+.1,16.6,0),q(f.long+.1,17.4,0)])});rope(f,17.5,{r:.12})
     const c=f.long/2;for(const v of [c-2.45,c+2.45]){dark(f,v,18.05,1.25,2.85);lit(()=>{arch(f,v,18.05,20.28,.66,.3,.12,10);block(f,v-.95,v+.95,17.85,18.05,.35);block(f,v-.9,v+.9,18.8,18.92,.32,.2);for(let i=0;i<6;i++)block(f,v-.85+i*.31,v-.74+i*.31,18.05,18.85,.3,.22)})}
-    lit(()=>{k.plate(f.frame(c,.05),[[-.95,18.9],[-.8,18],[0,17.75],[.8,18],[.95,18.9],[.95,20.3],[-.95,20.3]],[],.3);block(f,c-1.05,c+1.05,20.3,20.65,.35);for(let i=0;i<5;i++){const [x,z]=f.at(c-.8+i*.4,.2);k.cone(x,z,.16,.04,20.65,21.35,5)}});loose('#cfc8b9',PLAIN,()=>{block(f,c-.5,c+.5,18.35,19.9,.26);for(const [s,y] of [[0,19.5],[0,19.1],[0,18.7],[-.25,19.1],[.25,19.1]])block(f,c+s-.08,c+s+.08,y-.12,y+.12,.31)})
-    for(const v of [1.35,f.long-1.35])lit(()=>{const [x,z]=f.at(v,.55);block(f,v-.12,v+.12,18.2,18.9,.4);k.cone(x,z,.12,.3,18.4,18.8,8);k.cone(x,z,.3,.52,18.8,19.15,12);k.cone(x,z,.52,.52,19.15,19.3,12);k.cone(x,z,.52,.3,19.3,19.65,12);k.cone(x,z,.3,.05,19.65,19.85,8)})
+    lit(()=>{k.plate(f.frame(c,.05),[[-.95,18.9],[-.8,18],[0,17.75],[.8,18],[.95,18.9],[.95,20.3],[-.95,20.3]],[],.3);block(f,c-1.05,c+1.05,20.3,20.65,.35);for(let i=0;i<5;i++){const [x,z]=f.at(c-.8+i*.4,.2);k.cone(x,z,.16,.04,20.65,21.35,5)}});loose('#cfc8b9',PLAIN,()=>{block(f,c-.5,c+.5,18.35,19.9,.3)});loose('#8f897b',PLAIN,()=>{for(const [s,y] of [[0,19.5],[0,19.1],[0,18.7],[-.25,19.1],[.25,19.1]])block(f,c+s-.08,c+s+.08,y-.12,y+.12,.31)})
+    // Armillary spheres: rings for the horizon, the meridian and the slanting path of the sun around a small globe.
+    for(const v of [1.35,f.long-1.35]){const [x,z]=f.at(v,.6),y=19.35;lit(()=>{block(f,v-.12,v+.12,18,18.5,.6);k.cone(x,z,.1,.34,18.2,18.62,8);k.cone(x,z,.16,.24,y-.24,y,10);k.cone(x,z,.24,.16,y,y+.24,10);k.beam([x,y-.8,z],[x,y+1.05,z],.05)
+      const ring=(a,b,w)=>{const at=i=>{const t=i/18*2*Math.PI;return [0,1,2].map(j=>[x,y,z][j]+.64*(Math.cos(t)*a[j]+Math.sin(t)*b[j]))};for(let i=0;i<18;i++)k.beam(at(i),at(i+1),w)}
+      const [p,q]=[f.at(0,0),f.at(1,0)],u=[q[0]-p[0],0,q[1]-p[1]],n=[-u[2],0,u[0]];ring(u,n,.08);ring(u,[0,1,0],.08);ring(n,[0,1,0],.07);ring(u.map((c,j)=>c*.88+(j===1?.47:0)),n,.1)})}
     loose('#d8d4ca',PLAIN,()=>k.beam([3.4,24,-11.7],[3.4,38.5,-11.5],.14));banner(3.4,-11.5,24,{h:14.6,wide:2.8,high:1.8,ink:'#3e7d43',mark:'none'})
   })
   named(['Entrance','Eingang'],['A footbridge leads over the pool to a small drawbridge.','Ein Steg führt über das Becken zu einer kleinen Zugbrücke.'],()=>{
@@ -86,6 +92,7 @@ export function build(k,ground){
     const way=[[17.3,-21.2],[31.1,-19],[57,-41]];loose('#8a5a44',WOOD,()=>{for(let i=1;i<3;i++){const a=way[i-1],b=way[i];k.beam([a[0],3.15,a[1]],[b[0],3.15,b[1]],2.4,.16)}});loose('#4a4744',IRON,()=>{for(let i=1;i<3;i++){const f=face(way[i-1],way[i]),n=Math.round(f.long/2.2);for(const s of [-1.1,1.1]){for(const y of [3.7,4.2])k.beam(p3(f,0,y,s),p3(f,f.long,y,s),.05);for(let j=0;j<=n;j++)k.beam(p3(f,f.long*j/n,3.1,s),p3(f,f.long*j/n,4.2,s),.05);for(let j=0;j<=n;j+=2)k.beam(p3(f,f.long*j/n,-1.6,s),p3(f,f.long*j/n,3.1,s),.12)}}})
   })
 
+  if(alone===true)return
   // River, rocks, stepped bank and park.
   k.water([[-7000,3200],[7000,3200],[7000,-900],[260,-14],[120,-10],[60,-20],[60,-70],[-45,-70],[-60,-30],[-7000,-30]],0)
   loose('#cfc6b2',PAVING,()=>{for(let i=2;i<BANK.length-2;i++){const f=face(BANK[i+1],BANK[i]);for(let j=0;j<7;j++)block(f,-.3,f.long+.3,-1,.35+j*.42,-j*1.25,-j*1.25-1.35)}})
@@ -101,12 +108,12 @@ export const castle={
   stages:[[2026,['Today','Heute'],['The tower after the restoration of 1845, which added shields, balustrades and pinnacles.','Der Turm nach der Restaurierung von 1845, die Schilde, Balustraden und Fialen hinzufügte.']]],
   home:[[2,11,-6],205,9,78],cover:[[1,14,-8],208,6,62],mini:{view:[[2,10,-8],208,24,86],foot:-2},
   sights:[
-    [['Loggia over the river','Loggia über dem Fluss'],[3.2,16,-12],190,4,24],[['Our Lady and the bastion','Muttergottes und Bastion'],[1.5,11.5,-2],190,8,20],[['Balcony and corner turret','Balkon und Ecktürmchen'],[-1,14,-23],318,2,24],[['From the bank','Vom Ufer'],[2,12,-14],322,5,64],[['Shields and turrets','Schilde und Türmchen'],[4,27.5,-19],215,14,26],[['Watch turret of the bastion','Wachtürmchen der Bastion'],[-6,9.5,13],215,4,15],[['From above','Von oben'],[2,6,-6],200,52,70]
+    [['Loggia over the river','Loggia über dem Fluss'],[3.2,16,-12],190,4,24],[['Our Lady and the bastion','Muttergottes und Bastion'],[1.5,11.5,-2],190,8,20],[['Balcony and corner turret','Balkon und Ecktürmchen'],[-1,14,-23],318,2,24],[['From the bank','Vom Ufer'],[2,12,-14],322,5,64],[['Rhinoceros','Nashorn'],[-2.2,4.6,-27.8],324,8,11],[['Shields and turrets','Schilde und Türmchen'],[4,27.5,-19],215,14,26],[['Watch turret of the bastion','Wachtürmchen der Bastion'],[-6,9.5,13],215,4,15],[['From above','Von oben'],[2,6,-6],200,52,70]
   ],
   cuts:[],
   story:[['King Manuel I had the tower built to guard the mouth of the Tagus. Work ran from about 1514 to 1520, led from 1516 by Francisco de Arruda. The ships to India and Brazil sailed past here.','König Manuel I. ließ den Turm bauen, um die Mündung des Tejo zu sichern. Gebaut wurde von etwa 1514 bis 1520, ab 1516 unter Francisco de Arruda. Hier fuhren die Schiffe nach Indien und Brasilien vorbei.'],['Under a turret in the north-west sits a carved rhinoceros. The model was an animal that came to Lisbon from India. Later the tower was a prison, a customs post and a lighthouse.','Unter einem Türmchen im Nordwesten sitzt ein steinernes Nashorn. Vorbild war ein Tier, das aus Indien nach Lissabon kam. Später war der Turm Gefängnis, Zollstelle und Leuchtturm.']],
   themes:[['ã',['Castles and palaces','Burgen und Schlösser']],['i',['Spanish, Portuguese and Dutch expansion','Spanische, portugiesische und niederländische Expansion']]],
-  about:['Outlines and the main heights come from the map. Windows, turrets and ornaments follow photographs from the river, the north-west and the bastion. Carved ornament is simplified, the rhinoceros is not shown, and the rooms are left out.','Umrisse und Haupthöhen stammen aus der Karte. Fenster, Türmchen und Schmuck folgen Fotografien vom Fluss, von Nordwesten und von der Bastion. Der Bauschmuck ist vereinfacht, das Nashorn ist nicht gezeigt, und die Räume fehlen.'],
+  about:['Outlines and the main heights come from the map. Windows, turrets and ornaments follow photographs from the river, the north-west and the bastion. Carved ornament is simplified, and the rooms are left out.','Umrisse und Haupthöhen stammen aus der Karte. Fenster, Türmchen und Schmuck folgen Fotografien vom Fluss, von Nordwesten und von der Bastion. Der Bauschmuck ist vereinfacht, und die Räume fehlen.'],
   sources:[['getLISBON','https://getlisbon.com/discovering/belem-tower-the-landmark-of-lisbon/'],['OpenStreetMap','https://www.openstreetmap.org/copyright']],
   land,build
 }

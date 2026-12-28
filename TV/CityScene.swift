@@ -211,6 +211,7 @@ final class CityScene {
     private func fly(_ to:Pose) {want=to;flight=UIAccessibility.isReduceMotionEnabled ? nil:(pose,0);if flight==nil {pose=to}}
     func look(_ s:CityPlan.Sight) {
         if let first=s.first,now.year<first,let i=plan.periods.firstIndex(where:{ $0.year==plan.usual }) {choose(i)}
+        if let when=s.when,now.year != when,let i=plan.periods.firstIndex(where:{ $0.year==when }) {choose(i)}
         fly(goal(s))
     }
     /// A place of a guided story in its year, as #rome-3d?year=-44&at=12.4755,41.8950 opens it on the website.

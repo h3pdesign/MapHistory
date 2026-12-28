@@ -3,13 +3,15 @@
 import {battles} from './battles/index.js'
 import {areas} from './maps.js'
 import {links} from './links.js'
+import {app} from './app.js'
 import {records} from './records.js'
 import {normalize} from './historyPanel.js'
 import {fetch} from './files.js'
-import {castles3d} from './castles/index.js'
+import {castles3d,kindOfCastle} from './castles/index.js'
 import {regions} from './regions.js'
 import germanNames from './de.json' with {type:'json'}
 import {stories} from './stories/index.js'
+import {countries} from './countries/index.js'
 
 const pages=[
   ['Museums','Museen',links.start+'?museums','museum hall saal art kunst science wissenschaft inventions erfindungen'],
@@ -21,13 +23,20 @@ const pages=[
   ['Museum of the World Wars','Museum der Weltkriege',links.worldwars,'world war ii world war i ww1 ww2 erster zweiter weltkrieg holocaust armenians armenier resistance widerstand home front heimatfront'],['The bombing war','Der Bombenkrieg',links.worldwars+'?hall=bombing','air raids luftangriffe blitz firestorm feuersturm luftkrieg museum'],['Navies compared','Flotten im Vergleich',links.navies,'fleet marine'],['Armies compared','Armeen im Vergleich',links.armies,''],
   ['Civilisations and their technology','Kulturen und ihre Technik',links.civilisations,'writing schrift iron eisen wheel rad'],['Science and discoveries','Wissenschaft und Entdeckungen',links.science,'medicine medizin plants pflanzen animals tiere'],['Museum of inventions','Museum der Erfindungen',links.inventions,'inventors erfinder machines maschinen engines motoren computers'],['Machines at work','Maschinen in Bewegung',links.history+'?specials=running','engines motoren museum'],
   ['Museum of the Enlightenment','Museum der Aufklärung',links.aufklaerung,'aufklarung kant voltaire lessing mendelssohn philosophy philosophie'],['Schiller’s room','Schillers Zimmer',links.aufklaerung+'?schiller','rauber robbers wallenstein tell paper theatre papiertheater'],['The French Revolution: promise and deed','Die Französische Revolution: Wort und Tat',links.aufklaerung+'?revolution','georg forster mainz terror guillotine human rights menschenrechte jakobiner jacobins'],['The circle of Weimar and Jena','Der Kreis von Weimar und Jena',links.aufklaerung+'?circle','goethe schiller herder wieland romantics romantiker schlegel'],
+  ['Museum of German history','Museum der deutschen Geschichte',links.germany,'germany deutschland holy roman empire heiliges romisches reich kaiserreich weimar republic republik third reich drittes ddr gdr brd bundesrepublik wall mauer unity einheit reformation 1848'],
   ['Museum of writers','Museum der Schriftsteller',links.writers,'literature literatur poets dichter books bucher novels romane'],
   ['Museum of monks and nuns','Museum der Mönche und Nonnen',links.orders+'&orders=cards','monasteries monastery kloster orders orden'],['Museum of old maps','Museum der alten Karten',links.maps+'?all','cartography kartographie'],['Open lab','Offenes Labor',links.science+'?bench=light','experiments experimente laboratory museum'],['The great astronomers','Die großen Astronomen',links.science+'?astronomers','astronomy astronomie sky himmel museum'],
+  ['Museum of cities in 3D','Museum der Städte in 3D',links.cities,'city stadt town old town altstadt model modell table tisch rome rom paris berlin wien vienna'],
+  ['Museum of archaeological and historic sites','Museum der archäologischen und historischen Stätten',links.sites,'archaeology archaologie excavation ausgrabung ruins ruinen ground plans grundrisse temples tempel'],
+  ['Roman and Greek museum','Römisch-griechisches Museum',links.antiquity,'rome rom greece griechenland antiquity antike roman greeks romer griechen'],['How to read a Roman inscription','Wie man eine römische Inschrift liest',links.antiquity+'?hall=reading','inscriptions inschriften epigraphy epigraphik latin latein gravestone grabstein altar tombstone stele abbreviations abkurzungen dis manibus'],
+  ['Museum of Danish history','Museum der dänischen Geschichte',links.denmark,'denmark danemark vikings wikinger 1864 schleswig christian copenhagen kopenhagen'],
   ['Museum of the slave trade','Museum des Sklavenhandels',links.slavetrade,'slavery sklaverei enslaved versklavte atlantic atlantik arab islam sahara zanzibar sansibar middle passage abolition statistics statistik'],
-  ['Napoleon museum','Napoleon-Museum',links.napoleon,'bonaparte emperor kaiser marshals marschalle grande armee josephine waterloo hat hut wars of liberation befreiungskriege freiheitskriege 1813 lutzow iron cross eisernes kreuz'],
-  ['Museum of biology','Museum der Biologie',links.biology,'animals tiere dinosaurs dinosaurier anatomy anatomie human body mensch korper'],['Beginning of life','Beginn des Lebens',links.biology+'?part=life','reproduction fortpflanzung sexual intercourse geschlechtsverkehr sex pregnancy schwangerschaft birth geburt embryo fetus cycle zyklus period regel contraception verhutung womb gebarmutter penis vagina twins zwillinge'],['Museum of chemistry','Museum der Chemie',links.chemistry,'elements elemente periodic table periodensystem atoms atome chemie'],['Chemistry laboratory','Chemielabor',links.chemistry+'?part=lab','experiments experimente chemical lab labor'],['Combine elements','Elemente kombinieren',links.chemistry+'?part=mix','reactions reaktionen compounds verbindungen mix mischen what happens was passiert alloys legierungen'],['Museum of battles','Museum der Schlachten',links.battlefields,'war krieg diorama table model tischmodell tin soldiers zinnsoldaten'],['Museum of castles and palaces','Museum der Burgen und Schlösser',links.castles,'castle burg schloss palace ritter knights fortress festung 3d'],['Parts of a castle','Teile einer Burg',links.castles+'?hall=parts','keep bergfried gatehouse torhaus drawbridge zugbrucke portcullis fallgitter battlements zinnen siege belagerung'],['Compare the sizes of models','Größen von Modellen vergleichen',links.compare,'true scale side by side maßstab größenvergleich size comparison'],['Museum of rulers and historians','Museum der Herrscher und Historiker',links.rulers,'emperors consuls kaiser konsuln shoguns shogune herodotus herodot busts busten coins munzen caesar augustus roman romisch'],['Expeditions','Expeditionen',links.expeditions,'explorers entdecker journeys reisen']
+  ['Napoleon museum','Napoleon-Museum',links.napoleon,'bonaparte emperor kaiser marshals marschalle ranking rangliste battles won lost schlachten gewonnen verloren grande armee josephine waterloo hat hut wars of liberation befreiungskriege freiheitskriege 1813 lutzow iron cross eisernes kreuz'],
+  ['Museum of biology','Museum der Biologie',links.biology,'animals tiere dinosaurs dinosaurier anatomy anatomie human body mensch korper'],['Beginning of life','Beginn des Lebens',links.biology+'?part=life','reproduction fortpflanzung sexual intercourse geschlechtsverkehr sex pregnancy schwangerschaft birth geburt embryo fetus cycle zyklus period regel contraception verhutung womb gebarmutter penis vagina twins zwillinge'],['Museum of chemistry','Museum der Chemie',links.chemistry,'elements elemente periodic table periodensystem atoms atome chemie'],['Chemistry laboratory','Chemielabor',links.chemistry+'?part=lab','experiments experimente chemical lab labor'],['Combine elements','Elemente kombinieren',links.chemistry+'?part=mix','reactions reaktionen compounds verbindungen mix mischen what happens was passiert alloys legierungen'],['Museum of battles','Museum der Schlachten',links.battlefields,'war krieg diorama table model tischmodell tin soldiers zinnsoldaten'],['Museum of castles and palaces','Museum der Burgen und Schlösser',links.castles,'castle burg schloss palace ritter knights fortress festung 3d'],['Parts of a castle','Teile einer Burg',links.castles+'?hall=parts','keep bergfried gatehouse torhaus drawbridge zugbrucke portcullis fallgitter battlements zinnen siege belagerung'],['Compare the sizes of models','Größen von Modellen vergleichen',links.compare,'true scale side by side maßstab größenvergleich size comparison'],['Museum of rulers and historians','Museum der Herrscher und Historiker',links.rulers,'emperors consuls kaiser konsuln shoguns shogune herodotus herodot busts busten coins munzen caesar augustus roman romisch'],['Expeditions','Expeditionen',links.expeditions,'explorers entdecker journeys reisen'],
+  // Requests are for the website only.
+  ...app?[]:[['Request an exhibit','Exponat wünschen',links.request,'wish wunsch suggest vorschlagen vorschlag missing fehlt add hinzufugen feedback']]
 ]
-const also={ľ:'longitude navigation chronometer harrison greenwich prime meridian nullmeridian laengengrad breitengrad seeuhr zeitball',ť:'global trade handel container slave trade sklavenhandel silk road seidenstrasse columbian exchange kolumbianischer austausch',2:'world war ii ww2',1:'world war i ww1',R:'roman empire romisches reich rome rom',G:'ancient greece griechenland',V:'vikings wikinger',E:'pharaohs pharaonen'}
+const also={ű:'archaeology excavation dig ausgrabung grabung fundort fundstaette ruins ruinen prehistory vorgeschichte steinzeit stone age hoehlen caves rock art felsbilder early humans urmenschen',ľ:'longitude navigation chronometer harrison greenwich prime meridian nullmeridian laengengrad breitengrad seeuhr zeitball',ť:'global trade handel container slave trade sklavenhandel silk road seidenstrasse columbian exchange kolumbianischer austausch',2:'world war ii ww2',1:'world war i ww1',R:'roman empire romisches reich rome rom',G:'ancient greece griechenland',V:'vikings wikinger',E:'pharaohs pharaonen'}
 // Ships are often searched with the prefix of their navy, which the register leaves out.
 const prefixes={britain:'hms',england:'hms',usa:'uss',germany:'sms kms'}
 const entry=(names,note,to,more='')=>({names,note,to,words:normalize([...names,more].join(' '))})
@@ -42,7 +51,7 @@ export const sources=[
     ...areas.filter(a=>a.id!=='A').map(a=>entry(a.name,['Theme with map and events','Thema mit Karte und Ereignissen'],'#history?area='+a.id,also[a.id])),
     ...stories.map(s=>entry(s.name,['Guided story','Geführte Geschichte'],links.story+'?id='+s.id,'story geschichte tour')),
     ...regions.map(r=>entry([r.name,germanNames[r.name]||r.name],['Old maps in 3D','Alte Karten in 3D'],links.maps+'?region='+r.id,r.maps.map(m=>m.name+' '+m.maker).join(' '))),
-    ...castles3d.map(c=>entry(c.name,c.list==='monasteries'?['Monastery in 3D','Kloster in 3D']:['Castle in 3D','Burg in 3D'],c.link,c.place.join(' '))),
+    ...castles3d.map(c=>entry(c.name,kindOfCastle(c),c.link,c.place.join(' '))),
     ...pages.map(([en,de,to,more])=>entry([en,de],['Section','Bereich'],to,more))]},
   {id:'events',name:['Events','Ereignisse'],load:async()=>(await records()).map(r=>({names:[r[9],r[10]],note:both(bce(r[0]),[r[7],r[8]]),to:'#history?event='+encodeURIComponent(r[0]+' '+r[9])+'&found',words:r.text,weight:r[4],loose:true}))},
   {id:'battles',name:['Battles in 2D and 3D','Schlachten in 2D und 3D'],load:async()=>battles.map(b=>entry(b.name,both(b.date,b.place),'#'+b.id,[...b.place,...b.sides,b.year,'battle schlacht'].join(' ')))},
@@ -92,6 +101,15 @@ export const sources=[
   {id:'slavetrade',name:['Museum of the slave trade','Museum des Sklavenhandels'],async load(){
     const {pieces}=await import('./slaveTradeMuseum/halls.js')
     return [...pieces.values()].map(p=>entry(p.name,p.role||p.what||both(p.painter,p.year),links.slavetrade+'?piece='+p.id,'slave trade sklavenhandel'))
+  }},
+  {id:'sites',name:['Archaeological and historic sites','Archäologische und historische Stätten'],async load(){
+    const {sites}=await import('./siteMuseum/halls.js')
+    return [...sites.values()].map(s=>entry(s.name,both(['Ground plan','Grundriss'],s.land),links.sites+'?site='+s.id,'excavation ausgrabung museum'))
+  }},
+  // The exhibits of the museums of a country's history.
+  {id:'countries',name:['Museums of a country’s history','Museen zur Geschichte eines Landes'],async load(){
+    const all=await Promise.all(Object.entries(countries).map(async([id,{title,load}])=>(await load()).default.works.map(w=>entry(w.name,title,links[id]+'?piece='+w.id,typeof w.year==='string'?w.year:w.year.join(' ')))))
+    return all.flat()
   }},
   {id:'aufklaerung',name:['Museum of the Enlightenment','Museum der Aufklärung'],async load(){
     const [{works},{plays,poems},{load}]=await Promise.all([import('./enlightenmentMuseum/halls.js'),import('./enlightenmentMuseum/schillerTexts.js'),import('./enlightenmentMuseum/people.js')]),{journeys,people}=await load(),two=pair=>[pair[0],pair[1]||pair[0]]

@@ -327,11 +327,11 @@ Early Arabic accounts were written down generations later and often disagree by 
 
 ## Viking Age
 
-**750–1100 · Viking Age** appears by itself when you choose **Viking Age**. It shows 128 sites from Newfoundland to the lower Volga, over borders for 15 dates between 800 and 1090: trading towns, ring forts and camps, ship graves, rune stones, assembly places, farms, hoards and monasteries that were raided. Each kind has its own sign. From afar only the leading places appear, the others follow as you come closer. Every site has a card with its story and a source.
+**750–1100 · Viking Age** appears by itself when you choose **Viking Age**. It shows 199 sites from Newfoundland to the lower Volga, over borders for 15 dates between 800 and 1090: trading towns, ring forts and camps, ship graves, rune stones, assembly places, farms, hoards and monasteries that were raided. Each kind has its own sign. From afar only the leading places appear, the others follow as you come closer. Every site has a card with its story and a source.
 
 Colours tell apart the Danes, the Norwegians, the Svear and Götar, the Rus’ and the Norse lands overseas. Neighbours stay pale. Three groups of routes show at once: trade across the Baltic, the Rus’ on the way to Constantinople and the last army against King Alfred. The others follow when you choose them or a shorter time. Longer voyages, such as those to Vinland, Seville or Baghdad, are told in [Discovering the World](expeditions.md).
 
-- Sites: `data/viking-places.txt`, each with its own source. Most come from [Lex](https://lex.dk), the Danish national encyclopedia, from museums and from the World Heritage Centre. Positions were compared with [Wikidata](https://www.wikidata.org) (CC0).
+- Sites: `data/viking-places.txt`, each with its own source. Most come from [Lex](https://lex.dk), the Danish national encyclopedia, from museums and from the World Heritage Centre. Positions were compared with [Wikidata](https://www.wikidata.org) (CC0). Many hoards are known only by their village or farm; they stand there, not at the exact find spot.
 - Borders: [Cliopatria 0.2.2](https://doi.org/10.5281/zenodo.24518977), Seshat, CC BY 4.0, with corrections and additions in `scripts/vikings.py`. Coasts: [Natural Earth](https://www.naturalearthdata.com), public domain.
 - Routes: `data/campaigns/vikings.txt`. The years 892 to 896 follow the [Anglo-Saxon Chronicle](https://avalon.law.yale.edu/medieval/ang09.asp), the Rhineland [The Viking Network](https://www.viking.no/the-viking-travels/vikings-in-the-low-countries-the-netherlands-and-belgium/), King Olaf [Store norske leksikon](https://snl.no/Olav_den_hellige), King Magnus [Seán Duffy](https://www.ssns.org.uk/wp-content/uploads/2019/10/04_Duffy_Man_2002_pp_53-61.pdf). The course between the named places is approximate.
 - Events: `data/chronology-vikings.txt`, each with its own source.
@@ -731,7 +731,7 @@ Build: `python3 scripts/gothic.py`, then `scripts/campaigns.py`, `scripts/histor
 
 ## Castles and palaces
 
-**860 to today · Castles and palaces** appears by itself when you choose **Castles and palaces**. It shows 522 castles and palaces: the Loire, Denmark, Germany and the Rhine from Vaduz to Wijk bij Duurstede in most detail, the castles of the crusaders with their neighbours, and the best known ones of the rest of Europe. The sign of each follows the timeline, from castle to palace, fortress or ruin, and the legend switches each state on and off. The most famous show from afar, the others as you zoom in. Where castles stand close together, the neighbours keep their signs over an open plan. A card gives the dates and a short history.
+**860 to today · Castles and palaces** appears by itself when you choose **Castles and palaces**. It shows 577 castles and palaces: the Loire, Denmark, Germany and the Rhine from Vaduz to Wijk bij Duurstede in most detail, the castles of the crusaders with their neighbours, the great fortresses of the Caribbean, and the best known ones of the rest of Europe. The sign of each follows the timeline, from castle to palace, fortress or ruin, and the legend switches each state on and off. The most famous show from afar, the others as you zoom in. Where castles stand close together, the neighbours keep their signs over an open plan. A card gives the dates and a short history.
 
 516 of them have a ground plan, opened from the card, from the list of city plans or by zooming in. 509 plans are drawn for this theme, with walls, towers, halls, moats, water and gardens. 27 of them, such as the Tower of London, the Louvre and the Alhambra, lie on the plan of their town and replace its simpler outline from close up. Versailles and Krak des Chevaliers have older plans of their own, the Escorial and Tomar have older plans too, the two forts of Malta lie on the plan of Valletta, and the Valkhof lies on the plan of Nijmegen. The region has 52 events of its own and shares 39 with other themes.
 
@@ -744,6 +744,8 @@ The castles of Bavaria come from the official open survey instead: closed bodies
 The castles of Denmark have no open survey that can be read without a key. They take their outlines from OpenStreetMap and are drawn by hand after photographs, heights included; each file says how exact they are. Parts they share, such as stepped gables, copper spires and moats, stand in `src/castles/nordic.js`.
 
 Castles in Scotland stand on the [Scottish Public Sector LiDAR](https://registry.opendata.aws/scottish-lidar/), Open Government Licence v3.0, a laser scan with a height every 50 cm; Caernarfon, Harlech and Beaumaris on the [Welsh Government LiDAR](https://datamap.gov.wales/maps/lidar-viewer/) of 2020 to 2023, same licence, with a height every metre; the Tower of London, Windsor, Dover, Warwick, Bamburgh and Alnwick on the [LiDAR Composite](https://environment.data.gov.uk/survey) of the Environment Agency of 2022, same licence, also every metre. Trim, Bunratty and Blarney in Ireland have no scan yet that could be read: heights near them are estimated from photographs (`rise` in the `scan` line of the castle), the land further out comes from Copernicus. Walls and roofs are drawn by hand on it; `scripts/castle_lidar.py` adds the rock, the trees and the houses of the town.
+
+The two castles of San Juan in Puerto Rico are read from the points of a laser scan of the [U.S. Geological Survey](https://coast.noaa.gov/digitalcoast/) of 2018, public domain, about half a metre apart, which show every gun opening. Walls, moats and breastworks are drawn by hand on it with `src/castles/bastions.js`.
 
 - Castles: `data/castles.txt`, points of those without a plan of their own: `data/castles-points.txt`.
 - Outlines: buildings, walls, water, gardens and paths of [OpenStreetMap](https://www.openstreetmap.org/copyright) through [Overture Maps](https://docs.overturemaps.org/attribution/), release 2026-12-16.0, ODbL.
@@ -1791,6 +1793,17 @@ Choose **Finding the longitude** as the region for the search from Hipparchus to
 - Points lie on the water where the fleets met, for many battles only roughly. A few stand on what is land today, because the water has silted up or was drained, such as the Haarlemmermeer and the Zwin at Damme.
 - Days follow the Gregorian calendar from 1582 on, those in the Baltic only from 1700 on. Numbers of ships and dead often differ between sources.
 - Thin: South-East Asia, India and Africa before 1500, East Asia before 1100, and the Byzantine and Arab war at sea. The place is approximate for the mouths of the Nile, Sapriportis, Curicta, Thasos, Huangtiandang and the battles between Venice and the Ottomans.
+
+## Archaeological sites
+
+**Archaeological sites** have a spade as their sign, a colour and a line of their own on the timeline. Choose the region to see them all, from the first drawing at Blombos to Thimlich Ohinga. Every site also keeps the regions of its place, so it shows on the maps of its land and time.
+
+[chronology-archaeology.txt](../data/chronology-archaeology.txt) holds the sites that were missing before, with a text of their own: what the place is, when it was used, what was found and by whom. Some 60 events that were already in the database, such as Göbekli Tepe, Mohenjo-daro or Sutton Hoo, carry the mark `ű` as well.
+
+- Sources: every event links to the page it follows, most of all the [World Heritage List](https://whc.unesco.org/en/list/) of UNESCO, then museums, universities, journals and encyclopedias. Coordinates were compared with [Wikidata](https://www.wikidata.org/) (CC0).
+- Ten sites have a plan of their own: Arkaim, Biskupin, Pömmelte, Gla, Caral, Tiwanaku, Great Zimbabwe, Sigiriya, Prambanan with Sewu, and Borobudur. Surveyed remains come from OpenStreetMap. Arkaim and Biskupin are rebuilt from the measurements of their excavations, with houses that are all alike. The head of each file in [data/plans](../data/plans) names its sources and what is assumed. **Places** also lists the plans of the ancient cities of Egypt, Mesopotamia, Persia and the Americas. Four of them show old plans and views of 1844 to 1892 beside them, from books in the Internet Archive that are free of copyright.
+
+**Limits.** The year is that of the site, mostly the start or the best time of a long span. Finds older than about 71,000 BCE stand at the year of their discovery, because the timeline does not reach that far. Rock art spread over a whole region has one point for all of it. Thin: Oceania, West Africa and the Amazon.
 
 ## Ancient shipwrecks
 

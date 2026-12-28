@@ -3,6 +3,7 @@ import {OrbitControls} from 'three/addons/controls/OrbitControls.js'
 import {createElement,X,Info,Play,Pause,Sunrise,Sun,Sunset,Moon} from 'lucide'
 import {language,onLanguage} from './i18n.js'
 import {stands,unpack} from './plans.js'
+import {openLink} from './links.js'
 import {free,read,write} from './vectorMap.js'
 import {dragMoves,trackpad} from './trackpad.js'
 import {cityTrees} from './cityTrees.js'
@@ -10,7 +11,7 @@ import {demCredit} from './export.js'
 import {still} from './flow.js'
 import {haze as haze_,lampsOf,lights,pondOf,shine,skyOf,sunAt,water} from './cityLight.js'
 import {fieldsOf,readTown} from './cityTown.js'
-import {Mesh,hex,aqueduct,area,areas,along,bridge,colours,frame,house,houses,inside,lid,models,person,random,rider,wall} from './cityModel.js'
+import {Mesh,hex,aqueduct,area,areas,along,bridge,colours,frame,house,houses,inside,lid,models,person,WATER,random,rider,wall} from './cityModel.js'
 import {sureMark} from './certainty.js'
 import {fronts} from './parisHouses.js'
 import './cityView.css'
@@ -469,12 +470,14 @@ function geometry(mesh,keep){
 }
 
 /** The models, sights and years of a city. */
-export const cityFile=async id=>(await ({rome:()=>import('./rome3d.js'),paris:()=>import('./paris3d.js'),athens:()=>import('./athens3d.js'),dresden:()=>import('./dresden3d.js')})[id]())[id+'3d']
+export const cityFile=async id=>(await ({rome:()=>import('./rome3d.js'),paris:()=>import('./parisAges.js'),athens:()=>import('./athens3d.js'),dresden:()=>import('./dresden3d.js'),berlin:()=>import('./berlin3d.js'),lisbon:()=>import('./lisbon3d.js'),kassel:()=>import('./kassel3d.js'),munich:()=>import('./munich3d.js'),flensburg:()=>import('./flensburg3d.js'),frankfurt:()=>import('./frankfurt3d.js'),vienna:()=>import('./vienna3d.js'),prague:()=>import('./prague3d.js'),weimar:()=>import('./weimar3d.js'),jena:()=>import('./jena3d.js')})[id]())[id+'3d']
 /**
  * Shows a city in 3D over the map in `host`. from is the place, scale and direction of the map, or null for the whole
  * city; setYear(year) moves the timeline, turned(degrees) reports how far the view is turned, ready() that it stands.
+ * A city with `ages` has a town, models and sights for each of them, as in src/parisAges.js. The years between have no view.
  */
-export function openCity({host:map,id,city,year,from,setYear,turned,ready}){
+export function openCity({host:map,id,city:whole,year,from,setYear,turned,ready}){
+  const {span,periods}=whole,ages=whole.ages||[whole],ageOf=y=>ages.findLast(a=>a.span[0]<=y)||ages[0]
   const el=document.createElement('section'),icon=i=>createElement(i).outerHTML
   el.id='city3d'
   el.innerHTML=`<div class="cityScene"><canvas class="cityNames"></canvas><p class="cityWait" role="status"></p>
@@ -482,12 +485,15 @@ export function openCity({host:map,id,city,year,from,setYear,turned,ready}){
       <div class="cityFoot"><section class="cityCard" hidden aria-live="polite"><button class="icon" data-hide>${icon(X)}</button><h2></h2><p class="cityDates"></p><p></p><p></p></section>
       <div class="cityLine"><p class="cityYear"></p><div class="cityLight" role="group"><input type="range" min="0" max="24" step=".25"><output></output></div></div></div>
       <section class="cityAbout" hidden></section><section class="cityKnown" hidden></section></div>
-    <div class="cityTime"><button class="icon" data-play></button><output></output><input type="range" min="${city.span[0]}" max="${city.span[1]}" step="1"><div class="cityPeriods"></div></div>`
+    <div class="cityTime"><button class="icon" data-play></button><output></output><input type="range" min="${span[0]}" max="${span[1]}" step="1"><div class="cityPeriods"></div></div>`
   map.append(el)
   const q=s=>el.querySelector(s),host=q('.cityScene'),names=q('.cityNames'),card=q('.cityCard'),about=q('.cityAbout'),slider=q('.cityTime input'),wait=q('.cityWait'),sights=q('.citySights'),info=q('[data-info]'),play=q('[data-play]')
-  const within=next=>Math.max(city.span[0],Math.min(city.span[1],next))||1
+  const within=next=>{
+    const y=Math.max(span[0],Math.min(span[1],next))||1,{span:[,last]}=ageOf(y),after=ages.find(a=>a.span[0]>y)?.span[0]
+    return y<=last?y:y-last<after-y?last:after
+  }
   // What is known of the houses: they take the colours of city.known, and a list says what each means and how many there are.
-  const kinds=city.known||[]
+  let city=ageOf(within(year)),kinds=city.known||[]
   const key=q('.cityKnown'),known=document.createElement('button')
   known.setAttribute('aria-pressed','false')
   known.onclick=()=>{const on=key.hidden;known.setAttribute('aria-pressed',String(on));key.hidden=!on;world?.tell(on&&kinds.map(k=>k[0]));shares()}
@@ -518,13 +524,13 @@ export function openCity({host:map,id,city,year,from,setYear,turned,ready}){
   q('[data-hide]').onclick=()=>{card.hidden=true}
   info.onclick=()=>{about.hidden=!about.hidden;info.setAttribute('aria-expanded',String(!about.hidden))}
   function dates(){
-    const german=Number(language==='de'),beyond=asked>city.span[1]?t(' · the 3D view ends here',' · hier endet die 3D-Ansicht'):asked<city.span[0]?t(' · the 3D view begins here',' · hier beginnt die 3D-Ansicht'):''
+    const german=Number(language==='de'),beyond=asked>span[1]?t(' · the 3D view ends here',' · hier endet die 3D-Ansicht'):asked<span[0]?t(' · the 3D view begins here',' · hier beginnt die 3D-Ansicht'):asked&&asked!==year?t(` · no 3D view for ${asked}`,` · keine 3D-Ansicht für ${asked}`):''
     q('.cityYear').textContent=`${city.name[german]} ${t('around','um')} ${dated(year)}${beyond}`
     q('.cityTime output').textContent=dated(year)
     slider.value=year
     slider.setAttribute('aria-valuetext',dated(year))
-    slider.style.setProperty('--pct',(year-city.span[0])/(city.span[1]-city.span[0])*100+'%')
-    ;[...q('.cityPeriods').children].forEach((b,i)=>b.setAttribute('aria-pressed',String(city.periods[i][0]===year)))
+    slider.style.setProperty('--pct',(year-span[0])/(span[1]-span[0])*100+'%')
+    ;[...q('.cityPeriods').children].forEach((b,i)=>b.setAttribute('aria-pressed',String(periods[i][0]===year)))
   }
   const title=(b,text)=>{b.title=text;b.setAttribute('aria-label',text)}
   const make=(text,action)=>{const b=document.createElement('button');b.textContent=text;b.onclick=action;return b}
@@ -535,9 +541,9 @@ export function openCity({host:map,id,city,year,from,setYear,turned,ready}){
     title(play,playing?'Pause':t('Play the development','Entwicklung abspielen'))
     glow.setAttribute('aria-label',t('Time of day','Tageszeit'));clock_.setAttribute('aria-label',t('Hour','Uhrzeit'));[...glow.querySelectorAll('button')].forEach((b,i)=>title(b,t(...hours[i].slice(2))))
     known.textContent=t('Which houses are known?','Welche Häuser sind belegt?');shares()
-    q('.cityPeriods').replaceChildren(...city.periods.map(([y,name])=>make(t(...name)+' · '+dated(y),()=>choose(y))))
+    q('.cityPeriods').replaceChildren(...periods.map(([y,name])=>make(t(...name)+' · '+dated(y),()=>choose(y))))
     sights.replaceChildren(info,sureMark('city','reconstructed',['The ground plans come from the plan of the city. Most heights are estimated, and columns, windows and roofs follow what was usual, not a survey. The card of a building says where its height comes from.','Die Grundrisse stammen aus dem Plan der Stadt. Die meisten Höhen sind geschätzt, Säulen, Fenster und Dächer folgen dem Üblichen, nicht einer Vermessung. Woher seine Höhe stammt, sagt die Karte eines Gebäudes.']),...city.known?[known]:[],...city.sights.map(([name,lon,lat,far,turn,first=-Infinity])=>make(t(...name),()=>{
-      if(year<first)choose(city.usual)
+      if(city.dated){if(first>0&&year!==first)choose(first)}else if(year<first)choose(city.usual)
       world?.look(lon,lat,far,turn)
     })))
     wait.textContent=t('Building the city…','Die Stadt entsteht …')
@@ -553,15 +559,15 @@ export function openCity({host:map,id,city,year,from,setYear,turned,ready}){
   }
   function choose(next){pause();setYear(next)}
   function step(){
-    const next=city.periods.find(([y])=>y>year)
+    const next=periods.find(([y])=>y>year)
     if(next)setYear(next[0])
-    if(!next||next===city.periods.at(-1))pause()
+    if(!next||next===periods.at(-1))pause()
   }
   play.onclick=()=>{
     if(playing)return pause()
     playing=setInterval(step,5400)
     play.replaceChildren(createElement(Pause));title(play,'Pause')
-    if(year>=city.periods.at(-1)[0])setYear(city.periods[0][0])
+    if(year>=periods.at(-1)[0])setYear(periods[0][0])
     else step()
   }
   pause()
@@ -573,13 +579,29 @@ export function openCity({host:map,id,city,year,from,setYear,turned,ready}){
     el.classList.add('failed')
     wait.textContent=t('The 3D view could not be opened. It needs WebGL 2.','Die 3D-Ansicht ließ sich nicht öffnen. Sie braucht WebGL 2.')
   }
-  Promise.all([Promise.all([read('plans/'+id),city.town&&readTown(id,city)]),fetch('./'+city.ground.file).then(r=>{if(!r.ok)throw Error(city.ground.file);return r.arrayBuffer()}),new Promise(r=>setTimeout(r,30))]).then(([[plan,town],buffer])=>{
-    if(done)return
-    world=scene({city,items:unpack(town?town.join(plan.items):plan.items,plan.unit),town,buffer,host,names,year:()=>year,show,from,turned})
-    wait.hidden=true
-    el.classList.add('ready')
-    ready()
-  }).catch(failed)
+  // stand: the view of the age before, which the next one keeps.
+  function load(stand){
+    const mine=city
+    return Promise.all([Promise.all([read('plans/'+id),mine.town&&readTown(mine.town_||id,mine)]),fetch('./'+mine.ground.file).then(r=>{if(!r.ok)throw Error(mine.ground.file);return r.arrayBuffer()}),new Promise(r=>setTimeout(r,30)),mine.load?.()]).then(([[plan,town],buffer])=>{
+      if(done||mine!==city)return
+      world=scene({city,items:unpack(town?town.join(city.moved?plan.items.filter(i=>!city.moved.includes(`${i[5]}|${i[2]}`)):plan.items):plan.items,plan.unit),town,buffer,host,names,year:()=>year,show,from,stand,turned})
+      if(clock_.value!=world.hour())world.shine(Number(clock_.value))
+      wait.hidden=true
+      el.classList.add('ready')
+      if(!key.hidden)world.tell(kinds.map(k=>k[0]))
+      shares()
+      if(!stand)ready()
+    }).catch(failed)
+  }
+  let held
+  function change(){
+    city=ageOf(year);kinds=city.known||[]
+    held=world?.held()||held
+    world?.dispose();world=null
+    card.hidden=true;wait.hidden=false
+    labels();load(held)
+  }
+  load()
   function show(item){
     card.hidden=!item
     if(!item)return
@@ -594,10 +616,12 @@ export function openCity({host:map,id,city,year,from,setYear,turned,ready}){
         high.append(Object.assign(document.createElement('a'),{textContent:source[0],href:source[1],target:'_blank',rel:'noopener'}))
       }else high.append(t(`About ${metres} m high, estimated`,`Etwa ${metres} m hoch, geschätzt`))
     }
+    // A building that the castle museum shows with all its land.
+    if(item.more?.castle)high.append(high.childNodes.length?' · ':'',Object.assign(document.createElement('button'),{className:'cityMuseum',textContent:t('See it with its park','Mit seinem Park ansehen'),onclick:()=>openLink('#castles?castle='+item.more.castle)}))
   }
   let building
   return {
-    id,city,
+    id,get city(){return city},
     get ready(){return Boolean(world)},
     // The year of the plan, which may lie outside the years in 3D.
     sync(next){
@@ -606,12 +630,15 @@ export function openCity({host:map,id,city,year,from,setYear,turned,ready}){
       const before=year
       year=within(next)
       dates()
-      if(year===before||!world)return
-      clearTimeout(building);building=setTimeout(()=>{world.build();shares()},120)
+      if(year===before)return
+      if(ageOf(year)!==city){clearTimeout(building);return change()}
+      if(!world)return
+      clearTimeout(building);building=setTimeout(()=>{world?.build();shares()},120)
     },
     has:(lon,lat)=>{const {west,south,east,north}=city.ground;return lon>west&&lon<east&&lat>south&&lat<north},
     look:(lon,lat)=>world?.look(lon,lat,650),
     home:()=>world?.home(),zoom:k=>world?.zoom(k),north:()=>world?.north(),
+    parts:()=>world?.parts(),
     // Centre, scale and direction of the map that shows the same.
     eye:()=>world?.eye(),
     // Turns back to a map seen from above. then() gets its centre, pixels per metre and direction.
@@ -626,7 +653,7 @@ export function openCity({host:map,id,city,year,from,setYear,turned,ready}){
   }
 }
 
-function scene({city,items,town,buffer,host,names,year,show,from,turned}){
+function scene({city,items,town,buffer,host,names,year,show,from,stand,turned}){
   // A city can bring houses of its own, drawn with the same arguments as house() in cityModel.js.
   const drawHouse=city.house||house,drawPerson=city.person||person
   const {ground}=city,k=Math.cos((ground.south+ground.north)/360*Math.PI)*METRES,lon0=(ground.west+ground.east)/2,lat0=(ground.south+ground.north)/2
@@ -649,18 +676,26 @@ function scene({city,items,town,buffer,host,names,year,show,from,turned}){
     }
     if(city.groves?.test(item.name[0]))item.kind='o'
   }
-  const river=items.find(i=>i.kind==='h'&&i.name[0]===(city.water??'Tiber')&&i.parts.length)
+  // A river whose bank was moved has an outline for each time. That of today cuts the streets.
+  const rivers=items.filter(i=>i.kind==='h'&&i.name[0]===(city.water??'Tiber')&&i.parts.length)
+  let river=rivers.find(i=>i.row[3]===null)||rivers[0]
   // The river can have no name in the plan. Then the city gives it, with its place.
-  if(river&&city.waterName)Object.assign(river,{name:city.waterName,spot:place(...city.waterAt)})
+  if(city.waterName)for(const item of rivers)Object.assign(item,{name:city.waterName,spot:place(...city.waterAt)})
   // Streets of today that cross the river where no bridge stood in these years.
-  if(city.timed&&river){
-    const wet=([x,z])=>river.parts.some(p=>inside(p.ring,x,z)),named=new RegExp(city.bridges)
-    for(const item of items)if(item.kind==='r'&&!named.test(item.name[0]))item.ways=item.ways.flatMap(way=>{
-      const parts=[[way[0]]]
-      way.slice(1).forEach((b,i)=>{const a=way[i];if([.25,.5,.75].some(t=>wet([a[0]+t*(b[0]-a[0]),a[1]+t*(b[1]-a[1])])))parts.push([b]);else parts.at(-1).push(b)})
+  const streets_=city.timed?items.filter(i=>i.kind==='r'&&!new RegExp(city.bridges).test(i.name[0])).map(i=>[i,i.ways]):[]
+  const cut=()=>{
+    if(!river)return
+    const wet=([x,z])=>river.parts.some(p=>inside(p.ring,x,z))
+    for(const [item,ways] of streets_)item.ways=ways.flatMap(way=>{
+      const parts=[wet(way[0])?[]:[way[0]]]
+      way.slice(1).forEach((b,i)=>{
+        const a=way[i],n=Math.ceil(Math.hypot(b[0]-a[0],b[1]-a[1])/20)
+        for(let k=1;k<=n;k++){const p=[a[0]+k/n*(b[0]-a[0]),a[1]+k/n*(b[1]-a[1])];if(wet(p)){if(parts.at(-1).length)parts.push([])}else if(k===n||!parts.at(-1).length||wet([p[0]+(b[0]-a[0])/n,p[1]+(b[1]-a[1])/n]))parts.at(-1).push(p)}
+      })
       return parts.filter(p=>p.length>1)
     })
   }
+  cut()
   const phone=Math.min(innerWidth,innerHeight)<700
 
   const renderer=new T.WebGLRenderer({antialias:true,powerPreference:'high-performance'}),canvas=renderer.domElement
@@ -670,7 +705,8 @@ function scene({city,items,town,buffer,host,names,year,show,from,turned}){
   canvas.tabIndex=0
   const world=new T.Scene();world.fog=new T.Fog(air,...city.fog||[5500,19000])
   const hemisphere=new T.HemisphereLight('#cfe0f5','#9c8763',1.45),light={...lights(),level_:{value:city.river??0}},lamps=lampsOf(light),pond=!phone&&river&&pondOf(light,city.river)
-  world.add(hemisphere,skyOf(light,soil),lamps.group)
+  const sky=skyOf(light,soil)
+  world.add(hemisphere,sky,lamps.group)
   const woods=cityTrees(renderer,light,phone);world.add(woods.group)
   const sun=new T.DirectionalLight('#ffefd6',3.3),bounce=new T.DirectionalLight,aim=light.toSun.value
   let hour=city.hour??15
@@ -740,7 +776,7 @@ function scene({city,items,town,buffer,host,names,year,show,from,turned}){
   // The river beyond the fine ground.
   if(town?.river){
     const water=new Mesh()
-    for(const rings of town.river)lid(water,{ring:rings[0],holes:rings.slice(1)},city.river+1.2,'river')
+    for(const rings of town.river)lid(water,{ring:rings[0],holes:rings.slice(1)},city.river+1.2,'river',1,WATER)
     world.add(new T.Mesh(geometry(water),plaster))
   }
   // Where the gardens around the houses lie, at one point in 20 metres.
@@ -821,6 +857,7 @@ function scene({city,items,town,buffer,host,names,year,show,from,turned}){
     // Raised walks on both sides of a roadway of dark stone. From afar both blend into one tone.
     for(const item of roads)line_(item.ways,near?'#ddd0b0':'#c9bda2',wide(item.rank)+(near?1:0))
     if(city.timed&&river){fill(ringsOf(river),colours.river);line_(ringsOf(river).map(r=>[...r,r[0]]),colours.river,7)}
+
     if(near){
       const inView=(x,z)=>x>x0-3&&z>z0-3&&(x-x0)*s<paint.canvas.width+3*s&&(z-z0)*s<paint.canvas.height+3*s
       for(const item of roads)line_(item.ways,'#80755f',wide(item.rank)*.7+.5)
@@ -907,7 +944,9 @@ function scene({city,items,town,buffer,host,names,year,show,from,turned}){
     for(const item of now)item.bridge=item.kind==='r'&&crossing.test(item.name[0])
     const grounds=now.filter(i=>i.kind==='g'),town_=town?null:(grounds.filter(g=>g.parts[0]&&inside(g.parts[0].ring,...heart)).at(-1)||grounds.at(-1))?.parts[0]?.ring
     land.reset()
-    if(city.form)land.form(city.form,{place,year:y0})
+    const now_=rivers.find(i=>stands(i.row,y0))||river
+    if(now_!==river){river=now_;cut()}
+    if(city.form)land.form(city.form,{place,year:y0,river})
     // Large sites are levelled first, so that a temple stands on the terrace of its court.
     for(const item of now)if(item.more.stages)item.model.height=(item.more.stages.find(([until])=>y0<until)||[0,item.more.full??=item.model.height])[1]
     const built=now.filter(i=>i.parts.length&&!'ghoij'.includes(i.kind)&&i.model.kind!=='none')
@@ -1010,11 +1049,11 @@ function scene({city,items,town,buffer,host,names,year,show,from,turned}){
       plant(x,z,h)
     }
     // People on streets and squares and before the houses. They only show how large everything is.
-    const luck=random(29),walk=(x,z)=>{if(luck()<.8)people.push([x,z,luck(),floor(x,z)])}
+    const luck=random(29),moved=rivers.length>1&&river,walk=(x,z)=>{if(luck()<.8&&!(moved&&moved.parts.some(p=>inside(p.ring,x,z))))people.push([x,z,luck(),floor(x,z)])}
     people=[];manner=style
     for(const item of now){
       if(item.kind==='r')for(const way of item.bridge?[]:item.ways)for(const [x,z,ux,uz] of along(way,11)){const b=(luck()-.5)*wide(item.rank)*1.1,a=luck()*9;walk(x+a*ux-b*uz,z+a*uz+b*ux)}
-      else if(item.kind==='a'&&item.parts.length&&(item.model.kind==='none'||item.more.people)){const {ring}=item.parts[0],a=frame(ring);for(let i=0;i<Math.min(260,a.l*a.w/70);i++){const x=a.x+(luck()-.5)*a.l,z=a.z+(luck()-.5)*a.l;if(inside(ring,x,z))walk(x,z)}}
+      else if(item.kind==='a'&&item.parts.length&&(item.model.kind==='none'||item.more.people)){const {ring,holes=[]}=item.parts[0],a=frame(ring);for(let i=0;i<Math.min(260,a.l*a.w/70);i++){const x=a.x+(luck()-.5)*a.l,z=a.z+(luck()-.5)*a.l;if(inside(ring,x,z)&&!holes.some(h=>inside(h,x,z)))walk(x,z)}}
     }
     for(const h of list)if(luck()<.3){const b=(h.w/2+1.2+luck()*2)*(luck()<.5?1:-1),a=(luck()-.5)*h.l;walk(h.x+a*h.ux-b*h.uz,h.z+a*h.uz+b*h.ux)}
     const swap=(object,made)=>{object.geometry.dispose();object.geometry=made}
@@ -1412,12 +1451,12 @@ function scene({city,items,town,buffer,host,names,year,show,from,turned}){
     return [target,target.clone().add(new T.Vector3(-Math.sin(a)*Math.sin(.02)*away,Math.cos(.02)*away,Math.cos(a)*Math.sin(.02)*away))]
   }
   const away=from&&h/reach/from.scale
-  const [target,position]=from?above(...place(from.lon,from.lat),away,-from.turned*Math.PI/180):goal(...start(),tilt(...start()));controls.target.copy(target);camera.position.copy(position);controls.update()
+  const [target,position]=stand?stand.map(p=>new T.Vector3(...p)):from?above(...place(from.lon,from.lat),away,-from.turned*Math.PI/180):goal(...start(),tilt(...start()));controls.target.copy(target);camera.position.copy(position);controls.update()
   build()
   // The tilted view goes closer than the map. The way back undoes this, so that a mere look leaves the map as it was.
   const nearer=from?Math.min(.8,start()[2]/away):.8
-  if(from)look(from.lon,from.lat,away*nearer,-from.turned)
-  return {build,look,zoom,redraw,houses:()=>homes,
+  if(from&&!stand)look(from.lon,from.lat,away*nearer,-from.turned)
+  return {build,look,zoom,redraw,houses:()=>homes,held:()=>[controls.target.toArray(),camera.position.toArray()],
     // The hour of the day, from 0 to 24.
     hour:()=>hour,shine(next){hour=next;daylight();shade(true);redraw()},
     tell(inks){told=inks&&inks.map(hex);build();dress(true);redraw()},home:()=>look(...start()),
@@ -1430,6 +1469,8 @@ function scene({city,items,town,buffer,host,names,year,show,from,turned}){
       const {x,z}=controls.target,eye=this.eye()
       fly(above(x,z,Math.min(controls.maxDistance,h/reach/eye.scale),heading()),()=>then(eye))
     },
+    // For the table of the museum of cities, see scripts/cityTable.js.
+    parts:()=>({scene:world,camera,renderer,place,ground:land.at,water:city.river??-1e9,solid:[earth,stone,plaster,rising,...woods.materials],dome:sky,aside:[beyond,wide_,lamps.group].filter(Boolean),woods,aim,shade}),
     dispose(){
       observer.disconnect();cancelAnimationFrame(pending);cancelAnimationFrame(flight);cancelAnimationFrame(climb);clearTimeout(settle);lost=true
       controls.dispose();edges.geometry.dispose();crowd.geometry.dispose();texture.dispose();closeTexture.dispose();shape.dispose();for(const tile of tiles)tile.dispose();monuments.geometry.dispose();posts.geometry.dispose();beyond.geometry.dispose();fresh.geometry.dispose();freshPosts.geometry.dispose();wide_?.geometry.dispose();wide_?.material.dispose()
@@ -1437,6 +1478,6 @@ function scene({city,items,town,buffer,host,names,year,show,from,turned}){
       dropOld()
       for(const m of [stone,rising,sprouting,shadow,plaster,earth,beyond.material])m.dispose()
       woods.dispose();pond?.dispose?.();sun.shadow.map?.dispose();renderer.dispose();renderer.forceContextLoss()
-      sheet.width=close.width=plot.width=0
+      sheet.width=close.width=plot.width=0;canvas.remove()
     }}
 }

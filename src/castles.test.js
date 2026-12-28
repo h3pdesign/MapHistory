@@ -1,7 +1,7 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
 import {existsSync,readFileSync,statSync} from 'node:fs'
-import {castles3d} from './castles/index.js'
+import {castles3d,planned} from './castles/index.js'
 import {cities} from './plans.js'
 import {hallOf,halls,parts,placeOf} from './castles/halls.js'
 import {castleKit,PLASTER,TILES} from './castles/kit.js'
@@ -30,13 +30,13 @@ test('every castle stands in one hall of the museum, and every part of a castle 
 test('tables of the museum',t=>{const missing=castles3d.filter(c=>!existsSync(file(c.table))).map(c=>c.id);if(missing.length)t.diagnostic(`node scripts/castle-pictures.mjs --tables ${missing.join(' ')}`)})
 
 for(const entry of castles3d)test(`${entry.id}: texts, pictures and masonry of the castle in 3D`,async()=>{
-  assert.ok(plans.has(entry.plan)||entry.list==='monasteries'&&cities.some(c=>c.id===entry.plan&&c.region==='monasteries'),entry.plan+' is not in data/castles.txt')
+  assert.ok(plans.has(entry.plan)||entry.list in planned&&cities.some(c=>c.id===entry.plan),entry.plan+' is not in data/castles.txt')
   assert.ok(sectionOf(entry.link)&&[entry.name,entry.place,entry.about].every(both))
   for(const name of [entry.picture,`castles/${entry.id}.webp`])assert.ok(existsSync(file(name)),`${name}: run node scripts/castle-pictures.mjs ${entry.id}`)
   assert.ok(statSync(file(entry.picture)).size<120e3)
   const castle=await entry.load(),land=readFileSync(file(`castles/${entry.id}.dem`))
   // Castles from a survey carry their measured buildings behind the heights.
-  assert.ok(castle.survey?land.length>2*(97*97+65*65+201*201):land.length===2*(97*97+65*65),`run python3 scripts/castle_land.py ${entry.id}, then castle_survey.py`)
+  assert.ok(castle.survey||castle.unit?land.length>2*(97*97+65*65+201*201):land.length===2*(97*97+65*65),`run python3 scripts/castle_land.py ${entry.id}, then castle_survey.py`)
   assert.equal(castle.id,entry.id)
   assert.ok(castle.stages.some(s=>s[0]===castle.usual)&&castle.stages.every((s,i,a)=>(!i||s[0]>a[i-1][0])&&both(s[1])&&both(s[2])))
   assert.ok(castle.sights.every(s=>both(s[0])&&(s[1]===null||s.slice(1,5).flat().every(Number.isFinite))&&(!s[5]||castle.stages.some(q=>q[0]===s[5]))))
@@ -71,7 +71,7 @@ test('a roof in the plane of a wall top lies before it, whichever is drawn first
 
 test('the ground plan that a castle leads to is its own, or that of its town',()=>{
   const rows=JSON.parse(readFileSync(file('castles/map.json'),'utf8'))
-  for(const c of castles3d.filter(c=>c.list!=='monasteries')){
+  for(const c of castles3d.filter(c=>rows.some(r=>r.at(-1)===c.plan)||!(c.list in planned))){
     const [,,lon,lat,en,de,,,,plan]=rows.find(r=>r.at(-1)===c.plan),found=planOf({points:[lon,lat],plan},[en,de])
     assert.equal(!!found,!!plan,c.id)
     if(found)assert.ok(Math.hypot(found.view[0]-lon,found.view[1]-lat)<.02,c.id)

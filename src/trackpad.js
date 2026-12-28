@@ -46,3 +46,25 @@ export function trackpad(canvas,{swipe,rotate,zoom}) {
   })
   canvas.addEventListener('gestureend',e=>{e.preventDefault();gesture=null})
 }
+
+/**
+ * A model that has been brought closer can be moved up, down and sideways: two fingers, the right button, or Shift with the left button or the arrow keys.
+ * low and high are the corners of the model, far() is the distance from which all of it is seen. From there it stands in the middle again.
+ */
+export function moveZoomed(controls,{centre,low,high,far}){
+  const {target,object:camera}=controls,goal=target.clone()
+  controls.enablePan=true
+  controls.addEventListener('change',()=>{
+    const free=Math.max(0,Math.min(1,1.5*(1-camera.position.distanceTo(target)/far())))
+    for(const a of ['x','y','z'])goal[a]=Math.max(centre[a]+(Math.min(low[a],centre[a])-centre[a])*free,Math.min(centre[a]+(Math.max(high[a],centre[a])-centre[a])*free,target[a]))
+    camera.position.add(goal).sub(target);target.copy(goal)
+  })
+  /** Moves the model after Shift and an arrow key. Gives back whether it was one. */
+  return e=>{
+    const way=e.shiftKey&&{ArrowLeft:[-1,0],ArrowRight:[1,0],ArrowUp:[0,-1],ArrowDown:[0,1]}[e.key]
+    if(!way)return false
+    const step=controls.domElement.clientHeight*.08
+    e.preventDefault();e.stopPropagation();controls.autoRotate=false;controls.pan(way[0]*step,way[1]*step)
+    return true
+  }
+}

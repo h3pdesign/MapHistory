@@ -16,11 +16,15 @@ r|2|-22||~|Decumanus maximus||line:34.8915,32.5015 34.8958,32.5012
 q|0|-20|||High-level aqueduct|Hochaquädukt|basin:אמת המים הגבוהה לקיסריה
 # Buildings
 x|1|-22||~|Temple platform|Tempelplattform|rect:34.89170,32.50130,100,90,28
-t|0|-10|400|~|Temple of Rome and Augustus|Tempel der Roma und des Augustus|temple:34.89175,32.50128,46,29,298
+t|0|-10|400|~|Temple of Rome and Augustus|Tempel der Roma und des Augustus|rect:34.89175,32.50128,46,29,298
+=|temple az=298 cols=6x10 d=2 cella=30x15 t=1.8 pd=6 porch=2 about
 t|0|500|640|~|Octagonal church|Oktogonale Kirche|circle:34.89175,32.50128,39,24
 s|0|-10|||Theatre|Theater|osm:אמפיתאטרון קיסריה
+=|seats at=34.891062,32.496073 az=285 orchestra=15 to=43 rows=28 gap=14 wedges=6 open=90 stage=60x12 about
 s|0|-10||~|Hippodrome of Herod|Hippodrom des Herodes|circus:34.89120,32.49850,301,62,195
+=|stands deep=9 rows=6 about
 s|0|130||~|Eastern circus|Östlicher Circus|circus:34.89890,32.49850,450,90,204
+=|stands deep=13 rows=6 about
 b|0|-15||~|Palace of Herod|Palast des Herodes|rect:34.88870,32.49640,80,55,97+court:34.88975,32.49655,64,42,97,8
 b|0|80|||Palace of the governor|Palast des Statthalters|osm:Palazzo del Governatore
 m|1|350||~|Bath house|Badehaus|at:34.89122,32.49905

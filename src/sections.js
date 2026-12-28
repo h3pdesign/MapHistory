@@ -9,7 +9,7 @@ const tabs=[
   ['history',History,['History','Geschichte'],['History of the World','Weltgeschichte']],
   ['expeditions',Compass,['Expeditions','Expeditionen'],['Discovering the World','Discovering the World']],
   ['battles',Swords,['Battles','Schlachten'],['Battles, phase by phase','Schlachten, Phase für Phase']],
-  ['models',Boxes,['Models','Modelle'],['Ships, aircraft, armies and castles in 3D','Schiffe, Flugzeuge, Armeen und Burgen in 3D']],
+  ['models',Boxes,['Models','Modelle'],['Ships, aircraft, armies, castles and cities in 3D','Schiffe, Flugzeuge, Armeen, Burgen und Städte in 3D']],
   ['maps',Mountain,['Maps','Karten'],['Regional maps in 3D','Regionale Karten in 3D'],true],
   ['research',Microscope,['Research','Forschung'],['Site map and research questions','Fundkarte und Forschungsfragen'],true],
   ['genealogy',Network,['Genealogy','Genealogie'],['Rulers and family trees','Herrscher und Stammbäume'],true],
@@ -17,7 +17,7 @@ const tabs=[
 ]
 const studies=[['research',['Site map','Fundkarte']],['questions',['Questions','Fragen']]]
 // Views that belong to a tab without being its own.
-const belongs={battlefields:'battles',writers:'art',aufklaerung:'art',questions:'research',music:'art',ships:'models',castles:'models',compare:'models'}
+const belongs={battlefields:'battles',writers:'art',aufklaerung:'art',questions:'research',music:'art',ships:'models',castles:'models',cities:'models',sites:'models',denmark:'history',germany:'history',compare:'models'}
 let current
 const buttons=[],menus=[]
 export function markSection(id){

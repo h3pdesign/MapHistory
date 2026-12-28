@@ -7,7 +7,9 @@ w|0|150|400|~|Wall of the civilian town|Mauer der Zivilstadt|line:19.0472,47.566
 r|0|100|400|~|Road between the towns|Straße zwischen den Städten|line:19.0478,47.5690 19.0480,47.5640 19.0455,47.5550 19.0440,47.5480 19.0422,47.5441 19.0415,47.5395 19.0395,47.5330
 q|0|120|400|~|Aqueduct|Aquädukt|line:19.0482,47.5740 19.0480,47.5665 19.0468,47.5600 19.0448,47.5530 19.0436,47.5470 19.0430,47.5441
 s|0|140|400||Civilian amphitheatre|Amphitheater der Zivilstadt|osm:Aquincumi polgárvárosi amfiteátrum
+=|arena at=19.047960,47.567520 az=108 size=87x75 arena=53x46 rows=9 wedges=12 about
 s|0|145|400|~|Military amphitheatre|Amphitheater der Militärstadt|oval:19.03800,47.53290,131,108,20,89,66
+=|arena arena=89x66 rows=12 wedges=16 about
 f|0|89|330|~|Legionary fortress|Legionslager|court:19.04100,47.54180,520,460,3,16
 f|0|330|430|~|Late Roman fortress|Spätrömische Festung|poly:19.0441,47.5441 19.0478,47.5440 19.0476,47.5385 19.0441,47.5388
 x|2|89|430|~|Porta Praetoria||l:19.04408,47.54175

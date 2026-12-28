@@ -15,20 +15,20 @@ import {semperoper,sempergalerie,guardhouse} from './semper.js'
 const tau=Math.PI*2,GRANITE=[.42,.38,.35]
 // The sandstone of the Elbe is ochre when new. Within some decades of coal smoke it turns dark.
 const stone=o=>o.year<1850?'sandstone':'sooty'
-const facing=(o,parts)=>{
+export const facing=(o,parts)=>{
   const f=parts[0]&&frame(parts[0].ring),a=(o.turn??0)*Math.PI/180
   return o.turn===undefined?f:{x:o.centre?.[0]??f.x,z:o.centre?.[1]??f.z,ux:Math.sin(a),uz:-Math.cos(a),l:f?.l,w:f?.w}
 }
-const move=(f,a,b)=>{const [x,,z]=put(f,a,b,0);return {...f,x,z}}
-const four=f=>[f,side(f),back(f),side(back(f))]
+export const move=(f,a,b)=>{const [x,,z]=put(f,a,b,0);return {...f,x,z}}
+export const four=f=>[f,side(f),back(f),side(back(f))]
 // A flat picture in front of a wall: along the first direction from a0 to a1, facing the second one at b.
-const pane=(m,f,a0,a1,b,y0,y1,ink,kind,wide=1,high=1)=>m.quad(put(f,a0,b,y0),put(f,a1,b,y0),put(f,a1,b,y1),put(f,a0,b,y1),ink,kind,wide,high)
+export const pane=(m,f,a0,a1,b,y0,y1,ink,kind,wide=1,high=1)=>m.quad(put(f,a0,b,y0),put(f,a1,b,y0),put(f,a1,b,y1),put(f,a0,b,y1),ink,kind,wide,high)
 // Round bodies from below to above: [radius, height, colour, pattern, bays].
-function lathe(m,x,z,rows,n=16){for(let i=1;i<rows.length;i++){const [r0,y0]=rows[i-1],[r1,y1,ink,kind,bays]=rows[i];if(y1>y0||r1!==r0)drum(m,x,z,r0,r1,y0,y1,ink||rows[i+1][2],n,kind,bays)}}
-const onion=(r,y,h,ink)=>[[r,y],[r*1.13,y+h*.1,ink],[r*1.17,y+h*.25,ink],[r*1,y+h*.42,ink],[r*.62,y+h*.6,ink],[r*.3,y+h*.77,ink],[r*.12,y+h*.9,ink],[0,y+h,ink]]
-const cross=(m,x,z,y,h,f)=>{drum(m,x,z,h*.13,h*.13,y,y+h*.2,'gilt',6);const g={...f,x,z},t=h*.035;box(m,g,-t,t,-t,t,y+h*.2,y+h,'gilt');box(m,g,-t,t,-h*.2,h*.2,y+h*.66,y+h*.74,'gilt')}
+export function lathe(m,x,z,rows,n=16){for(let i=1;i<rows.length;i++){const [r0,y0]=rows[i-1],[r1,y1,ink,kind,bays]=rows[i];if(y1>y0||r1!==r0)drum(m,x,z,r0,r1,y0,y1,ink||rows[i+1][2],n,kind,bays)}}
+export const onion=(r,y,h,ink)=>[[r,y],[r*1.13,y+h*.1,ink],[r*1.17,y+h*.25,ink],[r*1,y+h*.42,ink],[r*.62,y+h*.6,ink],[r*.3,y+h*.77,ink],[r*.12,y+h*.9,ink],[0,y+h,ink]]
+export const cross=(m,x,z,y,h,f)=>{drum(m,x,z,h*.13,h*.13,y,y+h*.2,'gilt',6);const g={...f,x,z},t=h*.035;box(m,g,-t,t,-t,t,y+h*.2,y+h,'gilt');box(m,g,-t,t,-h*.2,h*.2,y+h*.66,y+h*.74,'gilt')}
 // A square storey of a tower with pilasters at its corners, a tall opening on every side and a moulding on top.
-function storey(m,f,s,y0,y1,ink,{glass=LATTICE,open=.5,high=1.2}={}){
+export function storey(m,f,s,y0,y1,ink,{glass=LATTICE,open=.5,high=1.2}={}){
   const t=s*.2
   box(m,f,-s,s,-s,s,y0,y1,ink)
   for(const i of [-1,1])for(const j of [-1,1])box(m,f,i*s-t*(i<0?.35:1),i*s+t*(i<0?1:.35),j*s-t*(j<0?.35:1),j*s+t*(j<0?1:.35),y0,y1-high,ink)
@@ -36,7 +36,7 @@ function storey(m,f,s,y0,y1,ink,{glass=LATTICE,open=.5,high=1.2}={}){
   cornice(m,f,-s,s,-s,s,y1-high,s*.1+.25,high,ink)
 }
 // Points at equal distances along a ring, with the direction of its edge.
-function round(ring,gap,from=0){
+export function round(ring,gap,from=0){
   const out=[];let left=gap/2
   ring.forEach(([ax,az],i)=>{
     const [bx,bz]=ring[(i+1)%ring.length],l=Math.hypot(bx-ax,bz-az)
@@ -46,7 +46,7 @@ function round(ring,gap,from=0){
   return out.slice(from)
 }
 // A ring moved inwards by d. Good enough for the edge of a roof.
-function inset(ring,d){
+export function inset(ring,d){
   const s=area(ring)<0?1:-1,n=ring.length
   return ring.map(([x,z],i)=>{
     const [ax,az]=ring[(i+n-1)%n],[bx,bz]=ring[(i+1)%n],l=Math.hypot(x-ax,z-az)||1,k=Math.hypot(bx-x,bz-z)||1
@@ -55,9 +55,9 @@ function inset(ring,d){
   })
 }
 // A moulding along an outline, open in its middle.
-const rim=(m,ring,out,y0,y1,ink)=>extrude(m,{ring:inset(ring,-out),holes:[ring]},y0,y1,ink)
+export const rim=(m,ring,out,y0,y1,ink)=>extrude(m,{ring:inset(ring,-out),holes:[ring]},y0,y1,ink)
 // A railing with figures on it.
-function balustrade(m,part,y,ink,{gap=0,tall=2.6,high=1.1}={}){
+export function balustrade(m,part,y,ink,{gap=0,tall=2.6,high=1.1}={}){
   extrude(m,{ring:part.ring,holes:[]},y,y+high,ink,null,ARCADE,.9,high)
   const inner=inset(part.ring,.7);extrude(m,{ring:[...inner].reverse(),holes:[]},y,y+high,ink,null)
   if(gap)for(const [x,z] of round(inset(part.ring,.35),gap)){box(m,{x,z,ux:1,uz:0},-.45,.45,-.45,.45,y,y+high+.35,ink);statue(m,x,z,y+high+.35,tall,ink,{fine:false})}
@@ -80,7 +80,7 @@ const opened=({ring,holes},f,a0,a1,b0,b1)=>{
   }
   const outer=rest(ring),k=holes.findIndex(rest);return outer&&k>=0?{ring:[...outer,...rest(holes[k])],holes:holes.filter((_,i)=>i!==k)}:{ring,holes}
 }
-const simple=({ring,holes},d=.9)=>({ring:thin(ring,d),holes:holes.map(h=>thin(h,d))})
+export const simple=({ring,holes},d=.9)=>({ring:thin(ring,d),holes:holes.map(h=>thin(h,d))})
 // Leaves out the smallest steps of an outline.
 function thin(ring,d){
   let out=ring
@@ -93,9 +93,9 @@ function thin(ring,d){
   }
   return out
 }
-const at=(f,a,b)=>{const [x,,z]=put(f,a,b,0);return [x,z]}
+export const at=(f,a,b)=>{const [x,,z]=put(f,a,b,0);return [x,z]}
 // Fine chimneys and dormers of the palaces of src/europeanModels.js, in the stone of Dresden.
-const house=(m,parts,h,y,o)=>european.palace(m,parts.map(p=>simple(p,.6)),h,y,{tint:'plaster',...o})
+export const house=(m,parts,h,y,o)=>european.palace(m,parts.map(p=>simple(p,.6)),h,y,{tint:'plaster',...o})
 
 const drawn={
   ...european,
@@ -241,12 +241,6 @@ const drawn={
     }
     for(const i of [-1,1])for(const j of [-1,1])block(i*(l/2-8),j*(w/2-8),8.4,8.4,h);for(const j of [-1,1])block(0,j*(w/2-7),10,8,h+3)
     const c=move(f,0,w/2+1.6);for(const a of [-6,-2,2,6])column(m,...at(c,a,0),.6,y,y+13,'sandstone',8)
-  },
-  // The palace in the Great Garden: wings like an H, a hall in the middle, a steep roof with a bend.
-  garden:(m,parts,h,y,o)=>{
-    const f=facing(o,parts),ink=stone(o),wing=(g,a,b)=>{box(m,g,-a,a,-b,b,y-skirt,y+14.4,ink,null,LATTICE,4.2,7.2,y);cornice(m,g,-a,a,-b,b,y+13.6,.5,.8,ink);hip(m,g,-a-.3,a+.3,-b-.3,b+.3,y+14.4,h-14.4,'copper',SHINGLES)}
-    wing(f,22.4,7.5);const g=side(f);for(const e of [-1,1])wing(move(g,0,e*18),17.6,5.6)
-    for(const c of [f,back(f)]){const d=move(c,0,7.5);box(m,d,-6,6,-1,2.6,y-skirt,y+15.6,ink,ink,LATTICE,4,7.4,y);for(const a of [-5.4,-2,2,5.4]){column(m,...at(d,a,3.4),.45,y+7.4,y+14,ink,8);statue(m,...at(d,a,2.2),y+15.6,2.2,ink,{fine:false})}for(let i=0;i<5;i++)box(m,d,-8,8,2.6,8-i*1.1,y-2,y+i*.6+.6,ink)}
   },
   // Ramparts of earth behind a wall of stone, with grass on their back. The long gallery of the Zwinger stands in their line.
   bulwark:(m,parts,h,y,o)=>{const f=facing(o,parts);for(const part of parts){const p=opened(simple(part,1.2),f,-68,64,30,130);extrude(m,p,y-skirt,y+h*.8,'sandstone',null,ASHLAR,3,1.5,y);extrude(m,p,y+h*.8,y+h,'earth','earth');rim(m,p.ring,.4,y+h*.72,y+h*.8,'sandstone')}},

@@ -67,8 +67,8 @@ if(!tables&&!onlyParts)for(const {id} of chosen){
       Object.defineProperty(window,'devicePixelRatio',{value:2})
       const buffer=await (await fetch(`/castles/${id}.dem`)).arrayBuffer(),stage=castleStage(document.querySelector('#stage'),castle,buffer,{beyond:far})
       if(!bare)await window.whole(stage,castle,buffer)
-      stage.show(false);stage.look(bare?castle.mini.view:castle.cover||castle.home,true)
-      bare?stage.bare(castle.mini.foot):stage.paint()
+      stage.show(false);if(bare&&castle.mini.year)stage.setYear(castle.mini.year);stage.look(bare?castle.mini.view:castle.cover||castle.home,true)
+      bare?stage.bare(castle.mini.foot,castle.mini.loose):stage.paint()
       // Drawn at double size and made smaller, for smooth edges. The small castle is cut to its outline and gets a dark rim.
       const out=Object.assign(document.createElement('canvas'),{width:innerWidth,height:innerHeight}),c=out.getContext('2d'),all=stage.canvas;c.imageSmoothingQuality='high'
       // Under 120 KB, also where thousands of trees are in the picture.

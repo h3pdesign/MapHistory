@@ -1,6 +1,7 @@
 import {saxon} from './saxonModels.js'
 import {augustus} from './augustus.js'
 import {saxonHouse} from './saxonHouses.js'
+import {greatGarden} from './greatGarden.js'
 
 // Dresden from the years after the Seven Years' War back to 1750, and on to the last year before the raids of 13 to 15 February
 // 1945; it opens around 1930. See src/rome3d.js and src/paris3d.js for what each entry means. The outlines and years come from
@@ -20,7 +21,7 @@ const known={
 }
 const tile={roof:'tile'},copper={roof:'copper'},gothic=(turn,ridge,towers,more)=>({turn,ridge,towers,...more}),round=(turn,ridge,towers,more)=>({turn,ridge,towers,round:true,...more})
 export const dresden3d={
-  id:'dresden',name:['Dresden','Dresden'],span:[1750,1944],usual:1930,shapes:saxon,town:true,timed:true,fields:true,labels:'light',
+  id:'dresden',name:['Dresden','Dresden'],span:[1750,1944],usual:1930,shapes:{...saxon,garden:greatGarden},town:true,timed:true,fields:true,labels:'light',
   ground:{file:'plans/dresden.dem',west:13.695,south:51.028,east:13.785,north:51.078,nx:394,ny:348,far:{cells:72,reach:110}},
   river:104.5,water:'',waterName:['Elbe','Elbe'],waterAt:[13.7480,51.0547],beyond:'plans/dresden-river',heart:[13.7390,51.0515],country:'#a9ad6c',haze:'#d3d8c8',fog:[4500,26000],
   crossings:{'Augustus Bridge':(m,way,river,ground,year)=>augustus(m,way,river,ground,year,year<1850||year>=1910&&year<1925?'sandstone':'sooty')},
@@ -45,6 +46,7 @@ export const dresden3d={
   ],walls:{default:[8,null,'sandstone',0]},
   roofed:['house','hall','residence','academy','japanese'],
   common:{f:['bulwark',6.5,null,{keep:true,turn:147.6,at:[13.73393,51.05305]}],a:['none',0],k:['none',0],n:['none',0],x:['house',14],b:['house',15],s:['house',17],t:['parish',24,null,{ridge:20}]},
+  table:[13.7390,51.0526,480,330],
   sights:[
     [['Whole city','Ganze Stadt'],13.7395,51.0535,3300,-12,,.86],
     [['Old town from the Elbe','Altstadt von der Elbe'],13.7392,51.0535,560,143,,1.44],
@@ -59,7 +61,8 @@ export const dresden3d={
     [['Japanese Palace','Japanisches Palais'],13.7377,51.0598,380,330,,1.05],
     [['Yenidze','Yenidze'],13.7267,51.0589,330,150,1909,1.15],
     [['Central Station','Hauptbahnhof'],13.7320,51.0405,620,330,1898,1.02],
-    [['Great Garden','Großer Garten'],13.7580,51.0405,1300,120,,.98]
+    [['Great Garden','Großer Garten'],13.7580,51.0405,1300,120,,.98],
+    [['Palace in the Great Garden','Palais im Großen Garten'],13.7629,51.0379,135,170,,1.28]
   ],
   periods:[[1755,['Before the Seven Years’ War','Vor dem Siebenjährigen Krieg']],[1800,['Fortress and suburbs','Festung und Vorstädte']],[1845,['Semper’s Dresden','Sempers Dresden']],[1880,['Growing city','Wachsende Stadt']],[1930,['Before the destruction','Vor der Zerstörung']]],
   models:{
@@ -105,7 +108,7 @@ export const dresden3d={
     'Blockhaus':['house',19,null,{tint:'sandstone'}],'Monument to King John':['monument',11.5,null,{shade:false,turn:140,horse:true}],'Monument to King Frederick Augustus II':['monument',9.5,null,{shade:false,turn:200,four:true,ink:'bronze'}],
     'Luther Monument':['monument',7.5,null,{shade:false,turn:200,ink:'bronze'}],'Germania (victory monument)':['monument',11,null,{shade:false,turn:180,four:true,ink:'marble'}],
     'Golden Rider':['goldenrider',9.5,null,{turn:215}],
-    'Japanese Palace':['japanese',25,null,{turn:152}],'Garden Palace':['garden',22,null,{turn:32,at:[13.76286,51.03785]}],
+    'Japanese Palace':['japanese',25,null,{turn:152}],'Garden Palace':['garden',22,null,{at:[13.76286,51.03785],castle:'grossergarten'}],
     'Marcolini Palace':['house',14],'Kügelgen House':['house',18,null,tile],'Barracks':['house',14,null,tile],'Jägerhof (Hunting Court)':['house',13,null,tile],'Jägerhof':['house',14,null,tile],
     'Great Opera House at the Zwinger':['house',24,null,tile],'Moretti’s theatre':['house',18,null,tile],'Albert-Theater':['house',26],'Staatsschauspiel Dresden':['house',28,null,copper],
     'Neustadt Market Hall':['house',22],'Exhibition palace':['house',26],'Sarrasani Circus':['circus',29],'Kugelhaus':['ball',28],
@@ -120,13 +123,15 @@ export const dresden3d={
     <p><b>Streets, river and landmarks</b> stand on the lines of the city plan. Buildings that still stand, or stand again, have their outline of today. Those that are gone were placed after old plans, to about 30 metres. The great buildings are drawn by hand after ground plans, today’s survey and photographs, but simplified: windows, figures and dormers follow the kind of the building, not a count. A card names the source of a height; heights without one are estimates.</p>
     <p><b>Houses up to 1944</b> follow the official map 1:25,000 of 1938, which draws every closed block and every single house. Houses that still stand have the outline, eaves and roof measured today. Where a block burned in February 1945, its edge and its streets are known; how it was divided into houses, and how high they were, is derived. The button “Which houses are known?” colours each house by this.</p>
     <p><b>Before about 1850</b> the suburbs stand on the ground that the Saxon survey of about 1781 (Meilenblätter) shows as built on. The blocks inside the old walls are those of 1938 in all years, so streets widened later, such as that to Pirnaischer Platz, already show too wide. In which year a house came is a guess; the plan only says when the city reached a place.</p>
-    <p><b>Trees, fields, people and the soot on the sandstone are invented.</b> Until 1820 the ramparts are shown as they were about 1781.</p>
+    <p><b>In the Great Garden</b> the palace, pavilions and statues are drawn by hand as they stand today; trees and paths are those of today, so in earlier years they are only likely.</p>
+    <p><b>Other trees, fields, people and the soot on the sandstone are invented.</b> Until 1820 the ramparts are shown as they were about 1781.</p>
     <p><b>Ground:</b> today’s surface without buildings, so later embankments can show.</p>`,
     `<h2>Was bekannt ist, was ergänzt ist</h2>
     <p><b>Straßen, Fluss und Wahrzeichen</b> stehen auf den Linien des Stadtplans. Gebäude, die noch oder wieder stehen, haben ihren heutigen Umriss. Verschwundene sind nach alten Plänen auf etwa 30 Meter genau platziert. Die großen Bauten sind nach Grundrissen, heutiger Vermessung und Fotografien von Hand gezeichnet, aber vereinfacht: Fenster, Figuren und Gauben folgen der Art des Gebäudes und sind nicht abgezählt. Die Karte eines Bauwerks nennt die Quelle seiner Höhe; Höhen ohne Quelle sind geschätzt.</p>
     <p><b>Häuser bis 1944</b> folgen dem Messtischblatt 1:25.000 von 1938, das jeden geschlossenen Block und jedes einzelne Haus zeigt. Häuser, die noch stehen, haben Umriss, Traufe und Dach der heutigen Vermessung. Wo ein Block im Februar 1945 verbrannte, sind sein Rand und seine Straßen bekannt; seine Teilung in Häuser und deren Höhe sind abgeleitet. Der Knopf „Welche Häuser sind belegt?“ färbt jedes Haus danach.</p>
     <p><b>Vor etwa 1850</b> stehen die Vorstädte auf dem Grund, den die sächsischen Meilenblätter um 1781 als bebaut zeigen. Die Blöcke innerhalb der alten Mauern sind in allen Jahren die von 1938; später verbreiterte Straßen wie die zum Pirnaischen Platz erscheinen also zu früh so breit. In welchem Jahr ein Haus entstand, ist geschätzt; der Plan sagt nur, wann die Stadt einen Ort erreichte.</p>
-    <p><b>Bäume, Felder, Menschen und der Ruß auf dem Sandstein sind erfunden.</b> Die Wälle erscheinen bis 1820 so, wie sie um 1781 waren.</p>
+    <p><b>Im Großen Garten</b> sind Palais, Pavillons und Statuen nach ihrem heutigen Stand von Hand gezeichnet; Bäume und Wege sind die von heute, für frühere Jahre also nur wahrscheinlich.</p>
+    <p><b>Andere Bäume, Felder, Menschen und der Ruß auf dem Sandstein sind erfunden.</b> Die Wälle erscheinen bis 1820 so, wie sie um 1781 waren.</p>
     <p><b>Gelände:</b> die heutige Oberfläche ohne Gebäude, spätere Aufschüttungen können also sichtbar sein.</p>`],
   sources:[['GeoSN: Messtischblatt 4948, 1938; 3D-Stadtmodell LoD2, dl-de/by-2-0, changed','https://www.landesvermessung.sachsen.de/'],['Sächsische Meilenblätter, HTW Dresden','https://kosm.geoinformation.htw-dresden.de/'],['Overture Maps','https://docs.overturemaps.org/attribution/'],known.frauenkirche,known.views]
 }

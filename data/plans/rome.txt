@@ -100,26 +100,40 @@ j|2||640||Emporium|Emporium|l:12.4715,41.8800
 # Forum Romanum
 a|0|-600|850||Forum Romanum||poly:12.48444,41.89237 12.48550,41.89201 12.48557,41.89196 12.48586,41.89185 12.48591,41.89198 12.48604,41.89216 12.48609,41.89222 12.48609,41.89230 12.48546,41.89259 12.48534,41.89272 12.48512,41.89259 12.48486,41.89279 12.48468,41.89271 12.48450,41.89263 12.48454,41.89252
 x|1|-29|||Curia Iulia||osm:Curia Iulia
+=|walls t=1.8 about
 x|2|-44|640||Rostra||rect:12.48466,41.89260,24,12,25
 x|1|203|||Arch of Septimius Severus|Septimius-Severus-Bogen|osm:Arco di Settimio Severo@12.4847,41.8928
-x|1|-46|640||Basilica Iulia||temple:12.48483,41.89196,101,49,114.5
-x|1|-179|640||Basilica Aemilia||temple:12.48608,41.89255,97,47,122
-t|1|-497|||Temple of Saturn|Saturntempel|temple:12.48410,41.89241,36,22.5,35
+=|arch pass=6.8,3
+x|1|-46|640||Basilica Iulia||rect:12.48483,41.89196,101,49,114.5
+=|basilica nave=82x18 cols=18x5 rings=3 open square d=1.9 about
+x|1|-179|640||Basilica Aemilia||rect:12.48608,41.89255,97,47,122
+=|basilica nave=69x12.5 cols=16x4 rings=1 d=1 about
+t|1|-497|||Temple of Saturn|Saturntempel|rect:12.48410,41.89241,36,22.5,35
+=|temple az=35 steps=5 porch=6p pd=10 d=1.43 cella=30x21 t=1.5 about
 t|1|-367|640|~|Temple of Concord|Concordiatempel|rect:12.48425,41.89289,45,24,33+rect:12.48445,41.89279,34,14,33
-t|2|87|||Temple of Vespasian|Vespasianstempel|temple:12.48390,41.89274,33,22,123
+t|2|87|||Temple of Vespasian|Vespasianstempel|rect:12.48390,41.89274,33,22,123
+=|temple az=123 steps=5 porch=6p pd=8 d=1.57 cella=27x20 t=1.6 about
 x|1|-78|||Tabularium||osm:Palazzo Senatorio
-t|1|-484|||Temple of Castor|Castortempel|temple:12.48564,41.89171,50,30,24
-t|2|-29|640||Temple of the Deified Caesar|Tempel des Divus Iulius|temple:12.48612,41.89200,30,24,122
+t|1|-484|||Temple of Castor|Castortempel|rect:12.48564,41.89171,50,30,24
+=|temple az=24 steps=7 cols=8x11 d=1.45 cella=29x16 shift=-3 pd=7 porch=2 t=1.7 about
+t|2|-29|640||Temple of the Deified Caesar|Tempel des Divus Iulius|rect:12.48612,41.89200,30,24,122
+=|temple az=302 steps=6 porch=6p pd=5 d=1.18 cella=23x20 shift=0 t=1.4 about
 x|3|-19|640|~|Arch of Augustus|Augustusbogen|rect:12.48596,41.89189,17.7,5.2,32
+=|arch pass=4.1,2.6 about
 x|2|-600|640||Regia||rect:12.48644,41.89191,24,16,122
 t|1|-600|640||Temple of Vesta|Vestatempel|circle:12.48622,41.89170,15
+=|tholos rings=13.4:20:.52 wall=9.6 t=.6 about
 x|1|-600|64|~|House of the Vestals (early)|Haus der Vestalinnen (früher Bau)|rect:12.486457,41.891441,40,40,114
 x|1|64|640||House of the Vestals|Haus der Vestalinnen|court:12.486706,41.891361,87,55,114,16
 t|1|141|||Temple of Antoninus and Faustina|Tempel des Antoninus und der Faustina|rect:12.48673,41.89219,43,21,32
+=|temple az=212 steps=8 porch=6p pd=9.5 d=1.45 cella=34x20 t=1.8 about
 t|2|307|||Temple of Romulus|Romulustempel|osm:Tempio di Romolo
-x|0|312|||Basilica of Maxentius|Maxentiusbasilika|temple:12.48845,41.89190,100,65,118
+x|0|312|||Basilica of Maxentius|Maxentiusbasilika|rect:12.48845,41.89190,100,65,118
+=|vaults az=118 nave=25 bays=3 t=3.5 about
 t|0|135|850||Temple of Venus and Roma|Tempel der Venus und der Roma|court:12.48978,41.89077,145,100,108,6+rect:12.48978,41.89077,100,46,108
+=|temple az=108 size=105x48 cols=10x20 d=1.87 cella=86x27 t=2.4 twin about
 x|1|81|||Arch of Titus|Titusbogen|osm:Arco di Tito
+=|arch pass=5.36
 x|3|-570|640||Lapis Niger||rect:12.48505,41.89270,5,4.5,138
 x|3|-184|-52|~|Basilica Porcia||rect:12.48478,41.89300,30,20,30
 x|3|608|||Column of Phocas|Phokassäule|circle:12.48485,41.89245,8
@@ -137,24 +151,30 @@ x|3|334|640|~|Equestrian statue of Constantine|Reiterstandbild Konstantins|rect:
 x|3|-300|640|~|Shrine of Venus Cloacina|Schrein der Venus Cloacina|circle:12.48543,41.89256,2.4
 x|3|-168|640|~|Lacus Iuturnae||rect:12.48594,41.89156,10,10,24
 x|3|16|640|~|Arch of Tiberius|Tiberiusbogen|rect:12.48430,41.89231,9,6.3,24
+=|arch pass=5 about
 x|3|367||~|Portico of the Dii Consentes|Portikus der Dii Consentes|poly:12.48373,41.89241 12.48369,41.89257 12.48375,41.89266 12.48370,41.89269 12.48363,41.89258 12.48367,41.89240
 x|3|-20|640||Horrea Agrippiana||rect:12.48505,41.89084,55,45,30
 x|3|80|640|~|Horrea Vespasiani||rect:12.48765,41.89105,60,50,28
 # Capitol
-t|0|-509|640|~|Temple of Jupiter Optimus Maximus|Jupitertempel|temple:12.48180,41.89240,62,54,155
+t|0|-509|640|~|Temple of Jupiter Optimus Maximus|Jupitertempel|rect:12.48180,41.89240,62,54,155
+=|temple az=155 cols=6x6 rows=1,3 sine d=2.1 cella=33x36 shift=-13.5 rooms=3 pd=2 t=2 about
 t|2|-344|640|?|Temple of Juno Moneta|Tempel der Juno Moneta|rect:12.48320,41.89392,40,25,125
 t|3|-192|640||Temple of Veiovis|Veiovistempel|rect:12.48352,41.89279,26,16,28
 j|3||640||Tarpeian Rock|Tarpejischer Fels|l:12.4826,41.8915
 # Imperial forums
 a|1|-46|640||Forum of Caesar|Caesarforum|court:12.485215,41.893830,160,74,140,13
-t|2|-46|640||Temple of Venus Genetrix|Tempel der Venus Genetrix|temple:12.484819,41.894182,36,23,140
+t|2|-46|640||Temple of Venus Genetrix|Tempel der Venus Genetrix|rect:12.484819,41.894182,36,23,140
+=|temple az=140 steps=4 cols=8x9 sine rows=1,2 d=1.2 cella=21x15 shift=0 pd=1.2 apse t=1.3 about
 a|0|-2|850||Forum of Augustus|Augustusforum|court:12.486535,41.894094,128,86,50,13+poly:12.486425,41.894528 12.486398,41.894557 12.486380,41.894589 12.486370,41.894624 12.486369,41.894659 12.486378,41.894693 12.486396,41.894726 12.486422,41.894756 12.486455,41.894781 12.486494,41.894801 12.486537,41.894815 12.486584,41.894822 12.486631,41.894822 12.486678,41.894816 12.486722,41.894803 12.486761,41.894783 12.486795,41.894759+poly:12.487091,41.893936 12.487125,41.893912 12.487165,41.893893 12.487209,41.893879 12.487255,41.893873 12.487303,41.893873 12.487349,41.893881 12.487392,41.893894 12.487432,41.893914 12.487465,41.893939 12.487491,41.893969 12.487508,41.894002 12.487517,41.894036 12.487516,41.894072 12.487507,41.894106 12.487488,41.894139 12.487461,41.894168
-t|1|-2|||Temple of Mars Ultor|Tempel des Mars Ultor|temple:12.486850,41.894290,60,37,50
+t|1|-2|||Temple of Mars Ultor|Tempel des Mars Ultor|rect:12.486850,41.894290,60,37,50
+=|temple az=230 steps=9 cols=8x9 sine rows=1,2 d=1.76 cella=33x25 shift=.5 pd=2 apse in=2x6 di=1.1 t=2 about
 a|1|97|640||Forum of Nerva|Nervaforum|court:12.486712,41.893433,124,45,50,4
-t|3|97|640||Temple of Minerva|Minervatempel|temple:12.487105,41.893679,34,22,50
+t|3|97|640||Temple of Minerva|Minervatempel|rect:12.487105,41.893679,34,22,50
+=|temple az=230 steps=6 porch=6p pd=6 d=1.2 cella=26x19 t=1.4 about
 a|1|75|640||Temple of Peace|Friedenstempel|court:12.487499,41.892938,123,131,140,12+rect:12.488017,41.892388,26,96,140
 a|0|112|850||Forum of Trajan|Trajansforum|court:12.485307,41.894904,121,117,140,14+poly:12.485871,41.895215 12.485908,41.895242 12.485936,41.895275 12.485956,41.895311 12.485965,41.895349 12.485965,41.895388 12.485954,41.895426 12.485933,41.895461 12.485904,41.895493 12.485867,41.895521 12.485823,41.895542 12.485775,41.895556 12.485724,41.895563 12.485672,41.895563 12.485621,41.895555 12.485573,41.895540 12.485530,41.895518+poly:12.484798,41.894544 12.484755,41.894522 12.484707,41.894507 12.484656,41.894499 12.484604,41.894499 12.484553,41.894506 12.484504,41.894520 12.484461,41.894541 12.484424,41.894569 12.484394,41.894601 12.484374,41.894636 12.484363,41.894674 12.484362,41.894713 12.484372,41.894751 12.484391,41.894787 12.484420,41.894820 12.484456,41.894847+rect:12.485847,41.894425,18,89,140
 x|0|112|850||Basilica Ulpia||rect:12.484613,41.895520,58,120,140+poly:12.485334,41.895713 12.485370,41.895740 12.485399,41.895773 12.485418,41.895809 12.485428,41.895847 12.485427,41.895886 12.485417,41.895924 12.485396,41.895959 12.485367,41.895991 12.485329,41.896018 12.485286,41.896040 12.485237,41.896054 12.485186,41.896061 12.485134,41.896061 12.485083,41.896053 12.485035,41.896038 12.484992,41.896016+poly:12.484233,41.895025 12.484190,41.895003 12.484142,41.894987 12.484091,41.894980 12.484039,41.894979 12.483988,41.894986 12.483939,41.895001 12.483896,41.895022 12.483858,41.895049 12.483829,41.895081 12.483809,41.895117 12.483798,41.895155 12.483797,41.895193 12.483807,41.895232 12.483826,41.895268 12.483855,41.895300 12.483891,41.895328
+=|basilica at=12.484613,41.895520 size=120x58 nave=88x25 cols=20x8 rings=2 d=1.05 t=1.4 about
 x|2|113|640||Bibliotheca Ulpia|Bibliotheca Ulpia|rect:12.484501,41.895955,27,20,140+rect:12.484057,41.895678,27,20,140
 x|0|113|||Trajan's Column|Trajanssäule|osm:Colonna di Traiano
 t|2|125|640|?|Temple of the Deified Trajan|Tempel des Divus Traianus|temple:12.48385,41.89618,55,32,140
@@ -167,23 +187,28 @@ s|2|92|800||Stadium of the palace|Palaststadion|circus:12.48750,41.88760,160,48,
 b|2|-28|640||House of Augustus|Haus des Augustus|osm:Casa di Augusto
 b|3|-75|640||House of Livia|Haus der Livia|rect:12.48576,41.88920,30,22,40
 t|1|-28|640||Temple of Apollo|Apollontempel|osm:Tempio di Apollo
-t|2|-191|640||Temple of Magna Mater|Tempel der Magna Mater|temple:12.48482,41.88945,33,17,40
+t|2|-191|640||Temple of Magna Mater|Tempel der Magna Mater|rect:12.48482,41.88945,33,17,40
+=|temple az=220 steps=6 porch=6p pd=7 d=1 cella=26x15.5 t=2.4 about
 t|3|-294|640||Temple of Victory|Victoriatempel|rect:12.48515,41.88931,33,19,40
+=|temple az=220 steps=5 porch=6p pd=7 d=1 cella=27x17 t=1.6 about
 t|2|221|640|~|Temple of Elagabalus|Tempel des Elagabal|poly:12.48853,41.89023 12.48960,41.88998 12.48904,41.88872 12.48779,41.88910
 x|2|203|1589|~|Septizodium||rect:12.48880,41.88575,90,14,25
 m|2|195|640||Severan baths|Severische Thermen|osm:Terme di Massenzio+osm:Arcate severiane
 b|3|64|640||Cryptoporticus of Nero|Kryptoportikus Neros|line:12.48690,41.89010 12.48605,41.88925
 x|3|-750|640|~|Hut of Romulus|Hütte des Romulus|circle:12.48462,41.88925,6
 # Valley of the Colosseum, Oppian and Esquiline
-s|0|80|||Colosseum|Kolosseum|osm:Colosseo
+s|0|80|||Colosseum|Kolosseum|oval:12.492319,41.890193,188,156,110,86,54
+=|arena arena=86x54 rows=18 bays=80 wedges=16
 s|1|90|640||Ludus Magnus||rect:12.49490,41.88995,100,72,105+oval:12.49490,41.88995,63,42,105
 x|2|90|1936||Meta Sudans||circle:12.49068,41.89007,16
 x|2|128|640||Colossus of Nero|Koloss des Nero|rect:12.49099,41.89087,17,15,108
 x|0|315|||Arch of Constantine|Konstantinsbogen|osm:Arco di Costantino
+=|arch pass=6.5,3.4
 b|1|64|104|~|Golden House of Nero|Goldenes Haus Neros|rect:12.49555,41.89125,240,60,97
 h|2|64|72|~|Lake of Nero's palace|See im Palast Neros|oval:12.49235,41.89025,200,165,105
 m|2|80|640|~|Baths of Titus|Titusthermen|court:12.49365,41.89135,125,110,8,10+rect:12.49365,41.89165,105,45,98
 m|0|109|640||Baths of Trajan|Trajansthermen|court:12.49700,41.89245,315,300,36,10+rect:12.49725,41.89275,190,150,126
+=|thermae at=12.49725,41.89275 az=216 size=190x150 about
 x|2|109|||Cisterns (Sette Sale)|Zisternen (Sette Sale)|osm:Cisterna delle Sette Sale
 a|2|-7|64|~|Portico of Livia|Portikus der Livia|court:12.49640,41.89420,115,75,35,10
 a|3|64|640|~|Portico of Livia (rebuilt)|Portikus der Livia (erneuert)|court:12.49640,41.89420,115,75,35,10
@@ -207,18 +232,25 @@ t|3|410|||Santi Giovanni e Paolo||osm:Basilica dei Santi Giovanni e Paolo
 t|3|390|||San Clemente||osm:Basilica di San Clemente al Laterano
 # South-east: the Sessorian palace
 s|1|220|||Amphitheatrum Castrense||oval:12.51508,41.88765,88,76,95,45,33
+=|arena arena=45x33 rows=8 bays=48 wedges=12 about
 b|2|220|640|~|Sessorian Palace|Sessorium|rect:12.51600,41.88870,200,110,110
 s|1|215|275|~|Circus Varianus||circus:12.52030,41.88765,565,120,105
+=|stands deep=18 rows=6 about
 n|2|-30|||Tomb of the baker Eurysaces|Grab des Bäckers Eurysaces|osm:Sepolcro del fornaio Eurisace
 t|3|40|640||Underground basilica|Unterirdische Basilika|rect:12.51647,41.89179,12,9,100
 # Circus Maximus and cattle market
 s|0|-600|-46|~|Circus Maximus (early track)|Circus Maximus (frühe Bahn)|circus:12.48555,41.88610,620,110,127
 s|0|-46|||Circus Maximus||circus:12.48555,41.88610,620,140,127
+=|stands deep=22 rows=8 about
 x|3|81|1000||Arch of Titus in the Circus|Titusbogen im Circus|rect:12.48848,41.88435,17,15,127
+=|arch pass=5,2.4 about
 t|1|-300|||Temple of Portunus|Portunustempel|osm:Tempio di Portuno
+=|temple az=343 steps=3 porch=4p pd=6 half=5 d=.85 cella=19.5x10 t=.8 about
 t|1|-120|||Temple of Hercules Victor|Tempel des Hercules Victor|osm:Tempio di Ercole Vincitore
+=|tholos rings=14.8:20:.96 wall=10 t=.8 floor=16.5
 x|2|-500|640|?|Ara Maxima of Hercules|Ara Maxima des Hercules|rect:12.48155,41.88808,31,22,100
 x|2|350|||Arch of Janus|Janusbogen|osm:Arco di Giano
+=|arch pass=5.7 four
 x|3|204|||Arch of the Argentarii|Argentarierbogen|osm:Arco degli Argentari
 t|2|-560|640||Temples of Fortuna and Mater Matuta|Tempel der Fortuna und der Mater Matuta|rect:12.48095,41.89072,20,20,170+rect:12.48125,41.89066,20,20,170
 t|2|-260|640||Three temples of the Forum Holitorium|Drei Tempel am Forum Holitorium|rect:12.47985,41.89125,26,13,65+rect:12.47994,41.89108,31,15,65+rect:12.48000,41.89092,26,11,65
@@ -231,25 +263,33 @@ m|2|105|640|~|Baths of Sura|Thermen des Sura|rect:12.48340,41.88410,75,55,60
 m|2|252|640|~|Baths of Decius|Deciusthermen|rect:12.48110,41.88280,95,65,50
 t|3|425|||Santa Sabina||osm:Basilica di Santa Sabina all'Aventino
 x|1|-193|640||Porticus Aemilia||rect:12.47409,41.88000,487,60,53
+=|hall az=233 in=6x49 d=1.5 t=1.5
 x|1|-108|640|~|Horrea Galbana||court:12.47470,41.87860,200,155,53,25
 x|1|-30|||Monte Testaccio||oval:12.47620,41.87600,250,190,0
 n|1|-12|||Pyramid of Cestius|Cestiuspyramide|osm:Piramide di Caio Cestio
 # Via Appia
 m|0|216|||Baths of Caracalla|Caracallathermen|court:12.49210,41.87875,400,340,135,14+rect:12.49260,41.87925,214,112,135
+=|thermae at=12.49260,41.87925 az=225 size=214x112 caldarium=35 about
 n|2|-298|640||Tomb of the Scipios|Grab der Scipionen|rect:12.50041,41.87590,18,16,130
 x|3|205|||So-called Arch of Drusus|Sogenannter Drususbogen|osm:Arco di Druso
+=|arch pass=5.3 about
 n|3|10|640||Columbaria of the Vigna Codini|Kolumbarien der Vigna Codini|rect:12.50130,41.87520,22,14,40
 t|3|-388|640|?|Temple of Mars|Marstempel|rect:12.50330,41.87150,30,18,140
 # Southern Campus Martius
 s|1|-221|640||Circus Flaminius||poly:12.47870,41.89225 12.47830,41.89165 12.47540,41.89265 12.47590,41.89335
 a|1|-146|800||Portico of Metellus, later of Octavia|Portikus des Metellus, später der Octavia|court:12.47870,41.89300,132,119,15,8+rect:12.47848,41.89300,40,20,15+rect:12.47892,41.89300,40,20,15
 a|3|-29|640|~|Portico of Philippus|Portikus des Philippus|court:12.47740,41.89345,110,90,15,8
-s|0|-13|||Theatre of Marcellus|Marcellustheater|theatre:12.47924,41.89166,130,225
-t|2|-34|640||Temple of Apollo Sosianus|Tempel des Apollo Sosianus|temple:12.47958,41.89240,40,21,15
+s|0|-13|||Theatre of Marcellus|Marcellustheater|theatre:12.47924,41.89166,130,225,37,90,20
+=|seats at=12.47924,41.89166 az=225 orchestra=18.5 to=62 rows=28 gap=17 wedges=6 open=90 stage=90x20 about
+t|2|-34|640||Temple of Apollo Sosianus|Tempel des Apollo Sosianus|rect:12.47958,41.89240,40,21,15
+=|temple az=195 steps=5 porch=6p pd=8 half=8 d=1.4 cella=33x19 t=1.6 about
 t|3|-296|640||Temple of Bellona|Bellonatempel|rect:12.47990,41.89244,40,20,15
-s|1|-13|800||Theatre of Balbus|Balbustheater|theatre:12.47775,41.89435,95,270
+=|temple az=195 steps=6 porch=6p pd=8 d=1.1 cella=31x18 t=1.4 about
+s|1|-13|800||Theatre of Balbus|Balbustheater|theatre:12.47775,41.89435,95,270,26,66,15
+=|seats at=12.47775,41.89435 az=270 orchestra=13 to=45 rows=20 gap=13 wedges=6 open=90 stage=66x15 about
 a|3|-13|640||Crypta Balbi||court:12.47895,41.89440,65,50,95,7
-s|0|-55|850||Theatre of Pompey|Pompeiustheater|theatre:12.47375,41.89520,150,97
+s|0|-55|850||Theatre of Pompey|Pompeiustheater|theatre:12.47375,41.89520,150,97,44,95,21
+=|seats at=12.47375,41.89520 az=97 orchestra=22 to=72 rows=32 gap=18 wedges=6 open=90 stage=95x21 about
 a|1|-55|640||Portico of Pompey|Portikus des Pompeius|court:12.47560,41.89498,180,135,97,10
 x|1|-55|640||Curia of Pompey, where Caesar was killed|Curia des Pompeius, Ort des Mordes an Caesar|rect:12.47655,41.89525,24,21,97
 t|1|-290|640||Four Republican temples|Vier Tempel der Republik|rect:12.47682,41.89566,27,15,97+circle:12.47690,41.89540,19+rect:12.47682,41.89518,30,17,97+rect:12.47680,41.89492,37,23,97
@@ -259,6 +299,7 @@ t|3|-179|640|~|Temple in Via delle Botteghe Oscure (Nymphs?)|Tempel in der Via d
 # Podium of the first temple under the porch of today: Platner and Ashby 1929. Newer research doubts that it faced south.
 t|0|-27|110|?|Pantheon of Agrippa|Pantheon des Agrippa|rect:12.476805,41.898898,44,20,86.5
 t|0|126|||Pantheon||osm:Pantheon
+=|pantheon at=12.476833,41.898552 az=356 size=60x60
 x|2|-25|640||Basilica of Neptune|Neptunbasilika|rect:12.47680,41.89818,45,20,85
 m|1|-19|640|~|Baths of Agrippa|Agrippathermen|rect:12.47690,41.89715,120,85,355
 h|3|-19|640|~|Stagnum of Agrippa|Stagnum Agrippae|rect:12.47555,41.89700,150,80,355
@@ -268,13 +309,16 @@ t|1|-43|640|~|Sanctuary of Isis and Serapis|Heiligtum der Isis und des Serapis|c
 a|2|81|640|~|Porticus Divorum||court:12.48030,41.89640,195,75,355,8
 m|1|62|640|~|Baths of Nero|Nerothermen|rect:12.47480,41.89935,190,120,356
 s|0|86|1450||Stadium of Domitian|Stadion des Domitian|circus:12.47317,41.89905,275,106,354
-s|2|92|640|~|Odeon of Domitian|Odeon des Domitian|theatre:12.47270,41.89655,95,60
+=|stands deep=17 rows=8 about
+s|2|92|640|~|Odeon of Domitian|Odeon des Domitian|theatre:12.47270,41.89655,95,60,28,60,14
+=|seats at=12.47270,41.89655 az=60 orchestra=14 to=45 rows=20 wedges=6 open=90 stage=60x14 about
 t|1|145|||Temple of the Deified Hadrian|Tempel des Divus Hadrianus|osm:Tempio di Adriano
 t|2|119|640|~|Temple of Matidia|Tempel der Matidia|rect:12.47750,41.90010,65,38,355
 x|0|193|||Column of Marcus Aurelius|Mark-Aurel-Säule|circle:12.47999,41.90085,9
 x|3|161|640|~|Column of Antoninus Pius|Säule des Antoninus Pius|rect:12.47850,41.90130,12,12,0
 # Northern Campus Martius
 n|0|-28|||Mausoleum of Augustus|Augustusmausoleum|osm:Mausoleo di Augusto
+=|tholos wall=87:1.5,77:1.2,67:1.2,41:2.4,30:1.5 rings= t=1.5 az=177 about
 x|1|-9|640|~|Ara Pacis (first site)|Ara Pacis (erster Standort)|rect:12.47965,41.90300,12,11,20
 x|2|-10|640|~|Horologium of Augustus|Sonnenuhr des Augustus|rect:12.47830,41.90150,70,12,18
 t|1|274|640|~|Temple of the Sun|Sonnentempel|court:12.48080,41.90290,126,86,340,8+circle:12.48080,41.90290,30
@@ -289,6 +333,7 @@ m|1|315|1605|~|Baths of Constantine|Konstantinsthermen|rect:12.48760,41.89865,15
 t|2|-293|640|?|Temple of Quirinus|Quirinustempel|temple:12.48860,41.90110,57,37,55
 t|3|94|640|?|Temple of the Flavian family|Tempel des flavischen Geschlechts|court:12.49310,41.90480,110,80,55,8
 m|0|305|1560||Baths of Diocletian|Diokletiansthermen|court:12.49880,41.90290,380,365,60,12+rect:12.49855,41.90320,250,170,150
+=|thermae at=12.49855,41.90320 az=240 size=244x150 t=2.8 about
 x|0|23|||Castra Praetoria||poly:12.50500,41.90800 12.50866,41.90891 12.51004,41.90536 12.50706,41.90439
 # Across the Tiber
 s|2|-2|300||Naumachia of Augustus|Naumachie des Augustus|oval:12.47130,41.88760,536,357,45

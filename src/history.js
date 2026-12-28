@@ -14,7 +14,7 @@ import {onShipSize,shipChoice,shipControls} from './shipSize.js'
 import {seaWars,voyageOf} from './voyages.js'
 import {stagesOf} from './stages.js'
 import {townCard,townLine,townRecord,townUnder} from './townCard.js'
-import {createElement,Swords,Anchor,Amphora,Landmark,Leaf,Lightbulb,Star,UserRound,Palette,Brush,Compass,Crown,Cog,DraftingCompass,Route,ArrowRight,Play,Pause,Rotate3d,ChevronLeft,ChevronRight,TrainTrack,ScrollText,Rocket,FlaskConical,Moon as MoonIcon,Eye,X} from 'lucide'
+import {createElement,Swords,Anchor,Amphora,Shovel,Landmark,Leaf,Lightbulb,Star,UserRound,Palette,Brush,Compass,Crown,Cog,DraftingCompass,Route,ArrowRight,Play,Pause,Rotate3d,ChevronLeft,ChevronRight,TrainTrack,ScrollText,Rocket,FlaskConical,Moon as MoonIcon,Eye,X} from 'lucide'
 import {language,onLanguage} from './i18n.js'
 import {begin,vectors} from './vectorMap.js'
 import {landGlow} from './battles/tones.js'
@@ -45,7 +45,7 @@ const ART='œ'
 const SAGAS='þ'
 const categories={
   b:['Battles','Schlachten','#bb3826',Swords],w:['Naval battles','Seeschlachten','#1f3a73',Anchor],s:['Shipwrecks','Schiffswracks','#0a7886',Amphora],
-  p:['Politics','Politik','#6f4aaa',Landmark],
+  e:['Archaeological sites','Archäologische Stätten','#7a5230',Shovel],p:['Politics','Politik','#6f4aaa',Landmark],
   n:['Nature','Natur','#18795c',Leaf],i:['Inventions & science','Erfindungen & Wissen','#1166af',Lightbulb],
   d:['Births','Geburten','#ba5074',Star],l:['Lives','Lebenswege','#994c17',UserRound],c:['Culture','Kultur','#997216',Palette],
   t:['Sagas','Sagas','#8e2a7e',ScrollText],x:['Expeditions','Expeditionen','#3b5d78',Compass]
@@ -1511,8 +1511,15 @@ export function historyLayer(el,camera,draw,journeys,clear,routes){
   async function openCastle(id,theme='ã'){
     const [place]=await Promise.all([import('./castleNear.js').then(m=>m.castleOnMap(id)),openYears(theme)])
     if(!visible||!place)return
+    // One that was built after the years of the theme.
+    if(place.from>span()[1])setRange(span()[0],place.from)
     if(place.plan)openPlan(place.plan)
     else camera(...place.points,400)
+  }
+  // One of the ground plans of src/plans.js, on the map of the theme.
+  async function openCityPlan(id,theme){
+    const [{cities}]=await Promise.all([import('./plans.js'),openYears(theme)]),plan=cities.find(c=>c.id===id)
+    if(visible&&plan)openPlan(plan)
   }
   // A campaign that plays by day and hour, from its start or at one of its moments. From an earlier moment its ships sail there.
   async function openDays(id,file,voyage,moment){
@@ -1584,7 +1591,7 @@ export function historyLayer(el,camera,draw,journeys,clear,routes){
       await wall?.()
     }
   }
-  return {render,bookmark,stop,sifting,foundRoute:()=>!!trail,wallPlace,closePages,find,openYears,openCastle,openDays,openPart,openEvent,openGallery,openHistorians,offerDays,setMap,playDays:days.open,
+  return {render,bookmark,stop,sifting,foundRoute:()=>!!trail,wallPlace,closePages,find,openYears,openCastle,openCityPlan,openDays,openPart,openEvent,openGallery,openHistorians,offerDays,setMap,playDays:days.open,
     // The buttons of another map follow, and what this one played ends.
     renewDays(){playable.clear();days.close()},offerStages,limitStages:stages.limit,home,years:span,showRoutes,showRoads,noRoutes:()=>!allRoutes.checked,noRoads:()=>!allRoads.checked,europeRoads:()=>europeRoads.checked,rails:()=>allRails.checked,ice:frost.years,moon,faiths:()=>({protestant:protestants.checked,catholic:catholics.checked}),noSmall:()=>!smallTowns.checked,noSagas,openRoutes,peek,townAt,aboutTown,route:()=>routed?.current?.about,
     setYears,only,closeCard,open(...event){visible=true;if(event[0])return openEvent(...event);if(scope.length){home();filter()}else enter()},close(){stop();halt();gallery?.close();closeOrders();visible=false;awaited=null;stages.close();days.close();offerStages(null);version++;closeCard()}}

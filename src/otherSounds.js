@@ -2,31 +2,33 @@ import {TAU,rate,clamp,mix,dice,low,high,band,noise,add,each,level,knock,tone,wa
 
 // What moves without an engine of src/motorSound.js: sails, oars, marching men, horses and torpedoes. A telephone has hardly any sound below 400 Hz,
 // so each of them also has a part above it: spray, the singing of the ropes, slapping canvas, gravel, the click of a horseshoe.
-/** Wood that works: the slip and stick of a joint, heard through a plank. */
+// Nothing here may beat evenly some 10 to 60 times a second: that is heard as an engine, also where it is meant as wood or canvas.
+/** Wood that works: the slip and stick of a joint, heard through a plank. The slips follow so fast that they join into a groan that glides. */
 function creak(d,t,roll,big){
-  const long=.25+roll()*.8,first=26+roll()*40,hz=mix(620,260,big)*(.8+roll()*.5);let s=0
-  while(s<long){const q=Math.sin(Math.PI*s/long);knock(d,t+s,hz,.009,q*(.6+roll()*.5));knock(d,t+s,hz*2.7,.005,q*.45);knock(d,t+s,hz*5.3,.003,q*.2);s+=1/(first*(1+s/long*.8))}
+  const long=.16+roll()*.34,first=mix(150,95,big)*(.8+roll()*.5),glide=roll()<.6?.7:-.35,hz=mix(760,420,big)*(.8+roll()*.5);let s=0
+  while(s<long){const u=s/long,q=Math.sin(Math.PI*u)**1.5*(.6+roll()*.6);knock(d,t+s,hz,.006,q);knock(d,t+s,hz*2.3,.004,q*.5);knock(d,t+s,hz*4.7,.002,q*.22);s+=(.8+roll()*.4)/(first*(1+glide*u))}
 }
 function timber(length,name,seconds=11){
-  const roll=dice(name+'wood'),d=new Float32Array(rate*seconds),big=clamp(length/70,0,1)
-  for(let i=0;i<Math.round(4+big*8);i++)creak(d,roll()*seconds,roll,big)
+  const roll=dice(name+'wood'),d=new Float32Array(rate*seconds),big=clamp(length/70,0,1),count=Math.round(3+big*3)
+  for(let i=0;i<count;i++)creak(d,(i+roll()*.7)*seconds/count,roll,big)
   // Blocks knock against the masts.
   for(let i=0;i<5;i++){const t=roll()*seconds,hz=620+roll()*500;knock(d,t,hz,.012,.7);knock(d,t+.09+roll()*.08,hz*.96,.01,.4)}
   return level(d,.1)
 }
-/** Wind around the masts, and the ropes, each of which sings its own tone, higher in a gust. */
+/** Wind around the masts, which rises and brightens in a gust and nearly dies between two, and the ropes that whistle at its height. */
 function rigging(length,name){
-  const roll=dice(name+'wind'),n=rate*9,big=clamp(length/75,.1,1),d=level(band(noise(n,roll),mix(700,420,big),.7))
-  each(d,p=>.7+.25*Math.sin(TAU*2*p)+.18*Math.sin(TAU*5*p+1))
-  for(let i=0;i<4;i++){const turn=roll()*6,gusts=2+i%3;add(d,each(level(band(noise(n,roll),mix(1150,680,big)*(1+i*.37)*(.92+roll()*.16),16)),p=>(.5+.5*Math.sin(TAU*gusts*p+turn))**2),.34-i*.05)}
-  return level(add(d,level(high(noise(n,roll),2200)),.07))
+  const roll=dice(name+'wind'),n=rate*9,big=clamp(length/75,.1,1),turn=roll()*TAU,gust=p=>clamp(.5+.36*Math.sin(TAU*2*p+turn)+.22*Math.sin(TAU*5*p+1)+.12*Math.sin(TAU*11*p+turn*2),0,1)
+  const d=each(level(band(noise(n,roll),mix(620,380,big),.7)),p=>.25+.6*gust(p))
+  add(d,each(level(band(noise(n,roll),mix(1500,1000,big),.9)),p=>gust(p)**2),.75)
+  for(let i=0;i<4;i++)add(d,each(level(band(noise(n,roll),mix(1150,680,big)*(1+i*.37)*(.92+roll()*.16),8)),p=>gust((p+i*.02)%1)**4),.2-i*.03)
+  return level(add(d,each(level(high(noise(n,roll),2200)),gust),.09))
 }
-/** Canvas: a flutter along its edge, and now and then a sail that fills with a clap. */
+/** Canvas: single flaps along its edge, never in time, and now and then a sail that fills with a clap. */
 function canvas(length,name,seconds=8){
   const roll=dice(name+'sail'),d=new Float32Array(rate*seconds),big=clamp(length/75,.1,1),thud=mix(230,120,big)
   for(let i=0;i<4;i++){
-    let t=roll()*seconds;const beats=5+Math.floor(roll()*9),pace=mix(.075,.13,big)*(.8+roll()*.4)
-    for(let k=0;k<beats;k++){const q=Math.sin(Math.PI*(k+.5)/beats);knock(d,t,thud*2,.013,q*.5,{hiss:2,soft:.004,roll});t+=pace*(.85+roll()*.3)}
+    let t=roll()*seconds;const flaps=2+Math.floor(roll()*4)
+    for(let k=0;k<flaps;k++){knock(d,t,thud*(1.6+roll()),.013+roll()*.014,.25+roll()*.5,{hiss:3,soft:.006,roll});t+=mix(.09,.16,big)*(.5+roll()**2*3)}
   }
   for(let i=0;i<2;i++){const t=roll()*seconds;knock(d,t,thud,.05,1.2,{hiss:1.3,soft:.004,roll,drop:.3});knock(d,t+.012,thud*4.5,.018,.7,{hiss:2,roll})}
   return level(low(d,4200),.13)
@@ -131,7 +133,8 @@ export function hullLoops(m,name,put,passing){
   if(drive==='oars')put(()=>oars(m,name),0,.95)
   // One loop has to do for what passes in a battle, where the sea is heard anyway.
   if(passing&&drive==='sail')return put(()=>level(add(add(rigging(length,name),canvas(length,name,9),1),timber(length,name,9),1.1)),0,.8)
-  put(()=>level(add(wash(length,.45,name),bow(length,name),.55),.23),.3,drive==='oars'?.35:.7)
+  // A steady rumble below the waves would be taken for an engine.
+  put(()=>level(high(add(wash(length,.15,name),bow(length,name),.7),160),.23),.3,drive==='oars'?.35:.7)
   if(drive==='sail'||m.sails){put(()=>rigging(length,name),.25,drive==='sail'?.62:.2);put(()=>canvas(length,name),drive==='sail'?.5:.15,(drive==='sail'?1:.3)*small)}
   put(()=>timber(length,name),.7*small,1.1*small)
 }

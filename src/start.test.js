@@ -103,7 +103,7 @@ test('the historians of the start page have a portrait and the dates of their pa
 })
 test('the 3D cities on the start page open with the years of their view and have a picture',async()=>{
   for(const [to,image,years,name] of startCities){
-    const id=cityOf(to),city=(await import(`./${id}3d.js`))[id+'3d']
+    const id=cityOf(to),city=(await import(id==='paris'?'./parisAges.js':`./${id}3d.js`))[id+'3d']
     assert.deepEqual([years,name],[city.span,city.name],id)
     await stat(new URL('../public/start/'+image+'.webp',import.meta.url))
   }

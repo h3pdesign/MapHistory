@@ -6,14 +6,18 @@ import {props} from './props.js'
 // The survey has no windows, cornices, dormers or chimneys. They are added here by rule, from the style of the castle's own file.
 export const CLOSE=201,NEAR=2.5
 const HEAD=97*97+65*65
-/** The buildings of a .dem: [{points: [[x, y, z]], faces: [[kind, rings of points]], base, top, foot: [ring]}]. */
-export function survey(buffer){
+/** For a whole town: heights of its ground at the end of the file, OUTER x OUTER, every SPREAD metres. */
+export const OUTER=91,SPREAD=16
+/** The buildings of a .dem: [{points: [[x, y, z]], faces: [[kind, rings of points]], base, top, foot: [ring]}]. unit: parts of a metre, see scripts/castle_oldtown.py. */
+export function survey(buffer,unit=100){
   const all=new Int16Array(buffer),out=[]
   let i=HEAD+CLOSE*CLOSE
   if(all.length<=i)return out
   const next=()=>all[i++],times=(n,f)=>Array.from({length:n},f)
-  times(next(),()=>{
-    const [np,nf]=[next(),next()],points=times(np,()=>{const x=next()/100,z=next()/100,y=next()/100;return [x,y,z]})
+  // A negative number marks a whole town, whose points come in steps of 2 cm.
+  const many=next(),fine=many<0?50:unit
+  times(Math.abs(many),()=>{
+    const [np,nf]=[next(),next()],points=times(np,()=>{const x=next()/fine,z=next()/fine,y=next()/fine;return [x,y,z]})
     const faces=times(nf,()=>{const kind=next();return [kind,times(next(),()=>times(next(),()=>points[next()]))]})
     const base=Math.min(...points.map(p=>p[1])),foot=faces.filter(f=>f[0]===2).map(f=>f[1][0].map(p=>[p[0],p[2]]))
     // The foot goes deeper, so that no gap opens on a slope.
@@ -59,9 +63,10 @@ const newell=r=>{let x=0,y=0,z=0;r.forEach((a,i)=>{const b=r[(i+1)%r.length];x+=
  * frame}, chimneys and dormers true, eaves: how far the cornices stand out, a number or (x, y, z) => number, 0 for none, battle: breastwork on flat roofs. parts: [[x, z, style of the building there, with name and
  * text, windows: null for none]]; skip: true leaves it out, span: years. loose: neighbours only, left out of the small picture
  * on the map. without: a ring, buildings that begin in it are left out. openings: (k, ground, data) => real windows and doors in
- * the measured walls, in the form that solid() of kit.js takes and rows() of facade.js gives.
+ * the measured walls, in the form that solid() of kit.js takes and rows() of facade.js gives. inks: colours for the walls of
+ * a town, one for each house that has none of its own in parts. vivid: how much stronger the red of measured roofs is, 1 as usual.
  */
-export function measured(k,ground,data,{parts=[],without,openings,...style}){
+export function measured(k,ground,data,{parts=[],without,openings,inks,...style}){
   const cut=openings?.(k,ground,data)||[]
   const inside=(b,x,z)=>b.foot.some(r=>within(r,x,z)),covered=(b,x,y,z)=>data.some(o=>o!==b&&!o.skip&&y<o.top-.5&&y>o.base-1&&inside(o,x,z))
   const styled=new Map()
@@ -71,6 +76,8 @@ export function measured(k,ground,data,{parts=[],without,openings,...style}){
   for(const b of data){
     const s={...style,...styled.get(b),windows:(styled.get(b)||{windows:style.windows}).windows===null?null:{...style.windows,...styled.get(b)?.windows}}
     if(b.skip)continue
+    if(s.town&&!styled.has(b))s.wall=[s.town[Math.abs(Math.round(b.points[0][0]*7+b.points[0][2]*3))%s.town.length],s.wall[1]]
+    if(inks&&!styled.get(b)?.wall)s.wall=[inks[Math.round(Math.abs(b.points[0][0]*7+b.points[0][2]*13))%inks.length],style.wall[1]]
     // A long and narrow outline is a wall around a court, not a house.
     const edge=b.foot.reduce((n,r)=>n+r.reduce((m,p,i)=>m+Math.hypot(p[0]-r.at(i-1)[0],p[1]-r.at(i-1)[1]),0),0),size=b.foot.reduce((n,r)=>n+Math.abs(area(r)),0)
     if(size/edge<1.25&&edge>30)s.windows=s.battle=null
@@ -79,13 +86,13 @@ export function measured(k,ground,data,{parts=[],without,openings,...style}){
   }
 }
 /** The roof: that of the style, else tiles or slate with the colour seen from above, darker and clearer than in the hazy picture. */
-function roofOf(b,own){
+export function roofOf(b,own,vivid=1){
   if(own)return {ink:own[0],kind:own[1]??TILES}
-  const [r,g,v]=b.above||[150,95,75],warm=r-v>18&&r>g*1.08,mean=(r+g+v)/3,ink=[r,g,v].map(c=>Math.round(Math.max(30,Math.min(200,warm?mean*.42+42+(c-mean)*.72:mean*.42+42+(c-mean)*.4))))
+  const [r,g,v]=b.above||[150,95,75],warm=r-v>18&&r>g*1.08,mean=(r+g+v)/3,ink=[r,g,v].map(c=>Math.round(Math.max(30,Math.min(200,warm?mean*.42+42+(c-mean)*.72*vivid:mean*.42+42+(c-mean)*.4))))
   return {ink:'#'+ink.map(c=>c.toString(16).padStart(2,'0')).join(''),kind:warm?TILES:SLATE}
 }
 function body(k,ground,b,s,covered,cut){
-  const {roll}=k,wall={ink:s.wall[0],kind:s.wall[1]??ASHLAR},roofs=roofOf(b,s.roof),key=p=>p[0].toFixed(2)+','+p[2].toFixed(2)
+  const {roll}=k,wall={ink:s.wall[0],kind:s.wall[1]??ASHLAR},roofs=roofOf(b,s.roof,s.vivid),key=p=>p[0].toFixed(2)+','+p[2].toFixed(2)
   const size=b.foot.reduce((n,r)=>n+Math.abs(area(r)),0),round=new Map(),faces=b.faces.map(([kind,rings])=>({kind,rings,n:newell(rings[0])}))
   const walls=faces.filter(f=>f.kind===1||f.kind===3),tops=faces.filter(f=>f.kind===0)
   // Round towers are measured as many narrow faces; their edges share a normal, so that they look round.
@@ -210,7 +217,12 @@ const OFFICES={
   be:['Geoportal Berlin, dl-de/zero-2-0','https://gdi.berlin.de/'],
   sn:['GeoSN, dl-de/by-2-0, changed','https://www.landesvermessung.sachsen.de/'],
   he:['Hessische Verwaltung für Bodenmanagement und Geoinformation (HVBG), free of charge and licence, changed','https://gds.hessen.de/'],
+  // Along the border to Hesse: Hesse's survey, beyond it scripts/castle_shade.py.
+  thhe:['Relief and aerial picture © GDI-Th, CC BY 4.0, changed; terrain Hessische Verwaltung für Bodenmanagement und Geoinformation (HVBG); Copernicus DEM GLO-30, provided under Copernicus by the European Union and ESA','https://www.geoportal-th.de/'],
   mv:['GeoBasis-DE/M-V 2026, CC BY 4.0, changed','https://www.laiv-mv.de/'],
+  ni:['LGLN 2026, CC BY 4.0, changed','https://www.lgln.niedersachsen.de/startseite/vertrieb_support/downloads/produktinformationen/produktinformationen-und-informationsubersichten-163811.html'],
+  // Read by scripts/liebenstein_land.py.
+  th:['GDI-Th, CC BY 4.0, changed','https://www.geoportal-th.de/'],
   // Read by scripts/castle_france.py.
   fr:['IGN, LiDAR HD, BD TOPO and BD ORTHO, Licence Ouverte 2.0','https://geoservices.ign.fr/'],
   // Land only: the castles themselves are drawn by hand after swissBUILDINGS3D and the Czech surface model.
@@ -218,10 +230,12 @@ const OFFICES={
   bz:['Autonomous Province of Bolzano/Bozen, South Tyrol, laser survey, CC0','https://geonetwork1.civis.bz.it/geonetwork/srv/api/records/p_bz:Elevation:DigitalElevationModel-0.5m'],
   ch:['Federal Office of Topography swisstopo','https://www.swisstopo.admin.ch/en/free-geodata-ogd'],
   cz:['ČÚZK, State Administration of Land Surveying and Cadastre, CC BY 4.0, changed','https://geoportal.cuzk.gov.cz/'],
+  no:['Kartverket, hoydedata.no, open laser survey, changed','https://hoydedata.no/LaserInnsyn2/'],
   // Read by scripts/castle_lidar.py: ground and town from a laser scan, the castle itself drawn by hand.
   sco:['Scottish Public Sector LiDAR, Crown copyright Scottish Government, SEPA and others, Open Government Licence v3.0','https://remotesensingdata.gov.scot/'],
   wal:['Welsh Government LiDAR 2020-2023, Crown copyright, Open Government Licence v3.0','https://datamap.gov.wales/maps/lidar-viewer/'],
   eng:['Environment Agency, LIDAR Composite, Crown copyright, Open Government Licence v3.0','https://environment.data.gov.uk/survey'],
+  us:['U.S. Geological Survey, 3D Elevation Program, laser scan of 2018, public domain, from NOAA Digital Coast','https://coast.noaa.gov/digitalcoast/'],
   // No open scan: heights near the castle are estimates in its `scan` line, the land further out comes from a satellite survey.
   ie:['Copernicus DEM GLO-30, DLR e.V. and Airbus Defence and Space, provided under Copernicus by the European Union and ESA','https://dataspace.copernicus.eu/explore-data/data-collections/copernicus-contributing-missions/collections-description/COP-DEM']
 }
@@ -249,13 +263,13 @@ export function surveyed({look,woods=[250,.3],more,level,park=60,...castle}){
       // Trees stand where the survey saw them, the near ones finer.
       const water=areas.filter(a=>a[0]===1).map(a=>a[1]),wet=(x,z)=>water.some(r=>within(r[0],x,z)&&!r.slice(1).some(q=>within(q,x,z)))
       for(const [x,z,h] of trees)if(!castle.clear?.(x,z)&&!wet(x,z))grow(x,z,h,trees.length>400&&Math.hypot(x,z)>park*1.3)
-      // The town further away: outlines with a height, from scripts/castle_lidar.py.
+      // The town further away: outlines with a height, from scripts/castle_lidar.py. look.flat: flat roofs, look.town: colours of the walls, there and near the castle.
       const [ink,made]=look?.wall||[]
-      for(const [kind,[r]] of areas)if(kind>9){const h=kind-10,y=Math.min(...r.map(q=>ground(...q))),four=r.length===4;k.using({ink,kind:made,loose:true},()=>k.solid(r,y-1,y+h*(four?.7:.95),{top:[look.roof?.[0]||'#5f656b',SLATE],under:false}));if(four){const [a,b]=[0,1].map(i=>Math.hypot(r[i+1][0]-r[i][0],r[i+1][1]-r[i][1])),i=a>b?0:1,f=frame((r[0][0]+r[2][0])/2,(r[0][1]+r[2][1])/2,Math.atan2(r[i+1][0]-r[i][0],r[i][1]-r[i+1][1])*57.2958);k.using({ink:look.roof?.[0]||'#5f656b',kind:SLATE,loose:true},()=>k.roof(f,Math.max(a,b),Math.min(a,b),y+h*.7,h*.3,{hip:Math.min(a,b)*.4,over:.2}))}}
+      for(const [kind,[r]] of areas)if(kind>9){const h=kind-10,y=Math.min(...r.map(q=>ground(...q))),four=r.length===4&&!look.flat;k.using({ink:look.town?look.town[Math.floor(roll()*look.town.length)]:ink,kind:made,loose:true},()=>k.solid(r,y-1,y+h*(four?.7:.95),{top:look.flat||[look.roof?.[0]||'#5f656b',SLATE],under:false}));if(four){const [a,b]=[0,1].map(i=>Math.hypot(r[i+1][0]-r[i][0],r[i+1][1]-r[i][1])),i=a>b?0:1,f=frame((r[0][0]+r[2][0])/2,(r[0][1]+r[2][1])/2,Math.atan2(r[i+1][0]-r[i][0],r[i][1]-r[i+1][1])*57.2958);k.using({ink:look.roof?.[0]||'#5f656b',kind:SLATE,loose:true},()=>k.roof(f,Math.max(a,b),Math.min(a,b),y+h*.7,h*.3,{hip:Math.min(a,b)*.4,over:.2}))}}
       for(const [kind,[r]] of areas)if(kind===3){const y=ground(...r[0]);k.using({ink:['#7d5a62','#8a7a4a','#5f7040'][Math.floor(roll()*3)],kind:LEAVES,loose:true},()=>k.solid(r,y-.4,y+.35,{under:false}))}
       for(let i=0,left=woods[0];i<woods[0]*6&&left>0;i++){
         const a=roll()*6.2832,d=(trees.length?250:park)+roll()**.8*430,x=Math.cos(a)*d,z=Math.sin(a)*d
-        if(trees.length&&Math.max(Math.abs(x),Math.abs(z))<246||castle.clear?.(x,z)||houses(x,z)||steep(x,z)>1.1)continue
+        if(trees.length&&Math.max(Math.abs(x),Math.abs(z))<246||castle.clear?.(x,z)||castle.sea&&ground(x,z)<castle.sea.y+.3||houses(x,z)||steep(x,z)>1.1)continue
         left--;grow(x,z,9+roll()*12,true)
       }
     }

@@ -10,7 +10,7 @@ Lines and rings are [first x, first y, step x, step y, ...] in units of 1/200 de
 land and lakes: rings; rivers: [rank, line]; borders: [1 if disputed, line]; countries: [English, German, places for the name];
 towns: [rank, longitude, latitude, English, German if it differs]; reach: boxes in which the map is whole, [west, south, east, north].
 """
-import json, math, sys
+import json, math, re, sys
 from pathlib import Path
 import shapely
 from shapely.geometry import Point, box, shape
@@ -36,14 +36,16 @@ def rings(area, least):
 def lines(line): return [s for l in parts(shapely.line_merge(line) if line.geom_type == 'MultiLineString' else line, 'LineString') if len(s := steps(l.simplify(.009))) > 2]
 
 spots = [(c[2], c[3]) for c in json.loads((root/'public/castles/map.json').read_text())]
+# Places whose plan stands in src/plans.js, such as temples and the cities of the Maya, are not in that list.
+spots += [(float(m[1]), float(m[2])) for f in sorted((root/'src/castles').glob('*.js')) if (m := re.search(r'spot:\[([-\d.]+),([-\d.]+)\]', f.read_text()))]
 boxes = {(math.floor(x-WIDE/math.cos(math.radians(y))), math.floor(y-HIGH), math.ceil(x+WIDE/math.cos(math.radians(y))), math.ceil(y+HIGH)) for x, y in spots}
 reach = [b for b in sorted(boxes) if not any(o != b and o[0] <= b[0] and o[1] <= b[1] and o[2] >= b[2] and o[3] >= b[3] for o in boxes)]
 near = shapely.union_all([box(*b) for b in reach])
 cut = lambda rows: [(p, g.intersection(near)) for p, g in rows if g.intersects(near)]
 
 land = shapely.union_all([g for _, g in cut(read('land')+read('minor_islands'))])
-countries = []
-for p, area in cut(read('admin_0_countries')):
+countries, STATES = [], cut(read('admin_0_countries'))
+for p, area in STATES:
     if p['NAME_EN'] in SILENT: continue
     # The name stands where there is room around it: a grid of places away from the border, or the middle of a small country.
     inner = area.difference(CRIMEA).buffer(-.25)
@@ -51,7 +53,9 @@ for p, area in cut(read('admin_0_countries')):
     grid = [(x/2, y/2) for x in range(math.ceil(west*2), math.floor(east*2)+1) for y in range(math.ceil(south*2), math.floor(north*2)+1) if inner.contains(Point(x/2, y/2))]
     if not grid:
         middle = max(parts(area, 'Polygon'), key=lambda q: q.area).representative_point()
-        grid = [(round(middle.x, 2), round(middle.y, 2))]
+        # Beside a small island the name also finds room in the sea, south or north of it.
+        alone = area.area < 1.2 and all(o is area or o.distance(area) > .02 for _, o in STATES)
+        grid = [(round(middle.x, 2), round(middle.y, 2)), *([(round(middle.x, 2), round(y, 2)) for y in (south-.22, north+.22)] if alone else [])]
     en, de = p['NAME_EN'], p['NAME_DE']
     countries.append([SHORT.get(en, en), SHORT.get(de, de), [v for q in grid for v in q]])
 towns = []
