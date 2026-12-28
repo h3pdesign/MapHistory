@@ -12,9 +12,10 @@ import france from './lists/france.js'
 import south from './lists/south.js'
 import east from './lists/east.js'
 import north from './lists/north.js'
+import caribbean from './lists/caribbean.js'
 import monasteries from './lists/monasteries.js'
 
 const first=['krak','neuschwanstein','bodiam','conwy'],place=id=>first.includes(id)?first.indexOf(id):first.length
-export const castles3d=Object.entries({crusaders,bavaria,britain,germany,rhine,france,south,east,north,monasteries}).flatMap(([list,all])=>all.map(c=>[...c,list])).sort((a,b)=>place(a[0])-place(b[0]))
+export const castles3d=Object.entries({crusaders,bavaria,britain,germany,rhine,france,south,east,north,caribbean,monasteries}).flatMap(([list,all])=>all.map(c=>[...c,list])).sort((a,b)=>place(a[0])-place(b[0]))
   .map(([id,plan,name,place,years,about,load,list])=>({id,plan,name,place,list,years:[years[0],years.at(-1)],about,load:()=>load().then(m=>m.castle),picture:`./start/castle-${id}.webp`,table:`./castles/tables/${id}.webp`,link:'#castles?castle='+id}))
 export const castleOf=plan=>castles3d.find(c=>c.plan===plan)
