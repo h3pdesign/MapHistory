@@ -17,6 +17,9 @@ import {flensburg3d} from './flensburg3d.js'
 import {flensburgHouse,flensburgKind} from './flensburgHouses.js'
 import {kassel3d} from './kassel3d.js'
 import {munich3d} from './munich3d.js'
+import {weimar3d} from './weimar3d.js'
+import {jena3d} from './jena3d.js'
+import {thuringianHouse,thuringianKind} from './thuringianHouses.js'
 import {kasselHouse,timbered} from './kasselHouses.js'
 import {unpackPark} from './kasselPark.js'
 import {unpackTown} from './cityTown.js'
@@ -213,6 +216,21 @@ test('Flensburg in 3D has its monuments, houses and ground, and grows from the o
   const h={x:10,z:-20,ux:.8,uz:.6,l:14,w:10,h:11,tint:.37,shape:.7,sure:1},size=(near,more)=>{const mesh=new Mesh();flensburgHouse(mesh,{...h,...more},()=>20,'northern',near);return mesh.size}
   assert.deepEqual([[1650,14,10,9],[1800,14,10,9],[1800,24,8,9],[1890,18,12,15],[1905,14,11,9],[1700,9,6,4]].map(([first,l,w,h])=>flensburgKind({first,l,w,h})),['gabled','merchant','store','tenement','villa','low'])
   for(const first of [1650,1800,1890]){const [far,phone,all]=[0,1,2].map(n=>size(n,{first}));assert.ok(far<=20&&far<phone&&phone<=all&&all<500,[far,phone,all].join())}
+})
+test('Weimar in 3D has its monuments, houses and ground, and grows from the town of Goethe to that of today',async()=>{
+  const {houses,trees,at}=await timedCity(weimar3d,[1776,1804,1923,2026],{house:33}),plan=JSON.parse(await open('plans/weimar.json')).items
+  for(const key of weimar3d.moved)assert.ok(plan.some(i=>`${i[5]}|${i[2]}`===key),key)
+  assert.ok(at(1776)>500&&at(1850)>at(1804)&&at(1923)>at(1850)&&at(2026)>20000&&trees.length>20000,[1776,1804,1850,1923,2026].map(at).join())
+  assert.ok(houses.filter(h=>h.sure===2).every(h=>h.last<Infinity))
+  assert.deepEqual([[1700,3],[1930,2],[1970,4],[1804,0],[2000,0]].map(([first,kind])=>thuringianKind({first,kind,h:10,tint:.37})),['shed','hall','slab','old','modern'])
+  const size=(near,first,kind)=>{const mesh=new Mesh();thuringianHouse(mesh,{x:10,z:-20,ux:.8,uz:.6,l:14,w:10,h:9,tint:.37,shape:.7,sure:0,first,kind},()=>20,'northern',near);return mesh.size}
+  for(const [first,kind] of [[1700,0],[1804,5],[1890,0],[1930,2],[1970,4],[2000,0],[1980,3]]){const [far,phone,all]=[0,1,2].map(n=>size(n,first,kind));assert.ok(far>0&&far<=phone&&phone<=all&&all<700,[first,kind,far,phone,all].join())}
+})
+test('Jena in 3D has its monuments, houses and ground, loses its middle in 1945 and 1968, and grows to the city of today',async()=>{
+  const {houses,trees,at}=await timedCity(jena3d,[1776,1806,1914,1950,2026],{height:170,house:60}),plan=JSON.parse(await open('plans/jena.json')).items
+  for(const key of jena3d.moved)assert.ok(plan.some(i=>`${i[5]}|${i[2]}`===key),key)
+  assert.ok(at(1776)>500&&at(1914)>2*at(1806)&&at(1944)>at(1914)&&at(2026)>20000&&trees.length>10000,[1776,1806,1914,1944,2026].map(at).join())
+  assert.ok(houses.filter(h=>h.last>=1940&&h.last<1950).length>200&&houses.filter(h=>h.last===1968).length>50)
 })
 test('Lisbon in 3D has its monuments, houses and ground, and loses its lower city in 1755',async()=>{
   const {houses,trees,at}=await timedCity(lisbon3d,[1550,1750,1800,1905])

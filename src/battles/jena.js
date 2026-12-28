@@ -2,6 +2,7 @@ import {battle} from './build.js'
 const F=0,P=1
 export default battle({
   id:'jena',title:['Battle of Jena','Schlacht bei Jena'],colours:['#154e9e','#5a3560'],commands:['Napoleon','Hohenlohe'],
+  city:['#jena-city-3d?year=1806&at=11.5715,50.9451',['Napoleon’s camp above Jena in 3D','Napoleons Lager über Jena in 3D']],
   plan:{height:870,landmarks:23,rms:303,sheet:'RUMSEY~8~1~317659~90086509'},grid:{nx:420,ny:307,width:22375,depth:16378,gain:4},
   armies:[['French','Franzosen'],['Prussian and Saxon','Preußen und Sachsen']],
   phases:[

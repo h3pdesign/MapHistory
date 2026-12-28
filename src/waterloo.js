@@ -6,7 +6,7 @@ import {musicButton} from './musicSwitch.js'
 import {gunSound} from './gunSound.js'
 import {battleSound,calibreOf,distanceIn} from './battleSound.js'
 import {fielded,movingAt} from './motors.js'
-import {createElement,Volume2,VolumeX,ChevronLeft,ChevronDown,ChevronRight,Play,Pause,RotateCcw,Swords,Hand,X,Plus,Minus,Scan,Globe,Rotate3d} from 'lucide'
+import {createElement,Volume2,VolumeX,ChevronLeft,ChevronDown,ChevronRight,Play,Pause,RotateCcw,Swords,Hand,X,Plus,Minus,Scan,Globe,Rotate3d,Building2} from 'lucide'
 import {mapDetail} from './mapDetail.js'
 import {tonePicker,onTone} from './battles/tones.js'
 import {demCredit} from './export.js'
@@ -173,7 +173,7 @@ export function createBattle(data,battles,choose){
       <div class="battleKicker">Battle phases · approximate times</div>
       <div class="phaseList">${phases.map(([time,name],i)=>`<button data-phase="${i}"><time>${time}</time>${name}</button>`).join('')}</div>
       ${data.totals?totalsTable(data):''}
-      <div class="battleWays"><button type="button" data-map>${icon(Globe)}On the world map</button>${unarmed.has(data.id)?'':`<a href="#ships?battle=${data.id}">${icon(Rotate3d)}${sea?'Ships of this battle':'Weapons and soldiers of this battle'}</a>`}</div>
+      <div class="battleWays"><button type="button" data-map>${icon(Globe)}On the world map</button>${unarmed.has(data.id)?'':`<a href="#ships?battle=${data.id}">${icon(Rotate3d)}${sea?'Ships of this battle':'Weapons and soldiers of this battle'}</a>`}${data.city?`<a href="${data.city[0]}">${icon(Building2)}${data.city[1]}</a>`:''}</div>
       <details><summary>Sources and interpretation</summary>
       ${data.sources||planSources(data)}</details>
     </div>

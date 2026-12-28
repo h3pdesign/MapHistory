@@ -866,12 +866,14 @@ class Town:
             size = (float(tall) * .8, float(tall) * 1.2) if tall else None
             if how.startswith('grove'):
                 gap = float(how[5:] or 7.5)
+                # Wide gaps would show as a grid.
+                off = 1.5 if gap < 16 else gap * .4
                 for part in shapely.get_parts(shape):
                     west, north, east, south = part.bounds
                     for x in np.arange(west, east, gap):
                         for z in np.arange(north, south, gap):
-                            px, pz = x + random.uniform(-1.5, 1.5), z + random.uniform(-1.5, 1.5)
-                            if part.contains(Point(px, pz)):
+                            px, pz = x + random.uniform(-off, off), z + random.uniform(-off, off)
+                            if abs(px) < self.x1 and abs(pz) < self.z1 and part.contains(Point(px, pz)):
                                 out.append((px, pz, random.uniform(*(size or (9, 14))), start, end))
                 continue
             for part in shapely.get_parts(shapely.line_merge(shape) if shape.geom_type == 'MultiLineString' else shape):

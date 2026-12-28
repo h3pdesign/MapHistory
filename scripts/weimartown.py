@@ -18,6 +18,7 @@ kind: 0 by year and size, 1 public building, 2 hall or shop, 3 shed, garage or g
 """
 import hashlib
 import json
+import subprocess
 import sys
 from pathlib import Path
 
@@ -146,6 +147,16 @@ overture = [r for r in pq.read_table(sources / 'weimar_building.parquet').to_pyl
 shapes = [shapely.transform(shapely.from_wkb(r['geometry']), lambda c: metres(c[:, 0], c[:, 1])) for r in overture]
 near = shapely.STRtree(shapes)
 
+# The outlines of the plan that have a model of their own in src/weimar3d.js.
+modelled = subprocess.run(['node', '-e', "import('./src/weimar3d.js').then(m=>console.log(Object.entries(m.weimar3d.models).filter(e=>e[1][1]).map(e=>e[0]).join('|')))"], cwd=root, capture_output=True, check=True, text=True).stdout.strip().split('|')
+named = []
+for item in json.loads((root / 'public/plans/weimar.json').read_text())['items']:
+    if item[5] in modelled and (item[3] or 9999) > 1900:
+        for ring in item[10]:
+            c = np.cumsum(np.reshape(ring, (-1, 2)), axis=0) / 1e6
+            named.append(shapely.make_valid(Polygon(metres(c[:, 0], c[:, 1]))))
+own_model = shapely.STRtree(named)
+
 PUBLIC = ('Hochschul', 'kulturelle', 'Museum', 'schule', 'Schule', 'Verwaltung', 'öffentliche', 'Bildung', 'Gericht', 'Rathaus', 'Theater', 'Krankenhaus', 'Schloss', 'Polizei', 'Forschung', 'Empfang')
 HALLS = ('Gewerbe und Industrie', 'Wirtschaft oder', 'Handel', 'Sport', 'Hallenbad', 'Parkhaus', 'Feuerwehr', 'Landwirtschaft', 'Forstwirtschaft', 'Straßenmeisterei')
 SMALL = ('Freizeit', 'Garage', 'Überdachung', 'Versorgung', 'Entsorgung', 'Carport', 'Schutzhütte', 'Gewächs', 'Betriebsgebäude', 'Pump', 'nicht zu spezifizieren')
@@ -171,6 +182,9 @@ for feature in json.loads((sources / 'weimar_alkis.geojson').read_text())['featu
         side = shape.minimum_rotated_rectangle.length / 2
         long = max(1, (side + max(0, side * side - 4 * shape.minimum_rotated_rectangle.area) ** .5) / 2)
         standing.append(shape)
+        # The great buildings are drawn by src/weimarModels.js.
+        if any(named[i].intersection(shape).area > .5 * shape.area for i in own_model.query(shape)):
+            continue
         small = any(w in use for w in SMALL) and area < 260 and (storeys or 1) < 2 or area < 34
         hall = any(w in use for w in HALLS) and (storeys or 1) < 3
         public = any(w in use for w in PUBLIC)
@@ -213,6 +227,9 @@ for feature in json.loads((sources / 'weimar_alkis.geojson').read_text())['featu
                 first = between(1926, 1940, block)
             else:
                 first = between(1932, 1940, block) if luck(block) < .25 else between(1955, 2008, block)
+        # A large house with a flat roof took the place of an older one.
+        if flat_ and area > 250 and first < 1915:
+            first, sure = between(1960, 2000, own['oid']), 1
         # How high it is, and of what kind.
         village = any(v.contains(middle) for v in villages)
         kind = 6 if any(w in use for w in ('Kirche', 'Kapelle')) else 3 if small else 2 if hall else 1 if public and area > 240 else 4 if first > 1950 and (storeys or 0) >= 4 else 5 if village and first < 1885 else 0
@@ -224,7 +241,8 @@ for feature in json.loads((sources / 'weimar_alkis.geojson').read_text())['featu
         elif kind == 6:
             height = 8
         elif storeys:
-            height = storeys * (usual if kind != 1 else 3.7) + .5
+            # The register also counts the storey under the roof: Schiller's house has three.
+            height = min(3 if first < 1841 else 99, max(1, storeys if flat_ or kind == 4 else storeys - 1)) * (usual if kind != 1 else 3.7) + .5
         else:
             height = min(12, tall * .72) if tall and tall > 4 else 3.2 if area < 70 else 6.2
         rise = 0 if flat_ or kind == 4 or kind in (2, 3) and first > 1950 and (area > 260 or 'Garage' in use) or kind == 1 and first > 1955 else None

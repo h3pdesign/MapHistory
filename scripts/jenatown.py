@@ -55,6 +55,11 @@ CLEARED = [(11.58425, 50.92925), (11.58690, 50.92908), (11.58692, 50.92818), (11
 ANEW = [(1957, 1960, (11.58655, 50.92905, 11.58755, 50.9300)), (1995, 1999, (11.5856, 50.9271, 11.5870, 50.9280)), (1999, 1999, (11.58715, 50.9283, 11.5877, 50.9288)),
         (2022, 2024, (11.59115, 50.9287, 11.59385, 50.9301)), (1960, 1996, (11.5855, 50.9260, 11.5877, 50.9269)), (1960, 1972, (11.5907, 50.9264, 11.5921, 50.9285)), (1994, 1996, (11.5792, 50.9266, 11.5838, 50.9292))]
 
+# The main works of Zeiss took the ground of older houses from 1906 on and gave way to new ones in 1994; src/jenaModels.js draws them.
+WORKS = [(11.58020, 50.92880), (11.58180, 50.92945), (11.58360, 50.92915), (11.58355, 50.92790), (11.58280, 50.92745), (11.58080, 50.92760), (11.58040, 50.92810)]
+# Schiller's garden before the walls: west, south, east, north.
+GARDEN = 11.58275, 50.92508, 11.58372, 50.92582
+
 
 def metres(lon, lat):
     return np.stack([(np.asarray(lon, float) - LON) * WIDE, (np.asarray(lat, float) - LAT) * METRES], -1)
@@ -173,6 +178,7 @@ for line in (root / 'data/plans/jena-town.txt').read_text().splitlines():
         models.append(shapely.affinity.translate(shapely.affinity.rotate(box, -rest[1] if rest else 0, origin=(0, 0)), *metres(u, v)))
 models = shapely.union_all(models)
 anew = [(a, b, area([(w, s), (e, s), (e, n), (w, n)])) for a, b, (w, s, e, n) in ANEW]
+works, garden = area(WORKS), area([(GARDEN[i], GARDEN[j]) for i, j in ((0, 1), (2, 1), (2, 3), (0, 3))])
 air = cv2.imread(str(sources / 'jena_dop.jpg')).astype(np.int16)
 
 grid = Transformer.from_crs(4326, 25832, always_xy=True)
@@ -228,7 +234,9 @@ for feature in json.loads((sources / 'jena_alkis.geojson').read_text())['feature
         sure, first = 1, None
         again = next((r for r in anew if r[2].contains(middle)), None)
         stage = next((y for y, g in sorted(grown, key=lambda g: g[0]) if g.contains(middle)), None)
-        if again and not (tiled and size < 260 and a and a > .5 and again[0] < 1990):
+        if works.contains(middle) or garden.contains(middle):
+            first = between(1994, 1998, block) if works.contains(middle) else between(1862, 1895, own['oid'])
+        elif again and not (tiled and size < 260 and a and a > .5 and again[0] < 1990):
             first = between(again[0], again[1] + 1, block)
         elif a is not None and a > .4 and size < 620 and (tiled or size < 90) and not (storeys or 0) > 5:
             sure, first = 0, between(1560, 1795, own['oid']) if walls.contains(middle) else between(1640, 1812, own['oid'])
@@ -284,7 +292,8 @@ for name, mask, first, last in (('1836', old, (1600, 1790), 1835), ('1914', late
             for part in shapely.get_parts(shape):
                 if part.geom_type == 'Polygon':
                     cv2.fillPoly(taken, [pixels(part.exterior.coords)], 1)
-    cv2.fillPoly(taken, [market], 1)
+    for ground in (market, pixels(garden.exterior.coords)):
+        cv2.fillPoly(taken, [ground], 1)
     free = cv2.morphologyEx(mask & (1 - cv2.dilate(taken, disc(5))), cv2.MORPH_OPEN, disc(11))
     contours, tree = cv2.findContours(free, cv2.RETR_CCOMP, cv2.CHAIN_APPROX_NONE)
 
@@ -300,6 +309,10 @@ for name, mask, first, last in (('1836', old, (1600, 1790), 1835), ('1914', late
         key = round(x), round(y)
         start = between(*first, *key)
         end = 1968 if cleared.contains(at) and luck(*key, 'left') < .75 else 1945 if burnt.contains(at) else between(1880, 1990, *key, 'end') if name == '1836' else between(1935, 1995, *key, 'end')
+        if works.contains(at):
+            end = 1906
+            if start > 1900:
+                return False
         degrees = np.round(corners / [WIDE, METRES] + [LON, LAT], 6).tolist()
         out.append({'ring': degrees, 'tall': round(high, 1), 'first': start, 'last': end, 'sure': 2, 'rise': None, **({'kind': 7, 'along': [round(float(ux), 3), round(float(-uy), 3)]} if row else {'kind': 0})})
         gone += 1

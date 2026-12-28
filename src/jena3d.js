@@ -22,7 +22,7 @@ export const jena3d={
     ['#3f74b5','stands today, year estimated','steht heute, Baujahr geschätzt'],
     ['#d79a2b','gone, its ground on an old plan, its division into houses derived','verschwunden, Grund auf einem alten Plan, Teilung in Häuser abgeleitet']
   ],
-  moved:['Jena Palace|1471','University Church|1594','Zeiss Building 15|1916','Zeiss Building 36|1935','Zeiss Building 59|1965','Weigel’s house|1667','University library|1858','Hanfried monument|1858','Napoleon’s Stone|1806','Landgrafen|1909','JenTower|1972','Zeiss main works|1880','Goethe Galerie|1996','Johannistor|1304','Löbdertor|1319','Saaltor|1354','Zwätzentor|1300','Pulverturm|1430','Anatomieturm|1430','Roter Turm|1430','Schlossturm|1430'],
+  moved:['Jena Palace|1471','University Church|1594','Zeiss Building 15|1916','Zeiss Building 36|1935','Zeiss Building 59|1965','Weigel’s house|1667','University library|1858','Hanfried monument|1858','Napoleon’s Stone|1806','Landgrafen|1909','JenTower|1972','Zeiss main works|1880','Schott glass works|1884','Goethe Galerie|1996','Johannistor|1304','Löbdertor|1319','Saaltor|1354','Zwätzentor|1300','Pulverturm|1430','Anatomieturm|1430','Roter Turm|1430','Schlossturm|1430'],
   walls:{default:[7,null,'limestone',0]},roofed:['house'],
   common:Object.fromEntries([...'aknoxbstmfpj'].map(k=>[k,['none',0]])),
   paved:[

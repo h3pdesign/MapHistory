@@ -1,5 +1,5 @@
-import {box,column,cornice,dome,drum,gable,hip,back,pediment,put,side,skirt,statue,ARCADE,ASHLAR,CASEMENT,FRENCH,GOTHIC,LATTICE,PLAIN,SHINGLES,WINDOWS} from './cityModel.js'
-import {at,body,chimneys,four,lathe,look,lucarnes,move,pane,pane2,portico,scrolled,steep} from './palaceParts.js'
+import {box,cornice,dome,drum,gable,hip,back,pediment,put,side,skirt,statue,ARCADE,ASHLAR,CASEMENT,GOTHIC,LATTICE,PLAIN,SHINGLES,WINDOWS} from './cityModel.js'
+import {at,body,chimneys,four,lathe,look,lucarnes,move,pane,pane2,scrolled,steep} from './palaceParts.js'
 import {saxon} from './saxonModels.js'
 import {weimar} from './weimarModels.js'
 
@@ -142,11 +142,11 @@ export const jena={
   },
   // The works of Carl Zeiss in the town as they grew from 1906 on: blocks of concrete with large windows round narrow yards. Outlines simplified.
   works:(m,_,h,y,o)=>{
-    const f=look(o);for(const [a0,a1,b0,b1,n,from,to=2000] of [[62,79,-66,40,6,1906],[62,79,-138,-78,5,1911,1965],[-88,58,28,44,5,1906],[-58,12,-6,9,6,1912],[-50,10,-38,-23,4,1907],[-90,-64,-56,20,5,1926],[-78,14,-64,-48,5,1922],[-58,50,-106,-90,6,1930],[-76,-60,-140,-72,4,1926],[-40,50,-146,-130,5,1935]]){
-      if(o.year<from||o.year>=to)continue
+    const f=look(o),year=Math.min(Math.max(o.year,1906),1992);for(const [a0,a1,b0,b1,n,from,to] of [[62,79,-66,40,6,1906],[62,79,-138,-78,5,1911,1965],[-88,58,28,44,5,1906],[-58,12,-6,9,6,1912],[-50,10,-38,-23,4,1907],[-90,-64,-56,20,5,1926],[-78,14,-64,-48,5,1922],[-58,50,-106,-90,6,1930],[-76,-60,-140,-72,4,1926],[-40,50,-146,-130,5,1935]]){
+      if(year<from||year>=to)continue
       const q=y+n*3.9,s=[a0,a1,b0,b1];box(m,f,...s,y-skirt,q,PALE,GREY);lit(m,f,s,y,rows(n,3.9).map(()=>[3.9,3.7,2.8,2.4,.7]));cornice(m,f,...s,q-.7,.4,.7,WHITE);if(from<1920)hip(m,a1-a0>b1-b0?f:side(f),...(a1-a0>b1-b0?s:[b0,b1,-a1,-a0]),q,4,SLATE,SHINGLES)
     }
-    if(o.year>=1912){const [x,z]=at(f,30,2);drum(m,x,z,2,1.3,y,y+46,BRICK,14)}
+    if(year>=1912){const [x,z]=at(f,30,2);drum(m,x,z,2,1.3,y,y+46,BRICK,14)}
   },
   // High-rises of the Zeiss works. Building 15 of 1916, a frame of concrete with eleven floors.
   first:(m,_,h,y,o)=>{const f=look(o),q=y+h-4;box(m,f,-11,11,-10,10,y-skirt,q,PALE,GREY);lit(m,f,[-11,11,-10,10],y,rows(10,3.75).map(()=>[3.75,3.6,2.6,2.1,.9]));for(const g of four(f)){const l=g===f||Math.abs(g.ux*f.ux+g.uz*f.uz)>.5?[11,10]:[10,11];for(let i=0;i<7;i++){const a=-l[0]+.35+i*(2*l[0]-.7)/6;box(m,g,a-.35,a+.35,l[1],l[1]+.35,y-1,q-.8,WHITE)}}cornice(m,f,-11,11,-10,10,q-1,.7,1,WHITE);box(m,f,-6,6,-6,6,q,y+h,PALE,GREY);lit(m,f,[-6,6,-6,6],q,[[4,3,1.8,1.8,1]])},
@@ -179,7 +179,7 @@ export const jena={
   // Statue of the elector who founded the university, by Friedrich Drake, 1858; everyone calls him Hanfried.
   hanfried:(m,_,h,y,o)=>{const f=look(o);for(let i=0;i<3;i++)box(m,f,-2.8+i*.5,2.8-i*.5,-2.8+i*.5,2.8-i*.5,y-1,y+.3*(i+1),PALE);box(m,f,-1.2,1.2,-1.2,1.2,y+.9,y+h*.5,ROUGH);cornice(m,f,-1.2,1.2,-1.2,1.2,y+h*.48,.25,.3,WARM);statue(m,f.x,f.z,y+h*.52,h*.48,'bronze',{fine:true})},
   // A block of stone on the hill, set up to recall Napoleon's bivouac.
-  boulder:(m,_,h,y,o)=>{const f=look(o);if(o.year<(o.from??1806))return;box(m,f,-.8,.8,-.7,.7,y-.6,y+h*.7,OLDWALL);m.tri(put(f,-.8,.7,y+h*.7),put(f,.8,.7,y+h*.7),put(f,.1,0,y+h),OLDWALL);for(const g of [side(f),back(f),side(back(f))])m.tri(put(g,-.8,.7,y+h*.7),put(g,.8,.7,y+h*.7),put(g,0,0,y+h),OLDWALL);drum(m,f.x,f.z,2.6,2.6,y-1,y+.08,PALE,14)
+  boulder:(m,_,h,y,o)=>{const f=look(o);box(m,f,-.8,.8,-.7,.7,y-.6,y+h*.7,OLDWALL);m.tri(put(f,-.8,.7,y+h*.7),put(f,.8,.7,y+h*.7),put(f,.1,0,y+h),OLDWALL);for(const g of [side(f),back(f),side(back(f))])m.tri(put(g,-.8,.7,y+h*.7),put(g,.8,.7,y+h*.7),put(g,0,0,y+h),OLDWALL);drum(m,f.x,f.z,2.6,2.6,y-1,y+.08,PALE,14)
     // The night of the bivouac: the emperor's tent and the fires of his guard in a square. How they stood is invented.
     if(o.year!==1806)return
     const tent=move(f,-7,-9),v=o.ground(tent.x,tent.z);gable(m,tent,-3.4,3.4,-2.4,2.4,v+1.7,1.7,[.8,.78,.68],[.8,.78,.68],PLAIN);box(m,tent,-3.2,3.2,-2.2,2.2,v-1,v+1.7,[.4,.5,.6])
@@ -191,7 +191,7 @@ export const jena={
   // The look-out on the Landgrafen above the town.
   lookout:(m,_,h,y,o)=>{const f=look(o);body(m,move(f,5,-1),-5,6,-5,4,y,rows(1,3.4),PALE,{rise:3,roof:TILE});box(m,f,-2.8,2.8,-2.8,2.8,y-skirt,y+h-5,LIME,'slate',WINDOWS,2.8,4,y);box(m,f,-3.3,3.3,-3.3,3.3,y+h-5.2,y+h-2.8,[.5,.4,.3],SLATE);lit(m,f,[-3.3,3.3,-3.3,3.3],y+h-5.2,[[2.4,2.2,1.5,1.2,.9]]);hip(m,f,-3.9,3.9,-3.9,3.9,y+h-2.8,2.8,SLATE,SHINGLES)},
   // Otto Schott's glass works: long melting halls with ridge vents and tall chimneys, until their site was built anew after 2020.
-  glassworks:(m,_,h,y,o)=>{const f=look(o);if(o.year>=2020)return;const n=o.year<1895?2:o.year<1920?4:7,ink=BRICK;for(let i=0;i<n;i++){const c=move(f,-66+i*22,(i%2)*8-4),d=44+(i*5%3)*9;box(m,c,-9.6,9.6,-d,d,y-skirt,y+8,ink,SLATE,ARCADE,5,7,y);gable(m,side(c),-d,d,-10,10,y+8,4.4,SLATE,ink,SHINGLES);box(m,c,-2,2,-d+5,d-5,y+11,y+13.6,SMOKE,SLATE,ARCADE,3,2.4,y+11)}for(const [a,b] of [[-56,30],[-34,-36],[-12,24],[14,-20],[40,36],[56,-10]].slice(0,n<3?1:n-1)){const [x,z]=at(f,a,b);drum(m,x,z,2.1,1.2,y,y+h,ink,14);drum(m,x,z,1.5,1.5,y+h-1,y+h,WARM,14)}},
+  glassworks:(m,_,h,y,o)=>{const f=look(o);const n=o.year<1895?2:o.year<1920?4:7,ink=BRICK;for(let i=0;i<n;i++){const c=move(f,-66+i*22,(i%2)*8-4),d=44+(i*5%3)*9;box(m,c,-9.6,9.6,-d,d,y-skirt,y+8,ink,SLATE,ARCADE,5,7,y);gable(m,side(c),-d,d,-10,10,y+8,4.4,SLATE,ink,SHINGLES);box(m,c,-2,2,-d+5,d-5,y+11,y+13.6,SMOKE,SLATE,ARCADE,3,2.4,y+11)}for(const [a,b] of [[-56,30],[-34,-36],[-12,24],[14,-20],[40,36],[56,-10]].slice(0,n<3?1:n-1)){const [x,z]=at(f,a,b);drum(m,x,z,2.1,1.2,y,y+h,ink,14);drum(m,x,z,1.5,1.5,y+h-1,y+h,WARM,14)}},
   // The southern works of Zeiss: a high block round the great workshops, and the dome in which planetariums were tried.
   southworks:(m,_,h,y,o)=>{const f=look(o);box(m,f,-61,61,-45,33,y-skirt,y+h*.62,PALE,GREY);lit(m,f,[-61,61,-45,33],y,rows(4,4).map(()=>[4,3.8,2.8,2.2,.9]));box(m,f,-61,40,33,46,y-skirt,y+h*.8,WHITE,[.5,.33,.28]);lit(m,f,[-61,40,33,46],y,rows(5,3.9).map(()=>[3.9,3.6,2.4,2,.9]));if(o.year>=1937)box(m,move(f,0,-92),-62,62,-45,45,y-skirt,y+h*.5,PALE,[.74,.7,.62]);lit(m,move(f,0,-92),[-62,62,-45,45],y,rows(3,4).map(()=>[4,4,3,2.2,.9]));for(let i=0;i<4;i++)box(m,move(f,0,-92),-52+i*30,-40+i*30,-40,40,y+h*.5,y+h*.6,'glass',GREY)},
   // A dome of concrete for trying planetariums, behind a low front of today.

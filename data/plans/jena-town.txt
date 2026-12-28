@@ -15,7 +15,8 @@ x|2|1965|||Zeiss Building 59|Zeiss Bau 59|rect:11.58334,50.92878,50,18,11
 x|1|1879|||Higher Regional Court|Oberlandesgericht|poly:11.57889,50.93051 11.57879,50.93026 11.57920,50.93020 11.57925,50.93033 11.57957,50.93097 11.57936,50.93101 11.57907,50.93046
 x|1|2025|||Inselplatz campus|Campus Inselplatz|rect:11.59256,50.92998,32,27,153
 x|0|1972||~|JenTower|Jentower|rect:11.58464,50.92879,80,69,95
-x|0|1906|1993|~|Zeiss main works|Zeiss-Hauptwerk|poly:11.58020,50.92880 11.58180,50.92945 11.58360,50.92915 11.58355,50.92790 11.58280,50.92745 11.58080,50.92760 11.58040,50.92810
+x|0|1884|2020|~|Schott glass works|Glaswerk Schott|rect:11.57573,50.92145,150,110,0
+x|0|1906|1993|~|Zeiss main works|Zeiss-Hauptwerk|circle:11.58230,50.92795,4
 x|1|1996|||Goethe Galerie|Goethe Galerie|rect:11.58229,50.92767,138,14,98
 x|1|1926|||Test dome of Zeiss|Zeiss-Versuchskuppel|circle:11.56826,50.91739,26
 x|0|1304||~|Johannistor|Johannistor|rect:11.58407,50.92939,9,9,9
@@ -36,6 +37,7 @@ T||1818||~|-10,10||road:Löbdergraben@11.5890,50.9275,600
 T||1780|||grove 12||osm:Volkspark Oberaue - waters:300
 T||1780|||grove 10||poly:11.58430,50.92440 11.58640,50.92500 11.58950,50.92560 11.59120,50.92610 11.59060,50.92540 11.58800,50.92455 11.58560,50.92380 11.58440,50.92330 - waters:300
 T||1700|||grove 11||osm:Johannisfriedhof
+T||1797|||grove 9||rect:11.58288,50.92570,40,14,100+rect:11.58353,50.92530,30,10,10
 T||1794|||grove 11||osm:Botanischer Garten
 T||1800|||grove 11||osm:Griesbachgarten
 T||1889|||grove 11||osm:Nordfriedhof
