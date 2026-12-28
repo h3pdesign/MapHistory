@@ -7,7 +7,19 @@
 - `works.js`, `people.js`, `objects.js`: the texts. A new person or painting needs a row there, a place in `halls.js` and a line in `data/napoleon-museum.txt`.
 - `data/napoleon-museum.txt` names the file on Wikimedia Commons of every picture. `python3 scripts/napoleon_museum.py FOLDER [NAME ...]` checks the licence, makes the pictures in `public/napoleon/museum` and writes `pictures.json` with painter and licence. All pictures are in the public domain.
 - `models.js` draws the objects with the tools of `src/land/kit.js`. After a change draw their pictures again with `node scripts/napoleon-pictures.mjs ID`. The cover on the start page: `node scripts/museum-covers.mjs napoleon`.
+- `battles.js`, `marshals.js`, `rating.js`: how capable the marshals were, see below.
 - `march.js` draws the chart from the numbers in `minard.js`.
+
+## How capable were the marshals?
+
+Each marshal's page has a board with his battles, marks, result and a comparison, and hall 6 lists all 26 (`rating.js`). The look comes from `src/rulerProfile.css`, which the pages of rulers share.
+
+- `battles.js`: 239 battles and sieges with day, result for the French side, place on the site and source.
+- `marshals.js`: for each marshal five marks (command of an army, skill on the battlefield, organisation, courage, judgement), one line for and one against him, and his battles in three lists: `led` himself, `under` Napoleon, `with` another general. `<` means outnumbered, `>` clearly more men, `=won` a result of his own where he fought on the other side (Bernadotte in 1813).
+- The calculation: won 1 point, undecided ½, lost 0, and ¼ more or less for the odds. Battles in command count in full, the others a quarter. Four undecided battles are added for everybody. The mean is the record. Record and mean of the marks make the result, half and half unless the reader chooses otherwise.
+- The marks are our own judgement. The list holds the best known battles, not all. Where the works named differ on the winner, or none of them names one, a battle is undecided.
+- Sources: mainly the campaign pages and biographies of [HistoryOfWar.org](https://www.historyofwar.org/), then Dunn-Pattison's *Napoleon's Marshals*, Oman's *History of the Peninsular War* and Foord's *Napoleon's Russian Campaign of 1812* at Project Gutenberg. Each battle links its own. Those with `-` in `battles.js` come from general knowledge.
+- The Apple TV app shows the numbers in one line under the name (`scripts/tv-museums.mjs`).
 
 ## Sources
 
