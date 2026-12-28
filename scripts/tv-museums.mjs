@@ -19,7 +19,7 @@ import {landModels,landPicture} from '../src/land/register.js'
 import {halls as napoleonHalls,maps as onMap,march,pieces} from '../src/napoleonMuseum/halls.js'
 import {chart} from '../src/napoleonMuseum/march.js'
 import {marshals,rate,tally} from '../src/napoleonMuseum/marshals.js'
-import {experiments} from '../src/chemistry/labList.js'
+import {experiments,invitation} from '../src/chemistry/labList.js'
 import {elements,halls as elementHalls} from '../src/chemistry/elements.js'
 import {chemistryOf,mixShelf} from './tv-mix.mjs'
 import {lines} from '../src/chemistry/lines.js'
@@ -265,7 +265,7 @@ async function chemistry(out,save){
       return {title:h.title,wall:h.wall,text:h.text,dates:own.length===1?undefined:[own.length+' elements',own.length+' Elemente'],standing:own.map(e=>({picture:picture(e.sign),ratio:ratio(e.sign),name:e.name.map(name=>e.sign+'  '+name),lines:[e.shown],go:['element',e.sign]}))}
     })},
     {id:'lab',tab:['Laboratory','Labor'],halls:[
-      {title:['Laboratory','Labor'],wall:'#3d5560',text:['Nine experiments with fire, current, crystals and gases. Everything is calculated from measured values, and nothing can explode but the picture.','Neun Experimente mit Feuer, Strom, Kristallen und Gasen. Alles ist aus Messwerten berechnet, und explodieren kann nur das Bild.'],hanging:experiments.map(own=>({picture:`${folder}labs/${own.id}.webp`,ratio:1.778,frame:'black',name:own.title,lines:[own.ask],go:['chemistry',own.id]}))},
+      {title:['Laboratory','Labor'],wall:'#3d5560',text:invitation,hanging:experiments.map(own=>({picture:`${folder}labs/${own.id}.webp`,ratio:1.778,frame:'black',name:own.title,lines:[own.ask],go:['chemistry',own.id]}))},
       {title:['More tables with experiments','Weitere Experimentiertische'],wall:'#5a5f66',text:['These stand in the museum of science.','Sie stehen im Museum der Wissenschaft.'],hanging:[...['chemistry','minerals'].map(id=>({picture:`science/labs/bench-${id}.webp`,ratio:1.778,frame:'black',name:bench(id).name,lines:[bench(id).text],go:['bench',id]})),
         ...['spectrum','table'].map(id=>labs.find(l=>l.id===id)).map(l=>({picture:`science/labs/${l.id}.webp`,ratio:1.778,frame:'black',name:l.title,lines:[l.ask],go:['lab',l.id]}))]}
     ]}

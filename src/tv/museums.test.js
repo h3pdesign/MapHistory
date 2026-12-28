@@ -13,8 +13,8 @@ import {people as portrayed} from '../napoleonMuseum/people.js'
 import {works} from '../napoleonMuseum/works.js'
 import {groups as families} from '../ordersMap.js'
 import {regions} from '../regions.js'
-import {labs} from '../scienceLabs.js'
 import {experiments} from '../chemistry/labList.js'
+import {labs} from '../scienceLabs.js'
 import {benches} from '../workshop/list.js'
 
 test('every exhibit of the TV museums has its picture and a page to open',async()=>{
