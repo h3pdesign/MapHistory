@@ -60,7 +60,8 @@ def fetch(url, name=None):
     if not file.exists():
         cache.mkdir(exist_ok=True, parents=True)
         part = file.with_name(file.name + '.part')
-        with urllib.request.urlopen(url, timeout=300) as answer, part.open('wb') as out:
+        # Lower Saxony turns away clients that do not name themselves.
+        with urllib.request.urlopen(urllib.request.Request(url, headers={'User-Agent': 'castle-survey/1.0'}), timeout=300) as answer, part.open('wb') as out:
             while block := answer.read(1 << 20):
                 out.write(block)
         part.rename(file)
@@ -222,6 +223,7 @@ SWABIA, MARK = 'https://opengeodata.lgl-bw.de/data/', 'https://data.geobasis-bb.
 RHINE, COAST = 'https://geobasis-rlp.de/data/', 'https://www.geodaten-mv.de/dienste/'
 BERLIN = 'https://gdi.berlin.de/'
 WOODS = 'https://www.geoproxy.geoportal-th.de/geoproxy/services/'
+LOWER = 'https://opendata.geoservices.lgln.niedersachsen.de/'
 COVER = '?SERVICE=WCS&VERSION=2.0.1&REQUEST=GetCoverage&COVERAGEID={}&FORMAT=image/tiff&SUBSET=x({{w}},{{e}})&SUBSET=y({{s}},{{n}})'
 MAP = '?SERVICE=WMS&VERSION=1.1.1&REQUEST=GetMap&LAYERS={}&STYLES=&SRS=EPSG:{}&BBOX={{w}},{{s}},{{e}},{{n}}&WIDTH={{size}}&HEIGHT={{size}}&FORMAT=image/png'
 
@@ -312,6 +314,9 @@ OFFICES = {
     'mv': (25833, lambda x, y, r: [f for e, n in each(x, y, r, 2) for f in packed(f'{COAST}gebaeude_download?index=0&dataset=8397b554-5cb9-4274-8be8-c20490d9a6e8&file=lod2_33_{e}_{n}_2_gml.zip', ['.gml', '.xml'])],
            lambda x, y: [window(COAST + 'dgm_wcs' + COVER.format('mv_dgm'), 'dgm_mv', x, y)], lambda x, y: [window(COAST + 'ndom_wcs' + COVER.format('mv_ndom'), 'ndom_mv', x, y)],
            lambda x, y: [pictured(COAST + 'adv_dop' + MAP.format('mv_dop', 25833), 'dop_mv', x, y, 25833)]),
+    'ni': (25832, lambda x, y, r: [fetch(f'https://lod2.opengeodata.lgln.niedersachsen.de/LoD2_32_{e}_{n}_1_ni.gml') for e, n in each(x, y, r, 1)],
+           lambda x, y: [window(LOWER + 'dgm_wcs' + COVER.format('ni_dgm1'), 'dgm_ni', x, y)], lambda x, y: [window(LOWER + 'dom_wcs' + COVER.format('ni_dom1'), 'dom_ni', x, y)],
+           lambda x, y: [pictured(LOWER + 'dop_wcs' + COVER.format('ni_dop').replace('tiff', 'jpeg'), 'dop_ni', x, y, 25832, size=2650)]),
     # Czechia (its grid is turned by up to 8 degrees, hence 300 m): the land, and a surface model of half a metre, after which castles are drawn by hand.
     'cz': (5514, lambda x, y, r: [], lambda x, y: [placed(window(CZECH.format('2/rest/services/dmr5g/ImageServer/exportImage', 600, 'tiff&pixelType=F32'), 'dmr_cz', x, y, 300), 5514)],
            lambda x, y: [placed(window(CZECH.format('2/rest/services/dmp/ImageServer/exportImage', 1200, 'tiff&pixelType=F32'), 'dmp_cz', x, y, 300), 5514)],
