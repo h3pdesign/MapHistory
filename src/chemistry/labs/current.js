@@ -1,7 +1,7 @@
 import {ink,line,num,say,disc,shine} from '../../labs/bench.js'
 import {elementOf} from '../elements.js'
 import {beaker,blend,bubbles,frame,glass,hex,shape,TAU,top} from './glass.js'
-import {F,freed,metals,MOLAR,voltage} from './laws.js'
+import {freed,halves,metals,MOLAR} from './laws.js'
 
 // Experiments with electric current: taking substances apart with it, and getting it out of two metals.
 const tubes={
@@ -69,43 +69,69 @@ export function electrolysis(b){
   b.tell(say(...tubes[id].told))
 }
 
+// The liquid of each half cell: a salt of its own metal that dissolves well. Lead and silver need the nitrate, since their sulphates hardly dissolve.
+const liquids={
+  Mg:['MgSO₄','magnesium sulphate','Magnesiumsulfat'],Zn:['ZnSO₄','zinc sulphate','Zinksulfat'],Fe:['FeSO₄','iron(II) sulphate','Eisen(II)-sulfat'],Ni:['NiSO₄','nickel sulphate','Nickelsulfat'],
+  Sn:['SnSO₄','tin(II) sulphate with a little sulphuric acid','Zinn(II)-sulfat mit etwas Schwefelsäure'],Pb:['Pb(NO₃)₂','lead nitrate','Bleinitrat'],Cu:['CuSO₄','copper sulphate','Kupfersulfat'],Ag:['AgNO₃','silver nitrate','Silbernitrat']
+}
 export function cell(b){
   const signs=Object.keys(metals),name=s=>say(...elementOf(s).name)
-  let one='Zn',two='Cu',rich=0,t=0,drift=0,worn=0
-  const swap=(which,next)=>{if(which)two=next;else one=next;worn=0;told();draw()}
+  let one='Zn',two='Cu',rich=0,drift=0,worn=0
+  const swap=(which,next)=>{if(which)two=next;else one=next;worn=0;update();told();draw()}
   const pick=(which,words,value)=>b.choice(words,signs.map(s=>[s,s]),value,next=>swap(which,next))
   const left=pick(0,say('Metal on the left','Metall links'),one),right=pick(1,say('Metal on the right','Metall rechts'),two)
-  b.slider(say('Ions around the nobler metal','Ionen um das edlere Metall'),{min:-6,max:0,step:1,value:0,show:v=>v?`10${'⁻'+'⁰¹²³⁴⁵⁶'[-v]} mol/l`:'1 mol/l'},v=>{rich=v;draw()})
-  const base=()=>metals[one][0]<=metals[two][0]?one:two,noble=()=>base()===one?two:one,volts=()=>one===two?0:voltage(base(),noble(),1,10**rich)
-  const value=b.reading(say('Voltage','Spannung')),gives=b.reading(say('Gives electrons','Gibt Elektronen ab')),takes=b.reading(say('Its ions take them','Seine Ionen nehmen sie'))
-  const told=()=>b.tell(one===two?say('The same metal on both sides: no voltage. It takes two that hold their electrons with different strength.','Auf beiden Seiten dasselbe Metall: keine Spannung. Es braucht zwei, die ihre Elektronen verschieden fest halten.')
-    :one==='Zn'&&two==='Cu'?say('Daniell’s cell of 1836. The zinc dissolves and leaves its electrons behind, which run through the wire to the copper. It fed the first telegraphs.','Daniells Element von 1836. Das Zink löst sich auf und lässt seine Elektronen zurück, die durch den Draht zum Kupfer laufen. Es speiste die ersten Telegrafen.')
-    :say(`${name(base())} is less noble than ${name(noble()).toLowerCase()}, so it dissolves and gives up electrons. The further apart two metals stand in the row, the higher the voltage.`,`${name(base())} ist unedler als ${name(noble())}, löst sich deshalb auf und gibt Elektronen ab. Je weiter zwei Metalle in der Reihe auseinanderstehen, desto höher die Spannung.`))
+  b.slider(say('Ions around the nobler metal','Ionen um das edlere Metall'),{min:-6,max:0,step:1,value:0,show:v=>v?`10${'⁻'+'⁰¹²³⁴⁵⁶'[-v]} mol/l`:'1 mol/l'},v=>{rich=v;update();told();draw()})
+  // The anode gives electrons and is the minus pole of a battery; the cathode is the plus pole. state.anode is its side, -1 without a voltage.
+  let state=halves(one,two)
+  const update=()=>{const before=state.anode;state=halves(one,two,10**rich);if(state.anode!==before)worn=0}
+  const metalAt=side=>side?two:one,ion=s=>s+(metals[s][1]>1?'²⁺':'⁺'),electrons=s=>(metals[s][1]>1?'2 ':'')+'e⁻'
+  const liquid=side=>{const [sign,...names]=liquids[metalAt(side)],few=Math.round(Math.log10(state.ions[side]));return `${say(...names)}, ${sign}, ${few?`10${'⁻'+'⁰¹²³⁴⁵⁶'[-few]}`:'1'} mol/l`}
+  const value=b.reading(say('Voltage','Spannung')),minus=b.reading(say('Anode (−), gives electrons','Anode (−), gibt Elektronen ab')),around=b.reading(say('Liquid at the anode','Flüssigkeit an der Anode')),plus=b.reading(say('Cathode (+), takes electrons','Kathode (+), nimmt Elektronen auf')),beside=b.reading(say('Liquid at the cathode','Flüssigkeit an der Kathode'))
+  b.reading(say('Salt bridge','Salzbrücke'))(say('potassium nitrate, KNO₃, in agar jelly','Kaliumnitrat, KNO₃, in Agar-Gel'))
+  const told=()=>{
+    const {anode,volts}=state,from=metalAt(anode),to=metalAt(1-anode)
+    if(anode<0)return b.tell(say('The same metal in the same liquid on both sides: no voltage, so neither is anode or cathode. It takes a difference in the metals or in the number of ions.','Auf beiden Seiten dasselbe Metall in der gleichen Flüssigkeit: keine Spannung, also weder Anode noch Kathode. Es braucht einen Unterschied der Metalle oder der Zahl der Ionen.'))
+    if(from===to)return b.tell(say('Here only the number of ions differs. The metal dissolves where they are few and settles where they are many, until both glasses are alike.','Hier unterscheidet sich nur die Zahl der Ionen. Das Metall löst sich, wo es wenige sind, und setzt sich ab, wo es viele sind, bis beide Gläser gleich sind.'))
+    if(metals[from][0]>metals[to][0])return b.tell(say(`The poles have changed places: there are so few ions around the ${name(from).toLowerCase()} that it dissolves now, although it is the nobler metal. It has become the anode.`,`Die Pole haben getauscht: Um ${name(from)} sind so wenige Ionen, dass es sich jetzt auflöst, obwohl es das edlere Metall ist. Es ist zur Anode geworden.`))
+    const poor=from==='Mg'?say(' In practice magnesium gives clearly less, because it reacts with the water and coats itself with a skin.',' In der Praxis liefert Magnesium deutlich weniger, denn es reagiert mit dem Wasser und überzieht sich mit einer Haut.'):''
+    b.tell((from==='Zn'&&to==='Cu'?say('The pair of Daniell’s cell of 1836. The zinc dissolves and leaves its electrons behind, which run through the wire to the copper. Daniell had no salt bridge: he put the zinc in dilute sulphuric acid and parted the liquids with ox gullet. Later forms fed telegraphs.','Das Paar aus Daniells Element von 1836. Das Zink löst sich auf und lässt seine Elektronen zurück, die durch den Draht zum Kupfer laufen. Daniell hatte keine Salzbrücke: Er stellte das Zink in verdünnte Schwefelsäure und trennte die Flüssigkeiten mit der Speiseröhre eines Ochsen. Spätere Formen speisten Telegrafen.')
+      :say(`${name(from)} is less noble than ${name(to).toLowerCase()}, so it dissolves and gives up electrons. The further apart two metals stand in the row, the higher the voltage.`,`${name(from)} ist unedler als ${name(to)}, löst sich deshalb auf und gibt Elektronen ab. Je weiter zwei Metalle in der Reihe auseinanderstehen, desto höher die Spannung.`))+poor)
+  }
   const draw=b.sheet((c,w,h)=>{
-    const sheet=frame(c,w,h),{W}=sheet,d=Math.min(150,W*.25),x=W/2,v=volts(),sides=[[one,x-d],[two,x+d]]
+    const sheet=frame(c,w,h),{W}=sheet,d=Math.min(150,W*.25),x=W/2,{anode,volts:v}=state,sides=[[one,x-d],[two,x+d]]
     top(c,W)
     // the salt bridge
     c.save();c.lineCap='round';for(const [wide,color] of [[24,'#cfe6eaa0'],[20,'#203036'],[20,'#e8ecd050']]){c.strokeStyle=color;c.lineWidth=wide;c.beginPath();c.moveTo(x-d+42,262);c.lineTo(x-d+42,196);c.quadraticCurveTo(x-d+42,166,x-d+72,166);c.lineTo(x+d-72,166);c.quadraticCurveTo(x+d-42,166,x+d-42,196);c.lineTo(x+d-42,262);c.stroke()}c.restore()
-    sheet.words(say('salt bridge','Salzbrücke'),x,171,{align:'center'})
+    sheet.words(say('salt bridge KNO₃','Salzbrücke KNO₃'),x,146,{align:'center'})
+    // Its ions keep both glasses neutral: nitrate goes to the anode, potassium to the cathode.
+    if(v>0){
+      const to=anode?1:-1,half=d-60
+      for(const [way,color,text,y] of [[to,'#8fd3ff','NO₃⁻',201],[-to,'#ffb38a','K⁺',201]]){
+        sheet.words(way<0?`← ${text}`:`${text} →`,x+way*half*.55,y,{align:'center',color})
+        c.fillStyle=color;for(let i=0;i<5;i++)disc(c,x+way*(((i/5+drift)%1)*2-1)*half,way===to?171:161,2.4)
+      }
+    }
     sides.forEach(([s,at],side)=>{
-      const [, ,metal,water]=metals[s],rod=at+(side?22:-22),k=one===two?0:s===base()?-1:1,thick=20+k*Math.min(9,worn*(v>0?1:0)),pale=s===noble()&&one!==two?-rich*.13:0
+      const [, ,metal,water]=metals[s],rod=at+(side?22:-22),k=anode<0?0:side===anode?-1:1,thick=20+k*Math.min(9,worn),pale=-Math.log10(state.ions[side])*.13
       const m=c.createLinearGradient(rod-12,0,rod+16,0);m.addColorStop(0,blend(metal,'#ffffff',.35));m.addColorStop(1,blend(metal,'#101618',.3));c.fillStyle=m
       c.beginPath();c.roundRect(rod-thick/2,130,thick,176,2);c.fill()
       if(k>0&&worn>.4){c.fillStyle=blend(metal,'#ffffff',.18);for(let i=0;i<Math.min(46,worn*7);i++){const a=i*2.4;disc(c,rod+Math.cos(a)*thick*.55,232+(i*37%70),2.6)}}
       beaker(c,at,352,138,150,{color:blend(water,'#dfeef0',pale),level:.8,opacity:.42})
-      sheet.words(`${name(s)}`,at,384,{align:'center',color:ink.text,bold:true});sheet.words((metals[s][0]>0?'+':'')+num(metals[s][0],2).replace('-','−')+' V',at-(side?22:-22),334,{align:'center',big:.9})
+      sheet.words(name(s),at,370,{align:'center',color:ink.text,bold:true});sheet.words('in '+liquids[s][0],at,389,{align:'center'});if(k)sheet.words(k<0?'Anode −':say('Cathode +','Kathode +'),x+(side?1:-1)*(d+22),50,{align:'center',color:k<0?'#7cbcf2':'#ff8a7e',bold:true});sheet.words((metals[s][0]>0?'+':'')+num(metals[s][0],2).replace('-','−')+' V',at-(side?22:-22),334,{align:'center',big:.9})
     })
     // wires, meter and lamp
     c.lineWidth=3;c.strokeStyle='#b98a4a';const path=[[x-d-22,132],[x-d-22,64],[x+d+22,64],[x+d+22,132]];shape(c,path);c.stroke()
     c.fillStyle='#e9eeea';c.strokeStyle='#55666b';c.lineWidth=4;c.beginPath();c.arc(x,66,47,0,TAU);c.fill();c.stroke()
     c.strokeStyle='#33464b';c.lineWidth=1.4;for(let i=0;i<=8;i++){const a=(-150+i*15)*Math.PI/180;line(c,[x+Math.cos(a)*35,74+Math.sin(a)*35],[x+Math.cos(a)*40,74+Math.sin(a)*40])}
-    const a=(-90+(one===base()?1:-1)*Math.min(60,v/3.5*60))*Math.PI/180;c.strokeStyle='#d23b30';c.lineWidth=2.4;line(c,[x,82],[x+Math.cos(a)*42,82+Math.sin(a)*42]);c.fillStyle='#33464b';disc(c,x,82,4)
+    const a=(-90+(anode?-1:1)*Math.min(60,v/3.5*60))*Math.PI/180;c.strokeStyle='#d23b30';c.lineWidth=2.4;line(c,[x,82],[x+Math.cos(a)*42,82+Math.sin(a)*42]);c.fillStyle='#33464b';disc(c,x,82,4)
     sheet.words('V',x,104,{align:'center',color:'#33464b',bold:true})
     if(v>0){
-      const from=one===base()?0:1,long=2*d+44,at=k=>{const q=k*(136+long);return q<68?[x-d-22,132-q]:q<68+long?[x-d-22+q-68,64]:[x+d+22,64+q-68-long]}
+      const from=anode,long=2*d+44,at=k=>{const q=k*(136+long);return q<68?[x-d-22,132-q]:q<68+long?[x-d-22+q-68,64]:[x+d+22,64+q-68-long]}
       for(let i=0;i<14;i++){const k=(i/14+drift)%1,[px,py]=at(from?1-k:k);if(Math.abs(px-x)<50&&py<120)continue;shine(c,px,py,9,'#ffe27a');c.fillStyle='#fff3b8';disc(c,px,py,3)}
     }
-    value(num(v,2)+' V');gives(v?name(base()):'–');takes(v?name(noble()):'–')
+    const low=metalAt(anode),high=metalAt(1-anode)
+    value(num(v,2)+' V');minus(v?`${name(low)}: ${low} → ${ion(low)} + ${electrons(low)}`:'–');plus(v?`${name(high)}: ${ion(high)} + ${electrons(high)} → ${high}`:'–')
+    around(liquid(v?anode:0));beside(liquid(v?1-anode:1))
   })
-  b.clock(dt=>{t+=dt;const v=volts();drift=(drift+dt*.07*v)%1;worn=Math.min(9,worn+dt*.12*v);draw()});told()
+  b.clock(dt=>{const v=state.volts;drift=(drift+dt*.07*v)%1;worn=Math.min(9,worn+dt*.12*v);draw()});told()
 }
