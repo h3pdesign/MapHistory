@@ -256,10 +256,10 @@ export function castleStage(host,castle,buffer,{small=false,onPick,onMove,beyond
   // Where the castle shares its land with others, the land of all of them takes the place of its own, see regionView.js.
   let region=null
   const ground=(x,z,year)=>region?region.ground(x,z):near_(x,z,year)
-  // Trees set by chance make room for the woods of the pictures and for the trees at the other castles.
-  const close=(x,z)=>Math.max(Math.abs(x),Math.abs(z))<246,trees=[...alps&&!beyond.own?grown.filter(t=>close(t.x,t.z)):grown,
+  // Trees set by chance make room for the woods of the pictures and for the trees at the other castles. jungle: leafy woods up to where `clear` ends.
+  const close=castle.jungle?castle.clear:(x,z)=>Math.max(Math.abs(x),Math.abs(z))<246,trees=[...alps&&!beyond.own?grown.filter(t=>close(t.x,t.z)):grown,
     ...others.flatMap(o=>o.trees.filter(t=>close(t.x,t.z)).map(t=>({...t,x:t.x+o.x,y:t.y+o.y,z:t.z+o.z}))),
-    ...alps&&!beyond.own?wild(alps,ground,(x,z)=>close(x,z)||castle.clear?.(x,z)||others.some(o=>close(x-o.x,z-o.z)),small?16:11):[]]
+    ...alps&&!beyond.own?wild(alps,ground,(x,z)=>close(x,z)||castle.clear?.(x,z)||others.some(o=>close(x-o.x,z-o.z)),small?16:11,castle.jungle):[]]
   const renderer=new T.WebGLRenderer({antialias:true,stencil:true,powerPreference:'high-performance'}),canvas=renderer.domElement
   renderer.localClippingEnabled=true;renderer.shadowMap.enabled=true;renderer.shadowMap.type=T.PCFShadowMap;renderer.shadowMap.autoUpdate=false
   renderer.toneMapping=T.ACESFilmicToneMapping;renderer.toneMappingExposure=castle.bright||.98

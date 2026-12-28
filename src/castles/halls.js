@@ -6,6 +6,8 @@ const within=(from,to)=>c=>c.years[0]>=from&&c.years[0]<to,listed=id=>c=>c.list=
 const rooms=[
   {id:'vikings',takes:listed('vikings'),wall:'#4f6a72',title:['The Viking Age','Die Wikingerzeit'],dates:['5th to 11th century','5. bis 11. Jahrhundert'],
     text:['Before the first castles of stone the North built in timber, earth and reed. Ships tied its towns and farms together, from the Schlei to the Limfjord and far beyond. Hardly a wall of that time still stands, so digs, ships from the seabed and houses built again tell what it looked like.','Vor den ersten Burgen aus Stein baute der Norden mit Holz, Erde und Reet. Schiffe verbanden seine Städte und Höfe, von der Schlei bis zum Limfjord und weit darüber hinaus. Kaum eine Wand dieser Zeit steht noch, darum erzählen Grabungen, Schiffe vom Meeresgrund und nachgebaute Häuser, wie es aussah.']},
+  {id:'inca',takes:listed('inca'),wall:'#8a5a3a',title:['The Inca','Die Inka'],dates:['15th and 16th century','15. und 16. Jahrhundert'],
+    text:['In less than a century the Inca joined the Andes from Ecuador to Chile with roads, storehouses and terraces. They fitted stone to stone without mortar, gave doors and windows sloping sides and roofed their houses with straw.','In weniger als einem Jahrhundert verbanden die Inka die Anden von Ecuador bis Chile mit Straßen, Speichern und Terrassen. Sie passten Stein an Stein ohne Mörtel, gaben Türen und Fenstern schräge Seiten und deckten ihre Häuser mit Stroh.']},
   {id:'monasteries',takes:listed('monasteries'),wall:'#6a5a78',title:['Monasteries','Klöster'],dates:['from the 11th century','ab dem 11. Jahrhundert'],
     text:['Monks built as large as kings: a church, a cloister with its halls around it, and workshops, barns and mills that fed the house. Walls kept the world out, and on Mont-Saint-Michel an army too.','Mönche bauten so groß wie Könige: eine Kirche, einen Kreuzgang mit seinen Sälen ringsum und Werkstätten, Scheunen und Mühlen, die das Haus versorgten. Mauern hielten die Welt draußen, und am Mont-Saint-Michel auch ein Heer.']},
   {id:'churches',takes:listed('churches'),wall:'#3d5a80',title:['Cathedrals and churches','Kathedralen und Kirchen'],dates:['from the 12th century','ab dem 12. Jahrhundert'],
@@ -37,7 +39,7 @@ const rooms=[
 ]
 const named=new Map(rooms.flatMap(r=>(r.also||[]).map(id=>[id,r]))),roomOf=c=>named.get(c.id)||rooms.find(r=>r.takes(c)&&!r.not?.includes(c.id))
 // The way through the museum. Hall 1 explains the parts of a castle.
-const way=['vikings','early','orders','monasteries','churches','high','isles','rhine','late','renaissance','loire','caribbean','baroque','dreams','towers']
+const way=['vikings','early','orders','monasteries','churches','high','isles','rhine','late','inca','renaissance','loire','caribbean','baroque','dreams','towers']
 export const halls=way.map((id,i)=>{const room=rooms.find(r=>r.id===id);return {...room,number:i+2,castles:castles3d.filter(c=>roomOf(c)===room).sort((a,b)=>a.years[0]-b.years[0])}})
 export const hallOf=castle=>halls.find(h=>h.castles.includes(castle))
 
