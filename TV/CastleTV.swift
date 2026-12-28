@@ -75,7 +75,7 @@ struct CastleTV: View {
     }
     private func note(_ scene:CastleScene)->String {
         let plan=scene.plan
-        return tr(plan.place)+" · "+(plan.stages.count>1 ? "\(scene.year) · "+tr(scene.stage.name):plan.years[0]==plan.years.last! ? "\(plan.years[0])":"\(plan.years[0])–\(plan.years.last!)")
+        return tr(plan.place)+" · "+(plan.stages.count>1 ? "\(tr.when(scene.stage)) · "+tr(scene.stage.name):plan.years[0]==plan.years.last! ? "\(plan.years[0])":"\(plan.years[0])–\(plan.years.last!)")
     }
     private var hint:String {
         GamePads.shared.connected ?
@@ -138,7 +138,7 @@ private struct CastleSights: View {
                     ForEach(plan.stages,id:\.year) { s in
                         Button {scene.choose(s.year)} label: {
                             HStack(alignment:.firstTextBaseline,spacing:16) {
-                                Text(String(s.year)).font(.small).monospacedDigit().frame(width:70,alignment:.leading).opacity(0.75)
+                                Text(tr.when(s)).font(.small).monospacedDigit().frame(width:s.when==nil ? 70:170,alignment:.leading).opacity(0.75)
                                 Text(tr(s.name))
                                 Spacer(minLength:0)
                             }
@@ -208,7 +208,7 @@ private struct CastleStory: View {
         ScrollView {
             LazyVStack(alignment:.leading,spacing:8) {
                 Reading {Text(tr(plan.text)).font(.label)}
-                Reading {Text("\(String(stage.year)) · "+tr(stage.name)).fontWeight(.semibold);Text(tr(stage.text))}
+                Reading {Text("\(tr.when(stage)) · "+tr(stage.name)).fontWeight(.semibold);Text(tr(stage.text))}
                 ForEach(plan.story.indices,id:\.self) { i in Reading {Text(tr(plan.story[i]))} }
                 Heading(text:tr("How exact is this?","Wie genau ist das?"))
                 Reading {
@@ -255,7 +255,7 @@ private struct CastleDock: View {
                 Button {scene.turning.toggle()} label: {Image(systemName:scene.turning ? "pause.fill":"play.fill").frame(width:44)}
                     .buttonStyle(.tv(.prominent)).accessibilityLabel(scene.turning ? "Pause":tr("Turn by itself","Von selbst drehen"))
                 IconButton(title:stages ? tr("Next stage","Nächste Bauphase"):tr("Next sight","Nächste Ansicht"),icon:"forward.end.fill") {stages ? scene.step(1):scene.next(1)}
-                Text(stages ? "\(scene.year) · "+tr(scene.stage.name):scene.sight.map { tr(plan.sights[$0].name) } ?? tr("Whole castle","Ganze Burg")).font(.story(32)).lineLimit(1).minimumScaleFactor(0.7)
+                Text(stages ? "\(tr.when(scene.stage)) · "+tr(scene.stage.name):scene.sight.map { tr(plan.sights[$0].name) } ?? tr("Whole castle","Ganze Burg")).font(.story(32)).lineLimit(1).minimumScaleFactor(0.7)
             }
             Text(tr(stages ? scene.stage.text:plan.text)).font(.small).foregroundStyle(Color.quiet).lineLimit(2,reservesSpace:true)
         }.frame(maxWidth:.infinity,alignment:.leading)

@@ -165,6 +165,16 @@ Coburg is a further landscape: `coburghofgarten` shows the court garden (its sma
 - `planned` in `src/castles/index.js` names the lists whose plans stand in `src/plans.js`, the map that shows them and what their buttons say.
 - Lindholm Høje: `lindholmGraves.js` has boulders, stone settings (ship, oval, circle, triangle, square), low mounds, houses with bowed walls, a ridged field, and `spread`, which lays sand where a function is above 0. `SEEN` in `lindholm.js` holds the settings as read off a photograph of the model in the museum; `settings` turns them into metres. `land` adds the drift sand for the years 1000 to 1500, so the graves lie below the village of 1060. `data/plans/lindholm.txt` holds the same settings and houses.
 
+## Field works
+
+`src/castles/lists/forts.js` holds works of earth that are no castles, with their plan in `src/plans.js`. The hall "Ramparts against guns" takes the whole list.
+
+- `src/castles/earthworks.js`, `earthworks(k,G)`: `redoubt` lays ditch and rampart around an outline, straight into the land; `strip` leads the cross-section of a trench or bank along a line; `palisade`, `gun`, `mortar`, `soldier`, `flag`, `crater`, `blockhouse`, `magazine`, `gabion`, `battery`. `TURF` is the surface for turf and heaped earth.
+- A stage can have words in place of its year as its fourth entry, `['17 Apr 1864','17. Apr. 1864']`. The years inside must then count on by one: Dybbøl uses 1864, 1865 and 1866 for February, 17 April and 18 April 1864.
+- `mini` takes `loose:true` to show thin parts too, and `year` for its stage. Dybbøl's is the mill of 1864.
+- `pan:[west,north,east,south]` sets how far one may move from the middle, else 900 m.
+- Dybbøl: `python3 scripts/castle_dybbol.py EXTRACTS` writes `dybbolLand.js` from `data/dybbol.txt` and Overture extracts: works, trenches and farms of 1864, houses and roads of today, and a coarse grid of the land around.
+
 ## Credits
 
 The office of the state stands in `sources` by itself: Hesse free of charge and licence, named all the same; Bavaria CC BY 4.0, Mecklenburg-Vorpommern CC BY 4.0, Lower Saxony (LGLN) CC BY 4.0, Baden-Württemberg, Brandenburg, Rhineland-Palatinate and Saxony Datenlizenz Deutschland Namensnennung 2.0. Thuringia (GDI-Th) CC BY 4.0. Switzerland: name swisstopo. Czechia (ČÚZK) and Austria (BEV): CC BY 4.0. ESA WorldCover 2021 (contains modified Copernicus Sentinel data): CC BY 4.0. Scottish Public Sector LiDAR: Open Government Licence v3.0, except the point clouds of phase 2, which are non-commercial and not used. Welsh Government LiDAR 2020-2023: Open Government Licence v3.0. France: IGN, LiDAR HD, BD TOPO and BD ORTHO, Licence Ouverte 2.0.

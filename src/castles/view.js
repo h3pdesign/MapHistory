@@ -148,7 +148,10 @@ else if(kind==18.){
   ink*=.7+.3*big+.3*bed+.26*(stone-.5)+.3*(fine-.5)*near_;ink*=1.-.4*cleft;ink=mix(ink,ink*vec3(1.08,1.,.88),smoothstep(.52,.7,mid)*.5);
   bend+=(vec3(bed,stone,grain(vAt*1.7+9.,face))-.5)*.8+(vec3(fine,grain(vAt*6.+3.,face),grain(vAt*5.+17.,face))-.5)*.5*near_;
 }
-else if(kind==21.){
+else if(kind==23.){
+  // Turf and heaped earth, as rough as the land around.
+  float tuft=cloud(vAt.xz*3.1),patch_=cloud(vAt.xz*.33+vAt.y*.2);ink*=.56+.5*tuft+.32*patch_;ink=mix(ink,ink*vec3(1.12,.98,.8),smoothstep(.45,.7,patch_)*.6);bend+=(vec3(soft(vAt.xz*2.3),.5,soft(vAt.zx*2.1+4.))-.5)*.4*near;
+}else if(kind==21.){
   // Reed: stalks down the slope, layer above layer, weathered grey and with moss.
   float near_=1.-smoothstep(.03,.14,wide),stalk=soft(vec2(vWall.x*34.,vWall.y*2.3)),tuft=cloud(vec2(vWall.x*5.,vWall.y*1.1)),layer=fract(vWall.y/.46+(tuft-.5)*1.3);
   ink*=.62+.5*tuft+.3*big;ink*=1.+(stalk-.5)*.55*near_;ink*=1.-(1.-smoothstep(0.,.3,layer))*.07*(1.-smoothstep(.1,.4,wide));
@@ -536,7 +539,7 @@ float glow=max(dot(back,uSun),0.),near_=1.-smoothstep(60.,260.,d);ink+=vec3(1.,.
     paint()
   }
   function paint(){
-    const t=controls.target,[west,north,east,south]=region?.frame||[-900,-900,900,900];t.x=Math.max(west,Math.min(east,t.x));t.z=Math.max(north,Math.min(south,t.z))
+    const t=controls.target,[west,north,east,south]=region?.frame||castle.pan||[-900,-900,900,900];t.x=Math.max(west,Math.min(east,t.x));t.z=Math.max(north,Math.min(south,t.z))
     const low=Math.max(ground(camera.position.x,camera.position.z),castle.sea?.y??-1e9)+1.7;if(camera.position.y<low)camera.position.y=low
     const far=camera.position.distanceTo(t);camera.near=Math.max(.3,Math.min(8,far*.03));camera.updateProjectionMatrix();camera.lookAt(t)
     if(region)region.update(camera,canvas.height,flight)
@@ -578,7 +581,7 @@ float glow=max(dot(back,uSun),0.),near_=1.-smoothstep(60.,260.,d);ink+=vec3(1.,.
     /** Only the castle above the height `foot`, without land and sky, for its picture on the map. */
     bare(foot){
       paint();field_.visible=dome.visible=distant.visible=false;if(woods)woods.group.visible=false;if(field_.userData.sea)field_.userData.sea.visible=false;scene.fog=null;renderer.setClearColor(0,0)
-      for(const m of meshes)if(m.userData.loose===true)m.visible=false
+      for(const m of meshes)if(m.userData.loose===true&&!castle.mini.loose)m.visible=false
       stone.clippingPlanes=[new T.Plane(new T.Vector3(0,1,0),-foot)];stone.side=T.DoubleSide;stone.needsUpdate=true
       renderer.render(scene,camera)
     },
