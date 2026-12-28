@@ -40,6 +40,7 @@ export async function packRegion(out,castle){
   /** Numbers as whole ones of 16 bits: value = low + step * number. */
   const close=(list,every)=>{
     const ranges=Array.from({length:every},(_,k)=>{let low=Infinity,high=-Infinity;for(let i=k;i<list.length;i+=every){low=Math.min(low,list[i]);high=Math.max(high,list[i])}return [low,(high-low)/65535||1]})
+    if(!ranges.flat().every(Number.isFinite))throw Error(`Numbers missing in the landscape of ${name}`)
     put(Uint16Array.from(list,(v,i)=>Math.round((v-ranges[i%every][0])/ranges[i%every][1])));return ranges
   }
   // Places, directions, places on the wall and colours of the triangles, the largest first.
@@ -49,7 +50,7 @@ export async function packRegion(out,castle){
   const palaces=models.map(m=>{
     if(!m.garden)return {id:m.id,name:m.name,since:castle.since?.[m.id]??-1e4,...body(m)}
     const park=sorted(m);return {...body(park),marks:park.marks,items:park.items}
-  }),houses=town.map(body)
+  }),houses=town.filter(o=>o.at.length).map(body)
   // Heights in tenths of a metre, each as the step from the one before.
   const plain=grid=>{
     const heights=Int16Array.from(grid.h,v=>Math.round(v*10));for(let i=heights.length-1;i>0;i--)heights[i]-=heights[i-1];put(heights)

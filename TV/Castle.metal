@@ -122,7 +122,7 @@ else if(kind==13.){ink=float3(.012,.01,.008);air=0.;}
 else if(kind==9.){ink*=.9+.2*mid;}
 else if(kind==14.){float leaf=grain(vAt*2.6,face);ink*=.45+1.1*leaf;bend+=(float3(leaf,soft(vAt.xz*3.),soft(vAt.zy*3.))-.5)*1.1;}
 else if(kind==15.){float f=min(fract(vWall.x/.17+vWall.y/.17),fract(vWall.x/.17-vWall.y/.17));ink=mix(ink*.45,ink*(.7+.9*hash(floor(float2(vWall.x/.17+vWall.y/.17,vWall.x/.17-vWall.y/.17)))),smoothstep(.0,.16,f));}
-else if(kind>18.5){
+else if(kind>18.5&&kind<20.5){
   // Rubble of uneven stones (19) and cobbles (20): cells around scattered points, the mortar where two cells meet.
   float2 size=kind==19.?float2(.46,.27):float2(.2,.17),q=vWall/size,at=floor(q),f=q-at,first=float2(9.),second=float2(9.),own=at;float d1=9.,d2=9.;
   for(int j=-1;j<2;j++)for(int i=-1;i<2;i++){float2 g=float2(i,j),o=g+.12+.76*float2(hash(at+g+kind),hash((at+g)*1.7+31.))-f;float d=dot(o,o);if(d<d1){d2=d1;second=first;d1=d;first=o;own=at+g;}else if(d<d2){d2=d;second=o;}}

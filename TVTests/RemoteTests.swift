@@ -1719,7 +1719,7 @@ final class RemoteTests: XCTestCase {
         let app=launch("castles/potsdam",["-sight","2"])
         XCTAssertTrue(app.staticTexts["The castle is being built…"].waitForNonExistence(timeout:60))
         XCTAssertFalse(app.staticTexts["The castle could not be built."].exists)
-        XCTAssertTrue(app.buttons["The whole park"].exists)
+        XCTAssertTrue(app.buttons["Overview"].exists)
         sleep(3)
         // Full screen, a press on the palace, and back beside it.
         remote.press(.right)
@@ -1742,13 +1742,13 @@ final class RemoteTests: XCTestCase {
         remote.press(.select)
         XCTAssertTrue(app.staticTexts["The castle is being built…"].waitForNonExistence(timeout:60))
         XCTAssertFalse(app.staticTexts["The castle could not be built."].exists)
-        XCTAssertFalse(app.buttons["The whole park"].exists)
+        XCTAssertFalse(app.buttons["Overview"].exists)
         remote.press(.right);remote.press(.right);remote.press(.select)
         let park=app.buttons["same potsdam"]
         focus(park,.down,in:app)
         snapshot("The way back to the park")
         remote.press(.select)
-        XCTAssertTrue(app.buttons["The whole park"].waitForExistence(timeout:20))
+        XCTAssertTrue(app.buttons["Overview"].waitForExistence(timeout:20))
     }
     /// The museum of castles: a part of a castle in its hall, and a castle on its table.
     func testCastleMuseum() {

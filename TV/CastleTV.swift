@@ -147,7 +147,7 @@ private struct CastleSights: View {
                     }
                 }
                 Heading(text:tr("Look around","Umsehen"))
-                Button {scene.reset()} label: {row(plan.region==true && !plan.measured ? tr("The whole park","Der ganze Park"):tr("Whole castle","Ganze Burg"))}.buttonStyle(.tv(.row))
+                Button {scene.reset()} label: {row(plan.region==true && !plan.measured ? tr("Overview","Überblick"):tr("Whole castle","Ganze Burg"))}.buttonStyle(.tv(.row))
                 ForEach(plan.sights.indices,id:\.self) { i in
                     Button {scene.look(i)} label: {row(tr(plan.sights[i].name))}.buttonStyle(.tv(.row,on:scene.sight==i))
                 }
