@@ -57,3 +57,11 @@ export const poolHeight=id=>{const [pull,dense,angle]=liquids[id];return 2e3*Mat
 export const beats=(n,radius,pull=.42)=>Math.sqrt(n*(n*n-1)*pull/(13530*(radius/1e3)**3))/(2*Math.PI)
 /** Share of a ball that lies below a level, which stands depth radii above the ball's lowest point. */
 export const sunk=depth=>{const d=Math.max(0,Math.min(2,depth));return d*d*(3-d)/4}
+
+/** Speed of a chemical wave in mm a minute after Field and Noyes: 0.04 cm/s times the root of acid times bromate, both in mol/l. */
+export const waveSpeed=(acid,bromate=.3)=>24*Math.sqrt(acid*bromate)
+const mass={Zn:65.38,Pb:207.2,Cu:63.546,Ag:107.868}
+/** Grams that grow and grams of the wire that dissolve when so many moles of ions become metal. */
+export const displaced=(wire,ion,moles)=>metals[wire][0]<metals[ion][0]?{grown:moles*mass[ion],dissolved:moles*metals[ion][1]/metals[wire][1]*mass[wire]}:{grown:0,dissolved:0}
+/** Seconds until iodate and hydrogen sulphite (mol/l) turn starch blue, and never if the sulphite can use up all the iodate: IO₃⁻ + 3 HSO₃⁻ → I⁻ + 3 SO₄²⁻ + 3 H⁺. */
+export const blueAfter=(iodate,sulphite,celsius)=>sulphite>=3*iodate?Infinity:.005/(iodate*sulphite)*Math.exp(28970/R*(1/(celsius+273.15)-1/296.15))

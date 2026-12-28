@@ -43,3 +43,17 @@ export function halo(...colours){
   colours.forEach((colour,i)=>g.addColorStop([0,.18,.5,1][i],colour));c.fillStyle=g;c.fillRect(0,0,128,128)
   return new T.Sprite(new T.SpriteMaterial({map:new T.CanvasTexture(canvas),blending:T.AdditiveBlending,depthWrite:false,transparent:true,opacity:0}))
 }
+/** A block bent around z, between two radii, two angles and two depths. */
+export function arc(k,[r,R],[from,to],[z,Z],look,steps=Math.max(2,Math.ceil((to-from)/.16))){
+  k.loft(Array.from({length:steps+1},(_,i)=>{const a=from+(to-from)*i/steps,c=Math.cos(a),s=Math.sin(a);return [[r*c,r*s,z],[R*c,R*s,z],[R*c,R*s,Z],[r*c,r*s,Z]]}),look)
+}
+/** A pulley on a shaft along z, turned by turn(t), with a rope over it that rubs as a brake. The weight on the rope grows with load(t), where 1 is the usual load. */
+export function ropeBrake(k,at,r,down,turn,load){
+  k.at(at,[],()=>{
+    k.moves(t=>place(0,0,0,[0,0,turn(t)]),()=>{across(k,[[-.04,0],[-.04,r+.012],[-.028,r+.012],[-.024,r],[.024,r],[.028,r+.012],[.04,r+.012],[.04,0]],['#5b4a33','wood'],[0,0,0],36);for(let i=0;i<4;i++){const a=i*Math.PI/2+.4;k.ball([Math.cos(a)*r*.6,Math.sin(a)*r*.6,.04],r*.12,brass,{n:10})}})
+    const rope=['#cdb98c','shade'],over=Array.from({length:9},(_,i)=>[-(r+.009)*Math.cos(i*Math.PI/8),(r+.009)*Math.sin(i*Math.PI/8),0])
+    k.tube([[-r-.009,-down+.03,0],[-r-.009,-down/2,0],...over,[r+.009,-r,0],[r+.009,-r-.12,0]],.009,rope,{n:7,steps:3})
+    k.ring([-r-.009,-down+.02,0],.018,.005,steel,[],14)
+    k.moves(t=>load(t)>.01?place(r+.009,-r-.12,0,[],.55+.4*load(t)):gone(),()=>{k.ring([0,-.012,0],.014,.004,steel,[],14);upright(k,[[-.15,0],[-.15,.052],[-.14,.058],[-.055,.058],[-.045,.05],[-.045,.016],[-.024,.012],[-.024,0]],iron,[0,0,0],24)})
+  })
+}

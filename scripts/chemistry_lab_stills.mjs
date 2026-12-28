@@ -9,7 +9,7 @@ let load=createRequire(import.meta.url)
 try{load.resolve('playwright')}catch{load=createRequire('/')}
 const {chromium}=load('playwright')
 // What is done before the picture is taken: buttons and choices by their English words, and the seconds to wait.
-const before={molecules:[['Show an example'],['Show an example'],['Show an example'],['Show an example'],['Show an example'],['Show an example'],3],flames:[['Strontium'],2],alkali:[['Potassium'],['Drop it in'],2.4],mercury:[2,['Strike it'],.55],floating:[6],heart:[['Star'],['4 times slower'],3],electrolysis:[7],cell:[6],distil:[9],crystals:[['Cool slowly'],10],balance:[['Press quickly'],1],collisions:[['Add a catalyst'],9]}
+const before={molecules:[['Show an example'],['Show an example'],['Show an example'],['Show an example'],['Show an example'],['Show an example'],3],flames:[['Strontium'],2],alkali:[['Potassium'],['Drop it in'],2.4],mercury:[2,['Strike it'],.55],floating:[6],heart:[['Star'],['4 times slower'],3],electrolysis:[7],cell:[6],distil:[9],crystals:[['Cool slowly'],10],balance:[['Press quickly'],1],collisions:[['Add a catalyst'],9],iodine:[['Pour together'],30],waves:[10,['Break the waves'],24],garden:[30],tree:[20]}
 const named=process.argv.slice(2),todo=experiments.map(e=>e.id).filter(id=>!named.length||named.includes(id)),folder=new URL('../public/chemistry/labs/',import.meta.url)
 await mkdir(folder,{recursive:true})
 const server=await createServer({server:{port:5397},logLevel:'error'});await server.listen()

@@ -25,7 +25,7 @@ function withPictures(rows,inventions,photos,normalize){
   const known=new Map(rows.filter(r=>r[2].includes('9')).map(row=>[row[0]+row[9],row])),working=new Map(engines.map(e=>[e.event,e]))
   return inventions.flatMap(([year,name,file,subject,names])=>{
     const row=known.get(year+name),key=year+' '+name
-    return row?[{row,subject,drawing:file,photo:photos[key],model:exhibits[key],machine:working.get(year+name),names:[row[9],row[10]],words:row.text+' '+normalize(names),src:'./inventions/'+(/^us\d/.test(file)?file:file.replace('.webp','.svg'))}]:[]
+    return row?[{row,subject,drawing:file,photo:photos[key],model:exhibits[key],machine:working.get(year+name),names:[row[9],row[10]],words:row.text+' '+normalize(names+' '+(working.get(year+name)?.words||'')),src:'./inventions/'+(/^us\d/.test(file)?file:file.replace('.webp','.svg'))}]:[]
   })
 }
 const json=name=>fetch('./'+name+'.json',{cache:'no-cache'}).then(r=>{if(!r.ok)throw Error(name);return r.json()})
