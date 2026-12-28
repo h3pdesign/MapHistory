@@ -12,11 +12,12 @@ export const states={
   S:['#8a3a78','Palace or country house','Schloss'],
   F:['#a3372b','Fortress against cannon','Festung gegen Kanonen'],
   O:['#1f4f86','Castle of crusaders or orders','Burg der Kreuzfahrer oder Orden'],
+  T:['#2f6f73','Tower or monument','Turm oder Denkmal'],
   R:['#6f6a60','Ruin','Ruine'],
   X:['#6f6a60','Gone','Verschwunden']
 }
 // Names are darker than the signs, with a soft edge in the colour of the land, so that the small models stand out and not the text.
-const inks={B:'#38220f',S:'#4c1741',F:'#5e1610',O:'#0f2c50',R:'#33302a',X:'#33302a'}
+const inks={B:'#38220f',S:'#4c1741',F:'#5e1610',O:'#0f2c50',T:'#153f42',R:'#33302a',X:'#33302a'}
 // Signs within 5 units around the middle.
 const door='V5H1.2V2.6Q1.2 1.3 0 1.3-1.2 1.3-1.2 2.6V5Z'
 const forms={
@@ -24,6 +25,7 @@ const forms={
   S:'M-4.8 5V-1L0-4.8 4.8-1'+door,
   F:'M0-5 1.7-1.9 4.8-1.6 2.8 1 3 4.4 0 3.3-3 4.4-2.8 1-4.8-1.6-1.7-1.9Z',
   O:'M-4.4 5V-1H-1V-2.4H-2.3V-4H-1V-5.2H1V-4H2.3V-2.4H1V-1H4.4'+door,
+  T:'M-2.6 5-1.6-2.2H-2.4V-3.4H-1.5L0-5.2 1.5-3.4H2.4V-2.2H1.6L2.6 5Z',
   R:'M-4.4 5V-3.8L-2.9-2.6-2-4.4-.6-.8 1.2.2 2.4-1.2 4.4 1.8'+door,
   X:'M-3.6-3.6H3.6V3.6H-3.6Z'
 }
@@ -58,7 +60,7 @@ export function castlesMap(draw){
     return loading??=read('castles/map').then(data=>{
       castles=data.map(([rank,dates,lon,lat,en,de,text,german,source,plan,id=plan])=>({
         rank,dates,spot:course([[lon,lat]]),three:castleOf(id),
-        place:{names:[en,de],points:[lon,lat],plan,rank,get pages(){const three=castleOf(id);return three?[[language==='de'?'Burg in 3D zeigen':'Show the castle in 3D',three.link]]:[]},record:[lon,lat,en,dates.map(([state,year,about])=>[state,year,9,about,'']),
+        place:{names:[en,de],points:[lon,lat],plan,rank,get pages(){const three=castleOf(id);return three?[[three.list==='towers'?language==='de'?'Turm in 3D zeigen':'Show the tower in 3D':language==='de'?'Burg in 3D zeigen':'Show the castle in 3D',three.link]]:[]},record:[lon,lat,en,dates.map(([state,year,about])=>[state,year,9,about,'']),
           ['',0,0,''],states[(dates.findLast(([state])=>!'RX'.includes(state))||dates[0])[0]].slice(1),[text,german,source]]}
       }))
     }).catch(error=>{loading=null;throw error})
@@ -105,7 +107,8 @@ export function castlesMap(draw){
       mark.drawn=true
       boxes.push(box)
       if(model){
-        const wide=r*2.5,high=wide*model.naturalHeight/model.naturalWidth,top=y+r*.62-high
+        // A tower stands no taller than twice the usual width.
+        const tall=model.naturalHeight/model.naturalWidth,wide=Math.min(r*2.5,r*5/tall),high=wide*tall,top=y+r*.62-high
         ctx.drawImage(model,x-wide/2,top,wide,high);shown.push([item,x,y,r,mark,state,[x-wide/2,top,x+wide/2,top+high]])
         continue
       }
