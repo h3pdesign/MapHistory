@@ -5,7 +5,7 @@ import {fileURLToPath} from 'node:url'
 import {createServer} from 'vite'
 
 // Pages that the app does not have yet. Take one out as soon as it does; testSearchLinks opens every link that is left.
-const later=/^#(request|compare)\b|^#start/
+const later=/^#(request|report|compare)\b|^#start/
 const missing=link=>later.test(link)
 export async function packSearch(save){
   // Vite reads the parts of the website that Node cannot, such as the list of the maps. src/files.js asks the browser for files, which lie on the disk here.
