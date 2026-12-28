@@ -104,10 +104,10 @@ export function bastions(k,ground,{stone='#bfae8c',trim='#cbbd9d',deck='#b7a78c'
   /** Round shot in a heap. */
   const shot=(x,z,y=ground(x,z))=>loose('#2f3030',IRON,()=>{for(const [a,b,h] of [[-.2,-.2,0],[.2,-.2,0],[-.2,.2,0],[.2,.2,0],[0,0,.28]]){k.cone(x+a,z+b,.1,.19,y+h,y+h+.12,8);k.cone(x+a,z+b,.19,.08,y+h+.12,y+h+.32,8)}})
   /** A gun on a carriage of wood behind its opening. */
-  function gun(x,z,y,bearing,{long=2.8,iron='#2e2f2f'}={}){
+  function gun(x,z,y,bearing,{long=2.8,iron='#2e2f2f',wood='#6b523a'}={}){
     const a=bearing/57.2958,p=(d,s,h)=>[x+Math.sin(a)*d+Math.cos(a)*s,y+h,z-Math.cos(a)*d+Math.sin(a)*s]
     loose(iron,IRON,()=>{k.beam(p(-long*.42,0,.92),p(long*.1,0,.95),.46,.46);k.beam(p(long*.1,0,.95),p(long*.55,0,.98),.33,.33);k.beam(p(long*.51,0,.98),p(long*.59,0,.98),.42,.42);k.beam(p(-long*.52,0,.92),p(-long*.42,0,.92),.18,.18)})
-    loose('#6b523a',WOOD,()=>{for(const s of [-.36,.36]){k.beam(p(-1.1,s,.42),p(.7,s,.55),.14,.5);for(const d of [-.8,.45])k.beam(p(d,s*1.2-.06,.2),p(d,s*1.2+.06,.2),.42,.42)}})
+    loose(wood,WOOD,()=>{for(const s of [-.36,.36]){k.beam(p(-1.1,s,.42),p(.7,s,.55),.14,.5);for(const d of [-.8,.45])k.beam(p(d,s*1.2-.06,.2),p(d,s*1.2+.06,.2),.42,.42)}})
   }
   /** A door or an arch on a face, with a rim. */
   const doorIn=(g,v,y,w,h,{round=true,ink=door,rim=trim,o=.03}={})=>hole(g,v,y,w,h,{round,ink,frame:rim,o})
