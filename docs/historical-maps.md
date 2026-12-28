@@ -1794,6 +1794,17 @@ Choose **Finding the longitude** as the region for the search from Hipparchus to
 - Days follow the Gregorian calendar from 1582 on, those in the Baltic only from 1700 on. Numbers of ships and dead often differ between sources.
 - Thin: South-East Asia, India and Africa before 1500, East Asia before 1100, and the Byzantine and Arab war at sea. The place is approximate for the mouths of the Nile, Sapriportis, Curicta, Thasos, Huangtiandang and the battles between Venice and the Ottomans.
 
+## Archaeological sites
+
+**Archaeological sites** have a spade as their sign, a colour and a line of their own on the timeline. Choose the region to see them all, from the first drawing at Blombos to Thimlich Ohinga. Every site also keeps the regions of its place, so it shows on the maps of its land and time.
+
+[chronology-archaeology.txt](../data/chronology-archaeology.txt) holds the sites that were missing before, with a text of their own: what the place is, when it was used, what was found and by whom. Some 60 events that were already in the database, such as Göbekli Tepe, Mohenjo-daro or Sutton Hoo, carry the mark `ű` as well.
+
+- Sources: every event links to the page it follows, most of all the [World Heritage List](https://whc.unesco.org/en/list/) of UNESCO, then museums, universities, journals and encyclopedias. Coordinates were compared with [Wikidata](https://www.wikidata.org/) (CC0).
+- Ten sites have a plan of their own: Arkaim, Biskupin, Pömmelte, Gla, Caral, Tiwanaku, Great Zimbabwe, Sigiriya, Prambanan with Sewu, and Borobudur. Surveyed remains come from OpenStreetMap. Arkaim and Biskupin are rebuilt from the measurements of their excavations, with houses that are all alike. The head of each file in [data/plans](../data/plans) names its sources and what is assumed. **Places** also lists the plans of the ancient cities of Egypt, Mesopotamia, Persia and the Americas.
+
+**Limits.** The year is that of the site, mostly the start or the best time of a long span. Finds older than about 71,000 BCE stand at the year of their discovery, because the timeline does not reach that far. Rock art spread over a whole region has one point for all of it. Thin: Oceania, West Africa and the Amazon.
+
 ## Ancient shipwrecks
 
 **Shipwrecks** have an amphora as their sign, a colour and a line of their own on the timeline. The button **Shipwrecks** shows only them on any map. Choose **Ancient shipwrecks** as the region to see all 353 on the plain relief, from the jars off Kekova of about 2550 BCE to a merchantman of about 700 CE. The region leads to the maps of the peoples whose ships they were.
