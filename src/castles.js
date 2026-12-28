@@ -217,7 +217,7 @@ export function createCastles(leave){
     const [y,name,text]=stageNow()
     return make('div','castleNow',make('small','',String(y)),make('strong','',of(name)),make('p','',of(text)))
   }
-  const toMap=()=>openLink(`#history?area=${entry.list==='monasteries'?'ú':'ã'}&castle=${entry.id}`)
+  const toMap=()=>openLink(`#history?area=${({monasteries:'ú',churches:'ï'})[entry.list]||'ã'}&castle=${entry.id}`)
   /** The small map of the country around. It stays while the rest of the page is written again. */
   let where
   function whereabouts(){
@@ -230,7 +230,7 @@ export function createCastles(leave){
     const room=hallOf(entry),here=room.castles.indexOf(entry),others=[...room.castles.slice(here+1),...room.castles.slice(0,here)].slice(0,4)
     page.replaceChildren(...[make('p','castleKicker',of(entry.place)),make('h2','',of(entry.name)),castle&&make('p','',sureMark('model','reconstructed',castle.about)),make('p','castleLead',of(entry.about)),whereabouts(),castle&&phase(),
       castle&&make('h3','',t('Look around','Umsehen')),
-      castle&&make('div','castleSights',button('',()=>visit(null),icon(Camera),entry.list==='monasteries'?t('Whole monastery','Ganzes Kloster'):entry.list==='towers'?t('Whole view','Ganze Ansicht'):t('Whole castle','Ganze Burg')),onMap&&button('',toMap,icon(MapIcon),onMap.plan?t('Ground plan','Grundriss'):t('Show on the map','Auf der Karte zeigen')),...castle.sights.map(s=>button('',()=>visit(s),of(s[0])))),
+      castle&&make('div','castleSights',button('',()=>visit(null),icon(Camera),entry.list==='monasteries'?t('Whole monastery','Ganzes Kloster'):entry.list==='churches'?t('Whole church','Ganze Kirche'):entry.list==='towers'?t('Whole view','Ganze Ansicht'):t('Whole castle','Ganze Burg')),onMap&&button('',toMap,icon(MapIcon),onMap.plan?t('Ground plan','Grundriss'):t('Show on the map','Auf der Karte zeigen')),...castle.sights.map(s=>button('',()=>visit(s),of(s[0])))),
       castle?.cuts.length&&make('h3','',t('Cut open','Aufgeschnitten')),
       castle?.cuts.length&&make('div','castleSights',...castle.cuts.map(c=>button('',()=>{shown();setCut(c)},icon(Scissors),of(c[0])))),
       castle?.story&&make('div','castleStory',...castle.story.map(p=>make('p','',of(p)))),
