@@ -6,7 +6,7 @@ import {landGlow} from './battles/tones.js'
 
 // Castles and palaces of Europe and the crusader castles. The sign of each follows the years, from the first castle to the
 // palace, the fortress or the ruin that it became. scripts/castles.py builds the data, castlePlans.js names the ground plans.
-const paper='#fffaf0',serif='Georgia,"Times New Roman",serif'
+const serif='Georgia,"Times New Roman",serif'
 export const states={
   B:['#6b4a2b','Castle','Burg'],
   S:['#8a3a78','Palace or country house','Schloss'],
@@ -74,10 +74,9 @@ export function castlesMap(draw){
       const wide=Math.ceil(r*2.4+4),sheet=Object.assign(document.createElement('canvas'),{width:wide*scale,height:wide*scale}),ctx=sheet.getContext('2d'),colour=states[state][0]
       const path=shapes[state]??=new Path2D(forms[state])
       ctx.scale(scale,scale);ctx.translate(wide/2,wide/2);ctx.scale(r/5,r/5)
-      ctx.lineJoin='round'
-      ctx.strokeStyle=paper;ctx.lineWidth=14/r;ctx.stroke(path)
-      ctx.fillStyle=state==='X'?paper:colour;ctx.fill(path)
-      if(state==='X'){ctx.strokeStyle=colour;ctx.lineWidth=5/r;ctx.stroke(path)}
+      // No light edge, so that the small models stand out. A castle that is gone is an empty square.
+      if(state==='X'){ctx.lineJoin='round';ctx.strokeStyle=colour;ctx.lineWidth=5/r;ctx.stroke(path)}
+      else{ctx.fillStyle=colour;ctx.fill(path)}
       pictures.set(key,{sheet,wide})
     }
     return pictures.get(key)
