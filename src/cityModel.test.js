@@ -134,6 +134,8 @@ async function timedCity(city,years){
   for(const [name,[kind,height]] of [...Object.entries(known),...Object.entries(common)]){
     assert.ok(names.has(name)||common[name],name);assert.ok(kind==='none'||{...models,...shapes}[kind],name+': '+kind);assert.ok(height>=0&&height<110,name)
   }
+  // A wall loses its own model at the first change of the year, so a tower is no wall in the plan.
+  for(const item of all)assert.ok(item[0]!=='w'||!known[item[5]],item[5])
   for(const item of all){
     const [kind,height,,more={}]=known[item[5]]||common[item[0]]||['none'],parts=areas(item[10].map(rings).filter(r=>r.length>2))
     if(kind==='none'||!parts.length||'ghoija'.includes(item[0]))continue

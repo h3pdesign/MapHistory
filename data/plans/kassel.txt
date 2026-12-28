@@ -46,7 +46,7 @@ t|1|1292|||Brüderkirche|Alte Brüderkirche|at:9.504359,51.314838,949
 x|1|1330|||Zwehrenturm||at:9.498262,51.313701,107
 t|1|1283|1794||St. Maria Magdalena||l:9.50831,51.31442
 x|1|1593|||Marstall||at:9.503081,51.315292,1299
-w|1|1415|||Druselturm||at:9.499445,51.316427,123
+x|1|1415|||Druselturm||at:9.499445,51.316427,123
 x|1|1567|1896||Brinkbrunnen||l:9.50386,51.31783
 x|1|1836|||Ständehaus Kassel|Ständehaus|at:9.490644,51.315772,2024
 # Lost and old buildings, outlines from the Plan der Stadt Cassel of 1925 (scripts/kasselmap.py), years from the city of Kassel,
