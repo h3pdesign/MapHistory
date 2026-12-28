@@ -212,7 +212,7 @@ export async function openRaidsOverview(root,data,options,start='cities'){
   }
   function planePage(p){
     const flown=raids.filter(r=>craftOf(r).includes(p)),host=make('div','planeStage',image(p,t(`Model of the ${p.name}`,`Modell der ${p.name}`)))
-    const hint=make('figcaption','',createElement(Rotate3d),t('Drag to turn, scroll or pinch to come closer.','Ziehen zum Drehen, scrollen oder zwei Finger zum Heranholen.'))
+    const hint=make('figcaption','',createElement(Rotate3d),t('Drag to turn, scroll or pinch to come closer. Close up, two fingers or the right mouse button move it.','Ziehen zum Drehen, scrollen oder zwei Finger zum Heranholen. Aus der Nähe verschieben es zwei Finger oder die rechte Maustaste.'))
     const about=make('div','personPage orderPage planePage')
     hint.hidden=true
     about.append(...personPage({portrait:[host,hint],dates:t(...p.role)+(p.since?t(' · in service from ',' · im Einsatz ab ')+p.since:''),name:p.name,text:t(...p.text),
@@ -226,7 +226,7 @@ export async function openRaidsOverview(root,data,options,start='cities'){
     import('./airRegister.js').then(({planeSure})=>about.querySelector('h2').after(sureMark(...planeSure(p.id))))
     Promise.all([import('./modelTools.js'),import('./motors.js'),import('./planeStage.js'),import('./planeModel.js')]).then(([{modelTools},{motorOf},{planeStage},{buildPlane}])=>{
       if(own!==turn||!host.isConnected)return
-      stage=planeStage(host,buildPlane(p.id),{title:p.name,sub:`${t(...p.role)} · ${metres(p.span)}`,label:t(`Model of the ${p.name}. Turn it with the arrow keys, plus and minus bring it closer.`,`Modell der ${p.name}. Mit den Pfeiltasten drehen, mit Plus und Minus heranholen.`)})
+      stage=planeStage(host,buildPlane(p.id),{title:p.name,sub:`${t(...p.role)} · ${metres(p.span)}`,label:t(`Model of the ${p.name}. Turn it with the arrow keys, plus and minus bring it closer, Shift and the arrow keys move it.`,`Modell der ${p.name}. Mit den Pfeiltasten drehen, mit Plus und Minus heranholen, mit Umschalt und Pfeiltasten verschieben.`)})
       host.append(modelTools(stage,{id:'air-'+p.id,drive:motorOf('air-'+p.id)}),fullScreenButton(host));host.classList.add('ready');hint.hidden=false
     }).catch(error=>console.warn('The picture stays, the model cannot be shown.',error))
   }

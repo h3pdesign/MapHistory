@@ -345,7 +345,7 @@ export function createShips(leave){
     const row=([a,b])=>{const dd=make('dd','',b);return make('div',dd.textContent.length>20?'wide':'',make('dt','',a),dd)}
     return make('div','shipPage '+shape,
       make('div','shipRoom',make('div','shipHead',make('div','',make('p','kicker',`${type} · ${t(...countries[s.c])}`,buildMark(s.b)),make('h2','',nameOf(s))),make('dl','shipGlance',...glance.map(row)),sure),
-        make('figure','',host,make('figcaption','',icon(Rotate3d),make('span','',t('Drag to turn, pinch or scroll to come closer','Ziehen zum Drehen, zwei Finger oder Mausrad für nah und fern'))))),
+        make('figure','',host,make('figcaption','',icon(Rotate3d),make('span','',t('Drag to turn, pinch or scroll to come closer. Close up, two fingers or the right mouse button move it.','Ziehen zum Drehen, zwei Finger oder Mausrad für nah und fern. Aus der Nähe verschieben es zwei Finger oder die rechte Maustaste.'))))),
       make('div','shipTold',!!facts.length&&make('dl','shipSpecs',...facts.map(row)),...rest))
   }
   /** Ships of the same class, or else of the same kind, navy and time, the nearest in years first. */
@@ -467,8 +467,8 @@ export function createShips(leave){
       // The picture stays until the model stands, and for good where there is no WebGL.
       await new Promise(r=>setTimeout(r,60))
       if(mine!==turn||!el.open)return
-      if(s.land)stage=planeStage(host,s.land.car?build():s.land.rail?buildTrain(s.id):s.land.air?buildAir(s.id,innerWidth>900):buildLand(s.id),{title:nameOf(s),sub:s.land.air||s.land.car?[span(s),s.l&&metres(s.l)+' m'].filter(Boolean).join(' · '):`${type} · ${span(s)}`,year:s.y,arms:drive?.arms,weapons,label:t(`Model: ${nameOf(s)}. Turn it with the arrow keys, plus and minus bring it closer.`,`Modell: ${nameOf(s)}. Mit den Pfeiltasten drehen, mit Plus und Minus näher heran oder weiter weg.`)})
-      else{stage=shipStage(host,d.model,{title:nameOf(s),sub:s.t?span(s):`${type} · ${span(s)}`,year:s.y,named:!s.t,weapons,arms:{weapons:details.arms[d.arms]?.w,count:d.guns},label:t(`Model of the ship ${nameOf(s)}. Turn it with the arrow keys, plus and minus bring it closer.`,`Modell des Schiffs ${nameOf(s)}. Mit den Pfeiltasten drehen, mit Plus und Minus näher heran oder weiter weg.`)})
+      if(s.land)stage=planeStage(host,s.land.car?build():s.land.rail?buildTrain(s.id):s.land.air?buildAir(s.id,innerWidth>900):buildLand(s.id),{title:nameOf(s),sub:s.land.air||s.land.car?[span(s),s.l&&metres(s.l)+' m'].filter(Boolean).join(' · '):`${type} · ${span(s)}`,year:s.y,arms:drive?.arms,weapons,label:t(`Model: ${nameOf(s)}. Turn it with the arrow keys, plus and minus bring it closer, Shift and the arrow keys move it.`,`Modell: ${nameOf(s)}. Mit den Pfeiltasten drehen, mit Plus und Minus näher heran oder weiter weg, mit Umschalt und Pfeiltasten verschieben.`)})
+      else{stage=shipStage(host,d.model,{title:nameOf(s),sub:s.t?span(s):`${type} · ${span(s)}`,year:s.y,named:!s.t,weapons,arms:{weapons:details.arms[d.arms]?.w,count:d.guns},label:t(`Model of the ship ${nameOf(s)}. Turn it with the arrow keys, plus and minus bring it closer, Shift and the arrow keys move it.`,`Modell des Schiffs ${nameOf(s)}. Mit den Pfeiltasten drehen, mit Plus und Minus näher heran oder weiter weg, mit Umschalt und Pfeiltasten verschieben.`)})
       stage.view(8,6,1.04,false)}
       host.classList.add('ready')
       if(weapons.length)host.parentElement.querySelector('figcaption').append(make('span','stageWeapons',`${t('In front','Davor')}: ${beside.map(o=>t(...o.n)).join(', ')}, ${stage.times>1?t(`drawn ${stage.times} times larger than the model`,`${stage.times}-mal größer gezeichnet als das Modell`):t('at the same scale as the model','im selben Maßstab wie das Modell')}`))
