@@ -36,6 +36,7 @@ sancristobal -66.11120 18.46720
 morrohavana -82.35670 23.15050
 cabana -82.34980 23.14690
 badliebenstein 10.36200 50.81776
+elisabethenburg 10.4125 50.5707
 bergpark 9.40500 51.31500 wilhelmshoehe
 herkules 9.39328 51.31612 wilhelmshoehe
 lyngvig 8.10364 56.04972
