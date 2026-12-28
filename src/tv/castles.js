@@ -19,7 +19,7 @@ export function build(id,buffer){
     s.at=s.normal=s.uv=s.colour=null
     return {part:s.part,span:s.span,loose:!!s.loose,count:s.n,marks:s.marks.map(([a,b,item])=>[a,b,mark(item)])}
   })
-  const lines=gridLines(castle.reach||150,castle.wide),n=lines.length
+  const lines=gridLines(castle.reach||150,castle.wide,castle.grid),n=lines.length
   const lands=[...castle.lands||[],1e4].map((last,k,all)=>{
     const h=new Float32Array(n*n)
     for(let j=0;j<n;j++)for(let i=0;i<n;i++)h[j*n+i]=ground(lines[i],lines[j],last)
