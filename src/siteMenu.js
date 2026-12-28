@@ -10,7 +10,7 @@ const t=(en,de)=>language==='de'?de:en
 // Each entry: icon, link and its names. A new section of the site gets a line here and one in pages of src/searchIndex.js.
 export const groups=[
   [['Museums','Museen'],[
-    [Landmark,links.start+'?museums',['All museums','Alle Museen']],...museums.map(({id,to,short})=>[{art:Palette,science:Microscope,inventions:Lightbulb,ships:Ship,rulers:Crown,biology:PawPrint,napoleon:Award,slavetrade:Unlink,chemistry:Atom,battlefields:Swords,writers:BookOpen,enlightenment:Sunrise,castles:Castle,sites:Pyramid,worldwars:Flower2,maps:MapIcon}[id]||Landmark,to,short]),[FlaskConical,links.science+'?bench=light',['Open lab','Offenes Labor']],...app?[]:[[MessageSquarePlus,links.request,['Request an exhibit','Exponat wünschen']]]]],
+    [Landmark,links.start+'?museums',['All museums','Alle Museen']],...museums.map(({id,to,short})=>[{art:Palette,science:Microscope,inventions:Lightbulb,ships:Ship,rulers:Crown,biology:PawPrint,napoleon:Award,slavetrade:Unlink,chemistry:Atom,battlefields:Swords,writers:BookOpen,enlightenment:Sunrise,castles:Castle,cities:Building2,sites:Pyramid,worldwars:Flower2,maps:MapIcon}[id]||Landmark,to,short]),[FlaskConical,links.science+'?bench=light',['Open lab','Offenes Labor']],...app?[]:[[MessageSquarePlus,links.request,['Request an exhibit','Exponat wünschen']]]]],
   [['Maps and journeys','Karten und Reisen'],[
     [Ship,links.fleets,['Fleets in motion','Flotten in Bewegung']],[Container,links.trade,['World trade','Welthandel']],[Mountain,links.maps,['Regional maps in 3D','Regionale Karten in 3D']],[Pickaxe,links.research,['Research','Forschung']],
     [Moon,links.moon,['Fly to the Moon','Zum Mond fliegen']],[Globe,links.zeppelins,['Zeppelin flyovers','Zeppelinflüge']],

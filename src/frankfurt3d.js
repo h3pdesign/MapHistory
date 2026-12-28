@@ -36,6 +36,7 @@ export const frankfurt3d={
   ],
   walls:{default:[8,null,'sandstone',0]},roofed:['house'],
   common:{a:['none',0],k:['none',0],n:['none',0],o:['none',0],x:['house',14],b:['house',15],s:['house',17],t:['parish',24,null,{ridge:16}]},
+  table:[8.6825,50.1108,420,170],
   sights:[
     [['Whole city','Ganze Stadt'],8.6829,50.1114,2700,345,,.9],
     [['Old Town over the Main','Altstadt über dem Main'],8.6830,50.1100,760,350,,1.22],

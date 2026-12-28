@@ -30,6 +30,7 @@ export const parisLater3d={
   ],
   walls:{default:[7,null,'limestone',0]},common:{x:['none',0],b:['none',0],s:['none',0],a:['none',0],t:['none',0],k:['none',0],n:['none',0],f:['none',0]},
   roofed:['opera','palais','bastion'],
+  table:[2.2950,48.8575,480,315],
   sights:[
     [['Whole city','Ganze Stadt'],2.3300,48.8590,6900,-3,,.84],
     [['Eiffel Tower','Eiffelturm'],2.29449,48.85826,900,315,,1.2],

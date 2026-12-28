@@ -6,7 +6,7 @@ export const kinds=[
   {id:'vehicle',name:['Vehicle','Fahrzeug'],example:['Bugatti Type 35','Bugatti Type 35'],museum:'ships'},
   {id:'ship',name:['Ship','Schiff'],example:['Cutty Sark','Cutty Sark'],museum:'ships'},
   {id:'aircraft',name:['Aircraft','Flugzeug'],example:['Dornier Do X','Dornier Do X'],museum:'ships'},
-  {id:'city',name:['City or town','Stadt oder Ort'],example:['Bruges around 1500','Brügge um 1500']},
+  {id:'city',name:['City or town','Stadt oder Ort'],example:['Bruges around 1500','Brügge um 1500'],museum:'cities'},
   {id:'castle',name:['Castle or palace','Burg oder Schloss'],example:['Bran Castle','Schloss Bran'],museum:'castles'},
   {id:'site',name:['Historic site','Historische Stätte'],example:['Göbekli Tepe','Göbekli Tepe'],museum:'sites'},
   {id:'object',name:['Object or invention','Gegenstand oder Erfindung'],example:['Antikythera mechanism','Mechanismus von Antikythera'],museum:'inventions'},

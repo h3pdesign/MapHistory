@@ -47,6 +47,7 @@ export const rome3d={
     <p><b>Häuser, Bäume und Felder sind erfunden.</b> Sie zeigen nur, wie dicht die Stadt bebaut war. Ihre Arten folgen Ostia, Pompeji und Listen des vierten Jahrhunderts, die 1.790 Privathäuser und über 46.000 Wohnblöcke zählen: Mietshäuser mit Läden um einen Hof, Häuser mit Atrium und Garten und Werkstätten. Lehm zwischen Holzbalken weicht nach dem Brand von 64 dem Ziegel. Auch Menschen auf den Straßen, Markisen und die Spuren des Alters an Wänden und Boden sind erfunden. Antike Texte nennen Höchstmaße von 70, später 60 römischen Fuß für Mietshäuser, etwa 21 und 18 Meter. Dass nach 410 weniger Häuser stehen, steht für die schrumpfende Stadt.</p>
     <p><b>Gelände:</b> die heutige Oberfläche ohne ihre Gebäude, in den Tälern auf die antike Höhe zu abgesenkt. Nur das Forum Boarium hat hier eine veröffentlichte Höhe, etwa 9 Meter über dem Meer. Anderswo kann der Boden um mehrere Meter abweichen.</p>`],
   // Name, longitude, latitude, distance and direction of the look in degrees, first year, and how low the look is.
+  table:[12.4882,41.8914,430,120],
   sights:[
     [['Whole city','Ganze Stadt'],12.4875,41.8925,4300,20],
     [['Forum','Forum'],12.4854,41.8922,210,150,,1.15],

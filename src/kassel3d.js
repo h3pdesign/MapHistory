@@ -31,6 +31,7 @@ export const kassel3d={
   ],
   walls:{default:[7,null,'sandstone',0]},roofed:['house'],
   common:{a:['none',0],k:['none',0],n:['none',0],o:['none',0],x:['house',14],b:['house',15],s:['house',17],t:['parish',24,null,{ridge:16}]},
+  table:[9.5008,51.3145,480,125],
   sights:[
     [['Whole city','Ganze Stadt'],9.4985,51.3140,3000,300,,.9],
     [['Old Town over the Fulda','Altstadt über der Fulda'],9.5030,51.3155,720,305,,1.25],
