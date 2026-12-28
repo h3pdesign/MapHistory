@@ -520,12 +520,14 @@ float glow=max(dot(back,uSun),0.),near_=1.-smoothstep(60.,260.,d);ink+=vec3(1.,.
   /** Named parts of the present year with the place of their label. */
   function names(){
     const all=new Map(),v=new T.Vector3()
-    for(const m of meshes)if(m.visible&&m.userData.part==='solid'){
+    // Where rooms have names of their own, a cut shows these instead.
+    const part=section&&castle.rooms?'room':'solid'
+    for(const m of meshes)if(m.visible&&m.userData.part===part){
       const p=m.geometry.attributes.position
       for(const [a,b,item] of m.userData.marks){const box=all.get(item.name[0])||{item,box:new T.Box3()};for(let i=a*3;i<b*3;i+=3)box.box.expandByPoint(v.fromBufferAttribute(p,i));all.set(item.name[0],box)}
     }
     for(const m of distant.children)if(m.visible){const {item}=m.userData,box=all.get(item.name[0])||{item,box:new T.Box3()};m.geometry.computeBoundingBox();box.box.union(m.geometry.boundingBox);all.set(item.name[0],box)}
-    return [...region?.names||[],...[...all.values()].map(({item,box})=>({item,at:[(box.min.x+box.max.x)/2,box.max.y+1.5,(box.min.z+box.max.z)/2]}))]
+    return [...region?.names||[],...[...all.values()].filter(({box})=>part==='solid'||clip.distanceToPoint(box.getCenter(v))>-6).map(({item,box})=>({item,at:[(box.min.x+box.max.x)/2,box.max.y+1.5,(box.min.z+box.max.z)/2]}))]
   }
   let down=null
   canvas.addEventListener('pointerdown',e=>{down=e.isPrimary?[e.clientX,e.clientY,performance.now()]:null})

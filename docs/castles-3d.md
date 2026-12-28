@@ -164,6 +164,16 @@ Coburg is a further landscape: `coburghofgarten` shows the court garden (its sma
 - `planned` in `src/castles/index.js` names the lists whose plans stand in `src/plans.js`, the map that shows them and what their buttons say.
 - Lindholm Høje: `lindholmGraves.js` has boulders, stone settings (ship, oval, circle, triangle, square), low mounds, houses with bowed walls, a ridged field, and `spread`, which lays sand where a function is above 0. `SEEN` in `lindholm.js` holds the settings as read off a photograph of the model in the museum; `settings` turns them into metres. `land` adds the drift sand for the years 1000 to 1500, so the graves lie below the village of 1060. `data/plans/lindholm.txt` holds the same settings and houses.
 
+## Pyramids
+
+`giza.js` shows the plateau of Giza from 2540 BCE to today. Years before Christ are negative numbers; the page writes them as BCE. The parts are split by subject: `gizaLand.js` (ground, level places, hollows), `gizaPyramids.js`, `gizaTemples.js`, `gizaTombs.js` (tombs, valley, town of today) and `gizaSphinx.js`. `python3 scripts/giza_site.py EXTRACTS` writes heights, tombs, houses and roads to `towns/giza.js`.
+
+- `smooth` in `gizaPyramids.js` draws a cased pyramid, `steps` one in its courses with broken edges. The surface `CASING` counts blocks and courses in u and v.
+- `shaft` pushes a profile along a passage and turns it inside out, so that a cut shows it hollow. Places are written in the inches of Petrie's survey.
+- `rooms:true` in a castle names the rooms as soon as it is cut open, instead of its outer parts.
+- A hollow in the ground (`pit` in `gizaTemples.js`) is drawn by hand; `land` presses the coarse ground down below it and a strip around it hides the step.
+- Egyptian places have no line in `data/castles.txt`; `EGYPT` in `scripts/castle_around.py` gives their small map.
+
 ## Credits
 
 The office of the state stands in `sources` by itself: Hesse free of charge and licence, named all the same; Bavaria CC BY 4.0, Mecklenburg-Vorpommern CC BY 4.0, Lower Saxony (LGLN) CC BY 4.0, Baden-Württemberg, Brandenburg, Rhineland-Palatinate and Saxony Datenlizenz Deutschland Namensnennung 2.0. Thuringia (GDI-Th) CC BY 4.0. Switzerland: name swisstopo. Czechia (ČÚZK) and Austria (BEV): CC BY 4.0. ESA WorldCover 2021 (contains modified Copernicus Sentinel data): CC BY 4.0. Scottish Public Sector LiDAR: Open Government Licence v3.0, except the point clouds of phase 2, which are non-commercial and not used. Welsh Government LiDAR 2020-2023: Open Government Licence v3.0. France: IGN, LiDAR HD, BD TOPO and BD ORTHO, Licence Ouverte 2.0.

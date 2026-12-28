@@ -35,7 +35,9 @@ def rings(area, least):
     return [steps(r) for p in parts(area.simplify(.009), 'Polygon') for i, r in enumerate([p.exterior, *p.interiors]) if shapely.Polygon(r).area > least]
 def lines(line): return [s for l in parts(shapely.line_merge(line) if line.geom_type == 'MultiLineString' else line, 'LineString') if len(s := steps(l.simplify(.009))) > 2]
 
-spots = [(c[2], c[3]) for c in json.loads((root/'public/castles/map.json').read_text())]
+# Giza, Karnak and Abu Simbel have their plans in src/plans.js.
+EGYPT = [(31.1335, 29.976), (32.657, 25.719), (31.6256, 22.337)]
+spots = [(c[2], c[3]) for c in json.loads((root/'public/castles/map.json').read_text())]+EGYPT
 boxes = {(math.floor(x-WIDE/math.cos(math.radians(y))), math.floor(y-HIGH), math.ceil(x+WIDE/math.cos(math.radians(y))), math.ceil(y+HIGH)) for x, y in spots}
 reach = [b for b in sorted(boxes) if not any(o != b and o[0] <= b[0] and o[1] <= b[1] and o[2] >= b[2] and o[3] >= b[3] for o in boxes)]
 near = shapely.union_all([box(*b) for b in reach])
