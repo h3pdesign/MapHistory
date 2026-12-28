@@ -1,4 +1,4 @@
-import {createElement,ArrowRight,Coffee,HandHeart,Heart,Search,Wallet} from 'lucide'
+import {createElement,ArrowRight,MessageSquarePlus,Search} from 'lucide'
 import {language,onLanguage,languageButton} from './i18n.js'
 import {lookCards} from './looks.js'
 import {musicButton} from './musicSwitch.js'
@@ -8,6 +8,7 @@ import {regions,studyRegions} from './regions.js'
 import german from './research.de.json'
 import {areaGroups} from './maps.js'
 import {app,touchApp} from './app.js'
+import {donations} from './donations.js'
 import {links} from './links.js'
 import {paintersAtWork,picture,turn} from './paintersAtWork.js'
 import {faceOf,journeyGroups} from './startJourneys.js'
@@ -118,14 +119,6 @@ const missions=[['apollo11','Apollo 11',1969],['artemis2','Artemis II',2026],['a
 const counted=__COUNTS__
 const cardRows=['people','research']
 
-// Donations are for the website only. Apple allows no outside payments in the apps, which have their own tip.
-const donations=app?[]:[
-  ['Buy Me a Coffee',Coffee,'https://buymeacoffee.com/h3pdesign'],
-  ['PayPal',Wallet,'https://paypal.me/h3pdesign'],
-  ['GitHub Sponsors',Heart,'https://github.com/sponsors/h3pdesign'],
-  ['Patreon',HandHeart,'https://www.patreon.com/h3p']
-]
-
 export function createStart(go){
   const el=document.createElement('dialog')
   el.id='start'
@@ -137,6 +130,7 @@ export function createStart(go){
     </div></div>
     <div class="wrap sectionCards"></div>
     ${donations.length||touchApp?'<section class="wrap support"></section>':''}
+    ${app?'':'<section class="wrap support ask"></section>'}
     <section class="wrap support looks"></section>
     <footer class="wrap"></footer></div>`
   document.body.append(el)
@@ -359,6 +353,9 @@ export function createStart(go){
         <button class="primary">${t('About Pro','Über Pro')}</button>`
       q('.support button').onclick=()=>touchApp.postMessage({pro:'show'})
     }
+    if(!app)q('.ask').innerHTML=`<div><h2>${t('Is something missing?','Fehlt etwas?')}</h2>
+      <p>${t('Ask for a vehicle, a city, a historic site or an object, and see what others would like.','Wünschen Sie sich ein Fahrzeug, eine Stadt, eine historische Stätte oder einen Gegenstand und sehen Sie, was andere sich wünschen.')}</p></div>
+      <ul><li><a href="${links.request}">${createElement(MessageSquarePlus).outerHTML}${t('Request an exhibit','Exponat wünschen')}</a></li></ul>`
     // The apps leave out the beta link, because Apple allows no betas in the App Store, and the links to other pages of the author.
     q('footer').innerHTML=`<p><strong>© 2026 Hilthart Pedersen</strong> · ${t('Site design, texts and code. Maps, data and pictures from others keep the rights and licences of their','Gestaltung, Texte und Code. Für Karten, Daten und Bilder Dritter gelten die Rechte und Lizenzen ihrer')} <a href="https://github.com/h3pdesign/Orbiseum#sources-and-licences" target="_blank" rel="noopener">${t('sources','Quellen')}</a>.<br>${t('Created with the help of Claude Code (Claude Opus 5.6). Checked against the named sources as far as possible; provided as is, errors may remain.','Erstellt mit Hilfe von Claude Code (Claude Opus 5.6). So weit wie möglich anhand der genannten Quellen geprüft; ohne Gewähr, Fehler sind möglich.')}</p>
       <span>${t('Header: Europe in 1812, Andriveau-Goujon, David Rumsey Map Collection. Research: Stonehenge, c. 1890–1900, Library of Congress. Genealogy: portraits in the public domain. Art: Raphael, The School of Athens. Painters at work: portraits and studio pictures of their time, changed, credits in each story; photographs for Watteau (Museo Santa Caterina, Treviso) and Constable (Stephencdickson) CC BY-SA 4.0. Historians: portraits, credits on each page. Science: rafflesia (Maizal Chaniago) CC BY-SA 4.0, Antikythera mechanism (Marsyas) CC BY 2.5, water lily (Bilby) CC BY 3.0, black hole (Event Horizon Telescope) CC BY 4.0, Crab Nebula (NASA, ESA), more credits with each entry. Music: portraits of Vivaldi, Bach, Mozart and Beethoven. Inventions: Galerie des Machines, Paris 1889 (CC BY 2.0). All Wikimedia Commons. The Moon: NASA, LROC','Titelbild: Europa 1812, Andriveau-Goujon, David Rumsey Map Collection. Forschung: Stonehenge, um 1890–1900, Library of Congress. Genealogie: gemeinfreie Bildnisse. Kunst: Raffael, Die Schule von Athen. Maler bei der Arbeit: historische Bildnisse und Atelierbilder, verändert, Nachweise in jeder Geschichte; Aufnahmen zu Watteau (Museo Santa Caterina, Treviso) und Constable (Stephencdickson) CC BY-SA 4.0. Historiker: Bildnisse, Nachweise auf jeder Seite. Wissenschaft: Rafflesie (Maizal Chaniago) CC BY-SA 4.0, Mechanismus von Antikythera (Marsyas) CC BY 2.5, Seerose (Bilby) CC BY 3.0, Schwarzes Loch (Event Horizon Telescope) CC BY 4.0, Krebsnebel (NASA, ESA), weitere Nachweise bei jedem Eintrag. Musik: Bildnisse von Vivaldi, Bach, Mozart und Beethoven. Erfindungen: Galerie des Machines, Paris 1889 (CC BY 2.0). Alle Wikimedia Commons. Der Mond: NASA, LROC')}</span>

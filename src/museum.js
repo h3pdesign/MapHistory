@@ -1,8 +1,9 @@
 import './museum.css'
-import {createElement,Landmark,ZoomIn,ZoomOut} from 'lucide'
+import {createElement,Landmark,MessageSquarePlus,ZoomIn,ZoomOut} from 'lucide'
 import {language} from './i18n.js'
 import {links} from './links.js'
 import {museums} from './museums.js'
+import {app} from './app.js'
 
 const make=(tag,name,...parts)=>{
   const el=document.createElement(tag)
@@ -127,6 +128,7 @@ export function museumNav(current){
   nav.setAttribute('aria-label',t('Museums','Museen'))
   nav.innerHTML=`<a href="${links.start}?museums">${createElement(Landmark).outerHTML}${t('Museums','Museen')}</a>`
     +museums.map(({id,to,short})=>`<a href="${to}"${id===current?' aria-current="page"':''}>${t(...short)}</a>`).join('')
+    +(app?'':`<a href="${links.request}${museums.some(m=>m.id===current)?'?museum='+current:''}"${current==='request'?' aria-current="page"':''}>${createElement(MessageSquarePlus).outerHTML}${t('Request an exhibit','Exponat wünschen')}</a>`)
   // On a phone the row is wider than the screen. The open museum stays in view.
   requestAnimationFrame(()=>{
     const own=nav.querySelector('[aria-current]')

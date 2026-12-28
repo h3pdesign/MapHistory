@@ -363,6 +363,9 @@
 .support li:first-child a{background:var(--fill);border-color:var(--fill);color:#fff}
 .support li:first-child a:hover{background:var(--accent-deep)}
 .support li:first-child svg{color:inherit}
+#start .ask a{background:var(--fill);border-color:var(--fill);color:#fff}
+#start .ask a:hover{background:var(--accent-deep)}
+.ask svg{color:inherit}
 #start footer{display:flex;flex-wrap:wrap;gap:8px 24px;padding:18px 0 34px;border-top:1px solid var(--line);font-size:12.5px;color:var(--muted)}
 #start footer p{flex:1 0 100%;margin:0;line-height:1.5}
 #start footer strong{color:var(--text);font-weight:600}
