@@ -16,6 +16,9 @@
 /* Safari would enlarge texts on a phone held sideways. */
 html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
 .toStart :is(main,dialog.view:not(#start)){visibility:hidden}
+/* A landscape that is still loading, or the museum of old maps, does not show the one before it. */
+.mapWait :is(main,#region){visibility:hidden}
+.mapWait #message{visibility:visible}
 /* index.html holds the regional maps. Until the first view is there, only the name stands above an empty page, and a line runs below it when that takes long. */
 :is(.toStart,:root:not(.ready)) :is(main,body>header>:not(.brand)){visibility:hidden}
 :root:not(.ready) body>header::after{content:'';position:absolute;inset:auto 0 0;height:2px;background:var(--accent);transform:scaleX(0);transform-origin:0 0;animation:firstLoad 8s .8s cubic-bezier(.1,.7,.3,1) forwards}
