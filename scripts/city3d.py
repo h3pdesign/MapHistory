@@ -1,7 +1,7 @@
-"""Build the ground of the 3D views of ancient cities: python3 scripts/city3d.py rome athens paris dresden
+"""Build the ground of the 3D views of ancient cities: python3 scripts/city3d.py rome athens paris dresden lisbon
 
 Writes public/plans/<city>.dem: heights in decimetres as little-endian 16-bit numbers, row by row from the north-west,
-on the grid of `ground` in src/rome3d.js, src/athens3d.js, src/paris3d.js and src/dresden3d.js. Needs numpy, scipy, rasterio and Shapely.
+on the grid of `ground` in src/rome3d.js, src/athens3d.js, src/paris3d.js, src/dresden3d.js and src/lisbon3d.js. Needs numpy, scipy, rasterio and Shapely.
 
 Copernicus GLO-30 (read from https://copernicus-dem-30m.s3.amazonaws.com) measures the surface of today with its houses.
 The lowest heights nearby, spread out again, give the ground between the houses. It still lies too high where modern Rome is
@@ -18,6 +18,9 @@ folder named by the variable SOURCES (paris-wide_water.parquet: rivers in the bo
 
 Dresden lies in a wide flat valley. Its ground is Copernicus GLO-30 without the houses, as in Rome but smoothed more, and the
 Elbe with its meadows as in Paris (dresden-wide_water.parquet: the box 13.35,50.85,14.13,51.26).
+
+Lisbon rises from the mouth of the Tagus, which lies here at the level of the sea (lisbon_water.parquet, the extract of its plan).
+The ground is that of today with the harbour; the view lowers it again where the river still ran, see `form` in src/lisbon3d.js.
 """
 import json
 import math
@@ -309,5 +312,58 @@ def dresden():
         print(name, round(float(heights[round((D_NORTH - y) / (D_NORTH - D_SOUTH) * (D_NY - 1)), round((x - D_WEST) / (D_EAST - D_WEST) * (D_NX - 1))]), 1))
 
 
+# Lisbon. The box and the grids are those of `ground` in src/lisbon3d.js.
+L_WEST, L_SOUTH, L_EAST, L_NORTH = -9.226, 38.682, -9.112, 38.734
+L_NX, L_NY = 394, 230
+L_CELLS, L_REACH, L_RIVER = 72, 110, 1
+
+
+def lisbon():
+    import pyarrow.parquet as pq
+    metre = 111195
+    wide = metre * math.cos(math.radians((L_SOUTH + L_NORTH) / 2))
+    n = L_CELLS + 2 * L_REACH + 1
+    dx, dy = (L_EAST - L_WEST) / L_CELLS, (L_NORTH - L_SOUTH) / L_CELLS
+    west, east, south, north = L_WEST - L_REACH * dx, L_EAST + L_REACH * dx, L_SOUTH - L_REACH * dy, L_NORTH + L_REACH * dy
+    # The box crosses the ninth meridian, so two tiles.
+    parts = []
+    for name, lon in (('W010', -10), ('W009', -9)):
+        with rasterio.open('/vsicurl/' + TILE.replace('E{1:03}', name).format(38)) as data:
+            window = from_bounds(max(west - .01, lon), south - .01, min(east + .01, lon + 1), north + .01, data.transform).round_offsets().round_lengths()
+            parts.append((data.read(1, window=window).astype(float), data.window_transform(window)))
+    surface, place = np.hstack([p[0] for p in parts]), parts[0][1]
+    disc = np.hypot(*np.mgrid[-2:3, -2:3]) <= 2.5
+    low = ndimage.percentile_filter(surface, 15, footprint=disc)
+    ground = ndimage.gaussian_filter((low + np.minimum(ndimage.grey_dilation(low, footprint=disc), surface)) / 2, 1)
+
+    def sample(nx, ny, box):
+        lon, lat = np.meshgrid(np.linspace(box[0], box[2], nx), np.linspace(box[3], box[1], ny))
+        return lon, lat, ndimage.map_coordinates(ground, [(lat - place.f) / place.e - .5, (lon - place.c) / place.a - .5], order=1, mode='nearest')
+
+    rows = pq.read_table(Path(os.environ['SOURCES']) / 'lisbon_water.parquet').to_pylist()
+    shapes = [shapely.make_valid(shapely.from_wkb(r['geometry'])) for r in rows if r['subtype'] in ('ocean', 'physical', 'water')]
+    river = shapely.union_all([s for s in shapes if 'Polygon' in s.geom_type and s.area > 5e-6]).intersection(shapely.box(west, south, east, north))
+    flat = shapely.transform(river, lambda p: p * [wide, metre]).simplify(4)
+    flat = shapely.MultiPolygon([p for p in shapely.get_parts(flat) if p.geom_type == 'Polygon' and p.area > 40000])
+
+    lon, lat, heights = sample(L_NX, L_NY, (L_WEST, L_SOUTH, L_EAST, L_NORTH))
+    far = shapely.distance(flat, shapely.points(lon * wide, lat * metre))
+    heights = np.where(far < 10, L_RIVER, np.clip(heights, L_RIVER + 2.4, L_RIVER + 2.4 + np.maximum(0, far - 20) * .8))
+
+    lon, lat, country = sample(n, n, (west, south, east, north))
+    away = shapely.distance(flat, shapely.points(lon * wide, lat * metre))
+    cell = dx * wide * .8
+    country = np.where(away < cell, -1, np.maximum(country, L_RIVER + 1))
+    (root / 'public/plans/lisbon.dem').write_bytes(b''.join(np.round(h * 10).astype('<i2').tobytes() for h in (heights, country)))
+    x0, y0 = (L_WEST + L_EAST) / 2 * wide, (L_SOUTH + L_NORTH) / 2 * metre
+    hole = shapely.box(L_WEST * wide, L_SOUTH * metre, L_EAST * wide, L_NORTH * metre)
+    rings = [[np.round(np.array(r.coords)[:-1] * [1, -1] - [x0, -y0]).astype(int).tolist() for r in (p.exterior, *p.interiors)]
+             for p in shapely.get_parts(flat.simplify(12).difference(hole)) if p.geom_type == 'Polygon']
+    (root / 'public/plans/lisbon-river.json').write_text(json.dumps(rings, separators=(',', ':')))
+    print('Lisbon', heights.min(), heights.max(), 'country', country.min(), country.max(), len(rings), 'waters')
+    for name, x, y in [('Castle', -9.1335, 38.7139), ('Rossio', -9.1393, 38.7138), ('Praça do Comércio', -9.1365, 38.7077), ('Bairro Alto', -9.1447, 38.7130), ('Carmo', -9.1402, 38.7122), ('São Vicente', -9.1275, 38.7147), ('Graça', -9.1310, 38.7165), ('Ajuda', -9.1978, 38.7076), ('Jerónimos', -9.2055, 38.6977), ('Belém Tower', -9.2160, 38.6916), ('São Bento', -9.1538, 38.7127)]:
+        print(name, round(float(heights[round((L_NORTH - y) / (L_NORTH - L_SOUTH) * (L_NY - 1)), round((x - L_WEST) / (L_EAST - L_WEST) * (L_NX - 1))]), 1))
+
+
 for city in sys.argv[1:]:
-    {'rome': rome, 'athens': athens, 'paris': paris, 'dresden': dresden}[city]()
+    {'rome': rome, 'athens': athens, 'paris': paris, 'dresden': dresden, 'lisbon': lisbon}[city]()
