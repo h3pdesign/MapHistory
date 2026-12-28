@@ -61,8 +61,9 @@ export function density(data,chosen,[west,south,east,north]){
   const w=Math.ceil((east-west)/CELL),h=Math.ceil((north-south)/CELL),from=new Float64Array((w+1)*h),counted=new Uint8Array(data.places)
   for(const i of chosen){
     const c=Math.floor((data.x[i]-west)/CELL),r=Math.floor((data.y[i]-south)/CELL)
-    if(c<0||r<0||c>=w||r>=h||counted[data.place[i]])continue
+    if(counted[data.place[i]])continue
     counted[data.place[i]]=1
+    if(c<0||r<0||c>=w||r>=h)continue
     from[r*(w+1)+c+1]++
   }
   // Each row as a running total, so that a line of the circle is one subtraction.

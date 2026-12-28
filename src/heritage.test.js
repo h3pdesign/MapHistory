@@ -60,8 +60,9 @@ test('The register is complete and lies in Denmark',async()=>{
   assert.ok(d.count>150000,'records '+d.count)
   for(const list of [d.x,d.y,d.set,d.ref,d.kept])assert.equal(list.length,d.count)
   assert.ok(d.id.every((n,i)=>!i||n>d.id[i-1]))
+  // Wrecks lie as far out as the Danish part of the North Sea and the waters east of Bornholm.
   let outside=0
-  for(let i=0;i<d.count;i++)if(d.x[i]<400000||d.x[i]>920000||d.y[i]<6020000||d.y[i]>6430000)outside++
+  for(let i=0;i<d.count;i++)if(d.x[i]<200000||d.x[i]>960000||d.y[i]<6000000||d.y[i]>6460000)outside++
   assert.ok(outside<d.count/1000,'outside '+outside)
   // The records of the regional maps come from the same register.
   const known=JSON.parse(await readFile(new URL('../public/sites.json',import.meta.url))).filter(r=>r.source==='SLKS'&&r.status==='Kulturhistorisk'),at=new Map(Array.from(d.id,(n,i)=>[n,i]))
