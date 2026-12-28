@@ -141,6 +141,8 @@ Charlottenburg is one palace with its whole park. It bears the name of its regio
 - Sights with `'park'` as their last value need the region; Apple TV leaves them out.
 - Berlin's surface model was flown before the leaves came out. `castle_survey.py` and `castle_region.py` take the trees from the city's map of vegetation heights (`crowns`, `planted`), licence dl-de/zero-2-0. `woods` with a small second number keeps firs rare, `firs` does the same in the region.
 
+Coburg is a further landscape: `coburghofgarten` shows the court garden (its small buildings are drawn in `coburghofgarten.js` itself), `ehrenburg` and `coburg` have their own pages. The script reads Bavaria's 1 m tiles for it. A new region needs an entry in `REGIONS` of the script, `members` and `inRegion`, and its own words in `src/castles.js` on how exact the land is.
+
 ## Credits
 
 The office of the state stands in `sources` by itself: Hesse free of charge and licence, named all the same; Bavaria CC BY 4.0, Mecklenburg-Vorpommern CC BY 4.0, Lower Saxony (LGLN) CC BY 4.0, Baden-Württemberg, Brandenburg, Rhineland-Palatinate and Saxony Datenlizenz Deutschland Namensnennung 2.0. Switzerland: name swisstopo. Czechia (ČÚZK) and Austria (BEV): CC BY 4.0. ESA WorldCover 2021 (contains modified Copernicus Sentinel data): CC BY 4.0. Scottish Public Sector LiDAR: Open Government Licence v3.0, except the point clouds of phase 2, which are non-commercial and not used. Welsh Government LiDAR 2020-2023: Open Government Licence v3.0. France: IGN, LiDAR HD, BD TOPO and BD ORTHO, Licence Ouverte 2.0.

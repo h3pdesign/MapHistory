@@ -50,7 +50,7 @@ REGIONS = {'potsdam': dict(office='bb', frame=(13.004, 52.3895, 13.104, 52.4245)
                             castles=['potsdam', 'sanssouci', 'orangerieschloss', 'neuespalais', 'charlottenhof', 'marmorpalais', 'cecilienhof', 'babelsberg', 'glienicke'],
                             # Circles (x, z to the south, radius) round the garden buildings that src/castles/potsdamPark.js draws; the names of the wide avenues.
                             drawn=[(0, 118, 16), (-869, -644, 15), (-718, -545, 22), (-892, 84, 11), (-906, -105, 17), (248, -268, 58), (611, -291, 20), (215, -312, 17), (244, -317, 11), (698, -228, 13), (852, -205, 21), (765, 25, 52), (-268, 405, 42), (455, -950, 50)],
-                            open='Hauptallee', avenues={'Hauptallee': 90, 'Maulbeerallee': 70, 'Ökonomieweg': 45, 'Lindenavenue': 60}),
+                            open='Hauptallee', avenues={'Hauptallee': 90, 'Maulbeerallee': 70, 'Ökonomieweg': 45, 'Lindenavenue': 60}, bare={'neuespalais': 205}),
            # One palace with its park: finer land, trees after the crowns of summer.
            'charlottenburg': dict(zone=25833, office='be', step=5, frame=(13.2845, 52.5165, 13.3085, 52.5325), parks=['Schlosspark Charlottenburg'], castles=['charlottenburg'],
                                   # Belvedere, Mausoleum, and the New Pavilion, which the palace draws.
@@ -74,7 +74,12 @@ REGIONS = {'potsdam': dict(office='bb', frame=(13.004, 52.3895, 13.104, 52.4245)
                             # Woods that no map shows but photographs do: x, z, radius.
                             groves=[(106, -748, 42), (70, -725, 26), (145, -722, 26), (-92, -585, 24), (-108, -566, 14), (-55, -572, 16)],
                             # Views kept open between the trees: from x, z in a bearing, length and width in metres.
-                            views=[(0, 0, 214, 95, 50), (0, 0, 34, 110, 22), (-12, -350, 341, 90, 46), (-419, 107, 236, 60, 24), (197, 56, 20, 70, 32), (-246, -536, 203, 60, 34), (-82, -558, 162, 70, 24), (106, -721, 172, 90, 18), (307, -486, 150, 60, 22), (717, 181, 0, 50, 20), (717, 181, 180, 50, 20), (-510, -122, 60, 80, 22), (315, -345, 196, 440, 9), (315, -345, 210.6, 560, 9), (843, -230, 198, 80, 14)])}
+                            views=[(0, 0, 214, 95, 50), (0, 0, 34, 110, 22), (-12, -350, 341, 90, 46), (-419, 107, 236, 60, 24), (197, 56, 20, 70, 32), (-246, -536, 203, 60, 34), (-82, -558, 162, 70, 24), (106, -721, 172, 90, 18), (307, -486, 150, 60, 22), (717, 181, 0, 50, 20), (717, 181, 180, 50, 20), (-510, -122, 60, 80, 22), (315, -345, 196, 440, 9), (315, -345, 210.6, 560, 9), (843, -230, 198, 80, 14)]),
+           'coburghofgarten': dict(office='by', frame=(10.956, 50.252, 10.994, 50.2705), parks=['Hofgarten', 'Kleiner Rosengarten'],
+                                   castles=['coburghofgarten', 'coburg', 'ehrenburg'],
+                                   # The garden buildings of src/castles/coburghofgarten.js.
+                                   drawn=[(-267, 93, 14), (-185, 118, 14), (-225, 108, 14), (-71, 159, 8), (-40, -90, 32), (-78, -67, 26), (-202, 338, 26)], open=None, avenues={},
+                                   bare={'coburg': 190, 'ehrenburg': 200})}
 WIDE = {'footway': 24, 'path': 18, 'steps': 24, 'track': 30, 'service': 36, 'cycleway': 24, 'pedestrian': 60, 'living_street': 50, 'residential': 60, 'tertiary': 75, 'secondary': 90, 'primary': 110}
 
 
@@ -274,7 +279,7 @@ def main(name):
     palaces = [c for c in region['castles'] if c != name or measured(c)]
     near = [Point(*local.transform(*spot(c))) for c in palaces]
     squares = unary_union([box(p.x - 246, p.y - 246, p.x + 246, p.y + 246) for p in near])
-    round_ = unary_union([p.buffer(205 if c == 'neuespalais' else 170) for p, c in zip(near, palaces)] + [Point(x, -z).buffer(r) for x, z, r in region['drawn']] + squared(region, 'clear'))
+    round_ = unary_union([p.buffer(region.get('bare', {}).get(c, 170)) for p, c in zip(near, palaces)] + [Point(x, -z).buffer(r) for x, z, r in region['drawn']] + squared(region, 'clear'))
     own_ = unary_union(squared(region, 'clear'))
 
     water = unary_union([make_valid(shape).buffer(0) for row, shape in read('water') if 'Polygon' in shape.geom_type and row['class'] != 'swimming_pool'])
@@ -332,7 +337,7 @@ def main(name):
         # In the town only the streets, not every pavement and drive.
         if row['class'] in ('footway', 'service', 'path', 'steps', 'cycleway', 'track') and not part.intersects(around):
             continue
-        broad = region['avenues'].get((row['names'] or {}).get('primary'), WIDE[row['class']])
+        broad = region.get('avenues', {}).get((row['names'] or {}).get('primary'), WIDE[row['class']])
         ways += [(broad, half(p.coords)) for p in getattr(part, 'geoms', [part]) if p.geom_type == 'LineString' and p.length > 4]
     out += [*many(ways), *(v for width, points in ways for v in (width, len(points) // 2, *points))]
     shapes = [[], [], []]

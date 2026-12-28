@@ -23,7 +23,7 @@ test('the picture of a region asks for the castles that the worker sets into it'
   for(const words of ['float d=length(vAt.xz);','vec4 lies=max(abs(vAt.x),abs(vAt.z))<uAround*.5?texture2D(uPlan,vAt.xz/uAround*vec2(1.,-1.)+.5):vec4(0.);'])assert.ok(land.includes(words),words)
 })
 
-for(const [name,...ids] of [['potsdam','potsdam','cecilienhof'],['bergpark','bergpark','herkules']])test(`from every castle of ${name} the others stand at their places, on land without steps`,()=>{
+for(const [name,...ids] of [['potsdam','potsdam','cecilienhof'],['bergpark','bergpark','herkules'],['coburghofgarten','coburghofgarten','coburg']])test(`from every castle of ${name} the others stand at their places, on land without steps`,()=>{
   for(const id of ids){
     const here=members[name].find(c=>c.id===id),laid=layOut(name,id,buffers(name),{small:true}),far=natural(dem(id),here.zero),ground=landOf(laid,far)
     assert.deepEqual(laid.models.map(m=>m.id).sort(),inRegion[name].filter(n=>n!==id).sort())
