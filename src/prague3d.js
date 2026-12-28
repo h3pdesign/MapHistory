@@ -21,7 +21,7 @@ export const prague3d={
   river:185.2,water:'Vltava',waterName:['Vltava','Moldau'],waterAt:[14.4120,50.0840],beyond:'plans/prague-river',heart:[14.4175,50.0862],country:'#9ca76a',haze:'#d3dadd',fog:[6000,30000],
   bridges:'^(Bridge of the Legions|(Palacký|Čech|Hlávka|Mánes|Jirásek|Štefánik|Railway) Bridge)$',gates:/^-$/,groves:/^-$/,houses:()=>({kind:'northern'}),house:pragueHouse,clear:[],
   // The plan has these as points or as part of a wall; the text file of the city gives them their ground.
-  moved:['|null','|None','Powder Tower|1475','Vyšehrad fortress|1070','Stalin monument|1955','National Monument in Vitkov|1929','Nusle Bridge|1973','Negrelli Viaduct|1850'],
+  moved:['|null','|None','Powder Tower|1475','Hunger Wall|1360','Vyšehrad fortress|1070','Stalin monument|1955','National Monument in Vitkov|1929','Nusle Bridge|1973','Negrelli Viaduct|1850'],
   hour:16,windows:.4,lamps:year=>year<1850?.4:1,
   walls:{default:[8,null,'brick',0],'Hunger Wall':[6,null,'sooty',0]},common:{a:['none',.1],k:['none',0],n:['none',0],o:['none',0],x:['site',18],b:['site',18],s:['site',20],t:['site',24],f:['none',0]},
   known:[
