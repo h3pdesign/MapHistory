@@ -6,6 +6,10 @@ All apps use the data of the website and work offline.
 
 The published website loads its largest files from a second website: relief pictures, music, art, castles, the Moon, expeditions, portraits and city plans. That is [MapHistory-media](https://github.com/h3pdesign/MapHistory-media), and `movable` in `src/files.js` names the folders. The files stay in this repository, and `scripts/media-site.mjs` puts that website together. When `pages.yml` builds the main website, `vite.config.js` compares both and leaves out what the second one holds in the same version, so new files work at once. `fetch` from `src/files.js` and pictures made in code find the second website by themselves. The address of a picture written as HTML goes through `locate` from the same file. To move another folder, add it to `movable` and to the workflow of MapHistory-media. The apps carry all files themselves.
 
+## Icon
+
+`scripts/icon.py` draws the icon, an O around the Mediterranean, and writes it to every place: the website, Mac, iPhone and iPad (light, dark and tinted), Watch, Vision Pro and Apple TV. `public/mark.svg` is a simpler version for small sizes. Change the script, not the pictures.
+
 ## Mac app
 
 The Mac app opens on the same start page as the website and has a house button for it in its toolbar. The Back button beside it (⌘[) returns to the view before.
