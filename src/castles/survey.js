@@ -213,6 +213,8 @@ const OFFICES={
   // Along the border to Hesse: Hesse's survey, beyond it scripts/castle_shade.py.
   th:['Relief and aerial picture © GDI-Th, CC BY 4.0, changed; terrain Hessische Verwaltung für Bodenmanagement und Geoinformation (HVBG); Copernicus DEM GLO-30, provided under Copernicus by the European Union and ESA','https://www.geoportal-th.de/'],
   mv:['GeoBasis-DE/M-V 2026, CC BY 4.0, changed','https://www.laiv-mv.de/'],
+  // Read by scripts/liebenstein_land.py.
+  th:['GDI-Th, CC BY 4.0, changed','https://www.geoportal-th.de/'],
   // Read by scripts/castle_france.py.
   fr:['IGN, LiDAR HD, BD TOPO and BD ORTHO, Licence Ouverte 2.0','https://geoservices.ign.fr/'],
   // Land only: the castles themselves are drawn by hand after swissBUILDINGS3D and the Czech surface model.

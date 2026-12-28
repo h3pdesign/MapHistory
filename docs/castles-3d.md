@@ -19,6 +19,7 @@ True to the original: each front drawn after photographs, window by window, with
    Castles in Hesse: `office:'he'` reads houses, ground, surface and the aerial picture from the archive of the municipality, which needs a line in `HESSE` of the script.
    Castles in Thuringia: the state's downloads did not answer in December 2026. `office:'th'` uses Hesse's tiles, which reach a few kilometres over the border, and beyond them heights that `scripts/castle_shade.py` works out from the state's shaded relief. Those can be 5 m off, on steep slopes 20 m, so the castle itself must stand on measured ground.
    Castles in South Tyrol: `office:'bz'` reads ground, trees and surface from the province's laser survey of half a metre (CC0); `tyrol.js` is the example.
+   Castles in Thuringia: the state's height files cannot be fetched, only its maps. `scripts/liebenstein_land.py` traces the height lines of the topographic map and fits a ground to them and to the shaded relief, about half a metre off; houses, trees and ways come from the same maps. `badliebenstein.js` is the example (`office:'th'`, CC BY 4.0). For another castle there, copy its numbers: zero, `SPOTS` near the walls, `WAYS`.
 4. **The fronts.** `mason(k,…)` in `src/castles/facade.js` has windows, arches, gables, turrets, spires, balustrades, figures and roofs. A `face(left,right)` runs from left to right as seen from outside. Read places and heights off a photograph by the scale between ground and eaves. `parts(k,m)` in `src/castles/palace.js` adds what palaces need: pilasters, columns, groups of figures, masks, railings and long beams. Plastered palaces of the 18th century (framed windows under a shallow arch, strips, mansard roofs with dormers, scrolled railings, arms) share `src/castles/electors.js`; `src/castles/engers.js` is the example.
 5. **Compare** views from every side with photographs, and correct.
 6. **Pictures.** `node scripts/castle-pictures.mjs <id>` draws the view, the small castle on the map and the castle on its table in the museum; then the line in the list; then `node --test src/castles.test.js`.
@@ -118,6 +119,12 @@ Potsdam is one landscape with nine entries: `potsdam` shows all palaces and the 
 - To add a palace: `region` in its file, its id in `members` of region.js, `inRegion` of regionView.js, `since` of potsdam.js and `castles` of the script. A test compares them.
 - `werra` joins Hanstein and Ludwigstein, 2.9 km apart, with heights every 15 m. There is no entry for the whole: places are measured from the first castle of the list. For a further pair, add a line to `REGIONS` with the function that reads its state's tiles.
 - Apple TV shows these castles one by one, without this landscape.
+
+Charlottenburg is one palace with its whole park. It bears the name of its region itself, so it shows at once and the park joins it from the worker.
+
+- `members.charlottenburg` in region.js holds the palace and `charlottenburgPark.js`, a second member with the same id and `garden`: Belvedere, Mausoleum, High Bridge, statues and hedge rooms stand on the region's land and answer to a tap with their own text. `marks` are their names in the picture.
+- Sights with `'park'` as their last value need the region; Apple TV leaves them out.
+- Berlin's surface model was flown before the leaves came out. `castle_survey.py` and `castle_region.py` take the trees from the city's map of vegetation heights (`crowns`, `planted`), licence dl-de/zero-2-0. `woods` with a small second number keeps firs rare, `firs` does the same in the region.
 
 ## Credits
 

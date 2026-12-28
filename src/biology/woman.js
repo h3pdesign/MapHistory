@@ -18,6 +18,8 @@ const leg=line([[.84,.1,.09],[.75,.105,.083],[.65,.1,.095],[.55,.088,.09],[.45,.
 // How far the lower belly of the measured man stands out and goes back, down to the pubic bone.
 const belly=line([[1.03,0],[.96,.008],[.91,.018],[.87,.0185],[.83,.011],[.8,0]])
 const slim={bones:[.93,.95],muscles:[.78,.86],skin:[.86,.96]},rest=[.9,.94]
+/** How deep the navel lies at a place, all in millimetres. */
+export const navel=(x,y)=>7*exp(-((x/6)**2)-((y-984)/(y>984?6:8))**2)-1.2*exp(-((x/13)**2)-((y-984)/13)**2)
 /** Where a point of the measured man lies in the woman. */
 export function woman(x,y,z,layer){
   const [thin,lean]=slim[layer]||rest,skin=layer==='skin',a0=abs(x),far=a0>.12&&y<1.4?step(border(y)-.014,border(y)+.014,a0):0,low=layer==='female'?0:(1-far)*step(.84,.7,y)*step(0,.05,a0)
@@ -85,6 +87,7 @@ export function change(g,layer){
   const at=g.attributes.position.array,n=g.attributes.normal.array,to=new Float32Array(at.length)
   for(let i=0;i<at.length;i+=3)to.set(woman(at[i],at[i+1],at[i+2],layer),i)
   if((layer==='skin'||layer==='muscles')&&g.index)smooth(to,g.index.array,at,layer==='muscles')
+  if(layer==='skin')for(let i=0;i<at.length;i+=3)if(at[i+2]>.1&&abs(at[i])<.04&&abs(at[i+1]-.984)<.04)to[i+2]-=navel(at[i]*1e3,at[i+1]*1e3)/1e3
   const other=g.clone();other.attributes.position.array.set(to);other.computeVertexNormals()
   const m=other.attributes.normal.array;for(let i=0;i<to.length;i++){to[i]-=at[i];m[i]-=n[i]}
   return [to,m]

@@ -25,3 +25,4 @@ glienicke 13.09535 52.41393
 koenigswusterhausen 13.62508 52.29828
 hanstein 9.94019 51.33926
 ludwigstein 9.90928 51.32168
+badliebenstein 10.36200 50.81776
