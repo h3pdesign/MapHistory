@@ -1,0 +1,44 @@
+name: Report an error · Fehler melden
+description: A wrong fact, map, picture or text, or something that does not work on Orbiseum.
+title: "Something else: "
+labels: [error]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Please check the text and send it with the button below. It is public, so leave out personal details.
+        Bitte prüfen Sie den Text und senden Sie ihn unten ab. Er ist öffentlich, lassen Sie persönliche Angaben weg.
+  - type: input
+    id: kind
+    attributes:
+      label: Kind of error · Art des Fehlers
+      placeholder: Fact, map, picture or model, text or translation, does not work …
+  - type: input
+    id: subject
+    attributes:
+      label: What is it about? · Worum geht es?
+    validations:
+      required: true
+  - type: textarea
+    id: wrong
+    attributes:
+      label: What is wrong? · Was ist falsch?
+    validations:
+      required: true
+  - type: textarea
+    id: right
+    attributes:
+      label: What would be right? · Was wäre richtig?
+  - type: textarea
+    id: sources
+    attributes:
+      label: Where can it be checked? · Wo lässt es sich nachprüfen?
+  - type: input
+    id: page
+    attributes:
+      label: Page · Seite
+      placeholder: https://orbiseum.com/#…
+  - type: input
+    id: browser
+    attributes:
+      label: Browser and window size, if something does not work · Browser und Fenstergröße, wenn etwas nicht funktioniert
