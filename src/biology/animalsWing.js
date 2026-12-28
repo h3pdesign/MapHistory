@@ -1,6 +1,6 @@
 import {createElement,ArrowLeft,ArrowRight,Bird,ExternalLink,FastForward,Fish,Footprints,MapPin,PersonStanding,Rabbit,Sparkles} from 'lucide'
 import {exhibit,hall} from '../museum.js'
-import {openLink} from '../links.js'
+import {links,openLink} from '../links.js'
 import {animals,halls} from './animals.js'
 import stills from './stills.json'
 import {button,make,of,plain,t} from './parts.js'
@@ -22,7 +22,7 @@ export function animalsWing(visit){
     return {id:own.id,number:i+1,title:of(own.title),wall:own.wall,people,el:hall({number:i+1,title:of(own.title),text:of(own.text),wall:own.wall,standing:people.map(p=>p.tile)})}
   })
   const door=make('section','bioDoor',make('div','',make('h2','',t('Animals with a story','Tiere mit einer Geschichte')),
-    make('p','',t(`${animals.length} animals that carried kings, saved people, flew into space or are gone for ever. Each is a model that walks, swims or flies.`,`${animals.length} Tiere, die Könige trugen, Menschen retteten, ins All flogen oder für immer fort sind. Jedes ist ein Modell, das läuft, schwimmt oder fliegt.`))),
+    make('p','',t(`${animals.length} animals that carried kings, saved people, flew into space or are gone for ever. Each is a model that walks, swims or flies.`,`${animals.length} Tiere, die Könige trugen, Menschen retteten, ins All flogen oder für immer fort sind. Jedes ist ein Modell, das läuft, schwimmt oder fliegt.`)),make('p','bioScience',Object.assign(make('a','',t('How people learned about animals','Wie Menschen die Tiere erforschten'),createElement(ArrowRight)),{href:links.science+'?field=animals'}))),
     make('div','bioRow',faces.map(id=>{const a=animals.find(b=>b.id===id);return button('',()=>visit(id),still(a,'eager'),make('span','',of(a.name)))})))
   return {rooms,door}
 }

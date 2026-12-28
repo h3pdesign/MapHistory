@@ -66,7 +66,8 @@ export const cultures=[
   {id:'african',name:['Finds in Africa','Funde in Afrika'],
     text:['Finds from Africa tell where humans come from. The entries also show animals and plants that people there had long known when researchers from Europe gave them Latin names.','Funde aus Afrika erzählen, woher der Mensch kommt. Die Einträge zeigen auch Tiere und Pflanzen, die Menschen dort längst kannten, als Forschende aus Europa ihnen lateinische Namen gaben.'],
     links:[['#history?area=F','African kingdoms','Afrikanische Reiche']]},
-  {id:'other',name:['Other countries and international','Andere Länder und international']}
+  {id:'other',name:['Other countries and international','Andere Länder und international'],
+    text:['Korea, the Khmer, Japan, Australia and Vietnam have too few entries here for halls of their own, so they share this one. Beside them stands what many countries did together, from the end of smallpox to the first picture of a black hole.','Korea, die Khmer, Japan, Australien und Vietnam haben hier zu wenige Einträge für eigene Säle und teilen sich diesen. Daneben steht, was viele Länder gemeinsam schafften, vom Ende der Pocken bis zum ersten Bild eines Schwarzen Lochs.']}
 ]
 // Periods: first and last year, name, text.
 export const periods=[
