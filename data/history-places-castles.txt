@@ -46,3 +46,4 @@ CaRolandseck 7.2043 50.6403 Rolandseck Castle~Burg Rolandseck
 CaDrachenburg 7.2063 50.6687 Drachenburg~Schloss Drachenburg
 CaStahleck 7.7655 50.0579 Stahleck Castle~Burg Stahleck
 CaDoornenburg 5.9991 51.8939 Doornenburg Castle~Kasteel Doornenburg
+CaWeibertreu 9.283 49.1539 Weibertreu Castle~Burg Weibertreu
