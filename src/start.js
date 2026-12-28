@@ -107,7 +107,7 @@ const sections=()=>[
   {id:'research',row:'research',name:t('Social Spaces and Structures','Soziale Räume und Strukturen'),kicker:t('Research · PhD project','Forschung · Promotionsprojekt'),
     lead:t('How did social hierarchy become established in the Neolithic?','Wie etablierte sich soziale Hierarchie in der Jungsteinzeit?'),
     text:t('The dissertation follows social differences between 4000 and 1701 BCE. Dated sites and test questions examine it with open data.','Die Dissertation verfolgt soziale Unterschiede zwischen 4000 und 1701 v. Chr. Datierte Fundorte und Prüffragen untersuchen sie mit offenen Daten.'),
-    rows:[[t('Questions and findings','Fragen und Befunde'),links.questions],[t('Map of dated sites','Karte datierter Fundorte'),''],
+    rows:[[t('Questions and findings','Fragen und Befunde'),links.questions],[t('Map of dated sites','Karte datierter Fundorte'),''],[t('Heat map of all known sites in Denmark','Dichtekarte aller bekannten Fundstellen in Dänemark'),links.heritage],
       ...['SJA','WES'].filter(id=>studyRegions[id]).map(id=>[t(studyRegions[id],german[studyRegions[id]]||studyRegions[id]),'?region='+id])]}
 ]
 // The flights in the row on the Moon: picture public/start/NAME, flight, and what it shows. Below, those with a photograph.
