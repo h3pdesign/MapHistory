@@ -1,0 +1,21 @@
+/* The drawing from the bench to the pyramid, see bench.js. The step beside it looks as in the guide to inscriptions (stones.css). */
+.bench{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(300px,1fr);gap:26px;align-items:start;max-width:1320px;margin:auto;padding:18px 40px 26px;box-sizing:border-box}
+.bnStage{position:sticky;top:12px;overflow:hidden;border:6px solid #23211f;box-shadow:0 14px 26px -8px #000b;background:#a98a5e;line-height:0}
+.bnDrawing{display:block;width:100%;height:auto;aspect-ratio:3/2}
+.bnLine{stroke:#8f7547;stroke-width:.35}
+.bnEdge{stroke:#6b5130;stroke-width:.4}
+.bnLayer{stroke:#a98d5c;stroke-width:.3;fill:none}
+.bnWay{fill:none;stroke:#3d2a1b;stroke-linejoin:round;stroke-linecap:round}
+.bnMan{fill:#3b1f14}
+.bnMarks g{cursor:pointer}
+.bnMarks circle{fill:#7a2620;stroke:#fff;stroke-width:1.5px;vector-effect:non-scaling-stroke}
+.bnMarks text{fill:#fff;font-family:system-ui,sans-serif;font-weight:650;text-anchor:middle;pointer-events:none}
+.bnMarks .on circle{fill:#1d2226}
+.gdSaid .bnSize{margin-top:5px;font-size:13.5px;font-weight:600;font-variant-numeric:tabular-nums}
+.bnParts{margin:14px 0 0;padding:0;list-style:none;counter-reset:part}
+.bnParts li{position:relative;padding:5px 8px 5px 34px;border-radius:8px;font-size:14px;line-height:1.45;counter-increment:part}
+.bnParts li::before{content:counter(part);position:absolute;left:5px;top:5px;display:grid;place-items:center;width:20px;height:20px;border-radius:50%;background:#7a2620;color:#fff;font-size:11.5px;font-weight:650}
+.bnParts .on{background:#c9a25a3d}
+.bnMore:empty{display:none}
+.bnNote{margin:14px 0 0;font-size:12.5px;line-height:1.45;opacity:.75}
+@media(max-width:900px){.bench{grid-template-columns:minmax(0,1fr);gap:16px;padding:14px 16px 20px}.bnStage{position:static;border-width:4px}}
