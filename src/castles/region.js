@@ -215,9 +215,11 @@ export function layOut(name,id,buffers,{small=false}={}){
     const made=castle===here?null:raise(castle,buffers[castle.id],{forest:true,widen:castle.garden&&(()=>{const all=landOf({grid,insets:inner,patches},far);return (a,b)=>all(a+x,b+z)-up})}),heights=made?null:natural(buffers[id],here.zero),own=made?made.ground:(a,b)=>castle.land?castle.land(a,b,heights(a,b),castle.usual):heights(a,b)
     // The park itself has no survey of its own.
     if(castle.survey){
+      // Where two palaces stand so close that their squares overlap, the first keeps its own and the second passes into the wide land before it.
+      const over=patches.filter(p=>Math.abs(p.x-x)<REACH*2&&Math.abs(p.z-z)<REACH*2),before=(a,b)=>Math.min(...over.map(p=>Math.max(Math.abs(a+x-p.x),Math.abs(b+z-p.z))-REACH))
       const step=castle===here?small?4:2.4:small?8.2:4.1,n=Math.round(REACH*2/step)+1,s=REACH*2/(n-1),h=new Float32Array(n*n)
       for(let j=0;j<n;j++)for(let i=0;i<n;i++){
-        const a=-REACH+i*s,b=-REACH+j*s,t=Math.min(1,(REACH-Math.max(Math.abs(a),Math.abs(b)))/RIM);h[j*n+i]=t<=0?wide(x+a,z+b):(own(a,b)+up)*t+wide(x+a,z+b)*(1-t)
+        const a=-REACH+i*s,b=-REACH+j*s,t=Math.min(1,(REACH-Math.max(Math.abs(a),Math.abs(b)))/RIM,before(a,b)/RIM);h[j*n+i]=t<=0?wide(x+a,z+b):(own(a,b)+up)*t+wide(x+a,z+b)*(1-t)
       }
       patches.push({id:castle.id,x,z,n,step:s,h,around:made?.around})
     }

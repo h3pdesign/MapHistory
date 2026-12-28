@@ -57,7 +57,7 @@ export function church(k,{fine=true}={}){
       const o=([u,w])=>[23+(u-23)*1.06,w*1.08,24.8];roof(wide?[o(p),o(q),apex,[18.6,0,31]]:[o(p),o(q),apex],{ink:'#7d8180',kind:SLATE});if(!wide)loose(COPPER,()=>k.beam(at(o(p)),at(apex),.22,.16))
       if(i<5){const [u,w]=q,l=Math.hypot(u-23,w),x=(u-23)/l,y=w/l,g=side([u-y*.55,w+x*.55],[u+y*.55,w-x*.55]);buttress(g,.55,1.1,[[-5,6,1.7],[6,15,1.2],[15,21.6,.7]],{cap:COPPER});fill(g,.55,19.8,[[-.3,0],[.3,0],[.3,1.5],[-.3,1.5]],.72,c.white)}
     }
-    ridge([6.3,0,28.1],[18.6,0,28.1],ROOF);roof([[18.6,5.8,24.8],[18.6,-5.8,24.8],[18.6,0,31]],{ink:c.brick});const e=side([18.6,-5.8],[18.6,5.8]);void e;const w=side([18.61,-5.8],[18.61,5.8]);wall(w,0,0,[],{ring:[[0,16],[11.6,16],[11.6,24.8],[5.8,31],[0,24.8]]});spire(23.6,0,.1,31.5,32.4,{ball:.25,mast:1.6,gold:'#3d3a36'})
+    ridge([6.3,0,28.1],[18.6,0,28.1],ROOF);roof([[18.6,5.8,24.8],[18.6,-5.8,24.8],[18.6,0,31]],{ink:c.brick});const w=side([18.61,-5.8],[18.61,5.8]);wall(w,0,0,[],{ring:[[0,16],[11.6,16],[11.6,24.8],[5.8,31],[0,24.8]]});spire(23.6,0,.1,31.5,32.4,{ball:.25,mast:1.6,gold:'#3d3a36'})
   })
   item(['West tower','Westturm'],['The tower rises to 67 metres. From its square body with a gallery an octagon grows up, with eight gables round the foot of the spire. The golden pinnacles are of terracotta.','Der Turm ragt 67 Meter auf. Aus dem quadratischen Unterbau mit Umgang wächst ein Achteck, um den Fuß der Spitze stehen acht Giebel. Die goldgelben Fialen sind aus Terrakotta.'],()=>{
     const X=-25.4,H=4.75,fs=sides([[X-H,H],[X+H,H],[X+H,-H],[X-H,-H]])
@@ -77,8 +77,14 @@ export function church(k,{fine=true}={}){
 const RING=[[-33,-12],[-33,13],[-1,16.5],[14,16.5],[31,9],[31,-9],[14,-16.5],[-1,-16.5]].map(p=>D(...p)),mine=b=>b.foot.some(r=>within(RING,...[0,1].map(i=>r.reduce((s,p)=>s+p[i],0)/r.length)))
 export const castle=surveyed({
   id:'schwerinpaul',region:'schwerindom',office:'mv',survey:190,spot:[11.40819,53.6316],zero:55.8,name:['St Paul’s, Schwerin','Paulskirche Schwerin'],place:['Schwerin, Germany','Schwerin, Deutschland'],
-  stages:[[2026,['Today','Heute'],['','']]],
-  home:[[-4,22,0],215,12,120],mini:{view:[[-4,22,0],205,20,150],foot:-3},table:[0,0,60,215],sights:[],story:[],sources:[],
+  stages:[[2026,['Today','Heute'],['The church of 1869 on its hill west of the Pfaffenteich, with the west tower of 67 metres and three towers at the east.','Die Kirche von 1869 auf ihrem Hügel westlich des Pfaffenteichs, mit dem 67 Meter hohen Westturm und drei Türmen im Osten.']]],
+  home:[[-4,29,0],215,11,155],mini:{view:[[-4,22,0],205,20,150],foot:-3},table:[0,0,60,215],
+  sights:[[['West tower','Westturm'],[-24,30,0],262,8,115],[['South side','Südseite'],[0,14,8],180,14,85],[['Choir and east towers','Chor und Osttürme'],[24,18,0],85,18,85],[['View to the cathedral','Blick zum Dom'],[60,20,20],300,18,260]],
+  story:[
+    ['Schwerin grew quickly in the 19th century, and the quarter west of the Pfaffenteich got a church of its own. Theodor Krüger built it from 1863 to 1869 in the forms of the Gothic brick churches of the north, with the advice of the theologian Theodor Kliefoth. At the same time he restored the cathedral.','Schwerin wuchs im 19. Jahrhundert schnell, und das Viertel westlich des Pfaffenteichs bekam eine eigene Kirche. Theodor Krüger baute sie von 1863 bis 1869 in den Formen der norddeutschen Backsteingotik, beraten vom Theologen Theodor Kliefoth. Zur selben Zeit restaurierte er den Dom.'],
+    ['Its three aisles are of the same height, as in many old churches of the coast. Glazed bricks draw dark bands and friezes over the walls.','Ihre drei Schiffe sind gleich hoch wie in vielen alten Kirchen der Küste. Glasierte Ziegel ziehen dunkle Bänder und Friese über die Mauern.']],
+  about:['The church is drawn by hand: outline and heights follow the official 3D survey and the surface model, windows, friezes and turrets follow photographs by scale. The houses around have their measured walls and roofs, but windows by rule. The inside is not shown.','Die Kirche ist von Hand gezeichnet: Grundriss und Höhen folgen der amtlichen 3D-Vermessung und dem Oberflächenmodell, Fenster, Friese und Türmchen maßstäblich Fotografien. Die Häuser ringsum haben ihre gemessenen Mauern und Dächer, Fenster aber nach Regeln. Das Innere wird nicht gezeigt.'],
+  sources:[['Schwerin World Heritage: St Paul’s','https://www.schwerinwelterbe.de/welterbe-bewahren/das-residenzensemble/gebaeude/st-paulskirche-mit-herrschaftsstand/'],['Kirchbau.de: Paulskirche Schwerin','https://www.kirchbau.de/300_datenblatt.php?id=5005&name=keiner'],['Church in Mecklenburg-Vorpommern: Friedensgemeinde Schwerin','https://www.kirche-mv.de/schwerin-friedensgemeinde/unsere-kirchen']],
   look:{wall:['#e2d8c4',6],without:[[-900,-900],[-900,900],[900,900],[900,-900]]},
   more(k,ground,p,data){church(k);town(k,data,{timbered:()=>.03,skip:mine})}
 })

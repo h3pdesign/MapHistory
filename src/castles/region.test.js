@@ -23,10 +23,10 @@ test('the picture of a region asks for the castles that the worker sets into it'
   for(const words of ['float d=length(vAt.xz);','vec4 lies=max(abs(vAt.x),abs(vAt.z))<uAround*.5?texture2D(uPlan,vAt.xz/uAround*vec2(1.,-1.)+.5):vec4(0.);'])assert.ok(land.includes(words),words)
 })
 
-for(const [name,...ids] of [['potsdam','potsdam','cecilienhof'],['bergpark','bergpark','herkules'],['coburghofgarten','coburghofgarten','coburg'],['werra','hanstein','ludwigstein']])test(`from every castle of ${name} the others stand at their places, on land without steps`,()=>{
+for(const [name,...ids] of [['potsdam','potsdam','cecilienhof'],['bergpark','bergpark','herkules'],['coburghofgarten','coburghofgarten','coburg'],['werra','hanstein','ludwigstein'],['schwerindom','schwerindom','schwerin']])test(`from every castle of ${name} the others stand at their places, on land without steps`,()=>{
   for(const id of ids){
     const here=members[name].find(c=>c.id===id),laid=layOut(name,id,buffers(name),{small:true}),far=natural(dem(id),here.zero),ground=landOf(laid,far)
-    assert.deepEqual(laid.models.map(m=>m.id).sort(),inRegion[name].filter(n=>n!==id).sort())
+    assert.deepEqual(laid.models.map(m=>m.id).sort(),members[name].filter(c=>c.id!==id||c.garden).map(c=>c.id).sort())
     for(const m of laid.models){
       assert.ok(m.at.length/9<=90000&&m.at.every(Number.isFinite),m.id)
       const castle=members[name].find(c=>c.id===m.id),k=Math.cos((castle.spot[1]+here.spot[1])/2*Math.PI/180)

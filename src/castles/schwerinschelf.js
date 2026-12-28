@@ -45,8 +45,14 @@ export function church(k,{fine=true}={}){
 const RING=[[-20,-6],[-20,6],[-6,7],[-6,15],[7,15],[16,7],[16,-7],[7,-15],[-6,-15],[-6,-7]].map(p=>D(...p)),mine=b=>b.foot.some(r=>within(RING,...[0,1].map(i=>r.reduce((s,p)=>s+p[i],0)/r.length)))
 export const castle=surveyed({
   id:'schwerinschelf',region:'schwerindom',office:'mv',survey:190,spot:[11.41771,53.63242],zero:46.1,name:['Schelf church, Schwerin','Schelfkirche Schwerin'],place:['Schwerin, Germany','Schwerin, Deutschland'],
-  stages:[[2026,['Today','Heute'],['','']]],
-  home:[[-2,16,0],200,14,95],mini:{view:[[-2,14,0],205,20,110],foot:-3},table:[0,0,50,215],sights:[],story:[],sources:[],
+  stages:[[2026,['Today','Heute'],['The baroque church of 1713 on the site of a Gothic one, in the middle of the Schelfstadt.','Die barocke Kirche von 1713 an der Stelle einer gotischen, mitten in der Schelfstadt.']]],
+  home:[[-2,21,0],205,20,135],mini:{view:[[-2,14,0],205,20,110],foot:-3},table:[0,0,50,215],
+  sights:[[['Tower','Turm'],[-15,24,0],275,10,85],[['Four short arms','Vier kurze Arme'],[2,10,0],150,34,75],[['Schelfstadt','Schelfstadt'],[10,6,0],40,32,230]],
+  story:[
+    ['A church has stood on the Schelfe since the early 13th century. Digs showed that a Gothic hall church followed about 1300 to 1320. In the storm of 8 December 1703 its spire fell.','Auf der Schelfe steht seit dem frühen 13. Jahrhundert eine Kirche. Grabungen zeigten, dass um 1300 bis 1320 eine gotische Hallenkirche folgte. Im Sturm vom 8. Dezember 1703 stürzte ihr Turmhelm herab.'],
+    ['The new church was begun in 1708 by Jacob Reutz and completed in 1713 by Leonhard Christoph Sturm: a cross with short arms of even length and a tower at the west.','Die neue Kirche begann 1708 Jacob Reutz, 1713 vollendete sie Leonhard Christoph Sturm: ein Kreuz mit kurzen, gleich langen Armen und einem Turm im Westen.']],
+  about:['The church is drawn by hand: outline and most heights follow the official 3D survey and the surface model, windows, portals and stone corners follow photographs by scale. The height of the spire is estimated. Nothing is shown of the Gothic church before it. The houses around have their measured walls and roofs, but windows and timbers by rule. The inside is not shown.','Die Kirche ist von Hand gezeichnet: Grundriss und die meisten Höhen folgen der amtlichen 3D-Vermessung und dem Oberflächenmodell, Fenster, Portale und Eckquader maßstäblich Fotografien. Die Höhe der Turmspitze ist geschätzt. Von der gotischen Kirche davor ist nichts gezeigt. Die Häuser ringsum haben ihre gemessenen Mauern und Dächer, Fenster und Fachwerk aber nach Regeln. Das Innere wird nicht gezeigt.'],
+  sources:[['Church in Mecklenburg-Vorpommern: Schelfkirche','https://www.kirche-mv.de/schwerin-st-nikolai-schelfgemeinde/schelfkirche'],['Landtag Mecklenburg-Vorpommern: World Heritage walk','https://www.landtag-mv.de/fileadmin/Publikationen/Publikationen_Archiv/Welterberundgang.pdf']],
   look:{wall:['#e2d8c4',6],without:[[-900,-900],[-900,900],[900,900],[900,-900]]},
   more(k,ground,p,data){church(k);town(k,data,{timbered:()=>.25,skip:mine})}
 })
