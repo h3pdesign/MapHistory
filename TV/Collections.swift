@@ -611,7 +611,7 @@ struct CollectionHome: View {
         "Aarhus nye Turistforening, 1915 · AarhusWiki. P. H. Resen, 1670 · Atlas Danicus. Frems Amtskort · Generalstabens Topografiske Afdeling. US Army Map Service · 1958, 1962.",
         "Rügen · Friedrich von Hagenow, 1829 · Gustav Müller, 1890s–1900s. © OpenStreetMap contributors · openstreetmap.org/copyright · ODbL. Wikidata · CC0. OpenFreeMap · © OpenMapTiles.",
         "Study regions · Hotham, The Megalith Highway 2026 (© OpenStreetMap contributors, ODbL). p3k14c, Bird et al. 2022. XRONOS, Roe et al. 2025. © Historic England 2026, contains Ordnance Survey data © Crown copyright and database right 2026. Bilotti 2024, Riksantikvarieämbetet.",
-        "Fund og Fortidsminder · SLKS · CC0. Coordinates are approximate. Site records do not grant access.",
+        "Fund og Fortidsminder, Slots- og Kulturstyrelsen. Coordinates are approximate. Site records do not grant access.",
         "Ice of both poles · HadISST © British Crown Copyright, Met Office, Open Government Licence. TermPicks, CC BY 4.0. Greene et al. 2022, MIT. © OpenStreetMap contributors, ODbL.",
         "Portraits of the travellers · Wikimedia Commons, with author and licence beside each picture.",
         "Rulers and family trees · Wikidata, CC0. Portraits: Wikimedia Commons, with author and licence beside each picture. Cover: portraits in the public domain.",

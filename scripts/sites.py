@@ -112,7 +112,7 @@ def insert(layer,row,xy=None):
     layer.CreateFeature(f)
 
 db.StartTransaction()
-for row in [('SLKS','Fund og Fortidsminder · CC0','https://kulturarv.slks.dk/data'),('OSM','© OpenStreetMap contributors · ODbL 1.0','https://www.openstreetmap.org/copyright'),('Wikidata','Wikidata · CC0','https://www.wikidata.org/')]:insert(credits,row)
+for row in [('SLKS','Fund og Fortidsminder, Slots- og Kulturstyrelsen','https://kulturarv.slks.dk/data'),('OSM','© OpenStreetMap contributors · ODbL 1.0','https://www.openstreetmap.org/copyright'),('Wikidata','Wikidata · CC0','https://www.wikidata.org/')]:insert(credits,row)
 insert(credits,['Rügen periods','Selected named sites, LPV Rügen','https://lpv-ruegen.de/Konzept/Themenwege/Tafeln/Tafel_Heilige_Staetten_deutsch.pdf'])
 for r in records.values():
     r.setdefault('period',None)
