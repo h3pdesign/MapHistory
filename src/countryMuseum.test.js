@@ -1,0 +1,71 @@
+import test from 'node:test'
+import assert from 'node:assert/strict'
+import {access,readFile,readdir} from 'node:fs/promises'
+import {countries} from './countries/index.js'
+import {cityLink,links,sectionOf} from './links.js'
+import {museums} from './museums.js'
+import {battles} from './battles/index.js'
+import {castles3d} from './castles/index.js'
+import {landModels} from './land/register.js'
+import {planeModels} from './airRegister.js'
+import {startCities} from './startCities.js'
+import {pieces as wars} from './worldWars/halls.js'
+import {pieces as napoleon} from './napoleonMuseum/halls.js'
+
+// These tests run over every museum in src/countries/index.js.
+const root=new URL('../',import.meta.url),there=file=>access(new URL('public/'+file,root)),json=async file=>JSON.parse(await readFile(new URL(file,root)))
+const events=new Set
+for(const file of await readdir(new URL('public/history/',root)))if(/^index-\d+\.json$/.test(file))
+  for(const row of await json('public/history/'+file))events.add(row[0]+' '+row[9])
+const areas=new Set(await Promise.all((await readdir(new URL('src/maps/',root))).map(async file=>(await import('./maps/'+file)).default.area?.id)))
+const art=new Set((await json('public/art/art.json')).works.map(w=>w.id)),has=list=>{const ids=new Set(list);return id=>ids.has(id)}
+const borrowable={ww:id=>wars.has(id),napoleon:id=>napoleon.has(id),art:id=>art.has(id),battle:has(battles.map(b=>b.id)),unit:has(landModels.map(u=>u.id)),plane:has(planeModels.map(p=>p.id.slice(4))),castle:has(castles3d.map(c=>c.id)),city:id=>startCities.some(([link])=>link===cityLink(id))}
+const both=pair=>Array.isArray(pair)&&pair.length===2&&pair.every(words=>typeof words==='string'&&words.length)
+const own=Object.entries(countries).map(([id,{title,load}])=>({id,title,load}))
+async function leads(href,where){
+  assert.ok(sectionOf(href),`${where}: ${href}`)
+  const query=new URLSearchParams(href.split('?')[1])
+  if(query.has('area'))assert.ok(areas.has(query.get('area')),`${where}: ${href}`)
+  if(query.has('event'))assert.ok(events.has(query.get('event')),`${where}: ${href}`)
+}
+
+for(const {id,title,load} of own){
+  const {default:country}=await load(),{halls,works,pictures}=country,shown=halls.flatMap(h=>[...h.hang,...h.stand])
+  test(`the ${title[0]} is linked, and its halls have texts in two languages and links that exist`,async()=>{
+    assert.equal(country.id,id)
+    assert.equal(links[id],'#'+id)
+    await there(museums.find(m=>m.id===id).image)
+    assert.ok(areas.has(country.area)&&both(title)&&both(country.heading)&&both(country.intro))
+    const names=new Set(halls.map(h=>h.id))
+    assert.equal(names.size,halls.length)
+    for(const [to,name] of country.ways){assert.ok(to[0]==='#'||names.has(to),to);assert.ok(both(name))}
+    for(const h of halls){
+      assert.ok(both(h.title)&&both(h.text)&&(typeof h.dates==='string'||both(h.dates))&&/^#[0-9a-f]{6}$/.test(h.wall),h.id)
+      for(const [figure,words] of h.facts||[])assert.ok((typeof figure==='string'?/^[\d →–%]+$/.test(figure):both(figure))&&both(words),`${h.id}: ${figure}`)
+      for(const [href,words,note] of h.doors||[]){assert.ok(both(words)&&both(note),href);await leads(href,h.id)}
+      if(h.map!==undefined)await there(`countries/${id}/maps/${h.map}.webp`)
+    }
+  })
+  test(`every exhibit of the ${title[0]} hangs once and has texts, a free picture and links that exist`,async()=>{
+    assert.equal(new Set(shown).size,shown.length)
+    assert.deepEqual(shown.filter(piece=>!piece.includes(':')).sort(),works.map(w=>w.id).sort())
+    assert.deepEqual(Object.keys(pictures).sort(),works.map(w=>w.id).sort())
+    for(const w of works){
+      assert.ok((typeof w.year==='string'||both(w.year))&&both(w.name)&&both(w.text)&&(!w.unsure||both(w.unsure)),w.id)
+      if(w.event)assert.ok(events.has(w.event),`${w.id} leads to ${w.event}`)
+      for(const [words,href] of w.links||[]){assert.ok(both(words),w.id);await leads(href,w.id)}
+      for(const [name,href] of w.source||[])assert.ok(name&&/^https:\/\/(?!\S*wikipedia)\S+$/.test(href),w.id)
+      const [wide,high,file,,licence]=pictures[w.id]
+      assert.ok(wide>0&&high>0&&file&&/^(Public domain|CC0|CC BY(-SA)? )/.test(licence),w.id)
+      await there(`countries/${id}/${w.id}.webp`)
+      if(wide>460||high>560)await there(`countries/${id}/large/${w.id}.avif`)
+    }
+  })
+  test(`what the ${title[0]} borrows exists, and no weapons stand in its quiet halls`,()=>{
+    for(const h of halls)for(const piece of [...h.hang,...h.stand])if(piece.includes(':')){
+      const [kind,name]=piece.split(':')
+      assert.ok(borrowable[kind]?.(name),`${h.id}: ${piece}`)
+      assert.ok(!h.quiet||!['unit','plane','battle'].includes(kind),`${h.id}: ${piece}`)
+    }
+  })
+}

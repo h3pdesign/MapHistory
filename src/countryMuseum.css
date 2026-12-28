@@ -52,7 +52,7 @@
 .countryMuseum .cmQuiet .exhibit::before{display:none}
 
 .cmFacts{display:flex;flex-wrap:wrap;gap:12px 34px;margin:0;padding:12px 40px 6px;list-style:none}
-.cmFacts li{display:grid;gap:3px;max-width:230px;padding-left:13px;border-left:2px solid var(--quiet)}
+.cmFacts li{display:grid;align-content:start;gap:3px;max-width:230px;padding-left:13px;border-left:2px solid var(--quiet)}
 .cmFacts strong{font:normal 25px/1.1 var(--serif);font-variant-numeric:lining-nums}
 .cmFacts span{font-size:13px;line-height:1.4;color:var(--ink)}
 .cmDoors{display:flex;flex-wrap:wrap;justify-content:center;gap:12px;margin:0;padding:0 40px 40px;list-style:none}
