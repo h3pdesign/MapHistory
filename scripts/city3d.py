@@ -29,6 +29,10 @@ the plan (public/plans/berlin.json) and, further out, of berlin-wide_water.parqu
 Kassel climbs from the Fulda to the Hercules, 400 metres higher and 8 kilometres away. Its ground is the terrain model of the survey of
 Hesse without houses and trees (DGM1, https://gds.hessen.de, free to use), read by scripts/castle_survey.py; the country around it
 Copernicus GLO-30, brought to the height of the other at the edge. The river: kassel-wide_water.parquet, the box 9.02,51.10,9.89,51.52.
+
+Jena lies in the narrow valley of the Saale between hills 200 metres higher. Its ground is SOURCES/jena-ground.tif, which
+scripts/relief_ground.py makes from the relief and the height lines of the survey of Thuringia; the country and the river are made as for
+Kassel, from jena-wide_water.parquet, the box 11.15,50.70,12.03,51.15.
 """
 import json
 import math
@@ -509,5 +513,73 @@ def kassel():
         print(name, round(float(heights[round((K_NORTH - v) / (K_NORTH - K_SOUTH) * (K_NY - 1)), round((u - K_WEST) / (K_EAST - K_WEST) * (K_NX - 1))]), 1))
 
 
+J_WEST, J_SOUTH, J_EAST, J_NORTH = 11.545, 50.905, 11.630, 50.955
+J_NX, J_NY = 426, 397
+J_CELLS, J_REACH, J_RIVER = 48, 130, 139.6
+
+
+def jena():
+    import pyarrow.parquet as pq
+    from pyproj import Transformer
+    metre = 111195
+    wide = metre * math.cos(math.radians((J_SOUTH + J_NORTH) / 2))
+    n = J_CELLS + 2 * J_REACH + 1
+    dx, dy = (J_EAST - J_WEST) / J_CELLS, (J_NORTH - J_SOUTH) / J_CELLS
+    west, east, south, north = J_WEST - J_REACH * dx, J_EAST + J_REACH * dx, J_SOUTH - J_REACH * dy, J_NORTH + J_REACH * dy
+    disc = np.hypot(*np.mgrid[-4:5, -4:5]) <= 4.5
+
+    def country(lon, lat):
+        """The satellite's surface without most of its houses and trees."""
+        out = np.full(lon.shape, np.nan)
+        for row in (50, 51):
+            with rasterio.open('/vsicurl/' + TILE.format(row, 11)) as data:
+                window = from_bounds(max(west - .01, 11), max(south - .01, row), min(east + .01, 12), min(north + .01, row + 1), data.transform).round_offsets().round_lengths()
+                surface, place = data.read(1, window=window).astype(float), data.window_transform(window)
+            low = ndimage.percentile_filter(surface, 15, footprint=disc)
+            rough = ndimage.gaussian_filter((low + np.minimum(ndimage.grey_dilation(low, footprint=disc), surface)) / 2, 2)
+            here = np.floor(lat) == row
+            out[here] = ndimage.map_coordinates(rough, [(lat[here] - place.f) / place.e - .5, (lon[here] - place.c) / place.a - .5], order=1, mode='nearest')
+        return out
+
+    def grid(nx, ny, box):
+        return np.meshgrid(np.linspace(box[0], box[2], nx), np.linspace(box[3], box[1], ny))
+
+    with rasterio.open(Path(os.environ['SOURCES']) / 'jena-ground.tif') as data:
+        fine, place = data.read(1).astype(float), data.transform
+    turn = Transformer.from_crs(4326, 25832, always_xy=True)
+
+    def measured(lon, lat):
+        x, y = turn.transform(lon, lat)
+        return ndimage.map_coordinates(ndimage.gaussian_filter(fine, .7), [(y - place.f) / place.e - .5, (x - place.c) / place.a - .5], order=1, mode='nearest')
+
+    lon, lat = grid(J_NX, J_NY, (J_WEST, J_SOUTH, J_EAST, J_NORTH))
+    heights, guess = measured(lon, lat), country(lon, lat)
+    items = pq.read_table(Path(os.environ['SOURCES']) / 'jena-wide_water.parquet').to_pylist()
+    shapes = [shapely.make_valid(shapely.from_wkb(r['geometry'])) for r in items if r['subtype'] == 'river']
+    saale = shapely.union_all([s for s in shapes if 'Polygon' in s.geom_type]).intersection(shapely.box(west, south, east, north))
+    flat = shapely.transform(saale, lambda p: p * [wide, metre])
+    flat = shapely.MultiPolygon([p for p in shapely.get_parts(flat.buffer(8).buffer(-8).simplify(3)) if p.geom_type == 'Polygon' and p.area > 20000])
+    far = shapely.distance(flat, shapely.points(lon * wide, lat * metre))
+    heights = np.where(far < 6, J_RIVER, np.maximum(heights, J_RIVER + .8 + np.minimum(far, 100) * .01))
+
+    # The country takes the height of the fine ground at its edge, as far as some kilometres away.
+    lon, lat = grid(n, n, (west, south, east, north))
+    a, b = np.clip((lon - J_WEST) / (J_EAST - J_WEST), 0, 1), np.clip((J_NORTH - lat) / (J_NORTH - J_SOUTH), 0, 1)
+    off = ndimage.map_coordinates(ndimage.gaussian_filter(heights - guess, 6), [b * (J_NY - 1), a * (J_NX - 1)], order=1)
+    beside = np.hypot(np.maximum(0, np.maximum(J_WEST - lon, lon - J_EAST)) * wide, np.maximum(0, np.maximum(J_SOUTH - lat, lat - J_NORTH)) * metre)
+    around = country(lon, lat) + off * np.exp(-beside / 1200)
+    away = shapely.distance(flat, shapely.points(lon * wide, lat * metre))
+    around = np.where(away < dx * wide, J_RIVER, np.maximum(around, J_RIVER + 1))
+    (root / 'public/plans/jena.dem').write_bytes(b''.join(np.round(h * 10).astype('<i2').tobytes() for h in (heights, around)))
+    x0, y0 = (J_WEST + J_EAST) / 2 * wide, (J_SOUTH + J_NORTH) / 2 * metre
+    hole = shapely.box(J_WEST * wide + 20, J_SOUTH * metre + 20, J_EAST * wide - 20, J_NORTH * metre - 20)
+    rings = [[np.round(np.array(r.coords)[:-1] * [1, -1] - [x0, -y0]).astype(int).tolist() for r in (p.exterior, *p.interiors)]
+             for p in shapely.get_parts(flat.difference(hole)) if p.geom_type == 'Polygon']
+    (root / 'public/plans/jena-river.json').write_text(json.dumps(rings, separators=(',', ':')))
+    print('Jena', heights.min(), heights.max(), 'country', around.min(), around.max(), len(rings), 'waters')
+    for name, u, v in [('Market', 11.5876, 50.9283), ('Paradise', 11.588, 50.924), ('Landgrafen', 11.5783, 50.9371), ('Fuchsturm', 11.6215, 50.9236), ('Schott', 11.5757, 50.9214)]:
+        print(name, round(float(heights[round((J_NORTH - v) / (J_NORTH - J_SOUTH) * (J_NY - 1)), round((u - J_WEST) / (J_EAST - J_WEST) * (J_NX - 1))]), 1))
+
+
 for city in sys.argv[1:]:
-    {'rome': rome, 'athens': athens, 'paris': paris, 'dresden': dresden, 'lisbon': lisbon, 'berlin': berlin, 'kassel': kassel}[city]()
+    {'rome': rome, 'athens': athens, 'paris': paris, 'dresden': dresden, 'lisbon': lisbon, 'berlin': berlin, 'kassel': kassel, 'jena': jena}[city]()

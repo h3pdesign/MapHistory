@@ -1,0 +1,30 @@
+# What the 3D view of Jena shows beyond its plan (jena.txt), for the years 1775 to today. scripts/cityhouses.py reads it; see
+# dresden-town.txt for the kinds. The houses are those of the land register and of the plans of 1836 and 1914, read by scripts/jenatown.py.
+x|||||||houses
+# Great buildings that the plan only names, or sets a little beside their place. Those with the flag moved in src/jena3d.js replace the plan's own.
+b|0|1471|1904|~|Jena Palace|Jenaer Schloss|rect:11.58970,50.92948,72,62,95
+t|1|1594|1945|~|University Church|Kollegienkirche|rect:11.58492,50.92793,38,14,104
+x|1|1667|1898|~|Weigel’s house|Weigelsches Haus|rect:11.58712,50.92948,16,11,5
+x|1|1858|1945|~|University library|Universitätsbibliothek|rect:11.58772,50.93062,46,17,95
+x|1|1858||~|Hanfried monument|Hanfried-Denkmal|circle:11.58805,50.92810,7
+x|0|1806||~|Napoleon’s Stone|Napoleonstein|circle:11.57150,50.94508,5
+x|2|1909||~|Landgrafen|Landgrafenturm|circle:11.57830,50.93708,9
+x|1|1916||~|Zeiss Building 15|Zeiss Bau 15|rect:11.58318,50.92816,52,17,11
+x|2|1935|||Zeiss Building 36|Zeiss Bau 36|rect:11.58084,50.92808,23,19,11
+x|2|1965|||Zeiss Building 59|Zeiss Bau 59|rect:11.58321,50.92876,62,15,11
+x|1|1879|||Higher Regional Court|Oberlandesgericht|rect:11.57912,50.93052,62,18,20
+x|1|2025|||Inselplatz campus|Campus Inselplatz|rect:11.59250,50.92965,40,20,15
+# Squares and lawns
+a|8|1200|||Kirchplatz||poly:11.58735,50.92925 11.58735,50.92885 11.58865,50.92882 11.58865,50.92897 11.58760,50.92903 11.58760,50.92925
+o|9|1780||~|-||poly:11.58430,50.92440 11.58640,50.92500 11.58950,50.92560 11.59120,50.92610 11.59060,50.92540 11.58800,50.92455 11.58560,50.92380 11.58440,50.92330
+# Trees: the slopes were vineyards and bare pasture before they were planted, here from 1885 on (year estimated).
+# The promenades on the old ditch, the Paradise, cemeteries, gardens, and the woods on the slopes as the map of today shows them
+T||1790|||-9,9||road:Fürstengraben@11.5870,50.9302,500
+T||1818||~|-10,10||road:Löbdergraben@11.5890,50.9275,600
+T||1780|||grove 12||osm:Volkspark Oberaue - waters:300
+T||1780|||grove 10||poly:11.58430,50.92440 11.58640,50.92500 11.58950,50.92560 11.59120,50.92610 11.59060,50.92540 11.58800,50.92455 11.58560,50.92380 11.58440,50.92330 - waters:300
+T||1700|||grove 11||osm:Johannisfriedhof
+T||1794|||grove 11||osm:Botanischer Garten
+T||1800|||grove 11||osm:Griesbachgarten
+T||1889|||grove 11||osm:Nordfriedhof
+T||1885||~|grove 19||every:land;forest,wood;4000;11.546,50.906 11.629,50.906 11.629,50.954 11.546,50.954
