@@ -222,6 +222,17 @@ Kassel opens with the link `#kassel-3d` and shows the years 1770 to 1943, first 
 
 `src/kassel3d.js` describes the city. `scripts/city3d.py kassel` makes the ground and the far river, `scripts/cityhouses.py SOURCES kassel` the houses and trees.
 
+### Weimar in 3D
+
+Weimar opens with the link `#weimar-3d` and shows the years 1775, when Goethe came, to today, first 1804, when he and Schiller lived there. It reaches from the station to Belvedere and Tiefurt. The room of the circle in the Museum of the Enlightenment and the theme of Goethe and Schiller lead there too.
+
+- **Houses** (`scripts/weimartown.py`): outline, use and storeys of 22,600 houses come from the land register of Thuringia (GDI-Th, CC BY 4.0), the year from plans of 1840, 1894 and 1925 (Wikimedia Commons, out of copyright) laid over it to about 10 metres. The register counts the storey under the roof, so a pitched house gets one less. Gone blocks are read from the colour of the old plans. `src/thuringianHouses.js` draws them, for Jena as well.
+- **Ground** (`scripts/city3d.py weimar`): the height files of Thuringia could not be downloaded, so the ground fits the heights printed on the state's topographic map and its shaded relief. It misses the printed heights by about 1 metre. The Ilm falls 20 metres on its way and is painted on the ground.
+- **Great buildings** (`src/weimarModels.js`): palace (also as a ruin and while it was rebuilt), Bastille, library, the houses of Goethe, Schiller, Herder, Wieland and Frau von Stein, churches, theatre, art school and Bauhaus, Haus Am Horn, Gauforum, vault, Belvedere, Tiefurt and more, on the outlines of the register and after photographs that were only looked at. `src/palaceParts.js` holds the parts shared with Kassel.
+- **Weak points:** heights of great buildings are mostly estimated; town gates and palace ruin are free drawing; the air raids of 1945 are not shown; houses before 1840 and after 1925 have guessed years; streets run as today in every year.
+
+`src/weimar3d.js` describes the town, `data/plans/weimar-town.txt` lists towers, monuments, bridges and trees. Houses and trees: `python3 -I scripts/weimartown.py SOURCES`, then `python3 scripts/cityhouses.py SOURCES weimar`.
+
 ### Munich in 3D
 
 Munich opens with the link `#munich-3d` and shows the years 1700 to 1942, first 1910, from the Theresienwiese to the Maximilianeum and from the Au to Schwabing. It ends before the great raids of 1943.

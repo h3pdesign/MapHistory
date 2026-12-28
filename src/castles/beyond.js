@@ -7,12 +7,13 @@ import {CLOSE,NEAR as FINEST} from './survey.js'
 // castle that needs them and with no other. scripts/castle_alps.py measures the mountains, docs/castles-3d.md tells how to add one.
 
 /** Castles with the real Alps around them, public/castles/alps/<id>.dem and .webp. from: where the mountains take over from the castle's own land, in
-    metres; own: the castle draws its woods and its valley itself. */
+    metres; own: the castle draws its woods and its valley itself;
+    cliffs: steep slopes are bare rock, though the pictures show green from above. */
 export const alpine={
   neuschwanstein:{},hohenschwangau:{},fuessen:{},linderhof:{},herrenchiemsee:{},
   vaduz:{own:true},werdenberg:{own:true},gutenberg:{own:true},
   chillon:{},hochosterwitz:{},hohensalzburg:{},predjama:{},bellinzona:{},tyrol:{},fenis:{},sirmione:{},
-  himmelbjerget:{}
+  himmelbjerget:{},machupicchu:{from:480,cliffs:true}
 }
 /** Castles in sight of each other, less than 1.1 km apart from north to south and from east to west, each with the first year in which it stood as it is drawn. */
 export const inSight=[[['neuschwanstein',1869],['hohenschwangau',1837]]]
@@ -80,13 +81,13 @@ if(real_>0.){
 `
 
 /** Trees where the pictures show woods, from the edge of the measured ones to the edge of the near land. */
-export function woods(land,ground,clear,step=11){
+export function woods(land,ground,clear,step=11,leafy=false){
   const out=[],chance=(i,j)=>{const s=Math.sin(i*127.1+j*311.7)*43758.5453;return s-Math.floor(s)},firs=['#2f4a2c','#385434','#2b4328'],leaves=['#4d6635','#435b2f','#506a38'],n=Math.floor((HALF-10)/step)
   for(let j=-n;j<=n;j++)for(let i=-n;i<=n;i++){
     const x=(i+chance(i,j)*.9-.45)*step,z=(j+chance(j,i+7)*.9-.45)*step,share=land.wood(x,z)
     if(clear(x,z)||chance(i+5,j+3)>share*1.15-.12)continue
     // Needles win with the height above the sea.
-    const y=ground(x,z),fir=chance(i+11,j)<.66+Math.max(0,Math.min(.3,y/900)),pick=Math.floor(chance(i,j+13)*3)
+    const y=ground(x,z),fir=!leafy&&chance(i+11,j)<.66+Math.max(0,Math.min(.3,y/900)),pick=Math.floor(chance(i,j+13)*3)
     const h=13+chance(i+2,j+9)*11;out.push({x,y:y-.4,z,h,kind:kindOf(fir?'spruce':'crown',x,z,h),ink:(fir?firs:leaves)[pick],span:[-1e4,1e4]})
   }
   return out
