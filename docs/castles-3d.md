@@ -49,7 +49,7 @@ The mapping agency IGN gives heights of the ground and of every surface by laser
 
 ## Towers and monuments
 
-`src/castles/lists/towers.js` holds towers that are no castles, such as lighthouses. They work like castles and have a hall of their own. In `data/castles.txt` their letter is T. `lyngvig.js` is the example: a round brick tower with real windows, an iron stair inside for the cut, a lantern with its lens, dunes made finer than the height model, and the holiday houses of a village as plain houses at their measured places.
+`src/castles/lists/towers.js` holds towers that are no castles, such as lighthouses. They work like castles and have a hall of their own. In `data/castles.txt` their letter is T. `lyngvig.js` is the example: a round brick tower with real windows, an iron stair inside for the cut, a lantern with its lens, dunes made finer than the height model, and the holiday houses of a village as plain houses at their measured places. `reichstag.js` is the example for a great building of the 19th century that changes by year: `when(from,to)` gives the years of a part, `reichstagDomes.js` holds its old and its new dome.
 
 ## Good to know
 

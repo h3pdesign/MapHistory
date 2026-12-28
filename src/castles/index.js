@@ -19,6 +19,6 @@ const first=['krak','neuschwanstein','bodiam','conwy'],place=id=>first.includes(
 export const castles3d=Object.entries({crusaders,bavaria,britain,germany,rhine,france,south,east,north,monasteries,towers}).flatMap(([list,all])=>all.map(c=>[...c,list])).sort((a,b)=>place(a[0])-place(b[0]))
   .map(([id,plan,name,place,years,about,load,list])=>({id,plan,name,place,list,years:[years[0],years.at(-1)],about,load:()=>load().then(m=>m.castle),picture:`./start/castle-${id}.webp`,table:`./castles/tables/${id}.webp`,link:'#castles?castle='+id}))
 /** What a building is called in the search and on the start page. */
-const kinds={monasteries:['Monastery in 3D','Kloster in 3D'],towers:['Tower in 3D','Turm in 3D']}
+const kinds={monasteries:['Monastery in 3D','Kloster in 3D'],towers:['Landmark in 3D','Bauwerk in 3D']}
 export const kindOfCastle=c=>kinds[c.list]||['Castle in 3D','Burg in 3D']
 export const castleOf=plan=>castles3d.find(c=>c.plan===plan)
