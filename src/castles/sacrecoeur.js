@@ -1,5 +1,6 @@
-import {arc as arcOf,ASHLAR,at,FACADE,frame,GLASS,IRON,outline,PAVING,PLAIN,PLASTER,SLATE,TILES,WATER,WOOD} from './kit.js'
+import {arc as arcOf,ASHLAR,at,FACADE,frame,GLASS,HAUSSMANN,IRON,outline,PAVING,PLAIN,PLASTER,SLATE,TILES,WATER,WOOD} from './kit.js'
 import {drum as drumOf,face,mason,side} from './facade.js'
+import {garden,BASIN,LANDING} from './montmartre.js'
 import {surveyed} from './survey.js'
 import {clearOf,turned} from './valois.js'
 
@@ -7,7 +8,7 @@ import {clearOf,turned} from './valois.js'
 // against the map. Heights are metres above the square before the steps. Outlines and heights follow the laser survey, the fronts photographs.
 const A=turned(0,0,85.46),{P,F,box}=A,STONE='#e4e1d8',TRIM='#efece4',DOME='#dbd7cd',OLD='#9b978e',ROOF='#c3c0b7',PANE='#2e3841',GREEN='#5fa58c'
 const RISE=22.45,D=[0,-29.2],WELL=arcOf(0,0,7.5,A.bear(0),A.bear(0)+360,40)
-const BARE=[[[-35,-12],[-29,-46],[-14,-66],[8,-67],[17,-54],[27,-32],[33,-12],[34,24],[24,44],[-22,48],[-31,28]],[[-108,30],[-33,30],[-32,62],[-50,69],[-68,64],[-108,50]],[[-112,-20],[-112,8],[-54,11],[-40,3],[-46,-14],[-62,-14]],[[30,-46],[53,-46],[55,-65],[73,-65],[73,-17],[53,-17],[52,-2],[30,-2]]]
+const BARE=[[[-41,103],[-28.5,103],[-28.5,120],[-41,120]],[[-34,207],[-20,207],[-20,229],[-34,229]],[[-35,-12],[-29,-46],[-14,-66],[8,-67],[17,-54],[27,-32],[33,-12],[34,24],[24,44],[-22,48],[-31,28]],[[-108,30],[-33,30],[-32,62],[-50,69],[-68,64],[-108,50]],[[-112,-20],[-112,8],[-54,11],[-40,3],[-46,-14],[-62,-14]],[[30,-46],[53,-46],[55,-65],[73,-65],[73,-17],[53,-17],[52,-2],[30,-2]]]
 const TODAY=1e4
 /** A ring of stone lies between two heights: n equal parts around c = [u, v]. */
 const about=([u,v],r,a)=>P(u+Math.sin(a/57.29578)*r,v-Math.cos(a/57.29578)*r)
@@ -459,27 +460,36 @@ function rooms(k){
 // The ground: a ditch around choir and transepts, the terrace before the porch, the square, and the garden with its basin.
 const DITCH=[[-30.6,26],[-30.6,-30],[-28.8,-40],[-23.5,-49],[-15,-57],[-10,-61.5],[10,-61.5],[15,-57],[22,-49],[26.6,-40],[28,-29]].map(q=>P(...q)),TERRACE=[[-20.5,31],...[0,1,2,3,4].map(i=>{const a=i/8*Math.PI;return [-14.5-6*Math.cos(a),38.5+6*Math.sin(a)]}),...[4,3,2,1,0].map(i=>{const a=i/8*Math.PI;return [14.5+6*Math.cos(a),38.5+6*Math.sin(a)]}),[20.5,31]].map(q=>P(...q))
 const SQUARE=[[-30,33],[36,33],[36,58],[20,63.2],[-28,63.2],[-36,56]].map(q=>P(...q)),lie=(x,z)=>.28-.0085*x-.012*(z-46),GARDEN=[[26,-3],[46,-3],[46,32],[24,32],[24,22],[28,18]].map(q=>P(...q))
-const LANDING=[[-2,104.5],[31,104.5],[31,111],[21,113.6],[10,114.6],[-2,113]],BASIN=[[-3.5,113],[10,114.6],[21,113.6],[32,111],[33,132],[-8,132],[-9,113]]
 const LEVEL=[[[...DITCH,P(20,-29),P(20,26)],-4.5],[TERRACE,1.2],[GARDEN,.2],[[P(20,-19),P(30,-19),P(30,30),P(20,30)],.1],[SQUARE,lie],[LANDING,-13],[BASIN,-21.4]]
+/** The terrace before the porch, its rounded steps and the paved square. */
+export function forecourt(k){
+  const S=(ring,y0,y1)=>k.using({ink:'#d9d3c4',kind:ASHLAR,loose:true},()=>k.solid(ring,y0,y1,{top:['#cbc5b6',PAVING]}))
+  S(TERRACE,-1.5,1.85);S(box(-11,36,11,40.6),1.5,2.05)
+  // Rounded steps down to the square.
+  for(let i=0;i<9;i++){const w=i*.42,y=1.68-i*.185;S([[-11.5-w*.3,43],[-11.5-w*.3,44.6+w*.6],[-9-w*.2,45+w],[9+w*.2,45+w],[11.5+w*.3,44.6+w*.6],[11.5+w*.3,43]].map(q=>P(...q)),-.8,y)}
+  k.using({ink:'#a5a29a',kind:PAVING,loose:true},()=>k.lid(SQUARE,(x,z)=>lie(x,z)+.09))
+}
 /** What lies around the church, drawn by hand: terrace, steps, ditch, square, garden stairs and the painted fronts of the town. */
 function around(k,ground,data){
   const m=mason(k,{stone:'#d3cdbd',trim:'#e2ddcf'}),{loose,block}=m,walk='#b9b4a8'
   // Fronts of the houses, painted by the shader: u counts bays, v floors.
   for(const b of data){
     const [x,z]=b.foot[0]?.[0]||[0,0];if(b.skip||!b.foot.length)continue
-    k.using({ink:['#ddd3bf','#d6cab3','#e3dccb','#cfc4b0'][Math.floor(k.roll()*4)],kind:FACADE,loose:true},()=>{for(const [kind,[r]] of b.faces){
+    k.using({ink:['#ddd3bf','#d6cab3','#e3dccb','#cfc4b0'][Math.floor(k.roll()*4)],kind:HAUSSMANN,loose:true},()=>{for(const [kind,[r]] of b.faces){
       if(kind!==1&&kind!==3||r.length<3)continue
       const far=r.reduce((a,q)=>Math.hypot(q[0]-r[0][0],q[2]-r[0][2])>Math.hypot(a[0]-r[0][0],a[2]-r[0][2])?q:a,r[0]),l=Math.hypot(far[0]-r[0][0],far[2]-r[0][2]);if(l<2)continue
-      const d=[(far[0]-r[0][0])/l,(far[2]-r[0][2])/l],us=r.map(q=>(q[0]-r[0][0])*d[0]+(q[2]-r[0][2])*d[1]),lo=Math.min(...us),wide=Math.max(...us)-lo,foot=Math.min(ground(r[0][0],r[0][2]),ground(far[0],far[2])),bays=Math.max(1,Math.round(wide/2.8))
-      let n=[0,0];r.forEach((a,i)=>{const c=r[(i+1)%r.length];n=[n[0]+(a[1]-c[1])*(a[2]+c[2]),n[1]+(a[0]-c[0])*(a[1]+c[1])]});const e=Math.hypot(...n)||1,q=r.map(p=>[p[0]+n[0]/e*.05,p[1],p[2]+n[1]/e*.05]),t=r.map((p,i)=>[(us[i]-lo)/wide*bays,(p[1]-foot-.6)/3.25])
+      const d=[(far[0]-r[0][0])/l,(far[2]-r[0][2])/l],us=r.map(q=>(q[0]-r[0][0])*d[0]+(q[2]-r[0][2])*d[1]),lo=Math.min(...us),wide=Math.max(...us)-lo,foot=Math.min(ground(r[0][0],r[0][2]),ground(far[0],far[2])),bays=Math.max(1,Math.round(wide/2.8)),high=Math.max(...r.map(p=>p[1]))-foot-.2,floors=Math.max(2,Math.min(9,Math.round(high/3.2))),storey=high/floors
+      let n=[0,0];r.forEach((a,i)=>{const c=r[(i+1)%r.length];n=[n[0]+(a[1]-c[1])*(a[2]+c[2]),n[1]+(a[0]-c[0])*(a[1]+c[1])]});const e=Math.hypot(...n)||1,q=r.map(p=>[p[0]+n[0]/e*.05,p[1],p[2]+n[1]/e*.05]),t=r.map((p,i)=>[(us[i]-lo)/wide*bays+512*floors,(p[1]-foot-.2)/storey])
       for(let i=1;i<r.length-1;i++)k.tri(q[0],q[i],q[i+1],[t[0],t[i],t[i+1]])
+      // The cornice below the roof of zinc, and balconies on the noble floor and the top one.
+      if(wide<6||floors<4)continue
+      const f=face(...n[0]*d[1]-n[1]*d[0]>0?[[r[0][0]+d[0]*(lo+wide),r[0][2]+d[1]*(lo+wide)],[r[0][0]+d[0]*lo,r[0][2]+d[1]*lo]]:[[r[0][0]+d[0]*lo,r[0][2]+d[1]*lo],[r[0][0]+d[0]*(lo+wide),r[0][2]+d[1]*(lo+wide)]]),line=q=>foot+.2+q*storey
+      loose('#e2dac7',PLAIN,()=>{block(f,0,f.long,line(floors-1)-.3,line(floors-1)+.05,.5);for(const v of [2,floors-2])if(v>2||floors>4)block(f,.3,f.long-.3,line(v)-.12,line(v)+.06,.7)})
+      loose('#26282a',IRON,()=>{for(const v of [2,floors-2])if(v>2||floors>4)k.beam(...[.3,f.long-.3].map(u=>{const [x,z]=f.at(u,.66);return [x,line(v)+.95,z]}),.05)})
     }})
   }
   const S=(ring,y0,y1,o)=>k.using({ink:'#d9d3c4',kind:ASHLAR,loose:true},()=>k.solid(ring,y0,y1,{top:['#cbc5b6',PAVING],...o}))
-  S(TERRACE,-1.5,1.85);S(box(-11,36,11,40.6),1.5,2.05)
-  // Rounded steps down to the square.
-  for(let i=0;i<9;i++){const w=i*.42,y=1.68-i*.185;S([[-11.5-w*.3,43],[-11.5-w*.3,44.6+w*.6],[-9-w*.2,45+w],[9+w*.2,45+w],[11.5+w*.3,44.6+w*.6],[11.5+w*.3,43]].map(q=>P(...q)),-.8,y)}
-  k.using({ink:'#a5a29a',kind:PAVING,loose:true},()=>k.lid(SQUARE,(x,z)=>lie(x,z)+.09))
+  forecourt(k)
   // The ditch with its wall, a pavement and a railing.
   const top=[1.5,2,2,1.7,1.3,.9,.4,-.1,-.3,-.35];DITCH.slice(0,-1).forEach((p,i)=>{
     const f=face(DITCH[i+1],p),y=ground(...f.at(f.long/2,6)),h=Math.abs(y-top[i])<2?y+.1:top[i];loose(walk,PAVING,()=>block(f,-.7,f.long+.7,-4.6,h,2.6,0));loose('#d5cfc0',ASHLAR,()=>block(f,-.1,f.long+.1,-4.6,h+.45,.45,-.02))
@@ -508,20 +518,8 @@ function around(k,ground,data){
     for(const t of [-.25,.2]){const [x,z]=along?[(x0+x1)/2+1,(z0+z1)/2+t*l]:[(x0+x1)/2+t*l,(z0+z1)/2+1];loose('#cfc9ba',ASHLAR,()=>{k.box(frame(x,z,along?90:0),1.8,.9,y+rise-2.5,y+rise+1.6);k.box(frame(x,z,along?90:0),2.1,1.2,y+rise+1.2,y+rise+1.45)})}
   }
   house(36.5,-44,50.5,-5,12.6,7.8);house(56.5,-63,71,-19,5.8,3.4);house(50,-34,57,-20,7.6,2.6)
-  // The garden below: stairs, basin and lawns with their two long flights.
-  const flight=(list,wide,rail=true)=>{for(let i=1;i<list.length;i++){const [x0,z0,y0]=list[i-1],[x1,z1,y1]=list[i],l=Math.hypot(x1-x0,z1-z0),u=[(z1-z0)/l,-(x1-x0)/l]
-    k.using({ink:'#c9c4b8',kind:PLAIN,loose:true},()=>k.stairs([x0,z0,y0],[x1,z1,y1],wide,{tread:Math.max(.42,l/Math.max(3,Math.abs(y1-y0)/.32))}))
-    if(rail)loose('#d9d3c4',PLAIN,()=>{for(const s of [-1,1]){const o=s*(wide/2+.3);k.beam([x0+u[0]*o,y0-.1,z0+u[1]*o],[x1+u[0]*o,y1-.1,z1+u[1]*o],.55,1.4)}})}}
-  flight([[8.6,63.4,-.7],[8.9,71,-3.6],[8.9,73,-3.7],[9.6,81,-7.8]],16.6)
-  flight([[10.6,92.6,-8.2],[10.9,97.5,-10.3],[10.9,99,-10.4],[11.2,104.6,-12.9]],17.4)
-  const land=(x,z)=>ground(x,z)+.12
-  for(const [a,b] of [[[6.7,132.8],[10.3,157.5]],[[10.6,164],[14.2,189]],[[26.4,130.8],[29.6,156]],[[30.4,162],[33.4,186]],[[-3.5,139],[4.5,132.4]],[[-11,150],[6.5,159.5]],[[-9,176],[7,162]],[[33,128.5],[48,137]],[[34,155],[43,149]]]){const list=[];for(let i=0;i<=4;i++){const t=i/4,x=a[0]+(b[0]-a[0])*t,z=a[1]+(b[1]-a[1])*t;list.push([x,z,land(x,z)])}flight(list[0][2]<list[4][2]?list.reverse():list,3.6,false)}
-  // The terrace above the basin, with a balustrade and niches in its wall.
-  const line=[[-9,111.8],[-3,113],[4,114.4],[12,114.7],[20,113.8],[27,112.2],[33,110.4]];S([[-2,103.5],[31,103.5],[33,106],...[...line].reverse(),[-9,107]],-21.8,-12.9)
-  for(let i=1;i<line.length;i++){const f=face(line[i-1],line[i]);m.balustrade(f,0,f.long,-12.9,{h:1.05,out:-.25,every:7,step:.55});loose('#e2ddcf',PLAIN,()=>{block(f,0,f.long,-13.4,-12.9,.3);if(i>1&&i<6)m.arch(f,f.long/2,-20.6,-16.6,1.7,.5,.3,12)});if(i>1&&i<6)loose('#57564f',PLAIN,()=>k.polygon(outline('round',3.4,5.7).map(([a,y])=>{const [x,z]=f.at(f.long/2+a,.03);return [x,-20.6+y,z]})))}
-  const pool=[[-3,114],[10,115.6],[21,114.6],[31,111.8],[32,117],[22,120.6],[10,122],[-2.5,120.4]];S(pool,-22,-20.75);k.using({ink:'#6d8a72',kind:WATER,loose:true},()=>k.lid(pool.map(([x,z])=>[14+(x-14)*.96,117+(z-117)*.86]),-20.7))
+  garden(k,ground)
 }
-
 export const castle=surveyed({
   id:'sacrecoeur',name:['Sacré-Cœur','Sacré-Cœur'],place:['Paris, France','Paris, Frankreich'],spot:[2.343029,48.886672],zero:123.5,
   office:'fr',survey:['Paris, Montmartre','Paris, Montmartre'],
@@ -536,11 +534,13 @@ export const castle=surveyed({
     [1900,['With the dome','Mit der Kuppel'],['The domes are finished. The bell tower is still missing.','Die Kuppeln sind vollendet. Der Glockenturm fehlt noch.']],
     [1914,['Finished','Vollendet'],['The bell tower stands. The war put off the consecration to 1919.','Der Glockenturm steht. Der Krieg verschob die Weihe auf 1919.']],
     [2026,['Today','Heute'],['With the riders of bronze beside the porch and the mosaic in the choir.','Mit den Reitern aus Bronze neben der Vorhalle und dem Mosaik im Chor.']]],
-  home:[[0,30,2],215,14,190],cover:[[0,32,0],205,10,165],mini:{view:[[0,30,-8],215,20,330],foot:-3},
+  home:[[4,0,80],187,14,265],cover:[[4,4,70],187,10,250],mini:{view:[[0,30,-8],215,20,330],foot:-3},
   cuts:[[['Lengthwise','Längsschnitt'],[.9969,-.0792],0,[[0,26,-6],78,8,150]],[['Across the dome','Quer durch die Kuppel'],[.0792,.9969],0,[[0,30,0],176,8,150]]],
   table:[0,-12,75,215],
-  about:['The outlines, heights, domes and the bell tower follow the laser survey and the aerial picture of the French mapping agency, and so do the ground, the trees and the houses around. The fronts are drawn by hand after photographs. The building site of 1889, its timber crown, hoist and scaffold follow photographs and prints of the time, their sizes are estimated. Estimated are also the carving and the statues, small windows of the side walls, the east side, the house of the priests, Saint-Pierre and the reservoir. The inside is simplified: arches, vaults and the mosaic are hinted at, and the crypt is left out. The houses and trees around are those of today in every year.','Umrisse, Höhen, Kuppeln und Glockenturm folgen der Laservermessung und dem Luftbild des französischen Kartenamts, ebenso Gelände, Bäume und Häuser ringsum. Die Fassaden sind von Hand nach Fotografien gezeichnet. Die Baustelle von 1889 mit Holzkranz, Aufzug und Gerüst folgt Fotografien und Drucken der Zeit, ihre Maße sind geschätzt. Geschätzt sind auch Bauschmuck und Statuen, kleine Fenster der Seitenwände, die Ostseite, das Haus der Priester, Saint-Pierre und der Wasserspeicher. Das Innere ist vereinfacht: Bögen, Gewölbe und Mosaik sind angedeutet, die Krypta fehlt. Häuser und Bäume ringsum sind in jedem Jahr die von heute.'],
+  about:['The outlines, heights, domes and the bell tower follow the laser survey and the aerial picture of the French mapping agency, and so do the ground, the trees and the houses around. The fronts are drawn by hand after photographs. The building site of 1889, its timber crown, hoist and scaffold follow photographs and prints of the time, their sizes are estimated. Estimated are also the carving and the statues, small windows of the side walls, the east side, the house of the priests, Saint-Pierre and the reservoir. The inside is simplified: arches, vaults and the mosaic are hinted at, and the crypt is left out. The garden was planned in 1880, opened in 1927 and finished in 1932, the funicular dates from 1900, its glass stations from 1991. Garden, houses and trees around are those of today in every year. The fronts of the houses are typical for Paris, not drawn after each single one.','Umrisse, Höhen, Kuppeln und Glockenturm folgen der Laservermessung und dem Luftbild des französischen Kartenamts, ebenso Gelände, Bäume und Häuser ringsum. Die Fassaden sind von Hand nach Fotografien gezeichnet. Die Baustelle von 1889 mit Holzkranz, Aufzug und Gerüst folgt Fotografien und Drucken der Zeit, ihre Maße sind geschätzt. Geschätzt sind auch Bauschmuck und Statuen, kleine Fenster der Seitenwände, die Ostseite, das Haus der Priester, Saint-Pierre und der Wasserspeicher. Das Innere ist vereinfacht: Bögen, Gewölbe und Mosaik sind angedeutet, die Krypta fehlt. Der Garten wurde 1880 geplant, 1927 geöffnet und 1932 vollendet, die Standseilbahn stammt von 1900, ihre gläsernen Stationen von 1991. Garten, Häuser und Bäume ringsum sind in jedem Jahr die von heute. Die Fassaden der Häuser sind typisch für Paris, nicht einzeln nachgezeichnet.'],
   sights:[
+    [['Stairs and garden','Treppen und Garten'],[8,-14,110],186,17,215],
+    [['Funicular','Standseilbahn'],[-34,-20,150],150,16,130],
     [['From the garden stairs','Von der Gartentreppe'],[0,26,20],183,-2,150],
     [['Front with Christ','Fassade mit Christus'],[0,21,30],186,7,64],
     [['Rider and porch','Reiter und Vorhalle'],[-4,12,34],212,9,38,2026],
@@ -556,5 +556,5 @@ export const castle=surveyed({
     ['The foundations took two years: 83 shafts, 33 m deep, carry the church. The white limestone comes from Souppes-sur-Loing. Rain washes it, and so it stays pale.','Die Fundamente dauerten zwei Jahre: 83 Schächte, 33 m tief, tragen die Kirche. Der weiße Kalkstein kommt aus Souppes-sur-Loing. Der Regen wäscht ihn, und so bleibt er hell.'],
     ['Services began in 1891, before there was a dome. The great dome was completed in 1899, the bell tower in 1912. The war delayed the consecration until 16 October 1919.','1891 begannen die Gottesdienste, noch ohne Kuppel. Die große Kuppel wurde 1899 vollendet, der Glockenturm 1912. Der Krieg verzögerte die Weihe bis zum 16. Oktober 1919.'],
     ['In 1922 the mosaic of 475 m² in the choir was finished. Bombs broke the windows on 21 April 1944. Critics saw the church as a monument against the Commune of 1871, and it still divides opinion. It has been a historic monument since 2022.','1922 wurde das Mosaik von 475 m² im Chor vollendet. Bomben zerstörten am 21. April 1944 die Fenster. Kritiker sahen in der Kirche ein Denkmal gegen die Kommune von 1871, und sie ist bis heute umstritten. Seit 2022 ist sie ein Denkmal.']],
-  sources:[['Ville de Paris: Le Sacré-Cœur de Montmartre','https://www.paris.fr/pages/le-sacre-coeur-de-montmartre-qui-fete-ses-150-ans-n-a-pas-pris-une-ride-30567'],['French Moments: Sacré-Cœur','https://frenchmoments.eu/?p=18941']]
+  sources:[['Ville de Paris: Le Sacré-Cœur de Montmartre','https://www.paris.fr/pages/le-sacre-coeur-de-montmartre-qui-fete-ses-150-ans-n-a-pas-pris-une-ride-30567'],['French Moments: Sacré-Cœur','https://frenchmoments.eu/?p=18941'],['Ville de Paris: Square Louise-Michel','https://www.paris.fr/lieux/square-louise-michel-1762'],['BnF, Passerelles: immeuble haussmannien','https://passerelles.essentiels.bnf.fr/fr/article/1dfc82f6-39e2-4322-a81c-301e580f4a37-quoi-reconnait-on-un-immeuble-haussmannien']]
 })
