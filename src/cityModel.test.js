@@ -14,6 +14,7 @@ import {lisbon3d} from './lisbon3d.js'
 import {berlin3d} from './berlin3d.js'
 import {lisbonHouse,lisbonKind} from './lisbonHouses.js'
 import {kassel3d} from './kassel3d.js'
+import {munich3d} from './munich3d.js'
 import {kasselHouse,timbered} from './kasselHouses.js'
 import {unpackPark} from './kasselPark.js'
 import {unpackTown} from './cityTown.js'
@@ -184,6 +185,11 @@ test('Berlin in 3D has its monuments, houses and ground, and grows from the fort
   for(const key of berlin3d.moved)assert.ok(plan.some(i=>`${i[5]}|${i[2]}`===key),key)
   assert.ok(at(1700)>2000&&at(1800)>at(1700)&&at(1908)>40000&&trees.length>10000,[1700,1800,1908].map(at).join())
   assert.ok(houses.filter(h=>h.sure===0).length>4000)
+})
+test('Munich grows from its walls to the suburbs, and its great buildings stay light',async()=>{
+  const {houses,trees,at}=await timedCity(munich3d,[1705,1780,1835,1880,1910,1938])
+  assert.ok(at(1705)>1500&&at(1835)>at(1705)&&at(1880)>at(1835)&&at(1910)>at(1880)&&at(1910)>25000&&trees.length>20000)
+  assert.deepEqual([...new Set(houses.map(h=>h.sure))].sort(),[0,1,2,3])
 })
 test('Kassel in 3D has its monuments, houses and ground, and the park with the Hercules',async()=>{
   // The park is a file of its own, which the city reads first.

@@ -216,7 +216,7 @@ export const cities=[
   {id:'florence',region:'italy',name:['Florence','Florenz'],view:[11.256,43.771,2300],box:[11.212,43.744,11.3,43.798],span:[-30,2026],usual:1500},
   {id:'antwerp',region:'west',name:['Antwerp','Antwerpen'],view:[4.402,51.219,2300],box:[4.345,51.183,4.459,51.255],span:[980,2026],usual:1560},
   {id:'bruges',region:'west',name:['Bruges','Brügge'],view:[3.225,51.209,3600],box:[3.189,51.189,3.261,51.229],span:[850,2026],usual:1400},
-  {id:'munich',region:'north',name:['Munich','München'],view:[11.575,48.138,2300],box:[11.508,48.102,11.642,48.174],span:[1158,2026],usual:1850},
+  {id:'munich',region:'north',name:['Munich','München'],view:[11.575,48.138,2300],box:[11.508,48.102,11.642,48.174],span:[1158,2026],usual:1850,relief:[1700,1942]},
   {id:'nuremberg',region:'north',name:['Nuremberg','Nürnberg'],view:[11.078,49.454,3300],box:[11.03,49.425,11.126,49.483],span:[1050,2026],usual:1500},
   {id:'frankfurt',region:'north',name:['Frankfurt','Frankfurt am Main'],view:[8.682,50.111,2300],box:[8.619,50.082,8.745,50.14],span:[794,2026],usual:1750},
   {id:'luebeck',region:'north',name:['Lübeck','Lübeck'],view:[10.686,53.867,3300],box:[10.646,53.844,10.726,53.89],span:[1143,2026],usual:1400},
