@@ -1,0 +1,121 @@
+# Pictures of the museum of German history (src/countries/germany), read by scripts/country_museum.py: name | file on Wikimedia Commons | crop as left top right bottom in parts of the picture.
+# "work" gets a large file for its page, "person" only a small one.
+[work]
+nebra | Nebra disc 1.jpg
+varusmask | Kalkriese face mask for Roman cavalry helmet, Museum und Park Kalkriese, Germany (9603014581).jpg
+limes | Saalburg Main Gate (Porta Praetoria).jpg
+portanigra | Porta Nigra morgens (100MP).jpg
+charlemagne | Aachen Domschatz Bueste1.jpg
+aachen | General view - Palatine Chapel - Aachen - Germany 2017.jpg
+hildebrand | Hildebrandslied1.jpg
+crown | Holy Roman Empire crown dsc02909.jpg
+theophanu | Otton II et Théophano.JPG
+hrotsvit | Rosvitha Presenting the Comedies to the Emperor Otto I. illustration from the Opera Hrosvita, 1501 MET DP816436.jpg
+ottoiii | Clm 4453 fol 24r Detail Herrscherbild.jpg
+canossa | Mathilde und Hugo von Cluny als Fürsprecher Heinrichs IV..jpg
+speyer | Speyerer Dom 1 SMierzwa.jpg
+sand | DSC 0149 Old Jewish Cemetery in Worms or Heiliger Sand, Worms, Germany.jpg
+barbarossa | Cappenberger Kopf-WUS02772.jpg
+falcon | De arte venandi cum avibus- BNF MS. Fr. 12400.jpg
+sachsenspiegel | Sachsenspiegel die wahl des deutschen Königs.jpg
+lion | Braunschweiger Loewe Original Brunswick Lion.jpg
+walther | Codex Manesse Walther von der Vogelweide.jpg
+goldenbull | Goldene Bulle - Vorderseite crop.jpg
+holstentor | Holstentor in Lübeck Frontseite.jpg
+pogrom | Nuremberg chronicles - Burning of the Jews (CCXXv).jpg
+hus | Konstanzer Richental Chronik Verbrennung des Magisters Johannes Hus 58r.jpg
+gutenberg | Gutenberg Bible, Lenox Copy, New York Public Library, 2009. Pic 01.jpg
+maximilian | Albrecht Dürer - Portrait of Maximilian I - Google Art Project.jpg
+behaim | Behaim Globus.jpg
+bora | Catharina von Bora, wife of Martin Luther, by Lucas Cranach (1472-1553). Nationalmuseum, Stockholm, Sweden.jpg
+bible | Luther 1534, Genesis I.jpg
+worms | Лютер в Вормсе.jpg
+articles | Titelblatt 12 Artikel.jpg
+witches | Zeitung Derenburg 1555 crop.jpg
+defenestration | Prager.Fenstersturz.1618.jpg
+magdeburg | Sack of Magdeburg 1631.jpg
+wallenstein | Albrecht-von-wallenstein-gemälde-anton-van-dyck.jpg
+simplicissimus | Simplicissimus Cover page1669.jpg
+augustus | Louis de Silvestre-August II.jpg
+bach | Johann Sebastian Bach.jpg
+leibniz | Gottfried Wilhelm Leibniz, Bernhard Christoph Francke.jpg
+huguenots | EdiktPotsdam.jpg
+merian | Metamorphosis insectorum Surinamensium - KW 1792 A 19 - plaat12.jpg
+oppenheimer | Joseph Süß Oppenheimer Baeck I.jpg
+meissen | Johann joachim kaendler per meissen, piatto, 1738-40 ca.jpg
+tobacco | Lisiewski, Georg - Tabakskollegium - SPSG GK I 2873.jpg
+frederick | Friedrich der Große (1781 or 1786) - Google Art Project.jpg
+mariatheresia | Meytens - Empress Maria Theresia, Queen of Hungary and Bohemia.jpg
+potato | Robert Warthmüller - Der König überall (1886).jpg
+cake | Allegory of the 1st partition of Poland.jpg
+kant | Immanuel Kant portrait c1790.jpg
+goethe | Goethe (Stieler 1828).jpg
+mendelssohn2 | Moritz Daniel Oppenheim--Lavater and Lessing Visit Moses Mendelssohn--1856--Magnes Collection.jpg
+beethoven | Joseph Karl Stieler's Beethoven mit dem Manuskript der Missa solemnis.jpg
+humboldt | Weitsch, Friedrich Georg - Humboldt, Alexander.jpg
+weavers | Carl Wilhelm Hübner - The Silesian Weavers - Google Art Project.jpg
+adler | Litho - Ludwigseisenbahn - Erste Fahrt - 1835.jpg
+denkerclub | Karikatur Denkerclub.jpg
+paulskirche | Zeitgenössige Lithografie der Nationalversammlung in der Paulskirche.jpg
+barricade | Barrikade in der Breiten Straße.jpg
+emigrants | Hamburg, Kunsthalle, Carl Schlesinger, Auswanderer fahren an Bord.jpg
+veitgermania | Image Germania (painting).jpg
+proclamation | A v Werner - Kaiserproklamation am 18 Januar 1871 (3. Fassung 1885).jpg
+pilot | Dropping the Pilot.jpg
+sadowa | Georg Bleibtreu - Die Schlacht von Königgrätz am 3. Juli 1866.jpg
+bebel | August Bebel c1900.jpg
+kulturkampf | Kladderadatsch 1875 - Zwischen Berlin und Rom.png
+rolling | Adolph Menzel - Eisenwalzwerk - Google Art Project.jpg
+marx | Karl Marx 001.jpg
+benz | Patent-Motorwagen Nr.1 Benz 2.jpg
+krupp | Essen a54 v Stadtpanorama-1890.jpg
+koch | Robert Koch in seine Laboratorium.jpg
+wilhelm | Kohner - Kaiser Wilhelm II.jpg
+zetkin | Zetkin luxemburg1910 big.jpg
+herero | Herero and Nama prisoners.jpg
+august14 | Bundesarchiv Bild 183-R22572, Berlin, Mobilmachung.jpg
+grieving | Deutscher Soldatenfriedhof Vladslo - Trauernde Eltern.jpg
+inflation | Bundesarchiv Bild 102-00104, Inflation, Tapezieren mit Geldscheinen.jpg
+rathenau | Bundesarchiv Bild 183-L40010, Walter Rathenau.jpg
+bauhaus | Bauhaus-Dessau main building.jpg
+metropolis | Boris Bilinski - Filmplakat für Metropolis restored.jpg
+potsdamerplatz | Bundesarchiv Bild 102-00843, Berlin, Verkehrsturm auf dem Potsdamer Platz.jpg
+unemployed | Bundesarchiv Bild 102-11008, Hamburg, Arbeitslose Hafenarbeiter im Hafenviertel.jpg
+wels | Otto Wels 1932.jpg
+dachau | Bundesarchiv Bild 152-01-26, Dachau, Konzentrationslager.jpg
+nurlaws | Nuremberg laws Racial Chart.jpg
+radio | Volksempfänger VE 301 Dyn, NG-2009-110.jpg
+airlift | C-54 landing at Tempelhof.jpg
+dmark | Waehrungsschlange 1948-Frankfurt-aM.jpg
+basiclaw | Grundgesetz 1949.jpg
+selbert | Elisabeth Selbert.jpg
+june17 | Bundesarchiv B 145 Bild-F005191-0040, Berlin, Aufstand, sowjetischer Panzer.jpg
+trabant | Bundesarchiv Bild 183-52061-0023, Trabant, Wagen der Nullserie verlassen das Werk.jpg
+stasi | Archivalien im Stasi-Unterlagen-Archiv (Eingangsbereich).jpg
+platten | Bundesarchiv Bild 183-1987-0717-018, Berlin, Marzahn, Wohnblocks.jpg | 0 0 1 0.93
+ploughshares | Bundesarchiv Bild 183-1990-1029-014, Erfurt, vor Kaserne, "Schwerter zu Pflugscharen".jpg
+adenauer | Bundesarchiv B 145 Bild-F005630-0005, Konrad Adenauer.jpg
+beetle | Bundesarchiv B 145 Bild-F038800-0031, Wolfsburg, Volkswagen, Abtastanlage, VW Käfer.jpg
+bauer | Generalstaatsanwalt Fritz Bauer.jpg
+kneel | Willy Brandt monument in Warsaw 05.JPG
+brandterfurt | Bundesarchiv B 145 Bild-F031406-0017, Erfurt, Treffen Willy Brandt mit Willi Stoph.jpg
+bonn81 | Massale vredesdemonstratie in Bonn tegen de modernisering van kernwapens in West, Bestanddeelnr 253-8612.jpg
+monday | Bundesarchiv Bild 183-1989-1023-022, Leipzig, Montagsdemonstration.jpg
+wallopen | West and East Germans at the Brandenburg Gate in 1989.jpg
+twoplusfour | Bundesarchiv B 145 Bild-F083821-0005, Bonn, Auswärtiges Amt, 2-4 Verhandlungen.jpg
+unity | Bundesarchiv Bild 183-1990-1003-400, Berlin, deutsche Vereinigung, vor dem Reichstag.jpg
+church | Dresden Frauenkirche Ruine 1973.JPG
+hohen | Zelle im Stasi-Gefängnis Hohenschönhausen (2017).jpg
+hildegard | Hildegard von Bingen.jpg
+hanging | Les misères et les malheurs de la guerre - 11 - La pendaison.png
+congo | Kongokonferenz.jpg
+fugger | Albrecht Dürer, Bildnis Jakob Fugger der Reiche, c1520. BSTGS 717.jpg
+grimm | Alte Nationalgalerie-Jerichau-Baumann-Gebrüder Grimm DSC8174.jpg
+dutschke | Demonstraties, studenten, Dutschke Rudi, Bestanddeelnr 044-0772.jpg
+wall61 | Bundesarchiv Bild 183-88574-0004, Berlin, Mauerbau, Bauarbeiten.jpg
+merkel | Angela Merkel 2015 (cropped).jpg
+stresemann | Gustav Stresemann.jpg
+juchacz | Marie Juchacz 1919.jpg
+arminius | Hermannsdenkmal-im-Teutoburger-Wald.jpg
+walsum | Bundesarchiv B 145 Bild-F013068-0049, Walsum, Kohlebergbau, Gastarbeiter.jpg
+tacitus | Codex Aesinas.jpg

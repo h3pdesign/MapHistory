@@ -74,6 +74,14 @@ const rooms={
     {image:'army/models/poilu.webp',x:355,top:812,high:280},
     {image:'battles/tables/dday.webp',x:800,top:826,high:215},
     {image:'aviation/planes/camel.webp',x:1240,top:806,high:190}]},
+  // Otto III, the parliament of 1848 and the open Wall, and before them the palace of Goslar, Cologne Cathedral and the Reichstag.
+  germany:{wall:['#5d6b62','#1a211e'],floor:['#5f4c3a','#1e1610'],plinth:stone,light:'#fff0d2',table:true,pieces:[
+    {image:'countries/germany/ottoiii.webp',frame:true,x:352,top:200,high:290},
+    {image:'countries/germany/paulskirche.webp',frame:true,x:780,top:185,high:285},
+    {image:'countries/germany/wallopen.webp',frame:true,x:1260,top:200,high:270},
+    {image:'castles/tables/kaiserpfalz.webp',x:372,top:816,high:260},
+    {image:'castles/tables/koelnerdom.webp',x:800,top:826,high:330},
+    {image:'castles/tables/reichstag.webp',x:1235,top:816,high:260}]},
   // Three who were enslaved and told of it: Diallo, Equiano, Jacobs, with books of their own words.
   slavetrade:{wall:['#46525c','#12171c'],floor:['#4a4038','#181410'],plinth:'#6b5642',light:'#f3efe4',table:true,pieces:[
     {image:'slavetrade/diallo.webp',frame:true,x:352,top:215,high:265},

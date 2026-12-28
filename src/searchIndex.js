@@ -10,6 +10,7 @@ import {castles3d,kindOfCastle} from './castles/index.js'
 import {regions} from './regions.js'
 import germanNames from './de.json' with {type:'json'}
 import {stories} from './stories/index.js'
+import {countries} from './countries/index.js'
 
 const pages=[
   ['Museums','Museen',links.start+'?museums','museum hall saal art kunst science wissenschaft inventions erfindungen'],
@@ -21,6 +22,7 @@ const pages=[
   ['Museum of the World Wars','Museum der Weltkriege',links.worldwars,'world war ii world war i ww1 ww2 erster zweiter weltkrieg holocaust armenians armenier resistance widerstand home front heimatfront'],['The bombing war','Der Bombenkrieg',links.worldwars+'?hall=bombing','air raids luftangriffe blitz firestorm feuersturm luftkrieg museum'],['Navies compared','Flotten im Vergleich',links.navies,'fleet marine'],['Armies compared','Armeen im Vergleich',links.armies,''],
   ['Civilisations and their technology','Kulturen und ihre Technik',links.civilisations,'writing schrift iron eisen wheel rad'],['Science and discoveries','Wissenschaft und Entdeckungen',links.science,'medicine medizin plants pflanzen animals tiere'],['Museum of inventions','Museum der Erfindungen',links.inventions,'inventors erfinder machines maschinen engines motoren computers'],['Machines at work','Maschinen in Bewegung',links.history+'?specials=running','engines motoren museum'],
   ['Museum of the Enlightenment','Museum der Aufklärung',links.aufklaerung,'aufklarung kant voltaire lessing mendelssohn philosophy philosophie'],['Schiller’s room','Schillers Zimmer',links.aufklaerung+'?schiller','rauber robbers wallenstein tell paper theatre papiertheater'],['The French Revolution: promise and deed','Die Französische Revolution: Wort und Tat',links.aufklaerung+'?revolution','georg forster mainz terror guillotine human rights menschenrechte jakobiner jacobins'],['The circle of Weimar and Jena','Der Kreis von Weimar und Jena',links.aufklaerung+'?circle','goethe schiller herder wieland romantics romantiker schlegel'],
+  ['Museum of German history','Museum der deutschen Geschichte',links.germany,'germany deutschland holy roman empire heiliges romisches reich kaiserreich weimar republic republik third reich drittes ddr gdr brd bundesrepublik wall mauer unity einheit reformation 1848'],
   ['Museum of writers','Museum der Schriftsteller',links.writers,'literature literatur poets dichter books bucher novels romane'],
   ['Museum of monks and nuns','Museum der Mönche und Nonnen',links.orders+'&orders=cards','monasteries monastery kloster orders orden'],['Museum of old maps','Museum der alten Karten',links.maps+'?all','cartography kartographie'],['Open lab','Offenes Labor',links.science+'?bench=light','experiments experimente laboratory museum'],['The great astronomers','Die großen Astronomen',links.science+'?astronomers','astronomy astronomie sky himmel museum'],
   ['Museum of the slave trade','Museum des Sklavenhandels',links.slavetrade,'slavery sklaverei enslaved versklavte atlantic atlantik arab islam sahara zanzibar sansibar middle passage abolition statistics statistik'],
@@ -89,6 +91,10 @@ export const sources=[
     const {pieces}=await import('./worldWars/halls.js')
     return [...pieces.values()].map(p=>entry(p.name,p.hall.title,links.worldwars+'?piece='+p.id,'world war weltkrieg '+p.year))
   }},
+  ...Object.entries(countries).map(([id,{title,load}])=>({id,name:title,async load(){
+    const {halls,works}=(await load()).default,at=new Map(halls.flatMap(h=>[...h.hang,...h.stand].map(piece=>[piece,h.title])))
+    return works.map(w=>entry(w.name,at.get(w.id),links[id]+'?piece='+w.id,`${title.join(' ')} ${w.year}`))
+  }})),
   {id:'slavetrade',name:['Museum of the slave trade','Museum des Sklavenhandels'],async load(){
     const {pieces}=await import('./slaveTradeMuseum/halls.js')
     return [...pieces.values()].map(p=>entry(p.name,p.role||p.what||both(p.painter,p.year),links.slavetrade+'?piece='+p.id,'slave trade sklavenhandel'))

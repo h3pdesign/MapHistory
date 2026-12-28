@@ -47,7 +47,10 @@ for(const year of years){
     if(routes?.checked)routes.click()
     window.shotCamera({lon,lat,zoom})
   },country.frame)
-  await page.waitForTimeout(3500)
+  // The finer borders of that year come late; then the map is drawn once more.
+  await page.waitForTimeout(5000)
+  await page.evaluate(()=>window.shotCamera(window.shotCamera()))
+  await page.waitForTimeout(2500)
   const png=join(temporary,year+'.png'),file=new URL(year+'.webp',folder).pathname
   await page.screenshot({path:png,timeout:120000})
   await run('python3',['-c',"import sys;from PIL import Image;Image.open(sys.argv[1]).convert('RGB').save(sys.argv[2],quality=68,method=6)",png,file])

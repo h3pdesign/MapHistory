@@ -109,6 +109,7 @@ Orbiseum is an interactive atlas and a set of museums for the browser and Apple 
 | [Napoleon](https://orbiseum.com/#napoleon) | Paintings, objects in 3D, the 26 marshals, the march on Moscow and the wars of liberation |
 | [Rulers and historians](https://orbiseum.com/#rulers) | Rome’s consuls and emperors, the shoguns, and the [writers from Herodotus to Procopius](https://orbiseum.com/#history?area=ģ&historians=cards) ([sources and limits](docs/historical-maps.md#greek-and-roman-historians)) |
 | [Monks and nuns](https://orbiseum.com/#history?area=ú&orders=cards) | 99 Christian orders with their habits, their monasteries and their day by the hour |
+| [German history](https://orbiseum.com/#germany) | 24 halls from the Nebra sky disc to unity, with the borders of each age, the dictatorship and the Holocaust, and both German states |
 | [World Wars](https://orbiseum.com/#worldwars) | 22 halls with photographs, maps, the bombing war, the Holocaust, resistance and the dead |
 | [Slave trade](https://orbiseum.com/#slavetrade) | The trades over the Atlantic and to the Islamic world in charts, on the globe and in the words of the enslaved |
 | [Enlightenment](https://orbiseum.com/#aufklaerung) | Eleven halls, 48 journeys to travel along, Schiller’s room with a paper theatre, a room on the French Revolution with Georg Forster, and the circle of Weimar and Jena |
@@ -188,6 +189,7 @@ The app has no API keys. Imports and annotations live in the current tab until a
 | [Art and music](docs/art-and-music.md) | Works, artists and musicians: choice, sources, limits and format |
 | [Museum of battles](docs/battles.md#museum-of-battles) | Table models of all battles: how they are made, halls and pictures |
 | [Napoleon museum](docs/napoleon-museum.md) | Halls from Corsica to St Helena: pictures, objects, the march on Moscow, sources, and how to add a piece |
+| [Museums of a country’s history](docs/country-museums.md) | German history: its halls, sources and limits, and how to add an exhibit, a map or another country |
 | [Museum of the World Wars](docs/world-wars-museum.md) | Its halls, the numbers of the dead, sources, rules, and how to add a picture or a theme |
 | [Museum of the slave trade](docs/slave-trade-museum.md) | Numbers, their sources and ranges, how counted and estimated ones are drawn, and how to add a chart or a person |
 | [Museum of chemistry](docs/chemistry.md) | The elements, the laboratory and the table for combining: sources of all values, how the specimens are made, and how to add an experiment |

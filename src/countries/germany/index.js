@@ -1,6 +1,6 @@
 import {halls} from './halls.js'
 import {works} from './works.js'
-import pictures from './pictures.json'
+import pictures from './pictures.json' with {type:'json'}
 
 export default {
   id:'germany',area:'d',frame:[11.4,50.7,15],halls,works,pictures,
