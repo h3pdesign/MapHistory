@@ -28,6 +28,7 @@ const pages=[
   ['Museum of monks and nuns','Museum der Mönche und Nonnen',links.orders+'&orders=cards','monasteries monastery kloster orders orden'],['Museum of old maps','Museum der alten Karten',links.maps+'?all','cartography kartographie'],['Open lab','Offenes Labor',links.science+'?bench=light','experiments experimente laboratory museum'],['The great astronomers','Die großen Astronomen',links.science+'?astronomers','astronomy astronomie sky himmel museum'],
   ['Museum of cities in 3D','Museum der Städte in 3D',links.cities,'city stadt town old town altstadt model modell table tisch rome rom paris berlin wien vienna'],
   ['Museum of archaeological and historic sites','Museum der archäologischen und historischen Stätten',links.sites,'archaeology archaologie excavation ausgrabung ruins ruinen ground plans grundrisse temples tempel'],
+  ['Museum of Danish history','Museum der dänischen Geschichte',links.denmark,'denmark danemark vikings wikinger 1864 schleswig christian copenhagen kopenhagen'],
   ['Museum of the slave trade','Museum des Sklavenhandels',links.slavetrade,'slavery sklaverei enslaved versklavte atlantic atlantik arab islam sahara zanzibar sansibar middle passage abolition statistics statistik'],
   ['Napoleon museum','Napoleon-Museum',links.napoleon,'bonaparte emperor kaiser marshals marschalle ranking rangliste battles won lost schlachten gewonnen verloren grande armee josephine waterloo hat hut wars of liberation befreiungskriege freiheitskriege 1813 lutzow iron cross eisernes kreuz'],
   ['Museum of biology','Museum der Biologie',links.biology,'animals tiere dinosaurs dinosaurier anatomy anatomie human body mensch korper'],['Beginning of life','Beginn des Lebens',links.biology+'?part=life','reproduction fortpflanzung sexual intercourse geschlechtsverkehr sex pregnancy schwangerschaft birth geburt embryo fetus cycle zyklus period regel contraception verhutung womb gebarmutter penis vagina twins zwillinge'],['Museum of chemistry','Museum der Chemie',links.chemistry,'elements elemente periodic table periodensystem atoms atome chemie'],['Chemistry laboratory','Chemielabor',links.chemistry+'?part=lab','experiments experimente chemical lab labor'],['Combine elements','Elemente kombinieren',links.chemistry+'?part=mix','reactions reaktionen compounds verbindungen mix mischen what happens was passiert alloys legierungen'],['Museum of battles','Museum der Schlachten',links.battlefields,'war krieg diorama table model tischmodell tin soldiers zinnsoldaten'],['Museum of castles and palaces','Museum der Burgen und Schlösser',links.castles,'castle burg schloss palace ritter knights fortress festung 3d'],['Parts of a castle','Teile einer Burg',links.castles+'?hall=parts','keep bergfried gatehouse torhaus drawbridge zugbrucke portcullis fallgitter battlements zinnen siege belagerung'],['Compare the sizes of models','Größen von Modellen vergleichen',links.compare,'true scale side by side maßstab größenvergleich size comparison'],['Museum of rulers and historians','Museum der Herrscher und Historiker',links.rulers,'emperors consuls kaiser konsuln shoguns shogune herodotus herodot busts busten coins munzen caesar augustus roman romisch'],['Expeditions','Expeditionen',links.expeditions,'explorers entdecker journeys reisen'],
@@ -96,10 +97,6 @@ export const sources=[
     const {pieces}=await import('./worldWars/halls.js')
     return [...pieces.values()].map(p=>entry(p.name,p.hall.title,links.worldwars+'?piece='+p.id,'world war weltkrieg '+p.year))
   }},
-  ...Object.entries(countries).map(([id,{title,load}])=>({id,name:title,async load(){
-    const {halls,works}=(await load()).default,at=new Map(halls.flatMap(h=>[...h.hang,...h.stand].map(piece=>[piece,h.title])))
-    return works.map(w=>entry(w.name,at.get(w.id),links[id]+'?piece='+w.id,`${title.join(' ')} ${w.year}`))
-  }})),
   {id:'slavetrade',name:['Museum of the slave trade','Museum des Sklavenhandels'],async load(){
     const {pieces}=await import('./slaveTradeMuseum/halls.js')
     return [...pieces.values()].map(p=>entry(p.name,p.role||p.what||both(p.painter,p.year),links.slavetrade+'?piece='+p.id,'slave trade sklavenhandel'))
@@ -107,6 +104,11 @@ export const sources=[
   {id:'sites',name:['Archaeological and historic sites','Archäologische und historische Stätten'],async load(){
     const {sites}=await import('./siteMuseum/halls.js')
     return [...sites.values()].map(s=>entry(s.name,both(['Ground plan','Grundriss'],s.land),links.sites+'?site='+s.id,'excavation ausgrabung museum'))
+  }},
+  // The exhibits of the museums of a country's history.
+  {id:'countries',name:['Museums of a country’s history','Museen zur Geschichte eines Landes'],async load(){
+    const all=await Promise.all(Object.entries(countries).map(async([id,{title,load}])=>(await load()).default.works.map(w=>entry(w.name,title,links[id]+'?piece='+w.id,typeof w.year==='string'?w.year:w.year.join(' ')))))
+    return all.flat()
   }},
   {id:'aufklaerung',name:['Museum of the Enlightenment','Museum der Aufklärung'],async load(){
     const [{works},{plays,poems},{load}]=await Promise.all([import('./enlightenmentMuseum/halls.js'),import('./enlightenmentMuseum/schillerTexts.js'),import('./enlightenmentMuseum/people.js')]),{journeys,people}=await load(),two=pair=>[pair[0],pair[1]||pair[0]]

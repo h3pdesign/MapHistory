@@ -299,6 +299,13 @@ const openers={
     }
     await slavetrade.start(link)
   },
+  async sites(link){
+    if(!siteMuseum){
+      siteMuseum=adopt((await import('./siteMuseum.js')).createSiteMuseum(()=>go('start')),'header')
+      siteMuseum.addEventListener('sitechange',({detail})=>{if(siteMuseum.open&&section==='sites')setLink(links.sites+(detail&&'?'+detail))})
+    }
+    await siteMuseum.start(link)
+  },
   // The museums of a country's history, one opener for each.
   ...Object.fromEntries(Object.keys(countries).map(id=>[id,async link=>{
     if(!lands[id]){
@@ -307,13 +314,6 @@ const openers={
     }
     await lands[id].start(link)
   }])),
-  async sites(link){
-    if(!siteMuseum){
-      siteMuseum=adopt((await import('./siteMuseum.js')).createSiteMuseum(()=>go('start')),'header')
-      siteMuseum.addEventListener('sitechange',({detail})=>{if(siteMuseum.open&&section==='sites')setLink(links.sites+(detail&&'?'+detail))})
-    }
-    await siteMuseum.start(link)
-  },
   async battlefields(link){
     if(!battlefields){
       battlefields=adopt((await import('./battlefields.js')).createBattlefields(()=>go('start')),'header')

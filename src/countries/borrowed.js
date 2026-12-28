@@ -1,4 +1,5 @@
 import {of,t} from '../biology/parts.js'
+import {fetch} from '../files.js'
 
 // What a museum of a country shows of the other parts of the site, written KIND:ID in its halls. Each kind loads its list only when a hall asks for it.
 // A kind gives for an id: name, lines of the label, the link, and thing(), its picture.
@@ -24,7 +25,7 @@ export const kinds={
   },
   // A painting or statue of the museum of art. Statues stand there without their background.
   async art(){
-    const {fetch}=await import('../files.js'),{works,people}=await (await fetch('./art/art.json')).json()
+    const {works,people}=await (await fetch('./art/art.json')).json()
     return id=>{const w=find(works,id,'work of art'),[wide,high]=w.cut||w.s;return {name:w.n,lines:()=>[of(people[w.by].n)],go:'#art?work='+id,thing:()=>w.cut?image(`./art/cut/${id}.webp`,wide,high):framed(`./art/works/${id}-s.webp`,wide,high)}}
   },
   async battle(){
