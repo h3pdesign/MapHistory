@@ -39,7 +39,8 @@
 .searchResults .allResults{display:flex;align-items:center;gap:6px;font-size:13px;font-weight:600;color:var(--accent)}
 .hero form .allResults svg{width:15px;height:15px;color:inherit}
 .hero .searchResults p{margin:0;padding:10px 16px;font-size:14px;color:var(--muted)}
-.hero dl{display:flex;flex-wrap:wrap;gap:16px 40px;margin:28px 0 0}
+.hero dl{display:grid;grid-template-columns:repeat(4,max-content);gap:16px 40px;margin:28px 0 0}
+@media(max-width:960px){.hero dl{grid-template-columns:repeat(2,max-content)}}
 .hero dl div{display:flex;flex-direction:column-reverse;gap:3px}
 .hero dt{font-size:13px;color:#c9d8d5}
 .hero dd{margin:0;font-size:21px;font-weight:640;letter-spacing:-.4px;font-variant-numeric:tabular-nums}
