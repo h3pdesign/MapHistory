@@ -1,4 +1,4 @@
-// The castles in 3D. Each has a line in the list of its region, in lists/, with: id, id in public/castles/map.json or, for a monastery, in src/plans.js, name, country,
+// The castles in 3D. Each has a line in the list of its region, in lists/, with: id, id in public/castles/map.json or, for a monastery or church, in src/plans.js or src/cathedralPlans.js, name, country,
 // years in which it was built, or that its building stages cover, one sentence, and its file. The first three stand on the start page.
 // The models stand in files of their own. public/start/castle-<id>.webp is a view of the castle, 960 x 600 pixels,
 // public/castles/<id>.webp the small castle on the map, public/castles/tables/<id>.webp the castle on its table in the museum.
@@ -14,12 +14,13 @@ import east from './lists/east.js'
 import north from './lists/north.js'
 import caribbean from './lists/caribbean.js'
 import monasteries from './lists/monasteries.js'
+import churches from './lists/churches.js'
 import towers from './lists/towers.js'
 
 const first=['krak','neuschwanstein','bodiam','conwy'],place=id=>first.includes(id)?first.indexOf(id):first.length
-export const castles3d=Object.entries({crusaders,bavaria,britain,germany,rhine,france,south,east,north,caribbean,monasteries,towers}).flatMap(([list,all])=>all.map(c=>[...c,list])).sort((a,b)=>place(a[0])-place(b[0]))
+export const castles3d=Object.entries({crusaders,bavaria,britain,germany,rhine,france,south,east,north,caribbean,monasteries,churches,towers}).flatMap(([list,all])=>all.map(c=>[...c,list])).sort((a,b)=>place(a[0])-place(b[0]))
   .map(([id,plan,name,place,years,about,load,list])=>({id,plan,name,place,list,years:[years[0],years.at(-1)],about,load:()=>load().then(m=>m.castle),picture:`./start/castle-${id}.webp`,table:`./castles/tables/${id}.webp`,link:'#castles?castle='+id}))
 /** What a building is called in the search and on the start page. */
-const kinds={monasteries:['Monastery in 3D','Kloster in 3D'],towers:['Landmark in 3D','Bauwerk in 3D']}
+const kinds={monasteries:['Monastery in 3D','Kloster in 3D'],churches:['Church in 3D','Kirche in 3D'],towers:['Landmark in 3D','Bauwerk in 3D']}
 export const kindOfCastle=c=>kinds[c.list]||['Castle in 3D','Burg in 3D']
 export const castleOf=plan=>castles3d.find(c=>c.plan===plan)

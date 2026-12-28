@@ -8,6 +8,7 @@ import {athens3d} from './athens3d.js'
 import {paris3d} from './paris3d.js'
 import {parisLater3d} from './parisLater3d.js'
 import {paris3d as bothParis} from './parisAges.js'
+import {inCity} from './castles/inCity.js'
 import {dresden3d} from './dresden3d.js'
 import {lisbon3d} from './lisbon3d.js'
 import {lisbonHouse,lisbonKind} from './lisbonHouses.js'
@@ -112,7 +113,8 @@ test('Paris in 3D has its monuments, houses and ground',async()=>{
     if(kind==='none'||!parts.length)continue
     const mesh=new Mesh();mesh.posts=new Mesh()
     const {dome}=more;({...models,...paris3d.shapes})[kind](mesh,parts,height,20,{ground:()=>20,year:1700,spot:place(item[7],item[8]),...more,centre:dome?place(...dome):more.at&&place(...more.at),domeRadius:dome?.[2]})
-    assert.ok(mesh.size>0&&mesh.size+mesh.posts.size<16000,name+' '+(mesh.size+mesh.posts.size))
+    // Buildings of the gallery, see src/castles/inCity.js, may be finer.
+    assert.ok(mesh.size>0&&mesh.size+mesh.posts.size<(kind==='notredame'?40000:16000),name+' '+(mesh.size+mesh.posts.size))
     for(const {at,count} of [mesh,mesh.posts])for(let i=0;i<count*3;i++)assert.ok(Number.isFinite(at[i]),name)
   }
   for(const name of Object.keys(housed))assert.ok(names.has(name)&&new RegExp(paris3d.bridges).test(name),name)
@@ -174,4 +176,14 @@ test('Lisbon in 3D has its monuments, houses and ground, and loses its lower cit
   const h={x:10,z:-20,ux:.8,uz:.6,l:18,w:12,h:15,tint:.37,shape:.7,sure:1},size=(near,more)=>{const mesh=new Mesh();lisbonHouse(mesh,{...h,...more},()=>20,'northern',near);return mesh.size}
   assert.deepEqual([[1600,12],[1760,15],[1890,15],[1890,5]].map(([first,h])=>lisbonKind({first,h,l:18,w:12})),['old','pombaline','tenement','low'])
   for(const first of [1600,1760,1890]){const [far,phone,all]=[0,1,2].map(n=>size(n,{first}));assert.ok(far<=20&&far<phone&&phone<=all&&all<500,[far,phone,all].join())}
+})
+
+test('a building of the gallery stands in a city at its place, with the parts and colours of the year',()=>{
+  const draw=inCity(k=>{
+    k.using({ink:'#ffffff'},()=>k.solid([[0,0],[0,4],[4,4],[4,0]],0,5))
+    k.using({ink:'#000000',span:[1800,1900]},()=>k.solid([[8,0],[8,4],[12,4],[12,0]],0,9))
+  }),at=year=>{const mesh=new Mesh();draw(mesh,[],0,30,{centre:[100,-50],year});return mesh},high=mesh=>Math.max(...Array.from({length:mesh.count},(_,i)=>mesh.at[i*3+1]))
+  const old=at(1700),later=at(1850)
+  assert.equal(high(old),35);assert.equal(high(later),39);assert.equal(later.size,2*old.size)
+  for(let i=0;i<old.count;i++){assert.ok(old.at[i*3]>=99.9&&old.at[i*3]<=104.1&&old.at[i*3+2]>=-50.1&&old.at[i*3+2]<=-45.9);assert.equal(old.colour[i*4],255)}
 })
