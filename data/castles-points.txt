@@ -23,3 +23,5 @@ grunewald 13.26140 52.46716
 caputh 13.00020 52.34900
 glienicke 13.09535 52.41393
 koenigswusterhausen 13.62508 52.29828
+hanstein 9.94019 51.33926
+ludwigstein 9.90928 51.32168

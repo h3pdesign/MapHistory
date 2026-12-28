@@ -7,11 +7,11 @@ import {natural,raise} from './raise.js'
 import {land} from './view.js'
 
 const dem=name=>{const b=readFileSync(new URL(`../../public/castles/${name}.dem`,import.meta.url));return b.buffer.slice(b.byteOffset,b.byteOffset+b.length)}
-const buffers=()=>Object.fromEntries([['region',dem('potsdam.region')],...members.potsdam.map(c=>[c.id,dem(c.id)])])
+const buffers=(name='potsdam')=>Object.fromEntries([['region',dem(name+'.region')],...members[name].map(c=>[c.id,dem(c.id)])])
 
 test('the picture of a region asks for the castles that the worker sets into it',()=>{
-  assert.deepEqual(inRegion.potsdam,members.potsdam.map(c=>c.id));assert.ok(settle)
-  for(const c of members.potsdam)assert.equal(c.region,'potsdam')
+  assert.ok(settle);assert.deepEqual(Object.keys(inRegion),Object.keys(members))
+  for(const [name,all] of Object.entries(members)){assert.deepEqual(inRegion[name],all.map(c=>c.id));for(const c of all)assert.equal(c.region,name)}
   const [whole,...palaces]=members.potsdam
   assert.deepEqual(Object.keys(whole.since).sort(),palaces.map(c=>c.id).sort())
   for(const s of whole.sights)if(s[7])assert.ok(inRegion.potsdam.includes(s[7]),s[0][0])
@@ -19,13 +19,13 @@ test('the picture of a region asks for the castles that the worker sets into it'
   for(const words of ['float d=length(vAt.xz);','vec4 lies=max(abs(vAt.x),abs(vAt.z))<uAround*.5?texture2D(uPlan,vAt.xz/uAround*vec2(1.,-1.)+.5):vec4(0.);'])assert.ok(land.includes(words),words)
 })
 
-test('from every palace of Potsdam the others stand at their places, on land without steps',()=>{
-  for(const id of ['potsdam','cecilienhof']){
-    const here=members.potsdam.find(c=>c.id===id),laid=layOut('potsdam',id,buffers(),{small:true}),far=natural(dem(id),here.zero),ground=landOf(laid,far)
-    assert.deepEqual(laid.models.map(m=>m.id).sort(),inRegion.potsdam.filter(n=>n!==id).sort())
+test('from every castle of a region the others stand at their places, on land without steps',()=>{
+  for(const [region,id] of [['potsdam','potsdam'],['potsdam','cecilienhof'],['werra','hanstein'],['werra','ludwigstein']]){
+    const here=members[region].find(c=>c.id===id),laid=layOut(region,id,buffers(region),{small:true}),far=natural(dem(id),here.zero),ground=landOf(laid,far)
+    assert.deepEqual(laid.models.map(m=>m.id).sort(),inRegion[region].filter(n=>n!==id).sort())
     for(const m of laid.models){
       assert.ok(m.at.length/9<=90000&&m.at.every(Number.isFinite),m.id)
-      const castle=members.potsdam.find(c=>c.id===m.id),k=Math.cos((castle.spot[1]+here.spot[1])/2*Math.PI/180)
+      const castle=members[region].find(c=>c.id===m.id),k=Math.cos((castle.spot[1]+here.spot[1])/2*Math.PI/180)
       // Good to a metre in a hundred: the shape of the earth is left out here.
       assert.ok(Math.abs(m.x-(castle.spot[0]-here.spot[0])*111320*k)<Math.abs(m.x)*.01+1&&Math.abs(m.z+(castle.spot[1]-here.spot[1])*111260)<Math.abs(m.z)*.01+1,m.id)
       if(castle.survey){const own=raise(castle,dem(m.id)).ground(0,0);assert.ok(Math.abs(ground(m.x,m.z)-own-m.y)<.6,`${m.id}: ${ground(m.x,m.z)} ${own+m.y}`)}
