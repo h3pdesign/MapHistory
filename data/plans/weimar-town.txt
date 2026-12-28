@@ -12,6 +12,8 @@ x|1|1435|1800|~|Erfurter Tor||rect:11.32570,50.98075,14,12,0
 x|1|1372|1800|~|Frauentor||rect:11.32920,50.97878,14,12,0
 x|1|1333|1803|~|Jakobstor||rect:11.32970,50.98234,14,12,0
 x|1|1435|1820|~|Kegeltor||rect:11.33295,50.98170,14,12,0
+# The ditch before the wall, which gave way to the Fürstenhaus in 1774
+h|2|1435|1797|~|Town ditch|Stadtgraben|poly:11.32716,50.98225 11.32975,50.98248 11.33087,50.98265 11.33186,50.98267 11.33258,50.98241 11.33277,50.98220 11.33270,50.98220 11.33273,50.98198 11.33243,50.98232 11.33181,50.98255 11.33089,50.98253 11.32979,50.98236 11.32719,50.98213 11.32591,50.98197 11.32571,50.98130 11.32566,50.98060 11.32586,50.97999 11.32637,50.97958 11.32698,50.97923 11.32919,50.97873 11.33029,50.97857 11.33223,50.97821 11.33221,50.97808 11.33024,50.97845 11.32913,50.97861 11.32687,50.97912 11.32622,50.97950 11.32567,50.97993 11.32546,50.98059 11.32551,50.98132 11.32574,50.98208 - rect:11.331458,50.97838,84,34,93.8
 # Monuments and bridges, which the plan only names
 x|1|1857|||Goethe and Schiller Monument|Goethe-Schiller-Denkmal|rect:11.325659,50.979840,11,9,155.9
 x|1|1850|||Herder Monument|Herder-Denkmal|circle:11.32935,50.98095,4
@@ -27,7 +29,7 @@ x|2|1787|||Snake stone|Schlangenstein|circle:11.33376,50.97503,3
 
 # Trees: the park, which grew from 1778 on, the woods of today, avenues, and in the last hundred years the trees that OpenStreetMap knows
 T||1778|||grove 11||every:land;wood,forest,scrub;150;11.3300,50.9640 11.3440,50.9640 11.3440,50.9830 11.3300,50.9830
-T||1750|||grove 13||every:land;wood,forest;400;11.3340,50.9430 11.3720,50.9430 11.3720,50.9560 11.3340,50.9560
+T||1750|||grove 16||every:land;wood,forest;400;11.3340,50.9300 11.3920,50.9300 11.3920,50.9560 11.3340,50.9560
 T||1780|||grove 12||every:land;wood,forest;200;11.3550,50.9885 11.3720,50.9885 11.3720,50.9990 11.3550,50.9990
 T||1600|||grove 22||every:land;wood,forest;4000;11.3440,50.9740 11.3720,50.9740 11.3720,50.9920 11.3440,50.9920
 T||1950|||grove 14||every:land;wood,forest;300;11.3000,50.9560 11.3300,50.9560 11.3300,50.9990 11.3000,50.9990
@@ -36,8 +38,10 @@ T||1930|||wood mapped||poly:11.3000,50.9430 11.3720,50.9430 11.3720,50.9990 11.3
 T||1756||~|-7,7||road:Belvederer Allee@11.3340,50.9680,3000
 T||1830||~|-7,7||road:Tiefurter Allee
 T||1850||~|-9,9||road:Carl-August-Allee@11.3267,50.9890,500
-T||1828||~|grove 13||osm:Historischer Friedhof
-T||1870||~|grove 14||osm:Hauptfriedhof - osm:Historischer Friedhof
+T||1828||~|grove 17||osm:Historischer Friedhof
+T||1870||~|grove 18||osm:Hauptfriedhof - osm:Historischer Friedhof
 # Woods on the ground
 o|9|1600|||-||every:land;wood,forest;4000;11.3440,50.9740 11.3720,50.9740 11.3720,50.9920 11.3440,50.9920
-o|9|1732|||-||every:land;wood,forest;400;11.3340,50.9430 11.3720,50.9430 11.3720,50.9560 11.3340,50.9560
+o|9|1732|||-||every:land;wood,forest;400;11.3340,50.9300 11.3920,50.9300 11.3920,50.9560 11.3340,50.9560
+# The lawn on the square of the Gauforum
+o|9|1953||~|-||rect:11.32717,50.98529,104,48,90

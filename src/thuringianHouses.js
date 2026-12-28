@@ -20,7 +20,7 @@ const pick=(l,v)=>l[Math.floor(v*97)%l.length]
 /** What a house is, also for the test. */
 export function thuringianKind({first=1740,kind=0,h,tint=0}){
   if(kind===3)return 'shed'
-  if(kind===2)return 'hall'
+  if(kind===2&&first>1914)return 'hall'
   if(kind===4)return 'slab'
   const luck=tint*17%1
   if(first<1915)return kind===5&&luck<.45||first<1720&&h<12.5&&luck<.09?'timber':'old'
