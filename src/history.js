@@ -1516,6 +1516,11 @@ export function historyLayer(el,camera,draw,journeys,clear,routes){
     if(place.plan)openPlan(place.plan)
     else camera(...place.points,400)
   }
+  // One of the ground plans of src/plans.js, on the map of the theme.
+  async function openCityPlan(id,theme){
+    const [{cities}]=await Promise.all([import('./plans.js'),openYears(theme)]),plan=cities.find(c=>c.id===id)
+    if(visible&&plan)openPlan(plan)
+  }
   // A campaign that plays by day and hour, from its start or at one of its moments. From an earlier moment its ships sail there.
   async function openDays(id,file,voyage,moment){
     if(moment!==undefined&&days.place()?.id===voyage&&area.value===id)return days.sail(moment)
@@ -1586,7 +1591,7 @@ export function historyLayer(el,camera,draw,journeys,clear,routes){
       await wall?.()
     }
   }
-  return {render,bookmark,stop,sifting,foundRoute:()=>!!trail,wallPlace,closePages,find,openYears,openCastle,openDays,openPart,openEvent,openGallery,openHistorians,offerDays,setMap,playDays:days.open,
+  return {render,bookmark,stop,sifting,foundRoute:()=>!!trail,wallPlace,closePages,find,openYears,openCastle,openCityPlan,openDays,openPart,openEvent,openGallery,openHistorians,offerDays,setMap,playDays:days.open,
     // The buttons of another map follow, and what this one played ends.
     renewDays(){playable.clear();days.close()},offerStages,limitStages:stages.limit,home,years:span,showRoutes,showRoads,noRoutes:()=>!allRoutes.checked,noRoads:()=>!allRoads.checked,europeRoads:()=>europeRoads.checked,rails:()=>allRails.checked,ice:frost.years,moon,faiths:()=>({protestant:protestants.checked,catholic:catholics.checked}),noSmall:()=>!smallTowns.checked,noSagas,openRoutes,peek,townAt,aboutTown,route:()=>routed?.current?.about,
     setYears,only,closeCard,open(...event){visible=true;if(event[0])return openEvent(...event);if(scope.length){home();filter()}else enter()},close(){stop();halt();gallery?.close();closeOrders();visible=false;awaited=null;stages.close();days.close();offerStages(null);version++;closeCard()}}

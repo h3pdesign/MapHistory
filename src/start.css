@@ -1,6 +1,17 @@
 #start{inset:0;width:100vw;max-width:none;height:100dvh;max-height:none;margin:0;border-radius:0;background:var(--page)}
 #start[open]{display:flex;flex-direction:column}
 #start>header{flex:none;height:var(--head)}
+/* The signature belongs to the name, so the line that ends the name stands after it. */
+#start .brand:has(+.by){padding-right:0;border-right:0}
+/* The name stays where it fits. Without the back button a phone has room for it too. */
+@media(min-width:440px) and (max-width:900px),(min-width:1101px){#start .brand{font-size:21px;gap:10px}}
+@media(min-width:390px) and (max-width:439px){.atStart #start .brand{font-size:21px;gap:10px}}
+@media(max-width:360px),(min-width:901px) and (max-width:930px){#start>header{gap:7px!important}}
+#start .by{display:flex;align-items:center;gap:6px;flex:none;height:30px;margin-left:-5px;padding-right:12px;border-right:1px solid var(--line);color:var(--muted);font-size:13px;font-weight:500;white-space:nowrap;text-decoration:none}
+#start .by img{width:24px;height:24px;border-radius:50%}
+#start a.by:hover{color:var(--accent)}
+#start a.by:focus-visible{outline:2px solid var(--accent);outline-offset:4px;border-radius:4px}
+@media(max-width:900px){#start .by{padding-right:0;border-right:0}}
 #start .page{flex:1;min-height:0;overflow:auto}
 #start .wrap{width:min(1240px,100% - 48px);margin-inline:auto}
 .hero{color:#fff;background:linear-gradient(90deg,var(--hero) 0,color-mix(in srgb,var(--hero) 96.1%,transparent) 34%,color-mix(in srgb,var(--hero) 65.9%,transparent) 62%,color-mix(in srgb,var(--hero) 25.1%,transparent)),url(/start/header.webp) 60% 45%/cover var(--hero)}
@@ -360,6 +371,9 @@
 .support .primary{flex:none;height:44px;padding:0 22px}
 .support li a:hover{border-color:var(--accent);color:var(--accent)}
 .support li svg{flex:none;width:17px;height:17px;color:var(--accent)}
+#start .ask a{background:var(--fill);border-color:var(--fill);color:#fff}
+#start .ask a:hover{background:var(--accent-deep)}
+#start .ask svg{color:inherit}
 /* The yellow of Buy Me a Coffee, the same in every look, light and dark. */
 #start .coffee{display:flex;align-items:center;justify-content:center;flex:none;gap:7px;height:36px;padding:0 13px;border-radius:9px;background:#fd0;color:#16140a;font-size:13px;font-weight:650;white-space:nowrap;text-decoration:none}
 #start .coffee:hover{background:#ffe74d}
@@ -370,6 +384,8 @@
 .ways{display:grid;flex:none;gap:12px}
 #start .ways .coffee{gap:11px;height:60px;padding:0 28px;border-radius:12px;font-size:19px}
 .ways .coffee svg{width:27px;height:27px}
+#start .author>img{flex:none;width:88px;height:88px;border-radius:50%}
+#start .author>div{flex:1}
 #start footer{display:flex;flex-wrap:wrap;gap:8px 24px;padding:18px 0 34px;border-top:1px solid var(--line);font-size:12.5px;color:var(--muted)}
 #start footer p{flex:1 0 100%;margin:0;line-height:1.5}
 #start footer strong{color:var(--text);font-weight:600}

@@ -1,0 +1,127 @@
+/* The museum of archaeological sites. museum.css has the halls and plinths. Here stand the entrance, the frames and the page of a site (.seSite).
+   The ground plans lie on light paper in every colour look, as drawing.js draws them. */
+#siteMuseum{inset:0;width:100vw;height:100dvh;max-width:none;max-height:none;margin:0;border-radius:0;background:var(--surface)}
+#siteMuseum[open]{display:flex;flex-direction:column}
+#siteMuseum [hidden]{display:none!important}
+#siteMuseum>:is(header,nav,.seTools,.hallPlan){flex:none}
+#siteMuseum h1{margin:0;font-size:16px;font-weight:650;letter-spacing:-.3px}
+#siteMuseum.tabbed>header h1{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+#siteMuseum section{padding:0;border:0}
+#siteMuseum .hallHead h2{display:block}
+#siteMuseum :is(button,a,summary):focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.seTools{display:flex;flex-wrap:wrap;align-items:center;gap:8px 10px;padding:10px 20px;border-bottom:1px solid var(--line)}
+.seTools input{flex:0 1 270px;min-width:0;height:36px;padding:0 11px;border:1px solid var(--edge);border-radius:8px;background:var(--surface);font-size:13px}
+.seTools [role=status]{font-size:12.5px;color:var(--muted);font-variant-numeric:tabular-nums}
+.seKinds{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none}
+#siteMuseum .seKinds button{flex:none;height:32px;padding:0 12px;border:1px solid var(--edge);border-radius:16px;font-size:12.5px;font-weight:570}
+#siteMuseum .seKinds [aria-pressed=true]{background:var(--fill);border-color:var(--fill);color:#fff}
+.seWall{position:relative;flex:1;min-height:0;overflow:auto;overscroll-behavior:contain;background:light-dark(#ddd6c8,#15130f)}
+.seNone{margin:0;padding:60px 20px;text-align:center;color:var(--muted)}
+
+/* The entrance: a cut through the ground, with a layer for each age and the models on its edge. */
+.seDoor{color:#f8f0de;background:linear-gradient(#3b4a44,#5a6153 62%,#0000 0),linear-gradient(#7a5b3b 0 0)}
+.seDoor>div:first-child{max-width:780px;margin:auto;padding:46px 24px 8px;text-align:center}
+#siteMuseum .seDoor h2{display:block;height:auto;margin:0 0 12px;font:normal 46px/1.08 var(--serif);letter-spacing:-.9px;color:inherit;text-wrap:balance}
+.seDoor p{margin:0;font-size:16px;line-height:1.6;text-wrap:pretty}
+.seRow{display:flex;justify-content:center;align-items:end;gap:6px 34px;padding:18px 20px 0;background:linear-gradient(#0000 calc(100% - 78px),#6f8050 0 calc(100% - 72px),#5b4026 0 calc(100% - 52px),#8a6a45 0 calc(100% - 34px),#a98a5f 0 calc(100% - 22px),#6c5a48 0)}
+#siteMuseum .seRow button{flex:0 1 250px;min-width:0;flex-direction:column;justify-content:end;gap:0;height:auto;padding:0;border:0;border-radius:2px;background:none;color:#fff}
+.seRow img{display:block;width:100%;height:auto;filter:drop-shadow(0 6px 6px #0007);transition:transform .25s}
+@media(hover:hover){.seRow button:hover img{transform:translateY(-3px)}}
+.seRow span{display:grid;place-items:center;height:56px;margin-top:6px;font:normal 16px/1.15 var(--serif);text-align:center;text-shadow:0 1px 3px #000a}
+
+/* Plans under glass in thin frames of oak, old sheets in dark ones. */
+.seFrame{display:block;box-sizing:border-box;padding:6px;background:linear-gradient(135deg,#a67c4c,#6d4c2b);box-shadow:0 9px 15px -4px #0009,inset 0 0 0 1px #fff3;line-height:0}
+.seFrame img{display:block;width:calc(236px*var(--show));max-width:calc(100vw - 60px);height:auto;aspect-ratio:4/3;background:#f5edda}
+.seOldFrame{background:linear-gradient(135deg,#4d3a2a,#241a12)}
+.seOldFrame img{width:auto;height:calc(168px*var(--show));aspect-ratio:auto;object-fit:contain}
+#siteMuseum .hallWall .exhibitLabel{max-width:calc(236px*max(1,var(--show)))}
+#siteMuseum .hallFloor{--row:440px;--base:158px;--floorTone:#80684c}
+#siteMuseum .hallFloor img.seTable{width:calc(280px*var(--show));height:auto;max-width:calc(100vw - 48px);max-height:none}
+#siteMuseum .hallFloor .exhibitLabel{align-self:center;width:calc(270px*var(--stand));max-width:calc(100vw - 40px)}
+.seTable.flat{aspect-ratio:8/5;object-fit:cover;border:5px solid #6d4c2b}
+#siteMuseum .hallHead .seMap{justify-self:start;height:34px;margin-top:12px;padding:0 13px;border:1px solid color-mix(in srgb,currentColor 45%,#0000);border-radius:17px;background:none;color:inherit;font-size:12.5px;font-weight:570}
+#siteMuseum .hallHead .seMap:hover{background:color-mix(in srgb,currentColor 14%,#0000)}
+.hallHead>:is(p,.seMap){grid-column:2}
+#siteMuseum .seAbout{max-width:760px;margin:auto;padding:44px 24px 60px}
+#siteMuseum .seAbout h2{display:block;height:auto;margin:0 0 10px;font:normal 28px/1.15 var(--serif)}
+.seAbout p{margin:0 0 16px;font-size:15px;line-height:1.6}
+.seAbout small{display:block;margin-top:16px;font-size:12px;color:var(--muted)}
+.seWays{display:flex;flex-wrap:wrap;gap:8px}
+#siteMuseum .seWays button{height:auto;min-height:38px;padding:7px 14px;gap:8px;border:1px solid var(--edge);border-radius:19px;background:var(--surface);font-size:13px;font-weight:570;line-height:1.25;text-align:left}
+#siteMuseum .seWays button:hover{background:var(--tint)}
+#siteMuseum .seWays .main{background:var(--fill);border-color:var(--fill);color:#fff}
+.seWays svg{flex:none;width:16px;height:16px}
+
+/* The page of a site: the sheet on the left, its stages below, and the words beside it. */
+.seSite{display:grid;grid-template-columns:minmax(0,1fr) minmax(340px,440px);height:100%;background:var(--surface)}
+.seStand{position:relative;display:grid;grid-template-rows:minmax(0,1fr) auto;min-width:0;min-height:0;background:#f5edda}
+.seSheet{min-width:0;min-height:0;overflow:hidden;color:#5a4a3a;cursor:grab;touch-action:pan-y;user-select:none;-webkit-user-select:none}
+.seSheet:not(:has(svg)){display:grid;place-items:center;font-size:14px}
+.seSheet:active{cursor:grabbing}
+.seSheet svg{display:block;width:100%;height:100%}
+.seSheet g[data-part]{cursor:pointer}
+@media(hover:hover){.seSheet g[data-part]:hover{filter:brightness(1.13)}}
+.seSheet g.on path{stroke:#10579c;stroke-width:3}
+.seSheet text[data-part]{cursor:pointer;font:600 12.5px/1 system-ui,-apple-system,"Segoe UI",sans-serif;text-anchor:middle;fill:#33211a;stroke:#fbf6e9;stroke-width:3.5px;paint-order:stroke}
+.seSheet text.on{fill:#0f4b87}
+.seZoom{position:absolute;top:14px;left:14px;display:grid;gap:6px}
+#siteMuseum .seZoom button{width:38px;height:38px;border:1px solid #b89a63;border-radius:8px;background:#fffaf0;color:#33211a}
+.seTold{position:absolute;left:14px;bottom:100px;box-sizing:border-box;max-width:min(330px,100% - 28px);padding:11px 14px;border-radius:8px;background:#fffdf6;color:#2a211a;box-shadow:0 5px 18px #0004;pointer-events:none}
+.seTold strong{display:block;font-size:14px}
+.seTold small{font-size:12px;color:#6a5a48;font-variant-numeric:tabular-nums}
+.seTold p{margin:4px 0 0;font-size:13px;line-height:1.45}
+.seStages{display:flex;gap:6px;padding:12px 14px;overflow-x:auto;background:#e4d4ae;border-top:1px solid #c3a972;scrollbar-width:thin}
+#siteMuseum .seStages button{flex:none;height:36px;padding:0 13px;border:1px solid #b89a63;border-radius:6px;background:#fffaf0;color:#33211a;font-size:12.5px;font-variant-numeric:tabular-nums}
+#siteMuseum .seStages [aria-pressed=true]{background:#7a2a1c;border-color:#7a2a1c;color:#fff}
+.sePage{min-width:0;min-height:0;overflow:auto;overscroll-behavior:contain;padding:28px 26px 50px}
+.seKicker{margin:0 40px 4px 0;font-size:12.5px;font-weight:570;color:var(--muted)}
+#siteMuseum .sePage h2{display:block;height:auto;margin:0 40px 10px 0;font:normal 32px/1.12 var(--serif);letter-spacing:-.5px;text-wrap:balance}
+#siteMuseum .sePage h3{margin:28px 0 10px;font-size:14px;font-weight:650}
+.seLead{margin:0 0 12px;font-size:15.5px;line-height:1.6;text-wrap:pretty}
+.seSure{margin:0 0 16px}
+.seSure small{display:block;margin-top:5px;font-size:12px;color:var(--muted)}
+#siteMuseum .seModel{position:relative;display:block;width:100%;height:auto;margin-top:16px;padding:0;overflow:hidden;border:0;border-radius:8px;text-align:left}
+.seModel img{display:block;width:100%;height:auto}
+.seModel span{position:absolute;inset:auto 0 0;padding:34px 14px 11px;background:linear-gradient(#0000,#000b);color:#fff;font-size:12.5px;font-weight:450}
+.seModel strong{display:block;font-size:14.5px}
+.seChips{display:flex;flex-wrap:wrap;gap:6px}
+#siteMuseum .seChips button{height:auto;min-height:30px;padding:5px 10px;border:1px solid var(--line);border-radius:6px;background:var(--surface);font-size:12.5px;font-weight:500;line-height:1.25;text-align:left}
+#siteMuseum .seChips button:hover{background:var(--tint)}
+#siteMuseum .seChips .fresh{border-color:light-dark(#a5683a,#c98f62);box-shadow:inset 3px 0 light-dark(#a5683a,#c98f62)}
+.seEvents ol{margin:0;padding:0;list-style:none}
+.seEvents li{padding:12px 0;border-top:1px solid var(--line)}
+.seEvents small{display:block;font-size:12px;color:var(--muted);font-variant-numeric:tabular-nums}
+.seEvents strong{font-size:14px}
+.seEvents p{margin:4px 0 6px;font-size:13.5px;line-height:1.55}
+.seSource{display:flex;flex-wrap:wrap;align-items:center;gap:4px 14px;font-size:12px}
+.seSource a{color:var(--accent)}
+.seSource svg{width:12px;height:12px;vertical-align:-1px}
+#siteMuseum .seSource button{height:auto;padding:0;border:0;background:none;color:var(--accent);font-size:12px;font-weight:500}
+.seOld figure{margin:0 0 14px}
+.seOld img{display:block;max-width:100%;height:auto;max-height:300px;background:#fff}
+.seOld figcaption{margin-top:5px;font-size:12px;line-height:1.45;color:var(--muted)}
+.seNext{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:22px}
+#siteMuseum .seNext button{display:block;height:auto;padding:0;border:0;border-radius:4px;background:none;text-align:left;font-weight:450}
+.seNext img{display:block;width:100%;height:auto;border-radius:4px}
+.seNext strong{display:block;margin-top:6px;font-size:13px}
+.seNext small{font-size:12px;color:var(--muted)}
+
+@media(max-width:900px){
+  .seSite{display:block;height:auto}
+  .seStand{height:62dvh}
+  .sePage{overflow:visible;padding:22px 18px 40px}
+}
+@media(max-width:700px){
+  .seTools{padding:8px 12px}
+  .seTools input{flex:1 1 100%}
+  #siteMuseum .seDoor h2{font-size:33px}
+  .seDoor>div:first-child{padding:30px 18px 4px}
+  .seRow{display:grid;grid-template-columns:1fr 1fr;gap:4px 14px}
+  .seRow span{height:44px;font-size:14px}
+  .seFrame img{width:calc(150px*var(--show))}
+  .seOldFrame img{width:auto;height:calc(118px*var(--show))}
+  #siteMuseum .hallWall .exhibitLabel{max-width:calc(158px*max(1,var(--show)))}
+  #siteMuseum .hallFloor{--row:370px;--base:150px}
+  #siteMuseum .hallFloor img.seTable{width:calc(230px*var(--show))}
+  .hallHead>:is(p,.seMap){grid-column:1/-1}
+}
