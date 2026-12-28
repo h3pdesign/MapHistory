@@ -224,6 +224,7 @@ export const cities=[
   {id:'heidelbergcity',region:'north',name:['Heidelberg','Heidelberg'],view:[8.706,49.4115,9500],box:[8.658,49.39,8.742,49.434],span:[-480,2026],usual:1650},
   {id:'koenigsberg',region:'north',name:['Kaliningrad','Kaliningrad'],old:[[1946,'Königsberg','Königsberg']],led:true,view:[20.51,54.71,2300],box:[20.448,54.683,20.572,54.737],span:[1255,2026],usual:1800},
   {id:'hedeby',region:'nordic',name:['Hedeby','Haithabu'],view:[9.567,54.4918,7500],box:[9.5,54.468,9.63,54.526],span:[750,2026],usual:980},
+  {id:'lindholm',region:'nordic',name:['Lindholm Høje','Lindholm Høje'],note:['settings read off the model in the museum, houses assumed','Setzungen nach dem Modell im Museum, Häuser angenommen'],view:[9.9122,57.0769,90000],box:[9.9055,57.0733,9.919,57.0807],span:[400,2026],usual:900},
   {id:'dybbol',region:'nordic',name:['Dybbøl redoubts','Düppeler Schanzen'],view:[9.7545,54.9075,5000],box:[9.674,54.867,9.816,54.945],span:[1862,2026],usual:1864,days:{year:siegeYear,moments}},
   {id:'krakow',region:'eastern',name:['Kraków','Krakau'],view:[19.938,50.06,2300],box:[19.882,50.031,19.994,50.089],span:[850,2026],usual:1500},
   {id:'kyiv',region:'eastern',name:['Kyiv','Kiew'],view:[30.522,50.455,2300],box:[30.451,50.405,30.593,50.495],span:[880,2026],usual:1100},

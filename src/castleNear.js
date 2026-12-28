@@ -1,13 +1,13 @@
 import {read} from './vectorMap.js'
 import {language} from './i18n.js'
-import {castleOf,castles3d} from './castles/index.js'
+import {castleOf,castles3d,planned} from './castles/index.js'
 import {cities,planOf} from './plans.js'
 
 // Close to a castle its ground plan takes the place of the small model on the map. A picture at the edge then leads to the castle in 3D.
 let spots
-// Monasteries have no line in castles/map, they stand where their plan lies.
-const monasteries=()=>castles3d.filter(c=>c.list==='monasteries').map(three=>{const [lon,lat]=cities.find(c=>c.id===three.plan).view;return {lon,lat,names:three.name,plan:three.plan,three}})
-const load=()=>spots??=read('castles/map').then(rows=>rows.flatMap(([,dates,lon,lat,en,de,,,,plan,id=plan])=>{const three=castleOf(id);return three?[{lon,lat,names:[en,de],plan,three,from:dates[0][1]}]:[]}).concat(monasteries())).catch(error=>{spots=null;throw error})
+// Monasteries and Viking places have no line in castles/map, they stand where their plan lies.
+const others=()=>castles3d.filter(c=>c.list in planned).map(three=>{const [lon,lat]=cities.find(c=>c.id===three.plan).view;return {lon,lat,names:three.name,plan:three.plan,three}})
+const load=()=>spots??=read('castles/map').then(rows=>rows.flatMap(([,dates,lon,lat,en,de,,,,plan,id=plan])=>{const three=castleOf(id);return three?[{lon,lat,names:[en,de],plan,three,from:dates[0][1]}]:[]}).concat(others())).catch(error=>{spots=null;throw error})
 
 /** Where a castle in 3D stands on the map, the year from which the map shows it, and its ground plan, if it has one. */
 export async function castleOnMap(id){

@@ -149,6 +149,15 @@ Berlin reaches from Charlottenburg to the Reichstag, 7.8 x 3.4 km. `berlin` show
 
 Coburg is a further landscape: `coburghofgarten` shows the court garden (its small buildings are drawn in `coburghofgarten.js` itself), `ehrenburg` and `coburg` have their own pages. The script reads Bavaria's 1 m tiles for it. A new region needs an entry in `REGIONS` of the script, `members` and `inRegion`, and its own words in `src/castles.js` on how exact the land is.
 
+## Places of the Vikings
+
+`src/castles/lists/vikings.js` holds towns and burial grounds of the Viking Age. As with the monasteries their plan stands in `src/plans.js`, of any region there, and not in `data/castles.txt`. The hall "The Viking Age" takes the whole list.
+
+- `src/castles/viking.js`, `town(k,G)`: `house` (reed roof with gable, hip or down to the ground, walls of clay, staves or boards), `fence`, `lane`, `yard`, `jetty`, `ship`, `beast`, `stall`, `mound`. `THATCH` in kit.js is reed; u runs along the eaves, v up the slope.
+- Haithabu: `haithabuTown.js` sets houses along the lanes of `data/plans/hedeby.txt` by rule. The rampart in `haithabu.js` is a cross-section led along its crest (`strip`), and `land` lies lower beneath the ditch. The ground is a grid of 40 m in the file, with trees and rampart taken off the heights from space.
+- `planned` in `src/castles/index.js` names the lists whose plans stand in `src/plans.js`, the map that shows them and what their buttons say.
+- Lindholm Høje: `lindholmGraves.js` has boulders, stone settings (ship, oval, circle, triangle, square), low mounds, houses with bowed walls, a ridged field, and `spread`, which lays sand where a function is above 0. `SEEN` in `lindholm.js` holds the settings as read off a photograph of the model in the museum; `settings` turns them into metres. `land` adds the drift sand for the years 1000 to 1500, so the graves lie below the village of 1060. `data/plans/lindholm.txt` holds the same settings and houses.
+
 ## Credits
 
 The office of the state stands in `sources` by itself: Hesse free of charge and licence, named all the same; Bavaria CC BY 4.0, Mecklenburg-Vorpommern CC BY 4.0, Lower Saxony (LGLN) CC BY 4.0, Baden-Württemberg, Brandenburg, Rhineland-Palatinate and Saxony Datenlizenz Deutschland Namensnennung 2.0. Thuringia (GDI-Th) CC BY 4.0. Switzerland: name swisstopo. Czechia (ČÚZK) and Austria (BEV): CC BY 4.0. ESA WorldCover 2021 (contains modified Copernicus Sentinel data): CC BY 4.0. Scottish Public Sector LiDAR: Open Government Licence v3.0, except the point clouds of phase 2, which are non-commercial and not used. Welsh Government LiDAR 2020-2023: Open Government Licence v3.0. France: IGN, LiDAR HD, BD TOPO and BD ORTHO, Licence Ouverte 2.0.
