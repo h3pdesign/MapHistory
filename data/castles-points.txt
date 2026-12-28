@@ -30,3 +30,4 @@ cabana -82.34980 23.14690
 badliebenstein 10.36200 50.81776
 bergpark 9.40500 51.31500 wilhelmshoehe
 herkules 9.39328 51.31612 wilhelmshoehe
+lyngvig 8.10364 56.04972
