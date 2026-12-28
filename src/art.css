@@ -115,7 +115,7 @@
 .modelAbout summary{margin-top:8px;cursor:pointer}
 .modelAbout p{max-width:640px;margin:8px auto 0;text-align:left}
 .onWall.light .artModel{--on:light-dark(#22201c,#fff)}
-#art .modelEnd{display:none}
+#art .modelEnd,#art:has(.artModel.whole) .closeDetail{display:none}
 .artModel.whole{position:fixed;inset:0;z-index:6;grid-template-rows:minmax(0,1fr) auto;padding:16px 16px max(14px,env(safe-area-inset-bottom));background:radial-gradient(ellipse 60% 75% at 50% 42%,#fff3d82e,#0000),color-mix(in oklab,var(--wall),#000 42%)}
 .whole .modelRoom{height:auto}
 .whole .modelAbout{display:none}
