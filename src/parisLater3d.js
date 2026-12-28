@@ -47,6 +47,7 @@ export const parisLater3d={
     'Eiffel Tower':['eiffel',330,tower,{at:[2.29449982,48.85826067],stages:[[1937,312],[1957,318],[2000,321],[2022,324]]}],
     'Louvre':['louvre',44,measured,{at:[2.3372,48.8607]}],
     'Notre-Dame':['notredame',96,models['Notre-Dame'][2],{at:[2.34991,48.85297],stages:[[2019,96],[2025,66]]}],
+    'Sacré-Cœur':['sacrecoeur',91,null,{at:[2.343029,48.886672],stages:[[1896,45],[1912,83]]}],
     'Palais de la Cité':['palais',28,null,{ridge:24}],
     'Panthéon':['church',83,null,{axis:115,towers:[],ridge:27,round:true,dome:[2.34604,48.84622,12.2,83]}],
     'Halle au Blé':['rotunda',38],

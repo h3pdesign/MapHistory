@@ -4,10 +4,11 @@ import {parisian} from './parisModels.js'
 import {inCity} from './castles/inCity.js'
 import {tower} from './castles/eiffeltower.js'
 import {palace} from './castles/louvre.js'
+import {basilica} from './castles/sacrecoeur.js'
 import {cathedral} from './castles/notredameChurch.js'
 
 // The great buildings of Paris since 1789, for src/parisLater3d.js: simple bodies on the outline of the plan. Heights come from the
-// survey of today or from the owners of the buildings, the parts between are estimated. The Eiffel Tower, the Louvre and Notre-Dame are those of the castles.
+// survey of today or from the owners of the buildings, the parts between are estimated. The Eiffel Tower, the Louvre, Notre-Dame and Sacré-Cœur are those of the castles.
 const STONE='limestone',GLASS=[.47,.56,.6],STEEL=[.62,.65,.66],DARK=[.3,.27,.25],WHITE=[.86,.86,.84]
 const spot=(f,a,b)=>{const [x,,z]=put(f,a,b,0);return [x,z]},grow=(f,s)=>[-f.l/2-s,f.l/2+s,-f.w/2-s,f.w/2+s]
 // A round roof of glass or zinc along a, between two gables.
@@ -21,7 +22,7 @@ const tall=(m,part,y,h,ink,roof,kind=WINDOWS,bay=3.4,storey=3.5)=>extrude(m,part
 export const laterParis={
   ...parisian,
   // Drawn as in the gallery of castles. The Louvre comes without its small ornaments; the pyramid is whole.
-  eiffel:inCity(k=>tower(k,{light:true})),louvre:inCity(palace,s=>s.loose!==true||s.span[0]===1989),notredame:inCity(k=>cathedral(k,{fine:false})),
+  eiffel:inCity(k=>tower(k,{light:true})),louvre:inCity(palace,s=>s.loose!==true||s.span[0]===1989),notredame:inCity(k=>cathedral(k,{fine:false})),sacrecoeur:inCity(k=>basilica(k,{small:true})),
   // Outlines with a roof of their own; more.at: a turret over the front stands there.
   palais:(m,parts,h,y,o)=>{parisian.palace(m,parts,o.ridge||h,y,{...o,ridge:o.ridge});if(o.centre){const {x,z}={x:o.centre[0],z:o.centre[1]};drum(m,x,z,3.2,3,y+18,y+h-13,STONE,8,ARCADE,8,1);drum(m,x,z,3.4,1.6,y+h-13,y+h-8,'slate',8);drum(m,x,z,1.5,1.5,y+h-8,y+h-5,STONE,8);drum(m,x,z,1.7,0,y+h-5,y+h,'slate',8)}},
   triumph:(m,parts,h,y)=>{
