@@ -15,10 +15,22 @@ const aarhusCredits={
 const xml = s => s.replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;')
 const doc = body => '<?xml version="1.0" encoding="UTF-8"?><kml xmlns="http://www.opengis.net/kml/2.2"><Document>'+body+'</Document></kml>'
 
-// The sheets of the landscapes in America and France, by region.
+// The sheets of the landscapes built by scripts/regional_maps.py, by region.
 const loc='Library of Congress, Geography and Map Division. Georeferenced. '
 const usgs='US Geological Survey, public domain. Cropped and reprojected.'
+const baedeker=name=>'Karl Baedeker, '+name+'. Public domain. Internet Archive. Georeferenced.'
 const landscapeCredits={
+  giza:'Survey of Egypt, 1:50,000, War Office 1927. '+loc+'https://www.loc.gov/item/2008624907/',
+  cairo:'Survey of Egypt, 1:50,000, War Office 1928. '+loc+'https://www.loc.gov/item/2008624907/',
+  'cairo/1920':'Survey of Egypt, General map of Cairo, 1920. '+loc+'https://www.loc.gov/item/2009580102/',
+  aswan:'Survey of Egypt, 1:100,000, Aswan 1940. '+loc+'https://www.loc.gov/item/2009580316/',
+  alexandria:baedeker('Egypt and the Sudan, 1908'),thebes:baedeker('Egypt and the Sudan, 1908'),athens:baedeker('Greece, 1909'),vesuvius:baedeker('Southern Italy and Sicily, 1912'),
+  caura:'Alexander von Humboldt, Carte du Rio Caura, 1813. Public domain. Biblioteka Jagiellonska, Krakow. Georeferenced.',
+  mexico:'Map of the Valley of Mexico, plates to Humboldt, Political Essay on the Kingdom of New Spain, London 1811. Public domain. Internet Archive. Georeferenced.',
+  quito:'J. B. Menten, 1875, in Whymper, Travels amongst the Great Andes of the Equator, 1892. Public domain. Internet Archive. Georeferenced.',
+  troy:'Graves and Spratt, 1840, Emile Burnouf, 1879, in Schliemann, Ilios, 1880. Public domain. Internet Archive. Georeferenced.',
+  berlin:'Geoportal Berlin. Datenlizenz Deutschland Zero 2.0.',
+  leipzig:'Landesamt fuer Geobasisinformation Sachsen (GeoSN). Datenlizenz Deutschland Namensnennung 2.0 https://www.govdata.de/dl-de/by-2-0',
   'francisco/1859':'US Coast Survey, Entrance to San Francisco Bay, 1859. '+loc+'https://www.loc.gov/item/2006635241/',
   'newyork/1775':'John Montresor, Plan de New-York, Le Rouge, Paris 1777. '+loc+'https://www.loc.gov/item/gm71000988/',
   'saintmichel/cassini':'Cassini, Carte générale de la France. Archives nationales / IGN. Reprojected.',

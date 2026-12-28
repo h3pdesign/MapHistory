@@ -259,6 +259,7 @@ The main sources are:
 | NASA, [Lunar Reconnaissance Orbiter](https://astrogeology.usgs.gov/search/map/moon_lro_lroc_wac_global_morphology_mosaic_100m) and [image library](https://images.nasa.gov/) | Pictures and heights of [the Moon](docs/moon.md), photographs of the flights | Public domain |
 | [Library of Congress](https://www.loc.gov/pictures/) and H. Vissering, [Zeppelin](https://www.gutenberg.org/ebooks/32570), 1922 | Photographs of [the Zeppelins](docs/zeppelins.md) | Public domain or no known restrictions |
 | [US Geological Survey](https://www.usgs.gov/), [Library of Congress](https://www.loc.gov/maps/), [IGN](https://geoservices.ign.fr/) and Archives nationales | Old maps of [landscapes in America and France](docs/regional-maps.md#landscapes-in-america-and-france) | Public domain, [Licence Ouverte 2.0](https://www.etalab.gouv.fr/licence-ouverte-open-licence/) |
+| [Library of Congress](https://www.loc.gov/maps/), [Internet Archive](https://archive.org/), [Geoportal Berlin](https://gdi.berlin.de/), GeoSN Saxony and Biblioteka Jagiellońska | Old maps of [Egypt, Germany, Humboldt's places and excavations](docs/regional-maps.md#landscapes-in-egypt-and-germany-humboldts-places-and-excavations) | Public domain, dl-de/zero-2-0, dl-de/by-2-0 |
 | Copernicus Sentinel-2 | Satellite pictures of the same landscapes | Contains modified Copernicus Sentinel data 2023–2025 |
 | [Natural Earth](https://www.naturalearthdata.com/) | Coasts, rivers, land cover | Public domain |
 
