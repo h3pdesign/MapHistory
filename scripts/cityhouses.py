@@ -661,13 +661,16 @@ class Town:
         return houses
 
     def listed(self, put):
-        """Houses that a script of the city has already read and dated, each as {ring in degrees, tall, first, last, sure, kind, rise}: tall is the
+        """Houses that a script of the city has already read and dated, each as {ring in degrees, tall, first, last, sure, kind, rise, along}: tall is the
         height of the walls, kind the kind of house, 0 to 7, for the file that draws them. Returns the ground of all."""
         ground = []
         for house in self.list:
             shape = shapely.make_valid(self.flat(Polygon(house['ring'])))
             self.sure, self.kind = house['sure'], house.get('kind', 0)
             for x, z, ux, uz, long, broad in self.split(shape):
+                # A house in a row lies along its street, whichever side is longer.
+                if 'along' in house and abs(ux * house['along'][0] + uz * house['along'][1]) < .7:
+                    ux, uz, long, broad = -uz, ux, broad, long
                 put(x, z, ux, uz, long, broad, house['tall'], house['first'], house.get('last'), .2, house.get('rise'))
             ground.append(shape)
         self.sure = 0
@@ -823,7 +826,15 @@ class Town:
         return (lon - self.lon0) * self.k, (self.lat0 - lat) * METRES
 
     def wood(self, region):
-        """The trees that a survey measured around the castles of a region (src/castles/region.js). Two thirds of them are enough here."""
+        """The trees that a survey measured around the castles of a region (src/castles/region.js). Two thirds of them are enough here.
+        With "mapped" the single trees and rows of trees that OpenStreetMap knows today."""
+        if region == 'mapped':
+            for row in self.plan.layers['land'][0]:
+                if row['class'] in ('tree', 'tree_row'):
+                    shape = self.flat(shapely.from_wkb(row['geometry']))
+                    spots = [shape] if shape.geom_type == 'Point' else [shape.interpolate(at) for at in np.arange(0, shape.length, 9)]
+                    yield from ((p.x, p.y, self.random.uniform(8, 13)) for p in spots)
+            return
         script = f"""
             import {{readFileSync}} from 'node:fs'
             const {{members,layOut}}=await import('./src/castles/region.js'),dem=n=>{{const b=readFileSync(`public/castles/${{n}}.dem`);return b.buffer.slice(b.byteOffset,b.byteOffset+b.length)}},all=members['{region}']

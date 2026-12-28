@@ -13,7 +13,8 @@ shows its ground built on; within the years between two plans its street decides
 today are read from the colour of their blocks: in the whole town from the first plan, and in the valley of the Asbach, which was cleared for
 the Gauforum from 1937 on, also from the second. After 1925 the year is a guess from the use, the size and the district.
 sure: 0 stands today and on one of the plans, 1 stands today, the year is estimated, 2 gone, drawn on a plan
-kind: 0 by year and size, 1 public building, 2 hall or shop, 3 shed, garage or garden house, 4 slab, 5 farm or village house, 6 church
+kind: 0 by year and size, 1 public building, 2 hall or shop, 3 shed, garage or garden house, 4 slab, 5 farm or village house, 6 church,
+7 like 0, in a row with its neighbours, with the direction of the row as `along`: to the east and to the south
 """
 import hashlib
 import json
@@ -150,7 +151,7 @@ HALLS = ('Gewerbe und Industrie', 'Wirtschaft oder', 'Handel', 'Sport', 'Hallenb
 SMALL = ('Freizeit', 'Garage', 'Überdachung', 'Versorgung', 'Entsorgung', 'Carport', 'Schutzhütte', 'Gewächs', 'Betriebsgebäude', 'Pump', 'nicht zu spezifizieren')
 SKIP = ('Tiefgarage', 'Schornstein', 'Funkmast', 'Wasserbehälter', 'Solar', 'Zuschauer', 'Silo', 'turm')
 
-out, standing, counts = [], [], {}
+out, standing, rows, counts = [], [], [], {}
 for feature in json.loads((sources / 'weimar_alkis.geojson').read_text())['features']:
     own = feature['properties']
     use, storeys, street = own['funktion'], own.get('anzahlgs'), (own.get('lagebeztxt') or '').rstrip('0123456789 abcdefghijk-/').strip()
@@ -227,8 +228,35 @@ for feature in json.loads((sources / 'weimar_alkis.geojson').read_text())['featu
         else:
             height = min(12, tall * .72) if tall and tall > 4 else 3.2 if area < 70 else 6.2
         rise = 0 if flat_ or kind == 4 or kind in (2, 3) and first > 1950 and (area > 260 or 'Garage' in use) or kind == 1 and first > 1955 else None
+        if kind == 0:
+            rows.append((len(out), shape))
         out.append({'ring': np.round(ring, 6).tolist(), 'tall': round(height, 1), 'first': first, 'sure': sure, 'kind': kind, 'rise': rise})
         counts[sure, first // 25 * 25] = counts.get((sure, first // 25 * 25), 0) + 1
+
+# Houses that share a wall with their neighbours face the street with the other sides.
+tree, points, owners, weights = shapely.STRtree([s for _, s in rows]), [], [], []
+for i, (_, shape) in enumerate(rows):
+    for part in shapely.get_parts(shape):
+        if part.geom_type == 'Polygon':
+            c = np.array(shapely.geometry.polygon.orient(part).exterior.coords)
+            d = np.diff(c, axis=0)
+            size = np.hypot(*d.T)
+            for a, e, n in zip(c, d, size):
+                for t in (.25, .5, .75) if n > 1 else ():
+                    points.append(a + e * t + np.array([e[1], -e[0]]) / n * .7)
+                    owners.append(i)
+                    weights.append((e[1] / n, -e[0] / n, n / 3))
+owners, weights = np.array(owners), np.array(weights)
+hit = np.zeros(len(points), bool)
+at, other = tree.query(shapely.points(points), predicate='within')
+hit[at[other != owners[at]]] = True
+beside = np.bincount(owners[hit], weights[hit, 2], len(rows))
+turn = np.exp(2j * np.arctan2(weights[hit, 1], weights[hit, 0])) * weights[hit, 2]
+axis = np.angle(np.bincount(owners[hit], turn.real, len(rows)) + 1j * np.bincount(owners[hit], turn.imag, len(rows))) / 2
+for i, (k, shape) in enumerate(rows):
+    if beside[i] > .16 * shape.length:
+        out[k] |= {'kind': 7, 'along': [round(float(np.cos(axis[i])), 3), round(float(-np.sin(axis[i])), 3)]}
+print(sum(h['kind'] == 7 for h in out), 'houses in rows')
 
 # What is gone. A house of today, with some room for the error of the plans, takes its ground.
 today = shapely.STRtree(standing)

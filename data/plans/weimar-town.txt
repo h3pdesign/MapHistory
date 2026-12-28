@@ -1,0 +1,43 @@
+# What the 3D view of Weimar shows beyond its plan (weimar.txt), for the years 1775 to today. scripts/cityhouses.py reads it; see
+# lisbon-town.txt and dresden-town.txt for the kinds. The houses come from the land register of Thuringia and from the plans of 1840, 1894
+# and 1925, see scripts/weimartown.py.
+x|||||||houses
+
+# The palace after the fire of 6 May 1774, and while it was rebuilt from 1789 on
+x|1|1775|1788||Burnt ruin of the palace|Brandruine des Schlosses|osm:Stadtschloss
+x|1|1789|1802||Palace being rebuilt|Schloss im Wiederaufbau|osm:Stadtschloss
+# Towers and gates of the town wall. As buildings they keep their model when the year changes
+x|1|1450||~|Kasseturm||circle:11.325992,50.981889,15
+x|1|1435|1800|~|Erfurter Tor||rect:11.32570,50.98075,14,12,0
+x|1|1372|1800|~|Frauentor||rect:11.32920,50.97878,14,12,0
+x|1|1333|1803|~|Jakobstor||rect:11.32970,50.98234,14,12,0
+x|1|1435|1820|~|Kegeltor||rect:11.33295,50.98170,14,12,0
+# Monuments and bridges, which the plan only names
+x|1|1857|||Goethe and Schiller Monument|Goethe-Schiller-Denkmal|rect:11.325659,50.979840,11,9,155.9
+x|1|1850|||Herder Monument|Herder-Denkmal|circle:11.32935,50.98095,4
+x|1|1875|||Monument to Grand Duke Charles Augustus|Carl-August-Denkmal|circle:11.33181,50.97870,8
+x|2|1922|1936||March Dead Monument|Denkmal der Märzgefallenen|circle:11.32490,50.97070,11
+x|2|1946|||March Dead Monument, rebuilt|Denkmal der Märzgefallenen, wiedererrichtet|circle:11.32490,50.97070,11
+x|1|1654||~|Star Bridge|Sternbrücke|rect:11.333700,50.980345,66,8,104
+x|1|1900||~|Kegel Bridge|Kegelbrücke|rect:11.333412,50.981974,40,11,74
+x|2|1876||~|Railway viaduct over the Ilm|Eisenbahnviadukt über die Ilm|rect:11.343572,50.987262,167,9.4,177
+x|2|1778||~|Borkenhäuschen||rect:11.333387,50.975993,7,5,30
+x|2|1784||~|Artificial ruin|Künstliche Ruine|rect:11.33330,50.97555,14,5,20
+x|2|1787|||Snake stone|Schlangenstein|circle:11.33376,50.97503,3
+
+# Trees: the park, which grew from 1778 on, the woods of today, avenues, and in the last hundred years the trees that OpenStreetMap knows
+T||1778|||grove 11||every:land;wood,forest,scrub;150;11.3300,50.9640 11.3440,50.9640 11.3440,50.9830 11.3300,50.9830
+T||1750|||grove 13||every:land;wood,forest;400;11.3340,50.9430 11.3720,50.9430 11.3720,50.9560 11.3340,50.9560
+T||1780|||grove 12||every:land;wood,forest;200;11.3550,50.9885 11.3720,50.9885 11.3720,50.9990 11.3550,50.9990
+T||1600|||grove 22||every:land;wood,forest;4000;11.3440,50.9740 11.3720,50.9740 11.3720,50.9920 11.3440,50.9920
+T||1950|||grove 14||every:land;wood,forest;300;11.3000,50.9560 11.3300,50.9560 11.3300,50.9990 11.3000,50.9990
+T||1785|||wood mapped||poly:11.3318,50.9640 11.3440,50.9640 11.3440,50.9830 11.3318,50.9830
+T||1930|||wood mapped||poly:11.3000,50.9430 11.3720,50.9430 11.3720,50.9990 11.3000,50.9990 - poly:11.3318,50.9640 11.3440,50.9640 11.3440,50.9830 11.3318,50.9830
+T||1756||~|-7,7||road:Belvederer Allee@11.3340,50.9680,3000
+T||1830||~|-7,7||road:Tiefurter Allee
+T||1850||~|-9,9||road:Carl-August-Allee@11.3267,50.9890,500
+T||1828||~|grove 13||osm:Historischer Friedhof
+T||1870||~|grove 14||osm:Hauptfriedhof - osm:Historischer Friedhof
+# Woods on the ground
+o|9|1600|||-||every:land;wood,forest;4000;11.3440,50.9740 11.3720,50.9740 11.3720,50.9920 11.3440,50.9920
+o|9|1732|||-||every:land;wood,forest;400;11.3340,50.9430 11.3720,50.9430 11.3720,50.9560 11.3340,50.9560
