@@ -19,10 +19,10 @@ final class RemoteTests: XCTestCase {
         add(item)
     }
     /// Walks the focus to an element. Long lists load their rows late, so it follows `direction` until the element exists.
-    private func focus(_ element:XCUIElement,_ direction:XCUIRemote.Button,in app:XCUIApplication,line:UInt=#line) {
+    private func focus(_ element:XCUIElement,_ direction:XCUIRemote.Button,in app:XCUIApplication,steps:Int=35,line:UInt=#line) {
         let current=app.descendants(matching:.any).matching(NSPredicate(format:"hasFocus == true")).firstMatch
         XCTAssertTrue(current.waitForExistence(timeout:30),"Nothing has the focus",line:line)
-        for _ in 0..<35 {
+        for _ in 0..<steps {
             guard element.exists else {remote.press(direction);continue}
             if element.hasFocus {return}
             // While a page scrolls, nothing may have the focus for a moment.
@@ -2172,7 +2172,7 @@ final class RemoteTests: XCTestCase {
         remote.press(.select)
         XCTAssertTrue(app.otherElements["engineStage"].waitForExistence(timeout:30))
         remote.press(.menu)
-        XCTAssertTrue(app.buttons["engine benz-engine"].waitForExistence(timeout:10))
+        XCTAssertTrue(app.buttons["engine watt-engine"].waitForExistence(timeout:10))
         sleep(1)
         remote.press(.menu)
         XCTAssertTrue(cover.waitForExistence(timeout:20))
@@ -2234,7 +2234,7 @@ final class RemoteTests: XCTestCase {
         XCTAssertTrue(app.buttons["engineFull"].hasFocus)
         remote.press(.menu)
         // Below lies the wall, where the engines stand first.
-        XCTAssertTrue(app.buttons["engine benz-engine"].waitForExistence(timeout:10))
+        XCTAssertTrue(app.buttons["engine watt-engine"].waitForExistence(timeout:10))
         sleep(1)
         XCTAssertTrue(app.buttons["engine watt-engine"].hasFocus)
         snapshot("The wall with the engines")
@@ -2482,6 +2482,7 @@ final class RemoteTests: XCTestCase {
         let app=launch("history",["-region","9"])
         let browse=app.buttons["Inventions, inventors, specials"]
         XCTAssertTrue(app.buttons["Map"].waitForExistence(timeout:20))
+        XCTAssertTrue(browse.waitForExistence(timeout:20))
         focus(browse,.down,in:app)
         remote.press(.select)
         let first=app.buttons.matching(NSPredicate(format:"identifier BEGINSWITH 'invention '")).firstMatch
@@ -3258,7 +3259,7 @@ final class RemoteTests: XCTestCase {
 
     func testPrivacy() {
         let app=launch("")
-        focus(app.buttons["privacy"],.down,in:app)
+        focus(app.buttons["privacy"],.down,in:app,steps:80)
         remote.press(.select)
         XCTAssertTrue(app.staticTexts["Privacy policy"].waitForExistence(timeout:10))
         snapshot("Privacy")

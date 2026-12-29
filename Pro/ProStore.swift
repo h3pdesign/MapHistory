@@ -162,16 +162,13 @@ enum ProText {
         let name,detail:[String]
         var id:String {icon}
     }
-    // The Mac and Apple TV apps name only each other, and the app for iPhone, iPad and Apple Vision Pro names all.
     #if os(iOS) || os(visionOS)
     private static let tools=["Import and export","Import und Export"]
-    private static let family=["One purchase for iPhone, iPad, Vision Pro, Mac and Apple TV, for the whole family","Ein Kauf für iPhone, iPad, Vision Pro, Mac und Apple TV, für die ganze Familie"]
-    static let lead=["Battles and cities in 3D. One purchase for all your devices. No subscription.","Schlachten und Städte in 3D. Ein Kauf für alle deine Geräte. Kein Abo."]
     #else
     private static let tools=["Import and export on the Mac","Import und Export auf dem Mac"]
-    private static let family=["One purchase for Mac and Apple TV, for the whole family","Ein Kauf für Mac und Apple TV, für die ganze Familie"]
-    static let lead=["Battles and cities in 3D. One purchase for Mac and Apple TV. No subscription.","Schlachten und Städte in 3D. Ein Kauf für Mac und Apple TV. Kein Abo."]
     #endif
+    private static let family=["One purchase for iPhone, iPad, Vision Pro, Mac and Apple TV, for the whole family","Ein Kauf für iPhone, iPad, Vision Pro, Mac und Apple TV, für die ganze Familie"]
+    static let lead=["Battles and cities in 3D. One purchase for all your devices. No subscription.","Schlachten und Städte in 3D. Ein Kauf für alle Geräte. Kein Abo."]
     static let features=[
         Feature(icon:"flag.2.crossed",name:["Battles in 3D","Schlachten in 3D"],detail:["From Trafalgar to Sedan, on real terrain and at sea","Von Trafalgar bis Sedan, auf echtem Gelände und auf See"]),
         Feature(icon:"building.columns",name:["Cities in 3D","Städte in 3D"],detail:["Walk around ancient Rome and Athens","Das antike Rom und Athen aus der Nähe"]),
