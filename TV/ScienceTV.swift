@@ -114,8 +114,8 @@ struct ScienceData: Decodable, Sendable {
     var field:String {didSet {find()}}
     var culture:String {didSet {find()}}
     var words="" {didSet {if words != oldValue {find()}}}
-    /// Periods that show all their entries.
-    var whole:Set<Int>=[]
+    /// The rooms with what was found.
+    private(set) var wing=MuseumData.Wing(halls:[])
     private(set) var found:[Int]=[]
     private(set) var open:Int?
     /// The entry whose card takes the focus again, and the one that the timeline points at.
@@ -136,8 +136,9 @@ struct ScienceData: Decodable, Sendable {
         let parts=Self.plain(words).split(separator:" ")
         found=data.entries.indices.filter { i in
             let e=data.entries[i]
-            return (field.isEmpty || e.field==field) && (culture.isEmpty || e.culture==culture) && parts.allSatisfy { texts[i].contains($0) }
+            return (field.isEmpty || (field=="atoms" ? e.atom==true:e.field==field)) && (culture.isEmpty || e.culture==culture) && parts.allSatisfy { texts[i].contains($0) }
         }
+        wing=ScienceHalls.wing(found,data,field:field)
     }
     var filtered:Bool {!field.isEmpty || !culture.isEmpty || !words.trimmingCharacters(in:.whitespaces).isEmpty}
     /// The entries before and after the open one.
@@ -159,7 +160,6 @@ struct ScienceTV: View {
     @State private var book:ScienceBook?
     @AppStorage("languageDE") private var de=Lang.preferred
     @FocusState private var focused:String?
-    private static let first=10
     private var tr:Lang {Lang(de:de)}
     init(start:ScienceStart) {_book=State(initialValue:ScienceData.shared.map { ScienceBook($0,start) })}
     var body: some View {
@@ -179,7 +179,7 @@ struct ScienceTV: View {
         let data=book.data
         return VStack(alignment:.leading,spacing:16) {
             HStack(alignment:.firstTextBaseline,spacing:24) {
-                Text(tr("Science and discoveries","Wissenschaft und Entdeckungen")).font(.story(48))
+                Text(tr("Science and discoveries","Wissenschaft und Entdeckungen")).font(.story(48)).lineLimit(1).minimumScaleFactor(0.7)
                 Text(book.found.count==1 ? tr("1 entry","1 Eintrag"):tr("\(book.found.count) entries","\(book.found.count) Einträge")).font(.small).foregroundStyle(Color.quiet).accessibilityIdentifier("scienceCount")
                 Spacer()
                 NavigationLink(value:Destination.laboratory(book.field.isEmpty ? nil:book.field)) {Label(tr("Laboratory","Labor"),systemImage:"flask")}.buttonStyle(.tv(.prominent)).accessibilityIdentifier("laboratory")
@@ -191,7 +191,7 @@ struct ScienceTV: View {
             ScrollView(.horizontal) {
                 HStack(spacing:10) {
                     Button(tr("All fields","Alle Gebiete")) {book.field=""}.buttonStyle(.tv(on:book.field.isEmpty)).accessibilityIdentifier("field all")
-                    ForEach(data.fields,id:\.id) { field in
+                    ForEach(data.halls,id:\.id) { field in
                         Button {book.field=field.id} label: {Label(tr(field.name),systemImage:ScienceData.symbols[field.id] ?? "lightbulb")}.buttonStyle(.tv(on:book.field==field.id)).accessibilityIdentifier("field "+field.id)
                     }
                 }.padding(.horizontal,90).padding(.vertical,12)
@@ -202,68 +202,47 @@ struct ScienceTV: View {
                 SearchField(prompt:tr("Name, thing or place","Name, Sache oder Ort"),text:$book.words).frame(width:560)
                 NavigationLink(value:Destination.museum("cultures")) {Label(tr("Halls of the cultures","Säle der Kulturen"),systemImage:"building.columns")}.buttonStyle(.tv).accessibilityIdentifier("cultures")
             }.frame(maxWidth:.infinity,alignment:.leading).focusSection()
-            ScrollViewReader { scroll in
-                ScrollView {
-                    LazyVStack(alignment:.leading,spacing:26) {
-                        TimeLine(book:book,tr:tr).focused($focused,equals:"time")
-                        about(book)
-                        if book.found.isEmpty {Hint(text:tr("Nothing fits these filters.","Zu diesen Filtern passt nichts."))}
-                        ForEach(data.periods.indices,id:\.self) {period($0,book)}
-                    }.padding(.horizontal,90).padding(.top,6).padding(.bottom,70)
-                }.padding(.horizontal,-90).focusSection()
-                .onChange(of:book.open) { _,now in
-                    guard now==nil else {return}
-                    let last="entry \(book.last)",shown=visible(book.last,book)
-                    if shown {scroll.scrollTo(last,anchor:.center)}
-                    // The card takes the focus once the overview is there again.
-                    Task {
-                        try? await Task.sleep(for:.milliseconds(80))
-                        focused=shown ? last:"time"
-                    }
-                }
-            }
+            Halls(wing:book.wing,tr:tr,pick:.init { key in if let i=Int(key.dropFirst(6)) {book.visit(i)} },shown:book.open.map { "entry \($0)" }) {
+                VStack(alignment:.leading,spacing:26) {
+                    TimeLine(book:book,tr:tr).focused($focused,equals:"time")
+                    if !book.filtered {FieldDoors(book:book,tr:tr)}
+                    about(book)
+                    if book.found.isEmpty {Hint(text:tr("Nothing fits these filters.","Zu diesen Filtern passt nichts."))}
+                }.padding(.horizontal,90).padding(.top,6).padding(.bottom,26)
+            }.padding(.horizontal,-90)
         }.padding(.horizontal,90).padding(.top,50)
     }
-    private func own(_ p:Int,_ book:ScienceBook)->(all:[Int],shown:[Int]) {
-        let period=book.data.periods[p],all=book.found.filter { period.from...period.to ~= book.data.entries[$0].year }
-        return (all,book.filtered || book.whole.contains(p) || all.count<=Self.first+2 ? all:Array(all.prefix(Self.first)))
-    }
-    private func visible(_ i:Int,_ book:ScienceBook)->Bool {book.data.periods.indices.contains { own($0,book).shown.contains(i) }}
     @ViewBuilder private func about(_ book:ScienceBook)->some View {
         if let field=book.data.fields.first(where:{ $0.id==book.field }) {
             About(name:field.name,text:field.text,links:field.links+[.init(to:"#history?inventions",name:["Gallery of inventions","Galerie der Erfindungen"])],tr:tr)
         }
         if let culture=book.data.cultures.first(where:{ $0.id==book.culture }) {About(name:culture.name,text:culture.text,links:culture.links,tr:tr)}
     }
-    @ViewBuilder private func period(_ p:Int,_ book:ScienceBook)->some View {
-        let (all,shown)=own(p,book),period=book.data.periods[p]
-        if !all.isEmpty {
-            VStack(alignment:.leading,spacing:16) {
-                HStack(alignment:.firstTextBaseline,spacing:20) {
-                    Text(tr(period.name)).font(.story(34)).accessibilityAddTraits(.isHeader)
-                    Text(tr(period.dates)).font(.system(size:20)).foregroundStyle(Color.quiet)
+}
+
+/// The plan of the house: a door for each field and one for the atoms, in the colour of its hall.
+private struct FieldDoors: View {
+    let book:ScienceBook
+    let tr:Lang
+    var body: some View {
+        VStack(alignment:.leading,spacing:14) {
+            Text(tr("Ten halls","Zehn Säle")).font(.story(34)).accessibilityAddTraits(.isHeader)
+            LazyVGrid(columns:Array(repeating:GridItem(.flexible(),spacing:18),count:5),spacing:18) {
+                ForEach(book.data.halls,id:\.id) { hall in
+                    let count=book.data.entries.count { hall.id=="atoms" ? $0.atom==true:$0.field==hall.id },wall=Color(hex:ScienceHalls.shared?.fields[hall.id]?.first ?? hall.tone)
+                    Button {book.field=hall.id} label: {
+                        HStack(spacing:18) {
+                            Image(systemName:ScienceData.symbols[hall.id] ?? "lightbulb").font(.system(size:38)).frame(width:56)
+                            VStack(alignment:.leading,spacing:3) {
+                                Text(tr(hall.name)).font(.system(size:25,weight:.semibold)).lineLimit(1).minimumScaleFactor(0.7)
+                                Text(tr("\(count) entries","\(count) Einträge")).font(.system(size:19)).opacity(0.85)
+                            }
+                            Spacer(minLength:0)
+                        }.foregroundStyle(.white).padding(.horizontal,18).frame(height:120).background(LinearGradient(colors:[wall.mix(with:.white,by:0.08),wall.mix(with:.black,by:0.2)],startPoint:.top,endPoint:.bottom))
+                    }.buttonStyle(CoverButton()).accessibilityLabel(tr(hall.name)).accessibilityIdentifier("door "+hall.id)
                 }
-                Text(tr(period.text)).font(.system(size:22)).foregroundStyle(Color.quiet)
-                LazyVGrid(columns:Array(repeating:GridItem(.flexible(),spacing:22,alignment:.top),count:5),alignment:.leading,spacing:22) {
-                    ForEach(shown,id:\.self) { i in
-                        Button {book.visit(i)} label: {card(i,book.data)}.buttonStyle(CoverButton()).focused($focused,equals:"entry \(i)").id("entry \(i)")
-                            .accessibilityLabel(tr(book.data.entries[i].name)+", "+tr(book.data.entries[i].when)).accessibilityIdentifier("entry \(i)")
-                    }
-                }.focusSection()
-                if shown.count<all.count {Button(tr("Show all \(all.count)","Alle \(all.count) zeigen")) {book.whole.insert(p)}.buttonStyle(.tv).accessibilityIdentifier("all \(p)")}
             }
-        }
-    }
-    private func card(_ i:Int,_ data:ScienceData)->some View {
-        let e=data.entries[i],tone=Color(hex:data.field(e).tone)
-        return VStack(alignment:.leading,spacing:0) {
-            EntryPicture(entry:e,data:data,size:480).frame(maxWidth:.infinity).frame(height:190).clipped()
-            VStack(alignment:.leading,spacing:6) {
-                HStack(spacing:8) {Image(systemName:data.symbol(e));Text(tr(e.when)).monospacedDigit()}.font(.system(size:18,weight:.semibold)).foregroundStyle(tone)
-                Text(tr(e.name)).font(.system(size:21,weight:.semibold)).lineLimit(3,reservesSpace:true).minimumScaleFactor(0.85)
-                Text(e.people.isEmpty ? tr(e.place):e.people.map { tr($0) }.joined(separator:", ")).font(.system(size:18)).foregroundStyle(Color.quiet).lineLimit(1)
-            }.multilineTextAlignment(.leading).padding(16).frame(maxWidth:.infinity,alignment:.leading)
-        }
+        }.focusSection()
     }
 }
 
@@ -386,9 +365,8 @@ private struct EntryPage: View {
                     Text("\(at+1) / \(order.count)").font(.small).monospacedDigit().foregroundStyle(Color.quiet)
                 }.focusSection()
                 Group {
-                    if let picture=e.picture {
-                        DrawingImage(file:picture,size:1000,ground:.tint)
-                    }else {EntryPicture(entry:e,data:data,size:1000)}
+                    if let look=ScienceHalls.look(i) {OnTheWall(look:look,wall:Color(hex:ScienceHalls.shared?.fields[e.field]?.first ?? "#53655c"),size:1000)}
+                    else {EntryPicture(entry:e,data:data,size:1000)}
                 }.frame(width:720,height:e.picture != nil && e.drawing != nil ? 500:640).clipShape(RoundedRectangle(cornerRadius:18))
                 if let credit=e.credit {Text(tr("Picture: ","Bild: ")+credit+(e.free==true ? " · "+tr("Public domain","Gemeinfrei"):"")).font(.system(size:17)).foregroundStyle(Color.quiet).lineLimit(2)}
                 // The simplified drawing explains the machine that the picture shows.

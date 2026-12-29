@@ -12,15 +12,15 @@ struct ArtStart: Hashable {
     var depth:String?
 }
 
-/// Works and people chosen by period and words, as src/art.js does it on the website.
+/// Works in their halls and people by their periods, chosen by words, as src/art.js does it on the website.
 @MainActor @Observable final class ArtWall {
     struct Entry:Identifiable,Sendable {let item:ArtItem;let words:String;var id:String {item.id}}
     @ObservationIgnored private var entries:[String:[Entry]]=[:]
     private(set) var found:[ArtItem]=[]
-    private(set) var periods:[(id:String,name:[String])]=[]
+    /// The halls with what was found.
+    private(set) var wing=MuseumData.Wing(halls:[])
     private(set) var ready=false
-    var mode="works" {didSet {if mode != oldValue {period="";query="";filter()}}}
-    var period="" {didSet {filter()}}
+    var mode="works" {didSet {if mode != oldValue {query="";filter()}}}
     var query="" {didSet {if query != oldValue {filter()}}}
     /// The work or person that is open. Without one the wall shows.
     private(set) var current:ArtItem?
@@ -57,8 +57,9 @@ struct ArtStart: Hashable {
             }
             return Entry(item:item,words:Archive.normalize(words.joined(separator:" ")))
         }
-        let works=data.works.map { ($0,order[data.person($0.by)?.period ?? ""] ?? 0) }.sorted { ($0.1,$0.0.year)<($1.1,$1.0.year) }
-        var made=["works":works.map { entry(.work($0.0)) }]
+        // In the order of the halls.
+        let byId=Dictionary(uniqueKeysWithValues:data.works.map { ($0.id,$0) }),works=(ArtHalls.shared?.halls ?? []).flatMap(\.works).compactMap { byId[$0] }
+        var made=["works":works.map { entry(.work($0)) }]
         made["atelier"]=made["works"]?.filter { entry in Atelier.all.contains { "work "+$0.id==entry.id } }
         made["depth"]=made["works"]?.filter { entry in DepthData.shared?.lessons.contains { "work "+$0.id==entry.id }==true }
         for kind in ["artist","musician"] {
@@ -67,9 +68,8 @@ struct ArtStart: Hashable {
         return made
     }
     private func filter() {
-        let all=entries[mode] ?? [],used=Set(all.map(\.item.period))
-        periods=ArtData.periods.filter { used.contains($0.id) }
-        found=all.filter { (period.isEmpty || $0.item.period==period) && Archive.matches($0.words,query) }.map(\.item)
+        found=(entries[mode] ?? []).filter { Archive.matches($0.words,query) }.map(\.item)
+        wing=ArtHalls.wing(found)
     }
     func open(_ item:ArtItem) {
         if let current {trail.append(current)}
@@ -103,8 +103,6 @@ struct ArtTV: View {
     @State private var listener=Listener()
     @Environment(Pages.self) private var pages
     @AppStorage("languageDE") private var de=Lang.preferred
-    @FocusState private var focused:String?
-    @State private var last:String?
     private var tr:Lang {Lang(de:de)}
     private static let modes:[(id:String,name:[String])]=[("works",["Artworks","Kunstwerke"]),("artist",["Artists","Künstler"]),("atelier",["At the easel","An der Staffelei"]),("depth",["Into the depth","In die Tiefe"]),("musician",["Musicians","Musiker"])]
 
@@ -152,53 +150,16 @@ struct ArtTV: View {
             }.focusSection()
             // Made anew after a page. Kept out of sight, these buttons would no longer report their focus to VoiceOver.
             .id(wall.current==nil)
-            HStack(spacing:12) {
-                Button(tr("All periods","Alle Epochen")) {wall.period=""}.buttonStyle(.tv(on:wall.period.isEmpty))
-                ForEach(wall.periods,id:\.id) { period in
-                    Button(tr(period.name)) {wall.period=period.id}.buttonStyle(.tv(on:wall.period==period.id))
-                }
-            }.focusSection().id(wall.current==nil)
-            ScrollViewReader { scroll in
-                ScrollView {
-                    if wall.ready,wall.found.isEmpty {
-                        Text(tr("Nothing found. Try another name or period.","Nichts gefunden. Versuchen Sie einen anderen Namen oder Zeitraum.")).font(.copy).foregroundStyle(Color.quiet).padding(.top,40)
-                    }
-                    let works=["works","atelier","depth"].contains(wall.mode)
-                    LazyVGrid(columns:Array(repeating:GridItem(.flexible(),spacing:28,alignment:.top),count:works ? 5:7),alignment:.leading,spacing:28) {
-                        ForEach(wall.periods,id:\.id) { period in
-                            let items=wall.found.filter { $0.period==period.id }
-                            if !items.isEmpty {
-                                SwiftUI.Section {
-                                    ForEach(items) { item in
-                                        Button {
-                                            if wall.mode=="atelier",case .work(let work)=item {last=item.id;wall.easel=Atelier.of(work.id)}
-                                            else if wall.mode=="depth",case .work(let work)=item {last=item.id;wall.inside=DepthData.of(work.id)}
-                                            else {wall.open(item)}
-                                        } label: {ArtTile(item:item,tr:tr)}
-                                            .buttonStyle(CoverButton()).focused($focused,equals:item.id).id(item.id)
-                                            .accessibilityLabel(tr(item.name)+", "+item.line(tr)).accessibilityIdentifier(item.id)
-                                    }
-                                } header: {Text(tr(period.name)).font(.story(34)).padding(.top,14).accessibilityAddTraits(.isHeader)}
-                            }
-                        }
-                    }.padding(.horizontal,90).padding(.top,6).padding(.bottom,60)
-                }.padding(.horizontal,-90).focusSection()
-                .onChange(of:wall.easel?.id ?? wall.inside?.id) { _,now in
-                    guard now==nil,wall.current==nil,let last else {return}
-                    Task {
-                        try? await Task.sleep(for:.milliseconds(80))
-                        focused=last
-                    }
-                }
-                .onChange(of:wall.current?.id) { before,now in
-                    guard now==nil,let before,wall.found.contains(where:{ $0.id==before }) else {return}
-                    scroll.scrollTo(before,anchor:.center)
-                    // The tile takes the focus once the wall is there again.
-                    Task {
-                        try? await Task.sleep(for:.milliseconds(80))
-                        focused=before
-                    }
-                }
+            if wall.ready,wall.found.isEmpty {
+                Text(tr("Nothing found. Try another name.","Nichts gefunden. Versuchen Sie einen anderen Namen.")).font(.copy).foregroundStyle(Color.quiet).padding(.top,40)
+                Spacer()
+            }else {
+                Halls(wing:wall.wing,tr:tr,pick:.init { key in
+                    guard let item=wall.found.first(where:{ $0.id==key }) else {return}
+                    if wall.mode=="atelier",case .work(let work)=item {wall.easel=Atelier.of(work.id)}
+                    else if wall.mode=="depth",case .work(let work)=item {wall.inside=DepthData.of(work.id)}
+                    else {wall.open(item)}
+                },shown:wall.current?.id ?? (wall.easel?.id ?? wall.inside?.id).map { "work "+$0 }).id(wall.mode).padding(.horizontal,-90)
             }
         }.padding(.horizontal,90).padding(.top,50)
     }
@@ -245,7 +206,8 @@ private struct ArtTile: View {
         }else {
             VStack(alignment:.leading,spacing:4) {
                 Color.tint.aspectRatio(1.25,contentMode:.fit).overlay {
-                    if let picture=item.picture {DrawingImage(file:picture.file,size:640,ground:.tint)}
+                    if let look=ArtHalls.look(item) {ZStack {ArtHalls.wall(item);DrawingImage(file:look.picture,size:640,ground:.clear).padding(look.cut==true ? 12:0)}}
+                    else if let picture=item.picture {DrawingImage(file:picture.file,size:640,ground:.tint)}
                 }.clipShape(RoundedRectangle(cornerRadius:10))
                 Text(tr(item.name)).font(.system(size:22,weight:.semibold)).lineLimit(2,reservesSpace:true).multilineTextAlignment(.leading).padding(.top,6)
                 Text(item.line(tr)).font(.system(size:19)).foregroundStyle(Color.quiet).lineLimit(1)
@@ -283,7 +245,7 @@ private struct ArtPage: View {
             HStack(alignment:.top,spacing:60) {
                 VStack(alignment:.leading,spacing:10) {
                     if let picture=item.picture {
-                        DrawingImage(file:picture.file,size:1400).frame(maxWidth:.infinity,maxHeight:.infinity)
+                        ArtPicture(item:item,file:picture.file,size:1400).frame(maxWidth:.infinity,maxHeight:.infinity).clipShape(RoundedRectangle(cornerRadius:18))
                             .accessibilityElement().accessibilityLabel(tr("Picture: ","Bild: ")+tr(item.name))
                         Text(picture.by.credit(tr)).font(.system(size:20)).foregroundStyle(Color.quiet)
                         if item.borrowed {Text(tr("This picture shows a work, not the person.","Das Bild zeigt ein Werk, nicht die Person.")).font(.system(size:20)).foregroundStyle(Color.quiet)}
@@ -433,6 +395,21 @@ private struct ArtPage: View {
     }
 }
 
+/// A work as it hangs or stands in its hall, large. People have their portrait.
+private struct ArtPicture: View {
+    let item:ArtItem
+    let file:String
+    let size:Int
+    /// The wall behind it.
+    var ground=true
+    var body: some View {
+        if let look=ArtHalls.look(item) {
+            if ground {OnTheWall(look:look,wall:ArtHalls.wall(item),size:size)}
+            else {HallFrame(frame:look.frame) {DrawingImage(file:look.large ?? look.picture,size:size,ground:.clear).aspectRatio(look.ratio,contentMode:.fit)}}
+        }else {DrawingImage(file:file,size:size,ground:.clear).padding(ground ? 44:0).background {if ground {ArtHalls.wall(item)}}}
+    }
+}
+
 /// One picture after the other on the whole screen.
 private struct ArtSlides: View {
     @Bindable var wall:ArtWall
@@ -444,10 +421,10 @@ private struct ArtSlides: View {
     }
     private func show(_ item:ArtItem)->some View {
         ZStack(alignment:.bottom) {
-            Color(hex:"#101413")
+            ArtHalls.wall(item).mix(with:.black,by:0.45)
             HStack(spacing:0) {
                 ZStack {
-                    if let picture=item.picture {DrawingImage(file:picture.file,size:2000,ground:.clear).id(item.id).transition(.opacity)}
+                    if let picture=item.picture {ArtPicture(item:item,file:picture.file,size:2000,ground:false).id(item.id).transition(.opacity)}
                     else {Initials(item:item,size:420)}
                 }.frame(maxWidth:.infinity,maxHeight:.infinity).padding(50).animation(.easeInOut(duration:0.8),value:item.id)
                     .accessibilityElement().accessibilityLabel(tr("Picture: ","Bild: ")+tr(item.name))
@@ -480,7 +457,7 @@ private struct ArtSlides: View {
         // Long texts stay longer.
         .task(id:"\(wall.playing) \(item.id)") {
             guard wall.playing else {return}
-            if wall.slides.count>1,let next=wall.slides[(wall.slide+1)%wall.slides.count].picture {_=await Drawings.read(next.file,2000)}
+            if wall.slides.count>1,let next=wall.slides[(wall.slide+1)%wall.slides.count].picture {_=await Drawings.read(ArtHalls.look(wall.slides[(wall.slide+1)%wall.slides.count])?.large ?? next.file,2000)}
             try? await Task.sleep(for:.seconds(5+0.045*Double(tr(item.text).count)))
             if !Task.isCancelled {wall.turn(1)}
         }

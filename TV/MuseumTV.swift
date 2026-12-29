@@ -15,7 +15,12 @@ struct MuseumData: Decodable, Sendable {
         let at:[Double]?
         let wide:Double?
         let years:[Int]?
+        /// What a page that opens it itself knows it by, and its height in a hall.
+        var key:String?=nil
+        var high:Double?=nil
     }
+    /// What does not stand on show lies in drawers.
+    struct Drawer:Decodable,Sendable {let name:[String];let items:[Item]}
     struct Quote:Decodable,Sendable {let text,from:[String]}
     /// A way to another page of the app.
     struct Link:Decodable,Sendable {let name,go:[String];var note:[String]?=nil}
@@ -40,6 +45,7 @@ struct MuseumData: Decodable, Sendable {
         /// The battles of a war in their order.
         let course:[Fight]?
         let consuls:Bool?
+        var drawers:[Drawer]?=nil
         /// The rows of the hall, from the wall to the showcase.
         var rows:[[Item]] {[hanging,standing,coins,others].map { $0 ?? [] }}
     }
@@ -53,6 +59,13 @@ struct MuseumData: Decodable, Sendable {
         /// Of the halls of the cultures: what their gates show, and the wings before and after.
         var wall:String?=nil,frieze:String?=nil,picture:String?=nil
         var count:[String]?=nil,next:[String]?=nil
+        /// What stands at the entrance.
+        var front:[Item]?=nil
+        /// At most five things without a background from all over the halls, for the entrance.
+        var sample:[Item] {
+            let all=halls.flatMap { ($0.standing ?? []).filter { $0.picture != nil && $0.frame==nil } }
+            return all.count<4 ? []:(0..<5).map { all[$0*(all.count-1)/4] }
+        }
     }
     struct Room:Decodable,Sendable {let kind,path:String;let at:[Double]?;let name,text:[String]?}
     struct Pattern:Decodable,Sendable,Identifiable {let id,path:String;let name,about:[String];let rooms:[Room]}
@@ -193,13 +206,21 @@ struct MuseumTV: View {
     }
 }
 
-struct Halls: View {
+struct Halls<Top:View>: View {
     let wing:MuseumData.Wing
     let tr:Lang
     var start:Int?=nil
+    /// Set by a page that shows itself what is chosen.
+    var pick:HallPick?=nil
+    /// The key of what that page shows. When it closes, this has the focus again.
+    var shown:String?=nil
     /// The way from the last hall into the wings beside this one.
     var beside:[(name:[String],icon:String,enter:()->Void)]=[]
+    /// What stands above the halls and scrolls with them.
+    @ViewBuilder let top:Top
     @FocusState private var focused:String?
+    /// What takes the focus next: its hall, its row and its place there.
+    @State private var target:HallSpot?
     /// A hall must not have the same id as its button above, or the page scrolls to the button.
     private struct Room:Identifiable {let index:Int;var id:String {"room \(index)"}}
     var body: some View {
@@ -219,10 +240,10 @@ struct Halls: View {
             }.scrollIndicators(.hidden).focusSection()
             ScrollView {
                 LazyVStack(alignment:.leading,spacing:0) {
+                    top
                     if let text=wing.text {
                         VStack(alignment:.leading,spacing:8) {
-                            if let title=wing.title {Text(tr(title)).font(.story(38))}
-                            Text(tr(text)).font(.system(size:26)).foregroundStyle(Color.quiet).frame(maxWidth:1400,alignment:.leading)
+                            Entrance(wing:wing,text:text,pick:pick,tr:tr).padding(.horizontal,-90)
                             if let ways=wing.ways {MuseumLinks(links:ways,tr:tr).padding(.top,10)}
                             if let starts=wing.starts {
                                 Flow(spacing:12) {
@@ -231,7 +252,7 @@ struct Halls: View {
                             }
                         }.padding(.horizontal,90).padding(.bottom,26)
                     }
-                    ForEach(wing.halls.indices.map(Room.init)) { room in HallView(hall:wing.halls[room.index],frieze:wing.frieze,number:room.index+1,tr:tr,focused:$focused) }
+                    ForEach(wing.halls.indices.map(Room.init)) { room in HallView(hall:wing.halls[room.index],frieze:wing.frieze,number:room.index+1,tr:tr,pick:pick,target:target,focused:$focused) }
                     if !beside.isEmpty {
                         HStack(spacing:16) {
                             ForEach(beside.indices,id:\.self) { i in Button(action:beside[i].enter) {Label(tr(beside[i].name),systemImage:beside[i].icon)}.buttonStyle(.tv).accessibilityIdentifier("beside \(i+1)") }
@@ -247,6 +268,86 @@ struct Halls: View {
                 reader.scrollTo(start-1,anchor:.leading)
                 reader.scrollTo(Room(index:start-1).id,anchor:.top)
             }
+            .onChange(of:shown) { before,now in
+                guard now==nil,let before,let spot=wing.spot(before) ?? target else {return}
+                // What was pressed itself still has its place on the screen.
+                let away=focused != spot.focus && target != spot
+                target=spot
+                Task {
+                    if away {
+                        reader.scrollTo(Room(index:spot.hall).id,anchor:.center)
+                        try? await Task.sleep(for:.milliseconds(200))
+                    }
+                    try? await Task.sleep(for:.milliseconds(80))
+                    focused=spot.focus
+                }
+            }
+            .onChange(of:focused) { _,now in if let now,let spot=HallSpot(focus:now) {target=spot} }
+        }
+    }
+}
+extension Halls where Top==EmptyView {
+    init(wing:MuseumData.Wing,tr:Lang,start:Int?=nil,pick:HallPick?=nil,shown:String?=nil,beside:[(name:[String],icon:String,enter:()->Void)]=[]) {
+        self.init(wing:wing,tr:tr,start:start,pick:pick,shown:shown,beside:beside) {EmptyView()}
+    }
+}
+/// Where something stands: the hall and the place in it from 0, and the row, which is that of the drawer from 10 on.
+struct HallSpot: Equatable {
+    let hall,row,place:Int
+    var focus:String {"\(hall+1) \(row) \(place)"}
+    init(hall:Int,row:Int,place:Int) {self.hall=hall;self.row=row;self.place=place}
+    init?(focus:String) {
+        let parts=focus.split(separator:" ").compactMap { Int($0) }
+        guard parts.count==3 else {return nil}
+        self.init(hall:parts[0]-1,row:parts[1],place:parts[2])
+    }
+}
+extension MuseumData.Wing {
+    func spot(_ key:String)->HallSpot? {
+        for (h,hall) in halls.enumerated() {
+            for (r,row) in hall.rows.enumerated() {if let i=row.firstIndex(where:{ $0.key==key }) {return .init(hall:h,row:r,place:i)}}
+            for (d,drawer) in (hall.drawers ?? []).enumerated() {if let i=drawer.items.firstIndex(where:{ $0.key==key }) {return .init(hall:h,row:10+d,place:i)}}
+        }
+        return nil
+    }
+}
+
+/// The band at the entrance of a museum in the colour of its walls: its name, what it is about and some of what it holds.
+private struct Entrance: View {
+    let wing:MuseumData.Wing
+    let text:[String]
+    let pick:HallPick?
+    let tr:Lang
+    var body: some View {
+        let wall=Color(hex:wing.wall ?? wing.halls.first?.wall ?? "#33403c"),front=wing.front ?? [],sample=front.isEmpty ? wing.sample:[]
+        VStack(spacing:16) {
+            if let title=wing.title {Text(tr(title)).font(.story(52)).accessibilityAddTraits(.isHeader)}
+            Text(tr(text)).font(.system(size:26)).lineSpacing(4).opacity(0.94).frame(maxWidth:1350).fixedSize(horizontal:false,vertical:true)
+            if !front.isEmpty,let pick {
+                ScrollView(.horizontal) {
+                    HStack(alignment:.bottom,spacing:26) {
+                        ForEach(front.indices,id:\.self) { i in
+                            Button {pick.open(front[i].key ?? "")} label: {Exhibit(item:front[i],row:1,tr:tr)}.buttonStyle(ExhibitButton())
+                                .accessibilityLabel(tr(front[i].name)).accessibilityIdentifier("front \(i+1)")
+                        }
+                    }.padding(.horizontal,90).padding(.vertical,16)
+                }.scrollIndicators(.hidden).scrollClipDisabled().focusSection()
+            }else if !sample.isEmpty {
+                HStack(alignment:.bottom,spacing:0) {
+                    ForEach(sample.indices,id:\.self) { i in
+                        let ratio=sample[i].ratio ?? 0.7
+                        DrawingImage(file:sample[i].picture ?? "",size:640,ground:.clear).frame(width:min(300,230*ratio),height:min(230,300/ratio)).shadow(color:.black.opacity(0.45),radius:10,y:6).frame(maxWidth:.infinity)
+                    }
+                }.padding(.horizontal,150).padding(.top,14).accessibilityHidden(true)
+                Rectangle().fill(.white.opacity(0.2)).frame(height:3).padding(.horizontal,150).padding(.top,-16)
+            }
+        }
+        .multilineTextAlignment(.center).foregroundStyle(.white).padding(.vertical,34).frame(maxWidth:.infinity)
+        .background {
+            ZStack {
+                LinearGradient(colors:[wall.mix(with:.white,by:0.04),wall.mix(with:.black,by:0.34)],startPoint:.top,endPoint:.bottom)
+                RadialGradient(colors:[.white.opacity(0.16),.clear],center:.init(x:0.5,y:0.3),startRadius:0,endRadius:900)
+            }
         }
     }
 }
@@ -257,7 +358,11 @@ private struct HallView: View {
     let frieze:String?
     let number:Int
     let tr:Lang
+    var pick:HallPick?=nil
+    var target:HallSpot?=nil
     @FocusState.Binding var focused:String?
+    /// The drawer that is pulled out.
+    @State private var pulled:Int?
     var body: some View {
         VStack(alignment:.leading,spacing:22) {
             HStack(alignment:.firstTextBaseline,spacing:20) {
@@ -265,6 +370,9 @@ private struct HallView: View {
                 Text(tr(hall.title)).font(.story(42)).accessibilityAddTraits(.isHeader)
                 if let dates=hall.dates {Text(tr(dates)).font(.small).opacity(0.8).monospacedDigit()}
                 Spacer()
+                if let id=hall.id,let enter=pick?.enter {
+                    Button {enter(id)} label: {Label(tr("Enter","Eintreten"),systemImage:"arrow.right")}.buttonStyle(.tv).accessibilityIdentifier("enter "+id)
+                }
                 if hall.consuls==true {
                     NavigationLink(value:Destination.lineage(.init(view:"consuls"))) {Label(tr("Consuls year by year","Konsuln Jahr für Jahr"),systemImage:"list.bullet")}.buttonStyle(.tv).focused($focused,equals:"\(number) consuls")
                 }
@@ -294,6 +402,16 @@ private struct HallView: View {
             }
             if let links=hall.links {MuseumLinks(links:links,tr:tr).padding(.horizontal,90)}
             ForEach(hall.rows.indices,id:\.self) { row in if !hall.rows[row].isEmpty {shelf(row,hall.rows[row])} }
+            if let drawers=hall.drawers,!drawers.isEmpty {
+                Flow(spacing:14) {
+                    ForEach(drawers.indices,id:\.self) { d in
+                        Button {pulled=pulled==d ? nil:d} label: {
+                            HStack(spacing:12) {Image(systemName:pulled==d ? "chevron.down":"archivebox");Text(tr(drawers[d].name));Text(tr.number(drawers[d].items.count)).opacity(0.7).monospacedDigit()}
+                        }.buttonStyle(.tv(on:pulled==d)).accessibilityIdentifier("drawer \(number) \(d+1)")
+                    }
+                }.padding(.horizontal,90).focusSection()
+                if let pulled,drawers.indices.contains(pulled) {shelf(10+pulled,drawers[pulled].items).background(.black.opacity(0.18)).id("drawer \(pulled)")}
+            }
             if let doors=hall.doors {Doors(doors:doors,tr:tr).padding(.horizontal,90)}
             if let books=hall.books {BookShelf(books:books,tr:tr)}
         }
@@ -302,16 +420,28 @@ private struct HallView: View {
         .background {LinearGradient(colors:[Color(hex:hall.wall).mix(with:.white,by:0.06),Color(hex:hall.wall).mix(with:.black,by:0.22)],startPoint:.top,endPoint:.bottom)}
     }
     private func shelf(_ row:Int,_ items:[MuseumData.Item])->some View {
-        ScrollView(.horizontal) {
+        ScrollViewReader { reader in ScrollView(.horizontal) {
             LazyHStack(alignment:.bottom,spacing:row==1 ? 30:40) {
                 ForEach(items.indices,id:\.self) { i in
                     let key="\(number) \(row) \(i)"
-                    NavigationLink(value:items[i].page) {Exhibit(item:items[i],row:row,tr:tr)}
-                        .buttonStyle(ExhibitButton()).focused($focused,equals:key)
-                        .accessibilityLabel(([items[i].name]+items[i].lines).map { tr($0) }.joined(separator:", ")).accessibilityIdentifier("exhibit "+(items[i].go[0]=="piece" ? items[i].go.last ?? "":items[i].go[1]))
+                    Group {
+                        if let pick,let own=items[i].key {Button {pick.open(own)} label: {Exhibit(item:items[i],row:min(row,10),tr:tr)}}
+                        else {NavigationLink(value:items[i].page) {Exhibit(item:items[i],row:row,tr:tr)}}
+                    }
+                        .buttonStyle(ExhibitButton()).focused($focused,equals:key).id(i)
+                        .accessibilityLabel(([items[i].name]+items[i].lines).map { tr($0) }.joined(separator:", ")).accessibilityIdentifier(items[i].key ?? "exhibit "+(items[i].go[0]=="piece" ? items[i].go.last ?? "":items[i].go[1]))
                 }
             }.frame(height:Exhibit.shelf(items,row),alignment:.bottom).padding(.horizontal,90).padding(.vertical,24)
         }.scrollIndicators(.hidden).scrollClipDisabled().padding(.vertical,-12).focusSection()
+        .onChange(of:target) {
+            // The page led on to something further along the row.
+            guard let target,target.hall==number-1,target.row==row,focused != target.focus else {return}
+            reader.scrollTo(target.place,anchor:.center)
+        } }
+        .onChange(of:target) {
+            guard let target,target.hall==number-1,target.row>=10 else {return}
+            pulled=target.row-10
+        }
     }
 }
 
@@ -449,12 +579,13 @@ private struct Course: View {
     private func won(_ his:Bool)->String {his ? tr("Napoleon wins","Napoleon siegt"):tr("The Allies win","Die Verbündeten siegen")}
     private func dot(_ his:Bool)->some View {Circle().fill(his ? Color(hex:"#d9a93a"):.white).strokeBorder(Color(hex:"#26241f"),lineWidth:3).frame(width:22,height:22)}
 }
-private struct Exhibit: View {
+struct Exhibit: View {
     let item:MuseumData.Item
     let row:Int
     let tr:Lang
     /// Pictures of any shape take about the same area, and no figure is much taller than its neighbours.
     static func height(_ item:MuseumData.Item,_ row:Int)->Double {
+        if let high=item.high {return high}
         let ratio=item.ratio ?? 0.7
         if item.go[0]=="castle" {return row==0 ? 264:300}
         return switch row {
@@ -466,41 +597,30 @@ private struct Exhibit: View {
     }
     /// The height of a whole row with frames and names. A lazy row would take that of its first piece, and taller ones would cover the text above.
     static func shelf(_ items:[MuseumData.Item],_ row:Int)->CGFloat? {
-        row==3 ? nil:(items.map { height($0,row)+(row==0 ? ($0.frame=="scroll" ? 68:$0.frame==nil ? 0:32):row==1 ? 46:0) }.max() ?? 0)+(row==0 && items.first?.go[0]=="castle" ? 285:175)
+        row==3 ? nil:(items.map { height($0,row)+(row==0 ? ($0.frame=="scroll" ? 68:$0.frame=="mat" ? 58:$0.frame==nil ? 0:32):row==1 ? 46:0) }.max() ?? 0)+(row==0 && items.first?.go[0]=="castle" ? 285:175)
     }
     var body: some View {
         let told=["battle","astronomer","writer"].contains(item.go[0]),ratio=item.ratio ?? 0.7,figure=item.go[0]=="order",animal=item.go[0]=="animal",part=row==0 && item.go[0]=="castle"
         let high=Self.height(item,row),wide=max(row==3 ? 260:200,min(item.go[0]=="battle" ? 680:480,high*ratio+(item.frame==nil ? 0:36)))
         VStack(spacing:0) {
-            if row<3 {
+            if row != 3 {
                 if let sheet=item.sheet,let piece=SlaveTradePiece.all.first(where:{ $0.id==sheet }) {
                     FigureSheet(piece:piece,tr:tr,small:true).padding(16).frame(width:high*ratio,height:high,alignment:.topLeading).clipped()
                         .foregroundStyle(Color(hex:"#22252a")).background {PaperDrawing.paper.shadow(color:.black.opacity(0.4),radius:8,y:6)}
                 }else if let picture=item.picture {
-                    framed(DrawingImage(file:picture,size:640,ground:.clear).frame(width:high*ratio,height:high))
+                    HallFrame(frame:item.frame) {DrawingImage(file:picture,size:640,ground:.clear).frame(width:high*ratio,height:high)}
                 }else {
                     Text(tr(item.name).prefix(1)).font(.story(110)).foregroundStyle(.white.opacity(0.55)).frame(width:row==0 ? high*ratio:170,height:row==0 ? high:230).background(.white.opacity(0.08),in:UnevenRoundedRectangle(topLeadingRadius:85,topTrailingRadius:85))
                 }
                 if row==1 {
                     // The plinth, or the floor below the feet of a figure
-                    Rectangle().fill(LinearGradient(colors:[Color(hex:"#e6e0d3"),Color(hex:"#b9b1a0")],startPoint:.top,endPoint:.bottom)).frame(width:animal || ["battle","castle","city"].contains(item.go[0]) ? high*ratio*0.92:figure ? 190:150,height:figure || animal || ["castle","city"].contains(item.go[0]) ? 14:46)
+                    Rectangle().fill(LinearGradient(colors:[Color(hex:"#e6e0d3"),Color(hex:"#b9b1a0")],startPoint:.top,endPoint:.bottom)).frame(width:animal || ["battle","castle","city","model"].contains(item.go[0]) ? high*ratio*0.92:figure ? 190:150,height:figure || animal || ["castle","city"].contains(item.go[0]) ? 14:46)
                 }
             }
             VStack(spacing:3) {
                 Text(tr(item.name)).font(.system(size:22,weight:.semibold)).lineLimit(2)
                 ForEach(item.lines.indices,id:\.self) { Text(tr(item.lines[$0])).font(.system(size:18)).opacity(0.85).lineLimit(part && $0==0 ? 7:told && $0==item.lines.count-1 ? 3:2,reservesSpace:part ? $0==0:told && $0==item.lines.count-1) }
             }.multilineTextAlignment(.center).minimumScaleFactor(0.85).padding(.top,14).padding(.horizontal,8).padding(.bottom,10).frame(width:max(wide,230)).frame(minHeight:row==3 ? 76:112,alignment:.top)
-        }
-    }
-    @ViewBuilder private func framed(_ picture:some View)->some View {
-        switch item.frame {
-        case "scroll": picture.padding(.horizontal,16).padding(.vertical,34).background(LinearGradient(colors:[Color(hex:"#8a7a4e"),Color(hex:"#6f6340")],startPoint:.top,endPoint:.bottom)).overlay(alignment:.bottom) {Capsule().fill(Color(hex:"#2a1c12")).frame(height:12).padding(.horizontal,-10)}.shadow(radius:8,y:6)
-        case nil: picture.shadow(color:.black.opacity(0.35),radius:9,y:6)
-        // A simplified drawing on a panel of pale card.
-        case "card": picture.padding(14).background(LinearGradient(colors:[Color(hex:"#f7f3e8"),Color(hex:"#e6dfce")],startPoint:.topLeading,endPoint:.bottomTrailing),in:RoundedRectangle(cornerRadius:4)).shadow(color:.black.opacity(0.35),radius:9,y:6)
-        case let frame?:
-            let tone=frame=="gilt" ? "#b8924a":frame=="walnut" ? "#5b3a22":frame=="plan" ? "#4a3826":frame=="panel" ? "#8f6c34":"#1d1d1d"
-            picture.background(Color(hex:"#f4ecd8")).padding(4).background(Color(hex:tone).mix(with:.black,by:0.35)).padding(12).background(LinearGradient(colors:[Color(hex:tone).mix(with:.white,by:0.18),Color(hex:tone)],startPoint:.topLeading,endPoint:.bottomTrailing)).shadow(color:.black.opacity(0.45),radius:10,y:8)
         }
     }
 }

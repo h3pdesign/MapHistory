@@ -154,6 +154,10 @@ struct ShipData: Decodable, Sendable {
     private(set) var found:[ShipData.Ship]=[]
     /// The ships found, in groups or in one row, as `order` has it.
     private(set) var parts:[WallPart<ShipData.Ship>]=[]
+    /// The halls with the ships found.
+    private(set) var wing=MuseumData.Wing(halls:[])
+    /// Whether the halls can show the choice. Another order, stories, bands of guns and periods belong to the gallery.
+    var suits:Bool {order=="kind" && period.isEmpty && guns.isEmpty && !stories}
     /// The tile that was pressed last.
     var pressed:String?
     private(set) var ready=false
@@ -168,7 +172,7 @@ struct ShipData: Decodable, Sendable {
     var kinds:[String]? {ShipData.shared?.parts.first { $0.id==part }?.kinds}
     var country="" {didSet {filter()}}
     var theme="" {didSet {filter()}}
-    var order="kind" {didSet {arrange()}}
+    var order="kind" {didSet {if order != oldValue {filter()}}}
     var tr=Lang(de:Lang.preferred) {didSet {if tr.de != oldValue.de {arrange()}}}
     var stories=false {didSet {filter()}}
     /// A band of guns, such as "sail6" for a hundred and more.
@@ -207,13 +211,18 @@ struct ShipData: Decodable, Sendable {
     private func filter() {
         guard ready else {return}
         let wanted=ShipData.plain(query),within=ShipData.shared?.periods.first { $0.id==period }
-        let kinds=kinds
+        let kinds=kinds,special=part==ShipHalls.special ? Set((ShipHalls.shared?.wonder ?? []).flatMap(\.models)):nil
         found=all.filter { s in
-            (kinds?.contains(s.kind) != false) && (kind.isEmpty || s.kind==kind) && (country.isEmpty || s.country==country) && (theme.isEmpty || s.themes?.contains(theme)==true) && (!stories || s.story != nil)
+            (kinds?.contains(s.kind) != false) && (special?.contains(s.id) != false) && (kind.isEmpty || s.kind==kind) && (country.isEmpty || s.country==country) && (theme.isEmpty || s.themes?.contains(theme)==true) && (!stories || s.story != nil)
                 && (guns.isEmpty || s.badge.map { $0.scale+String($0.level)==guns }==true)
                 && (within.map { s.from<=$0.to && (s.to ?? s.from)>=$0.from } ?? true) && Archive.matches(words[s.id] ?? "",wanted)
         }
+        if suits {wing=ShipHalls.shared?.wing(found,part:part,plain:query.isEmpty && kind.isEmpty && country.isEmpty && theme.isEmpty) ?? .init(halls:[])}
         arrange()
+    }
+    /// Takes back what the halls cannot show.
+    func enterHalls() {
+        stories=false;guns="";period="";order="kind"
     }
     /// Whether nothing is chosen, so that the ships drawn in detail stand above the wall.
     var plain:Bool {(part.isEmpty || part=="ships") && order=="kind" && query.isEmpty && kind.isEmpty && country.isEmpty && theme.isEmpty && period.isEmpty && guns.isEmpty && !stories}

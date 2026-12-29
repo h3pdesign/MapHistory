@@ -131,11 +131,8 @@ struct DrawingData: Decodable, Sendable {
     var periods:[Period] {wall.periods}
     var counts:[String:Int] {wall.counts}
     private(set) var found:[Item]=[]
-    /// The specials stand one below the other, each with its name and introduction. Other walls have a single group without one.
-    var groups:[(head:Head?,items:[Item])] {
-        guard kind=="specials" else {return [(nil,found)]}
-        return Self.heads.map { s in (s,found.filter { $0.subject==s.id }) }.filter { !$0.1.isEmpty }
-    }
+    /// The halls with what was found.
+    private(set) var wing=MuseumData.Wing(halls:[])
     var kind="inventions" {didSet {if kind != oldValue {enter()}}}
     var period:Int? {didSet {filter()}}
     var subject="" {didSet {filter()}}
@@ -198,6 +195,15 @@ struct DrawingData: Decodable, Sendable {
         found=wall.items.filter {
             (span==nil || $0.event.map { $0.year>=span?.from ?? .min && $0.year<=span?.to ?? .max } ?? true) && (subject.isEmpty || $0.subject==subject) && Archive.matches($0.words,query)
         }
+        wing=InventionHalls.wing(kind,found,subjects:wall.subjects,periods:wall.periods,heads:Self.heads,count:Self.kinds.first { $0.id==kind }?.count ?? ["",""],plain:period==nil && subject.isEmpty && query.trimmingCharacters(in:.whitespaces).isEmpty)
+        // In the order of the halls, which leads on from one page to the next.
+        var place:[String:Int]=[:]
+        for hall in wing.halls {
+            var items=(hall.hanging ?? [])+(hall.standing ?? [])
+            for drawer in hall.drawers ?? [] {items+=drawer.items}
+            for item in items {if let key=item.key {place[key]=place.count}}
+        }
+        found.sort { (place[$0.id] ?? .max)<(place[$1.id] ?? .max) }
     }
     func step(_ by:Int) {
         if let i=place,found.indices.contains(i+by) {trail=[];current=found[i+by]}
@@ -242,7 +248,6 @@ struct InventionsTV: View {
     /// Shows an inventor on the map, and one of the works if it is named.
     let person:(String,String?)->Void
     @AppStorage("languageDE") private var de=Lang.preferred
-    @FocusState private var focused:String?
     private var tr:Lang {Lang(de:de)}
 
     var body: some View {
@@ -286,36 +291,11 @@ struct InventionsTV: View {
                     }
                 }.focusSection()
             }
-            ScrollViewReader { scroll in
-                ScrollView {
-                    LazyVGrid(columns:Array(repeating:GridItem(.flexible(),spacing:28,alignment:.top),count:wall.kind=="fairs" ? 5:6),spacing:28) {
-                        ForEach(wall.groups,id:\.head?.id) { group in
-                            SwiftUI.Section {
-                                ForEach(group.items) { item in
-                                    Button {wall.open(item)} label: {InventionTile(item:item,tr:tr)}
-                                        .buttonStyle(CoverButton()).focused($focused,equals:item.id).id(item.id)
-                                        .accessibilityLabel(tr(item.name)).accessibilityIdentifier(item.id)
-                                }
-                            } header: {
-                                if let head=group.head {
-                                    VStack(alignment:.leading,spacing:8) {
-                                        Text(tr(head.name)).font(.story(40)).accessibilityAddTraits(.isHeader)
-                                        Text(tr(head.text)).font(.copy).foregroundStyle(Color.quiet).frame(maxWidth:1250,alignment:.leading).fixedSize(horizontal:false,vertical:true)
-                                    }.frame(maxWidth:.infinity,alignment:.leading).padding(.top,14)
-                                }
-                            }
-                        }
-                    }.padding(.horizontal,90).padding(.top,20).padding(.bottom,60)
-                }.padding(.horizontal,-90).focusSection()
-                .onChange(of:wall.current?.id) { before,now in
-                    guard now==nil,let before else {return}
-                    scroll.scrollTo(before,anchor:.center)
-                    // The tile takes the focus once the wall is there again.
-                    Task {
-                        try? await Task.sleep(for:.milliseconds(80))
-                        focused=before
-                    }
-                }
+            if wall.found.isEmpty {
+                Text(tr("Nothing found. Try another word or period.","Nichts gefunden. Versuchen Sie ein anderes Wort oder einen anderen Zeitraum.")).font(.copy).foregroundStyle(Color.quiet).padding(.top,40)
+                Spacer()
+            }else {
+                Halls(wing:wall.wing,tr:tr,pick:.init { key in if let item=wall.found.first(where:{ $0.id==key }) {wall.open(item)} },shown:wall.current?.id).id(wall.kind).padding(.horizontal,-90)
             }
         }.padding(.horizontal,90).padding(.top,50)
     }
@@ -346,41 +326,6 @@ struct DrawingImage: View {
             }
     }
 }
-private struct InventionTile: View {
-    let item:InventionWall.Item
-    let tr:Lang
-    var body: some View {
-        VStack(alignment:.leading,spacing:4) {
-            switch item.what {
-            case .invention(let event):
-                DrawingImage(file:"inventions/"+(Connections.of(event)?.picture ?? ""),size:480).aspectRatio(1.6,contentMode:.fit)
-                words(event.date(tr)+" · "+tr(event.place))
-            case .person(let person):
-                portrait(person.file)
-                words(person.dates)
-            case .fair(let fair,let event):
-                Color.tint.aspectRatio(1.4,contentMode:.fit).overlay {if let file=fair.file {DrawingImage(file:file,size:560,ground:.tint)}}.clipShape(RoundedRectangle(cornerRadius:10))
-                words(fair.visits(tr) ?? tr(event.place))
-            case .engine(let engine,let event):
-                DrawingImage(file:engine.picture,size:480).aspectRatio(1.3,contentMode:.fit)
-                words(event.date(tr)+" · "+tr(engine.kind))
-            case .machine(let machine,let event,_):
-                DrawingImage(file:machine.drawing.file,size:480).aspectRatio(1.3,contentMode:.fit)
-                words(event.date(tr)+" · "+tr(event.place))
-            }
-        }.padding(14).frame(maxWidth:.infinity,alignment:.leading)
-    }
-    private func portrait(_ file:String?)->some View {
-        Color.tint.aspectRatio(1,contentMode:.fit).overlay {
-            if let file {DrawingImage(file:file,size:480,ground:.tint)} else {Image(systemName:"person").font(.system(size:60)).foregroundStyle(Color.quiet)}
-        }.clipShape(RoundedRectangle(cornerRadius:10))
-    }
-    @ViewBuilder private func words(_ line:String)->some View {
-        Text(tr(item.name)).font(.system(size:22,weight:.semibold)).lineLimit(2,reservesSpace:true).multilineTextAlignment(.leading)
-        Text(line).font(.system(size:19)).foregroundStyle(Color.quiet).lineLimit(1)
-    }
-}
-
 /// One item with its large picture, its text and what belongs together with it.
 private struct InventionPage: View {
     let item:InventionWall.Item

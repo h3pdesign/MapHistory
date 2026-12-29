@@ -7,6 +7,8 @@ struct ShipsTV: View {
     @Environment(Pages.self) private var pages
     @AppStorage("languageDE") private var de=Lang.preferred
     @FocusState private var focused:String?
+    /// Halls with plinths, or the gallery with all models and more filters.
+    @AppStorage("shipHalls") private var museum=true
     private var tr:Lang {Lang(de:de)}
 
     var body: some View {
@@ -26,12 +28,28 @@ struct ShipsTV: View {
     private var navy:Bool {wall.query=="Kriegsmarine"}
     /// The themes that have ships.
     private static let themes:[(id:String,name:[String])]=Set((ShipData.shared?.ships ?? []).flatMap { Array($0.themes ?? "") }).compactMap { mark in AtlasData.area(String(mark)).map { (String(mark),$0.name) } }
+    private var halls:Bool {museum && wall.suits}
+    @ViewBuilder private var hallsOrGallery:some View {
+        if halls {
+            if wall.ready,wall.found.isEmpty {
+                Text(tr("No model matches. Try fewer filters.","Kein Modell passt dazu. Versuchen Sie es mit weniger Filtern.")).font(.copy).foregroundStyle(Color.quiet).padding(.top,40)
+                Spacer()
+            }else {
+                Halls(wing:wall.wing,tr:tr,pick:.init(enter:{ wall.part=$0 }) { id in
+                    if id.hasPrefix(ShipHalls.drawn) {wall.detail=String(id.dropFirst(ShipHalls.drawn.count))}
+                    else if let ship=wall.found.first(where:{ $0.id==id }) {wall.open(ship)}
+                },shown:wall.current?.id ?? wall.detail.map { ShipHalls.drawn+$0 }).id(wall.part).padding(.horizontal,-90)
+            }
+        }else {gallery}
+    }
     private var overview:some View {
         VStack(alignment:.leading,spacing:18) {
             HStack(alignment:.firstTextBaseline,spacing:24) {
                 Text(tr("Ships, aircraft and armies","Schiffe, Flugzeuge und Armeen")).font(.story(42)).lineLimit(1).fixedSize()
                 Text(tr("\(tr.number(wall.found.count)) models","\(tr.number(wall.found.count)) Modelle")).font(.small).foregroundStyle(Color.quiet).monospacedDigit()
                 Spacer(minLength:0)
+                Button {museum=true;wall.enterHalls()} label: {Label("Museum",systemImage:"building.columns")}.buttonStyle(.tv(on:halls)).accessibilityIdentifier("ship halls")
+                Button {museum=false} label: {Label(tr("Gallery","Galerie"),systemImage:"square.grid.3x2")}.buttonStyle(.tv(on:!halls)).accessibilityIdentifier("ship gallery")
                 MusicButton(tr:tr)
             }.focusSection()
             HStack(spacing:12) {
@@ -39,9 +57,10 @@ struct ShipsTV: View {
                 ForEach(ShipData.shared?.parts ?? []) { part in
                     Button(tr(part.name)) {wall.part=part.id}.buttonStyle(.tv(on:wall.part==part.id)).accessibilityIdentifier("part "+part.id)
                 }
+                if let name=ShipHalls.shared?.wonderName {Button(tr(name)) {wall.part=ShipHalls.special}.buttonStyle(.tv(on:wall.part==ShipHalls.special)).accessibilityIdentifier("part "+ShipHalls.special)}
                 Spacer(minLength:0)
                 if wall.part.isEmpty || wall.part=="ships" {Button("Kriegsmarine") {wall.query=navy ? "":"Kriegsmarine"}.buttonStyle(.tv(on:navy)).accessibilityIdentifier("kriegsmarine")}
-                Button(tr("With a story","Mit Geschichte")) {wall.stories.toggle()}.buttonStyle(.tv(on:wall.stories)).accessibilityIdentifier("ship stories")
+                if !halls {Button(tr("With a story","Mit Geschichte")) {wall.stories.toggle()}.buttonStyle(.tv(on:wall.stories)).accessibilityIdentifier("ship stories")}
             }.focusSection()
             HStack(spacing:14) {
                 SearchField(prompt:tr("Ship, aircraft, tank, unit","Schiff, Flugzeug, Panzer"),text:$wall.query).frame(width:370)
@@ -51,12 +70,16 @@ struct ShipsTV: View {
                 Choice(title:tr("Order","Sortierung"),value:$wall.order,options:(ShipData.shared?.orders ?? []).map { ($0.id,tr($0.name)) }).frame(width:320)
                 Spacer(minLength:0)
             }.focusSection()
-            ScrollView(.horizontal) {HStack(spacing:12) {
+            if !halls {ScrollView(.horizontal) {HStack(spacing:12) {
                 Button(tr("All periods","Alle Zeiten")) {wall.period=""}.buttonStyle(.tv(on:wall.period.isEmpty))
                 ForEach(ShipData.shared?.periods ?? []) { period in
                     Button(tr(period.name)) {wall.period=period.id}.buttonStyle(.tv(on:wall.period==period.id)).accessibilityIdentifier("ships "+period.id)
                 }
-            }.padding(.horizontal,90).padding(.vertical,8)}.scrollClipDisabled().padding(.horizontal,-90).padding(.vertical,-8).focusSection()
+            }.padding(.horizontal,90).padding(.vertical,8)}.scrollClipDisabled().padding(.horizontal,-90).padding(.vertical,-8).focusSection()}
+            hallsOrGallery
+        }.padding(.horizontal,90).padding(.top,50)
+    }
+    private var gallery:some View {
             ScrollViewReader { scroll in
                 ScrollView {
                     TileWall<ShipData.Ship,ShipTile>.start
@@ -95,7 +118,6 @@ struct ShipsTV: View {
                     TileWall<ShipData.Ship,ShipTile>.focus(key,$focused)
                 }
             }
-        }.padding(.horizontal,90).padding(.top,50)
     }
 }
 

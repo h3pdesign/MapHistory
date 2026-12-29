@@ -296,21 +296,15 @@ struct Section: Identifiable {
                 text:["Walk through them, from hall to hall.","Gehen Sie hindurch, von Saal zu Saal."],
                 route:.museum("rulers"),entries:[
                     Entry(title:["Rulers and historians","Herrscher und Historiker"],route:.museum("rulers",view:"rome")),Entry(title:["Shoguns","Shōgune"],route:.museum("rulers",view:"shoguns")),
-                    Entry(title:["Monks and nuns","Mönche und Nonnen"],route:.museum("orders")),Entry(title:["Daily life in a monastery","Alltag im Kloster"],route:.museum("orders",view:"day")),
-                    Entry(title:["Famous animals","Berühmte Tiere"],route:.museum("biology")),Entry(title:["The human body","Der menschliche Körper"],route:.museum("biology",view:"body")),Entry(title:["Beginning of life","Beginn des Lebens"],route:.museum("biology",view:"life")),
-                    Entry(title:["Museum of chemistry","Museum der Chemie"],route:.museum("chemistry")),Entry(title:["Chemistry laboratory","Chemisches Labor"],route:.museum("chemistry",view:"lab")),
-                    Entry(title:["Museum of castles and palaces","Museum der Burgen und Schlösser"],route:.museum("castles")),
-                    Entry(title:["Museum of writers","Museum der Schriftsteller"],route:.museum("writers")),Entry(title:["Fontane’s room","Fontanes Zimmer"],route:.museum("writers",view:"fontane")),
-                    Entry(title:["Napoleon","Napoleon"],route:.museum("napoleon")),Entry(title:["The march on Moscow","Der Marsch nach Moskau"],route:.museum("napoleon",view:"march")),
-                    Entry(title:["Museum of the Enlightenment","Museum der Aufklärung"],route:.museum("enlightenment")),Entry(title:["Schiller’s room","Schillers Zimmer"],route:.museum("enlightenment",view:"schiller")),
-                    Entry(title:["Museum of the slave trade","Museum des Sklavenhandels"],route:.museum("slavetrade")),
-                    Entry(title:["Battles as table models","Schlachten als Tischmodelle"],route:.museum("battles")),Entry(title:["The great astronomers","Die großen Astronomen"],route:.museum("astronomers")),Entry(title:["Knowledge of the cultures","Wissen der Kulturen"],route:.museum("cultures")),
-                    Entry(title:["German history","Deutsche Geschichte"],route:.museum("germany")),Entry(title:["Danish history","Dänische Geschichte"],route:.museum("denmark")),Entry(title:["Greece and Rome","Griechenland und Rom"],route:.museum("antiquity")),
-                    Entry(title:["Reading inscriptions","Inschriften lesen"],route:.museum("antiquity",view:"extra")),Entry(title:["Egyptian museum","Ägyptisches Museum"],route:.museum("egypt")),Entry(title:["From mastaba to pyramid","Von der Mastaba zur Pyramide"],route:.museum("egypt",view:"extra")),
-                    Entry(title:["Archaeological sites","Archäologische Stätten"],route:.museum("sites")),Entry(title:["Cities on the table","Städte auf dem Tisch"],route:.museum("cities")),
-                    Entry(title:["Old maps","Alte Karten"],route:.museum("maps")),Entry(title:["Art","Kunst"],route:.art(.init())),
-                    Entry(title:["Open laboratory","Offenes Labor"],route:.laboratory("open")),Entry(title:["Science: please touch","Wissenschaft zum Anfassen"],route:.laboratory(nil)),Entry(title:["Inventions to use","Erfindungen zum Benutzen"],route:.laboratory("inventions")),
-                    Entry(title:["Ships and vehicles","Schiffe und Fahrzeuge"],route:.ships(.init()))])
+                    Entry(title:["Daily life in a monastery","Alltag im Kloster"],route:.museum("orders",view:"day")),
+                    Entry(title:["The human body","Der menschliche Körper"],route:.museum("biology",view:"body")),Entry(title:["Beginning of life","Beginn des Lebens"],route:.museum("biology",view:"life")),
+                    Entry(title:["Chemistry laboratory","Chemisches Labor"],route:.museum("chemistry",view:"lab")),
+                    Entry(title:["Fontane’s room","Fontanes Zimmer"],route:.museum("writers",view:"fontane")),
+                    Entry(title:["The march on Moscow","Der Marsch nach Moskau"],route:.museum("napoleon",view:"march")),
+                    Entry(title:["Schiller’s room","Schillers Zimmer"],route:.museum("enlightenment",view:"schiller")),
+                    Entry(title:["The great astronomers","Die großen Astronomen"],route:.museum("astronomers")),
+                    Entry(title:["Reading inscriptions","Inschriften lesen"],route:.museum("antiquity",view:"extra")),Entry(title:["From mastaba to pyramid","Von der Mastaba zur Pyramide"],route:.museum("egypt",view:"extra")),
+                    Entry(title:["Open laboratory","Offenes Labor"],route:.laboratory("open")),Entry(title:["Science: please touch","Wissenschaft zum Anfassen"],route:.laboratory(nil)),Entry(title:["Inventions to use","Erfindungen zum Benutzen"],route:.laboratory("inventions"))])
     }
     @MainActor private static var expeditions:Section {
         let journeys=[Entry(title:["Cook and Forster","Cook und Forster"],route:.expeditions("cook")),Entry(title:["All expeditions","Alle Expeditionen"],route:.expeditions("")),Entry(title:["The leaders","Die Leiter"],route:.leaders()),Entry(title:["In numbers","In Zahlen"],route:.leaders("numbers"))]
@@ -660,7 +654,9 @@ struct CollectionHome: View {
             ScrollView {
                 VStack(alignment:.leading,spacing:44) {
                     StartHeader(tr:tr,credits:$credits,pro:$pro,choose:{ ColourLook.choose($0);look=$0 }) {pages.open(.search($0))}
-                    ForEach(Section.all) { SectionRow(section:$0,tr:tr) }.padding(.horizontal,90)
+                    ForEach(Section.all) { section in
+                        if section.id=="museums" {MuseumsRow(section:section,tr:tr)} else {SectionRow(section:section,tr:tr)}
+                    }.padding(.horizontal,90)
                     HStack(spacing:30) {
                         Button(tr("Privacy policy","Datenschutz")) {privacy=true}.buttonStyle(.tv).accessibilityIdentifier("privacy")
                         Text("© 2026 Hilthart Pedersen").font(.small).foregroundStyle(Color.quiet)
@@ -777,6 +773,59 @@ private struct StartHeader: View {
             Text(value).font(.system(size:32,weight:.bold)).monospacedDigit()
             Text(name).font(.system(size:18)).lineLimit(1).minimumScaleFactor(0.8)
         }.accessibilityElement(children:.combine)
+    }
+}
+
+/// The museums, each with its picture and what it shows, and below them the way straight into some of their rooms.
+private struct MuseumsRow: View {
+    let section:Section
+    let tr:Lang
+    var body: some View {
+        VStack(alignment:.leading,spacing:16) {
+            Text(tr(section.title)).font(.story(42)).accessibilityAddTraits(.isHeader)
+            Text(tr(section.text)).font(.copy).foregroundStyle(Color.quiet)
+            LazyVGrid(columns:Array(repeating:GridItem(.flexible(),spacing:26,alignment:.top),count:4),alignment:.leading,spacing:26) {
+                ForEach(MuseumCard.all) { card in
+                    if let page=card.page {
+                        NavigationLink(value:page) {MuseumTile(card:card,tr:tr)}.buttonStyle(CoverButton()).accessibilityLabel(tr(card.name)).accessibilityIdentifier("museum "+card.id)
+                    }
+                }
+            }.focusSection()
+            Text(tr("Straight into a room","Direkt in einen Raum")).font(.label).padding(.top,12)
+            Flow(spacing:14) {
+                ForEach(section.entries) { entry in NavigationLink(tr(entry.title),value:entry.route).buttonStyle(.tv).accessibilityIdentifier("museums-entry") }
+            }.focusSection()
+        }
+    }
+}
+/// A museum of src/museums.js.
+struct MuseumCard: Decodable, Sendable, Identifiable {
+    let id,picture:String
+    let name,text:[String]
+    static let all:[MuseumCard]=CollectionFiles.read("museums/list") ?? []
+    @MainActor var page:Destination? {
+        switch id {
+        case "art": .art(.init())
+        case "science": .science(.init())
+        case "inventions": .inventions()
+        case "ships": .ships(.init())
+        case "battlefields": .museum("battles")
+        case "worldwars": .wars(.init(view:"halls"))
+        default: .museum(id)
+        }
+    }
+}
+private struct MuseumTile: View {
+    let card:MuseumCard
+    let tr:Lang
+    var body: some View {
+        VStack(alignment:.leading,spacing:0) {
+            FilledPicture(file:card.picture,size:700).aspectRatio(1.6,contentMode:.fit)
+            VStack(alignment:.leading,spacing:6) {
+                Text(tr(card.name)).font(.system(size:25,weight:.semibold)).lineLimit(2,reservesSpace:true).minimumScaleFactor(0.85)
+                Text(tr(card.text)).font(.system(size:19)).foregroundStyle(Color.quiet).lineLimit(4,reservesSpace:true)
+            }.multilineTextAlignment(.leading).padding(16).frame(maxWidth:.infinity,alignment:.leading)
+        }
     }
 }
 
