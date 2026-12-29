@@ -132,7 +132,16 @@ final class RemoteTests: XCTestCase {
         focus(app.buttons["field animals"],.up,in:app)
         remote.press(.select)
         XCTAssertFalse(app.staticTexts[all].waitForExistence(timeout:2))
+        sleep(1)
         snapshot("Animals")
+        // A door leads into the hall of the atoms.
+        focus(app.buttons["field all"],.left,in:app)
+        remote.press(.select)
+        focus(app.buttons["door atoms"],.down,in:app)
+        snapshot("Ten halls")
+        remote.press(.select)
+        XCTAssertTrue(app.buttons["door atoms"].waitForNonExistence(timeout:5))
+        XCTAssertFalse(app.staticTexts[all].exists)
     }
 
     func testHistory() {
@@ -661,7 +670,8 @@ final class RemoteTests: XCTestCase {
         XCTAssertTrue(tiles.firstMatch.waitForExistence(timeout:20))
         sleep(1)
         snapshot("Artworks")
-        focus(app.buttons["Renaissance"],.down,in:app)
+        // Straight to the hall of Leonardo, Michelangelo and Raphael.
+        focus(app.buttons["hall 6"],.down,in:app)
         remote.press(.select)
         sleep(2)
         remote.press(.down)
@@ -686,10 +696,8 @@ final class RemoteTests: XCTestCase {
         sleep(1)
         XCTAssertTrue(app.buttons[name].hasFocus,"The wall has lost its place")
         // The first button above the wall has the focus, but the test tool does not see it there.
-        remote.press(.up)
-        sleep(1)
-        remote.press(.up)
-        focus(app.buttons["slides"],.right,in:app)
+        for _ in 0..<8 where !app.buttons["slides"].hasFocus && tiles.matching(NSPredicate(format:"hasFocus == true")).firstMatch.exists {remote.press(.up);sleep(1)}
+        focus(app.buttons["slides"],.up,in:app)
         remote.press(.select)
         let count=app.staticTexts["slideCount"]
         XCTAssertTrue(count.waitForExistence(timeout:10))
@@ -2483,6 +2491,9 @@ final class RemoteTests: XCTestCase {
         focus(app.buttons["1700–1799"],.down,in:app)
         remote.press(.select)
         sleep(2)
+        // Past the row of the halls.
+        remote.press(.down)
+        sleep(1)
         remote.press(.down)
         sleep(1)
         XCTAssertTrue(app.buttons.matching(NSPredicate(format:"identifier BEGINSWITH 'invention ' AND hasFocus == true")).firstMatch.exists)
@@ -2557,9 +2568,52 @@ final class RemoteTests: XCTestCase {
         XCTAssertTrue(app.staticTexts.matching(NSPredicate(format:"label BEGINSWITH '1858 CE'")).firstMatch.exists)
     }
 
+    /// The museum of ships and vehicles: from the lobby into a wing, to a model in a drawer, and back to it.
+    func testShipHalls() {
+        let app=launch("ships",["-shipHalls","YES"])
+        let enter=app.buttons["enter ships"]
+        XCTAssertTrue(enter.waitForExistence(timeout:30))
+        sleep(2)
+        snapshot("Lobby of the ships")
+        focus(enter,.down,in:app)
+        remote.press(.select)
+        XCTAssertTrue(enter.waitForNonExistence(timeout:10))
+        focus(app.buttons["hall 5"],.down,in:app)
+        remote.press(.select)
+        sleep(2)
+        let drawer=app.buttons["drawer 5 1"]
+        focus(drawer,.down,in:app)
+        remote.press(.select)
+        sleep(1)
+        remote.press(.down)
+        sleep(1)
+        let chosen=app.buttons.matching(NSPredicate(format:"hasFocus == true")).firstMatch,ship=chosen.identifier
+        XCTAssertNotNil(ship.range(of:"-"),"No ship in the drawer has the focus: "+ship)
+        snapshot("A drawer")
+        remote.press(.select)
+        XCTAssertTrue(app.staticTexts["shipName"].waitForExistence(timeout:10))
+        remote.press(.menu)
+        XCTAssertTrue(drawer.waitForExistence(timeout:10))
+        sleep(1)
+        XCTAssertTrue(app.buttons[ship].hasFocus,"The hall does not stand where it was")
+    }
+
+    /// Every museum has a picture on the start page, which leads into it.
+    func testMuseumsAtStart() {
+        let app=launch()
+        let card=app.buttons["museum castles"]
+        focus(card,.down,in:app)
+        sleep(1)
+        snapshot("Museums on the start page")
+        remote.press(.select)
+        XCTAssertTrue(app.buttons["gallery"].waitForExistence(timeout:20))
+        sleep(1)
+        snapshot("Entrance of the castles")
+    }
+
     /// The register of ships: the wall, a ship on her stand, turning her, the next ship and the way to a voyage and back.
     func testShips() {
-        let app=launch("ships")
+        let app=launch("ships",["-shipHalls","NO"])
         let period=app.buttons["ships discovery"]
         XCTAssertTrue(period.waitForExistence(timeout:30))
         focus(period,.down,in:app)
@@ -2630,7 +2684,7 @@ final class RemoteTests: XCTestCase {
     }
     /// The register also holds tanks, guns and soldiers: a part of it, a unit on her base and one of the same time.
     func testArmies() {
-        let app=launch("ships")
+        let app=launch("ships",["-shipHalls","NO"])
         let units=app.buttons["part units"]
         XCTAssertTrue(units.waitForExistence(timeout:30))
         focus(app.buttons["part all"],.up,in:app)
@@ -2805,7 +2859,7 @@ final class RemoteTests: XCTestCase {
     }
     /// HMS Victory in detail from the register: a deck, the pen drawing, her second state and back to the wall.
     func testVictory() {
-        let app=launch("ships",["-penDrawing","NO"])
+        let app=launch("ships",["-penDrawing","NO","-shipHalls","NO"])
         let special=app.buttons["shipSpecial victory-1795"]
         XCTAssertTrue(app.buttons["part all"].waitForExistence(timeout:30))
         // The large drawings stand below the filters, at first below the screen.

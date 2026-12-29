@@ -23,6 +23,7 @@ import {packCultures} from './tv-cultures.mjs'
 import {counts} from './counts.mjs'
 import {museums as museumList} from '../src/museums.js'
 import {castles3d} from '../src/castles/index.js'
+import {packHalls} from './tv-halls.mjs'
 import {packLeaders} from './tv-leaders.mjs'
 import {packModels} from './tv-models.mjs'
 import {packBiology} from './tv-biology.mjs'
@@ -791,6 +792,7 @@ await save('questions',{
 })
 
 await packModels({out,save,copy,known,names:shipNames})
+await packHalls({out,save,copy,known,rows,run,sips})
 
 // Pack what is not compressed yet. CollectionFiles in TV/Collections.swift unpacks it and lists the same kinds of files.
 const packed=/\.(json|levels|course|coast|coastindex|shoal|hull|rope|mesh|index|rgba)$/
