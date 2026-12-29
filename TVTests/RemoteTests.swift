@@ -2482,8 +2482,8 @@ final class RemoteTests: XCTestCase {
         let app=launch("history",["-region","9"])
         let browse=app.buttons["Inventions, inventors, specials"]
         XCTAssertTrue(app.buttons["Map"].waitForExistence(timeout:20))
-        XCTAssertTrue(browse.waitForExistence(timeout:20))
-        focus(browse,.down,in:app)
+        // It lies below the filters and is made as it comes into sight.
+        focus(browse,.down,in:app,steps:90)
         remote.press(.select)
         let first=app.buttons.matching(NSPredicate(format:"identifier BEGINSWITH 'invention '")).firstMatch
         XCTAssertTrue(first.waitForExistence(timeout:20))
