@@ -224,7 +224,12 @@ class Context{
     this.use()
     put(16,wordOf(String(text)),fontOf(this.font).id,x,y,aligns[this.textAlign],baselines[this.textBaseline],parseFloat(this.letterSpacing)||0,colour(ink),this.globalAlpha,width,joins[this.lineJoin])
   }
-  fillText(text,x,y){this.write(text,x,y,this.fillStyle,0)}
+  // Text wider than most is squeezed, as in a browser.
+  fillText(text,x,y,most){
+    const wide=most?this.measureText(text).width:0
+    if(wide<=most||!wide)return this.write(text,x,y,this.fillStyle,0)
+    this.save();this.translate(x,y);this.scale(most/wide,1);this.write(text,0,0,this.fillStyle,0);this.restore()
+  }
   strokeText(text,x,y){this.write(text,x,y,this.strokeStyle,this.lineWidth)}
   drawImage(image,...at){
     const from=image.canvas||image

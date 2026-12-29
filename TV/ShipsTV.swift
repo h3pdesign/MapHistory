@@ -147,6 +147,7 @@ private struct ShipPage: View {
     let show:(Destination)->Void
     @State private var stand:ShipStand?
     @State private var full=false
+    @State private var hold=StandHold.turn
     @State private var ready=false
     @FocusState private var turning:Bool
     @Environment(\.scenePhase) private var phase
@@ -225,7 +226,8 @@ private struct ShipPage: View {
                     .buttonStyle(.tv).accessibilityValue(stand.loading ? "1":"0").accessibilityIdentifier("fireGuns")
             }
             if ready {LookInside(stand:stand,tr:tr)}
-            Button {full=true} label: {Label(tr("Turn the model","Modell drehen"),systemImage:"rotate.3d")}
+            CloseUp(stand:stand,full:$full,hold:$hold,tr:tr)
+            Button {hold = .turn;full=true} label: {Label(tr("Turn the model","Modell drehen"),systemImage:"rotate.3d")}
                 .buttonStyle(.tv(.prominent)).focused($turning).accessibilityIdentifier("turnShip")
         }.focusSection()
     }
@@ -242,13 +244,10 @@ private struct ShipPage: View {
                 Label(tr(drive.words),systemImage:"speaker.wave.2").font(.small).lineLimit(2).padding(.horizontal,22).padding(.vertical,12).background(.white.opacity(0.88),in:Capsule()).padding(20).accessibilityIdentifier("motorName")
             }
             if full {
-                Hint(text:(stand?.guns==nil ? "":tr("Play fires · ","Wiedergabe feuert · "))+(GamePads.shared.connected ? tr("Sticks turn · Triggers zoom · Y closes","Sticks drehen · Trigger zoomen · Y schließt"):
-                    tr("Arrows turn · Select goes closer · Hold goes back · Back closes","Pfeile drehen · Auswählen geht näher heran · Halten geht zurück · Zurück schließt")))
+                StandHint(hold:hold,fires:stand?.guns != nil,tr:tr)
             }
         }
-        .mapRemote(full) { stand?.turn(-$0*20,$1 * -9) } select: {
-            if stand?.closest==true {stand?.reset()} else {stand?.zoom(by:1.5)}
-        } hold: {stand?.zoom(by:1/1.5)} exit: {
+        .standRemote(full,hold,stand) {
             stand?.reset()
             full=false
             turning=true

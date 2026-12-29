@@ -51,12 +51,21 @@ struct FieldModel: Sendable {
         /// West, north, east, south.
         let box:[Double]
     }
+    /// The flags of a battle: their names in the order of the picture, the forms, and for each unit its form and place in the picture.
+    struct Flags:Decodable,Sendable {
+        let sheet:[String]
+        let forms:[Int]
+        let of:[[Int]?]
+        var across:Int {max(1,min(4,sheet.count))}
+        var down:Int {max(1,(sheet.count+3)/4)}
+    }
     struct Work:Decodable,Sendable {let mesh,dark,from,count,shade:Int}
-    fileprivate struct Words:Decodable {let around:Int;let squares:[Square];let works:[Work];let figures:[String:[Level]];let placed:Int}
+    fileprivate struct Words:Decodable {let around:Int;let squares:[Square];let works:[Work];let figures:[String:[Level]];let flags:Flags;let placed:Int}
     let around:Int
     let squares:[Square]
     let works:[Work]
     let figures:[String:[Level]]
+    let flags:Flags
     /// By the number of the list in which the corners stand.
     let meshes:[Int:Mesh]
     /// Seven numbers for each tree and house, and four for each shadow.
@@ -98,20 +107,20 @@ struct FieldModel: Sendable {
 /// Builds a battlefield with the code of the website, src/tv/fields.js.
 enum FieldBuilder {
     /// Its program and all it needed are gone from memory again afterwards.
-    static func make(_ id:String,height:Double,dem:Elevation,plan:FieldPlans.Plan,kinds:[String]) async->FieldModel? {
+    static func make(_ id:String,height:Double,dem:Elevation,plan:FieldPlans.Plan,kinds:[String],units:[(army:Int,name:String)]) async->FieldModel? {
         await Task.detached(priority:.userInitiated) {
             guard let cover=FieldModel.Picture(id+"-land.webp") else {return nil}
             let photo=plan.photo ? FieldModel.Picture(id+"-ground.webp"):nil
             // The trees of an air photo are read from a smaller copy, as the website does.
             let small=plan.photo ? FieldModel.Picture(id+"-ground.webp",width:1200,height:Int(height.rounded())):nil
-            guard let (words,data)=autoreleasepool(invoking:{ build(id,height,cover,small,kinds,plan.paint) }) else {return nil}
+            guard let (words,data)=autoreleasepool(invoking:{ build(id,height,cover,small,kinds,plan.paint,units.map { [$0.army,$0.name] }) }) else {return nil}
             var meshes:[Int:FieldModel.Mesh]=[:]
             for i in stride(from:0,to:words.placed,by:2) {meshes[i]=FieldModel.Mesh(points:data[i],index:data[i+1])}
-            return FieldModel(around:words.around,squares:words.squares,works:words.works,figures:words.figures,meshes:meshes,placed:data[words.placed],shades:data[words.placed+1],
+            return FieldModel(around:words.around,squares:words.squares,works:words.works,figures:words.figures,flags:words.flags,meshes:meshes,placed:data[words.placed],shades:data[words.placed+1],
                               ground:ground(dem,height),cover:cover,photo:photo)
         }.value
     }
-    private static func build(_ id:String,_ height:Double,_ cover:FieldModel.Picture,_ photo:FieldModel.Picture?,_ kinds:[String],_ colours:[String])->(FieldModel.Words,[Data])? {
+    private static func build(_ id:String,_ height:Double,_ cover:FieldModel.Picture,_ photo:FieldModel.Picture?,_ kinds:[String],_ colours:[String],_ units:[[Any]])->(FieldModel.Words,[Data])? {
         guard let source=CollectionFiles.text("fields.js"),let js=JSContext(),let ref=js.jsGlobalContextRef else {return nil}
         js.exceptionHandler={ _,error in NSLog("Fields: %@ %@",error?.toString() ?? "",error?.objectForKeyedSubscript("stack")?.toString() ?? "") }
         js.evaluateScript(source)
@@ -125,7 +134,7 @@ enum FieldBuilder {
             return made
         }
         guard let land=picture(cover),let none=JSValue(nullIn:js),
-              let made=js.objectForKeyedSubscript("fields")?.invokeMethod("build",withArguments:[id,height,land,photo.flatMap(picture) ?? none,kinds,colours]),made.isObject,
+              let made=js.objectForKeyedSubscript("fields")?.invokeMethod("build",withArguments:[id,height,land,photo.flatMap(picture) ?? none,kinds,colours,units]),made.isObject,
               let words=made.objectForKeyedSubscript("words").toString().data(using:.utf8),let list=made.objectForKeyedSubscript("data") else {return nil}
         let data=(0..<Int(list.objectForKeyedSubscript("length").toInt32())).map { i->Data in
             guard let object=JSValueToObject(ref,list.objectAtIndexedSubscript(i).jsValueRef,nil),let from=JSObjectGetTypedArrayBytesPtr(ref,object,nil) else {return Data()}

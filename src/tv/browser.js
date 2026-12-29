@@ -176,7 +176,7 @@ const make=tag=>{
   return node
 }
 // The pictures that maps draw on the globe, in the folders of the app. All others are only named in a card.
-const photos={'./art/people/':'historians/','./danishcolonies/':'danishcolonies/','./ships/sprites/':'ships/sprites/'}
+const photos={'./art/people/':'historians/','./danishcolonies/':'danishcolonies/','./plans/sheets/':'plans/sheets/','./ships/sprites/':'ships/sprites/'}
 function image(){
   const node=make('img')
   let src=''

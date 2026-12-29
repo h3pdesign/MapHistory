@@ -14,7 +14,7 @@ struct FieldLight {
     var turn=matrix_identity_float3x3
     var sun=SIMD3<Float>(0,1,0),sunColour=SIMD3<Float>.zero,zenith=SIMD3<Float>.zero,horizon=SIMD3<Float>.zero,eye=SIMD3<Float>.zero,flashAt=SIMD3<Float>(0,0,1),paperTone=SIMD3<Float>.one,inkTone=SIMD3<Float>.zero
     var season=(SIMD3<Float>.zero,SIMD3<Float>.zero,SIMD3<Float>.zero,SIMD3<Float>.zero,SIMD3<Float>.zero)
-    var wind=SIMD2<Float>.zero,size=SIMD2<Float>.one,grid=SIMD2<Float>.one,planFrom=SIMD2<Float>.zero,planSize=SIMD2<Float>.one
+    var wind=SIMD2<Float>.zero,size=SIMD2<Float>.one,grid=SIMD2<Float>.one,planFrom=SIMD2<Float>.zero,planSize=SIMD2<Float>.one,cells=SIMD2<Float>.one
     var time:Float=0,cloud:Float=0,haze:Float=0,flash:Float=0,rise:Float=1,mist:Float=0,light:Float=0,snow:Float=0,dry:Float=0,ice:Float=0,shore:Float=0,field:Float=14,paper:Float=0.8,real:Float=0
     var toneColour:Float = -1,dim:Float=1,sharpen:Float=0,detail:Float=1,contours:Float=0,interval:Float=10,metres:Float=1,low:Float=0,buoy:Float=0,rain:Float=0,flakes:Float=0,ratio:Float=1,exposure:Float=1.12
 }
@@ -101,6 +101,10 @@ final class FieldScene {
     @ObservationIgnored private(set) var light=FieldLight()
     @ObservationIgnored private(set) var bins:[Bin]=[]
     @ObservationIgnored private(set) var guns:[Gun]=[]
+    /// The flags of each form: six numbers for each.
+    @ObservationIgnored private(set) var flags:[[Float]]=[]
+    /// The picture of all flags.
+    @ObservationIgnored private(set) var colours:CGImage?
     @ObservationIgnored private(set) var smoke=[Float](repeating:0,count:puffs*12)
     @ObservationIgnored private(set) var clear:[UInt8]
     @ObservationIgnored let clearRows:Int
@@ -152,7 +156,10 @@ final class FieldScene {
         light.sharpen=battle.campaign ? 1:0
     }
     func prepare() async {
-        guard model==nil,let made=await FieldBuilder.make(id,height:height,dem:dem,plan:plan,kinds:kinds) else {return}
+        guard model==nil,let made=await FieldBuilder.make(id,height:height,dem:dem,plan:plan,kinds:kinds,units:battle.troops.map { ($0.army,$0.name[0]) }) else {return}
+        colours=await DrawnMap.shared.flags(made.flags.sheet)
+        flags=made.flags.forms.map { _ in [] }
+        light.cells=SIMD2(Float(made.flags.across),Float(made.flags.down))
         var number:[String:Int]=[:]
         for (key,levels) in made.figures.sorted(by:{ $0.key<$1.key }) {number[key]=bins.count;bins.append(Bin(levels:levels,afloat:key=="ship" || key=="boat"))}
         for i in units.indices {
@@ -239,6 +246,7 @@ final class FieldScene {
         for k in clear.indices {clear[k]=0}
         for b in bins.indices {for l in 0..<3 {bins[b].rows[l].removeAll(keepingCapacity:true)}}
         for g in guns.indices {guns[g].row=[]}
+        for f in flags.indices {flags[f].removeAll(keepingCapacity:true)}
         guard figures else {
             for i in units.indices {units[i].yaw=nil;units[i].out=false}
             return
@@ -268,7 +276,9 @@ final class FieldScene {
             let level = !step.plain && close>17 && far<reachOut*1.7 ? 0:close>9 && !step.plain ? 1:2,c=cos(yaw),q=sin(yaw)
             v.front.removeAll(keepingCapacity:true)
             let coats=plan.coats.indices.contains(v.army) ? plan.coats[v.army]:[],army=plan.colours[v.army]
-            let flagged=plan.modern || bows || shape=="square" || !(plan.flags.indices.contains(v.army) && plan.flags[v.army]) ? -1:shape=="line" ? 17:shape=="column" ? 3:shape=="block" ? n/2:-1
+            // The man who carries the flag
+            let bearer=plan.modern || bows || afloat || shape=="square" ? -1:horse || shape=="block" ? n/2:shape=="line" ? 17:shape=="column" ? 3:-1
+            let flagged=plan.flags.indices.contains(v.army) && plan.flags[v.army] ? bearer:-1,flag=model?.flags.of.indices.contains(i)==true ? model?.flags.of[i]:nil
             for k in 0..<n {
                 var p=v.at[k]
                 let to=places[k],hurry=hypot(to.x-p.x,to.y-p.y),go=fresh || v.shape.isEmpty ? 1:1-exp(-dt*(1.5+Double(k*7%5)*0.25))
@@ -278,6 +288,10 @@ final class FieldScene {
                 let lx=(p.x+jx)*scale,lz=(p.y+jz)*scale,x=here.x+c*lx-q*lz,z=here.z+q*lx+c*lz,look=yaw+p.z
                 if foot,!afloat,shape=="square" || shape=="open" || p.x>=places[0].x-0.3 {v.front.append(SIMD3(x,z,look))}
                 guard inView else {continue}
+                if k==bearer,let flag {
+                    let c=cos(look),q=sin(look),tall=scale*v.seen,a=horse ? 0.05:0.1,b=horse ? 0.17:0.03
+                    flags[flag[0]].append(contentsOf:[Float(x+(c*a-q*b)*tall),Float(z+(q*a+c*b)*tall),Float(tall),horse ? 2.85:2.4,Float(flag[1]),Float((Double(i)*0.37).truncatingRemainder(dividingBy:1))])
+                }
                 let kind=ship || tank ? v.own:afloat ? v.boat:horse ? v.horses[(k*5+i)%3]:foot && k==flagged ? v.flag:foot && pikes && k%8>1 && k%8<7 ? v.pike:v.foot
                 guard kind>=0,bins[kind].rows[level].count<11*bins[kind].levels[level].room else {continue}
                 // A rank does not fall down to its aim in the same instant.

@@ -1,6 +1,6 @@
 // The museum of archaeological sites (src/siteMuseum) and the museum of cities in 3D (src/cities) for the TV app: their halls, the ground plan of every site
 // in metres with its stages and what happened there, and the tables of the cities through the years. TV/MuseumTV.swift, TV/SiteTV.swift and TV/CityTableTV.swift show them.
-import {copyFile,mkdir,readFile} from 'node:fs/promises'
+import {copyFile,mkdir,readFile,cp} from 'node:fs/promises'
 import {castles3d} from '../src/castles/index.js'
 import {planSure} from '../src/certainty.js'
 import {cities,halls as cityHalls} from '../src/cities/halls.js'
@@ -35,8 +35,8 @@ const short=list=>list?.map(v=>Math.round(v*10)/10)
 /** rows: all events in the order of their numbers. */
 export async function packSites({out,save,rows}){
   const folder='museums/sites/',{notes:many}=await load('history/manifest.json'),notes=new Map
-  await mkdir(`${out}/${folder}old`,{recursive:true})
-  await Promise.all([...sites.values()].flatMap(s=>[copyFile('public/sites/'+s.id+'.webp',`${out}/${folder}${s.id}.webp`),...s.old.flatMap(o=>['','-small'].map(size=>copyFile(`public/plans/sheets/${o.file}${size}.avif`,`${out}/${folder}old/${o.file}${size}.avif`)))]))
+  await mkdir(`${out}/${folder}`,{recursive:true});await cp('public/plans/sheets',out+'/plans/sheets',{recursive:true})
+  await Promise.all([...sites.values()].map(s=>copyFile('public/sites/'+s.id+'.webp',`${out}/${folder}${s.id}.webp`)))
   const happened=async({box:[w,s,e,n],span:[from,to]})=>{
     // The choice of eventsAt in src/siteMuseum/page.js.
     const by=.004,weight=r=>r[4]+(r[2].includes('ű')?2:0)-(r[3]==='D'||r[3]==='L'?1:0)
@@ -60,7 +60,7 @@ export async function packSites({out,save,rows}){
         const {row,kind,rank}=p,wall=kind==='w',told=row[5]?openPart(row,data.unit).about:undefined,areas=wall?[]:p.areas,ways=lines[kind]?[...p.lines,...wall?p.areas.map(a=>[...a,a[0],a[1]]):[]]:[]
         return {kind,rank,from:row[2]??undefined,to:row[3]??undefined,sure:row[4]||undefined,size:row[9]||undefined,at:short(place(p)),area:path(areas,true)||undefined,line:path(ways)||undefined,name:told?.names,dates:told?.dates,text:told?.text}
       }),
-      old:site.old.length?site.old.map(o=>({picture:`${folder}old/${o.file}.avif`,small:`${folder}old/${o.file}-small.avif`,title:o.title,year:o.year,credit:o.credit})):undefined,events:await happened(plan)})
+      old:site.old.length?site.old.map(o=>({picture:`plans/sheets/${o.file}.avif`,small:`plans/sheets/${o.file}-small.avif`,title:o.title,year:o.year,credit:o.credit})):undefined,events:await happened(plan)})
   }
   await save('museums/site-look',{fills,lines,built})
   const models=halls.flatMap(h=>h.models)

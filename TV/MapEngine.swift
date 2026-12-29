@@ -60,6 +60,17 @@ struct MapMessage: Decodable, Sendable {
     /// The events that a map keeps to, by year and English title. An empty list stands for all.
     let only:[String]?
     let voyage:Voyage?
+    /// The old maps and pictures of the plan in view.
+    let sheets:[OldSheet]?
+}
+/// An old map, plan or view of an ancient place, see src/planSheets.js. off: how far known points miss their place, in metres, where it can be laid over the plan.
+struct OldSheet: Decodable, Equatable, Identifiable, Sendable {
+    let file,credit:String
+    let year,title:[String]
+    let off:Int?
+    var id:String {file}
+    var picture:String {"plans/sheets/"+file+".avif"}
+    var small:String {"plans/sheets/"+file+"-small.avif"}
 }
 /// A voyage or hunt at sea that plays by day and hour. The map code draws the ships, the app has the clock.
 struct Voyage: Decodable, Sendable {
@@ -120,6 +131,7 @@ final class MapEngine: @unchecked Sendable {
     }
     /// Asks for a picture. Only the latest view counts.
     func draw(_ frame:MapFrame) {gate.withLock {next=frame;gate.signal()}}
+    func lay(_ file:String,_ share:Double) {add { _=$0.code?.invokeMethod("lay",withArguments:[file,share]) }}
     func press(_ key:Int) {add { _=$0.code?.invokeMethod("press",withArguments:[key]) }}
     /// Looks for a town or route in the middle of the last picture. The card arrives as a message.
     func pick(found:@escaping @Sendable (Bool)->Void) {
@@ -170,6 +182,15 @@ final class MapEngine: @unchecked Sendable {
         add {
             $0.kept=nil
             _=$0.code?.invokeMethod("technology",withArguments:[order])
+            done($0.kept)
+            $0.kept=nil
+        }
+    }
+    /// The flags of a land battle on one picture, from src/tv/flags.js.
+    func flags(_ keys:String,done:@escaping @Sendable (CGImage?)->Void) {
+        add {
+            $0.kept=nil
+            _=$0.code?.invokeMethod("flags",withArguments:[keys])
             done($0.kept)
             $0.kept=nil
         }

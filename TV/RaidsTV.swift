@@ -431,13 +431,15 @@ private struct PlanePage: View {
     let tr:Lang
     @State private var stand:ShipStand?
     @State private var full=false
+    @State private var hold=StandHold.turn
     @FocusState private var turning:Bool
     var body: some View {
         let flown=book.data.raids.filter { $0.craft.contains(p.id) }
         VStack(alignment:.leading,spacing:full ? 0:26) {
             if !full {
                 PageBar(all:tr("All aircraft","Alle Flugzeuge"),book:book,tr:tr) {
-                    Button {full=true} label: {Label(tr("Turn the model","Modell drehen"),systemImage:"rotate.3d")}.buttonStyle(.tv(.prominent)).focused($turning).accessibilityIdentifier("turnPlane")
+                    CloseUp(stand:stand,full:$full,hold:$hold,tr:tr)
+                    Button {hold = .turn;full=true} label: {Label(tr("Turn the model","Modell drehen"),systemImage:"rotate.3d")}.buttonStyle(.tv(.prominent)).focused($turning).accessibilityIdentifier("turnPlane")
                 }
             }
             HStack(alignment:.top,spacing:50) {
@@ -501,13 +503,10 @@ private struct PlanePage: View {
         .clipShape(RoundedRectangle(cornerRadius:full ? 0:20))
         .overlay(alignment:.bottom) {
             if full {
-                Hint(text:GamePads.shared.connected ? tr("Sticks turn · Triggers zoom · Y closes","Sticks drehen · Trigger zoomen · Y schließt"):
-                    tr("Arrows turn · Select goes closer · Hold goes back · Back closes","Pfeile drehen · Auswählen geht näher heran · Halten geht zurück · Zurück schließt"))
+                StandHint(hold:hold,tr:tr)
             }
         }
-        .mapRemote(full) { stand?.turn(-$0*20,$1 * -9) } select: {
-            if stand?.closest==true {stand?.reset()} else {stand?.zoom(by:1.5)}
-        } hold: {stand?.zoom(by:1/1.5)} exit: {
+        .standRemote(full,hold,stand) {
             stand?.reset()
             full=false
             turning=true

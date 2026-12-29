@@ -88,6 +88,10 @@ final class DrawnMap {
     /// What the colours of the ice mean, while it shows.
     private(set) var ice:MapPart?
     private(set) var credit=""
+    /// The old maps and pictures of the plan in view, the one that lies over it, and how strongly.
+    private(set) var sheets:[OldSheet]=[]
+    private(set) var laid:String?
+    var strength=0.8 {didSet {if let laid {engine.lay(laid,strength)}}}
     private(set) var images:[Int:CGImage]=[:]
     /// The last two pictures. During a flight the older one can lie nearer.
     private var pictures:[MapPicture]=[]
@@ -108,6 +112,11 @@ final class DrawnMap {
         if frame.chart != asked?.chart {pictures=[];card=nil;panel=nil;credit=""}
         asked=frame
         engine.draw(frame)
+    }
+    /// Lays an old map over its plan, or takes it away again.
+    func lay(_ sheet:OldSheet) {
+        laid=laid==sheet.file ? nil:sheet.file
+        engine.lay(laid ?? "",strength)
     }
     func press(_ part:MapPart) {if let key=part.press {engine.press(key)}}
     func play(_ hunt:AtlasData.Hunt) {engine.play(hunt.file,hunt.id)}
@@ -138,6 +147,11 @@ final class DrawnMap {
     func tableClose() {engine.tableClose()}
     func tableFrame() async->TableShot {await withCheckedContinuation { done in engine.tableFrame { done.resume(returning:$0) } }}
     func technology(_ order:String) async->CGImage? {await withCheckedContinuation { done in engine.technology(order) { done.resume(returning:$0) } }}
+    /// The flags of a land battle, up to four in a row.
+    func flags(_ keys:[String]) async->CGImage? {
+        guard !keys.isEmpty,let order=try? JSONEncoder().encode(keys) else {return nil}
+        return await withCheckedContinuation { done in engine.flags(String(decoding:order,as:UTF8.self)) { done.resume(returning:$0) } }
+    }
     /// The map of a World War, "ww1" or "ww2", on one of its days.
     func war(_ war:String,at:Int,world:Bool,german:Bool,size:CGSize) async->CGImage? {
         // The map has its labels in the sizes of a computer screen, so it is drawn smaller and denser.
@@ -173,6 +187,7 @@ final class DrawnMap {
             card=message.card
             ice=message.ice
         }
+        if let next=message.sheets {sheets=next}
         act?(message)
     }
     /// The picture to show for a view, which is the latest one unless a flight has only begun.

@@ -19,7 +19,7 @@ final class FieldCanvas: MTKView {
         let meshes:[Int:Mesh]
         let ground,index,placed,shades:MTLBuffer
         let heights,cover,clear:MTLTexture?
-        let photo:MTLTexture?
+        let photo,flags:MTLTexture?
     }
     private var scene:FieldScene?
     private var image:UIImage?
@@ -99,13 +99,13 @@ final class FieldCanvas: MTKView {
         for y in (0..<p.height).reversed() {turned.append(p.data[4*p.width*y..<4*p.width*(y+1)])}
         return texture(turned,p.width,p.height)
     }
-    private func texture(_ image:CGImage)->MTLTexture? {
+    private func texture(_ image:CGImage,_ format:MTLPixelFormat = .rgba8Unorm)->MTLTexture? {
         let w=image.width,h=image.height
         guard let space=CGColorSpace(name:CGColorSpace.sRGB),let ctx=CGContext(data:nil,width:w,height:h,bitsPerComponent:8,bytesPerRow:4*w,space:space,bitmapInfo:CGImageAlphaInfo.noneSkipLast.rawValue) else {return nil}
         ctx.translateBy(x:0,y:Double(h));ctx.scaleBy(x:1,y:-1)
         ctx.draw(image,in:CGRect(x:0,y:0,width:w,height:h))
         guard let bytes=ctx.data else {return nil}
-        return texture(Data(bytesNoCopy:bytes,count:4*w*h,deallocator:.none),w,h)
+        return texture(Data(bytesNoCopy:bytes,count:4*w*h,deallocator:.none),w,h,format)
     }
     private static func paper(_ image:CGImage)->Float {
         guard let space=CGColorSpace(name:CGColorSpace.sRGB),let ctx=CGContext(data:nil,width:80,height:60,bitsPerComponent:8,bytesPerRow:320,space:space,bitmapInfo:CGImageAlphaInfo.noneSkipLast.rawValue) else {return 0.8}
@@ -145,7 +145,7 @@ final class FieldCanvas: MTKView {
         return Land(meshes:model.meshes.compactMapValues { m in
             guard let p=buffer(data:m.points),let i=buffer(data:m.index) else {return nil}
             return Mesh(points:p,index:i,count:i.length/4)
-        },ground:ground,index:index,placed:placed,shades:shades,heights:heights(scene.dem),cover:texture(model.cover),clear:device?.makeTexture(descriptor:d),photo:model.photo.flatMap { texture($0) })
+        },ground:ground,index:index,placed:placed,shades:shades,heights:heights(scene.dem),cover:texture(model.cover),clear:device?.makeTexture(descriptor:d),photo:model.photo.flatMap { texture($0) },flags:scene.colours.flatMap { texture($0,.rgba8Unorm_srgb) })
     }
     private func pipeline(_ name:String,_ kind:Kind = .solid)->MTLRenderPipelineState? {
         if let ready=pipelines[name] {return ready}
@@ -250,7 +250,7 @@ final class FieldCanvas: MTKView {
         }
         set()
         for (i,t) in [noise,land.heights,land.clear].enumerated() {e.setVertexTexture(t,index:i)}
-        for (i,t) in [noise,land.heights,land.clear,chart ?? blank,land.cover,painted ?? blank].enumerated() {e.setFragmentTexture(t,index:i)}
+        for (i,t) in [noise,land.heights,land.clear,chart ?? blank,land.cover,painted ?? blank,blank,land.flags ?? blank].enumerated() {e.setFragmentTexture(t,index:i)}
         func lay(_ mesh:Int,_ each:MTLBuffer,_ from:Int,_ n:Int) {
             guard n>0,let m=land.meshes[mesh] else {return}
             e.setVertexBuffer(m.points,offset:0,index:0)
@@ -273,6 +273,9 @@ final class FieldCanvas: MTKView {
             }
             light.buoy=0;set()
         }
+        // Six numbers for each flag
+        let flags=scene.flags.enumerated().compactMap { i,row in buffer(row).map { (mesh:model.flags.forms[i],rows:$0,n:row.count/6) } }
+        if !flags.isEmpty,use("banner") {for f in flags {lay(f.mesh,f.rows,0,f.n)}}
         let guns=scene.guns.filter { !$0.row.isEmpty }
         if !guns.isEmpty,use("gun") {
             for gun in guns {
@@ -346,6 +349,7 @@ final class FieldCanvas: MTKView {
             }
             light.buoy=0;set()
         }
+        if !step.lone,!flags.isEmpty,use("bannerShadow",.over) {for f in flags {lay(f.mesh,f.rows,0,f.n)}}
         e.setDepthBias(0,slopeScale:0,clamp:0)
         e.setDepthStencilState(far)
         if scene.figures || !scene.plan.fires.isEmpty,let each=buffer(scene.smoke),use("smoke",.ready) {
