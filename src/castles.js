@@ -6,7 +6,7 @@ import {openLink} from './links.js'
 import {leaving} from './trail.js'
 import {closeButton} from './closeDetail.js'
 import {fetch} from './files.js'
-import {app} from './app.js'
+import {fillScreen} from './fullScreen.js'
 import {alpine,beyond} from './castles/beyond.js'
 import {castles3d,planned} from './castles/index.js'
 import {hallOf,halls,parts,placeOf} from './castles/halls.js'
@@ -65,9 +65,7 @@ export function createCastles(leave){
     if(on===whole())return
     el.classList.toggle('immersive',on)
     drawSwitches()
-    if(app)app.postMessage({fullscreen:on?'on':'off'})
-    else if(on)document.documentElement.requestFullscreen?.().then(()=>{if(!whole())return document.exitFullscreen()}).catch(()=>{})
-    else if(document.fullscreenElement)document.exitFullscreen().catch(()=>{})
+    fillScreen(q('.castleStage'),on,whole)
   }
   document.addEventListener('fullscreenchange',()=>{if(!document.fullscreenElement&&whole()){el.classList.remove('immersive');drawSwitches()}})
   el.addEventListener('cancel',e=>{if(whole()){e.preventDefault();fullscreen(false)}})

@@ -130,7 +130,7 @@ export function createAtlas(){
         <button id="home" aria-label="Gesamtansicht"></button>
         <button id="clearGlobe"></button>
       </div>
-      <div class="mapBase"><div id="oldSheets" hidden></div><a id="castleNear" hidden></a><span id="sure"></span><details class="mapFoot" open><summary>Quellen</summary><p><span id="credit"></span> · Natural Earth · Routen schematisch</p></details></div>
+      <div class="mapBase"><div id="oldSheets" hidden></div><a id="castleNear" hidden></a><span id="sure"></span><details class="mapFoot"><summary>Quellen <a id="osmCredit" hidden href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">© OpenStreetMap</a></summary><p><span id="credit"></span> · Natural Earth · Routen schematisch</p></details></div>
     </div>
     <div class="atlasPanel"><button id="switchAtlas"></button>
       <div class="tripList"><div id="tripExplorer"></div>
@@ -241,7 +241,7 @@ export function createAtlas(){
     blend=old.checked?Number(alpha.value)/100:0
     get('oldValue').textContent=Math.round(blend*100)+'%'
     const chart=charts[get('chartChoice').value]
-    get('credit').textContent=blend?chart.credit:'Relief'
+    setCredit(blend?chart.credit:'Relief')
     get('baseName').textContent=blend?chart.label?.[language==='de'?1:0]||chart.credit:'Relief'
     get('chartSource').href=chart.source||commons+chart.file
     alpha.style.setProperty('--pct',alpha.value+'%')
@@ -570,12 +570,14 @@ export function createAtlas(){
     surely=key
     get('sure').replaceChildren(...mark?[sureMark(...mark)]:[])
   }
-  // The sources show at first, as OpenStreetMap asks, and fold away after a few seconds or once the map moves.
+  // Keep the map attribution visible even when the source list is closed.
   const foot=el.querySelector('.mapFoot')
-  let folding
-  const fold=()=>{clearTimeout(folding);foot.open=false}
-  foot.onclick=()=>clearTimeout(folding)
-  for(const event of ['pointerdown','wheel'])el.querySelector('.atlasMap').addEventListener(event,e=>{if(!foot.contains(e.target))fold()},{capture:true,passive:true})
+  function setCredit(text){
+    if(get('credit').textContent===text)return
+    get('credit').textContent=text
+    get('osmCredit').hidden=!text.includes('OpenStreetMap')
+  }
+  for(const event of ['pointerdown','wheel'])el.querySelector('.atlasMap').addEventListener(event,e=>{if(foot.open&&!foot.contains(e.target))foot.open=false},{capture:true,passive:true})
   let flight
   function cancelFlight(){cancelAnimationFrame(flight)}
   for(const event of ['pointerdown','wheel','keydown'])el.addEventListener(event,cancelFlight,true)
@@ -829,7 +831,7 @@ export function createAtlas(){
     }
     spent-=performance.now()
     if(!view.moving)markSure(historical&&layer?view:null,layer)
-    if(layer?.credit&&get('credit').textContent!==layer.credit())get('credit').textContent=layer.credit()
+    if(layer?.credit)setCredit(layer.credit())
     const key=get('routeKey')
     key.hidden=historical?!comparison||view.noRoutes:!lines.length
     function route(geometry,ink,wide){
@@ -2098,9 +2100,7 @@ export function createAtlas(){
     if(!el.open)return
     if(!globe&&location.hash!=='#forster-map')changeProjection(true)
     modeLabels()
-    foot.open=true
-    clearTimeout(folding)
-    folding=setTimeout(fold,6000)
+    foot.open=false
     if(event&&historical){await chronicle.openEvent(...event);regionChart()}
     else await setMode(historyMode,event)
     draw()

@@ -1,3 +1,4 @@
+import {storeControls} from './appSettings.js'
 // The menu "More" of the header: the sections of the site in four groups. What stands in the header at every width (History, Expeditions, Battles, Models) is left out. src/sections.js loads it at the first tap.
 import {Award,Unlink,Search,Anchor,BookOpen,Atom,Building2,CalendarDays,Castle,Church,Cog,Columns3,Container,Crown,Feather,Flag,FlaskConical,Flower2,Globe,Landmark,Lightbulb,Map as MapIcon,MessageSquarePlus,Microscope,Moon,Mountain,Music,Network,Palette,PawPrint,Pickaxe,Plane,Pyramid,Ruler,Sailboat,Scale,Scroll,Shield,Ship,Signpost,Sun,Sunrise,Swords,createElement} from 'lucide'
 import {MessageSquareWarning} from 'lucide'
@@ -5,7 +6,7 @@ import {language,onLanguage} from './i18n.js'
 import {lookDots} from './looks.js'
 import {links} from './links.js'
 import {museums} from './museums.js'
-import {app} from './app.js'
+import {app,touchApp} from './app.js'
 
 const t=(en,de)=>language==='de'?de:en
 // Each entry: icon, link and its names. A new section of the site gets a line here and one in pages of src/searchIndex.js.
@@ -30,12 +31,13 @@ export function siteMenu(bar){
   const box=document.createElement('div')
   box.className='siteMenu'
   box.popover='auto'
-  const dots=lookDots()
+  const dots=lookDots(),controls=touchApp&&storeControls(box)
   onLanguage(()=>{
     box.setAttribute('role','group')
     box.setAttribute('aria-label',t('All sections','Alle Bereiche'))
     box.innerHTML=`<a class="seek" href="${links.start}?search">${createElement(Search).outerHTML}${t('Search everything','Alles durchsuchen')}</a>`+(app?'':`<a class="flaw" href="${links.report}">${createElement(MessageSquareWarning).outerHTML}${t('Report an error on this page','Fehler auf dieser Seite melden')}</a>`)+groups.map(([name,rows])=>`<div><h2>${t(...name)}</h2><ul>${rows.map(([icon,to,names])=>`<li><a href="${to}">${createElement(icon).outerHTML}${t(...names)}</a></li>`).join('')}</ul></div>`).join('')
     box.querySelector('.seek').after(dots)
+    if(controls)box.prepend(controls)
   })
   box.addEventListener('click',e=>{if(e.target.closest('a'))box.hidePopover()})
   // The arrow keys walk through the links.
@@ -53,6 +55,7 @@ export function siteMenu(bar){
       else a.removeAttribute('aria-current')
     }
     box.showPopover()
+    if(controls)box.scrollTop=0
     const {left,right}=button.getBoundingClientRect(),room=innerWidth-box.offsetWidth-12
     box.style.left=Math.max(12,Math.min(room,(left+right-box.offsetWidth)/2))+'px'
   }}

@@ -20,6 +20,7 @@ import {driveOf} from './motors.js'
 import {wonderGroups,wonderLinks,wonderName,wonderSources,wonderText,wonders} from './wonderWeapons.js'
 import {century,grouped,tileWall} from './tileWall.js'
 import {museumNav,sizeSlider} from './museum.js'
+import {coastalStacks} from './shipHalls.js'
 import {shipMuseum} from './shipMuseum.js'
 import {fullScreenButton,leaveFullScreen} from './fullScreen.js'
 import {landLevel,shipLevel,sureMark} from './certainty.js'
@@ -159,8 +160,15 @@ export function createShips(leave){
   /** The number of guns or the heaviest gun of a ship, in the colour of its band. */
   const badgeOf=s=>s.land||s.m?undefined:gunBadge(s.g,details.arms[details.ships[s.id].arms]?.w)
   const badge=b=>Object.assign(make('span','gunBadge gun'+b.level,t(...b.words)),{title:b.scale==='sail'?t('Number of guns','Zahl der Kanonen'):t('Heaviest guns','Schwerste Geschütze')})
+  let allCoast=new Map(),stacks=new Map()
+  const stackName=s=>{
+    const n=s.k==='coast'&&stacks.get(s.p)?.length
+    return n>1?t(`${number(n)} vessels`,`${number(n)} Schiffe`):''
+  }
   function tile(s){
     const b=button('shipTile',()=>show(s),image(s,true),s.badge&&badge(s.badge),buildMark(s.b),make('strong','',nameOf(s)),make('small','',`${span(s)} · ${t(...countries[s.c])}`),make('small','',typeOf(s)),order.value==='length'&&s.l&&make('small','',t(`${metres(s.l)} m long`,`${metres(s.l)} m lang`)),s.m&&make('small','',t(`about ${s.m} men`,`etwa ${s.m} Mann`)))
+    const count=stackName(s)
+    if(count)b.append(make('small','shipStack',count))
     b.dataset.ship=s.id
     return b
   }
@@ -168,7 +176,7 @@ export function createShips(leave){
   const within=(s,p)=>s.y<=p[2]&&(s.z||s.y)>=p[1]
   // The best known ships stand for their group.
   const fame=s=>(specials[s.id]?1000:0)+(s.s?100:0)+(details.ships[s.id].battles?.length||0)*10+Math.min(9,history.ships[s.id]?.length||0)-(s.t?500:0)
-  const museum=shipMuseum({t,kinds,countries,parts,wonderGroups,nameOf,typeOf,span,picture,fame,inPart,show:s=>show(s),mark:s=>buildMark(s.b),
+  const museum=shipMuseum({t,stackName,kinds,countries,parts,wonderGroups,nameOf,typeOf,span,picture,fame,inPart,show:s=>show(s),mark:s=>buildMark(s.b),
     // Ships of one class or with the same picture look alike.
     alike:s=>s.land?s.id:details.ships[s.id].as??s.p,
     enter(id){leaving();choosePart(id)},
@@ -258,6 +266,8 @@ export function createShips(leave){
     for(const b of views.children)b.setAttribute('aria-pressed',String(b.dataset.view===view))
     // The lobby shows a few of all models only, so the number is taken before.
     const total=found.length
+    stacks=inMuseum()||order.value==='kind'?coastalStacks(found):new Map()
+    if(stacks.size)found=found.filter(s=>s.k!=='coast'||stacks.get(s.p)[0]===s)
     arrange(plain)
     if(!found.length&&!inMuseum())tiles.append(make('p','nothing',t('No model matches. Try fewer filters.','Kein Modell passt dazu. Versuchen Sie es mit weniger Filtern.')))
     wonderLead.hidden=part!=='wonder'
@@ -406,7 +416,8 @@ export function createShips(leave){
     return [box,host,typeOf(s)]
   }
   function bar(s){
-    const list=found.includes(s)?found:ships,i=list.indexOf(s),step=by=>{const n=list[i+by];return Object.assign(button('',()=>show(n,false),by<0&&icon(ChevronLeft),make('span','',n?nameOf(n):''),by>0&&icon(ChevronRight)),{disabled:!n,title:by<0?t('Previous model','Voriges Modell'):t('Next model','Nächstes Modell')})}
+    const head=s.k==='coast'&&stacks.get(s.p)?.includes(s)?stacks.get(s.p)[0]:s
+    const list=found.includes(head)?found:ships,i=list.indexOf(list===found?head:s),step=by=>{const n=list[i+by];return Object.assign(button('',()=>show(n,false),by<0&&icon(ChevronLeft),make('span','',n?nameOf(n):''),by>0&&icon(ChevronRight)),{disabled:!n,title:by<0?t('Previous model','Voriges Modell'):t('Next model','Nächstes Modell')})}
     return make('div','shipBar',button('all',()=>back(),icon(ArrowLeft),inMuseum()?t('Back to the museum','Zurück ins Museum'):t('Whole register','Ganzes Register')),button('sizes',()=>openLink('#compare?a='+encodeURIComponent(s.id)),icon(Ruler),make('span','',t('Compare size','Größe vergleichen'))),make('div','spacer'),step(-1),step(1))
   }
   /** The way to a special from the page of its ship. */
@@ -457,6 +468,14 @@ export function createShips(leave){
     special=null
     const d=details.ships[s.id],[box,host,type]=s.land?landPage(s):page(s,d),drive=driveOf(s,d),beside=weaponsOf(s).filter(o=>o.id!=='ro-v1').sort((a,b)=>lengthOf(b)-lengthOf(a)).slice(0,3),weapons=beside.map(o=>o.id)
     one.replaceChildren(bar(s),box)
+    if(s.k==='coast'){
+      const matched=stacks.get(s.p),list=matched?.includes(s)?matched:allCoast.get(s.p)
+      if(list.length>1){
+        const pick=make('select','',...list.map(v=>new Option(`${nameOf(v)} · ${span(v)} · ${t(...countries[v.c])}`,v.id,false,v===s)))
+        pick.onchange=()=>{show(byId.get(pick.value),false);one.querySelector('.shipVariants select')?.focus({preventScroll:true})}
+        box.before(make('label','shipVariants',t(`${number(list.length)} vessels sharing this model`,`${number(list.length)} Schiffe mit diesem Modell`),pick))
+      }
+    }
     one.hidden=false
     openRoom(false)
     one.scrollTop=0
@@ -557,6 +576,7 @@ export function createShips(leave){
     details=more
     history=past
     ships=list
+    allCoast=coastalStacks(ships)
     for(const s of ships){
       // The ships of the Kriegsmarine have the facts of their class in common.
       const d=Object.assign(more.ships[s.id],more.classes[more.ships[s.id].as])

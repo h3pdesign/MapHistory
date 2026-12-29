@@ -731,10 +731,11 @@ private struct StartHeader: View {
                 Text("Orbiseum").font(.system(size:32,weight:.bold))
                 Spacer()
                 MusicButton(tr:tr,wide:true)
-                Button(de ? "English":"Deutsch") {de.toggle()}.buttonStyle(.tv)
                 Menu {
                     Picker(tr("Colours","Farben"),selection:Binding(get:{ColourLook.now.id},set:choose)) {ForEach(ColourLook.all) { Text(tr($0.name)).tag($0.id) }}.pickerStyle(.inline)
-                } label: {Label(tr("Colours","Farben"),systemImage:"paintpalette")}.menuStyle(.button).buttonStyle(.tv).accessibilityIdentifier("looks").accessibilityValue(tr(ColourLook.now.name))
+                    Button("Orbiseum Pro") {pro=true}
+                    Button(de ? "English":"Deutsch") {de.toggle()}
+                } label: {Label(tr("Settings","Einstellungen"),systemImage:"gearshape")}.menuStyle(.button).buttonStyle(.tv).accessibilityIdentifier("looks").accessibilityValue(tr(ColourLook.now.name))
                 Button("Orbiseum Pro") {pro=true}.buttonStyle(.tv).accessibilityIdentifier("pro")
                 Button(tr("Sources","Quellen")) {credits=true}.buttonStyle(.tv)
             }.focusSection()

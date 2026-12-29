@@ -5,7 +5,7 @@ import * as T from 'three'
 import {MeshoptDecoder} from 'three/addons/libs/meshopt_decoder.module.js'
 import {closed,credit,forms,layers,only,parts} from '../src/biology/anatomy.js'
 import {animals,halls} from '../src/biology/animals.js'
-import {look} from '../src/biology/body.js'
+import {bodyMesh,look} from '../src/biology/body.js'
 import {makers} from '../src/biology/lifeModels.js'
 import {change} from '../src/biology/woman.js'
 import {models,organs,weeks} from '../src/biology/lifeTexts.js'
@@ -51,17 +51,14 @@ async function body(out,save){
     if(forms.some(f=>f.layer===id&&f.id!==form))continue
     const bytes=new Uint8Array(await readFile(`public/biology/body/${id}.bin`)),meshes=[],own=[]
     let from=0
-    for(const [part,n,count,x,y,z,vo,vl,io,il,step=.1] of table[id]){
+    for(const row of table[id]){
+      const [part]=row
       if((closed[part]||only[part]||form)!==form)continue
-      const q=new Uint8Array(n*8),index=new Uint32Array(count),at=new Float32Array(n*3)
-      MeshoptDecoder.decodeVertexBuffer(q,n,8,bytes.subarray(vo,vo+vl));MeshoptDecoder.decodeIndexBuffer(new Uint8Array(index.buffer),count,4,bytes.subarray(io,io+il))
-      const corners=new Uint16Array(q.buffer);for(let i=0;i<n;i++)for(let c=0;c<3;c++)at[i*3+c]=corners[i*4+c]*step/1e3+[x,y,z][c]
-      const g=new T.BufferGeometry;g.setAttribute('position',new T.BufferAttribute(at,3));g.setIndex(new T.BufferAttribute(index,1));g.computeBoundingBox()
+      const g=bodyMesh(bytes,row),at=g.attributes.position.array,index=g.index.array,n=at.length/3,count=index.length
       // Muscles have the way of their fibres in place of a colour.
       let colour
       if(id==='muscles'){grain(g);colour=Array.from(g.attributes.grain.array,v=>Math.round((v+1)*127.5))}
       if(form==='woman'){
-        g.computeVertexNormals()
         const [to]=change(g,id)
         // The skin keeps the way back to the measured body, where eyes, lips and nails are drawn. TV/Shaders reads it, see scripts/tv-sea.mjs.
         if(id==='skin')colour=Array.from(to,(v,i)=>rough(-v/.12*255+(i%3===1?21:128)))

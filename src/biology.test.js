@@ -1,3 +1,5 @@
+import {bodyMesh} from './biology/body.js'
+import {MeshoptDecoder} from 'three/addons/libs/meshopt_decoder.module.js'
 import {woman} from './biology/woman.js'
 import test from 'node:test'
 import assert from 'node:assert/strict'
@@ -56,6 +58,25 @@ test('every part of the body has its shape and every shape its text',()=>{
   const index=JSON.parse(read('../public/biology/body/index.json'))
   for(const {id} of layers)assert.deepEqual(index[id].map(row=>row[0]).sort(),parts.filter(p=>p.layer===id).map(p=>p.id).sort(),id)
   for(const {id,name,text} of parts)assert.ok([...name,...text].every(s=>s?.length>1),id)
+})
+
+test('the refined body meshes retain measured points, valid triangles and the full range of vertex indices',async()=>{
+  await MeshoptDecoder.ready
+  const table=JSON.parse(read('../public/biology/body/index.json'))
+  for(const {id} of layers){
+    const bytes=readFileSync(new URL('../public/biology/body/'+id+'.bin',import.meta.url))
+    let original=0,refined=0
+    for(const row of table[id]){
+      const [part,n,count]=row,g=bodyMesh(bytes,row),{position,normal}=g.attributes
+      assert.ok(position.count>=n&&normal.count===position.count,part)
+      assert.ok(position.array.every(Number.isFinite)&&normal.array.every(Number.isFinite),part)
+      assert.ok(g.index.count%3===0&&g.index.count>=count,part)
+      assert.ok(g.index.array.every(i=>i<position.count),part)
+      if(position.count>65535)assert.ok(g.index.array.some(i=>i>65535),part)
+      original+=count;refined+=g.index.count
+    }
+    assert.ok(refined>original&&refined<=4*original,id)
+  }
 })
 
 test('the woman is shaped from the measured man: wider arch and hips, narrower shoulders, no point torn away',()=>{

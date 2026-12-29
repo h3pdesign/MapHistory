@@ -4,7 +4,7 @@ import {musicButton} from './musicSwitch.js'
 import {leaving} from './trail.js'
 import {yearText} from './artData.js'
 import {fetch} from './files.js'
-import {app} from './app.js'
+import {fillScreen} from './fullScreen.js'
 import {known} from './shipRegister.js'
 import {compareList,measuresOf,pairs} from './compareData.js'
 import {factLines,fillCard,heavy,kindButtons,pressKind} from './partCard.js'
@@ -62,9 +62,7 @@ export function createCompare(leave){
     if(on===whole())return
     el.classList.toggle('immersive',on)
     screenLabel()
-    if(app)app.postMessage({fullscreen:on?'on':'off'})
-    else if(on)document.documentElement.requestFullscreen?.().then(()=>{if(!whole())return document.exitFullscreen()}).catch(()=>{})
-    else if(document.fullscreenElement)document.exitFullscreen().catch(()=>{})
+    fillScreen(q('.comparePage'),on,whole)
   }
   full.onclick=()=>{
     if(!picker.hidden){picker.hidden=true;drawCards()}

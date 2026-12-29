@@ -47,6 +47,7 @@
 .oldSheetRow input[type=range]{margin:11px 0 5px}
 .mapFoot{font-size:11px;color:#fff;background:#0d2b35b8;padding:3px 8px;border-radius:6px}
 .mapFoot summary{cursor:pointer;font-weight:600}
+.mapFoot summary a{margin-left:5px;color:inherit;font-weight:450}
 .mapFoot p{margin:2px 0 3px}
 .atlasPanel{grid-column:1;grid-row:2;overflow:auto;padding:21px 20px;font-size:13px;border-right:1px solid var(--line);scrollbar-width:thin}
 .atlasHeading{margin-bottom:8px}

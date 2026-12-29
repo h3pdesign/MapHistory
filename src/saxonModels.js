@@ -259,4 +259,4 @@ const nest=parts=>parts.reduce((out,part)=>{
   const around=out.find(p=>inside(p.ring,...part.ring[0])&&inside(p.ring,...part.ring[part.ring.length>>1]))
   return around?[...out.slice(0,out.indexOf(around)),{...around,holes:[...around.holes,part.ring,...part.holes]},...out.slice(out.indexOf(around)+1)]:[...out,part]
 },[])
-export const saxon=Object.fromEntries(Object.entries(drawn).map(([kind,draw])=>[kind,(m,parts,...rest)=>draw(m,nest(parts),...rest)]))
+export const saxon=Object.fromEntries(Object.entries(drawn).map(([kind,draw])=>[kind,kind==='quay'?draw:(m,parts,...rest)=>draw(m,nest(parts),...rest)]))

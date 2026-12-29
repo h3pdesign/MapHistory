@@ -6,7 +6,7 @@ import {onBridge} from '../battles/ranks.js'
 import {bridgeParts,bridgeWide} from '../battleWorks.js'
 import {apart,clamp,dice,frame,many,rad,smooth} from './table.js'
 import {cloth,clothForm,eagled,flagFor} from '../battles/flags.js'
-import {boat,cannon,craft,eagleTop,flame,foot,house,painted,parachute,pole,rider,tank,tree,wool} from './tin.js'
+import {boat,cannon,craft,eagleTop,flame,foot,house,painted,parachute,pole,rider,tank,tree,unitFigures,wool} from './tin.js'
 
 // A land battle on a table, twelve units wide: the measured heights, woods, villages and water of the 3D battle as a painted landscape,
 // and the formations of src/battles as tin figures where they stood in each phase.
@@ -187,7 +187,39 @@ export async function landTable(data,{text,first}){
   fill(first)
   const box=new T.Box3(new T.Vector3(-W/2-stand.lip*2,stand.foot,-D/2-stand.lip*2),new T.Vector3(W/2+stand.lip*2,Math.max(.45,(high-low)*up*.5),D/2+stand.lip*2))
   group.position.y=-stand.foot;box.translate(new T.Vector3(0,-stand.foot,0))
-  return {group,box,look:[22,37,1],first,phase:fill,raised:Math.round(up/true1),hidden:0,
+  // The table and the close-up share geometry, materials and one WebGL context.
+  const scene=new T.Group(),display=new T.Group()
+  scene.add(group,display)
+  function unit(index){
+    display.clear()
+    group.visible=index<0
+    if(group.visible){this.room=undefined;return}
+    const u=units[index],a=u[0],key=flagFor(id,u)
+    const add=(geometry,material,x,y=0,z=0)=>{
+      const mesh=new T.Mesh(geometry,material)
+      mesh.position.set(x,y,z);mesh.castShadow=mesh.receiveShadow=true
+      display.add(mesh)
+    }
+    let edge=0
+    for(const kind of unitFigures(u,dressOf(a),key)){
+      const g=shape(kind,a)
+      if(!g.boundingBox)g.computeBoundingBox()
+      const x=kind==='chute'?0:edge-g.boundingBox.min.x
+      add(g,tin,x)
+      if(kind==='flag'||kind==='guide'){
+        const high=pole[kind==='guide'?'horse':'foot']
+        add(sheetForm,banner(key),x+pole.x,high-.03,pole.z)
+        if(eagled(key)){
+          if(!shapes.has('eagle'))shapes.set('eagle',keep(eagleTop()))
+          add(shapes.get('eagle'),tin,x+pole.x,high,pole.z)
+        }
+      }
+      edge=x+g.boundingBox.max.x+.12
+    }
+    const bounds=new T.Box3().setFromObject(display),centre=bounds.getCenter(new T.Vector3()),radius=bounds.getBoundingSphere(new T.Sphere()).radius
+    this.room={home:{at:centre.toArray(),eye:centre.clone().addScaledVector(new T.Vector3(2,1.3,5),radius).toArray(),wide:radius*2.15}}
+  }
+  return {group:scene,unit,box,look:[22,37,1],first,phase:fill,raised:Math.round(up/true1),hidden:0,
     /** Lays the old plan over the ground, or takes it off. */
     async sheet(on){
       if(on&&!sheet){

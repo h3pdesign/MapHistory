@@ -1,0 +1,118 @@
+import {createElement,Settings,X,ChevronRight} from 'lucide'
+import {app} from './app.js'
+import {language,onLanguage,setLanguage} from './i18n.js'
+import {lookCards} from './looks.js'
+import {music,onMusic,setMusic} from './music.js'
+import './appSettings.css'
+
+const t=(en,de)=>language==='de'?de:en
+const root=app&&document.documentElement
+const key='orbiseum.reduceTransparency'
+if(app){
+  root.classList.add('appControls')
+  try{root.classList.toggle('solidControls',localStorage.getItem(key)==='yes')}catch{}
+  const reduced=matchMedia('(prefers-reduced-motion: reduce), (prefers-reduced-transparency: reduce), (prefers-contrast: more), (forced-colors: active)')
+  let active,frame
+  function reset(){
+    cancelAnimationFrame(frame)
+    active?.style.removeProperty('--glint')
+    active=null
+  }
+  document.addEventListener('pointermove',e=>{
+    if(e.pointerType!=='mouse'||reduced.matches||root.classList.contains('solidControls'))return reset()
+    const button=e.target.closest('button:enabled')
+    if(button!==active)reset()
+    if(!button)return
+    active=button
+    cancelAnimationFrame(frame)
+    frame=requestAnimationFrame(()=>{
+      const rect=button.getBoundingClientRect()
+      button.style.setProperty('--glint',(e.clientX-rect.left)+'px '+(e.clientY-rect.top)+'px')
+    })
+  },{passive:true})
+  document.addEventListener('pointerleave',reset)
+  reduced.addEventListener('change',reset)
+}
+
+let panel
+export function settings(){
+  if(panel)return panel
+  panel=document.createElement('dialog')
+  panel.id='appSettings'
+  panel.setAttribute('aria-labelledby','settingsTitle')
+  panel.innerHTML=`<div class="settingsTitle"><h2 id="settingsTitle"></h2><button autofocus>${createElement(X).outerHTML}</button></div>
+    <button class="store"><strong>Orbiseum Pro</strong><small></small>${createElement(ChevronRight).outerHTML}</button>
+    <label><span></span><select><option value="en">English</option><option value="de">Deutsch</option></select></label>
+    <label><span></span><input type="checkbox" role="switch"></label>
+    <label><span></span><input type="checkbox" role="switch"></label>
+    <section></section>`
+  document.body.append(panel)
+  const [close,store]=panel.querySelectorAll('button'),select=panel.querySelector('select')
+  const [sound,solid]=panel.querySelectorAll('input'),[langLabel,soundLabel,solidLabel]=panel.querySelectorAll('label span')
+  close.onclick=()=>panel.close()
+  store.onclick=()=>app.postMessage({pro:'show'})
+  select.onchange=()=>setLanguage(select.value)
+  sound.checked=music.on
+  sound.onchange=()=>setMusic(sound.checked)
+  onMusic(()=>{sound.checked=music.on})
+  solid.checked=root.classList.contains('solidControls')
+  solid.onchange=()=>{
+    root.classList.toggle('solidControls',solid.checked)
+    try{localStorage.setItem(key,solid.checked?'yes':'no')}catch{}
+  }
+  lookCards(panel.querySelector('section'))
+  onLanguage(()=>{
+    panel.querySelector('h2').textContent=t('Settings','Einstellungen')
+    close.setAttribute('aria-label',t('Close','Schließen'))
+    store.querySelector('small').textContent=t('Store and purchases','Store und Käufe')
+    langLabel.textContent=t('Language','Sprache')
+    select.value=language
+    soundLabel.textContent=t('Background music','Hintergrundmusik')
+    solidLabel.textContent=t('Reduce transparency','Transparenz reduzieren')
+  })
+  return panel
+}
+
+export function storeControls(menu){
+  const row=document.createElement('div')
+  row.className='storeControls'
+  row.innerHTML=`<button type="button" class="primary">Pro</button><button type="button" aria-haspopup="dialog">${createElement(Settings).outerHTML}<span></span></button>`
+  const [pro,gear]=row.children
+  pro.setAttribute('aria-label','Orbiseum Pro')
+  pro.onclick=()=>{menu?.hidePopover();app.postMessage({pro:'show'})}
+  gear.onclick=()=>{menu?.hidePopover();settings().showModal()}
+  onLanguage(()=>{gear.title=gear.lastChild.textContent=t('Settings','Einstellungen');gear.setAttribute('aria-label',gear.title)})
+  return row
+}
+
+// On a phone with a vertical status bar the system glass rail operates the same tabs
+// as the current dialog, including its own More popover.
+if(app&&window.mapHistoryTouch){
+  const nav=()=>{
+    const dialogs=document.querySelectorAll('dialog[open]')
+    const scope=dialogs[dialogs.length-1]||document.body
+    return [...scope.querySelectorAll('.sections>button:not(.yields)')].filter(b=>b.closest('dialog')===(scope===document.body?null:scope))
+  }
+  let previous
+  const update=()=>{
+    const buttons=nav(),index=buttons.findIndex(b=>b.matches('[aria-current],.holds'))
+    const sideTab=buttons.length===6?String(index):''
+    if(previous!==sideTab)app.postMessage({sideTab})
+    previous=sideTab
+  }
+  const observer=new MutationObserver(update)
+  window.sideTabs=enabled=>{
+    root.classList.toggle('sideTabs',enabled)
+    observer.disconnect()
+    previous=undefined
+    if(enabled){
+      observer.observe(document.body,{subtree:true,attributes:true,attributeFilter:['open','aria-current']})
+      update()
+    }
+  }
+  window.sideTab=index=>{
+    const button=nav()[index],menu=document.querySelector('.siteMenu:popover-open')
+    menu?.hidePopover()
+    if(!menu||!button?.classList.contains('more'))button?.click()
+  }
+}

@@ -9,6 +9,11 @@ extension FocusedValues {
 struct ProCommands: Commands {
     @FocusedValue(\.mapSession) private var session
     var body: some Commands {
+        CommandGroup(replacing: .appSettings) {
+            Button(session?.language == "de" ? "Einstellungen…" : "Settings…") { session?.send("settings") }
+                .keyboardShortcut(",")
+                .disabled(session == nil)
+        }
         CommandGroup(after: .appInfo) {
             Button("Orbiseum Pro…") { session?.showsPro = true }.disabled(session == nil)
         }
@@ -55,7 +60,7 @@ struct ProSheet: View {
             .multilineTextAlignment(.center)
             .padding(.horizontal, 28).padding(.vertical, 22)
         }
-        .frame(width: 480, height: 720)
+        .frame(width: 480).frame(minHeight: 420, idealHeight: 720, maxHeight: 720)
         .overlay(alignment: .topTrailing) {
             Button(german ? "Schließen" : "Close", systemImage: "xmark") { dismiss() }
                 .labelStyle(.iconOnly).buttonStyle(.glass).buttonBorderShape(.circle)
@@ -80,7 +85,7 @@ struct ProSheet: View {
                 } else {
                     unlock.buttonStyle(.glassProminent)
                 }
-                Button(tr(ProText.restore)) { Task { await store.restore() } }.buttonStyle(.borderless).controlSize(.regular)
+                Button(tr(ProText.restore)) { Task { await store.restore() } }.buttonStyle(.glass).controlSize(.regular)
             }
             if let support = store.support {
                 Button { buy(support) } label: { Text(tr(ProText.support(support.displayPrice))) }.buttonStyle(.glass).controlSize(.regular).padding(.top, 6)

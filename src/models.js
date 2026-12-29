@@ -1,8 +1,9 @@
-import {createElement,ArrowLeft} from 'lucide'
+import {fullScreenButton,leaveFullScreen} from './fullScreen.js'
+import {createElement,ArrowLeft,Minus,Plus,RotateCcw} from 'lucide'
 import {language,onLanguage,languageButton} from './i18n.js'
 import {musicButton} from './musicSwitch.js'
 import {openLink} from './links.js'
-import {leaving} from './trail.js'
+import {goBack,leaving} from './trail.js'
 import {yearText} from './artData.js'
 import {fetch} from './files.js'
 import {modelList} from './modelList.js'
@@ -58,6 +59,48 @@ export function createModels(leave){
   languageButton(q('header'))
   q('[data-back]').append(createElement(ArrowLeft))
   let kinds=[],list=[],group=''
+  // Render the chosen vehicle alone. The comparison renderer already knows the scale of each craft.
+  const room=make('div','spaceRoom'),stand=make('div','spaceStand'),tools=make('div','spaceTools'),title=make('strong')
+  room.hidden=true
+  room.append(stand,tools)
+  el.append(room)
+  let current=null,stage=null
+  function labels(){
+    const control=(sign,label,action)=>{
+      const b=button('icon',action,createElement(sign))
+      b.title=label;b.setAttribute('aria-label',label);b.disabled=!stage
+      return b
+    }
+    title.textContent=of(current.name)
+    tools.replaceChildren(title,control(Minus,t('Zoom out','Verkleinern'),()=>stage?.zoom(1/1.5)),control(Plus,t('Zoom in','Vergrößern'),()=>stage?.zoom(1.5)),control(RotateCcw,t('Reset view','Ansicht zurücksetzen'),()=>stage?.view('over')),button('',()=>{if(room.classList.contains('wholeScreen'))leaveFullScreen();openLink(current.mission)},'Mission'))
+  }
+  function clear(){
+    if(!current)return
+    if(room.classList.contains('wholeScreen'))leaveFullScreen()
+    stage?.dispose();stage=current=null
+    stand.replaceChildren()
+    room.hidden=true
+    wall.hidden=q('.shipTools').hidden=false
+  }
+  async function show(m){
+    clear()
+    current=m
+    wall.hidden=q('.shipTools').hidden=true
+    room.hidden=false
+    labels()
+    const preview=Object.assign(new Image(),{src:m.picture,alt:of(m.name)})
+    stand.append(preview,fullScreenButton(room))
+    try{
+      const {compareStage}=await import('./compareStage.js')
+      if(current!==m||!el.open||!preview.isConnected)return
+      stage=compareStage(stand,{label:of(m.name)})
+      if(await stage.set(0,{id:m.space,group:'space',model:m.model,n:m.name})){preview.remove();labels()}
+    }catch(e){
+      if(preview.isConnected){stage?.dispose();stage=null;labels()}
+      console.warn(e)
+    }
+  }
+  el.addEventListener('close',clear)
   function tile(m){
     const picture=Object.assign(new Image(432,288),{src:m.picture,alt:'',decoding:'async',loading:'lazy',className:groups[m.group][2]||''})
     const facts=[m.year!==undefined&&yearText({y:m.year}),m.land&&of(m.land)].filter(Boolean).join(' · ')
@@ -101,7 +144,8 @@ export function createModels(leave){
     }))
     q('.shipLead').textContent=t('Everything this atlas shows as a model: ships on their stands, tanks, cannons and soldiers, aircraft, airships, cars, trains, rockets and landers, the machines that drove them, castles, whole cities and the battles in 3D. Choose one to open it.','Alles, was dieser Atlas als Modell zeigt: Schiffe auf ihren Sockeln, Panzer, Kanonen und Soldaten, Flugzeuge, Luftschiffe, Autos, Züge, Raketen und Landegeräte, die Maschinen, die sie antrieben, Burgen, ganze Städte und die Schlachten in 3D. Wählen Sie eines, um es zu öffnen.')
     q('.shipLead').append(' ',button('',()=>openLink('#compare'),t('Compare the sizes of two models','Zwei Modelle in der Größe vergleichen')))
-    filter()
+    if(current)labels()
+    else filter()
   }
   let loading
   const load=()=>loading??=Promise.all(['ships/index','zeppelins/zeppelins','moon/missions','specials/specials'].map(n=>fetch(`./${n}.json`).then(r=>{if(!r.ok)throw Error(t('The models could not be loaded.','Die Modelle konnten nicht geladen werden.'));return r.json()}))).then(([ships,air,moon,machines])=>{
@@ -110,8 +154,9 @@ export function createModels(leave){
     onLanguage(render)
   }).catch(e=>{loading=null;throw e})
   search.oninput=order.onchange=filter
-  q('[data-back]').onclick=()=>leave()
+  q('[data-back]').onclick=()=>current?goBack():leave()
   el.place=()=>{
+    if(current){const m=current;return ()=>show(m)}
     const chosen=[search.value,order.value,group],count=rows.shown
     return ()=>{
       [search.value,order.value,group]=chosen
@@ -123,6 +168,10 @@ export function createModels(leave){
     await load()
     if(!el.open)el.showModal()
     const query=new URLSearchParams(link.split('?')[1])
+    const vehicle=query.get('space')
+    const m=vehicle&&list.find(entry=>entry.space===vehicle)
+    if(m)return show(m)
+    clear()
     search.value=query.get('q')||''
     order.value=Object.hasOwn(orders,query.get('order')||'')?query.get('order'):'group'
     group=Object.hasOwn(groups,query.get('kind')||'')?query.get('kind'):''

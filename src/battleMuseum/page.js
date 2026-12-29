@@ -65,10 +65,40 @@ export function battlePage(id,{visit,home}){
     story.querySelectorAll('.bfCourse button').forEach((b,i)=>{if(i===chosen)b.setAttribute('aria-current','step');else b.removeAttribute('aria-current')})
     story.querySelectorAll('.bfCourse li').forEach((li,i)=>li.classList.toggle('on',i===chosen))
   }
-  let label,hidden
+  let label,hidden,pick
+  function unitPicker(d){
+    const say=text=>language==='de'?d.de?.[text]??shared(text):text
+    const name=t('Unit miniatures','Zinnfiguren der Einheiten')
+    pick=make('select','bfUnits',new Option(t(`Battle table · ${d.units.length} units`,`Schlachttisch · ${d.units.length} Einheiten`),'-1'))
+    pick.setAttribute('aria-label',name)
+    d.commands.forEach((army,a)=>{
+      const group=Object.assign(make('optgroup'),{label:say(army)})
+      d.units.forEach(([side,type,title],i)=>{
+        if(side===a)group.append(new Option(`${say(title)} · ${say(type)}`,String(i)))
+      })
+      if(group.children.length)pick.append(group)
+    })
+    const back=button('bfSheet',()=>{pick.value='-1';pick.onchange();pick.focus()},createElement(ArrowLeft),t('Battle table','Schlachttisch'))
+    const info=make('p'),unitKeys=make('div','bfKeys',back,info)
+    info.setAttribute('role','status')
+    unitKeys.hidden=true
+    host.after(pick,unitKeys)
+    pick.onchange=()=>{
+      const i=Number(pick.value)
+      model.unit(i)
+      keys.hidden=i>=0;unitKeys.hidden=i<0
+      if(i>=0){
+        const [army,type,title]=d.units[i]
+        info.replaceChildren(make('small','',`${say(d.commands[army])} · ${say(type)}`),make('b','',say(title)))
+      }
+      stage.canvas.setAttribute('aria-label',i<0?title:`${name} · ${info.textContent}`)
+      redraw()
+    }
+  }
   async function show(i){
     const d=await data
     if(!model||ended||i<0||i>=d.phases.length)return
+    if(pick&&pick.value!=='-1'){pick.value='-1';pick.onchange()}
     chosen=i;model.phase(i);redraw();mark();caption(d)
   }
   function caption(d){
@@ -92,7 +122,7 @@ export function battlePage(id,{visit,home}){
         const map=button('bfSheet',async()=>{const on=map.getAttribute('aria-pressed')!=='true';map.setAttribute('aria-pressed',String(on));await model.sheet(on);if(!ended)redraw()},createElement(MapIcon),t('Old map','Alte Karte'));map.setAttribute('aria-pressed','false');keys.append(map)
       }
       keys.append(hidden)
-      const d=await data;if(!ended){caption(d);mark()}
+      const d=await data;if(!ended){caption(d);mark();if(model.unit)unitPicker(d)}
     }catch(error){
       console.error(error)
       if(!ended)keys.replaceChildren(make('p','',t('The table model could not be opened.','Das Tischmodell ließ sich nicht öffnen.')))

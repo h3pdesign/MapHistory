@@ -2,13 +2,14 @@ import SwiftUI
 
 /// What the overview of all models opens with. Links such as #models?kind=planes&order=year.
 struct ModelsStart: Hashable {
-    var group="",order="group",query=""
+    var group="",order="group",query="",space:String?
     init(group:String="",order:String="group",query:String="") {self.group=group;self.order=order;self.query=query}
     init?(link:String) {
         guard link.hasPrefix("#models") else {return nil}
         let asked=URLComponents(string:"?"+(link.split(separator:"?").dropFirst().first ?? ""))?.queryItems ?? []
         func value(_ name:String)->String? {asked.first { $0.name==name }?.value}
         self.init(group:value("kind") ?? "",order:value("order") ?? "group",query:value("q") ?? "")
+        space=value("space")
     }
 }
 
@@ -110,6 +111,12 @@ struct ModelsTV: View {
     private var tr:Lang {Lang(de:de)}
 
     var body: some View {
+        if let id=start.space,let vehicle=CompareData.shared?.space.first(where:{$0.id==id}) {
+            SpaceModelTV(item:vehicle,tr:tr)
+        } else { gallery }
+    }
+
+    private var gallery: some View {
         VStack(alignment:.leading,spacing:18) {
             HStack(alignment:.firstTextBaseline,spacing:24) {
                 Text(tr("All models","Alle Modelle")).font(.story(48))
@@ -147,6 +154,35 @@ struct ModelsTV: View {
         .task {await wall.load(start)}
     }
     private func look(_ group:String)->String? {ModelData.shared?.groups.first { $0.id==group }?.look}
+}
+
+/// Use the same model as the size comparison, alone on its own stand.
+private struct SpaceModelTV: View {
+    let item:CompareData.Space
+    let tr:Lang
+    @Environment(Pages.self) private var pages
+    @State private var stand:ShipStand?
+    private func leave() {if !pages.path.isEmpty {pages.path.removeLast()}}
+    var body:some View {
+        ZStack {
+            Color.surface
+            if let stand,stand.parts != nil {StandPicture(stand:stand,frame:stand.frame)}
+            else {DrawingImage(file:item.picture,size:432,ground:.clear)}
+        }
+        .ignoresSafeArea()
+        .overlay(alignment:.top) {Text(tr(item.name)).font(.story(42)).foregroundStyle(Color.ink)}
+        .overlay(alignment:.bottom) {StandHint(hold:.turn,tr:tr)}
+        .standRemote(true,.turn,stand,exit:leave)
+        .onFrame(full:true,turns:true) { dt,input in
+            if input.toggleFull {leave()}
+            else {stand?.tick(dt,input)}
+        }
+        .task(id:item.id) {
+            let next=ShipStand(land:item.id)
+            await next?.build(title:tr(item.name),sub:tr(item.type))
+            if !Task.isCancelled {stand=next}
+        }
+    }
 }
 
 private struct ModelTile: View {

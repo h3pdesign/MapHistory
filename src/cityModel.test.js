@@ -185,6 +185,9 @@ test('Paris from 1889 to today has its tower, monuments and houses',async()=>{
 })
 test('Dresden in 3D has its monuments, houses and ground',async()=>{
   const {town,houses,trees,at}=await timedCity(dresden3d,[1755,1930])
+  const quay=new Mesh()
+  dresden3d.shapes.quay(quay,[[0,0],[20,5],[40,5]],dresden3d.river,()=>110)
+  assert.ok(quay.size>0)
   assert.ok(at(1755)>5000&&at(1880)>at(1800)&&at(1930)>18000&&trees.length>10000)
   // Most houses have their place from the map of 1938, see timedCity for the rest.
   assert.ok(houses.filter(h=>h.last===Infinity&&h.sure<3).length>30000)

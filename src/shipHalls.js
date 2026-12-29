@@ -99,3 +99,14 @@ export function arrangeHall(models,{many=12,fame,alike}){
   const large=[...nations].filter(([,list])=>list.length>7).sort((a,b)=>b[1].length-a[1].length),rest=[...nations].filter(([,list])=>list.length<8).flatMap(([,list])=>list)
   return {shown:shown.sort(byYear),drawers:[...large,...rest.length?[['',rest]]:[]].map(([c,list])=>[c,list.toSorted(byYear)])}
 }
+
+// Coastal vessels share their hulls and model parameters. Keep the actual ship
+// objects for search, deep links and the picker, and display one per design.
+export function coastalStacks(ships){
+  const stacks=new Map()
+  for(const s of ships)if(s.k==='coast'){
+    if(!stacks.has(s.p))stacks.set(s.p,[])
+    stacks.get(s.p).push(s)
+  }
+  return stacks
+}

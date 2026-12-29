@@ -48,8 +48,8 @@ export function compareList({ships,details,airships}){
       return {id:s.id,n:s.n,group:'ships',kind:s.k,b:s.b,y:s.y,picture:`./ships/models/${s.p}.webp`,link:'#ships?ship='+s.id,model:{ship:d.model},ship:{...s,type:d.type?.[0],arms:details.arms[d.arms],rig:d.rig,crew:d.crew},size:{l,w},between:!!d.between,rough:!!d.rough,known:!s.t&&!!d.story}
     }),
     ...air,...cars,...trains,...land,
-    ...rockets.map(([id,n,type])=>({id:'rocket-'+id,n,group:'space',kind:'launcher',type,picture:`./models/rocket-${id}.webp`,link:'#moon',model:{rocket:id},size:{}})),
-    ...craft.map(([id,n,type])=>({id:'craft-'+id,n:id==='apollo'?['Apollo lunar module','Mondfähre der Apollo-Flüge']:n,group:'space',kind:'craft',type,picture:`./models/craft-${id}.webp`,link:'#moon',model:{craft:id},size:craftScale[id][3]||{},basis:craftScale[id].slice(1,3)}))
+    ...rockets.map(([id,n,type])=>({id:'rocket-'+id,n,group:'space',kind:'launcher',type,picture:`./models/rocket-${id}.webp`,link:'#models?space=rocket-'+id,model:{rocket:id},size:{}})),
+    ...craft.map(([id,n,type])=>({id:'craft-'+id,n:id==='apollo'?['Apollo lunar module','Mondfähre der Apollo-Flüge']:n,group:'space',kind:'craft',type,picture:`./models/craft-${id}.webp`,link:'#models?space=craft-'+id,model:{craft:id},size:craftScale[id][3]||{},basis:craftScale[id].slice(1,3)}))
   ].map(m=>({...m,night:night.has(m.kind)}))
 }
 /** Pairs to begin with. */

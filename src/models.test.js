@@ -20,6 +20,14 @@ const known=new Function(source+'return {periods,kinds,countries}')()
 
 test('every model of the overview has a picture, a name and an address',()=>{
   const {kinds,list}=modelList({ships:read('ships/index'),airships:read('zeppelins/zeppelins').ships,missions:read('moon/missions').missions,machines:read('specials/specials'),known,land:landModels,cars:carModels,trains:trainModels,castles:castles3d})
+  const space=list.filter(m=>['rockets','craft'].includes(m.group))
+  assert.equal(new Set(space.map(m=>m.link)).size,rockets.length+craft.length)
+  for(const m of space){
+    assert.equal(m.link,'#models?space='+m.space)
+    assert.equal(m.picture,'./models/'+m.space+'.webp')
+    assert.equal(m.space,m.model.rocket?'rocket-'+m.model.rocket:'craft-'+m.model.craft)
+    assert.match(m.mission,/^#moon\?mission=.+/)
+  }
   // A ship of an unknown kind keeps the whole register from opening.
   for(const {id,k,c} of read('ships/index'))assert.ok(known.kinds[k]&&(!c||known.countries[c]),id)
   assert.ok(kinds.length>10&&list.length>3800)

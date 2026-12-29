@@ -1,3 +1,4 @@
+import {settings as appSettings} from './appSettings.js'
 import {countries} from './countries/index.js'
 import {regions,sheetFile,smallFile,terrainFile,todayFile} from './regions.js'
 import {language,t,onLanguage,languageButton,translateTemplate,setLanguage} from './i18n.js'
@@ -560,7 +561,7 @@ async function go(id,link=links[id],then,back=false){
   if(turn!==request)return
   if(newer)setTimeout(offerUpdate)
   // The options in a link describe how a view opened, not what it shows later. The museum of inventions and the overviews keep their address.
-  if(link!==links.maps+'?all'&&(!isPage(link)||query(link).has('page'))&&/^#(start|history|fleets|forster|maps|art|music|models|civilisations|request)\?/.test(link))setLink(links[id])
+  if(!link.startsWith('#models?space=')&&link!==links.maps+'?all'&&(!isPage(link)||query(link).has('page'))&&/^#(start|history|fleets|forster|maps|art|music|models|civilisations|request)\?/.test(link))setLink(links[id])
   for(const v of views())if(v.open&&!dialogs[id].includes(v.id))v.close()
 }
 // What brings the present view back as it is: its own state and how far each part is scrolled.
@@ -714,6 +715,8 @@ const {settings}=view
 if(native){
   document.body.classList.add('native')
   window.mapAction=id=>{
+    if(id==='settings')return appSettings().showModal()
+    document.querySelector('#appSettings[open]')?.close()
     if(id==='back')return goBack()
     const target={start:'start',historyWorld:'history',forster:'expeditions',waterloo:'battles',researchView:'research',questionsView:'questions',genealogyView:'genealogy',artView:'art'}[id]
     document.querySelector('.scanDialog[open]')?.close()
@@ -1041,7 +1044,7 @@ function editModel(m) {
 function refreshModels(){
   $('count').textContent=view.models.length
   if(view.models.length)$('modelPart').open=true
-  $('models').replaceChildren()
+  $('importedModels').replaceChildren()
   for(const m of view.models){
     const row=document.createElement('div')
     row.className='model'
@@ -1049,7 +1052,7 @@ function refreshModels(){
     title.textContent=m.name
     row.append(title,button(m.hidden?EyeOff:Eye,'Toggle model',()=>{m.hidden=!m.hidden;view.update();refreshModels()}),
       button(Settings2,'Model settings',()=>editModel(m)))
-    $('models').append(row)
+    $('importedModels').append(row)
   }
 }
 $('export').onclick=()=>withPro(chooseExport)

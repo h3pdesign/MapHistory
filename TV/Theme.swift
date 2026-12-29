@@ -100,7 +100,14 @@ struct TVButton: ButtonStyle {
                 .padding(.horizontal,style.look == .row ? 16:22)
                 .padding(.vertical,style.look == .row ? 12:style.wraps ? 6:0)
                 .frame(minWidth:58,minHeight:58)
-                .background(fill,in:shape)
+                .background {
+                    if #available(tvOS 26, *), style.look != .row {
+                        shape.fill(fill.opacity(filled ? 0.94 : 0.38))
+                            .glassEffect(.regular, in: shape)
+                    } else {
+                        shape.fill(fill)
+                    }
+                }
                 .overlay {shape.strokeBorder(focused ? Color.white:style.on ? .accent:.edge,lineWidth:focused ? 3:style.look == .row && !style.on ? 0:1.5)}
                 .shadow(color:.black.opacity(focused ? 0.3:0),radius:12,y:6)
                 .scaleEffect(configuration.isPressed ? 0.98:focused ? (style.look == .row ? 1.02:1.05):1)

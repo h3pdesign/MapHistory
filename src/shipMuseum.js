@@ -52,6 +52,8 @@ export function shipMuseum(r){
   const count=n=>n.toLocaleString(t('en','de')),models=n=>n===1?t('1 model','1 Modell'):t(`${count(n)} models`,`${count(n)} Modelle`)
   function shown(s,share=1){
     const img=Object.assign(new Image(432,288),{src:r.picture(s),alt:'',loading:'lazy',decoding:'async'}),b=exhibit({thing:img,label:[r.nameOf(s),`${r.span(s)} · ${t(...r.countries[s.c])}`,r.typeOf(s)],open:()=>r.show(s)})
+    const count=r.stackName(s)
+    if(count)b.lastChild.append(make('small','shipStack',count))
     const mark=r.mark(s)
     if(mark)b.lastChild.append(mark)
     b.dataset.ship=s.id

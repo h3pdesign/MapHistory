@@ -64,14 +64,14 @@ struct ProScreen: View {
                 if store.canStartTrial, let trial = store.trial {
                     Button { buy(trial) } label: { label(ProText.trial, trial) }.mainButton()
                     Text(tr(ProText.trialTerms)).font(.footnote).foregroundStyle(.secondary)
-                    unlock.buttonStyle(.bordered)
+                    unlock.storeButton()
                 } else {
                     unlock.mainButton()
                 }
-                Button(tr(ProText.restore)) { Task { await store.restore() } }.buttonStyle(.borderless).padding(.top, 2)
+                Button(tr(ProText.restore)) { Task { await store.restore() } }.storeButton().padding(.top, 2)
             }
             if let support = store.support {
-                Button { buy(support) } label: { Text(tr(ProText.support(support.displayPrice))) }.buttonStyle(.bordered).padding(.top, 8)
+                Button { buy(support) } label: { Text(tr(ProText.support(support.displayPrice))) }.storeButton().padding(.top, 8)
                 Text(tr(ProText.tip)).font(.footnote).foregroundStyle(.secondary)
             }
             if let message = store.message { Text(tr(message)).font(.callout) }
@@ -99,5 +99,27 @@ struct ProScreen: View {
 
 private extension View {
     /// The one filled button. Its accent is light in the dark, where white text would hardly be readable.
-    func mainButton() -> some View { buttonStyle(.borderedProminent).foregroundStyle(Color(uiColor: .onAccent)) }
+    @ViewBuilder func mainButton() -> some View {
+        #if os(visionOS)
+        buttonStyle(.borderedProminent).foregroundStyle(Color(uiColor: .onAccent))
+        #else
+        if #available(iOS 26, *) {
+            buttonStyle(.glassProminent)
+        } else {
+            buttonStyle(.borderedProminent).foregroundStyle(Color(uiColor: .onAccent))
+        }
+        #endif
+    }
+
+    @ViewBuilder func storeButton() -> some View {
+        #if os(visionOS)
+        buttonStyle(.bordered)
+        #else
+        if #available(iOS 26, *) {
+            buttonStyle(.glass)
+        } else {
+            buttonStyle(.bordered)
+        }
+        #endif
+    }
 }

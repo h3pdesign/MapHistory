@@ -24,6 +24,9 @@ export const dresden3d={
   id:'dresden',name:['Dresden','Dresden'],span:[1750,1944],usual:1930,shapes:{...saxon,garden:greatGarden},town:true,timed:true,fields:true,labels:'light',
   ground:{file:'plans/dresden.dem',west:13.695,south:51.028,east:13.785,north:51.078,nx:394,ny:348,far:{cells:72,reach:110}},
   river:104.5,water:'',waterName:['Elbe','Elbe'],waterAt:[13.7480,51.0547],beyond:'plans/dresden-river',heart:[13.7390,51.0515],country:'#a9ad6c',haze:'#d3d8c8',fog:[4500,26000],
+  // The permanent quay below Brühl’s Terrace follows the southern bank.
+  quays:[[1857,[13.7389,51.0543],[13.7476,51.0535]]],
+  riverRank:0,bankWidth:3,
   crossings:{'Augustus Bridge':(m,way,river,ground,year)=>augustus(m,way,river,ground,year,year<1850||year>=1910&&year<1925?'sandstone':'sooty')},
   bridges:'^(Augustus|Marien|Albert|Carola) Bridge',
   gates:/(Tor|Seetor|Black Gate)( \(|$)/,squareGates:true,groves:/friedhof|burial ground|cemetery/i,

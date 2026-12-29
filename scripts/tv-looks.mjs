@@ -1,4 +1,4 @@
-// The six colour looks of the website for the Apple TV app, read from src/looks.css. The app is always light.
+// The colour looks of the website for the Apple TV app, read from src/looks.css. The app is always light.
 import {readFile} from 'node:fs/promises'
 import {looks} from '../src/looks.js'
 

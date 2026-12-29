@@ -7,7 +7,7 @@ import {openLink} from './links.js'
 import {leaving} from './trail.js'
 import {closeButton} from './closeDetail.js'
 import {fetch,locate} from './files.js'
-import {app} from './app.js'
+import {fillScreen} from './fullScreen.js'
 import {holding} from './holding.js'
 import './zeppelins.css'
 
@@ -71,9 +71,7 @@ export function createZeppelins(leave){
     if(on===whole())return
     el.classList.toggle('immersive',on)
     screenLabel()
-    if(app)app.postMessage({fullscreen:on?'on':'off'})
-    else if(on)document.documentElement.requestFullscreen?.().then(()=>{if(!whole())return document.exitFullscreen()}).catch(()=>{})
-    else if(document.fullscreenElement)document.exitFullscreen().catch(()=>{})
+    fillScreen(q('.zepStage'),on,whole)
   }
   document.addEventListener('fullscreenchange',()=>{if(!document.fullscreenElement&&whole()){el.classList.remove('immersive');screenLabel()}})
   el.addEventListener('cancel',e=>{if(whole()){e.preventDefault();fullscreen(false)}})

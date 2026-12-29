@@ -43,6 +43,16 @@ struct MapWindow: View {
                     Button(session.language == "de" ? "Ebenen" : "Layers", systemImage: "sidebar.left") { session.send("layers") }
                         .keyboardShortcut("l", modifiers: [.command, .option])
                 }
+                ToolbarItem(placement: .navigation) {
+                    Button("Pro") { session.showsPro = true }
+                        .buttonStyle(.glassProminent)
+                        .accessibilityLabel("Orbiseum Pro")
+                }
+                ToolbarItem(placement: .navigation) {
+                    Button(session.language == "de" ? "Einstellungen" : "Settings", systemImage: "gearshape") {
+                        session.send("settings")
+                    }
+                }
                 ToolbarItem(placement: .principal) {
                     Button(session.region, systemImage: "map") { session.send("region") }
                         .labelStyle(.titleAndIcon)

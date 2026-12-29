@@ -10,6 +10,13 @@ let active=null,left=-1e9
 /** Ends the full screen, whatever shows it. Call it before a page is left that may have one. */
 export const leaveFullScreen=()=>active?.(false)
 
+// Keep the model itself above its modal dialog. Fullscreening the root can reveal the map behind it.
+export function fillScreen(box,on,stillOpen){
+  if(app)app.postMessage({fullscreen:on?'on':'off'})
+  else if(on)box.requestFullscreen?.().then(()=>{if(!stillOpen()&&document.fullscreenElement===box)return document.exitFullscreen()}).catch(()=>{})
+  else if(document.fullscreenElement===box)document.exitFullscreen().catch(()=>{})
+}
+
 /** A button for the upper right corner of a stage, which gives box the full screen and takes it back. box must not lie in an element with a transform or a container query. */
 export function fullScreenButton(box,changed=()=>{}){
   const button=Object.assign(document.createElement('button'),{type:'button',className:'fullScreen'})
@@ -34,9 +41,7 @@ export function fullScreenButton(box,changed=()=>{}){
     if(!on)for(const [e,top] of scrolled)e.scrollTop=top
     label()
     changed(on)
-    if(app)app.postMessage({fullscreen:on?'on':'off'})
-    else if(on)document.documentElement.requestFullscreen?.().then(()=>{if(!active)return document.exitFullscreen()}).catch(()=>{})
-    else if(document.fullscreenElement)document.exitFullscreen().catch(()=>{})
+    fillScreen(box,on,()=>active===set)
   }
   button.onclick=()=>set(active!==set)
   label()
@@ -47,5 +52,5 @@ if(typeof document!=='undefined'){
   // Escape ends the full screen before it closes the view, and a view that closes takes its full screen along.
   // The same key may reach the page after the browser has ended the full screen by it.
   document.addEventListener('cancel',e=>{if((active||performance.now()-left<400)&&e.target.matches('dialog')){e.preventDefault();leaveFullScreen()}},true)
-  document.addEventListener('close',leaveFullScreen,true)
+  document.addEventListener('close',e=>{if(e.target.querySelector?.('.wholeScreen'))leaveFullScreen()},true)
 }

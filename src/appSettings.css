@@ -1,0 +1,120 @@
+/* Only the packaged viewer opts into these materials. Keep the existing colour
+   and geometry of controls whose fill carries information. */
+.appControls{
+  --glass:var(--surface);
+  --rim:inset 0 1px 0 light-dark(#fff,#ffffff68),inset 0 -1px 0 light-dark(#60483024,#ffffff22),inset 0 0 0 1px light-dark(#ffffff90,#ffffff26);
+  --selected:color-mix(in srgb,var(--accent) 15%,var(--surface));
+  --shine:radial-gradient(80px circle at var(--glint,35% -52px),#ffffff52,transparent),linear-gradient(155deg,#ffffff22,transparent 48%,#ffffff0d 85%,#ffffff22);
+  --liftGlass:0 1px 3px #130a0510,0 5px 16px #130a0514;
+}
+@supports (backdrop-filter:blur(1px)){
+  .appControls:not(.solidControls){--glass:color-mix(in srgb,var(--surface) 66%,transparent);--blur:blur(23px) saturate(175%)}
+}
+.appControls :where(button:not(.marker,.windRose,#compass,[role=option],.archiveRow,:has(img),.lookDots *,#sheets *,#tripChapters *)){
+  background-image:var(--shine);
+  box-shadow:var(--rim);
+}
+.appControls :is(header,.atlasBar,.battleTop,.transport,.musicPanel,.mapControls,.tools,.storyHead,.dayPlayer,#appSettings) button:not(.sections *,[aria-pressed=true],[aria-selected=true],.primary,.store,.windRose,#playBattle,#tripPlay,#eraPlay,[data-play],:has(img)),
+.appControls :is(#navigation .card,#atlas .atlasZoom.card,#atlas #tripStart,#atlas #tripPin,#research .zoom,.tools.card){
+  background:var(--shine),var(--glass);
+  box-shadow:var(--rim),var(--liftGlass);
+  backdrop-filter:var(--blur,none);
+}
+.appControls :is(.atlasZoom.card,#research .zoom,#navigation div.card,.tools.card) button:not([aria-pressed=true]){
+  background:transparent!important;box-shadow:none;backdrop-filter:none
+}
+.appControls :is(#eraPlay,#tripPlay,#playBattle,.archivePlay,.musicPlay,.raidPlay,button[data-play],button.primary,#appSettings .store){
+  background-image:var(--shine)!important;
+  box-shadow:var(--rim),var(--liftGlass);
+  border-radius:999px
+}
+/* Let the map show through a single pane. The separators and targets stay put. */
+.appControls #atlas #tripStart,.appControls :is(header,.atlasBar,.battleTop)>button:not(.brand,:has(img)){border-radius:999px}
+.appControls #atlas .atlasZoom button:enabled:active,.appControls #navigation button:enabled:active{background:var(--selected)!important}
+.appControls button:enabled:active{filter:brightness(.91)}
+@media(prefers-reduced-motion:no-preference){
+  .appControls :is(.storeControls,.sections,.transport,.atlasZoom,#navigation)>button:enabled:active{scale:.97}
+}
+.appControls button:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.appControls input[type=range]::-webkit-slider-thumb{
+  width:24px;height:20px;border-radius:20px;border:1px solid #ffffffcf;
+  background:var(--shine),var(--glass);backdrop-filter:var(--blur,none);
+  box-shadow:inset 0 1px 1px #ffffff90,0 1px 5px #0005,0 0 0 1px var(--edge)
+}
+.appControls input[type=range]:active::-webkit-slider-thumb{background:var(--shine),var(--fill)}
+.appControls input[type=range]:disabled{opacity:.5}
+
+/* The same shortcuts are available on Start and at the top of More. */
+.storeControls{display:flex;align-items:center;gap:6px;flex:none;grid-column:1/-1}
+.appControls .storeControls:not(#_#_) button{
+  display:flex;align-items:center;justify-content:center;flex-direction:row;gap:7px;
+  min-width:44px;height:44px;padding:0 12px;font-size:14px;font-weight:650;border-radius:24px;
+  background:var(--shine),var(--glass);color:var(--accent);box-shadow:var(--rim),var(--liftGlass)
+}
+.appControls .storeControls:not(#_#_) .primary{background:var(--shine),var(--fill);color:white;min-width:56px}
+.appControls #start>header>.storeControls:not(#_#_) button:last-child{padding:0}
+#start>header>.storeControls span{display:none}
+.storeControls svg{width:20px;height:20px}
+.siteMenu .storeControls button{flex:1}
+@media(min-width:901px){
+  .touchApp .sections:not(#_#_)>button{align-self:center;min-height:38px;border-radius:20px;box-shadow:none}
+  .touchApp .sections:not(#_#_)>button:is([aria-current],.holds){background:var(--shine),var(--selected);box-shadow:var(--rim)}
+  .touchApp .sections>button:after{display:none}
+}
+@media(max-width:353px){
+  .appControls .siteMenu:popover-open{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .siteMenu .storeControls{flex-wrap:wrap}
+}
+#appSettings{padding:20px;width:min(470px,94vw);max-height:88dvh;overflow:auto;overscroll-behavior:contain;border:1px solid var(--line);border-radius:24px;background:var(--page);color:var(--text)}
+#appSettings .settingsTitle,#appSettings label{display:flex;align-items:center;justify-content:space-between;gap:12px}
+#appSettings h2{margin:0;font-size:21px}
+#appSettings .settingsTitle button{width:44px;height:44px;border-radius:50%}
+#appSettings .store{display:grid;grid-template-columns:1fr auto;gap:3px 8px;text-align:left;width:100%;margin:16px 0 8px;padding:15px 18px;background:var(--fill);border-radius:17px;color:white}
+#appSettings .store strong{font-size:18px}
+#appSettings .store svg{grid-area:1/2/3/3}
+#appSettings label{margin:0;min-height:54px;border-bottom:1px solid var(--line);font-size:15px}
+#appSettings select{width:auto;min-height:40px}
+#appSettings input{accent-color:var(--fill);width:22px;height:22px;flex:none}
+#appSettings section h2{font-size:16px;margin-top:20px}
+#appSettings p{line-height:1.45;color:var(--muted)}
+#appSettings .lookCards{grid-template-columns:repeat(2,minmax(0,1fr))}
+#appSettings .lookCards button{white-space:normal;text-align:left;padding-inline:8px}
+
+/* Floating tabs. Put the blur on a separate layer so the fixed More popover
+   stays positioned relative to the viewport. */
+@media(max-width:900px){
+  .touchApp:has(.sections){--tabs:calc(68px + env(safe-area-inset-bottom))}
+  .touchApp .sections{
+    inset:auto max(6px,env(safe-area-inset-right)) calc(6px + env(safe-area-inset-bottom)) max(6px,env(safe-area-inset-left));
+    max-width:620px;margin-inline:auto;padding:4px;height:58px;background:transparent;border:0;isolation:isolate
+  }
+  .touchApp .sections:before{
+    content:'';position:absolute;inset:0;z-index:-1;border-radius:32px;
+    background:var(--shine),var(--glass);backdrop-filter:var(--blur,none);box-shadow:var(--rim),0 5px 20px #130a0521
+  }
+  .touchApp .sections:not(#_#_)>button{min-width:44px;border-radius:26px;box-shadow:none;color:var(--text);font-size:clamp(9px,2.52vw,11.5px)}
+  .touchApp .sections:not(#_#_)>button:is([aria-current],.holds){color:var(--accent);background:var(--shine),var(--selected);box-shadow:var(--rim)}
+  .touchApp .sections>button:after{display:none}
+  .touchApp .sections>button:focus-visible{outline-offset:-2px}
+  .touchApp #start.tabbed[open]{padding-bottom:0!important}
+  .touchApp #start>.page{padding-bottom:var(--tabs);scroll-padding-bottom:var(--tabs)}
+  .touchApp #start>header{gap:6px;padding-inline:10px!important}
+}
+@media(max-width:510px),(min-width:901px) and (max-width:1240px){.touchApp #start>header .by{display:none}}
+@media(max-width:389px),(min-width:901px) and (max-width:1080px){.touchApp #start>header .brand{font-size:0;gap:0;padding:0}}
+@media(max-width:365px){.touchApp .sections:not(#_#_)>button span{max-width:15vw;overflow:hidden;text-overflow:ellipsis}}
+@media(min-width:901px) and (max-width:1170px){.touchApp #start>header .musicChoice span{display:none}.touchApp #start>header{gap:5px}}
+@media(min-width:1440px){
+  .appControls #start .wrap{width:min(1640px,100% - 8vw)}
+  .appControls #start .hero .wrap{padding-block:clamp(42px,5vh,84px)}
+}
+@media(prefers-reduced-motion:reduce){.appControls button{transition:none}}
+@media(prefers-reduced-transparency:reduce),(prefers-contrast:more),(forced-colors:active){
+  .appControls:not(.solidControls){--glass:var(--surface);--blur:none;--shine:linear-gradient(transparent,transparent);--rim:inset 0 0 0 1px var(--edge)}
+}
+.appControls.solidControls{--shine:linear-gradient(transparent,transparent);--rim:inset 0 0 0 1px var(--edge)}
+
+/* Keep More in the active dialog even when its launcher is on the native side rail. */
+.touchApp.sideTabs:has(.sections){--tabs:0px}
+.touchApp.sideTabs .sections:not(#_#_){display:contents}
+.touchApp.sideTabs .sections:not(#_#_)>button,.touchApp.sideTabs .sections:before{display:none}

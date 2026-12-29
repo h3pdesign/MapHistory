@@ -12,7 +12,7 @@ const airGroups={early:['One of the first Zeppelins','Einer der ersten Zeppeline
 
 /** All models as {group,name,year,picture,link,about}, for src/models.js. known has the words of the ships register, land its tanks, guns, units and weapons (landModels of src/land/register.js), which Apple TV does not have, cars those of src/cars/data.js, trains those of src/trains/data.js, castles those of src/castles/index.js. kinds are the tiles that stand for the many ships of a type. */
 export function modelList({ships,airships,missions,machines,known,land=[],cars=[],trains=[],castles=[]}){
-  const first=test=>missions.filter(test).sort((a,b)=>a.a.localeCompare(b.a))[0],flown=m=>({year:+m.a.slice(0,4),link:'#moon?mission='+m.id})
+  const first=test=>missions.filter(test).sort((a,b)=>a.a.localeCompare(b.a))[0],flown=(m,space,model)=>({year:+m.a.slice(0,4),mission:'#moon?mission='+m.id,link:'#models?space='+space,space,model})
   const fame=s=>(specials[s.id]?4:0)+(s.t?0:1)
   const kinds=Object.entries(known.kinds).map(([id,[en,de]])=>{
     const of=ships.filter(s=>s.k===id),best=of.toSorted((a,b)=>fame(b)-fame(a))[0]
@@ -32,8 +32,8 @@ export function modelList({ships,airships,missions,machines,known,land=[],cars=[
     ...airships.map(s=>({group:'airships',name:s.n[0]===s.no?s.n:s.n.map(n=>`${n} (${s.no})`),year:+s.a.slice(0,4),picture:`./zeppelins/ships/${s.id}.webp`,link:'#zeppelins?ship='+s.id,about:airGroups[s.g]})),
     ...cars.map(s=>({group:'cars',name:s.n,year:s.y,picture:s.picture,link:'#ships?ship='+s.id,about:s.type,land:known.countries[s.c]})),
     ...trains.map(s=>({group:'trains',name:s.n,year:s.y,picture:s.picture,link:'#ships?ship='+s.id,about:s.type,land:known.countries[s.c]})),
-    ...rockets.map(([id,name,about])=>({group:'rockets',name,about,picture:`./models/rocket-${id}.webp`,...flown(first(m=>m.rocket===id))})),
-    ...craft.map(([id,name,about])=>({group:'craft',name,about,picture:`./models/craft-${id}.webp`,...flown(first(m=>m.craft===id.replace(/^rover-/,'')))})),
+    ...rockets.map(([id,name,about])=>({group:'rockets',name,about,picture:`./models/rocket-${id}.webp`,...flown(first(m=>m.rocket===id),'rocket-'+id,{rocket:id})})),
+    ...craft.map(([id,name,about])=>({group:'craft',name,about,picture:`./models/craft-${id}.webp`,...flown(first(m=>m.craft===id.replace(/^rover-/,'')),'craft-'+id,{craft:id})})),
     ...engines.map(({id,names,year,picture,kind})=>({group:'machines',name:names,year,picture,link:'#history?specials='+id,about:kind})),
     ...machines.flatMap(([id,,en,de,,,rows])=>rows.map(([year,,file,,...names])=>({group:'machines',name:names.slice(0,2),year,picture:'./specials/'+file,link:'#history?specials='+file,about:[en,de]}))),
     ...castles.map(c=>({group:'castles',name:c.name,year:c.years[0],picture:c.picture,link:c.link,about:c.about,land:c.place})),

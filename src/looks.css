@@ -1,4 +1,4 @@
-/* The colours of the site in its six looks, each as light-dark(light,dark). looks.js offers the choice; index.html sets data-look on the page, Terracotta unless another look was chosen.
+/* The colours of the site in its looks, each as light-dark(light,dark). looks.js offers the choice; index.html sets data-look on the page, Terracotta unless another look was chosen.
    A sample of a look carries data-look itself. Colours with a meaning (topics, borders, sides in a battle) do not belong here.
    --page lies behind the panels, --soft and --well are quiet areas on them, --stripe to --veil are for the History timeline. looks.test.js checks that texts stay readable. */
 :root,[data-look=orbiseum]{
@@ -39,12 +39,28 @@
   --line:light-dark(#e2e4e6,#3a3f43);--edge:light-dark(#cbcfd3,#52585d);--sunken:#303438;--hero:#1b1f23
 }
 
+[data-look=lapis]{
+  --text:light-dark(#191d3a,#eeedff);--muted:light-dark(#53597a,#b9bbda);--accent:light-dark(#4338a2,#bcb3ff);--fill:light-dark(#483fb2,#6052c0);--accent-deep:light-dark(#312780,#5245ad);--tint:light-dark(#eae8ff,#323057);
+  --surface:light-dark(#fffeff,#1c1e39);--page:light-dark(#f5f5fc,#101126);--soft:light-dark(#f1f0fa,#262845);--track:light-dark(#dfdff2,#404365);--off:light-dark(#c2c4dc,#57597b);
+  --line:light-dark(#e2e1f3,#343759);--edge:light-dark(#c8c9e5,#515277);--sunken:#2c2d50;--hero:#131841
+}
+[data-look=baltic]{
+  --text:light-dark(#102b36,#f6f1e7);--muted:light-dark(#465f67,#afc3c9);--accent:light-dark(#844100,#ffca78);--fill:light-dark(#914900,#925017);--accent-deep:light-dark(#693602,#743808);--tint:light-dark(#fff0cc,#453322);
+  --surface:light-dark(#fffefa,#162b35);--page:light-dark(#eff5f5,#0b1c25);--soft:light-dark(#e9f1f2,#1e3640);--track:light-dark(#d5e3e5,#38535d);--off:light-dark(#b6ced1,#536b73);
+  --line:light-dark(#dae6e7,#2d4650);--edge:light-dark(#bccfd2,#496570);--sunken:#233d47;--hero:#092e40
+}
+[data-look=olive]{
+  --text:light-dark(#222b1c,#ebefdd);--muted:light-dark(#566349,#bdc8aa);--accent:light-dark(#465f1c,#c0df86);--fill:light-dark(#4a621f,#536c2b);--accent-deep:light-dark(#344815,#425922);--tint:light-dark(#edf2d7,#344526);
+  --surface:light-dark(#fffef8,#232b1d);--page:light-dark(#f6f7ed,#141b11);--soft:light-dark(#f2f4e6,#2b3524);--track:light-dark(#dfe6ce,#445339);--off:light-dark(#c8d1b3,#59694e);
+  --line:light-dark(#e2e7d4,#394531);--edge:light-dark(#cbd4b8,#506047);--sunken:#303d29;--hero:#253518
+}
+
 /* The choice: named on the start page, dots in the menu. */
-[data-look]:is(i){display:block;flex:none;width:22px;height:22px;border-radius:50%;background:linear-gradient(135deg,var(--page) 50%,var(--fill) 50.5%);box-shadow:inset 0 0 0 1px var(--edge)}
+[data-look]:is(i){display:block;flex:none;width:22px;height:22px;border-radius:50%;background:linear-gradient(135deg,var(--page) 32%,var(--fill) 33% 67%,var(--hero) 68%);box-shadow:inset 0 0 0 1px var(--edge)}
 .lookCards{display:grid;grid-template-columns:repeat(3,auto);flex:none;gap:8px}
 .lookCards button{justify-content:flex-start;gap:9px;height:44px;padding:0 14px 0 11px;border:1px solid var(--line);border-radius:9px;font-size:13.5px;font-weight:570;white-space:nowrap}
 .lookCards [aria-pressed=true]{border-color:var(--accent);box-shadow:inset 0 0 0 1px var(--accent);color:var(--accent)}
-.siteMenu .lookDots{grid-column:-2/-1;display:flex;align-items:center;justify-content:space-between}
+.siteMenu .lookDots{grid-column:1/-1;display:flex;flex-wrap:wrap;justify-content:center;gap:4px}
 .siteMenu:not(#_#_) .lookDots button{display:grid;place-items:center;width:34px;height:40px;min-width:0;min-height:0;padding:0;border:0;border-radius:8px;background:none}
 .siteMenu:not(#_#_) .lookDots [aria-pressed=true] i{outline:2px solid var(--accent);outline-offset:2px}
 .siteMenu:not(#_#_) .lookDots button:focus-visible{outline:2px solid var(--accent);outline-offset:-1px}

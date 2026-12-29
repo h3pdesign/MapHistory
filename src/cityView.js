@@ -677,7 +677,7 @@ function scene({city,items,town,buffer,host,names,year,show,from,stand,turned}){
     if(city.groves?.test(item.name[0]))item.kind='o'
   }
   // A river whose bank was moved has an outline for each time. That of today cuts the streets.
-  const rivers=items.filter(i=>i.kind==='h'&&i.name[0]===(city.water??'Tiber')&&i.parts.length)
+  const rivers=items.filter(i=>i.kind==='h'&&(city.riverRank==null||i.rank===city.riverRank)&&i.name[0]===(city.water??'Tiber')&&i.parts.length)
   let river=rivers.find(i=>i.row[3]===null)||rivers[0]
   // The river can have no name in the plan. Then the city gives it, with its place.
   if(city.waterName)for(const item of rivers)Object.assign(item,{name:city.waterName,spot:place(...city.waterAt)})
@@ -844,7 +844,7 @@ function scene({city,items,town,buffer,host,names,year,show,from,stand,turned}){
       paint.fill()
     }
     for(const item of now)if(item.kind==='o'&&item.rank<9){fill(ringsOf(item),'#7f9a58');trace(paint,s,ringsOf(item));paint.strokeStyle='#b8a878';paint.lineWidth=3*s;paint.stroke()}
-    if(river){fill(ringsOf(river),colours.water);trace(paint,s,ringsOf(river));paint.strokeStyle=town?'#c6b98f':'#8d8a5e';paint.lineWidth=(town?16:5)*s;paint.stroke();if(town)fill(ringsOf(river),colours.river)}
+    if(river&&!city.bankWidth){fill(ringsOf(river),colours.water);trace(paint,s,ringsOf(river));paint.strokeStyle=town?'#c6b98f':'#8d8a5e';paint.lineWidth=(town?16:5)*s;paint.stroke();if(town)fill(ringsOf(river),colours.river)}
     for(const item of now)if(item.kind==='h'&&item!==river&&item.rank<9){if(city.timed){trace(paint,s,ringsOf(item));paint.strokeStyle='#a99c74';paint.lineWidth=4*s;paint.stroke()}fill(ringsOf(item),town?colours.river:colours.water)}
     if(town)for(const item of now)if(item.kind==='e'){line_(item.ways,'#94876f',7);line_(item.ways,'#5f564a',near?1.5:2.6);if(near)line_(item.ways,'#94876f',1.2)}
     for(const item of now)if(item.kind==='q'&&streams[item.name[0]]){const w=streams[item.name[0]];line_(item.ways,'#8d8a5e',w+5);line_(item.ways,'#6d9190',w)}
@@ -856,7 +856,7 @@ function scene({city,items,town,buffer,host,names,year,show,from,stand,turned}){
     for(const item of roads)line_(item.ways,'#9a8963',wide(item.rank)+(near?1.6:2.5))
     // Raised walks on both sides of a roadway of dark stone. From afar both blend into one tone.
     for(const item of roads)line_(item.ways,near?'#ddd0b0':'#c9bda2',wide(item.rank)+(near?1:0))
-    if(city.timed&&river){fill(ringsOf(river),colours.river);line_(ringsOf(river).map(r=>[...r,r[0]]),colours.river,7)}
+    if(city.timed&&river&&!city.bankWidth){fill(ringsOf(river),colours.river);line_(ringsOf(river).map(r=>[...r,r[0]]),colours.river,7)}
 
     if(near){
       const inView=(x,z)=>x>x0-3&&z>z0-3&&(x-x0)*s<paint.canvas.width+3*s&&(z-z0)*s<paint.canvas.height+3*s
@@ -902,6 +902,15 @@ function scene({city,items,town,buffer,host,names,year,show,from,stand,turned}){
         for(const item of now)if(item.model.kind!=='none'&&item.parts.length&&item.more?.shade!==false&&!'ghoijrwq'.includes(item.kind)){trace(paint,s,item.parts.map(p=>p.ring));paint.stroke()}
       }
       paint.globalAlpha=1
+    }
+    // Paint the mapped waterline after the paving. Each stroke is half covered by the next fill.
+    if(river&&city.bankWidth){
+      const rings=ringsOf(river)
+      trace(paint,s,rings)
+      for(const [width,ink] of [[2*city.bankWidth,'#a59d76'],[city.bankWidth,'#c6b98f']]){
+        paint.lineWidth=width*s;paint.strokeStyle=ink;paint.stroke()
+      }
+      fill(rings,colours.river)
     }
     // The edge fades into the country beyond.
     for(const [a,b,c,d] of [[0,0,1,0],[1,0,0,0],[0,0,0,1],[0,1,0,0]]){

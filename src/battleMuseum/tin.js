@@ -147,3 +147,14 @@ export function house(kind='plaster',church=false){
 /** A tuft of cotton wool, as model makers use it for smoke. */
 export const wool=()=>{const g=mergeGeometries([[0,0,0,.5],[.42,.12,.1,.36],[-.38,.08,-.12,.38],[.06,.34,-.06,.38],[-.1,.05,.4,.33],[.12,.02,-.42,.34]].map(([x,y,z,r],i)=>rough(new T.IcosahedronGeometry(r,2),r*.13,91+i).translate(x,y,z)));g.computeVertexNormals();return g}
 export const flame=()=>painted([[new T.ConeGeometry(.3,1,7).translate(0,.5,0),'#ff8a2a'],[new T.ConeGeometry(.2,.7,6).translate(.18,.35,.1),'#ffb63a'],[new T.ConeGeometry(.17,.6,6).translate(-.17,.3,-.08),'#ff6a1c']])
+
+/** Representative miniatures for an individual formation, including units
+ * stationed outside the cropped table and units absent in the chosen phase. */
+export function unitFigures([,type,name],dress,flag){
+  if(type==='Ships'||/gunboats|mortar boats/i.test(name))return ['ship']
+  if(type==='Artillery')return ['gun','crew']
+  if(type==='Armour')return ['tank']
+  if(type==='Archers')return ['bow']
+  if(type==='Cavalry')return flag&&flag!=='signum'?['horse','guide']:['horse']
+  return ['man',...dress.pikes?['pike']:[],...flag?[flag==='signum'?'signum':'flag']:[],...type==='Airborne'?['chute']:[]]
+}

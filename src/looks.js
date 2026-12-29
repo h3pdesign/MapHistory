@@ -8,7 +8,10 @@ export const looks=[
   ['parchment',['Parchment','Pergament']],
   ['aegean',['Aegean blue','Ägäisblau']],
   ['porphyry',['Porphyry','Porphyr']],
-  ['graphite',['Graphite','Graphit']]
+  ['graphite',['Graphite','Graphit']],
+  ['lapis',['Lapis lazuli','Lapislazuli']],
+  ['baltic',['Baltic amber','Ostseebernstein']],
+  ['olive',['Olive grove','Olivenhain']]
 ]
 const key='maphistory.look',t=(en,de)=>language==='de'?de:en
 const current=()=>document.documentElement.dataset.look

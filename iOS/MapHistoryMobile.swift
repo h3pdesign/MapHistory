@@ -38,6 +38,11 @@ struct MapScreen: View {
             .persistentSystemOverlays(session.isImmersive ? .hidden : .automatic)
             #if os(iOS)
             .statusBarHidden(session.isImmersive)
+            .overlay {
+                if #available(iOS 27.1, *), UIDevice.current.userInterfaceIdiom == .phone {
+                    SideTabs(session: session)
+                }
+            }
             #endif
             .sheet(isPresented: $session.showsPro) { ProScreen(german: session.language == "de") }
             .alert(session.language == "de" ? "Export nicht möglich" : "Export failed", isPresented: .constant(session.failure != nil)) {
@@ -53,6 +58,60 @@ struct MapScreen: View {
             }
     }
 }
+
+#if os(iOS)
+/// Use the space below the vertical status bar when the phone has a trailing safe area.
+@available(iOS 27.1, *)
+private struct SideTabs: View {
+    let session: MapSession
+    private let tabs = [("house", "Start", "Start"), ("clock.arrow.circlepath", "History", "Geschichte"),
+                        ("safari", "Expeditions", "Expeditionen"), ("shield", "Battles", "Schlachten"),
+                        ("cube", "Models", "Modelle"), ("square.grid.2x2", "More", "Mehr")]
+
+    var body: some View {
+        GeometryReader { proxy in
+            let inset = proxy.safeAreaInsets.trailing
+            let height = proxy.size.height
+            let blocked = proxy.reservedRegions(kind: .occlusion)
+                .filter { $0.frame.maxX >= proxy.size.width - 1 }
+                .map { $0.frame.maxY + $0.margins.bottom }.max() ?? 0
+            let top = max(blocked + 8, height * 0.29)
+            let space = height - top - 8
+            let useSide = inset >= 52 && proxy.size.width < height && space >= 272
+            ZStack {
+                if useSide && session.isReady && !session.isImmersive && session.tab != nil {
+                    VStack(spacing: 0) {
+                        ForEach(tabs.indices, id: \.self) { i in
+                            let tab = tabs[i]
+                            Button {
+                                session.browser?.callAsyncJavaScript("window.sideTab?.(index)", arguments: ["index": i],
+                                                                     in: nil, in: .page, completionHandler: nil)
+                            } label: {
+                                Image(systemName: tab.0)
+                                    .font(.system(size: 20, weight: .medium))
+                                    .frame(width: 44, height: min(52, (space - 8) / 6))
+                                    .contentShape(Rectangle())
+                                    .background { if session.tab == i { Circle().fill(.tint.opacity(0.16)) } }
+                            }
+                            .buttonStyle(.plain)
+                            .foregroundStyle(session.tab == i ? AnyShapeStyle(.tint) : AnyShapeStyle(.primary))
+                            .accessibilityLabel(session.language == "de" ? tab.2 : tab.1)
+                            .accessibilityAddTraits(session.tab == i ? .isSelected : [])
+                        }
+                    }
+                    .padding(4)
+                    .glassEffect(.regular, in: .capsule)
+                    .position(x: proxy.size.width + inset / 2, y: top + space / 2)
+                }
+            }
+            .onChange(of: useSide && session.isReady, initial: true) { _, enabled in
+                session.browser?.callAsyncJavaScript("window.sideTabs?.(enabled)", arguments: ["enabled": enabled],
+                                                     in: nil, in: .page, completionHandler: nil)
+            }
+        }
+    }
+}
+#endif
 
 extension UIColor {
     /// The ground of the pages, and of their bars at the top and bottom, as --page and --surface of the standard look in looks.css.
@@ -113,6 +172,7 @@ final class MapSession: NSObject, WKURLSchemeHandler, WKScriptMessageHandler, WK
     var isImmersive = false
     /// Whether the first view of the page is open.
     var isReady = false
+    var tab: Int?
     var failure: String?
     weak var browser: WKWebView?
     /// The view that a widget asked for before the page existed.
@@ -195,6 +255,8 @@ final class MapSession: NSObject, WKURLSchemeHandler, WKScriptMessageHandler, WK
         if let value = data["language"], ["en", "de"].contains(value) {
             language = value
             UserDefaults.standard.set(value, forKey: "atlasLanguage")
+        } else if let value = data["sideTab"] {
+            tab = Int(value)
         } else if let value = data["fullscreen"] {
             isImmersive = value == "on"
         } else if data["ready"] != nil {

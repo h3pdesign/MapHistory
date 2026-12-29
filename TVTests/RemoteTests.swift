@@ -1871,7 +1871,7 @@ final class RemoteTests: XCTestCase {
         XCTAssertTrue(plan.waitForExistence(timeout:30))
     }
 
-    /// The start page offers the six colour looks of the website. The choice stays after a new start.
+    /// The start page offers the colour looks of the website. The choice stays after a new start.
     func testLooks() {
         func choose(_ presses:Int)->XCUIApplication {
             let app=launch("")

@@ -127,3 +127,7 @@
   #battlefields .bfKeys .bfSheet{padding:0 12px}
 }
 @media(prefers-reduced-motion:reduce){.bfRow img{transition:none}}
+
+#battlefields .bfUnits{position:absolute;top:10px;left:12px;max-width:calc(100% - 24px);width:fit-content;height:36px;border-radius:20px;border:1px solid #ffffff52;background:#0f1a1cbf;backdrop-filter:blur(16px);color:white;padding:0 12px;font-size:13px;font-weight:570}
+#battlefields .bfUnits optgroup,#battlefields .bfUnits option{background:var(--surface);color:var(--text)}
+.bfKeys[hidden]{display:none}
