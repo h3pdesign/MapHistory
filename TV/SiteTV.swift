@@ -212,10 +212,7 @@ struct SiteTV: View {
             if let model {SiteDock(model:model,tr:tr) {full=true}}
         }
         .fullScreenCover(item:$old) { one in
-            VStack(spacing:16) {
-                DrawingImage(file:one.picture,size:1900,ground:.clear).frame(maxWidth:.infinity,maxHeight:.infinity)
-                Text(tr(one.title)+", "+tr(one.year)+" · "+one.credit).font(.system(size:22)).foregroundStyle(.white)
-            }.padding(50).frame(maxWidth:.infinity,maxHeight:.infinity).background(Color.night).ignoresSafeArea().focusable().focusEffectDisabled().accessibilityElement(children:.combine).accessibilityIdentifier("oldPlan")
+            OldPicture(file:one.picture,words:OldPicture.named(tr(one.title),tr(one.year))+" · "+one.credit)
         }
         .task {
             guard model==nil else {return}
@@ -317,5 +314,18 @@ private struct SitePanel: View {
                 }
             }.padding(.horizontal,16).padding(.vertical,10).padding(.bottom,60)
         }.padding(.horizontal,-16)
+    }
+}
+
+/// An old plan or view that fills the screen.
+struct OldPicture: View {
+    /// Some titles end with a sentence of their own.
+    static func named(_ title:String,_ year:String)->String {title.hasSuffix(".") ? title+" "+year:title+", "+year}
+    let file,words:String
+    var body: some View {
+        VStack(spacing:16) {
+            DrawingImage(file:file,size:1900,ground:.clear).frame(maxWidth:.infinity,maxHeight:.infinity)
+            Text(words).font(.system(size:22)).foregroundStyle(.white)
+        }.padding(50).frame(maxWidth:.infinity,maxHeight:.infinity).background(Color.night).ignoresSafeArea().focusable().focusEffectDisabled().accessibilityElement(children:.combine).accessibilityIdentifier("oldPlan")
     }
 }

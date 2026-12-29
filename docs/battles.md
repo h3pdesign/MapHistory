@@ -402,7 +402,7 @@ The tables are built from the files of the battles, nothing is drawn by hand. `s
 | Confederacy | Stars and Bars, Army of Northern Virginia, Hardee, Polk, Bragg and Van Dorn patterns | [Chickamauga blog](https://chickamaugablog.wordpress.com/2016/04/23/flags-flags-and-more-flags-a-confederate-odyssey/) for Shiloh and Chickamauga. For Vicksburg and Chattanooga the split among the divisions is partly assumed |
 | 1944 | flags of the United States and Britain, the cross on German vehicles | Troops carried no colours in battle, so the 3D view shows none |
 
-The mound of the Lion at Waterloo, raised after the battle, is taken off the table. The 3D view still has it. Apple TV keeps plain flags in the colour of the army.
+The mound of the Lion at Waterloo, raised after the battle, is taken off the table. The 3D view still has it. On Apple TV the troops of the land battles carry the same colours: `src/tv/flags.js` draws them for the units of a battle onto one sheet, and the shader `banner`, which `scripts/tv-fields.mjs` takes from [battleBanners.js](../src/battleBanners.js), moves them in the wind.
 
 - **A new battle** needs a place in `src/battleMuseum/halls.js`: the hall takes it by its war or year, and `moments` names the phase that decided it (counted from 0). Without it the phase with the most fighting is shown. Then run `node scripts/battle_stills.mjs <id>` for its picture. A test tells what is missing.
 - **Waterloo** has heights of its own for the table, `public/battles/waterloo.dem`, cut from its terrain by `node scripts/waterloo-grid.mjs`.

@@ -13,6 +13,9 @@ struct StandParts: @unchecked Sendable {
         let air:Bool?
         /// A tank, a gun or soldiers on a floor of earth.
         let land:Bool?
+        /// How many units of the model make a metre, as small things stand enlarged, and its true length, width and height.
+        let metre:Double?
+        let real:[Double]?
         /// Middle, width and height of the name plate.
         let plate:[Double]
         /// The guns of a tank, a gun or an aircraft, or those of a ship built from plans with the corners that run in.
@@ -111,6 +114,9 @@ struct StandParts: @unchecked Sendable {
     /// The place that the view goes to: how far it lies from the middle, and where it is now.
     @ObservationIgnored private var aim:SIMD3<Double>?
     @ObservationIgnored private var place:SIMD3<Double>?
+    /// How far a model close up was moved from there, and the height of the picture at that place.
+    @ObservationIgnored private var shift=SIMD3<Double>.zero
+    @ObservationIgnored private var span=0.0
     @ObservationIgnored private var first=(angle:28.0,height:13.0,zoom:0.9)
     @ObservationIgnored private var turned=0.0
     @ObservationIgnored private var gone=0.0
@@ -191,7 +197,7 @@ struct StandParts: @unchecked Sendable {
         opening=false
     }
     /// Has the stand made, with the name of the ship on its plate.
-    func build(title:String,sub:String,year:Int?=nil) async {
+    func build(title:String,sub:String,year:Int?=nil,bare:Bool=false) async {
         var order:[String:Any]=["title":title,"sub":sub]
         if let plane=spec.plane {order["plane"]=plane}
         else if let airship=spec.airship {order["airship"]=airship}
@@ -201,6 +207,8 @@ struct StandParts: @unchecked Sendable {
         else if let name=spec.name {order["name"]=name}
         else {order["length"]=spec.length;order["beam"]=spec.beam;order["wide"]=spec.wide;order["box"]=spec.box}
         if inside {order["inside"]=true}
+        // Without rails or a ruler, so that the measures are those of the thing alone
+        if bare {order["bare"]=true}
         named=(title,sub,year)
         guard let data=try? JSONSerialization.data(withJSONObject:order),let text=String(data:data,encoding:.utf8),
               let made=await DrawnMap.shared.stand(text),let f=made.facts,!Task.isCancelled else {return}
@@ -231,16 +239,38 @@ struct StandParts: @unchecked Sendable {
     func aim(_ at:[Double]) {
         guard at.count==6 else {aim=nil;reset();return}
         turning=false
-        aim=SIMD3(at[0],at[1],at[2])
+        aim=SIMD3(at[0],at[1],at[2]);shift = .zero
         want=(angle+remainder(at[4]-angle,360),at[5],at[3])
     }
     func turn(_ by:Double,_ up:Double) {
         turning=false
         want.angle+=by;want.height=min(83,max(-1.5,want.height+up))
     }
+    /// Moves the eye along a model that was brought closer, by shares of the height of the picture. False where the model ends.
+    @discardableResult func move(_ dx:Double,_ dy:Double)->Bool {
+        guard let f=parts?.facts else {return false}
+        turning=false
+        let a=angle*Double.pi/180,e=height*Double.pi/180,towards=SIMD3(sin(a)*cos(e),sin(e),cos(a)*cos(e)),right=SIMD3(cos(a),0,-sin(a)),above=simd_cross(towards,right)
+        let step=(right*dx-above*dy)*span,to=held(shift+step,f),gone=simd_distance(to,shift)
+        shift=to
+        return gone>simd_length(step)*0.15
+    }
+    /// The closer, the further it moves; from afar it stands in the middle. As moveZoomed in src/trackpad.js.
+    private func held(_ to:SIMD3<Double>,_ f:StandParts.Facts)->SIMD3<Double> {
+        let free=max(0,min(1,1.5*(1-1/want.zoom))),from=aim ?? middle(f),b=f.box
+        return simd_clamp(to,simd_min(SIMD3(b[0],b[1],b[2])-from,.zero)*free,simd_max(SIMD3(b[3],b[4],b[5])-from,.zero)*free)
+    }
+    private func middle(_ f:StandParts.Facts)->SIMD3<Double> {SIMD3(f.mid,(f.box[4]-f.sea-f.high)*0.47,0)}
+    /// The arrows of the remote. Close up they move along the model, and turn it where it ends.
+    func steer(_ x:Double,_ y:Double,around:Bool) {
+        if !around || !move(x*0.28,y*0.28) {turn(-x*20,y * -9)}
+    }
+    /// Near enough to move along it.
+    func approach() {turning=false;want.zoom=max(want.zoom,2.2)}
     func zoom(by k:Double) {turning=false;want.zoom=min(aim==nil ? 6:12,max(0.6,want.zoom*k))}
     func reset() {
         want=(angle+remainder(first.angle-angle,360),first.height,first.zoom)
+        shift = .zero
         turning = !UIAccessibility.isReduceMotionEnabled
     }
     #if DEBUG
@@ -258,7 +288,10 @@ struct StandParts: @unchecked Sendable {
         guard let f=parts?.facts else {return}
         let still=UIAccessibility.isReduceMotionEnabled
         if input.move != .zero || input.turn != .zero || input.zoom != 0 {
-            turn((input.turn.dx+input.move.dx)*dt*70,-(input.turn.dy+input.move.dy)*dt*45)
+            // The left stick turns. The right one moves along a model that was brought closer, and turns it too from afar.
+            let near=want.zoom>1.15,by=near ? input.turn:CGVector(dx:input.turn.dx+input.move.dx,dy:input.turn.dy+input.move.dy)
+            turn(by.dx*dt*70,-by.dy*dt*45)
+            if near,input.move != .zero {move(input.move.dx*dt*0.9,input.move.dy*dt*0.9)}
             zoom(by:exp(input.zoom*dt*1.6))
         }
         #if DEBUG
@@ -279,14 +312,29 @@ struct StandParts: @unchecked Sendable {
         }
         let k=still ? 1:1-exp(-dt*6)
         angle+=(want.angle-angle)*k;height+=(want.height-height)*k;zoom*=pow(want.zoom/zoom,k)
-        let centre=SIMD3(f.mid,(f.box[4]-f.sea-f.high)*0.47,0),aspect=max(0.1,stage.width/max(1,stage.height)),field=27*Double.pi/180
-        let middle=(place ?? centre)+((aim ?? centre)-(place ?? centre))*k
+        shift=held(shift,f)
+        let centre=middle(f),aspect=max(0.1,stage.width/max(1,stage.height)),field=27*Double.pi/180
+        let middle=(place ?? centre)+((aim ?? centre)+shift-(place ?? centre))*k
         place=middle
         let far=distance(f,centre,aspect,tan(field/2)*0.96)/zoom,a=angle*Double.pi/180,e=height*Double.pi/180
+        span=2*far*tan(field/2)
         let eye=middle+SIMD3(sin(a)*cos(e),sin(e),cos(a)*cos(e))*far
         light.projection=View3D.single(View3D.perspective(field,aspect,f.length*0.01,f.length*30))
         light.view=View3D.single(View3D.look(eye,middle))
         light.eye=SIMD3(Float(eye.x),Float(eye.y),Float(eye.z));light.time=Float(time)
+        frame+=1
+    }
+    /// One of two models at the same scale, seen without perspective: a picture so many metres wide and tall around middle. stretch are the metres of one unit of the model.
+    func compare(_ middle:SIMD3<Double>,_ towards:SIMD3<Double>,wide:Double,tall:Double,_ stretch:SIMD3<Double>,_ dt:Double) {
+        guard let f=parts?.facts else {return}
+        if !UIAccessibility.isReduceMotionEnabled {time+=min(0.05,dt)}
+        let far=simd_length(SIMD3(f.long,f.length,f.beam)*stretch)*2+20,near=far*0.02,deep=far*2
+        let eye=middle+towards*far
+        light.projection=View3D.single(simd_double4x4(SIMD4(2/wide,0,0,0),SIMD4(0,2/tall,0,0),SIMD4(0,0,1/(near-deep),0),SIMD4(0,0,near/(near-deep),1)))
+        light.view=View3D.single(View3D.look(eye,middle)*simd_double4x4(diagonal:SIMD4(stretch,1)))
+        // What shines is seen from the same side everywhere.
+        let from=(middle+towards*far*20)/stretch
+        light.eye=SIMD3(Float(from.x),Float(from.y),Float(from.z));light.time=Float(time)
         frame+=1
     }
     /// The distance from which the whole model fits into the picture, as she stands at first.
@@ -331,5 +379,39 @@ struct LookInside:View {
                 Label(stand.inside ? tr("Close the covering","Hülle schließen"):tr("Look inside","Blick ins Innere"),systemImage:stand.inside ? "cube.fill":"cube.transparent").opacity(stand.opening ? 0.45:1)
             }.buttonStyle(.tv).accessibilityValue(stand.inside && !stand.opening ? "1":"0").accessibilityIdentifier("lookInside")
         }
+    }
+}
+/// How the remote handles a model that fills the screen.
+enum StandHold {case turn,move}
+
+/// The button that goes close to a model, where the arrows move along it.
+struct CloseUp:View {
+    let stand:ShipStand?
+    @Binding var full:Bool
+    @Binding var hold:StandHold
+    let tr:Lang
+    var body:some View {
+        Button {hold = .move;full=true;stand?.approach()} label: {Label(tr("Close up","Aus der Nähe"),systemImage:"arrow.up.and.down.and.arrow.left.and.right")}
+            .buttonStyle(.tv).disabled(stand==nil).accessibilityIdentifier("closeUp")
+    }
+}
+struct StandHint:View {
+    let hold:StandHold
+    var fires=false
+    let tr:Lang
+    var body:some View {
+        Hint(text:(fires ? tr("Play fires · ","Wiedergabe feuert · "):"")+(GamePads.shared.connected ?
+            tr("Left stick turns · Right stick moves close up · Triggers zoom · Y closes","Linker Stick dreht · Rechter Stick bewegt aus der Nähe · Trigger zoomen · Y schließt"):
+            hold == .turn ? tr("Arrows turn · Select goes closer · Hold goes back · Back closes","Pfeile drehen · Auswählen geht näher heran · Halten geht zurück · Zurück schließt"):
+            tr("Arrows move along the model and turn it at its end · Select goes closer · Hold goes back · Back closes","Pfeile bewegen am Modell entlang und drehen es am Ende · Auswählen geht näher heran · Halten geht zurück · Zurück schließt")))
+    }
+}
+extension View {
+    /// The remote turns the model, brings it closer and moves it.
+    func standRemote(_ full:Bool,_ hold:StandHold,_ stand:ShipStand?,exit:@escaping ()->Void)->some View {
+        mapRemote(full) {stand?.steer($0,$1,around:hold == .move)} select: {
+            guard let stand else {return}
+            if !stand.closest {stand.zoom(by:1.5)} else {stand.reset();if hold == .move {stand.approach()}}
+        } hold: {stand?.zoom(by:1/1.5)} exit: {exit()}
     }
 }

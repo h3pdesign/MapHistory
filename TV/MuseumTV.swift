@@ -587,7 +587,7 @@ struct Exhibit: View {
     static func height(_ item:MuseumData.Item,_ row:Int)->Double {
         if let high=item.high {return high}
         let ratio=item.ratio ?? 0.7
-        if item.go[0]=="castle" {return row==0 ? 264:300}
+        if item.go[0]=="castle" {return row==0 ? 340:300}
         return switch row {
         case 0: min(330,270/ratio.squareRoot())
         case 1: ["battle","animal","city"].contains(item.go[0]) ? 250:item.go[0]=="order" ? 330:ratio<0.5 ? 320:min(270,215/ratio.squareRoot())

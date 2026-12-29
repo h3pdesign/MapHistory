@@ -182,6 +182,7 @@ struct ZeppelinsTV: View {
     let start:ZeppelinStart
     @State private var model:ZeppelinModel?
     @State private var full=false
+    @State private var hold=StandHold.turn
     @State private var begun=false
     @State private var sized=CGSize.zero
     @Environment(\.displayScale) private var density
@@ -387,13 +388,10 @@ struct ZeppelinsTV: View {
         }
         .overlay(alignment:.bottom) {
             if full {
-                Hint(text:GamePads.shared.connected ? tr("Sticks turn · Triggers zoom · Y closes","Sticks drehen · Trigger zoomen · Y schließt"):
-                    tr("Arrows turn · Select goes closer · Hold goes back · Back closes","Pfeile drehen · Auswählen geht näher heran · Halten geht zurück · Zurück schließt"))
+                StandHint(hold:hold,tr:tr)
             }
         }
-        .mapRemote(full) {model.stand?.turn(-$0*20,$1 * -9)} select: {
-            if model.stand?.closest==true {model.stand?.reset()} else {model.stand?.zoom(by:1.5)}
-        } hold: {model.stand?.zoom(by:1/1.5)} exit: {close()}
+        .standRemote(full,hold,model.stand) {close()}
         .accessibilityElement(children:.contain).accessibilityLabel(tr("Model of ","Modell von ")+tr(ship.name)).accessibilityValue(model.stand==nil ? "0":"1").accessibilityIdentifier("airshipModel")
     }
     private static let note=["The models follow published measures and photographs. The ships of 1936 to 1940 carried swastikas on their tail fins. The models leave them out.","Die Modelle folgen veröffentlichten Maßen und Fotografien. Die Schiffe von 1936 bis 1940 trugen Hakenkreuze auf den Leitwerken. Die Modelle zeigen sie nicht."]
@@ -410,7 +408,8 @@ struct ZeppelinsTV: View {
                     }.buttonStyle(.tv).accessibilityValue(moving ? "1":"0").accessibilityIdentifier("runMotor")
                 }
                 LookInside(stand:model.stand,tr:tr)
-                Button {full=true} label: {Label(tr("Turn the model","Modell drehen"),systemImage:"rotate.3d")}.buttonStyle(.tv(.prominent)).focused($focused,equals:"full").accessibilityIdentifier("turnAirship")
+                CloseUp(stand:model.stand,full:$full,hold:$hold,tr:tr)
+                Button {hold = .turn;full=true} label: {Label(tr("Turn the model","Modell drehen"),systemImage:"rotate.3d")}.buttonStyle(.tv(.prominent)).focused($focused,equals:"full").accessibilityIdentifier("turnAirship")
             }
         }.frame(minHeight:66)
     }

@@ -24,6 +24,22 @@ vec3 hung(out float ground,out vec3 n){
   return p*iAt.z+vec3(iAt.x,ground,iAt.y);
 }
 `
+/** What a flag stands on: plain, eagle, or signum for the standards of Rome. */
+export const bannerKind=key=>key==='signum'?key:eagled(key)?'eagle':'plain'
+/** The corners of one flag of a kind. */
+export function bannerForm(kind){
+  // The foot of the staff stays on the ground, its head rises.
+  const staff=()=>[new T.CylinderGeometry(.013,.016,1,5,1,true).translate(0,.5,0).scale(1,.001,1),0,y=>y>.0005?1:0,'#5a3b22'],plain=()=>[staff(),[clothForm().scale(.92,.92,1),1,0]]
+  // Each part: its form, 1 if it is the cloth, 1 if it rises with the top of the staff
+  const parts=kind==='signum'?[[signumForm(),0,0]]:kind==='eagle'?[...plain(),[eagleTop().scale(.72,.72,.72),0,1]]:[...plain(),[new T.ConeGeometry(.03,.13,5).translate(0,.06,0),0,1,'#b08a3c']]
+  const pos=[],nor=[],uv=[],col=[],at=[]
+  for(const [raw,cloth,top,paint] of parts){
+    const g=raw.index?raw.toNonIndexed():raw,p=g.attributes.position,n=g.attributes.normal,t=g.attributes.uv,c=g.attributes.color,one=paint&&new T.Color(paint)
+    for(let i=0;i<p.count;i++){pos.push(p.getX(i),p.getY(i),p.getZ(i));nor.push(n.getX(i),n.getY(i),n.getZ(i));uv.push(t?.getX(i)||0,t?.getY(i)||0);at.push(0,typeof top==='function'?top(p.getY(i)):top);col.push(...c?[c.getX(i),c.getY(i),c.getZ(i)]:one?one.toArray():[1,1,1],cloth)}
+  }
+  const g=new T.InstancedBufferGeometry();for(const [name,list,size] of [['position',pos,3],['normal',nor,3],['uv',uv,2],['aColour',col,4],['aCloth',at,2]])g.setAttribute(name,new T.Float32BufferAttribute(list,size))
+  return g
+}
 /** units as in the battle, id its name. Null where nobody carried a flag. */
 export function battleBanners(scene,uniforms,id,units){
   const keys=units.map(u=>flagFor(id,u)),drawn=[...new Set(keys.filter(k=>k&&k!=='signum'))]
@@ -44,29 +60,21 @@ void main(){vec3 c=vCloth>.5?texture2D(uSheet,vUv2).rgb:vC;gl_FragColor=vec4(c*v
 ${finish}}`})
   const dark=shadowMaterial(own,`${vertex}void main(){float g;vec3 n,p=laidDown(hung(g,n),g);gl_Position=projectionMatrix*viewMatrix*vec4(p,1.);}`),made=[look,dark]
   if(sheet)made.push(sheet.map)
-  // Each part: its form, 1 if it is the cloth, 1 if it rises with the top of the staff
-  function form(parts){
-    const pos=[],nor=[],uv=[],col=[],at=[]
-    for(const [raw,cloth,top,paint] of parts){
-      const g=raw.index?raw.toNonIndexed():raw,p=g.attributes.position,n=g.attributes.normal,t=g.attributes.uv,c=g.attributes.color,one=paint&&new T.Color(paint)
-      for(let i=0;i<p.count;i++){pos.push(p.getX(i),p.getY(i),p.getZ(i));nor.push(n.getX(i),n.getY(i),n.getZ(i));uv.push(t?.getX(i)||0,t?.getY(i)||0);at.push(0,typeof top==='function'?top(p.getY(i)):top);col.push(...c?[c.getX(i),c.getY(i),c.getZ(i)]:one?one.toArray():[1,1,1],cloth)}
-    }
-    const g=new T.InstancedBufferGeometry();for(const [name,list,size] of [['position',pos,3],['normal',nor,3],['uv',uv,2],['aColour',col,4],['aCloth',at,2]])g.setAttribute(name,new T.Float32BufferAttribute(list,size))
+  function form(kind){
+    const g=bannerForm(kind)
     const rows=[['iAt',4],['iFlag',2]].map(([name,size])=>{const a=new T.InstancedBufferAttribute(new Float32Array(units.length*size),size).setUsage(T.DynamicDrawUsage);g.setAttribute(name,a);return a})
     const meshes=[look,dark].map((m,i)=>{const mesh=new T.Mesh(g,m);mesh.frustumCulled=false;mesh.renderOrder=i;scene.add(mesh);return mesh});made.push(g)
     return {g,rows,meshes,n:0}
   }
-  // The foot of the staff stays on the ground, its head rises.
-  const staff=()=>[new T.CylinderGeometry(.013,.016,1,5,1,true).translate(0,.5,0).scale(1,.001,1),0,y=>y>.0005?1:0,'#5a3b22'],plain=()=>[staff(),[clothForm().scale(.92,.92,1),1,0]]
   const forms={}
-  for(const key of keys)if(key){const kind=key==='signum'?key:eagled(key)?'eagle':'plain';forms[kind]??=form(kind==='signum'?[[signumForm(),0,0]]:kind==='eagle'?[...plain(),[eagleTop().scale(.72,.72,.72),0,1]]:[...plain(),[new T.ConeGeometry(.03,.13,5).translate(0,.06,0),0,1,'#b08a3c']])}
+  for(const key of keys)if(key){const kind=bannerKind(key);forms[kind]??=form(kind)}
   return {
     begin(){for(const k in forms)forms[k].n=0},
     /** The flag of unit i, on foot or on horseback, at x, z. size is the height of a man there. */
     put(i,x,z,size,mounted){
       const key=keys[i]
       if(!key)return
-      const f=forms[key==='signum'?key:eagled(key)?'eagle':'plain'],k=f.n++
+      const f=forms[bannerKind(key)],k=f.n++
       f.rows[0].setXYZW(k,x,z,size,mounted?2.85:2.4);f.rows[1].setXY(k,Math.max(0,drawn.indexOf(key)),i*.37%1)
     },
     end(shadows=true){for(const k in forms){const f=forms[k];f.g.instanceCount=f.n;f.meshes.forEach((m,i)=>{m.visible=f.n>0&&(!i||shadows)});for(const a of f.rows)a.needsUpdate=true}},

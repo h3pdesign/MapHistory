@@ -52,6 +52,8 @@ const path=(file,small='')=>`./plans/sheets/${file}${small}.avif`
 // The sheet that lies over its plan, and how strongly.
 let laid=null,strong=.8
 const pictures={}
+/** Lays an old map over its plan by the name of its file, or takes it away. For the TV app, which has buttons of its own. */
+export function layOver(file,share){laid=sheets.find(s=>s.file===file&&s.corners)||null;strong=share}
 
 /** Draws the chosen old map over the plan of its city. The globe is flat at this scale, so three corners place the picture. */
 export function drawSheet(ctx,view,city,alpha,draw){

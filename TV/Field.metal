@@ -6,7 +6,7 @@ namespace field {
 constexpr sampler tiled(filter::linear,mip_filter::linear,address::repeat);
 constexpr sampler edged(filter::linear,mip_filter::linear,address::clamp_to_edge);
 constexpr sampler fine(filter::linear,mip_filter::linear,address::clamp_to_edge,max_anisotropy(6));
-struct Light {float4x4 projectionMatrix; float4x4 viewMatrix; float4x4 modelMatrix; float3x3 uTurn; float3 uSun; float3 uSunColour; float3 uZenith; float3 uHorizon; float3 uEye; float3 uFlashAt; float3 tonePaper; float3 toneInk; float3 uSeason[5]; float2 uWind; float2 uSize; float2 uGrid; float2 uPlanFrom; float2 uPlanSize; float uTime; float uCloud; float uHaze; float uFlash; float uRise; float uMist; float uLight; float uSnow; float uDry; float uIce; float uShore; float uField; float uPaper; float uReal; float toneColour; float dim; float sharpen; float uDetail; float uContours; float uInterval; float uMetres; float uLow; float uBuoy; float uRain; float uFlakes; float uRatio; float uExposure;};
+struct Light {float4x4 projectionMatrix; float4x4 viewMatrix; float4x4 modelMatrix; float3x3 uTurn; float3 uSun; float3 uSunColour; float3 uZenith; float3 uHorizon; float3 uEye; float3 uFlashAt; float3 tonePaper; float3 toneInk; float3 uSeason[5]; float2 uWind; float2 uSize; float2 uGrid; float2 uPlanFrom; float2 uPlanSize; float2 uCells; float uTime; float uCloud; float uHaze; float uFlash; float uRise; float uMist; float uLight; float uSnow; float uDry; float uIce; float uShore; float uField; float uPaper; float uReal; float toneColour; float dim; float sharpen; float uDetail; float uContours; float uInterval; float uMetres; float uLow; float uBuoy; float uRain; float uFlakes; float uRatio; float uExposure;};
 
 static float3x3 turnOf(float4x4 m) {return float3x3(m[0].xyz,m[1].xyz,m[2].xyz);}
 static float glmod(float a,float b) {return a-b*floor(a/b);}
@@ -1441,6 +1441,272 @@ vertex Out manShadowVertex(uint id [[vertex_id]],uint nth [[instance_id]],const 
 fragment float4 manShadowInk(Out in [[stage_in]],constant Light &light_ [[buffer(2)]],texture2d<float> uNoise [[texture(0)]],texture2d<float> uHeight [[texture(1)]]) {
   Fragment m{light_,uNoise,uHeight};
   
+  m.paint();
+  return m.gl_FragColor;
+}
+}
+
+namespace banner {
+struct Point {packed_float3 position; packed_float3 normal; packed_float2 uv; packed_float4 aColour; packed_float2 aCloth;};
+struct Each {packed_float4 iAt; packed_float2 iFlag;};
+struct Out {float4 place [[position]]; float2 vUv2; float vCloth; float3 vC; float3 vLit; float3 vAdd; float vKeep;};
+struct Vertex {
+constant Light &light_; texture2d<float> uNoise; texture2d<float> uHeight;
+float3 position; float3 normal; float2 uv; float4 aColour; float2 aCloth; float4 iAt; float2 iFlag; float2 vUv2; float vCloth; float3 vC; float3 vLit; float3 vAdd; float vKeep; float4 gl_Position; float gl_PointSize;
+
+
+
+
+
+
+
+
+
+float3 skyColour(float3 d){
+  float h=max(d.y,0.),s=max(dot(normalize(d),light_.uSun),0.);
+  float3 c=mix(light_.uHorizon,light_.uZenith,1.-exp(-h*4.2));
+  float clear=1.-.85*ramp(.45,1.,light_.uCloud);
+  return c+light_.uSunColour*(pow(s,6.)*.07+pow(s,48.)*.16)*clear;
+}
+// Light of a burning or exploding ship, weaker with the distance.
+float flashAt(float3 world){float d=length(world.xz-light_.uFlashAt.xy)/light_.uFlashAt.z;return light_.uFlash/(1.+d*d);}
+float3 inHaze(float3 c,float3 world){
+  float3 d=world-light_.uEye;float far=length(d);
+  float k=1.-exp(-pow(far*(.000035+.00013*light_.uHaze)/(1.+light_.uEye.y/700.),1.25));
+  return mix(c,skyColour(float3(d.x,abs(d.y)*.2,d.z)/max(far,1.)),k);
+}
+
+
+
+
+float2 landAt(float2 p){
+  float2 k=clamp(p/light_.uSize+.5,0.,1.);
+  return uHeight.sample(edged,(k*(light_.uGrid-1.)+.5)/light_.uGrid,metal::level(0.f)).rg*float2(light_.uRise,1.);
+}
+float cloudShade(float2 p){
+  float c=uNoise.sample(tiled,p*.0011-light_.uWind*light_.uTime*.0035,metal::level(0.f)).b*.65+uNoise.sample(tiled,p*.0031-light_.uWind*light_.uTime*.006,metal::level(0.f)).a*.35;
+  return 1.-.42*ramp(.5,.68,c)*ramp(.05,.3,light_.uCloud)*(1.-ramp(.6,.95,light_.uCloud));
+}
+float3 litBy(float3 c,float3 n,float sun){
+  float3 sky=mix(light_.uHorizon*.62+light_.uZenith*.12,light_.uZenith*.62+light_.uHorizon*.5,n.y*.5+.5);
+  return c*(light_.uSunColour*max(dot(n,light_.uSun),0.)*sun*.5+sky*.8+light_.uLight);
+}
+// Mist and haze before a place: what is left of its colour, then the colour that is added. Worked out for corners, not for pixels.
+// low says how deep the ground lies below the land around it.
+float airTo(float3 w,float low,float above,thread float3 &add){
+  float3 d=w-light_.uEye;float far=length(d),m=0.;
+  if(light_.uMist>.01){
+    float wisps=uNoise.sample(tiled,w.xz*.004-light_.uWind*light_.uTime*.0016,metal::level(3.f)).b*.6+uNoise.sample(tiled,w.xz*.013-light_.uWind*light_.uTime*.003,metal::level(3.f)).a*.4;
+    m=clamp(light_.uMist*ramp(-.25,.95,low+(wisps-.5)*1.3)*exp(-above*.09)*ramp(10.,240.,far),0.,.86);
+  }
+  float k=1.-exp(-pow(far*(.000035+.00013*light_.uHaze)/(1.+light_.uEye.y/700.),1.25));
+  add=mix((light_.uHorizon*.75+light_.uZenith*.2+light_.uSunColour*.09)*m,skyColour(float3(d.x,abs(d.y)*.2,d.z)/max(far,1.)),k);
+  return (1.-m)*(1.-k);
+}
+
+float3 laidDown(float3 p,float ground){
+  float h=max(p.y-ground,0.);
+  float2 q=p.xz-light_.uSun.xz/max(light_.uSun.y,.3)*h;
+  return float3(q.x,landAt(q).x+.05,q.y);
+}
+
+
+float3 hung(thread float &ground,thread float3 &n){
+  // iAt: x, z, height of a man, height of the staff in men. iFlag: cell on the sheet, own number.
+  float3 p=position;n=normal;
+  if(aColour.a<.5){p.y+=iAt.w*(aCloth.y);}
+  else{
+    float k=p.x,sway=.13*sin(k*5.2-light_.uTime*5.+iFlag.y*9.)+.05*sin(k*9.-light_.uTime*7.3+p.y*3.),bend=cos(k*5.2-light_.uTime*5.+iFlag.y*9.)*.55;
+    float2 w=light_.uWind,side=float2(-w.y,w.x);
+    p=float3(w.x*k+side.x*sway*k,p.y+iAt.w-.04-k*k*.1,w.y*k+side.y*sway*k);
+    n=normalize(float3(side.x,.15,side.y)-float3(w.x,0.,w.y)*bend*k);
+  }
+  vUv2=uv;vCloth=aColour.a;
+  ground=landAt(iAt.xy).x;
+  return p*iAt.z+float3(iAt.x,ground,iAt.y);
+}
+
+
+void paint(){
+  float ground;float3 n,p=hung(ground,n);
+  // A thin cloth is light on both sides.
+  float shade=cloudShade(iAt.xy);if(vCloth>.5&&dot(n,light_.uSun)<0.)n=-n;
+  vC=aColour.rgb;vLit=litBy(float3(1.),n,shade)*(.8+.2*shade);
+  float3 add_;vKeep=airTo(p,landAt(iAt.xy).y,p.y-ground,add_);vAdd=add_;
+  vUv2=(float2(glmod(iFlag.x,light_.uCells.x),light_.uCells.y-1.-floor(iFlag.x/light_.uCells.x))+mix(float2(.012),float2(.988),vUv2))/light_.uCells;
+  gl_Position=light_.projectionMatrix*light_.viewMatrix*float4(p,1.);
+}
+};
+struct Fragment {
+constant Light &light_; texture2d<float> uSheet;
+float2 vUv2; float vCloth; float3 vC; float3 vLit; float3 vAdd; float vKeep; float2 gl_PointCoord; float4 gl_FragColor;
+
+void paint(){float3 c=vCloth>.5?uSheet.sample(fine,vUv2).rgb:vC;gl_FragColor=float4(c*vLit*vKeep+vAdd,1.);
+
+gl_FragColor.rgb=filmic(gl_FragColor.rgb*light_.uExposure);
+gl_FragColor.rgb=display(gl_FragColor.rgb);
+}
+};
+vertex Out bannerVertex(uint id [[vertex_id]],uint nth [[instance_id]],const device Point *points [[buffer(0)]],const device Each *all [[buffer(1)]],constant Light &light_ [[buffer(2)]],texture2d<float> uNoise [[texture(0)]],texture2d<float> uHeight [[texture(1)]]) {
+  Vertex m{light_,uNoise,uHeight};
+  m.position=points[id].position;m.normal=points[id].normal;m.uv=points[id].uv;m.aColour=points[id].aColour;m.aCloth=points[id].aCloth;m.iAt=all[nth].iAt;m.iFlag=all[nth].iFlag;
+  m.paint();
+  Out o;o.place=m.gl_Position;o.vUv2=m.vUv2;o.vCloth=m.vCloth;o.vC=m.vC;o.vLit=m.vLit;o.vAdd=m.vAdd;o.vKeep=m.vKeep;
+  return o;
+}
+fragment float4 bannerInk(Out in [[stage_in]],constant Light &light_ [[buffer(2)]],texture2d<float> uSheet [[texture(7)]]) {
+  Fragment m{light_,uSheet};
+  m.vUv2=in.vUv2;m.vCloth=in.vCloth;m.vC=in.vC;m.vLit=in.vLit;m.vAdd=in.vAdd;m.vKeep=in.vKeep;
+  m.paint();
+  return m.gl_FragColor;
+}
+}
+
+namespace bannerShadow {
+struct Point {packed_float3 position; packed_float3 normal; packed_float2 uv; packed_float4 aColour; packed_float2 aCloth;};
+struct Each {packed_float4 iAt; packed_float2 iFlag;};
+struct Out {float4 place [[position]]; float2 vUv2; float vCloth;};
+struct Vertex {
+constant Light &light_; texture2d<float> uNoise; texture2d<float> uHeight;
+float3 position; float3 normal; float2 uv; float4 aColour; float2 aCloth; float4 iAt; float2 iFlag; float2 vUv2; float vCloth; float4 gl_Position; float gl_PointSize;
+
+
+
+
+
+
+
+
+
+float3 skyColour(float3 d){
+  float h=max(d.y,0.),s=max(dot(normalize(d),light_.uSun),0.);
+  float3 c=mix(light_.uHorizon,light_.uZenith,1.-exp(-h*4.2));
+  float clear=1.-.85*ramp(.45,1.,light_.uCloud);
+  return c+light_.uSunColour*(pow(s,6.)*.07+pow(s,48.)*.16)*clear;
+}
+// Light of a burning or exploding ship, weaker with the distance.
+float flashAt(float3 world){float d=length(world.xz-light_.uFlashAt.xy)/light_.uFlashAt.z;return light_.uFlash/(1.+d*d);}
+float3 inHaze(float3 c,float3 world){
+  float3 d=world-light_.uEye;float far=length(d);
+  float k=1.-exp(-pow(far*(.000035+.00013*light_.uHaze)/(1.+light_.uEye.y/700.),1.25));
+  return mix(c,skyColour(float3(d.x,abs(d.y)*.2,d.z)/max(far,1.)),k);
+}
+
+
+
+
+float2 landAt(float2 p){
+  float2 k=clamp(p/light_.uSize+.5,0.,1.);
+  return uHeight.sample(edged,(k*(light_.uGrid-1.)+.5)/light_.uGrid,metal::level(0.f)).rg*float2(light_.uRise,1.);
+}
+float cloudShade(float2 p){
+  float c=uNoise.sample(tiled,p*.0011-light_.uWind*light_.uTime*.0035,metal::level(0.f)).b*.65+uNoise.sample(tiled,p*.0031-light_.uWind*light_.uTime*.006,metal::level(0.f)).a*.35;
+  return 1.-.42*ramp(.5,.68,c)*ramp(.05,.3,light_.uCloud)*(1.-ramp(.6,.95,light_.uCloud));
+}
+float3 litBy(float3 c,float3 n,float sun){
+  float3 sky=mix(light_.uHorizon*.62+light_.uZenith*.12,light_.uZenith*.62+light_.uHorizon*.5,n.y*.5+.5);
+  return c*(light_.uSunColour*max(dot(n,light_.uSun),0.)*sun*.5+sky*.8+light_.uLight);
+}
+// Mist and haze before a place: what is left of its colour, then the colour that is added. Worked out for corners, not for pixels.
+// low says how deep the ground lies below the land around it.
+float airTo(float3 w,float low,float above,thread float3 &add){
+  float3 d=w-light_.uEye;float far=length(d),m=0.;
+  if(light_.uMist>.01){
+    float wisps=uNoise.sample(tiled,w.xz*.004-light_.uWind*light_.uTime*.0016,metal::level(3.f)).b*.6+uNoise.sample(tiled,w.xz*.013-light_.uWind*light_.uTime*.003,metal::level(3.f)).a*.4;
+    m=clamp(light_.uMist*ramp(-.25,.95,low+(wisps-.5)*1.3)*exp(-above*.09)*ramp(10.,240.,far),0.,.86);
+  }
+  float k=1.-exp(-pow(far*(.000035+.00013*light_.uHaze)/(1.+light_.uEye.y/700.),1.25));
+  add=mix((light_.uHorizon*.75+light_.uZenith*.2+light_.uSunColour*.09)*m,skyColour(float3(d.x,abs(d.y)*.2,d.z)/max(far,1.)),k);
+  return (1.-m)*(1.-k);
+}
+
+float3 laidDown(float3 p,float ground){
+  float h=max(p.y-ground,0.);
+  float2 q=p.xz-light_.uSun.xz/max(light_.uSun.y,.3)*h;
+  return float3(q.x,landAt(q).x+.05,q.y);
+}
+
+
+float3 hung(thread float &ground,thread float3 &n){
+  // iAt: x, z, height of a man, height of the staff in men. iFlag: cell on the sheet, own number.
+  float3 p=position;n=normal;
+  if(aColour.a<.5){p.y+=iAt.w*(aCloth.y);}
+  else{
+    float k=p.x,sway=.13*sin(k*5.2-light_.uTime*5.+iFlag.y*9.)+.05*sin(k*9.-light_.uTime*7.3+p.y*3.),bend=cos(k*5.2-light_.uTime*5.+iFlag.y*9.)*.55;
+    float2 w=light_.uWind,side=float2(-w.y,w.x);
+    p=float3(w.x*k+side.x*sway*k,p.y+iAt.w-.04-k*k*.1,w.y*k+side.y*sway*k);
+    n=normalize(float3(side.x,.15,side.y)-float3(w.x,0.,w.y)*bend*k);
+  }
+  vUv2=uv;vCloth=aColour.a;
+  ground=landAt(iAt.xy).x;
+  return p*iAt.z+float3(iAt.x,ground,iAt.y);
+}
+void paint(){float g;float3 n,p=laidDown(hung(g,n),g);gl_Position=light_.projectionMatrix*light_.viewMatrix*float4(p,1.);}
+};
+struct Fragment {
+constant Light &light_; texture2d<float> uNoise; texture2d<float> uHeight;
+float2 vUv2; float vCloth; float2 gl_PointCoord; float4 gl_FragColor;
+
+
+
+
+
+
+
+float3 skyColour(float3 d){
+  float h=max(d.y,0.),s=max(dot(normalize(d),light_.uSun),0.);
+  float3 c=mix(light_.uHorizon,light_.uZenith,1.-exp(-h*4.2));
+  float clear=1.-.85*ramp(.45,1.,light_.uCloud);
+  return c+light_.uSunColour*(pow(s,6.)*.07+pow(s,48.)*.16)*clear;
+}
+// Light of a burning or exploding ship, weaker with the distance.
+float flashAt(float3 world){float d=length(world.xz-light_.uFlashAt.xy)/light_.uFlashAt.z;return light_.uFlash/(1.+d*d);}
+float3 inHaze(float3 c,float3 world){
+  float3 d=world-light_.uEye;float far=length(d);
+  float k=1.-exp(-pow(far*(.000035+.00013*light_.uHaze)/(1.+light_.uEye.y/700.),1.25));
+  return mix(c,skyColour(float3(d.x,abs(d.y)*.2,d.z)/max(far,1.)),k);
+}
+
+
+
+
+float2 landAt(float2 p){
+  float2 k=clamp(p/light_.uSize+.5,0.,1.);
+  return uHeight.sample(edged,(k*(light_.uGrid-1.)+.5)/light_.uGrid,metal::level(0.f)).rg*float2(light_.uRise,1.);
+}
+float cloudShade(float2 p){
+  float c=uNoise.sample(tiled,p*.0011-light_.uWind*light_.uTime*.0035,metal::level(0.f)).b*.65+uNoise.sample(tiled,p*.0031-light_.uWind*light_.uTime*.006,metal::level(0.f)).a*.35;
+  return 1.-.42*ramp(.5,.68,c)*ramp(.05,.3,light_.uCloud)*(1.-ramp(.6,.95,light_.uCloud));
+}
+float3 litBy(float3 c,float3 n,float sun){
+  float3 sky=mix(light_.uHorizon*.62+light_.uZenith*.12,light_.uZenith*.62+light_.uHorizon*.5,n.y*.5+.5);
+  return c*(light_.uSunColour*max(dot(n,light_.uSun),0.)*sun*.5+sky*.8+light_.uLight);
+}
+// Mist and haze before a place: what is left of its colour, then the colour that is added. Worked out for corners, not for pixels.
+// low says how deep the ground lies below the land around it.
+float airTo(float3 w,float low,float above,thread float3 &add){
+  float3 d=w-light_.uEye;float far=length(d),m=0.;
+  if(light_.uMist>.01){
+    float wisps=uNoise.sample(tiled,w.xz*.004-light_.uWind*light_.uTime*.0016,metal::level(3.f)).b*.6+uNoise.sample(tiled,w.xz*.013-light_.uWind*light_.uTime*.003,metal::level(3.f)).a*.4;
+    m=clamp(light_.uMist*ramp(-.25,.95,low+(wisps-.5)*1.3)*exp(-above*.09)*ramp(10.,240.,far),0.,.86);
+  }
+  float k=1.-exp(-pow(far*(.000035+.00013*light_.uHaze)/(1.+light_.uEye.y/700.),1.25));
+  add=mix((light_.uHorizon*.75+light_.uZenith*.2+light_.uSunColour*.09)*m,skyColour(float3(d.x,abs(d.y)*.2,d.z)/max(far,1.)),k);
+  return (1.-m)*(1.-k);
+}
+
+void paint(){gl_FragColor=float4(.03,.04,.07,.42*clamp(dot(light_.uSunColour,float3(.33))*.55,.12,1.)*(1.-.75*ramp(.45,.95,light_.uCloud)));}
+};
+vertex Out bannerShadowVertex(uint id [[vertex_id]],uint nth [[instance_id]],const device Point *points [[buffer(0)]],const device Each *all [[buffer(1)]],constant Light &light_ [[buffer(2)]],texture2d<float> uNoise [[texture(0)]],texture2d<float> uHeight [[texture(1)]]) {
+  Vertex m{light_,uNoise,uHeight};
+  m.position=points[id].position;m.normal=points[id].normal;m.uv=points[id].uv;m.aColour=points[id].aColour;m.aCloth=points[id].aCloth;m.iAt=all[nth].iAt;m.iFlag=all[nth].iFlag;
+  m.paint();
+  Out o;o.place=m.gl_Position;o.vUv2=m.vUv2;o.vCloth=m.vCloth;
+  return o;
+}
+fragment float4 bannerShadowInk(Out in [[stage_in]],constant Light &light_ [[buffer(2)]],texture2d<float> uNoise [[texture(0)]],texture2d<float> uHeight [[texture(1)]]) {
+  Fragment m{light_,uNoise,uHeight};
+  m.vUv2=in.vUv2;m.vCloth=in.vCloth;
   m.paint();
   return m.gl_FragColor;
 }

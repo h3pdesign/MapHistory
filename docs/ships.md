@@ -12,7 +12,7 @@ The halls stand in `src/shipHalls.js`. A hall takes its models by kind and first
 
 ## Moving a model
 
-Dragging turns a model, scrolling or two fingers bring it closer. Close up it can be moved up, down and sideways: with two fingers, the right mouse button, or Shift with dragging or the arrow keys. The closer, the further it moves; from afar it stands in the middle again. `moveZoomed` in [trackpad.js](../src/trackpad.js) does this for all models of `src/shipStage.js` and `src/planeStage.js`.
+Dragging turns a model, scrolling or two fingers bring it closer. Close up it can be moved up, down and sideways: with two fingers, the right mouse button, or Shift with dragging or the arrow keys. The closer, the further it moves; from afar it stands in the middle again. `moveZoomed` in [trackpad.js](../src/trackpad.js) does this for all models of `src/shipStage.js` and `src/planeStage.js`. On Apple TV **Close up** beside **Turn the model** does the same with the arrows of the remote, and the right stick of a controller moves a model that was brought closer (`move` in [ShipStand.swift](../TV/ShipStand.swift)).
 
 ## All models
 
@@ -45,6 +45,7 @@ Dragging turns a model, scrolling or two fingers bring it closer. Close up it ca
 
 `#compare?a=ID&b=ID` shows any two models at their true size: ships, aircraft, airships, cars, trains, tanks, guns, torpedoes, bombs and shells, soldiers, rockets and spacecraft. The page of each model in the register has a button for it. [compareData.js](../src/compareData.js) makes the list from the registers, so a new model appears by itself, [compareStage.js](../src/compareStage.js) draws and [compare.js](../src/compare.js) is the page.
 
+- On Apple TV [CompareTV.swift](../TV/CompareTV.swift) is the page. Each model stands on its own base in its half of the picture, both at one scale and without perspective. `scripts/tv-models.mjs` packs the published sizes, `src/tv/stand.js` gives the measures of the models (`metre`, `real`) and builds the rockets and spacecraft. The parts of a model cannot be chosen there.
 - All models are in metres. Land models are enlarged on their stands, which is taken back. A ship whose published size is more than 1 % off its model, because it borrows that of a sister or of its type, is drawn out to the published length and, over 3 %, beam. Submarines keep the beam of the model, lengths between the perpendiculars and estimated sizes change nothing.
 - The camera has no perspective, so the ruler holds everywhere in the picture. One square of the grid is 1, 10 or 100 m. The orange figures are 1.75 m tall.
 - The table gives published measures first and marks all others as estimated. Where the model differs by more than 5 %, its own measure stands beside it: tanks with their gun and aerials, airships with their fins. Heights of ships are always those of the model, from the water up. Tiger II, IS-2, Char B1 bis, Type 97 and FCM 36 have no published size.

@@ -6,6 +6,7 @@ import * as T from 'three'
 import {groundMaterial,skyDome,weather} from '../src/battleLand.js'
 import {materials} from '../src/battleGrowth.js'
 import {troops} from '../src/battleTroops.js'
+import {battleBanners} from '../src/battleBanners.js'
 import {hours,seaLight} from '../src/seaLight.js'
 import {seaSmoke} from '../src/seaSmoke.js'
 import {ranks} from '../src/battles/ranks.js'
@@ -17,10 +18,10 @@ const root=new URL('../',import.meta.url)
 // What the shaders read. FieldLight in TV/FieldScene.swift holds the same fields in the same order.
 const fields=[...['projectionMatrix','viewMatrix','modelMatrix'].map(n=>['float4x4',n]),['float3x3','uTurn'],
   ...['uSun','uSunColour','uZenith','uHorizon','uEye','uFlashAt','tonePaper','toneInk'].map(n=>['float3',n]),['float3','uSeason',5],
-  ...['uWind','uSize','uGrid','uPlanFrom','uPlanSize'].map(n=>['float2',n]),
+  ...['uWind','uSize','uGrid','uPlanFrom','uPlanSize','uCells'].map(n=>['float2',n]),
   ...['uTime','uCloud','uHaze','uFlash','uRise','uMist','uLight','uSnow','uDry','uIce','uShore','uField','uPaper','uReal','toneColour','dim','sharpen','uDetail',
     'uContours','uInterval','uMetres','uLow','uBuoy','uRain','uFlakes','uRatio','uExposure'].map(n=>['float',n])]
-const textures={uNoise:[0,'tiled'],uHeight:[1,'edged'],uClear:[2,'edged'],chart:[3,'fine'],cover:[4,'edged'],uGround:[5,'fine'],uPhoto:[6,'fine']}
+const textures={uNoise:[0,'tiled'],uHeight:[1,'edged'],uClear:[2,'edged'],chart:[3,'fine'],cover:[4,'edged'],uGround:[5,'fine'],uPhoto:[6,'fine'],uSheet:[7,'fine']}
 
 /** GLSL as members of a Metal struct. Gives the code and the pictures it reads. */
 function body(source){
@@ -117,6 +118,10 @@ async function shaders(file){
   troops(scene,{},{colours:['#fff'],dress:[{foot:'shako'}],kinds:new Set(['foot0']),phone:false})
   const man=[[f3,'position'],[f3,'aAim'],[f3,'normal'],[f4,'aColour'],['float','aLimb']],post=[[f4,'iAt'],[f4,'iPose'],[f3,'iTint']]
   code+=metal('man',drawn[0].material,man,post)+metal('manShadow',drawn[1].material,man,post)
+  // The standards of Rome have no cloth, so this needs no picture. The code is the same for all flags.
+  battleBanners(scene,{},'cannae',[[1,'','']])
+  const banner=[[f3,'position'],[f3,'normal'],['float2','uv'],[f4,'aColour'],['float2','aCloth']],held=[[f4,'iAt'],['float2','iFlag']]
+  code+=metal('banner',drawn.at(-2).material,banner,held)+metal('bannerShadow',last(),banner,held)
   seaSmoke(scene,light,1);code+=metal('smoke',last(),corner,['iFrom','iMove','iForm'].map(n=>[f4,n]))
   weather(scene,light,1)
   code+=metal('rain',drawn.at(-2).material,[[f3,'position'],['float','aEnd']])+metal('snow',last(),[[f3,'position'],['float','aEnd']],[],{points:true})

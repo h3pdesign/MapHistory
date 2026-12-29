@@ -129,6 +129,8 @@ struct AtlasTV: View {
             }.frame(width:560)
         }else if !model.discovery,let part=DrawnMap.shared.card {
             PlaceCard(part:part,tr:tr,interactive:!full)
+        }else if !model.discovery,!full,tale==nil,model.sail==nil,!DrawnMap.shared.sheets.isEmpty {
+            SheetsCard(sheets:DrawnMap.shared.sheets,tr:tr)
         }else if model.discovery,model.tour==nil,let i=model.station,model.stations.indices.contains(i) {
             let (route,stop)=model.stations[i]
             StopCard(stop:stop,journey:route.map { tr($0.expedition.title) } ?? tr("Georg Forster’s life","Georg Forsters Leben"),color:model.color(route?.id ?? "life"),tr:tr)
@@ -650,8 +652,8 @@ private struct TravellerText: View {
     var body: some View {
         Reading {
             if let image {
-                Image(uiImage:image).resizable().scaledToFit().frame(maxWidth:.infinity,maxHeight:300,alignment:.leading)
-                    .clipShape(RoundedRectangle(cornerRadius:12)).accessibilityLabel(tr(about.caption))
+                Image(uiImage:image).resizable().scaledToFit().clipShape(shape)
+                    .frame(maxWidth:.infinity,maxHeight:300,alignment:.leading).accessibilityLabel(tr(about.caption))
             }
             Text(tr(about.summary))
             let points=about.points[tr.de ? 1:0]
@@ -663,10 +665,14 @@ private struct TravellerText: View {
         .task(id:about.picture) {
             image=nil
             guard !about.picture.isEmpty else {return}
-            let file="portraits/"+about.picture+".webp"
-            image=await Task.detached {CollectionFiles.image(file)}.value
+            let name=about.picture+".webp"
+            // Without its background where there is such a picture.
+            image=await Task.detached {CollectionFiles.image("leaders/cut/"+name) ?? CollectionFiles.image("portraits/"+name)}.value
         }
     }
+    /// Old engravings in an oval, printed on white paper that would show at the corners.
+    private static let ovals:Set<String>=["cabral","coryat","dio","hearne","polo"]
+    private var shape:AnyShape {Self.ovals.contains(about.picture) ? AnyShape(Ellipse().inset(by:3)):AnyShape(RoundedRectangle(cornerRadius:12))}
 }
 
 private struct ShownJourneys: View {
@@ -944,6 +950,43 @@ private struct PlaceCard: View {
             }
             MapPartView(part:part,interactive:interactive)
         }.frame(width:560).focusSection()
+    }
+}
+
+/// Old maps and pictures of the ancient place in view. Some can be laid over its plan.
+private struct SheetsCard: View {
+    let sheets:[OldSheet]
+    let tr:Lang
+    @State private var large:OldSheet?
+    var body: some View {
+        Card(tone:.accent) {
+            Heading(text:tr("Old maps and pictures","Alte Karten und Bilder"))
+            ForEach(sheets) {SheetRow(sheet:$0,tr:tr,large:$large)}
+        }
+        .frame(width:560).focusSection()
+        .fullScreenCover(item:$large) {OldPicture(file:$0.picture,words:OldPicture.named(tr($0.title),tr($0.year))+" · "+$0.credit)}
+    }
+}
+private struct SheetRow: View {
+    let sheet:OldSheet
+    let tr:Lang
+    @Binding var large:OldSheet?
+    var body: some View {
+        let on=DrawnMap.shared.laid==sheet.file
+        Button {large=sheet} label: {
+            HStack(spacing:16) {
+                DrawingImage(file:sheet.small,size:300,ground:.clear).frame(width:130,height:96)
+                VStack(alignment:.leading,spacing:3) {Text(tr(sheet.title));Text(tr(sheet.year)).font(.system(size:19)).opacity(0.75)}
+            }.frame(maxWidth:.infinity,alignment:.leading)
+        }.buttonStyle(.tv(.row)).accessibilityIdentifier("sheet "+sheet.file)
+        if let off=sheet.off {
+            Button {DrawnMap.shared.lay(sheet)} label: {Label(tr("Lay over the plan","Über den Plan legen"),systemImage:"square.2.layers.3d")}
+                .buttonStyle(.tv(on:on)).accessibilityValue(on ? "1":"0").accessibilityIdentifier("lay "+sheet.file)
+            if on {
+                Choice(title:tr("Strength of the old map","Deckkraft der alten Karte"),value:Binding(get:{DrawnMap.shared.strength},set:{DrawnMap.shared.strength=$0}),options:[0.25,0.4,0.6,0.8,1].map { ($0,"\(Int($0*100)) %") })
+                Text(tr("Known points lie up to about \(off) m off.","Bekannte Punkte liegen bis etwa \(off) m daneben.")).font(.system(size:20)).foregroundStyle(Color.quiet)
+            }
+        }
     }
 }
 

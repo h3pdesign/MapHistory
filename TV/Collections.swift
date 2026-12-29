@@ -46,7 +46,7 @@ enum CollectionFiles {
 
 /// A place in the app that the start page or another view can open directly.
 enum Destination: Hashable {
-    case heritage(HeritageStart),history(area:String,chart:String="",query:String="",event:Int?=nil,look:AtlasModel.Look?=nil),story(String,step:Int=0),bench(String,preset:String?=nil),astronomer(String),napoleon(String),slaveTrade(String),enlightenment(String),warPiece(String),piece(String,String),stone(String,String),site(String),cityTable(String),leaders(String?=nil),leader(String),writer(String,work:Int?=nil),inventions(InventionStart=InventionStart()),rulers(FamilyTrees.Start),art(ArtStart),ships(ShipStart),models(ModelsStart),moon(MoonStart),orders(OrdersStart),lineage(LineageStart),raids(RaidsStart),zeppelins(ZeppelinStart),aviation(AviationStart),wars(WarsStart),navies(NaviesStart),armies(ArmiesStart),historians(HistoriansStart),civilisations(CivStart),science(ScienceStart),expeditions(String?),journey(String),battles,battle(String,phase:Double?=nil),city(String,year:Int?=nil,sight:Int?=nil),castle(String,part:String?=nil),maps(String?),research(String?),questions,search(String),laboratory(String?),table(TableStart),museum(String,view:String?=nil)
+    case heritage(HeritageStart),history(area:String,chart:String="",query:String="",event:Int?=nil,look:AtlasModel.Look?=nil),story(String,step:Int=0),bench(String,preset:String?=nil),astronomer(String),napoleon(String),slaveTrade(String),enlightenment(String),warPiece(String),piece(String,String),stone(String,String),site(String),cityTable(String),leaders(String?=nil),leader(String),writer(String,work:Int?=nil),inventions(InventionStart=InventionStart()),rulers(FamilyTrees.Start),art(ArtStart),ships(ShipStart),models(ModelsStart),compare(CompareStart),moon(MoonStart),orders(OrdersStart),lineage(LineageStart),raids(RaidsStart),zeppelins(ZeppelinStart),aviation(AviationStart),wars(WarsStart),navies(NaviesStart),armies(ArmiesStart),historians(HistoriansStart),civilisations(CivStart),science(ScienceStart),expeditions(String?),journey(String),battles,battle(String,phase:Double?=nil),city(String,year:Int?=nil,sight:Int?=nil),castle(String,part:String?=nil),maps(String?),research(String?),questions,search(String),laboratory(String?),table(TableStart),museum(String,view:String?=nil)
 
     /// A page that a link of the website names, such as #moon?mission=apollo11 or #worldwars?war=2.
     init?(link:String) {
@@ -54,6 +54,7 @@ enum Destination: Hashable {
         if let start=MoonStart(link:link) {self = .moon(start);return}
         if let start=ShipStart(link:link) {self = .ships(start);return}
         if let start=ModelsStart(link:link) {self = .models(start);return}
+        if let start=CompareStart(link:link) {self = .compare(start);return}
         if link.hasPrefix("#history?area=ĉ&raids="),case let plane=String(link.dropFirst("#history?area=ĉ&raids=".count)),RaidsData.shared?.planes.contains(where:{ $0.id==plane })==true {self = .raids(.init(view:"aircraft",plane:plane));return}
         // The page of a battle, with the phase to begin with, such as #bismarck-3d?phase=3.
         let parts=link.dropFirst().split(separator:"?",maxSplits:1).map(String.init)
@@ -162,6 +163,7 @@ enum Destination: Hashable {
         case .art(let start): ArtTV(start:start)
         case .ships(let start): ShipsTV(start:start)
         case .models(let start): ModelsTV(start:start)
+        case .compare(let start): CompareTV(start:start)
         case .moon(let start): MoonTV(start:start)
         case .orders(let start): OrdersTV(start:start)
         case .lineage(let start): LineageTV(start:start)
@@ -474,7 +476,8 @@ struct Section: Identifiable {
                     Entry(title:["Trains","Züge"],route:.ships(.init(part:"trains"))),Entry(title:["Cars","Autos"],route:.ships(.init(part:"cars"))),
                     Entry(title:["Tanks","Panzer"],route:.ships(.init(kind:"tank"))),Entry(title:["Cannons","Kanonen"],route:.ships(.init(kind:"cannon"))),
                     Entry(title:["Greeks","Griechen"],route:.ships(.init(kind:"greek"))),Entry(title:["Romans","Römer"],route:.ships(.init(kind:"roman"))),
-                    Entry(title:["All soldiers","Alle Soldaten"],route:.ships(.init(part:"units"))),Entry(title:["All models of the atlas","Alle Modelle des Atlas"],route:.models(.init()))]
+                    Entry(title:["All soldiers","Alle Soldaten"],route:.ships(.init(part:"units"))),Entry(title:["All models of the atlas","Alle Modelle des Atlas"],route:.models(.init())),
+                    Entry(title:["Compare the sizes of two models","Zwei Modelle in der Größe vergleichen"],route:.compare(.init()))]
                     + (StartData.shared?.register ?? []).map { Entry(title:$0.name,years:$0.years,route:.ships(.init(ship:$0.id))) })
     }
     private static var moon:Section {
@@ -519,7 +522,7 @@ struct Section: Identifiable {
         let all=CastlePlan.all
         return Section(id:"castles",title:["Castles in 3D","Burgen in 3D"],
                 text:["Walk around castles and palaces rebuilt from official surveys and measured plans. Krak, Bodiam and Conwy can also be seen in several years and cut open.","Gehen Sie um Burgen und Schlösser herum, nachgebaut aus amtlichen Vermessungen und Plänen. Krak, Bodiam und Conwy lassen sich auch in mehreren Jahren zeigen und aufschneiden."],
-                route:.models(.init(group:"castles")),entries:[Entry(title:["Museum of castles and palaces","Museum der Burgen und Schlösser"],route:.museum("castles")),Entry(title:["All \(all.count) castles in 3D","Alle \(all.count) Burgen in 3D"],route:.models(.init(group:"castles")))]
+                route:.models(.init(group:"castles")),entries:[Entry(title:["Museum of castles and palaces","Museum der Burgen und Schlösser"],route:.museum("castles")),Entry(title:["The map of castles","Die Karte der Burgen"],route:.history(area:"ã")),Entry(title:["All \(all.count) castles in 3D","Alle \(all.count) Burgen in 3D"],route:.models(.init(group:"castles")))]
                     + all.prefix(6).map { Entry(title:$0.name,years:years($0.years),route:.castle($0.id)) })
     }
     private static var maps:Section {
@@ -565,6 +568,7 @@ struct CollectionHome: View {
         let parts=(UserDefaults.standard.string(forKey:"open") ?? "").split(separator:"/")
         if parts.first=="inventions",UserDefaults.standard.string(forKey:"region")==nil {return [.inventions(.init(kind:parts.count>1 ? String(parts[1]):"inventions",person:UserDefaults.standard.string(forKey:"person")))]}
         if parts.first=="engines",parts.count>1 {return [.inventions(.init(kind:"specials",engine:String(parts[1])))]}
+        if parts.first=="compare" {return [.compare(.init(a:parts.count>1 ? String(parts[1]):nil,b:parts.count>2 ? String(parts[2]):nil))]}
         if parts.first=="models" {return [.models(.init(group:parts.count>1 && parts[1] != "all" ? String(parts[1]):"",order:parts.count>2 ? String(parts[2]):"group"))]}
         if parts.first=="genealogy" {return [.rulers(.init(person:UserDefaults.standard.string(forKey:"person"),throne:parts.count>1 ? String(parts[1]):nil))]}
         if parts.first=="art" {return [.art(.init(mode:parts.count>1 ? String(parts[1]):"works",work:UserDefaults.standard.string(forKey:"work"),person:UserDefaults.standard.string(forKey:"person"),paint:UserDefaults.standard.string(forKey:"paint"),depth:UserDefaults.standard.string(forKey:"depth")))]}

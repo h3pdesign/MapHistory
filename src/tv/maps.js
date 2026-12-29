@@ -10,6 +10,7 @@ import {showInventor} from '../inventorsMap.js'
 import {chooseOrder} from '../ordersMap.js'
 import {showHistorian} from '../historiansMap.js'
 import {cities,plans,yearShown} from '../plans.js'
+import {layOver,sheets} from '../planSheets.js'
 import {aqueducts} from '../aqueducts.js'
 import {hadriansWall} from '../hadriansWall.js'
 import {greatWall} from '../greatWall.js'
@@ -155,6 +156,7 @@ export function picture(next){
   }
   if(lat>50)view.islands=islands(view,draw)
   if(history){view.city=ground.here(view);view.plan=ground.lead(view);view.covers=ground.covers(view)}
+  offerSheets(view.city?.id)
   if(zoom>1.8){
     ctx.save()
     if(theme?.rivers)outside(theme.rivers,view)
@@ -205,6 +207,7 @@ export {stand} from './stand.js'
 export {war} from './wars.js'
 export {closeTable,openTable,tableAct,tableFrame} from './table.js'
 export {technology} from './civilisations.js'
+export {flags} from './flags.js'
 export {sheet,shipWords} from './sheet.js'
 export {act as moonAct,arrived,frame as moonFrame,moon,moonRest} from './moon.js'
 export {zeppelins,zeppelinsAct,zeppelinsFrame,zeppelinsRest} from './zeppelins.js'
@@ -256,6 +259,15 @@ const api={
     if(awaited?.file===file)play(file,awaited.id)
   }
 }
+// The old maps and pictures of the plan in view, for the card of the app. See src/planSheets.js.
+let offered
+function offerSheets(id=null){
+  if(id===offered)return
+  offered=id
+  say({sheets:sheets.filter(s=>s.plan===id).map(({file,year,title,credit,corners,off})=>({file,year,title,credit,off:corners?off:undefined}))})
+}
+/** Lays one of them over its plan, or none. */
+export function lay(file,share){layOver(file,share);draw()}
 let sailing=null,voyageCount=0,joined=0,awaited=null
 const playable=new Map()
 // Plays a campaign of a map at once, or as soon as that map is there.
