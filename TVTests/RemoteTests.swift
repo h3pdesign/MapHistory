@@ -2602,6 +2602,8 @@ final class RemoteTests: XCTestCase {
     func testMuseumsAtStart() {
         let app=launch()
         let card=app.buttons["museum castles"]
+        // The cards are made as they come into sight.
+        for _ in 0..<30 where !(card.exists && card.isHittable) {remote.press(.down);sleep(1)}
         focus(card,.down,in:app)
         sleep(1)
         snapshot("Museums on the start page")
@@ -2822,7 +2824,7 @@ final class RemoteTests: XCTestCase {
     }
     /// Cook's Resolution in detail: another sheet, a part from the list, the moving cut and the full screen.
     func testResolution() {
-        let app=launch("ships/detail")
+        let app=launch("ships/detail",["-shipHalls","NO"])
         XCTAssertTrue(app.staticTexts["resolution"].waitForExistence(timeout:30))
         focus(app.buttons["sheet cross"],.right,in:app)
         remote.press(.select)

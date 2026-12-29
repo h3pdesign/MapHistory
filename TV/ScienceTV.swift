@@ -179,7 +179,7 @@ struct ScienceTV: View {
         let data=book.data
         return VStack(alignment:.leading,spacing:16) {
             HStack(alignment:.firstTextBaseline,spacing:24) {
-                Text(tr("Science and discoveries","Wissenschaft und Entdeckungen")).font(.story(48))
+                Text(tr("Science and discoveries","Wissenschaft und Entdeckungen")).font(.story(48)).lineLimit(1).minimumScaleFactor(0.7)
                 Text(book.found.count==1 ? tr("1 entry","1 Eintrag"):tr("\(book.found.count) entries","\(book.found.count) Einträge")).font(.small).foregroundStyle(Color.quiet).accessibilityIdentifier("scienceCount")
                 Spacer()
                 NavigationLink(value:Destination.laboratory(book.field.isEmpty ? nil:book.field)) {Label(tr("Laboratory","Labor"),systemImage:"flask")}.buttonStyle(.tv(.prominent)).accessibilityIdentifier("laboratory")
