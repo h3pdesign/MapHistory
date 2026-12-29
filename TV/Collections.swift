@@ -519,7 +519,7 @@ struct Section: Identifiable {
         let all=CastlePlan.all
         return Section(id:"castles",title:["Castles in 3D","Burgen in 3D"],
                 text:["Walk around castles and palaces rebuilt from official surveys and measured plans. Krak, Bodiam and Conwy can also be seen in several years and cut open.","Gehen Sie um Burgen und Schlösser herum, nachgebaut aus amtlichen Vermessungen und Plänen. Krak, Bodiam und Conwy lassen sich auch in mehreren Jahren zeigen und aufschneiden."],
-                route:.models(.init(group:"castles")),entries:[Entry(title:["Museum of castles and palaces","Museum der Burgen und Schlösser"],route:.museum("castles")),Entry(title:["All \(all.count) castles in 3D","Alle \(all.count) Burgen in 3D"],route:.models(.init(group:"castles")))]
+                route:.models(.init(group:"castles")),entries:[Entry(title:["Museum of castles and palaces","Museum der Burgen und Schlösser"],route:.museum("castles")),Entry(title:["The map of castles","Die Karte der Burgen"],route:.history(area:"ã")),Entry(title:["All \(all.count) castles in 3D","Alle \(all.count) Burgen in 3D"],route:.models(.init(group:"castles")))]
                     + all.prefix(6).map { Entry(title:$0.name,years:years($0.years),route:.castle($0.id)) })
     }
     private static var maps:Section {

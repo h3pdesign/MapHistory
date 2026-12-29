@@ -650,8 +650,8 @@ private struct TravellerText: View {
     var body: some View {
         Reading {
             if let image {
-                Image(uiImage:image).resizable().scaledToFit().frame(maxWidth:.infinity,maxHeight:300,alignment:.leading)
-                    .clipShape(RoundedRectangle(cornerRadius:12)).accessibilityLabel(tr(about.caption))
+                Image(uiImage:image).resizable().scaledToFit().clipShape(shape)
+                    .frame(maxWidth:.infinity,maxHeight:300,alignment:.leading).accessibilityLabel(tr(about.caption))
             }
             Text(tr(about.summary))
             let points=about.points[tr.de ? 1:0]
@@ -663,10 +663,14 @@ private struct TravellerText: View {
         .task(id:about.picture) {
             image=nil
             guard !about.picture.isEmpty else {return}
-            let file="portraits/"+about.picture+".webp"
-            image=await Task.detached {CollectionFiles.image(file)}.value
+            let name=about.picture+".webp"
+            // Without its background where there is such a picture.
+            image=await Task.detached {CollectionFiles.image("leaders/cut/"+name) ?? CollectionFiles.image("portraits/"+name)}.value
         }
     }
+    /// Old engravings in an oval, printed on white paper that would show at the corners.
+    private static let ovals:Set<String>=["cabral","coryat","dio","hearne","polo"]
+    private var shape:AnyShape {Self.ovals.contains(about.picture) ? AnyShape(Ellipse().inset(by:3)):AnyShape(RoundedRectangle(cornerRadius:12))}
 }
 
 private struct ShownJourneys: View {

@@ -69,8 +69,9 @@ async function castles(out){
   const years=([from,to=from])=>from===to?String(from):from+'–'+to
   return {title:['Museum of castles and palaces','Museum der Burgen und Schlösser'],views:[{id:'halls',tab:['Halls','Säle'],title:['Castles to walk around','Burgen zum Umrunden'],
     text:[`${castles3d.length} castles and palaces as models on the table, rebuilt from surveys and measured plans, with walls, roofs, gardens and the land around them. Each opens in 3D.`,`${castles3d.length} Burgen und Schlösser als Modelle auf dem Tisch, nachgebaut aus Vermessungen und Plänen, mit Mauern, Dächern, Gärten und dem Land ringsum. Jedes öffnet sich in 3D.`],
-    halls:[{title:['The parts of a castle','Die Teile einer Burg'],wall:'#8a7a5c',text:['What each wall, tower and ditch was for. Choose a picture to stand in front of the real place in the model.','Wozu jede Mauer, jeder Turm und jeder Graben diente. Wählen Sie ein Bild, um im Modell vor der echten Stelle zu stehen.'],
-      hanging:castleParts.map(({id,castle,name,text})=>({picture:`${folder}parts/${id}.webp`,ratio:+(640/440).toFixed(3),name,lines:[text,castle.name],go:['castle',castle.id,id]}))},
+    ways:[{name:['The map of castles','Die Karte der Burgen'],go:['link','#history?area=ã']}],
+    halls:[{title:['The parts of a castle','Die Teile einer Burg'],wall:'#8a7a5c',text:['What each wall, tower and ditch was for. Choose a part to stand in front of the real place in the model.','Wozu jede Mauer, jeder Turm und jeder Graben diente. Wählen Sie einen Teil, um im Modell vor der echten Stelle zu stehen.'],
+      hanging:castleParts.map(({id,castle,name,text})=>({picture:`${folder}parts/${id}.webp`,ratio:+(900/760).toFixed(3),name,lines:[text,castle.name],go:['castle',castle.id,id]}))},
     ...castleHalls.map(({title,dates,text,wall,castles})=>({title,dates,text,wall,standing:castles.map(c=>({picture:tables.has(c.id)?`${folder}${c.id}.webp`:`models/start-castle-${c.id}.webp`,ratio:tables.has(c.id)?1.067:1.5,name:c.name,lines:[c.place,[years(c.years),years(c.years)]],go:['castle',c.id]}))}))]}]}
 }
 /** The places of a life, their years as src/lifeMap.js writes them. */
