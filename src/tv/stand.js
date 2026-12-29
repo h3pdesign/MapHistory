@@ -13,6 +13,9 @@ import {buildTrain} from '../trains/build.js'
 import {motorOf} from '../motors.js'
 import {buildAir} from '../airModel.js'
 import {OAR} from '../oaredModel.js'
+import {buildOrdnance,ordnanceForms} from '../land/ordnanceForms.js'
+import {rocket,rover,spacecraft} from '../moon/craft.js'
+import {craftScale} from '../compareData.js'
 import {flush} from './canvas.js'
 
 const native=globalThis.native,cars=import.meta.glob('../cars/models/*.js',{eager:true})
@@ -88,6 +91,11 @@ function broadside(guns,{attributes:{aHome:h},index}){
   const runs=[...each.values()].map(({home,list})=>{index.array.set(list,at);at+=list.length;return {home,from:at-list.length,count:list.length}})
   return {side:guns,runs,still:still.length}
 }
+/** How many units of the model make one metre, as small things stand enlarged, and its true length, width and height in metres, for the page that compares two models. */
+function trueSize({group,box,tall}){
+  const metre=group.scale.x
+  return {metre,real:box&&!box.isEmpty?.()?[box.max.x-box.min.x,box.max.z-box.min.z,tall??box.max.y-box.min.y].map(v=>v/metre):undefined}
+}
 /** An aircraft of src/planeModel.js or src/earlyPlaneModel.js, or an airship of src/airships.js in one mesh. Its sheets of paint lie one below the other on a single picture. */
 function aircraft(made){
   // What is seen through, such as the covering of an airship that shows her frame, comes last of all and is drawn as glass.
@@ -127,11 +135,11 @@ function aircraft(made){
     const wheel=made.props[of-AXLE],e=wheel.matrixWorld.elements,a=wheel.parent.matrixWorld.elements,long=Math.hypot(a[0],a[1],a[2])||1
     return {at:[e[12],e[13],e[14]],way:[a[0]/long,a[1]/long,a[2]/long],from,count}
   })
-  const {length,span,belly}=made,opens=made.inside?true:undefined,arms=battery(made,made.group.matrixWorld,made.group.scale.x,[0,0,0],ranges.filter(([of])=>!(of>=AXLE)))
+  const sized=trueSize(made),{length,span,belly}=made,opens=made.inside?true:undefined,arms=battery(made,made.group.matrixWorld,made.group.scale.x,[0,0,0],ranges.filter(([of])=>!(of>=AXLE)))
   if(turning.length)Object.assign(arms,{props:turning,parked:!!made.parked})
   if(made.within)Object.assign(arms,{fixed:ranges.filter(([of])=>!(of>=AXLE)).map(([,from,count])=>({from,count})),glass:ranges.filter(([of])=>of===PANES).map(([,from,count])=>({from,count}))[0]})
   made.dispose()
-  return {length,span,belly,box,arms:{...arms,opens}}
+  return {length,span,belly,box,arms:{...arms,opens,...sized}}
 }
 /** An aircraft on a brass rod over a wooden foot, as src/planeStage.js sets it. */
 /** An airship whose covering is seen through, with the frame, the cells of gas and the rooms below it. */
@@ -189,10 +197,31 @@ function rolling(parts,meshes,world,[x0,y0]){
   return motions.flatMap(i=>{const round=known.find(d=>same(i,d));return round?[{part:i,round,places:Array.from({length:SHOWN},(_,k)=>step(i,round*k/SHOWN,rests.get(i)).map(v=>Math.round(v*1e5)/1e5)).flat()}]:[]})
 }
 const SHOWN=40
-const vehicle=id=>id.startsWith('rail-')?buildTrain(id):id.startsWith('car-')?cars[`../cars/models/${id.slice(4)}.js`].build():buildLand(id)
+/** A rocket or a spacecraft of src/moon/craft.js in metres, as src/compareStage.js sets it up. */
+function traveller(id){
+  const name=id.slice(id.indexOf('-')+1),group=new T.Group(),box=new T.Box3()
+  let tall
+  if(id.startsWith('rocket-')){
+    const r=rocket(name)
+    r.flame.removeFromParent();r.group.scale.setScalar(r.height);group.add(r.group);tall=r.height
+  }else{
+    const m=[craftScale[name][0]].flat(),made=name.startsWith('rover-')?{group:rover(name.slice(6))}:spacecraft(name)
+    // The two ships of an Apollo flight are not drawn at one scale.
+    if(name==='apollo')for(const [part,mesh] of Object.entries(made.parts))if(!['descent','ascent'].includes(part))mesh.removeFromParent()
+    made.group.scale.set(...m.length===3?m:[m[0],m[0],m[0]]);group.add(made.group)
+  }
+  const hidden=[]
+  group.traverse(m=>{if(m.isMesh&&!m.visible||m.isSprite)hidden.push(m)})
+  for(const m of hidden)m.removeFromParent()
+  group.updateMatrixWorld(true);box.setFromObject(group,true)
+  const {x,z}=box.getSize(new T.Vector3())
+  // The nozzles of a rocket reach a little below its foot and do not count.
+  return {group,box,tall,foot:box.clone(),length:x,span:Math.max(x,z),props:[],parts:[],earth:['#77736a','#6b675f'],dispose(){}}
+}
+const vehicle=(id,bare)=>bare&&Object.hasOwn(ordnanceForms,id)?buildOrdnance(id,{bare}):/^(rocket|craft)-/.test(id)?traveller(id):id.startsWith('rail-')?buildTrain(id,1,{bare}):id.startsWith('car-')?cars[`../cars/models/${id.slice(4)}.js`].build():buildLand(id)
 /** A train, a car, a tank, a field gun or a unit of soldiers of src/land on a base with a floor of earth, as src/planeStage.js sets it. The middle of its floor is at 0. */
-function ground({land,title,sub}){
-  const made=vehicle(land),{min,max}=made.box,size=Math.max(made.span,made.length,max.y),x0=(made.foot.min.x+made.foot.max.x)/2,z0=(made.foot.min.z+made.foot.max.z)/2,y0=min.y
+function ground({land,bare,title,sub}){
+  const made=vehicle(land,bare),sized=trueSize(made),{min,max}=made.box,size=Math.max(made.span,made.length,max.y),x0=(made.foot.min.x+made.foot.max.x)/2,z0=(made.foot.min.z+made.foot.max.z)/2,y0=min.y
   const soil=size*.018,long=made.foot.max.x-made.foot.min.x+size*.12,deep=made.foot.max.z-made.foot.min.z+size*.12,high=size*(made.run?.034:.055),meshes=[]
   made.group.updateMatrixWorld(true)
   made.props.forEach((wheel,i)=>wheel.traverse(m=>{if(m.isMesh)m.userData.part=AXLE+i}))
@@ -223,7 +252,7 @@ function ground({land,title,sub}){
   const ranges=[]
   for(const {material:m,geometry:g,userData,matrixWorld} of inOrder(meshes)){
     const of=userData.part??null,start=to,{elements:w}=matrixWorld,{elements:r3}=turn.getNormalMatrix(matrixWorld),shorter=grow
-    const p=g.attributes.position.array,n=g.attributes.normal.array,t=g.attributes.uv.array,count=p.length/3,fine=m.bumpMap&&m.map.repeat.x,b=!fine&&m.map&&bands.get(m.map.image),first=at/12,kind=fine?FINE+reliefs.indexOf(m.bumpScale):b?SIDE:m.metalness>.7||of===PANES?METAL:m.clearcoat>0?LACQUER:PAINT,{r,g:green,b:blue}=m.color
+    const p=g.attributes.position.array,n=g.attributes.normal.array,t=g.attributes.uv?.array,count=p.length/3,fine=m.bumpMap&&m.map.repeat.x,b=!fine&&m.map&&bands.get(m.map.image),first=at/12,own=m.vertexColors&&g.attributes.color,kind=fine?FINE+reliefs.indexOf(m.bumpScale):b?SIDE:m.metalness>.7||of===PANES?METAL:m.clearcoat>0?LACQUER:PAINT,{r,g:green,b:blue}=m.color
     for(let i=0;i<count;i++){
       // Panes tell in place of the picture how much of them is seen.
       let u=of===PANES?m.opacity:0,v=0
@@ -234,7 +263,7 @@ function ground({land,title,sub}){
       rows[at++]-=x0;rows[at++]-=y0;rows[at++]-=z0
       for(let k=0;k<3;k++)rows[at++]=(r3[k]*n[j]+r3[3+k]*n[j+1]+r3[6+k]*n[j+2])*shorter
       rows[at++]=u;rows[at++]=v
-      rows[at++]=b?.12:r;rows[at++]=b?.12:green;rows[at++]=b?.1:blue
+      rows[at++]=b?.12:own?r*own.getX(i):r;rows[at++]=b?.12:own?green*own.getY(i):green;rows[at++]=b?.1:own?blue*own.getZ(i):blue
       rows[at++]=kind
     }
     if(g.index)for(const i of g.index.array)index[to++]=first+i
@@ -272,7 +301,7 @@ function ground({land,title,sub}){
   flush()
   show('plate',name)
   made.dispose()
-  return {...arms,length:size,beam:made.span,box:[min.x-x0,0,min.z-z0,max.x-x0,max.y-y0,max.z-z0],dry:true,land:true,from:-long/2,to:long/2,mid:0,long,wide:deep,sea:soil,high:high*1.31,lip:0,plate:[0,-soil-high*.5,deep/2+.004*size,broad,broad*192/1024]}
+  return {...arms,...sized,length:size,beam:made.span,box:[min.x-x0,0,min.z-z0,max.x-x0,max.y-y0,max.z-z0],dry:true,land:true,from:-long/2,to:long/2,mid:0,long,wide:deep,sea:soil,high:high*1.31,lip:0,plate:[0,-soil-high*.5,deep/2+.004*size,broad,broad*192/1024]}
 }
 /** text holds {plane} of the bombing war, {early} for an aircraft before 1940, {airship}, {land} of a tank, gun or unit or, with air- before it, of an aircraft or airship of the register, {name} of a vessel of the expeditions, {size,form} of an ocean liner, or the measures of a ship of the battles, with title and sub of the plate. */
 export function stand(text){

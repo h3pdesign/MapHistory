@@ -2069,6 +2069,81 @@ final class RemoteTests: XCTestCase {
         remote.press(.menu)
         XCTAssertTrue(name.waitForExistence(timeout:10))
     }
+    /// Two models at one scale: another view, another model, both changed for a pair with a rocket, and the page of one of them.
+    func testCompare() {
+        let app=launch("compare"),stage=app.otherElements["compareModels"],say=app.staticTexts["compareSay"]
+        XCTAssertTrue(say.waitForExistence(timeout:60))
+        XCTAssertTrue(say.label.contains("times as long as Trireme"),say.label)
+        focus(app.buttons["look above"],.right,in:app)
+        remote.press(.select)
+        sleep(2)
+        snapshot("Two ships from above")
+        focus(app.buttons["turnBoth"],.right,in:app)
+        remote.press(.select)
+        XCTAssertTrue(app.buttons["turnBoth"].waitForNonExistence(timeout:10))
+        for _ in 0..<3 {remote.press(.right);remote.press(.down)}
+        remote.press(.select)
+        sleep(2)
+        snapshot("Two ships turned and closer")
+        remote.press(.menu)
+        XCTAssertTrue(app.buttons["turnBoth"].waitForExistence(timeout:10))
+        focus(app.buttons["compare 0"],.down,in:app)
+        remote.press(.select)
+        let tile=app.buttons.matching(NSPredicate(format:"hasFocus == true")).firstMatch
+        XCTAssertTrue(app.staticTexts["Choose the first model"].waitForExistence(timeout:10))
+        sleep(2)
+        snapshot("Choosing a model")
+        if !tile.exists || app.textFields["search"].hasFocus {remote.press(.down);sleep(1)}
+        remote.press(.select)
+        XCTAssertTrue(app.staticTexts["Choose the first model"].waitForNonExistence(timeout:10))
+        XCTAssertTrue(reaches(stage,"1",60))
+        XCTAssertFalse(say.label.contains("Trireme, Greek"),say.label)
+        focus(app.buttons["pair rocket-saturnv yamato"],.down,in:app)
+        remote.press(.select)
+        XCTAssertTrue(app.staticTexts.matching(NSPredicate(format:"identifier == 'compareSay' AND label CONTAINS 'Saturn V'")).firstMatch.waitForExistence(timeout:60))
+        sleep(2)
+        snapshot("A rocket and a battleship")
+    }
+    /// Old maps of an ancient place: beside its plan, large, and laid over the plan.
+    func testOldMaps() {
+        let app=launch("site/giza"),map=app.buttons["siteMap"]
+        XCTAssertTrue(app.staticTexts["siteName"].waitForExistence(timeout:30))
+        focus(map,.down,in:app)
+        remote.press(.select)
+        let sheet=app.buttons["sheet giza-1908"],lay=app.buttons["lay giza-1908"]
+        XCTAssertTrue(sheet.waitForExistence(timeout:60))
+        sleep(2)
+        snapshot("An old map beside the plan")
+        focus(lay,.right,in:app)
+        remote.press(.select)
+        XCTAssertTrue(reaches(lay,"1",10))
+        sleep(3)
+        snapshot("An old map over the plan")
+        focus(sheet,.up,in:app)
+        remote.press(.select)
+        XCTAssertTrue(sheet.waitForNonExistence(timeout:10) || !sheet.isHittable)
+        sleep(2)
+        snapshot("An old map in full")
+        remote.press(.menu)
+        XCTAssertTrue(sheet.waitForExistence(timeout:10))
+    }
+    /// Close up the arrows move along a model.
+    func testCloseUp() {
+        let app=launch("ships/iowa"),near=app.buttons["closeUp"]
+        XCTAssertTrue(near.waitForExistence(timeout:30))
+        XCTAssertTrue(reaches(app.otherElements["shipModel"],"1",60))
+        focus(near,.right,in:app)
+        remote.press(.select)
+        XCTAssertTrue(near.waitForNonExistence(timeout:10))
+        sleep(2)
+        snapshot("Close to a ship")
+        remote.press(.select)
+        for _ in 0..<4 {remote.press(.right);usleep(300_000)}
+        sleep(2)
+        snapshot("Moved along the ship")
+        remote.press(.menu)
+        XCTAssertTrue(near.waitForExistence(timeout:10))
+    }
     /// A city on its table in another year, and from there into its streets in that year.
     func testCityTables() {
         let app=launch("citytable/rome"),year=app.staticTexts["tableYear"]

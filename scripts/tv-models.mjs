@@ -8,6 +8,7 @@ import {landModels} from '../src/land/register.js'
 import {carModels} from '../src/cars/data.js'
 import {trainModels} from '../src/trains/data.js'
 import {startCities} from '../src/startCities.js'
+import {compareList,pairs} from '../src/compareData.js'
 
 /** names: the kinds and countries of the ships register. known: the events by year and title. */
 export async function packModels({out,save,copy,known,names}){
@@ -41,4 +42,16 @@ export async function packModels({out,save,copy,known,names}){
   }
   await save('models',{groups:Object.entries(groups).filter(([id])=>id==='ships'||rows.some(m=>m.group===id)||registered.some(m=>m.group===id)).map(([id,[name,,look]])=>({id,name,look})),orders:Object.entries(orders).map(([id,name])=>({id,name})),models:rows})
   console.log(`Models: ${rows.length} besides the ships`)
+  // What the page needs that sets two models side by side. All but the rockets and spacecraft stand in the register, which knows the rest about them.
+  const words=(await readFile('src/compare.js','utf8')).match(/^const groups=(\{.*\})$/m)
+  if(!words)throw Error('Groups of the comparison not found as expected')
+  const entries=compareList({ships:await load('ships/index'),details:await load('ships/details'),airships:await load('zeppelins/zeppelins')}),both=n=>[n[0],n[1]??n[0]],of=(id,e=entries.find(e=>e.id===id))=>{if(!e)throw Error('No model to compare '+id);return id}
+  const sizes={},space=[]
+  for(const e of entries){
+    const {l,w,h}=e.size
+    sizes[e.id]={g:e.group==='ships'?undefined:e.group,s:[l??null,w??null,h??null],n:e.rough?2:e.between?1:undefined}
+    if(e.group==='space')space.push({id:e.id,name:both(e.n),kind:e.kind,type:both(e.type),picture:await place(e.picture),note:e.kind==='craft'&&e.basis[0]?both(e.basis[0]):undefined,source:e.kind==='craft'&&e.basis[1]?new URL(e.basis[1]).hostname.replace(/^www\./,''):undefined})
+  }
+  await save('compare',{groups:Object.entries(Function('return '+words[1])()).map(([id,name])=>({id,name})),pairs:pairs.map(p=>p.map(id=>of(id))),sizes,space})
+  console.log(`Sizes to compare: ${entries.length}`)
 }

@@ -115,6 +115,7 @@ struct ModelsTV: View {
                 Text(tr("All models","Alle Modelle")).font(.story(48))
                 Text(tr("\(tr.number(wall.count)) models","\(tr.number(wall.count)) Modelle")).font(.small).foregroundStyle(Color.quiet).monospacedDigit().accessibilityIdentifier("modelCount")
                 Spacer()
+                Button {pages.open(.compare(.init()))} label: {Label(tr("Compare sizes","Größen vergleichen"),systemImage:"ruler")}.buttonStyle(.tv).accessibilityIdentifier("compareSizes")
                 MusicButton(tr:tr)
             }.focusSection()
             HStack(spacing:14) {

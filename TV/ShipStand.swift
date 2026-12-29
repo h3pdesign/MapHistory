@@ -13,6 +13,9 @@ struct StandParts: @unchecked Sendable {
         let air:Bool?
         /// A tank, a gun or soldiers on a floor of earth.
         let land:Bool?
+        /// How many units of the model make a metre, as small things stand enlarged, and its true length, width and height.
+        let metre:Double?
+        let real:[Double]?
         /// Middle, width and height of the name plate.
         let plate:[Double]
         /// The guns of a tank, a gun or an aircraft, or those of a ship built from plans with the corners that run in.
@@ -194,7 +197,7 @@ struct StandParts: @unchecked Sendable {
         opening=false
     }
     /// Has the stand made, with the name of the ship on its plate.
-    func build(title:String,sub:String,year:Int?=nil) async {
+    func build(title:String,sub:String,year:Int?=nil,bare:Bool=false) async {
         var order:[String:Any]=["title":title,"sub":sub]
         if let plane=spec.plane {order["plane"]=plane}
         else if let airship=spec.airship {order["airship"]=airship}
@@ -204,6 +207,8 @@ struct StandParts: @unchecked Sendable {
         else if let name=spec.name {order["name"]=name}
         else {order["length"]=spec.length;order["beam"]=spec.beam;order["wide"]=spec.wide;order["box"]=spec.box}
         if inside {order["inside"]=true}
+        // Without rails or a ruler, so that the measures are those of the thing alone
+        if bare {order["bare"]=true}
         named=(title,sub,year)
         guard let data=try? JSONSerialization.data(withJSONObject:order),let text=String(data:data,encoding:.utf8),
               let made=await DrawnMap.shared.stand(text),let f=made.facts,!Task.isCancelled else {return}
@@ -317,6 +322,19 @@ struct StandParts: @unchecked Sendable {
         light.projection=View3D.single(View3D.perspective(field,aspect,f.length*0.01,f.length*30))
         light.view=View3D.single(View3D.look(eye,middle))
         light.eye=SIMD3(Float(eye.x),Float(eye.y),Float(eye.z));light.time=Float(time)
+        frame+=1
+    }
+    /// One of two models at the same scale, seen without perspective: a picture so many metres wide and tall around middle. stretch are the metres of one unit of the model.
+    func compare(_ middle:SIMD3<Double>,_ towards:SIMD3<Double>,wide:Double,tall:Double,_ stretch:SIMD3<Double>,_ dt:Double) {
+        guard let f=parts?.facts else {return}
+        if !UIAccessibility.isReduceMotionEnabled {time+=min(0.05,dt)}
+        let far=simd_length(SIMD3(f.long,f.length,f.beam)*stretch)*2+20,near=far*0.02,deep=far*2
+        let eye=middle+towards*far
+        light.projection=View3D.single(simd_double4x4(SIMD4(2/wide,0,0,0),SIMD4(0,2/tall,0,0),SIMD4(0,0,1/(near-deep),0),SIMD4(0,0,near/(near-deep),1)))
+        light.view=View3D.single(View3D.look(eye,middle)*simd_double4x4(diagonal:SIMD4(stretch,1)))
+        // What shines is seen from the same side everywhere.
+        let from=(middle+towards*far*20)/stretch
+        light.eye=SIMD3(Float(from.x),Float(from.y),Float(from.z));light.time=Float(time)
         frame+=1
     }
     /// The distance from which the whole model fits into the picture, as she stands at first.

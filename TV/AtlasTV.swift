@@ -964,7 +964,7 @@ private struct SheetsCard: View {
             ForEach(sheets) {SheetRow(sheet:$0,tr:tr,large:$large)}
         }
         .frame(width:560).focusSection()
-        .fullScreenCover(item:$large) {OldPicture(file:$0.picture,words:tr($0.title)+", "+tr($0.year)+" · "+$0.credit)}
+        .fullScreenCover(item:$large) {OldPicture(file:$0.picture,words:OldPicture.named(tr($0.title),tr($0.year))+" · "+$0.credit)}
     }
 }
 private struct SheetRow: View {

@@ -48,6 +48,7 @@ struct ShipsTV: View {
                 Text(tr("Ships, aircraft and armies","Schiffe, Flugzeuge und Armeen")).font(.story(42)).lineLimit(1).fixedSize()
                 Text(tr("\(tr.number(wall.found.count)) models","\(tr.number(wall.found.count)) Modelle")).font(.small).foregroundStyle(Color.quiet).monospacedDigit()
                 Spacer(minLength:0)
+                Button {pages.open(.compare(.init()))} label: {Label(tr("Compare sizes","Größen vergleichen"),systemImage:"ruler")}.buttonStyle(.tv).accessibilityIdentifier("compareSizes")
                 Button {museum=true;wall.enterHalls()} label: {Label("Museum",systemImage:"building.columns")}.buttonStyle(.tv(on:halls)).accessibilityIdentifier("ship halls")
                 Button {museum=false} label: {Label(tr("Gallery","Galerie"),systemImage:"square.grid.3x2")}.buttonStyle(.tv(on:!halls)).accessibilityIdentifier("ship gallery")
                 MusicButton(tr:tr)
@@ -226,6 +227,7 @@ private struct ShipPage: View {
                     .buttonStyle(.tv).accessibilityValue(stand.loading ? "1":"0").accessibilityIdentifier("fireGuns")
             }
             if ready {LookInside(stand:stand,tr:tr)}
+            Button {show(.compare(.init(a:ship.id)))} label: {Label(tr("Compare size","Größe vergleichen"),systemImage:"ruler").labelStyle(.iconOnly)}.buttonStyle(.tv).accessibilityIdentifier("compareSize")
             CloseUp(stand:stand,full:$full,hold:$hold,tr:tr)
             Button {hold = .turn;full=true} label: {Label(tr("Turn the model","Modell drehen"),systemImage:"rotate.3d")}
                 .buttonStyle(.tv(.prominent)).focused($turning).accessibilityIdentifier("turnShip")

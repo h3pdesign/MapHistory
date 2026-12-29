@@ -212,7 +212,7 @@ struct SiteTV: View {
             if let model {SiteDock(model:model,tr:tr) {full=true}}
         }
         .fullScreenCover(item:$old) { one in
-            OldPicture(file:one.picture,words:tr(one.title)+", "+tr(one.year)+" · "+one.credit)
+            OldPicture(file:one.picture,words:OldPicture.named(tr(one.title),tr(one.year))+" · "+one.credit)
         }
         .task {
             guard model==nil else {return}
@@ -319,6 +319,8 @@ private struct SitePanel: View {
 
 /// An old plan or view that fills the screen.
 struct OldPicture: View {
+    /// Some titles end with a sentence of their own.
+    static func named(_ title:String,_ year:String)->String {title.hasSuffix(".") ? title+" "+year:title+", "+year}
     let file,words:String
     var body: some View {
         VStack(spacing:16) {
