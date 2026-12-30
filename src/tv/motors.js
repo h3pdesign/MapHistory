@@ -4,7 +4,7 @@ import {tankShot} from '../tankSound.js'
 import {rattleOf,smallArms,shotOf} from '../smallArms.js'
 import {cannonShot} from '../shipCannon.js'
 import {motorLoops,hornOf,hornSound} from '../motorSound.js'
-import {gunNeeds,has,known,loopOf,needs,put} from '../recorded.js'
+import {gunNeeds,has,known,loopOf,needs,put,rocketShot} from '../recorded.js'
 export {modelFoley} from '../modelFoley.js'
 
 let made=[],horn
@@ -26,6 +26,8 @@ export const samples=i=>made[i].data
 /** The recorded horn of the ship that motor() was asked for last. */
 export const hornSamples=()=>horn
 export const sea=()=>loopOf('sea','sea')
+/** A rocket leaves its rail. */
+export const rocket=seed=>rocketShot(seed)
 /** Two and a half seconds of small arms in a battle of that year. */
 export const rattle=(year,seed)=>rattleOf(year,32000,seed)
 

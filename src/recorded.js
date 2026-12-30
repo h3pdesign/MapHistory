@@ -125,6 +125,11 @@ export function armShot(kind,to,seed,early){
   lay(d,name,early,1,{seed,to,long,tune:tune*(.97+.06*roll())})
   return strike(shape(d,{bright,long:over,from:Math.floor(early*to)},to),want,to)
 }
+/** A rocket that leaves its rail and flies off, or nothing. */
+export function rocketShot(seed){
+  const d=new Float32Array(rate*4.4|0)
+  return lay(d,'rocket-by',0,1,{seed})?strike(d,.3):undefined
+}
 /** Recordings of the engine e that moves m: idling and at work, with how many firings a second they were made. */
 function engineOf(m,e){
   if(m.at==='air'||m.prop)return e.form==='R'||e.angles&&e.air?['radial-idle','radial']:['inline-idle','inline']
@@ -144,6 +149,8 @@ export function steamLoop(m,rpm,load,name){
   const pick=steamPlant(m.plant)
   return loopOf(pick,name+load,clamp(rpm/(recordings[pick]?.rpm||rpm),.75,1.35)*(load?1:.85))
 }
+/** The recording for the horn of a train without steam: one for two tones that follow each other, one for a chord. A high single tone is a whistle. */
+export const hornFile=cry=>Array.isArray(cry[0])?'horn':cry.length<2&&cry[0]>700?'whistle':'air-horn'
 /** The names of all recordings that a vehicle, ship or unit of src/motors.js may need, so that they can be loaded first. */
 export function needs(m){
   const list=new Set(),want=(...names)=>names.forEach(n=>known(n)&&list.add(n))
@@ -151,19 +158,23 @@ export function needs(m){
   if(m.tracks)want('tracks')
   if(m.at==='sea')want('wake')
   if(m.at==='rail'||m.drive==='rail')want('rails')
-  if(m.power==='steam')want('chuff','simmer','whistle')
-  else if(m.cry)want('air-horn')
+  if(m.power==='steam'&&m.drive!=='torpedo')want('chuff','simmer','whistle')
+  else if(m.cry)want(hornFile(m.cry))
   if(m.drive==='steam')want(steamPlant(m.plant),'wake','ship-horn')
   if(m.horn)want('ship-horn')
-  if(m.drive==='jet')want('jet-idle','jet','rotor')
+  if(m.drive==='jet')want(...m.tank?['gas-turbine']:['jet-idle','jet',m.beat?'rotor':'',m.burn==='rocket'?'rocket':''])
+  if(m.power==='electric'&&m.drive==='rail'||m.electric)want('electric','electric-idle')
+  if(m.drive==='torpedo')want('torpedo','torpedo-fire',m.power==='electric'?'sub-motor':'')
+  if(m.deep)want('sub-motor')
+  if(m.beat==='drum')want(m.drive==='march'?'snare':'drum')
   if(/sail|oars|rig/.test(m.drive)||m.sails)want('wake','wind','canvas','timber','bell','oar')
   if(m.drive==='glide')want('wind')
   if(m.drive==='march')want('step')
   if(m.drive==='ride')want('gallop')
   if(m.drive==='launch')want('rocket','jet')
-  if(m.drive==='event')want('explosion','bomb-fall','shell-by','splash','cannon')
+  if(m.drive==='event')want('explosion','bomb-fall','shell-by','splash','cannon','rocket-by')
   return [...list]
 }
 /** Whom to name beside a vehicle: [name with licence, page], each once. */
 export const creditsOf=m=>[...new Map(needs(m).flatMap(n=>recordings[n].from).map(f=>[f.by+' ('+f.licence+')',f.url])).entries()]
-export const gunNeeds=[...heavy,'cannon','lock','bolt','musket','rifle','mg','pistol','explosion','bow','arrow-hit','sword','catapult','ratchet','timber','thud'].filter(known)
+export const gunNeeds=[...heavy,'cannon','lock','bolt','musket','rifle','mg','pistol','explosion','bow','arrow-hit','sword','catapult','ratchet','timber','thud','rocket-by'].filter(known)

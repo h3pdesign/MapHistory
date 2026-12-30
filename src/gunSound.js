@@ -6,7 +6,7 @@ import {siegeSound} from './siegeSound.js'
 import {shotRate,tankShot} from './tankSound.js'
 import {cannonRate,cannonShot,fuse,loudness} from './shipCannon.js'
 import {effects,onEffects,setEffects} from './effects.js'
-import {gunNeeds,has,lasts,lay,strike,version} from './recorded.js'
+import {gunNeeds,has,lasts,lay,rocketShot,strike,version} from './recorded.js'
 import {prepare} from './recordingFiles.js'
 
 // The noise of guns: real recordings (src/recorded.js), placed near or far, left or right, with their echo over open land. Until a recording is there,
@@ -185,6 +185,7 @@ export function noise(context,at,{arm,gun,tank,tune=1,cal,model,naval=false,blac
     const [from,to,long]=cold==='thrust'?[380,1300,.24]:[500,1900,.3]
     burst(white,'bandpass',from,to,long,.5,long*.35,1.6).onended=()=>out.disconnect();return
   }
+  if(rocket&&has('rocket-by')){const n=any();return run(context,t,kept(context,'rocket:'+n,()=>rocketShot(n),rate),out)}
   if(rocket){burst(white,'bandpass',420,1500,1.5,.5,.12,2.2);burst(brown,'lowpass',900,140,1.9,.9,.05).onended=()=>out.disconnect();return}
   // 1 for about 700 m/s, and for guns whose shell has no speed given
   const snap=speed?Math.min(1.5,Math.max(.35,speed/700)):1
