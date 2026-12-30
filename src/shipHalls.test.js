@@ -36,7 +36,12 @@ test('ship stacks preserve every vessel and never merge different model paramete
   })
   for(const byHall of [false,true]){
     const stacks=shipStacks(list,byHall),heads=list.filter(s=>stacks.get(s)[0]===s)
-    assert.equal(heads.length,byHall?2066:2040)
+    assert.equal(heads.length,byHall?2070:2044)
+    for(const id of ['yamashiro','west-virginia','maryland','mississippi']){
+      const ship=list.find(s=>s.id===id)
+      assert.equal(ship.model.kind,id.replace('-',''))
+      assert.equal(stacks.get(ship).length,1,id)
+    }
     assert.equal(heads.filter(s=>s.k==='coast').length,94)
     assert.deepEqual(new Set(heads.flatMap(s=>stacks.get(s))),new Set(list))
     for(const head of heads)for(const member of stacks.get(head)){
