@@ -111,7 +111,7 @@ private struct CityField: View {
         for m in scene.marks(tr) {
             if boxes.count>28 {break}
             guard !said.contains(m.text) else {continue}
-            let light=scene.plan.light==true,stream=m.look==4,district=m.look==2,font=Font.system(size:stream ? 24:district ? 20:18,weight:stream ? .medium:.regular,design:light ? .default:.serif)
+            let light=scene.plan.light==true,stream=m.look==4,district=m.look==2,font=Font.custom("HelveticaNeue-Light",fixedSize:stream ? 24:district ? 20:18)
             let name=stream ? Text(m.text).font(font).italic().kerning(5):district && !light ? Text(m.text).font(font).italic():Text(m.text).font(font)
             let s=ctx.resolve(name).measure(in:CGSize(width:500,height:60)),at=CGPoint(x:m.at.x,y:m.at.y-m.up)
             let box=CGRect(x:at.x-s.width/2-6,y:at.y-s.height/2+2,width:s.width+12,height:s.height-4)
@@ -119,7 +119,7 @@ private struct CityField: View {
             boxes.append(box);said.insert(m.text)
             ctx.opacity=m.seen
             if m.up>0,!light {ctx.stroke(Path { $0.move(to:CGPoint(x:at.x,y:at.y+s.height/2-3));$0.addLine(to:m.at) },with:.color(Color(hex:"#33211a").opacity(0.6)),lineWidth:1.5)}
-            for (dx,dy) in [(-1.25,0.0),(1.25,0),(0,-1.25),(0,1.25),(0.9,0.9),(-0.9,-0.9),(0.9,-0.9),(-0.9,0.9)] {ctx.draw(name.foregroundStyle(Color.white.opacity(0.75)),at:CGPoint(x:at.x+dx,y:at.y+dy))}
+            for (dx,dy) in [(-1.0,0.0),(1,0),(0,-1),(0,1)] {ctx.draw(name.foregroundStyle(Color.white.opacity(0.75)),at:CGPoint(x:at.x+dx,y:at.y+dy))}
             ctx.draw(name.foregroundStyle(Color(hex:m.look==3 ? "#0b5c52":m.look==1 ? "#9a3412":"#000000")),at:at)
         }
     }

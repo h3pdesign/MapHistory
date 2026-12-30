@@ -1376,6 +1376,11 @@ function scene({city,items,town,buffer,host,names,year,show,from,stand,turned}){
     ctx.setTransform(ratio,0,0,ratio,0,0);ctx.clearRect(0,0,w,h);ctx.textBaseline='middle';ctx.lineJoin='round'
     marks=[]
     const boxes=[],said=new Set(),far=camera.position.distanceTo(controls.target)
+    const frame=host.getBoundingClientRect()
+    for(const control of host.closest('.atlasMap')?.querySelectorAll('.atlasZoom,.developCity,.cityLight,.windRose')||[]){
+      const r=control.getBoundingClientRect()
+      if(r.width&&r.height)boxes.push([r.left-frame.left,r.top-frame.top,r.right-frame.left,r.bottom-frame.top])
+    }
     const list=[]
     for(const item of shown){
       const district=item.kind==='j',lines='rwq'.includes(item.kind)
@@ -1392,17 +1397,17 @@ function scene({city,items,town,buffer,host,names,year,show,from,stand,turned}){
     const bright=labelLight()
     for(const [item,x,y] of list){
       const text=item.name[german],stream=light&&item===river,district=item.kind==='j'||stream
-      if(said.has(text)||boxes.length>(phone?16:34))continue
+      if(said.has(text)||marks.length>(phone?16:34))continue
       const size=stream?15:district?12:item.rank===0?12.5:item.rank===1?11.5:11
-      ctx.font=`${stream||district&&!light?'italic 500':item.rank<2?500:400} ${size}px ${light?'Inter,system-ui,sans-serif':'Georgia,"Times New Roman",serif'}`
+      ctx.font=`${stream||district&&!light?'italic ':''}300 ${size}px "Helvetica Neue","Inter Variable",system-ui,sans-serif`
       ctx.letterSpacing=stream?'4px':'0px'
       const wide_=ctx.measureText(text).width,up=district?0:16,box=[x-wide_/2-4,y-up-Math.max(10,size*.8),x+wide_/2+4,y-up+Math.max(10,size*.8)]
       if(box[0]<2||box[2]>w-2||box[1]<48||box[3]>h-2||!free(boxes,box))continue
       boxes.push(box);said.add(text)
       ctx.globalAlpha=risen(item)
       if(!district&&!light){ctx.strokeStyle='#33211a99';ctx.lineWidth=1;ctx.beginPath();ctx.moveTo(x,y-up+size*.7);ctx.lineTo(x,y);ctx.stroke()}
-      if(bright(x,y-up,wide_))write(ctx,text,x-wide_/2,y-up,news.has(item)?'#912f10':'#000','#fffdf2d9',2.3)
-      else write(ctx,text,x-wide_/2,y-up,news.has(item)?'#ffe08a':'#fff','#100f0dd9',2.3)
+      if(bright(x,y-up,wide_))write(ctx,text,x-wide_/2,y-up,news.has(item)?'#912f10':'#000','#fffdf2d9',1.65)
+      else write(ctx,text,x-wide_/2,y-up,news.has(item)?'#ffe08a':'#fff','#100f0dd9',1.65)
       marks.push([box,item])
     }
     ctx.globalAlpha=1
