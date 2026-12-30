@@ -48,6 +48,23 @@ export function tileWall({host,root,more,tile,step=90}){
     more.hidden=true
   }
   const inRow=()=>{const columns=host.clientWidth?getComputedStyle(host).gridTemplateColumns.split(' ').length:6;return columns<5?columns*2:columns}
+  // A gallery can be filtered while hidden or resized after it opens.
+  // Read the actual grid tracks again without rebuilding focused tiles.
+  function refit(){
+    if(!rows.length||!host.clientWidth)return
+    const many=inRow()
+    for(const {g,row,button} of rows){
+      button.hidden=!g.count&&g.items.length<=many
+      if(row.length===Math.min(many,g.items.length))continue
+      for(const old of row.splice(many))old.remove()
+      const next=g.items.slice(row.length,many).map(tile)
+      if(next.length){
+        row.at(-1).after(...next)
+        row.push(...next)
+      }
+    }
+  }
+  new ResizeObserver(refit).observe(host)
   more.onclick=draw
   // More tiles follow before the end of the wall is in view.
   new IntersectionObserver(([e])=>{if(e.isIntersecting&&shown&&!more.hidden)draw()},{root,rootMargin:'600px'}).observe(more)
@@ -62,20 +79,15 @@ export function tileWall({host,root,more,tile,step=90}){
       for(const g of all){
         const few=g.items.length>many
         const row=(g.open?g.items.slice(0,many):g.items).map(tile)
-        host.append(heading(g.title,g.count||g.items.length,few||g.count?g.open:null),...row)
-        if(few&&g.open)rows.push({g,row})
+        const title=heading(g.title,g.count||g.items.length,g.open)
+        host.append(title,...row)
+        if(g.open&&row.length){
+          const button=title.lastElementChild
+          button.hidden=!few&&!g.count
+          rows.push({g,row,button})
+        }
       }
     },
-    /** Fills the rows of the groups again when the tiles have another size. */
-    refit(){
-      if(!rows.length||!host.clientWidth)return
-      const many=inRow()
-      for(const {g,row} of rows){
-        for(const old of row.splice(many))old.remove()
-        const next=g.items.slice(row.length,many).map(tile)
-        row.at(-1).after(...next)
-        row.push(...next)
-      }
-    }
+    refit
   }
 }
