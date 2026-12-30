@@ -207,7 +207,7 @@ export async function packSea(out,battles,shaders,models={},measured={}){
   globalThis.document={createElement:()=>new Paint()}
   try{
     const added=[],scene={add:(...o)=>added.push(...o)},add=T.Object3D.prototype.add
-    T.Object3D.prototype.add=function(...o){added.push(...o);return this}
+    const capture=T.Object3D.prototype.add=function(...o){added.push(...o);return this}
     const last=()=>added.at(-1)
     const light=M.seaLight({wind:0,swell:0,sky:[[0,30,0,0,1,0]]})
     if(out)await mkdir(out+'/sea',{recursive:true})
@@ -277,6 +277,9 @@ export async function packSea(out,battles,shaders,models={},measured={}){
     // The planes over a battle come from the same yard, with their bombs and torpedoes.
     const planes=new Set(battles.flatMap(b=>b.sea.planes||[]).map(p=>p[2].split('*')[0]))
     if(planes.size)for(const arm of ['bomb','torpedo'])planes.add(arm)
+    // Steel ships use scene.add directly. Their aircraft need normal child
+    // transforms, and those children must never be packed as ship hulls.
+    T.Object3D.prototype.add=add
     for(const name of out?[...classes,...planes]:['lion'])for(const detail of [0,1,2]){
       added.length=0
       steel.add(name,detail,{x:0,y:0,z:0,q:{x:0,y:0,z:0,w:1}})
@@ -289,6 +292,7 @@ export async function packSea(out,battles,shaders,models={},measured={}){
       kits.push({name,detail,steel:true,pivots:[],ports:[],length:uLength.value,waist:0,upper:0,top:uTop.value,
         deckBreaks:uDeckBreaks.value.toArray(),scuttles:uScuttles.value.toArray()})
     }
+    T.Object3D.prototype.add=capture
     const grid=M.seaMesh(150,170)
     await writeFile(out+'/sea/water.mesh',floats(grid.attributes.position.array));await writeFile(out+'/sea/water.index',steps(grid.index.array))
     const noise=light.uniforms.uNoise.value.image
