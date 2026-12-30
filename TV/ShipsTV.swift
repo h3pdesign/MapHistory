@@ -7,7 +7,7 @@ struct ShipsTV: View {
     @Environment(Pages.self) private var pages
     @AppStorage("languageDE") private var de=Lang.preferred
     @FocusState private var focused:String?
-    /// Halls with plinths, or the gallery with all models and more filters.
+    /// Museum halls, or the gallery with all models and more filters.
     @AppStorage("shipHalls") private var museum=true
     private var tr:Lang {Lang(de:de)}
 

@@ -50,12 +50,14 @@ export function settings(){
   const [close,store]=panel.querySelectorAll('button'),select=panel.querySelector('select')
   const [sound,solid]=panel.querySelectorAll('input'),[langLabel,soundLabel,solidLabel]=panel.querySelectorAll('label span')
   close.onclick=()=>panel.close()
-  store.onclick=()=>app.postMessage({pro:'show'})
+  if(app)store.onclick=()=>app.postMessage({pro:'show'})
+  else store.remove()
   select.onchange=()=>setLanguage(select.value)
   sound.checked=music.on
   sound.onchange=()=>setMusic(sound.checked)
   onMusic(()=>{sound.checked=music.on})
-  solid.checked=root.classList.contains('solidControls')
+  if(!app)solid.closest('label').remove()
+  else solid.checked=root.classList.contains('solidControls')
   solid.onchange=()=>{
     root.classList.toggle('solidControls',solid.checked)
     try{localStorage.setItem(key,solid.checked?'yes':'no')}catch{}
@@ -79,7 +81,8 @@ export function storeControls(menu){
   row.innerHTML=`<button type="button" class="primary">Pro</button><button type="button" aria-haspopup="dialog">${createElement(Settings).outerHTML}<span></span></button>`
   const [pro,gear]=row.children
   pro.setAttribute('aria-label','Orbiseum Pro')
-  pro.onclick=()=>{menu?.hidePopover();app.postMessage({pro:'show'})}
+  if(app)pro.onclick=()=>{menu?.hidePopover();app.postMessage({pro:'show'})}
+  else pro.remove()
   gear.onclick=()=>{menu?.hidePopover();settings().showModal()}
   onLanguage(()=>{gear.title=gear.lastChild.textContent=t('Settings','Einstellungen');gear.setAttribute('aria-label',gear.title)})
   return row

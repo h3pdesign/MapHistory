@@ -49,7 +49,7 @@ const bornIn=p=>{
   return /BCE/.test(p.b[0])?-year:year
 }
 
-// What stands on a plinth: statues, and small things under glass.
+// Freestanding exhibits: statues, and small things under glass.
 const stands=x=>x.k==='o'||x.k==='c'
 /** Width and height of a work on the wall in pixels. The larger work is the larger picture, but evened out: at one scale the Mona Lisa would be a stamp beside the Wedding at Cana. */
 export function onTheWall({k,cm:[height,width],s,cut}){
@@ -258,7 +258,7 @@ export function createArt(leave){
   const strip=(title,works)=>works.length&&make('section','more',make('h3','',title),display(works.map(w=>{
     const thing=framed(w)
     if(ateliers[w.id])thing.append(easelMark())
-    return exhibit({thing,cased:w.k==='c',plinth:stands(w),open:()=>show(w),label:label(w)})
+    return exhibit({thing,cased:w.k==='c',standing:stands(w),open:()=>show(w),label:label(w)})
   })))
   // Height and width, where a museum gives them for what the picture shows.
   function measures(x){
@@ -286,7 +286,7 @@ export function createArt(leave){
     return make('figure','',model.el)
   }
   function workPage(x){
-    const museum=data.museums[x.m],frame=!artModels[x.id]&&exhibit({thing:framed(x,true),cased:x.k==='c',plinth:stands(x),open:()=>startSlides(x),label:label(x)})
+    const museum=data.museums[x.m],frame=!artModels[x.id]&&exhibit({thing:framed(x,true),cased:x.k==='c',standing:stands(x),open:()=>startSlides(x),label:label(x)})
     if(frame)frame.setAttribute('aria-label',t('Large view','Große Ansicht'))
     const others=x.person.works.filter(w=>w!==x)
     return [frame?make('figure','',display([frame],true),watch(x,'primary watch'),stepInto(x,'primary watch'),credit(x)):inTheRound(x),make('div','artText',

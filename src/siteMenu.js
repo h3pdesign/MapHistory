@@ -31,7 +31,7 @@ export function siteMenu(bar){
   const box=document.createElement('div')
   box.className='siteMenu'
   box.popover='auto'
-  const dots=lookDots(),controls=touchApp&&storeControls(box)
+  const dots=lookDots(),controls=(!app||touchApp)&&storeControls(box)
   onLanguage(()=>{
     box.setAttribute('role','group')
     box.setAttribute('aria-label',t('All sections','Alle Bereiche'))

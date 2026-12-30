@@ -1,6 +1,6 @@
 import SwiftUI
 
-/// How something is shown in a hall: free of its background on a plinth, or in a frame. Packed by scripts/tv-halls.mjs.
+/// How something is shown in a hall: free of its background, or in a frame. Packed by scripts/tv-halls.mjs.
 struct HallLook: Decodable, Sendable {
     let picture:String
     /// The sharp picture for a page of its own.
@@ -190,7 +190,7 @@ struct InventionHalls: Decodable, Sendable {
             guard plain else {return .init(halls:halls)}
             let front=shared.entrance.compactMap { event in found.first { $0.event?.id==event } }.map { shown($0) }
             return .init(title:["Museum of inventions","Museum der Erfindungen"],
-                         text:["Walk through the halls or jump to one with the row above. Models stand on plinths, machines run, and the drawers hold everything else, sorted by time.","Gehen Sie durch die Säle oder springen Sie mit der Reihe oben in einen. Modelle stehen auf Sockeln, Maschinen laufen, und in den Schubladen liegt alles Übrige, nach Zeit geordnet."],
+                         text:["Walk through the halls or jump to one with the row above. Explore the models and working machines. The drawers hold the remaining exhibits in chronological order.","Gehen Sie durch die Säle oder springen Sie mit der Reihe oben in einen. Erkunden Sie die Modelle und sehen Sie Maschinen in Betrieb. Die übrigen Exponate liegen in den Schubladen, nach Zeit geordnet."],
                          front:front,wall:"#17443b",halls:halls)
         }
     }
@@ -315,7 +315,7 @@ struct HallFrame<Picture:View>: View {
     }
 }
 
-/// The large picture of a work or a discovery on the wall of its hall: in its frame, or on a plinth.
+/// The large picture of a work or a discovery on the wall of its hall: framed or freestanding.
 struct OnTheWall: View {
     let look:HallLook
     let wall:Color
@@ -323,16 +323,9 @@ struct OnTheWall: View {
     var body: some View {
         ZStack {
             LinearGradient(colors:[wall.mix(with:.white,by:0.1),wall.mix(with:.black,by:0.3)],startPoint:.top,endPoint:.bottom)
-            VStack(spacing:0) {
-                HallFrame(frame:look.frame) {DrawingImage(file:look.large ?? look.picture,size:size,ground:.clear).aspectRatio(look.ratio,contentMode:.fit)}
-                if look.stands==true {Plinth(high:36).frame(maxWidth:420)}
+            HallFrame(frame:look.frame) {
+                DrawingImage(file:look.large ?? look.picture,size:size,ground:.clear).aspectRatio(look.ratio,contentMode:.fit)
             }.padding(44)
         }
-    }
-}
-struct Plinth: View {
-    var high=46.0
-    var body: some View {
-        Rectangle().fill(LinearGradient(colors:[Color(hex:"#e6e0d3"),Color(hex:"#b9b1a0")],startPoint:.top,endPoint:.bottom)).frame(height:high).shadow(color:.black.opacity(0.3),radius:8,y:6)
     }
 }

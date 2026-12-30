@@ -597,10 +597,10 @@ struct Exhibit: View {
     }
     /// The height of a whole row with frames and names. A lazy row would take that of its first piece, and taller ones would cover the text above.
     static func shelf(_ items:[MuseumData.Item],_ row:Int)->CGFloat? {
-        row==3 ? nil:(items.map { height($0,row)+(row==0 ? ($0.frame=="scroll" ? 68:$0.frame=="mat" ? 58:$0.frame==nil ? 0:32):row==1 ? 46:0) }.max() ?? 0)+(row==0 && items.first?.go[0]=="castle" ? 285:175)
+        row==3 ? nil:(items.map { height($0,row)+(row==0 ? ($0.frame=="scroll" ? 68:$0.frame=="mat" ? 58:$0.frame==nil ? 0:32):0) }.max() ?? 0)+(row==0 && items.first?.go[0]=="castle" ? 285:175)
     }
     var body: some View {
-        let told=["battle","astronomer","writer"].contains(item.go[0]),ratio=item.ratio ?? 0.7,figure=item.go[0]=="order",animal=item.go[0]=="animal",part=row==0 && item.go[0]=="castle"
+        let told=["battle","astronomer","writer"].contains(item.go[0]),ratio=item.ratio ?? 0.7,part=row==0 && item.go[0]=="castle"
         let high=Self.height(item,row),wide=max(row==3 ? 260:200,min(item.go[0]=="battle" ? 680:480,high*ratio+(item.frame==nil ? 0:36)))
         VStack(spacing:0) {
             if row != 3 {
@@ -611,10 +611,6 @@ struct Exhibit: View {
                     HallFrame(frame:item.frame) {DrawingImage(file:picture,size:640,ground:.clear).frame(width:high*ratio,height:high)}
                 }else {
                     Text(tr(item.name).prefix(1)).font(.story(110)).foregroundStyle(.white.opacity(0.55)).frame(width:row==0 ? high*ratio:170,height:row==0 ? high:230).background(.white.opacity(0.08),in:UnevenRoundedRectangle(topLeadingRadius:85,topTrailingRadius:85))
-                }
-                if row==1 {
-                    // The plinth, or the floor below the feet of a figure
-                    Rectangle().fill(LinearGradient(colors:[Color(hex:"#e6e0d3"),Color(hex:"#b9b1a0")],startPoint:.top,endPoint:.bottom)).frame(width:animal || ["battle","castle","city","model"].contains(item.go[0]) ? high*ratio*0.92:figure ? 190:150,height:figure || animal || ["castle","city"].contains(item.go[0]) ? 14:46)
                 }
             }
             VStack(spacing:3) {

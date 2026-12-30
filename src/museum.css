@@ -1,21 +1,20 @@
-/* A museum for any collection: halls with a coloured wall lit from above, things that hang on it, things that stand on
-   plinths, labels and a plan of the halls. museum.js builds the parts. A page only sets the colours.
+/* A museum for any collection: halls with a coloured wall lit from above, things that hang on it, freestanding exhibits, labels and a plan of the halls. museum.js builds the parts. A page only sets the colours.
 
    .hall             one room. --wall is its colour. The class light turns the lettering dark, for a pale wall.
      .hallHead       number (.hallNo), title (h2), dates (small) and introduction (p), lettered on the wall
      .hallWall       .exhibit, .exhibit, … hang on a common middle line
-     .hallFloor      .exhibit, .exhibit, … stand on plinths, every row on its own floor. --row is the height of a row,
-                     --base the part of it for the stone, which stays when things grow.
+     .hallFloor      .exhibit, .exhibit, … align above their captions. --row is the height of a row,
+                     --base the part of it for the caption, which stays when things grow.
    .sizeSlider       makes what is on show larger or smaller: --show is 1 at the usual size, and --stand follows it a little,
-                     for plinths and gaps. Whatever sets the size of a thing in a hall multiplies it with --show.
+                     for labels and gaps. Whatever sets the size of a thing in a hall multiplies it with --show.
    .exhibit          a button or link: .exhibitThing (picture, drawing or canvas), in .exhibitCase if it is under glass, and
                      .exhibitLabel (strong, small, span)
-   .display          exhibits without a room, on the ground of the page. Those with .onPlinth stand. large is for a single one
+   .display          exhibits without a room, on the ground of the page. Those with .standingExhibit stand. large is for a single one
    .cabinet          a chest of drawers at the end of a hall
    .hallPlan         the plan, one button for each hall */
 :root{--show:1}
 .hall{
-  --wall:#5b6b66;--ink:#fff;--quiet:#ffffffc4;--spot:#fff3d8;--floorTone:#8d6b4a;--stone:#e6e1d6;--stand:clamp(.75,var(--show),1.25);
+  --wall:#5b6b66;--ink:#fff;--quiet:#ffffffc4;--spot:#fff3d8;--floorTone:#8d6b4a;--stand:clamp(.75,var(--show),1.25);
   /* The same wall by night is darker. */
   --paint:light-dark(var(--wall),color-mix(in oklab,var(--wall),#000 34%));
   position:relative;isolation:isolate;overflow:clip;color:var(--ink);
@@ -30,13 +29,13 @@
 .hallHead p{margin:6px 0 0;font-size:15px;line-height:1.6;color:var(--ink);text-wrap:pretty}
 
 .hallWall{display:flex;flex-wrap:wrap;justify-content:space-evenly;align-items:center;gap:calc(46px*var(--stand)) calc(44px*var(--stand));padding:34px 40px 60px}
-/* Skirting board and floor close a wall without plinths. */
+/* Skirting board and floor close a wall without freestanding exhibits. */
 .hall:not(:has(.hallFloor))::after{content:'';display:block;height:44px;background:linear-gradient(#0007,#0000 60%),var(--floorTone);border-top:9px solid color-mix(in oklab,var(--paint),#fff 22%)}
 .hallFloor{
-  --row:460px;--base:170px;--deep:62px;
+  --row:460px;--base:170px;
   --high:calc(var(--base) + (var(--row) - var(--base))*var(--show));
   display:flex;flex-wrap:wrap;justify-content:space-evenly;padding:0 30px;
-  background:linear-gradient(#0000 calc(100% - var(--deep) - 9px),color-mix(in oklab,var(--paint),#fff 22%) 0 calc(100% - var(--deep)),color-mix(in oklab,var(--floorTone),#000 46%) 0,var(--floorTone)) 0 0/100% var(--high)
+  background:linear-gradient(transparent calc(100% - 1px),color-mix(in srgb,currentColor 14%,transparent) 0) 0 0/100% var(--high)
 }
 
 :is(.hall,.display) .exhibit{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:15px;height:auto;padding:0;border:0;border-radius:2px;background:none;color:inherit;font-weight:450;line-height:1.3;text-align:left;text-decoration:none;min-width:0}
@@ -50,26 +49,27 @@
 .exhibitLabel strong{font-size:12.5px;font-weight:640;overflow-wrap:anywhere}
 .exhibitLabel :is(small,span){font-size:11.5px;color:#5a544a}
 
-/* On a plinth the label stands on the front of the stone. */
+/* Flat captions use the wall or page colours and retain the original image bounds. */
 .hall .hallFloor .exhibit{height:var(--high);padding:0 12px 20px;justify-content:end;gap:0}
 .hall .hallFloor .exhibit::before{inset:40px -50px 70px}
 .hallFloor .exhibitThing{max-height:calc(var(--high) - var(--base));margin-bottom:5px;filter:drop-shadow(0 5px 3px #0005)}
-:is(.hallFloor,.onPlinth) .exhibitLabel{position:relative;align-content:center;align-self:stretch;min-width:calc(178px*var(--stand,1));max-width:none;min-height:104px;padding:12px 13px;text-align:center;border-radius:0 0 1px 1px;background:linear-gradient(90deg,#0000 60%,#0000001f),linear-gradient(light-dark(var(--stone),color-mix(in srgb,var(--stone),#000 14%)),light-dark(color-mix(in srgb,var(--stone),#000 12%),color-mix(in srgb,var(--stone),#000 30%)));box-shadow:0 16px 14px -8px #000a}
-:is(.hallFloor,.onPlinth) .exhibitLabel::before{content:'';position:absolute;inset:-9px -6px auto;height:9px;background:color-mix(in srgb,var(--stone),#fff 45%);box-shadow:0 2px 3px #0005;border-radius:1px}
+:is(.hallFloor,.standingExhibit) .exhibitLabel{position:relative;align-content:center;align-self:stretch;min-width:calc(178px*var(--stand,1));max-width:none;min-height:104px;padding:12px 13px;text-align:center;background:none;box-shadow:none;color:inherit}
+:is(.hallFloor,.standingExhibit) .exhibitLabel :is(small,span){color:inherit}
+.hallFloor .exhibitLabel small{color:var(--quiet)}
 
 :is(.hall,.display) .exhibitCase{display:block;margin-bottom:9px;padding:20px 22px 0;border:1px solid #ffffff5c;border-bottom:0;border-radius:2px 2px 0 0;background:linear-gradient(112deg,#ffffff38,#fff0 26% 58%,#ffffff24 74%,#fff0)}
-:is(.hallFloor,.onPlinth) .exhibitCase .exhibitThing{margin:0}
+:is(.hallFloor,.standingExhibit) .exhibitCase .exhibitThing{margin:0}
 /* Without a room. */
-.display{--spot:#fff3d8;--stone:#e6e1d6;position:relative;isolation:isolate;display:flex;flex-wrap:wrap;align-items:end;gap:38px 30px}
-.display .onPlinth{gap:0}
-.onPlinth>.exhibitThing{margin-bottom:5px;filter:drop-shadow(0 5px 3px #0005)}
-.display .onPlinth .exhibitLabel{min-width:150px;min-height:74px;margin-top:9px;padding:9px 11px}
+.display{--spot:#fff3d8;position:relative;isolation:isolate;display:flex;flex-wrap:wrap;align-items:end;gap:38px 30px}
+.display .standingExhibit{gap:0}
+.standingExhibit>.exhibitThing{margin-bottom:5px;filter:drop-shadow(0 5px 3px #0005)}
+.display .standingExhibit .exhibitLabel{min-width:150px;min-height:74px;margin-top:9px;padding:9px 11px}
 .display:not(.large) .exhibit::before{inset:-26px -22px 20px}
 .display.large{justify-content:center}
 .display.large .exhibit{max-width:100%;gap:22px}
-.display.large .onPlinth{gap:0;padding-inline:6px}
+.display.large .standingExhibit{gap:0;padding-inline:6px}
 .display.large .exhibitLabel{max-width:340px;padding:9px 16px 10px;text-align:center}
-.display.large .onPlinth .exhibitLabel{min-width:min(250px,100%);max-width:none;min-height:96px}
+.display.large .standingExhibit .exhibitLabel{min-width:min(250px,100%);max-width:none;min-height:96px}
 .display.large .exhibitLabel strong{font-size:14.5px}
 .display.large .exhibitLabel small{font-size:12.5px}
 /* The cabinet: a chest of details, a drawer each with its cards in a div, and a brass holder on each front. */
@@ -121,7 +121,7 @@
   .hall .hallHead h2{font-size:26px}
   .hallHead p{grid-column:1/-1;font-size:14.5px}
   .hallWall{gap:calc(34px*var(--stand)) calc(20px*var(--stand));padding:24px 16px 40px}
-  .hallFloor{--row:330px;--base:calc(142px + 110px*max(0,1 - var(--show)));--deep:46px;padding:0 6px}
+  .hallFloor{--row:330px;--base:calc(142px + 110px*max(0,1 - var(--show)));padding:0 6px}
   .hall .hallFloor .exhibit{padding:0 7px 14px}
   .hallFloor .exhibitLabel{min-width:calc(148px*var(--stand));min-height:96px;padding:9px}
   .exhibitLabel{max-width:160px}

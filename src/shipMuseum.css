@@ -1,4 +1,4 @@
-/* The register of ships and vehicles as a museum. Halls, plinths, labels and drawers come from museum.css. */
+/* The register of ships and vehicles as a museum. Halls, labels and drawers come from museum.css. */
 .shipMuseum{grid-row:3;min-height:0;display:flex;flex-direction:column}
 .shipMuseum .hallPlan{flex:none}
 .shipHalls{position:relative;flex:1;min-height:0;overflow:auto;overscroll-behavior:contain;background:#1d2523}
@@ -10,6 +10,7 @@
 .shipHalls .hallFloor{--row:410px}
 #ships .hallFloor .exhibitThing{width:calc(372px*var(--share,1)*var(--show));max-width:none;max-height:none;height:auto;margin:0 -28px -10px}
 .shipHalls .hallFloor .exhibitLabel{width:calc(244px*var(--stand));box-sizing:border-box}
+#ships .hallFloor .shipStack{color:inherit}
 .shipHalls .exhibitLabel .buildMark{justify-self:center;margin-top:4px;color:#fff;background:#8a4b08}
 .shipHalls .exhibitLabel .mark2{background:#3c4f8f}
 #ships .shipHalls .plan{width:calc(264px*var(--show));max-width:100%;height:auto;padding:8px;box-sizing:border-box;border:6px solid #2b2118;background:#fbf7ec;box-shadow:0 5px 12px #0007}

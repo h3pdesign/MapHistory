@@ -29,7 +29,7 @@ const step=48
 
 /**
  * The register as a museum: a lobby with a hall for each wing, and in a wing the halls of src/shipHalls.js. The best known models of a hall
- * stand on plinths, the others lie in drawers by nation. The look is that of src/museum.js, the pictures are those of the gallery.
+ * are displayed first, the others lie in drawers by nation. The look is that of src/museum.js, the pictures are those of the gallery.
  * r gives what the register knows: t, kinds, countries, parts, wonderGroups, nameOf, typeOf, span, picture, fame, alike, mark, inPart, show(model), enter(part), specials() and lobbyLinks().
  */
 export function shipMuseum(r){
@@ -37,7 +37,7 @@ export function shipMuseum(r){
   el.hidden=true
   // Drawers that stand open stay so when the halls are drawn again.
   const pulled=new Set
-  // Where the slider makes the models larger than their small pictures, those on plinths get a sharp one as they come into view.
+  // Where the slider makes the models larger than their small pictures, those in the main display get a sharp one as they come into view.
   const near=new IntersectionObserver(seen=>{
     for(const {isIntersecting,target} of seen)if(isIntersecting){
       near.unobserve(target)

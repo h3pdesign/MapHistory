@@ -153,7 +153,7 @@ export function createStart(go){
   document.body.append(el)
   musicButton(el.querySelector('header'))
   languageButton(el.querySelector('header'))
-  if(touchApp)el.querySelector('header').append(storeControls())
+  if(!app||touchApp)el.querySelector('header').append(storeControls())
   if(donations.length)el.querySelector('header').append(coffeeLink())
   lookCards(el.querySelector('.looks'))
   const q=s=>el.querySelector(s),input=q('input')

@@ -59,6 +59,12 @@
 @media(min-width:901px){
   .touchApp .sections:not(#_#_)>button{align-self:center;min-height:38px;border-radius:20px;box-shadow:none}
   .touchApp .sections:not(#_#_)>button:is([aria-current],.holds){background:var(--shine),var(--selected);box-shadow:var(--rim)}
+  .touchApp #start>header .sections{
+    align-self:center;border-radius:22px;background:var(--shine),#160e0980;box-shadow:var(--rim);
+    backdrop-filter:var(--blur,none)
+  }
+  .touchApp #start>header .sections:not(#_#_)>button:not([aria-current],.holds){color:white;text-shadow:0 1px 3px #000b}
+  .touchApp.solidControls #start>header .sections{background:#302721}
   .touchApp .sections>button:after{display:none}
 }
 @media(max-width:353px){
@@ -149,4 +155,11 @@
 .touchApp.nativeTabs #start>header>:is(.musicChoice,.languageChoice){width:36px;min-width:36px}
 .touchApp:not(.solidControls) #start>header :is(.brand,.by){
   background:var(--shine),#0003;color:white;text-shadow:0 1px 3px #000b
+}
+
+/* Web settings use the existing header style and remain reachable from More. */
+:root:not(.appControls) .storeControls button{display:flex;align-items:center;justify-content:center;gap:7px;min-width:36px;min-height:36px}
+:root:not(.appControls) #start>header .storeControls button{padding:0}
+@media(max-width:480px),(min-width:901px) and (max-width:1120px){
+  :root:not(.appControls) #start>header .by{display:none}
 }

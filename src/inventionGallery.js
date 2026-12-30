@@ -40,7 +40,7 @@ const walls={
 // What stands in the entrance hall.
 const entrance=['1450 Gutenberg’s printing workshop','1800 Volta describes the electric battery','1825 Stockton and Darlington Railway opens',"1876 Bell's telephone",'1877 Phonograph',"1879 Edison's light bulb",'1886 Benz presents a motor car',"1903 Wright brothers' powered flight"]
 // A museum with four wings: the inventions in halls by subject, the inventors as portraits, the world's fairs, and the machines
-// with their technical drawings. In a hall models stand on plinths, the most important inventions hang on the wall and the rest
+// with their technical drawings. In a hall models can be turned, the most important inventions hang on the wall and the rest
 // lies in drawers by period. A search shows what it finds, hall by hall. An exhibit opens large, with its text and model, and
 // leads to the next and to exhibits of the other wings. The look of halls and labels is that of src/museum.js.
 export function inventionGallery(host,{records,t,make,title,date,place,line,normalize,note,show,person}){
@@ -126,7 +126,7 @@ export function inventionGallery(host,{records,t,make,title,date,place,line,norm
     const drawn=[]
     if(inventions&&all){
       const el=hall({title:t('Museum of inventions','Museum der Erfindungen'),dates:t(`${count(items.length)} inventions in ${rooms.length} halls, from 8500 BCE to today`,`${count(items.length)} Erfindungen in ${rooms.length} Sälen, von 8500 v. Chr. bis heute`),wall:'#17443b',
-        text:t('Walk through the halls or jump to one with the plan above. Models on plinths can be turned, machines with a play sign run, and the drawers hold everything else, sorted by time.','Gehen Sie durch die Säle oder springen Sie mit dem Plan oben in einen. Modelle auf Sockeln lassen sich drehen, Maschinen mit Startzeichen laufen, und in den Schubladen liegt alles Übrige, nach Zeit geordnet.'),
+        text:t('Walk through the halls or jump to one with the plan above. 3D models can be turned, machines with a play sign run, and the drawers hold everything else, sorted by time.','Gehen Sie durch die Säle oder springen Sie mit dem Plan oben in einen. 3D-Modelle lassen sich drehen, Maschinen mit Startzeichen laufen, und in den Schubladen liegt alles Übrige, nach Zeit geordnet.'),
         standing:entrance.map(key=>items.find(({row})=>row[0]+' '+row[9]===key)).filter(Boolean).map(stands)})
       el.classList.add('entrance')
       drawn.push({el,number:'·',title:t('Entrance','Eingang'),wall:'#17443b'})

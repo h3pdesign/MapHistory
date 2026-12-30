@@ -19,7 +19,7 @@ test('every model of the register stands in just one hall of the museum',()=>{
     for(const pair of [h.text,...h.title?[h.title]:[]])assert.ok(pair.length===2&&pair.every(Boolean))
   }
 })
-test('plinths and drawers of a hall hold each model once',()=>{
+test('displays and drawers of a hall hold each model once',()=>{
   const boats=ships.filter(s=>s.k==='submarine'),{shown,drawers}=arrangeHall(boats,{fame:()=>0,alike:s=>s.p}),out=[...shown,...drawers.flatMap(d=>d[1])]
   assert.equal(shown.length,12)
   assert.equal(new Set(shown.map(s=>s.p)).size,12)
