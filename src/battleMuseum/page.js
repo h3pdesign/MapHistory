@@ -1,6 +1,6 @@
 import {modelSound} from '../modelSound.js'
 import {createElement,ArrowLeft,ArrowRight,ExternalLink,Globe,Landmark,Map as MapIcon,Rotate3d,Ship,Swords} from 'lucide'
-import {battles,battleOf,loadBattle,unarmed} from '../battles/index.js'
+import {battles,battleOf,loadBattle} from '../battles/index.js'
 import {openLink} from '../links.js'
 import {language,t as shared} from '../i18n.js'
 import {button,make,of,t} from '../biology/parts.js'
@@ -48,7 +48,7 @@ export function battlePage(id,{visit,home}){
   }
   /** Ships by name, guns, tanks and soldiers with their own pages */
   async function arms(d,say){
-    const box=story.querySelector('.bfArms'),all=unarmed.has(id)?null:link('#ships?battle='+id,d.sea?Ship:Swords,d.sea?t('All ships of this battle','Alle Schiffe dieser Schlacht'):t('All weapons and soldiers','Alle Waffen und Soldaten'))
+    const box=story.querySelector('.bfArms'),all=link('#ships?battle='+id,d.sea?Ship:Swords,d.sea?t('All ships of this battle','Alle Schiffe dieser Schlacht'):t('All weapons and soldiers','Alle Waffen und Soldaten'))
     let rows=[]
     if(d.sea){
       // Flagships first, then the ships whose captains are known
@@ -57,10 +57,10 @@ export function battlePage(id,{visit,home}){
       rows=pick.map(s=>Object.assign(make('a','bfShip',make('b','',say(s.name)),make('small','',say(d.records[s.name]?.[1]||''))),{href:`#ships?battle=${id}&name=${encodeURIComponent(s.name)}`}))
     }else{
       const {landModels,landPicture}=await import('../land/register.js')
-      rows=landModels.filter(s=>s.land.battles?.includes(id)).slice(0,12).map(s=>Object.assign(make('a','bfArm',Object.assign(new Image(432,288),{src:landPicture(s.id),alt:'',loading:'lazy',decoding:'async'}),make('b','',of(s.n))),{href:'#ships?ship='+s.id}))
+      rows=landModels.filter(s=>s.land.battles?.includes(id)).map(s=>Object.assign(make('a','bfArm',Object.assign(new Image(432,288),{src:landPicture(s.id),alt:'',loading:'lazy',decoding:'async'}),make('b','',of(s.n))),{href:'#ships?ship='+s.id}))
     }
-    if(ended||!rows.length&&!all)return box.remove()
-    box.append(make('h3','',d.sea?t('Ships that fought here','Schiffe, die hier kämpften'):t('Weapons and soldiers','Waffen und Soldaten')),make('div',d.sea?'bfShips':'bfArmed',...rows),all||'')
+    if(ended)return box.remove()
+    box.append(make('h3','',d.sea?t('Ships that fought here','Schiffe, die hier kämpften'):t('Weapons and soldiers','Waffen und Soldaten')),make('div',d.sea?'bfShips':'bfArmed',...rows),all)
   }
   function mark(){
     story.querySelectorAll('.bfCourse button').forEach((b,i)=>{if(i===chosen)b.setAttribute('aria-current','step');else b.removeAttribute('aria-current')})

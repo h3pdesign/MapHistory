@@ -12,9 +12,10 @@ import {tonePicker,onTone} from './battles/tones.js'
 import {demCredit} from './export.js'
 import {fleetOf} from './fleet.js'
 import {sceneFleet} from './seaScenes.js'
-import {battleOf,unarmed,yearText} from './battles/index.js'
+import {battleOf,yearText} from './battles/index.js'
 import {openLink} from './links.js'
 import {gunsOf} from './battles/guns.js'
+import {modelsOf} from './battles/unitModels.js'
 import {along} from './battles/path.js'
 import {locate} from './files.js'
 import './waterloo.css'
@@ -173,7 +174,7 @@ export function createBattle(data,battles,choose){
       <div class="battleKicker">Battle phases · approximate times</div>
       <div class="phaseList">${phases.map(([time,name],i)=>`<button data-phase="${i}"><time>${time}</time>${name}</button>`).join('')}</div>
       ${data.totals?totalsTable(data):''}
-      <div class="battleWays"><button type="button" data-map>${icon(Globe)}On the world map</button>${unarmed.has(data.id)?'':`<a href="#ships?battle=${data.id}">${icon(Rotate3d)}${sea?'Ships of this battle':'Weapons and soldiers of this battle'}</a>`}${data.city?`<a href="${data.city[0]}">${icon(Building2)}${data.city[1]}</a>`:''}</div>
+      <div class="battleWays"><button type="button" data-map>${icon(Globe)}On the world map</button><a href="#ships?battle=${data.id}">${icon(Rotate3d)}${sea?'Ships of this battle':'Weapons and soldiers of this battle'}</a>${data.city?`<a href="${data.city[0]}">${icon(Building2)}${data.city[1]}</a>`:''}</div>
       <details><summary>Sources and interpretation</summary>
       ${data.sources||planSources(data)}</details>
     </div>
@@ -404,6 +405,16 @@ export function createBattle(data,battles,choose){
   const closeReport=info.querySelector('button'),reportBody=info.querySelector('.unitReport')
   let pinned=false
   closeReport.onclick=()=>pin(-1)
+  /** Which soldiers and guns of the register stand for the unit. The register is loaded with the first report. */
+  let models
+  function modelLinks(i){
+    if(!models){
+      models=new Map()
+      import('./land/register.js').then(({landModels})=>{models=new Map(landModels.map(s=>[s.id,s.n]));if(pinned&&selected>=0)select(selected)}).catch(console.error)
+    }
+    const links=[...guns.filter(g=>g[0]===i).map(g=>g[1]),...modelsOf(data.id,units[i])].filter(id=>models.has(id)).map(id=>`<a href="#ships?ship=${id}">${models.get(id)[language==='de'?1:0]}</a>`)
+    return links.length?`<br>${language==='de'?'Modelle':'Models'} · ${links.join(', ')}`:''
+  }
   function select(i){
     if(selected>=0)nodes[selected].classList.remove('tracked')
     selected=i
@@ -420,7 +431,7 @@ export function createBattle(data,battles,choose){
       const activity='<br><b>'+node.dataset.activity+'</b>'
       const areas=Object.keys(sectors).filter(area=>sectors[area].includes(name))
       const command=tr(data.commands[army])
-      const extra=pinned?'<hr>'+tr(sea?'Fleet command':'Army command')+' · '+command+(areas.length?'<br>'+tr('Actions')+' · '+areas.map(tr).join(' / '):'')+(sea&&type!=='Fort'?`<br><a href="#ships?battle=${data.id}&name=${encodeURIComponent(name)}">${language==='de'?'Zum Schiff':'About the ship'}</a>`:''):''
+      const extra=pinned?'<hr>'+tr(sea?'Fleet command':'Army command')+' · '+command+(areas.length?'<br>'+tr('Actions')+' · '+areas.map(tr).join(' / '):'')+(sea&&type!=='Fort'?`<br><a href="#ships?battle=${data.id}&name=${encodeURIComponent(name)}">${language==='de'?'Zum Schiff':'About the ship'}</a>`:'')+(sea?'':modelLinks(i)):''
       reportBody.innerHTML=heading+activity+'<br>'+figures+'<br>'+lossText+(fate?'<br>'+tr(fate):'')+extra
       info.style.borderLeftColor=colours[army]
     }

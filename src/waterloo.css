@@ -116,6 +116,7 @@
 .small .glyph>g{transform:translateX(13px)}
 .small .badgeBody>rect{transform:scale(1.6)}
 #battle .tracked :is(.glyph,.tag)>rect{stroke:#ffdd75;stroke-width:3}
+.unitReport a{pointer-events:auto}
 .unitReport hr{border:0;border-top:1px solid var(--line);margin:7px 0}
 
 .battleLegend{grid-area:2/2;align-self:start;justify-self:end;z-index:3;max-height:calc(100% - 24px);max-width:calc(100% - 24px);overflow:auto;overscroll-behavior:contain;margin:12px;border-radius:12px;background:var(--surface);box-shadow:var(--floating);font-size:12px;font-weight:550}

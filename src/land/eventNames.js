@@ -1,5 +1,6 @@
 // The German titles of the events that units.js and arms.js name.
 export const eventNames={
+  '-490 Battle of Marathon':'Schlacht bei Marathon',
   '-431 Peloponnesian War begins':'Beginn des Peloponnesischen Krieges',
   '-418 Battle of Mantinea':'Schlacht bei Mantineia',
   '-401 March of the Ten Thousand':'Der Zug der Zehntausend',
@@ -171,6 +172,8 @@ export const eventNames={
   '1683 Vienna is surrounded':'Wien ist eingeschlossen',
   '1525 Battle of Pavia':'Schlacht bei Pavia',
   '1632 Battle of Lützen':'Schlacht bei Lützen',
+  '1634 Battle of Nördlingen':'Schlacht bei Nördlingen',
+  '1806 Battles of Jena and Auerstedt':'Schlachten bei Jena und Auerstedt',
   '1683 Sobieski descends from the Kahlenberg':'Sobieski stürmt vom Kahlenberg herab',
   '1683 Relief of Vienna':'Entsatz von Wien',
   '1700 Battle of Narva':'Schlacht bei Narwa',

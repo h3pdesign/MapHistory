@@ -7,7 +7,9 @@ import {sceneFleet} from './seaScenes.js'
 import {isSteel} from './steelShip.js'
 import {modelOf,lookOf} from './shipModel.js'
 import {landModels} from './land/register.js'
-import {battleOf,battles,loadBattle,unarmed} from './battles/index.js'
+import {battleOf,battles,loadBattle} from './battles/index.js'
+import {battlesOf,modelsOf,unitModels} from './battles/unitModels.js'
+import {dressesOf,unitLooks} from './battles/unitLooks.js'
 
 test('no steel ship takes the name of a sailing ship',()=>assert.deepEqual(Object.keys(modelOf).filter(isSteel),[]))
 
@@ -157,9 +159,22 @@ test('links lead to their section',()=>{
   for(const [hash,id] of [['','start'],['#history?area=G','history'],['#weimar','history'],['#forster-map','expeditions'],['#maps?region=rugen','maps'],['#research?region=aarhus','research'],['#unknown',null]])assert.equal(sectionOf(hash),id)
 })
 
-test('a land battle leads to its models in the register where there are some',()=>{
-  const armed=new Set(landModels.flatMap(s=>s.land.battles||[]))
-  for(const {id,sea} of battles)if(!sea)assert.equal(unarmed.has(id),!armed.has(id),id)
+test('every unit of a land battle has its models in the register',async()=>{
+  const models=new Map(landModels.map(s=>[s.id,s])),land=battles.filter(b=>!b.sea)
+  assert.deepEqual(Object.keys(unitModels).sort(),land.map(b=>b.id).sort())
+  for(const {id} of land){
+    const {units}=await loadBattle(id),[armies,own]=unitModels[id],names=units.map(u=>u[2])
+    for(const name of Object.keys(own))assert.ok(names.includes(name),`${id}: no unit ${name}`)
+    for(const unit of units){
+      const ids=modelsOf(id,unit)
+      for(const model of ids)assert.ok(models.get(model)?.land.battles.includes(id),`${id}: ${model}`)
+      // Guns have their models in guns.js, ships are no units of the register.
+      if(!['Artillery','Ships'].includes(unit[1])&&own[unit[2]]!==null)assert.ok(ids.length,`${id}: ${unit[2]} has no model. Add it to src/battles/unitModels.js`)
+    }
+    const {dress,worn}=dressesOf(id,units,[{}],armies.length)
+    assert.ok(worn.flat().every(w=>dress[w]),id)
+  }
+  for(const id of Object.keys(unitLooks))assert.ok(battlesOf[id],id)
 })
 test('every battle is tied to its event in History of the World',()=>{
   const folder=new URL('../public/history/',import.meta.url),{pages}=JSON.parse(readFileSync(new URL('manifest.json',folder)))

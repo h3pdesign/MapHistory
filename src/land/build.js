@@ -1,4 +1,5 @@
-import {unitForms} from './unitForms.js'
+import {unitForms as firstUnits} from './unitForms.js'
+import {battleUnitForms} from './battleUnitForms.js'
 import {buildUnit} from './soldiers.js'
 import {tanks as firstTanks,buildTank} from './tanks.js'
 import {moreTanks} from './moreTanks.js'
@@ -25,6 +26,7 @@ import {oldGuns} from './oldGuns.js'
 import {heavyGuns} from './heavyGuns.js'
 import {buildOrdnance,ordnanceForms} from './ordnanceForms.js'
 
+export const unitForms={...firstUnits,...battleUnitForms}
 const tanks={...firstTanks,...moreTanks,...newTanks,...earlyTanks,...earlyTanks2,...sdkfz,...warTanks,...sovietTanks,...americanTanks,...britishTanks,...europeanTanks,...japaneseTanks,...wonderTanks}
 const own={...greatGuns,...engines,...trebuchets,...oldGuns,...heavyGuns,...wonderGuns}
 export const forms={...unitForms,...tanks,...cannons,...guns,...own,...ordnanceForms}

@@ -7,13 +7,13 @@ import {armShot,has,lay,strike} from './recorded.js'
 const flint={kind:'flint'},match={kind:'match'},cap={kind:'cap'},bolt={kind:'rifle',work:'bolt',rounds:2,rate:31},semi={kind:'rifle',work:'action',rounds:3,rate:110}
 export const smallArms={
   matchlock:match,tanegashima:match,janissary:match,
-  charleville:flint,guard:flint,bess:flint,potsdam:flint,carolus:flint,baker:{kind:'flintrifle'},
-  springfield61:cap,enfield53:cap,tapriffel:cap,
+  charleville:flint,guard:flint,bess:flint,potsdam:flint,carolus:flint,arquebus:flint,baker:{kind:'flintrifle'},
+  springfield61:cap,enfield53:cap,tapriffel:cap,sharps:cap,
   dreyse:{kind:'powder',work:'bolt'},chassepot:{kind:'powder',work:'bolt'},martini:{kind:'powder',work:'lever'},
   mauser95:bolt,gewehr98:bolt,k98:bolt,lebel:bolt,berthier:bolt,enfield:bolt,enfield4:bolt,springfield:bolt,carcano:bolt,moschetto:bolt,mannlicher:bolt,mosin:bolt,mauser1903:bolt,chiang:bolt,arisaka:bolt,
   garand:semi,carbine30:{...semi,kind:'carbine',rate:150},
-  smg:{kind:'pistol',rounds:16,rate:900},mp:{kind:'pistol',rounds:9,rate:500},thompson:{kind:'pistol',rounds:12,rate:700},
-  lmg:{kind:'auto',rounds:9,rate:500},ak47:{kind:'auto',rounds:9,rate:600},aks74:{kind:'light',rounds:10,rate:650},m16:{kind:'light',rounds:12,rate:750}
+  smg:{kind:'pistol',rounds:16,rate:900},mp:{kind:'pistol',rounds:9,rate:500},thompson:{kind:'pistol',rounds:12,rate:700},sten:{kind:'pistol',rounds:9,rate:540},
+  lmg:{kind:'auto',rounds:9,rate:500},mg42:{kind:'auto',rounds:16,rate:1200},ak47:{kind:'auto',rounds:9,rate:600},aks74:{kind:'light',rounds:10,rate:650},m16:{kind:'light',rounds:12,rate:750}
 }
 /** Old arms of one unit go off as a ragged volley, others one after the other. */
 export const volley=arm=>['match','flint','flintrifle','cap','powder'].includes(smallArms[arm]?.kind)

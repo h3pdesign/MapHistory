@@ -58,6 +58,7 @@ function figure(k,o,pose=o.pose||'stand',seed=1){
       if(!mail)tube([h,n,shin(1)].map((p,i)=>[p[0],p[1],p[2]+out*[.1,.0745,.0655][i]]),[.0016,.0016,.0016],look,{n:4,steps:4})
     }else{
       if(bare)tube([h,mix(h,n,.55),n],[[.094,.1],[.077,.084],[.057,.06]],look,{n:18,steps:7}),ball(n,[.057,.06,.057],look,{n:14})
+      else if(o.baggy)tube([seat,h,mix(h,n,.5),n,shin(.12),shin(.26)],[[.06,.06],[.118,.122],[.136,.138],[.13,.132],[.11,.114],[.052,.058]],look,{n:22,steps:7,relief:creased(.62,.012,16)})
       else if(o.wide)tube([seat,h,mix(h,n,.5),n,shin(.09),shin(.2)],[[.06,.06],[.104,.11],[.106,.112],[.084,.092],[.077,.085],[.05,.056]],look,{n:18,steps:7,relief:creased(.62,.008,14)})
       else tube([seat,h,mix(h,n,.55),n,shin(.1)],[[.06,.06],[.098,.104],[.084,.09],[.064,.069],[.058,.063]],look,{n:18,steps:6,relief:creased(.75,.0055,11)})
       if(o.greaves){
@@ -233,7 +234,7 @@ function figure(k,o,pose=o.pose||'stand',seed=1){
     // Arms: the hands go where the weapon needs them.
     const hold=o.free?{...holds[o.hold],l:[[-.01,1.16,-.27],[.07,.93,-.235]]}:holds[o.hold||'shoulder'],[start,end]=hold.w
     // What the weapon does in a fight. Who marches with it upright does nothing.
-    const busy=!['carry','upright','shoulder'].includes(o.hold||'shoulder'),act=['sword','sabre','straight','kukri','staff','axe','katana','khopesh','longsword','falx','macuahuitl'].includes(o.arms)||o.hold==='twohand'?'swing':o.arms==='eagle'||busy&&['spear','sarissa','lance','pike','iklwa','longpike','kopia','halberd','poleaxe'].includes(o.arms)?'thrust':busy&&['javelin','dart','pilum','stickgrenade','sling'].includes(o.arms)?'cast':null
+    const busy=!['carry','upright','shoulder'].includes(o.hold||'shoulder'),act=['sword','sabre','straight','kukri','staff','axe','katana','khopesh','longsword','falx','macuahuitl','falcata','sagaris'].includes(o.arms)||o.hold==='twohand'?'swing':o.arms==='eagle'||busy&&['spear','sarissa','lance','pike','iklwa','longpike','kopia','halberd','poleaxe','uhlan','uhlanaustrian','rammer'].includes(o.arms)?'thrust':busy&&['javelin','dart','pilum','stickgrenade','sling'].includes(o.arms)?'cast':null
     const bowed=['bow','longbow','horsebow','yumi'].includes(o.arms),arm=(side,[e,h],[start,end]=hold.w,free=false)=>{
       const line=end.map((v,i)=>v-start[i]),reach=Math.hypot(...line)
       const top=[0,1.43,.09*side],s=[0,1.395,.168*side],bareArm=o.sleeves==='bare',look=bareArm?flesh:cloth(o.sleeves||o.coat),inner=Math.PI/2,creased=limbCreases(seed*3+side+5,.56,inner,o.modern?.0085:.007,15),short=o.half?limbCreases(seed+side,.6,inner,.005,9):null,rounded=(u,w)=>.005*bell(u,.42,.08)*Math.abs(Math.cos(w))+.004*bell(u,.2,.08)
@@ -250,7 +251,7 @@ function figure(k,o,pose=o.pose||'stand',seed=1){
       if(o.slashes){const c=cloth(o.slashes);for(const [p,q,r] of [[s,e,.078],[e,h,.062]]){const at1=mix(p,q,.15),at3=mix(p,q,p===s?.92:.7);tube([at1,mix(p,q,.5),at3],[[r*.8,r*.8],[r,r],[r*.72,r*.72]],look,{n:20,steps:5,relief:(u,w)=>.004*Math.cos(w*8)});k.frame(at1,q.map((v,i)=>v-p[i]),[0,1,0],()=>{const l=Math.hypot(...at3.map((v,i)=>v-at1[i]));for(let i=0;i<8;i++){const a=i/8*TAU+.39,P=(x,d)=>[x*l,d*Math.cos(a),d*Math.sin(a)];tube([P(.12,r*.84),P(.5,r*1.03),P(.88,r*.78)],[.003,.009,.003],c,{n:6,steps:4})}})}}
       if(o.tails){const m=mix(s,e,.8);for(let i=0;i<9;i++){const a=i/9*TAU;tube([[m[0]+.045*Math.cos(a),m[1],m[2]+.045*Math.sin(a)],[m[0]+.075*Math.cos(a),m[1]-.07,m[2]+.075*Math.sin(a)],[m[0]+.07*Math.cos(a),m[1]-.17,m[2]+.07*Math.sin(a)]],[.012,.016,.003],[o.tails,'fur'],{n:6,steps:3})}}
       const along=h.reduce((v,q,i)=>v+(q-start[i])*line[i],0)/reach,off=Math.hypot(...h.map((q,i)=>q-start[i]-line[i]/reach*along)),armed=free||o.arms&&off<.075&&along>-.1,holding=bowed||o.arms==='sling'&&side>0?[0,1,0]:armed?line:side<0&&o.shield?[0,1,0]:side<0&&riding?[0,.2,1]:null
-      hand(k,armed&&!bowed&&!free?start.map((v,i)=>v+line[i]/reach*along):h,e,side,o.gloves?cloth(o.gloves):flesh,holding,['spear','lance','pike','sarissa','pilum','sword','sabre','straight','kukri','iklwa','axe','katana','longpike','kopia','staff','eagle','khopesh','longsword','falx','halberd','poleaxe','macuahuitl'].includes(o.arms)?.014:o.arms==='javelin'||o.arms==='dart'?.01:.019)
+      hand(k,armed&&!bowed&&!free?start.map((v,i)=>v+line[i]/reach*along):h,e,side,o.gloves?cloth(o.gloves):flesh,holding,['spear','lance','pike','sarissa','pilum','sword','sabre','straight','kukri','iklwa','axe','katana','longpike','kopia','staff','eagle','khopesh','longsword','falx','halberd','poleaxe','macuahuitl','falcata','sagaris','uhlan','uhlanaustrian','rammer'].includes(o.arms)?.014:o.arms==='javelin'||o.arms==='dart'?.01:.019)
     }
     // Archers and crossbowmen shoot, take a new arrow and draw again
     const archer=o.hold==='draw'&&bowed?'bow':o.hold==='aim'&&o.arms==='crossbow'?'crossbow':null
