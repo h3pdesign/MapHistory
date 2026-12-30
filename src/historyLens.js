@@ -68,7 +68,9 @@ export function historyLens({host,markers,draw,change,t,fmt,go}){
       slider.style.setProperty('--pct',fraction*100+'%')
     }
     fold.querySelector('fieldset').hidden=!split.checked
-    markers.style.clipPath=split.checked?'inset(0 0 0 '+width.value+'%)':''
+    // Leave room for both dates. DOM markers sit above the canvas labels.
+    const cut=width.value+'%',edge='min(100%, calc('+cut+' + 104px))'
+    markers.style.clipPath=split.checked?`polygon(${cut} 38px, ${edge} 38px, ${edge} 0, 100% 0, 100% 100%, ${cut} 100%)`:''
     status()
     draw()
   }
