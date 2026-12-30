@@ -1,4 +1,6 @@
 import {units} from './units.js'
+import {battleUnits} from './battleUnits.js'
+import {battlesOf} from '../battles/unitModels.js'
 import {tanks,cannons} from './arms.js'
 import {earlyTankFacts} from './earlyTankFacts.js'
 import {sdkfzFacts} from './sdkfzFacts.js'
@@ -12,8 +14,8 @@ import {eventNames} from './eventNames.js'
 
 export const landPicture=id=>`./army/models/${id}.webp`
 /** Tanks, field guns, units and ordnance in the shape of public/ships/index.json, for the register and the overview of all models. land holds the rest of their page. */
-export const landModels=[...[...tanks,...earlyTankFacts,...sdkfzFacts,...warTankFacts,...moreTankFacts,...wonderTanks].sort((a,b)=>a.y-b.y),...[...cannons,...moreGuns,wonderGun].sort((a,b)=>a.y-b.y),...units].map(x=>({id:x.id,n:x.n,c:x.c,k:x.k,y:x.y,z:x.z,a:x.a,b:x.b,s:true,l:x.k==='tank'?x.facts.size?.[0]:undefined,type:x.type||x.facts.role||['Field gun','Feldgeschütz'],
-  land:{facts:x.facts,text:x.text,look:x.look,events:x.events,battles:x.battles,sources:x.see.map(key=>sources[key]||wonderSources[key]),german:Object.fromEntries((x.events||[]).map(e=>[e,eventNames[e]]))}}))
+export const landModels=[...[...tanks,...earlyTankFacts,...sdkfzFacts,...warTankFacts,...moreTankFacts,...wonderTanks].sort((a,b)=>a.y-b.y),...[...cannons,...moreGuns,wonderGun].sort((a,b)=>a.y-b.y),...units,...battleUnits].map(x=>({id:x.id,n:x.n,c:x.c,k:x.k,y:x.y,z:x.z,a:x.a,b:x.b,s:true,l:x.k==='tank'?x.facts.size?.[0]:undefined,type:x.type||x.facts.role||['Field gun','Feldgeschütz'],
+  land:{facts:x.facts,text:x.text,look:x.look,events:x.events,battles:[...new Set([...x.battles||[],...battlesOf[x.id]||[]])],sources:x.see.map(key=>sources[key]||wonderSources[key]),german:Object.fromEntries((x.events||[]).map(e=>[e,eventNames[e]]))}}))
   .concat(ordnance.map(({facts,text,see,look,on,links,...s})=>({...s,z:undefined,s:true,l:[facts.long].flat()[0]&&parseFloat([facts.long].flat()[0]),land:{facts,text,sources:see,german:{},look,links}})))
 
 /** The facts as rows of a name and a text. t picks the language, number writes a number in it. */

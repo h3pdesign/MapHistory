@@ -12,6 +12,7 @@ const century18={...musket,cut:'open',head:'tricorne',high:false,gaiters:'#1d1c1
 const napoleonic={...musket,cut:'tails',skirt:.66,flare:.04,belts:['#e9e5da','#e9e5da'],pack:'cow',packStrap:'#e9e5da',buttons:'brass',stock:'#1b1b1d',frill:false}
 const modern={modern:true,skirt:.8,flare:.035,legs:'#555',boots:['#3c2718','leather'],sling:'brown',wide:true}
 
+export {aim,cast,charge,greek,mail,modern,musket,napoleonic,rider,roman,step,three}
 export const unitForms={
   // The Greek world
   'hoplite-athens':{dress:{...greek,beard:true,armour:[linen,'cloth'],pteruges:[linen,'cloth'],coat:'#ddd3b8',head:'corinthian',plume:'#7d1f1f',greaves:bronze,shield:'round',shieldColour:'#1f3d63',emblem:'owl',mark:'#e8e2cf',arms:'spear',hold:'overhead',scabbard:true,pose:'charge'},figures:three(.95,{},{},{})},

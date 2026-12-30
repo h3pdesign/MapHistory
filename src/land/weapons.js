@@ -28,9 +28,11 @@ const trench=[['#5a3822','wood'],['#6b4427','wood'],['#6f5136','wood']],arms={
   potsdam:{long:1.51,cal:.0185,flint:true,barrel:steel,fittings:brass,bands:[],pipes:[.36,.66,.94],fore:.92,bayonet:[.42,'socket'],wood:['#4b2d1c','wood']},
   matchlock:{long:1.57,cal:.018,match:true,barrel:gun,fittings:steel,bands:[],pipes:[.4,.8],fore:.94,wood:['#6b4a2b','wood']},
   janissary:{long:1.5,cal:.016,match:true,barrel:steel,fittings:brass,bands:[.35,.6,.85],fore:.95,wood:['#6b3a22','wood']},
+  arquebus:{long:1.0,butt:.32,cal:.016,flint:true,barrel:gun,fittings:steel,bands:[],pipes:[.4],fore:.95,wood:['#6b4a2b','wood']},
   carolus:{long:1.55,cal:.02,flint:true,barrel:gun,fittings:brass,bands:[],pipes:[.4,.75],fore:.92,bayonet:[.42,'socket']},
   springfield61:{long:1.42,cal:.0147,cap:true,barrel:steel,fittings:steel,bands:[.3,.55,.8],fore:.94,bayonet:[.46,'socket']},
   enfield53:{long:1.4,cal:.01466,cap:true,barrel:gun,fittings:brass,bands:[.28,.53,.78],fore:.94},
+  sharps:{long:.99,butt:.35,cal:.0137,cap:true,barrel:gun,fittings:steel,bands:[.32],fore:.55},
   tapriffel:{long:1.4,cal:.0167,cap:true,barrel:steel,fittings:brass,bands:[.32,.68],fore:.94,bayonet:[.46,'socket']},
   dreyse:{long:1.42,cal:.0154,wood:['#6b4427','wood'],barrel:steel,fittings:brass,bands:[.3,.55,.78],fore:.93,bolt:'straight',bayonet:[.46,'socket']},
   tanegashima:{long:1.3,butt:.24,cal:.012,match:true,barrel:gun,fittings:brass,bands:[],pipes:[.4,.75],fore:.97,wood:['#5a2c1a','wood']},
@@ -75,7 +77,7 @@ function firearm(k,o,sling){
     else{tube([[.018,.004,.025],[.008,.024,.026],[.02,.044,.025],[.036,.042,.024]],[[.0065,.004],[.005,.004],[.005,.004],[.007,.004]],steel,{n:7});if(o.cap)ball([.036,.03,.022],[.007,.007,.006],steel,{n:8});else{for(const y of [.036,.047])box([.043,y,.024],[.02,.0032,.013],steel,[0,0,-.12]);box([.052,.0415,.024],[.016,.006,.01],['#5d564b','iron']);bar([.043,.03,.024],[.043,.058,.024],.0022,steel,.0022,6);tube([[.083,.014,.024],[.074,.028,.024],[.077,.045,.0235]],[[.009,.0025],[.009,.0025],[.007,.002]],steel,{n:6,steps:3,across:[0,0,1]});tube([[.095,-.002,.0235],[.075,-.004,.0245],[.06,.002,.0235]],[.0022,.0026,.002],steel,{n:5})}}
     tube([[.055,.011,.026],[.07,.007,.029],[.088,.011,.026]],[[.006,.003],[.009,.004],[.006,.003]],fit,{n:7,steps:2})
     for(const x of [-.03,.06])ball([x,0,-.0185],[.006,.006,.002],fit,{n:7});loft([[-.035,.0015],[.05,.0015]].map(([x,h])=>[[x,-h,-.0175],[x,h,-.0175],[x,h,-.0192],[x,-h,-.0192]]),fit)
-    bar([.2,-.0195,0],[end-.012,-.009,0],.0036,steel,.0034,6);turned([[0,0],[0,.0055],[.014,.0045],[.014,0]],steel,{centre:[end-.022,-.009,0],n:8});ball([end-.05,.026,0],[.006,.003,.0018],brass,{n:6})
+    if(o.name!=='sharps'){bar([.2,-.0195,0],[end-.012,-.009,0],.0036,steel,.0034,6);turned([[0,0],[0,.0055],[.014,.0045],[.014,0]],steel,{centre:[end-.022,-.009,0],n:8})}ball([end-.05,.026,0],[.006,.003,.0018],brass,{n:6})
     if(o.patchbox)pad([-.2,-.026,.0195],[.1,.03,.004],brass,[0,0,.12],.004)
   }else{
     const back=o.bolt==='rear'?-.03:0,B=gun
@@ -110,11 +112,12 @@ function firearm(k,o,sling){
 
 /** Draws a weapon that the hands hold at two places. sling: true or its look, act: what it does in a fight, thrust or cast. */
 export function weapon(k,kind,hand,other,sling,act,pull=1){
-  const {bar,box,tube,ball,turned,frame,pad,ring}=k,u=other.map((v,i)=>v-hand[i]),far=Math.hypot(...u),along=d=>hand.map((v,i)=>v+u[i]/far*d)
+  const {bar,box,tube,ball,turned,frame,pad,ring,loft}=k,u=other.map((v,i)=>v-hand[i]),far=Math.hypot(...u),along=d=>hand.map((v,i)=>v+u[i]/far*d)
   // The hands hold the weapon at two places. It is drawn lying along x, with the first hand at the origin and its upper side to the sky or the front.
   const held=draw=>frame(hand,u,[.6,1,0],act==='thrust'?()=>k.thrusts(kind==='eagle'||kind==='iklwa'?.2:.36,draw):act==='cast'&&kind!=='sling'?()=>k.darts(kind==='stickgrenade'?'bomb':'spear',draw):draw),shaft=(back,front,r,look=ash)=>bar([-back,0,0],[front,0,0],r,look,r*.85,10)
   const grip=(from,to,r,look)=>turned([[from,0],[from,r*.8],[(from+to)/2,r],[to,r*.85],[to,0]],look,{n:12}),wound=(from,to,r,n=7)=>{for(let i=0;i<n;i++)ring([from+(to-from)*(i+.5)/n,0,0],r,.0016,brass,[0,Math.PI/2,0],12)}
   const guard=()=>tube([[-.05,-.002,0],[-.01,-.052,0],[.05,-.055,0],[.085,-.012,0]],[.0045,.005,.006,.006],brass,{n:7})
+  const pennant=(top,below)=>{for(const s of [1,-1])k.loft(Array.from({length:9},(_,i)=>{const t=i/8,x=1.6-t*.62,z=.03*Math.sin(t*8)*t,w=.17,tip=t>.6?(t-.6)/.4*.14:0;return [[x,s*w,z],[x,s*(.002+tip),z],[x,s*(.002+tip),z+.002],[x,s*w,z+.002]]}),[s>0?top:below,'cloth'])}
   const wood0=walnut,cloth2=c=>[c,'cloth'],loft2=(rows,look)=>k.loft(rows.map(([x,h,w])=>slice(x,0,h,w)),look,{smooth:true})
   const kinds={
     spear(){shaft(1,1.3,.013);point(k,1.3,.26,.026);turned([[-1.14,.001],[-1.06,.012],[-.98,.015],[-.98,0]],bronze,{n:12});for(const x of [-.05,.0,.05,.1])ring([x,0,0],.0145,.003,hide,[0,Math.PI/2,0],12)},
@@ -162,6 +165,18 @@ export function weapon(k,kind,hand,other,sling,act,pull=1){
     lmg(){held(()=>{tube([[-.36,-.06,0],[-.22,-.04,0],[-.08,-.01,0]],[[.021,.06],[.02,.04],[.017,.024]],walnut,{n:14});k.pad([.08,.005,0],[.34,.052,.036],gun,[],.006);bar([.25,.02,0],[.82,.02,0],.0145,gun,.011,16);for(let i=0;i<8;i++)ring([.27+i*.022,.02,0],.0165,.0022,gun,[0,Math.PI/2,0],16);turned([[.8,.011],[.88,.021],[.88,0]],gun,{centre:[0,.02,0]});bar([.25,-.012,0],[.7,-.012,0],.009,gun,.009,10);k.muzzle([.88,.02,0],.0077,'burst','lmg');tube([[.1,.03,0],[.115,.12,0],[.16,.21,0]],[[.0115,.034],[.0115,.034],[.0115,.032]],gun,{n:4});for(const s of [-1,1]){bar([.68,-.0,0],[.74,-.24,.12*s],.006,gun,.006,8);ball([.74,-.245,.12*s],[.022,.006,.014],gun,{n:8})}tube([[-.03,-.02,0],[-.05,-.06,0],[-.06,-.1,0]],[[.013,.018],[.014,.017],[.013,.016]],walnut,{n:12});tube([[.2,.05,0],[.24,.095,0],[.3,.09,0]],[.007,.008,.007],walnut,{n:8})})},
     stickgrenade(){held(()=>{bar([-.1,0,0],[.2,0,0],.0125,ash,.0115,14);turned([[.2,0],[.2,.02],[.21,.0345],[.31,.0345],[.316,.03],[.316,0]],gun,{n:24});turned([[-.115,0],[-.115,.014],[-.095,.014],[-.095,0]],gun,{n:14});box([.26,.036,0],[.07,.004,.012],steel)})},
     kukri(){held(()=>{grip(-.06,.055,.015,walnut);ring([0,0,0],.015,.002,brass,[0,Math.PI/2,0],12);box([.06,0,0],[.012,.034,.02],brass);blade(k,[[.06,.014,0],[.16,.015,.004],[.22,.021,-.01],[.3,.027,-.03],[.37,.018,-.05],[.42,.0008,-.066]],.005)})},
+    // The curved sword of the Iberians, sharp on the inside
+    falcata(){grip(-.05,.05,.014,['#3a2a1e','leather']);tube([[-.05,-.012,0],[-.075,-.022,0],[-.07,-.045,0]],[.013,.013,.006],steel,{n:8,steps:3});box([.058,0,0],[.012,.044,.02],steel);blade(k,[[.06,.017,.002],[.18,.0165,.012],[.3,.02,.008],[.42,.0265,-.01],[.52,.02,-.028],[.6,.0008,-.05]],.0045)},
+    // The light battle-axe of the Sacae
+    sagaris(){shaft(.18,.52,.0125);for(let i=0;i<4;i++)ring([-.08+i*.04,0,0],.0128,.0025,hide,[0,Math.PI/2,0],10);k.loft([[.012,.022,.013],[-.04,.024,.006],[-.09,.042,.0025],[-.1,.046,.0006]].map(([y,w,t])=>[[.47-w,y,-t],[.47+w,y,-t],[.47+w,y,t],[.47-w,y,t]]),bronze);tube([[.47,.01,0],[.475,.06,0],[.455,.12,0]],[.011,.007,.0008],bronze,{n:8,steps:3})},
+    // Lances with a pennant of two colours
+    uhlan(){kinds.lance();pennant('#e9e5da','#1b1b1d')},
+    uhlanaustrian(){kinds.lance();pennant('#1b1b1d','#d9b04a')},
+    // The rammer of the gunners, with the sponge at its other end
+    rammer(){shaft(.95,1.0,.0155);turned([[1.0,0],[1.0,.045],[1.02,.05],[1.12,.05],[1.13,.044],[1.13,0]],ash,{n:20});turned([[-1.16,0],[-1.155,.045],[-1.0,.052],[-.95,.04],[-.945,0]],['#b9ad95','fur'],{n:20})},
+    sten(){held(()=>{bar([-.12,.018,0],[.2,.018,0],.0185,gun,.0185,16);bar([.2,.018,0],[.3,.018,0],.021,gun,.021,14);for(let i=0;i<4;i++)for(const s of [-1,1])ball([.215+i*.022,.02,.0205*s],[.007,.006,.002],dark,{n:7});bar([.3,.018,0],[.39,.018,0],.0085,gun,.0085,12);tube([[-.42,-.05,0],[-.3,-.03,0],[-.13,.002,0]],[[.05,.018],[.034,.018],[.02,.016]],walnut,{n:12,across:[0,0,1]});tube([[-.03,-.01,0],[-.05,-.055,0],[-.06,-.1,0]],[[.014,.019],[.014,.018],[.014,.017]],walnut,{n:12});pad([.13,.016,-.03],[.05,.036,.05],gun,[],.005);pad([.13,.016,-.14],[.034,.018,.2],gun,[],.003);tube([[-.02,-.012,0],[.0,-.04,0],[.05,-.036,0],[.055,-.004,0]],[.0025,.0025,.0025,.0025],gun,{n:5});box([.37,.04,0],[.006,.022,.003],gun);k.muzzle([.39,.018,0],.009,'burst','sten')})},
+    // The machine gun 42 with its belt and bipod
+    mg42(){held(()=>{tube([[-.4,-.02,0],[-.28,-.012,0],[-.14,.012,0]],[[.055,.02],[.036,.02],[.024,.02]],['#3a2017','rubber'],{n:12,across:[0,0,1]});pad([.04,.016,0],[.34,.06,.05],gun,[],.006);pad([.03,.053,0],[.22,.018,.052],gun,[],.006);loft([slice(.2,.018,.03,.026),slice(.68,.018,.028,.025)],gun);for(let i=0;i<7;i++)for(const s of [-1,1])box([.25+i*.06,.026,.0255*s],[.04,.012,.004],dark);bar([.68,.018,0],[.75,.018,0],.02,gun,.015,14);tube([[-.04,-.01,0],[-.065,-.055,0],[-.075,-.1,0]],[[.014,.019],[.014,.018],[.014,.017]],['#3a2017','rubber'],{n:12});for(const s of [-1,1]){bar([.6,-.01,0],[.64,-.25,.13*s],.006,gun,.006,8);ball([.64,-.255,.13*s],[.02,.006,.014],gun,{n:8})}for(let i=0;i<11;i++){const q=i/10,y=.03-.2*q**1.5,z=-.035-.05*Math.sin(q*2);bar([.03,y,z],[.095,y,z],.0055,brass,.003,7)}box([.62,.055,0],[.006,.03,.003],gun);k.muzzle([.75,.018,0],.0079,'burst','mg42')})},
     staff(){held(()=>{tube([[-.35,0,0],[-.1,.008,0],[.15,-.005,0],[.45,.002,0]],[.013,.015,.013,.015],['#6b4a2b','wood'],{n:9,relief:(u,w)=>.0025*Math.sin(u*31)*Math.sin(u*31)});ball([-.36,0,0],.024,['#6b4a2b','wood'])})},
     eagle(){held(()=>{shaft(1.15,1.05,.016);bar([-1.27,0,0],[-1.15,0,0],.002,bronze,.016,10);for(const x of [.35,.55,.75]){turned([[x-.008,.018],[x-.008,.07],[x+.008,.07],[x+.008,.018]],['#e0b64a','metal'],{n:30});turned([[x-.012,0],[x-.012,.03],[x+.012,.03],[x+.012,0]],bronze,{n:20})}})
       const e=along(1.05),g=['#e0b64a','metal'],feathers=(u,w)=>.004*Math.sin(u*40+w*2)
@@ -180,6 +195,6 @@ export function weapon(k,kind,hand,other,sling,act,pull=1){
     sling(){const e=[hand[0]-.5,hand[1]+.33,hand[2]+.05];for(const d of [-.012,.012])tube([[hand[0],hand[1]+d,hand[2]],[hand[0]-.22,hand[1]+.2+d,hand[2]+.06],[e[0],e[1]+d,e[2]]],[.0035,.0035,.0035],hide,{n:7,steps:7});tube([[e[0]+.05,e[1],e[2]],[e[0]-.01,e[1]-.024,e[2]],[e[0]-.07,e[1]+.005,e[2]]],[[.012,.006],[.028,.006],[.012,.006]],hide,{n:10});k.darts('stone',()=>ball([e[0]-.01,e[1]+.004,e[2]],[.03,.02,.02],['#77777a','iron']))}
   }
   if(arms[kind])return held(()=>firearm(k,{...arms[kind],name:kind},sling))
-  ;['spear','sarissa','lance','pike','javelin','dart','pilum','sword','sabre','straight','iklwa','axe','katana','longpike','kopia','khopesh','longsword','falx','halberd','poleaxe','macuahuitl'].includes(kind)?held(kinds[kind]):kinds[kind]()
+  ;['spear','sarissa','lance','pike','javelin','dart','pilum','sword','sabre','straight','iklwa','axe','katana','longpike','kopia','khopesh','longsword','falx','halberd','poleaxe','macuahuitl','falcata','sagaris','uhlan','uhlanaustrian','rammer'].includes(kind)?held(kinds[kind]):kinds[kind]()
 }
 

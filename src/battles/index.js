@@ -253,9 +253,6 @@ const here=(lon,lat)=>([x,y])=>Math.hypot((x-lon)*.65,y-lat)<.06
 export const battleOf=([year,,,kind,,lon,lat])=>kind==='b'||kind==='w'?battles.find(b=>b.year===year&&[b.at,...b.near||[]].some(here(lon,lat))):undefined
 export const phaseOf=(battle,[,,,,,lon,lat])=>battle.near?.find(here(lon,lat))?.[2]
 
-// Battles without a model of their own in the register.
-export const unarmed=new Set(['marathon','shiloh','wilderness'])
-
 export async function loadBattle(id){
   const {default:data}=await import(`./${id}.js`),{sea}=data,{year}=battles.find(b=>b.id===id)
   // Warships under sail get the hull of their navy and time.

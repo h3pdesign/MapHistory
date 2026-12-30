@@ -14,6 +14,7 @@ import {growth} from './battleGrowth.js'
 import {works} from './battleWorks.js'
 import {troops} from './battleTroops.js'
 import {onBridge,ranks} from './battles/ranks.js'
+import {dressesOf} from './battles/unitLooks.js'
 import {flyingArrows} from './battleArrows.js'
 import {battleBanners} from './battleBanners.js'
 import {sceneOf,skyOf,airAt} from './battles/scenes.js'
@@ -178,11 +179,12 @@ export async function battleTerrain(host,image,refresh,battle,entry,play){
   }
 
   const kinds=new Set(),boats=units.some(([, type])=>type==='Ships')
-  for(const [army,type] of units){
-    kinds.add(type==='Cavalry'?'horse'+army:type==='Armour'?'tank':type==='Ships'?'ship':(type==='Archers'?'bow':'foot')+army)
+  const wardrobe=dressesOf(battle.id,units,look.dress,colours.length)
+  units.forEach(([, type],i)=>{
+    for(const w of wardrobe.worn[i])kinds.add(type==='Cavalry'?'horse'+w:type==='Armour'?'tank':type==='Ships'?'ship':(type==='Archers'?'bow':'foot')+w)
     if(boats)kinds.add('boat')
-  }
-  const banners=entry.year>1900?null:battleBanners(scene,shared,battle.id,units),men=troops(scene,shared,{colours,dress:look.dress,kinds,phone,bare:true}),armament=guns.length?battleGuns(scene,guns.map(g=>g[1])):null
+  })
+  const banners=entry.year>1900?null:battleBanners(scene,shared,battle.id,units),men=troops(scene,shared,{colours:wardrobe.armies.map(a=>colours[a]),dress:wardrobe.dress,kinds,phone,bare:true}),armament=guns.length?battleGuns(scene,guns.map(g=>g[1])):null
   const smoke=seaSmoke(scene,light,phone?1100:2600),sky=weather(scene,light,phone?800:1400),arrows=units.some(([, type])=>type==='Archers')?flyingArrows(scene,phone):null
 
   const camera=new T.PerspectiveCamera(30,1,1,12000),controls=new OrbitControls(camera,canvas)
@@ -219,7 +221,7 @@ export async function battleTerrain(host,image,refresh,battle,entry,play){
   // What each unit shows: its figures walk to their places in the formation, so that lines form and break up.
   const view=units.map(([army,type],i)=>{
     const n=type==='Ships'?2:type==='Armour'?5:type==='Artillery'?5:type==='Cavalry'?phone?10:16:phone?24:36
-    return {army,type,n,yaw:null,at:Array.from({length:n},()=>[0,0,0]),step:i*1.7,aim:0,pace:0,salvo:1+i*.37%3,seen:0,shape:'',gun:guns.findIndex(g=>g[0]===i),kick:0}
+    return {army,type,n,worn:wardrobe.worn[i],yaw:null,at:Array.from({length:n},()=>[0,0,0]),step:i*1.7,aim:0,pace:0,salvo:1+i*.37%3,seen:0,shape:'',gun:guns.findIndex(g=>g[0]===i),kick:0}
   })
   const random=Math.random,turned=(from,to,k)=>from+(((to-from)%(2*Math.PI)+3*Math.PI)%(2*Math.PI)-Math.PI)*k
   const frustum=new T.Frustum(),toClip=new T.Matrix4(),ball=new T.Sphere(),dry=!look.snow&&['summer','desert'].includes(look.season),modern=entry.year>1900,old=!!look.old
@@ -267,13 +269,13 @@ export async function battleTerrain(host,image,refresh,battle,entry,play){
         const pace=Math.max(v.pace,Math.min(1,hurry*2)*(go<1?1:0)),yaw=v.yaw+p[2]
         if(foot&&!wet&&(shape==='square'||shape==='open'||p[0]>=places[0][0]-.3))v.front.push([px,pz,yaw])
         if(!inView)continue
-        const bears=k===(v.type==='Cavalry'?Math.floor(n/2):shape==='line'?Math.ceil(n/3)+5:shape==='column'?3:shape==='file'?4:shape==='block'?Math.floor(n/2):-1)&&!modern&&!bows&&!wet&&shape!=='square',flag=foot&&bears&&look.dress[v.army]?.flags!==false
+        const bears=k===(v.type==='Cavalry'?Math.floor(n/2):shape==='line'?Math.ceil(n/3)+5:shape==='column'?3:shape==='file'?4:shape==='block'?Math.floor(n/2):-1)&&!modern&&!bows&&!wet&&shape!=='square',wears=v.worn[Math.floor(k*v.worn.length/n)],flag=foot&&bears&&look.dress[v.army]?.flags!==false
         if(bears&&banners){const c=Math.cos(yaw),s=Math.sin(yaw),tall=scale*v.seen,a=v.type==='Cavalry'?.05:.1,b=v.type==='Cavalry'?.17:.03;banners.put(i,px+(c*a-s*b)*tall,pz+(s*a+c*b)*tall,tall,v.type==='Cavalry')}
-        const pike=look.dress[v.army]?.pikes&&k%8>1&&k%8<7
-        const kind=v.type==='Ships'?'ship':wet?'boat':v.type==='Armour'?'tank':v.type==='Cavalry'?'horse'+v.army+(k*5+i)%3:flag?'flag'+v.army:bows?'bow'+v.army:pike&&foot?'pike'+v.army:'foot'+v.army
+        const pike=wardrobe.dress[wears].pikes&&k%8>1&&k%8<7
+        const kind=v.type==='Ships'?'ship':wet?'boat':v.type==='Armour'?'tank':v.type==='Cavalry'?'horse'+wears+(k*5+i)%3:flag?'flag'+wears:bows?'bow'+wears:pike&&foot?'pike'+wears:'foot'+wears
         // A rank does not fall down to its aim in the same instant.
         const ready=v.type==='Artillery'?0:clamp(v.aim*1.6-seed*.6)
-        men.put(kind,level,v.army,px,pz,yaw,(v.type==='Artillery'?gun/3.3:scale)*v.seen,v.step+(shape==='open'||v.type==='Cavalry'?seed*6.28:(k%2)*.12),wet||v.type==='Ships'||v.type==='Armour'?0:pace,ready,seed)
+        men.put(kind,level,wears,px,pz,yaw,(v.type==='Artillery'?gun/3.3:scale)*v.seen,v.step+(shape==='open'||v.type==='Cavalry'?seed*6.28:(k%2)*.12),wet||v.type==='Ships'||v.type==='Armour'?0:pace,ready,seed)
       }
       v.shape=shape
       if(v.gun>=0){v.kick=Math.max(0,v.kick-dt*1.4);armament.put(v.gun,here.set(x,y,z),v.yaw,gun*v.seen,v.kick*v.kick,steps[step].plain||gunPx<36?2:inView&&gunPx>95&&!phone?0:1)}

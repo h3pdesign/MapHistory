@@ -1,7 +1,7 @@
 // The army units with their facts. Texts are [English, German]. Dress and formation of the models: unitForms.js.
 // strength is given only where a source gives it. k: greek, roman, ancient, medieval, foot or horse. y and z: years shown.
-const unit=(id,k,c,name,years,a,type,facts,text,see,links={})=>({id,k,c,n:name,y:years[0],...years[1]&&{z:years[1]},a,type,facts,text,see,...links})
-const foot=['Infantry','Infanterie'],horse=['Cavalry','Kavallerie']
+export const unit=(id,k,c,name,years,a,type,facts,text,see,links={})=>({id,k,c,n:name,y:years[0],...years[1]&&{z:years[1]},a,type,facts,text,see,...links})
+export const foot=['Infantry','Infanterie'],horse=['Cavalry','Kavallerie']
 export const units=[
   // The Greek world
   unit('hoplite-athens','greek','greece',['Athenian hoplite','Athener Hoplit'],[-431,-404],'üG',['Heavy infantry','Schwere Infanterie'],
