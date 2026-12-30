@@ -1,6 +1,8 @@
 // The sounds of muskets, rifles and automatic arms, worked out sample by sample. src/gunSound.js plays them. A cannon pushes the air for a
 // hundredth of a second, a musket for two thousandths, a rifle for less than one: that, not the bass, keeps them apart on the small loudspeaker of a phone.
 
+import {armShot,has,lay,strike} from './recorded.js'
+
 /** kind: how it is loaded and fired, work: what is heard after the shot, rate: shots a minute, rounds: how many in one go. */
 const flint={kind:'flint'},match={kind:'match'},cap={kind:'cap'},bolt={kind:'rifle',work:'bolt',rounds:2,rate:31},semi={kind:'rifle',work:'action',rounds:3,rate:110}
 export const smallArms={
@@ -65,8 +67,15 @@ export function level(d,most){let peak=0;for(const v of d)peak=Math.max(peak,Mat
 export const lockTime={match:.13,flint:.075,flintrifle:.07,cap:.012}
 export const armKinds=Object.keys(shots)
 /** One shot of a kind. early: seconds until the bang itself, after lock and pan. */
-export function shotOf(kind,rate,seed=1){const s=sheet(rate,.85,seed),early=shots[kind](s);return {data:level(s.d,.95),early}}
-export function workOf(kind,rate,seed=1){const s=sheet(rate,.6,seed);works[kind](s);return level(s.d,.3)}
+export function shotOf(kind,rate,seed=1){
+  const early=lockTime[kind]||0,data=armShot(kind,rate,seed,early)
+  if(data)return {data,early}
+  const s=sheet(rate,.85,seed);shots[kind](s);return {data:level(s.d,.95),early}
+}
+export function workOf(kind,rate,seed=1){
+  if(has('bolt')){const d=new Float32Array(Math.ceil(rate*.7));lay(d,'bolt',0,1,{seed,to:rate,tune:kind==='action'?1.25:1});return strike(d,.07,rate)}
+  const s=sheet(rate,.6,seed);works[kind](s);return level(s.d,.3)
+}
 
 /** The small arms of a year in a battle: which kinds, how many in two seconds, and whether they fire in volleys. */
 export const linesOf=year=>year<1650?[['match'],34,true]:year<1845?[['flint'],46,true]:year<1866?[['cap'],40,true]:year<1889?[['powder'],34,false]:year<1915?[['rifle'],22,false]:year<1939?[['rifle','rifle','auto'],15,false,520]:[['rifle','carbine','pistol','auto'],14,false,700]

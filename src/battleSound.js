@@ -1,6 +1,9 @@
 import {modelBore} from './artillerySound.js'
-import {gunSound} from './gunSound.js'
+import {gunSound,prepareGuns} from './gunSound.js'
 import {battery,poundsOf} from './shipCannon.js'
+import {has,loopOf} from './recorded.js'
+import {prepare} from './recordingFiles.js'
+import {rate as sampled} from './soundTools.js'
 
 const clamp=(v,a,b)=>Math.max(a,Math.min(b,v))
 /** Bore in metres from the model. Fall back to the class only for unnamed weapons. */
@@ -13,20 +16,22 @@ export function calibreOf(type,model,year){
  * so that a battle of a hundred ships stays a rumble with single shots in it.
  */
 export function battleSound({year,sea=false}){
+  if(gunSound.on)prepareGuns()
   const {make,lock}=battery({year,count:60})(0),sail=sea&&year<1862,black=year<1892,ends=[],passing=new Map()
   let motor=null
   let on=false,wash=null,recent=0
   function water(){
-    const {audio,master}=gunSound.out(),noise=gunSound.rumble(),mix=audio.createGain(),now=audio.currentTime
+    const {audio,master}=gunSound.out(),real=loopOf('sea','sea'),noise=real?audio.createBuffer(1,real.length,sampled):gunSound.rumble(),mix=audio.createGain(),now=audio.currentTime
     mix.gain.setValueAtTime(0,now);mix.gain.linearRampToValueAtTime(1,now+.65);mix.connect(master)
+    if(real)noise.copyToChannel(real,0)
     // Swell and breaking water arrive on different sides. Offset the loops,
     // playback rates and swells so the same four seconds never repeat in sync.
-    const layers=[[-.48,.88,105,560,.21,.091],[.52,1.14,240,1450,.16,.137]].map(([pan,rate,low,high,volume,hz])=>{
+    const layers=(real?[[-.48,.93,40,5200,.34,.031],[.52,1.06,60,9000,.3,.047]]:[[-.48,.88,105,560,.21,.091],[.52,1.14,240,1450,.16,.137]]).map(([pan,rate,low,high,volume,hz])=>{
       const source=audio.createBufferSource(),wash=audio.createBiquadFilter(),bass=audio.createBiquadFilter()
       const slow=audio.createOscillator(),depth=audio.createGain(),level=audio.createGain()
       source.buffer=noise;source.loop=true;source.playbackRate.value=rate
       bass.type='highpass';bass.frequency.value=low;wash.frequency.value=high
-      slow.frequency.value=hz;depth.gain.value=volume*.58;level.gain.value=volume
+      slow.frequency.value=hz;depth.gain.value=volume*(real?.2:.58);level.gain.value=volume
       slow.connect(depth).connect(level.gain)
       source.connect(bass).connect(wash).connect(level)
       if(audio.createStereoPanner){
@@ -57,7 +62,11 @@ export function battleSound({year,sea=false}){
     /** Has to follow the press of a button. waves is true while the sea itself is seen. */
     start(waves=sea){
       on=gunSound.ready()
-      if(on&&waves)wash??=water()
+      if(on&&waves){
+        wash??=water()
+        // The recorded sea takes over as soon as it is there.
+        if(!has('sea'))prepare(['sea']).then(()=>{if(on&&wash&&has('sea')){wash.stop();wash=water()}})
+      }
       else{wash?.stop();wash=null;quiet()}
     },
     stop(){if(!on)return;on=false;gunSound.hush();quiet();wash?.stop();wash=null},

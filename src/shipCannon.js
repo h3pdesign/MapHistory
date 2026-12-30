@@ -1,3 +1,4 @@
+import {cannonOf} from './recorded.js'
 import {level,sheet} from './smallArms.js'
 
 // The guns of ships under sail, worked out shot by shot. src/gunSound.js plays them. The charge of powder decides how long the blast lasts, how deep the
@@ -15,6 +16,8 @@ export const cannonRate=32000
  * lock: match, flint or cap. The same guns with another seed differ as two shots of one gun do.
  */
 export function cannonShot({pounds,make='long',lock='match'},seed=1){
+  const real=cannonOf(pounds,seed*31+Math.round(pounds*100),{short:make==='carronade',old:make==='forged',bronze:make==='bronze',early:fuse[lock]})
+  if(real)return real
   // Blend the usual charge into a smaller share for the heaviest long guns.
   // Keep bore separate: a short gun still has a large hollow muzzle.
   const bore=clamp(Math.cbrt(pounds/32),.30,2.1)

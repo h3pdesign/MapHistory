@@ -1,4 +1,6 @@
 import {TAU,rate,clamp,mix,dice,low,high,band,noise,add,each,level,knock,tone} from '../soundTools.js'
+import {has,lay,loopOf,strike} from '../recorded.js'
+import {recordings} from '../recordings.js'
 
 // The sound of trains, worked out from the data in src/motors.js like that of all other engines: the beats of the steam in the chimney, the clank of the rods,
 // the hum of electric motors, wheels on rails with or without joints, and the whistle or horn before the start. Diesel engines come from src/motorSound.js.
@@ -6,12 +8,16 @@ const swells=(d,beats,sharp)=>each(d,p=>.25+.75*Math.max(0,Math.cos(TAU*beats*p)
 /** Exhaust beats at turns a second: beats to a turn, big from 0 to 1, twin for two engines under one boiler that fall in and out of step. */
 function chuffs({turns,beats,big=.5,twin},name){
   const roll=dice(name+'chuff'),own=Array.from({length:beats},()=>.78+roll()*.44),rounds=Math.max(twin?12:4,Math.round(4*turns)),n=Math.round(rounds/turns*rate),seconds=n/rate,d=new Float32Array(n),puff=new Float32Array(n),long=clamp(.62/turns/beats,.045,.2)
+  const real=has('chuff')
   // The second engine makes one turn more or less in the loop, so the beats drift apart and meet again.
   for(const [engine,count] of twin?[[0,rounds],[1,rounds+1]]:[[0,rounds]])for(let r=0;r<count;r++)for(let b=0;b<beats;b++){
     const t=((r+(b+(roll()-.5)*.05)/beats)/count*seconds+seconds)%seconds,loud=own[b]*(engine?.85:1)*(.92+roll()*.16),from=Math.floor(t*rate),end=Math.floor(long*4*rate)
+    // Single beats of a real locomotive, each at its moment, so that wheels and smoke stay in step with them.
+    if(real){lay(d,'chuff',t,loud,{seed:roll()*99,tune:mix(1.25,.8,big)*(.97+roll()*.06),long:Math.min(1.4/turns/beats,.9),round:true});continue}
     knock(d,t,mix(128,68,big),long*.5,loud,{soft:.004,hiss:.35,roll,drop:.25})
     for(let i=0;i<end;i++){const s=i/rate;puff[(from+i)%n]+=(roll()*2-1)*loud*Math.min(1,s/.006)*Math.exp(-s/long)}
   }
+  if(real)return level(d)
   const bark=band(puff.slice(),mix(760,430,big),.8),air=high(low(puff,3600),900)
   level(d);add(d,level(bark),1);add(d,level(air),.42)
   // Rods and crossheads knock at the ends of their stroke.
@@ -22,6 +28,8 @@ function chuffs({turns,beats,big=.5,twin},name){
 }
 /** The engine at rest: water that boils, leaking steam and, from the 1880s on, the pump that makes the air for the brakes. */
 function simmer({pump,big=.5},name){
+  const real=loopOf('simmer',name,mix(1.15,.9,big))
+  if(real)return real
   const roll=dice(name+'simmer'),n=rate*6,d=low(noise(n,roll),mix(420,260,big)),steam=high(low(noise(n,roll),5200),1500)
   each(d,p=>1+.3*Math.sin(TAU*2*p)+.2*Math.sin(TAU*5*p+1));each(steam,p=>.6+.4*Math.sin(TAU*3*p+2))
   level(d);add(d,level(steam),.5)
@@ -30,6 +38,9 @@ function simmer({pump,big=.5},name){
 }
 /** Wheels on rails at pace metres a second. joints: rails of so many metres that are bolted together, or none where they are welded. */
 export function wheels({pace,joints},name){
+  // Welded rails have no knocks, so only bolted ones are heard as they were recorded.
+  const real=joints&&loopOf('rails',name,clamp((pace/14)**.35,.75,1.35))
+  if(real)return real
   const roll=dice(name+'rail'),fast=clamp(pace/70,.1,1),lengths=joints?Math.max(3,Math.round(pace*5/joints)):0,n=joints?Math.round(lengths*joints/pace*rate):rate*5,seconds=n/rate,d=low(noise(n,roll),mix(190,420,fast)),sing=band(noise(n,roll),mix(560,1150,fast),1.1),wind=high(low(noise(n,roll),2600),500)
   level(d);swells(sing,3,1);add(d,level(sing),.3);add(d,level(wind),fast*.7)
   if(joints){
@@ -59,6 +70,11 @@ export function railLoops(m,name,put){
 /** Whistle or horn before the start. cry is a list of tones in hertz that sound together; a list in the list sounds after the one before. */
 export function cryOf(m,name){
   if(!m.cry)return
+  const file=m.power==='steam'?'whistle':'air-horn',first=[m.cry].flat(2)[0]
+  if(has(file)){
+    const tune=clamp(first/recordings[file].hz,.7,1.45),d=new Float32Array(Math.ceil(rate*4.5/Math.max(1,tune)))
+    lay(d,file,0,1,{seed:dice(name)()*9,tune});return strike(d,.16)
+  }
   const roll=dice(name+'cry'),steam=m.power==='steam',calls=Array.isArray(m.cry[0])?m.cry:[m.cry],long=calls.length>1?.55:steam?1.15:.9,d=new Float32Array(Math.ceil((calls.length*long+.7)*rate))
   calls.forEach((tones,c)=>{
     const from=Math.floor(c*long*rate),n=Math.floor((long+.12)*rate),breath=steam?band(noise(n,roll),Math.min(5000,tones[0]*2.4),.5):null

@@ -209,7 +209,7 @@ The app has no API keys. Imports and annotations live in the current tab until a
 | [Discovering the World](docs/expeditions.md) | The expedition archive, its charts, and the voyages of Cook and Forster |
 | [Battles](docs/battles.md) | Plans, terrain, sources, and how to add a battle |
 | [Ships in the register](docs/ships.md) | Models, facts and stories of all ships, and how to add one |
-| [Sounds of the vehicles](docs/sounds.md) | How engines, screws, sails and guns are made in the browser, with sources and limits |
+| [Sounds of the vehicles](docs/sounds.md) | How engines, screws, sails and guns are made from recordings, with sources and limits |
 | [Famous cars](docs/cars.md) | The cars of the register, how to add one, and how sure the models are |
 | [Tanks, guns and soldiers](docs/armies.md) | Models of land forces in the register, and the comparison of the armies, with sources and limits |
 | [Trains](docs/trains.md) | Models, facts and sound of famous trains, how to add one, sources and limits |
@@ -247,6 +247,7 @@ The main sources are:
 | [Wikidata](https://www.wikidata.org) | Houses of the [Christian monastic orders](docs/historical-maps.md#christian-monastic-orders), towns of the [Hanseatic League](docs/historical-maps.md#hanseatic-league), sites of [Malta](docs/historical-maps.md#malta) | [CC0](https://creativecommons.org/publicdomain/zero/1.0/) |
 | [Wikidata](https://www.wikidata.org) | People and dates of the [rulers and family trees](docs/history-of-the-world.md#rulers-and-family-trees) and of the [consuls and emperors of Rome](docs/historical-maps.md#consuls-and-emperors-of-rome), museums of [art and music](docs/art-and-music.md) | [CC0](https://creativecommons.org/publicdomain/zero/1.0/) |
 | [Wikimedia Commons](https://commons.wikimedia.org) | Portraits in the [family trees](docs/history-of-the-world.md#rulers-and-family-trees), coins and busts of the [consuls and emperors of Rome](docs/historical-maps.md#consuls-and-emperors-of-rome), pictures of [art and music](docs/art-and-music.md), author and licence shown with each | Public domain, CC0, CC BY and CC BY-SA |
+| [USC Optical Sound Effects Library](https://archive.org/details/SSE_Library_GUNS), [National Park Service](https://www.nps.gov/subjects/sound/gallery.htm), [Work With Sounds](https://www.workwithsounds.eu), Gravity Sound, PDSounds and others | Guns, engines, ships, trains, horses and steps, shortened and changed. See [Recordings](docs/sounds.md#recordings) | CC0, public domain, [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) |
 | [mendeleev](https://pypi.org/project/mendeleev/) by Łukasz Mentel, with values of the CRC Handbook, IUPAC and NUBASE2020 | The values of the [elements](docs/chemistry.md) in the museum of chemistry | MIT |
 | [chemicals](https://pypi.org/project/chemicals/) by Caleb Bell and contributors, with values of the CRC Handbook | Heats and entropies of the [substances](docs/chemistry.md) that visitors combine | MIT |
 | [Cantera](https://cantera.org), with the NASA database of McBride, Gordon and Reno (1993) | Heats and entropies of gases there | BSD 3-Clause |

@@ -1,4 +1,5 @@
 import {cannons,guns} from './land/artillery.js'
+import {cannonOf,gunShot} from './recorded.js'
 import {band,clamp,dice,noise,rate,TAU} from './soundTools.js'
 
 // Read the same dimensions that draw the model. A number in a designation
@@ -17,6 +18,9 @@ export function artilleryShot({cal,black=false,naval=false,speed=0,model},seed=1
   const bore=clamp(modelBore(model)??cal??.12,.01,.55)
   const powder=spec?!!old:black,ratio=spec?spec.barrel/bore:naval?46:30
   const short=old?.howitzer||old?.unicorn||steel?.tilt>=.3&&ratio<32
+  const key=dice([model,bore].join('/'))()*997+seed
+  const real=powder?cannonOf((bore/.053)**3,key,{short}):gunShot(bore*1000,key,{want:.44,sharp:short?.6:naval?.8:1.1,most:naval?5:3.5})
+  if(real)return real
   const reach=clamp((ratio-6)/44,0,1.3),mass=Math.sqrt(bore/.46)
   const snap=short?.46:powder?.66:steel?1:clamp((speed||780)/800,.5,1.35)
   const timbre=dice((model||'')+' barrel'),random=dice([model,bore,seed].join('/'))

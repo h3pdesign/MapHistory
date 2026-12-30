@@ -6,8 +6,11 @@ import {siegeSound} from './siegeSound.js'
 import {shotRate,tankShot} from './tankSound.js'
 import {cannonRate,cannonShot,fuse,loudness} from './shipCannon.js'
 import {effects,onEffects,setEffects} from './effects.js'
+import {gunNeeds,has,lasts,lay,strike,version} from './recorded.js'
+import {prepare} from './recordingFiles.js'
 
-// The noise of guns, made in the browser: the crack of the shot, the push of air, the rumble and its echo over open land. Nothing is loaded.
+// The noise of guns: real recordings (src/recorded.js), placed near or far, left or right, with their echo over open land. Until a recording is there,
+// or where there is none, the shot is worked out in the browser.
 let quiet=true
 function mixEffects(){
   if(!audio)return
@@ -35,6 +38,7 @@ export const gunSound={
       for(const kind of ['pointerup','click'])addEventListener(kind,wake,true)
     }
     wake()
+    prepareGuns()
     if(quiet){quiet=false;mixEffects()}
     return true
   },
@@ -77,6 +81,9 @@ export function wire(context){
   press.connect(master);far.connect(wet).connect(press);master.connect(context.destination)
   wire.to=[press,far]
 }
+let asked=0
+/** Loads the recordings of guns, bows and engines. Called as soon as a model that can shoot is shown, so that the first shot is a real one. */
+export const prepareGuns=()=>{if(performance.now()-asked>20000||!asked){asked=performance.now()||1;return prepare(gunNeeds)}}
 // Distance makes a shot softer, duller and a little later. It is less late than in nature, so that sound and flash still belong together.
 const lag=far=>Math.min(1.1,far/900)
 function place(context,loud,far,pan,wet=1){
@@ -109,6 +116,7 @@ function place(context,loud,far,pan,wet=1){
 }
 /** A sound that was worked out sample by sample, kept for the next time. */
 function kept(context,name,draw,rate=context.sampleRate){
+  name+=' '+version
   if(!made.has(name)){
     const data=draw(rate),b=context.createBuffer(1,data.length,rate)
     b.copyToChannel(data,0)
@@ -121,6 +129,15 @@ function kept(context,name,draw,rate=context.sampleRate){
 function run(context,at,buffer,to,last=true,tune=1){
   const s=context.createBufferSource();s.buffer=buffer;s.playbackRate.value=tune*(.96+Math.random()*.08)
   s.connect(to);s.start(at);if(last)s.onended=()=>to.disconnect()
+}
+// The recording for a sound of src/bowSound.js or src/siegeSound.js: name, tune, seconds, strength
+const handled={arrow:['bow',1,.8,.12],bolt:['bow',.8,.7,.16],hit:['arrow-hit',1,.4,.1],clash:['sword',1,1.2,.13],click:['ratchet',1.1,.12,.06],latch:['ratchet',1.2,.14,.06],snap:['catapult',1,2.2,.3],thud:['thud',.8,1.4,.3]}
+function played(context,t,out,kind,{wood,big}){
+  const h=handled[kind]
+  if(!h||!has(h[0]))return false
+  const [file,tune,long,want]=h,n=any(),pitch=tune*(wood?1.15-.4*big:1)
+  run(context,t,kept(context,`${kind} ${n} ${pitch.toFixed(2)}`,()=>{const d=new Float32Array(Math.ceil(Math.min(long,lasts(file,n,pitch))*rate));lay(d,file,0,1,{seed:n,tune:pitch,long});return strike(d,want)},rate),out)
+  return true
 }
 // Of each sound there are three, so that no shot is quite like the one before.
 const any=()=>1+Math.floor(Math.random()*3)
@@ -160,6 +177,7 @@ export function noise(context,at,{arm,gun,tank,tune=1,cal,model,naval=false,blac
     g.gain.setValueAtTime(0,start);g.gain.linearRampToValueAtTime(level,start+attack);g.gain.exponentialRampToValueAtTime(.0006,start+long)
     s.connect(f).connect(g).connect(out);s.start(start,Math.random()*1.5);s.stop(start+long+.02);return s
   }
+  if(played(context,t,out,wood||cold,{wood,big}))return
   if(wood)return siegeSound(context,t,out,{white,brown},wood,{big,long:lasting})
   if(bowSounds.includes(cold))return bowSound(context,t,out,white,cold)
   if(cold){

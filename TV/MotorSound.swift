@@ -11,12 +11,14 @@ final class MotorSound {
     /// How the loops of a vehicle are played.
     struct Plan:Decodable,Sendable {
         struct Loop:Decodable,Sendable {let copies:Int;let idle,run,slow,fast:Double}
-        struct Horn:Decodable,Sendable {let tones:[Double];let long:Double}
+        struct Horn:Decodable,Sendable {let tones:[Double];let long:Double;let real:Bool}
         /// How slowly it gets going.
         let lag:Double
         let tank:Bool
         let horn:Horn?
         let loops:[Loop]
+        /// The recorded horn, at 32 kHz. Without it the tones are heard.
+        var blast:[Float]?
     }
     /// The id of the vehicle that is heard.
     private(set) var running:String?
@@ -88,6 +90,7 @@ final class MotorMaker: @unchecked Sendable {
     private let queue=DispatchQueue(label:"Motor",qos:.userInitiated)
     // Only for the queue.
     private var code:JSValue?
+    private var asked:Set<String>=[]
 
     /// passing: one loop does for what comes by in a battle, under way and far off.
     func make(_ drive:String,_ name:String,passing:Bool=false) async->(MotorSound.Plan,[[Float]])? {
@@ -99,16 +102,49 @@ final class MotorMaker: @unchecked Sendable {
     func effect(_ kind:String,_ id:String) async->[Float] {
         await withCheckedContinuation { done in
             queue.async { [self] in
-                done.resume(returning:autoreleasepool {samples(script()?.invokeMethod("modelFoley",withArguments:[kind,id]))})
+                done.resume(returning:autoreleasepool {load("foley");return samples(script()?.invokeMethod("modelFoley",withArguments:[kind,id]))})
             }
         }
     }
     func discharge(_ profile:String,_ seed:Int) async->[Float] {
         await withCheckedContinuation { done in
             queue.async { [self] in
-                done.resume(returning:autoreleasepool {samples(script()?.invokeMethod("discharge",withArguments:[profile,seed]))})
+                done.resume(returning:autoreleasepool {load("guns");return samples(script()?.invokeMethod("discharge",withArguments:[profile,seed]))})
             }
         }
+    }
+    /// The recorded sea as a loop, or nothing.
+    func sea() async->[Float] {
+        await withCheckedContinuation { done in
+            queue.async { [self] in
+                done.resume(returning:autoreleasepool {load("sea");return samples(script()?.invokeMethod("sea",withArguments:[]))})
+            }
+        }
+    }
+    /// The small arms of a year, near and far.
+    func rattle(_ year:Int,_ seed:Int) async->[Float] {
+        await withCheckedContinuation { done in
+            queue.async { [self] in
+                done.resume(returning:autoreleasepool {load("guns");return samples(script()?.invokeMethod("rattle",withArguments:[year,seed]))})
+            }
+        }
+    }
+    /// Gives the script the recordings that a sound needs, each once. One that cannot be read stays calculated.
+    private func load(_ kind:String,_ drive:String="") {
+        guard let script=script(),let context=script.context,let js=context.jsGlobalContextRef,
+              let names=script.invokeMethod("wants",withArguments:[kind,drive])?.toArray() as? [String] else {return}
+        for name in names where asked.insert(name).inserted {
+            guard let sound=Self.recording(name),let list=JSObjectMakeTypedArray(js,kJSTypedArrayTypeFloat32Array,sound.count,nil),
+                  let bytes=JSObjectGetTypedArrayBytesPtr(js,list,nil),let value=JSValue(jsValueRef:list,in:context) else {NSLog("Motor: no recording %@",name);continue}
+            sound.withUnsafeBytes { bytes.copyMemory(from:$0.baseAddress!,byteCount:$0.count) }
+            script.invokeMethod("take",withArguments:[name,value])
+        }
+    }
+    private static func recording(_ name:String)->[Float]? {
+        guard let file=try? AVAudioFile(forReading:CollectionFiles.url("sounds/"+name+".mp3")),file.length>0,file.processingFormat.sampleRate==32000,
+              let buffer=AVAudioPCMBuffer(pcmFormat:file.processingFormat,frameCapacity:AVAudioFrameCount(file.length)),
+              (try? file.read(into:buffer)) != nil,buffer.frameLength>0,let data=buffer.floatChannelData?[0] else {return nil}
+        return [Float](UnsafeBufferPointer(start:data,count:Int(buffer.frameLength)))
     }
     private func script()->JSValue? {
         if code==nil {
@@ -126,9 +162,11 @@ final class MotorMaker: @unchecked Sendable {
         return [Float](UnsafeRawBufferPointer(start:bytes,count:count).bindMemory(to:Float.self))
     }
     private func work(_ drive:String,_ name:String,_ passing:Bool)->(MotorSound.Plan,[[Float]])? {
+        load("motor",drive)
         guard let word=try? JSONEncoder().encode(name),let said=script()?.invokeMethod("motor",withArguments:["{\"drive\":\(drive),\"name\":\(String(decoding:word,as:UTF8.self)),\"passing\":\(passing)}"]),said.isString,
-              let plan=try? JSONDecoder().decode(MotorSound.Plan.self,from:Data(said.toString().utf8)) else {return nil}
+              var plan=try? JSONDecoder().decode(MotorSound.Plan.self,from:Data(said.toString().utf8)) else {return nil}
         let samples=plan.loops.indices.map { i in self.samples(code?.invokeMethod("samples",withArguments:[i])) }
+        if plan.horn?.real==true {plan.blast=self.samples(code?.invokeMethod("hornSamples",withArguments:[]))}
         return samples.allSatisfy { !$0.isEmpty } ? (plan,samples):nil
     }
 }
@@ -202,7 +240,7 @@ private final class LoopPlayer: @unchecked Sendable {
         step=Self.made/rate;soft=Float(1-exp(-1/(0.05*rate)))
         let quiet=[(Float,Float)](repeating:(0,0.25),count:samples.count)
         now=quiet;goal=quiet;wanted=OSAllocatedUnfairLock(uncheckedState:quiet)
-        horn=plan.horn.map { Self.horn($0,rate) } ?? []
+        horn=plan.blast.map { Self.stretched($0,Self.made/rate) } ?? plan.horn.map { Self.horn($0,rate) } ?? []
         // Several engines never run at quite the same speed.
         for (i,l) in plan.loops.enumerated() {
             let gain=1/sqrt(Float(max(1,l.copies)))
@@ -245,6 +283,13 @@ private final class LoopPlayer: @unchecked Sendable {
         let far=Float(1-pow(1-Double(soft),Double(count)))
         for i in now.indices {now[i].0+=(goal[i].0-now[i].0)*far;now[i].1+=(goal[i].1-now[i].1)*far}
         for i in 0..<count {out[i]=softPeak(out[i])}
+    }
+    /// The recording at the rate of the loudspeaker.
+    private static func stretched(_ sound:[Float],_ step:Double)->[Float] {
+        (0..<Int(Double(max(1,sound.count)-1)/step)).map { i in
+            let at=Double(i)*step,k=Int(at),part=Float(at-Double(k))
+            return sound[k]+(sound[k+1]-sound[k])*part
+        }
     }
     /// The whistle or horn of a steamer, which rises to its tone and dies away.
     private static func horn(_ h:MotorSound.Plan.Horn,_ rate:Double)->[Float] {
