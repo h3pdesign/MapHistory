@@ -56,10 +56,12 @@ async function body(out,save){
       if((closed[part]||only[part]||form)!==form)continue
       const g=bodyMesh(bytes,row),at=g.attributes.position.array,index=g.index.array,n=at.length/3,count=index.length
       // Muscles have the way of their fibres in place of a colour.
+      const normal=id==='skin'?g.attributes.normal.array:undefined
       let colour
       if(id==='muscles'){grain(g);colour=Array.from(g.attributes.grain.array,v=>Math.round((v+1)*127.5))}
       if(form==='woman'){
-        const [to]=change(g,id)
+        const [to,delta]=change(g,id)
+        if(normal)for(let i=0;i<normal.length;i++)normal[i]+=delta[i]
         // The skin keeps the way back to the measured body, where eyes, lips and nails are drawn. TV/Shaders reads it, see scripts/tv-sea.mjs.
         if(id==='skin')colour=Array.from(to,(v,i)=>rough(-v/.12*255+(i%3===1?21:128)))
         for(let i=0;i<at.length;i++)at[i]+=to[i]
@@ -68,7 +70,7 @@ async function body(out,save){
       const {kind,size,vessels=0,deep=1}=look(id,part),{min,max}=g.boundingBox
       if(colour&&kind!=='fibre'&&kind!=='skin')colour.fill(255)
       own.push({id:part,corners:n,from,count,kind:deep<1?11:7+kinds.indexOf(kind),size,vessels,box:[...min.toArray(),...max.toArray()].map(v=>+v.toFixed(4))})
-      meshes.push({at,index,colour});from+=count
+      meshes.push({at,index,colour,normal});from+=count
     }
     await writeFile(`${out}/biology/${form}-${id}.mesh`,packed(meshes))
     made[form][id]=own

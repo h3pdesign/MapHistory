@@ -1,3 +1,4 @@
+import {soften} from './surface.js'
 // The measured body is a man's. From it a woman of average shape is made by moving every point a little: narrower shoulders and chest, a wider and
 // lower pelvis with a wide angle below the pubic bone, slimmer limbs, a smaller head with a smooth brow. One rule for all layers keeps them together.
 const {abs,exp,sign}=Math
@@ -25,16 +26,21 @@ export function woman(x,y,z,layer){
   const [thin,lean]=slim[layer]||rest,skin=layer==='skin',a0=abs(x),far=a0>.12&&y<1.4?step(border(y)-.014,border(y)+.014,a0):0,low=layer==='female'?0:(1-far)*step(.84,.7,y)*step(0,.05,a0)
   let a=a0,Y=y,Z=z
   // Limbs become thinner around their own middle.
-  if(far>0){const k=far*step(1.4,1.26,y)*(y<.84?.6:1)*(1-thin);a+=(arm(y)-a)*k;Z+=(arm(y,2)-Z)*k}
-  if(low>0){const k=low*(1-lean)*(y<.09?.5:1);a+=(leg(y)-a)*k;Z+=(leg(y,2)-Z)*k}
+  if(far>0){const k=far*step(1.4,1.26,y)*(.6+.4*step(.815,.865,y))*(1-thin);a+=(arm(y)-a)*k;Z+=(arm(y,2)-Z)*k}
+  if(low>0){const k=low*(1-lean)*(.5+.5*step(.07,.11,y));a+=(leg(y)-a)*k;Z+=(leg(y,2)-Z)*k}
   const edge=border(y),w=wide(y);a=far?a*w*(1-far)+far*(a+edge*(w-1)):a*w
   const depth=deep(y)*(1-far)+far;Z=.075+(Z-.075)*depth
-  if(y>1.44){
+  if(y>1.41){
     // A rounder, more upright forehead without strong brows, a smaller chin.
     const front=step(.11,.17,z)
     if(layer!=='brain')Z+=front*(.0022*exp(-(((y-1.592)/.016)**2))-(skin?.0025:.0045)*exp(-(((y-1.568)/.012)**2)))
     if(skin)Z-=.006*exp(-(((y-1.528)/.014)**2)-(x/.012)**2)*front
-    if(y<1.51){a*=1-.07*step(1.51,1.47,y)*step(.07,.12,z);Y+=.006*step(1.5,1.455,y)*step(.1,.15,z)}
+    if(y<1.51){
+      // Fade the jaw into the neck instead of cutting the chin at one height.
+      const jaw=step(1.41,1.453,y)
+      a*=1-.07*step(1.51,1.47,y)*step(.07,.12,z)*jaw
+      Y+=.006*step(1.5,1.455,y)*step(.1,.15,z)*jaw
+    }
   }
   if(y>1.4&&a0<.08&&layer!=='brain'){
     // A smaller nose that points up a little, larger eyes under a higher brow, a narrower jaw and a shorter chin.
@@ -107,6 +113,7 @@ export function change(g,layer){
     }
   }
   const other=g.clone();other.attributes.position.array.set(to);other.computeVertexNormals()
+  if(layer==='skin'&&g.userData.surface)soften(other)
   const m=other.attributes.normal.array;for(let i=0;i<to.length;i++){to[i]-=at[i];m[i]-=n[i]}
   return [to,m]
 }

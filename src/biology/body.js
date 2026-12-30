@@ -1,3 +1,4 @@
+import {landmarks,soften} from './surface.js'
 import * as T from 'three'
 import {MeshoptDecoder} from 'three/addons/libs/meshopt_decoder.module.js'
 import {fetch} from '../files.js'
@@ -47,7 +48,14 @@ export function bodyMesh(bytes,[part,n,count,x,y,z,vo,vl,io,il,step=.1]){
   if(!/hair$/.test(part))roundEdges(g)
   // The two skin shapes share their topology. Split long edges locally before morphing
   // so the chest and pelvic contours have support even on the flatter reference surface.
-  if(part==='skin')for(let pass=0;pass<2;pass++)roundEdges(g,'skin')
+  if(part==='skin'){
+    soften(g)
+    roundEdges(g,'surface')
+    roundEdges(g,'skin')
+    g.userData.surface=true
+    landmarks(g)
+    soften(g)
+  }
   if(part==='vagina')roundEdges(g,'vagina')
   if(part==='outer')separateContour(g)
   g.computeBoundingBox()
@@ -73,11 +81,16 @@ function roundEdges(g,region){
     const i=a*3,j=b*3,x=at[j]-at[i],y=at[j+1]-at[i+1],z=at[j+2]-at[i+2]
     const length2=x*x+y*y+z*z
     let threshold=.0018
-    if(region==='skin'){
+    if(region==='skin'||region==='surface'){
       const side=Math.abs(at[i]+x*.5),height=at[i+1]+y*.5,front=at[i+2]+z*.5
       if(side<.043&&height>.687&&height<.827&&front>.096)threshold=.0024
       else if(side<.15&&height>1.125&&height<1.32&&front>.13)threshold=.004
-      else return -1
+      else if(region==='surface'){
+        // Keep small digits and facial features, with a coarser budget for the trunk.
+        const digits=height<.115||side>.212&&height<.86
+        const joint=height>.37&&height<.49||height>1.28&&height<1.38
+        threshold=(digits||height>1.42) ? .003 : joint ? .007 : .011
+      }else return -1
     }else if(region==='vagina')threshold=.00135
     if(length2<threshold**2||Math.min(limit[a],limit[b])<.00003)return -1
     const dot=normal[i]*normal[j]+normal[i+1]*normal[j+1]+normal[i+2]*normal[j+2]
