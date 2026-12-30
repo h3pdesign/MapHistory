@@ -1,5 +1,5 @@
 import {TAU,rate,clamp,mix,dice,low,high,band,noise,add,each,level,knock,tone,wash as calculated,wander,crests} from './soundTools.js'
-import {fit,has,lay,loopOf} from './recorded.js'
+import {fit,has,lay,loopOf,strike} from './recorded.js'
 import {recordings} from './recordings.js'
 
 const wash=(length,fast,name)=>loopOf('wake',name+'sea',clamp(1.1-length/500+fast*.12,.85,1.3))||calculated(length,fast,name)
@@ -61,7 +61,8 @@ function oars({length,beat},name){
     const signal=new Float32Array(n)
     for(let s=0;s<strokes;s++){
       const t=s*stroke+.06
-      if(beat==='drum'){for(const [late,loud] of [[0,1],[stroke*.5,.55]]){knock(signal,t+late,118,.12,loud,{drop:.25,soft:.002});knock(signal,t+late,310,.03,loud*.5,{hiss:.8,roll})}}
+      if(beat==='drum'&&has('drum')){lay(signal,'drum',t,1,{seed:s,round:true});lay(signal,'drum',t+stroke*.5,.55,{seed:s+1,round:true})}
+      else if(beat==='drum'){for(const [late,loud] of [[0,1],[stroke*.5,.55]]){knock(signal,t+late,118,.12,loud,{drop:.25,soft:.002});knock(signal,t+late,310,.03,loud*.5,{hiss:.8,roll})}}
       else if(beat==='whistle')blow(signal,t,.3,u=>2350+260*Math.sin(Math.PI*u),[1,.12],.5,34)
       else for(const [late,hz,long] of [[0,587,.34],[stroke*.42,440,.42]]){blow(signal,t+late,long,()=>hz,[1,.75,.8,.45,.4,.2],.35);blow(signal,t+late,long,()=>hz*1.006,[.7,.5,.5,.3,.2],.3)}
     }
@@ -93,7 +94,7 @@ function march({pace,sole,armour,beat},name){
   if(beat==='pipe'){const air=new Float32Array(n);[587,587,659,587,523,587,440,440].forEach((hz,i)=>{for(const off of [1,1.006])blow(air,(i*2)*step+.08,step*1.8,()=>hz*off,[1,.75,.8,.45,.4,.2],.3)});add(d,level(air),.4)}
   if(beat==='drum'){
     // A stroke on each step, with a roll that leads into every fourth.
-    const drum=new Float32Array(n),hit=(t,loud)=>{knock(drum,t,185,.05,loud,{drop:.15});knock(drum,t,430,.02,loud*.5);knock(drum,t,2400,.035,loud*.3,{hiss:3.2,roll})}
+    const drum=new Float32Array(n),hit=(t,loud)=>{if(lay(drum,'snare',t,loud,{seed:roll()*99,round:true}))return;knock(drum,t,185,.05,loud,{drop:.15});knock(drum,t,430,.02,loud*.5);knock(drum,t,2400,.035,loud*.3,{hiss:3.2,roll})}
     for(let s=0;s<steps;s++){hit(s*step+.09,s%4?.75:1);if(s%2)hit((s+.5)*step+.09,.5);if(s%4===3)for(let k=0;k<7;k++)hit((s+.3+k*.1)*step+.09,.25+k*.05)}
     add(d,level(drum),.75)
   }
@@ -120,6 +121,8 @@ function gallop({shod,armour},name){
 }
 /** A torpedo as a hydrophone hears it: screws that turn against each other, and an engine of steam, cold air or electricity. */
 function torpedo({knots,power},name){
+  const real=loopOf('torpedo',name,clamp((700+knots*14)/1260,.8,1.25)*(power==='electric'?1.08:1))
+  if(real)return power==='electric'&&has('sub-motor')?level(add(real,fit(loopOf('sub-motor',name,1.3),real.length),.6)):real
   const roll=dice(name+'run'),n=rate*4,turn=(700+knots*14)/60,d=level(high(low(noise(n,roll),3600),700)),beats=Math.round(turn*4*4)
   wander(d,roll,8,.3)
   each(d,p=>.45+.55*Math.max(0,Math.cos(TAU*beats*p))**2*(.8+.2*Math.cos(TAU*Math.round(beats/4)*p)))
@@ -155,7 +158,7 @@ export function hullLoops(m,name,put,passing){
   if(drive==='ride')return put(()=>gallop(m,name),0,.9)
   if(drive==='launch')return put(()=>launch(name),0,1)
   if(drive==='torpedo')return put(()=>torpedo(m,name),0,.65,.6,1)
-  if(m.deep){put(()=>wash(length,.3,name),.1,.25);return put(()=>level(tone(tone(new Float32Array(rate*3),96,1,[1,.5,.3]),377,.4,[1,.3])),.2,.55,.6,1)}
+  if(m.deep){put(()=>wash(length,.3,name),.1,.25);return put(()=>loopOf('sub-motor',name)||level(tone(tone(new Float32Array(rate*3),96,1,[1,.5,.3]),377,.4,[1,.3])),.2,.55,.6,1)}
   if(drive==='oars')put(()=>oars(m,name),0,.95)
   // One loop has to do for what passes in a battle, where the sea is heard anyway.
   if(passing&&drive==='sail')return put(()=>{const d=rigging(length,name);return level(add(add(d,fit(canvas(length,name,9),d.length),1),fit(timber(length,name,9),d.length),1.1))},0,.8)
@@ -177,7 +180,7 @@ const bronze=[[.5,.5,1.6],[1,1,1],[1.2,.55,.8],[1.5,.35,.6],[2,.6,.7],[2.66,.3,.
 /** What is heard once as m starts, or nothing: the boatswain's pipe on a warship, the bell of a ship, the air that pushes a torpedo out. */
 export function introOf(m,name){
   const roll=dice(name+'intro')
-  if(m.drive==='torpedo'){const d=low(noise(rate*1.4|0,roll),1800);each(d,p=>Math.min(1,p*30)*Math.exp(-p*7));return level(d,.12)}
+  if(m.drive==='torpedo'){const real=new Float32Array(rate*2.4|0);if(lay(real,'torpedo-fire',0,1,{seed:roll()*99}))return strike(real,.2);const d=low(noise(rate*1.4|0,roll),1800);each(d,p=>Math.min(1,p*30)*Math.exp(-p*7));return level(d,.12)}
   if(!m.bell&&!m.piped)return
   const d=new Float32Array(rate*7);let t=.05
   // Low, high, low: the call to attention

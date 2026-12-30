@@ -99,7 +99,12 @@ final class GunSound {
         active=true;waves=false;self.black=black
         start()
         guard howls.isEmpty else {return}
-        Task {howls=await Task.detached { (0..<3).map { _ in Self.howl() } }.value.compactMap(Self.buffer)}
+        Task {
+            howls=await Task.detached { (0..<3).map { _ in Self.howl() } }.value.compactMap(Self.buffer)
+            var real:[AVAudioPCMBuffer]=[]
+            for seed in 1...3 {if let next=Self.buffer(await MotorMaker.shared.rocket(seed)) {real.append(next)}}
+            if !real.isEmpty {howls=real}
+        }
     }
     /// One shot now, close at hand. loud runs from 0 to 1.
     func single(_ cal:Double,_ loud:Double,rocket:Bool,model:String?,arm:String?,naval:Bool,tankSpeed:Double?,gun:Gun?) {
@@ -158,6 +163,8 @@ final class GunSound {
             var made:[AVAudioPCMBuffer]=[]
             for seed in 1...4 {if let next=Self.buffer(await MotorMaker.shared.rattle(wanted,seed)) {made.append(next)}}
             rattles=made;rattled=wanted;makingRattles=false
+            // The battle has changed meanwhile.
+            if active,year != wanted {start()}
         }
     }
     private func surf() {
