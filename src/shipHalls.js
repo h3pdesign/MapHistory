@@ -100,13 +100,21 @@ export function arrangeHall(models,{many=12,fame,alike}){
   return {shown:shown.sort(byYear),drawers:[...large,...rest.length?[['',rest]]:[]].map(([c,list])=>[c,list.toSorted(byYear)])}
 }
 
-// Coastal vessels share their hulls and model parameters. Keep the actual ship
-// objects for search, deep links and the picker, and display one per design.
-export function coastalStacks(ships){
-  const stacks=new Map()
-  for(const s of ships)if(s.k==='coast'){
-    if(!stacks.has(s.p))stacks.set(s.p,[])
-    stacks.get(s.p).push(s)
+// A picture can stand for several hull measurements. Group by the complete
+// model definition and kind, keeping the original ships for links and search.
+export function shipDesign(s,model){
+  return model?JSON.stringify([s.k,model]):s.id
+}
+
+/** Group only the ships that passed the filters. Museum periods stay separate. */
+export function shipStacks(ships,byHall=false){
+  const groups=new Map(),stacks=new Map()
+  for(const s of ships)if(s.design){
+    const key=byHall?s.design+'|'+(hallOf(s,shipHalls.ships)?.from??''):s.design
+    if(!groups.has(key))groups.set(key,[])
+    const list=groups.get(key)
+    list.push(s)
+    stacks.set(s,list)
   }
   return stacks
 }

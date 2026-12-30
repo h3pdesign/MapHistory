@@ -1,7 +1,7 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
 import {readFileSync} from 'node:fs'
-import {arrangeHall,coastalStacks,shipHalls} from './shipHalls.js'
+import {arrangeHall,hallOf,shipDesign,shipHalls,shipStacks} from './shipHalls.js'
 import {planeModels} from './airRegister.js'
 import {carModels} from './cars/data.js'
 import {trainModels} from './trains/data.js'
@@ -28,14 +28,24 @@ test('plinths and drawers of a hall hold each model once',()=>{
   assert.equal(arrangeHall(boats.slice(0,15),{fame:()=>0,alike:s=>s.p}).drawers.length,0)
 })
 
-test('every coastal vessel is selectable and each stack shares one 3D model',()=>{
+test('ship stacks preserve every vessel and never merge different model parameters',()=>{
   const {ships:details,classes}=JSON.parse(readFileSync(new URL('../public/ships/details.json',import.meta.url),'utf8'))
-  const coast=ships.filter(s=>s.k==='coast'),stacks=coastalStacks(ships)
-  assert.deepEqual(new Set([...stacks.values()].flat()),new Set(coast))
-  assert.ok(stacks.size<coast.length)
-  for(const [key,group] of stacks){
-    const models=group.map(({id})=>({...details[id],...classes[details[id].as]}).model)
-    assert.ok(models[0],key)
-    for(const model of models)assert.deepEqual(model,models[0],key)
+  const list=ships.map(s=>{
+    const d=details[s.id],model={...d,...classes[d.as]}.model
+    return {...s,model,design:shipDesign(s,model)}
+  })
+  for(const byHall of [false,true]){
+    const stacks=shipStacks(list,byHall),heads=list.filter(s=>stacks.get(s)[0]===s)
+    assert.equal(heads.length,byHall?2066:2040)
+    assert.equal(heads.filter(s=>s.k==='coast').length,94)
+    assert.deepEqual(new Set(heads.flatMap(s=>stacks.get(s))),new Set(list))
+    for(const head of heads)for(const member of stacks.get(head)){
+      assert.deepEqual(member.model,head.model)
+      assert.equal(member.k,head.k)
+      if(byHall)assert.equal(hallOf(member,shipHalls.ships),hallOf(head,shipHalls.ships))
+    }
   }
+  const filtered=list.filter(s=>s.c==='germany'),stacks=shipStacks(filtered)
+  assert.equal(stacks.size,filtered.length)
+  for(const group of new Set(stacks.values()))assert.ok(group.every(s=>s.c==='germany'))
 })

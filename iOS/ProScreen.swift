@@ -116,7 +116,7 @@ private extension View {
         buttonStyle(.bordered)
         #else
         if #available(iOS 26, *) {
-            buttonStyle(.glass)
+            buttonStyle(.glass(.clear))
         } else {
             buttonStyle(.bordered)
         }

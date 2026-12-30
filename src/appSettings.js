@@ -89,28 +89,42 @@ export function storeControls(menu){
 // as the current dialog, including its own More popover.
 if(app&&window.mapHistoryTouch){
   const nav=()=>{
+    if(document.querySelector('dialog[open]:not(.tabbed)'))return []
     const dialogs=document.querySelectorAll('dialog[open]')
     const scope=dialogs[dialogs.length-1]||document.body
     return [...scope.querySelectorAll('.sections>button:not(.yields)')].filter(b=>b.closest('dialog')===(scope===document.body?null:scope))
   }
-  let previous
+  let previous,mode
   const update=()=>{
     const buttons=nav(),index=buttons.findIndex(b=>b.matches('[aria-current],.holds'))
-    const sideTab=buttons.length===6?String(index):''
-    if(previous!==sideTab)app.postMessage({sideTab})
-    previous=sideTab
+    const sideTab=buttons.length===6?String(index<0?5:index):''
+    const solid=root.classList.contains('solidControls')?'yes':'no'
+    const state=sideTab+solid
+    if(previous===state)return
+    previous=state
+    root.classList.toggle('nativeTabs',solid==='no'&&sideTab!=='')
+    root.classList.toggle('sideTabs',solid==='no'&&sideTab!==''&&mode==='side')
+    app.postMessage({sideTab,solid})
   }
   const observer=new MutationObserver(update)
   window.sideTabs=enabled=>{
-    root.classList.toggle('sideTabs',enabled)
+    mode=enabled
+    root.classList.remove('nativeTabs','sideTabs')
     observer.disconnect()
     previous=undefined
     if(enabled){
+      observer.observe(root,{attributes:true,attributeFilter:['class']})
       observer.observe(document.body,{subtree:true,attributes:true,attributeFilter:['open','aria-current']})
       update()
     }
   }
+  window.startShortcut=id=>{
+    if(!mode||!nav().length||!document.querySelector('#start[open]'))return
+    const selector={music:'.musicChoice',language:'.languageChoice',pro:'.storeControls .primary',settings:'.storeControls button:last-child'}[id]
+    if(selector)document.querySelector('#start[open]>header '+selector)?.click()
+  }
   window.sideTab=index=>{
+    if(!mode||!root.classList.contains('nativeTabs'))return
     const button=nav()[index],menu=document.querySelector('.siteMenu:popover-open')
     menu?.hidePopover()
     if(!menu||!button?.classList.contains('more'))button?.click()

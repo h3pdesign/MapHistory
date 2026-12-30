@@ -20,7 +20,7 @@ import {driveOf} from './motors.js'
 import {wonderGroups,wonderLinks,wonderName,wonderSources,wonderText,wonders} from './wonderWeapons.js'
 import {century,grouped,tileWall} from './tileWall.js'
 import {museumNav,sizeSlider} from './museum.js'
-import {coastalStacks} from './shipHalls.js'
+import {shipDesign,shipStacks} from './shipHalls.js'
 import {shipMuseum} from './shipMuseum.js'
 import {fullScreenButton,leaveFullScreen} from './fullScreen.js'
 import {landLevel,shipLevel,sureMark} from './certainty.js'
@@ -160,9 +160,9 @@ export function createShips(leave){
   /** The number of guns or the heaviest gun of a ship, in the colour of its band. */
   const badgeOf=s=>s.land||s.m?undefined:gunBadge(s.g,details.arms[details.ships[s.id].arms]?.w)
   const badge=b=>Object.assign(make('span','gunBadge gun'+b.level,t(...b.words)),{title:b.scale==='sail'?t('Number of guns','Zahl der Kanonen'):t('Heaviest guns','Schwerste Geschütze')})
-  let allCoast=new Map(),stacks=new Map()
+  let allStacks=new Map(),stacks=new Map()
   const stackName=s=>{
-    const n=s.k==='coast'&&stacks.get(s.p)?.length
+    const n=stacks.get(s)?.length
     return n>1?t(`${number(n)} vessels`,`${number(n)} Schiffe`):''
   }
   function tile(s){
@@ -266,13 +266,14 @@ export function createShips(leave){
     for(const b of views.children)b.setAttribute('aria-pressed',String(b.dataset.view===view))
     // The lobby shows a few of all models only, so the number is taken before.
     const total=found.length
-    stacks=inMuseum()||order.value==='kind'?coastalStacks(found):new Map()
-    if(stacks.size)found=found.filter(s=>s.k!=='coast'||stacks.get(s.p)[0]===s)
+    stacks=part!=='wonder'&&(inMuseum()||order.value==='kind')?shipStacks(found,inMuseum()):new Map()
+    if(stacks.size)found=found.filter(s=>!stacks.has(s)||stacks.get(s)[0]===s)
+    const shown=found.length
     arrange(plain)
     if(!found.length&&!inMuseum())tiles.append(make('p','nothing',t('No model matches. Try fewer filters.','Kein Modell passt dazu. Versuchen Sie es mit weniger Filtern.')))
     wonderLead.hidden=part!=='wonder'
     q('.shipLead').hidden=part==='wonder'
-    q('[role=status]').textContent=t(`${number(total)} models`,`${number(total)} Modelle`)
+    q('[role=status]').textContent=shown<total?t(`${number(total)} entries · ${number(shown)} models`,`${number(total)} Einträge · ${number(shown)} Modelle`):t(`${number(total)} models`,`${number(total)} Modelle`)
     q('.gunLegend').hidden=!!(part&&part!=='ships'||kind.value&&!parts.ships[1].includes(kind.value))
     for(const b of q('.gunLegend').querySelectorAll('button'))b.setAttribute('aria-pressed',String(b.dataset.guns===guns))
     for(const b of chips.children)b.setAttribute('aria-pressed',String(b.dataset.period===period))
@@ -416,7 +417,7 @@ export function createShips(leave){
     return [box,host,typeOf(s)]
   }
   function bar(s){
-    const head=s.k==='coast'&&stacks.get(s.p)?.includes(s)?stacks.get(s.p)[0]:s
+    const head=stacks.get(s)?.[0]??s
     const list=found.includes(head)?found:ships,i=list.indexOf(list===found?head:s),step=by=>{const n=list[i+by];return Object.assign(button('',()=>show(n,false),by<0&&icon(ChevronLeft),make('span','',n?nameOf(n):''),by>0&&icon(ChevronRight)),{disabled:!n,title:by<0?t('Previous model','Voriges Modell'):t('Next model','Nächstes Modell')})}
     return make('div','shipBar',button('all',()=>back(),icon(ArrowLeft),inMuseum()?t('Back to the museum','Zurück ins Museum'):t('Whole register','Ganzes Register')),button('sizes',()=>openLink('#compare?a='+encodeURIComponent(s.id)),icon(Ruler),make('span','',t('Compare size','Größe vergleichen'))),make('div','spacer'),step(-1),step(1))
   }
@@ -468,13 +469,11 @@ export function createShips(leave){
     special=null
     const d=details.ships[s.id],[box,host,type]=s.land?landPage(s):page(s,d),drive=driveOf(s,d),beside=weaponsOf(s).filter(o=>o.id!=='ro-v1').sort((a,b)=>lengthOf(b)-lengthOf(a)).slice(0,3),weapons=beside.map(o=>o.id)
     one.replaceChildren(bar(s),box)
-    if(s.k==='coast'){
-      const matched=stacks.get(s.p),list=matched?.includes(s)?matched:allCoast.get(s.p)
-      if(list.length>1){
-        const pick=make('select','',...list.map(v=>new Option(`${nameOf(v)} · ${span(v)} · ${t(...countries[v.c])}`,v.id,false,v===s)))
-        pick.onchange=()=>{show(byId.get(pick.value),false);one.querySelector('.shipVariants select')?.focus({preventScroll:true})}
-        box.before(make('label','shipVariants',t(`${number(list.length)} vessels sharing this model`,`${number(list.length)} Schiffe mit diesem Modell`),pick))
-      }
+    const list=stacks.get(s)??allStacks.get(s)
+    if(list?.length>1){
+      const pick=make('select','',...list.map(v=>new Option([nameOf(v),span(v),t(...countries[v.c]),v.b&&t(...builds[v.b])].filter(Boolean).join(' · '),v.id,false,v===s)))
+      pick.onchange=()=>{show(byId.get(pick.value),false);one.querySelector('.shipVariants select')?.focus({preventScroll:true})}
+      box.before(make('label','shipVariants',t(`${number(list.length)} vessels sharing this model`,`${number(list.length)} Schiffe mit diesem Modell`),pick))
     }
     one.hidden=false
     openRoom(false)
@@ -576,16 +575,17 @@ export function createShips(leave){
     details=more
     history=past
     ships=list
-    allCoast=coastalStacks(ships)
     for(const s of ships){
       // The ships of the Kriegsmarine have the facts of their class in common.
       const d=Object.assign(more.ships[s.id],more.classes[more.ships[s.id].as])
+      s.design=shipDesign(s,d.model)
       s.s=!!d.story
       s.l=d.size?.[0]
       s.badge=badgeOf(s)
       byId.set(s.id,s)
       s.words=normalize([...s.n,...kinds[s.k],...countries[s.c],...[...s.a||''].flatMap(id=>themes.get(id)||[]),...s.c==='germany'&&s.y>1919&&d.steel?['Kriegsmarine']:[],...d.type||[],...s.b?builds[s.b]:[],s.y,s.z||'',...(d.built||[]).slice(1),...(d.voyages||[]).flatMap(v=>v.slice(3,6)),...(d.battles||[]).flatMap(b=>[...battles.find(x=>x.id===b[0])?.name||[],b[1]&&b[1].length?b[1][0]:''])].join(' '))
     }
+    allStacks=shipStacks(ships)
     for(const s of others){
       details.ships[s.id]={type:s.type}
       byId.set(s.id,s)

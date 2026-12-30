@@ -464,6 +464,7 @@ function enter(id){
     setScene({area,years})
   }
   section=id
+  if(touchApp)touchApp.postMessage({startPage:id==='start'?'open':'closed'})
   alone=''
   markSection(id)
   nameTab()

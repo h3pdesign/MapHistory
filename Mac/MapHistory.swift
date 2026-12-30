@@ -30,6 +30,7 @@ struct MapWindow: View {
                 store.start()
                 if phase == .active { Task { await store.refreshIfLocked() } }
             }
+            .toolbarBackgroundVisibility(.hidden, for: .windowToolbar)
             .toolbar {
                 ToolbarItem(placement: .navigation) {
                     Button(session.language == "de" ? "Zurück" : "Back", systemImage: "chevron.left") { session.send("back") }
@@ -45,7 +46,7 @@ struct MapWindow: View {
                 }
                 ToolbarItem(placement: .navigation) {
                     Button("Pro") { session.showsPro = true }
-                        .buttonStyle(.glassProminent)
+                        .buttonStyle(.glass(.clear.tint(.accentColor.opacity(0.48))))
                         .accessibilityLabel("Orbiseum Pro")
                 }
                 ToolbarItem(placement: .navigation) {
@@ -56,7 +57,7 @@ struct MapWindow: View {
                 ToolbarItem(placement: .principal) {
                     Button(session.region, systemImage: "map") { session.send("region") }
                         .labelStyle(.titleAndIcon)
-                        .buttonStyle(.glass)
+                        .buttonStyle(.glass(.clear))
                 }
                 ToolbarItem {
                     Button(session.language == "de" ? "Weltgeschichte" : "History of the World", systemImage: "clock.arrow.circlepath") { session.send("historyWorld") }
@@ -97,6 +98,7 @@ struct MapWindow: View {
                     Button(session.language == "de" ? "Anleitung" : "Guide to the maps", systemImage: "questionmark.circle") { session.send("help") }
                 }
             }
+            .buttonStyle(.glass(.clear))
     }
 }
 

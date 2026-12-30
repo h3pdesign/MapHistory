@@ -8,7 +8,7 @@
   --liftGlass:0 1px 3px #130a0510,0 5px 16px #130a0514;
 }
 @supports (backdrop-filter:blur(1px)){
-  .appControls:not(.solidControls){--glass:color-mix(in srgb,var(--surface) 66%,transparent);--blur:blur(23px) saturate(175%)}
+  .appControls:not(.solidControls){--glass:color-mix(in srgb,var(--surface) 35%,transparent);--blur:blur(5px) saturate(140%)}
 }
 .appControls :where(button:not(.marker,.windRose,#compass,[role=option],.archiveRow,:has(img),.lookDots *,#sheets *,#tripChapters *)){
   background-image:var(--shine);
@@ -83,9 +83,12 @@
 /* Floating tabs. Put the blur on a separate layer so the fixed More popover
    stays positioned relative to the viewport. */
 @media(max-width:900px){
-  .touchApp:has(.sections){--tabs:calc(68px + env(safe-area-inset-bottom))}
+  .touchApp:has(.sections){
+    --tabGap:clamp(12px,env(safe-area-inset-bottom),16px);
+    --tabs:calc(62px + var(--tabGap))
+  }
   .touchApp .sections{
-    inset:auto max(6px,env(safe-area-inset-right)) calc(6px + env(safe-area-inset-bottom)) max(6px,env(safe-area-inset-left));
+    inset:auto max(6px,env(safe-area-inset-right)) var(--tabGap) max(6px,env(safe-area-inset-left));
     max-width:620px;margin-inline:auto;padding:4px;height:58px;background:transparent;border:0;isolation:isolate
   }
   .touchApp .sections:before{
@@ -116,5 +119,34 @@
 
 /* Keep More in the active dialog even when its launcher is on the native side rail. */
 .touchApp.sideTabs:has(.sections){--tabs:0px}
-.touchApp.sideTabs .sections:not(#_#_){display:contents}
-.touchApp.sideTabs .sections:not(#_#_)>button,.touchApp.sideTabs .sections:before{display:none}
+.touchApp .tabbed:is(.immersive,.wholeScreen,:has(.wholeScreen)) .sections{display:none!important}
+.touchApp.nativeTabs .sections:not(#_#_){display:contents}
+.touchApp.nativeTabs .sections:not(#_#_)>button,.touchApp.nativeTabs .sections:before{display:none}
+
+/* The cover scrolls behind the controls. Only the controls carry glass. */
+.touchApp .tabbed > :is(header,.atlasBar,.battleTop),.touchApp body>header{
+  background:transparent;border-bottom:0;box-shadow:none
+}
+.touchApp #start>header{
+  position:absolute;inset:var(--statusHeight,0px) 0 auto;z-index:6;
+  background:transparent;border:0;box-shadow:none
+}
+.touchApp #start .hero{padding-top:calc(var(--head) + var(--statusHeight,0px))}
+.touchApp #start>.page{scroll-padding-top:calc(var(--head) + var(--statusHeight,0px))}
+.touchApp #start>header:before{
+  content:'';position:absolute;pointer-events:none;inset:calc(-1 * var(--statusHeight,0px)) 0 100%;
+  background:linear-gradient(light-dark(#ffffffa6,#0008),transparent)
+}
+.touchApp #start>header :is(.brand,.by){
+  background:var(--shine),var(--glass);backdrop-filter:var(--blur,none);box-shadow:var(--rim),var(--liftGlass);
+  border:0;border-radius:22px;height:40px;padding-inline:8px;color:var(--text)
+}
+.touchApp #start>header .by{margin-left:0}
+@media(max-width:389px){.touchApp #start>header .brand{padding:0 5px}}
+
+.touchApp.nativeTabs #start>header>:is(.storeControls,.musicChoice,.languageChoice){visibility:hidden}
+.touchApp.nativeTabs #start>header>.storeControls{width:106px}
+.touchApp.nativeTabs #start>header>:is(.musicChoice,.languageChoice){width:36px;min-width:36px}
+.touchApp:not(.solidControls) #start>header :is(.brand,.by){
+  background:var(--shine),#0003;color:white;text-shadow:0 1px 3px #000b
+}

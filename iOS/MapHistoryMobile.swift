@@ -22,6 +22,10 @@ struct MapScreen: View {
         MapPage(session: session)
             // The page moves a text field above the keyboard itself.
             .ignoresSafeArea(.keyboard)
+            #if os(iOS)
+            // Let the page continue behind the floating tabs to the physical bottom edge.
+            .ignoresSafeArea(.container, edges: session.edgeToEdge ? .vertical : .bottom)
+            #endif
             .background(Color(uiColor: .surface))
             .overlay {
                 if !session.isReady {
@@ -38,9 +42,10 @@ struct MapScreen: View {
             .persistentSystemOverlays(session.isImmersive ? .hidden : .automatic)
             #if os(iOS)
             .statusBarHidden(session.isImmersive)
+            .onGeometryChange(for: CGSize.self) { $0.size } action: { _ in session.updateTopInset() }
             .overlay {
-                if #available(iOS 27.1, *), UIDevice.current.userInterfaceIdiom == .phone {
-                    SideTabs(session: session)
+                if #available(iOS 26, *) {
+                    GlassTabs(session: session)
                 }
             }
             #endif
@@ -61,55 +66,108 @@ struct MapScreen: View {
 
 #if os(iOS)
 /// Use the space below the vertical status bar when the phone has a trailing safe area.
-@available(iOS 27.1, *)
-private struct SideTabs: View {
+@available(iOS 26, *)
+private struct GlassTabs: View {
     let session: MapSession
     private let tabs = [("house", "Start", "Start"), ("clock.arrow.circlepath", "History", "Geschichte"),
                         ("safari", "Expeditions", "Expeditionen"), ("shield", "Battles", "Schlachten"),
                         ("cube", "Models", "Modelle"), ("square.grid.2x2", "More", "Mehr")]
 
+    private func blockedHeight(_ proxy: GeometryProxy) -> CGFloat {
+        if #available(iOS 27.1, *) {
+            return proxy.reservedRegions(kind: .occlusion)
+                .filter { $0.frame.maxX >= proxy.size.width - 1 }
+                .map { $0.frame.maxY + $0.margins.bottom }.max() ?? 0
+        }
+        return 0
+    }
+
+    private func controls(side: Bool, height: CGFloat) -> some View {
+        ForEach(tabs.indices, id: \.self) { i in
+            let tab = tabs[i]
+            let name = session.language == "de" ? tab.2 : tab.1
+            Button {
+                session.browser?.callAsyncJavaScript("window.sideTab?.(index)", arguments: ["index": i],
+                                                     in: nil, in: .page, completionHandler: nil)
+            } label: {
+                VStack(spacing: 3) {
+                    Image(systemName: tab.0).font(.system(size: 19, weight: .medium))
+                    if !side {
+                        Text(name).font(.system(size: 11, weight: .semibold)).lineLimit(1).minimumScaleFactor(0.7)
+                    }
+                }
+                .frame(maxWidth: .infinity, minHeight: height, maxHeight: height)
+                .contentShape(Rectangle())
+                .background { if session.tab == i { Capsule().fill(.white.opacity(0.16)) } }
+            }
+            .buttonStyle(.plain)
+            .foregroundStyle(.white)
+            .shadow(color: .black.opacity(0.9), radius: 1.4, y: 0.6)
+            .accessibilityLabel(name)
+            .accessibilityAddTraits(session.tab == i ? .isSelected : [])
+        }
+    }
+
+    private func shortcut(_ id: String, _ symbol: String?, _ label: String, width: CGFloat) -> some View {
+        Button {
+            session.browser?.callAsyncJavaScript("window.startShortcut?.(id)", arguments: ["id": id],
+                                                 in: nil, in: .page, completionHandler: nil)
+        } label: {
+            Group {
+                if let symbol { Image(systemName: symbol).font(.system(size: 17, weight: .medium)) }
+                else { Text(id == "pro" ? "Pro" : session.language.uppercased()).font(.system(size: 14, weight: .semibold)) }
+            }
+            .frame(width: width, height: width < 44 ? 36 : 44)
+            .foregroundStyle(.white).shadow(color: .black.opacity(0.6), radius: 2, y: 1)
+            .contentShape(Capsule())
+        }
+        .buttonStyle(.plain)
+        .glassEffect(.clear.tint(id == "pro" ? .accentColor.opacity(0.55) : .black.opacity(0.18)).interactive(), in: .capsule)
+        .accessibilityLabel(label)
+    }
+
     var body: some View {
         GeometryReader { proxy in
             let inset = proxy.safeAreaInsets.trailing
             let height = proxy.size.height
-            let blocked = proxy.reservedRegions(kind: .occlusion)
-                .filter { $0.frame.maxX >= proxy.size.width - 1 }
-                .map { $0.frame.maxY + $0.margins.bottom }.max() ?? 0
-            let top = max(blocked + 8, height * 0.29)
+            let top = max(blockedHeight(proxy) + 8, height * 0.29)
             let space = height - top - 8
-            let useSide = inset >= 52 && proxy.size.width < height && space >= 272
-            ZStack {
-                if useSide && session.isReady && !session.isImmersive && session.tab != nil {
-                    VStack(spacing: 0) {
-                        ForEach(tabs.indices, id: \.self) { i in
-                            let tab = tabs[i]
-                            Button {
-                                session.browser?.callAsyncJavaScript("window.sideTab?.(index)", arguments: ["index": i],
-                                                                     in: nil, in: .page, completionHandler: nil)
-                            } label: {
-                                Image(systemName: tab.0)
-                                    .font(.system(size: 20, weight: .medium))
-                                    .frame(width: 44, height: min(52, (space - 8) / 6))
-                                    .contentShape(Rectangle())
-                                    .background { if session.tab == i { Circle().fill(.tint.opacity(0.16)) } }
-                            }
-                            .buttonStyle(.plain)
-                            .foregroundStyle(session.tab == i ? AnyShapeStyle(.tint) : AnyShapeStyle(.primary))
-                            .accessibilityLabel(session.language == "de" ? tab.2 : tab.1)
-                            .accessibilityAddTraits(session.tab == i ? .isSelected : [])
-                        }
+            let side = inset >= 52 && proxy.size.width < height && space >= 272
+            let enabled = session.isReady && proxy.size.width <= 900 && !session.isImmersive
+            ZStack(alignment: .topTrailing) {
+                if enabled && session.tab != nil && !session.solid {
+                    if side {
+                        VStack(spacing: 0) { controls(side: true, height: min(52, (space - 8) / 6)) }
+                            .frame(width: 44).padding(4)
+                            .glassEffect(.clear.tint(.black.opacity(0.22)), in: .capsule)
+                            .position(x: proxy.size.width + inset / 2, y: top + space / 2)
+                    } else {
+                        HStack(spacing: 0) { controls(side: false, height: 50) }
+                            .padding(4).frame(width: min(620, max(0, proxy.size.width - 12)))
+                            .glassEffect(.clear.tint(.black.opacity(0.22)), in: .capsule)
+                            .position(x: proxy.size.width / 2, y: height + proxy.safeAreaInsets.bottom - 43)
                     }
-                    .padding(4)
-                    .glassEffect(.regular, in: .capsule)
-                    .position(x: proxy.size.width + inset / 2, y: top + space / 2)
+                    if session.edgeToEdge {
+                        let de = session.language == "de"
+                        GlassEffectContainer(spacing: 4) {
+                            HStack(spacing: 6) {
+                                shortcut("music", "music.note", de ? "Musik" : "Music", width: 36)
+                                shortcut("language", nil, de ? "Switch to English" : "Auf Deutsch wechseln", width: 36)
+                                shortcut("pro", nil, "Orbiseum Pro", width: 56)
+                                shortcut("settings", "gearshape", de ? "Einstellungen" : "Settings", width: 44)
+                            }
+                        }
+                        .padding(.trailing, 10).padding(.top, 7)
+                    }
                 }
             }
-            .onChange(of: useSide && session.isReady, initial: true) { _, enabled in
-                session.browser?.callAsyncJavaScript("window.sideTabs?.(enabled)", arguments: ["enabled": enabled],
+            .onChange(of: enabled ? (side ? "side" : "bottom") : "", initial: true) { _, mode in
+                session.browser?.callAsyncJavaScript("window.sideTabs?.(mode)", arguments: ["mode": mode],
                                                      in: nil, in: .page, completionHandler: nil)
             }
         }
     }
+
 }
 #endif
 
@@ -173,6 +231,8 @@ final class MapSession: NSObject, WKURLSchemeHandler, WKScriptMessageHandler, WK
     /// Whether the first view of the page is open.
     var isReady = false
     var tab: Int?
+    var solid = false
+    var edgeToEdge = false
     var failure: String?
     weak var browser: WKWebView?
     /// The view that a widget asked for before the page existed.
@@ -194,6 +254,12 @@ final class MapSession: NSObject, WKURLSchemeHandler, WKScriptMessageHandler, WK
     func tellPro() {
         browser?.callAsyncJavaScript("window.setMapPro?.(on) ?? (window.mapHistoryPro = on)", arguments: ["on": ProStore.shared.hasPro],
                                      in: nil, in: .page, completionHandler: nil)
+    }
+
+    func updateTopInset() {
+        guard edgeToEdge, let inset = browser?.window?.safeAreaInsets.top else { return }
+        browser?.callAsyncJavaScript("document.documentElement.style.setProperty('--statusHeight', topInset + 'px')",
+                                     arguments: ["topInset": inset], in: nil, in: .page, completionHandler: nil)
     }
 
     func webView(_ webView: WKWebView, didFinish navigation: WKNavigation!) {
@@ -255,8 +321,14 @@ final class MapSession: NSObject, WKURLSchemeHandler, WKScriptMessageHandler, WK
         if let value = data["language"], ["en", "de"].contains(value) {
             language = value
             UserDefaults.standard.set(value, forKey: "atlasLanguage")
+        } else if let value = data["startPage"] {
+            #if os(iOS)
+            edgeToEdge = value == "open"
+            if edgeToEdge { updateTopInset() }
+            #endif
         } else if let value = data["sideTab"] {
             tab = Int(value)
+            solid = data["solid"] == "yes"
         } else if let value = data["fullscreen"] {
             isImmersive = value == "on"
         } else if data["ready"] != nil {

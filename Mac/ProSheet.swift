@@ -63,7 +63,7 @@ struct ProSheet: View {
         .frame(width: 480).frame(minHeight: 420, idealHeight: 720, maxHeight: 720)
         .overlay(alignment: .topTrailing) {
             Button(german ? "Schließen" : "Close", systemImage: "xmark") { dismiss() }
-                .labelStyle(.iconOnly).buttonStyle(.glass).buttonBorderShape(.circle)
+                .labelStyle(.iconOnly).buttonStyle(.glass(.clear)).buttonBorderShape(.circle)
                 .keyboardShortcut(.cancelAction)
                 .padding(14)
         }
@@ -81,14 +81,14 @@ struct ProSheet: View {
                 if store.canStartTrial, let trial = store.trial {
                     Button { buy(trial) } label: { label(ProText.trial, store.trial) }.buttonStyle(.glassProminent)
                     Text(tr(ProText.trialTerms)).font(.footnote).foregroundStyle(.secondary).fixedSize(horizontal: false, vertical: true)
-                    unlock.buttonStyle(.glass)
+                    unlock.buttonStyle(.glass(.clear))
                 } else {
                     unlock.buttonStyle(.glassProminent)
                 }
-                Button(tr(ProText.restore)) { Task { await store.restore() } }.buttonStyle(.glass).controlSize(.regular)
+                Button(tr(ProText.restore)) { Task { await store.restore() } }.buttonStyle(.glass(.clear)).controlSize(.regular)
             }
             if let support = store.support {
-                Button { buy(support) } label: { Text(tr(ProText.support(support.displayPrice))) }.buttonStyle(.glass).controlSize(.regular).padding(.top, 6)
+                Button { buy(support) } label: { Text(tr(ProText.support(support.displayPrice))) }.buttonStyle(.glass(.clear)).controlSize(.regular).padding(.top, 6)
                 Text(tr(ProText.tip)).font(.footnote).foregroundStyle(.secondary)
             }
             if let message = store.message { Text(tr(message)).font(.callout) }
