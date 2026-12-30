@@ -34,6 +34,21 @@ function tell(input){
   input.title=input.ariaLabel=language==='de'?'Größe der Ausstellungsstücke':'Size of the exhibits'
 }
 resize()
+
+// A shared preference for the stone below exhibits. Wooden model stands belong to the images.
+const pedestalKey='orbiseum.museumPedestals'
+function setPedestals(visible){
+  document.documentElement.classList.toggle('museumPedestals',visible)
+  for(const toggle of document.querySelectorAll('[data-pedestals]'))toggle.checked=visible
+  try{localStorage.setItem(pedestalKey,visible?'yes':'no')}catch{}
+}
+try{if(localStorage.getItem(pedestalKey)==='yes')document.documentElement.classList.add('museumPedestals')}catch{}
+export function pedestalToggle(){
+  const input=Object.assign(document.createElement('input'),{type:'checkbox',checked:document.documentElement.classList.contains('museumPedestals')})
+  input.dataset.pedestals=''
+  input.onchange=()=>setPedestals(input.checked)
+  return input
+}
 /** The slider that makes everything on show in scroller larger or smaller. items finds the things on show. What is in the middle of the screen stays there. */
 export function sizeSlider(scroller,items='.exhibit'){
   const input=Object.assign(document.createElement('input'),{type:'range',min:least,max:most,step:1})
@@ -92,6 +107,7 @@ export function hall({number,title,dates,text,wall='#5b6b66',light=pale(wall),ha
 /** The row above the halls: their plan, which marks the one in view, and the slider for the size. draw takes [{el,number,title,wall}] and may be called again, hidden halls lose their button. */
 export function hallPlan(scroller,label){
   const nav=make('nav',''),slider=sizeSlider(scroller)
+  const name=make('span',''),toggle=make('label','pedestalChoice',pedestalToggle(),name)
   let halls=[],now
   function mark(){
     const line=scroller.getBoundingClientRect().top+scroller.clientHeight*.4
@@ -105,7 +121,7 @@ export function hallPlan(scroller,label){
   }
   let waiting
   scroller.addEventListener('scroll',()=>{waiting??=requestAnimationFrame(()=>{waiting=null;mark()})},{passive:true})
-  return {el:make('div','hallPlan',nav,slider),draw(list){
+  return {el:make('div','hallPlan',nav,toggle,slider),draw(list){
     if(list)nav.replaceChildren(...(halls=list.map(h=>{
       const button=make('button',pale(h.wall)?'light':'',make('i','',String(h.number)),h.title)
       button.type='button'
@@ -114,6 +130,8 @@ export function hallPlan(scroller,label){
       return {...h,button}
     })).map(h=>h.button))
     nav.setAttribute('aria-label',label())
+    name.textContent=language==='de'?'Sockel':'Pedestals'
+    toggle.title=language==='de'?'Weiße Sockel in allen Museen anzeigen':'Show white pedestals in all museums'
     tell(slider.children[1])
     for(const h of halls)h.button.hidden=h.el.hidden
     now=null

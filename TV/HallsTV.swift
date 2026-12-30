@@ -247,7 +247,7 @@ struct ShipHalls: Decodable, Sendable {
     }
     private func item(_ s:ShipData.Ship,high:Double)->MuseumData.Item {
         let country=ShipData.shared?.country(s.country) ?? [""]
-        return .init(key:s.id,picture:s.file,ratio:1.5,high:high,name:s.name,lines:[Lang.both { s.years($0)+" · "+$0(country) },Lang.both { s.sort($0) }],kind:"model")
+        return .init(key:s.id,picture:s.file,ratio:1.5,high:high,name:s.name,lines:[Lang.both { s.sort($0) },Lang.both { s.years($0)+" · "+$0(country) }],kind:"model")
     }
     private func dates(_ list:[ShipData.Ship])->[String] {
         let a=list.map(\.from).min() ?? 0,b=list.map(\.from).max() ?? 0

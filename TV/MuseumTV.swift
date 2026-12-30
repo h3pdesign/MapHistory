@@ -614,8 +614,9 @@ struct Exhibit: View {
                 }
             }
             VStack(spacing:3) {
-                Text(tr(item.name)).font(.system(size:22,weight:.semibold)).lineLimit(2)
-                ForEach(item.lines.indices,id:\.self) { Text(tr(item.lines[$0])).font(.system(size:18)).opacity(0.85).lineLimit(part && $0==0 ? 7:told && $0==item.lines.count-1 ? 3:2,reservesSpace:part ? $0==0:told && $0==item.lines.count-1) }
+                let model=item.go[0]=="model"
+                Text(tr(item.name)).font(.system(size:model ? 25:22,weight:.semibold)).lineLimit(2)
+                ForEach(item.lines.indices,id:\.self) { Text(tr(item.lines[$0])).font(.system(size:model && $0==0 ? 21:18,weight:model && $0==0 ? .medium:.regular)).opacity(model && $0==0 ? 1:0.85).lineLimit(part && $0==0 ? 7:told && $0==item.lines.count-1 ? 3:2,reservesSpace:part ? $0==0:told && $0==item.lines.count-1) }
             }.multilineTextAlignment(.center).minimumScaleFactor(0.85).padding(.top,14).padding(.horizontal,8).padding(.bottom,10).frame(width:max(wide,230)).frame(minHeight:row==3 ? 76:112,alignment:.top)
         }
     }

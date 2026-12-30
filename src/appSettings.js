@@ -3,6 +3,7 @@ import {app} from './app.js'
 import {language,onLanguage,setLanguage} from './i18n.js'
 import {lookCards} from './looks.js'
 import {music,onMusic,setMusic} from './music.js'
+import {pedestalToggle} from './museum.js'
 import './appSettings.css'
 
 const t=(en,de)=>language==='de'?de:en
@@ -45,10 +46,12 @@ export function settings(){
     <label><span></span><select><option value="en">English</option><option value="de">Deutsch</option></select></label>
     <label><span></span><input type="checkbox" role="switch"></label>
     <label><span></span><input type="checkbox" role="switch"></label>
+    <label class="pedestalSetting"><span></span></label>
     <section></section>`
   document.body.append(panel)
   const [close,store]=panel.querySelectorAll('button'),select=panel.querySelector('select')
   const [sound,solid]=panel.querySelectorAll('input'),[langLabel,soundLabel,solidLabel]=panel.querySelectorAll('label span')
+  panel.querySelector('.pedestalSetting').append(pedestalToggle())
   close.onclick=()=>panel.close()
   if(app)store.onclick=()=>app.postMessage({pro:'show'})
   else store.remove()
@@ -67,6 +70,7 @@ export function settings(){
     panel.querySelector('h2').textContent=t('Settings','Einstellungen')
     close.setAttribute('aria-label',t('Close','Schließen'))
     store.querySelector('small').textContent=t('Store and purchases','Store und Käufe')
+    panel.querySelector('.pedestalSetting span').textContent=t('White museum pedestals','Weiße Museumssockel')
     langLabel.textContent=t('Language','Sprache')
     select.value=language
     soundLabel.textContent=t('Background music','Hintergrundmusik')

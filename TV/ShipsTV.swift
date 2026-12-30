@@ -108,7 +108,7 @@ struct ShipsTV: View {
                     TileWall(parts:wall.parts,tr:tr,focused:$focused,scroll:scroll) { ship,key in
                         wall.pressed=key
                         wall.open(ship)
-                    } tile: {ShipTile(ship:$0,length:wall.order=="length",tr:tr).accessibilityElement(children:.ignore).accessibilityLabel(tr($0.name)+", "+$0.years(tr))}
+                    } tile: {ShipTile(ship:$0,length:wall.order=="length",tr:tr).accessibilityElement(children:.ignore).accessibilityLabel(tr($0.name)+", "+$0.sort(tr)+", "+$0.years(tr))}
                     .padding(.horizontal,90).padding(.top,14).padding(.bottom,60)
                 }.padding(.horizontal,-90).focusSection()
                 .onChange(of:wall.current?.id) { before,now in
@@ -134,6 +134,7 @@ private struct ShipTile: View {
                 .clipShape(RoundedRectangle(cornerRadius:10))
                 .overlay(alignment:.topTrailing) {if let badge=ship.badge {GunBadge(text:tr(badge.text),level:badge.level,size:17).padding(6)}}
             Text(tr(ship.name)).font(.system(size:22,weight:.semibold)).lineLimit(1).minimumScaleFactor(0.8).padding(.top,6)
+            Text(ship.sort(tr)).font(.system(size:19,weight:.medium)).lineLimit(1).minimumScaleFactor(0.8)
             Text(ship.years(tr)+" · "+tr(ShipData.shared?.country(ship.country) ?? [""])).font(.system(size:19)).foregroundStyle(Color.quiet).lineLimit(1).minimumScaleFactor(0.8)
             Text(length ? ship.length.map { tr("\(tr.number($0)) m long","\(tr.number($0)) m lang") } ?? " ":ship.strength(tr)).font(.system(size:19)).foregroundStyle(Color.quiet).lineLimit(1)
         }.padding(14).frame(maxWidth:.infinity,alignment:.leading)

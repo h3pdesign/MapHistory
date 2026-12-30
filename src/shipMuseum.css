@@ -7,8 +7,8 @@
 .shipHalls .hallHead{margin-inline:auto;width:min(1240px,100%);max-width:none;box-sizing:border-box}
 .shipHalls .hallHead p{max-width:720px}
 .shipHalls :is(.hallWall,.hallFloor){padding-inline:max(24px,50% - 640px)}
-.shipHalls .hallFloor{--row:410px}
-#ships .hallFloor .exhibitThing{width:calc(372px*var(--share,1)*var(--show));max-width:none;max-height:none;height:auto;margin:0 -28px -10px}
+.shipHalls .hallFloor{--row:385px}
+#ships .hallFloor .exhibitThing{width:calc(372px*var(--share,1)*var(--show));max-width:none;max-height:none;height:auto;margin:0 -28px}
 .shipHalls .hallFloor .exhibitLabel{width:calc(244px*var(--stand));box-sizing:border-box}
 .shipHalls .exhibitLabel .buildMark{justify-self:center;margin-top:4px;color:#fff;background:#8a4b08}
 .shipHalls .exhibitLabel .mark2{background:#3c4f8f}
@@ -28,11 +28,11 @@
 #ships .shipViews [aria-pressed=true]{background:var(--fill);color:#fff}
 @media(max-width:900px){
   .shipHalls :is(.hallWall,.hallFloor){padding-inline:6px}
-  .shipHalls .hallFloor{--row:282px}
+  .shipHalls .hallFloor{--row:260px}
   /* Two models stand side by side, on narrow phones too. */
   .shipHalls .hallFloor .exhibit{flex:0 1 min(100%,50%*var(--show),210px*var(--show));box-sizing:border-box}
-  #ships .hallFloor .exhibitThing{width:calc((100% + 34px)*var(--share,1));margin:0 -17px -7px}
-  .shipHalls .hallFloor .exhibitLabel{width:100%;min-width:0;height:calc(112px + 110px*max(0,1 - var(--show)))}
+  #ships .hallFloor .exhibitThing{width:calc((100% + 34px)*var(--share,1));margin:0 -17px}
+  .shipHalls .hallFloor .exhibitLabel{width:100%;min-width:0;min-height:calc(76px + 70px*max(0,1 - var(--show)))}
   .shipHalls .hallWall{gap:22px 10px}
   .shipHalls .hallWall .exhibit{width:min(100%,(50% - 10px)*var(--show))}
   #ships .shipHalls .plan{width:100%;padding:4px;border-width:4px}
