@@ -1,7 +1,7 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
 import {readFile} from 'node:fs/promises'
-import {looks} from './looks.js'
+import {looks,special} from './looks.js'
 
 const css=await readFile(new URL('./looks.css',import.meta.url),'utf8')
 const light=hex=>{
@@ -50,4 +50,13 @@ test('Apple TV receives every named palette and a readable header',async()=>{
       assert.ok(contrast('#ffffff',colours.night)>=4.5,id)
     }
   })
+})
+
+test('every special look has its picture, its border and a text',async()=>{
+  for(const [id,words] of Object.entries(special)){
+    assert(looks.some(([name])=>name===id),id)
+    assert.equal(words.length,2,id)
+    assert(css.includes(`/start/look-${id}.webp`),id)
+    for(const end of ['','-s'])await readFile(new URL(`../public/start/look-${id}${end}.webp`,import.meta.url))
+  }
 })

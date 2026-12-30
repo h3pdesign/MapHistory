@@ -119,3 +119,9 @@ test('every museum closes its detail pages with the shared X',async()=>{
     if(/museumNav\('/.test(text))assert.match(text,/closeDetail\.js/,file)
   }
 })
+test('no view asks for the full screen of the page by itself, which hides it in Safari',async()=>{
+  const files=(await readdir(new URL('.',import.meta.url))).filter(f=>f.endsWith('.js')&&!f.endsWith('.test.js')),asking=[]
+  for(const f of files)if(/documentElement\.requestFullscreen/.test(await readFile(new URL(f,import.meta.url),'utf8')))asking.push(f)
+  // The regional maps are the page itself.
+  assert.deepEqual(asking.filter(f=>f!=='fullScreen.js'),['main.js'])
+})

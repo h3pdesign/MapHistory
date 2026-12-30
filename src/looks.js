@@ -20,8 +20,18 @@ export const looks=[
   ['nordic',['Nordic Archive','Nordisches Archiv']],
   ['obsidian',['Obsidian','Obsidian']],
   ['vienna',['Vienna','Wien']],
-  ['blueprint',['Blueprint','Blaupause']]
+  ['blueprint',['Blueprint','Blaupause']],
+  ['attic',['Attic vase','Attische Vase']],
+  ['celadon',['Celadon','Seladon']]
 ]
+/** The looks with a header picture of their own, and what is said about them. */
+export const special={
+  eclipse:['Brass on violet, with a star chart of 1705','Messing auf Violett, mit einer Sternkarte von 1705'],
+  kyoto:['Vermilion and ink, with Hokusai’s Great Wave','Zinnober und Tusche, mit Hokusais Großer Welle'],
+  admiralty:['Navy and brass, with a portolan chart','Marineblau und Messing, mit einer Portolankarte'],
+  attic:['Black glaze and fired clay, with an amphora by Exekias','Schwarzer Glanzton und gebrannter Ton, mit einer Amphora des Exekias'],
+  celadon:['Pale jade glaze, with a Chinese coastal chart of 1787','Blasse Jadeglasur, mit einer chinesischen Küstenkarte von 1787']
+}
 const key='maphistory.look',t=(en,de)=>language==='de'?de:en
 const current=()=>document.documentElement.dataset.look
 
@@ -32,9 +42,10 @@ function setLook(id){
   dispatchEvent(new Event('look'))
 }
 
-function choices(box){
+function choices(box,ids=looks.map(([id])=>id)){
+  const shown=looks.filter(([id])=>ids.includes(id))
   box.setAttribute('role','group')
-  const buttons=looks.map(([id])=>{
+  const buttons=shown.map(([id])=>{
     const button=document.createElement('button')
     button.type='button'
     button.innerHTML=`<i data-look="${id}"></i><span></span>`
@@ -42,12 +53,12 @@ function choices(box){
     box.append(button)
     return button
   })
-  const mark=()=>buttons.forEach((button,i)=>button.setAttribute('aria-pressed',String(looks[i][0]===current())))
+  const mark=()=>buttons.forEach((button,i)=>button.setAttribute('aria-pressed',String(shown[i][0]===current())))
   mark()
   addEventListener('look',mark)
   onLanguage(()=>{
     box.setAttribute('aria-label',t('Colour themes','Farbthemen'))
-    buttons.forEach((button,i)=>{button.title=button.lastChild.textContent=t(...looks[i][1])})
+    buttons.forEach((button,i)=>{button.title=button.querySelector('span').textContent=t(...shown[i][1])})
   })
   return box
 }
@@ -61,8 +72,20 @@ export function lookDots(){
 export function lookCards(section){
   const text=document.createElement('div'),box=document.createElement('div')
   box.className='lookCards'
-  section.append(text,choices(box))
+  const own=document.createElement('div'),title=document.createElement('h3'),pictures=document.createElement('div')
+  own.className='specialLooks'
+  pictures.className='lookCards'
+  own.append(title,choices(pictures,Object.keys(special)))
+  const notes=[...pictures.children].map(button=>{
+    const {look}=button.querySelector('i').dataset
+    button.insertAdjacentHTML('afterbegin',`<img src="./start/look-${look}-s.webp" alt="" width="400" height="212" loading="lazy">`)
+    button.append(document.createElement('small'))
+    return [button.lastChild,special[look]]
+  })
+  section.append(text,choices(box,looks.map(([id])=>id).filter(id=>!special[id])),own)
   onLanguage(()=>{
+    title.textContent=t('With pictures of their own','Mit eigenen Bildern')
+    for(const [note,words] of notes)note.textContent=t(...words)
     text.innerHTML=`<h2>${t('Colour themes','Farbthemen')}</h2><p>${t('Each theme follows your device’s light or dark setting. Map colours stay the same.','Jedes Farbthema folgt dem hellen oder dunklen Modus deines Geräts. Die Kartenfarben bleiben gleich.')}</p>`
   })
 }
