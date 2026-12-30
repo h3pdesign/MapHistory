@@ -136,7 +136,7 @@ struct ZeppelinData: Decodable, Sendable {
     func zoom(_ by:Double) {want.zoom+=by}
     func tick(_ dt:Double,_ input:PadInput) {
         guard globe else {
-            stand?.driven=MotorSound.shared.running != nil && MotorSound.shared.running==current?.id
+            stand?.driven=current.map { MotorSound.shared.running == "air-" + $0.id } ?? false
             stand?.tick(dt,input)
             return
         }
@@ -402,8 +402,9 @@ struct ZeppelinsTV: View {
             Spacer()
             if let ship=model.current {
                 if let drive=ship.drive,model.stand != nil {
-                    let moving=MotorSound.shared.running==ship.id
-                    Button {if moving {MotorSound.shared.stop()} else {MotorSound.shared.start(ship.id,drive)}} label: {
+                    let voiceID="air-" + ship.id
+                    let moving=MotorSound.shared.running==voiceID
+                    Button {if moving {MotorSound.shared.stop()} else {MotorSound.shared.start(voiceID,drive)}} label: {
                         Label(moving ? tr("Stop","Stopp"):tr("Engine","Motor"),systemImage:moving ? "stop.fill":"gearshape")
                     }.buttonStyle(.tv).accessibilityValue(moving ? "1":"0").accessibilityIdentifier("runMotor")
                 }

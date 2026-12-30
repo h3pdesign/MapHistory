@@ -242,7 +242,7 @@ final class RemoteTests: XCTestCase {
         focus(app.buttons["history-entry"].firstMatch,.down,in:app)
         focus(app.buttons.matching(NSPredicate(format:"identifier == 'history-entry' AND label BEGINSWITH 'Egypt'")).firstMatch,.right,in:app)
         remote.press(.select)
-        XCTAssertTrue(app.staticTexts["On the Nile"].waitForExistence(timeout:20),"The music does not follow the region")
+        XCTAssertTrue(app.staticTexts["Fired Clay"].waitForExistence(timeout:20),"The music does not follow the region")
         snapshot("Music of Egypt")
         remote.press(.menu)
         focus(app.buttons["Music on"],.up,in:app)
@@ -299,27 +299,23 @@ final class RemoteTests: XCTestCase {
         XCTAssertFalse(app.buttons.matching(NSPredicate(format:"label CONTAINS 'Eudoxus of Cyzicus'")).firstMatch.exists)
     }
 
-    /// Each journey has the music of its time and its places, also when it only stands on the map.
+    /// Journeys open with the expedition theme, then Next cycles through the original score.
     func testJourneyMusic() {
-        func one(of names:[String],in app:XCUIApplication)->XCUIElement {app.staticTexts.matching(NSPredicate(format:"label IN %@",names)).firstMatch}
         var app=launch("expeditions/0",["-musicOn","YES"])
         focus(app.buttons.matching(NSPredicate(format:"label BEGINSWITH 'Select Hanno'")).firstMatch,.down,in:app)
         remote.press(.select)
         focus(app.buttons["Show · 1"],.up,in:app)
         remote.press(.select)
-        XCTAssertTrue(one(of:["On the Nile","Song of Seikilos","Stroke of the oars","From cape to cape"],in:app).waitForExistence(timeout:10),"A journey on the map has the music of others")
+        XCTAssertTrue(app.staticTexts["Soundings"].waitForExistence(timeout:10))
         snapshot("Hanno on the map")
         app.terminate()
         app=launch("expeditions/0",["-musicOn","YES","-journey","polo"])
-        var names=["Across the steppe","War galleys","Caravan","Mountain and stream","Robins m’aime","Chavalcando con un giovine","Dance in the hall","Ut queant laxis"]
-        let first=one(of:names,in:app)
-        XCTAssertTrue(first.waitForExistence(timeout:15),"No music of its own")
-        names.removeAll { $0==first.label }
+        XCTAssertTrue(app.staticTexts["Soundings"].waitForExistence(timeout:15))
         // From the controls below the map to the panel first.
         for _ in 0..<5 {remote.press(.left);usleep(400_000)}
         focus(app.buttons["nextPiece"],.up,in:app)
         remote.press(.select)
-        XCTAssertTrue(one(of:names,in:app).waitForExistence(timeout:10),"No other piece of its own")
+        XCTAssertTrue(app.staticTexts["The Meridian"].waitForExistence(timeout:10))
         snapshot("Marco Polo")
     }
 
@@ -2103,6 +2099,16 @@ final class RemoteTests: XCTestCase {
         XCTAssertTrue(app.staticTexts.matching(NSPredicate(format:"identifier == 'compareSay' AND label CONTAINS 'Saturn V'")).firstMatch.waitForExistence(timeout:60))
         sleep(2)
         snapshot("A rocket and a battleship")
+        focus(app.buttons["compareOpen rocket-saturnv"],.up,in:app)
+        remote.press(.select)
+        let model=app.staticTexts["spaceModelName"]
+        XCTAssertTrue(model.waitForExistence(timeout:15))
+        XCTAssertEqual(model.label,"Saturn V")
+        let sound=app.descendants(matching:.any)["modelSound"]
+        XCTAssertTrue(reaches(sound,"0",5))
+        remote.press(.playPause)
+        XCTAssertTrue(reaches(sound,"1",5))
+        XCTAssertTrue(reaches(sound,"0",8))
     }
     /// Old maps of an ancient place: beside its plan, large, and laid over the plan.
     func testOldMaps() {

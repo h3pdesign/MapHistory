@@ -1,0 +1,8 @@
+[
+  {"id":"meridian","file":"score/meridian.mp3","name":["The Meridian","Der Meridian"],"about":["Orbiseum · World atlas and the modern age","Orbiseum · Weltatlas und Moderne"],"span":[1800,3000],"areas":""},
+  {"id":"brass","file":"score/brass.mp3","name":["Brass and Glass","Messing und Glas"],"about":["Orbiseum · Instruments, workshops and discovery","Orbiseum · Instrumente, Werkstätten und Entdeckungen"],"span":[1500,1799],"areas":"35"},
+  {"id":"clay","file":"score/clay.mp3","name":["Fired Clay","Gebrannter Ton"],"about":["Orbiseum · From early settlements to antiquity","Orbiseum · Von frühen Siedlungen bis zur Antike"],"span":[-12000,499],"areas":"mREG"},
+  {"id":"vellum","file":"score/vellum.mp3","name":["Vellum","Pergament"],"about":["Orbiseum · Libraries and medieval towns","Orbiseum · Bibliotheken und mittelalterliche Städte"],"span":[500,1499],"areas":"UV"},
+  {"id":"field","file":"score/field.mp3","name":["The Quiet Field","Das stille Feld"],"about":["Orbiseum · Battles on land and at sea","Orbiseum · Schlachten an Land und auf See"],"span":[1800,1945],"areas":"wnN12"},
+  {"id":"soundings","file":"score/soundings.mp3","name":["Soundings","Lotungen"],"about":["Orbiseum · Voyages, oceans and polar routes","Orbiseum · Seereisen, Ozeane und Polarrouten"],"span":[-12000,3000],"areas":"xaP"}
+]

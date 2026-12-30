@@ -156,12 +156,41 @@ struct ModelsTV: View {
     private func look(_ group:String)->String? {ModelData.shared?.groups.first { $0.id==group }?.look}
 }
 
+/// A short illustrative effect is played only on request. The full-screen stand reserves Select for zoom.
+struct ModelSoundButton: View {
+    let kind,id:String
+    let tr:Lang
+    var remote=false
+    @Environment(\.scenePhase) private var phase
+    private var key:String {kind+":"+id}
+    private var playing:Bool {ModelSound.shared.current==key}
+    private func stop() {if playing {ModelSound.shared.stop()}}
+    var body:some View {
+        let title=playing ? tr("Stop sound","Ton stoppen"):tr("Play model sound","Modellton abspielen")
+        let icon=playing ? "stop.fill":"speaker.wave.2"
+        Group {
+            if remote {
+                Label(tr("Play/Pause","Wiedergabe/Pause")+" · "+title,systemImage:icon)
+                    .font(.small).foregroundStyle(Color.ink)
+            }else{
+                IconButton(title:title,icon:icon,on:playing) {ModelSound.shared.toggle(kind,id)}
+            }
+        }
+        .accessibilityIdentifier("modelSound")
+        .accessibilityValue(playing ? "1":"0")
+        .onChange(of:key) { old,_ in if ModelSound.shared.current==old {ModelSound.shared.stop()} }
+        .onChange(of:phase) { _,next in if next != .active {stop()} }
+        .onDisappear {stop()}
+    }
+}
+
 /// Use the same model as the size comparison, alone on its own stand.
 private struct SpaceModelTV: View {
     let item:CompareData.Space
     let tr:Lang
     @Environment(Pages.self) private var pages
     @State private var stand:ShipStand?
+    private var sound:String {item.kind=="craft" ? "craft":"rocket"}
     private func leave() {if !pages.path.isEmpty {pages.path.removeLast()}}
     var body:some View {
         ZStack {
@@ -170,9 +199,15 @@ private struct SpaceModelTV: View {
             else {DrawingImage(file:item.picture,size:432,ground:.clear)}
         }
         .ignoresSafeArea()
-        .overlay(alignment:.top) {Text(tr(item.name)).font(.story(42)).foregroundStyle(Color.ink)}
+        .overlay(alignment:.top) {
+            VStack(spacing:8) {
+                Text(tr(item.name)).font(.story(42)).foregroundStyle(Color.ink).accessibilityIdentifier("spaceModelName")
+                ModelSoundButton(kind:sound,id:item.id,tr:tr,remote:true)
+            }
+        }
         .overlay(alignment:.bottom) {StandHint(hold:.turn,tr:tr)}
         .standRemote(true,.turn,stand,exit:leave)
+        .onPlayPauseCommand {ModelSound.shared.toggle(sound,item.id)}
         .onFrame(full:true,turns:true) { dt,input in
             if input.toggleFull {leave()}
             else {stand?.tick(dt,input)}

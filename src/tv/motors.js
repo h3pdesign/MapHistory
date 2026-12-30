@@ -1,5 +1,6 @@
 // The sound of a vehicle for the TV app: works out the same loops as the website, see src/motorSound.js. TV/MotorSound.swift plays them.
 import {motorLoops,hornOf} from '../motorSound.js'
+export {modelFoley} from '../modelFoley.js'
 
 let made=[]
 /** order holds {drive, name, passing}, the last for what comes by in a battle. Gives how the loops are played; samples() then gives each of them. */

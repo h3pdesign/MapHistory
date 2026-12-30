@@ -1,3 +1,4 @@
+import {modelSound} from '../modelSound.js'
 import {createElement,ArrowRight,RotateCcw,X} from 'lucide'
 import {links} from '../links.js'
 import {anterior,closed,credit,forms,only,layers,parts} from './anatomy.js'
@@ -39,7 +40,7 @@ export function bodyWing({chosen='',shown=first,form='man',choose,rests}){
     return b
   })
   keys.setAttribute('role','group');keys.setAttribute('aria-label',t('Layers','Schichten'))
-  keys.append(...switches)
+  keys.append(...switches,modelSound('body',()=>form+'-'+part))
   const bodies=make('div','bioForms',forms.map(f=>button('',()=>turnTo(f.id),of(f.name))));bodies.setAttribute('role','group');bodies.setAttribute('aria-label',t('Body','Körper'))
   /** Shows the body of a woman or a man, with the organs of that body if those of the other were seen. */
   function turnTo(id){

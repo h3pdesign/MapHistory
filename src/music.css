@@ -2,7 +2,7 @@ button.musicChoice,#atlas button.musicChoice,#battle button.musicChoice,.battleT
 button.musicChoice span,.battleTop button.musicChoice span{border:0;padding:0;font-size:inherit;color:inherit;display:inline}
 button.musicChoice svg{width:16px;height:16px}
 button.musicChoice[aria-pressed=true],#atlas button.musicChoice[aria-pressed=true],#battle button.musicChoice[aria-pressed=true],.battleTop button.musicChoice[aria-pressed=true]{background:var(--fill);border-color:var(--fill);color:#fff}
-.musicPanel{position:fixed;inset:auto;margin:0;width:min(310px,calc(100vw - 16px));box-sizing:border-box;padding:16px;border:1px solid var(--line);border-radius:12px;background:var(--surface);color:var(--text);box-shadow:0 12px 34px #16302a33;font-size:13px;line-height:1.45;text-align:left;white-space:normal}
+.musicPanel{position:fixed;max-height:calc(100dvh - 16px);overflow:auto;inset:auto;margin:0;width:min(310px,calc(100vw - 16px));box-sizing:border-box;padding:16px;border:1px solid var(--line);border-radius:12px;background:var(--surface);color:var(--text);box-shadow:0 12px 34px #16302a33;font-size:13px;line-height:1.45;text-align:left;white-space:normal}
 .musicPanel small,.musicPanel strong{display:block}
 .musicPanel :is(small,p){color:var(--muted)}
 .musicPanel strong{margin-top:2px;font-size:16px;font-weight:650}
@@ -12,8 +12,12 @@ button.musicChoice[aria-pressed=true],#atlas button.musicChoice[aria-pressed=tru
 .musicPanel>div button,.battleTop .musicPanel>div button{display:inline-flex;flex:1;align-items:center;justify-content:center;gap:6px;width:auto;height:36px;padding:0 8px;border:1px solid var(--line);border-radius:8px;background:var(--surface);color:var(--accent);font-size:13px;font-weight:600;white-space:nowrap}
 .musicPanel button svg{width:16px;height:16px}
 .musicPanel button:disabled{opacity:.45}
-.musicPanel label{display:flex;align-items:center;gap:10px;margin-top:12px}
-.musicPanel label[hidden]{display:none}
-.musicPanel label span{display:flex;border:0!important;padding:0!important}
-.musicPanel label input{flex:1;min-width:0;accent-color:var(--accent);background:linear-gradient(var(--line),var(--line)) center/100% 4px no-repeat}
+.soundMix{border:0;padding:0;margin:10px 0 0;min-width:0}
+.musicPanel .soundMix label,#appSettings .soundMix label{display:grid;grid-template-columns:4.2em minmax(0,1fr) 3.2em;align-items:center;gap:8px;min-height:38px;border:0;font:500 13px/1.3 system-ui}
+.musicPanel .soundMix label[hidden],#appSettings .soundMix label[hidden]{display:none}
+.musicPanel .soundMix span{display:block;border:0!important;padding:0!important;font:inherit;color:inherit}
+.musicPanel .soundMix input,#appSettings .soundMix input{width:100%;margin:0;min-width:0;height:32px;accent-color:var(--fill);background:linear-gradient(var(--line),var(--line)) center/100% 4px no-repeat}
+.soundMix output{font-variant-numeric:tabular-nums;color:var(--muted);text-align:right}
+.soundMix label:has(input:disabled){opacity:.6}
+#appSettings .soundMix{margin:0;padding:6px 0;border-bottom:1px solid var(--line)}
 @media(max-width:760px){button.musicChoice span,.battleTop button.musicChoice span{display:none}button.musicChoice,#atlas button.musicChoice,#battle button.musicChoice,.battleTop button.musicChoice{padding:0}}

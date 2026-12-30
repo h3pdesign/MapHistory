@@ -44,7 +44,12 @@ struct CompareItem: Identifiable, Sendable, Equatable {
     var ship:ShipData.Ship?
     static func ==(a:CompareItem,b:CompareItem)->Bool {a.id==b.id}
     var night:Bool {group=="space"}
-    @MainActor var route:Destination {ship==nil ? .moon(.init()):.ships(.init(ship:id))}
+    @MainActor var route:Destination {
+        if ship != nil {return .ships(.init(ship:id))}
+        var start=ModelsStart()
+        start.space=id
+        return .models(start)
+    }
     @MainActor func stand()->ShipStand? {
         guard let ship else {return ShipStand(land:id)}
         return ship.land==true ? ShipStand(land:id):ShipStand(ship.own==true ? "own-"+id:ship.model)
@@ -398,7 +403,7 @@ struct CompareTV: View {
             CompareTable(halves:stage.halves,measures:stage.measures,tr:tr)
             CompareNotes(items:stage.pair,tr:tr)
             ForEach(stage.pair) { item in
-                Button {pages.open(item.route)} label: {Text(tr("The page of: ","Zur Seite von: ")+tr(item.name)).lineLimit(1).frame(maxWidth:.infinity,alignment:.leading)}.buttonStyle(.tv(.row))
+                Button {pages.open(item.route)} label: {Text(tr("The page of: ","Zur Seite von: ")+tr(item.name)).lineLimit(1).frame(maxWidth:.infinity,alignment:.leading)}.buttonStyle(.tv(.row)).accessibilityIdentifier("compareOpen "+item.id)
             }
         }
         Heading(text:tr("More pairs","Weitere Paare"))

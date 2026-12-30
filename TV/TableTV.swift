@@ -320,6 +320,27 @@ struct TablePage: View {
             Button("OK") {if let writing {model.write(writing.key,writing.text)};writing=nil}
         }
     }
+    private var effect:String? {
+        switch table.kind {
+        case "body","life","element":return table.kind
+        case "animal":
+            // Match the water and flight poses of the animal models.
+            switch table.id {
+            case "mochadick","ichthyosaur","plesiosaur","megalodon","seacow","bluewhale","coelacanth","orca":return "swim"
+            case "pteranodon","quetzalcoatlus","archaeopteryx":return "fly"
+            default:return "animal"
+            }
+        case "object":
+            switch table.id {
+            case "column":return "stone"
+            case "chappe","camp-bed":return "machine"
+            case "star","eagle","iron-cross":return "element"
+            default:return "wood"
+            }
+        case "invention":return "machine"
+        default:return table.model==true ? "machine":nil
+        }
+    }
     private var header:some View {
         HStack(alignment:.top,spacing:20) {
             VStack(alignment:.leading,spacing:4) {
@@ -334,6 +355,8 @@ struct TablePage: View {
             }
             if table.sound==true {
                 Button {GunSound.shared.toggle()} label: {Label(tr("Sound","Ton"),systemImage:GunSound.shared.on ? "speaker.wave.2":"speaker.slash").labelStyle(.iconOnly)}.buttonStyle(.tv).accessibilityValue(GunSound.shared.on ? "1":"0")
+            }else if let effect {
+                ModelSoundButton(kind:effect,id:table.id,tr:tr)
             }
             if table.kind=="mix" {
                 NavigationLink(value:Destination.museum("chemistry",view:"mix")) {Label(tr("Take something else","Etwas anderes nehmen"),systemImage:"plus.square.on.square")}.buttonStyle(.tv).accessibilityIdentifier("mixShelf")

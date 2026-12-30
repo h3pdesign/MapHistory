@@ -31,7 +31,7 @@ final class MotorSound {
         // Whoever starts an engine wants to hear it.
         if !GunSound.shared.on {GunSound.shared.toggle()}
         work=Task {
-            guard let (plan,samples)=await MotorMaker.shared.make(drive.order,id),!Task.isCancelled,let player=play(plan,samples) else {if !Task.isCancelled {running=nil};return}
+            guard let (plan,samples)=await MotorMaker.shared.make(drive.order,id),!Task.isCancelled,running==id,let player=play(plan,samples) else {if !Task.isCancelled {running=nil};return}
             await run(plan,player)
         }
     }
@@ -40,7 +40,11 @@ final class MotorSound {
     /// Is cut off, because its page is left.
     func silence() {
         work?.cancel();work=nil;running=nil
-        engine?.stop();engine=nil;player=nil
+        if let old=engine {
+            let fade=EffectGain()
+            fade.move(from:old.mainMixerNode.outputVolume,to:0,steps:6,apply:{old.mainMixerNode.outputVolume=$0}) {old.stop()}
+        }
+        engine=nil;player=nil
     }
 
     private func play(_ plan:Plan,_ samples:[[Float]])->LoopPlayer? {
@@ -48,7 +52,7 @@ final class MotorSound {
         guard rate>0,let format=AVAudioFormat(standardFormatWithSampleRate:rate,channels:1) else {return nil}
         let player=LoopPlayer(plan,samples,rate:rate),node=player.node(format)
         engine.attach(node);engine.connect(node,to:engine.mainMixerNode,format:format)
-        engine.mainMixerNode.outputVolume=0.7
+        engine.mainMixerNode.outputVolume=0.62
         do {try engine.start()} catch {NSLog("Motor: %@",String(describing:error));return nil}
         self.engine=engine;self.player=player
         return player
@@ -91,29 +95,95 @@ private final class MotorMaker: @unchecked Sendable {
             queue.async { [self] in done.resume(returning:autoreleasepool {work(drive,name,passing)}) }
         }
     }
-    private func work(_ drive:String,_ name:String,_ passing:Bool)->(MotorSound.Plan,[[Float]])? {
+    /// Short illustrative sounds use the same serial JS context and sample format as the motors.
+    func effect(_ kind:String,_ id:String) async->[Float] {
+        await withCheckedContinuation { done in
+            queue.async { [self] in
+                done.resume(returning:autoreleasepool {samples(script()?.invokeMethod("modelFoley",withArguments:[kind,id]))})
+            }
+        }
+    }
+    private func script()->JSValue? {
         if code==nil {
             let js=JSContext()
             js?.exceptionHandler={ _,error in NSLog("Motor: %@",error?.toString() ?? "") }
             js?.evaluateScript(CollectionFiles.text("motors.js") ?? "")
             code=js?.evaluateScript("motors")
         }
-        guard let word=try? JSONEncoder().encode(name),let said=code?.invokeMethod("motor",withArguments:["{\"drive\":\(drive),\"name\":\(String(decoding:word,as:UTF8.self)),\"passing\":\(passing)}"]),said.isString,
+        return code
+    }
+    private func samples(_ value:JSValue?)->[Float] {
+        guard let value,let js=value.context?.jsGlobalContextRef,let list=JSValueToObject(js,value.jsValueRef,nil) else {return []}
+        let count=JSObjectGetTypedArrayByteLength(js,list,nil)
+        guard count>0,let bytes=JSObjectGetTypedArrayBytesPtr(js,list,nil) else {return []}
+        return [Float](UnsafeRawBufferPointer(start:bytes,count:count).bindMemory(to:Float.self))
+    }
+    private func work(_ drive:String,_ name:String,_ passing:Bool)->(MotorSound.Plan,[[Float]])? {
+        guard let word=try? JSONEncoder().encode(name),let said=script()?.invokeMethod("motor",withArguments:["{\"drive\":\(drive),\"name\":\(String(decoding:word,as:UTF8.self)),\"passing\":\(passing)}"]),said.isString,
               let plan=try? JSONDecoder().decode(MotorSound.Plan.self,from:Data(said.toString().utf8)) else {return nil}
-        let samples=plan.loops.indices.map { i->[Float] in
-            guard let value=code?.invokeMethod("samples",withArguments:[i]),let js=value.context?.jsGlobalContextRef,let list=JSValueToObject(js,value.jsValueRef,nil),
-                  let bytes=JSObjectGetTypedArrayBytesPtr(js,list,nil) else {return []}
-            return [Float](UnsafeRawBufferPointer(start:bytes,count:JSObjectGetTypedArrayByteLength(js,list,nil)).bindMemory(to:Float.self))
-        }
+        let samples=plan.loops.indices.map { i in self.samples(code?.invokeMethod("samples",withArguments:[i])) }
         return samples.allSatisfy { !$0.isEmpty } ? (plan,samples):nil
     }
+}
+
+/// One requested preview at a time. This does not change the user's persistent battle sound setting.
+@MainActor @Observable
+final class ModelSound {
+    static let shared=ModelSound()
+    private(set) var current:String?
+    @ObservationIgnored private var request:Task<Void,Never>?
+    @ObservationIgnored private var engine:AVAudioEngine?
+
+    func toggle(_ kind:String,_ id:String) {
+        let key=kind+":"+id,was=current
+        stop()
+        guard key != was else {return}
+        current=key
+        request=Task {
+            let samples=await MotorMaker.shared.effect(kind,id)
+            guard !Task.isCancelled else {return}
+            guard !samples.isEmpty,let format=AVAudioFormat(standardFormatWithSampleRate:32000,channels:1),
+                  let buffer=AVAudioPCMBuffer(pcmFormat:format,frameCapacity:AVAudioFrameCount(samples.count)),
+                  let out=buffer.floatChannelData?[0] else {stop();return}
+            samples.withUnsafeBufferPointer { out.update(from:$0.baseAddress!,count:$0.count) }
+            buffer.frameLength=buffer.frameCapacity
+            let made=AVAudioEngine(),player=AVAudioPlayerNode()
+            made.attach(player);made.connect(player,to:made.mainMixerNode,format:format)
+            made.mainMixerNode.outputVolume=0.64
+            do {try made.start()} catch {stop();return}
+            engine=made
+            let token=ObjectIdentifier(made)
+            player.scheduleBuffer(buffer,completionCallbackType:.dataPlayedBack) { _ in
+                Task { @MainActor in
+                    guard let engine=ModelSound.shared.engine,ObjectIdentifier(engine)==token else {return}
+                    ModelSound.shared.stop()
+                }
+            }
+            player.play()
+        }
+    }
+
+    func stop() {
+        current=nil;request?.cancel();request=nil
+        if let old=engine {
+            EffectGain().move(from:old.mainMixerNode.outputVolume,to:0,steps:5,apply:{old.mainMixerNode.outputVolume=$0}) {old.stop()}
+        }
+        engine=nil
+    }
+}
+
+/// A continuous knee keeps one loud transient from changing the level of an entire block.
+private func softPeak(_ x:Float)->Float {
+    let edge:Float=0.65
+    guard abs(x)>edge else {return x}
+    return (x<0 ? -1:1)*(edge+0.33*tanh((abs(x)-edge)/0.33))
 }
 
 /// Mixes the loops while the sound is played. It is called by the audio thread, so nothing in it waits.
 private final class LoopPlayer: @unchecked Sendable {
     /// What the loops were worked out for.
     private static let made=32000.0
-    private struct Voice {let loop:Int;let off:Double;var at:Double}
+    private struct Voice {let loop:Int;let off:Double;let gain:Float;var at:Double}
     private let samples:[[Float]],horn:[Float]
     private let step:Double,soft:Float
     private let wanted:OSAllocatedUnfairLock<[(Float,Float)]>
@@ -128,7 +198,10 @@ private final class LoopPlayer: @unchecked Sendable {
         horn=plan.horn.map { Self.horn($0,rate) } ?? []
         // Several engines never run at quite the same speed.
         for (i,l) in plan.loops.enumerated() {
-            for _ in 0..<l.copies {voices.append(Voice(loop:i,off:l.copies>1 ? .random(in:0.992...1.008):1,at:.random(in:0..<Double(samples[i].count))))}
+            let gain=1/sqrt(Float(max(1,l.copies)))
+            for _ in 0..<l.copies {
+                voices.append(Voice(loop:i,off:l.copies>1 ? .random(in:0.992...1.008):1,gain:gain,at:.random(in:0..<Double(samples[i].count))))
+            }
         }
     }
     /// How loud and how fast each loop is played from now on.
@@ -148,13 +221,13 @@ private final class LoopPlayer: @unchecked Sendable {
         blown=min(horn.count,blown+count)
         for v in voices.indices {
             var (loud,fast)=now[voices[v].loop],at=voices[v].at
-            let (wantLoud,wantFast)=goal[voices[v].loop],pace=step*voices[v].off
+            let (wantLoud,wantFast)=goal[voices[v].loop],pace=step*voices[v].off,gain=voices[v].gain
             samples[voices[v].loop].withUnsafeBufferPointer { data in
                 let length=Double(data.count)
                 for i in 0..<count {
                     loud+=(wantLoud-loud)*soft;fast+=(wantFast-fast)*soft
                     let k=Int(at),part=Float(at-Double(k)),a=data[k],b=data[k+1<data.count ? k+1:0]
-                    out[i]+=(a+(b-a)*part)*loud
+                    out[i]+=(a+(b-a)*part)*loud*gain
                     at+=pace*Double(fast)
                     if at>=length {at-=length}
                 }
@@ -164,7 +237,7 @@ private final class LoopPlayer: @unchecked Sendable {
         // All copies of a loop share its loudness, which moves on once.
         let far=Float(1-pow(1-Double(soft),Double(count)))
         for i in now.indices {now[i].0+=(goal[i].0-now[i].0)*far;now[i].1+=(goal[i].1-now[i].1)*far}
-        for i in 0..<count where abs(out[i])>0.6 {out[i]=(out[i]<0 ? -1:1)*(0.6+0.38*tanh((abs(out[i])-0.6)/0.38))}
+        for i in 0..<count {out[i]=softPeak(out[i])}
     }
     /// The whistle or horn of a steamer, which rises to its tone and dies away.
     private static func horn(_ h:MotorSound.Plan.Horn,_ rate:Double)->[Float] {
@@ -212,8 +285,8 @@ final class PassingSound {
             // It changes at most every second and a half.
             if next != nil,let was,now-was.since<1.5 {mixer.move(i,0);continue}
             guard let next else {passing[slot]=nil;mixer.set(i,nil);continue}
-            guard let kept=made[next.id] else {make(next);continue}
-            guard let kept else {continue}
+            guard let kept=made[next.id] else {mixer.move(i,0);make(next);continue}
+            guard let kept else {mixer.move(i,0);continue}
             let new=Passing(id:next.id,player:LoopPlayer(kept.plan,kept.samples,rate:mixer.rate),plan:kept.plan,since:now)
             passing[slot]=new
             mixer.set(i,new.player);place(i,new,next,now)
@@ -251,7 +324,7 @@ final class PassingSound {
             mixer.rate=rate
             let node=mixer.node(format)
             engine.attach(node);engine.connect(node,to:engine.mainMixerNode,format:format)
-            engine.mainMixerNode.outputVolume=0.7
+            engine.mainMixerNode.outputVolume=0.62
             self.engine=engine
         }
         if engine?.isRunning != true {do {try engine?.start()} catch {NSLog("Passing: %@",String(describing:error));return false}}
@@ -313,19 +386,22 @@ private final class PassingMixer: @unchecked Sendable {
             player.render(part,count)
             let leaves=s.player !== g.player,want=leaves ? 0:g.loud,pace=leaves ? quick:slow
             // Two gentle filters stand for the one of the browser. Edge and side move once for each piece.
-            let far=1-pow(1-slow,Float(count))
+            let far=1-pow(1-slow,Float(count)),before=(s.pan+1)*Float.pi/4
             s.cut+=(g.cut-s.cut)*far;s.pan+=(g.pan-s.pan)*far
-            let k=1-exp(-2*Float.pi*min(s.cut*1.3,Float(rate)*0.45)/Float(rate)),turn=(s.pan+1)*Float.pi/4,l=cos(turn),r=sin(turn)
+            let k=1-exp(-2*Float.pi*min(s.cut*1.3,Float(rate)*0.45)/Float(rate)),turn=(s.pan+1)*Float.pi/4
+            var l=cos(before),r=sin(before)
+            let dl=(cos(turn)-l)/Float(count),dr=(sin(turn)-r)/Float(count)
             for n in 0..<count {
                 s.loud+=(want-s.loud)*pace
                 s.a+=(part[n]-s.a)*k;s.b+=(s.a-s.b)*k
                 left[n]+=s.b*s.loud*l;right[n]+=s.b*s.loud*r
+                l+=dl;r+=dr
             }
             now[i]=s
         }
         var top:Float=0
         for n in 0..<count {top=max(top,abs(left[n]),abs(right[n]))}
-        if top>0.9 {for n in 0..<count {left[n]=tanh(left[n]);right[n]=tanh(right[n])}}
+        if top>0.65 {for n in 0..<count {left[n]=softPeak(left[n]);right[n]=softPeak(right[n])}}
         _ = loudest.withLockIfAvailableUnchecked { $0=max($0,top) }
     }
 }

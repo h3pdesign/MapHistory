@@ -1,3 +1,4 @@
+import {modelSound} from './modelSound.js'
 import {fullScreenButton,leaveFullScreen} from './fullScreen.js'
 import {createElement,ArrowLeft,Minus,Plus,RotateCcw} from 'lucide'
 import {language,onLanguage,languageButton} from './i18n.js'
@@ -72,7 +73,7 @@ export function createModels(leave){
       return b
     }
     title.textContent=of(current.name)
-    tools.replaceChildren(title,control(Minus,t('Zoom out','Verkleinern'),()=>stage?.zoom(1/1.5)),control(Plus,t('Zoom in','Vergrößern'),()=>stage?.zoom(1.5)),control(RotateCcw,t('Reset view','Ansicht zurücksetzen'),()=>stage?.view('over')),button('',()=>{if(room.classList.contains('wholeScreen'))leaveFullScreen();openLink(current.mission)},'Mission'))
+    tools.replaceChildren(title,modelSound(current.model.rocket?'rocket':'craft',current.model.rocket||current.model.craft),control(Minus,t('Zoom out','Verkleinern'),()=>stage?.zoom(1/1.5)),control(Plus,t('Zoom in','Vergrößern'),()=>stage?.zoom(1.5)),control(RotateCcw,t('Reset view','Ansicht zurücksetzen'),()=>stage?.view('over')),button('',()=>{if(room.classList.contains('wholeScreen'))leaveFullScreen();openLink(current.mission)},'Mission'))
   }
   function clear(){
     if(!current)return

@@ -1,4 +1,4 @@
-import {TAU,rate,clamp,mix,dice,low,high,band,noise,add,each,level,knock,tone,wash} from './soundTools.js'
+import {TAU,rate,clamp,mix,dice,low,high,band,noise,add,each,level,knock,tone,wash,wander,crests} from './soundTools.js'
 
 // What moves without an engine of src/motorSound.js: sails, oars, marching men, horses and torpedoes. A telephone has hardly any sound below 400 Hz,
 // so each of them also has a part above it: spray, the singing of the ropes, slapping canvas, gravel, the click of a horseshoe.
@@ -42,6 +42,7 @@ function oars({length,beat},name){
     // Drops run off the blades as they swing back.
     if(i%3===0)knock(d,t+stroke*(.45+roll()*.35),1300+roll()*1500,.004,.18)
   }
+  wander(pull,roll,5,.34)
   each(pull,p=>Math.max(0,Math.sin(TAU*((p*strokes)%1)-.6))**1.5)
   level(add(level(low(d,5200)),level(pull),.7))
   if(beat){
@@ -103,7 +104,8 @@ function gallop({shod,armour},name){
 /** A torpedo as a hydrophone hears it: screws that turn against each other, and an engine of steam, cold air or electricity. */
 function torpedo({knots,power},name){
   const roll=dice(name+'run'),n=rate*4,turn=(700+knots*14)/60,d=level(high(low(noise(n,roll),3600),700)),beats=Math.round(turn*4*4)
-  each(d,p=>.45+.55*Math.max(0,Math.cos(TAU*beats*p))**2*(.8+.2*Math.cos(TAU*beats/4*p)))
+  wander(d,roll,8,.3)
+  each(d,p=>.45+.55*Math.max(0,Math.cos(TAU*beats*p))**2*(.8+.2*Math.cos(TAU*Math.round(beats/4)*p)))
   tone(d,turn*31,power==='electric'?.11:.05,[1,.4,.2]);tone(d,turn*31*1.013,power==='electric'?.08:.03)
   if(power!=='electric'){
     const gas=new Float32Array(n),blows=Math.round(turn*4*(power==='air'?3:4));for(let i=0;i<blows;i++)knock(gas,i*4/blows,210,.006,.7+roll()*.5,{hiss:1.4,roll})
@@ -115,6 +117,7 @@ function torpedo({knots,power},name){
 /** A rocket as it leaves the ground: a roar that tears, for its jets are faster than sound. */
 function launch(name){
   const roll=dice(name+'launch'),n=rate*6,d=level(low(noise(n,roll),420)),tears=new Float32Array(n);let lag=0
+  wander(d,roll,4,.26)
   add(d,level(band(noise(n,roll),900,.5)),.5)
   for(let i=0;i<n;i++)d[i]*=.8+.35*(lag+=.0009*(roll()*2-1-lag*.4))
   for(let i=0;i<330;i++)knock(tears,roll()*6,260+roll()*900,.0035,(roll()**2)*1.4,{hiss:1.6,roll})
@@ -124,7 +127,11 @@ function launch(name){
 export function hullLoops(m,name,put,passing){
   const {drive,length=30}=m,small=clamp(length/60,.45,1)
   if(drive==='rig')return put(()=>rigging(length,name),.08,.2)
-  if(drive==='glide')return put(()=>{const d=rigging(12,name);return level(each(d,p=>.6+.4*Math.sin(TAU*90*p)))},.1,.7,.8,1.15)
+  if(drive==='glide')return put(()=>{
+    const roll=dice(name+'glide'),n=rate*5,d=band(noise(n,roll),410,.7),edge=band(noise(n,roll),1450,.9)
+    wander(d,roll,1.3,.3);wander(edge,roll,4,.48)
+    return level(add(level(d),level(edge),.35))
+  },.1,.7,.8,1.15)
   if(drive==='march')return put(()=>march(m,name),0,.8)
   if(drive==='ride')return put(()=>gallop(m,name),0,.9)
   if(drive==='launch')return put(()=>launch(name),0,1)
@@ -140,8 +147,9 @@ export function hullLoops(m,name,put,passing){
 }
 /** The bow that falls into a wave and throws it aside. */
 function bow(length,name){
-  const roll=dice(name+'bow'),n=rate*7,d=high(low(noise(n,roll),5200),600),waves=clamp(Math.round(7/(2+length/28)),1,4)
-  each(d,p=>{const u=(p*waves)%1;return (u<.12?u/.12:Math.exp(-(u-.12)*5.5))**1.4+.12})
+  const roll=dice(name+'bow'),n=rate*7,d=high(low(noise(n,roll),5200),600),wave=crests(n,length,name)
+  wander(d,roll,16,.48)
+  for(let i=0;i<n;i++)d[i]*=.09+wave[i]**2
   return level(d)
 }
 

@@ -1,4 +1,4 @@
-import {rate,clamp,mix,dice,low,high,band,noise,add,each,level} from './soundTools.js'
+import {rate,clamp,mix,dice,low,high,band,noise,add,wander,level,knock} from './soundTools.js'
 
 // What an open road adds to the bare beat of a car's engine: harsher exhaust, breath of the carburettors, valves, chain and fan.
 // How strong each part is was measured on the recordings in src/cars/recordings.js (standing and at full throttle) and carried over to the cars without one.
@@ -22,9 +22,22 @@ export function carVoice(d,fires,e,load,name){
     add(d,level(air),mix(standing[k],driving[k],load)*calm)
   })
   // No two turns of an engine are alike: the loudness wanders by about a fifth.
-  const waver=Array.from({length:Math.max(3,Math.round(n/rate*7))},()=>1+(roll()-.5)*.55)
-  each(d,p=>{const x=p*waver.length,i=Math.floor(x),k=(1-Math.cos(Math.PI*(x-i)))/2;return mix(waver[i%waver.length],waver[(i+1)%waver.length],k)})
+  wander(d,roll,7,.275)
   // Rumble of the car itself on its springs
   add(d,level(low(noise(n,roll),90)),mix(.16,.1,load))
+  return level(d)
+}
+
+/** Contact with the road continues between exhaust pulses. Its loop runs independently of the crankshaft. */
+export function road(name){
+  const roll=dice(name+'tyres'),n=Math.round(rate*4.7),d=band(noise(n,roll),380+roll()*180,.62)
+  const grit=band(noise(n,roll),1700+roll()*600,.55),body=new Float32Array(n)
+  wander(d,roll,1.3,.28);wander(grit,roll,8,.52)
+  for(let i=0;i<5;i++){
+    const t=roll()*n/rate,loud=.4+.6*roll()
+    knock(body,t,74+roll()*28,.042,loud,{soft:.005,hiss:.25,roll,drop:.3})
+    knock(body,t+.09+.08*roll(),92,.028,loud*.62,{soft:.004,drop:.3})
+  }
+  level(d);add(d,level(grit),.36);add(d,level(low(body,380)),.2)
   return level(d)
 }

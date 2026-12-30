@@ -13,7 +13,7 @@ struct Tone: Sendable {
         kind=said["kind"] as? String ?? kind;shape=said["type"] as? String ?? shape;name=said["name"] as? String ?? name
         id=said["id"] as? Int ?? id
         from=number("tone",number("from",from));to=number("to",from)
-        loud=number("loud",loud);long=min(4,number("long",long));delay=min(4,number("delay",0))
+        loud=max(0,number("loud",loud));long=max(0,min(4,number("long",long)));delay=max(0,min(4,number("delay",0)))
         band=number("f",band);narrow=number("q",narrow);rate=min(4,number("rate",1))
     }
 }
@@ -25,11 +25,18 @@ struct Tone: Sendable {
     private var voices:[AVAudioPlayerNode]=[]
     private var next=0
     /// What goes on until it is stopped, with the loudness it is to have.
-    private struct Run {let player:AVAudioPlayerNode;let pace:AVAudioUnitVarispeed;let horn:AVAudioUnitEQ?}
+    private struct Run {
+        let player:AVAudioPlayerNode
+        let pace:AVAudioUnitVarispeed
+        let horn:AVAudioUnitEQ?
+        let gain=EffectGain()
+    }
+    private var shutdown:Task<Void,Never>?
     private var runs:[Int:Run]=[:]
     private var format:AVAudioFormat? {AVAudioFormat(standardFormatWithSampleRate:Self.rate,channels:1)}
 
     private func ready()->AVAudioEngine? {
+        shutdown?.cancel();shutdown=nil
         guard let format else {return nil}
         if engine==nil {
             let made=AVAudioEngine()
@@ -38,6 +45,7 @@ struct Tone: Sendable {
                 made.attach(voice);made.connect(voice,to:made.mainMixerNode,format:format)
                 return voice
             }
+            made.mainMixerNode.outputVolume=0.76
             engine=made
         }
         guard let engine else {return nil}
@@ -50,18 +58,18 @@ struct Tone: Sendable {
         case "end": end(tone.id)
         case "speed":
             guard let run=runs[tone.id] else {return}
-            run.pace.rate=Float(max(0.25,tone.rate));run.player.volume=on ? Float(min(1,tone.loud*0.7)):0
+            adjust(run,tone,on ? tone.loud*0.7:0)
         case "steady":
             if runs[tone.id]==nil,on,tone.loud>0,let buffer=buffer(Self.hum(tone)) {start(tone.id,buffer.format) { $0.scheduleBuffer(buffer,at:nil,options:.loops) }}
             guard let run=runs[tone.id] else {return}
-            run.pace.rate=Float(max(0.25,tone.rate));run.player.volume=on ? Float(min(1,tone.loud)):0
+            adjust(run,tone,on ? tone.loud:0)
         case "record":
             guard on,let piece=Music.named(tone.name),let file=try? AVAudioFile(forReading:Music.file(piece)) else {return}
-            Music.shared.pause()
             // Only the middle of the tones gets through a horn.
             let horn=AVAudioUnitEQ(numberOfBands:2)
             for (band,kind,f) in [(horn.bands[0],AVAudioUnitEQFilterType.highPass,Float(260)),(horn.bands[1],.lowPass,3400)] {band.filterType=kind;band.frequency=f;band.bypass=false}
             start(tone.id,file.processingFormat,horn) { $0.scheduleFile(file,at:nil) }
+            if runs[tone.id]?.horn != nil {Music.shared.record(true)}
         default:
             guard on,ready() != nil,let buffer=buffer([Float](repeating:0,count:Int(tone.delay*Self.rate))+(tone.kind=="knock" ? Self.knock(tone):Self.wave(tone))) else {return}
             let voice=voices[next]
@@ -69,6 +77,14 @@ struct Tone: Sendable {
             voice.scheduleBuffer(buffer,at:nil,options:.interrupts)
             voice.play()
         }
+    }
+    private func adjust(_ run:Run,_ tone:Tone,_ loud:Double) {
+        let volume=run.player.volume,speed=run.pace.rate
+        let level=Float(min(1,loud)),rate=Float(max(0.25,tone.rate))
+        run.gain.move(from:0,to:1,steps:6,apply:{ k in
+            run.player.volume=volume+(level-volume)*k
+            run.pace.rate=speed+(rate-speed)*k
+        })
     }
     private func start(_ id:Int,_ format:AVAudioFormat,_ horn:AVAudioUnitEQ?=nil,_ fill:(AVAudioPlayerNode)->Void) {
         guard let engine=ready() else {return}
@@ -83,14 +99,20 @@ struct Tone: Sendable {
     }
     private func end(_ id:Int) {
         guard let run=runs.removeValue(forKey:id) else {return}
-        run.player.stop()
-        for node in [run.player,run.pace]+(run.horn.map { [$0] } ?? []) as [AVAudioNode] {engine?.detach(node)}
-        if run.horn != nil {Music.shared.resume()}
+        run.gain.move(from:run.player.volume,to:0,steps:5,apply:{run.player.volume=$0}) { [weak self] in
+            run.player.stop()
+            for node in [run.player,run.pace]+(run.horn.map { [$0] } ?? []) as [AVAudioNode] {self?.engine?.detach(node)}
+            if run.horn != nil,let self,!self.runs.values.contains(where:{ $0.horn != nil }) {Music.shared.record(false)}
+        }
     }
     func stop() {
-        for id in runs.keys {end(id)}
+        for id in Array(runs.keys) {end(id)}
         for voice in voices {voice.stop()}
-        engine?.pause()
+        shutdown?.cancel()
+        shutdown=Task {
+            try? await Task.sleep(for:.milliseconds(75))
+            if !Task.isCancelled {engine?.pause()}
+        }
     }
     private func buffer(_ values:[Float])->AVAudioPCMBuffer? {
         guard let format,!values.isEmpty,let buffer=AVAudioPCMBuffer(pcmFormat:format,frameCapacity:AVAudioFrameCount(values.count)),let out=buffer.floatChannelData?[0] else {return nil}
@@ -110,10 +132,16 @@ struct Tone: Sendable {
     }
     nonisolated static func knock(_ tone:Tone)->[Float] {
         let count=max(1,Int(tone.long*rate)),fall=pow(0.0004/max(0.0005,tone.loud),1/Double(count))
-        var level=tone.loud
-        return through((0..<count).map { _ in Double.random(in:-1...1) },tone.band,tone.narrow).map { v in
-            defer {level*=fall}
-            return Float(v*level)
+        // The initial contact excites a lower resonance in the same piece of wood or metal.
+        let noise=(0..<count).map { _ in Double.random(in:-1...1) }
+        let strike=through(noise,tone.band,tone.narrow)
+        let body=through(noise,max(65,tone.band*0.39),max(1.2,tone.narrow*0.72))
+        var level=tone.loud,resonance=tone.loud
+        let decay=pow(fall,0.68)
+        return strike.indices.map { i in
+            let edge=min(1,Double(i)/24,Double(count-1-i)/88)
+            defer {level*=fall;resonance*=decay}
+            return Float((strike[i]*level*0.88+body[i]*resonance*0.48)*edge)
         }
     }
     /// Two seconds that go on without a seam: the second half is what is heard, after the filter has settled.

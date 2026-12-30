@@ -3,15 +3,22 @@ import {lockTime,rattleOf,shotOf,smallArms,workOf} from './smallArms.js'
 import {siegeSound} from './siegeSound.js'
 import {shotRate,tankShot} from './tankSound.js'
 import {cannonRate,cannonShot,fuse,loudness} from './shipCannon.js'
-import {music} from './music.js'
+import {effects,onEffects,setEffects} from './effects.js'
 
 // The noise of guns, made in the browser: the crack of the shot, the push of air, the rumble and its echo over open land. Nothing is loaded.
-const key='maphistory.gunSound'
+let quiet=true
+function mixEffects(){
+  if(!audio)return
+  const p=master.gain,now=audio.currentTime
+  p.cancelScheduledValues(now)
+  p.setTargetAtTime(quiet||!effects.on?0:.68*effects.volume,now,.018)
+}
 let audio,master,white,brown,made=new Map(),wanted=false
+onEffects(mixEffects)
 const wake=()=>{if(audio&&audio.state!=='running'&&!document.hidden)audio.resume().catch(()=>{})}
 export const gunSound={
-  get on(){try{return localStorage.getItem(key)!=='off'}catch{return true}},
-  toggle(){const on=!this.on;try{localStorage.setItem(key,on?'on':'off')}catch{}wanted=on;if(!on)this.hush();return on},
+  get on(){return effects.on},
+  toggle(){wanted=!effects.on;setEffects(wanted);return wanted},
   /**
    * Has to be called from the press of a button, or the browser stays silent. asked: the button was pressed for its sound, which an iPhone on silent
    * then plays as it does a video. A battle that brings its sound along keeps quiet there, until its loudspeaker is switched on.
@@ -26,8 +33,7 @@ export const gunSound={
       for(const kind of ['pointerup','click'])addEventListener(kind,wake,true)
     }
     wake()
-    // As loud as the music is set, for the page has one volume.
-    master.gain.cancelScheduledValues(audio.currentTime);master.gain.setValueAtTime(Math.sqrt(music.volume)*.55,audio.currentTime)
+    if(quiet){quiet=false;mixEffects()}
     return true
   },
   play(sound){if(audio&&this.on)noise(audio,audio.currentTime+.02+sound.delay,sound)},
@@ -35,7 +41,7 @@ export const gunSound={
   rattle(sound){if(audio&&this.on)muskets(audio,audio.currentTime+.02,sound)},
   /** What the sea in src/battleSound.js and the engines of src/motorSound.js are led to, once ready() was called. */
   out:()=>({audio,master,to:wire.to[0]}),rumble:()=>brown,
-  hush(){if(audio){const now=audio.currentTime;master.gain.cancelScheduledValues(now);master.gain.setTargetAtTime(0,now,.08)}}
+  hush(){quiet=true;mixEffects()}
 }
 /** The way from the guns to the ear. Given apart, so that a script can listen to it without a loudspeaker. */
 export function wire(context){
@@ -45,23 +51,58 @@ export function wire(context){
   made=new Map()
   master=context.createGain()
   const press=context.createDynamicsCompressor(),far=context.createConvolver(),wet=context.createGain()
-  press.threshold.value=-14;press.ratio.value=6;press.attack.value=.002;press.release.value=.3
-  // The echo comes back dull, from several sides and later than the shot.
-  far.buffer=buffer(3.6,d=>{let low=0;for(let i=0;i<d.length;i++){const s=i/rate,k=.02+.16*Math.exp(-s*2.4);low+=k*(Math.random()*2-1-low);d[i]=low*Math.exp(-s*1.5)*Math.min(1,s/.05)*(1+.9*Math.exp(-(((s-.42)/.05)**2))+.7*Math.exp(-(((s-.95)/.09)**2)))}})
-  wet.gain.value=.55
+  // Keep the leading edge of each hit, then settle quickly enough for the next one.
+  press.threshold.value=-16;press.knee.value=12;press.ratio.value=5;press.attack.value=.004;press.release.value=.19
+  // Different reflections at each ear. Leave the direct sound clear before the first bounce.
+  const room=context.createBuffer(2,Math.floor(rate*2.7),rate)
+  for(let channel=0;channel<2;channel++){
+    const d=room.getChannelData(channel)
+    let low=0
+    for(let i=0;i<d.length;i++){
+      const t=i/rate-.032-channel*.006
+      if(t<0)continue
+      low+=(.035+.23*Math.exp(-t*4))*(Math.random()*2-1-low)
+      d[i]=low*Math.exp(-t*2.4)*Math.min(1,t/.045)
+    }
+    for(const [delay,gain] of [[.052,.85],[.097,-.61],[.161,.45],[.29,-.32]]){
+      const offset=Math.round((delay+channel*.009)*rate)
+      for(let i=0;i<rate*.009;i++)d[offset+i]+=gain*(Math.random()-.5)*Math.exp(-i/(rate*.002))
+    }
+  }
+  far.buffer=room
+  wet.gain.value=.32
+  if(context===audio)master.gain.value=0
   press.connect(master);far.connect(wet).connect(press);master.connect(context.destination)
   wire.to=[press,far]
 }
 // Distance makes a shot softer, duller and a little later. It is less late than in nature, so that sound and flash still belong together.
 const lag=far=>Math.min(1.1,far/900)
 function place(context,loud,far,pan,wet=1){
-  const out=context.createGain();out.gain.value=loud/(1+far/420)
+  const out=context.createGain(),distance=Math.max(0,far),haze=distance/(distance+450)
+  out.gain.value=loud/(1+distance/420)
   let end=out
-  if(far){const dull=context.createBiquadFilter();dull.frequency.value=Math.max(260,9000/(1+far/110));end=end.connect(dull)}
-  if(pan&&context.createStereoPanner){const side=context.createStereoPanner();side.pan.value=Math.max(-.8,Math.min(.8,pan));end=end.connect(side)}
-  end.connect(wire.to[0])
-  if(wet===1)end.connect(wire.to[1])
-  else{const less=context.createGain();less.gain.value=wet;end.connect(less).connect(wire.to[1])}
+  if(distance){
+    const dull=context.createBiquadFilter()
+    dull.frequency.value=Math.min(context.sampleRate*.45,Math.max(300,12000/(1+distance/115)))
+    dull.Q.value=-3;end=end.connect(dull)
+  }
+  // Direct sound stays with the object. Send a softer, broader return into
+  // the shared echo. The distant field contains proportionally more reflections.
+  const spread=(node,where)=>{
+    if(!where||!context.createStereoPanner)return node
+    const side=context.createStereoPanner();side.pan.value=Math.max(-.9,Math.min(.9,where))
+    return node.connect(side)
+  }
+  spread(end,pan).connect(wire.to[0])
+  const send=context.createGain();send.gain.value=wet*(.66+.6*haze)
+  end.connect(send).connect(wire.to[1])
+  // One early reflection reaches the opposite side before the diffuse tail.
+  if(pan&&context.createStereoPanner&&context.createDelay){
+    const bounce=context.createDelay(.1),gain=context.createGain()
+    bounce.delayTime.value=.023+.046*haze+Math.random()*.011
+    gain.gain.value=.09+.055*haze
+    spread(end.connect(bounce).connect(gain),-pan*.65).connect(wire.to[0])
+  }
   return out
 }
 /** A sound that was worked out sample by sample, kept for the next time. */
@@ -97,12 +138,13 @@ export function noise(context,at,{arm,gun,tank,tune=1,cal,black=false,loud=1,roc
   if(tank)return tankGun(context,at,cal,speed||700,{loud,far,pan,tune})
   if(arm)return smallArm(context,at,arm,{loud,far,pan})
   const t=Math.max(context.currentTime,at)+lag(far),size=Math.min(1,Math.sqrt(cal/.4)),out=place(context,loud,far,pan)
-  const burst=(buffer,type,from,to,long,level,attack=.002,q=.7)=>{
+  const burst=(buffer,type,from,to,long,level,attack=.002,q=.7,delay=0)=>{
+    const start=t+delay
     const s=context.createBufferSource(),f=context.createBiquadFilter(),g=context.createGain()
     s.buffer=buffer;s.loop=true;f.type=type;f.Q.value=q
-    f.frequency.setValueAtTime(from,t);f.frequency.exponentialRampToValueAtTime(to,t+long)
-    g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(level,t+attack);g.gain.exponentialRampToValueAtTime(.0006,t+long)
-    s.connect(f).connect(g).connect(out);s.start(t,Math.random()*1.5);s.stop(t+long+.02);return s
+    f.frequency.setValueAtTime(from,start);f.frequency.exponentialRampToValueAtTime(to,start+long)
+    g.gain.setValueAtTime(0,start);g.gain.linearRampToValueAtTime(level,start+attack);g.gain.exponentialRampToValueAtTime(.0006,start+long)
+    s.connect(f).connect(g).connect(out);s.start(start,Math.random()*1.5);s.stop(start+long+.02);return s
   }
   if(wood)return siegeSound(context,t,out,{white,brown},wood,{big,long:lasting})
   if(bowSounds.includes(cold))return bowSound(context,t,out,white,cold)
@@ -114,12 +156,15 @@ export function noise(context,at,{arm,gun,tank,tune=1,cal,black=false,loud=1,roc
   if(rocket){burst(white,'bandpass',420,1500,1.5,.5,.12,2.2);burst(brown,'lowpass',900,140,1.9,.9,.05).onended=()=>out.disconnect();return}
   // 1 for about 700 m/s, and for guns whose shell has no speed given
   const snap=speed?Math.min(1.5,Math.max(.35,speed/700)):1
-  burst(white,'highpass',(black?900:1500)*snap,500,.05+size*.09,(black?.35:.6)*snap)
-  burst(white,'lowpass',(black?2600:4200)*snap,110,.16+size*.6,.75)
-  burst(brown,'lowpass',420-size*230,45,.5+size*2.6,1.3+size*.7,.008).onended=()=>out.disconnect()
+  const grain=.92+Math.random()*.16
+  burst(white,'highpass',(black?1100:1900)*snap*grain,530,.038+size*.065,(black?.27:.52)*snap,.001)
+  burst(white,'lowpass',(black?2450:4300)*snap*grain,135,.18+size*.58,.78,.004,.7,.002)
+  burst(brown,'lowpass',(420-size*230)*grain,45,.5+size*2.6,1.25+size*.66,.011,.7,.007).onended=()=>out.disconnect()
   if(cal<.02)return
-  const push=context.createOscillator(),g=context.createGain(),long=.22+size*.7
-  push.frequency.setValueAtTime(150-size*70,t);push.frequency.exponentialRampToValueAtTime(30,t+long)
-  g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(.5+size*.5,t+.006);g.gain.exponentialRampToValueAtTime(.001,t+long)
+  // A short pressure pulse under a ragged midrange tail, audible on small speakers.
+  burst(white,'bandpass',(black?620:850)*grain,180,.2+size*.46,.3,.018,1.1,.035+Math.random()*.028)
+  const push=context.createOscillator(),g=context.createGain(),long=.16+size*.35
+  push.frequency.setValueAtTime((165-size*68)*grain,t);push.frequency.exponentialRampToValueAtTime(58-size*21,t+long*.38)
+  g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(.45+size*.48,t+.004);g.gain.exponentialRampToValueAtTime(.001,t+long)
   push.connect(g).connect(out);push.start(t);push.stop(t+long+.02)
 }

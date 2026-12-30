@@ -80,11 +80,22 @@ const makers={
 }
 /** The whole sound as one row of numbers at loopRate. */
 export function eventSound(m,name){
-  const d=makers[m.kind](m,dice(name+m.kind));high(d,38)
+  const roll=dice(name+m.kind),d=makers[m.kind](m,roll)
+  // Two diffuse returns. A submerged impact has a longer, darker response.
+  const wet=m.kind==='mine',a=Math.round(rate*(.032+roll()*.035)),b=Math.round(rate*(.12+roll()*.095))
+  let near=0,far=0
+  for(let i=a;i<d.length;i++){
+    near+=(d[i-a]-near)*(wet?.12:.35)
+    if(i>=b)far+=(d[i-b]-far)*(wet?.055:.16)
+    d[i]+=near*.18+far*(wet?.19:.115)
+  }
+  high(d,38)
   let peak=0;for(const v of d)peak=Math.max(peak,Math.abs(v))
+  if(!peak)return d
   // Pressed together, so that the way there is not lost beside the blow, and no louder than an engine.
   let power=0;for(let i=0;i<d.length;i++){d[i]=.95*Math.tanh(d[i]/peak*3);power+=d[i]**2}
   const k=Math.min(1,.2/Math.sqrt(power/d.length));for(let i=0;i<d.length;i++)d[i]*=k
+  for(let i=0;i<rate*.004;i++)d[i]*=i/(rate*.004)
   const end=rate*.5;for(let i=0;i<end;i++)d[d.length-1-i]*=i/end
   return d
 }

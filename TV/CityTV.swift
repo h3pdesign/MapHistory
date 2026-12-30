@@ -244,6 +244,7 @@ private struct CityDock: View {
                 Button {scene.toggle()} label: {Image(systemName:scene.playing ? "pause.fill":scene.period==last ? "arrow.counterclockwise":"play.fill").frame(width:44)}
                     .buttonStyle(.tv(.prominent)).accessibilityLabel(scene.playing ? "Pause":tr("Play the development","Entwicklung abspielen"))
                 IconButton(title:tr("Next period","Nächste Zeit"),icon:"forward.end.fill") {scene.step(1)}
+                ModelSoundButton(kind:"city",id:scene.plan.id,tr:tr)
                 ProgressView(value:Double(scene.period),total:Double(max(1,last))).tint(.accent)
                 Text("\(scene.period+1) / \(last+1)").font(.small).monospacedDigit()
             }

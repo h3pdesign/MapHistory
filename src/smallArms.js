@@ -30,7 +30,11 @@ export function sheet(rate,seconds,seed){
     // Metal or wood that is struck
     tap(at,tone,long,level){const o=Math.round(at*rate);for(const [f,l] of [[1,1],[1.52,.6],[2.37,.4]])for(let i=0;i<long*6*rate&&o+i<d.length;i++){const s=i/rate;d[o+i]+=level*l*.5*Math.sin(6.283*tone*f*s)*Math.exp(-s/long*f)}},
     // The shot comes back from wood and houses, duller each time
-    echoes(at,level,high,places=[.13,.24,.41]){places.forEach((s,i)=>this.hiss(at+s,.035+.03*i,level*.62**i,160,high*.6**i,.012))}
+    echoes(at,level,high,places=[.13,.24,.41]){
+      // Nearby ground reflection, followed by progressively wider and duller returns.
+      this.hiss(at+.018+roll()*.009,.046,level*.82,95,high*.72,.004)
+      places.forEach((s,i)=>this.hiss(at+s*(.93+.14*roll()),.035+.03*i,level*.62**i,160,high*.6**i,.012))
+    }
   }
 }
 const shots={
@@ -69,12 +73,22 @@ export const linesOf=year=>year<1650?[['match'],34,true]:year<1845?[['flint'],46
 /** Two and a half seconds of a fight, for src/battleSound.js: shots near and far, in a ragged volley or scattered, later with bursts. */
 export function rattleOf(year,rate,seed=1){
   const [kinds,many,together,burst]=linesOf(year),out=new Float32Array(Math.ceil(rate*2.6)),roll=dice(seed*104729+3),made=kinds.map((k,i)=>shotOf(k,rate,seed*5+i))
-  const lay=(shot,at,loud,far)=>{const {data}=shot,o=Math.round(at*rate),a=1-far*.86,step=.93+roll()*.14;let low=0;for(let i=0;i<data.length/step-1&&o+i<out.length;i++){low+=a*(data[Math.floor(i*step)]-low);out[o+i]+=low*loud}}
+  const lay=({data},at,loud,far)=>{
+    const o=Math.round(at*rate),a=1-Math.exp(-6.283*(900+13500*(1-far)**2)/rate),step=.93+roll()*.14
+    let low=0
+    for(let i=0;i*step<data.length-1&&o+i<out.length;i++){
+      const cursor=i*step,j=Math.floor(cursor),v=data[j]+(data[j+1]-data[j])*(cursor-j)
+      low+=a*(v-low);out[o+i]+=low*loud
+    }
+  }
   for(let i=0;i<many;i++){
     // Most of a volley falls together, the rest straggles after it.
     const at=together&&i<many*.75?.1+.55*(roll()+roll()+roll())/3+.12*roll():roll()*1.8,far=roll()
     lay(made[Math.floor(roll()*made.length)],at,(.16+.84*(1-far)**2)*(i<many*.75?1:.7),far)
   }
   if(burst)for(let n=0;n<2;n++){const from=.15+n*.9+roll()*.3,far=.35+roll()*.4;for(let i=0;i<6+roll()*4;i++)lay(made.at(-1),from+i*60/burst,.4*(1-far)+.12,far)}
+  // A late burst may outlast the cached clip. Taper only its last few milliseconds.
+  const tail=Math.ceil(.018*rate)
+  for(let i=0;i<tail;i++)out[out.length-1-i]*=i/tail
   return level(out,.9)
 }

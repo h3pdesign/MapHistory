@@ -1,3 +1,4 @@
+import {modelSound} from '../modelSound.js'
 import {createElement,ArrowUp} from 'lucide'
 import {button,make,of,t} from './parts.js'
 
@@ -14,6 +15,7 @@ export function stand(own,{load,rests,see}){
       if(ended)return
       live=stage(host,{label:of(own.title)+'. '+of(own.hint),rests,tell:text=>{if(live?.touched&&told.textContent!==text)told.textContent=text}})
       code[own.id](live)
+      el.querySelector('figcaption').append(modelSound('body',own.id))
     }catch(error){
       console.error(error)
       if(!ended)told.textContent=t('This exhibit could not be opened.','Dieses Ausstellungsstück ließ sich nicht öffnen.')

@@ -18,14 +18,30 @@ export function battleSound({year,sea=false}){
   let motor=null
   let on=false,wash=null,recent=0
   function water(){
-    const {audio,master}=gunSound.out(),noise=gunSound.rumble(),source=audio.createBufferSource(),filter=audio.createBiquadFilter(),bass=audio.createBiquadFilter(),slow=audio.createOscillator(),depth=audio.createGain(),level=audio.createGain()
-    source.buffer=noise;source.loop=true;filter.frequency.value=700
-    // Waves without the steady rumble below them, which sounds like an engine far off
-    bass.type='highpass';bass.frequency.value=160
-    level.gain.value=.3;slow.frequency.value=.11;depth.gain.value=.14
-    slow.connect(depth).connect(level.gain)
-    source.connect(filter).connect(bass).connect(level).connect(master);source.start();slow.start()
-    return {stop(){source.stop();slow.stop();level.disconnect()}}
+    const {audio,master}=gunSound.out(),noise=gunSound.rumble(),mix=audio.createGain(),now=audio.currentTime
+    mix.gain.setValueAtTime(0,now);mix.gain.linearRampToValueAtTime(1,now+.65);mix.connect(master)
+    // Swell and breaking water arrive on different sides. Offset the loops,
+    // playback rates and swells so the same four seconds never repeat in sync.
+    const layers=[[-.48,.88,105,560,.21,.091],[.52,1.14,240,1450,.16,.137]].map(([pan,rate,low,high,volume,hz])=>{
+      const source=audio.createBufferSource(),wash=audio.createBiquadFilter(),bass=audio.createBiquadFilter()
+      const slow=audio.createOscillator(),depth=audio.createGain(),level=audio.createGain()
+      source.buffer=noise;source.loop=true;source.playbackRate.value=rate
+      bass.type='highpass';bass.frequency.value=low;wash.frequency.value=high
+      slow.frequency.value=hz;depth.gain.value=volume*.58;level.gain.value=volume
+      slow.connect(depth).connect(level.gain)
+      source.connect(bass).connect(wash).connect(level)
+      if(audio.createStereoPanner){
+        const side=audio.createStereoPanner();side.pan.value=pan;level.connect(side).connect(mix)
+      }else level.connect(mix)
+      source.start(now,Math.random()*noise.duration);slow.start(now)
+      return [source,slow]
+    })
+    return {stop(){
+      const t=audio.currentTime
+      mix.gain.cancelScheduledValues(t);mix.gain.setTargetAtTime(0,t,.035)
+      for(const [source,slow] of layers){source.stop(t+.2);slow.stop(t+.2)}
+      layers[0][0].onended=()=>mix.disconnect()
+    }}
   }
   // Is there room for so many more shots of so many seconds?
   function room(count,long){
@@ -49,10 +65,14 @@ export function battleSound({year,sea=false}){
     /** One battery or broadside at a distance in metres: count shots over some seconds. pan is -1 for the left edge of the picture and 1 for the right one. */
     guns(metres,{cal=.12,count=3,over=.9,pan=0}={}){
       if(!on||document.hidden||!room(count,1.2+cal*3))return
-      for(let k=0;k<count;k++){const bore=cal*(.92+Math.random()*.16);gunSound.play({cal:bore,gun:sail?{pounds:poundsOf(bore),make,lock}:undefined,black,far:metres,pan,loud:.85/Math.sqrt(count),delay:count>1?(k+Math.random()*.6)/count*over:0})}
+      const spread=Math.min(.18,65/(metres+180))
+      for(let k=0;k<count;k++){
+        const bore=cal*(.92+Math.random()*.16),side=count>1?pan+spread*(2*k/(count-1)-1):pan
+        gunSound.play({cal:bore,gun:sail?{pounds:poundsOf(bore),make,lock}:undefined,black,far:metres,pan:side,loud:.85/Math.sqrt(count),delay:count>1?(k+Math.random()*.6)/count*over:0})
+      }
     },
     /** Before gunpowder: some arrows, or the noise of arms and shields, by the names of src/bowSound.js. */
-    cold(kind,metres,pan=0){if(on&&!document.hidden&&room(1,.8))for(let k=0;k<3;k++)gunSound.play({cold:kind,cal:.01,far:metres,pan,loud:.4,delay:k*(.05+Math.random()*.09)})},
+    cold(kind,metres,pan=0){if(on&&!document.hidden&&room(1,.8))for(let k=0;k<3;k++)gunSound.play({cold:kind,cal:.01,far:metres,pan:pan+(Math.random()-.5)*.24,loud:.4,delay:k*(.05+Math.random()*.09)})},
     /** Muskets and rifles of one fight. */
     muskets(metres,pan=0){if(on&&!document.hidden&&room(1,1.5))gunSound.rattle({year,far:metres,pan,loud:.5})},
     /**
@@ -75,7 +95,12 @@ export function battleSound({year,sea=false}){
       made.start();made.place(metres,pan,tune);passing.set(place,{id,motor:made,since:now})
     },
     /** A magazine blows up, or a bomb strikes. */
-    blast(metres){if(on)for(const [cal,delay,loud] of [[.42,0,1],[.4,.16,.8],[.42,.5,.45]])gunSound.play({cal,black:true,delay,loud,far:metres})}
+    blast(metres){
+      if(!on||document.hidden)return
+      const side=Math.random()<.5?1:-1
+      for(const [cal,delay,loud,pan] of [[.42,0,1,0],[.4,.12,.7,.14],[.32,.42,.4,-.23]])
+        gunSound.play({cal,black:true,delay:delay*(.92+Math.random()*.22),loud,far:metres,pan:pan*side})
+    }
   }
   return made
 }

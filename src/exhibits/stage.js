@@ -1,4 +1,5 @@
 import './stage.css'
+import {effects,onEffects} from '../effects.js'
 
 // A small stage for an exhibit that is used on the spot: a picture of 480 x 320 to draw on, and handles that are taken with the
 // finger, the mouse or the arrow keys. All stages share one clock. A stage that nobody sees, or on which nothing moves, costs nothing.
@@ -14,16 +15,29 @@ function tick(now){
 }
 const wake=turn=>{live.add(turn);if(!frame){last=performance.now();frame=requestAnimationFrame(tick)}}
 
-let audio
+let audio,output
 /** A short tone. Only a touch of the reader may ask for one. */
 export function tone(pitch,{length=.6,type='sine',loud=.12,to=pitch}={}){
   try{
-    audio||=new AudioContext
+    if(!effects.on||!effects.volume)return
+    if(!audio){
+      audio=new AudioContext()
+      output=audio.destination
+      // The TV stage has a tone collector instead of a browser audio graph.
+      if(audio.createDynamicsCompressor){
+        const trim=audio.createGain()
+        output=audio.createDynamicsCompressor()
+        output.threshold.value=-14;output.ratio.value=4
+        output.connect(trim).connect(audio.destination)
+        onEffects(()=>trim.gain.setTargetAtTime(effects.on?effects.volume*1.35:0,audio.currentTime,.012))
+        document.addEventListener('visibilitychange',()=>{if(document.hidden)audio.suspend().catch(()=>{})})
+      }
+    }
     audio.resume()
     const now=audio.currentTime,source=audio.createOscillator(),gain=audio.createGain()
     source.type=type;source.frequency.setValueAtTime(pitch,now);source.frequency.exponentialRampToValueAtTime(to,now+length)
-    gain.gain.setValueAtTime(.0001,now);gain.gain.exponentialRampToValueAtTime(loud,now+.012);gain.gain.exponentialRampToValueAtTime(.0001,now+length)
-    source.connect(gain).connect(audio.destination);source.start(now);source.stop(now+length+.02)
+    gain.gain.setValueAtTime(.0001,now);gain.gain.exponentialRampToValueAtTime(loud,now+Math.min(.012,length*.18));gain.gain.exponentialRampToValueAtTime(.0001,now+length)
+    source.connect(gain).connect(output);source.start(now);source.stop(now+length+.02)
   }catch{/* Without sound the exhibit works all the same. */}
 }
 

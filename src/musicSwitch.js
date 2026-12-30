@@ -1,9 +1,41 @@
-import {createElement,Music,Pause,Play,SkipForward,Volume2} from 'lucide'
+import {createElement,Music,Pause,Play,SkipForward} from 'lucide'
 import {language,onLanguage} from './i18n.js'
 import {music,nextPiece,onMusic,setMusic,setVolume} from './music.js'
+import {effects,onEffects,setEffectsVolume} from './effects.js'
 import './music.css'
 
 const t=(en,de)=>language==='de'?de:en
+// The popover and Settings use the same controls. Changing a level never starts playback.
+export function mixControls(){
+  const group=document.createElement('fieldset')
+  group.className='soundMix'
+  const controls=[]
+  for(const [state,set,names] of [[music,setVolume,['Music','Musik']],[effects,setEffectsVolume,['Effects','Effekte']]]){
+    const row=document.createElement('label')
+    row.innerHTML='<span></span><input type="range" min="0" max="1" step=".01"><output></output>'
+    const input=row.querySelector('input'),meter=row.querySelector('output')
+    input.oninput=()=>{set(+input.value);render()}
+    function render(){
+      const name=t(...names)
+      row.hidden=state.adjustable===false
+      row.firstChild.textContent=name
+      input.setAttribute('aria-label',name)
+      input.value=state.volume
+      input.disabled=!state.on
+      meter.value=Math.round(state.volume*100)+'%'
+      input.setAttribute('aria-valuetext',meter.value)
+    }
+    group.append(row)
+    controls.push(render)
+  }
+  const refresh=()=>controls.forEach(fn=>fn())
+  onLanguage(refresh)
+  onEffects(refresh)
+  onMusic(refresh)
+  group.refresh=refresh
+  return group
+}
+
 let panel
 function controls(){
   if(panel)return panel
@@ -11,11 +43,13 @@ function controls(){
   panel.className='musicPanel'
   panel.popover='auto'
   panel.setAttribute('role','group')
-  panel.innerHTML='<small></small><strong></strong><p></p><a target="_blank" rel="noopener"></a><div><button class="musicPlay"></button><button class="musicNext"></button></div><label><span></span><input type="range" min="0" max="1" step=".05"></label>'
-  const [play,next]=panel.querySelectorAll('button'),volume=panel.querySelector('input')
+  panel.innerHTML='<small></small><strong></strong><p></p><a target="_blank" rel="noopener"></a><div><button class="musicPlay"></button><button class="musicNext"></button></div>'
+  const [play,next]=panel.querySelectorAll('button')
   play.onclick=()=>setMusic(!music.on)
   next.onclick=nextPiece
-  volume.oninput=()=>setVolume(+volume.value)
+  const mix=mixControls()
+  panel.append(mix)
+  panel.ontoggle=mix.refresh
   const render=()=>{
     const {piece,on,failed}=music,link=panel.querySelector('a')
     panel.setAttribute('aria-label',t('Music','Musik'))
@@ -28,11 +62,7 @@ function controls(){
     play.replaceChildren(createElement(on?Pause:Play),on?t('Turn off','Ausschalten'):t('Turn on','Einschalten'))
     next.replaceChildren(createElement(SkipForward),t('Next piece','Nächstes Stück'))
     next.disabled=!on
-    volume.parentElement.hidden=!music.adjustable
-    volume.value=music.volume
-    volume.setAttribute('aria-label',t('Volume','Lautstärke'))
   }
-  panel.querySelector('label span').append(createElement(Volume2))
   onMusic(render)
   onLanguage(render)
   return panel
@@ -56,7 +86,7 @@ export function musicButton(host){
     box.showPopover()
     const {right,bottom}=button.getBoundingClientRect(),wide=box.offsetWidth
     box.style.left=Math.max(8,Math.min(innerWidth-wide-8,right-wide))+'px'
-    box.style.top=bottom+8+'px'
+    box.style.top=Math.max(8,Math.min(innerHeight-box.offsetHeight-8,bottom+8))+'px'
   }
   const render=()=>{
     name.textContent=t('Music','Musik')

@@ -116,6 +116,10 @@ for(const file of ['earth-height.png','roberts1784.webp','grenadiers.mp3'])await
 await mkdir(out+'/music',{recursive:true})
 for(const file of await readdir('public/music'))await copy('music/'+file)
 await save('pieces',await load('src/pieces.json'))
+const score=await load('src/score.json')
+await mkdir(out+'/score',{recursive:true})
+for(const {file} of score)await copy(file)
+await save('score',score)
 for(const sheet of ['spruner500','janvier1762','europe1812','sduk1844','rand1912']){
   await copy(sheet+'.webp')
   await copy(sheet+'-detail.webp')
@@ -336,11 +340,11 @@ let shipNames
   // Models of the same time stand together, those of the same country first.
   const partOf=s=>Object.keys(sections).find(id=>sections[id][1].includes(s.k)),near=s=>others.filter(o=>o!==s&&o.a[0]===s.a[0]&&partOf(o)===partOf(s)).sort((a,b)=>(b.c===s.c)-(a.c===s.c)||Math.abs(a.y-s.y)-Math.abs(b.y-s.y)).slice(0,6).map(o=>o.id)
   const grouped=new Map(modelList({ships:[],airships:[],missions:(await load('public/moon/missions.json')).missions,machines:(await load('public/specials/specials.json')),known:{kinds,countries},land:landModels,cars:carModels,trains:trainModels}).list.filter(m=>m.link.startsWith('#ships?ship=')).map(m=>[m.link.slice(12),m.group]))
-  // What is heard of each, once for all that sound alike, for src/tv/motors.js.
+  // Share the mechanical specification. MotorSound supplies the selected vessel ID at playback.
   const drives=[],driven=new Map,driveAt=(s,d)=>{
     const m=driveOf(s,d)
     if(!m)return
-    const order=JSON.stringify(m)
+    const order=JSON.stringify({...m,soundId:undefined})
     if(!driven.has(order))driven.set(order,drives.push({order,words:both(de=>driveText(m,(en,german)=>de?german:en,n=>number(n,de))),engine:/motor|jet|steam/.test(m.drive)})-1)
     return driven.get(order)
   }

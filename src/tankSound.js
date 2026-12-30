@@ -1,6 +1,6 @@
 // What makes one tank sound unlike another besides its cylinders: tracks, gears, fans, loose plates and the turbine of the Abrams, and the shot of its gun.
 // Plain arithmetic like src/motorSound.js, which plays it. m comes from src/motors.js: mass in tonnes, pace in m/s and era follow from the facts on the page.
-import {TAU,rate,clamp,mix,dice,low,high,band,noise,add,each,level,knock,tone} from './soundTools.js'
+import {TAU,rate,clamp,mix,dice,low,high,band,noise,add,each,level,knock,tone,wander} from './soundTools.js'
 import {level as peak,sheet} from './smallArms.js'
 
 /**
@@ -30,14 +30,18 @@ function tracks(m,kind,name){
   const roll=dice(name+'track'),{link}=m.tracks,mass=m.mass||25,pace=(m.pace||4.2)/link,links=Math.max(24,Math.round(pace*3)),n=Math.round(links/pace*rate),d=new Float32Array(n),seconds=n/rate
   // A heavy tank has large links and wheels, which sound deeper. Each has its own bell, and one worn link of every round.
   const deep=(mass/25)**-.2*(link/.14)**-.35*(.86+roll()*.28),worn=9+Math.floor(roll()*8),fast=clamp(pace/30,.15,1.6)
+  // Both tracks cross the same patches of ground with slightly different loading.
+  const ground=wander(new Float32Array(links).fill(1),dice(name+'ground'),3,.31,pace)
   for(const side of [0,.37+roll()*.2])for(let i=0;i<links;i++){
-    const t=((i+side+(roll()-.5)*.16)/pace+seconds)%seconds,loud=(.55+roll()*.6)*(i%worn?1:1.9)
-    knock(d,t,70+30*deep,.014,loud*kind.thud*(mass/25)**.2,{hiss:.5,roll})
+    const t=((i+side+(roll()-.5)*.16)/pace+seconds)%seconds,loud=ground[i]*(.55+roll()*.6)*(i%worn?1:1.9)
+    knock(d,t,70+30*deep,.014,loud*kind.thud*(mass/25)**.2,{soft:.001,drop:.3,hiss:.5,roll})
     kind.ring.forEach((hz,k)=>knock(d,t,hz*deep*(.97+roll()*.06),kind.long/(1+k*.7)/Math.sqrt(fast),loud*[.5,.42,.26][k]))
     if(roll()<kind.slap)knock(d,(t+.35/pace)%seconds,kind.ring[1]*deep*.7,kind.long*.8,loud*.6,{hiss:.8,roll})
   }
   level(d)
-  const soil=band(noise(n,roll),m.tracks.rubber?620:380,.6);each(soil,p=>.7+.3*Math.sin(TAU*5*p));add(d,level(soil),kind.hiss)
+  const soil=band(noise(n,roll),m.tracks.rubber?620:380,.6)
+  wander(soil,roll,8,.35);each(soil,p=>ground[Math.floor(p*links)])
+  add(d,level(soil),kind.hiss)
   if(kind.squeal){
     // A dry pin sings as the track bends round the wheel, on one tank high, on another low.
     const hz=(m.era<1922?430:m.tracks.rubber?1500:880)*(.75+roll()*.6),calls=1+Math.round(roll()*2),s=new Float32Array(n)
@@ -51,11 +55,11 @@ function gears(m,kind,name){
   const roll=dice(name+'gear'),n=rate*2,d=new Float32Array(n),links=(m.pace||4.2)/m.tracks.link,first=links*(4.6+roll()*2.4),box=first*(3.1+roll()*1.9)
   tone(d,first,.5,[1,.55,.3]);tone(d,box,.55,[1,.4,.18])
   if(m.era<1922)for(let i=0;i<links*4;i++)knock(d,(i+roll()*.3)/links/2%2,1900+roll()*900,.006,.5,{hiss:.5,roll}) // driving chains, open to the air
-  each(d,p=>1+.25*Math.sin(TAU*2*p)+.12*Math.sin(TAU*7*p))
+  wander(d,roll,3,.28)
   return level(d)
 }
 /** Tyres of an armoured car on a road, thick rubber that hums. */
-function tyres(m,name){const roll=dice(name+'tyre'),n=rate*3,d=band(noise(n,roll),420,.5);level(d);tone(d,(m.pace||8)*(26+roll()*12),.1,[1,.5,.3]);each(d,p=>1+.15*Math.sin(TAU*4*p));return level(d)}
+function tyres(m,name){const roll=dice(name+'tyre'),n=rate*3,d=band(noise(n,roll),420,.5);level(d);tone(d,(m.pace||8)*(26+roll()*12),.1,[1,.5,.3]);wander(d,roll,3,.22);return level(d)}
 
 /** The rasp of each firing, which a small loudspeaker gives back too, coloured by the size of the cylinder. fires: [second, loudness, cylinder] of each firing in d. */
 export function rasps(d,fires,e,m,load,name){
@@ -84,7 +88,8 @@ export function tankVoice(d,fires,e,m,load,name){
 }
 /** The gas turbine of a tank: hardly any roar, but a high whistle and rushing air. */
 export function turbine(load,name){
-  const roll=dice(name+'turbine'),n=rate*3,d=band(noise(n,roll),mix(700,1500,load),.5),air=high(noise(n,roll),2600),rumble=low(noise(n,roll),160)
+  const roll=dice(name+'turbine'+load),n=rate*3,d=band(noise(n,roll),mix(700,1500,load),.5),air=high(noise(n,roll),2600),rumble=low(noise(n,roll),160)
+  wander(air,roll,8,.38);wander(rumble,roll,1.8,.26)
   level(d);add(d,level(air),.4);add(d,level(rumble),.7)
   tone(d,mix(1450,3150,load),.11,[1,.3]);tone(d,mix(2080,4490,load),.07);tone(d,mix(310,640,load),.06,[1,.5])
   return level(d)

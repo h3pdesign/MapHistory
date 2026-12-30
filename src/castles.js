@@ -1,3 +1,4 @@
+import {modelSound} from './modelSound.js'
 import {createElement,ArrowLeft,ArrowUpRight,Building2,Camera,Globe,Landmark,LayoutGrid,Map as MapIcon,Maximize,Minimize,Minus,Moon,Plus,Scissors,Sun,Sunrise,Sunset,Tag,X,Pause,Hammer} from 'lucide'
 import {language,onLanguage,languageButton} from './i18n.js'
 import {sureMark} from './certainty.js'
@@ -305,6 +306,7 @@ export function createCastles(leave){
     const row=museumNav('castles');nav.replaceWith(row);nav=row
     label(q('[data-back]'),t('Back','Zurück'))
     q('.castleZoom').replaceChildren(...[[Plus,.72,['Closer','Näher heran']],[Minus,1/.72,['Farther','Weiter weg']],[Camera,0,['Whole castle','Ganze Burg']]].map(([sign,by,name])=>label(button('icon',()=>by?stage?.zoom(by):castle&&stage?.look(cut?cut[3]:castle.home),icon(sign)),of(name))))
+    q('.castleZoom').append(modelSound('castle',()=>entry?.id))
     if(!entry)return drawWall()
     story()
     if(!castle)return

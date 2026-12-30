@@ -1,3 +1,4 @@
+import {modelSound} from '../modelSound.js'
 import {createElement,ArrowLeft,ArrowRight,Atom,ExternalLink,FlaskConical,Gem,Lightbulb,MoonStar} from 'lucide'
 import {lightColour,num} from '../labs/bench.js'
 import {openLink,links} from '../links.js'
@@ -91,7 +92,7 @@ export function elementPage(sign,{visit,home,lab,mix,rests}){
       const {act,dark}=stage.info,own=[act&&press(Lightbulb,of(act.name),act.on,on=>stage.act(on)),dark&&press(MoonStar,t('Switch off the light','Licht ausschalten'),false,on=>{stage.night(on);host.classList.toggle('night',on)})].filter(Boolean)
       const views=[['piece',Gem,t('Element','Element')],['atom',Atom,'Atom']].map(([id,icon,name])=>{const b=button('',()=>{stage.show(id);for(const v of views)v.setAttribute('aria-pressed',String(v===b));for(const o of own)o.hidden=id==='atom';note.hidden=id!=='atom'},createElement(icon),name);b.setAttribute('aria-pressed',String(id==='piece'));return b})
       const note=make('p','chemNote',t('Shells after Bohr, to count the electrons. Real electrons have no paths, and an atom is far emptier than this.','Schalen nach Bohr, um die Elektronen zu zählen. Echte Elektronen haben keine Bahnen, und ein Atom ist weit leerer als hier.'));note.hidden=true
-      keys.append(note,...views,...own)
+      keys.append(note,...views,modelSound('element',sign),...own)
     }catch(error){
       console.error(error)
       if(!ended)keys.replaceChildren(make('p','',t('The model could not be opened.','Das Modell ließ sich nicht öffnen.')))

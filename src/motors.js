@@ -163,7 +163,7 @@ function turns(plant,k,y,length){
  * How a ship moves. rig is the text on her page, kind the name of her model. Gives {drive:'motor'|'steam'|'sail'|'oars'|'drift', …} for src/motorSound.js.
  */
 export function shipDrive({id='',k,y,kind='',rig='',length=60}){
-  const own=boats[kind]||/^uvii/.test(kind)&&['f46',2]||/^uix/.test(kind)&&['man9',2],size={length,...signals(k,y,kind),horn:/liner|steam|auxiliary|cargo|civil/.test(k)&&y>1845}
+  const own=boats[kind]||/^uvii/.test(kind)&&['f46',2]||/^uix/.test(kind)&&['man9',2],size={length,...id&&{soundId:id},...signals(k,y,kind),horn:/liner|steam|auxiliary|cargo|civil/.test(k)&&y>1845}
   if(own)return {drive:'motor',engines:[engineOf(...own)],at:'sea',...size}
   if(k==='galley'||/oars/i.test(rig)&&k==='boat')return {drive:'oars',beat:timeOf(k,kind,y),sails:!/^Oars, /.test(rig),...size}
   if(kind==='trieste')return {drive:'drift',deep:true,...size}
@@ -209,6 +209,10 @@ function ordnanceDrive({id,k,y,land:{facts:f}}){
 }
 /** What is heard of a tank, an aircraft or an airship by its id in the register, or undefined for what has no motor and no wings. */
 export function motorOf(id){
+  const motor=vehicleMotor(id)
+  return motor&&{...motor,soundId:id}
+}
+function vehicleMotor(id){
   if(id.startsWith('car-')){const car=id.slice(4),e=cars[car],recording=recordings[car];return e&&{drive:'motor',car:true,engines:[engineOf(e,1)],...recording&&{recording:{id:car,...recording}}}}
   if(id.startsWith('rail-')){
     const m=trains[id.slice(5)]

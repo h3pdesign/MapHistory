@@ -1,10 +1,31 @@
 # Music
 
-The **Music** button stands at the top of every view. The first click starts the music and shows the title, its origin, the next piece and the volume. Music is off by default. A visitor who turned it on hears it again on the next visit, after the first click on the page.
+## Original score
 
-The music follows the region and the visible years in **History of the World**, the departure year and places of a journey and the current battle. A piece that still fits goes on, so the timeline can move without a new start. **Next piece** goes through all pieces that fit.
+The **Music** button starts the soundtrack and opens its controls. Music is off by default. **Next piece** cycles through the complete score. On the web and in the apps that use the web viewer, **Settings** offers separate switches and volume sliders for music and effects.
 
-## Three kinds of pieces
+Orbiseum uses six original instrumentals generated with OpenAI Sound. They accompany the atlas and are modern interpretations. The scene selects a starting theme, using the middle of the visible period when no specific theme applies. Moving within a theme preserves a manually selected piece.
+
+| Piece | Setting |
+| --- | --- |
+| The Meridian | Opening map and modern history |
+| Brass and Glass | Science, workshops and early modern history |
+| Fired Clay | Archaeology and antiquity |
+| Vellum | Libraries and medieval towns |
+| The Quiet Field | Battles and military history |
+| Soundings | Expeditions and ships |
+
+The website and Apple apps share [the score catalogue](../src/score.json) and [stereo tracks](../public/score). Each file has a gentle entrance and exit and a matched playback level.
+
+## Model sounds
+
+Use the speaker control to hear an exhibit. Vehicles use a combination of recorded sounds where available and synthesized engine, water, track and motion sounds. Different models of the same class use their own identifiers to vary the sound. Material taps, footsteps and other short effects illustrate a subject or how it moves. They are reconstructions.
+
+## Historical collection
+
+The recordings and arrangements below remain available to exhibits that reference them. The background player uses the six original themes above.
+
+### Three kinds of historical catalogue entries
 
 - **Recordings** come from the Library of Congress: the US Marine Band and discs of 1902 to 1923 from the [National Jukebox](https://www.loc.gov/collections/national-jukebox/about-this-collection/). Discs were cleaned of noise. Long recordings fade out after a good two minutes. The British Grenadiers is a recording of the US Army Strings.
 - **Old notes** are played by a computer. Scores come from the corpus of [music21](https://www.music21.org/), instruments from the sound library MuseScore General (MIT licence).
@@ -124,14 +145,14 @@ The music follows the region and the visible years in **History of the World**, 
 | From cape to cape | 3000 BCE to 600 | New piece | New piece for this atlas, played by computer. No melody of the time survives, only the instruments and scales follow the period. |
 | Horizon | 1919 to 2026 | New piece | New piece for this atlas, played by computer. |
 
-## Discovering the World
+## Historical catalogue tags for expeditions
 
-The region letter `x` stands for all journeys except the polar ones, which use `a`. A piece without `places` suits every journey of its years. A piece with `places` plays only where the texts or stops of the journey name one of these places, and then it comes first: Chinese music on the way to Beijing, Russian music from Saint Petersburg. The names are written without accents, as in the search of the journeys. Each journey begins with a piece that was not heard yet or longest ago. Without a chosen journey the view starts with The British Grenadiers, for the voyages of James Cook.
+The region letter `x` stands for all journeys except the polar ones, which use `a`. A piece without `places` suits every journey of its years. A piece with `places` matches only where the texts or stops of the journey name one of these places, and then it comes first: Chinese music on the way to Beijing, Russian music from Saint Petersburg. The names are written without accents, as in the search of the journeys. Each journey begins with a piece that was not heard yet or longest ago. Without a chosen journey the view starts with The British Grenadiers, for the voyages of James Cook.
 
-## Sea battles
+## Historical catalogue tags for sea battles
 
-The region letter `n` stands for sea battles and the naval theme. `nations` in a piece holds names such as `Britain`. In a sea battle such a piece only plays if one of the names stands among the two sides of `src/battles/index.js`, and then it comes first. Pieces without nations suit every sea battle of their years. `alone` keeps the Korean pieces apart from European music. Each battle begins with a piece that was not heard yet or longest ago. The Japanese naval march ends in 1922 on purpose, and the battles of the World Wars have no song of the Nazi regime.
+The region letter `n` stands for sea battles and the naval theme. `nations` in a piece holds names such as `Britain`. In the historical catalogue such a piece matches if one of the names stands among the two sides of `src/battles/index.js`, and then it comes first. Pieces without nations suit every sea battle of their years. `alone` keeps the Korean pieces apart from European music. Each battle begins with a piece that was not heard yet or longest ago. The Japanese naval march ends in 1922 on purpose, and the battles of the World Wars have no song of the Nazi regime.
 
-## Adding a piece
+## Adding a historical entry
 
 Add it to `src/pieces.json` and to `scripts/music.py`, then run `python3 scripts/music.py FOLDER ID`. `areas` holds the letters of the regions from `src/maps`, x for journeys, a for polar journeys and w for the battles of Napoleon. `general` marks pieces that suit every region of Europe and the whole world. `npm test` checks the files and that every region has music.

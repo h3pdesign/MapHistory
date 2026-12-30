@@ -1,3 +1,4 @@
+import {modelSound} from '../modelSound.js'
 import {planeStage} from '../planeStage.js'
 import {disc,ink,line,num,say} from './bench.js'
 import {buildMicroscope,buildTelescope} from './instrumentModels.js'
@@ -12,7 +13,8 @@ function instrument(b,{build,title,sub,label,told,draw,sliders}){
     b.tell(say(...told[view]));redraw()
   }
   b.onEnd(()=>stage?.dispose())
-  b.choice(say('View','Ansicht'),[['model',say('The instrument','Das Gerät')],['light',say('Path of the light','Weg des Lichts')]],view,v=>{view=v;show()})
+  const views=b.choice(say('View','Ansicht'),[['model',say('The instrument','Das Gerät')],['light',say('Path of the light','Weg des Lichts')]],view,v=>{view=v;show()})
+  if(!b.model&&views?.box)views.box.after(modelSound('machine',build===buildTelescope?'telescope':'microscope'))
   parts.push(...sliders(redraw));show()
 }
 /** Follows a ray through thin lenses [place, focal length], from [x, y, slope] to the end x. */

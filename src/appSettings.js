@@ -3,6 +3,8 @@ import {app} from './app.js'
 import {language,onLanguage,setLanguage} from './i18n.js'
 import {lookCards} from './looks.js'
 import {music,onMusic,setMusic} from './music.js'
+import {mixControls} from './musicSwitch.js'
+import {effects,onEffects,setEffects} from './effects.js'
 import {pedestalToggle} from './museum.js'
 import './appSettings.css'
 
@@ -46,16 +48,22 @@ export function settings(){
     <label><span></span><select><option value="en">English</option><option value="de">Deutsch</option></select></label>
     <label><span></span><input type="checkbox" role="switch"></label>
     <label><span></span><input type="checkbox" role="switch"></label>
+    <label class="effectsSetting"><span></span><input type="checkbox" role="switch"></label>
     <label class="pedestalSetting"><span></span></label>
     <section></section>`
   document.body.append(panel)
   const [close,store]=panel.querySelectorAll('button'),select=panel.querySelector('select')
-  const [sound,solid]=panel.querySelectorAll('input'),[langLabel,soundLabel,solidLabel]=panel.querySelectorAll('label span')
+  const [sound,solid,fx]=panel.querySelectorAll('input'),[langLabel,soundLabel,solidLabel]=panel.querySelectorAll('label span')
   panel.querySelector('.pedestalSetting').append(pedestalToggle())
   close.onclick=()=>panel.close()
   if(app)store.onclick=()=>app.postMessage({pro:'show'})
   else store.remove()
   select.onchange=()=>setLanguage(select.value)
+  const mix=mixControls()
+  sound.closest('label').after(fx.closest('label'),mix)
+  panel.addEventListener('toggle',mix.refresh)
+  fx.onchange=()=>setEffects(fx.checked)
+  onEffects(()=>{fx.checked=effects.on})
   sound.checked=music.on
   sound.onchange=()=>setMusic(sound.checked)
   onMusic(()=>{sound.checked=music.on})
@@ -74,6 +82,7 @@ export function settings(){
     langLabel.textContent=t('Language','Sprache')
     select.value=language
     soundLabel.textContent=t('Background music','Hintergrundmusik')
+    panel.querySelector('.effectsSetting span').textContent=t('Sound effects','Soundeffekte')
     solidLabel.textContent=t('Reduce transparency','Transparenz reduzieren')
   })
   return panel

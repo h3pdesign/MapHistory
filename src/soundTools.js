@@ -6,6 +6,17 @@ export function dice(text){
   for(const c of text)s=(s*31+c.charCodeAt(0))%2147483646+1
   return ()=>(s=s*16807%2147483647)/2147483647
 }
+// The body and the sharper mechanical noise resonate in different bands. Read
+// the identifier in both directions so adjacent hull numbers and models with
+// the same first seed can still have different timbres. These are sound design
+// choices, not measured frequencies. Keep the actual engine speed unchanged.
+export function vehicleVoice(id){
+  const body=dice(id+' body'),edge=dice([...String(id)].reverse().join('')+' edge')
+  return [
+    {hz:175*3.6**body(),q:1.05+body()*1.25,db:2+body()*2.5},
+    {hz:900*3.8**edge(),q:.85+edge()*1.45,db:(edge()>.5?1:-1)*(2.2+edge()*2)}
+  ]
+}
 // Filters that go round twice, so that the end runs into the beginning.
 function round(d,step){for(let turn=0;turn<2;turn++)for(let i=0;i<d.length;i++){const v=step(d[i],i,turn);if(turn)d[i]=v}return d}
 export function low(d,hz){const k=1-Math.exp(-TAU*hz/rate);let y=0;return round(d,x=>y+=k*(x-y))}
@@ -48,9 +59,40 @@ export function tone(d,hz,loud,parts=[1]){
   parts.forEach((part,k)=>{const swings=Math.round(hz*(k+1)*n/rate);if(swings*rate/n<rate*.4)for(let i=0;i<n;i++)d[i]+=Math.sin(TAU*((swings*i/n)%1)+k)*loud*part})
   return d
 }
-/** Water along a hull: rush that swells and falls, at the bow of a fast ship a steady roar. fast 0 to 1. */
+// Smooth random changes of pressure in a circular buffer. Each knot joins with zero slope.
+export function wander(d,roll,hz,depth,sampleRate=rate){
+  const count=Math.max(3,Math.round(hz*d.length/sampleRate)),first=1+depth*(2*roll()-1)
+  let a=first,from=0
+  for(let k=1;k<=count;k++){
+    const b=k===count?first:1+depth*(2*roll()-1),to=Math.round(k*d.length/count)
+    for(let i=from;i<to;i++){const u=(i-from)/(to-from);d[i]*=mix(a,b,u*u*(3-2*u))}
+    a=b;from=to
+  }
+  return d
+}
+// The bow and the spray meet the same waves. Their rising edges are short and the foam trails behind.
+export function crests(n,length,name){
+  const roll=dice(name+'crests'),d=new Float32Array(n),count=clamp(Math.round(n/rate/(1.3+length/40)),2,6)
+  for(let k=0;k<count;k++){
+    const at=Math.floor(n*(k+roll()*.55)/count),span=Math.round(n/count*(.48+roll()*.5)),rise=.08+roll()*.16,loud=.45+.55*roll()
+    for(let i=0;i<span;i++){
+      const u=i/span,v=u<rise?u/rise:1-(u-rise)/(1-rise)
+      d[(at+i)%n]+=loud*v*v*(3-2*v)
+    }
+  }
+  return d
+}
+/** Water along a hull: a low surge, bubbles close to the hull and spray that lingers after each wave. */
 export function wash(length,fast,name){
-  const roll=dice(name+'sea'),n=rate*7,d=low(noise(n,roll),mix(420,900,fast)),spray=high(noise(n,roll),1500),waves=clamp(Math.round(7/(2+length/28)),1,4)
-  each(d,p=>1+.45*(1-fast*.6)*Math.sin(TAU*waves*p)+.2*Math.sin(TAU*3*p+2));each(spray,p=>(.5+.5*Math.sin(TAU*waves*p-.7))**3)
-  return level(add(level(d),level(spray),.1+.16*(1-fast)),.2)
+  const roll=dice(name+'sea'),n=rate*7,wave=crests(n,length,name)
+  const d=high(low(noise(n,roll),mix(420,900,fast)),48),foam=band(noise(n,roll),mix(670,1350,fast),.75),spray=high(low(noise(n,roll),6500),1800)
+  const lag=Math.round(rate*mix(.24,.08,fast))
+  wander(foam,roll,11,.5);wander(spray,roll,23,.55)
+  for(let i=0;i<n;i++){
+    d[i]*=.56+.25*fast+wave[i]*(1-fast*.65)
+    foam[i]*=.28+wave[i]
+    spray[i]*=.08+.2*fast+wave[(i+n-lag)%n]**2
+  }
+  level(d);add(d,level(foam),.24+.17*fast);add(d,level(spray),.13+.14*fast)
+  return level(d)
 }

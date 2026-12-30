@@ -309,6 +309,7 @@ private struct CastleDock: View {
                 Button {scene.turning.toggle()} label: {Image(systemName:scene.turning ? "pause.fill":"play.fill").frame(width:44)}
                     .buttonStyle(.tv(.prominent)).accessibilityLabel(scene.turning ? "Pause":tr("Turn by itself","Von selbst drehen"))
                 IconButton(title:stages ? tr("Next stage","Nächste Bauphase"):tr("Next sight","Nächste Ansicht"),icon:"forward.end.fill") {stages ? scene.step(1):scene.next(1)}
+                ModelSoundButton(kind:"castle",id:scene.plan.id,tr:tr)
                 Text(stages ? "\(tr.when(scene.stage)) · "+tr(scene.stage.name):scene.sight.map { tr(plan.sights[$0].name) } ?? tr(plan.all)).font(.story(32)).lineLimit(1).minimumScaleFactor(0.7)
             }
             Text(tr(stages ? scene.stage.text:plan.text)).font(.small).foregroundStyle(Color.quiet).lineLimit(2,reservesSpace:true)

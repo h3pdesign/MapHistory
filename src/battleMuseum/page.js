@@ -1,3 +1,4 @@
+import {modelSound} from '../modelSound.js'
 import {createElement,ArrowLeft,ArrowRight,ExternalLink,Globe,Landmark,Map as MapIcon,Rotate3d,Ship,Swords} from 'lucide'
 import {battles,battleOf,loadBattle,unarmed} from '../battles/index.js'
 import {openLink} from '../links.js'
@@ -15,7 +16,7 @@ export function battlePage(id,{visit,home}){
   host.append(wait)
   const step=(to,icon)=>to&&Object.assign(button('icon',()=>visit(to.id),createElement(icon)),{title:of(to.name),ariaLabel:of(to.name)})
   const link=(href,icon,...words)=>Object.assign(make('a','bfLink',createElement(icon),...words),{href})
-  const told=make('div','bfTold',make('div','bfWays',button('bfHome',home,make('i','',String(room.number)),of(room.title)),make('span','spacer'),step(room.battles[at-1],ArrowLeft),step(room.battles[at+1],ArrowRight)),
+  const told=make('div','bfTold',make('div','bfWays',button('bfHome',home,make('i','',String(room.number)),of(room.title)),make('span','spacer'),modelSound(own.sea?'naval':'battle',()=>pick&&pick.value!=='-1'?id+'-'+pick.value:id),step(room.battles[at-1],ArrowLeft),step(room.battles[at+1],ArrowRight)),
     make('h2','',title),make('p','bfWhen',of(own.date),make('br'),of(own.place),make('br'),of(own.sides)),make('p','bfOutcome',of(own.outcome)),
     make('div','bfLinks',link(`#${id}-3d`,Rotate3d,own.sea?t('The battle in 3D','Die Schlacht in 3D'):t('The battlefield in 3D','Das Schlachtfeld in 3D')),link('#'+id,MapIcon,t('Plan, phase by phase','Plan, Phase für Phase')),button('bfLink',onMap,createElement(Globe),t('On the world map','Auf der Weltkarte')),voyages[id]?link(voyages[id],Ship,t('The fleets on the map, day by day','Die Flotten auf der Karte, Tag für Tag')):'',memorials[id]?link('#castles?castle='+memorials[id][0],Landmark,of(memorials[id][1])):''),
     story)

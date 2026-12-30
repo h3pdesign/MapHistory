@@ -1,3 +1,4 @@
+import {modelSound} from './modelSound.js'
 import {createElement,Camera,ChevronLeft,ChevronRight,Footprints,List,MapPin,Maximize2,Rotate3d,X} from 'lucide'
 import {language} from './i18n.js'
 import {sureMark} from './certainty.js'
@@ -79,6 +80,7 @@ export function modelView(id,{still,photo,name,credit}){
       tour&&button('',()=>visit(at+1),make('span','',t('Look around','Rundgang')),createElement(ChevronRight)),
       tour&&model.stops[0].chapter&&sign(List,t('All parts','Alle Teile'),list),
       ...!flat&&!stop?.count&&model?.states?.list.map(([id,name])=>Object.assign(button('',()=>{shift='';if(walking&&model.walk.where?.includes(id)===false)stroll(false);model.states.show(id);if(!model.fits)return controls();const i=model.fits(at)?at:-1;visit(i,walking);controls()},make('span','',t(...name))),{ariaPressed:String(model.states.now===id)}))||[],
+      stage&&!flat&&modelSound(/^(stoss|riemenschneider)/.test(id)?'wood':'stone',id),
       stage&&!flat&&model.walk&&Object.assign(sign(Footprints,t('Walk','Umhergehen'),()=>stroll(!walking)),{ariaPressed:String(walking)}),
       stage&&(flat?sign(Rotate3d,t('Model','Modell'),()=>flip(false)):sign(Camera,t('Photograph','Fotografie'),()=>flip(true))),
       stage&&!whole&&sign(Maximize2,t('Large view','Große Ansicht'),()=>{el.classList.add('whole');stage.free(true);controls();stage.canvas.focus()})].filter(Boolean))

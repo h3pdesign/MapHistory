@@ -1,3 +1,4 @@
+import {modelSound} from './modelSound.js'
 import {enlargeable} from './enlarge.js'
 import {placeLabel} from './placeLabel.js'
 import {createElement,ChevronLeft,ChevronRight,FlaskConical,Landmark,Map as MapIcon,MapPin,Play,Pointer,Square,Rotate3d,X} from 'lucide'
@@ -401,6 +402,8 @@ export function inventionGallery(host,{records,t,make,title,date,place,line,norm
         return a
       }
       links.className='battleLinks'
+      // These exhibits have no sound of their own when operated.
+      if(['leo-spindle','leo-weather','microscope','telescope','reflector','fakhri','bicycle','highwheel'].includes(model?.own))links.append(modelSound('machine',model.own))
       if(lab)links.append(opens('#science?lab='+lab.id,FlaskConical,t('Try it: ','Ausprobieren: ')+t(...lab.title)))
       if(model?.own)links.append(Object.assign(make('small',t(...(await import('./inventions/index.js')).looks[model.own])),{className:'modelNote'}))
       else if(model)links.append(opens(model.link,Rotate3d,t('More about this model','Mehr zu diesem Modell')))

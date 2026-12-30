@@ -1,4 +1,4 @@
-// Background music that follows the period and theme on the screen. One switch for all views, one player.
+// The historical catalogue is retained for exhibits. Background playback uses only the original score.
 // The pieces are in pieces.json, their sound comes from scripts/music.py:
 //   span     first and last year of the piece
 //   areas    regions with this music, by the letters of the history panel. x stands for the expeditions,
@@ -9,6 +9,7 @@
 //   places   on an expedition, the piece plays only where the journey names one of these places
 //   gain     below 1 for a file that is louder than the others
 import pieces from './pieces.json' with {type:'json'}
+import score from './score.json' with {type:'json'}
 import {fetch} from './files.js'
 
 /** Pieces for a region and its visible years, the best first. A battle can name its own piece. A sea battle tells who fights, an expedition the words of its places, and their music comes first. */
@@ -31,109 +32,136 @@ export function choosePieces({area='A',years:[lo,hi],first,sides,places=[]}){
   return wide.length?wide:pieces.filter(p=>p.id==='modern')
 }
 
+// Keep this priority in sync with TV/Music.swift. The theme sets the opening,
+// then Next cycles through the complete score without repeating a cue.
+export function chooseScore({area,years:[lo,hi]}){
+  const year=Math.trunc((lo+hi)/2)
+  const lead=score.find(p=>area&&p.areas.includes(area))||score.find(p=>year>=p.span[0]&&year<=p.span[1])||score[0]
+  return [lead,...score.filter(p=>p!==lead)]
+}
+
 const listeners=new Set()
 const read=key=>{try{return localStorage.getItem('maphistory.'+key)}catch{}}
 const keep=(key,value)=>{try{localStorage.setItem('maphistory.'+key,value)}catch{}}
-export const music={on:false,piece:null,failed:false,volume:.4,adjustable:true}
-// Without sound. A phone that plays it with the click also allows the music that arrives later.
+const saved=Number(read('volume')??.4)
+export const music={on:false,piece:null,failed:false,volume:saved>=0&&saved<=1?saved:.4,adjustable:true}
 const silence='data:audio/wav;base64,UklGRiQAAABXQVZFZm10IBAAAAABAAEAQB8AAEAfAAABAAgAZGF0YQAAAAA='
-// The pieces heard so far, so that one sea battle or expedition after another begins with another piece.
-const heard=[]
-const opening=()=>scene.sides||scene.area==='x'?[...list].sort((a,b)=>heard.lastIndexOf(a.id)-heard.lastIndexOf(b.id))[0]:list[0]
-let song,loaded=null,list=[],scene={area:'A',years:[1919,2026]},timer,fading,turn=0,address,waiting=false
+let song,loaded,lead,scene={area:'A',years:[1919,2026]},timer,turn=0,address,waiting=false
+let mixer,gain,fade=1,finishFade,request,unlock
 const tell=()=>{for(const fn of listeners)fn()}
-
-const loudness=()=>music.volume*(loaded?.gain||1)
-
-function audio(){
-  if(song)return song
-  song=new Audio()
-  const saved=Number(read('volume')??music.volume)
-  music.volume=saved>=0&&saved<=1?saved:.4
-  song.volume=music.volume
-  // The volume of a web page cannot be set on iPhone and iPad.
-  music.adjustable=Math.abs(song.volume-music.volume)<.01
-  song.onended=()=>{if(!waiting)nextPiece()}
-  document.addEventListener('visibilitychange',()=>{
-    if(!music.on||!loaded)return
-    if(document.hidden)song.pause()
-    else if(!waiting)song.play().catch(()=>{})
-  })
-  return song
+function applyVolume(){
+  const value=music.volume*fade
+  if(gain)gain.gain.setTargetAtTime(value,mixer.currentTime,.012)
+  else if(song&&music.adjustable)song.volume=value
 }
-function fadeOut(){
-  clearInterval(fading)
-  if(!loaded||song.paused||!music.adjustable)return Promise.resolve()
-  return new Promise(done=>{
-    const step=song.volume/12
-    fading=setInterval(()=>{
-      song.volume=Math.max(0,song.volume-step)
-      if(song.volume<.01){clearInterval(fading);done()}
-    },60)
+function audio(){
+  if(song)return
+  song=new Audio()
+  // iOS may ignore HTMLMediaElement.volume. Keep native playback as a fallback.
+  song.volume=.5
+  music.adjustable=Math.abs(song.volume-.5)<.01
+  if(!music.adjustable){
+    const Context=globalThis.AudioContext||globalThis.webkitAudioContext
+    if(Context)try{
+      mixer=new Context()
+      const trim=mixer.createGain()
+      trim.connect(mixer.destination)
+      mixer.createMediaElementSource(song).connect(trim)
+      gain=trim
+      music.adjustable=true
+    }catch{mixer?.close();mixer=null}
+  }
+  applyVolume()
+  song.onended=()=>{if(!waiting&&music.on)nextPiece()}
+  document.addEventListener('visibilitychange',()=>{
+    if(!music.on)return
+    if(document.hidden)song.pause()
+    else if(!waiting&&loaded)play()
   })
+}
+// Fade an independent envelope. A slider move never cancels a pending track change.
+function ramp(target,ms){
+  finishFade?.()
+  if(!music.adjustable||song.paused||fade===target){
+    fade=target;applyVolume()
+    return Promise.resolve()
+  }
+  const start=performance.now(),from=fade
+  return new Promise(resolve=>{
+    const timer=setInterval(()=>{
+      const k=Math.min(1,(performance.now()-start)/ms)
+      fade=from+(target-from)*(.5-.5*Math.cos(Math.PI*k))
+      applyVolume()
+      if(k===1)finishFade()
+    },24)
+    finishFade=()=>{clearInterval(timer);finishFade=null;resolve()}
+  })
+}
+function errorPlaying(error,mine){
+  if(mine!==turn||!music.on||error.name==='AbortError')return
+  waiting=false
+  if(error.name==='NotAllowedError')onFirstTouch()
+  else{song.pause();music.on=false;music.failed=true;tell()}
+}
+function play(){
+  const mine=turn
+  mixer?.resume().catch(()=>{})
+  song.play().then(()=>{if(mine===turn&&music.on)ramp(1,420)}).catch(e=>errorPlaying(e,mine))
 }
 async function start(piece){
   const mine=++turn
+  request?.abort()
+  request=new AbortController()
   waiting=true
   music.piece=piece
-  heard.push(piece.id)
   music.failed=false
   tell()
   try{
     // Blob playback also supports the Mac app's local URL scheme without range requests.
-    const sound=fetch('./'+(piece.file||'music/'+piece.id+'.mp3')).then(response=>{
-      if(!response.ok)throw Error('Music unavailable')
-      return response.blob()
-    })
-    const [blob]=await Promise.all([sound,fadeOut()])
-    if(mine!==turn||!music.on)return
+    const response=await fetch('./'+piece.file,{signal:request.signal})
+    if(!response.ok)throw Error('Score unavailable')
+    const blob=await response.blob()
+    if(mine!==turn)return
+    await ramp(0,480)
+    if(mine!==turn)return
     if(address)URL.revokeObjectURL(address)
     song.src=address=URL.createObjectURL(blob)
     loaded=piece
-    song.volume=loudness()
     waiting=false
-    if(!document.hidden)await song.play()
-  }catch(error){
-    if(mine!==turn||error.name==='AbortError')return
-    waiting=false
-    // Without a click on the page the browser refuses. The next click starts the music.
-    if(error.name==='NotAllowedError')onFirstTouch()
-    else{song.pause();music.on=false;music.failed=true;tell()}
-  }
+    if(!document.hidden)play()
+  }catch(e){errorPlaying(e,mine)}
 }
 function onFirstTouch(){
+  if(unlock)return
   const kinds=['pointerup','keydown']
   const begin=()=>{
-    for(const kind of kinds)removeEventListener(kind,begin,true)
-    if(!music.on)return
-    if(loaded&&!waiting)song.play().catch(()=>{})
-    else{
-      list=choosePieces(scene)
-      start(music.piece||opening())
-    }
+    unlock()
+    if(music.on)setMusic(true)
   }
+  unlock=()=>{for(const kind of kinds)removeEventListener(kind,begin,true);unlock=null}
   for(const kind of kinds)addEventListener(kind,begin,true)
 }
-
 export function setMusic(on){
   audio()
   clearTimeout(timer)
+  unlock?.()
   music.on=on
   music.failed=false
   keep('music',on?'on':'off')
   if(on){
-    list=choosePieces(scene)
-    if(loaded&&loaded===music.piece&&list.includes(loaded)){
-      song.volume=loudness()
-      song.play().catch(()=>{})
-    }else{
+    const first=chooseScore(scene)[0]
+    mixer?.resume().catch(()=>{})
+    if(loaded&&loaded===music.piece&&lead===first&&!waiting)play()
+    else{
       if(!loaded){song.src=silence;song.play().catch(()=>{})}
-      start(list.includes(music.piece)?music.piece:opening())
+      lead=first
+      start(first)
     }
   }else{
     turn++
+    request?.abort()
     waiting=false
-    clearInterval(fading)
+    finishFade?.()
     song.pause()
   }
   tell()
@@ -141,34 +169,34 @@ export function setMusic(on){
 export function nextPiece(){
   if(!music.on)return
   clearTimeout(timer)
-  list=choosePieces(scene)
+  const list=chooseScore(scene)
+  lead=list[0]
   start(list[(list.indexOf(music.piece)+1)%list.length])
 }
 export function setVolume(value){
-  audio()
-  music.volume=value
-  clearInterval(fading)
-  song.volume=loudness()
-  keep('volume',value)
+  if(!Number.isFinite(value))return
+  music.volume=Math.max(0,Math.min(1,value))
+  applyVolume()
+  keep('volume',music.volume)
 }
-/** Says what is on the screen. A piece that still fits goes on, another follows when the view rests. */
 export function setScene(next){
   scene=next
   clearTimeout(timer)
-  if(!music.on)return
+  if(!music.on||!song||unlock)return
   timer=setTimeout(()=>{
-    list=choosePieces(scene)
-    if(!list.includes(music.piece))start(opening())
-  },1500)
+    const first=chooseScore(scene)[0]
+    if(first!==lead){
+      lead=first
+      if(music.piece!==first)start(first)
+    }
+  },1200)
 }
 export function onMusic(fn){
   listeners.add(fn)
   return ()=>listeners.delete(fn)
 }
-/** The music of the last visit goes on after the first click. */
 export function resumeMusic(){
   if(read('music')!=='on')return
-  audio()
   music.on=true
   onFirstTouch()
   tell()

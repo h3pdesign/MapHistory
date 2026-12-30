@@ -1,7 +1,7 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
 import {readFile,readdir,stat} from 'node:fs/promises'
-import {choosePieces} from './music.js'
+import {choosePieces,chooseScore} from './music.js'
 import {battles} from './battles/index.js'
 import pieces from './pieces.json' with {type:'json'}
 
@@ -72,4 +72,22 @@ test('every sea battle has music of its time and of those who fight',()=>{
   assert.ok(!play('midway').includes('japanesenavy'))
   // Every name must occur among the battles, or its pieces would never play there.
   for(const {id,nations} of pieces)for(const name of nations||[])assert.ok(battles.some(b=>b.sea&&b.sides[0].includes(name)),id+' '+name)
+})
+
+test('the original score leads with the scene and keeps all six movements available',async()=>{
+  const files=new Set(await readdir(new URL('public/score/',root)))
+  const leads={A:'meridian',E:'clay',x:'soundings',a:'soundings',P:'soundings',w:'field',n:'field',3:'brass',5:'brass',V:'vellum'}
+  for(const [area,id] of Object.entries(leads)){
+    const tracks=chooseScore({area,years:[1919,2026]})
+    assert.equal(tracks[0].id,id)
+    assert.deepEqual(new Set(tracks.map(p=>p.id)),new Set(Object.values(leads)))
+  }
+  const tracks=chooseScore({years:[1100,1200]})
+  assert.equal(tracks[0].id,'vellum')
+  for(const {file,name,about} of tracks){
+    assert.ok(files.delete(file.replace(/^score\//,'')))
+    assert.ok(name.length===2&&about.length===2&&[...name,...about].every(Boolean))
+    assert.ok((await stat(new URL('public/'+file,root))).size>0)
+  }
+  assert.equal(files.size,0)
 })

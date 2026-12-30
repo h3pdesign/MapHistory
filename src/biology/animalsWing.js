@@ -1,3 +1,4 @@
+import {modelSound} from '../modelSound.js'
 import {createElement,ArrowLeft,ArrowRight,Bird,ExternalLink,FastForward,Fish,Footprints,MapPin,PersonStanding,Rabbit,Sparkles} from 'lucide'
 import {exhibit,hall} from '../museum.js'
 import {links,openLink} from '../links.js'
@@ -62,7 +63,7 @@ export function animalPage(id,{visit,home,rests}){
       const toggle=(icon,words,act)=>{const b=button('',()=>{const on=b.getAttribute('aria-pressed')!=='true';b.setAttribute('aria-pressed',String(on));act(on)},createElement(icon),words);b.setAttribute('aria-pressed','false');return b}
       const go=(to,icon,words)=>toggle(icon,words,on=>{const now=on?to:0;stage.way(now);show(now)})
       ways=paces?[go(1,sea?Fish:air?Bird:Footprints,sea?t('Swim','Schwimmen'):air?t('Fly','Fliegen'):t('Walk','Gehen')),go(2,sea||air?FastForward:Rabbit,sea||air?t('Faster','Schneller'):t('Run','Laufen'))]:[]
-      keys.append(...[...ways,
+      keys.append(...[...ways,modelSound(sea?'swim':air?'fly':'animal',id),
         actName&&button('',()=>stage.act(),createElement(Sparkles),of(actName)),toggle(PersonStanding,t('Beside a person','Neben einem Menschen'),on=>stage.beside(on))].filter(Boolean))
     }catch(error){
       console.error(error)

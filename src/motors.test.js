@@ -10,6 +10,8 @@ import {tankShot} from './tankSound.js'
 import {landModels} from './land/register.js'
 import {carModels} from './cars/data.js'
 import {recordings} from './cars/recordings.js'
+import {playRecording} from './cars/recordingSound.js'
+import {vehicleVoice} from './soundTools.js'
 import {trainModels} from './trains/data.js'
 import {airshipModels,planeModels} from './airRegister.js'
 import {battles,loadBattle} from './battles/index.js'
@@ -40,6 +42,40 @@ test('every ship moves by something',()=>{
   for(const s of read('index.json')){const m=driveOf(s,{...classes[ships[s.id].as],...ships[s.id]}),text=say(m);assert.ok(text&&!/undefined|NaN/.test(text)&&m.length>0,`${s.id}: ${text}`);kinds.set(text+m.rpm,[m,s.id])}
   assert.ok(kinds.size>25)
   for(const [m,id] of kinds.values())sound(motorLoops(m,id,true),id)
+})
+test('vehicle voices follow individual register entries, including ships sharing a model',()=>{
+  const list=read('index.json'),voices=new Set()
+  for(const s of [...list,...vehicles]){
+    const drive=driveOf(s,s.land?undefined:{...classes[ships[s.id].as],...ships[s.id]})
+    assert.equal(drive.soundId,s.id)
+    const voice=JSON.stringify(vehicleVoice(s.id))
+    assert.ok(!voices.has(voice),s.id)
+    voices.add(voice)
+  }
+  for(const [a,b] of [['u-69','u-70'],['s-14','s-15'],['m-301','m-321']]){
+    const [one,two]=[a,b].map(id=>list.find(s=>s.id===id))
+    assert.equal(one.p,two.p)
+    const soundOf=s=>motorLoops(driveOf(s,{...classes[ships[s.id].as],...ships[s.id]}),undefined,true)[0].data
+    const d=soundOf(one)
+    assert.deepEqual(d,soundOf(one))
+    assert.notDeepEqual(d,soundOf(two))
+  }
+})
+test('a shared engine recording keeps its samples and loop while the selected car sets its playback filters',()=>{
+  const buffer={},play=voiceId=>{
+    const filters=[],node=()=>({connect(to){return to},disconnect(){}})
+    const source={...node(),start(){},playbackRate:{value:1}}
+    const audio={currentTime:0,createGain:node,createBufferSource:()=>source,createBiquadFilter(){
+      const filter={...node(),frequency:{},gain:{},Q:{}}
+      filters.push(filter);return filter
+    }}
+    playRecording(buffer,{id:'shared',loop:[2,4]},{audio,to:node()},{voiceId,alive:()=>true,done(){}})
+    source.onended()
+    assert.equal(source.buffer,buffer)
+    assert.deepEqual([source.loop,source.loopStart,source.loopEnd,source.playbackRate.value],[true,2,4,1])
+    return filters.map(f=>[f.frequency.value,f.Q.value,f.gain.value])
+  }
+  assert.notDeepEqual(play('car-samba'),play('car-beetle'))
 })
 test('ships and aircraft of the sea battles are heard when they are near',async()=>{
   for(const {id,year} of battles.filter(b=>b.sea)){

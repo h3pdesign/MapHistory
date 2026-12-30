@@ -21,6 +21,7 @@ export function modelTools(model,{id,drive,guns=false}){
   mark()
   box.append(sound)
   if(drive){
+    const voiceId=id||drive.soundId
     // The engine falls silent when its page is left or the tab goes out of sight.
     const alive=()=>{
       const here=box.isConnected&&box.closest('dialog')?.open!==false
@@ -44,14 +45,14 @@ export function modelTools(model,{id,drive,guns=false}){
       if(drive.recording){
         const {recordingOf,playRecording}=await import('./cars/recordingSound.js'),buffer=await recordingOf(gunSound.out(),drive.recording)
         if(running!==own||!alive())return
-        if(buffer){const played=running=playRecording(buffer,drive.recording,gunSound.out(),{alive,done(){if(running===played){running=null;show()}}});return}
+        if(buffer){const played=running=playRecording(buffer,drive.recording,gunSound.out(),{voiceId,alive,done(){if(running===played){running=null;show()}}});return}
       }
       const {motor,allLoops,playEvent}=await (drive.drive==='event'?import('./eventSound.js'):import('./motorSound.js'))
       if(running!==own||!box.isConnected)return
       if(playEvent){const played=running=playEvent(drive,gunSound.out(),id,{alive,done(){if(running===played){running=null;show()}}});return}
-      const loops=await allLoops(drive,id)
+      const loops=await allLoops(drive,voiceId)
       if(running!==own||!alive())return
-      running=motor(drive,gunSound.out(),id,{loops,alive,turned:model.turned?.()})
+      running=motor(drive,gunSound.out(),voiceId,{loops,alive,turned:model.turned?.()})
       running.start()
       model.drive?.(true,running,drive)
     },createElement(icon),name)
