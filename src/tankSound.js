@@ -1,6 +1,7 @@
 // What makes one tank sound unlike another besides its cylinders: tracks, gears, fans, loose plates and the turbine of the Abrams, and the shot of its gun.
 // Plain arithmetic like src/motorSound.js, which plays it. m comes from src/motors.js: mass in tonnes, pace in m/s and era follow from the facts on the page.
 import {TAU,rate,clamp,mix,dice,low,high,band,noise,add,each,level,knock,tone,wander} from './soundTools.js'
+import {gunShot,has,loopOf} from './recorded.js'
 import {level as peak,sheet} from './smallArms.js'
 
 /**
@@ -23,7 +24,10 @@ const kindOf=m=>m.tracks.rubber?'rubber':m.era<1922?'first':({germany:'german',r
 export function rollingLoops(m,name,put){
   if(!m.tracks)return m.mass&&put(()=>tyres(m,name),0,.34,.3,1)
   const kind=kinds[kindOf(m)],slow=clamp(3/(m.pace||4.2),0,1)
-  put(()=>tracks(m,kind,name),0,kind.loud*mix(1,1.2,slow),.2,1)
+  // Recorded tracks carry the sound, the calculated links tell one kind from another. Heavy links sound deeper.
+  const loud=kind.loud*mix(1,1.2,slow),real=()=>loopOf('tracks',name,clamp(((m.mass||25)/27)**-.15*((m.pace||4.2)/4.2)**.3,.75,1.35))
+  if(has('tracks'))put(real,0,loud*.65,.2,1)
+  put(()=>tracks(m,kind,name),0,loud*(has('tracks')?.6:1),.2,1)
   put(()=>gears(m,kind,name),0,kind.gear*(m.electric?.5:1),.25,1)
 }
 function tracks(m,kind,name){
@@ -88,6 +92,8 @@ export function tankVoice(d,fires,e,m,load,name){
 }
 /** The gas turbine of a tank: hardly any roar, but a high whistle and rushing air. */
 export function turbine(load,name){
+  const real=loopOf(load?'jet':'jet-idle',name+load,1.3)
+  if(real)return real
   const roll=dice(name+'turbine'+load),n=rate*3,d=band(noise(n,roll),mix(700,1500,load),.5),air=high(noise(n,roll),2600),rumble=low(noise(n,roll),160)
   wander(air,roll,8,.38);wander(rumble,roll,1.8,.26)
   level(d);add(d,level(air),.4);add(d,level(rumble),.7)
@@ -101,6 +107,8 @@ export const shotRate=32000
  * thumps; then the breech opens and the case falls, small ones high, large ones low.
  */
 export function tankShot({mm,speed=700},seed=1){
+  const real=gunShot(mm,seed*17+Math.round(mm+speed),{sharp:speed/750})
+  if(real)return real
   // The bore sets the pitch independently of the powder charge. A slow
   // howitzer still has a much wider mouth than a fast anti-tank gun.
   const bore=clamp(mm/75,.28,2.6),fast=clamp(speed/800,.28,2),snap=clamp((speed-340)/720,0,1)

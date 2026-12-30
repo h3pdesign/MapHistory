@@ -1,4 +1,5 @@
 import {dice,level,rate} from './soundTools.js'
+import {lay} from './recorded.js'
 import {sheet} from './smallArms.js'
 
 // Short illustrative sound effects for silent exhibits. The same identifier
@@ -11,11 +12,13 @@ export function modelFoley(kind,id){
   const steps=(pace,count,weight)=>{
     for(let i=0;i<count;i++){
       const t=.1+i*pace+.045*roll()
+      if(lay(s.d,'step',t,weight,{seed:roll()*99,tune:.9+.2*roll()}))continue
       tap(t,125+roll()*48,.022,weight);brush(t,140,1100,.036,.43,.003)
       brush(t+.052,630,3600,.048,.12+.07*roll())
     }
   }
   const water=()=>{
+    if(lay(s.d,'splash',.02,.9,{seed:roll()*99,tune:pitch,long:2.1}))return
     brush(.02,75,620,.58,.35,.17)
     for(let i=0;i<16;i++){
       const t=.1+roll()*1.5
@@ -78,7 +81,7 @@ export function modelFoley(kind,id){
     else{tap(.07,480,.038,.45);tap(.16,230,.048,.64);brush(.19,800,4000,.37,.14,.08);brush(.22,170,850,.38,.22,.11)}
   }else if(kind==='battle'||kind==='naval'){
     if(kind==='naval')water();else steps(.28,5,.72)
-    for(let i=0;i<4;i++){const t=.24+roll()*1.25;tap(t,270+roll()*150,.038,.35);tap(t+.006,2100+roll()*430,.073,.12);brush(t,550,3400,.035,.16)}
+    for(let i=0;i<4;i++){const t=.24+roll()*1.25;if(lay(s.d,'sword',t,.7,{seed:roll()*99,tune:.9+.2*roll()}))continue;tap(t,270+roll()*150,.038,.35);tap(t+.006,2100+roll()*430,.073,.12);brush(t,550,3400,.035,.16)}
   }else if(kind==='machine'&&/microscope|telescope|reflector|fakhri/.test(key)){
     // Turn the focus ring twice and ease the glass tube against its stop.
     for(const t of [.09,.82]){

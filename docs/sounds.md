@@ -2,18 +2,24 @@
 
 Every tank, car, train, aircraft, airship, ship, unit, torpedo, mine, bomb, missile and shell of the register has its own sound. Cannons are heard as they fire. The buttons **Engine** (motors, steam, jets), **Under way** (sails, oars, gliders), **March**, **Gallop**, **Run**, **Drop**, **Shot**, **Flight** and **Explosion** on the stage of a model start it, and a line beside them names what is heard. In a 3D sea battle the nearest aircraft and the nearest ship are heard while it plays. In the land battles tanks are heard while they roll, aircraft until their troops have landed, and ships off the coast, on the map and in 3D.
 
-Some cars are heard as they really are, in free [recordings](#recordings-of-cars). Every other sound is worked out by the browser from the data of the real machine when it is wanted, so there is no file to load. Nobody has compared these by ear with a running original, and they cannot be as rich as one.
+Most of what is heard are real, free recordings: guns, explosions, engines, tracks, screws, steam, hooves, steps, wind and sea, see [Recordings](#recordings). Orbiseum tunes each to the real machine: its pitch follows the firings a second, a gun the calibre and the speed of its shell. What has no free recording, or cannot be loaded, is worked out by the browser from the data of the machine. Some [cars](#recordings-of-cars) have a recording of their own.
+
+The recordings were chosen by title, spectrum and measured loudness, not by ear, and few show the very machine of the model.
 
 ## How it works
 
 | File | What it holds |
 | --- | --- |
 | [motors.js](../src/motors.js) | Engines, and which vehicle has which: number of engines, propeller, gear, track links, speed of the shell, rate of the machine guns. `shipDrive` finds the machinery of a ship |
+| [recordings.js](../src/recordings.js), [recorded.js](../src/recorded.js) | The list of the recordings, and which of them is heard for what, at which pitch and strength |
+| [recordingFiles.js](../src/recordingFiles.js) | Loads them, each once and only when it is needed |
 | [motorSound.js](../src/motorSound.js) | Makes short loops from it and plays them |
 | [soundTools.js](../src/soundTools.js) | Filters, knocks and tones that all of them share |
 | [motorWorker.js](../src/motorWorker.js) | Makes the loops beside the picture, so that it does not falter |
 | [modelTools.js](../src/modelTools.js) | The buttons on the stage |
 | [battleSound.js](../src/battleSound.js), [seaView.js](../src/seaView.js) | What is nearest in a battle, how far off and on which side |
+
+The recordings come first; the following says how a sound is worked out where there is none. Under the recording of a tank its own engine and links are still heard softly, so that tanks differ. Footsteps, oars and the beats of a locomotive are single recorded sounds, each laid at its moment.
 
 - **Motors.** Each cylinder is a small blow. Their number, order, angles and the turns a minute give the beat, the litres its depth, and diesel, two-stroke or open exhausts its colour. A radial engine with five or nine cylinders on one crank therefore throbs, and a V12 purrs.
 - **Cars** ([carSound.js](../src/carSound.js)) add the rasp of the exhaust and the breath, valves and fan above it. How strong these are in each octave was measured on the recordings below and carried over to the cars without one.
@@ -34,6 +40,74 @@ Some cars are heard as they really are, in free [recordings](#recordings-of-cars
 - **Guns of ships under sail** are worked out shot by shot in [shipCannon.js](../src/shipCannon.js), after the armament in [ship-guns.txt](../data/ship-guns.txt), the heaviest guns on the lowest deck. A 32-pounder is dark and rolls on, a 3-pounder barks. Long guns crack, carronades are short and hollow, bronze rings, forged guns of about 1500 burn slowly. The match fizzes until about 1780, then the flintlock clicks; trucks and breeching follow. Every gun of the broadside is heard from its place on the side, and older crews fire more slowly. Sea battles up to 1861 use the same guns.
   - Without a source for her guns a ship has those usual for her number of guns and her year. That, the charges (a third of the ball for a long gun, about a twelfth for a carronade), bronze up to 1640 and the speed of the crews are general knowledge. Each ship is also tuned a little higher or lower by her name, which is invented so that sisters differ.
 - **Guns** sound by calibre, powder and speed of the shell. Fixed and flexible machine guns of aircraft and tanks fire at the rate of their own type.
+
+## Recordings
+
+[scripts/recordings.py](../scripts/recordings.py) cuts the originals and writes `src/recordings.js`: mono, 32 kHz, 64 kbit/s, about 3 MB in `public/sounds`. Old film has little above 8,000 Hz and flattens the first moment of a shot, so the upper part and the beginning were raised, tails shortened, mains hum taken out, and the crack of the musket mixed softly under the guns. Loops were cut where end and beginning are alike.
+
+Still worked out: jets and rockets, electric motors, torpedoes, drums, pipes and whistles of rowers, armour, horns of diesel trains.
+
+To add or replace one, put a line into `sources` and `plan` of the script, run it with the name, and name it in `recorded.js`. Only CC0, public domain and CC BY are allowed, for the apps are sold. The page names the sources beside a vehicle that is heard, and `TV/Collections.swift` in the settings of Apple TV.
+
+| File | What is heard | Recorded or published by | Licence |
+| --- | --- | --- | --- |
+| `gun37` | 37 mm anti-tank gun | [USC Optical Sound Effects Library](https://archive.org/details/SSE_Library_GUNS) | [CC0](https://creativecommons.org/publicdomain/zero/1.0/) |
+| `gun75` | 75 mm gun | [USC Optical Sound Effects Library](https://archive.org/details/Red_Library_Guns_Artillery) | [CC0](https://creativecommons.org/publicdomain/zero/1.0/) |
+| `gun105` | 105 mm howitzer | [USC Optical Sound Effects Library](https://archive.org/details/Red_Library_Guns_Artillery) | [CC0](https://creativecommons.org/publicdomain/zero/1.0/) |
+| `gun155` | 155 mm howitzer and 6-inch gun | [USC Optical Sound Effects Library](https://archive.org/details/Red_Library_Guns_Artillery), [USC Optical Sound Effects Library](https://archive.org/details/SSE_Library_GUNS) | [CC0](https://creativecommons.org/publicdomain/zero/1.0/) |
+| `gun203` | 8-inch naval gun | [USC Optical Sound Effects Library](https://archive.org/details/SSE_Library_GUNS) | [CC0](https://creativecommons.org/publicdomain/zero/1.0/) |
+| `cannon` | Muzzle-loading cannon | [National Park Service](https://www.nps.gov/subjects/sound/sounds-cannon.htm), [USC Optical Sound Effects Library](https://archive.org/details/SSE_Library_GUNS) | Public domain, [CC0](https://creativecommons.org/publicdomain/zero/1.0/) |
+| `musket` | Musket and flintlocks | [National Park Service](https://www.nps.gov/subjects/sound/sounds-musket.htm), [USC Optical Sound Effects Library](https://archive.org/details/SSE_Library_GUNS) | Public domain, [CC0](https://creativecommons.org/publicdomain/zero/1.0/) |
+| `rifle` | Rifle | [USC Optical Sound Effects Library](https://archive.org/details/SSE_Library_GUNS) | [CC0](https://creativecommons.org/publicdomain/zero/1.0/) |
+| `mg` | Rifle, close | [USC Optical Sound Effects Library](https://archive.org/details/SSE_Library_GUNS) | [CC0](https://creativecommons.org/publicdomain/zero/1.0/) |
+| `pistol` | Pistol | [USC Optical Sound Effects Library](https://archive.org/details/SSE_Library_GUNS) | [CC0](https://creativecommons.org/publicdomain/zero/1.0/) |
+| `lock` | Hammer of a gun | [USC Optical Sound Effects Library](https://archive.org/details/SSE_Library_GUNS) | [CC0](https://creativecommons.org/publicdomain/zero/1.0/) |
+| `bolt` | Bolt of a rifle | [USC Optical Sound Effects Library](https://archive.org/details/SSE_Library_GUNS) | [CC0](https://creativecommons.org/publicdomain/zero/1.0/) |
+| `explosion` | Explosions | [USC Optical Sound Effects Library](https://archive.org/details/Red_Library_Explosions), [USC Optical Sound Effects Library](https://archive.org/details/SSE_Library_EXPLOSIONS) | [CC0](https://creativecommons.org/publicdomain/zero/1.0/) |
+| `bomb-fall` | Falling bomb | [USC Optical Sound Effects Library](https://archive.org/details/SSE_Library_EXPLOSIONS) | [CC0](https://creativecommons.org/publicdomain/zero/1.0/) |
+| `shell-by` | Shells that fly by | [USC Optical Sound Effects Library](https://archive.org/details/Red_Library_Explosions) | [CC0](https://creativecommons.org/publicdomain/zero/1.0/) |
+| `splash` | Water | [USC Optical Sound Effects Library](https://archive.org/details/Red_Library_Water_2) | [CC0](https://creativecommons.org/publicdomain/zero/1.0/) |
+| `sword` | Swords | [USC Optical Sound Effects Library](https://archive.org/details/Red_Library_Weapons_Swords) | [CC0](https://creativecommons.org/publicdomain/zero/1.0/) |
+| `arrow-hit` | Blows on wood | [USC Optical Sound Effects Library](https://archive.org/details/Red_Library_Weapons_Swords) | [CC0](https://creativecommons.org/publicdomain/zero/1.0/) |
+| `catapult` | Heavy blows of a wooden wagon | [USC Optical Sound Effects Library](https://archive.org/details/SSE_Library_VEHICLES) | [CC0](https://creativecommons.org/publicdomain/zero/1.0/) |
+| `thud` | Dull blow | [USC Optical Sound Effects Library](https://archive.org/details/SSE_Library_EXPLOSIONS) | [CC0](https://creativecommons.org/publicdomain/zero/1.0/) |
+| `ratchet` | Ratchet | [USC Optical Sound Effects Library](https://archive.org/details/SSE_Library_MACHINES) | [CC0](https://creativecommons.org/publicdomain/zero/1.0/) |
+| `bow` | String of a bow | [stephan, PDSounds](https://commons.wikimedia.org/wiki/File:Deep_twang_of_loose_bow_string.ogg) | Public domain |
+| `step` | Footsteps on gravel | [Gravity Sound](https://commons.wikimedia.org/wiki/File:Step_in_Gravel_(Gravity_Sound).mp3), [Gravity Sound](https://commons.wikimedia.org/wiki/File:Land_in_Gravel_(Gravity_Sound).mp3), [Gravity Sound](https://commons.wikimedia.org/wiki/File:Footstep_on_Gravel_(Gravity_Sound).mp3) | [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) |
+| `chuff` | Narrow-gauge steam locomotive uphill | [David Lawrence (aradlaw), PDSounds](https://commons.wikimedia.org/wiki/File:Steam_engine.ogg) | Public domain |
+| `whistle` | Whistle of the locomotive P 8 38 2267 | [Konrad Gutkowski and Julian Blaschke, Work With Sounds](https://commons.wikimedia.org/wiki/File:WWS_SteamWhistle.ogg) | [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) |
+| `ship-horn` | Horn of the ship Albatros | [Tvabutzku1234](https://commons.wikimedia.org/wiki/File:Cruise_ship_Albatros_ship_horn.ogg) | [CC0](https://creativecommons.org/publicdomain/zero/1.0/) |
+| `bell` | Bell of the steamship Sołdek | [Monika Widzicka, Work With Sounds](https://commons.wikimedia.org/wiki/File:WWS_ShipSodekshipsbell.ogg) | [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) |
+| `oar` | Oars | [USC Optical Sound Effects Library](https://archive.org/details/Red_Library_Water_2) | [CC0](https://creativecommons.org/publicdomain/zero/1.0/) |
+| `radial` | Avenger torpedo bomber, 14 cylinders | [USC Optical Sound Effects Library](https://archive.org/details/GOLD_TAPE_04_Aircraft-WWII_Fighters) | [CC0](https://creativecommons.org/publicdomain/zero/1.0/) |
+| `radial-idle` | Fighters of the Second World War, idling | [USC Optical Sound Effects Library](https://archive.org/details/GOLD_TAPE_04_Aircraft-WWII_Fighters) | [CC0](https://creativecommons.org/publicdomain/zero/1.0/) |
+| `inline` | Piston aircraft at full speed | [USC Optical Sound Effects Library](https://archive.org/details/Red_Library_Aircraft_Misc) | [CC0](https://creativecommons.org/publicdomain/zero/1.0/) |
+| `inline-idle` | Fokker biplane, idling | [USC Optical Sound Effects Library](https://archive.org/details/GOLD_TAPE_01_02_Aircraft-Biplanes) | [CC0](https://creativecommons.org/publicdomain/zero/1.0/) |
+| `tank-petrol` | M4 tank | [USC Optical Sound Effects Library](https://archive.org/details/GOLD_TAPE_15_Tanks_Bulldozers) | [CC0](https://creativecommons.org/publicdomain/zero/1.0/) |
+| `tank-diesel` | Bulldozer at work | [USC Optical Sound Effects Library](https://archive.org/details/GOLD_TAPE_15_Tanks_Bulldozers) | [CC0](https://creativecommons.org/publicdomain/zero/1.0/) |
+| `tank-idle` | Bulldozer, idling | [USC Optical Sound Effects Library](https://archive.org/details/SSE_Library_VEHICLES) | [CC0](https://creativecommons.org/publicdomain/zero/1.0/) |
+| `tracks` | M4 tank passing by, squeaking | [USC Optical Sound Effects Library](https://archive.org/details/GOLD_TAPE_15_Tanks_Bulldozers) | [CC0](https://creativecommons.org/publicdomain/zero/1.0/) |
+| `ship-engine` | Large motor vessel | [USC Optical Sound Effects Library](https://archive.org/details/GOLD_TAPE_22_Boats) | [CC0](https://creativecommons.org/publicdomain/zero/1.0/) |
+| `boat` | Motor boat | [USC Optical Sound Effects Library](https://archive.org/details/GOLD_TAPE_22_Boats) | [CC0](https://creativecommons.org/publicdomain/zero/1.0/) |
+| `boat-idle` | Boat engine at medium speed | [USC Optical Sound Effects Library](https://archive.org/details/GOLD_TAPE_22_Boats) | [CC0](https://creativecommons.org/publicdomain/zero/1.0/) |
+| `launch` | Motor boat chugging through the water | [USC Optical Sound Effects Library](https://archive.org/details/GOLD_TAPE_22_Boats) | [CC0](https://creativecommons.org/publicdomain/zero/1.0/) |
+| `loco` | Low-pitched marine engine | [USC Optical Sound Effects Library](https://archive.org/details/GOLD_TAPE_22_Boats) | [CC0](https://creativecommons.org/publicdomain/zero/1.0/) |
+| `loco-idle` | Diesel train at a halt | [stephan, PDSounds](https://commons.wikimedia.org/wiki/File:Droning_train_motor_on_halt.ogg) | Public domain |
+| `car` | Old car at speed | [USC Optical Sound Effects Library](https://archive.org/details/Red_Library_Cars_2) | [CC0](https://creativecommons.org/publicdomain/zero/1.0/) |
+| `car-idle` | Old jeep, idling | [USC Optical Sound Effects Library](https://archive.org/details/GOLD_TAPE_15_Tanks_Bulldozers) | [CC0](https://creativecommons.org/publicdomain/zero/1.0/) |
+| `twin` | Motorcycle | [National Park Service](https://www.nps.gov/subjects/sound/sounds-motorcycle.htm) | Public domain |
+| `rotor` | Helicopter | [USC Optical Sound Effects Library](https://archive.org/details/Red_Library_Aircraft_Misc) | [CC0](https://creativecommons.org/publicdomain/zero/1.0/) |
+| `paddle` | Paddle-wheel boat | [USC Optical Sound Effects Library](https://archive.org/details/GOLD_TAPE_22_Boats) | [CC0](https://creativecommons.org/publicdomain/zero/1.0/) |
+| `steamship` | Steam barge | [USC Optical Sound Effects Library](https://archive.org/details/GOLD_TAPE_22_Boats) | [CC0](https://creativecommons.org/publicdomain/zero/1.0/) |
+| `turbine` | Generator building | [USC Optical Sound Effects Library](https://archive.org/details/SSE_Library_MACHINES) | [CC0](https://creativecommons.org/publicdomain/zero/1.0/) |
+| `wake` | Water at the bow of a boat | [USC Optical Sound Effects Library](https://archive.org/details/SSE_Library_BOATS) | [CC0](https://creativecommons.org/publicdomain/zero/1.0/) |
+| `sea` | Ocean waves | [USC Optical Sound Effects Library](https://archive.org/details/Red_Library_Water_2) | [CC0](https://creativecommons.org/publicdomain/zero/1.0/) |
+| `wind` | Wind | [USC Optical Sound Effects Library](https://archive.org/details/GOLD_TAPE_55_56_Weather-Wind) | [CC0](https://creativecommons.org/publicdomain/zero/1.0/) |
+| `timber` | Large wooden ship | [USC Optical Sound Effects Library](https://archive.org/details/Red_Library_Creaks) | [CC0](https://creativecommons.org/publicdomain/zero/1.0/) |
+| `canvas` | Canvas | [USC Optical Sound Effects Library](https://archive.org/details/Red_Library_Foley_Props_1) | [CC0](https://creativecommons.org/publicdomain/zero/1.0/) |
+| `gallop` | Galloping horses | [USC Optical Sound Effects Library](https://archive.org/details/Red_Library_Animals_Horses_3) | [CC0](https://creativecommons.org/publicdomain/zero/1.0/) |
+| `simmer` | Prussian locomotive P 8 38 2267 at a halt | [Konrad Gutkowski and Julian Blaschke, Work With Sounds](https://commons.wikimedia.org/wiki/File:WWS_PrussianpassengersteamlocomotiveP-8.ogg) | [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) |
+| `rails` | Freight cart on rails | [USC Optical Sound Effects Library](https://archive.org/details/Red_Library_Carts) | [CC0](https://creativecommons.org/publicdomain/zero/1.0/) |
 
 ## Recordings of cars
 
@@ -80,4 +154,4 @@ A unit of a land battle that is no infantry, cavalry or artillery needs a line i
 - Steps a minute, the drum on the march, the piper, whistle and drum of the rowers, the first bells and boatswain's calls, the horses' irons, and how bombs and shells sound follow general knowledge and were not looked up one by one. The melodies are made up. A drum stands for the infantry of a whole period, though not every regiment drummed alike.
 - The five kinds of tracks go by nation and year, not by the single tank. Teeth of gears, size of fans, charges of the guns and falling cases are estimates from general knowledge. Tanks with the same engine and weight, such as Panzer III and IV, still sound much alike.
 - How loud the parts are against each other is an estimate.
-- Apple TV has these sounds at the models, worked out by the same code (`src/tv/motors.js`, `TV/MotorSound.swift`), and in the battles, where `PassingSound` there plays the nearest aircraft, ship and tank. `scripts/tv-sea.mjs` and `scripts/tv-collections.mjs` pack what is heard of each.
+- Apple TV has these sounds at the models, made by the same code from the same files, which `TV/MotorSound.swift` decodes (`src/tv/motors.js`), and in the battles, where `PassingSound` there plays the nearest aircraft, ship and tank. `scripts/tv-sea.mjs` and `scripts/tv-collections.mjs` pack what is heard of each.

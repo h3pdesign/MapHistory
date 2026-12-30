@@ -1,4 +1,8 @@
-import {TAU,rate,clamp,mix,dice,low,high,band,noise,add,each,level,knock,tone,wash,wander,crests} from './soundTools.js'
+import {TAU,rate,clamp,mix,dice,low,high,band,noise,add,each,level,knock,tone,wash as calculated,wander,crests} from './soundTools.js'
+import {fit,has,lay,loopOf} from './recorded.js'
+import {recordings} from './recordings.js'
+
+const wash=(length,fast,name)=>loopOf('wake',name+'sea',clamp(1.1-length/500+fast*.12,.85,1.3))||calculated(length,fast,name)
 
 // What moves without an engine of src/motorSound.js: sails, oars, marching men, horses and torpedoes. A telephone has hardly any sound below 400 Hz,
 // so each of them also has a part above it: spray, the singing of the ropes, slapping canvas, gravel, the click of a horseshoe.
@@ -9,6 +13,9 @@ function creak(d,t,roll,big){
   while(s<long){const u=s/long,q=Math.sin(Math.PI*u)**1.5*(.6+roll()*.6);knock(d,t+s,hz,.006,q);knock(d,t+s,hz*2.3,.004,q*.5);knock(d,t+s,hz*4.7,.002,q*.22);s+=(.8+roll()*.4)/(first*(1+glide*u))}
 }
 function timber(length,name,seconds=11){
+  // A large hull groans lower. Its strength is that of the calculated timber.
+  const real=loopOf('timber',name,mix(1.3,.88,clamp(length/70,0,1)))
+  if(real)return level(real,.1)
   const roll=dice(name+'wood'),d=new Float32Array(rate*seconds),big=clamp(length/70,0,1),count=Math.round(3+big*3)
   for(let i=0;i<count;i++)creak(d,(i+roll()*.7)*seconds/count,roll,big)
   // Blocks knock against the masts.
@@ -17,6 +24,8 @@ function timber(length,name,seconds=11){
 }
 /** Wind around the masts, which rises and brightens in a gust and nearly dies between two, and the ropes that whistle at its height. */
 function rigging(length,name){
+  const real=loopOf('wind',name,mix(1.2,.95,clamp(length/75,0,1)))
+  if(real)return real
   const roll=dice(name+'wind'),n=rate*9,big=clamp(length/75,.1,1),turn=roll()*TAU,gust=p=>clamp(.5+.36*Math.sin(TAU*2*p+turn)+.22*Math.sin(TAU*5*p+1)+.12*Math.sin(TAU*11*p+turn*2),0,1)
   const d=each(level(band(noise(n,roll),mix(620,380,big),.7)),p=>.25+.6*gust(p))
   add(d,each(level(band(noise(n,roll),mix(1500,1000,big),.9)),p=>gust(p)**2),.75)
@@ -25,6 +34,8 @@ function rigging(length,name){
 }
 /** Canvas: single flaps along its edge, never in time, and now and then a sail that fills with a clap. */
 function canvas(length,name,seconds=8){
+  const real=loopOf('canvas',name,mix(1.2,.85,clamp(length/75,0,1)))
+  if(real)return level(real,.13)
   const roll=dice(name+'sail'),d=new Float32Array(rate*seconds),big=clamp(length/75,.1,1),thud=mix(230,120,big)
   for(let i=0;i<4;i++){
     let t=roll()*seconds;const flaps=2+Math.floor(roll()*4)
@@ -36,7 +47,8 @@ function canvas(length,name,seconds=8){
 /** Oars: the catch, the pull through the water, the knock on the pins, and what keeps the rowers together. beat: 'pipe', 'whistle', 'drum' or nothing. */
 function oars({length,beat},name){
   const roll=dice(name+'oars'),stroke=60/(length>25?27:31),strokes=4,seconds=stroke*strokes,n=Math.round(seconds*rate),d=new Float32Array(n),pull=high(low(noise(n,roll),2600),300),men=clamp(Math.round(length),4,34)
-  for(let s=0;s<strokes;s++)for(let i=0;i<men;i++){
+  if(has('oar'))for(let s=0;s<strokes;s++)for(let i=0;i<Math.min(9,men);i++)lay(d,'oar',s*stroke+.08+roll()*.14,.5+roll()*.5,{seed:roll()*99,tune:.85+roll()*.3,round:true})
+  else for(let s=0;s<strokes;s++)for(let i=0;i<men;i++){
     const t=s*stroke+.15+roll()*.09*(1+length/40)
     knock(d,t,190+roll()*140,.02,.5+roll()*.4,{hiss:2.6,soft:.004,roll});knock(d,t+stroke*.36,420+roll()*330,.012,.5+roll()*.4)
     // Drops run off the blades as they swing back.
@@ -44,7 +56,7 @@ function oars({length,beat},name){
   }
   wander(pull,roll,5,.34)
   each(pull,p=>Math.max(0,Math.sin(TAU*((p*strokes)%1)-.6))**1.5)
-  level(add(level(low(d,5200)),level(pull),.7))
+  level(has('oar')?d:add(level(low(d,5200)),level(pull),.7))
   if(beat){
     const signal=new Float32Array(n)
     for(let s=0;s<strokes;s++){
@@ -67,10 +79,13 @@ function march({pace,sole,armour,beat},name){
   const roll=dice(name+'march'),steps=16,step=60/pace,n=Math.round(steps*step*rate),d=new Float32Array(n),men=Array.from({length:14},()=>[(roll()-.5)*.075,.5+roll()*.6,roll()]),hard={bare:.25,leather:.6,nails:1,rubber:.45}[sole]
   for(let s=0;s<steps;s++)for(const [late,loud,own] of men){
     const t=s*step+.1+late+(roll()-.5)*.02
-    knock(d,t,88+own*40,.018,loud,{soft:.002,drop:.3})
-    // Gravel gives way under the heel and once more under the ball of the foot.
-    knock(d,t+.004,1500+own*900,.016,loud*.36*hard,{hiss:3,soft:.003,roll});knock(d,t+.11,1900+own*900,.02,loud*.2*hard,{hiss:3,soft:.008,roll})
-    if(sole==='nails')knock(d,t,3300+own*1500,.004,loud*.32)
+    if(has('step')){lay(d,'step',t,loud,{seed:own*99,tune:.85+own*.3,round:true});if(sole==='nails')knock(d,t,3300+own*1500,.004,loud*.12)}
+    else{
+      knock(d,t,88+own*40,.018,loud,{soft:.002,drop:.3})
+      // Gravel gives way under the heel and once more under the ball of the foot.
+      knock(d,t+.004,1500+own*900,.016,loud*.36*hard,{hiss:3,soft:.003,roll});knock(d,t+.11,1900+own*900,.02,loud*.2*hard,{hiss:3,soft:.008,roll})
+      if(sole==='nails')knock(d,t,3300+own*1500,.004,loud*.32)
+    }
     if(armour&&roll()<.7)for(let k=0;k<3;k++)knock(d,t+.03+roll()*.12,(armour==='plate'?1500:2600)+roll()*2600,armour==='plate'?.018:.007,loud*.2)
     else if(roll()<.3)knock(d,t+.05+roll()*.1,900+roll()*900,.008,loud*.22)
   }
@@ -86,6 +101,8 @@ function march({pace,sole,armour,beat},name){
 }
 /** Horses at a gallop: four beats and a moment in the air. shod: with irons that click. */
 function gallop({shod,armour},name){
+  const real=loopOf('gallop',name,(shod?1:.92)*(.95+.1*dice(name)()))
+  if(real)return real
   const roll=dice(name+'ride'),seconds=7.2,n=Math.round(seconds*rate),d=new Float32Array(n)
   for(let h=0;h<7;h++){
     const strides=15+h%3,stride=seconds/strides,from=roll()*stride,loud=.5+roll()*.6,deep=78+roll()*45
@@ -116,6 +133,8 @@ function torpedo({knots,power},name){
 }
 /** A rocket as it leaves the ground: a roar that tears, for its jets are faster than sound. */
 function launch(name){
+  const real=loopOf('rocket',name)
+  if(real)return real
   const roll=dice(name+'launch'),n=rate*6,d=level(low(noise(n,roll),420)),tears=new Float32Array(n);let lag=0
   wander(d,roll,4,.26)
   add(d,level(band(noise(n,roll),900,.5)),.5)
@@ -139,9 +158,9 @@ export function hullLoops(m,name,put,passing){
   if(m.deep){put(()=>wash(length,.3,name),.1,.25);return put(()=>level(tone(tone(new Float32Array(rate*3),96,1,[1,.5,.3]),377,.4,[1,.3])),.2,.55,.6,1)}
   if(drive==='oars')put(()=>oars(m,name),0,.95)
   // One loop has to do for what passes in a battle, where the sea is heard anyway.
-  if(passing&&drive==='sail')return put(()=>level(add(add(rigging(length,name),canvas(length,name,9),1),timber(length,name,9),1.1)),0,.8)
+  if(passing&&drive==='sail')return put(()=>{const d=rigging(length,name);return level(add(add(d,fit(canvas(length,name,9),d.length),1),fit(timber(length,name,9),d.length),1.1))},0,.8)
   // A steady rumble below the waves would be taken for an engine.
-  put(()=>level(high(add(wash(length,.15,name),bow(length,name),.7),160),.23),.3,drive==='oars'?.35:.7)
+  put(()=>level(high(has('wake')?wash(length,.15,name):add(wash(length,.15,name),bow(length,name),.7),160),.23),.3,drive==='oars'?.35:.7)
   if(drive==='sail'||m.sails){put(()=>rigging(length,name),.25,drive==='sail'?.62:.2);put(()=>canvas(length,name),drive==='sail'?.5:.15,(drive==='sail'?1:.3)*small)}
   put(()=>timber(length,name),.7*small,1.1*small)
 }
@@ -164,7 +183,8 @@ export function introOf(m,name){
   // Low, high, low: the call to attention
   if(m.piped){blow(d,t,1.9,u=>u<.22?2150:u<.3?mix(2150,2900,(u-.22)/.08):u<.78?2900:u<.86?mix(2900,2150,(u-.78)/.08):2150,[1,.07],.13);t+=2.1}
   const hz=mix(1180,640,clamp(m.length/80,0,1))*(.93+roll()*.14)
-  if(m.bell)for(const late of [0,.42,1.35,1.77])for(const [part,loud,long] of bronze)knock(d,t+late,hz*part,long*.42,loud*.1,{soft:.0006})
+  if(m.bell&&has('bell'))for(const late of [0,.42,1.35,1.77])lay(d,'bell',t+late,.35,{tune:clamp(hz/recordings.bell.hz,.7,1.5),long:3})
+  else if(m.bell)for(const late of [0,.42,1.35,1.77])for(const [part,loud,long] of bronze)knock(d,t+late,hz*part,long*.42,loud*.1,{soft:.0006})
   const end=rate*.4;for(let i=0;i<end;i++)d[d.length-1-i]*=i/end
   return d
 }

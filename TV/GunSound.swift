@@ -67,6 +67,9 @@ final class GunSound {
     @ObservationIgnored private var voices:[AVAudioPlayerNode]=[]
     @ObservationIgnored private var shots:[Key:[AVAudioPCMBuffer]]=[:]
     @ObservationIgnored private var rattles:[AVAudioPCMBuffer]=[]
+    /// The year of the battle, and the one whose small arms are in rattles.
+    @ObservationIgnored private var year=1800
+    @ObservationIgnored private var rattled:Int?
     @ObservationIgnored private var howls:[AVAudioPCMBuffer]=[]
     @ObservationIgnored private var sea:AVAudioPCMBuffer?
     @ObservationIgnored private var next=0
@@ -85,8 +88,8 @@ final class GunSound {
     /// Called with every picture: the guns are heard while the battle plays, and the sea where it is seen.
     func hear(_ playing:Bool,year:Int,waves:Bool) {
         guard on,playing else {if active {stop()};return}
-        guard !active || engine?.isRunning != true || waves != self.waves || black != (year<1892) else {return}
-        active=true;self.waves=waves;black=year<1892
+        guard !active || engine?.isRunning != true || waves != self.waves || year != self.year else {return}
+        active=true;self.waves=waves;self.year=year;black=year<1892
         start()
     }
     /// For the guns of a single model, which fire when someone presses the button.
@@ -148,11 +151,13 @@ final class GunSound {
         if !engine.isRunning {do {try engine.start()} catch {active=false;return}}
         gain.move(from:engine.mainMixerNode.outputVolume,to:0.60,apply:{engine.mainMixerNode.outputVolume=$0})
         if waves {surf()} else {wash?.stop()}
-        guard rattles.isEmpty,!makingRattles else {return}
+        guard rattled != year,!makingRattles else {return}
         makingRattles=true
         Task {
-            rattles=await Task.detached { (0..<4).map { _ in Self.rattle() } }.value.compactMap(Self.buffer)
-            makingRattles=false
+            let wanted=year
+            var made:[AVAudioPCMBuffer]=[]
+            for seed in 1...4 {if let next=Self.buffer(await MotorMaker.shared.rattle(wanted,seed)) {made.append(next)}}
+            rattles=made;rattled=wanted;makingRattles=false
         }
     }
     private func surf() {
@@ -166,7 +171,8 @@ final class GunSound {
         guard !makingSea else {return}
         makingSea=true
         Task {
-            sea=Self.buffer(await Task.detached {Self.surf()}.value)
+            let real=await MotorMaker.shared.sea()
+            sea=Self.buffer(real.isEmpty ? await Task.detached {Self.surf()}.value:real)
             makingSea=false
             if active,waves,sea != nil,engine?.isRunning==true {surf()}
         }
@@ -235,19 +241,6 @@ final class GunSound {
         var filter=Filter()
         filter.set(max(260,9000/(1+far/110)))
         return shot.map { Float(filter.pass(Double($0))) }
-    }
-    /// Muskets of one side: single shots, some near and some far, that swell and fade.
-    private nonisolated static func rattle()->[Float] {
-        let long=Double.random(in:0.9...1.6),count=Int(long*rate)
-        var out=[Double](repeating:0,count:count)
-        for _ in 0..<Int(long*25) {
-            let from=Int.random(in:0..<count),loud=0.12+pow(Double.random(in:0..<1),3)*0.8,fade=rate*Double.random(in:0.012...0.042)
-            for i in 0..<min(Int(fade*5),count-from) {out[from+i]+=Double.random(in:-1...1)*loud*exp(-Double(i)/fade)}
-        }
-        return dulled(out.enumerated().map { i,v in
-            let t=Double(i)/rate
-            return Float(v*min(1,t/0.12,(long-t)/(long*0.5)))
-        },250)
     }
     /// A rocket leaves its rail: a howl in place of a bang.
     private nonisolated static func howl()->[Float] {

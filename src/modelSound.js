@@ -2,6 +2,7 @@ import {createElement,Square,Volume2} from 'lucide'
 import {gunSound} from './gunSound.js'
 import {language} from './i18n.js'
 import {modelFoley} from './modelFoley.js'
+import {prepare} from './recordingFiles.js'
 import {rate} from './soundTools.js'
 
 let playing
@@ -15,6 +16,7 @@ export function modelSound(kind,id){
     button.replaceChildren(createElement(on?Square:Volume2))
   }
   mark(false)
+  button.onpointerenter=()=>prepare(['step','splash','sword'])
   button.onclick=()=>{
     if(playing?.button===button)return playing.stop()
     playing?.stop()

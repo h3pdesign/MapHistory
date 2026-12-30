@@ -1,6 +1,8 @@
 import {createElement,Bomb,Box,Cog,Flame,Footprints,Hammer,Rocket,Sailboat,Swords,Target,Volume2,VolumeX} from 'lucide'
 import {language} from './i18n.js'
-import {gunSound} from './gunSound.js'
+import {gunSound,prepareGuns} from './gunSound.js'
+import {creditsOf,needs} from './recorded.js'
+import {prepare} from './recordingFiles.js'
 import {driveText} from './motors.js'
 import {inspectStage} from './museumInspection.js'
 import './modelTools.css'
@@ -16,6 +18,7 @@ export function modelTools(model,{id,drive,guns=false,expected,accuracy}){
   inspectStage(model,{id,drive,expected,accuracy})
   guns&&=model.armed
   if(!drive&&!guns&&!model.finds&&!model.inside)return ''
+  if(guns&&gunSound.on)prepareGuns()
   const box=document.createElement('div'),sound=button('gunSound',()=>{if(gunSound.toggle()&&running)gunSound.ready(true);mark()})
   const mark=()=>{const on=gunSound.on;sound.replaceChildren(createElement(on?Volume2:VolumeX));sound.setAttribute('aria-pressed',on);sound.title=say('Sound','Ton');sound.setAttribute('aria-label',sound.title)}
   let running=null
@@ -50,6 +53,7 @@ export function modelTools(model,{id,drive,guns=false,expected,accuracy}){
         if(buffer){const played=running=playRecording(buffer,drive.recording,gunSound.out(),{voiceId,alive,done(){if(running===played){running=null;show()}}});return}
       }
       const {motor,allLoops,playEvent}=await (drive.drive==='event'?import('./eventSound.js'):import('./motorSound.js'))
+      if(playEvent)await prepare(needs(drive))
       if(running!==own||!box.isConnected)return
       if(playEvent){const played=running=playEvent(drive,gunSound.out(),id,{alive,done(){if(running===played){running=null;show()}}});return}
       const loops=await allLoops(drive,voiceId)
@@ -65,6 +69,7 @@ export function modelTools(model,{id,drive,guns=false,expected,accuracy}){
     }
     what.textContent=driveText(drive,say,n=>n.toLocaleString(language==='de'?'de':'en'))
     if(drive.recording)what.append(say('. Recording: ','. Aufnahme: ')+say(...drive.recording.what))
+    else creditsOf(drive).forEach(([by,url],i)=>{const a=document.createElement('a');a.href=url;a.target='_blank';a.rel='noopener';a.textContent=by.replace('public domain',say('public domain','gemeinfrei'));what.append(i?', ':say('. Recordings: ','. Aufnahmen: '),a)})
     what.setAttribute('role','status')
     show()
     box.prepend(what);box.append(start)
