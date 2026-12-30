@@ -1350,6 +1350,27 @@ function scene({city,items,town,buffer,host,names,year,show,from,stand,turned}){
   /* Names on their own sheet above the city. */
   const ctx=names.getContext('2d'),v=new T.Vector3()
   let w=0,h=0,pending,settle,lost=false
+  // Sample once after movement settles, never read back the moving WebGL frame.
+  const sample=document.createElement('canvas').getContext('2d',{willReadFrequently:true})
+  function labelLight(){
+    const day=sunAt(hour,lat0).height>6
+    if(!sample||settle||climb)return ()=>day
+    const cols=Math.ceil(w/8),rows=Math.ceil(h/8)
+    if(sample.canvas.width!==cols||sample.canvas.height!==rows){
+      sample.canvas.width=cols;sample.canvas.height=rows
+    }
+    sample.drawImage(canvas,0,0,cols,rows)
+    const pixels=sample.getImageData(0,0,cols,rows).data
+    return (x,y,width)=>{
+      const row=Math.floor(y*rows/h),left=Math.floor((x-width/2)*cols/w),right=Math.floor((x+width/2)*cols/w)
+      let sum=0
+      for(let i=left;i<=right;i++){
+        const k=4*(row*cols+i)
+        sum+=.213*pixels[k]+.715*pixels[k+1]+.072*pixels[k+2]
+      }
+      return sum>=116*(right-left+1)
+    }
+  }
   function title(){
     const german=Number(language==='de'),ratio=names.width/w,light=city.labels==='light'
     ctx.setTransform(ratio,0,0,ratio,0,0);ctx.clearRect(0,0,w,h);ctx.textBaseline='middle';ctx.lineJoin='round'
@@ -1368,19 +1389,20 @@ function scene({city,items,town,buffer,host,names,year,show,from,stand,turned}){
       list.push([item,(v.x+1)*w/2,(1-v.y)*h/2,item.rank*2500+away+(district?1500:0)-(news.has(item)?9000:0)])
     }
     list.sort((a,b)=>a[3]-b[3])
+    const bright=labelLight()
     for(const [item,x,y] of list){
       const text=item.name[german],stream=light&&item===river,district=item.kind==='j'||stream
       if(said.has(text)||boxes.length>(phone?16:34))continue
-      const size=stream?19:light&&item.rank===0?15:light&&item.rank===1?13:district?14:item.rank===0?13.5:12
-      ctx.font=`${stream?'italic 700':light?item.rank<2||district?700:600:district?'italic 600':item.rank<2?700:500} ${size}px ${light?'Inter,system-ui,sans-serif':'Georgia,"Times New Roman",serif'}`
-      ctx.letterSpacing=stream?'7px':'0px'
-      const wide_=ctx.measureText(text).width,up=district?0:16,box=[x-wide_/2-4,y-up-size*.8,x+wide_/2+4,y-up+size*.8]
+      const size=stream?15:district?12:item.rank===0?12.5:item.rank===1?11.5:11
+      ctx.font=`${stream||district&&!light?'italic 500':item.rank<2?500:400} ${size}px ${light?'Inter,system-ui,sans-serif':'Georgia,"Times New Roman",serif'}`
+      ctx.letterSpacing=stream?'4px':'0px'
+      const wide_=ctx.measureText(text).width,up=district?0:16,box=[x-wide_/2-4,y-up-Math.max(10,size*.8),x+wide_/2+4,y-up+Math.max(10,size*.8)]
       if(box[0]<2||box[2]>w-2||box[1]<48||box[3]>h-2||!free(boxes,box))continue
       boxes.push(box);said.add(text)
       ctx.globalAlpha=risen(item)
       if(!district&&!light){ctx.strokeStyle='#33211a99';ctx.lineWidth=1;ctx.beginPath();ctx.moveTo(x,y-up+size*.7);ctx.lineTo(x,y);ctx.stroke()}
-      if(light)write(ctx,text,x-wide_/2,y-up,news.has(item)?'#ffe08a':'#fff','#1d1a12c4',4)
-      else write(ctx,text,x-wide_/2,y-up,news.has(item)?'#9a3412':district?'#5b3416':'#2b1c14','#fdf8ebdd',3.5)
+      if(bright(x,y-up,wide_))write(ctx,text,x-wide_/2,y-up,news.has(item)?'#912f10':'#000','#fffdf2d9',2.3)
+      else write(ctx,text,x-wide_/2,y-up,news.has(item)?'#ffe08a':'#fff','#100f0dd9',2.3)
       marks.push([box,item])
     }
     ctx.globalAlpha=1
@@ -1433,7 +1455,7 @@ function scene({city,items,town,buffer,host,names,year,show,from,stand,turned}){
     camera.near=Math.max(2,camera.position.distanceTo(target)/60);camera.updateProjectionMatrix()
     turned(-heading()*180/Math.PI)
     redraw()
-    clearTimeout(settle);settle=setTimeout(()=>{if(coarse){coarse=false;renderer.setPixelRatio(sharp())}shade();sharpen();dress();redraw()},140)
+    clearTimeout(settle);settle=setTimeout(()=>{settle=0;if(coarse){coarse=false;renderer.setPixelRatio(sharp())}shade();sharpen();dress();redraw()},140)
   })
   function zoom(factor){
     const away=camera.position.clone().sub(controls.target),l=away.length()

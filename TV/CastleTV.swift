@@ -116,11 +116,11 @@ private struct CastleField: View {
     private func names(_ ctx:inout GraphicsContext,_ size:CGSize,_ scene:CastleScene) {
         var boxes:[CGRect]=[]
         for m in scene.marks(tr) {
-            let name=ctx.resolve(Text(m.text).font(.system(size:23,weight:.semibold)).foregroundStyle(m.item==scene.chosen ? Color.white:Color.ink)),s=name.measure(in:CGSize(width:500,height:60))
+            let name=ctx.resolve(Text(m.text).font(.system(size:19,weight:.regular)).foregroundStyle(m.item==scene.chosen ? Color.white:Color.black)),s=name.measure(in:CGSize(width:500,height:60))
             let box=CGRect(x:m.at.x-s.width/2-14,y:m.at.y-s.height-14,width:s.width+28,height:s.height+10)
             guard box.minX>4,box.maxX<size.width-4,box.minY>8,box.maxY<size.height-8,!boxes.contains(where:{ $0.insetBy(dx:-4,dy:-4).intersects(box) }) else {continue}
             boxes.append(box)
-            ctx.fill(Path(roundedRect:box,cornerRadius:box.height/2),with:.color(m.item==scene.chosen ? .accent:.white.opacity(0.9)))
+            ctx.fill(Path(roundedRect:box,cornerRadius:box.height/2),with:.color(m.item==scene.chosen ? .accent:.white.opacity(0.84)))
             ctx.draw(name,at:CGPoint(x:box.midX,y:box.midY))
         }
     }

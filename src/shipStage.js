@@ -218,9 +218,9 @@ function plateTexture(text,sub){
   const canvas=document.createElement('canvas');canvas.width=1024;canvas.height=192
   const c=canvas.getContext('2d'),g=c.createLinearGradient(0,0,1024,192);g.addColorStop(0,'#c9a24a');g.addColorStop(.45,'#efd58c');g.addColorStop(1,'#b98f38')
   c.fillStyle=g;c.fillRect(0,0,1024,192);c.strokeStyle='#6d4f16';c.lineWidth=5;c.strokeRect(14,14,996,164)
-  c.fillStyle='#3a2908';c.textAlign='center';c.textBaseline='middle'
-  let size=84;do c.font=`600 ${size}px Georgia,"Times New Roman",serif`;while(c.measureText(text).width>930&&(size-=4)>30)
-  c.fillText(text,512,sub?80:98);if(sub){let s=36;do c.font=`500 ${s}px "Inter Variable",Inter,Arial,sans-serif`;while(c.measureText(sub).width>930&&(s-=2)>18);c.fillText(sub,512,145)}
+  c.fillStyle='#000';c.textAlign='center';c.textBaseline='middle'
+  let size=72;do c.font=`400 ${size}px Georgia,"Times New Roman",serif`;while(c.measureText(text).width>930&&(size-=4)>30)
+  c.fillText(text,512,sub?80:98);if(sub){let s=32;do c.font=`400 ${s}px "Inter Variable",Inter,Arial,sans-serif`;while(c.measureText(sub).width>930&&(s-=2)>18);c.fillText(sub,512,145)}
   const texture=new T.CanvasTexture(canvas);texture.colorSpace=T.SRGBColorSpace;texture.anisotropy=8
   return texture
 }

@@ -144,6 +144,7 @@ export function createCastles(leave){
   /** Morning, day, evening or night. It stays from castle to castle. */
   function setLight(id){light=id;stage?.setTime(id);drawLights()}
   function drawLights(){
+    names.classList.toggle('daylight',light==='day'||light==='morning')
     lights.hidden=!stage
     lights.setAttribute('aria-label',t('Time of day','Tageszeit'))
     lights.replaceChildren(...Object.entries(suns).map(([id,sign])=>{const b=label(button('',()=>setLight(id),icon(sign)),of(hours[id].name));b.setAttribute('aria-pressed',String(id===light));return b}))

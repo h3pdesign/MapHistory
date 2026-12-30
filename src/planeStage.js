@@ -18,9 +18,9 @@ const rad=Math.PI/180,corners=({min,max})=>[min.x,max.x].flatMap(x=>[min.z,max.z
 function plate(title,sub){
   const canvas=Object.assign(document.createElement('canvas'),{width:1024,height:200}),c=canvas.getContext('2d'),g=c.createLinearGradient(0,0,1024,200)
   g.addColorStop(0,'#b98f3a');g.addColorStop(.5,'#ecd187');g.addColorStop(1,'#ad8433')
-  c.fillStyle=g;c.fillRect(0,0,1024,200);c.strokeStyle='#6d4f16';c.lineWidth=5;c.strokeRect(14,14,996,172);c.fillStyle='#33240a';c.textAlign='center';c.textBaseline='middle'
-  let size=78;do c.font=`600 ${size}px Georgia,"Times New Roman",serif`;while(c.measureText(title).width>920&&(size-=4)>30)
-  c.fillText(title,512,84);c.font='500 34px Arial,sans-serif';c.fillText(sub,512,150)
+  c.fillStyle=g;c.fillRect(0,0,1024,200);c.strokeStyle='#6d4f16';c.lineWidth=5;c.strokeRect(14,14,996,172);c.fillStyle='#000';c.textAlign='center';c.textBaseline='middle'
+  let size=66;do c.font=`400 ${size}px Georgia,"Times New Roman",serif`;while(c.measureText(title).width>920&&(size-=4)>30)
+  c.fillText(title,512,84);c.font='400 30px Arial,sans-serif';c.fillText(sub,512,150)
   const map=new T.CanvasTexture(canvas);map.colorSpace=T.SRGBColorSpace;map.anisotropy=8
   return map
 }
