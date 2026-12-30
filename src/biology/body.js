@@ -1,7 +1,7 @@
 import * as T from 'three'
 import {MeshoptDecoder} from 'three/addons/libs/meshopt_decoder.module.js'
 import {fetch} from '../files.js'
-import {closed,layers,only as single,parts} from './anatomy.js'
+import {anterior,closed,layers,only as single,parts} from './anatomy.js'
 import {space} from './space.js'
 import {strands} from './hair.js'
 import {grain,hollow,tissue} from './tissue.js'
@@ -19,6 +19,20 @@ export const tint={aorta:'#c8322b',arteries:'#c8322b',coronary:'#e0503f',lungvei
 // Tendons, teeth, cartilage and glass-like parts stay smooth.
 const smooth=new Set(['teeth','eyes','achilles','iliotibial','discs','ribgristle','nosegristle','ventricles','callosum']),net={heart:.55,stomach:.3,smallbowel:.45,colon:.3,bladder:.3,lungs:.25,womb:.35,penis:.3,frontal:.35,parietal:.35,temporal:.35,occipital:.35,insula:.35,cerebellum:.2,eyes:.2}
 export const look=(layer,id)=>/hair$/.test(id)?{kind:'hair',size:.0016}:smooth.has(id)?{kind:'organ',size:.003,deep:.25}:layer==='muscles'?{kind:'fibre',size:.0011}:layer==='bones'?{kind:'bone',size:.0016}:layer==='skin'?{kind:'skin',size:.0009}:{kind:'organ',size:id==='lungs'||id==='liver'?.0016:.0011,vessels:net[id]||0}
+// The hand-shaped male surface joins the shaft and scrotum in one continuous mesh.
+// Recess their shared contour in the diagram, leaving the skin attachment and internal organs fixed.
+function separateContour(g){
+  const at=g.attributes.position.array
+  for(let i=0;i<at.length;i+=3){
+    const x=Math.abs(at[i]),y=at[i+1],z=at[i+2]
+    if(z<=.155||y>=.748||y<=.684||x>=.03)continue
+    const front=T.MathUtils.smoothstep(z,.155,.176),upper=1-T.MathUtils.smoothstep(y,.724,.748)
+    const edge=Math.hypot(x,Math.max(0,.708-y))
+    const fold=1-T.MathUtils.smoothstep(Math.abs(edge-.0145),0,.009)
+    at[i+2]-=.0055*front*upper*fold
+  }
+  g.computeVertexNormals()
+}
 /** Restore the measured landmarks, then round long, curved edges. Both the atlas and TV use this mesh. */
 export function bodyMesh(bytes,[part,n,count,x,y,z,vo,vl,io,il,step=.1]){
   const q=new Uint8Array(n*8),index=new Uint32Array(count)
@@ -31,13 +45,18 @@ export function bodyMesh(bytes,[part,n,count,x,y,z,vo,vl,io,il,step=.1]){
   g.setIndex(new T.BufferAttribute(Uint16Array.from(index),1))
   g.computeVertexNormals()
   if(!/hair$/.test(part))roundEdges(g)
+  // The two skin shapes share their topology. Split long edges locally before morphing
+  // so the chest and pelvic contours have support even on the flatter reference surface.
+  if(part==='skin')for(let pass=0;pass<2;pass++)roundEdges(g,'skin')
+  if(part==='vagina')roundEdges(g,'vagina')
+  if(part==='outer')separateContour(g)
   g.computeBoundingBox()
   return g
 }
 
 // A cubic Hermite midpoint, with the chord projected onto each endpoint's tangent plane.
 // Leave sharp seams and tiny triangles alone. Adjacent triangles share the same new vertex.
-function roundEdges(g){
+function roundEdges(g,region){
   const at=g.attributes.position.array,normal=g.attributes.normal.array,ix=g.index.array
   const n=at.length/3,edges=new Map,added=[],faces=new Uint32Array(ix.length*4)
   // A shift smaller than a sixth of the shortest adjacent altitude keeps thin faces from folding over.
@@ -53,15 +72,22 @@ function roundEdges(g){
   function middle(a,b){
     const i=a*3,j=b*3,x=at[j]-at[i],y=at[j+1]-at[i+1],z=at[j+2]-at[i+2]
     const length2=x*x+y*y+z*z
-    if(length2<.0018**2||Math.min(limit[a],limit[b])<.00003)return -1
+    let threshold=.0018
+    if(region==='skin'){
+      const side=Math.abs(at[i]+x*.5),height=at[i+1]+y*.5,front=at[i+2]+z*.5
+      if(side<.043&&height>.687&&height<.827&&front>.096)threshold=.0024
+      else if(side<.15&&height>1.125&&height<1.32&&front>.13)threshold=.004
+      else return -1
+    }else if(region==='vagina')threshold=.00135
+    if(length2<threshold**2||Math.min(limit[a],limit[b])<.00003)return -1
     const dot=normal[i]*normal[j]+normal[i+1]*normal[j+1]+normal[i+2]*normal[j+2]
-    if(dot<.45||dot>.999)return -1
+    if(dot<.45||(!region&&dot>.999))return -1
     const key=Math.min(a,b)*n+Math.max(a,b)
     if(edges.has(key))return edges.get(key)
     const u=x*normal[i]+y*normal[i+1]+z*normal[i+2]
     const v=x*normal[j]+y*normal[j+1]+z*normal[j+2]
-    if(Math.abs(v-u)<.0006||u*v>0)return -1
-    const mid=n+added.length/3,scale=Math.min(.125,Math.min(limit[a],limit[b])/Math.abs(v-u))
+    if(!region&&(Math.abs(v-u)<.0006||u*v>0))return -1
+    const mid=n+added.length/3,scale=u*v>0?0:Math.min(.125,Math.min(limit[a],limit[b])/Math.max(1e-9,Math.abs(v-u)))
     for(let k=0;k<3;k++)added.push((at[i+k]+at[j+k])*.5+scale*(v*normal[j+k]-u*normal[i+k]))
     edges.set(key,mid)
     return mid
@@ -119,11 +145,12 @@ export function bodyStage(host,{label,rests,change,still,only}={}){
   const group=new T.Group;s.scene.add(group);s.fit(whole);s.look(whole,[24,4,1],false)
   const manly={value:1}
   let chosen='',time=0,beating=false,asked=0,form=0,goal=0
+  let isolated=false
   function dress(){
     const deep=on.size>1,home=meshes.get(chosen)?.userData.layer
     for(const [id,m] of meshes){
       const {layer:own}=m.userData,mine=id===chosen||id==='coronary'&&chosen==='heart',skin=own==='skin',ghost=closed[id]||skin&&closed[chosen]?false:skin?deep||chosen&&!mine:chosen&&!mine&&!(own===home&&(own==='female'||own==='male')) // These organs are understood together.
-      m.visible=on.has(own)&&(!only||only.includes(id))&&(!closed[id]||!deep&&closed[id]===(goal?'woman':'man'))&&(!single[id]||single[id]===(goal?'woman':'man'))
+      m.visible=(!isolated||mine)&&on.has(own)&&(!only||only.includes(id))&&(!closed[id]||!deep&&closed[id]===(goal?'woman':'man'))&&(!single[id]||single[id]===(goal?'woman':'man'))
       if(/hair$/.test(id)&&m.visible)comb(m)
       const material=m.material
       const veil=id==='breasts'&&!mine,glass=veil||skin&&ghost||!!ghost
@@ -202,15 +229,17 @@ export function bodyStage(host,{label,rests,change,still,only}={}){
     dress();s.each(move)
   }
   return {show,shape,layers:on,canvas:s.canvas,free:s.free,paint:s.paint,
-    async choose(id,fly=true){
+    async choose(id,fly=true,study=false){
       const part=parts.find(p=>p.id===id)
       if(part&&!on.has(part.layer))await show([...on,part.layer])
       chosen=part?id:''
+      isolated=study&&anterior.includes(chosen)
       dress()
       if(!fly)return
       if(!part)return s.look(whole,[24,4,1])
       const own=box(id),size=own.getSize(new T.Vector3)
       own.expandByScalar(Math.max(.015,size.length()*.11))
+      if(anterior.includes(id))return s.look(own,[0,0,1])
       const back=['trapezius','latissimus','erector','gluteus','hamstrings','calf','achilles','deepcalf','shoulderdeep','hipdeep','triceps','scapula','occipital','sacrum','kidneys','cuff'].includes(id)
       s.look(own,[back?205:id==='callosum'||part.layer==='brain'?68:24,part.layer==='brain'?12:5,1])
     },

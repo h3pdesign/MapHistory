@@ -91,6 +91,10 @@
 
 /* The atlas of the body. */
 .bioBody{display:grid;grid-template-columns:minmax(0,1fr) minmax(310px,370px);height:100%;min-height:460px;background:var(--surface);--wall:#4d6570}
+.bioAnterior{display:flex;align-items:center;gap:6px;padding:10px 12px;flex-wrap:wrap;font-size:13px;color:var(--muted)}
+.bioAnterior span{margin-right:auto}
+#biology .bioAnterior button{min-height:36px;padding:0 12px;border:1px solid var(--line);border-radius:18px;font-size:13px;color:var(--ink)}
+#biology .bioAnterior button:hover{background:var(--tint)}
 .bioSide{display:flex;flex-direction:column;min-height:0}
 .bioBody .bioCard{flex:0 1 auto;overflow:auto}
 .bioBody .bioParts{min-height:180px}

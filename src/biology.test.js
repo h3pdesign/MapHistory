@@ -1,6 +1,6 @@
 import {bodyMesh} from './biology/body.js'
 import {MeshoptDecoder} from 'three/addons/libs/meshopt_decoder.module.js'
-import {woman} from './biology/woman.js'
+import {woman,change} from './biology/woman.js'
 import test from 'node:test'
 import assert from 'node:assert/strict'
 import {existsSync,readFileSync,readdirSync} from 'node:fs'
@@ -117,4 +117,25 @@ test('every model of the beginning of life builds, and each number on it has a t
   const drawn=[...read('./biology/lifeWing.js').matchAll(/\[\d+,\d+,'(\w+)'\]/g)].map(m=>m[1])
   assert.ok(drawn.length>20)
   for(const id of [...drawn,...lifeList.flatMap(m=>m.parts)])assert.ok(organs[id]?.length===4&&organs[id].every(s=>s.length>1),id)
+})
+
+test('adult female skin has bilateral contours and fits the Apple TV morph encoding',async()=>{
+  await MeshoptDecoder.ready
+  const row=JSON.parse(read('../public/biology/body/index.json')).skin.find(([part])=>part==='skin')
+  const g=bodyMesh(readFileSync(new URL('../public/biology/body/skin.bin',import.meta.url)),row)
+  const [offset,normal]=change(g,'skin'),at=g.attributes.position.array
+  assert.ok(normal.every(Number.isFinite))
+  const points=at.map((a,i)=>a+offset[i])
+  assert.ok(offset.every((d,i)=>Math.round(-d/.12*255+(i%3===1?21:128))>=0&&Math.round(-d/.12*255+(i%3===1?21:128))<=255))
+  const front=(x,y,r)=>{
+    let z=-Infinity
+    for(let i=0;i<points.length;i+=3)if(Math.abs(points[i]-x)<r&&Math.abs(points[i+1]-y)<r)z=Math.max(z,points[i+2])
+    assert.ok(Number.isFinite(z))
+    return z
+  }
+  for(const s of [-1,1]){
+    assert.ok(front(s*.011,.704,.004)>front(0,.704,.003)+.005)
+    assert.ok(front(s*.06,1.12,.01)>front(0,1.12,.01)+.03)
+  }
+  g.dispose()
 })

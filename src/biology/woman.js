@@ -54,8 +54,14 @@ export function woman(x,y,z,layer){
   // The pelvis is lower, so all above it comes down a little.
   Y-=.011*step(.81,.965,y)
   if(skin){
-    for(const s of [-1,1]){
-      const u=(x-s*.07)/.064,v=(y-1.2)/(y>1.2?.1:.056),q=1-u*u-v*v;if(q>0)Z+=.042*(y>1.2?q*(1-.35*v):q**1.45)*step(.12,.17,z)*(1-far)
+    // Follow the gland layer centred at 71 mm, with a gradual upper slope and a shorter lower fold.
+    if(y>1.12&&y<1.32&&a0<.15&&z>.1){
+      const u=(a0-.073)/.073,v=(y-1.196)/(y>1.196?.119:.064)
+      const q=Math.max(0,1-u*u-v*v),front=step(.1,.164,z)*(1-far)
+      const volume=q**1.25*(1-.38*Math.max(0,v))
+      Z+=front*(.057*volume-.003*exp(-(((y-1.14)/.009)**2)-u*u*2))
+      Y-=front*.004*volume
+      a-=front*.009*exp(-(((a0-.088)/.035)**2)-((y-1.198)/.039)**2)*step(.02,.05,a0)
     }
     // Hips and seat are rounder, the belly is flatter.
     Z-=.01*exp(-(((y-.82)/.07)**2)-((a0-.065)/.05)**2)*step(.03,-.01,z)
@@ -87,7 +93,19 @@ export function change(g,layer){
   const at=g.attributes.position.array,n=g.attributes.normal.array,to=new Float32Array(at.length)
   for(let i=0;i<at.length;i+=3)to.set(woman(at[i],at[i+1],at[i+2],layer),i)
   if((layer==='skin'||layer==='muscles')&&g.index)smooth(to,g.index.array,at,layer==='muscles')
-  if(layer==='skin')for(let i=0;i<at.length;i+=3)if(at[i+2]>.1&&abs(at[i])<.04&&abs(at[i+1]-.984)<.04)to[i+2]-=navel(at[i]*1e3,at[i+1]*1e3)/1e3
+  if(layer==='skin')for(let i=0;i<at.length;i+=3){
+    if(at[i+2]>.1&&abs(at[i])<.04&&abs(at[i+1]-.984)<.04)to[i+2]-=navel(at[i]*1e3,at[i+1]*1e3)/1e3
+    // The paired labia majora taper into the mons and perineum. Apply after smoothing
+    // to preserve the central cleft, without moving the vaginal wall or inner thighs.
+    const x=abs(to[i]),y=to[i+1],z=to[i+2]
+    if(x<.052&&y>.65&&y<.8&&z>.095){
+      const t=(y-.704)/.048,front=step(.095,.135,z)*step(.052,.031,x)
+      const ridge=.012*exp(-(((x-.011)/.008)**2))-.004*exp(-((x/.004)**2))
+      const folds=front*ridge*step(1,0,abs(t))
+      to[i+2]+=folds+front*.007*exp(-((x/.032)**2)-((y-.752)/.035)**2)
+      to[i+1]-=folds*step(.722,.672,y)*.55
+    }
+  }
   const other=g.clone();other.attributes.position.array.set(to);other.computeVertexNormals()
   const m=other.attributes.normal.array;for(let i=0;i<to.length;i++){to[i]-=at[i];m[i]-=n[i]}
   return [to,m]

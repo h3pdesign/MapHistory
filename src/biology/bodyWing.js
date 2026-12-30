@@ -1,6 +1,6 @@
 import {createElement,ArrowRight,RotateCcw,X} from 'lucide'
 import {links} from '../links.js'
-import {closed,credit,forms,only,layers,parts} from './anatomy.js'
+import {anterior,closed,credit,forms,only,layers,parts} from './anatomy.js'
 import {filling} from './filling.js'
 import {button,make,of,plain,t} from './parts.js'
 import {stand} from './stand.js'
@@ -57,6 +57,11 @@ export function bodyWing({chosen='',shown=first,form='man',choose,rests}){
     on.clear();for(const id of next)on.add(fits(id)===form?id:other[id])
     part='';paint();say();stage?.choose('',true);stage?.show([...on])
   },t('Full body','Ganzer Körper'))
+  const front=make('div','bioAnterior',make('span','',t('Front view','Vorderansicht')),anterior.map(id=>{
+    const b=button('',()=>pick(id,true,true),of(parts.find(p=>p.id===id).name))
+    b.disabled=true
+    return b
+  }))
   function paint(){
     full.setAttribute('aria-pressed',String(whole()))
     switches.forEach((b,i)=>{b.setAttribute('aria-pressed',String(on.has(layers[i].id)));b.hidden=fits(layers[i].id)!==form})
@@ -70,7 +75,7 @@ export function bodyWing({chosen='',shown=first,form='man',choose,rests}){
     }else card.replaceChildren(make('h3','',alone?of(alone.name):t('Look inside','Hineinsehen')),make('p','',alone?of(alone.text):t('Switch the layers on and off, turn the body, and tap a part to learn what it does. The heart beats and the lungs breathe.','Schalten Sie Schichten ein und aus, drehen Sie den Körper und tippen Sie auf einen Teil, um zu erfahren, was er tut. Das Herz schlägt, die Lunge atmet.')),...!alone||['skin','bones'].includes(alone.id)?[make('p','bioDiffer',make('b','',of(forms.find(f=>f.id===form).name)+': '),of(forms.find(f=>f.id===form).text))]:[])
   }
   /** Chooses a part, and shows its layer. fly takes the view there. */
-  async function pick(id,fly){
+  async function pick(id,fly,study=false){
     part=id
     const own=parts.find(p=>p.id===id)
     if(own){on.add(own.layer);on.delete(other[own.layer]);form=only[id]||fits(own.layer)}
@@ -78,11 +83,12 @@ export function bodyWing({chosen='',shown=first,form='man',choose,rests}){
     paint()
     if(id)rows.get(id).closest('details').open=true
     say();stage?.shape(form)
-    own&&(outside()||stage?.layers.has(other[own.layer]))&&await stage.show([...on])
-    await stage?.choose(id,fly)
+    if(own&&stage&&(outside()||stage.layers.has(other[own.layer])))await stage.show([...on])
+    await stage?.choose(id,fly,study)
+    if(study&&host.getBoundingClientRect().top<0)host.scrollIntoView({block:'center'})
   }
-  const turn=button('icon',()=>stage?.view(24),createElement(RotateCcw));turn.title=t('Back to the first view','Zurück zur ersten Ansicht');turn.setAttribute('aria-label',turn.title)
-  const el=make('section','bioBody',make('div','bioShow',host,make('div','bioCorner',full,turn),bodies,keys),make('div','bioSide',card,list))
+  const turn=button('icon',()=>pick('',true),createElement(RotateCcw));turn.title=t('Back to the first view','Zurück zur ersten Ansicht');turn.setAttribute('aria-label',turn.title)
+  const el=make('section','bioBody',make('div','bioShow',host,make('div','bioCorner',full,turn),bodies,keys),make('div','bioSide',front,card,list))
   const stands=touches.map(own=>stand(own,{load:()=>import('./touch.js'),rests,see(id){pick(id,true);el.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'})}}))
   const touch=make('section','bioTouch',make('h2','',t('Please touch','Bitte anfassen')),make('p','',t('Eight parts of the body at work. Take the golden knob, or watch.','Acht Teile des Körpers bei der Arbeit. Fassen Sie den goldenen Knopf an, oder sehen Sie zu.')),make('div','bioStands',stands.map(own=>own.el)))
   const more=make('section','bioFound',make('h2','',t('How people learned this','Wie man das herausfand')),make('div','',found.map(([key,...name])=>Object.assign(make('a','',make('small','',year(key)),make('strong','',of(name)),createElement(ArrowRight)),{href:links.science+'?entry='+encodeURIComponent(key)}))),
@@ -98,6 +104,7 @@ export function bodyWing({chosen='',shown=first,form='man',choose,rests}){
       await stage.show([...on])
       if(ended)return
       wait.remove()
+      for(const b of front.querySelectorAll('button'))b.disabled=false
       if(part)await pick(part,true)
     }catch(error){
       console.error(error)

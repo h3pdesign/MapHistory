@@ -1,7 +1,7 @@
 // The human body of the museum of biology for the Apple TV app, layer by layer, as src/biology/body.js shows it on the website.
 // The app reads the measured shapes itself, see TV/Creature.swift. Here is said what is to be seen, in which colour, and what beats and breathes.
 import * as T from 'three'
-import {closed,forms,layers,parts} from '../biology/anatomy.js'
+import {anterior,closed,forms,layers,parts} from '../biology/anatomy.js'
 import {tint} from '../biology/body.js'
 import {say} from '../labs/bench.js'
 import {flush} from './canvas.js'
@@ -42,18 +42,21 @@ export function openBody(id,title,sub,first){
         parts.filter(p=>p.layer===id&&(bodies.man.has(p.id)||bodies.woman.has(p.id))).forEach((p,k)=>{lists[i].keys[k].hidden=!found.has(p.id)});lists[i].set(live.chosen)})
       away.hidden=!live.chosen;shapes.set(form);full.setAttribute('aria-pressed',String(skinOnly()))
     }
-    const pick=id=>{
-      live.chosen=id===live.chosen?'':id
+    const pick=(id,study=false)=>{
+      live.isolated=study===true&&anterior.includes(id)
+      live.chosen=!live.isolated&&id===live.chosen?'':id
       const own=found.get(live.chosen)
       if(!own){live.aim=[];tell();live.before=null;return}
       // Hair and the outer organs are seen on the closed skin only.
       if(closed[own.id]&&!skinOnly()){before=[...on];on.clear();on.add('skin')}
       const [a,b,c,d,e,f]=own.box,size=Math.hypot(d-a,e-b,f-c),brain=own.layer==='brain'
       live.aim=[(a+d)/2+off[0],(b+e)/2+off[1],(c+f)/2+off[2],Math.min(9,Math.max(1,1.7/(size*1.36+.06))),back.has(own.id)?205:own.id==='callosum'||brain?68:24,brain?12:5]
+      if(anterior.includes(id))live.aim.splice(4,2,0,0)
       tell();live.before=null
     }
     const shapes=bench.choice(say('Body','Körper'),forms.map(f=>[f.id,of(f.name)]),form,id=>{
       if(id===form)return
+      live.isolated=false
       form=id;found=bodies[id]
       const {layer}=forms.find(f=>f.id===id),was=other[layer]
       if(on.delete(was))on.add(layer)
@@ -61,6 +64,7 @@ export function openBody(id,title,sub,first){
       dress();tell()
     })
     const switches=bench.choice(say('Layers','Schichten'),layers.map(l=>[l.id,of(l.name)]),'',id=>{
+      live.isolated=false
       if(on.has(id)){if(on.size>1)on.delete(id)}else{on.add(id);on.delete(other[id])}
       if(live.chosen&&(!on.has(found.get(live.chosen).layer)||closed[live.chosen]&&!skinOnly())){live.chosen='';live.aim=[]}
       dress();tell()
@@ -69,9 +73,17 @@ export function openBody(id,title,sub,first){
     const skinOnly=()=>on.size===1&&on.has('skin'),full=bench.button(say('Full body','Ganzer Körper'),()=>{
       const next=skinOnly()?before||['skin','bones','organs','blood']:['skin'];if(!skinOnly())before=[...on]
       on.clear();for(const id of next)on.add(fits(id)===form?id:other[id])
-      live.chosen='';live.aim=[];dress();tell()
+      live.isolated=false;live.chosen='';live.aim=[];dress();tell()
     })
     const away=bench.button(say('Back to the body','Zurück zum Körper'),()=>pick(live.chosen))
+    for(const id of anterior){
+      const part=parts.find(p=>p.id===id)
+      bench.button(say('Front view · ','Vorderansicht · ')+of(part.name),()=>{
+        form=forms.find(f=>f.layer===part.layer).id
+        found=bodies[form];on.delete(other[part.layer]);on.add(part.layer)
+        dress();pick(id,true)
+      })
+    }
     const lists=layers.map(layer=>bench.choice(of(layer.name),parts.filter(p=>p.layer===layer.id&&(bodies.man.has(p.id)||bodies.woman.has(p.id))).map(p=>[p.id,of(p.name)]),'',pick))
     if(first&&!found.has(first)){
       const own=forms.find(f=>bodies[f.id].has(first))
@@ -94,7 +106,7 @@ export function moveBody(past){
     const o=row*EACH;if(own!==form){numbers[o+15]=-1;continue}
     const s=swell[id]||1,mine=id===chosen||id==='coronary'&&chosen==='heart',skin=layer==='skin',veil=id==='breasts'&&!mine,ghost=veil||(closed[id]||skin&&closed[chosen]?false:skin?deep||chosen&&!mine:chosen&&!mine&&!(layer===home&&other[layer]))
     numbers.fill(0,o,o+EACH)
-    if(!on.has(layer)||closed[id]&&deep){numbers[o+15]=-1;continue}
+    if(live.isolated&&!mine||!on.has(layer)||closed[id]&&deep){numbers[o+15]=-1;continue}
     for(let c=0;c<3;c++){numbers[o+c*5]=s;numbers[o+c*4+3]=(box[c]+box[c+3])/2*(1-s)+off[c]-(c===1?(lift[id]||0)*breath:0)}
     numbers.set([colour.r,colour.g,colour.b,size,...mine&&!skin?[.02,.005,.001]:[0,0,0],ghost?veil?.9:skin?.55:.38:1],o+12)
   }
