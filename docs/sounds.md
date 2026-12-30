@@ -43,9 +43,9 @@ The recordings come first; the following says how a sound is worked out where th
 
 ## Recordings
 
-[scripts/recordings.py](../scripts/recordings.py) cuts the originals and writes `src/recordings.js`: mono, 32 kHz, 64 kbit/s, about 3 MB in `public/sounds`. Old film has little above 8,000 Hz and flattens the first moment of a shot, so the upper part and the beginning were raised, tails shortened, mains hum taken out, and the crack of the musket mixed softly under the guns. Loops were cut where end and beginning are alike.
+[scripts/recordings.py](../scripts/recordings.py) cuts the originals and writes `src/recordings.js`: mono, 32 kHz, 64 kbit/s, about 4 MB in `public/sounds`. Old film has little above 8,000 Hz and flattens the first moment of a shot, so the upper part and the beginning were raised, tails shortened, mains hum taken out, and the crack of the musket mixed softly under the guns. Loops were cut where end and beginning are alike.
 
-Still worked out: jets and rockets, electric motors, torpedoes, drums, pipes and whistles of rowers, armour, horns of diesel trains.
+Still worked out: pipes and whistles of rowers and armour. The bursts of a pulse jet are cut into the roar of another jet, and the tone of its own motors stays softly under an electric train.
 
 To add or replace one, put a line into `sources` and `plan` of the script, run it with the name, and name it in `recorded.js`. Only CC0, public domain and CC BY are allowed, for the apps are sold. The page names the sources beside a vehicle that is heard, and `TV/Collections.swift` in the settings of Apple TV.
 
@@ -108,6 +108,20 @@ To add or replace one, put a line into `sources` and `plan` of the script, run i
 | `gallop` | Galloping horses | [USC Optical Sound Effects Library](https://archive.org/details/Red_Library_Animals_Horses_3) | [CC0](https://creativecommons.org/publicdomain/zero/1.0/) |
 | `simmer` | Prussian locomotive P 8 38 2267 at a halt | [Konrad Gutkowski and Julian Blaschke, Work With Sounds](https://commons.wikimedia.org/wiki/File:WWS_PrussianpassengersteamlocomotiveP-8.ogg) | [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) |
 | `rails` | Freight cart on rails | [USC Optical Sound Effects Library](https://archive.org/details/Red_Library_Carts) | [CC0](https://creativecommons.org/publicdomain/zero/1.0/) |
+| `drum` | Deep drum, from a drum cadence | [United States Navy Band](https://commons.wikimedia.org/wiki/File:Drum_-_Cadence_A.ogg) | public domain |
+| `snare` | Military drums | [United States Navy Band](https://commons.wikimedia.org/wiki/File:Drum_-_Cadence_A.ogg) | public domain |
+| `rocket-by` | Rockets that fly by | [USC Optical Sound Effects Library](https://archive.org/details/Red_Library_Aircraft_Misc), [USC Optical Sound Effects Library](https://archive.org/details/SSE_Library_AIRCRAFT) | [CC0](https://creativecommons.org/publicdomain/zero/1.0/) |
+| `torpedo-fire` | Torpedo leaving its tube | [USC Optical Sound Effects Library](https://archive.org/details/GOLD_TAPE_45_Submarine_Effects) | [CC0](https://creativecommons.org/publicdomain/zero/1.0/) |
+| `air-horn` | Horn of a diesel locomotive | [USC Optical Sound Effects Library](https://archive.org/details/Red_Library_Bells_Horns_Whistles) | [CC0](https://creativecommons.org/publicdomain/zero/1.0/) |
+| `horn` | Single horn of a diesel train | [USC Optical Sound Effects Library](https://archive.org/details/GOLD_TAPE_47_48_49_Trains) | [CC0](https://creativecommons.org/publicdomain/zero/1.0/) |
+| `jet` | Jet engines | [USC Optical Sound Effects Library](https://archive.org/details/GOLD_TAPE_08_09_10_11_Aircraft-Jets) | [CC0](https://creativecommons.org/publicdomain/zero/1.0/) |
+| `jet-idle` | Jet, idling | [USC Optical Sound Effects Library](https://archive.org/details/GOLD_TAPE_08_09_10_11_Aircraft-Jets) | [CC0](https://creativecommons.org/publicdomain/zero/1.0/) |
+| `gas-turbine` | Small jet, taxiing | [USC Optical Sound Effects Library](https://archive.org/details/GOLD_TAPE_08_09_10_11_Aircraft-Jets) | [CC0](https://creativecommons.org/publicdomain/zero/1.0/) |
+| `rocket` | Launch of an Atlas rocket | [USC Optical Sound Effects Library](https://archive.org/details/SSE_Library_AIRCRAFT) | [CC0](https://creativecommons.org/publicdomain/zero/1.0/) |
+| `electric` | Ride on an electric tram | [USC Optical Sound Effects Library](https://archive.org/details/GOLD_TAPE_47_48_49_Trains) | [CC0](https://creativecommons.org/publicdomain/zero/1.0/) |
+| `electric-idle` | Electric motor | [USC Optical Sound Effects Library](https://archive.org/details/GOLD_TAPE_40_Motors) | [CC0](https://creativecommons.org/publicdomain/zero/1.0/) |
+| `torpedo` | Torpedo under water | [USC Optical Sound Effects Library](https://archive.org/details/SSE_Library_BOATS) | [CC0](https://creativecommons.org/publicdomain/zero/1.0/) |
+| `sub-motor` | Motor of a submarine, heard under water | [USC Optical Sound Effects Library](https://archive.org/details/GOLD_TAPE_45_Submarine_Effects) | [CC0](https://creativecommons.org/publicdomain/zero/1.0/) |
 
 ## Recordings of cars
 
