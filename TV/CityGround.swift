@@ -86,12 +86,7 @@ struct CityGround:Sendable {
             c.fillPath()
         }
         for i in shown where i.kind=="o" && i.rank != 9 {fill(i.rings,ink("#7f9a58"));line(i.rings,ink("#b8a878"),3,closed:true)}
-        for i in shown where i.kind=="h" && i.rank != 9 {
-            let water=ink(built ? "#416567":"#4b8794")
-            fill(i.rings,water)
-            if i.main {line(i.rings,ink(built ? "#c6b98f":"#8d8a5e"),built ? 16:5,closed:true);if built {fill(i.rings,water)}}
-        }
-        for i in shown where i.kind=="q" {if let w=plan.streams[i.name] {line(i.ways,ink("#8d8a5e"),w+5);line(i.ways,ink("#6d9190"),w)}}
+        for i in shown where i.kind=="q" {if let w=plan.streams[i.name] {line(i.ways,ink("#8d8a5e"),w*1.6);line(i.ways,ink("#b2aa79"),w*1.3);line(i.ways,ink("#608992"),w)}}
         let roads=shown.filter { $0.kind=="r" && !$0.bridge }
         for r in roads {line(r.ways,ink("#9a8963"),Self.wide(r.rank)+(near ? 1.6:2.5))}
         // Raised walks on both sides of a roadway of dark stone. From afar both blend into one tone.
@@ -120,7 +115,7 @@ struct CityGround:Sendable {
                 paths=[]
             }
         }
-        if built {for i in shown where i.rank==9 {if let tone=["a":"#d3c59c","o":"#7f9a55","h":"#5f8f98"][i.kind] {fill(i.rings,ink(tone))}}}
+        if built {for i in shown where i.rank==9 {if let tone=["a":"#d3c59c","o":"#7f9a55"][i.kind] {fill(i.rings,ink(tone))}}}
         for i in shown where i.paved {
             fill(i.parts,ink(i.kind=="m" ? "#b9b98a":"#d9cfb8"))
             if !near || i.kind=="m" {continue}
@@ -134,6 +129,28 @@ struct CityGround:Sendable {
                 c.saveGState();trace([ring]);c.clip();line(grid,Self.ink("#8f836a",0.3),0.12);c.restoreGState()
                 line([ring],ink("#a99d82"),0.5,closed:true)
             }
+        }
+        // Match cityView.js. All banks precede all fills, keeping the exact
+        // mapped edge clear of paving and leaving river junctions open.
+        let water = shown.filter { $0.kind == "h" && !$0.rings.isEmpty && (built || $0.rank < 9) }
+        func widthOfBank(_ item: Shape) -> Double {
+            item.rank == 9 ? 0.8 : (item.main || item.rank == 0 ? 3 : 1.5)
+        }
+        for item in water {
+            let bank = widthOfBank(item)
+            line(item.rings, Self.ink(built ? "#a59d76" : "#8d8a5e",0.5), 2 * bank, closed:true)
+            line(item.rings, Self.ink(built ? "#b8ab88" : "#a79f72",0.73), bank, closed:true)
+        }
+        for item in water {
+            fill(item.rings, ink(item.rank == 9 ? "#5f8f98" : built ? "#416567" : "#4b8794"))
+            let bank = widthOfBank(item)
+            if bank*s < 0.5 { continue }
+            c.saveGState()
+            trace(item.rings)
+            c.clip(using:.evenOdd)
+            line(item.rings, Self.ink("#74aeaf",0.27), bank*3, closed:true)
+            line(item.rings, Self.ink("#2c535b",0.5), bank*0.56, closed:true)
+            c.restoreGState()
         }
         // The edge fades into the country beyond.
         if !built,let fade=CGGradient(colorsSpace:CGColorSpace(name:CGColorSpace.sRGB),colors:[ink(plan.green),Self.ink(plan.green,0)] as CFArray,locations:[0,1]) {

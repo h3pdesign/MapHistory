@@ -17,7 +17,7 @@ struct CastlePlan: Decodable, Sendable, Identifiable {
     /// A part that the museum of castles explains, and the sight or cut that shows it.
     struct Part:Decodable,Sendable {let id:String;let name,text:[String];let sight,cut:Int?}
     struct Soil:Decodable,Sendable {let uGrass,uDry,uSoil,uRock,uTree,uPath,uWater:String}
-    struct Sea:Decodable,Sendable {let y:Double;let ink:String}
+    struct Sea:Decodable,Sendable {let y:Double;let ink:String;let surf:Float?}
     let id:String
     let name,place:[String]
     let years:[Int]

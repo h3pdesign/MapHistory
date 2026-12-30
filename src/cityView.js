@@ -10,8 +10,8 @@ import {dragMoves,trackpad} from './trackpad.js'
 import {cityTrees} from './cityTrees.js'
 import {demCredit} from './export.js'
 import {still} from './flow.js'
-import {haze as haze_,lampsOf,lights,pondOf,shine,skyOf,sunAt,water} from './cityLight.js'
-import {fieldsOf,readTown} from './cityTown.js'
+import {cityShadow,haze as haze_,lampsOf,lights,pondOf,shine,skyOf,sunAt,water} from './cityLight.js'
+import {cityRivers,fieldsOf,inWater,readTown} from './cityTown.js'
 import {Mesh,hex,aqueduct,area,areas,along,bridge,colours,frame,house,houses,inside,lid,models,person,WATER,random,rider,wall} from './cityModel.js'
 import {sureMark} from './certainty.js'
 import {fronts} from './parisHouses.js'
@@ -117,10 +117,23 @@ function material(options,clock,light){
     shader.vertexShader='attribute vec3 pattern;varying vec3 vPattern;varying vec3 vSite;\n'+shader.vertexShader.replace('#include <begin_vertex>','#include <begin_vertex>\nvPattern=pattern;vSite=position;')
     Object.assign(shader.uniforms,light)
     if(clock)rises(shader,clock)
-    shader.fragmentShader=shader.fragmentShader.replace('#include <opaque_fragment>','if(int(floor(vPattern.z+.001))==17)outgoingLight=mirror(outgoingLight,vPattern.xy,vSite,normalize(vViewPosition),1.);else outgoingLight+=lit*(vec3(1.,.5,.16)*glow_+diffuseColor.rgb*vec3(1.,.6,.3)*wash_*.26);\n#include <opaque_fragment>').replace('#include <fog_fragment>',haze_).replace('void main()',water+leaning+lamplight+'void main()')
+    shader.fragmentShader=shader.fragmentShader.replace('#include <opaque_fragment>','if(int(floor(vPattern.z+.001))==17)outgoingLight=mirror(outgoingLight,vSite.xz,vSite,normalize(vViewPosition),1.);else outgoingLight+=lit*(vec3(1.,.5,.16)*glow_+diffuseColor.rgb*vec3(1.,.6,.3)*wash_*.26);\n#include <opaque_fragment>').replace('#include <fog_fragment>',haze_).replace('void main()',water+leaning+lamplight+'void main()')
     shader.fragmentShader=`varying vec3 vPattern;varying vec3 vSite;
       float arch(vec2 p,float half_,float spring){return p.y<spring?abs(p.x)-half_:length(vec2(p.x,p.y-spring))-half_;}
       float chance(vec2 p){return fract(sin(dot(p,vec2(127.1,311.7)))*43758.5453);}
+      // A repeating seam. Integrate across the footprint of a pixel, then
+      // blend into the mean coverage when the pattern is too small to see.
+      float seamAt(float u,float radius,float span_){
+        float d=abs(fract(u+.5)-.5),w=max(.001,span_*.55);
+        return mix(clamp((radius+w-d)/(2.*w),0.,min(1.,radius/w)),2.*radius,smoothstep(.22,.6,span_));
+      }
+      float brickCourse(vec2 uv,vec2 span_,float mortar){
+        float resolved=1.-smoothstep(.17,.55,max(span_.x,span_.y));
+        if(resolved<=0.)return 1.;
+        uv.x+=.5*step(.5,fract(uv.y*.5));
+        float joint=max(seamAt(uv.y,.067,span_.y),seamAt(uv.x,.026,span_.x));
+        return 1.+resolved*((chance(floor(uv))-.5)*.15+mortar*(joint-.17));
+      }
       // Soft spots without a pattern, from 0 to 1.
       float grain(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(chance(i),chance(i+vec2(1.,0.)),f.x),mix(chance(i+vec2(0.,1.)),chance(i+1.),f.x),f.y);}
       // How far a point lies outside a pointed arch: two circles whose middles are the feet of the arch.
@@ -177,18 +190,26 @@ function material(options,clock,light){
             }
           }
         }else if(kind==3||kind==27){
-          vec2 g=vec2(p.x/.95,p.y/1.25),slab=floor(g);
-          float roll=abs(fract(g.x)-.5),near_=clamp(1.6-2.2*max(wide.x,wide.y),0.,1.);
-          if(kind==27||paint.b>paint.r){
-            // Slates and flat tiles: small, flat, every row shifted by half of one.
-            vec2 t=vec2(p.x/.5,p.y/.36);t.x+=.5*step(.5,fract(floor(t.y)*.5));
-            float fine=clamp(1.5-1.1*max(wide.x/.5,wide.y/.36),0.,1.);
-            k=mix(.97,(.9+.2*chance(floor(t)))*(1.-.2*max(step(.86,fract(t.y)),step(.92,fract(t.x)))),fine)*(.93+.14*chance(floor(p/vec2(5.,3.))));
-          }else{
-            // Tiles burnt darker or paler, a ridge of round ones between the flat ones, each row in the shadow of the next.
-            float luck=chance(slab);
-            paint*=mix(vec3(1.),mix(vec3(.8,.82,.86),vec3(1.12,1.1,1.02),luck),near_*.75);
-            k=mix(.93,(.72+.38*smoothstep(.1,.42,roll))*(1.-.3*step(.9,fract(g.y))-.12*step(fract(g.y),.12)),near_);
+          // A slate lies under the next course. A narrow bright lip sits
+          // directly above the contact shadow. Clay cover tiles are rounded.
+          bool flat_=kind==27||paint.b>paint.r;
+          vec2 pitch_=flat_?vec2(.31,.23):vec2(.54,.56);
+          vec2 t=p/pitch_,pixel=wide/pitch_;
+          float detail=1.-smoothstep(.18,.67,max(pixel.x,pixel.y));
+          k=flat_?.965:.93;
+          if(detail>0.){
+            if(flat_)t.x+=.5*step(.5,fract(t.y*.5));
+            float fired=chance(floor(t))-.5;
+            float contact=seamAt(t.y+.041,.055,pixel.y),lip=seamAt(t.y-.043,.035,pixel.y);
+            float bed=1.-.23*contact+.125*lip;
+            if(flat_){
+              float slit=seamAt(t.x,.023,pixel.x);
+              k=mix(k,(.99+.17*fired)*bed*(1.-.18*slit),detail);
+            }else{
+              float crown=seamAt(t.x,.12,pixel.x+.13),recess=seamAt(t.x,.193,pixel.x+.055);
+              paint*=vec3(1.)+detail*fired*vec3(.23,.29,.33);
+              k=mix(k,bed*(.965+.285*crown-.224*recess),detail);
+            }
           }
         }else if(kind==5){
           float near_=clamp(1.6-2.2*wide.y,0.,1.);
@@ -213,13 +234,15 @@ function material(options,clock,light){
           k=mix(1.,(.95+.09*chance(cell))*(1.-.14*step(.485,max(g.x,g.y))),far);
         }else if(kind==12){
           if(c.y>.42&&c.x>.08)discard;
-        }else if(kind==13){
-          vec2 g=vec2(p.x+.5*mod(cell.y,2.),p.y);
-          k=mix(.98,(.95+.08*chance(floor(g)))*(1.-.12*max(step(.95,fract(g.x)),step(.92,fract(g.y)))),far);
-        }else if(kind==31){
-          // Dressed stone: every block weathers in its own way, and pale joints show between dark blocks.
-          vec2 g=vec2(p.x+.5*mod(cell.y,2.),p.y);float luck=chance(floor(g)),joint=max(step(.96,fract(g.x)),step(.91,fract(g.y))),near_=clamp(1.7-2.6*wide.y,0.,1.);
-          k=mix(.97,(.84+.24*luck-.2*step(.93,luck))*mix(1.,paint.r<.36?1.3:.84,joint*near_),far);
+        }else if(kind==13||kind==31){
+          // Dressed stone with alternate half-bond courses. A shallow bevel
+          // catches light on the upper edge and shades the mortar below it.
+          vec2 g=vec2(p.x+.5*step(.5,fract(p.y*.5)),p.y);
+          float detail=1.-smoothstep(.16,.62,max(wide.x,wide.y)),luck=chance(floor(g));
+          float joint=max(seamAt(g.x,.019,wide.x),seamAt(g.y,.036,wide.y));
+          float bevel=seamAt(g.y+.064,.03,wide.y)-seamAt(g.y-.064,.03,wide.y);
+          float tone=kind==31?.95+.21*(luck-.5)-.11*step(.94,luck):.99+.085*(luck-.5);
+          k=mix(kind==31?.95:.97,tone*(1.+(kind==31&&paint.r<.36?.24:-.15)*joint+.075*bevel),detail);
         }else if(kind==15){
           // The band of pictures that winds around a column.
           float turn=p.y+p.x,near_=clamp(1.6-2.6*fwidth(p.y),0.,1.);
@@ -244,8 +267,7 @@ function material(options,clock,light){
           float luck=chance(cell),shop=step(p.y,1.)*up,upper=step(1.,p.y),bricks=step(paint.b*3.5,paint.r),fine=clamp(1.7-26.*max(wide.x,wide.y),0.,1.);
           vec3 wood=mix(vec3(.15,.075,.035),vec3(.09,.05,.03),step(.6,luck)),pale=vec3(.62,.5,.33),wall_=paint*(1.-.06*chance(cell+7.));
           // Thin courses of brick with pale joints; plaster has a painted foot.
-          vec2 row_=vec2(p.x*9.+.5*step(.5,fract(p.y*24.)),p.y*48.);
-          wall_*=mix(1.,mix(1.,(.9+.2*chance(floor(row_)))*(1.+.16*step(.8,fract(row_.y))),fine),bricks);
+          if(bricks>.5)wall_*=brickCourse(p*vec2(9.,48.),wide*vec2(9.,48.),.22);
           wall_=mix(wall_,paint*vec3(.6,.33,.26),(1.-bricks)*shop*step(c.y,.3)*.85);
           float low=.3+.02*step(.5,luck),wide_=mix(.14,.19,step(.55,chance(cell+2.)))*step(.06,luck),high=.74-.05*step(.8,luck);
           // The arch over an opening is flat and rises a little towards its middle.
@@ -293,22 +315,25 @@ function material(options,clock,light){
           bool home=kind==25;
           float luck=chance(cell),shop=home?step(p.y,1.)*up:0.,half_=home?.18:.17,low=home?.24:.14,high=home?.8:.8;
           vec3 stone=vec3(.69,.6,.42),wall_=paint*(1.-.05*chance(cell+7.));
-          if(!home&&paint.r>paint.b*3.){wall_=mix(wall_*(.93+.14*chance(floor(vec2(p.x*9.,p.y*26.)))),stone,step(.4+.035*step(.5,fract(p.y*5.)),abs(c.x)));wall_=mix(wall_,stone,BAND(c.y,.9,1.1));}
+          if(!home&&paint.r>paint.b*3.){wall_=mix(wall_*brickCourse(p*vec2(9.,26.),wide*vec2(9.,26.),.16),stone,step(.4+.035*step(.5,fract(p.y*5.)),abs(c.x)));wall_=mix(wall_,stone,BAND(c.y,.9,1.1));}
           float frame_=WITHIN(c.x,half_+.055)*BAND(c.y,low-.05,high+.07),hole=WITHIN(c.x,half_)*BAND(c.y,low,high);
-          float bar=max(step(abs(c.x+lean.x*.22),.016),max(step(.9,fract((c.x+lean.x*.22+half_)/half_*2.)),step(.88,fract((c.y+lean.y*.22-low)/(high-low)*(home?4.:5.)))));
+          vec2 s=c+lean*.22,panes=vec2(2./half_,(home?4.:5.)/(high-low));
+          float bar=max(WITHIN(s.x,.016),max(seamAt((s.x+half_)*panes.x,.05,wide.x*panes.x),seamAt((s.y-low)*panes.y,.06,wide.y*panes.y)));
           // Panes and bars show only from close up. From further away a window is one dark tone.
           float pane=clamp(1.7-22.*max(wide.x,wide.y),0.,1.);
           vec3 glass=mix(vec3(.06,.068,.072),mix(vec3(.035,.045,.055),vec3(.16,.2,.23),step(.6,chance(floor(vec2(c.x/half_*2.,c.y*6.))+cell*9.))*.5),pane);
           vec3 near_=mix(wall_,home?wall_*1.12:stone*1.08,frame_);
           near_*=1.-.22*WITHIN(c.x,half_+.075)*BAND(c.y,high+.07,high+.1);
           // The panes lie behind the wall.
-          vec2 s=c+lean*.22;
-          near_=mix(near_,mix(wall_*(s.y<low?.95:s.x<0.?.8:.45),mix(glass,home?vec3(.5,.46,.38):vec3(.56,.52,.42),mix(.2,bar,pane)),step(abs(s.x),half_)*step(low,s.y)*step(s.y,high)),hole);
+          float reveal=WITHIN(s.x,half_)*BAND(s.y,low,high);
+          glass*=.86+.26*smoothstep(low,high,s.y);
+          near_=mix(near_,mix(wall_*(s.y<low?.95:s.x<0.?.8:.45),mix(glass,home?vec3(.5,.46,.38):vec3(.56,.52,.42),mix(.2,bar,pane)),reveal),hole);
+          near_*=1.+.13*WITHIN(c.x,half_+.075)*BAND(c.y,low-.045,low-.012)-.16*WITHIN(c.x,half_+.068)*BAND(c.y,low-.075,low-.045);
           near_=mix(near_,near_*.45,hole*BAND(c.y,high-.05,high+.02));
           if(home){
             vec3 wood=luck<.35?vec3(.16,.08,.04):luck<.6?vec3(.1,.15,.1):luck<.8?vec3(.13,.17,.2):vec3(.3,.12,.07);
             float shut=WITHIN(abs(c.x)-half_-.075,.07)*BAND(c.y,low,high)*step(.45,luck)*step(1.,p.y);
-            near_=mix(near_,wood*(1.4-.4*step(.5,fract(c.y*22.))),shut);
+            near_=mix(near_,wood*(1.27-.37*seamAt(c.y*22.,.095,wide.y*22.)),shut);
             // At street level a door or the open front of a shop below its sign.
             float open_=WITHIN(c.x,luck<.5?.2:.38)*BAND(c.y,-1.,.68),sign_=WITHIN(c.x,.42)*BAND(c.y,.7,.82)*step(.5,luck);
             near_=mix(near_,mix(wall_,luck<.5?wood*1.5*(1.-.3*step(.9,fract(c.x*10.))):mix(vec3(.045,.03,.02),wood*2.2,step(c.y,.2)),open_),shop);
@@ -378,7 +403,7 @@ function material(options,clock,light){
           float y_=p.y-upper*2.85,rough=grain(vec2(p.x*2.5+cell.x*3.,p.y)*1.3);
           vec2 s=vec2(p.x*3.4+.5*step(.5,fract(p.y*1.25)),p.y*2.5);
           vec3 stone=vec3(.42,.37,.28)*(.75+.5*chance(floor(s)))*(1.-.4*max(step(.93,fract(s.x)),step(.88,fract(s.y))));
-          vec3 brick=vec3(.4,.27,.16)*(1.-.35*max(step(.95,fract(p.x*5.5+.5*step(.5,fract(p.y*4.)))),step(.86,fract(p.y*8.))));
+          vec3 brick=vec3(.38,.255,.15)*brickCourse(p*vec2(5.5,8.),wide*vec2(5.5,8.),-.28);
           vec3 wall_=paint*(.9+.16*rough);
           wall_=mix(wall_,brick,step(.86,rough)*step(p.y,2.6)*.7);
           wall_=mix(wall_,stone,step(p.y,.55+.12*rough));
@@ -398,13 +423,22 @@ function material(options,clock,light){
         }
         // Rain, dust and moss: streaks down the walls, spots and lichen on the roofs. No two buildings wear alike.
         if(kind!=17&&kind!=24){
-          float spots=grain(vec2(dot(site.xz,vec2(.31,.23)),site.y*.3+dot(site.xz,vec2(-.11,.17))));
+          float footprint=length(fwidth(site));
+          float spots=mix(grain(vec2(dot(site.xz,vec2(.31,.23)),site.y*.3+dot(site.xz,vec2(-.11,.17)))),.5,smoothstep(1.1,3.8,footprint));
           if(kind==3||kind==27){
-            float moss=smoothstep(.55,.95,grain(site.xz*.45)*.6+grain(site.xz*1.9)*.5);
+            float roofScale=max(wide.x,wide.y);
+            float moss=smoothstep(.55,.95,mix(grain(site.xz*.45),.5,smoothstep(.9,2.,roofScale))*.6+mix(grain(site.xz*1.9),.5,smoothstep(.18,.55,roofScale))*.5);
             paint=mix(paint*(.8+.36*spots),paint.b>paint.r?vec3(.16,.18,.13):vec3(.17,.14,.085),moss*(paint.b>.42?.12:.5));
           }else{
-            float streak=grain(site.xz*2.3)*(.35+.65*grain(vec2(site.y*.22,dot(site.xz,vec2(.13,.19)))));
-            paint*=mix(vec3(1.),vec3(.7,.66,.6),.6*streak*clamp(1.5-.35*length(fwidth(site)),0.,1.))*(.93+.2*spots);
+            // Small mineral grains in limewash and dressed façades. Use a
+            // world-space sample so the finish continues across bay seams.
+            if(footprint<.12&&(kind==1||kind==16||kind==21||kind==25||kind==28||kind==29||kind==30||kind==32||kind==33||kind>=42)){
+              vec2 surface_=vec2(dot(site.xz,vec2(.8,.6)),site.y+dot(site.xz,vec2(-.35,.47)));
+              float fleck=grain(surface_*vec2(9.,13.))-.5;
+              paint*=1.+.105*fleck*(1.-smoothstep(.025,.12,footprint));
+            }
+            float streak=mix(grain(site.xz*2.3),.5,smoothstep(.14,.46,footprint))*(.35+.65*grain(vec2(site.y*.22,dot(site.xz,vec2(.13,.19)))));
+            paint*=mix(vec3(1.),vec3(.7,.66,.6),.6*streak*clamp(1.5-.35*footprint,0.,1.))*(.93+.2*spots);
           }
         }
         diffuseColor.rgb=paint*k;
@@ -678,15 +712,18 @@ function scene({city,items,town,buffer,host,names,year,show,from,stand,turned}){
     if(city.groves?.test(item.name[0]))item.kind='o'
   }
   // A river whose bank was moved has an outline for each time. That of today cuts the streets.
-  const rivers=items.filter(i=>i.kind==='h'&&(city.riverRank==null||i.rank===city.riverRank)&&i.name[0]===(city.water??'Tiber')&&i.parts.length)
+  const rivers=cityRivers(city,items,place)
   let river=rivers.find(i=>i.row[3]===null)||rivers[0]
   // The river can have no name in the plan. Then the city gives it, with its place.
   if(city.waterName)for(const item of rivers)Object.assign(item,{name:city.waterName,spot:place(...city.waterAt)})
   // Streets of today that cross the river where no bridge stood in these years.
   const streets_=city.timed?items.filter(i=>i.kind==='r'&&!new RegExp(city.bridges).test(i.name[0])).map(i=>[i,i.ways]):[]
+  const ringsOf=item=>item.parts.flatMap(p=>[p.ring,...p.holes])
+  let banks=[]
   const cut=()=>{
     if(!river)return
-    const wet=([x,z])=>river.parts.some(p=>inside(p.ring,x,z))
+    banks=ringsOf(river).flat()
+    const wet=([x,z])=>inWater(river.parts,x,z)
     for(const [item,ways] of streets_)item.ways=ways.flatMap(way=>{
       const parts=[wet(way[0])?[]:[way[0]]]
       way.slice(1).forEach((b,i)=>{
@@ -741,7 +778,13 @@ function scene({city,items,town,buffer,host,names,year,show,from,stand,turned}){
     const mesh=new T.Mesh(part,earth);mesh.castShadow=mesh.receiveShadow=true
     floor.add(mesh);tiles.push(part)
   }
+  // The outskirts and the detailed terrain meet at the same atmospheric depth.
+  function distant(shader){
+    Object.assign(shader.uniforms,light)
+    shader.fragmentShader='uniform vec3 toSun;uniform vec3 glow;uniform float warm;uniform float dayAir;\n'+shader.fragmentShader.replace('#include <fog_fragment>',haze_)
+  }
   const beyond=new T.Mesh(new T.RingGeometry(1,60000,48).rotateX(-Math.PI/2),new T.MeshLambertMaterial({color:land.far?air:country}));beyond.position.y=land.far?-3:2
+  beyond.material.onBeforeCompile=distant
   const stone=material({side:T.DoubleSide},null,light),plaster=material({},null,light)
   // What was built since the last year rises out of the ground, houses too.
   const clock={now:{value:1e9},spread:{value:1}},rising=material({side:T.DoubleSide},clock,light),sprouting=material({},clock,light),shadow=risingShadow(clock),fresh=new T.Mesh(new T.BufferGeometry(),rising),freshPosts=new T.Mesh(new T.BufferGeometry(),rising)
@@ -771,7 +814,7 @@ function scene({city,items,town,buffer,host,names,year,show,from,stand,turned}){
     }
     shape.setIndex(index)
     const m=new T.MeshLambertMaterial({vertexColors:!city.fields})
-    if(city.fields)m.onBeforeCompile=shader=>fieldsOf(shader)
+    m.onBeforeCompile=shader=>{if(city.fields)fieldsOf(shader);distant(shader)}
     return new T.Mesh(shape,m)
   }
   // The river beyond the fine ground.
@@ -798,7 +841,6 @@ function scene({city,items,town,buffer,host,names,year,show,from,stand,turned}){
     ctx.beginPath()
     for(const ring of rings){ring.forEach(([x,z],i)=>ctx[i?'lineTo':'moveTo']((x+x1)*scale,(z+z1)*scale));if(close)ctx.closePath()}
   }
-  const ringsOf=item=>item.parts.flatMap(p=>[p.ring,...p.holes])
   const wide=rank=>[9,7,5.5,5][rank]||5
 
   const cleared=city.clear.map(([from,to,ink,ring,trees])=>[from,to,ink,ring.map(p=>place(...p)),trees])
@@ -845,10 +887,8 @@ function scene({city,items,town,buffer,host,names,year,show,from,stand,turned}){
       paint.fill()
     }
     for(const item of now)if(item.kind==='o'&&item.rank<9){fill(ringsOf(item),'#7f9a58');trace(paint,s,ringsOf(item));paint.strokeStyle='#b8a878';paint.lineWidth=3*s;paint.stroke()}
-    if(river&&!city.bankWidth){fill(ringsOf(river),colours.water);trace(paint,s,ringsOf(river));paint.strokeStyle=town?'#c6b98f':'#8d8a5e';paint.lineWidth=(town?16:5)*s;paint.stroke();if(town)fill(ringsOf(river),colours.river)}
-    for(const item of now)if(item.kind==='h'&&item!==river&&item.rank<9){if(city.timed){trace(paint,s,ringsOf(item));paint.strokeStyle='#a99c74';paint.lineWidth=4*s;paint.stroke()}fill(ringsOf(item),town?colours.river:colours.water)}
     if(town)for(const item of now)if(item.kind==='e'){line_(item.ways,'#94876f',7);line_(item.ways,'#5f564a',near?1.5:2.6);if(near)line_(item.ways,'#94876f',1.2)}
-    for(const item of now)if(item.kind==='q'&&streams[item.name[0]]){const w=streams[item.name[0]];line_(item.ways,'#8d8a5e',w+5);line_(item.ways,'#6d9190',w)}
+    for(const item of now)if(item.kind==='q'&&streams[item.name[0]]){const w=streams[item.name[0]];line_(item.ways,'#8d8a5e',w*1.6);line_(item.ways,'#b2aa79',w*1.3);line_(item.ways,'#608992',w)}
     const roads=now.filter(i=>i.kind==='r'&&!i.bridge)
     // Streets between blocks whose outline is known: a paved roadway, and walks along the houses.
     const fronts=(town?.blocks||[]).filter(b=>b.first<=year()&&b.rings[0].some(([x,z])=>Math.abs(x-x0-paint.canvas.width/2/s)<paint.canvas.width/2/s+60&&Math.abs(z-z0-paint.canvas.height/2/s)<paint.canvas.height/2/s+60))
@@ -857,7 +897,6 @@ function scene({city,items,town,buffer,host,names,year,show,from,stand,turned}){
     for(const item of roads)line_(item.ways,'#9a8963',wide(item.rank)+(near?1.6:2.5))
     // Raised walks on both sides of a roadway of dark stone. From afar both blend into one tone.
     for(const item of roads)line_(item.ways,near?'#ddd0b0':'#c9bda2',wide(item.rank)+(near?1:0))
-    if(city.timed&&river&&!city.bankWidth){fill(ringsOf(river),colours.river);line_(ringsOf(river).map(r=>[...r,r[0]]),colours.river,7)}
 
     if(near){
       const inView=(x,z)=>x>x0-3&&z>z0-3&&(x-x0)*s<paint.canvas.width+3*s&&(z-z0)*s<paint.canvas.height+3*s
@@ -877,7 +916,7 @@ function scene({city,items,town,buffer,host,names,year,show,from,stand,turned}){
     }
     for(const [,,ink,ring,over] of paved())if(over)fill([ring],ink)
     if(fronts.length){edge(near?'#ddd0b0':'#c9bda2',near?6:4);for(const b of fronts)fill(b.rings,'#a79d7e')}
-    if(town)for(const item of now)if(item.rank===9&&'aoh'.includes(item.kind)){if(city.timed&&item.kind==='h'){trace(paint,s,ringsOf(item));paint.strokeStyle='#d8cba6';paint.lineWidth=1.6*s;paint.stroke()}fill(ringsOf(item),{a:'#d3c59c',o:'#7f9a55',h:'#5f8f98'}[item.kind])}
+    if(town)for(const item of now)if(item.rank===9&&'ao'.includes(item.kind))fill(ringsOf(item),item.kind==='a'?'#d3c59c':'#7f9a55')
     for(const item of now)if(item.kind==='a'&&item.rank<9||['temple','baths','bathsDome','court'].includes(item.model.kind)){
       const rings=item.parts.map(p=>p.ring)
       fill(rings,item.kind==='m'?'#b9b98a':city.timed?'#bcb09a':'#d9cfb8')
@@ -904,14 +943,25 @@ function scene({city,items,town,buffer,host,names,year,show,from,stand,turned}){
       }
       paint.globalAlpha=1
     }
-    // Paint the mapped waterline after the paving. Each stroke is half covered by the next fill.
-    if(river&&city.bankWidth){
-      const rings=ringsOf(river)
+    // Only the landward half of each bank survives. Paint all banks before
+    // filling the water, so no road or bank cuts across a confluence.
+    const water=now.filter(i=>i.kind==='h'&&i.parts.length&&(town||i.rank<9))
+      .map(i=>({rings:ringsOf(i),width:i.rank===9?.8:i===river||i.rank===0?city.bankWidth??3:1.5,
+        colour:i.rank===9?'#5f8f98':town?colours.river:colours.water}))
+    for(const {rings,width} of water){
       trace(paint,s,rings)
-      for(const [width,ink] of [[2*city.bankWidth,'#a59d76'],[city.bankWidth,'#c6b98f']]){
-        paint.lineWidth=width*s;paint.strokeStyle=ink;paint.stroke()
-      }
-      fill(rings,colours.river)
+      // Preserve the underlying grass or paving at the top of the bank.
+      paint.strokeStyle=town?'#a59d7680':'#8d8a5e80';paint.lineWidth=2*width*s;paint.stroke()
+      paint.strokeStyle=town?'#b8ab88ba':'#a79f72ba';paint.lineWidth=width*s;paint.stroke()
+    }
+    for(const {rings,colour,width} of water){
+      fill(rings,colour)
+      // Confine the shallow shelf to the water side, including around islands.
+      if(width*s<.5)continue
+      paint.save();paint.clip('evenodd')
+      paint.strokeStyle='#74aeaf45';paint.lineWidth=width*3*s;paint.stroke()
+      paint.strokeStyle='#2c535b80';paint.lineWidth=width*.56*s;paint.stroke()
+      paint.restore()
     }
     // The edge fades into the country beyond.
     for(const [a,b,c,d] of [[0,0,1,0],[1,0,0,0],[0,0,0,1],[0,1,0,0]]){
@@ -1038,7 +1088,7 @@ function scene({city,items,town,buffer,host,names,year,show,from,stand,turned}){
     // In squares of 700 metres, so that those outside the view are skipped and distant ones stay simple.
     const squares=new Map(),square=(x,z)=>{const i=Math.floor(x/700),j=Math.floor(z/700),key=i+','+j;if(!squares.has(key))squares.set(key,{x:(i+.5)*700,z:(j+.5)*700,houses:[],trees:[]});return squares.get(key)}
     for(const h of list)square(h.x,h.z).houses.push(h)
-    const next=random(11),gardens=town?[]:now.filter(i=>i.kind==='o'),wet=river?ringsOf(river):[[]]
+    const next=random(11),gardens=town?[]:now.filter(i=>i.kind==='o')
     // Trees and people on a raised terrace stand on its top.
     const decks=built.filter(i=>i.more.deck),floor=(x,z)=>decks.find(i=>i.parts.some(p=>inside(p.ring,x,z)))?.top??land.at(x,z)
     const plant=(x,z,h)=>square(x,z).trees.push([x,z,floor(x,z)-.3,h,town?.6+.4*next():next()])
@@ -1055,11 +1105,11 @@ function scene({city,items,town,buffer,host,names,year,show,from,stand,turned}){
     if(!town)for(let i=0;i<(phone?3500:5500);i++){
       const x=(next()*2-1)*(x1-60),z=(next()*2-1)*(z1-60),h=5+next()*8
       if(town_&&inside(town_,x,z)){if(next()<.25&&free_(x,z))plant(x,z,h);continue}
-      if(land.at(x,z)<lift+2.5||inside(wet[0],x,z)||built.some(b=>inside(b.parts[0].ring,x,z)))continue
+      if(land.at(x,z)<lift+2.5||(river&&inWater(river.parts,x,z))||built.some(b=>inside(b.parts[0].ring,x,z)))continue
       plant(x,z,h)
     }
     // People on streets and squares and before the houses. They only show how large everything is.
-    const luck=random(29),moved=rivers.length>1&&river,walk=(x,z)=>{if(luck()<.8&&!(moved&&moved.parts.some(p=>inside(p.ring,x,z))))people.push([x,z,luck(),floor(x,z)])}
+    const luck=random(29),moved=rivers.length>1&&river,walk=(x,z)=>{if(luck()<.8&&!(moved&&inWater(moved.parts,x,z)))people.push([x,z,luck(),floor(x,z)])}
     people=[];manner=style
     for(const item of now){
       if(item.kind==='r')for(const way of item.bridge?[]:item.ways)for(const [x,z,ux,uz] of along(way,11)){const b=(luck()-.5)*wide(item.rank)*1.1,a=luck()*9;walk(x+a*ux-b*uz,z+a*uz+b*ux)}
@@ -1172,7 +1222,7 @@ function scene({city,items,town,buffer,host,names,year,show,from,stand,turned}){
     if(!power)return [[],0,1]
     const held=(town?.blocks||[]).filter(b=>b.first<=y0).map(({rings:[ring]})=>({ring,box:[Math.min(...ring.map(p=>p[0])),Math.min(...ring.map(p=>p[1])),Math.max(...ring.map(p=>p[0])),Math.max(...ring.map(p=>p[1]))]}))
     const free=(x,z)=>!held.some(({ring,box:[a,b,c,d]})=>x>a&&x<c&&z>b&&z<d&&inside(ring,x,z))
-    const wet=(x,z)=>river?.parts.some(p=>inside(p.ring,x,z))
+    const wet=(x,z)=>river&&inWater(river.parts,x,z)
     const add=(x,z,lift)=>{if(Math.abs(x)<x1&&Math.abs(z)<z1&&free(x,z)&&(lift!==undefined||!wet(x,z)))out.push([x,lift??land.at(x,z),z])}
     const lit_=now.filter(i=>i.kind==='g').flatMap(i=>i.parts.map(p=>p.ring)),town9=(x,z)=>!lit_.length||lit_.some(ring=>inside(ring,x,z))
     for(const item of now)if(item.kind==='r')for(const way of item.bridge&&town?spans(item.ways):item.ways)along(way,item.bridge?26:36).forEach(([x,z,ux,uz],i)=>{
@@ -1293,7 +1343,7 @@ function scene({city,items,town,buffer,host,names,year,show,from,stand,turned}){
     shaded={x,z,reach}
     sun.target.position.set(x,20,z);sun.position.copy(aim).multiplyScalar(6000).add(sun.target.position)
     Object.assign(sun.shadow.camera,{left:-reach,right:reach,top:reach,bottom:-reach,near:100,far:13000});sun.shadow.camera.updateProjectionMatrix()
-    sun.shadow.normalBias=reach/900;sun.shadow.bias=-.0004
+    Object.assign(sun.shadow,cityShadow(reach,sun.shadow.mapSize.x,sun.shadow.camera.far-sun.shadow.camera.near))
     sun.target.updateMatrixWorld();renderer.shadowMap.needsUpdate=true
   }
 
@@ -1358,7 +1408,6 @@ function scene({city,items,town,buffer,host,names,year,show,from,stand,turned}){
     })
   }
   // The river mirrors the city where it lies near the view.
-  const banks=river?ringsOf(river).flat():[]
   function reflect(){
     if(!pond)return
     const {target}=controls,away=camera.position.distanceTo(target)

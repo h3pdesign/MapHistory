@@ -10,12 +10,12 @@ import {SIDE} from '../src/castles/survey.js'
 import {packBuilder} from './tv-maps.mjs'
 import {packRegion} from './tv-regions.mjs'
 import {shared} from '../src/castles/regionView.js'
-import {land,masonry,noise,sky,soil} from '../src/castles/view.js'
+import {land,masonry,noise,sky,soil,surfOf} from '../src/castles/view.js'
 
 const root=new URL('../',import.meta.url)
 async function shaders(file){
   // Pictures from above have north at the top. Rows run downwards in Metal, so that nothing is turned over there.
-  const metal=s=>s.replace(/^uniform .*$/gm,'').replace(/textureLod\(uHeights,(.*?),float\(i\)\*\.9\)\.r/g,'heights.sample(smooth,$1,level(float(i)*.9)).r').replace(/texture2D\(uPlan,/g,'plan.sample(smooth,').replace(/texture2D\(uWide,/g,'wide.sample(smooth,')
+  const metal=s=>s.replace(/^uniform .*$/gm,'').replace(/textureLod\(uHeights,(.*?),float\(i\)\*\.9\)\.r/g,'heights.sample(smooth,$1,level(float(i)*.9)).r').replace(/textureLod\(uHeights,(spot[+-]d[xz]),0\.\)\.r/g,'heights.sample(smooth,$1,level(0.f)).r').replace(/texture2D\(uPlan,/g,'plan.sample(smooth,').replace(/texture2D\(uWide,/g,'wide.sample(smooth,')
     .replace(/vec2\(1\.,-1\.\)/g,'vec2(1.,1.)').replace(/\bvec([234])\b/g,'float$1').replace(/\bdFdx\(/g,'dfdx(').replace(/\bdFdy\(/g,'dfdy(').replace(/\bmod\(/g,'fmod(').replace(/\bcameraPosition\b/g,'light.eye')
     .replace(/\bu(Field|Grass|Dry|Soil|Rock|Tree|Path|Water|Fields|Around|Frame|Middle)\b/g,(_,name)=>'light.'+name[0].toLowerCase()+name.slice(1))
   const parts={NOISE:noise,SKY:sky,MASONRY:masonry,LAND:shared(land).replace('max(rim_.x,rim_.y)','max(rim_.x,rim_.y)*light.rim')}
@@ -72,7 +72,7 @@ export async function packCastles(out){
       }),
       story:castle.story||[],about:castle.about,measured:!!(castle.survey||castle.unit),sources:castle.sources.map(s=>s[0]),
       reach:castle.reach||150,farthest:castle.farthest||1500,bright:castle.bright||.98,haze:castle.haze||.000115,air:castle.air||['#8fb4d6','#dfe3dd'],sun:castle.sun||[232,38],shade:castle.shade||undefined,field:castle.field||undefined,pan:castle.pan,
-      soil:{...soil,...castle.soil},fields:castle.fields??1,side:SIDE,sea:castle.sea&&{y:castle.sea.y,ink:castle.sea.ink||'#3f6470'},cutStone:castle.cutStone||undefined,cutEarth:castle.cutEarth||undefined,region:region||undefined,within:region?undefined:castle.region,whole:c.list==='towers'?['Whole view','Ganze Ansicht']:planned[c.list]?.whole,...await place(c)})
+      soil:{...soil,...castle.soil},fields:castle.fields??1,side:SIDE,sea:castle.sea&&{y:castle.sea.y,ink:castle.sea.ink||'#3f6470',surf:surfOf(castle)},cutStone:castle.cutStone||undefined,cutEarth:castle.cutEarth||undefined,region:region||undefined,within:region?undefined:castle.region,whole:c.list==='towers'?['Whole view','Ganze Ansicht']:planned[c.list]?.whole,...await place(c)})
     await copyFile(new URL(`public/castles/${c.id}.dem`,root),`${out}/castles/${c.id}.hull`)
   }
   await writeFile(out+'/castles.json',JSON.stringify(list))

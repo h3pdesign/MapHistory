@@ -20,23 +20,42 @@ constexpr sampler dark(filter::linear,address::clamp_to_edge,compare_func::less_
 static float ramp(float a,float b,float x) {float k=saturate((x-a)/(b-a));return k*k*(3-2*k);}
 static float3 display(float3 c) {return select(pow(max(c,.0031308f),1/2.4f)*1.055f-.055f,c*12.92f,c<=.0031308f);}
 /// The light on a surface: the sky from above, the ground from below, and the sun with its shadows.
-static float3 lit(float3 ink,float3 side,float3 place,constant Light &light,depth2d<float> shade) {
-    const float3 sky=float3(.6240,.7454,.9131)*1.45f,earth=float3(.3325,.2423,.1248)*1.45f;
+static float3 lit(float3 ink,float3 side,float3 place,constant Light &light,depth2d<float> shade,float wet=0) {
+    const float3 sky=float3(.568,.754,.984)*1.66f,earth=float3(.434,.337,.231)*1.66f;
     float facing=saturate(dot(side,sun)),seen=1;
     if(facing>0) {
-        float4 q=light.shadow*float4(place+side*light.reach/900,1);
+        float texel=2.f*light.reach/shade.get_width();
+        float4 q=light.shadow*float4(place+side*texel*1.35f,1);
         float2 at=float2(q.x,-q.y)*.5+.5;
         if(all(abs(q.xy)<1)&&q.z<1) {
             float step=1.f/shade.get_width(),sum=0;
-            for(int i=0;i<4;i++) sum+=shade.sample_compare(dark,at+(float2(i&1,i>>1)*1.4f-.7f)*step,q.z-.0004f);
+            for(int i=0;i<4;i++) sum+=shade.sample_compare(dark,at+(float2(i&1,i>>1)*1.4f-.7f)*step,q.z-texel*.38f/12900.f);
             seen=1-.9f*(1-sum/4);
         }
     }
-    return ink/M_PI_F*(mix(earth,sky,side.y*.5f+.5f)+float3(1,0.8632,0.6724)*3.3f*facing*seen);
+    // Cool reflected daylight on the faces turned away from the sun.
+    float bounce=.44f*saturate(dot(side,normalize(float3(-.007,.275,-.75))));
+    float3 colour=ink/M_PI_F*(mix(earth,sky,side.y*.5f+.5f)+sky*bounce+float3(1,.876,.735)*3.33f*facing*seen);
+    if(wet<=0) return colour;
+    // The daylight sky above the city, with ripples resolved only up close.
+    float2 p=place.xz;
+    float footprint=length(light.eye-place)*.0015f;
+    float calm=1-ramp(.65,3,footprint);
+    float2 w=p+float2(sin(p.y*.043f+p.x*.017f)*9,sin(p.x*.037f-p.y*.021f)*11);
+    float2 tilt=float2(sin(w.x*.7f+sin(w.y*.31f)*1.7f)+sin(w.y*1.1f+w.x*.4f),sin(w.y*.8f+sin(w.x*.27f)*1.9f)+sin(w.x*1.3f-w.y*.5f))*.022f*calm;
+    tilt+=float2(sin(w.x*.095f+w.y*.05f),sin(w.y*.081f-w.x*.047f))*.014f*(1-ramp(4,24,footprint));
+    float3 n=normalize(float3(tilt.x,1,tilt.y)),eye=normalize(light.eye-place);
+    float up=saturate(dot(n,eye)),glint=pow(saturate(dot(n,normalize(sun+eye))),160.f);
+    float3 skyColour=mix(pow(light.haze,2.2f),float3(.074,.25,.60),ramp(0,.9,up));
+    float slope=clamp(dot(tilt,sun.xz),-.09f,.09f);
+    float3 water=mix(colour*(1+1.35f*slope),skyColour,.06f+.8f*pow(1-up,4.f));
+    return mix(colour,water+float3(1,.876,.735)*seen*glint*(.19f+.41f*calm),wet);
 }
 static float4 veiled(float3 colour,float3 place,constant Light &light) {
     float far=dot(place-light.eye,normalize(float3(light.view[0].w,light.view[1].w,light.view[2].w)));
-    return float4(mix(display(colour),light.haze,saturate((far-light.fog.x)/(light.fog.y-light.fog.x))),1);
+    float fog=ramp(light.fog.x,light.fog.y,far);
+    fog+=(1-fog)*.14f*ramp(80,3500,far);
+    return float4(mix(display(colour),light.haze,fog),1);
 }
 
 struct Corner {packed_float3 at;char side[3];uchar kind;uchar ink[3];uchar tall;packed_float2 pattern;};
@@ -110,7 +129,7 @@ fragment float4 cityWallInk(Wall in [[stage_in]],bool front [[front_facing]],con
     Painter p{in.pattern,in.kind,in.tall,{in.ink},in.at,leaning(in.at-light.eye,in.pattern)};
     p.paint();
     float3 side=normalize(in.side);
-    return veiled(lit(p.diffuseColor.rgb,front ? side:-side,in.at,light,shade),in.at,light);
+    return veiled(lit(p.diffuseColor.rgb,front ? side:-side,in.at,light,shade,in.kind==17 ? 1.f:0.f),in.at,light);
 }
 
 /// Ploughed strips and gardens around a city, from src/cityTown.js.
@@ -145,13 +164,14 @@ fragment float4 cityGroundInk(Ground in [[stage_in]],constant Light &light [[buf
     // Earth and stone are never quite even.
     float far=saturate(1.4f-1.2f*max(fwidth(p.x),fwidth(p.y)));
     if(far>0) ink*=1+far*(.09f*(grain(p*1.7f)-.5f)+.09f*(grain(p*.23f)-.5f));
-    return veiled(lit(ink,normalize(in.side),in.at,light,shade),in.at,light);
+    return veiled(lit(ink,normalize(in.side),in.at,light,shade,ramp(.015,.05,ink.b-ink.r)),in.at,light);
 }
 /// The same ground with fields: only streets, gardens and water are painted, with their own transparency.
 fragment float4 cityMeadowInk(Ground in [[stage_in]],constant Light &light [[buffer(1)]],depth2d<float> shade [[texture(0)]],texture2d<float> wide [[texture(1)]],texture2d<float> close [[texture(2)]],texture2d<float> gardens [[texture(3)]]) {
     float2 p=in.at.xz,at=(p-light.near.xy)/light.near.z,all=p/light.half_*.5f+.5f;
     float4 ink=mix(wide.sample(sheet,all),close.sample(sheet,at*.5f+.5f),light.near.w*(1-ramp(.82,.98,max(abs(at.x),abs(at.y)))));
     float3 land=Fields().fields(p,gardens.sample(sheet,all).r),drawn=pow(ink.rgb/max(ink.a,.004f),2.2f);
-    return veiled(lit(mix(land,drawn,ink.a),normalize(in.side),in.at,light,shade),in.at,light);
+    float3 surface=mix(land,drawn,ink.a);
+    return veiled(lit(surface,normalize(in.side),in.at,light,shade,ramp(.015,.05,surface.b-surface.r)),in.at,light);
 }
 }

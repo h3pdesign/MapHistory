@@ -21,6 +21,17 @@ float grain(vec3 p,vec3 n){vec3 w=abs(n);w/=w.x+w.y+w.z;return cloud(p.zy)*w.x+c
 // Light from the open sky: how much higher the castle stands around a point than the point itself.
 export const sky=`
 uniform sampler2D uHeights;uniform vec4 uField;uniform float uAir;
+// A shore is where the surrounding relief rises above this sheet of
+// water. The same field includes the edges of quays and retaining walls.
+float bankAt(vec3 p,float reach){
+  vec2 spot=(p.xz-uField.xy)/uField.zw*vec2(1.,-1.)+.5;
+  float edge_=max(abs(spot.x-.5),abs(spot.y-.5));
+  if(edge_>=.5)return 0.;
+  vec2 dx=vec2(reach/uField.z,0.),dz=vec2(0.,reach/uField.w);
+  float nearX=max(textureLod(uHeights,spot+dx,0.).r,textureLod(uHeights,spot-dx,0.).r);
+  float nearZ=max(textureLod(uHeights,spot+dz,0.).r,textureLod(uHeights,spot-dz,0.).r);
+  return (1.-smoothstep(.46,.5,edge_))*smoothstep(.06,.68,max(nearX,nearZ)-p.y);
+}
 float open(vec3 p,vec3 n){
   float shut=0.;vec2 rim=abs(p.xz-uField.xy)/uField.zw*2.;float fade=1.-smoothstep(.75,.98,max(rim.x,rim.y));if(fade<=0.)return 1.;
   // The horizon in six directions; a wall sees only what lies before it.
@@ -39,7 +50,7 @@ float open(vec3 p,vec3 n){
 /** The colours of the land, where a castle has none of its own. */
 export const soil={uGrass:'#686f4a',uDry:'#958c6c',uSoil:'#85725a',uRock:'#98907f',uTree:'#465137',uPath:'#a3967c',uWater:'#4a6058'}
 
-// What glass and water mirror, and the lamps at night. Only here, not on Apple TV. The paint calls glaze(ink, colour, how much) where a
+// Time of day, lamps and planar reflections. The paint calls glaze(ink, colour, how much) where a
 // surface shines like water: there the sky, and in still water the castle, stand instead of the colour.
 const shine=`${airs}${haze}
 uniform vec3 uHigh,uLow,uGlow,uSun,uHaze;uniform float uLamps;uniform sampler2D uFeet,uMirror;uniform vec4 uStill;
@@ -47,11 +58,18 @@ vec4 mirror;
 vec3 glaze(vec3 a,vec3 b,float w){mirror.a=w;return a;}
 vec3 mirrored(vec3 at,vec3 up){
   vec3 eye=normalize(at-cameraPosition),d=reflect(eye,up);d.y=abs(d.y);vec3 k=heaven(d,uHigh,uLow,uGlow,uSun);
-  if(uStill.z>0.&&abs(at.y-uStill.x)<.4){vec2 spot=gl_FragCoord.xy*uStill.zw;vec4 there=textureLod(uMirror,vec2(spot.x,1.-spot.y)+up.xz*vec2(.1,.25),0.);
+  float gleam=max(dot(d,uSun),0.);
+  if(gleam>.89)k+=uGlow*(.18*pow(gleam,56.)+.9*pow(gleam,380.))*(1.-uLamps)*getShadowMask();
+  if(uStill.z>0.&&abs(at.y-uStill.x)<.45){
+    vec2 spot=gl_FragCoord.xy*uStill.zw;
+    vec2 uv=vec2(spot.x,1.-spot.y)+up.xz*vec2(.085,.165);
+    vec2 rim=min(uv,1.-uv);
+    float cover=smoothstep(.0,.034,min(rim.x,rim.y))*(1.-smoothstep(.15,.45,abs(at.y-uStill.x)));
+    vec4 there=textureLod(uMirror,uv,0.);
 #ifdef TONE_MAPPING
-k=mix(k,toneMapping(there.rgb),min(there.a,1.));
+    k=mix(k,toneMapping(there.rgb/max(.05,there.a)),min(there.a,1.)*cover);
 #endif
-}
+  }
   return k;
 }`
 // After the light of the sun and the sky: glass that mirrors the sky by day and shines at dusk, lamps at the foot of the walls, leaves with the sun behind them.
@@ -84,7 +102,8 @@ function painted(uniforms,{head='',varyings='',vertex='',paint,room=false,after=
     Object.assign(s.uniforms,uniforms)
     s.vertexShader=s.vertexShader.replace('#include <common>',`#include <common>\nvarying vec3 vAt;varying vec3 vFace;${varyings.replace(/IN/g,'out')}\n${head}`)
       .replace('#include <begin_vertex>',`#include <begin_vertex>\nvAt=position;vFace=normal;${vertex}`)
-    s.fragmentShader=s.fragmentShader.replace('#include <common>',`#include <common>\nvarying vec3 vAt;varying vec3 vFace;${varyings.replace(/IN/g,'in')}\n${noise}${sky}${shine}`)
+    s.fragmentShader=s.fragmentShader.replace('#include <common>',`#include <common>\nvarying vec3 vAt;varying vec3 vFace;${varyings.replace(/IN/g,'in')}\n${noise}${sky}`)
+      .replace('#include <shadowmap_pars_fragment>',`#include <shadowmap_pars_fragment>\n#include <shadowmask_pars_fragment>\n${shine}`)
       .replace('#include <color_fragment>',`mirror=vec4(0.);vec3 glowed=vec3(0.),face=normalize(vFace),bend=vec3(0.);float air=${room?'.62':light||'open(vAt,face)'};${paint}\ndiffuseColor.rgb=ink;`)
       .replace('#include <normal_fragment_begin>',`#include <normal_fragment_begin>\nnormal=normalize(normal+(viewMatrix*vec4(bend,0.)).xyz);`)
       .replace('#include <aomap_fragment>',`reflectedLight.indirectDiffuse*=air;reflectedLight.directDiffuse*=mix(.8,1.,air);${after}`)
@@ -106,7 +125,6 @@ if(kind<2.5||kind==7.||kind==8.){
   float tall=kind==7.?.09:kind==2.?.27:kind==8.?.62:.43,long_=kind==7.?.28:kind==2.?.44:kind==8.?.78:.86,joint=kind==7.?.012:kind==2.?.03:.017;
   float row=floor(vWall.y/tall),jump=hash(vec2(row,kind)),wise=long_*(.8+.5*hash(vec2(row,3.)));
   float x=vWall.x/wise+jump*7.,col=floor(x);vec2 cell=vec2(fract(x)*wise,fract(vWall.y/tall)*tall);
-  float shift=hash(vec2(col,row))*.3*wise;
   vec2 edge=min(cell,vec2(wise,tall)-cell);float d=min(edge.x,edge.y);
   float line=1.-smoothstep(joint*.5,joint*.5+max(joint*.8,wide*1.2),d);line*=min(1.,joint*1.6/max(wide,joint*.6));
   float tone=hash(vec2(col+row*17.,row));
@@ -227,8 +245,11 @@ else if(kind==16.){
   // Slow swell, short waves and the sky at a low angle; far off the waves lie flat, so that nothing flickers.
   vec2 p=vAt.xz;vec3 eye=cameraPosition-vAt;float d=length(eye),calm=1.-smoothstep(90.,700.,d),swell=soft(p*vec2(.05,.09)+cloud(p*.013)*2.),chop=soft(p*vec2(.34,.6)+swell*2.),w=cloud(p*1.3);
   ink*=.8+.2*cloud(p*.008)+.24*(swell-.5)+(.4*(chop-.5)+.3*(w-.5))*calm;
-  ink=glaze(ink,vec3(.44,.55,.61),min(.7,.03+.95*pow(1.-max(eye.y/d,0.),4.4))*(.8+.4*(chop*calm+swell*(1.-calm))));
-  bend+=vec3(w+chop-1.,0.,soft(p.yx*1.7)-.5)*.3*calm;
+  float bank=bankAt(vAt,.8+.85*swell);
+  ink=mix(ink,ink*vec3(.63,.78,.67),bank*(.6+.4*chop));
+  bend+=vec3(w+chop-1.,0.,soft(p.yx*1.7)-.5)*.19*calm*(1.-bank*.45);
+  float glance=1.-clamp(dot(eye/max(d,.01),normalize(face+bend*.35)),0.,1.);
+  ink=glaze(ink,vec3(.44,.55,.61),(.075+.78*pow(glance,4.2))*(1.-bank*.22));
 }
 `
 /**
@@ -280,9 +301,18 @@ float grove=smoothstep(.56,.7,cloud(vAt.xz*.006+9.)*.7+soft(vAt.xz*.05)*.3)*smoo
 vec4 lies=max(abs(vAt.x),abs(vAt.z))<uAround*.5?texture2D(uPlan,vAt.xz/uAround*vec2(1.,-1.)+.5):vec4(0.);
 ink=mix(ink,uTree*(.55+.5*mid),lies.b*.85*(1.-rocks));
 ink=mix(ink,uPath*(.8+.3*fine)*(.88+.24*mid),smoothstep(.35,.65,lies.r+(fine-.5)*.2)*.92);
-float wet=smoothstep(.4,.6,lies.g)*(1.-smoothstep(.1,.25,steep));
+// Keep the surveyed bank in place. Vary only the damp soil at its margin.
+float footprint=max(.07,fwidth(lies.g)*.55),margin=lies.g+(fine-.5)*.12;
+float wet=smoothstep(.5-footprint,.5+footprint,margin)*(1.-smoothstep(.1,.25,steep));
+float bank=smoothstep(.03,.35,lies.g)*(1.-smoothstep(.56,.94,lies.g));
+ink=mix(ink,mix(uSoil*.62,uGrass*.76,smoothstep(.32,.68,mid)),bank*(1.-rocks)*.8);
 air=mix(1.,air,.6);ink*=.78+.44*fine;
-if(wet>0.){float glance=pow(1.-max(normalize(cameraPosition-vAt).y,0.),4.);ink=mix(ink,uWater*(.8+.4*mid),wet);ink=glaze(ink,vec3(.55,.66,.74),glance*.8*wet);}
+if(wet>0.){
+  float glance=1.-clamp(normalize(cameraPosition-vAt).y,0.,1.);
+  float contact=max(bank,bankAt(vAt,.75+mid));
+  ink=mix(ink,uWater*(.8+.4*mid)*mix(vec3(1.),vec3(.66,.8,.68),contact),wet);
+  ink=glaze(ink,vec3(.55,.66,.74),(.068+.77*pow(glance,4.))*wet*(1.-.3*contact));
+}
 bend+=(1.-wet*.8)*vec3(soft(vAt.xz*2.3)-.5,0.,soft(vAt.zx*2.1+4.)-.5)*.5*(1.-smoothstep(40.,260.,length(vAt-cameraPosition)));
 `
 /** The lines of the grid of the land: close under the castle, wide far off; wide: the widest step within 1.4 km, for a valley with a town, or up to `till`; step: the closest one. */
@@ -299,6 +329,11 @@ function nearLines(reach,focus){
   for(let x=-HALF;x<HALF-1;x+=step(x))out.push(x)
   return [...out,HALF]
 }
+// A castle's "sea" also represents lakes, rivers and moats. Only add
+// breaking waves on the exposed coasts. Enclosed waters stay calm.
+const exposed=new Set(['bamburgh','dover','atlit','byblos','sidonsea','hammershus','lyngvig','sanjuan','sancristobal','morrohavana','pharos','kronborg','miramare','rhodes','stelmo'])
+export const surfOf=castle=>castle.sea?.surf??(exposed.has(castle.id)?1:0)
+
 /** The level of the largest still water of a castle and the box around it, or null. */
 function poolOf(sheets,sea,around,ground,reach){
   if(sea)return {y:sea.y,box:new T.Box3(new T.Vector3(-3000,sea.y,-3000),new T.Vector3(3000,sea.y,3000))}
@@ -354,7 +389,13 @@ export function castleStage(host,castle,buffer,{small=false,onPick,onMove,beyond
     const day=id==='day',now=daylight(id,{from:castle.home[1],usual:own||usual,hills})
     time=id;given=own
     way.set(...now.way);sun.position.set(c[0],0,c[1]).addScaledVector(way,Math.max(900,c[2]*3));sun.color.set(now.sun);sun.intensity=now.strong
-    around_.color.set(now.sky);around_.groundColor.set(now.earth);around_.intensity=now.fill
+    // Low sunlight crosses more air. Retain the preset colours at dusk and night.
+    const altitude=T.MathUtils.smoothstep(way.y,.08,.72)
+    if(day){
+      sun.color.lerp(new T.Color('#ffd39a'),.5*(1-altitude))
+      sun.intensity*=.84+.16*altitude
+    }
+    around_.color.set(now.sky);around_.groundColor.set(now.earth);around_.intensity=now.fill*(day?1.08-.08*altitude:1)
     for(const [n,colour] of [['uHigh',day&&castle.air?.[0]||now.high],['uLow',day&&castle.air?.[1]||now.low],['uGlow',now.glow],['uCloud',now.cloud],['uCloudShade',now.cloudShade]])colours[n].value.set(colour)
     light.uStars.value=now.stars;uniforms.uLamps.value=now.lit;dim.value=1-now.lit*.8;uniforms.uHaze.value.set(hazy*1.5*now.haze,now.mist*.0007,valley)
     dirty=true
@@ -417,7 +458,7 @@ void main(){gl_FragColor=vec4(firmament(normalize(v),uHigh,uLow,uGlow,uSun,uClou
     Object.assign(material,{stencilWrite:true,stencilRef:ref,stencilFunc:func,stencilFuncMask:mask,stencilWriteMask:255,stencilFail:T.KeepStencilOp,stencilZFail:T.KeepStencilOp,stencilZPass:T.ReplaceStencilOp})
     const mesh=new T.Mesh(sheet,material);mesh.renderOrder=order;mesh.frustumCulled=false;cutting.add(mesh);counted.push(mesh)
   }
-  const pool=!small&&poolOf(sheets,castle.sea,around,ground,reach)
+  const pool=poolOf(sheets,castle.sea,around,ground,reach)
   // loose:'airy' is a roof that lets the light into the hall below it.
   const meshes=sheets.map(s=>{
     const g=own(new T.BufferGeometry()),add=(name,list,width,normalized)=>g.setAttribute(name,new T.BufferAttribute(list.slice(0,s.n*width),width,normalized))
@@ -479,10 +520,16 @@ void main(){gl_FragColor=vec4(firmament(normalize(v),uHigh,uLow,uGlow,uSun,uClou
 vec2 p=vAt.xz,s=p*.045+cloud(p*.012)*2.;float swell=soft(s*vec2(1.,2.2)),chop=soft(p*vec2(.32,.62)+swell*2.),fine_=cloud(p*1.4+chop);
 vec3 up=normalize(vec3((swell-.5)*.05+(chop-.5)*.16*calm+(fine_-.5)*.2*(1.-smoothstep(30.,220.,d)),1.,(soft(s.yx+5.)-.5)*.05+(soft(p.yx*vec2(.4,.55)+9.)-.5)*.16*calm+(soft(p*2.3+3.)-.5)*.14*(1.-smoothstep(30.,220.,d))));
 vec3 ink=uTree*(.8+.16*cloud(p*.006)+.22*(swell-.5)+.3*(chop-.5)*calm);
-float glance=.04+.96*pow(1.-max(dot(eye,up),0.),4.5);vec3 back=reflect(-eye,up);
+float coast=bankAt(vAt,1.6+swell*2.7),lace=smoothstep(.5,.82,fine_*.6+chop*.4)*coast*calm*uSurf;
+up=normalize(mix(vec3(0.,1.,0.),up,.46+.54*uSurf));
+ink=mix(ink,ink*mix(vec3(.66,.81,.77),vec3(.74,1.14,1.04),uSurf),coast*.7);
+ink=mix(ink,vec3(.63,.71,.67),lace*.53);
+float glance=(.055+.89*pow(1.-clamp(dot(eye,up),0.,1.),4.5))*(1.-lace*.66);vec3 back=reflect(-eye,up);
 ink=glaze(ink,vec3(0.),min(.85,glance));
-float glow=max(dot(back,uSun),0.),near_=1.-smoothstep(60.,260.,d);ink+=vec3(1.,.9,.72)*(pow(glow,40.)*.09+pow(glow,260.)*near_*smoothstep(.5,.8,soft(p*3.1))*1.2)*(1.-uLamps);bend+=up-vec3(0.,1.,0.);`,after:wave}))
-    water.onBeforeCompile=(old=>s=>{old(s);s.uniforms.uTree={value:new T.Color(castle.sea.ink||'#3f6470')};s.fragmentShader=s.fragmentShader.replace('#include <common>','#include <common>\nuniform vec3 uTree;')})(water.onBeforeCompile);water.customProgramCacheKey=()=>'sea'+(castle.fade?'f':'')
+float glow=max(dot(back,uSun),0.),near_=1.-smoothstep(60.,260.,d);
+if(glow>.88)ink+=vec3(1.,.9,.72)*(pow(glow,40.)*.09+pow(glow,260.)*near_*smoothstep(.5,.8,soft(p*3.1))*1.2)*(1.-uLamps)*getShadowMask();
+bend+=up-vec3(0.,1.,0.);`,after:wave}))
+    water.onBeforeCompile=(old=>s=>{old(s);s.uniforms.uSurf={value:surfOf(castle)};s.uniforms.uTree={value:new T.Color(castle.sea.ink||'#3f6470')};s.fragmentShader=s.fragmentShader.replace('#include <common>','#include <common>\nuniform vec3 uTree;uniform float uSurf;')})(water.onBeforeCompile);water.customProgramCacheKey=()=>'sea'+(castle.fade?'f':'')
     const mesh=new T.Mesh(g,water);mesh.receiveShadow=true;mesh.frustumCulled=false;mesh.userData.sea=true;scene.add(mesh);field_.userData.sea=mesh
   }
   const depth=new T.Mesh(sheet,own(new T.MeshBasicMaterial({colorWrite:false,side:T.DoubleSide,depthFunc:T.AlwaysDepth}))),wipe=new T.Mesh(sheet,own(new T.ShaderMaterial({colorWrite:false,side:T.DoubleSide,depthFunc:T.AlwaysDepth,vertexShader:'void main(){gl_Position=vec4(sign(position.xy),1.,1.);}',fragmentShader:'void main(){gl_FragColor=vec4(0.);}'})))
@@ -522,12 +569,12 @@ float glow=max(dot(back,uSun),0.),near_=1.-smoothstep(60.,260.,d);ink+=vec3(1.,.
     }
   }
 
-  // Still water mirrors the castle: a second, smaller picture from below its surface. Phones only see the sky in it.
+  // Still water mirrors the castle: a second picture from below its surface. Keep it small on phones.
   const under=new T.PerspectiveCamera(),view_=new T.Matrix4(),seen_=new T.Frustum(),plane=new T.Plane(),low=new T.Vector4(),corner=new T.Vector4(),glance=new T.Vector3()
   function reflect_(){
     uniforms.uStill.value.z=0
-    if(!pool||section||camera.position.y-pool.y>700||!seen_.setFromProjectionMatrix(view_.multiplyMatrices(camera.projectionMatrix,camera.matrixWorldInverse)).intersectsBox(pool.box))return
-    const w=canvas.width>>1,h=canvas.height>>1
+    if(!pool||section||camera.position.y<=pool.y+.1||camera.position.y-pool.y>(small?195:700)||!seen_.setFromProjectionMatrix(view_.multiplyMatrices(camera.projectionMatrix,camera.matrixWorldInverse)).intersectsBox(pool.box))return
+    const w=Math.max(1,canvas.width>>(small?2:1)),h=Math.max(1,canvas.height>>(small?2:1))
     if(still.width!==w||still.height!==h)still.setSize(w,h)
     camera.getWorldDirection(glance)
     under.position.copy(camera.position);under.position.y=2*pool.y-camera.position.y;glance.y*=-1;under.lookAt(glance.add(under.position));under.updateMatrixWorld()

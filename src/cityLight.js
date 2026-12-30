@@ -13,9 +13,9 @@ const keys=[
   [-4,'#ff8a50',0,'#7482b6','#544a55',1.1,'#2c4577','#8d8296','#e08a5c',.8],
   [0,'#ff8a4c',1.3,'#9ba6cf','#7a6458',1.4,'#456498','#b9a9a6','#f3a468',1],
   [5,'#ffa763',4.2,'#b7bfda','#a07b5a',1.5,'#5a80b2','#d8c6b2','#f9c283',.95],
-  [14,'#ffcb90',4.1,'#c6d2ea','#9f7f5c',1.42,'#6493c8','#d9d6c8','#fbdcae',.6],
-  [30,'#ffe6c2',3.6,'#cbdcf4','#9c8763',1.42,'#6699d0',null,'#fff0d0',.25],
-  [48,'#ffefd6',3.3,'#cfe0f5','#9c8763',1.45,'#6b9cd1',null,'#fff4dc',.12]
+  [14,'#ffd3a3',3.95,'#c1d6f1','#a18a70',1.52,'#598fca','#dedbd1','#ffe0b5',.57],
+  [30,'#ffebd0',3.55,'#c4ddfa','#ad9980',1.62,'#508bcc',null,'#fff0d0',.25],
+  [48,'#fff5e5',3.2,'#c8e2ff','#b29f87',1.68,'#4685c9',null,'#fff4dc',.12]
 ]
 const mix=(a,b,t)=>a+(b-a)*t,ink=v=>new T.Color(v),clamp=v=>Math.max(0,Math.min(1,v))
 /** Where the sun stands in the middle of May, after the local hour: its height in degrees and the way to it, x east and z south. */
@@ -37,10 +37,17 @@ export function lightAt(hour,latitude,air){
     awake:h>12?clamp((25.2-h)/3.2)*.88+.12:h<4?Math.max(.05,.33-h*.09):clamp((h-3.5)/2)*.7}
 }
 
+// A fixed depth offset detached even a small roof from its shadow at street level.
+// Express both offsets in shadow texels, then convert depth to the camera's range.
+export function cityShadow(reach,resolution,depth){
+  const texel=2*reach/resolution
+  return {normalBias:texel*1.35,bias:-texel*.38/depth}
+}
+
 /** The uniforms that sky, ground and walls share. */
 export function lights(){
   const v=value=>({value})
-  return {toSun:v(new T.Vector3(-.6,.66,.45)),sunInk:v(ink('#fff')),zenith:v(ink('#fff')),edge:v(ink('#fff')),glow:v(ink('#fff')),warm:v(0),stars:v(0),lit:v(0),awake:v(0),moon:v(0),
+  return {toSun:v(new T.Vector3(-.6,.66,.45)),sunInk:v(ink('#fff')),zenith:v(ink('#fff')),edge:v(ink('#fff')),glow:v(ink('#fff')),warm:v(0),dayAir:v(0),stars:v(0),lit:v(0),awake:v(0),moon:v(0),
     below:v(null),belowAt:v(new T.Matrix4()),belowOn:v(0)}
 }
 /** Sets lamps, sky and uniforms to an hour. Returns the light. */
@@ -48,42 +55,60 @@ export function shine(uniforms,{hour,latitude,air,windows=.4,sun,bounce,hemisphe
   const l=lightAt(hour,latitude,air),seen=c=>c.clone().convertLinearToSRGB()
   sun.color.copy(l.sun);sun.intensity=l.power;hemisphere.color.copy(l.sky);hemisphere.groundColor.copy(l.ground);hemisphere.intensity=l.fill
   // Bright ground and sky across from the sun light what lies in the shade from one side, so that columns and mouldings show there.
-  if(bounce){const [x,,z]=l.way,c=Math.cos(2.2),d=Math.sin(2.2);bounce.color.copy(l.sky);bounce.intensity=l.fill*.62;bounce.position.set(x*c-z*d,.3*Math.hypot(x,z)+.05,x*d+z*c)}
+  if(bounce){const [x,,z]=l.way,c=Math.cos(2.2),d=Math.sin(2.2);bounce.color.copy(l.sky);bounce.intensity=l.fill*mix(.62,.44,clamp((l.height-5)/25));bounce.position.set(x*c-z*d,.3*Math.hypot(x,z)+.05,x*d+z*c)}
   fog.color.copy(l.edge);[fog.near,fog.far]=reach.map(v=>v*mix(.72,1,clamp((l.height+2)/32)))
   uniforms.toSun.value.set(...l.way);uniforms.sunInk.value.copy(seen(l.sun)).multiplyScalar(Math.min(1,l.power/2.4))
   // The sky is not lit, so it takes the colours as they are seen.
   uniforms.zenith.value.copy(seen(l.zenith));uniforms.edge.value.copy(seen(l.edge));uniforms.glow.value.copy(seen(l.glow))
+  uniforms.dayAir.value=.14*clamp((l.height-8)/22)
   uniforms.warm.value=l.warm;uniforms.stars.value=l.stars;uniforms.lit.value=l.lit;uniforms.moon.value=l.moon?1:0;uniforms.awake.value=windows*l.awake
   return l
 }
 
-const sharedInk='uniform vec3 toSun;uniform vec3 sunInk;uniform vec3 zenith;uniform vec3 edge;uniform vec3 glow;uniform float warm;'
+const sharedInk='uniform vec3 toSun;uniform vec3 sunInk;uniform vec3 zenith;uniform vec3 edge;uniform vec3 glow;uniform float warm;uniform float dayAir;'
 // Water mirrors the sky the more, the flatter the look on it, the sun on its waves, and near the view the city on its banks.
 // at is the place in the world; without a picture from below, belowOn is 0.
-export const water=`${sharedInk}uniform sampler2D below;uniform mat4 belowAt;uniform float belowOn;
+export const water=`
+#include <shadowmask_pars_fragment>
+${sharedInk}uniform sampler2D below;uniform mat4 belowAt;uniform float belowOn;
   vec3 mirror(vec3 ink,vec2 p,vec3 at,vec3 eye,float wet){
+    float footprint=max(fwidth(p.x),fwidth(p.y));
     if(wet<=0.)return ink;
-    float calm=clamp(1.4-.5*max(fwidth(p.x),fwidth(p.y)),0.,1.);
+    float calm=1.-smoothstep(.65,3.,footprint);
     vec2 w=p+vec2(sin(p.y*.043+p.x*.017)*9.,sin(p.x*.037-p.y*.021)*11.);
     vec2 tilt=vec2(sin(w.x*.7+sin(w.y*.31)*1.7)+sin(w.y*1.1+w.x*.4),sin(w.y*.8+sin(w.x*.27)*1.9)+sin(w.x*1.3-w.y*.5))*(.55+.45*sin(p.x*.011+sin(p.y*.017)*2.)*sin(p.y*.013))*.026*calm;
+    // Keep broad swells at distance while filtering out fine ripples.
+    tilt+=vec2(sin(w.x*.095+w.y*.05),sin(w.y*.081-w.x*.047))*.014*(1.-smoothstep(4.,24.,footprint));
     vec3 side=normalize((viewMatrix*vec4(tilt.x,1.,tilt.y,0.)).xyz),sun=(viewMatrix*vec4(toSun,0.)).xyz;
     float flat_=pow(1.-clamp(dot(side,eye),0.,1.),4.),glint=pow(max(dot(side,normalize(sun+eye)),0.),160.);
-    vec3 up_=mix(pow(edge,vec3(2.2)),pow(zenith,vec3(2.2)),.35);
+    // Reflect the sky at the actual viewing angle. Sunlight stops in the
+    // shadow of a quay or bridge, but the sky remains visible there.
+    float elevation=clamp(dot(side,eye),0.,1.);
+    vec3 up_=mix(pow(edge,vec3(2.2)),pow(zenith,vec3(2.2)),smoothstep(0.,.9,elevation));
+    if(glint>.001)glint*=getShadowMask();
+    // Light and dark bands follow the sun-facing slopes of the waves.
+    float slope=clamp(dot(tilt,toSun.xz),-.09,.09);
+    vec3 surface=ink*(1.+slope*1.35)*(.4+.6*clamp(length(sunInk),0.,1.));
     float share=.06+.8*flat_;
     if(belowOn>0.){
       vec4 q=belowAt*vec4(at,1.);vec2 uv=q.xy/q.w+tilt*vec2(.1,.22);
       vec3 seen=vec3(0.);
       for(int i=0;i<5;i++)seen+=texture2D(below,clamp(uv+vec2(tilt.y*.03,(float(i)-2.)*.0045),.002,.998)).rgb*.2;
-      up_=mix(up_,seen,belowOn);share=mix(share,.16+.76*pow(1.-clamp(dot(side,eye),0.,1.),2.2),belowOn);
+      vec2 margin=min(uv,1.-uv);
+      float coverage=belowOn*smoothstep(0.,.04,min(margin.x,margin.y));
+      up_=mix(up_,seen,coverage);share=mix(share,.16+.76*pow(1.-elevation,2.2),coverage);
     }
-    return mix(ink,mix(ink*(.4+.6*clamp(length(sunInk),0.,1.)),up_,share)+sunInk*glint*(.5+.7*warm)*calm,wet);
+    return mix(ink,mix(surface,up_,share)+pow(sunInk,vec3(2.2))*glint*(.5+.7*warm)*(.32+.68*calm),wet);
   }
 `
 // Haze takes the warm colour of the sky where one looks towards a low sun.
 export const haze=`
   #ifdef USE_FOG
     {
-      float far_=smoothstep(fogNear,fogFar,vFogDepth),to_=max(dot(normalize(-vViewPosition),(viewMatrix*vec4(toSun,0.)).xyz),0.);
+      // Light aerial perspective separates successive rooflines before the distant fog.
+      float far_=smoothstep(fogNear,fogFar,vFogDepth);
+      far_+=(1.-far_)*dayAir*smoothstep(80.,3500.,vFogDepth);
+      float to_=max(dot(normalize(-vViewPosition),(viewMatrix*vec4(toSun,0.)).xyz),0.);
       gl_FragColor.rgb=mix(gl_FragColor.rgb,mix(fogColor,glow,warm*pow(to_,5.)*.85),far_);
     }
   #endif

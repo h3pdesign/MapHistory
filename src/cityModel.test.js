@@ -26,7 +26,7 @@ import {pragueHouse,pragueKind} from './pragueHouses.js'
 import {kasselHouse,timbered} from './kasselHouses.js'
 import {frankfurt3d} from './frankfurt3d.js'
 import {unpackPark} from './kasselPark.js'
-import {unpackTown} from './cityTown.js'
+import {cityRivers,inWater,unpackTown} from './cityTown.js'
 const open=file=>readFile(new URL('../public/'+file,import.meta.url))
 const plan=JSON.parse(await open('plans/rome.json'))
 const metre=111195,wide=metre*Math.cos(41.892*Math.PI/180)
@@ -282,4 +282,26 @@ test('a building of the gallery stands in a city at its place, with the parts an
   const old=at(1700),later=at(1850)
   assert.equal(high(old),35);assert.equal(high(later),39);assert.equal(later.size,2*old.size)
   for(let i=0;i<old.count;i++){assert.ok(old.at[i*3]>=99.9&&old.at[i*3]<=104.1&&old.at[i*3+2]>=-50.1&&old.at[i*3+2]<=-45.9);assert.equal(old.colour[i*4],255)}
+})
+
+test('dated waterfronts replace only the modern channel, leaving separate ponds and islands intact',async()=>{
+  for(const [city,count,retainedRings] of [[lisbon3d,3,0],[flensburg3d,6,7]]){
+    const read=async id=>JSON.parse(await open('plans/'+id+'.json')).items
+    const base=await read(city.id),town=await read(city.id+'-town')
+    const water=[...base,...town].filter(row=>row[0]==='h'&&row[10].length).map(row=>({
+      row,kind:row[0],rank:row[1],name:row.slice(5,7),parts:areas(row[10].map(ringOf))
+    }))
+    const place=(x,y)=>[(x-12.4875)*wide,(41.892-y)*metre]
+    const rivers=cityRivers(city,water,place)
+    assert.equal(rivers.length,count)
+    for(const river of rivers)assert.ok(inWater(river.parts,...place(...city.waterAt)))
+    const other=water.find(i=>i.rank===0&&!i.name[0])
+    assert.equal(other.parts.reduce((n,p)=>n+1+p.holes.length,0),retainedRings)
+    assert.equal(inWater(other.parts,...place(...city.waterAt)),false)
+  }
+  const square=(x,y,w)=>[[x,y],[x+w,y],[x+w,y+w],[x,y+w]]
+  const river=areas([square(0,0,20),square(1,1,2),square(10,10,3)])
+  assert.equal(inWater(river,2,2),false)
+  assert.equal(inWater(river,11,11),false)
+  assert.equal(inWater(river,5,5),true)
 })

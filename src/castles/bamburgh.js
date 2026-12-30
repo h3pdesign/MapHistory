@@ -7,7 +7,10 @@ import {arc,ASHLAR,at,area,frame,grow,PAVING,PLAIN,rect,SLATE} from './kit.js'
 const STONE='#b3a593',TRIM='#c9bca8',DARK='#a89c8a',LEAD='#92989b',ROOF='#6e6f70'
 const story=(name,text)=>({item:{name,text}})
 
-function more(k,ground,p){
+function more(k,ground,p,data){
+  // The North Sea polygon ends abruptly at the survey tile. The continuous
+  // sea plane already follows the dunes, so omit only that clipped patch.
+  if(data?.around)data.around.areas=data.around.areas.filter(([kind,[ring]])=>kind!==1||!ring.some(([x,z])=>z<=-245))
   const {m,stack,flag,rampart,gun}=isles(k,ground,{stone:STONE,trim:TRIM,roof:ROOF}),{rows,loose,ledge}=m,u=k.using,{facing}=wards(k,{trim:TRIM,middle:[-10,10]})
   const crest={breast:.75,high:.8,merlon:1.4,gap:.75,thick:.45,cope:TRIM},top=[LEAD,PLAIN],walk=['#a3927e',PAVING],slit=['slit',.2,1.5,.6]
   // Windows: round ones of the keep, Tudor ones in pairs under a straight hood, tall ones of the halls with tracery.

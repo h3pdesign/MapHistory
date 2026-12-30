@@ -278,7 +278,7 @@ final class CastleCanvas: MTKView {
         if use(pipeline("castleGround",cut ? "castleGroundCut":"castleGroundInk"),deep,.back) {ground(e,painted:true)}
         if let sea=scene.plan.sea,use(pipeline("castleBare","castleSea"),deep) {
             let r:Float=12700,y=Float(sea.y),square:[Float]=[-r,y,-r,-r,y,r,r,y,r,-r,y,-r,r,y,r,r,y,-r]
-            var ink=CastleLight.ink(sea.ink)
+            var ink=SIMD4<Float>(CastleLight.ink(sea.ink),sea.surf ?? 0)
             e.setVertexBytes(square,length:square.count*4,index:1);e.setFragmentBytes(&ink,length:16,index:1)
             e.drawPrimitives(type:.triangle,vertexStart:0,vertexCount:6)
         }

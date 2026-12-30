@@ -1,8 +1,37 @@
 import {fetch} from './files.js'
-import {random} from './cityModel.js'
+import {inside,random} from './cityModel.js'
 
 // Cities whose houses stand along known streets, seen from high above with the country around them: Paris, Dresden, Lisbon, Kassel, Flensburg and Frankfurt.
 // scripts/cityhouses.py describes the files.
+
+// A water area can enclose several islands. Match the even-odd rule used to
+// paint it, including rings that were exported as separate parts.
+export function inWater(parts,x,z){
+  let wet=false
+  for(const {ring,holes} of parts){
+    if(inside(ring,x,z))wet=!wet
+    for(const hole of holes)if(inside(hole,x,z))wet=!wet
+  }
+  return wet
+}
+
+export function cityRivers(city,items,place){
+  const water=items.filter(i=>i.kind==='h'&&i.parts.length)
+  const rivers=water.filter(i=>i.name[0]===(city.water??'Tiber')&&
+    (city.riverRank!=null?i.rank===city.riverRank:city.water!==''||i.rank===0))
+  // Lisbon and Flensburg have dated waterfronts in the town file. The base
+  // plan also carries present-day water. Remove only the part containing the
+  // named channel, retaining all other lakes, ponds and dated features.
+  if(rivers.length>1&&city.water&&city.waterAt){
+    const point=place(...city.waterAt)
+    if(rivers.every(i=>inWater(i.parts,...point))){
+      for(const i of water)if(!i.name[0]&&i.rank===0&&i.row[2]==null&&i.row[3]==null){
+        i.parts=i.parts.filter(p=>!inside(p.ring,...point))
+      }
+    }
+  }
+  return rivers
+}
 
 /** The houses, trees, extra buildings and roofs of a city, and its river beyond the fine ground. */
 export async function readTown(id,city){

@@ -30,8 +30,14 @@ float soft(float2 p){float2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix
 float cloud(float2 p){return soft(p)*.5+soft(p*2.1+7.3)*.27+soft(p*4.3+1.7)*.15+soft(p*8.7+3.1)*.08;}
 float grain(float3 p,float3 n){float3 w=abs(n);w/=w.x+w.y+w.z;return cloud(p.zy)*w.x+cloud(p.xz)*w.y+cloud(p.xy)*w.z;}
 
-/// The website lets glass and water mirror the sky by the time of day, see glaze in src/castles/view.js. Here they take a fixed colour.
-static float3 glaze(float3 a,float3 b,float w) {return mix(a,b,w);}
+// The sky reflected in the windows and in still water.
+static float3 heaven(float3 d,constant Light &light,float direct) {
+    float h=max(d.y,0.f),sun=saturate(dot(d,light.sun));
+    float3 k=mix(light.low,light.high,1-exp(-h*4.2f));
+    float2 q=d.xz/(h+.16f);
+    k=mix(k,float3(1),smoothstep(.56f,.82f,cloud(q*.85f+3))*smoothstep(0.f,.12f,h)*.55f);
+    return k+float3(1,.8f,.5f)*(pow(sun,9.f)*.12f+pow(sun,260.f)*.32f*direct);
+}
 
 static float3 display(float3 c) {return select(pow(max(c,.0031308f),1/2.4f)*1.055f-.055f,c*12.92f,c<=.0031308f);}
 /// The tone mapping of three.js, ACES as fitted by Stephen Hill.
@@ -51,11 +57,34 @@ static float seen(float3 at,float3 side,constant Light &light,depth2d<float> sha
     return sum/4;
 }
 /// Sun and sky on a surface, then the haze between it and the eye.
-static float4 finished(float3 ink,float air,float3 side,float3 flatly,float3 at,constant Light &light,depth2d<float> shade) {
-    const float3 sky=float3(.5520f,.6514f,.7605f)*2.1f,earth=float3(.3916f,.3005f,.1946f)*2.1f,warm=float3(1,.8714f,.6724f)*3.1f;
+static float4 finished(float3 ink,float air,float3 side,float3 flatly,float3 at,constant Light &light,depth2d<float> shade,float shine,texture2d<float> heights) {
+    float elevation=smoothstep(.08f,.72f,light.sun.y);
+    float3 sky=float3(.451f,.597f,.823f),earth=float3(.352f,.262f,.15f);
+    float3 warm=mix(float3(1,.748f,.468f),float3(1,.839f,.591f),elevation)*(3.02f+.58f*elevation);
     float facing=saturate(dot(side,light.sun));
-    if(facing>0) facing*=seen(at,flatly,light,shade);
-    float3 colour=ink/M_PI_F*(mix(earth,sky,side.y*.5f+.5f)*air+warm*facing*mix(.8f,1.f,air));
+    float direct=facing>0 ? seen(at,flatly,light,shade):0;
+    float3 colour=ink/M_PI_F*(mix(earth,sky,side.y*.5f+.5f)*air*(1.89f-.14f*elevation)+warm*facing*direct*mix(.8f,1.f,air));
+    if(shine>0){
+        float3 back=reflect(normalize(at-light.eye),side);
+        float3 env=back.y<-.05f ? light.low*.22f:heaven(back,light,direct);
+        float glint=pow(saturate(dot(back,light.sun)),320.f)*direct;
+        // The existing height map gives a blurred reflection of nearer
+        // walls and banks without a second 3D pass on the TV.
+        if(flatly.y>.92f && back.y>0 && back.y<.92f){
+            float cover=0;
+            for(int i=0;i<7;i++){
+                float walk=2.f*exp2(float(i));
+                float3 q=at+back*walk;
+                float2 uv=(q.xz-light.field.xy)/light.field.zw+.5f;
+                if(any(uv<0.f)||any(uv>1.f))break;
+                float rise=heights.sample(smooth,uv,level(.55f*float(i))).r-q.y;
+                cover=max(cover,smoothstep(.15f,.7f+walk*.04f,rise));
+            }
+            env=mix(env,light.rock*(.28f+.42f*air),cover*.84f);
+            glint*=1-cover;
+        }
+        colour=mix(colour,env*(.23f+.77f*air)+warm*glint*.52f,saturate(shine));
+    }
     float far=dot(at-light.eye,normalize(float3(light.view[0].w,light.view[1].w,light.view[2].w)))*light.haze;
     return float4(mix(toned(colour,light.bright),display(light.low),1-exp(-far*far)),1);
 }
@@ -69,7 +98,22 @@ struct Painter {
     float4 vInk;
     float2 vWall;
     float3 bend,colour;
-    float air;
+    float air,shine;
+    float3 glaze(float3 ink,float3 tint,float weight) {
+        shine=weight;
+        return ink;
+    }
+// A shore is where the surrounding relief rises above this sheet of
+// water. The same field includes the edges of quays and retaining walls.
+float bankAt(float3 p,float reach){
+  float2 spot=(p.xz-light.field.xy)/light.field.zw*float2(1.,1.)+.5;
+  float edge_=max(abs(spot.x-.5),abs(spot.y-.5));
+  if(edge_>=.5)return 0.;
+  float2 dx=float2(reach/light.field.z,0.),dz=float2(0.,reach/light.field.w);
+  float nearX=max(heights.sample(smooth,spot+dx,level(0.f)).r,heights.sample(smooth,spot-dx,level(0.f)).r);
+  float nearZ=max(heights.sample(smooth,spot+dz,level(0.f)).r,heights.sample(smooth,spot-dz,level(0.f)).r);
+  return (1.-smoothstep(.46,.5,edge_))*smoothstep(.06,.68,max(nearX,nearZ)-p.y);
+}
 float open(float3 p,float3 n){
   float shut=0.;float2 rim=abs(p.xz-light.field.xy)/light.field.zw*2.;float fade=1.-smoothstep(.75,.98,max(rim.x,rim.y));if(fade<=0.)return 1.;
   // The horizon in six directions; a wall sees only what lies before it.
@@ -94,7 +138,6 @@ if(kind<2.5||kind==7.||kind==8.){
   float tall=kind==7.?.09:kind==2.?.27:kind==8.?.62:.43,long_=kind==7.?.28:kind==2.?.44:kind==8.?.78:.86,joint=kind==7.?.012:kind==2.?.03:.017;
   float row=floor(vWall.y/tall),jump=hash(float2(row,kind)),wise=long_*(.8+.5*hash(float2(row,3.)));
   float x=vWall.x/wise+jump*7.,col=floor(x);float2 cell=float2(fract(x)*wise,fract(vWall.y/tall)*tall);
-  float shift=hash(float2(col,row))*.3*wise;
   float2 edge=min(cell,float2(wise,tall)-cell);float d=min(edge.x,edge.y);
   float line=1.-smoothstep(joint*.5,joint*.5+max(joint*.8,wide*1.2),d);line*=min(1.,joint*1.6/max(wide,joint*.6));
   float tone=hash(float2(col+row*17.,row));
@@ -215,9 +258,18 @@ else if(kind==16.){
   // Slow swell, short waves and the sky at a low angle; far off the waves lie flat, so that nothing flickers.
   float2 p=vAt.xz;float3 eye=light.eye-vAt;float d=length(eye),calm=1.-smoothstep(90.,700.,d),swell=soft(p*float2(.05,.09)+cloud(p*.013)*2.),chop=soft(p*float2(.34,.6)+swell*2.),w=cloud(p*1.3);
   ink*=.8+.2*cloud(p*.008)+.24*(swell-.5)+(.4*(chop-.5)+.3*(w-.5))*calm;
-  ink=glaze(ink,float3(.44,.55,.61),min(.7,.03+.95*pow(1.-max(eye.y/d,0.),4.4))*(.8+.4*(chop*calm+swell*(1.-calm))));
-  bend+=float3(w+chop-1.,0.,soft(p.yx*1.7)-.5)*.3*calm;
+  float bank=bankAt(vAt,.8+.85*swell);
+  ink=mix(ink,ink*float3(.63,.78,.67),bank*(.6+.4*chop));
+  bend+=float3(w+chop-1.,0.,soft(p.yx*1.7)-.5)*.19*calm*(1.-bank*.45);
+  float glance=1.-clamp(dot(eye/max(d,.01),normalize(face+bend*.35)),0.,1.);
+  ink=glaze(ink,float3(.44,.55,.61),(.075+.78*pow(glance,4.2))*(1.-bank*.22));
 }
+        if(kind==15. || kind==17.){
+            float pane=kind==15. ? 1.f:shine;
+            float grazing=1.f-saturate(dot(normalize(light.eye-vAt),face));
+            shine=(.16f+.75f*pow(grazing,4.f))*pane;
+            if(kind==15. && vInk.r>.95f && vInk.b<.4f)shine=0;
+        }
         colour=ink;
     }
     void ground() {
@@ -234,17 +286,32 @@ float grove=smoothstep(.56,.7,cloud(vAt.xz*.006+9.)*.7+soft(vAt.xz*.05)*.3)*smoo
 float2 near_=vAt.xz-light.middle;float4 lies=light.around>0.&&max(abs(near_.x),abs(near_.y))<light.around*.5?plan.sample(smooth,near_/light.around*float2(1.,1.)+.5):in_>0.?wide.sample(smooth,(vAt.xz-light.frame.xy)/light.frame.zw*float2(1.,1.)+.5):float4(0.);
 ink=mix(ink,light.tree*(.55+.5*mid),lies.b*.85*(1.-rocks));
 ink=mix(ink,light.path*(.8+.3*fine)*(.88+.24*mid),smoothstep(.35,.65,lies.r+(fine-.5)*.2)*.92);
-float wet=smoothstep(.4,.6,lies.g)*(1.-smoothstep(.1,.25,steep));
+// Keep the surveyed bank in place. Vary only the damp soil at its margin.
+float footprint=max(.07,fwidth(lies.g)*.55),margin=lies.g+(fine-.5)*.12;
+float wet=smoothstep(.5-footprint,.5+footprint,margin)*(1.-smoothstep(.1,.25,steep));
+float bank=smoothstep(.03,.35,lies.g)*(1.-smoothstep(.56,.94,lies.g));
+ink=mix(ink,mix(light.soil*.62,light.grass*.76,smoothstep(.32,.68,mid)),bank*(1.-rocks)*.8);
 air=mix(1.,air,.6);ink*=.78+.44*fine;
-if(wet>0.){float glance=pow(1.-max(normalize(light.eye-vAt).y,0.),4.);ink=mix(ink,light.water*(.8+.4*mid),wet);ink=glaze(ink,float3(.55,.66,.74),glance*.8*wet);}
+if(wet>0.){
+  float glance=1.-clamp(normalize(light.eye-vAt).y,0.,1.);
+  float contact=max(bank,bankAt(vAt,.75+mid));
+  ink=mix(ink,light.water*(.8+.4*mid)*mix(float3(1.),float3(.66,.8,.68),contact),wet);
+  ink=glaze(ink,float3(.55,.66,.74),(.068+.77*pow(glance,4.))*wet*(1.-.3*contact));
+}
 bend+=(1.-wet*.8)*float3(soft(vAt.xz*2.3)-.5,0.,soft(vAt.zx*2.1+4.)-.5)*.5*(1.-smoothstep(40.,260.,length(vAt-light.eye)));
         colour=ink;
     }
-    void sea(float3 deep) {
+    void sea(float3 deep,float surf) {
         air=open(vAt,float3(0,1,0));
-        float w=cloud(vAt.xz*.35f),l=cloud(vAt.xz*.02f),glance=pow(1-max(normalize(light.eye-vAt).y,0.f),4.f);
-        bend=float3(soft(vAt.xz*.9f)-.5f,0,soft(vAt.zx*1.1f+3)-.5f)*.16f*(1-smoothstep(60.f,700.f,length(vAt-light.eye)));
-        colour=mix(deep*(.8f+.4f*l),float3(.55f,.66f,.74f),glance*.8f+w*.05f);
+        float w=cloud(vAt.xz*.35f),l=cloud(vAt.xz*.02f);
+        float calm=1-smoothstep(90.f,720.f,length(vAt-light.eye));
+        bend=float3(soft(vAt.xz*.9f)-.5f,0,soft(vAt.zx*1.1f+3)-.5f)*.16f*calm*(.46f+.54f*surf);
+        float coast=bankAt(vAt,1.6f+l*2.7f);
+        float lace=smoothstep(.5f,.82f,w*.6f+soft(vAt.xz*1.4f)*.4f)*coast*calm*surf;
+        float glance=1-saturate(dot(normalize(light.eye-vAt),normalize(float3(0,1,0)+bend)));
+        shine=(.055f+.89f*pow(glance,4.5f))*(1-lace*.66f);
+        colour=deep*(.8f+.4f*l)*mix(float3(1),mix(float3(.66f,.81f,.77f),float3(.74f,1.14f,1.04f),surf),coast*.7f);
+        colour=mix(colour,float3(.63f,.71f,.67f),lace*.53f);
     }
 };
 
@@ -286,11 +353,11 @@ fragment void castleShadeCut(Bare in [[stage_in]],constant Light &light [[buffer
 fragment float castleHeight(Bare in [[stage_in]]) {return in.at.y;}
 
 static float4 stone(Stone in,bool front,bool room,constant Light &light,depth2d<float> shade,texture2d<float> heights) {
-    Painter p{light,heights,heights,heights,in.at,in.side,in.ink,in.wall,float3(0),float3(0),1};
+    Painter p{light,heights,heights,heights,in.at,in.side,in.ink,in.wall,float3(0),float3(0),1,0};
     p.stone(room);
     float3 side=normalize(in.side);
     if(!front) side=-side;
-    return finished(p.colour,p.air,normalize(side+p.bend),side,in.at,light,shade);
+    return finished(p.colour,p.air,normalize(side+p.bend),side,in.at,light,shade,p.shine,heights);
 }
 fragment float4 castleStoneInk(Stone in [[stage_in]],constant Light &light [[buffer(0)]],depth2d<float> shade [[texture(0)]],texture2d<float> heights [[texture(1)]]) {return stone(in,true,false,light,shade,heights);}
 fragment float4 castleStoneCut(Stone in [[stage_in]],constant Light &light [[buffer(0)]],depth2d<float> shade [[texture(0)]],texture2d<float> heights [[texture(1)]]) {
@@ -307,10 +374,10 @@ vertex Ground castleGround(uint id [[vertex_id]],constant Light &light [[buffer(
     return {light.view*float4(float3(at[id]),1),at[id],side[id]};
 }
 static float4 ground(Ground in,constant Light &light,depth2d<float> shade,texture2d<float> heights,texture2d<float> plan,texture2d<float> wide) {
-    Painter p{light,heights,plan,wide,in.at,in.side,float4(0),float2(0),float3(0),float3(0),1};
+    Painter p{light,heights,plan,wide,in.at,in.side,float4(0),float2(0),float3(0),float3(0),1,0};
     p.ground();
     float3 side=normalize(in.side);
-    return finished(p.colour,p.air,normalize(side+p.bend),side,in.at,light,shade);
+    return finished(p.colour,p.air,normalize(side+p.bend),side,in.at,light,shade,p.shine,heights);
 }
 fragment float4 castleGroundInk(Ground in [[stage_in]],constant Light &light [[buffer(0)]],depth2d<float> shade [[texture(0)]],texture2d<float> heights [[texture(1)]],texture2d<float> plan [[texture(2)]],texture2d<float> wide [[texture(3)]]) {return ground(in,light,shade,heights,plan,wide);}
 fragment float4 castleGroundCut(Ground in [[stage_in]],constant Light &light [[buffer(0)]],depth2d<float> shade [[texture(0)]],texture2d<float> heights [[texture(1)]],texture2d<float> plan [[texture(2)]],texture2d<float> wide [[texture(3)]]) {
@@ -318,11 +385,11 @@ fragment float4 castleGroundCut(Ground in [[stage_in]],constant Light &light [[b
     return ground(in,light,shade,heights,plan,wide);
 }
 /// The sea around a castle.
-fragment float4 castleSea(Bare in [[stage_in]],constant Light &light [[buffer(0)]],constant float3 &ink [[buffer(1)]],depth2d<float> shade [[texture(0)]],texture2d<float> heights [[texture(1)]]) {
+fragment float4 castleSea(Bare in [[stage_in]],constant Light &light [[buffer(0)]],constant float4 &ink [[buffer(1)]],depth2d<float> shade [[texture(0)]],texture2d<float> heights [[texture(1)]]) {
     if(gone(in.at,light)) discard_fragment();
-    Painter p{light,heights,heights,heights,in.at,float3(0,1,0),float4(0),float2(0),float3(0),float3(0),1};
-    p.sea(ink);
-    return finished(p.colour,p.air,normalize(float3(0,1,0)+p.bend),float3(0,1,0),in.at,light,shade);
+    Painter p{light,heights,heights,heights,in.at,float3(0,1,0),float4(0),float2(0),float3(0),float3(0),1,0};
+    p.sea(ink.xyz,ink.w);
+    return finished(p.colour,p.air,normalize(float3(0,1,0)+p.bend),float3(0,1,0),in.at,light,shade,p.shine,heights);
 }
 
 /// The sky lies behind everything on one large triangle.
@@ -333,13 +400,7 @@ vertex Air castleSky(uint id [[vertex_id]],constant float4x4 &back [[buffer(0)]]
     return {float4(at,1,1),far.xyz/far.w-light.eye};
 }
 fragment float4 castleSkyInk(Air in [[stage_in]],constant Light &light [[buffer(0)]]) {
-    float3 d=normalize(in.way);
-    float h=max(d.y,0.f);
-    float3 k=mix(light.low,light.high,1-exp(-h*4.2f));
-    float2 q=d.xz/(h+.16f);
-    k=mix(k,float3(1),smoothstep(.56f,.82f,cloud(q*.85f+3))*smoothstep(0.f,.12f,h)*.55f);
-    k+=float3(1,.8f,.5f)*pow(max(dot(d,light.sun),0.f),9.f)*.12f;
-    return float4(display(k),1);
+    return float4(display(heaven(normalize(in.way),light,1.f)),1);
 }
 
 /// What a cut goes through: stone or earth, hatched.
