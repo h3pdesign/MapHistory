@@ -30,7 +30,7 @@ struct BodyWing: View {
                         FilledPicture(file:"biology/body.webp",size:900).frame(width:620,height:400).clipped()
                         VStack(alignment:.leading,spacing:14) {
                             Text(tr("The human body in layers","Der menschliche Körper in Schichten")).font(.story(40))
-                            Text(tr("Switch skin, muscles, bones, organs, blood and brain on and off, and choose a part to learn what it does. The heart beats and the lungs breathe.","Schalten Sie Haut, Muskeln, Knochen, Organe, Blut und Gehirn ein und aus und wählen Sie einen Teil, um zu erfahren, was er tut. Das Herz schlägt, die Lunge atmet.")).font(.system(size:25)).lineSpacing(4).foregroundStyle(Color.quiet)
+                            Text(tr("Explore sections and layers, bend the elbows and knees, or follow circulation, breathing and digestion. Select a part for its Latin name and function.","Erkunden Sie Schnitte und Schichten, beugen Sie Ellenbogen und Knie oder verfolgen Sie Kreislauf, Atmung und Verdauung. Wählen Sie einen Teil für seinen lateinischen Namen und seine Funktion.")).font(.system(size:25)).lineSpacing(4).foregroundStyle(Color.quiet)
                             Label(tr("Look inside","Hineinsehen"),systemImage:"figure.stand").font(.system(size:25,weight:.semibold)).foregroundStyle(Color.accent)
                         }.multilineTextAlignment(.leading).padding(40).frame(maxWidth:.infinity,alignment:.leading)
                     }

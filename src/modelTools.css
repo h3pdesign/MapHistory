@@ -18,3 +18,14 @@
 /* On a phone the name of the engine stands at the top, clear of the model. */
 @media(max-width:560px){.gunTools{top:12px;flex-wrap:wrap-reverse;align-content:space-between}.gunTools small{order:1;flex-basis:100%;margin:0 48px 0 0;padding:0 4px;background:none}.gunTools :is(.showFinds,.lookInside)>span{display:none}}
 @media(prefers-reduced-motion:reduce){.gunTools .runMotor[aria-pressed=true] svg{animation:none}}
+
+.museumInspect,.museumRuler{position:absolute;z-index:5;inset:10px auto auto 10px;color:#eff8ff;font:500 13px/1.35 system-ui;text-align:left}
+.museumInspect{max-width:calc(100% - 60px);max-height:calc(100% - 20px);overflow:auto;overscroll-behavior:contain;border-radius:17px;background:#102338d9;backdrop-filter:blur(16px);box-shadow:inset 0 0 0 1px #ffffff38,0 3px 14px #0002}
+.museumInspect summary{padding:8px 13px;cursor:pointer}
+.museumInspect>div{display:grid;gap:8px;padding:4px 12px 12px;width:226px;max-width:100%;box-sizing:border-box}
+.museumInspect label:not([hidden]){display:flex;align-items:center;justify-content:space-between;gap:5px}
+.museumInspect input[type=range],.museumInspect select{width:53%;min-width:0;margin:0}
+.museumInspect button,.museumInspect select,.museumRuler button,.museumRuler output{font:inherit;border:1px solid #ffffff36;color:#fff;background:#254662;border-radius:12px;padding:5px}
+.museumRuler{inset:0;cursor:crosshair;touch-action:none;text-align:center;padding:8px}
+.museumRuler i{background:#ffbf59;height:3px;position:absolute;transform-origin:left center;pointer-events:none}
+.museumRuler output{pointer-events:none}

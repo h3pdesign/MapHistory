@@ -313,7 +313,7 @@ for(const line of past){
 }
 for(const [id,{rows}] of told)history[id]=history[id]?[...history[id].filter(r=>!rows.some(o=>o[0]===r[0])),...rows].sort((a,b)=>a[0]<b[0]?-1:a[0]>b[0]?1:0):rows
 for(const row of Object.values(history).flat()){if(!cited.includes(row[3]))cited.push(row[3]);row[3]=cited.indexOf(row[3])}
-const events=[],onMap={}
+const events=[],onMap={},eventShips={}
 // The events and themes of the atlas to which a ship belongs, see the first lines of data/ship-atlas.txt
 {
   const {count,pages}=JSON.parse(fs.readFileSync(new URL('../public/history/manifest.json',import.meta.url))),rows=pages.flatMap((_,i)=>JSON.parse(fs.readFileSync(new URL(`../public/history/index-${i}.json`,import.meta.url))))
@@ -338,6 +338,10 @@ const events=[],onMap={}
     }
     const mine=[...of.get(s.id)||[]],battles=(d.battles||[]).map(([id])=>fought.get(id)).filter(Boolean)
     const voyages=(d.voyages||[]).map(([,year,,,en])=>journeys.find(r=>r[0]===year&&(r[9]===en||r[9].endsWith(' · '+en)))).filter(Boolean)
+    for(const r of new Set([...mine,...battles,...voyages])){
+      const key=r[0]+' '+r[9]
+      ;(eventShips[key]??=[]).push([s.id,...s.n])
+    }
     for(const [kind,country,from,to,given] of rules)if((kind==='-'||kind===s.k)&&(country==='-'||country===s.c)&&s.y>=from&&s.y<=to)for(const mark of given)marks.add(mark)
     // U and M are Europe and the Mediterranean, the sagas and the marks of inventions say nothing about a ship.
     for(const r of [...mine,...battles,...voyages])for(const mark of r[2])if(!'UM9ŝŷ'.includes(mark))marks.add(mark)
@@ -349,6 +353,7 @@ const events=[],onMap={}
 index.sort((a,b)=>a.y-b.y||a.id.localeCompare(b.id,'en',{numeric:true}))
 fs.mkdirSync(new URL('../public/ships/',import.meta.url),{recursive:true})
 const write=(name,data)=>fs.writeFileSync(new URL('../public/ships/'+name,import.meta.url),JSON.stringify(data))
+write('../history/event-ships.json',eventShips)
 write('index.json',index);write('details.json',{ships:details,classes,battles:fleets,arms,events,onMap});write('history.json',{sources:cited.map(b=>books.get(b)),ships:history});write('models.json',Object.fromEntries([...pictures].sort()))
 console.log(`${index.length} ships, ${index.filter(s=>s.t).length} of them types, ${pictures.size} models, ${Object.keys(history).length} with a dated history`)
 if(process.argv.includes('--list'))for(const s of ships)if(s.seen.length>1||process.argv.includes('--all'))console.log(s.id,s.country,s.power,s.seen.map(x=>x[0]+':'+x[2]).join(' '))

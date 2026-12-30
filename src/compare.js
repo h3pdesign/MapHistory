@@ -12,7 +12,7 @@ import {twinOf} from './partFacts.js'
 import {bodyOf,partWords} from './partWords.js'
 import './compare.css'
 
-// Any two models of the atlas side by side at their true size.
+// Up to four models of the atlas side by side at their true size.
 const t=(en,de)=>language==='de'?de:en,of=([en,de=en])=>t(en,de)
 const normalize=s=>s.toLowerCase().normalize('NFD').replace(/\p{M}/gu,'').replaceAll('ß','ss').replaceAll('ø','o').replaceAll('æ','ae').replaceAll('ł','l').replace(/[ʻ’'“”„"]/g,'')
 const make=(tag,name='',...parts)=>{
@@ -34,16 +34,18 @@ export function createCompare(leave){
   el.innerHTML=`<header><button class="icon" data-back></button><h1></h1><div class="spacer"></div></header>
     <div class="comparePage">
       <div class="comparePair"><div></div><button class="compareSwap"></button><div></div></div>
+      <div class="compareExtra"><div></div><div></div><button class="compareAdd"></button></div>
       <div class="comparePick" role="group" hidden><div><label><input type="search"></label><div class="compareGroups" role="group"></div><button data-close></button></div><div class="compareFound"></div></div>
       <div class="compareScene"><div class="compareStage"><div class="compareView"></div><svg aria-hidden="true"></svg><div class="compareNames" aria-hidden="true"></div>
-        <p class="compareWait" role="status"></p><div class="compareRuler" aria-hidden="true"><i></i><span></span></div>
+        <input class="compareDivider" type="range" min="2" max="98" value="50" hidden><p class="compareWait" role="status"></p><div class="compareRuler" aria-hidden="true"><i></i><span></span></div>
         <div class="compareLooks" role="group"></div><button class="compareFull"></button><div class="compareNear" role="group"></div></div>
         <section class="partCard" aria-live="polite" hidden></section></div>
+      <div role="separator" aria-orientation="horizontal" tabindex="0" class="compareResize"></div>
       <div class="partKinds" role="group"></div>
       <div class="compareText"><p class="compareSay" aria-live="polite"></p><table></table><div class="compareNotes"></div><h2></h2><div class="comparePairs"></div></div>
     </div>`
   document.body.append(el)
-  const q=s=>el.querySelector(s),picker=q('.comparePick'),search=q('[type=search]'),found=q('.compareFound'),names=q('.compareNames'),lines=q('svg'),wait=q('.compareWait'),cards=[...q('.comparePair').querySelectorAll('div')]
+  const q=s=>el.querySelector(s),picker=q('.comparePick'),search=q('[type=search]'),found=q('.compareFound'),names=q('.compareNames'),lines=q('svg'),wait=q('.compareWait'),cards=[...el.querySelectorAll('.comparePair>div,.compareExtra>div')]
   musicButton(q('header'));languageButton(q('header'))
   q('[data-back]').append(createElement(ArrowLeft));q('.compareSwap').append(createElement(ArrowLeftRight));search.before(createElement(Search))
   let list=[],byId=new Map(),pair=[null,null],boxes=[null,null],parts=[[],[]],part=null,stage=null,slot=0,group='',busy=0,failed=false,mine=0
@@ -70,12 +72,43 @@ export function createCompare(leave){
   }
   document.addEventListener('fullscreenchange',()=>{if(!document.fullscreenElement&&whole()){el.classList.remove('immersive');screenLabel()}})
 
+  const divider=q('.compareDivider'),add=q('.compareAdd')
+  const handle=q('.compareResize'),viewport=q('.compareStage')
+  const resizeHeight=y=>{
+    const height=Math.round(Math.max(260,Math.min(innerHeight*.88,y)))
+    viewport.style.setProperty('--stage-height',height+'px')
+    handle.setAttribute('aria-valuenow',height)
+  }
+  handle.onpointerdown=e=>{
+    e.preventDefault();handle.setPointerCapture(e.pointerId)
+    const start=viewport.clientHeight-e.clientY
+    handle.onpointermove=event=>resizeHeight(start+event.clientY)
+  }
+  handle.onlostpointercapture=()=>{handle.onpointermove=null}
+  handle.onkeydown=e=>{
+    if(!['ArrowUp','ArrowDown'].includes(e.key))return
+    e.preventDefault();resizeHeight(viewport.clientHeight+(e.key==='ArrowUp'?-30:30))
+  }
+  handle.ondblclick=()=>viewport.style.removeProperty('--stage-height')
+  divider.oninput=()=>{stage?.divider(divider.value/100);divider.parentElement.style.setProperty('--divide',divider.value+'%')}
+  add.onclick=()=>pick(pair.length)
   function drawCards(){
+    add.hidden=pair.length>=4
+    add.textContent=t('+ Add a model','+ Modell hinzufügen')
+    add.setAttribute('aria-expanded',String(!picker.hidden&&slot===pair.length))
+    q('[data-look=split]').hidden=pair.length!==2
+    if(pair.length!==2&&stage?.at==='split')stage.view('over',true)
     cards.forEach((card,i)=>{
-      const e=pair[i],b=button('compareCard',()=>pick(i),image(e),make('span','',make('small','',i?t('Second model','Zweites Modell'):t('First model','Erstes Modell')),make('strong','',name(e)),make('span','',kindText(e))),make('em','',t('Change','Ändern')))
+      card.hidden=!pair[i]
+      if(card.hidden){card.replaceChildren();return}
+      const e=pair[i],b=button('compareCard',()=>pick(i),image(e),make('span','',make('small','',t('Model ','Modell ')+(i+1)),make('strong','',name(e)),make('span','',kindText(e))),make('em','',t('Change','Ändern')))
       b.dataset.slot=i
       b.setAttribute('aria-expanded',String(!picker.hidden&&slot===i))
       card.replaceChildren(b)
+      if(i>1){
+        const remove=button('compareRemove',()=>{picker.hidden=true;leaving();show(...pair.filter((_,index)=>index!==i))},'×')
+        remove.setAttribute('aria-label',t('Remove ','Entfernen ')+name(e));card.append(remove)
+      }
     })
   }
   function pick(i){
@@ -90,7 +123,7 @@ export function createCompare(leave){
   function shut(){
     picker.hidden=true
     drawCards()
-    cards[slot].firstChild.focus({preventScroll:true})
+    ;(cards[slot].firstChild||add).focus({preventScroll:true})
   }
   function filter(){
     const text=normalize(search.value.trim()),terms=text.split(/\s+/),rank=e=>{const n=e.names.findIndex(n=>n.startsWith(text));return text&&e.names.includes(text)?0:text&&n>=0?1:e.known||e.group!=='ships'?2:3}
@@ -100,7 +133,7 @@ export function createCompare(leave){
       picker.hidden=true
       const next=[...pair];next[slot]=e
       show(...next)
-      cards[slot].firstChild.focus({preventScroll:true})
+      ;(cards[slot].firstChild||add).focus({preventScroll:true})
     },image(e),make('strong','',name(e)),make('small','',kindText(e)))),all.length>MOST&&make('p','',t(`${figure(all.length,0)} models match. Type more of the name to find the others.`,`${figure(all.length,0)} Modelle passen. Geben Sie mehr vom Namen ein, um die übrigen zu finden.`)),!all.length&&make('p','',t('No model matches. Try another word.','Kein Modell passt dazu. Versuchen Sie es mit einem anderen Wort.'))].filter(Boolean))
     found.scrollTop=0
     for(const b of q('.compareGroups').children)b.setAttribute('aria-pressed',String(b.dataset.group===group))
@@ -108,8 +141,9 @@ export function createCompare(leave){
   // The largest measure tells how big a thing is: a ship by its length, a rocket or a man by the height.
   const words={l:['long','lang'],w:['wide','breit'],h:['high','hoch']}
   function sentence(){
-    const all=[0,1].map(measures)
-    if(!all[0]||!all[1])return ''
+    const all=pair.map((_,i)=>measures(i))
+    if(all.some(m=>!m))return ''
+    if(pair.length>2)return t('All models share one scale.','Alle Modelle haben denselben Maßstab.')
     const big=all.map((m,i)=>{const space=pair[i].group==='space',k=pair[i].group==='units'?'h':(space?['h','w','l']:['l','h','w']).reduce((a,b)=>m[b].m>m[a].m*(space?1.3:1.02)?b:a);return [k,m[k].m]}),i=big[0][1]>=big[1][1]?0:1,[a,b]=[big[i],big[1-i]],k=a[1]/b[1],times=figure(k,k<10?1:0),[x,y]=[pair[i],pair[1-i]].map(name)
     // What a soldier carries says little about his size.
     const n=pair.findIndex(e=>e.group!=='units')
@@ -122,7 +156,7 @@ export function createCompare(leave){
   }
   function drawText(){
     q('.compareSay').textContent=sentence()
-    const all=[0,1].map(measures),rows=[['l',['Length','Länge']],['w',['Width or span','Breite oder Spannweite']],['h',['Height','Höhe']]]
+    const all=pair.map((_,i)=>measures(i)),rows=[['l',['Length','Länge']],['w',['Width or span','Breite oder Spannweite']],['h',['Height','Höhe']]]
     const cell=(m,e,k)=>{
       if(!m)return make('td','','–')
       const v=m[k]
@@ -143,7 +177,7 @@ export function createCompare(leave){
   }
   // The names, the measures and the ruler lie over the picture and follow it.
   function overlay(){
-    const {metre}=stage.scale,all=[0,1].map(measures),w=names.clientWidth,h=names.clientHeight,used=[],out=[];let path='',told=false
+    const {metre}=stage.scale,all=pair.map((_,i)=>measures(i)),w=names.clientWidth,h=names.clientHeight,used=[],out=[];let path='',told=false
     const place=(text,x,y,kind,slot)=>{
       const wide=text.length*(kind==='name'?7.4:6.6)+12,high=kind==='name'?24:18
       x=Math.max(wide/2+4,Math.min(w-wide/2-4,x));y=Math.max(high/2+54,Math.min(h-high/2-4,y))
@@ -154,7 +188,8 @@ export function createCompare(leave){
       label.style.transform=`translate(${x}px,${y}px) translate(-50%,-50%)`
       out.push(label)
     }
-    const marks=stage.marks(),inside=(x,y)=>x>-20&&x<w+20&&y>-20&&y<h+20
+    divider.hidden=stage.at!=='split'
+    const marks=divider.hidden?stage.marks():[],inside=(x,y)=>x>-20&&x<w+20&&y>-20&&y<h+20
     for(const m of marks.filter(m=>m.kind==='name'))if(inside(...m.at))place(name(pair[m.slot]),m.at[0],m.at[1]-16,'name',m.slot)
     for(const m of marks){
       if(m.kind==='name')continue
@@ -213,15 +248,16 @@ export function createCompare(leave){
     wait.hidden=!busy&&!failed
     wait.textContent=failed?t('The models could not be shown here.','Die Modelle können hier nicht gezeigt werden.'):t('Building the models','Modelle werden gebaut')
   }
-  async function show(a,b){
-    const next=[a,b],changed=next.map((e,i)=>e!==pair[i]),turn=++mine
+  async function show(...next){
+    const changed=next.map((e,i)=>e!==pair[i]||!boxes[i]),turn=++mine,removed=pair.length>next.length
+    if(removed){stage?.trim(next.length);boxes.length=next.length}
     pair=next
     changed.forEach((c,i)=>{if(c)boxes[i]=null})
-    el.dispatchEvent(new CustomEvent('comparechange',{detail:`a=${encodeURIComponent(a.id)}&b=${encodeURIComponent(b.id)}`}))
+    el.dispatchEvent(new CustomEvent('comparechange',{detail:next.map((e,i)=>'abcd'[i]+'='+encodeURIComponent(e.id)).join('&')}))
     drawCards();drawText();drawNear()
-    const wanted=[0,1].filter(i=>changed[i]||!stage)
-    if(!wanted.length)return
-    parts=[[],[]];choose(null);drawParts()
+    const slots=next.map((_,i)=>i),wanted=slots.filter(i=>changed[i]||!stage)
+    if(!wanted.length&&!removed)return
+    parts=next.map(()=>[]);choose(null);drawParts()
     busy=1;failed=false;say();lines.innerHTML='';names.replaceChildren()
     try{
       const {compareStage}=await import('./compareStage.js')
@@ -229,7 +265,7 @@ export function createCompare(leave){
       const fresh=!stage
       stage??=compareStage(q('.compareView'),{changed:()=>{if(!busy)overlay()},tapped:hit=>{if(!busy)choose(hit)}})
       label()
-      for(const i of fresh?[0,1]:wanted){
+      for(const i of fresh?slots:wanted){
         // The page shows itself before each model is built.
         await new Promise(r=>setTimeout(r,30))
         if(turn!==mine||!stage)return
@@ -237,14 +273,14 @@ export function createCompare(leave){
         if(turn!==mine)return
         if(box)boxes[i]=box
       }
-      parts=[0,1].map(stage.parts)
+      parts=slots.map(stage.parts)
       busy=0;say();drawText();overlay();drawParts()
     }catch(e){
       console.warn(e)
       if(turn===mine){busy=0;failed=true;say()}
     }
   }
-  const label=()=>stage?.canvas.setAttribute('aria-label',t(`${name(pair[0])} and ${name(pair[1])} at the same scale. Turn them with the arrow keys, plus and minus bring them closer.`,`${name(pair[0])} und ${name(pair[1])} im selben Maßstab. Mit den Pfeiltasten drehen, mit Plus und Minus näher heran oder weiter weg.`))
+  const label=()=>stage?.canvas.setAttribute('aria-label',t(`${pair.map(name).join(', ')} at the same scale. Turn them with the arrow keys, plus and minus bring them closer.`,`${pair.map(name).join(', ')} im selben Maßstab. Mit den Pfeiltasten drehen, mit Plus und Minus näher heran oder weiter weg.`))
   function drawNear(){
     q('.compareNear').replaceChildren(...pair.map((e,i)=>Object.assign(button('',()=>stage?.near(i),make('span','',name(e))),{title:t(`Come close to ${name(e)}`,`Nah heran an ${name(e)}`)})))
   }
@@ -260,7 +296,9 @@ export function createCompare(leave){
     screenLabel()
     q('.compareLooks').setAttribute('aria-label',t('View','Ansicht'));q('.compareNear').setAttribute('aria-label',t('Come closer','Näher heran'))
     const zoom=(k,icon,text)=>{const b=button('',()=>stage?.zoom(k),createElement(icon));b.title=text;b.setAttribute('aria-label',text);return b}
-    q('.compareLooks').replaceChildren(...Object.entries(looks).map(([id,n])=>{const b=button('',()=>stage?.view(id),of(n));b.dataset.look=id;return b}),zoom(1.5,Plus,t('Closer','Näher')),zoom(1/1.5,Minus,t('Farther away','Weiter weg')))
+    handle.setAttribute('aria-label',t('Resize the model view','Modellansicht vergrößern oder verkleinern'))
+    divider.setAttribute('aria-label',t('Slide to compare','Zum Vergleichen schieben'))
+    q('.compareLooks').replaceChildren(...Object.entries({...looks,split:['Split','Teilen']}).map(([id,n])=>{const b=button('',()=>stage?.view(id),of(n));b.dataset.look=id;return b}),zoom(1.5,Plus,t('Closer','Näher')),zoom(1/1.5,Minus,t('Farther away','Weiter weg')))
     q('.comparePairs').replaceChildren(...pairs.map(ids=>ids.map(id=>byId.get(id))).map(([a,b])=>button('',()=>{leaving();show(a,b);q('.comparePage').scrollTo({top:0})},make('span','',image(a),image(b)),make('strong','',t(`${name(a)} and ${name(b)}`,`${name(a)} und ${name(b)}`)))))
     if(!pair[0])return
     drawCards();drawNear();drawText();label();say();drawParts()
@@ -278,7 +316,7 @@ export function createCompare(leave){
   }).catch(e=>{loading=null;throw e})
   search.oninput=filter
   q('[data-close]').onclick=shut
-  q('.compareSwap').onclick=()=>show(pair[1],pair[0])
+  q('.compareSwap').onclick=()=>show(pair[1],pair[0],...pair.slice(2))
   q('[data-back]').onclick=()=>leave()
   el.addEventListener('cancel',e=>{
     if(e.target!==el||picker.hidden&&!part&&!whole())return
@@ -297,7 +335,7 @@ export function createCompare(leave){
     // One model alone meets the other one of the first pair, a small thing the large one and a large thing the small one.
     picker.hidden=true
     if(a&&!b)show(a,(a.size.l||0)>100||a===first[1]?first[0]:first[1])
-    else show(a||pair[0]||first[0],b||pair[1]||first[1])
+    else show(a||pair[0]||first[0],b||pair[1]||first[1],...['c','d'].map(key=>byId.get(query.get(key))).filter(Boolean))
   }
   return el
 }

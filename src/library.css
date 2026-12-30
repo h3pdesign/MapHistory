@@ -1,0 +1,15 @@
+#studyLibrary,#journeyGuide{background:var(--surface);color:var(--ink);border:1px solid var(--line);border-radius:18px;padding:20px;box-shadow:0 12px 50px #0003;width:min(620px,94vw);max-height:80dvh;overflow:auto;overflow-wrap:anywhere}
+#studyLibrary::backdrop{background:#12131466}
+#studyLibrary header{display:flex;justify-content:space-between;align-items:center}
+#studyLibrary h2{font:28px var(--serif);margin:0}
+#studyLibrary section,#studyLibrary article{margin-top:12px;border-top:1px solid var(--line);padding-top:10px}
+#studyLibrary :is(input,textarea){display:block;width:100%;margin:8px 0;padding:10px;border:1px solid var(--line);border-radius:8px;background:var(--page);color:inherit;font:inherit}
+#studyLibrary canvas{display:block;width:100%;background:#fffcf4;touch-action:none}
+#studyLibrary article canvas{width:150px;touch-action:auto}
+#studyLibrary p{white-space:pre-wrap}
+#studyLibrary button,#journeyGuide button{margin:3px;height:auto;min-height:36px;white-space:normal}
+#journeyGuide{position:fixed;inset:auto 0 max(90px,env(safe-area-inset-bottom)) 0;margin:auto;padding:12px;text-align:center;max-height:40dvh}
+#journeyGuide p{margin:0 0 6px}
+#studyLibrary input[type=checkbox]{display:inline;width:auto;margin-right:8px}
+#studyLibrary button,#journeyGuide button{border:1px solid var(--line);border-radius:12px;padding:8px 12px;background:var(--page);color:inherit}
+#studyLibrary button:hover,#journeyGuide button:hover{border-color:var(--accent);color:var(--accent)}

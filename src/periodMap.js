@@ -125,7 +125,7 @@ export function periodMap(draw,{maps,prepare,release}){
           layer.load().then(draw).catch(()=>armies.delete(map.id))
         }
       }
-      if(layer)list.push([layer,{...view,years,together:true,floor,theme:map,roads:null}])
+      if(layer)list.push([layer,{...view,years,together:true,floor,theme:map,roads:null,noRoutes:view.noRoutes||view.lensRoutes?.includes(map.routes)}])
     }
     share(list,view.years[1],scale)
     drawn=list.filter(([,{theme}])=>layers.has(theme.id)).map(([,{theme}])=>theme)
@@ -180,6 +180,19 @@ export function periodMap(draw,{maps,prepare,release}){
     ctx.textBaseline='middle';ctx.textAlign='left';ctx.lineJoin='round'
     for(const row of trips){
       const course=journeys.get(row.id)||[],near=course.filter(seen)
+      if(view.ship){
+        const water=near.filter(p=>p.mode==='sea'||p.mode==='river'),piece=water[Math.floor(water.length/2)]
+        if(piece){
+          const v=piece[view.globe?'round':'flat']
+          place(v,Math.floor(v.length/6)*3,at)
+          const [x,y,z]=at,box=[x-18,y-25,x+18,y+6]
+          if(z>.05&&x>=0&&x<w&&y>=0&&y<h&&free(taken,box)){
+            view.ship(row,piece.mode,x,y)
+            taken.push(box)
+            tappable(view,row.about,{box})
+          }
+        }
+      }
       if(!near.length||writeAlong(ctx,view,taken,trail(course,place,view.globe,size),row.about)||!beside)continue
       ctx.font='italic 600 11.5px Georgia,"Times New Roman",serif'
       const text=row[language],wide=ctx.measureText(text).width

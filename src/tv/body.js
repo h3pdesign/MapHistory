@@ -2,6 +2,7 @@
 // The app reads the measured shapes itself, see TV/Creature.swift. Here is said what is to be seen, in which colour, and what beats and breathes.
 import * as T from 'three'
 import {anterior,closed,forms,layers,parts} from '../biology/anatomy.js'
+import {cycles,flexion,latin,lesson,lessonLayers,palettes,section,sections,studyColour} from '../biology/study.js'
 import {tint} from '../biology/body.js'
 import {say} from '../labs/bench.js'
 import {flush} from './canvas.js'
@@ -22,7 +23,7 @@ export function openBody(id,title,sub,first){
     const fits=layer=>forms.find(f=>f.layer===layer)?.id||form
     const on=new Set(['skin','bones','organs','blood']),loaded=new Set,name=plate(title,sub)
     const {off,facts}=pedestal(new T.Box3().setFromArray([...whole.slice(0,3),0,0,0,0,0,0,...whole.slice(3)]),{look:[24,4,1],skin:[]})
-    live={rows,form,on,off,facts:null,chosen:'',time:0,numbers:new Float32Array(rows.length*EACH),before:null}
+    live={rows,form,on,off,opacity:{},elbow:0,knee:0,depth:50,plane:'off',cycle:'rest',facts:null,chosen:'',time:0,numbers:new Float32Array(rows.length*EACH),before:null}
     flush();show('plate',name)
     /** Brings what is newly to be seen, and draws the shadow anew. */
     const dress=first=>{
@@ -37,8 +38,8 @@ export function openBody(id,title,sub,first){
     }
     const tell=()=>{
       const own=parts.find(p=>p.id===live.chosen),alone=on.size===1&&layers.find(l=>on.has(l.id)),{name,text}=own||alone||{name:['Look inside','Hineinsehen'],text:['Switch the layers on and off, and choose a part to learn what it does. The heart beats and the lungs breathe.','Schalten Sie Schichten ein und aus und wählen Sie einen Teil, um zu erfahren, was er tut. Das Herz schlägt, die Lunge atmet.']}
-      bench.tell(of(name)+'\n'+of(text))
-      layers.forEach(({id},i)=>{switches.keys[i].setAttribute('aria-pressed',String(on.has(id)));switches.keys[i].hidden=fits(id)!==form;lists[i].box.hidden=!on.has(id);
+      bench.tell(of(name)+(own?' · '+latin[own.id]:'')+'\n'+of(text))
+      layers.forEach(({id},i)=>{switches.keys[i].setAttribute('aria-pressed',String(on.has(id)));switches.keys[i].hidden=fits(id)!==form;lists[i].box.hidden=!on.has(id);sliders[i].input.parentNode.hidden=!on.has(id);
         parts.filter(p=>p.layer===id&&(bodies.man.has(p.id)||bodies.woman.has(p.id))).forEach((p,k)=>{lists[i].keys[k].hidden=!found.has(p.id)});lists[i].set(live.chosen)})
       away.hidden=!live.chosen;shapes.set(form);full.setAttribute('aria-pressed',String(skinOnly()))
     }
@@ -84,6 +85,41 @@ export function openBody(id,title,sub,first){
         dress();pick(id,true)
       })
     }
+    const choices=(label,items,act)=>bench.choice(label,items.map(([id,...name])=>[id,of(name)]),items[0][0],act)
+    choices(say('Colour','Farbe'),palettes,mode=>{
+      for(const row of rows)row.colour.set(studyColour(mode,row.id,row.layer,tint[row.id]||layers.find(l=>l.id===row.layer).colour))
+    })
+    const reveal=ids=>{
+      on.clear();for(const id of ids)on.add(id)
+      live.chosen='';live.isolated=false
+      dress();tell()
+    }
+    const aim=(angle,elevation,zoom=1,height=.825)=>{live.aim=[off[0],height+off[1],.096+off[2],zoom,angle,elevation]}
+    choices(say('Section','Schnitt'),sections,id=>{
+      live.plane=id
+      const plane=section(id,live.depth)
+      depth.input.parentNode.hidden=!plane
+      if(plane)aim(plane.angle,plane.elevation,plane.axis===1?2:1,plane.axis===1?plane.d:.825)
+      else live.aim=[]
+    })
+    const depth=bench.slider(say('Slice position','Schnittlage'),{min:0,max:100,value:50,show:v=>v+'%'},v=>{
+      live.depth=v
+      if(live.plane==='axial')aim(0,87,2,1.65*v/100)
+    })
+    depth.input.parentNode.hidden=true
+    choices(say('Function','Funktion'),cycles,id=>{
+      live.cycle=id;live.time=0
+      if(lessonLayers[id]){reveal(lessonLayers[id]);aim(12,4,1.9,1.08)}
+      else if(id==='rest')live.aim=[]
+    })
+    for(const [key,name,max] of [['elbow',say('Elbow','Ellenbogen'),110],['knee',say('Knee','Knie'),95]]){
+      bench.slider(name,{min:0,max,value:0,step:5,show:v=>v+'°'},v=>{
+        live[key]=v
+        if(v&&(!on.has('bones')||!on.has('muscles')||live.chosen))reveal(['bones','muscles'])
+        aim(68,6)
+      })
+    }
+    const sliders=layers.map(({id,name})=>bench.slider(say('Opacity · ','Deckkraft · ')+of(name),{min:0,max:100,value:100,step:5,show:v=>v+'%'},v=>{live.opacity[id]=v/100}))
     const lists=layers.map(layer=>bench.choice(of(layer.name),parts.filter(p=>p.layer===layer.id&&(bodies.man.has(p.id)||bodies.woman.has(p.id))).map(p=>[p.id,of(p.name)]),'',pick))
     if(first&&!found.has(first)){
       const own=forms.find(f=>bodies[f.id].has(first))
@@ -98,17 +134,20 @@ export function openBody(id,title,sub,first){
 export function moveBody(past){
   if(!live)return false
   const {rows,form,on,chosen,numbers,off}=live,home=rows.find(r=>r.form===form&&r.id===chosen)?.layer
-  live.time+=past
+  if(live.cycle!=='pause')live.time+=past
+  const cue=lesson(live.cycle,live.time),plane=section(live.plane,live.depth)
+  const cut=plane?[1,6,4][plane.axis]+plane.d:0
   // Seventy beats and fourteen breaths a minute.
   const b=live.time*70/60%1,pump=Math.exp(-(((b-.18)/.09)**2)),breath=Math.sin(live.time*14/60*2*Math.PI)*.5+.5,deep=on.size>1
   const swell={heart:1-.055*pump,coronary:1-.055*pump,lungs:1+.028*breath,airway:1+.008*breath,lungarteries:1+.008*breath,lungveins:1+.008*breath},lift={diaphragm:.006,liver:.004,stomach:.004,spleen:.003}
   for(const {id,row,layer,colour,size,box,form:own} of rows){
     const o=row*EACH;if(own!==form){numbers[o+15]=-1;continue}
-    const s=swell[id]||1,mine=id===chosen||id==='coronary'&&chosen==='heart',skin=layer==='skin',veil=id==='breasts'&&!mine,ghost=veil||(closed[id]||skin&&closed[chosen]?false:skin?deep||chosen&&!mine:chosen&&!mine&&!(layer===home&&other[layer]))
+    const flash=cue?.id===id?cue.amount:0,s=(swell[id]||1)*(live.cycle==='food'?1-.035*flash:1),mine=id===chosen||id==='coronary'&&chosen==='heart',skin=layer==='skin',veil=id==='breasts'&&!mine,ghost=veil||(closed[id]||skin&&closed[chosen]?false:skin?deep||chosen&&!mine:chosen&&!mine&&!(layer===home&&other[layer]))
     numbers.fill(0,o,o+EACH)
-    if(live.isolated&&!mine||!on.has(layer)||closed[id]&&deep){numbers[o+15]=-1;continue}
+    if(live.opacity[layer]===0||live.isolated&&!mine||!on.has(layer)||closed[id]&&deep){numbers[o+15]=-1;continue}
     for(let c=0;c<3;c++){numbers[o+c*5]=s;numbers[o+c*4+3]=(box[c]+box[c+3])/2*(1-s)+off[c]-(c===1?(lift[id]||0)*breath:0)}
-    numbers.set([colour.r,colour.g,colour.b,size,...mine&&!skin?[.02,.005,.001]:[0,0,0],ghost?veil?.9:skin?.55:.38:1],o+12)
+    const glow=mine&&!skin?.025:0,alpha=(live.opacity[layer]??1)*(ghost?veil?.9:skin?.55:.38:1)
+    numbers.set([colour.r+glow+flash*.68,colour.g+flash*.31,colour.b,size,...flexion(id,live.elbow,live.knee),cut,alpha],o+12)
   }
   const {facts,aim}=live
   if(!facts&&!aim&&live.before&&numbers.every((v,i)=>v===live.before[i]))return false

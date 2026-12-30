@@ -10,7 +10,7 @@ import {onTap} from './partTap.js'
 import {sharpness} from './sharpness.js'
 import {bodyOf} from './partWords.js'
 
-// Two models side by side in metres, for src/compare.js. Each keeps the scene and the light it was made for. The camera has no perspective, so that sizes in the
+// Up to four models side by side in metres, for src/compare.js. Each keeps the scene and the light it was made for. The camera has no perspective, so that sizes in the
 // picture can be compared wherever a model stands. Nothing moves by itself: a picture is drawn only when something has changed.
 const rad=Math.PI/180,clamp=(v,a,b)=>Math.max(a,Math.min(b,v)),PERSON=1.75
 const half=new T.Matrix4().set(.5,0,0,.5,0,.5,0,.5,0,0,.5,.5,0,0,0,1)
@@ -93,7 +93,7 @@ function person(){
 }
 // The ground is a slab with a grid of metres, blue where a ship floats. It takes the shadows of both models.
 const groundVertex='varying vec3 vWorld,vNormal2;void main(){vNormal2=normal;vWorld=(modelMatrix*vec4(position,1.)).xyz;gl_Position=projectionMatrix*viewMatrix*vec4(vWorld,1.);}'
-const groundFragment=`varying vec3 vWorld,vNormal2;uniform vec3 uTop,uWall,uWater,uLine;uniform float uStep;uniform vec4 uSea[2];uniform mat4 uFrom[2];uniform sampler2D uMapA,uMapB;uniform vec2 uOn;
+const groundFragment=`varying vec3 vWorld,vNormal2;uniform vec3 uTop,uWall,uWater,uLine;uniform float uStep;uniform vec4 uSea[4];uniform mat4 uFrom[4];uniform sampler2D uMapA,uMapB,uMapC,uMapD;uniform vec4 uOn;
 float dark(sampler2D map,mat4 from){
   vec3 p=(from*vec4(vWorld.x,0.,vWorld.z,1.)).xyz;
   if(any(lessThan(p,vec3(.003)))||any(greaterThan(p,vec3(.997))))return 0.;
@@ -104,18 +104,19 @@ float dark(sampler2D map,mat4 from){
 float grid(float size){vec2 q=vWorld.xz/size,w=fwidth(q),d=abs(fract(q-.5)-.5)/max(w,vec2(1e-6));return (1.-clamp(min(d.x,d.y)-.2,0.,1.))*(1.-smoothstep(.12,.4,max(w.x,w.y)));}
 void main(){
   bool top=vNormal2.y>.5;float sea=0.;
-  for(int i=0;i<2;i++){vec4 r=uSea[i];if(r.z>0.){vec2 d=abs(vWorld.xz-r.xy)-r.zw;sea=max(sea,1.-step(0.,max(d.x,d.y)));}}
+  for(int i=0;i<4;i++){vec4 r=uSea[i];if(r.z>0.){vec2 d=abs(vWorld.xz-r.xy)-r.zw;sea=max(sea,1.-step(0.,max(d.x,d.y)));}}
   vec3 c=mix(uTop,uWater,sea);
   if(top){
     c=mix(c,uLine,max(grid(uStep)*.45,grid(uStep*10.)*.9));
     float s=0.;if(uOn.x>.5)s=max(s,dark(uMapA,uFrom[0]));if(uOn.y>.5)s=max(s,dark(uMapB,uFrom[1]));
+    if(uOn.z>.5)s=max(s,dark(uMapC,uFrom[2]));if(uOn.w>.5)s=max(s,dark(uMapD,uFrom[3]));
     c*=1.-.42*s;
   }else c=mix(uWall,uWater*.72,sea);
   gl_FragColor=vec4(c,1.);
   #include <colorspace_fragment>
 }`
 /** The views, tall being the overview on a phone held upright: angle around the models, height above the ground, and how the models stand, in a row beside each other or in a line. */
-const views={over:[28,20,'row'],tall:[54,30,'row'],side:[0,0,'line'],above:[0,90,'row'],front:[90,0,'row']}
+const views={over:[28,20,'row'],tall:[54,30,'row'],side:[0,0,'line'],above:[0,90,'row'],front:[90,0,'row'],split:[0,0,'split']}
 /**
  * The stage in host. changed() is called after each picture, tapped({slot,mark}) after a tap on a part, or with null beside the models. Gives back
  * {canvas,set(slot,entry),view(name),near(slot),zoom(k),marks(),parts(slot),light(strength),scale(),dispose()}.
@@ -128,8 +129,9 @@ export function compareStage(host,{label='',changed=()=>{},tapped=()=>{},still=f
   const sun=new T.Vector3()
   {const light=seaLight({wind:252,swell:250,sky:[[0,36,142,.18,.28,0]]});light.at(0);sun.copy(light.uniforms.uSun.value).normalize();light.dispose()}
   const none=new T.DataTexture(new Uint8Array([255,255,255,255]),1,1);none.needsUpdate=true
-  const g={uTop:{value:new T.Color},uWall:{value:new T.Color},uWater:{value:new T.Color},uLine:{value:new T.Color},uStep:{value:1},uSea:{value:[new T.Vector4(),new T.Vector4()]},uFrom:{value:[new T.Matrix4(),new T.Matrix4()]},uMapA:{value:none},uMapB:{value:none},uOn:{value:new T.Vector2()}}
-  const base=new T.Scene(),slab=new T.Mesh(new T.BoxGeometry(1,1,1),new T.ShaderMaterial({uniforms:g,vertexShader:groundVertex,fragmentShader:groundFragment})),figure=person(),people=[figure.group,figure.group.clone()]
+  const four=fn=>Array.from({length:4},fn),maps=['uMapA','uMapB','uMapC','uMapD']
+  const g={uTop:{value:new T.Color},uWall:{value:new T.Color},uWater:{value:new T.Color},uLine:{value:new T.Color},uStep:{value:1},uSea:{value:four(()=>new T.Vector4())},uFrom:{value:four(()=>new T.Matrix4())},uMapA:{value:none},uMapB:{value:none},uMapC:{value:none},uMapD:{value:none},uOn:{value:new T.Vector4()}}
+  const base=new T.Scene(),slab=new T.Mesh(new T.BoxGeometry(1,1,1),new T.ShaderMaterial({uniforms:g,vertexShader:groundVertex,fragmentShader:groundFragment})),figure=person(),people=four(()=>figure.group.clone())
   // Below the slab an unseen block hides what lies deeper of a hull.
   const block=new T.Mesh(slab.geometry,new T.MeshBasicMaterial({colorWrite:false}))
   slab.frustumCulled=block.frustumCulled=false;slab.material.toneMapped=false
@@ -138,8 +140,8 @@ export function compareStage(host,{label='',changed=()=>{},tapped=()=>{},still=f
   const camera=new T.OrthographicCamera(-1,1,1,-1,0,1),own=new T.OrthographicCamera(),controls=new OrbitControls(camera,canvas)
   own.matrixAutoUpdate=own.matrixWorldAutoUpdate=false
   Object.assign(controls,{enableDamping:false,zoomToCursor:true,minPolarAngle:0,maxPolarAngle:Math.PI/2,rotateSpeed:.7})
-  const slots=[null,null],turns=[0,0],world=new T.Box3(),centre=new T.Vector3(),both=new T.Matrix4(),eye=new T.Vector3(),way=new T.Vector3()
-  let layout='row',at='over',free=false,w=0,h=0,frame=0,moving=null,gone=false,radius=1
+  const slots=four(()=>null),turns=four(()=>0),world=new T.Box3(),centre=new T.Vector3(),both=new T.Matrix4(),eye=new T.Vector3(),way=new T.Vector3()
+  let split=.5,layout='row',at='over',free=false,w=0,h=0,frame=0,moving=null,gone=false,radius=1
   // Where a model stands: from its own units to metres, and to its place.
   function arrange(kind=layout){
     layout=kind
@@ -153,7 +155,8 @@ export function compareStage(host,{label='',changed=()=>{},tapped=()=>{},still=f
     for(const s of kind==='row'?order:list){
       const [x,y,z]=size(s),gap=Math.max(1.6,Math.min(most*.06,kind==='row'?Math.max(...sizes.map(v=>v[2]))*.5:1e9))
       s.at=new T.Vector3(-s.box.min.x*s.scale.x,-s.low*s.scale.y,-(s.box.min.z+s.box.max.z)/2*s.scale.z)
-      if(kind==='row'){s.at.z=next-s.box.min.z*s.scale.z;next+=z+gap}
+      if(kind==='split')s.at.x-=x/2
+      else if(kind==='row'){s.at.z=next-s.box.min.z*s.scale.z;next+=z+gap}
       else{s.at.x+=next;next+=x+gap+1.2}
       s.place.compose(s.at,new T.Quaternion(),s.scale);s.back.copy(s.place).invert()
       s.real=s.box.clone().applyMatrix4(s.place);s.real.min.y=0
@@ -163,10 +166,10 @@ export function compareStage(host,{label='',changed=()=>{},tapped=()=>{},still=f
       const pad=Math.max(1,x*.03,z*.2)
       g.uSea.value[i].set((s.real.min.x+s.real.max.x)/2,(s.real.min.z+s.real.max.z)/2,s.sea?x/2+pad*.6:0,z/2+pad*.6)
       g.uFrom.value[i].multiplyMatrices(half,s.sunView).multiply(s.back)
-      g[i?'uMapB':'uMapA'].value=s.map.depthTexture
+      g[maps[i]].value=s.map.depthTexture
     }
-    people.forEach((p,i)=>{p.visible=!!slots[i]});g.uOn.value.set(slots[0]?1:0,slots[1]?1:0)
-    slots.forEach((s,i)=>{if(!s)g.uSea.value[i].set(0,0,0,0)})
+    people.forEach((p,i)=>{p.visible=kind!=='split'&&!!slots[i]});g.uOn.value.set(...slots.map(s=>s&&kind!=='split'?1:0))
+    slots.forEach((s,i)=>{if(!s){g.uSea.value[i].set(0,0,0,0);g[maps[i]].value=none}})
     const margin=Math.max(1,most*.035),deep=Math.max(most*.012,...list.map(s=>(s.low-s.box.min.y)*s.scale.y*1.05)),long=world.max.x-world.min.x+margin*2,wide=world.max.z-world.min.z+margin*2
     slab.scale.set(long,deep,wide);slab.position.set((world.min.x+world.max.x)/2,-deep/2,(world.min.z+world.max.z)/2)
     block.scale.set(long,most*.3,wide);block.position.copy(slab.position).setY(-deep-most*.15)
@@ -212,7 +215,7 @@ export function compareStage(host,{label='',changed=()=>{},tapped=()=>{},still=f
   function pick(x,y,reach){
     if(!w||moving||!slots.some(Boolean))return null
     slots.forEach(s=>s&&partsIn(s))
-    return picker.pick({x,y,w,h,reach,sets:slots.map(s=>s?.parts),ground:[slab],camera,each:render=>each((s,i)=>render(i,own))})
+    return picker.pick({x,y,w,h,reach,sets:slots.map(s=>s?.parts),ground:[slab],camera,each:render=>each((s,i)=>{if(layout!=='split'||i===Number(x>=w*split))render(i,own)})})
   }
   function draw(){
     camera.updateMatrixWorld();camera.getWorldDirection(way)
@@ -223,12 +226,19 @@ export function compareStage(host,{label='',changed=()=>{},tapped=()=>{},still=f
     g.uStep.value=cell
     renderer.clear();renderer.toneMappingExposure=1;renderer.render(base,camera)
     own.projectionMatrix.copy(camera.projectionMatrix);own.projectionMatrixInverse.copy(camera.projectionMatrixInverse)
-    each(s=>{
+    const slice=i=>{
+      if(layout!=='split')return
+      const x=Math.round(w*split)
+      renderer.setScissorTest(true);renderer.setScissor(i?x:0,0,i?w-x:x,h)
+    }
+    each((s,i)=>{
+      slice(i)
       eye.copy(controls.target).addScaledVector(way,-radius*40).applyMatrix4(s.back)
       s.before(both.multiplyMatrices(own.projectionMatrix,own.matrixWorldInverse),eye)
       renderer.toneMappingExposure=s.exposure;renderer.render(s.scene,own)
     })
-    each(({parts})=>{if(parts?.on)for(const kind of ['hidden','near']){parts.use(kind);renderer.render(parts.scene,own)}})
+    each(({parts},i)=>{slice(i);if(parts?.on)for(const kind of ['hidden','near']){parts.use(kind);renderer.render(parts.scene,own)}})
+    if(layout==='split')renderer.setScissorTest(false)
     changed()
   }
   function tick(now){
@@ -271,14 +281,19 @@ export function compareStage(host,{label='',changed=()=>{},tapped=()=>{},still=f
   onScheme(onColours);paint();resize()
   const api={
     canvas,
-    /** Puts a model into a slot, 0 or 1. Gives back its outer measures in metres, or null when another was asked for meanwhile. */
+    divider(fraction){split=clamp(fraction,.02,.98);request()},
+    trim(count){
+      for(let i=count;i<slots.length;i++){turns[i]++;drop(slots[i]);slots[i]=null}
+      arrange();view(at,true)
+    },
+    /** Puts a model into a slot from 0 to 3. Gives back its outer measures in metres, or null when another was asked for meanwhile. */
     async set(slot,entry){
       const turn=++turns[slot]
       startPart()
       const s=await build(entry,{fine:!phone,renderer})
       if(turn!==turns[slot]||gone){s.dispose();return null}
       drop(slots[slot])
-      const size=phone?1024:2048,map=new T.WebGLRenderTarget(size,size),eyeOfSun=new T.OrthographicCamera(),mid=s.box.getCenter(new T.Vector3()),r=s.box.getSize(new T.Vector3()).length()/2*1.02
+      const size=phone?1024:slot>=2?1536:2048,map=new T.WebGLRenderTarget(size,size),eyeOfSun=new T.OrthographicCamera(),mid=s.box.getCenter(new T.Vector3()),r=s.box.getSize(new T.Vector3()).length()/2*1.02
       map.depthTexture=new T.DepthTexture(size,size)
       // The sun stands at the same height for both, whatever the units of the model are.
       const toSun=sun.clone().divide(s.scale).normalize()
@@ -292,7 +307,7 @@ export function compareStage(host,{label='',changed=()=>{},tapped=()=>{},still=f
       return {l:s.length*scale.x,w:s.beam*scale.z,h:entry.model.rocket?scale.y:(s.box.max.y-s.low)*scale.y}
     },
     view,
-    get at(){return free?'':at},
+    get at(){return layout==='split'?'split':free?'':at},
     /** Comes close to one of the two and keeps the direction. */
     near(slot){
       const s=slots[slot]

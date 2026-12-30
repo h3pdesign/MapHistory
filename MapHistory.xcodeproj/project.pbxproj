@@ -8,14 +8,20 @@
 
 /* Begin PBXBuildFile section */
 		05F89EA7CDD7A14D87E2B5ED /* CastleBuilder.swift in Sources */ = {isa = PBXBuildFile; fileRef = 48128CF01098E5FCBFBF6E59 /* CastleBuilder.swift */; };
+		09368F11E87B954420B6C208 /* SiteTV.swift in Sources */ = {isa = PBXBuildFile; fileRef = 963A3E919A504F4DFD44E855 /* SiteTV.swift */; };
 		098A059E68F91211B3BC046E /* Music.swift in Sources */ = {isa = PBXBuildFile; fileRef = DF4293923B3B8C5567EBF1B9 /* Music.swift */; };
+		0C8D50CB292E4285DD524B44 /* StoryTV.swift in Sources */ = {isa = PBXBuildFile; fileRef = 636CD055AC3483BD6615631A /* StoryTV.swift */; };
 		0D27DE32A9D046C7ACE8AE52 /* ZeppelinsTV.swift in Sources */ = {isa = PBXBuildFile; fileRef = D8E6D6F616385CCCCB6EC5AE /* ZeppelinsTV.swift */; };
 		0D76D39EC1FE779AC780987C /* events.sqlite in Resources */ = {isa = PBXBuildFile; fileRef = E4E4237C366EB860B6C6EB72 /* events.sqlite */; };
 		0E6464D5F677216FFAA12284 /* ToneSound.swift in Sources */ = {isa = PBXBuildFile; fileRef = 984688C8ADCD5FA0B7FEBBE9 /* ToneSound.swift */; };
+		0F57AA012928F1E8B5239B5B /* CollectionStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = 307E4B4BC8F455605C59CB30 /* CollectionStore.swift */; };
+		0F6DC0E0833ED2BAF89CA1DD /* CountryTV.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0417142A5706EC2DBD74DA88 /* CountryTV.swift */; };
 		0FE2E2B604741C6FAC211759 /* CityScene.swift in Sources */ = {isa = PBXBuildFile; fileRef = 01821A87ADE1FBBC685C3BBD /* CityScene.swift */; };
 		10E754FB7F29FE575F6FEDEF /* MapHistoryWatch.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8EDC55C7213DA4BECC3D8B05 /* MapHistoryWatch.swift */; };
+		12CDB260567AA979E7A771A0 /* SpatialExhibits.swift in Sources */ = {isa = PBXBuildFile; fileRef = D785F1E10765CE55A4EA0C34 /* SpatialExhibits.swift */; };
 		135588598E4385DC7EF7B5BA /* AviationTV.swift in Sources */ = {isa = PBXBuildFile; fileRef = 162CA1D4D0527D40F33A2E43 /* AviationTV.swift */; };
 		14004980671780D63E8E03EA /* MapHistoryMobile.swift in Sources */ = {isa = PBXBuildFile; fileRef = 01A8FE8B4BB14298B8D0D94D /* MapHistoryMobile.swift */; };
+		150FCDAFD99D630BC7B0A997 /* MixTV.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8DEE9643F82720860D0FA630 /* MixTV.swift */; };
 		15BF16B91F557FED4DA2BD65 /* MuseumTV.swift in Sources */ = {isa = PBXBuildFile; fileRef = C55C35424732FC1C280EF5DA /* MuseumTV.swift */; };
 		1B2CF5A73615303F920BB886 /* ShipData.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1185537A5A0F419A7A7C83A1 /* ShipData.swift */; };
 		1C0F39A5E661211A3706F583 /* QuestionsTV.swift in Sources */ = {isa = PBXBuildFile; fileRef = AB8DC45E3F340AE13EB12451 /* QuestionsTV.swift */; };
@@ -37,17 +43,21 @@
 		3A65E61DAFAEE42DAA931AA7 /* Field.metal in Sources */ = {isa = PBXBuildFile; fileRef = 260F0239BD58AD32BC2CE4BA /* Field.metal */; };
 		3B2B8D8493F08CD5F0D38E41 /* ProStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = 38F81FB07B51435F97CDCA17 /* ProStore.swift */; };
 		3B866A9ED041D1D4C2DC51D4 /* CastleView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 75D8F9775763122B391F977C /* CastleView.swift */; };
+		3CCD4708FD355E5FAAA55416 /* Depth.metal in Sources */ = {isa = PBXBuildFile; fileRef = ADD9CEAB545236CB18766BE8 /* Depth.metal */; };
 		3E15F69920163789BBC4E0E1 /* HistoriansTV.swift in Sources */ = {isa = PBXBuildFile; fileRef = 927873971B89D8F86C24AF2D /* HistoriansTV.swift */; };
 		3ED965F7CDE9607C7377F603 /* CityTV.swift in Sources */ = {isa = PBXBuildFile; fileRef = C9063E70AD7DE1BAB46C5ADC /* CityTV.swift */; };
+		41E16042A72A0E6B87622575 /* CompareTV.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4CA3CD738EB8B6F6D7B4073D /* CompareTV.swift */; };
 		4204CAD19039166A4A634466 /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 2EB47FA2C4FEA055FA6991FF /* Assets.xcassets */; };
 		42C0E121A6EC2E1CCA9C3A44 /* Earth.metal in Sources */ = {isa = PBXBuildFile; fileRef = 6EDF663117A8544AC9B674AD /* Earth.metal */; };
 		44880B9A3C9609283EC14CCE /* MapFit.swift in Sources */ = {isa = PBXBuildFile; fileRef = B0014C7DFF8C26515E2B8FA6 /* MapFit.swift */; };
 		466ED83E8BEA50AD9A81EA9A /* ProScreen.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0EBF3FB607A04F1F6C630C23 /* ProScreen.swift */; };
+		49656911071577CA4C8728D7 /* CollectionStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = 307E4B4BC8F455605C59CB30 /* CollectionStore.swift */; };
 		4EDFECD9D0B906992414EBC6 /* WorldMap.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2BFD3CDFFA30716ECDC55B80 /* WorldMap.swift */; };
 		50265D76601C0D66F95A328E /* PrivacyInfo.xcprivacy in Resources */ = {isa = PBXBuildFile; fileRef = 9C3671237C1574AF6FF9AEC1 /* PrivacyInfo.xcprivacy */; };
 		519F73F5545F6C80740D627D /* ResearchTV.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1A2A88E821F60CD82F113701 /* ResearchTV.swift */; };
 		51DAE3475BC070B50231AA56 /* StudioView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 492E5C61D64F1A8A3BB0E762 /* StudioView.swift */; };
 		53EF6E0426DFEC86221CDB7E /* FieldBuilder.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1E217EC9353A0275EF6EFBB6 /* FieldBuilder.swift */; };
+		559770E0B41265CFFC6204CF /* HeritageTV.swift in Sources */ = {isa = PBXBuildFile; fileRef = 853713F3CCA1F200CD7580F1 /* HeritageTV.swift */; };
 		55E6A4B6539BBB4D69FD7772 /* ArmiesTV.swift in Sources */ = {isa = PBXBuildFile; fileRef = ED207CBBC4D12781C12DDE8A /* ArmiesTV.swift */; };
 		575ACD06AA20119BAD51C3CA /* Creature.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4D306A156140AB018E2499A4 /* Creature.swift */; };
 		57F0138D8AAD7B5706FA2E45 /* Input.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3C9805C8FDAF304C33D5386B /* Input.swift */; };
@@ -64,32 +74,20 @@
 		74BC335A73A8826DCEA0B2AA /* ProSheet.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8BCC5B97623DD7AF61A3DC02 /* ProSheet.swift */; };
 		7608C4C992028738063690B0 /* SeaScene.swift in Sources */ = {isa = PBXBuildFile; fileRef = C872EB302AB42F27F4888CCD /* SeaScene.swift */; };
 		78A0A808803F94EAD2FFE837 /* TableTV.swift in Sources */ = {isa = PBXBuildFile; fileRef = 71061F16C493D78741C67504 /* TableTV.swift */; };
+		7B95E9B3E0D0126687BADFB3 /* CityTableTV.swift in Sources */ = {isa = PBXBuildFile; fileRef = F4243C77895760B60D55BB3C /* CityTableTV.swift */; };
 		7C6937C5049F59FFC9F9D88A /* NaviesTV.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1D365B5267A22F6632FBA55F /* NaviesTV.swift */; };
 		7CF0A1F94FE739792EEB3E1C /* Timeline.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7684E21EEE28CDDEB8FE5D50 /* Timeline.swift */; };
+		8206957BA706F1F237318A15 /* SpatialExhibits.swift in Sources */ = {isa = PBXBuildFile; fileRef = D785F1E10765CE55A4EA0C34 /* SpatialExhibits.swift */; };
 		8310E3548921F75569E4D465 /* ArtData.swift in Sources */ = {isa = PBXBuildFile; fileRef = FCC4BF5A05281B9E65C3304A /* ArtData.swift */; };
+		835F64B208521CC455E26294 /* EnlightenmentTV.swift in Sources */ = {isa = PBXBuildFile; fileRef = 416ECCD96C7FF7212692BE2C /* EnlightenmentTV.swift */; };
 		876CDE65E9FE09BB7FB65143 /* ArtTV.swift in Sources */ = {isa = PBXBuildFile; fileRef = A9A1CFD4C20C075C6092DEBC /* ArtTV.swift */; };
-		203277D819DDAE5CF58ADE3C /* HallsTV.swift in Sources */ = {isa = PBXBuildFile; fileRef = BF9D2800FE4469AE51120631 /* HallsTV.swift */; };
 		88143E95CF918615C17D479C /* AtelierTV.swift in Sources */ = {isa = PBXBuildFile; fileRef = 58C0C5B3D85F33B200FDF91C /* AtelierTV.swift */; };
 		8C8FA9DDBD532D0BA0A11910 /* Archive.swift in Sources */ = {isa = PBXBuildFile; fileRef = CFAE0307A9FE6E11BA7AB95E /* Archive.swift */; };
+		8CC27D65EF151ECB81EC4423 /* ChemistryTV.swift in Sources */ = {isa = PBXBuildFile; fileRef = 63F5C8EBD188A7AB23DFE04B /* ChemistryTV.swift */; };
+		8D0DE14A33581A1B4CD13A0E /* CastleRegion.swift in Sources */ = {isa = PBXBuildFile; fileRef = CAB63D09EB74449B70A7E78B /* CastleRegion.swift */; };
 		8D98EA8B867D253451223566 /* Collections.swift in Sources */ = {isa = PBXBuildFile; fileRef = E110BFF204C35B8073C07433 /* Collections.swift */; };
 		8F0CD6385AECD9EC76D9D040 /* SVGPath.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4914EEB424B89BB65DE87F52 /* SVGPath.swift */; };
-		8F4A8013DDB5CE8326F3CE01 /* ChemistryTV.swift in Sources */ = {isa = PBXBuildFile; fileRef = 89EC62D3D8CF1A352C61CE02 /* ChemistryTV.swift */; };
-		8F4A8013DDB5CE8326F3CE4D /* MixTV.swift in Sources */ = {isa = PBXBuildFile; fileRef = 89EC62D3D8CF1A352C61CE4E /* MixTV.swift */; };
-		8F4A8013DDB5CE8326F3CE5E /* StoryTV.swift in Sources */ = {isa = PBXBuildFile; fileRef = 89EC62D3D8CF1A352C61CE5F /* StoryTV.swift */; };
-		8F4A8013DDB5CE8326F3CE03 /* WritersTV.swift in Sources */ = {isa = PBXBuildFile; fileRef = 89EC62D3D8CF1A352C61CE04 /* WritersTV.swift */; };
 		8F4A8013DDB5CE8326F3BAEF /* NapoleonTV.swift in Sources */ = {isa = PBXBuildFile; fileRef = 89EC62D3D8CF1A352C61B9C5 /* NapoleonTV.swift */; };
-		8F4A8013DDB5CE8326F3CE60 /* SlaveTradeTV.swift in Sources */ = {isa = PBXBuildFile; fileRef = 89EC62D3D8CF1A352C61CE61 /* SlaveTradeTV.swift */; };
-		8F4A8013DDB5CE8326F3CE70 /* EnlightenmentTV.swift in Sources */ = {isa = PBXBuildFile; fileRef = 89EC62D3D8CF1A352C61CE71 /* EnlightenmentTV.swift */; };
-		8F4A8013DDB5CE8326F3CE80 /* EnlightenmentRoomsTV.swift in Sources */ = {isa = PBXBuildFile; fileRef = 89EC62D3D8CF1A352C61CE81 /* EnlightenmentRoomsTV.swift */; };
-		8F4A8013DDB5CE8326F3CE90 /* RulerTV.swift in Sources */ = {isa = PBXBuildFile; fileRef = 89EC62D3D8CF1A352C61CE91 /* RulerTV.swift */; };
-		8F4A8013DDB5CE8326F3CE92 /* CastleRegion.swift in Sources */ = {isa = PBXBuildFile; fileRef = 89EC62D3D8CF1A352C61CE93 /* CastleRegion.swift */; };
-		8F4A8013DDB5CE8326F3CEA8 /* LeadersTV.swift in Sources */ = {isa = PBXBuildFile; fileRef = 89EC62D3D8CF1A352C61CEA9 /* LeadersTV.swift */; };
-		8F4A8013DDB5CE8326F3CEB0 /* HeritageTV.swift in Sources */ = {isa = PBXBuildFile; fileRef = 89EC62D3D8CF1A352C61CEB1 /* HeritageTV.swift */; };
-		8F4A8013DDB5CE8326F3CEAA /* DepthTV.swift in Sources */ = {isa = PBXBuildFile; fileRef = 89EC62D3D8CF1A352C61CEAB /* DepthTV.swift */; };
-		8F4A8013DDB5CE8326F3CEAC /* DepthView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 89EC62D3D8CF1A352C61CEAD /* DepthView.swift */; };
-		8F4A8013DDB5CE8326F3CEA6 /* CityTableTV.swift in Sources */ = {isa = PBXBuildFile; fileRef = 89EC62D3D8CF1A352C61CEA7 /* CityTableTV.swift */; };
-		8F4A8013DDB5CE8326F3CEA4 /* SiteTV.swift in Sources */ = {isa = PBXBuildFile; fileRef = 89EC62D3D8CF1A352C61CEA5 /* SiteTV.swift */; };
-		8F4A8013DDB5CE8326F3CEA2 /* CountryTV.swift in Sources */ = {isa = PBXBuildFile; fileRef = 89EC62D3D8CF1A352C61CEA3 /* CountryTV.swift */; };
 		90562357E02B23CDA966F1F2 /* Moon.metal in Sources */ = {isa = PBXBuildFile; fileRef = 535FA54C0AD2E19AEC7D6434 /* Moon.metal */; };
 		9204B4C780EACAB19E1FEF51 /* SearchTV.swift in Sources */ = {isa = PBXBuildFile; fileRef = 470CC1262D00F056AC649E98 /* SearchTV.swift */; };
 		922B0F53E10FC20846F6B5B2 /* TileWall.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2AB93297DC8E443409F34451 /* TileWall.swift */; };
@@ -102,19 +100,23 @@
 		972FBBDEC6EA5634AE3DB63B /* Zeppelin.metal in Sources */ = {isa = PBXBuildFile; fileRef = C26F6171DBE62CAEF8409F5C /* Zeppelin.metal */; };
 		97A645F6EF34D4AB78C7590B /* ProTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 81AFD4FFA30E7ED92AAA858A /* ProTests.swift */; };
 		9C0ED9551CFF3EC8F7B68961 /* ModelsTV.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8D2906F521D721F42BAAB7C5 /* ModelsTV.swift */; };
-		9C0ED9551CFF3EC8F7B6C0A1 /* CompareTV.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8D2906F521D721F42BAAC0A2 /* CompareTV.swift */; };
 		9D8D497FF1FE0D53BD20887B /* MapEngine.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6B9DD4AAEABB58EE3E0F694D /* MapEngine.swift */; };
+		9E6B69D7FE1FE5C71285DA96 /* CollectionStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = 307E4B4BC8F455605C59CB30 /* CollectionStore.swift */; };
+		9EF7ED836A8B0172C2E18696 /* CollectionStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = 307E4B4BC8F455605C59CB30 /* CollectionStore.swift */; };
 		9F294CAA0FEDCD630E79CF65 /* RaidsTV.swift in Sources */ = {isa = PBXBuildFile; fileRef = E37D6AE8F444A71F038E58BE /* RaidsTV.swift */; };
 		9F8AD9244DD161A9ACA3EAFA /* MapHistoryMobile.swift in Sources */ = {isa = PBXBuildFile; fileRef = 01A8FE8B4BB14298B8D0D94D /* MapHistoryMobile.swift */; };
 		A11B66009BFC4B941EBFB03B /* City.metal in Sources */ = {isa = PBXBuildFile; fileRef = E33B79809BD099D50C614B18 /* City.metal */; };
+		A447F777AE4FD7427066ABC3 /* RulerTV.swift in Sources */ = {isa = PBXBuildFile; fileRef = DEFF8E9CF59323D04B0ADC02 /* RulerTV.swift */; };
 		A7AE41A129368C805C1E363A /* DrawnMap.swift in Sources */ = {isa = PBXBuildFile; fileRef = FC7037CE0F3E3D38B28C3B9D /* DrawnMap.swift */; };
 		A89CFD4183FCE31187220FBB /* Castle.metal in Sources */ = {isa = PBXBuildFile; fileRef = B65C50478F04C487B1B3C4A8 /* Castle.metal */; };
 		AAEC047A00BF7585CE33E290 /* EngineDrawing.swift in Sources */ = {isa = PBXBuildFile; fileRef = C4415427DA2AABA1977A4237 /* EngineDrawing.swift */; };
 		AC1469655AB4CF7494957894 /* RegionalTV.swift in Sources */ = {isa = PBXBuildFile; fileRef = 66909B0A23B7027246626B5B /* RegionalTV.swift */; };
 		AC1C73A83344137E11D2CDE3 /* StandGuns.swift in Sources */ = {isa = PBXBuildFile; fileRef = EAA298C0375816C15E4EAA6C /* StandGuns.swift */; };
 		AF88987DDF9FC85B285C83A8 /* ScienceTV.swift in Sources */ = {isa = PBXBuildFile; fileRef = F118D1914B4279BB0E65BA86 /* ScienceTV.swift */; };
+		B07D13E9ACF0A73BDD0F2855 /* HallsTV.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7658BCEFB4DA6189B6EC30CD /* HallsTV.swift */; };
 		B1242398A03F8642C73DFCDB /* ProMacTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 09DA511DC6816B59FC31B82A /* ProMacTests.swift */; };
 		B68F9D4C74A2617449B275CB /* EaselPicture.swift in Sources */ = {isa = PBXBuildFile; fileRef = EBE9B1C677A90FCF8CE54890 /* EaselPicture.swift */; };
+		B74609FB085AC3A81C3F7A9D /* DepthTV.swift in Sources */ = {isa = PBXBuildFile; fileRef = 34C91EAB459708A455C26C51 /* DepthTV.swift */; };
 		B7C9ED527AC454F92C171124 /* ProStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = 38F81FB07B51435F97CDCA17 /* ProStore.swift */; };
 		BDD3817541A7155E2E8C7D8C /* RemoteTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = D6497B378C4F94B49CE37917 /* RemoteTests.swift */; };
 		BE0D9F708D106B40A80AFEA9 /* MotorSound.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6182E296092B8C9DCBC85713 /* MotorSound.swift */; };
@@ -123,7 +125,8 @@
 		C6DD1AE33CB9923A0A7C3A79 /* WarsTV.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7D80EE17B05E1BCF22483966 /* WarsTV.swift */; };
 		C7311D2F79FC47ED76DAE259 /* sharpe1847.webp in Resources */ = {isa = PBXBuildFile; fileRef = 1FE52F5F06E1A92C361226F9 /* sharpe1847.webp */; };
 		C9AE87ABFF0F2A2FA34BD5BA /* Studio.metal in Sources */ = {isa = PBXBuildFile; fileRef = B332C9E058E8BF495553EED6 /* Studio.metal */; };
-		8F4A8013DDB5CE8326F3CEAE /* Depth.metal in Sources */ = {isa = PBXBuildFile; fileRef = 89EC62D3D8CF1A352C61CEAF /* Depth.metal */; };
+		CA735DD1187C8F6B77011939 /* LeadersTV.swift in Sources */ = {isa = PBXBuildFile; fileRef = A651DF7008844008F4EC3895 /* LeadersTV.swift */; };
+		CB5B12DE05DC344FA658F988 /* EnlightenmentRoomsTV.swift in Sources */ = {isa = PBXBuildFile; fileRef = 441F28F4EF595CE919313558 /* EnlightenmentRoomsTV.swift */; };
 		CBA1A6BDC04DE9EEF33E67A8 /* Theme.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3A50D46587A230C19B58B10A /* Theme.swift */; };
 		CDEC66132FC630BC513077BC /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 2EB47FA2C4FEA055FA6991FF /* Assets.xcassets */; };
 		D31681194B7521FFF60F3543 /* CityPlan.swift in Sources */ = {isa = PBXBuildFile; fileRef = 663AF9AD212B663F3E561E45 /* CityPlan.swift */; };
@@ -136,6 +139,7 @@
 		DF3A7EDB39FE0FCE2A2DA9CA /* LineageTV.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9C994C7E5F608736DA34AB94 /* LineageTV.swift */; };
 		E2F2828FE376C50301AFFE59 /* ShipStand.swift in Sources */ = {isa = PBXBuildFile; fileRef = 75A7E2D47715B3D14965D929 /* ShipStand.swift */; };
 		E591A464D3B5225B9FAC79B4 /* MapHistory.swift in Sources */ = {isa = PBXBuildFile; fileRef = A272BEC276DCA570433A3A23 /* MapHistory.swift */; };
+		E592B472FC4C52DC08221454 /* WritersTV.swift in Sources */ = {isa = PBXBuildFile; fileRef = A894FE5E1F7B5EFA50151ED2 /* WritersTV.swift */; };
 		EB13B4BE85C83F1C2D7C3D45 /* PrivacyInfo.xcprivacy in Resources */ = {isa = PBXBuildFile; fileRef = 148F0E491421344BF3DF5DB4 /* PrivacyInfo.xcprivacy */; };
 		EB8B0F0BD22391F7AFEF1AD6 /* ShipDetailTV.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7A3A82E66AEC30EDA5CA6892 /* ShipDetailTV.swift */; };
 		ED5859D4246190E6F4410BBE /* TerrainModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = BC1E1E0718D7ED072DD24A09 /* TerrainModel.swift */; };
@@ -144,7 +148,9 @@
 		F282A419643CDF9F28FB041F /* MapHistoryWatch.app in Embed Watch Content */ = {isa = PBXBuildFile; fileRef = B6AB79D0B9AE5ABFD22490E5 /* MapHistoryWatch.app */; settings = {ATTRIBUTES = (RemoveHeadersOnCopy, ); }; };
 		F4EEA59CBD8B381F6B8DC1F2 /* ProScreen.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0EBF3FB607A04F1F6C630C23 /* ProScreen.swift */; };
 		F58F66F695205C4A9E5EC31A /* InventionsTV.swift in Sources */ = {isa = PBXBuildFile; fileRef = B20E4735952E32E2DCB7F7CB /* InventionsTV.swift */; };
+		F7D42863DDEE658211B35C15 /* DepthView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8FC044A7B6150C3D1E0B54F7 /* DepthView.swift */; };
 		F97922F06CC7E972D5FB9F5E /* ShipsTV.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9128B9FE0EFAC79ECEB3B420 /* ShipsTV.swift */; };
+		F9D942CBD9C6B379C57D9F27 /* SlaveTradeTV.swift in Sources */ = {isa = PBXBuildFile; fileRef = DBF3F7C47D23064D8B3EDD0D /* SlaveTradeTV.swift */; };
 		F9DE1573907AB5C8CB559C95 /* Sea.metal in Sources */ = {isa = PBXBuildFile; fileRef = 02375844435AA22A63775432 /* Sea.metal */; };
 		FA1D7874157153C143BD4D1B /* BattleTV.swift in Sources */ = {isa = PBXBuildFile; fileRef = E8DD84B3CF5DBB7C4ABAFE18 /* BattleTV.swift */; };
 		FACBE7737FB9BE39C5B3A7F7 /* EngineRunner.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7BDD99F56A977EE77E45ACFD /* EngineRunner.swift */; };
@@ -216,6 +222,7 @@
 		01A8FE8B4BB14298B8D0D94D /* MapHistoryMobile.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MapHistoryMobile.swift; sourceTree = "<group>"; };
 		02375844435AA22A63775432 /* Sea.metal */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.metal; path = Sea.metal; sourceTree = "<group>"; };
 		032374E566C6058ADDAEBDC9 /* AtlasModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AtlasModel.swift; sourceTree = "<group>"; };
+		0417142A5706EC2DBD74DA88 /* CountryTV.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CountryTV.swift; sourceTree = "<group>"; };
 		046F9E1B0301E24C41C362B2 /* AstronomersTV.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AstronomersTV.swift; sourceTree = "<group>"; };
 		09DA511DC6816B59FC31B82A /* ProMacTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ProMacTests.swift; sourceTree = "<group>"; };
 		0CCDC5678CB71A7380BCD8D0 /* FieldScene.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FieldScene.swift; sourceTree = "<group>"; };
@@ -237,23 +244,31 @@
 		2AB93297DC8E443409F34451 /* TileWall.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TileWall.swift; sourceTree = "<group>"; };
 		2BFD3CDFFA30716ECDC55B80 /* WorldMap.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WorldMap.swift; sourceTree = "<group>"; };
 		2EB47FA2C4FEA055FA6991FF /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
+		307E4B4BC8F455605C59CB30 /* CollectionStore.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CollectionStore.swift; sourceTree = "<group>"; };
+		32E0CE2EF48C25C0A0DF5788 /* Orbiseum.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = Orbiseum.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		34C91EAB459708A455C26C51 /* DepthTV.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DepthTV.swift; sourceTree = "<group>"; };
 		3759A0D23A3BBD7CD37C529C /* AirWing.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AirWing.swift; sourceTree = "<group>"; };
 		38F81FB07B51435F97CDCA17 /* ProStore.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ProStore.swift; sourceTree = "<group>"; };
 		3A50D46587A230C19B58B10A /* Theme.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Theme.swift; sourceTree = "<group>"; };
 		3C9805C8FDAF304C33D5386B /* Input.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Input.swift; sourceTree = "<group>"; };
 		4060D666BFAF9A67555FA6C1 /* BiologyTV.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BiologyTV.swift; sourceTree = "<group>"; };
+		416ECCD96C7FF7212692BE2C /* EnlightenmentTV.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = EnlightenmentTV.swift; sourceTree = "<group>"; };
 		41FA5656A26F20AA3FE6E039 /* MoonTV.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MoonTV.swift; sourceTree = "<group>"; };
+		441F28F4EF595CE919313558 /* EnlightenmentRoomsTV.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = EnlightenmentRoomsTV.swift; sourceTree = "<group>"; };
 		44A5AA7827FF572F9AA83618 /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
 		452E51821870AF6E8DE6EFE4 /* WorkbenchTV.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WorkbenchTV.swift; sourceTree = "<group>"; };
 		470CC1262D00F056AC649E98 /* SearchTV.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SearchTV.swift; sourceTree = "<group>"; };
 		48128CF01098E5FCBFBF6E59 /* CastleBuilder.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CastleBuilder.swift; sourceTree = "<group>"; };
 		4914EEB424B89BB65DE87F52 /* SVGPath.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SVGPath.swift; sourceTree = "<group>"; };
 		492E5C61D64F1A8A3BB0E762 /* StudioView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = StudioView.swift; sourceTree = "<group>"; };
+		4CA3CD738EB8B6F6D7B4073D /* CompareTV.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CompareTV.swift; sourceTree = "<group>"; };
 		4D306A156140AB018E2499A4 /* Creature.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Creature.swift; sourceTree = "<group>"; };
 		535FA54C0AD2E19AEC7D6434 /* Moon.metal */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.metal; path = Moon.metal; sourceTree = "<group>"; };
 		58ACDD6F31E632C545396775 /* CastleTV.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CastleTV.swift; sourceTree = "<group>"; };
 		58C0C5B3D85F33B200FDF91C /* AtelierTV.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AtelierTV.swift; sourceTree = "<group>"; };
 		6182E296092B8C9DCBC85713 /* MotorSound.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MotorSound.swift; sourceTree = "<group>"; };
+		636CD055AC3483BD6615631A /* StoryTV.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = StoryTV.swift; sourceTree = "<group>"; };
+		63F5C8EBD188A7AB23DFE04B /* ChemistryTV.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ChemistryTV.swift; sourceTree = "<group>"; };
 		663AF9AD212B663F3E561E45 /* CityPlan.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CityPlan.swift; sourceTree = "<group>"; };
 		66909B0A23B7027246626B5B /* RegionalTV.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RegionalTV.swift; sourceTree = "<group>"; };
 		6B5AA69A7C34563D2CC2B274 /* EngineTV.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = EngineTV.swift; sourceTree = "<group>"; };
@@ -265,6 +280,7 @@
 		71061F16C493D78741C67504 /* TableTV.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TableTV.swift; sourceTree = "<group>"; };
 		75A7E2D47715B3D14965D929 /* ShipStand.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ShipStand.swift; sourceTree = "<group>"; };
 		75D8F9775763122B391F977C /* CastleView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CastleView.swift; sourceTree = "<group>"; };
+		7658BCEFB4DA6189B6EC30CD /* HallsTV.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HallsTV.swift; sourceTree = "<group>"; };
 		7684E21EEE28CDDEB8FE5D50 /* Timeline.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Timeline.swift; sourceTree = "<group>"; };
 		7A3A82E66AEC30EDA5CA6892 /* ShipDetailTV.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ShipDetailTV.swift; sourceTree = "<group>"; };
 		7BDD99F56A977EE77E45ACFD /* EngineRunner.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = EngineRunner.swift; sourceTree = "<group>"; };
@@ -272,33 +288,20 @@
 		7DCB18398A2CF48A80ACC010 /* GlobeRelief.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GlobeRelief.swift; sourceTree = "<group>"; };
 		80631FB29E16128A028F46ED /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
 		81AFD4FFA30E7ED92AAA858A /* ProTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ProTests.swift; sourceTree = "<group>"; };
-		89EC62D3D8CF1A352C61CE02 /* ChemistryTV.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ChemistryTV.swift; sourceTree = "<group>"; };
-		89EC62D3D8CF1A352C61CE4E /* MixTV.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MixTV.swift; sourceTree = "<group>"; };
-		89EC62D3D8CF1A352C61CE5F /* StoryTV.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = StoryTV.swift; sourceTree = "<group>"; };
-		89EC62D3D8CF1A352C61CE04 /* WritersTV.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WritersTV.swift; sourceTree = "<group>"; };
+		853713F3CCA1F200CD7580F1 /* HeritageTV.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HeritageTV.swift; sourceTree = "<group>"; };
 		89EC62D3D8CF1A352C61B9C5 /* NapoleonTV.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NapoleonTV.swift; sourceTree = "<group>"; };
-		89EC62D3D8CF1A352C61CE61 /* SlaveTradeTV.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SlaveTradeTV.swift; sourceTree = "<group>"; };
-		89EC62D3D8CF1A352C61CE71 /* EnlightenmentTV.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = EnlightenmentTV.swift; sourceTree = "<group>"; };
-		89EC62D3D8CF1A352C61CE81 /* EnlightenmentRoomsTV.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = EnlightenmentRoomsTV.swift; sourceTree = "<group>"; };
-		89EC62D3D8CF1A352C61CE91 /* RulerTV.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RulerTV.swift; sourceTree = "<group>"; };
-		89EC62D3D8CF1A352C61CE93 /* CastleRegion.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CastleRegion.swift; sourceTree = "<group>"; };
-		89EC62D3D8CF1A352C61CEA9 /* LeadersTV.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LeadersTV.swift; sourceTree = "<group>"; };
-		89EC62D3D8CF1A352C61CEB1 /* HeritageTV.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HeritageTV.swift; sourceTree = "<group>"; };
-		89EC62D3D8CF1A352C61CEAB /* DepthTV.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DepthTV.swift; sourceTree = "<group>"; };
-		89EC62D3D8CF1A352C61CEAD /* DepthView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DepthView.swift; sourceTree = "<group>"; };
-		89EC62D3D8CF1A352C61CEA7 /* CityTableTV.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CityTableTV.swift; sourceTree = "<group>"; };
-		89EC62D3D8CF1A352C61CEA5 /* SiteTV.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SiteTV.swift; sourceTree = "<group>"; };
-		89EC62D3D8CF1A352C61CEA3 /* CountryTV.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CountryTV.swift; sourceTree = "<group>"; };
 		8A6A948171B02290FE562D2E /* FieldView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FieldView.swift; sourceTree = "<group>"; };
 		8BCC5B97623DD7AF61A3DC02 /* ProSheet.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ProSheet.swift; sourceTree = "<group>"; };
 		8CB2B8F1F95BD1C831868D93 /* AtlasTV.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AtlasTV.swift; sourceTree = "<group>"; };
 		8D2906F521D721F42BAAB7C5 /* ModelsTV.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ModelsTV.swift; sourceTree = "<group>"; };
-		8D2906F521D721F42BAAC0A2 /* CompareTV.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CompareTV.swift; sourceTree = "<group>"; };
+		8DEE9643F82720860D0FA630 /* MixTV.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MixTV.swift; sourceTree = "<group>"; };
 		8EDC55C7213DA4BECC3D8B05 /* MapHistoryWatch.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MapHistoryWatch.swift; sourceTree = "<group>"; };
+		8FC044A7B6150C3D1E0B54F7 /* DepthView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DepthView.swift; sourceTree = "<group>"; };
 		9128B9FE0EFAC79ECEB3B420 /* ShipsTV.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ShipsTV.swift; sourceTree = "<group>"; };
 		926C5DB1BE463B66AFCD41C3 /* OrdersTV.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = OrdersTV.swift; sourceTree = "<group>"; };
 		927873971B89D8F86C24AF2D /* HistoriansTV.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HistoriansTV.swift; sourceTree = "<group>"; };
 		9405AE3105C31D203C87F938 /* MapHistoryTV.app */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = wrapper.application; path = MapHistoryTV.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		963A3E919A504F4DFD44E855 /* SiteTV.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SiteTV.swift; sourceTree = "<group>"; };
 		984688C8ADCD5FA0B7FEBBE9 /* ToneSound.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ToneSound.swift; sourceTree = "<group>"; };
 		9C3671237C1574AF6FF9AEC1 /* PrivacyInfo.xcprivacy */ = {isa = PBXFileReference; path = PrivacyInfo.xcprivacy; sourceTree = "<group>"; };
 		9C994C7E5F608736DA34AB94 /* LineageTV.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LineageTV.swift; sourceTree = "<group>"; };
@@ -306,16 +309,17 @@
 		9FDAAA8AA292E65E8C7AFD26 /* PrivacyInfo.xcprivacy */ = {isa = PBXFileReference; path = PrivacyInfo.xcprivacy; sourceTree = "<group>"; };
 		A272BEC276DCA570433A3A23 /* MapHistory.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MapHistory.swift; sourceTree = "<group>"; };
 		A52CA0A579A4D03DFDF3059F /* GunSound.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GunSound.swift; sourceTree = "<group>"; };
+		A651DF7008844008F4EC3895 /* LeadersTV.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LeadersTV.swift; sourceTree = "<group>"; };
 		A70C49BED8CD27D970DF718C /* expeditions.sqlite */ = {isa = PBXFileReference; lastKnownFileType = file; path = expeditions.sqlite; sourceTree = "<group>"; };
+		A894FE5E1F7B5EFA50151ED2 /* WritersTV.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WritersTV.swift; sourceTree = "<group>"; };
 		A9A1CFD4C20C075C6092DEBC /* ArtTV.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ArtTV.swift; sourceTree = "<group>"; };
-		BF9D2800FE4469AE51120631 /* HallsTV.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HallsTV.swift; sourceTree = "<group>"; };
 		AB8DC45E3F340AE13EB12451 /* QuestionsTV.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = QuestionsTV.swift; sourceTree = "<group>"; };
+		ADD9CEAB545236CB18766BE8 /* Depth.metal */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.metal; path = Depth.metal; sourceTree = "<group>"; };
 		B0014C7DFF8C26515E2B8FA6 /* MapFit.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MapFit.swift; sourceTree = "<group>"; };
 		B12BA68E5779EE526D8134E9 /* MapHistoryTests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = MapHistoryTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
 		B20E4735952E32E2DCB7F7CB /* InventionsTV.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = InventionsTV.swift; sourceTree = "<group>"; };
 		B32B30C42DC5C2768BD861C3 /* FamilyTrees.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FamilyTrees.swift; sourceTree = "<group>"; };
 		B332C9E058E8BF495553EED6 /* Studio.metal */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.metal; path = Studio.metal; sourceTree = "<group>"; };
-		89EC62D3D8CF1A352C61CEAF /* Depth.metal */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.metal; path = Depth.metal; sourceTree = "<group>"; };
 		B65C50478F04C487B1B3C4A8 /* Castle.metal */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.metal; path = Castle.metal; sourceTree = "<group>"; };
 		B6AB79D0B9AE5ABFD22490E5 /* MapHistoryWatch.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = MapHistoryWatch.app; sourceTree = BUILT_PRODUCTS_DIR; };
 		B6F6229589B3B66A10D92024 /* MapHistoryVision.app */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = wrapper.application; path = MapHistoryVision.app; sourceTree = BUILT_PRODUCTS_DIR; };
@@ -328,15 +332,18 @@
 		C78649C6FB1EC363B660165C /* BattleGuns.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BattleGuns.swift; sourceTree = "<group>"; };
 		C872EB302AB42F27F4888CCD /* SeaScene.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SeaScene.swift; sourceTree = "<group>"; };
 		C9063E70AD7DE1BAB46C5ADC /* CityTV.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CityTV.swift; sourceTree = "<group>"; };
+		CAB63D09EB74449B70A7E78B /* CastleRegion.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CastleRegion.swift; sourceTree = "<group>"; };
 		CB0B500D7690ED015FB0D8D3 /* MapHistoryWidget.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MapHistoryWidget.swift; sourceTree = "<group>"; };
-		CB858E4143C26F96BEFC0B94 /* Orbiseum.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = Orbiseum.app; sourceTree = BUILT_PRODUCTS_DIR; };
 		CFAE0307A9FE6E11BA7AB95E /* Archive.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Archive.swift; sourceTree = "<group>"; };
 		D4843BBF2B00FC667329AAC2 /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
 		D6497B378C4F94B49CE37917 /* RemoteTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RemoteTests.swift; sourceTree = "<group>"; };
 		D678D63D39403BF827AEB551 /* SeaView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SeaView.swift; sourceTree = "<group>"; };
+		D785F1E10765CE55A4EA0C34 /* SpatialExhibits.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SpatialExhibits.swift; sourceTree = "<group>"; };
 		D8E6D6F616385CCCCB6EC5AE /* ZeppelinsTV.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ZeppelinsTV.swift; sourceTree = "<group>"; };
 		D943E6F203C95809FDCE04E8 /* MapHistoryTV.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MapHistoryTV.swift; sourceTree = "<group>"; };
 		DBB3A081F2232EB8BC447425 /* Globes.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = Globes.h; sourceTree = "<group>"; };
+		DBF3F7C47D23064D8B3EDD0D /* SlaveTradeTV.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SlaveTradeTV.swift; sourceTree = "<group>"; };
+		DEFF8E9CF59323D04B0ADC02 /* RulerTV.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RulerTV.swift; sourceTree = "<group>"; };
 		DF4293923B3B8C5567EBF1B9 /* Music.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Music.swift; sourceTree = "<group>"; };
 		E110BFF204C35B8073C07433 /* Collections.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Collections.swift; sourceTree = "<group>"; };
 		E33B79809BD099D50C614B18 /* City.metal */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.metal; path = City.metal; sourceTree = "<group>"; };
@@ -349,6 +356,7 @@
 		ED207CBBC4D12781C12DDE8A /* ArmiesTV.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ArmiesTV.swift; sourceTree = "<group>"; };
 		EE2602B0FED63D2037D60623 /* MapHistoryWidget.appex */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = "wrapper.app-extension"; path = MapHistoryWidget.appex; sourceTree = BUILT_PRODUCTS_DIR; };
 		F118D1914B4279BB0E65BA86 /* ScienceTV.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ScienceTV.swift; sourceTree = "<group>"; };
+		F4243C77895760B60D55BB3C /* CityTableTV.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CityTableTV.swift; sourceTree = "<group>"; };
 		FA3518D8CE804DB8E3D1BD38 /* ShipGuns.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ShipGuns.swift; sourceTree = "<group>"; };
 		FC7037CE0F3E3D38B28C3B9D /* DrawnMap.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DrawnMap.swift; sourceTree = "<group>"; };
 		FCC4BF5A05281B9E65C3304A /* ArtData.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ArtData.swift; sourceTree = "<group>"; };
@@ -390,6 +398,7 @@
 				01A8FE8B4BB14298B8D0D94D /* MapHistoryMobile.swift */,
 				9C3671237C1574AF6FF9AEC1 /* PrivacyInfo.xcprivacy */,
 				0EBF3FB607A04F1F6C630C23 /* ProScreen.swift */,
+				D785F1E10765CE55A4EA0C34 /* SpatialExhibits.swift */,
 				269E86BE21297116C4284AB1 /* Vision.xcassets */,
 			);
 			path = iOS;
@@ -398,7 +407,6 @@
 		67EBB217B81A918C357EF410 /* Products */ = {
 			isa = PBXGroup;
 			children = (
-				CB858E4143C26F96BEFC0B94 /* Orbiseum.app */,
 				2120D28AD8EF3F78F07785C1 /* MapHistoryMobile.app */,
 				B12BA68E5779EE526D8134E9 /* MapHistoryTests.xctest */,
 				9405AE3105C31D203C87F938 /* MapHistoryTV.app */,
@@ -406,6 +414,7 @@
 				B6F6229589B3B66A10D92024 /* MapHistoryVision.app */,
 				B6AB79D0B9AE5ABFD22490E5 /* MapHistoryWatch.app */,
 				EE2602B0FED63D2037D60623 /* MapHistoryWidget.appex */,
+				32E0CE2EF48C25C0A0DF5788 /* Orbiseum.app */,
 			);
 			name = Products;
 			sourceTree = "<group>";
@@ -462,7 +471,6 @@
 				ED207CBBC4D12781C12DDE8A /* ArmiesTV.swift */,
 				FCC4BF5A05281B9E65C3304A /* ArtData.swift */,
 				A9A1CFD4C20C075C6092DEBC /* ArtTV.swift */,
-				BF9D2800FE4469AE51120631 /* HallsTV.swift */,
 				D4843BBF2B00FC667329AAC2 /* Assets.xcassets */,
 				046F9E1B0301E24C41C362B2 /* AstronomersTV.swift */,
 				58C0C5B3D85F33B200FDF91C /* AtelierTV.swift */,
@@ -474,24 +482,34 @@
 				4060D666BFAF9A67555FA6C1 /* BiologyTV.swift */,
 				B65C50478F04C487B1B3C4A8 /* Castle.metal */,
 				48128CF01098E5FCBFBF6E59 /* CastleBuilder.swift */,
+				CAB63D09EB74449B70A7E78B /* CastleRegion.swift */,
 				EC688F1934BD54198CF2CE04 /* CastleScene.swift */,
 				58ACDD6F31E632C545396775 /* CastleTV.swift */,
 				75D8F9775763122B391F977C /* CastleView.swift */,
+				63F5C8EBD188A7AB23DFE04B /* ChemistryTV.swift */,
 				E33B79809BD099D50C614B18 /* City.metal */,
 				00EA2F31D0EA27EFDE6FFB72 /* CityGround.swift */,
 				663AF9AD212B663F3E561E45 /* CityPlan.swift */,
 				01821A87ADE1FBBC685C3BBD /* CityScene.swift */,
+				F4243C77895760B60D55BB3C /* CityTableTV.swift */,
 				C9063E70AD7DE1BAB46C5ADC /* CityTV.swift */,
 				9F1C5BAF5CC8F32D3B382C9F /* CityView.swift */,
 				147DA246BCFBE3774796D327 /* CivilisationsTV.swift */,
 				E110BFF204C35B8073C07433 /* Collections.swift */,
+				4CA3CD738EB8B6F6D7B4073D /* CompareTV.swift */,
+				0417142A5706EC2DBD74DA88 /* CountryTV.swift */,
 				4D306A156140AB018E2499A4 /* Creature.swift */,
+				ADD9CEAB545236CB18766BE8 /* Depth.metal */,
+				34C91EAB459708A455C26C51 /* DepthTV.swift */,
+				8FC044A7B6150C3D1E0B54F7 /* DepthView.swift */,
 				FC7037CE0F3E3D38B28C3B9D /* DrawnMap.swift */,
 				6EDF663117A8544AC9B674AD /* Earth.metal */,
 				EBE9B1C677A90FCF8CE54890 /* EaselPicture.swift */,
 				C4415427DA2AABA1977A4237 /* EngineDrawing.swift */,
 				7BDD99F56A977EE77E45ACFD /* EngineRunner.swift */,
 				6B5AA69A7C34563D2CC2B274 /* EngineTV.swift */,
+				441F28F4EF595CE919313558 /* EnlightenmentRoomsTV.swift */,
+				416ECCD96C7FF7212692BE2C /* EnlightenmentTV.swift */,
 				B32B30C42DC5C2768BD861C3 /* FamilyTrees.swift */,
 				B9755489B6D482D71ECDE962 /* FamilyTV.swift */,
 				260F0239BD58AD32BC2CE4BA /* Field.metal */,
@@ -501,40 +519,27 @@
 				7DCB18398A2CF48A80ACC010 /* GlobeRelief.swift */,
 				DBB3A081F2232EB8BC447425 /* Globes.h */,
 				A52CA0A579A4D03DFDF3059F /* GunSound.swift */,
+				7658BCEFB4DA6189B6EC30CD /* HallsTV.swift */,
+				853713F3CCA1F200CD7580F1 /* HeritageTV.swift */,
 				927873971B89D8F86C24AF2D /* HistoriansTV.swift */,
 				3C9805C8FDAF304C33D5386B /* Input.swift */,
 				00534831406F151A910A7188 /* Introduction.swift */,
 				B20E4735952E32E2DCB7F7CB /* InventionsTV.swift */,
+				A651DF7008844008F4EC3895 /* LeadersTV.swift */,
 				9C994C7E5F608736DA34AB94 /* LineageTV.swift */,
 				BF00EED5434A8AAF8A0815C6 /* MapCanvas.swift */,
 				6B9DD4AAEABB58EE3E0F694D /* MapEngine.swift */,
 				B0014C7DFF8C26515E2B8FA6 /* MapFit.swift */,
 				D943E6F203C95809FDCE04E8 /* MapHistoryTV.swift */,
+				8DEE9643F82720860D0FA630 /* MixTV.swift */,
 				8D2906F521D721F42BAAB7C5 /* ModelsTV.swift */,
-				8D2906F521D721F42BAAC0A2 /* CompareTV.swift */,
 				535FA54C0AD2E19AEC7D6434 /* Moon.metal */,
 				6FDAB6D6CA5B00A71B6B683D /* MoonStage.swift */,
 				41FA5656A26F20AA3FE6E039 /* MoonTV.swift */,
 				6182E296092B8C9DCBC85713 /* MotorSound.swift */,
 				C55C35424732FC1C280EF5DA /* MuseumTV.swift */,
 				DF4293923B3B8C5567EBF1B9 /* Music.swift */,
-				89EC62D3D8CF1A352C61CE02 /* ChemistryTV.swift */,
-				89EC62D3D8CF1A352C61CE4E /* MixTV.swift */,
-				89EC62D3D8CF1A352C61CE5F /* StoryTV.swift */,
-				89EC62D3D8CF1A352C61CE04 /* WritersTV.swift */,
 				89EC62D3D8CF1A352C61B9C5 /* NapoleonTV.swift */,
-				89EC62D3D8CF1A352C61CE61 /* SlaveTradeTV.swift */,
-				89EC62D3D8CF1A352C61CE71 /* EnlightenmentTV.swift */,
-				89EC62D3D8CF1A352C61CE81 /* EnlightenmentRoomsTV.swift */,
-				89EC62D3D8CF1A352C61CE91 /* RulerTV.swift */,
-				89EC62D3D8CF1A352C61CE93 /* CastleRegion.swift */,
-				89EC62D3D8CF1A352C61CEA9 /* LeadersTV.swift */,
-				89EC62D3D8CF1A352C61CEB1 /* HeritageTV.swift */,
-				89EC62D3D8CF1A352C61CEAB /* DepthTV.swift */,
-				89EC62D3D8CF1A352C61CEAD /* DepthView.swift */,
-				89EC62D3D8CF1A352C61CEA7 /* CityTableTV.swift */,
-				89EC62D3D8CF1A352C61CEA5 /* SiteTV.swift */,
-				89EC62D3D8CF1A352C61CEA3 /* CountryTV.swift */,
 				1D365B5267A22F6632FBA55F /* NaviesTV.swift */,
 				926C5DB1BE463B66AFCD41C3 /* OrdersTV.swift */,
 				0DEFF8EEDBD84D6BEBC217A7 /* ProTV.swift */,
@@ -542,6 +547,7 @@
 				E37D6AE8F444A71F038E58BE /* RaidsTV.swift */,
 				66909B0A23B7027246626B5B /* RegionalTV.swift */,
 				1A2A88E821F60CD82F113701 /* ResearchTV.swift */,
+				DEFF8E9CF59323D04B0ADC02 /* RulerTV.swift */,
 				F118D1914B4279BB0E65BA86 /* ScienceTV.swift */,
 				02375844435AA22A63775432 /* Sea.metal */,
 				470CC1262D00F056AC649E98 /* SearchTV.swift */,
@@ -553,9 +559,11 @@
 				FA3518D8CE804DB8E3D1BD38 /* ShipGuns.swift */,
 				75A7E2D47715B3D14965D929 /* ShipStand.swift */,
 				9128B9FE0EFAC79ECEB3B420 /* ShipsTV.swift */,
+				963A3E919A504F4DFD44E855 /* SiteTV.swift */,
+				DBF3F7C47D23064D8B3EDD0D /* SlaveTradeTV.swift */,
 				EAA298C0375816C15E4EAA6C /* StandGuns.swift */,
+				636CD055AC3483BD6615631A /* StoryTV.swift */,
 				B332C9E058E8BF495553EED6 /* Studio.metal */,
-				89EC62D3D8CF1A352C61CEAF /* Depth.metal */,
 				492E5C61D64F1A8A3BB0E762 /* StudioView.swift */,
 				4914EEB424B89BB65DE87F52 /* SVGPath.swift */,
 				71061F16C493D78741C67504 /* TableTV.swift */,
@@ -567,6 +575,7 @@
 				7D80EE17B05E1BCF22483966 /* WarsTV.swift */,
 				452E51821870AF6E8DE6EFE4 /* WorkbenchTV.swift */,
 				2BFD3CDFFA30716ECDC55B80 /* WorldMap.swift */,
+				A894FE5E1F7B5EFA50151ED2 /* WritersTV.swift */,
 				C26F6171DBE62CAEF8409F5C /* Zeppelin.metal */,
 				D8E6D6F616385CCCCB6EC5AE /* ZeppelinsTV.swift */,
 			);
@@ -585,6 +594,7 @@
 		B3EE694A7ECBA5400FE1B538 /* Pro */ = {
 			isa = PBXGroup;
 			children = (
+				307E4B4BC8F455605C59CB30 /* CollectionStore.swift */,
 				6F9A272FDE019B0CF26FC6C9 /* MapHistory.storekit */,
 				38F81FB07B51435F97CDCA17 /* ProStore.swift */,
 			);
@@ -639,7 +649,7 @@
 			packageProductDependencies = (
 			);
 			productName = MapHistory;
-			productReference = CB858E4143C26F96BEFC0B94 /* Orbiseum.app */;
+			productReference = 32E0CE2EF48C25C0A0DF5788 /* Orbiseum.app */;
 			productType = "com.apple.product-type.application";
 		};
 		65D4BF2B2B2BB888CA9E80C3 /* MapHistoryTests */ = {
@@ -1000,7 +1010,7 @@
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 			shellPath = /bin/sh;
-			shellScript = "set -eu\nexport PATH=\"/opt/homebrew/bin:/usr/local/bin:$PATH\"\ncd \"$SRCROOT\"\nnpm run build\nditto dist \"$TARGET_BUILD_DIR/$UNLOCALIZED_RESOURCES_FOLDER_PATH/dist\"\n";
+			shellScript = "set -eu\nexport PATH=\"/opt/homebrew/bin:/usr/local/bin:$PATH\"\ncd \"$SRCROOT\"\nnpm run build\nnode scripts/vision-models.mjs \"$TARGET_BUILD_DIR/$UNLOCALIZED_RESOURCES_FOLDER_PATH/Spatial\"\nditto dist \"$TARGET_BUILD_DIR/$UNLOCALIZED_RESOURCES_FOLDER_PATH/dist\"\n";
 		};
 /* End PBXShellScriptBuildPhase section */
 
@@ -1009,9 +1019,11 @@
 			isa = PBXSourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				9E6B69D7FE1FE5C71285DA96 /* CollectionStore.swift in Sources */,
 				9F8AD9244DD161A9ACA3EAFA /* MapHistoryMobile.swift in Sources */,
 				F4EEA59CBD8B381F6B8DC1F2 /* ProScreen.swift in Sources */,
 				F0BEAF2A0F17A27003C8BC1B /* ProStore.swift in Sources */,
+				12CDB260567AA979E7A771A0 /* SpatialExhibits.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -1019,6 +1031,7 @@
 			isa = PBXSourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				49656911071577CA4C8728D7 /* CollectionStore.swift in Sources */,
 				E591A464D3B5225B9FAC79B4 /* MapHistory.swift in Sources */,
 				74BC335A73A8826DCEA0B2AA /* ProSheet.swift in Sources */,
 				B7C9ED527AC454F92C171124 /* ProStore.swift in Sources */,
@@ -1029,9 +1042,11 @@
 			isa = PBXSourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				9EF7ED836A8B0172C2E18696 /* CollectionStore.swift in Sources */,
 				14004980671780D63E8E03EA /* MapHistoryMobile.swift in Sources */,
 				466ED83E8BEA50AD9A81EA9A /* ProScreen.swift in Sources */,
 				F1E529CACA9118B25D4251D4 /* ProStore.swift in Sources */,
+				8206957BA706F1F237318A15 /* SpatialExhibits.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -1053,7 +1068,6 @@
 				55E6A4B6539BBB4D69FD7772 /* ArmiesTV.swift in Sources */,
 				8310E3548921F75569E4D465 /* ArtData.swift in Sources */,
 				876CDE65E9FE09BB7FB65143 /* ArtTV.swift in Sources */,
-				203277D819DDAE5CF58ADE3C /* HallsTV.swift in Sources */,
 				748C484F12897915908A8BE7 /* AstronomersTV.swift in Sources */,
 				88143E95CF918615C17D479C /* AtelierTV.swift in Sources */,
 				9574F71211FBAAAAA31AB529 /* AtlasModel.swift in Sources */,
@@ -1064,24 +1078,35 @@
 				234FD44D2B52BA5D577D6FF3 /* BiologyTV.swift in Sources */,
 				A89CFD4183FCE31187220FBB /* Castle.metal in Sources */,
 				05F89EA7CDD7A14D87E2B5ED /* CastleBuilder.swift in Sources */,
+				8D0DE14A33581A1B4CD13A0E /* CastleRegion.swift in Sources */,
 				1C84202C19E4AC07837BBB93 /* CastleScene.swift in Sources */,
 				2F8DC434554051F3AC5B6AC9 /* CastleTV.swift in Sources */,
 				3B866A9ED041D1D4C2DC51D4 /* CastleView.swift in Sources */,
+				8CC27D65EF151ECB81EC4423 /* ChemistryTV.swift in Sources */,
 				A11B66009BFC4B941EBFB03B /* City.metal in Sources */,
 				1D2C374F8D234D7A08C2B2FA /* CityGround.swift in Sources */,
 				D31681194B7521FFF60F3543 /* CityPlan.swift in Sources */,
 				0FE2E2B604741C6FAC211759 /* CityScene.swift in Sources */,
 				3ED965F7CDE9607C7377F603 /* CityTV.swift in Sources */,
+				7B95E9B3E0D0126687BADFB3 /* CityTableTV.swift in Sources */,
 				33F352C77E98B2AE3EEF9AD8 /* CityView.swift in Sources */,
 				96DB65902B9E19EDA1C65053 /* CivilisationsTV.swift in Sources */,
+				0F57AA012928F1E8B5239B5B /* CollectionStore.swift in Sources */,
 				8D98EA8B867D253451223566 /* Collections.swift in Sources */,
+				41E16042A72A0E6B87622575 /* CompareTV.swift in Sources */,
+				0F6DC0E0833ED2BAF89CA1DD /* CountryTV.swift in Sources */,
 				575ACD06AA20119BAD51C3CA /* Creature.swift in Sources */,
+				3CCD4708FD355E5FAAA55416 /* Depth.metal in Sources */,
+				B74609FB085AC3A81C3F7A9D /* DepthTV.swift in Sources */,
+				F7D42863DDEE658211B35C15 /* DepthView.swift in Sources */,
 				A7AE41A129368C805C1E363A /* DrawnMap.swift in Sources */,
 				42C0E121A6EC2E1CCA9C3A44 /* Earth.metal in Sources */,
 				B68F9D4C74A2617449B275CB /* EaselPicture.swift in Sources */,
 				AAEC047A00BF7585CE33E290 /* EngineDrawing.swift in Sources */,
 				FACBE7737FB9BE39C5B3A7F7 /* EngineRunner.swift in Sources */,
 				9567C6FFE287FC0A64D85C76 /* EngineTV.swift in Sources */,
+				CB5B12DE05DC344FA658F988 /* EnlightenmentRoomsTV.swift in Sources */,
+				835F64B208521CC455E26294 /* EnlightenmentTV.swift in Sources */,
 				FCAE3BC5D7776E8D1D49832F /* FamilyTV.swift in Sources */,
 				DC6AD54FDCB3708C110B5A00 /* FamilyTrees.swift in Sources */,
 				3A65E61DAFAEE42DAA931AA7 /* Field.metal in Sources */,
@@ -1090,40 +1115,27 @@
 				D63549278ED57D380AFDB942 /* FieldView.swift in Sources */,
 				FCDA8FBA5937D56628089E3C /* GlobeRelief.swift in Sources */,
 				327BAF6ACC2247AAE61D2D28 /* GunSound.swift in Sources */,
+				B07D13E9ACF0A73BDD0F2855 /* HallsTV.swift in Sources */,
+				559770E0B41265CFFC6204CF /* HeritageTV.swift in Sources */,
 				3E15F69920163789BBC4E0E1 /* HistoriansTV.swift in Sources */,
 				57F0138D8AAD7B5706FA2E45 /* Input.swift in Sources */,
 				59321B9FB83260E8E17D600D /* Introduction.swift in Sources */,
 				F58F66F695205C4A9E5EC31A /* InventionsTV.swift in Sources */,
+				CA735DD1187C8F6B77011939 /* LeadersTV.swift in Sources */,
 				DF3A7EDB39FE0FCE2A2DA9CA /* LineageTV.swift in Sources */,
 				62727DD43B47D6CADAACD630 /* MapCanvas.swift in Sources */,
 				9D8D497FF1FE0D53BD20887B /* MapEngine.swift in Sources */,
 				44880B9A3C9609283EC14CCE /* MapFit.swift in Sources */,
 				BFA527468A83382042E8D87D /* MapHistoryTV.swift in Sources */,
+				150FCDAFD99D630BC7B0A997 /* MixTV.swift in Sources */,
 				9C0ED9551CFF3EC8F7B68961 /* ModelsTV.swift in Sources */,
-				9C0ED9551CFF3EC8F7B6C0A1 /* CompareTV.swift in Sources */,
 				90562357E02B23CDA966F1F2 /* Moon.metal in Sources */,
 				36B550CAF7B3000D4A666DCC /* MoonStage.swift in Sources */,
 				1D44033E37DB9EA9B9DB559F /* MoonTV.swift in Sources */,
 				BE0D9F708D106B40A80AFEA9 /* MotorSound.swift in Sources */,
 				15BF16B91F557FED4DA2BD65 /* MuseumTV.swift in Sources */,
 				098A059E68F91211B3BC046E /* Music.swift in Sources */,
-				8F4A8013DDB5CE8326F3CE01 /* ChemistryTV.swift in Sources */,
-				8F4A8013DDB5CE8326F3CE4D /* MixTV.swift in Sources */,
-				8F4A8013DDB5CE8326F3CE5E /* StoryTV.swift in Sources */,
-				8F4A8013DDB5CE8326F3CE03 /* WritersTV.swift in Sources */,
 				8F4A8013DDB5CE8326F3BAEF /* NapoleonTV.swift in Sources */,
-				8F4A8013DDB5CE8326F3CE60 /* SlaveTradeTV.swift in Sources */,
-				8F4A8013DDB5CE8326F3CE70 /* EnlightenmentTV.swift in Sources */,
-				8F4A8013DDB5CE8326F3CE80 /* EnlightenmentRoomsTV.swift in Sources */,
-				8F4A8013DDB5CE8326F3CE90 /* RulerTV.swift in Sources */,
-				8F4A8013DDB5CE8326F3CE92 /* CastleRegion.swift in Sources */,
-				8F4A8013DDB5CE8326F3CEA8 /* LeadersTV.swift in Sources */,
-				8F4A8013DDB5CE8326F3CEB0 /* HeritageTV.swift in Sources */,
-				8F4A8013DDB5CE8326F3CEAA /* DepthTV.swift in Sources */,
-				8F4A8013DDB5CE8326F3CEAC /* DepthView.swift in Sources */,
-				8F4A8013DDB5CE8326F3CEA6 /* CityTableTV.swift in Sources */,
-				8F4A8013DDB5CE8326F3CEA4 /* SiteTV.swift in Sources */,
-				8F4A8013DDB5CE8326F3CEA2 /* CountryTV.swift in Sources */,
 				7C6937C5049F59FFC9F9D88A /* NaviesTV.swift in Sources */,
 				2CC6AC8AE12FCD67EE31095E /* OrdersTV.swift in Sources */,
 				3B2B8D8493F08CD5F0D38E41 /* ProStore.swift in Sources */,
@@ -1132,6 +1144,7 @@
 				9F294CAA0FEDCD630E79CF65 /* RaidsTV.swift in Sources */,
 				AC1469655AB4CF7494957894 /* RegionalTV.swift in Sources */,
 				519F73F5545F6C80740D627D /* ResearchTV.swift in Sources */,
+				A447F777AE4FD7427066ABC3 /* RulerTV.swift in Sources */,
 				8F0CD6385AECD9EC76D9D040 /* SVGPath.swift in Sources */,
 				AF88987DDF9FC85B285C83A8 /* ScienceTV.swift in Sources */,
 				F9DE1573907AB5C8CB559C95 /* Sea.metal in Sources */,
@@ -1144,9 +1157,11 @@
 				94AE7B188D063CADA12E5EA2 /* ShipGuns.swift in Sources */,
 				E2F2828FE376C50301AFFE59 /* ShipStand.swift in Sources */,
 				F97922F06CC7E972D5FB9F5E /* ShipsTV.swift in Sources */,
+				09368F11E87B954420B6C208 /* SiteTV.swift in Sources */,
+				F9D942CBD9C6B379C57D9F27 /* SlaveTradeTV.swift in Sources */,
 				AC1C73A83344137E11D2CDE3 /* StandGuns.swift in Sources */,
+				0C8D50CB292E4285DD524B44 /* StoryTV.swift in Sources */,
 				C9AE87ABFF0F2A2FA34BD5BA /* Studio.metal in Sources */,
-				8F4A8013DDB5CE8326F3CEAE /* Depth.metal in Sources */,
 				51DAE3475BC070B50231AA56 /* StudioView.swift in Sources */,
 				78A0A808803F94EAD2FFE837 /* TableTV.swift in Sources */,
 				ED5859D4246190E6F4410BBE /* TerrainModel.swift in Sources */,
@@ -1157,6 +1172,7 @@
 				C6DD1AE33CB9923A0A7C3A79 /* WarsTV.swift in Sources */,
 				D43B9FB237D14804409C774A /* WorkbenchTV.swift in Sources */,
 				4EDFECD9D0B906992414EBC6 /* WorldMap.swift in Sources */,
+				E592B472FC4C52DC08221454 /* WritersTV.swift in Sources */,
 				972FBBDEC6EA5634AE3DB63B /* Zeppelin.metal in Sources */,
 				0D27DE32A9D046C7ACE8AE52 /* ZeppelinsTV.swift in Sources */,
 			);
@@ -1217,9 +1233,10 @@
 			buildSettings = {
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
 				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				CODE_SIGN_ENTITLEMENTS = Collections.entitlements;
 				CODE_SIGN_IDENTITY = "iPhone Developer";
 				CODE_SIGN_STYLE = Automatic;
-				CURRENT_PROJECT_VERSION = 21;
+				CURRENT_PROJECT_VERSION = 27;
 				DEVELOPMENT_TEAM = CS727NF72U;
 				ENABLE_USER_SCRIPT_SANDBOXING = NO;
 				GENERATE_INFOPLIST_FILE = YES;
@@ -1248,9 +1265,10 @@
 			buildSettings = {
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
 				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				CODE_SIGN_ENTITLEMENTS = Collections.entitlements;
 				CODE_SIGN_IDENTITY = "iPhone Developer";
 				CODE_SIGN_STYLE = Automatic;
-				CURRENT_PROJECT_VERSION = 21;
+				CURRENT_PROJECT_VERSION = 27;
 				DEVELOPMENT_TEAM = CS727NF72U;
 				ENABLE_USER_SCRIPT_SANDBOXING = NO;
 				GENERATE_INFOPLIST_FILE = YES;
@@ -1299,7 +1317,7 @@
 				ASSETCATALOG_COMPILER_APPICON_NAME = "App Icon & Top Shelf Image";
 				ASSETCATALOG_COMPILER_LAUNCHIMAGE_NAME = LaunchImage;
 				CODE_SIGN_STYLE = Automatic;
-				CURRENT_PROJECT_VERSION = 21;
+				CURRENT_PROJECT_VERSION = 27;
 				DEVELOPMENT_TEAM = CS727NF72U;
 				ENABLE_USER_SCRIPT_SANDBOXING = NO;
 				GENERATE_INFOPLIST_FILE = YES;
@@ -1324,7 +1342,7 @@
 			buildSettings = {
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
 				CODE_SIGN_STYLE = Automatic;
-				CURRENT_PROJECT_VERSION = 21;
+				CURRENT_PROJECT_VERSION = 27;
 				DEVELOPMENT_TEAM = CS727NF72U;
 				ENABLE_USER_SCRIPT_SANDBOXING = NO;
 				GENERATE_INFOPLIST_FILE = YES;
@@ -1449,7 +1467,7 @@
 			buildSettings = {
 				APPLICATION_EXTENSION_API_ONLY = YES;
 				CODE_SIGN_STYLE = Automatic;
-				CURRENT_PROJECT_VERSION = 21;
+				CURRENT_PROJECT_VERSION = 27;
 				DEVELOPMENT_TEAM = CS727NF72U;
 				GENERATE_INFOPLIST_FILE = YES;
 				INFOPLIST_FILE = iOS/Widget/Widget.plist;
@@ -1495,7 +1513,7 @@
 			buildSettings = {
 				APPLICATION_EXTENSION_API_ONLY = YES;
 				CODE_SIGN_STYLE = Automatic;
-				CURRENT_PROJECT_VERSION = 21;
+				CURRENT_PROJECT_VERSION = 27;
 				DEVELOPMENT_TEAM = CS727NF72U;
 				GENERATE_INFOPLIST_FILE = YES;
 				INFOPLIST_FILE = iOS/Widget/Widget.plist;
@@ -1521,8 +1539,9 @@
 			buildSettings = {
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIconVision;
 				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				CODE_SIGN_ENTITLEMENTS = Collections.entitlements;
 				CODE_SIGN_STYLE = Automatic;
-				CURRENT_PROJECT_VERSION = 21;
+				CURRENT_PROJECT_VERSION = 27;
 				DEVELOPMENT_TEAM = CS727NF72U;
 				ENABLE_USER_SCRIPT_SANDBOXING = NO;
 				GENERATE_INFOPLIST_FILE = YES;
@@ -1548,8 +1567,9 @@
 			buildSettings = {
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIconVision;
 				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				CODE_SIGN_ENTITLEMENTS = Collections.entitlements;
 				CODE_SIGN_STYLE = Automatic;
-				CURRENT_PROJECT_VERSION = 21;
+				CURRENT_PROJECT_VERSION = 27;
 				DEVELOPMENT_TEAM = CS727NF72U;
 				ENABLE_USER_SCRIPT_SANDBOXING = NO;
 				GENERATE_INFOPLIST_FILE = YES;
@@ -1631,7 +1651,7 @@
 				ASSETCATALOG_COMPILER_APPICON_NAME = "App Icon & Top Shelf Image";
 				ASSETCATALOG_COMPILER_LAUNCHIMAGE_NAME = LaunchImage;
 				CODE_SIGN_STYLE = Automatic;
-				CURRENT_PROJECT_VERSION = 21;
+				CURRENT_PROJECT_VERSION = 27;
 				DEVELOPMENT_TEAM = CS727NF72U;
 				ENABLE_USER_SCRIPT_SANDBOXING = NO;
 				GENERATE_INFOPLIST_FILE = YES;
@@ -1655,10 +1675,11 @@
 			isa = XCBuildConfiguration;
 			buildSettings = {
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				CODE_SIGN_ENTITLEMENTS = Collections.entitlements;
 				CODE_SIGN_IDENTITY = "-";
 				CODE_SIGN_STYLE = Manual;
 				COMBINE_HIDPI_IMAGES = YES;
-				CURRENT_PROJECT_VERSION = 21;
+				CURRENT_PROJECT_VERSION = 27;
 				DEVELOPMENT_TEAM = CS727NF72U;
 				ENABLE_APP_SANDBOX = YES;
 				ENABLE_HARDENED_RUNTIME = YES;
@@ -1686,9 +1707,10 @@
 			isa = XCBuildConfiguration;
 			buildSettings = {
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				CODE_SIGN_ENTITLEMENTS = Collections.entitlements;
 				CODE_SIGN_STYLE = Automatic;
 				COMBINE_HIDPI_IMAGES = YES;
-				CURRENT_PROJECT_VERSION = 21;
+				CURRENT_PROJECT_VERSION = 27;
 				DEVELOPMENT_TEAM = CS727NF72U;
 				ENABLE_APP_SANDBOX = YES;
 				ENABLE_HARDENED_RUNTIME = YES;
@@ -1717,7 +1739,7 @@
 			buildSettings = {
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
 				CODE_SIGN_STYLE = Automatic;
-				CURRENT_PROJECT_VERSION = 21;
+				CURRENT_PROJECT_VERSION = 27;
 				DEVELOPMENT_TEAM = CS727NF72U;
 				ENABLE_USER_SCRIPT_SANDBOXING = NO;
 				GENERATE_INFOPLIST_FILE = YES;

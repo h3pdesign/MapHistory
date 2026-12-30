@@ -2,7 +2,7 @@ import * as T from 'three'
 import {OrbitControls} from 'three/addons/controls/OrbitControls.js'
 import {seaLight,common,shade,finish} from './seaLight.js'
 import {shipYard,pointsOf,lookOf,formOf,ownKind} from './shipModel.js'
-import {isSteel,steelYard,steelPoints,steelGuns} from './steelShip.js'
+import {mountStudy,isSteel,steelYard,steelPoints,steelGuns} from './steelShip.js'
 import {steelFittings} from './steelFittings.js'
 import './uboatModel.js'
 import './smallCraft.js'
@@ -88,7 +88,7 @@ const fragmentShader=`
 varying vec3 vWorld,vN,vColour;varying vec2 vUv2;flat varying float vKind;
 uniform sampler2D uSide,uCloth;uniform float uScale;
 #ifdef FINDS
-flat varying float vFound;uniform float uFinds;
+flat varying float vFound;uniform float uFinds,uRestore;
 #endif
 ${common}${shade}${openHull}
 void main(){
@@ -118,6 +118,7 @@ void main(){
   else c*=.9+.2*grain.z;
   #ifdef FINDS
   // What the wreck kept is dark, what is rebuilt pale, what is kept in part lies between.
+  if(vFound<.25&&uRestore<1.&&vWorld.x/uSpan+.5>uRestore)discard;
   if(uFinds>.5){float light=dot(c,vec3(.3,.6,.1));c=(vFound>.75?vec3(.2,.088,.034):vFound>.25?vec3(.5,.27,.07):vec3(.62,.68,.7))*(.75+min(light,.35));gloss=.08;}
   #endif
   float lit=sunlit(vWorld+n*.0035*uSpan),d=dot(n,uSun);
@@ -257,7 +258,7 @@ export function modelOfSpec(spec,{scene,light,title,year}){
   if(spec.model!=='battle'||steam||isWarship(spec)){
     const v=steam?linerModel(steam.size,{...steam.form,flag:warshipFlags[spec.flag]||'none'}):isWarship(spec)?isOaredModel(spec.kind)?oaredModel(spec.kind,spec):warshipModel(spec.own?ownKind(formOf(spec),spec.own):formOf(spec),{look:spec.look,hull:spec.hull,title,year}):spec.model==='liner'?linerModel(spec.size,spec.form):voyageModel(spec.name||spec.kind),recoil=v.mesh.hasAttribute('aHome'),finds=v.finds,shot={value:new T.Vector4(-1,0,0,0)},side=new T.CanvasTexture(v.side),cloth=new T.CanvasTexture(v.cloth)
     for(const t of [side,cloth]){t.colorSpace=T.SRGBColorSpace;t.anisotropy=8;t.generateMipmaps=true;t.minFilter=T.LinearMipmapLinearFilter}
-    const uniforms={...light.uniforms,uSide:{value:side},uCloth:{value:cloth},uScale:{value:clamp(v.length/34,.16,2.4)},uSpan:{value:v.length},uShot:shot,uFinds:{value:0}}
+    const uniforms={...light.uniforms,uSide:{value:side},uCloth:{value:cloth},uScale:{value:clamp(v.length/34,.16,2.4)},uSpan:{value:v.length},uShot:shot,uFinds:{value:0},uRestore:{value:1}}
     if(finds)v.mesh.setAttribute('aFound',new T.Float32BufferAttribute(finds.parts,1))
     const mesh=new T.Mesh(v.mesh,new T.ShaderMaterial({uniforms,vertexShader,fragmentShader,defines:{...recoil?{GUNS:1}:{},...finds?{FINDS:1}:{}},side:T.DoubleSide})),lines=v.lines&&new T.LineSegments(v.lines,new T.ShaderMaterial({uniforms,vertexShader,fragmentShader,defines:{LINES:1}}))
     scene.add(mesh);if(lines)scene.add(lines)
@@ -270,7 +271,7 @@ export function modelOfSpec(spec,{scene,light,title,year}){
     }
     return {length:v.length,beam:v.beam,wide:v.wide,box,dry:v.dry,triangles:v.mesh.index.count/3,casters:()=>[mesh],shot:recoil&&shot.value,guns:broadsides(v.guns,year),oared:v.oars,water:v.water,lifted:uniforms.uFinds,
       // The bare hull as the wreck kept it, lifted out of the water so that its bottom is seen
-      finds:finds&&{text:finds.text,keys:[1,.5,0].map(v=>finds.parts.includes(v)),show(on){uniforms.uFinds.value=+on;v.mesh.setDrawRange(0,on?finds.end:Infinity);mesh.position.y=on?finds.lift:0;if(lines)lines.visible=!on}},update(){},dispose(){flags?.dispose();v.mesh.dispose();v.lines?.dispose();mesh.material.dispose();lines&&lines.material.dispose();side.dispose();cloth.dispose()}}
+      finds:finds&&{text:finds.text,keys:[1,.5,0].map(v=>finds.parts.includes(v)),restore(f){this.show(false);uniforms.uRestore.value=f;if(lines)lines.visible=f===1},show(on){uniforms.uRestore.value=1;uniforms.uFinds.value=+on;v.mesh.setDrawRange(0,on?finds.end:Infinity);mesh.position.y=on?finds.lift:0;if(lines)lines.visible=!on}},update(){},dispose(){flags?.dispose();v.mesh.dispose();v.lines?.dispose();mesh.material.dispose();lines&&lines.material.dispose();side.dispose();cloth.dispose()}}
   }
   // Flags that the sheet does not have are painted into the model.
   const rigged=(kit,c,ship)=>{if(c.flies)craftFittings(kit).banner(c.flies,[p.ensign[0],p.ensign[1]+p.flag/2,p.ensign[2]],p.flag);return steelFittings(kit,c,ship)}
@@ -393,7 +394,9 @@ export function shipStage(host,spec,{title='',sub='',still=false,label='',year=1
   // The travelling view follows the vessel. Only the ship, rigging and effects
   // move together; the base, nameplate and water stay in the display frame.
   const aboard=camera.clone(),motion=new T.Matrix4(),angles=new T.Euler()
-  let underway=false,pace=0
+  let engine=null,engineX=0
+  const projected=new T.Vector3()
+  let underway=false,pace=0,speed=1,voyageTime=2
   for(const item of stand)item.traverse(o=>o.layers.set(1))
   camera.layers.enable(1)
   const parts=partTap({renderer,camera:aboard,canvas,model,stand,request:()=>request()})
@@ -403,13 +406,17 @@ export function shipStage(host,spec,{title='',sub='',still=false,label='',year=1
     camera.updateMatrixWorld()
     aboard.copy(camera,false)
     if(pace){
-      const phase=time*1.52
+      const phase=voyageTime*1.52
       angles.set(.038*pace*Math.sin(phase*.79),0,.009*pace*Math.sin(phase+.6))
       motion.makeRotationFromEuler(angles).setPosition(L*.013*pace,L*.002*pace*Math.sin(phase),0)
       aboard.matrixWorldInverse.multiply(motion)
       aboard.matrixWorld.copy(aboard.matrixWorldInverse).invert()
       aboard.matrixWorldAutoUpdate=false
       aboard.layers.set(0)
+    }
+    if(engine?.place){
+      projected.set(engineX,0,0).project(aboard)
+      engine.place(Math.max(0,camera.position.distanceTo(controls.target)/L-1)*11,projected.x*.75)
     }
     both.multiplyMatrices(aboard.projectionMatrix,aboard.matrixWorldInverse);ship.update(both)
     if(pace){
@@ -423,7 +430,8 @@ export function shipStage(host,spec,{title='',sub='',still=false,label='',year=1
     const moving=underway&&gunSound.on&&!ship.lifted?.value
     pace+=((moving?1:0)-pace)*(1-Math.exp(-dt*1.7))
     if(!moving&&pace<.002)pace=0
-    hull.value.z+=dt*pace*.12
+    voyageTime+=dt*speed
+    hull.value.z+=dt*pace*.12*speed
     hull.value.w=ship.dry?0:1+pace
     if(plume){run+=((steaming?1:0)-run)*Math.min(1,dt*.7);plume.step(time,run<.02&&!steaming?0:run,dt)}
     controls.update(dt);draw();if((!calm||fire&&busy())&&shown&&w)request()
@@ -440,7 +448,18 @@ export function shipStage(host,spec,{title='',sub='',still=false,label='',year=1
     if(step){s.theta+=step[0]*rad;s.phi=clamp(s.phi-step[1]*rad,.12,1.6)}else s.radius=clamp(s.radius/zoom,controls.minDistance,controls.maxDistance);camera.position.setFromSpherical(s).add(controls.target);controls.update();request()}
   canvas.addEventListener('keydown',keys)
   const watch=new ResizeObserver(resize),seen=new IntersectionObserver(([e])=>{shown=e.isIntersecting;if(shown)request()});watch.observe(host);seen.observe(host);resize()
-  return {canvas,draw,resize,times:load?.times,armed:!!fire,triangles:ship.triangles,parts,
+  const setSpeed=value=>{
+    if(!Number.isFinite(value))return
+    const next=clamp(value,.25,3)
+    if(next===speed)return
+    speed=next
+    window.dispatchEvent(new CustomEvent('orbiseum-speed',{detail:speed}))
+  }
+  return {canvas,draw,resize,setSpeed,get speed(){return speed},
+    inspection:{host,scene,camera,renderer,model,stand,box,controls,request,u,castShadows,marine:true,
+      length:L,beam:B,scale:1,canDrive:!ship.ashore&&!ship.dry&&!calm,
+      study:()=>mountStudy(spec.kind),arms:arms.weapons},
+    times:load?.times,armed:!!fire,triangles:ship.triangles,parts,
     /** Fires the guns of the side that is seen. Gives back the seconds until they can fire again. */
     fire(){
       const side=camera.position.z<0?-1:1,turning=ship.guns.train?trained>.99&&Math.sign(aim)===side?.05:2:.02
@@ -450,7 +469,8 @@ export function shipStage(host,spec,{title='',sub='',still=false,label='',year=1
       return turning+ship.guns.rest
     },
     /** Move the hull and wake with the engine, adding smoke for steam propulsion. line is what src/motors.js has on her. */
-    drive(on,_,line){
+    drive(on,motor,line){
+      engine=on?motor:null
       underway=on&&!calm&&!ship.ashore&&!ship.dry
       steaming=underway&&line?.drive==='steam'&&line.plant!=='nuclear'
       if(!steaming||calm||plume)return
@@ -458,12 +478,14 @@ export function shipStage(host,spec,{title='',sub='',still=false,label='',year=1
         if(plume||gone)return
         // Of the Olympic, Titanic and Britannic the last funnel only aired the ship.
         const all=funnelsOf(model),mouths=all.length===4&&/^(Olympic|Titanic|Britannic)\b/.test(title)?all.slice(0,3):all
+        // Centre the running plant on the active uptakes, excluding dummy funnels.
+        if(mouths.length)engineX=mouths.reduce((sum,m)=>sum+m[0],0)/mouths.length
         if(mouths.length)plume=shipPlume(scene,light,{mouths,length:L,year,horn:line.horn,blow:L>150?2.2:1.4})
       })
     },
     /** For ships after a wreck: what of the hull was found. */
-    finds:ship.finds&&{...ship.finds,show(on){ship.finds.show(on);castShadows();still?draw():request()}},
+    finds:ship.finds&&{...ship.finds,restore(f){ship.finds.restore(f);request()},show(on){ship.finds.show(on);castShadows();still?draw():request()}},
     measures:{length:L,beam:B,height:box.max.y},
     view(angle,height,zoom=1,turning=false){own=false;at=[angle,height,zoom];controls.autoRotate=turning&&!calm;fit(angle,height,zoom);still?draw():request()},
-    dispose(){gone=true;plume?.dispose();cancelAnimationFrame(frame);frame=1;watch.disconnect();seen.disconnect();controls.dispose();parts.dispose();fire?.dispose();gunSound.hush();load?.dispose();ship.dispose();base.geometry.dispose();base.material.dispose();top.dispose();walls.dispose();seaMaterial.dispose();text&&text.dispose();softMap.dispose();none.dispose();shadow.depthTexture.dispose();shadow.dispose();light.dispose();renderer.dispose();renderer.forceContextLoss();canvas.remove()}}
+    dispose(){setSpeed(1);gone=true;plume?.dispose();cancelAnimationFrame(frame);frame=1;watch.disconnect();seen.disconnect();controls.dispose();parts.dispose();fire?.dispose();gunSound.hush();load?.dispose();ship.dispose();base.geometry.dispose();base.material.dispose();top.dispose();walls.dispose();seaMaterial.dispose();text&&text.dispose();softMap.dispose();none.dispose();shadow.depthTexture.dispose();shadow.dispose();light.dispose();renderer.dispose();renderer.forceContextLoss();canvas.remove()}}
 }

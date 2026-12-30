@@ -1,5 +1,6 @@
 import {createElement,Settings,X,ChevronRight} from 'lucide'
-import {app} from './app.js'
+import {app,macApp,touchApp} from './app.js'
+import {installInspector} from './exhibitInspector.js'
 import {language,onLanguage,setLanguage} from './i18n.js'
 import {lookCards} from './looks.js'
 import {music,onMusic,setMusic} from './music.js'
@@ -7,6 +8,8 @@ import {mixControls} from './musicSwitch.js'
 import {effects,onEffects,setEffects} from './effects.js'
 import {pedestalToggle} from './museum.js'
 import './appSettings.css'
+
+if(macApp)installInspector(macApp)
 
 const t=(en,de)=>language==='de'?de:en
 const root=app&&document.documentElement
@@ -37,6 +40,18 @@ if(app){
   reduced.addEventListener('change',reset)
 }
 
+const reachKey='orbiseum.tabReach'
+function reach(value){
+  const side=['left','right'].includes(value)?value:'auto'
+  root.dataset.reach=side
+  touchApp.postMessage({tabReach:side})
+}
+if(touchApp){
+  let saved
+  try{saved=localStorage.getItem(reachKey)}catch{}
+  reach(saved)
+}
+
 let panel
 export function settings(){
   if(panel)return panel
@@ -49,6 +64,7 @@ export function settings(){
     <label><span></span><input type="checkbox" role="switch"></label>
     <label><span></span><input type="checkbox" role="switch"></label>
     <label class="effectsSetting"><span></span><input type="checkbox" role="switch"></label>
+    <label class="reachSetting"><span></span><select><option value="auto"></option><option value="left"></option><option value="right"></option></select></label>
     <label class="pedestalSetting"><span></span></label>
     <section></section>`
   document.body.append(panel)
@@ -59,6 +75,15 @@ export function settings(){
   if(app)store.onclick=()=>app.postMessage({pro:'show'})
   else store.remove()
   select.onchange=()=>setLanguage(select.value)
+  const position=panel.querySelector('.reachSetting select')
+  if(!touchApp)position.parentElement.remove()
+  else{
+    position.value=root.dataset.reach
+    position.onchange=()=>{
+      reach(position.value)
+      try{localStorage.setItem(reachKey,position.value)}catch{}
+    }
+  }
   const mix=mixControls()
   sound.closest('label').after(fx.closest('label'),mix)
   panel.addEventListener('toggle',mix.refresh)
@@ -79,6 +104,10 @@ export function settings(){
     close.setAttribute('aria-label',t('Close','Schließen'))
     store.querySelector('small').textContent=t('Store and purchases','Store und Käufe')
     panel.querySelector('.pedestalSetting span').textContent=t('White museum pedestals','Weiße Museumssockel')
+    position.previousElementSibling.textContent=t('One-handed tabs','Einhandbedienung')
+    position.options[0].textContent=t('Automatic','Automatisch')
+    position.options[1].textContent=t('Left','Links')
+    position.options[2].textContent=t('Right','Rechts')
     langLabel.textContent=t('Language','Sprache')
     select.value=language
     soundLabel.textContent=t('Background music','Hintergrundmusik')

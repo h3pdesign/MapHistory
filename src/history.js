@@ -1,3 +1,4 @@
+import {historyLens} from './historyLens.js'
 import {enlargeable} from './enlarge.js'
 import {areaGroups,areas,closest,covering,maps,overviewOf,related,themeFor} from './maps.js'
 import {placeLabel} from './placeLabel.js'
@@ -16,7 +17,7 @@ import {stagesOf} from './stages.js'
 import {townCard,townLine,townRecord,townUnder} from './townCard.js'
 import {createElement,Swords,Anchor,Amphora,Shovel,Landmark,Leaf,Lightbulb,Star,UserRound,Palette,Brush,Compass,Crown,Cog,DraftingCompass,Route,ArrowRight,Play,Pause,Rotate3d,ChevronLeft,ChevronRight,TrainTrack,ScrollText,Rocket,FlaskConical,Moon as MoonIcon,Eye,X} from 'lucide'
 import {language,onLanguage} from './i18n.js'
-import {begin,vectors} from './vectorMap.js'
+import {begin,vectors,screenPoint,tappable} from './vectorMap.js'
 import {landGlow} from './battles/tones.js'
 import {tints as faithTones,keys as faithNames,yearOf as faithYear} from './confessions.js'
 import {iceSwitch,polar} from './ice.js'
@@ -121,6 +122,19 @@ export function historyLayer(el,camera,draw,journeys,clear,routes){
   panel.querySelector('.linkTrips').after(ships)
   const themes=themeChooser(area,()=>areaGroups,{t,spanText})
   const pages=tabs(panel,()=>t('Contents of the panel','Inhalt der Leiste'),()=>[['theme',t('Theme','Thema')],['layers',t('Layers','Ebenen')],['places',t('Places','Orte')],['events',t('Events','Ereignisse')]])
+  const lens=historyLens({host:panel.querySelector('[data-pane="layers"]'),markers,draw,t,fmt,
+    change(year,fade){
+      sift(false)
+      setYears(year,year,true)
+      routes.enableLens()
+      if(fade)routes.transition()
+    },
+    async go(id,year){
+      const [{cities}]=await Promise.all([import('./plans.js'),openYears('A',year,year)])
+      const plan=cities.find(c=>c.id===id)
+      if(visible&&plan){await routes.enableLens();openPlan(plan)}
+    }
+  })
   let range=null,preset=false,scope=[],rows=[],ranked=[],labelled=[],placeCount=0,selected=null,listed=null,version=0,playing,visible=false,routeCount=0,group=[],page=0,trail=null,chosen=new Set(['']),routed=null,tags=[]
   // The development of a city takes the place of the timeline. Its years also choose the events and the map around it.
   let kept
@@ -263,7 +277,8 @@ export function historyLayer(el,camera,draw,journeys,clear,routes){
   function home(){
     camera(...region().view)
   }
-  function stop(){
+  function stop(keepLens=false){
+    if(keepLens!==true)lens.stop()
     clearTimeout(playing?.timer)
     playing=null
     card.classList.remove('playing')
@@ -327,6 +342,7 @@ export function historyLayer(el,camera,draw,journeys,clear,routes){
     box.replaceChildren(make('summary',t('Related themes','Verwandte Themen')+' · '+found.length),list)
   }
   function labels(){
+    lens.labels()
     const a=area.value||'A'
     area.replaceChildren(...areaGroups.map(({name,areas})=>{
       const group=make('optgroup')
@@ -692,8 +708,8 @@ export function historyLayer(el,camera,draw,journeys,clear,routes){
   }
   // Events before and after an invention, and the themes to which it belongs.
   async function connections(section,row,ties,follow){
-    const all=await records(),box=make('div')
-    if(!section.isConnected)return
+    const [all,ships]=await Promise.all([records(),read('event-ships').catch(()=>({}))]),box=make('div')
+    if(!section.isConnected||section.querySelector('h2')?.textContent!==title(row))return
     box.className='connected'
     if(ties){
       box.append(make('strong',t('Connected with','Verbunden mit')))
@@ -705,7 +721,41 @@ export function historyLayer(el,camera,draw,journeys,clear,routes){
         box.append(b)
       }
     }
-    const themes=/[9œ]/.test(row[2])?areas.filter(({id})=>row[2].includes(id)&&!'AUMn9'.includes(id)&&id!==area.value):[]
+    const vessels=ships[row[0]+' '+row[9]]
+    if(vessels?.length){
+      const list=make('div'),more=make('details')
+      list.className='campaigns'
+      more.append(make('summary',t('Ships in the register','Schiffe im Register')+' · '+vessels.length),list)
+      more.open=vessels.length<=5
+      more.ontoggle=()=>{
+        if(!more.open||list.childElementCount)return
+        for(const [id,en,de] of vessels){
+          const b=make('button',t(en,de))
+          b.onclick=()=>openLink('#ships?ship='+encodeURIComponent(id))
+          list.append(b)
+        }
+      }
+      box.append(more)
+    }
+    // A shared place or date does not imply a causal connection.
+    const skip=new Set([row,...(ties||[]).map(([i])=>all[i])])
+    const same=all.filter(r=>!skip.has(r)&&r[7]===row[7]&&Math.abs(r[5]-row[5])<.2&&Math.abs(r[6]-row[6])<.2)
+      .sort((a,b)=>Math.abs(a[0]-row[0])-Math.abs(b[0]-row[0])||byRank(a,b)).slice(0,3)
+    const year=all.slice(firstFrom(all,row[0]),firstFrom(all,row[0]+1))
+      .filter(r=>!skip.has(r)&&r[7]!==row[7]&&r[3]!==row[3]).sort(byRank).slice(0,2)
+    for(const [heading,others] of [[t('At the same place','Am selben Ort'),same],[t('Elsewhere that year','Im selben Jahr an anderen Orten'),year]]){
+      if(!others.length)continue
+      const group=make('details')
+      group.append(make('summary',heading))
+      for(const other of others){
+        const b=make('button')
+        line(b,other)
+        b.onclick=()=>visit(other,other[2]===ART?ART:'A')
+        group.append(b)
+      }
+      box.append(group)
+    }
+    const themes=areas.filter(({id})=>row[2].includes(id)&&!'AUM'.includes(id)&&id!==area.value)
     if(themes.length){
       const list=make('div')
       list.className='campaigns'
@@ -807,7 +857,7 @@ export function historyLayer(el,camera,draw,journeys,clear,routes){
       }
       if(row[2].includes('ŝ'))inventors(section,row)
       if(row[2].includes('ģ'))told(section,row)
-      if(picture||ties||row[2].includes(ART))connections(section,row,ties,follow)
+      connections(section,row,ties,follow)
       families(section,row)
       if(!route)return
       const links=section.querySelector('.tripLinks'),page=links.querySelector('.openRoute')
@@ -946,6 +996,7 @@ export function historyLayer(el,camera,draw,journeys,clear,routes){
     section.querySelector(':scope>a[target]').before(box)
   }
   function heading(){
+    lens.sync(span(),extent())
     q('familyTrees').hidden=!rulingYear()
     q('eraReset').disabled=!range
     offerRails();offerFaiths();offerIce();offerMoon();offerLayers()
@@ -987,7 +1038,7 @@ export function historyLayer(el,camera,draw,journeys,clear,routes){
     const [first,last]=extent()
     lo=Math.max(first,Math.round(lo))||1
     hi=Math.min(last,Math.round(hi))||-1
-    range=lo<=first&&hi>=last||hi<=lo?null:[lo,hi]
+    range=lo<=first&&hi>=last||hi<lo?null:[lo,hi]
     slice()
   }
   async function filter(){
@@ -1234,6 +1285,19 @@ export function historyLayer(el,camera,draw,journeys,clear,routes){
     markers.append(button)
     pool.push(button)
     return button
+  }
+  function compareBattles(ctx,view){
+    const y=view.years[1]
+    ctx.save()
+    for(const row of scope.slice(firstFrom(scope,y),firstFrom(scope,y+1))){
+      if(!['b','w'].includes(row[3]))continue
+      const [x,p,z]=screenPoint([row[5],row[6]],view)
+      if(z<=0||x<0||x>view.w||p<0||p>view.h)continue
+      ctx.fillStyle=categories[row[3]][2];ctx.strokeStyle='#fff';ctx.lineWidth=1.5
+      ctx.beginPath();ctx.arc(x,p,5,0,Math.PI*2);ctx.fill();ctx.stroke()
+      tappable(view,{names:row.slice(9,11),years:[y,y],event:y+' '+row[9]},{box:[x-8,p-8,x+8,p+8]})
+    }
+    ctx.restore()
   }
   function render(view,n,k,ctx){
     const {w,h,globe,projection}=view,{place:locate}=begin(ctx,view),at=[0,0,0]
@@ -1484,8 +1548,8 @@ export function historyLayer(el,camera,draw,journeys,clear,routes){
     if(visible){list();heading();paintLanes();if(selected)choose(selected,group,false);else{if(listed)showCard(listed);if(routed)openRoutes(routed.found,routed.current);draw()}}
   })
   // Limits the timeline to these years, or shows all of them. Returns the visible years.
-  function setYears(lo,hi){
-    stop()
+  function setYears(lo,hi,keepLens=false){
+    stop(keepLens)
     stages.close()
     days.close()
     preset=false
@@ -1502,7 +1566,7 @@ export function historyLayer(el,camera,draw,journeys,clear,routes){
     major.checked=false
     area.value=id
     await enter()
-    if(lo!==undefined)setRange(lo,Math.max(lo+1,hi))
+    if(lo!==undefined)setRange(lo,Math.max(lo,hi??lo))
     const other=areas.find(a=>a.id===at),place=at?.split(',').map(Number)
     if(other)camera(...other.view)
     else if((place?.length===2||place?.length===3)&&place.every(Number.isFinite))camera(place[0],place[1],place[2]||40)
@@ -1591,7 +1655,7 @@ export function historyLayer(el,camera,draw,journeys,clear,routes){
       await wall?.()
     }
   }
-  return {render,bookmark,stop,sifting,foundRoute:()=>!!trail,wallPlace,closePages,find,openYears,openCastle,openCityPlan,openDays,openPart,openEvent,openGallery,openHistorians,offerDays,setMap,playDays:days.open,
+  return {render,lens,compareBattles,bookmark,stop,sifting,foundRoute:()=>!!trail,wallPlace,closePages,find,openYears,openCastle,openCityPlan,openDays,openPart,openEvent,openGallery,openHistorians,offerDays,setMap,playDays:days.open,
     // The buttons of another map follow, and what this one played ends.
     renewDays(){playable.clear();days.close()},offerStages,limitStages:stages.limit,home,years:span,showRoutes,showRoads,noRoutes:()=>!allRoutes.checked,noRoads:()=>!allRoads.checked,europeRoads:()=>europeRoads.checked,rails:()=>allRails.checked,ice:frost.years,moon,faiths:()=>({protestant:protestants.checked,catholic:catholics.checked}),noSmall:()=>!smallTowns.checked,noSagas,openRoutes,peek,townAt,aboutTown,route:()=>routed?.current?.about,
     setYears,only,closeCard,open(...event){visible=true;if(event[0])return openEvent(...event);if(scope.length){home();filter()}else enter()},close(){stop();halt();gallery?.close();closeOrders();visible=false;awaited=null;stages.close();days.close();offerStages(null);version++;closeCard()}}

@@ -1,3 +1,5 @@
+import './collectionSync.js'
+import {visit} from './visits.js'
 import {settings as appSettings} from './appSettings.js'
 import {countries} from './countries/index.js'
 import {regions,sheetFile,smallFile,terrainFile,todayFile} from './regions.js'
@@ -134,6 +136,7 @@ const openers={
     if(!back&&!start.open)start.visit()
     start.showModal()
     const asked=query(link)
+    if(asked.has('collection'))import('./library.js').then(m=>m.openLibrary(asked.get('collection')))
     if(asked.has('search'))start.querySelector('[type=search]').select()
     // The menu leads to these sections, which have no view of their own.
     for(const id of ['today','stories','museums','author'])if(asked.has(id))start.querySelector(`.${id},[data-stage=${id}]`)?.scrollIntoView()
@@ -446,7 +449,8 @@ const pick=(id,value)=>{
   $(id).value=value
   $(id).dispatchEvent(new Event('change',{bubbles:true}))
 }
-const setLink=hash=>{
+const setLink=(hash,remember=true)=>{
+  if(remember)visit(hash)
   if(!native)history.replaceState(history.state,'',hash===links.start?location.pathname+location.search:hash)
 }
 let section
@@ -562,7 +566,7 @@ async function go(id,link=links[id],then,back=false){
   if(turn!==request)return
   if(newer)setTimeout(offerUpdate)
   // The options in a link describe how a view opened, not what it shows later. The museum of inventions and the overviews keep their address.
-  if(!link.startsWith('#models?space=')&&link!==links.maps+'?all'&&(!isPage(link)||query(link).has('page'))&&/^#(start|history|fleets|forster|maps|art|music|models|civilisations|request)\?/.test(link))setLink(links[id])
+  if(!link.startsWith('#models?space=')&&link!==links.maps+'?all'&&(!isPage(link)||query(link).has('page'))&&/^#(start|history|fleets|forster|maps|art|music|models|civilisations|request)\?/.test(link))setLink(links[id],false)
   for(const v of views())if(v.open&&!dialogs[id].includes(v.id))v.close()
 }
 // What brings the present view back as it is: its own state and how far each part is scrolled.
@@ -716,6 +720,7 @@ const {settings}=view
 if(native){
   document.body.classList.add('native')
   window.mapAction=id=>{
+    if(id==='library')return import('./library.js').then(m=>m.openLibrary())
     if(id==='settings')return appSettings().showModal()
     document.querySelector('#appSettings[open]')?.close()
     if(id==='back')return goBack()
@@ -1104,3 +1109,10 @@ window.onkeydown=e=>{
 }
 mapsReady=true
 if(native||section==='maps')startMaps()
+
+addEventListener('keydown',e=>{
+  if((e.metaKey||e.ctrlKey)&&e.shiftKey&&e.code==='KeyL'){
+    e.preventDefault()
+    import('./library.js').then(m=>m.openLibrary())
+  }
+})

@@ -73,6 +73,37 @@
   --line:light-dark(#e6dded,#3b324e);--edge:light-dark(#cec0dc,#584971);--sunken:#312941;--hero:#21153f
 }
 
+[data-look=admiralty]{
+  --text:light-dark(#112b40,#faf4dc);  --muted:light-dark(#425a69,#c0cdd4);  --accent:light-dark(#77500f,#f0c46b);  --fill:light-dark(#183f62,#275778);  --accent-deep:light-dark(#102b49,#143d5e);  --tint:light-dark(#f5ead0,#263a4d);
+  --surface:light-dark(#fffdf5,#122739);  --page:light-dark(#f2f0e7,#091b2b);  --soft:light-dark(#f7f4e9,#1a3043);  --track:light-dark(#d4dce0,#334c61);  --off:light-dark(#adc0cb,#52697b);
+  --line:light-dark(#e0dfd5,#324356);  --edge:light-dark(#b8c3cb,#516777);--sunken:#162e46;--hero:#0c243d
+}
+[data-look=florence]{
+  --text:light-dark(#352719,#fff2dc);  --muted:light-dark(#624f3c,#dac3a7);  --accent:light-dark(#883419,#f6aa82);  --fill:light-dark(#953d24,#a4432a);  --accent-deep:light-dark(#6e2915,#81361d);  --tint:light-dark(#f5e2c6,#48342a);
+  --surface:light-dark(#fffbf1,#2b271d);  --page:light-dark(#f4eedf,#1c1c14);  --soft:light-dark(#f9f2df,#323023);  --track:light-dark(#e1d7ba,#4c4935);  --off:light-dark(#bbb399,#6d6953);
+  --line:light-dark(#e4dac4,#4c4734);  --edge:light-dark(#c6bba0,#666147);--sunken:#34331e;--hero:#454628
+}
+[data-look=nordic]{
+  --text:light-dark(#142739,#effaff);  --muted:light-dark(#43566b,#c0d2df);  --accent:light-dark(#00557a,#7ad7f8);  --fill:light-dark(#175d80,#17628b);  --accent-deep:light-dark(#103d5a,#17476c);  --tint:light-dark(#dceff8,#1c3e53);
+  --surface:light-dark(#ffffff,#182c3a);  --page:light-dark(#f0f6fa,#0c1a28);  --soft:light-dark(#eaf3f8,#1c3344);  --track:light-dark(#c8deec,#30475c);  --off:light-dark(#acc8de,#506a80);
+  --line:light-dark(#d6e4ec,#324758);  --edge:light-dark(#b1c7d7,#526f82);--sunken:#21364a;--hero:#263f54
+}
+[data-look=obsidian]{
+  --text:light-dark(#16191f,#f8f9ff);  --muted:light-dark(#454f60,#bbc1cb);  --accent:light-dark(#263951,#baccdf);  --fill:light-dark(#252d38,#46556a);  --accent-deep:light-dark(#101620,#283648);  --tint:light-dark(#e1e6ed,#2d3542);
+  --surface:light-dark(#fcfcfd,#16181d);  --page:light-dark(#eeeff2,#090b0f);  --soft:light-dark(#f3f5f8,#20242a);  --track:light-dark(#d3d7dd,#3c404b);  --off:light-dark(#b7bec6,#505765);
+  --line:light-dark(#dee2e8,#32363e);  --edge:light-dark(#b7c0cc,#515765);--sunken:#1f2229;--hero:#101216
+}
+[data-look=vienna]{
+  --text:light-dark(#371d28,#fff3dd);  --muted:light-dark(#674454,#e4c5cb);  --accent:light-dark(#82143f,#f4be89);  --fill:light-dark(#811f40,#993452);  --accent-deep:light-dark(#611532,#6b2035);  --tint:light-dark(#f6e4d7,#4d2536);
+  --surface:light-dark(#fffbf3,#2b1822);  --page:light-dark(#f7efe6,#1d1118);  --soft:light-dark(#f9f1e7,#3b202f);  --track:light-dark(#ead8cd,#58364b);  --off:light-dark(#d1b7a3,#714b60);
+  --line:light-dark(#e6d8cc,#523345);  --edge:light-dark(#cdb6a4,#75566a);--sunken:#371927;--hero:#46142b
+}
+[data-look=blueprint]{
+  --text:light-dark(#0b2b54,#e9f9ff);  --muted:light-dark(#305475,#accfee);  --accent:light-dark(#004b88,#50e3ff);  --fill:light-dark(#064e94,#0c609f);  --accent-deep:light-dark(#07346a,#004979);  --tint:light-dark(#d7ecff,#103f67);
+  --surface:light-dark(#f7fcff,#0a2949);  --page:light-dark(#e6f2fd,#041b35);  --soft:light-dark(#edf6ff,#0f3457);  --track:light-dark(#c7def2,#234f71);  --off:light-dark(#91bbdd,#416a8f);
+  --line:light-dark(#cbdff1,#234869);  --edge:light-dark(#8fbbda,#4b789c);--sunken:#0c3458;--hero:#082c56
+}
+
 /* The choice: named on the start page, dots in the menu. */
 [data-look]:is(i){display:block;flex:none;width:22px;height:22px;border-radius:50%;background:linear-gradient(135deg,var(--page) 32%,var(--fill) 33% 67%,var(--hero) 68%);box-shadow:inset 0 0 0 1px var(--edge)}
 .lookCards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));flex:0 0 min(570px,61%);min-width:0;gap:8px}
@@ -95,3 +126,7 @@
 
 @media(max-width:530px){.siteMenu .lookDots{display:grid;grid-template-columns:repeat(6,34px);gap:3px 6px}}
 @media(max-width:420px){.lookCards i[data-look]{width:30px;height:27px}.lookCards button{font-size:12.5px;gap:6px}}
+
+html[data-look=blueprint] .hero{background-image:linear-gradient(#64dfff13 1px,transparent 1px),linear-gradient(90deg,#64dfff13 1px,transparent 1px);background-size:22px 22px;background-color:var(--hero)}
+html:is([data-look=nordic],[data-look=obsidian],[data-look=blueprint]){--serif:Inter,system-ui,sans-serif}
+html:is([data-look=florence],[data-look=admiralty],[data-look=vienna]){--serif:Palatino,'Palatino Linotype',Georgia,serif}

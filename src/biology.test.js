@@ -139,3 +139,26 @@ test('adult female skin has bilateral contours and fits the Apple TV morph encod
   }
   g.dispose()
 })
+
+test('study labels cover each structure, sections cross the trunk and joints return to neutral',async()=>{
+  const {latin,pose,section,lesson,stages}=await import('./biology/study.js')
+  const {BufferGeometry,Float32BufferAttribute}=await import('three')
+  for(const p of parts)assert.ok(latin[p.id]?.length,p.id)
+  for(const [name,ids] of Object.entries(stages)){
+    const seen=new Set()
+    for(let t=0;t<10;t+=.1)seen.add(lesson(name,t).id)
+    assert.deepEqual(seen,new Set(ids))
+    for(const id of ids)assert.ok(latin[id])
+  }
+  assert.deepEqual(['sagittal','coronal','axial'].map(name=>section(name,50).axis),[0,2,1])
+  for(const [id,pivot,sign] of [['forearm',[.21,1.052,.065],1],['tibia',[.08,.407,.068],-1]]){
+    const g=new BufferGeometry(),[x,y,z]=pivot
+    g.setAttribute('position',new Float32BufferAttribute([...pivot,x,y-.2,z,x+.01,y-.2,z],3))
+    const {position}=g.attributes,rest=position.array.slice()
+    pose(g,id,90,90)
+    assert.ok(Math.abs(position.getY(1)-y)<1e-6&&Math.abs(position.getZ(1)-z-.2*sign)<1e-6)
+    pose(g,id,0,0)
+    assert.deepEqual(position.array,rest)
+    g.dispose()
+  }
+})

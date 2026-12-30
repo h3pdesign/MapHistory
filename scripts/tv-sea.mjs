@@ -379,8 +379,26 @@ export async function packSea(out,battles,shaders,models={},measured={}){
 ${(blush+nail(nails.length)).replaceAll('vRest','rest').replaceAll('diffuseColor.rgb','dye').replaceAll('atan(','atan2(')}
 c=dye;gloss+=wet*.8;}`
       const skinned=[swap(bare(stand[0]),['void main(){','attribute vec4 aBone,aWeight,iX,iY,iZ,iTint,iGlow;varying vec4 vGlow;varying vec3 vRest,vBentX,vBentY,vBentZ;varying float vShiny;varying vec3 vGrain;\nvoid main(){'],
-        ['vec3 p=position;','vec4 q=vec4(position,1.);vec3 p=vec3(dot(iX,q),dot(iY,q),dot(iZ,q));vGlow=iGlow;vShiny=aWeight.w/255.;vRest=position/max(iTint.w,.001);vBentX=iX.xyz;vBentY=iY.xyz;vBentZ=iZ.xyz;'],
-        ['vec3 n=normal;','vec3 n=normalize(vec3(dot(iX.xyz,normal),dot(iY.xyz,normal),dot(iZ.xyz,normal))+1e-6);'],['vColour=aColour;','vGrain=aColour*2.-1.;vColour=(aBone.w==37.||aBone.w==40.?vec3(1.):aColour*aColour)*iTint.xyz;'],['vKind=aKind;','vKind=aBone.w;'],['vUv2=uv;','vUv2=vec2(0.);']),
+        // The last three colour channels of each human body part carry flexion and the section offset.
+        // Match pose() in src/biology/study.js. Animal bones still use their original weighted transforms.
+        ['vec3 p=position;',`vec4 q=vec4(position,1.);vec3 limbNormal=normal;vGlow=iGlow;
+  if(aBone.w>=37.){
+    float arm=iGlow.x,leg=iGlow.y,cut=iGlow.z,angle=0.,py=0.,pz=0.,dz=0.;
+    if(arm!=0.&&abs(q.x)>.153&&q.y>.636){
+      angle=-(arm<0.?1.:smoothstep(.153,.183,abs(q.x))*(1.-smoothstep(1.008,1.094,q.y)))*(arm>3.?arm-3.:abs(arm));
+      py=1.052;pz=.065;
+      if(arm>3.)dz=.014*sin(arm-3.)*smoothstep(1.058,1.17,q.y)*(1.-smoothstep(1.19,1.32,q.y));
+    }else if(leg!=0.){
+      angle=(leg<0.?1.:1.-smoothstep(.352,.466,q.y))*(leg>3.?leg-3.:abs(leg));py=.407;pz=.068;
+      if(leg>3.)dz=-.012*sin(leg-3.)*smoothstep(.42,.54,q.y)*(1.-smoothstep(.59,.75,q.y));
+    }
+    float ca=cos(angle),sa=sin(angle);
+    q.yz=vec2(py+ca*(q.y-py)-sa*(q.z-pz),pz+sa*(q.y-py)+ca*(q.z-pz)+dz);
+    limbNormal.yz=vec2(ca*normal.y-sa*normal.z,sa*normal.y+ca*normal.z);
+    vGlow.xyz=vec3(0.,0.,cut==0.?1.:cut<2.?cut-1.-q.x:cut<5.?cut-4.-q.z:cut-6.-q.y);
+  }
+  vec3 p=vec3(dot(iX,q),dot(iY,q),dot(iZ,q));vShiny=aWeight.w/255.;vRest=position/max(iTint.w,.001);vBentX=iX.xyz;vBentY=iY.xyz;vBentZ=iZ.xyz;`],
+        ['vec3 n=normal;','vec3 n=normalize(vec3(dot(iX.xyz,limbNormal),dot(iY.xyz,limbNormal),dot(iZ.xyz,limbNormal))+1e-6);'],['vColour=aColour;','vGrain=aColour*2.-1.;vColour=(aBone.w==37.||aBone.w==40.?vec3(1.):aColour*aColour)*iTint.xyz;'],['vKind=aKind;','vKind=aBone.w;'],['vUv2=uv;','vUv2=vec2(0.);']),
         swap(bare(stand[1]),['void main(){',`varying vec4 vGlow;varying vec3 vRest,vBentX,vBentY,vBentZ;varying float vShiny;varying vec3 vGrain;\n${pelt}\n${hairy}\n${made}
 float coat(int k,vec3 p){return ${coats.map((_,i)=>`k==${i}?coat${i}(p):`).join('')}${inside.map((_,i)=>i===4?'':`k==${coats.length+i}?tissue${i}(p):`).join('')}tissue1(p)${''};}\nvoid main(){`],
           ['  else if(kind==18)gloss=1.6;',`  else if(kind>=30){
@@ -398,7 +416,7 @@ float coat(int k,vec3 p){return ${coats.map((_,i)=>`k==${i}?coat${i}(p):`).join(
   }
   else if(kind==0)gloss=.1+vShiny*1.8;
   else if(kind==18)gloss=1.6;`],
-          [end,'  colour+=vGlow.xyz;\n  gl_FragColor=vec4(colour,vGlow.w>.94?1.:clamp(vGlow.w*(.25+1.6*pow(1.-abs(dot(n,view)),2.)),0.,1.));'])]
+          [end,'  if(kind>=37){if(vGlow.z<0.)discard;}else{colour+=vGlow.xyz;}\n  gl_FragColor=vec4(colour,vGlow.w>.94?1.:clamp(vGlow.w*(.25+1.6*pow(1.-abs(dot(n,view)),2.)),0.,1.));'])]
       const bones=metal('skin',moving({vertexShader:skinned[0],fragmentShader:skinned[1]}),[[f3,'position'],[f3,'normal'],['colour','aColour'],['bytes','aBone'],['bytes','aWeight']],['iX','iY','iZ','iTint','iGlow'].map(n=>['float4',n]))
       const single=/m\.(i[XYZ])=all\[nth\]\.\1;/g,one=/m\.(iTint|iGlow)=all\[nth\]\.\1;/g
       if(bones.match(single)?.length!==3||bones.match(one)?.length!==2)throw Error('Bones not found in the shader of the skin')

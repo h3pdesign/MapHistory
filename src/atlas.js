@@ -643,6 +643,18 @@ export function createAtlas(){
       async show(id){const row=await findExpedition(id);if(row&&historical)showRoutes([row])},
       async title(id){return (await findExpedition(id))?.[language]||''},
       details:expeditionStops,
+      async enableLens(){
+        if(!historical||old.checked&&blend&&charts[selectedChart].vector)return
+        try{await prepareMap(period)}catch{return}
+        if(!historical||chartChoice.disabled)return
+        selectChart(period)
+        automatic=old.checked=true
+        if(!+alpha.value)alpha.value=75
+        sheet()
+      },
+      transition(){
+        if(!solid&&!developed&&historical&&!document.hidden&&!still())changing.begin([()=>{}],460)
+      },
       towns:()=>scene.towns,
       stage:develop,
       again,
@@ -716,6 +728,25 @@ export function createAtlas(){
     frame=0
     if(!changing.step(picture))picture()
   }
+  // The left date has its own layer state, so loading its maps never cancels
+  // a pending request, or changes the active campaign, on the right.
+  let alternate
+  function comparisonMap(id){
+    if(alternate?.id!==id){
+      const state=alternate={id,layers:new Map(),ground:plans(draw)}
+      const refresh=()=>{if(alternate===state)draw()}
+      const prepare=key=>{
+        if(!state.layers.has(key))state.layers.set(key,charts[key].load().then(async create=>{
+          const layer=create(refresh,{maps,prepare,release:name=>state.layers.delete(name)})
+          await layer.load()
+          return hasEmpire(charts[key])?withEmpire(layer,refresh,charts[key]):layer
+        }))
+        return state.layers.get(key)
+      }
+      prepare(id).then(layer=>{state.layer=layer;refresh()}).catch(()=>{state.failed=true;refresh()})
+    }
+    return alternate
+  }
   function picture(){
     const w=canvas.clientWidth,h=canvas.clientHeight
     if(!w||!h||!data)return
@@ -744,6 +775,13 @@ export function createAtlas(){
     // After a search the found events stand on the plain relief, or on an old sheet that the person chose.
     const layer=!bare&&!(historical&&chronicle.sifting())&&blend&&drawn[selectedChart]
     let view={projection,globe,lon,lat,tilt,turned,w,h,surface:Boolean(paint),alpha:blend,years:historical?chronicle.years():null,noRoutes:historical&&chronicle.noRoutes(),noRoads:historical&&chronicle.noRoads(),europeRoads:Boolean(chronicle?.europeRoads()),rails:historical&&chronicle.rails(),ice:historical?chronicle.ice():tripIce.years(),faiths:historical&&chronicle.faiths(),noSmall:historical&&chronicle.noSmall(),noSagas:historical&&chronicle.noSagas(),opened:historical&&chronicle.route()?.place,theme:layer?charts[selectedChart]:null,marks:[],towns:[],spots:[],over:[]}
+    const lens=historical&&!bare&&!chronicle.sifting()&&chronicle.lens,split=lens&&lens.split
+    if(!split)alternate=null
+    if(lens)view.lensRoutes=lens.routes
+    if(lens.ships)view.ship=(row,mode,x,y)=>{
+      const name=vesselFor(row.id,mode,0,row.span[0])
+      if(name)drawShip(ctx,name,x,y,32,false,dpr,view.moving)
+    }
     if(layer&&lat>50)view.islands=islands(view,draw)
     // Close to a city its own plan stands for rivers and roads of the wider maps.
     if(historical&&layer){view.city=ground.here(view);view.plan=ground.lead(view);view.covers=ground.covers(view)}
@@ -758,13 +796,13 @@ export function createAtlas(){
     const period=String(view.years),passing=period!==passed
     passed=period
     // Slow views turn as a picture, also while the years pass, until the plans of cities begin (see scene() in plans.js).
-    const afar=globe&&paint&&historical&&layer&&!comparison&&scale*Math.PI/180<460,turning=afar&&slow&&(view.moving||passing||!!(rest&&turner.shown()))
+    const afar=globe&&paint&&historical&&layer&&!lens.ships&&!view.lensRoutes?.length&&!split&&!comparison&&scale*Math.PI/180<460,turning=afar&&slow&&(view.moving||passing||!!(rest&&turner.shown()))
     // Something that arrives during a drag, such as another map, does not count as rest.
     if(view.moving||turning&&passing)pause()
     else if(!turning){clearTimeout(rest);rest=0}
     const resting=afar&&slow&&!view.moving&&!turning
     // When only an event or its card changed, the lands and borders beneath stay as they are.
-    const content=historical&&layer&&[selectedChart,view.years,view.noRoutes,view.noRoads,view.europeRoads,view.rails,view.ice,view.noSagas,...Object.values(view.faiths),view.noSmall&&[true,view.opened?.points],w,h,dpr,language,tone.id].join()
+    const content=historical&&layer&&[selectedChart,view.years,view.lensRoutes,view.noRoutes,view.noRoads,view.europeRoads,view.rails,view.ice,view.noSagas,...Object.values(view.faiths),view.noSmall&&[true,view.opened?.points],w,h,dpr,language,tone.id].join()
     const beneath=[content,camera,blend].join('|'),reused=!stale&&!view.moving&&!turning&&!developed&&!comparison&&kept===beneath
     if(!turning&&!resting)turner.drop()
     scene=view
@@ -940,6 +978,42 @@ export function createAtlas(){
       stressed=marked
       chronicle.aboutTown()
       if(trips){boxes.push(...fleet(ctx,boxes));named(boxes)}
+      if(lens)lens.drawLayers(ctx,view,boxes)
+      if(split){
+        const cut=w*split.ratio,other={...view,years:[split.year,split.year],marks:[],towns:[],spots:[],over:[],roads:null,opened:null}
+        const second=layer&&comparisonMap(selectedChart),left=second?.layer,space=[]
+        view.left={cut,other}
+        ctx.save()
+        ctx.beginPath();ctx.rect(0,0,cut,h);ctx.clip();ctx.clearRect(0,0,cut,h)
+        if(!paint){stroke(sphere,'#7caead',1,'#609da0');stroke(earth,'#8e9e84',.7,'#dfd4b8')}
+        if(left){
+          const plans=second.ground
+          other.city=plans.here(other);other.plan=plans.lead(other);other.covers=plans.covers(other)
+          below(ctx,other)
+          frost.base(ctx,other)
+          withRoads(other);left.base(ctx,other);other.roads(ctx)
+          for(const extra of [outlines,waters,wall,greatwall,plans])extra.base(ctx,other)
+          ctx.save();other.over.forEach(paint=>paint(ctx));ctx.restore()
+          if(!other.city)frost.places(ctx,other,space)
+          if(!plans.places(ctx,other,space)||left.ownNames)left.places(ctx,other,space)
+          for(const extra of [tracks,ways,wall,greatwall,waters])extra.places(ctx,other,space)
+        }
+        chronicle.compareBattles(ctx,other)
+        lens.drawLayers(ctx,other,space)
+        ctx.restore()
+        ctx.save()
+        ctx.fillStyle='#fffc';ctx.fillRect(cut-1,0,2,h)
+        ctx.font='600 12px system-ui';ctx.textBaseline='middle'
+        split.labels.forEach((text,i)=>{
+          const label=!i&&second&&!left?(second.failed?'—':'…'):text
+          ctx.textAlign=i?'left':'right';ctx.strokeStyle='#122934';ctx.lineWidth=4
+          const size=ctx.measureText(label).width+14,x=cut+(i?9:-9),y=23
+          ctx.fillStyle='#122934dc';ctx.beginPath()
+          ctx.roundRect(i?x-7:x-size+7,y-11,size,22,6);ctx.fill()
+          ctx.fillStyle='#fff';ctx.fillText(label,x,y)
+        })
+        ctx.restore()
+      }
       return
     }
     frost.places(ctx,{...view,alpha:1})
@@ -1885,7 +1959,7 @@ export function createAtlas(){
         chronicle?.peek(town)
         // Networks of thousands of roads can be opened too, but are not worth a search with every movement.
         if(town)canvas.style.cursor='pointer'
-        else if(!tour&&!e.buttons&&nearby(scene.marks.filter(m=>!m.quiet),scene,e.offsetX,e.offsetY,9).length)canvas.style.cursor='pointer'
+        else if(!tour&&!e.buttons&&nearby(atPixel(e.offsetX).marks.filter(m=>!m.quiet),atPixel(e.offsetX),e.offsetX,e.offsetY,9).length)canvas.style.cursor='pointer'
       }
     }
     const finger=fingers.get(e.pointerId)
@@ -1902,7 +1976,11 @@ export function createAtlas(){
     }
   })
   canvas.onpointerleave=()=>{chronicle?.peek();if(!pinned)hideEntry()}
-  const townOf=({offsetX:x,offsetY:y},reach)=>townAt(scene.towns,x,y,reach)||spotAt(scene.spots,x,y,reach)||(historical?chronicle.townAt(x,y):null)
+  const atPixel=x=>scene.left&&x<scene.left.cut?scene.left.other:scene
+  const townOf=({offsetX:x,offsetY:y},reach)=>{
+    const side=atPixel(x)
+    return townAt(side.towns,x,y,reach)||spotAt(side.spots,x,y,reach)||(historical&&side===scene?chronicle.townAt(x,y):null)
+  }
   function lift(e){
     const pinched=pinch&&fingers.has(e.pointerId)
     fingers.delete(e.pointerId)
@@ -1920,10 +1998,11 @@ export function createAtlas(){
     if(drag.distance>slack(e)){dragged=e.timeStamp;settle()}
     else if(e.type==='pointerup'&&e.target===canvas&&!bare){
       // A town lies on the routes that meet there, so it comes before them.
-      const f=hit(e),touch=e.pointerType==='touch',town=!f&&!tour&&townOf(e,touch?14:5)
-      const found=town?[town]:f||tour?[]:nearby(scene.marks,scene,e.offsetX,e.offsetY,touch?20:9)
+      const f=atPixel(e.offsetX)===scene&&hit(e),touch=e.pointerType==='touch',town=!f&&!tour&&townOf(e,touch?14:5)
+      const found=town?[town]:f||tour?[]:nearby(atPixel(e.offsetX).marks,atPixel(e.offsetX),e.offsetX,e.offsetY,touch?20:9)
       chronicle?.peek()
-      if(historical)chronicle.openRoutes(found)
+      if(historical&&found[0]?.about.event)chronicle.openEvent(found[0].about.event)
+      else if(historical)chronicle.openRoutes(found)
       else if(f)focus(f)
       else if(found.length)openRoutes(found,pointAt(camera(),e.offsetX-middle.at[0],e.offsetY-middle.at[1]))
       else{hideEntry();draw()}

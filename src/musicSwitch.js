@@ -1,16 +1,19 @@
 import {createElement,Music,Pause,Play,SkipForward} from 'lucide'
 import {language,onLanguage} from './i18n.js'
 import {music,nextPiece,onMusic,setMusic,setVolume} from './music.js'
-import {effects,onEffects,setEffectsVolume} from './effects.js'
+import {channels,level,effects,onEffects,setEffectsVolume} from './effects.js'
 import './music.css'
 
 const t=(en,de)=>language==='de'?de:en
-// The popover and Settings use the same controls. Changing a level never starts playback.
+// The popover and Settings use the same controls. Ambience is opt-in.
 export function mixControls(){
   const group=document.createElement('fieldset')
   group.className='soundMix'
   const controls=[]
-  for(const [state,set,names] of [[music,setVolume,['Music','Musik']],[effects,setEffectsVolume,['Effects','Effekte']]]){
+  for(const [state,set,names] of [[music,setVolume,['Music','Musik']],[effects,setEffectsVolume,['Effects','Effekte']],
+    [channels.machinery,v=>level('machinery',v),['Machinery','Maschinen']],
+    [channels.ambience,v=>{level('ambience',v);import('./ambience.js').then(m=>m.listen())},['Ambience','Umgebung']],
+    [channels.narration,v=>level('narration',v),['Narration','Vorlesen']]]){
     const row=document.createElement('label')
     row.innerHTML='<span></span><input type="range" min="0" max="1" step=".01"><output></output>'
     const input=row.querySelector('input'),meter=row.querySelector('output')

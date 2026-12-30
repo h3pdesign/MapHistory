@@ -15,6 +15,7 @@ import {airFacts,airshipModels,planeModels} from './airRegister.js'
 import {carFacts,carModels} from './cars/data.js'
 import {trainFacts,trainModels} from './trains/data.js'
 import {bands,gunBadge,gunBand,gunWords} from './shipGuns.js'
+import {histories} from './museumStudies.js'
 import {modelTools} from './modelTools.js'
 import {driveOf} from './motors.js'
 import {wonderGroups,wonderLinks,wonderName,wonderSources,wonderText,wonders} from './wonderWeapons.js'
@@ -335,7 +336,21 @@ export function createShips(leave){
   /** The events and themes of History of the World to which a ship belongs. */
   function atlasSections(s,d){
     const named=[...s.a||''].filter(id=>themes.has(id))
-    return [d.events&&section(t('Events','Ereignisse'),make('ul','shipRows shipEvents',...d.events.map(i=>details.events[i]).map(e=>make('li','',make('div','',make('span','year',yearText({y:e[0]})),button('shipTitle',()=>openLink(eventLink(e)),t(e[1],e[2]))))))),
+    // Place centres from the history index and data/campaigns/uboats.txt (Sabang).
+    // Only name a deployment when its dated service record explicitly names the port.
+    const ports=[['Brest',-4.495,48.381],['Dakar',-17.45,14.67],['New York',-73.987,40.756],['Sabang',95.2,5.95]]
+    const spots=new Map()
+    for(const [date,en] of history.ships[s.id]||[]){
+      const year=/^([0-9]{4})/.exec(date)?.[1]
+      if(!year)continue
+      for(const [port,x,y] of ports){
+        if(!new RegExp('(?:^|(?:at|to|in|from|de|off|Shells) )'+port+'(?:$|[ ,;.])').test(en))continue
+        const title=port+' · '+year
+        spots.set(title,inward(title,'#history?area=A&years='+year+'-'+year+'&at='+x+','+y+',20',MapPin))
+      }
+    }
+    const dates=inward(t('World map','Weltkarte')+' · '+yearText({y:s.y}),'#history?area=A&years='+s.y+'-'+s.y,Globe)
+    return [section(t('In the atlas','Im Atlas'),make('div','shipLinks',dates,...spots.values())),d.events&&section(t('Events','Ereignisse'),make('ul','shipRows shipEvents',...d.events.map(i=>details.events[i]).map(e=>make('li','',make('div','',make('span','year',yearText({y:e[0]})),button('shipTitle',()=>openLink(eventLink(e)),t(e[1],e[2]))))))),
       !!named.length&&section(t('Themes','Themen'),make('div','shipLinks',...named.map(id=>inward(t(...themes.get(id)),'#history?area='+id,Globe))))]
   }
   const weaponsOf=s=>ordnanceOf(s,details.arms[details.ships[s.id].arms]?.w,details.ships[s.id].type?.[0])
@@ -475,6 +490,12 @@ export function createShips(leave){
       pick.onchange=()=>{show(byId.get(pick.value),false);one.querySelector('.shipVariants select')?.focus({preventScroll:true})}
       box.before(make('label','shipVariants',t(`${number(list.length)} vessels sharing this model`,`${number(list.length)} Schiffe mit diesem Modell`),pick))
     }
+    const fits=histories.find(list=>list.includes(s.id))?.map(id=>byId.get(id))
+    if(fits?.every(Boolean)){
+      const pick=make('select','',...fits.map(v=>new Option(nameOf(v)+' · '+span(v),v.id,false,v===s)))
+      pick.onchange=()=>show(byId.get(pick.value),false)
+      box.before(make('label','shipVariants',t('Historical fit','Bauzustand'),pick,inward(t('Compare fits','Zustände vergleichen'),'#compare?a='+fits[0].id+'&b='+fits[1].id)))
+    }
     one.hidden=false
     openRoom(false)
     one.scrollTop=0
@@ -491,7 +512,7 @@ export function createShips(leave){
       host.classList.add('ready')
       if(weapons.length)host.parentElement.querySelector('figcaption').append(make('span','stageWeapons',`${t('In front','Davor')}: ${beside.map(o=>t(...o.n)).join(', ')}, ${stage.times>1?t(`drawn ${stage.times} times larger than the model`,`${stage.times}-mal größer gezeichnet als das Modell`):t('at the same scale as the model','im selben Maßstab wie das Modell')}`))
       if(longKinds.has(s.k))stage.view(18,9,1)
-      host.append(fullScreenButton(host.parentElement));host.after(modelTools(stage,{id:s.id,drive,guns:true}))
+      host.append(fullScreenButton(host.parentElement));host.after(modelTools(stage,{id:s.id,drive,guns:true,expected:d?.size,accuracy:!s.land&&(d.measured||measuredModels[d.model.kind])?2:!s.land&&d.size&&!d.rough?1:0}))
       modelParts(stage,partEntry(s,d),host.parentElement)
     }catch(e){console.warn(e);host.parentElement.classList.add('flat')}
   }

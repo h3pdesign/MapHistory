@@ -29,7 +29,7 @@ export function flow(canvas,key,next){
   }
   return {
     // steps: what prepares each picture. The last one is the new date.
-    begin(steps){begin(steps,steps.length>1?1000+240*steps.length:1000)},
+    begin(steps,length=steps.length>1?1000+240*steps.length:1000){begin(steps,length)},
     // Something else on the map has changed, such as a map that arrived late.
     touch(){stale=true},
     stop(){if(change)end()},

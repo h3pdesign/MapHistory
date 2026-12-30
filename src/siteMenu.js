@@ -36,7 +36,10 @@ export function siteMenu(bar){
     box.setAttribute('role','group')
     box.setAttribute('aria-label',t('All sections','Alle Bereiche'))
     box.innerHTML=`<a class="seek" href="${links.start}?search">${createElement(Search).outerHTML}${t('Search everything','Alles durchsuchen')}</a>`+(app?'':`<a class="flaw" href="${links.report}">${createElement(MessageSquareWarning).outerHTML}${t('Report an error on this page','Fehler auf dieser Seite melden')}</a>`)+groups.map(([name,rows])=>`<div><h2>${t(...name)}</h2><ul>${rows.map(([icon,to,names])=>`<li><a href="${to}">${createElement(icon).outerHTML}${t(...names)}</a></li>`).join('')}</ul></div>`).join('')
-    box.querySelector('.seek').after(dots)
+    const library=document.createElement('button')
+    library.textContent=t('My collections','Meine Sammlungen')
+    library.onclick=()=>{box.hidePopover();import('./library.js').then(m=>m.openLibrary())}
+    box.querySelector('.seek').after(library,dots)
     if(controls)box.prepend(controls)
   })
   box.addEventListener('click',e=>{if(e.target.closest('a'))box.hidePopover()})

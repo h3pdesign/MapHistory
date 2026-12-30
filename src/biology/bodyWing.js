@@ -5,6 +5,7 @@ import {anterior,closed,credit,forms,only,layers,parts} from './anatomy.js'
 import {filling} from './filling.js'
 import {button,make,of,plain,t} from './parts.js'
 import {stand} from './stand.js'
+import {cycles,latin,lessonLayers,palettes,sections} from './study.js'
 import {touches} from './touchList.js'
 
 // The human body: the measured model with its layers, a list of its parts, and the discoveries that opened it.
@@ -27,7 +28,7 @@ export function bodyWing({chosen='',shown=first,form='man',choose,rests}){
   const groups=layers.map(layer=>{
     const own=parts.filter(p=>p.layer===layer.id).map(p=>{
       const b=button('',()=>pick(p.id,true),of(p.name));rows.set(p.id,b)
-      return {b,words:plain([...p.name,...p.text].join(' '))}
+      return {b,words:plain([latin[p.id],...p.name,...p.text].join(' '))}
     })
     const el=make('details','',make('summary','',make('i'),of(layer.name),make('small','',String(own.length))),make('div','',own.map(o=>o.b)))
     el.style.setProperty('--own',layer.colour)
@@ -63,7 +64,54 @@ export function bodyWing({chosen='',shown=first,form='man',choose,rests}){
     b.disabled=true
     return b
   }))
+  // The drawing keeps its own layer visibility. The study controls can dim a layer without removing its parts.
+  const settings={mode:'natural',plane:'off',depth:50,cycle:'rest',elbow:0,knee:0,opacity:{}}
+  const phase=make('output','bioPhase'),apply=frame=>stage?.study({...settings,frame})
+  phase.setAttribute('aria-live','off')
+  const sliders=new Map()
+  function slider(id,name,max,change,unit='%'){
+    const range=Object.assign(make('input'),{type:'range',min:0,max,value:settings[id]??100})
+    const amount=make('span','',range.value+unit)
+    range.oninput=()=>{
+      amount.textContent=range.value+unit
+      change(+range.value)
+    }
+    const label=make('label','bioRange',make('span','',name),range,amount)
+    sliders.set(id,{label,range,amount})
+    return label
+  }
+  function select(id,name,rows,change){
+    const select=make('select','',rows.map(([value,...pair])=>Object.assign(make('option','',of(pair)),{value})))
+    select.onchange=()=>{settings[id]=select.value;change()}
+    return make('label','',name,select)
+  }
+  function reveal(ids){
+    part='';on.clear();for(const id of ids)on.add(id)
+    stage?.choose('',false);stage?.show([...on]);paint();say()
+  }
+  const depth=slider('depth',t('Slice position','Schnittlage'),100,x=>{settings.depth=x;apply('section')})
+  depth.hidden=true
+  function move(key,x){
+    settings[key]=x
+    if(x&&(!on.has('bones')||!on.has('muscles')||part))reveal(['bones','muscles'])
+    apply('joint')
+  }
+  const tools=make('details','bioStudy',make('summary','',t('Sections, movement & colour','Schnitte, Bewegung & Farbe')),
+    make('div','bioStudyTools',
+      select('mode',t('Colour','Farbe'),palettes,()=>apply()),
+      select('plane',t('Section','Schnitt'),sections,()=>{depth.hidden=settings.plane==='off';apply('section')}),depth,
+      select('cycle',t('Function','Funktion'),cycles,()=>{
+        const visible=lessonLayers[settings.cycle]
+        if(visible)reveal(visible)
+        apply(visible?'lesson':settings.cycle==='rest'?'section':undefined)
+      }),phase,
+      slider('elbow',t('Elbow','Ellenbogen'),110,x=>move('elbow',x),'°'),
+      slider('knee',t('Knee','Knie'),95,x=>move('knee',x),'°'),
+      make('strong','',t('Layer opacity','Deckkraft der Schichten')),
+      layers.map(layer=>slider(layer.id,of(layer.name),100,x=>{settings.opacity[layer.id]=x/100;apply()})),
+      make('small','',t('Motion and timing are schematic. Sections show the visible surfaces at the selected cut.','Bewegungen und zeitliche Abläufe sind schematisch. Schnitte zeigen die sichtbaren Flächen an der gewählten Schnittebene.'))))
   function paint(){
+    for(const {id} of layers)sliders.get(id).label.hidden=!on.has(id)
     full.setAttribute('aria-pressed',String(whole()))
     switches.forEach((b,i)=>{b.setAttribute('aria-pressed',String(on.has(layers[i].id)));b.hidden=fits(layers[i].id)!==form})
     forms.forEach((f,i)=>bodies.children[i].setAttribute('aria-pressed',String(f.id===form)))
@@ -72,7 +120,7 @@ export function bodyWing({chosen='',shown=first,form='man',choose,rests}){
     card.style.setProperty('--own',(layer||alone||{colour:'#7fcdb7'}).colour)
     if(own){
       const off=button('icon',()=>pick('',true),createElement(X));off.setAttribute('aria-label',t('Close','Schließen'))
-      card.replaceChildren(make('div','',make('small','',make('i'),of(layer.name)),off),make('h3','',of(own.name)),make('p','',of(own.text)),...own.id==='penis'?[filling()]:[])
+      card.replaceChildren(make('div','',make('small','',make('i'),of(layer.name)),off),make('h3','',of(own.name)),Object.assign(make('em','bioLatin',latin[own.id]),{lang:'la'}),make('p','',of(own.text)),...own.id==='penis'?[filling()]:[])
     }else card.replaceChildren(make('h3','',alone?of(alone.name):t('Look inside','Hineinsehen')),make('p','',alone?of(alone.text):t('Switch the layers on and off, turn the body, and tap a part to learn what it does. The heart beats and the lungs breathe.','Schalten Sie Schichten ein und aus, drehen Sie den Körper und tippen Sie auf einen Teil, um zu erfahren, was er tut. Das Herz schlägt, die Lunge atmet.')),...!alone||['skin','bones'].includes(alone.id)?[make('p','bioDiffer',make('b','',of(forms.find(f=>f.id===form).name)+': '),of(forms.find(f=>f.id===form).text))]:[])
   }
   /** Chooses a part, and shows its layer. fly takes the view there. */
@@ -89,7 +137,7 @@ export function bodyWing({chosen='',shown=first,form='man',choose,rests}){
     if(study&&host.getBoundingClientRect().top<0)host.scrollIntoView({block:'center'})
   }
   const turn=button('icon',()=>pick('',true),createElement(RotateCcw));turn.title=t('Back to the first view','Zurück zur ersten Ansicht');turn.setAttribute('aria-label',turn.title)
-  const el=make('section','bioBody',make('div','bioShow',host,make('div','bioCorner',full,turn),bodies,keys),make('div','bioSide',front,card,list))
+  const el=make('section','bioBody',make('div','bioShow',host,make('div','bioCorner',full,turn),bodies,keys),make('div','bioSide',tools,front,card,list))
   const stands=touches.map(own=>stand(own,{load:()=>import('./touch.js'),rests,see(id){pick(id,true);el.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'})}}))
   const touch=make('section','bioTouch',make('h2','',t('Please touch','Bitte anfassen')),make('p','',t('Eight parts of the body at work. Take the golden knob, or watch.','Acht Teile des Körpers bei der Arbeit. Fassen Sie den goldenen Knopf an, oder sehen Sie zu.')),make('div','bioStands',stands.map(own=>own.el)))
   const more=make('section','bioFound',make('h2','',t('How people learned this','Wie man das herausfand')),make('div','',found.map(([key,...name])=>Object.assign(make('a','',make('small','',year(key)),make('strong','',of(name)),createElement(ArrowRight)),{href:links.science+'?entry='+encodeURIComponent(key)}))),
@@ -99,9 +147,9 @@ export function bodyWing({chosen='',shown=first,form='man',choose,rests}){
     try{
       const {bodyStage}=await import('./body.js')
       if(ended)return
-      stage=bodyStage(host,{label:t('Model of the human body','Modell des menschlichen Körpers'),rests,change:id=>pick(id,false)})
+      stage=bodyStage(host,{label:t('Model of the human body','Modell des menschlichen Körpers'),rests,change:id=>pick(id,false),phase:id=>{phase.textContent=id?of(parts.find(p=>p.id===id).name):''}})
       stage.canvas.addEventListener('pointerdown',()=>stage.free(true),{once:true})
-      stage.shape(form)
+      stage.shape(form);apply()
       await stage.show([...on])
       if(ended)return
       wait.remove()

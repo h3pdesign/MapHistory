@@ -3,6 +3,7 @@ import * as T from 'three'
 import {MeshoptDecoder} from 'three/addons/libs/meshopt_decoder.module.js'
 import {fetch} from '../files.js'
 import {anterior,closed,layers,only as single,parts} from './anatomy.js'
+import {lesson,pose,section,studyColour} from './study.js'
 import {space} from './space.js'
 import {strands} from './hair.js'
 import {grain,hollow,tissue} from './tissue.js'
@@ -56,6 +57,7 @@ export function bodyMesh(bytes,[part,n,count,x,y,z,vo,vl,io,il,step=.1]){
     landmarks(g)
     soften(g)
   }
+  if(['humerus','forearm','femur','patella','tibia','fibula'].includes(part))roundEdges(g,'joints')
   if(part==='vagina')roundEdges(g,'vagina')
   if(part==='outer')separateContour(g)
   g.computeBoundingBox()
@@ -81,15 +83,19 @@ function roundEdges(g,region){
     const i=a*3,j=b*3,x=at[j]-at[i],y=at[j+1]-at[i+1],z=at[j+2]-at[i+2]
     const length2=x*x+y*y+z*z
     let threshold=.0018
-    if(region==='skin'||region==='surface'){
+    if(region==='joints'){
+      const yMid=at[i+1]+y*.5
+      if(Math.abs(yMid-1.052)>.052&&Math.abs(yMid-.407)>.058&&Math.abs(yMid-.815)>.034&&Math.abs(yMid-.074)>.032&&Math.abs(yMid-1.323)>.042&&Math.abs(yMid-.81)>.047)return -1
+      threshold=.0028
+    }else if(region==='skin'||region==='surface'){
       const side=Math.abs(at[i]+x*.5),height=at[i+1]+y*.5,front=at[i+2]+z*.5
       if(side<.043&&height>.687&&height<.827&&front>.096)threshold=.0024
       else if(side<.15&&height>1.125&&height<1.32&&front>.13)threshold=.004
       else if(region==='surface'){
         // Keep small digits and facial features, with a coarser budget for the trunk.
         const digits=height<.115||side>.212&&height<.86
-        const joint=height>.37&&height<.49||height>1.28&&height<1.38
-        threshold=(digits||height>1.42) ? .003 : joint ? .007 : .011
+        const joint=height>.35&&height<.49||height>1.28&&height<1.38||height>.985&&height<1.12&&side>.159
+        threshold=(digits||height>1.42) ? .003 : joint ? .0045 : .01
       }else return -1
     }else if(region==='vagina')threshold=.00135
     if(length2<threshold**2||Math.min(limit[a],limit[b])<.00003)return -1
@@ -149,22 +155,48 @@ async function layer(id){
 const glassy=m=>{m.onBeforeCompile=s=>{s.fragmentShader=s.fragmentShader.replace('#include <opaque_fragment>','diffuseColor.a*=.1+1.5*pow(1.-abs(dot(normalize(vViewPosition),normal)),2.4);\n#include <opaque_fragment>')};m.customProgramCacheKey=()=>'glass';return m}
 
 /** The body on a stage. change({part}) tells what was tapped. show(ids) sets the layers, choose(part) lights up one of them and flies there, shape('woman'|'man') changes the body. only names the parts of a single model. */
-export function bodyStage(host,{label,rests,change,still,only}={}){
+export function bodyStage(host,{label,rests,change,still,only,phase}={}){
   const meshes=new Map,on=new Set,whole=new T.Box3(new T.Vector3(-.34,0,-.05),new T.Vector3(.34,1.65,.24))
   const s=space(host,{label,still,rests,floor:!still,tap(ray){
     const hits=ray.intersectObjects([...meshes.values()].filter(m=>m.visible&&(m.userData.layer!=='skin'||on.size===1)))
-    change?.(hits[0]?.object.userData.part||'')
+    change?.(hits.find(h=>!cut||cut.distanceToPoint(h.point)>=0)?.object.userData.part||'')
   }})
   const group=new T.Group;s.scene.add(group);s.fit(whole);s.look(whole,[24,4,1],false)
   const manly={value:1}
   let chosen='',time=0,beating=false,asked=0,form=0,goal=0
-  let isolated=false
+  let isolated=false,cut=null,mode='natural',cycle='rest',elbow=0,knee=0,highlight=''
+  const opacity={}
+  function study(options){
+    const moving=elbow!==options.elbow||knee!==options.knee
+    if(options.cycle!==cycle){
+      if(cycle==='food')for(const id of ['oesophagus','stomach','smallbowel','colon'])swell(id,1)
+      time=0;highlight='';phase?.('')
+    }
+    ;({mode,cycle,elbow,knee}=options)
+    Object.assign(opacity,options.opacity)
+    const plane=section(options.plane,options.depth)
+    cut=plane?new T.Plane(new T.Vector3().setComponent(plane.axis,-1),plane.d):null
+    s.renderer.clippingPlanes=cut?[cut]:[]
+    if(moving)for(const [id,m] of meshes)pose(m.geometry,id,elbow,knee)
+    if(options.frame==='section')s.look(whole,plane?[plane.angle,plane.elevation,1]:[24,4,1],false)
+    if(options.frame==='joint')s.look(whole,[68,6,1],false)
+    if(options.frame==='lesson'){
+      const focus=new T.Box3(new T.Vector3(-.2,.72,-.03),new T.Vector3(.2,1.44,.24))
+      s.look(focus,[12,4,1])
+    }
+    dress();s.each(move)
+  }
   function dress(){
     const deep=on.size>1,home=meshes.get(chosen)?.userData.layer
     for(const [id,m] of meshes){
       const {layer:own}=m.userData,mine=id===chosen||id==='coronary'&&chosen==='heart',skin=own==='skin',ghost=closed[id]||skin&&closed[chosen]?false:skin?deep||chosen&&!mine:chosen&&!mine&&!(own===home&&(own==='female'||own==='male')) // These organs are understood together.
       m.visible=(!isolated||mine)&&on.has(own)&&(!only||only.includes(id))&&(!closed[id]||!deep&&closed[id]===(goal?'woman':'man'))&&(!single[id]||single[id]===(goal?'woman':'man'))
-      if(/hair$/.test(id)&&m.visible)comb(m)
+      const alpha=opacity[own]??1
+      if(alpha===0)m.visible=false
+      if(/hair$/.test(id)&&m.visible){
+        comb(m)
+        for(const child of m.children)child.visible=alpha===1
+      }
       const material=m.material
       const veil=id==='breasts'&&!mine,glass=veil||skin&&ghost||!!ghost
       if(material.userData.glass!==glass){
@@ -174,8 +206,13 @@ export function bodyStage(host,{label,rests,change,still,only}={}){
           :tissue(new T.MeshPhysicalMaterial({color:colour,roughness:own==='bones'?.62:own==='skin'?.6:.44,clearcoat:own==='bones'||own==='skin'?0:.3,clearcoatRoughness:.4,sheen:own==='skin'?.4:0,sheenColor:new T.Color('#ffb59a')}),{...look(own,id),nails:id==='skin'&&table.nails,manly:id==='skin'&&manly})
         m.material.userData.glass=glass
       }
-      m.castShadow=!glass;m.receiveShadow=!glass;m.renderOrder=glass?skin?3:2:0
-      if(!glass)m.material.emissive.set(mine?'#2a0f04':'#000')
+      const mat=m.material,fade=glass||alpha<1,side=cut?T.DoubleSide:T.FrontSide
+      if(mat.side!==side||mat.transparent!==fade)mat.needsUpdate=true
+      mat.side=side;mat.transparent=fade;mat.depthWrite=!fade
+      mat.opacity=alpha*(glass?veil?1.4:skin?.55:.38:1)
+      mat.color.set(studyColour(mode,id,own,tint[id]||layers.find(l=>l.id===own).colour))
+      m.castShadow=!fade;m.receiveShadow=!fade;m.renderOrder=fade?skin?3:2:0
+      mat.emissive.set(mine?'#2a0f04':'#000');mat.emissiveIntensity=1
     }
     s.request()
   }
@@ -186,7 +223,7 @@ export function bodyStage(host,{label,rests,change,still,only}={}){
     for(const [id,list] of sets){
       on.add(id)
       for(const [part,g] of list)if(!meshes.has(part)){
-        const m=new T.Mesh(g.clone(),new T.MeshStandardMaterial);m.userData={part,layer:id};meshes.set(part,m);group.add(m);if(goal)bend(m)
+        const m=new T.Mesh(g.clone(),new T.MeshStandardMaterial);m.userData={part,layer:id};meshes.set(part,m);group.add(m);if(goal)bend(m);pose(m.geometry,part,elbow,knee)
       }
     }
     if(chosen&&!on.has(meshes.get(chosen)?.userData.layer))chosen=''
@@ -204,7 +241,9 @@ export function bodyStage(host,{label,rests,change,still,only}={}){
   function bend(m){
     const g=m.geometry
     if(!g.morphAttributes.position){
+      pose(g,m.userData.part,0,0)
       const [at,normal]=reshape(g,m.userData.layer)
+      pose(g,m.userData.part,elbow,knee)
       g.morphTargetsRelative=true;g.morphAttributes={position:[new T.BufferAttribute(at,3)],normal:[new T.BufferAttribute(normal,3)]}
       m.updateMorphTargets();m.material.needsUpdate=true
     }
@@ -225,13 +264,24 @@ export function bodyStage(host,{label,rests,change,still,only}={}){
       for(const m of meshes.values())if(m.morphTargetInfluences)m.morphTargetInfluences[0]=form*form*(3-2*form)
       manly.value=1-form
     }
-    if(!beating)return change
+    if(cycle==='pause'||cycle==='rest'&&!beating)return change
     time+=past
+    const cue=lesson(cycle,time)
+    if(cue){
+      if(highlight!==cue.id){
+        const previous=meshes.get(highlight)
+        if(previous)previous.material.emissive.set(highlight===chosen?'#2a0f04':'#000')
+        highlight=cue.id;phase?.(highlight)
+      }
+      const m=meshes.get(highlight)
+      if(m){m.material.emissive.set('#ff9a35');m.material.emissiveIntensity=.08+.46*cue.amount}
+    }
     // Seventy beats and fourteen breaths a minute.
     const b=time*70/60%1,pump=Math.exp(-(((b-.18)/.09)**2)),breath=Math.sin(time*14/60*2*Math.PI)*.5+.5
     swell('heart',1-.055*pump);swell('coronary',1-.055*pump)
     for(const id of ['lungs','airway','lungarteries','lungveins'])swell(id,1+(id==='lungs'?.028:.008)*breath)
     swell('diaphragm',1,-.006*breath);swell('liver',1,-.004*breath);swell('stomach',1,-.004*breath);swell('spleen',1,-.003*breath)
+    if(cue&&cycle==='food')for(const id of ['oesophagus','stomach','smallbowel','colon'])swell(id,1-(id===highlight?.035*cue.amount:0))
     return true
   }
   /** Woman or man. The body changes in about a second, or at once for those who want no movement. */
@@ -241,7 +291,7 @@ export function bodyStage(host,{label,rests,change,still,only}={}){
     for(const m of meshes.values())if(goal||m.morphTargetInfluences)bend(m)
     dress();s.each(move)
   }
-  return {show,shape,layers:on,canvas:s.canvas,free:s.free,paint:s.paint,
+  return {show,shape,study,layers:on,canvas:s.canvas,free:s.free,paint:s.paint,
     async choose(id,fly=true,study=false){
       const part=parts.find(p=>p.id===id)
       if(part&&!on.has(part.layer))await show([...on,part.layer])

@@ -1,3 +1,8 @@
+import {channels} from './effects.js'
+let sailingSpeed=1
+globalThis.addEventListener?.('orbiseum-speed',({detail})=>{
+  sailingSpeed=Number.isFinite(detail)?Math.max(.1,Math.min(4,detail)):1
+})
 // The sound of engines, screws, tracks and sails, worked out in the browser from the data in src/motors.js. No recordings, nothing to load.
 // Every sound is a few seconds that join without a seam: each firing of each cylinder at its moment, then the pipe it goes through, the valves,
 // the blades of the propeller, the links of the tracks. Everything up to motorLoops() is plain arithmetic, so src/motors.test.js can measure it.
@@ -195,8 +200,8 @@ export function motor(m,{audio,to},name=m.soundId||'',{loops,passing,alive,turne
     for(const l of from){
       const crank=l.idle&&speed<1&&!l.run?Math.max(.25,turn):1,fade=l.idle&&l.run?mix(l.idle,l.run,go):l.idle?l.idle*Math.cos(k*Math.PI/2):l.run*(l.slow<.4?Math.sqrt(go):Math.sin(k*Math.PI/2))
       const time=since*l.pace,pressure=1+l.depth*(.6*Math.sin(time+l.phase)+.4*Math.sin(time*2.39-l.phase))
-      l.gain.gain.setTargetAtTime(fade*pressure*Math.min(1,turn*1.4),now,.05)
-      const play=(l.idle&&l.run?mix(l.slow,l.fast,go):l.idle?mix(l.slow,l.fast,go)*crank:mix(l.slow,l.fast,go)*(l.turns?Math.min(1,go/.1):1))*pitch
+      l.gain.gain.setTargetAtTime(channels.machinery.volume*fade*pressure*Math.min(1,turn*1.4),now,.05)
+      const play=(l.idle&&l.run?mix(l.slow,l.fast,go):l.idle?mix(l.slow,l.fast,go)*crank:mix(l.slow,l.fast,go)*(l.turns?Math.min(1,go/.1):1))*pitch*(passing||!m.length?1:Math.sqrt(sailingSpeed))
       if(l===beats){const [turns,rate]=rolled();Object.assign(wheel,{turns,from:rate,to:play,at:performance.now()})}
       for(const {s,off} of l.sources)s.playbackRate.setTargetAtTime(play*off,now,first?.001:.05)
     }

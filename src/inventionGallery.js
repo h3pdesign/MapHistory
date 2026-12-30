@@ -343,10 +343,10 @@ export function inventionGallery(host,{records,t,make,title,date,place,line,norm
           box.append(b)
         }
       }
-      if(model.tools){
+      if(model.tools||model.ship){
         const {modelTools}=await import('./modelTools.js')
         if(current!==item||!box.isConnected)return made.dispose()
-        box.append(modelTools(made,{id:model.tools,drive,guns:true}))
+        box.append(modelTools(made,{id:model.ship||model.tools,drive,guns:true}))
       }
       stage=made
       box.classList.add('ready')

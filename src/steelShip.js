@@ -57,6 +57,9 @@ function mounts(c){
   }
   return list
 }
+// Shared by the rendered turret and its inspection test.
+const drumFoot=(y,top,deck)=>Math.min(y-1,top-.6,deck-.6)
+const drumRadius=width=>width*.52
 function hull(c){
   const {L,B}=c
   const top=f=>{let h=c.deck[0][1];for(const [from,y] of c.deck)if(f>=from)h=y;return h}
@@ -484,7 +487,7 @@ function build(c,detail,fittings,name){
     if(!detail&&l<4)continue
     // The barbette, a fixed drum below the turret
     if(fit&&cased&&m.type!=='cm'){const s=Math.sign(m.z);tube(m.x,m.z,1.35,1.35,y+.15,y+2.15);using({colour:dark},()=>box(m.x,y+1,m.z+s*1.32,.7,.7,.12))}
-    if(l>=5){const foot=Math.min(y-1,top(.5-m.x/L)-.6);tube(m.x,m.z,w*.52,w*.52,foot,y);if(fit)fit.drum(m.x,m.z,w*.52,Math.max(foot,deckAt(.5-m.x/L)),y)}
+    if(l>=5){const f=.5-m.x/L,foot=drumFoot(y,top(f),deckAt(f)),radius=drumRadius(w);tube(m.x,m.z,radius,radius,foot,y);if(fit)fit.drum(m.x,m.z,radius,Math.max(foot,deckAt(f)),y)}
     else if(fit&&c.flight&&m.y>c.flight.high+.3)tube(m.x,m.z,w*.55,w*.6,c.flight.high,y)
     else if(!cased&&!c.flight){const base=deckAt(.5-m.x/L);if(y-base>.5)tube(m.x,m.z,w*.55,w*.55,base,y,{n:10})}
     using({mount:[m.x,m.z,m.dir*rad,gunTypes[m.type][6]*rad]},()=>{
@@ -861,6 +864,22 @@ export function steelYard(scene,light,most,view,shadowView,shot,fittings){
     casters:()=>[...kits.values()].filter(k=>k.cast&&k.count).map(k=>k.cast),
     dispose(){builder?.end();for(const k of kits.values())for(const o of [k.hull,k.rope,k.cast])if(o){o.geometry.dispose();o.material.dispose()}}
   }
+}
+
+// Only registered mountings, in the same frame and units as the steel hull.
+export function mountStudy(kind){
+  const c=steel[kind]
+  if(!c||!c.guns||!c.deck||isPlane(kind))return {}
+  const {top,sheer,half}=hull(c)
+  return {mounts:mounts(c).filter(m=>gunTypes[m.type]).map(m=>{
+    const f=.5-m.x/c.L,dims=gunTypes[m.type],y=m.y+sheer(f),mount={...m,y,carrier:!!c.flight,...shipMount(m.type,dims)}
+    // Smaller AA nests and casemates can stand on separate sponsons.
+    if(dims[0]>=5&&!c.flight){
+      const base=top(f),deck=base+sheer(f)
+      mount.drum={foot:drumFoot(y,base,deck),radius:drumRadius(dims[1]),deck,half:half(f,base)}
+    }
+    return mount
+  })}
 }
 
 /** Every gun that src/firing.js can fire: the middle of its mounting, where its mouths lie when it points ahead, its bearing, how far it turns, and whether it is one of the lighter guns. */

@@ -13,6 +13,7 @@ targets:
         excludes: ['*.storekit']
     settings:
       base:
+        CODE_SIGN_ENTITLEMENTS: Collections.entitlements
         PRODUCT_BUNDLE_IDENTIFIER: de.h3pdesign.MapHistory
         PRODUCT_NAME: Orbiseum
         PRODUCT_MODULE_NAME: MapHistory
@@ -20,7 +21,7 @@ targets:
         ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
         GENERATE_INFOPLIST_FILE: YES
         MARKETING_VERSION: 1.0.0
-        CURRENT_PROJECT_VERSION: 21
+        CURRENT_PROJECT_VERSION: 27
         SWIFT_VERSION: 6.0
         ENABLE_HARDENED_RUNTIME: YES
         INFOPLIST_KEY_LSApplicationCategoryType: public.app-category.education
@@ -90,7 +91,7 @@ targets:
         GENERATE_INFOPLIST_FILE: YES
         INFOPLIST_FILE: TV/Info.plist
         MARKETING_VERSION: 1.0.0
-        CURRENT_PROJECT_VERSION: 21
+        CURRENT_PROJECT_VERSION: 27
         SWIFT_VERSION: 6.0
         CODE_SIGN_STYLE: Automatic
         DEVELOPMENT_TEAM: CS727NF72U
@@ -149,6 +150,7 @@ targets:
           ditto dist "$TARGET_BUILD_DIR/$UNLOCALIZED_RESOURCES_FOLDER_PATH/dist"
     settings:
       base:
+        CODE_SIGN_ENTITLEMENTS: Collections.entitlements
         PRODUCT_BUNDLE_IDENTIFIER: de.h3pdesign.MapHistory
         ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
         ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME: AccentColor
@@ -163,7 +165,7 @@ targets:
         INFOPLIST_KEY_ITSAppUsesNonExemptEncryption: NO
         INFOPLIST_KEY_LSApplicationCategoryType: public.app-category.education
         MARKETING_VERSION: 1.0.0
-        CURRENT_PROJECT_VERSION: 21
+        CURRENT_PROJECT_VERSION: 27
         SWIFT_VERSION: 6.0
         CODE_SIGN_STYLE: Automatic
         DEVELOPMENT_TEAM: CS727NF72U
@@ -186,7 +188,7 @@ targets:
         INFOPLIST_KEY_CFBundleDisplayName: Orbiseum
         INFOPLIST_KEY_ITSAppUsesNonExemptEncryption: NO
         MARKETING_VERSION: 1.0.0
-        CURRENT_PROJECT_VERSION: 21
+        CURRENT_PROJECT_VERSION: 27
         SWIFT_VERSION: 6.0
         CODE_SIGN_STYLE: Automatic
         DEVELOPMENT_TEAM: CS727NF72U
@@ -207,9 +209,11 @@ targets:
           export PATH="/opt/homebrew/bin:/usr/local/bin:$PATH"
           cd "$SRCROOT"
           npm run build
+          node scripts/vision-models.mjs "$TARGET_BUILD_DIR/$UNLOCALIZED_RESOURCES_FOLDER_PATH/Spatial"
           ditto dist "$TARGET_BUILD_DIR/$UNLOCALIZED_RESOURCES_FOLDER_PATH/dist"
     settings:
       base:
+        CODE_SIGN_ENTITLEMENTS: Collections.entitlements
         PRODUCT_BUNDLE_IDENTIFIER: de.h3pdesign.MapHistory
         ASSETCATALOG_COMPILER_APPICON_NAME: AppIconVision
         ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME: AccentColor
@@ -221,7 +225,7 @@ targets:
         INFOPLIST_KEY_ITSAppUsesNonExemptEncryption: NO
         INFOPLIST_KEY_LSApplicationCategoryType: public.app-category.education
         MARKETING_VERSION: 1.0.0
-        CURRENT_PROJECT_VERSION: 21
+        CURRENT_PROJECT_VERSION: 27
         SWIFT_VERSION: 6.0
         CODE_SIGN_STYLE: Automatic
         DEVELOPMENT_TEAM: CS727NF72U
@@ -247,7 +251,7 @@ targets:
         INFOPLIST_KEY_ITSAppUsesNonExemptEncryption: NO
         INFOPLIST_KEY_LSApplicationCategoryType: public.app-category.education
         MARKETING_VERSION: 1.0.0
-        CURRENT_PROJECT_VERSION: 21
+        CURRENT_PROJECT_VERSION: 27
         SWIFT_VERSION: 6.0
         CODE_SIGN_STYLE: Automatic
         DEVELOPMENT_TEAM: CS727NF72U

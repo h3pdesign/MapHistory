@@ -239,3 +239,18 @@
 .bioDoor .bioScience{margin-top:10px}
 .bioScience a{display:inline-flex;align-items:center;gap:6px;color:inherit;font-weight:570;text-underline-offset:4px}
 .bioScience svg{width:16px;height:16px}
+
+/* The body study panel scrolls independently on narrow and short displays. */
+.bioBody .bioSide{overflow:auto}
+.bioStudy{flex:none;border-bottom:1px solid var(--line);font-size:13px}
+.bioStudy summary{padding:14px 16px;font-weight:650;cursor:pointer;color:var(--accent)}
+.bioStudyTools{display:grid;gap:12px;padding:4px 16px 16px;max-height:min(42dvh,410px);overflow:auto}
+.bioStudyTools label:not([hidden]){display:flex;align-items:center;justify-content:space-between;gap:8px;min-height:32px}
+#biology .bioStudyTools select{width:63%;max-width:215px;min-height:36px;font:inherit;color:var(--ink);background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:4px 6px}
+.bioStudyTools .bioRange span:first-child{width:35%}
+.bioStudyTools .bioRange span:last-child{width:44px;text-align:right;font-variant-numeric:tabular-nums}
+.bioStudyTools .bioRange input{min-width:60px;width:40%;flex:1;accent-color:var(--accent);margin:0}
+.bioStudyTools small,.bioLatin{font-size:13px;color:var(--muted);line-height:1.45}
+.bioLatin{display:block;margin-bottom:8px}
+.bioPhase:empty{display:none}
+.bioPhase{color:var(--accent);font-weight:600}

@@ -13,7 +13,7 @@ button.musicChoice[aria-pressed=true],#atlas button.musicChoice[aria-pressed=tru
 .musicPanel button svg{width:16px;height:16px}
 .musicPanel button:disabled{opacity:.45}
 .soundMix{border:0;padding:0;margin:10px 0 0;min-width:0}
-.musicPanel .soundMix label,#appSettings .soundMix label{display:grid;grid-template-columns:4.2em minmax(0,1fr) 3.2em;align-items:center;gap:8px;min-height:38px;border:0;font:500 13px/1.3 system-ui}
+.musicPanel .soundMix label,#appSettings .soundMix label{display:grid;grid-template-columns:6.2em minmax(0,1fr) 3.2em;align-items:center;gap:8px;min-height:38px;border:0;font:500 13px/1.3 system-ui}
 .musicPanel .soundMix label[hidden],#appSettings .soundMix label[hidden]{display:none}
 .musicPanel .soundMix span{display:block;border:0!important;padding:0!important;font:inherit;color:inherit}
 .musicPanel .soundMix input,#appSettings .soundMix input{width:100%;margin:0;min-width:0;height:32px;accent-color:var(--fill);background:linear-gradient(var(--line),var(--line)) center/100% 4px no-repeat}

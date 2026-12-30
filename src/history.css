@@ -360,3 +360,13 @@
  #atlas:not(.historical.immersive) .atlasZoom #clearGlobe{grid-column:1/-1;width:auto}
 }
 @media(max-width:760px){#atlas .atlasMap:has(.showWhole:not([hidden])) #routeKey{display:none}}
+
+.historyPanel .yearLens{padding:9px 0;border-bottom:1px solid currentColor}
+.yearLens summary{font-weight:650;cursor:pointer}
+.yearLens>div,.yearLens nav{display:grid;gap:6px;min-width:0;margin:7px 0}
+.yearLens fieldset{border:0;min-width:0;padding:0;margin:0}
+.yearLens label,.yearLens>div>div{display:flex;align-items:center;justify-content:space-between;gap:5px}
+.yearLens input[type=number]{width:7em;min-width:0;font:inherit;font-variant-numeric:tabular-nums}
+.yearLens input[type=range]{width:100%;min-width:0}
+.yearLens label input[type=range],.yearLens select{max-width:60%;min-width:0}
+.yearLens :is(small,p){font-size:.86em;line-height:1.4;margin:0}

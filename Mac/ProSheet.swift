@@ -14,6 +14,28 @@ struct ProCommands: Commands {
                 .keyboardShortcut(",")
                 .disabled(session == nil)
         }
+        CommandMenu("Museum") {
+            Group {
+                Button(session?.language == "de" ? "Bibliothek" : "Library") { session?.send("library") }
+                    .keyboardShortcut("l", modifiers: [.command, .shift])
+                Button(session?.language == "de" ? "Objektinformationen" : "Exhibit inspector") { session?.toggleInspector() }
+                    .keyboardShortcut("i", modifiers: [.command, .option])
+                Divider()
+                Button(session?.language == "de" ? "Weltgeschichte" : "World history") { session?.send("historyWorld") }
+                    .keyboardShortcut("1")
+                Button(session?.language == "de" ? "Expeditionen" : "Expeditions") { session?.send("forster") }
+                    .keyboardShortcut("2")
+                Button(session?.language == "de" ? "Schlachten" : "Battles") { session?.send("waterloo") }
+                    .keyboardShortcut("3")
+                Button(session?.language == "de" ? "Forschung" : "Research") { session?.send("researchView") }
+                    .keyboardShortcut("4")
+                Button(session?.language == "de" ? "Genealogie" : "Genealogy") { session?.send("genealogyView") }
+                    .keyboardShortcut("5")
+                Button(session?.language == "de" ? "Kunst und Musik" : "Art and music") { session?.send("artView") }
+                    .keyboardShortcut("6")
+            }
+            .disabled(session == nil)
+        }
         CommandGroup(after: .appInfo) {
             Button("Orbiseum Pro…") { session?.showsPro = true }.disabled(session == nil)
         }

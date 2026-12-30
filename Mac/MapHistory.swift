@@ -30,6 +30,7 @@ struct MapWindow: View {
                 store.start()
                 if phase == .active { Task { await store.refreshIfLocked() } }
             }
+            .onDisappear { session.closeInspector() }
             .toolbarBackgroundVisibility(.hidden, for: .windowToolbar)
             .toolbar {
                 ToolbarItem(placement: .navigation) {
@@ -85,6 +86,9 @@ struct MapWindow: View {
                     Button(session.language.uppercased()) { session.switchLanguage() }
                         .help(session.language == "de" ? "Switch to English" : "Auf Deutsch wechseln")
                 }
+                ToolbarItem {
+                    Button(session.language == "de" ? "Objektinformationen" : "Exhibit inspector", systemImage: "info.circle") { session.toggleInspector() }
+                }
                 ToolbarSpacer(.fixed)
                 ToolbarItemGroup {
                     Button("Import", systemImage: "square.and.arrow.down") { session.send("import") }
@@ -120,17 +124,58 @@ struct MapCanvas: NSViewRepresentable {
     }
 
     func updateNSView(_ view: WKWebView, context: Context) {}
+
+    static func dismantleNSView(_ view: WKWebView, coordinator: ()) {
+        view.configuration.userContentController.removeScriptMessageHandler(forName: "mapHistory")
+    }
 }
 
 @MainActor @Observable
-final class MapSession: NSObject, WKURLSchemeHandler, WKScriptMessageHandler, WKNavigationDelegate, WKUIDelegate {
+final class MapSession: NSObject, WKURLSchemeHandler, WKScriptMessageHandler, WKNavigationDelegate, WKUIDelegate, NSWindowDelegate {
     var language = UserDefaults.standard.string(forKey: "atlasLanguage") ?? (Locale.preferredLanguages.first?.hasPrefix("de") == true ? "de" : "en")
     var region = Locale.preferredLanguages.first?.hasPrefix("de") == true ? "Region wählen" : "Choose region"
     func switchLanguage() {
         browser?.callAsyncJavaScript("window.setMapLanguage(next)", arguments: ["next": language == "de" ? "en" : "de"], in: nil, in: .page, completionHandler: nil)
     }
+    private let collections = CollectionStore()
     weak var browser: WKWebView?
     var showsPro = false
+    @ObservationIgnored private var inspector: NSPanel?
+    var exhibit = Exhibit()
+
+    func toggleInspector() {
+        if inspector != nil { closeInspector(); return }
+        guard let parent = browser?.window else { return }
+        let panel = NSPanel(contentRect: NSRect(x: 0, y: 0, width: 350, height: 520),
+                            styleMask: [.titled, .closable, .resizable, .utilityWindow], backing: .buffered, defer: false)
+        panel.title = language == "de" ? "Objektinformationen" : "Exhibit inspector"
+        panel.isReleasedWhenClosed = false
+        panel.minSize = NSSize(width: 270, height: 240)
+        panel.isFloatingPanel = true
+        panel.collectionBehavior = [.fullScreenAuxiliary]
+        panel.delegate = self
+        panel.contentViewController = NSHostingController(rootView: ExhibitView(session: self).focusedSceneValue(\.mapSession, self))
+        let screen = parent.screen?.visibleFrame ?? parent.frame
+        panel.setFrameTopLeftPoint(NSPoint(x: min(screen.maxX - panel.frame.width, parent.frame.maxX + 8),
+                                          y: min(screen.maxY, parent.frame.maxY)))
+        inspector = panel
+        panel.orderFront(nil)
+        browser?.evaluateJavaScript("window.exhibitInspector?.(true)")
+    }
+
+    func closeInspector() { inspector?.close() }
+
+    func windowWillClose(_ notification: Notification) {
+        guard let window = notification.object as? NSWindow, window === inspector else { return }
+        browser?.evaluateJavaScript("window.exhibitInspector?.(false)")
+        inspector = nil
+        exhibit = Exhibit()
+    }
+
+    func follow(_ index: Int, label: String) {
+        browser?.callAsyncJavaScript("window.exhibitLink?.(index,label)", arguments: ["index": index, "label": label],
+                                     in: nil, in: .page, completionHandler: nil)
+    }
 
     /// Tells the pages whether 3D battles, cities in 3D and the tools are unlocked. The website itself locks nothing.
     func tellPro() {
@@ -138,7 +183,10 @@ final class MapSession: NSObject, WKURLSchemeHandler, WKScriptMessageHandler, WK
                                      in: nil, in: .page, completionHandler: nil)
     }
 
-    func webView(_ webView: WKWebView, didFinish navigation: WKNavigation!) { tellPro() }
+    func webView(_ webView: WKWebView, didFinish navigation: WKNavigation!) {
+        tellPro()
+        if inspector != nil { webView.evaluateJavaScript("window.exhibitInspector?.(true)") }
+    }
 
     func send(_ action: String) {
         browser?.callAsyncJavaScript("window.mapAction(action)", arguments: ["action": action],
@@ -204,8 +252,17 @@ final class MapSession: NSObject, WKURLSchemeHandler, WKScriptMessageHandler, WK
 
     func userContentController(_ controller: WKUserContentController, didReceive message: WKScriptMessage) {
         guard message.frameInfo.isMainFrame, message.frameInfo.request.url?.scheme == "maphistory" else { return }
+        if let message = message.body as? [String:String], let value = message["collections"] {
+            collections.handle(value, page: browser)
+            return
+        }
+        if let payload = message.body as? [String: Any], let data = payload["exhibit"] as? [String: Any] {
+            if inspector != nil { exhibit = Exhibit(data) }
+            return
+        }
         if let data = message.body as? [String:String], let value = data["language"], ["en","de"].contains(value) {
             language = value
+            inspector?.title = value == "de" ? "Objektinformationen" : "Exhibit inspector"
             UserDefaults.standard.set(value, forKey: "atlasLanguage")
             return
         }
@@ -231,5 +288,58 @@ final class MapSession: NSObject, WKURLSchemeHandler, WKScriptMessageHandler, WK
             do { try bytes.write(to: url, options: .atomic) }
             catch { NSApp.presentError(error) }
         }
+    }
+}
+
+struct Exhibit {
+    let title, context, summary: String
+    let facts: [[String]]
+    let links: [String]
+
+    init(_ data: [String: Any] = [:]) {
+        title = data["title"] as? String ?? "Orbiseum"
+        context = data["context"] as? String ?? ""
+        summary = data["summary"] as? String ?? ""
+        facts = (data["facts"] as? [[String]] ?? []).filter { $0.count == 2 }
+        links = data["links"] as? [String] ?? []
+    }
+}
+
+private struct ExhibitView: View {
+    let session: MapSession
+    var body: some View {
+        let item = session.exhibit
+        let german = session.language == "de"
+        ScrollView {
+            VStack(alignment: .leading, spacing: 12) {
+                if !item.context.isEmpty { Text(item.context).font(.subheadline).foregroundStyle(.secondary) }
+                Text(item.title).font(.title2.bold())
+                if !item.summary.isEmpty { Text(item.summary) }
+                ForEach(item.facts.indices, id: \.self) { i in
+                    VStack(alignment: .leading, spacing: 2) {
+                        Text(item.facts[i][0]).font(.caption).foregroundStyle(.secondary)
+                        Text(item.facts[i][1])
+                    }
+                }
+                if !item.links.isEmpty {
+                    Divider()
+                    Text(german ? "Verbindungen" : "Related exhibits").font(.headline)
+                    ForEach(item.links.indices, id: \.self) { i in
+                        Button(item.links[i]) { session.follow(i, label: item.links[i]) }.buttonStyle(.link)
+                    }
+                }
+                if item.summary.isEmpty && item.facts.isEmpty && item.links.isEmpty {
+                    Text(german ? "Wähle ein Modell oder ein Ereignis aus, um die Angaben hier zu lesen." : "Choose a model or event to read its details here.")
+                        .foregroundStyle(.secondary)
+                }
+                Divider()
+                Button(german ? "Bibliothek öffnen" : "Open library") { session.send("library") }
+            }
+            .textSelection(.enabled)
+            .frame(maxWidth: .infinity, alignment: .leading)
+            .padding()
+        }
+        .id(item.title)
+        .frame(minWidth: 250, idealWidth: 350, minHeight: 200, idealHeight: 520)
     }
 }

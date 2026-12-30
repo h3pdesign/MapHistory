@@ -2711,11 +2711,27 @@ float3 position; float3 normal; float3 aColour; float4 aBone; float4 aWeight; fl
 
 
 void paint(){
-  float4 q=float4(position,1.);float3 p=float3(dot(iX,q),dot(iY,q),dot(iZ,q));vGlow=iGlow;vShiny=aWeight.w/255.;vRest=position/max(iTint.w,.001);vBentX=iX.xyz;vBentY=iY.xyz;vBentZ=iZ.xyz;
+  float4 q=float4(position,1.);float3 limbNormal=normal;vGlow=iGlow;
+  if(aBone.w>=37.){
+    float arm=iGlow.x,leg=iGlow.y,cut=iGlow.z,angle=0.,py=0.,pz=0.,dz=0.;
+    if(arm!=0.&&abs(q.x)>.153&&q.y>.636){
+      angle=-(arm<0.?1.:ramp(.153,.183,abs(q.x))*(1.-ramp(1.008,1.094,q.y)))*(arm>3.?arm-3.:abs(arm));
+      py=1.052;pz=.065;
+      if(arm>3.)dz=.014*sin(arm-3.)*ramp(1.058,1.17,q.y)*(1.-ramp(1.19,1.32,q.y));
+    }else if(leg!=0.){
+      angle=(leg<0.?1.:1.-ramp(.352,.466,q.y))*(leg>3.?leg-3.:abs(leg));py=.407;pz=.068;
+      if(leg>3.)dz=-.012*sin(leg-3.)*ramp(.42,.54,q.y)*(1.-ramp(.59,.75,q.y));
+    }
+    float ca=cos(angle),sa=sin(angle);
+    q.yz=float2(py+ca*(q.y-py)-sa*(q.z-pz),pz+sa*(q.y-py)+ca*(q.z-pz)+dz);
+    limbNormal.yz=float2(ca*normal.y-sa*normal.z,sa*normal.y+ca*normal.z);
+    vGlow.xyz=float3(0.,0.,cut==0.?1.:cut<2.?cut-1.-q.x:cut<5.?cut-4.-q.z:cut-6.-q.y);
+  }
+  float3 p=float3(dot(iX,q),dot(iY,q),dot(iZ,q));vShiny=aWeight.w/255.;vRest=position/max(iTint.w,.001);vBentX=iX.xyz;vBentY=iY.xyz;vBentZ=iZ.xyz;
     #ifdef LINES
   vKind=0.;vN=float3(0.,1.,0.);vUv2=float2(0.);
   #else
-  vKind=aBone.w;float3 n=normalize(float3(dot(iX.xyz,normal),dot(iY.xyz,normal),dot(iZ.xyz,normal))+1e-6);vUv2=float2(0.);
+  vKind=aBone.w;float3 n=normalize(float3(dot(iX.xyz,limbNormal),dot(iY.xyz,limbNormal),dot(iZ.xyz,limbNormal))+1e-6);vUv2=float2(0.);
   #endif
     #ifndef LINES
   vN=n;
@@ -2876,7 +2892,7 @@ c=dye;gloss+=wet*.8;}
   #ifdef LINES
   colour=c*(light_.uSunColour*.35+light_.uHorizon*.5);
   #endif
-  colour+=vGlow.xyz;
+  if(kind>=37){if(vGlow.z<0.){discard_fragment();gone_=true;return;}}else{colour+=vGlow.xyz;}
   gl_FragColor=float4(colour,vGlow.w>.94?1.:clamp(vGlow.w*(.25+1.6*pow(1.-abs(dot(n,view)),2.)),0.,1.));
   
 gl_FragColor.rgb=filmic(gl_FragColor.rgb*light_.uExposure);

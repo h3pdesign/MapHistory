@@ -264,9 +264,24 @@ struct StandParts: @unchecked Sendable {
         return simd_clamp(to,simd_min(SIMD3(b[0],b[1],b[2])-from,.zero)*free,simd_max(SIMD3(b[3],b[4],b[5])-from,.zero)*free)
     }
     private func middle(_ f:StandParts.Facts)->SIMD3<Double> {SIMD3(f.mid,(f.box[4]-f.sea-f.high)*0.47,0)}
+    /// Ease through a three-quarter view and draw a little nearer at mid-shot.
+    func tour(_ progress:Double) {
+        turning=false
+        guard !UIAccessibility.isReduceMotionEnabled else {return}
+        let t=max(0,min(1,progress)),rise=sin(t * .pi)
+        want=(first.angle+125*t*t*(3-2*t),min(83,first.height+13*rise),first.zoom*(1+0.15*rise))
+    }
+    @ObservationIgnored private var lastArrow=0.0
     /// The arrows of the remote. Close up they move along the model, and turn it where it ends.
     func steer(_ x:Double,_ y:Double,around:Bool) {
-        if !around || !move(x*0.28,y*0.28) {turn(-x*20,y * -9)}
+        // Keep the single click precise and limit queued momentum during a long press.
+        let now=ProcessInfo.processInfo.systemUptime,step=min(1,max(0.18,(now-lastArrow)*5))
+        lastArrow=now
+        if !around || !move(x*0.28*step,y*0.28*step) {
+            if x*(want.angle-angle)>0 {want.angle=angle}
+            if y*(want.height-height)>0 {want.height=height}
+            turn(-x*20*step,y * -9*step)
+        }
     }
     /// Near enough to move along it.
     func approach() {turning=false;want.zoom=max(want.zoom,2.2)}

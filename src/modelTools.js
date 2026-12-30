@@ -2,6 +2,7 @@ import {createElement,Bomb,Box,Cog,Flame,Footprints,Hammer,Rocket,Sailboat,Sword
 import {language} from './i18n.js'
 import {gunSound} from './gunSound.js'
 import {driveText} from './motors.js'
+import {inspectStage} from './museumInspection.js'
 import './modelTools.css'
 
 const say=(en,de)=>language==='de'?de:en
@@ -11,7 +12,8 @@ const word=text=>Object.assign(document.createElement('span'),{textContent:text}
  * The buttons on the stage of a model: its engine or sails, its guns and the sound of both. id keeps the sound of vehicles of one type apart,
  * drive comes from src/motors.js. A ship after a wreck has a button that shows what of her was found. Gives nothing for a model without any of these.
  */
-export function modelTools(model,{id,drive,guns=false}){
+export function modelTools(model,{id,drive,guns=false,expected,accuracy}){
+  inspectStage(model,{id,drive,expected,accuracy})
   guns&&=model.armed
   if(!drive&&!guns&&!model.finds&&!model.inside)return ''
   const box=document.createElement('div'),sound=button('gunSound',()=>{if(gunSound.toggle()&&running)gunSound.ready(true);mark()})
@@ -72,7 +74,8 @@ export function modelTools(model,{id,drive,guns=false}){
     told.setAttribute('role','status')
     told.append(say(...text)+' ',...[swatch('#8a5026','Found','Gefunden'),swatch('#c08a35','Found in part','Teilweise gefunden'),swatch('#d3dadc','Rebuilt','Rekonstruiert')].filter((_,i)=>keys[i]))
     told.hidden=true
-    const find=button('showFinds',()=>{const on=told.hidden;told.hidden=!on;find.setAttribute('aria-pressed',on);model.finds.show(on)},createElement(Hammer),word(say('What was found','Was gefunden wurde')))
+    const find=button('showFinds',()=>{const on=told.hidden;told.hidden=!on;find.setAttribute('aria-pressed',on);model.inspection?.resetRestore?.();model.finds.show(on)},createElement(Hammer),word(say('What was found','Was gefunden wurde')))
+    if(model.inspection)model.inspection.resetFinds=()=>{told.hidden=true;find.setAttribute('aria-pressed',false)}
     find.setAttribute('aria-pressed',false)
     find.setAttribute('aria-label',find.textContent)
     box.prepend(told);box.append(find)

@@ -20,3 +20,15 @@ export function setEffectsVolume(value){
   save('effectsVolume',effects.volume)
   for(const fn of listeners)fn()
 }
+
+export const channels={}
+for(const [id,fallback] of Object.entries({machinery:1,ambience:0,narration:.85})){
+  const value=Number(read(id)??fallback)
+  channels[id]={on:true,volume:value>=0&&value<=1?value:fallback}
+}
+export function level(id,value){
+  if(!channels[id]||!Number.isFinite(value))return
+  channels[id].volume=Math.max(0,Math.min(1,value))
+  save(id,channels[id].volume)
+  for(const fn of listeners)fn()
+}

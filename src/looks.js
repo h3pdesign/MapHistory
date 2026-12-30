@@ -14,7 +14,13 @@ export const looks=[
   ['olive',['Olive grove','Olivenhain']],
   ['aurora',['Aurora','Polarlicht']],
   ['kyoto',['Kyoto','Kyoto']],
-  ['eclipse',['Eclipse','Finsternis']]
+  ['eclipse',['Eclipse','Finsternis']],
+  ['admiralty',['Admiralty','Admiralität']],
+  ['florence',['Florence','Florenz']],
+  ['nordic',['Nordic Archive','Nordisches Archiv']],
+  ['obsidian',['Obsidian','Obsidian']],
+  ['vienna',['Vienna','Wien']],
+  ['blueprint',['Blueprint','Blaupause']]
 ]
 const key='maphistory.look',t=(en,de)=>language==='de'?de:en
 const current=()=>document.documentElement.dataset.look

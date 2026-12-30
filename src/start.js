@@ -1,3 +1,4 @@
+import {welcome} from './welcome.js'
 import {storeControls} from './appSettings.js'
 import {createElement,ArrowRight,MessageSquarePlus,MessageSquareWarning,Search} from 'lucide'
 import {language,onLanguage,languageButton} from './i18n.js'
@@ -140,11 +141,11 @@ export function createStart(go){
   const signaturePicture='<img src="./start/h3p.webp" alt="" width="264" height="264">'
   el.innerHTML=`<header><a class="by" href="#start?author">${signaturePicture}by h3p</a><div class="spacer"></div></header><div class="page">
     <div class="hero"><div class="wrap">
-      <h1></h1><p></p>
+      <div><h1></h1><p></p>
       <form role="search">${createElement(Search).outerHTML}<input type="search" name="q" autocomplete="off" required><button></button></form>
-      <dl></dl>
+      <details><summary></summary><dl></dl></details></div><div class="featured"></div>
     </div></div>
-    <div class="wrap sectionCards"></div>
+    <div class="wrap journeyShelf"></div><div class="wrap sectionCards"></div>
     ${donations.length||touchApp?`<section class="wrap support${donations.length?' donate':''}"></section>`:''}
     ${app?'':'<section class="wrap support ask"></section>'}
     <section class="wrap support looks"></section>
@@ -187,7 +188,9 @@ export function createStart(go){
   const setStages=stages(q('.page'))
   const houseList=()=>[opener,...museums.filter(m=>m!==opener)].map(({to,image,cover=image,name,text,more},k)=>`<li style="--wide:${share(k,4)};--narrow:${share(k,3)}"><a class="house" href="${to}"><img src="${locate('./'+cover)}" width="1600" height="1000" alt="" loading="lazy" decoding="async"><strong>${t(...name)}</strong><span>${t(...text)}</span></a>
         <nav aria-label="${t(...name)}">${more.map(([name,to])=>`<a href="${to}">${t(...name)}</a>`).join('')}</nav></li>`).join('')
+  const refreshWelcome=welcome(el)
   function render(){
+    refreshWelcome()
     el.setAttribute('aria-label',t('Start page','Startseite'))
     q('h1').textContent=t(...subtitle)
     q('.hero p').textContent=t('Follow events, expeditions and battles across globes, historical maps and real terrain.','Verfolgen Sie Ereignisse, Expeditionen und Schlachten auf Globen, historischen Karten und echtem Gelände.')
@@ -349,7 +352,7 @@ export function createStart(go){
         ${all.map(([,,section],i)=>`<div role="tabpanel" id="${id}Group${i}" aria-labelledby="${id}Tab${i}"${i===open?'':' hidden'}>${section}</div>`).join('')}</div>`
     }
     const [first,...others]=all.filter(s=>s.tabs).map(wide)
-    q('.sectionCards').innerHTML=houses+'<section class="studio"></section><section class="today"></section>'+first+castles+fleets+told
+    q('.sectionCards').innerHTML='<section class="today"></section>'+houses+'<section class="studio"></section>'+first+castles+fleets+told
       +tabbed('sights',t('Cities, machines and experiments','Städte, Maschinen und Experimente'),[[t('Cities','Städte'),'#a3402f',cities3d],[t('Machines at work','Maschinen in Bewegung'),'#1a6c80',engines],[t('Open lab','Offenes Labor'),'#64509c',openLab],[t('Early computers','Frühe Computer'),'#8f5b10',computers]])
       +others[0]+moon+models
       +tabbed('models',t('Famous ships and aircraft','Berühmte Schiffe und Flugzeuge'),[
@@ -425,6 +428,7 @@ export function createStart(go){
   })
   // Called while the page is still hidden, and not on the way back to it, so that nothing changes before the person's eyes.
   el.visit=()=>{
+    refreshWelcome()
     const key='maphistory.museum'
     let last=opener.id
     try{last=localStorage.getItem(key)||last}catch{}

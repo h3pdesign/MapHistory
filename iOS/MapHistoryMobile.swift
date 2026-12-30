@@ -4,9 +4,14 @@ import WebKit
 /// Orbiseum for iPhone, iPad and Apple Vision Pro. It shows the bundled website with its own tabs, offline.
 @main
 struct MapHistoryMobileApp: App {
+    #if os(visionOS)
+    @State private var exhibits = SpatialExhibits()
+    #endif
     var body: some Scene {
         #if os(visionOS)
-        WindowGroup { MapScreen() }.defaultSize(width: 1320, height: 860)
+        WindowGroup { MapScreen().environment(exhibits) }.defaultSize(width: 1320, height: 860)
+        ImmersiveSpace(id: SpatialExhibits.space) { ExhibitRoom(exhibits: exhibits) }
+            .immersionStyle(selection: .constant(.mixed), in: .mixed)
         #else
         WindowGroup { MapScreen() }
         #endif
@@ -14,6 +19,9 @@ struct MapHistoryMobileApp: App {
 }
 
 struct MapScreen: View {
+    #if os(visionOS)
+    @Environment(SpatialExhibits.self) private var exhibits
+    #endif
     @State private var session = MapSession()
     @Environment(\.scenePhase) private var phase
     private let store = ProStore.shared
@@ -36,6 +44,11 @@ struct MapScreen: View {
             }
             .animation(.easeOut(duration: 0.25), value: session.isReady)
             #if os(visionOS)
+            .ornament(attachmentAnchor: .scene(.bottom)) {
+                if exhibits.active || (session.isReady && !session.isImmersive) {
+                    ExhibitControl(de: session.language == "de")
+                }
+            }
             // visionOS always reports a dark style, so the pages would never be light there.
             .preferredColorScheme(.light)
             #endif
@@ -132,7 +145,11 @@ private struct GlassTabs: View {
             let height = proxy.size.height
             let top = max(blockedHeight(proxy) + 8, height * 0.29)
             let space = height - top - 8
-            let side = inset >= 52 && proxy.size.width < height && space >= 272
+            let side = session.tabReach == "auto" && inset >= 52 && proxy.size.width < height && space >= 272
+            let compact = proxy.size.width > height && height <= 480
+            let narrow = session.tabReach != "auto"
+            let barWidth = min(narrow ? 304 : compact ? 390 : 620, max(0, proxy.size.width - 12))
+            let center = narrow ? (session.tabReach == "left" ? 6 + barWidth / 2 : proxy.size.width - 6 - barWidth / 2) : proxy.size.width / 2
             let enabled = session.isReady && proxy.size.width <= 900 && !session.isImmersive
             ZStack(alignment: .topTrailing) {
                 if enabled && session.tab != nil && !session.solid {
@@ -142,10 +159,10 @@ private struct GlassTabs: View {
                             .glassEffect(.clear.tint(.black.opacity(0.22)), in: .capsule)
                             .position(x: proxy.size.width + inset / 2, y: top + space / 2)
                     } else {
-                        HStack(spacing: 0) { controls(side: false, height: 50) }
-                            .padding(4).frame(width: min(620, max(0, proxy.size.width - 12)))
+                        HStack(spacing: 0) { controls(side: compact || narrow, height: compact ? 44 : 50) }
+                            .padding(compact ? 2 : 4).frame(width: barWidth)
                             .glassEffect(.clear.tint(.black.opacity(0.22)), in: .capsule)
-                            .position(x: proxy.size.width / 2, y: height + proxy.safeAreaInsets.bottom - 43)
+                            .position(x: center, y: height + proxy.safeAreaInsets.bottom - (compact ? 38 : 43))
                     }
                     if session.edgeToEdge {
                         let de = session.language == "de"
@@ -231,9 +248,11 @@ final class MapSession: NSObject, WKURLSchemeHandler, WKScriptMessageHandler, WK
     /// Whether the first view of the page is open.
     var isReady = false
     var tab: Int?
+    var tabReach = "auto"
     var solid = false
     var edgeToEdge = false
     var failure: String?
+    private let collections = CollectionStore()
     weak var browser: WKWebView?
     /// The view that a widget asked for before the page existed.
     @ObservationIgnored var link: URL?
@@ -318,6 +337,10 @@ final class MapSession: NSObject, WKURLSchemeHandler, WKScriptMessageHandler, WK
     func userContentController(_ controller: WKUserContentController, didReceive message: WKScriptMessage) {
         guard message.frameInfo.isMainFrame, message.frameInfo.request.url?.scheme == "maphistory",
               let data = message.body as? [String: String] else { return }
+        if let message = message.body as? [String:String], let value = message["collections"] {
+            collections.handle(value, page: browser)
+            return
+        }
         if let value = data["language"], ["en", "de"].contains(value) {
             language = value
             UserDefaults.standard.set(value, forKey: "atlasLanguage")
@@ -326,6 +349,8 @@ final class MapSession: NSObject, WKURLSchemeHandler, WKScriptMessageHandler, WK
             edgeToEdge = value == "open"
             if edgeToEdge { updateTopInset() }
             #endif
+        } else if let value = data["tabReach"], ["auto", "left", "right"].contains(value) {
+            tabReach = value
         } else if let value = data["sideTab"] {
             tab = Int(value)
             solid = data["solid"] == "yes"

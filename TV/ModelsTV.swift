@@ -117,12 +117,15 @@ struct ModelsTV: View {
         } else { gallery }
     }
 
+    @State private var tour=false
     private var gallery: some View {
         VStack(alignment:.leading,spacing:18) {
             HStack(alignment:.firstTextBaseline,spacing:24) {
                 Text(tr("All models","Alle Modelle")).font(.story(48))
                 Text(tr("\(tr.number(wall.count)) models","\(tr.number(wall.count)) Modelle")).font(.small).foregroundStyle(Color.quiet).monospacedDigit().accessibilityIdentifier("modelCount")
                 Spacer()
+                Button {tour=true} label: {Label(tr("Tour","Rundgang"),systemImage:"play.rectangle")}
+                    .buttonStyle(.tv).disabled(wall.parts.allSatisfy { $0.items.isEmpty }).accessibilityIdentifier("modelTour")
                 Button {pages.open(.compare(.init()))} label: {Label(tr("Compare sizes","Größen vergleichen"),systemImage:"ruler")}.buttonStyle(.tv).accessibilityIdentifier("compareSizes")
                 MusicButton(tr:tr)
             }.focusSection()
@@ -153,6 +156,10 @@ struct ModelsTV: View {
         }
         .onChange(of:de,initial:true) {wall.tr=tr}
         .task {await wall.load(start)}
+        .fullScreenCover(isPresented:$tour) {
+            let items=wall.parts.flatMap(\.items)
+            if !items.isEmpty {ModelTour(items:items,tr:tr)}
+        }
     }
     private func look(_ group:String)->String? {ModelData.shared?.groups.first { $0.id==group }?.look}
 }
@@ -248,5 +255,89 @@ private struct ModelTile: View {
         let facts=[model.year.map { ArtData.year($0,nil,tr) },model.land.map { tr($0) }].compactMap { $0 }.joined(separator:" · ")
         return [facts,model.about.map { tr($0) } ?? "",model.count.map { tr("\(tr.number($0)) ships","\(tr.number($0)) Schiffe") } ?? "",
                 model.where_.map { tr("Flies in the battle: ","Fliegt in der Schlacht: ")+tr($0) } ?? ""].filter { !$0.isEmpty }
+    }
+}
+
+/// Tour the visible gallery, including a filtered selection. A short tour ends
+/// after one pass. Continuous exhibition is explicitly enabled on the remote.
+private struct ModelTour:View {
+    let items:[ModelData.Model],tr:Lang
+    @Environment(\.dismiss) private var dismiss
+    @Environment(\.scenePhase) private var phase
+    @Environment(\.accessibilityReduceMotion) private var still
+    @State private var choices=CompareList()
+    @State private var stand:ShipStand?
+    @State private var index=0
+    @State private var progress=0.0
+    @State private var playing=true
+    @State private var exhibition=false
+    @State private var priorIdle=false
+    private var item:ModelData.Model {items[index]}
+    private func advance(_ direction:Int) {
+        let next=(index+direction+items.count)%items.count
+        progress=0
+        if next != index {stand=nil;index=next}
+    }
+    private func frame(_ dt:Double,_ input:PadInput) {
+        guard phase == .active else {return}
+        if input.toggleFull {dismiss();return}
+        if input.step != 0 {advance(input.step);return}
+        if !input.isIdle {playing=false}
+        if playing {
+            progress+=min(dt,0.1)/16
+            if progress>=1 {
+                if index+1==items.count && !exhibition {dismiss()} else {advance(1)}
+                return
+            }
+            stand?.tour(progress)
+        }
+        stand?.tick(dt,input)
+    }
+    private func load() async {
+        await choices.load()
+        guard !Task.isCancelled else {return}
+        let id:String?
+        switch item.route {
+        case .ships(let start):
+            id=start.ship ?? ShipData.shared?.ships.first { $0.kind==start.kind && $0.file==item.picture }?.id
+        case .models(let start):id=start.space
+        default:return
+        }
+        guard let next=choices.item(id)?.stand() else {return}
+        await next.build(title:tr(item.name),sub:item.about.map {tr($0)} ?? "",bare:true)
+        guard !Task.isCancelled,next.parts != nil else {return}
+        next.tour(progress)
+        stand=next
+    }
+    var body:some View {
+        VStack(spacing:16) {
+            Text(tr(item.name)).font(.story(44)).lineLimit(1).minimumScaleFactor(0.6)
+            Text([item.about.map {tr($0)},item.land.map {tr($0)},item.year.map { ArtData.year($0,nil,tr) }]
+                .compactMap { $0 }.joined(separator:" · ")).font(.copy).lineLimit(1)
+            ZStack {
+                if let stand {StandPicture(stand:stand,frame:stand.frame)}
+                else {DrawingImage(file:item.picture,size:1200,ground:.clear)
+                    .scaleEffect(still ? 1:0.91+0.08*progress)}
+            }.frame(maxWidth:.infinity,maxHeight:.infinity).clipped().id(index)
+                .opacity(still || !playing ? 1:min(1,progress*24,(1-progress)*24))
+            HStack(spacing:24) {
+                Image(systemName:playing ? "play.fill":"pause.fill")
+                Text("\(index+1) / \(items.count)").monospacedDigit()
+                ProgressView(value:progress).frame(width:280)
+                Label(exhibition ? tr("Exhibition","Dauerschleife"):tr("One pass","Ein Durchgang"),systemImage:exhibition ? "repeat":"arrow.right.to.line")
+            }
+            Text(tr("← → Previous / Next     Select · Play or pause     ↑ ↓ Toggle exhibition loop",
+                    "← → Zurück / Weiter     Auswahl · Start oder Pause     ↑ ↓ Dauerschleife ein/aus")).font(.small)
+        }
+        .padding(.horizontal,90).padding(.vertical,45).foregroundStyle(Color.ink).background(Color.surface).ignoresSafeArea()
+        .mapRemote(true) {x,_ in
+            if x==0 {exhibition.toggle()} else {advance(x<0 ? -1:1)}
+        } select: {playing.toggle()} hold: {exhibition.toggle()} exit: {dismiss()}
+        .onPlayPauseCommand {playing.toggle()}
+        .onFrame(full:true,turns:true,frame)
+        .onAppear {priorIdle=UIApplication.shared.isIdleTimerDisabled;UIApplication.shared.isIdleTimerDisabled=phase == .active}
+        .onChange(of:playing && phase == .active) {_,active in UIApplication.shared.isIdleTimerDisabled=active || priorIdle}
+        .onDisappear {UIApplication.shared.isIdleTimerDisabled=priorIdle}
+        .task(id:index) {await load()}
     }
 }
