@@ -34,8 +34,39 @@ const nameOf=(o,body)=>body==='craft'||body==='first'?[o.name,o.parent?.name].fi
 /** The marks of the parts in a scene, or in a list of things in it, without building anything. */
 export function marksIn(source,body){
   const all=new Set()
-  for(const root of [source].flat())root.traverseVisible(o=>{if(o.isMesh&&!o.userData.through)for(const [,mark] of o.geometry.userData.marks||[[0,null]])all.add(mark||nameOf(o,body)||body)})
+  for(const root of [source].flat())root.traverseVisible(o=>{
+    if(!o.isMesh||o.userData.through)return
+    const runs=o.geometry.userData.marks||[[0,null]]
+    for(const [,mark] of runs)all.add(mark||nameOf(o,body)||body)
+    if(body==='hull'&&runs.length>1)locateParts(o.geometry,runs)
+  })
+  if(body==='hull'){
+    const counts=new Map(),key=m=>m.bore+'/'+m.barrels
+    for(const m of all)if(m.bore)counts.set(key(m),(counts.get(key(m))||0)+1)
+    for(const m of all)if(m.bore)m.mounts=counts.get(key(m))
+  }
   return [...all].map(m=>m.kind?m:{kind:m})
+}
+// Ship geometry is in metres, with the bow along +X. Record the extent of
+// each marked part once. The same part can span several runs of vertices.
+const surveyed=new WeakSet()
+function locateParts(geometry,runs){
+  const pos=geometry.attributes.position
+  if(!pos||surveyed.has(geometry))return
+  surveyed.add(geometry)
+  const bounds=new Map()
+  for(let i=0;i<runs.length;i++){
+    const [from,mark]=runs[i],to=runs[i+1]?.[0]??pos.count
+    if(!mark||from>=to)continue
+    let box=bounds.get(mark)
+    if(!box){box=new T.Box3();bounds.set(mark,box)}
+    const point=new T.Vector3()
+    for(let j=from;j<to;j++)box.expandByPoint(point.fromBufferAttribute(pos,j))
+  }
+  for(const [mark,box] of bounds){
+    const size=box.getSize(new T.Vector3()),center=box.getCenter(new T.Vector3())
+    if(size.length()>0&&Number.isFinite(size.length()))mark.extent={x:center.x,z:center.z,l:size.x,h:size.y,w:size.z}
+  }
 }
 /** The parts of a scene: {scene, marks, light(strength), dispose()}. scene shows them as numbers, or after light() as a glow over the model. */
 function partsOf(source,slot,body){

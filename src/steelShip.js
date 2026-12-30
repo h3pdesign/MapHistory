@@ -1,3 +1,4 @@
+import {shipMount} from './shipMount.js'
 import * as T from 'three'
 import {common,shade,finish} from './seaLight.js'
 import {shotDelay} from './firing.js'
@@ -14,6 +15,7 @@ import {japaneseTurrets} from './yamato.js'
 import {hipperTurrets,hipperGuns} from './hipper.js'
 import {usTurrets,usGuns} from './iowa.js'
 import {isPlane,buildPlane,planeLength,enlarged} from './aircraft.js'
+import {mountedAircraft} from './deckPlane.js'
 import {markRuns,start,startFunnel} from './partMarks.js'
 
 // Steel warships, built from the lists in steelClasses.js. The bow points to +x, starboard is +z, the water lies at y 0.
@@ -122,7 +124,8 @@ function build(c,detail,fittings,name){
   }
   const line=(a,b,colour=dark)=>{rope.push(a[0],a[1],a[2]+pen.over,b[0],b[1],b[2]+pen.over);ropeCol.push(...colour,...colour)}
   // Ships of the 1860s have forms of their own, see src/ironclads.js.
-  if(c.draw){(craft[c.draw]||c.draw)({using,tint:colour=>{pen.colour=colour},vertex,index,face,prism,box,ring,tube,spar,line},c,detail);return made()}
+  const onStand=detail>2.5||detail===2&&!!fittings?.near
+  if(c.draw){(craft[c.draw]||c.draw)({using,onStand,tint:colour=>{pen.colour=colour},vertex,index,face,prism,box,ring,tube,spar,line},c,detail);return made()}
 
   // The app for Apple TV shows level 2 on its stands and adds the flag, see scripts/tv-sea.mjs.
   if(detail===2)fittings?.near?.({using,vertex,index,face,prism,box,ring,tube,spar,line},c,name)
@@ -270,14 +273,25 @@ function build(c,detail,fittings,name){
     if(l>8.5)using({colour:[.27,.2,.11]},()=>box(x-l*.05,y+l*.13,z,l*.4,.75,w*1.1,.3))
     for(const d of [.27,-.27])spar([x+d*l,y-.55,z-w*.6],[x+d*l,y-.55,z+w*.6],.16,.16,4)
   }
+  // The detailed stand, or level 2 packed for Apple TV. Ordinary battle views keep the small flying silhouettes.
+  const mount=onStand&&mountedAircraft({using,tint:colour=>{pen.colour=colour},vertex,index})
   if(detail)for(const [name,f,z0,y,turn=0] of [...c.plane?[[c.plane[0],c.plane[1],0,c.plane[2],c.plane[3]]]:[],...c.aircraft||[]]){
-    start('aircraft')
-    // Aircraft on their catapults: kind, place, off the centre line, height of the floats, bearing
-    const {mesh}=buildPlane(name,detail),[p,n,k]=['position','normal','aColour'].map(a=>mesh.getAttribute(a)),first=pos.length/3,s=Math.sin(turn*rad),d=Math.cos(turn*rad),by=1/enlarged
-    using({kind:5},()=>{for(let i=0;i<p.count;i++){const x=p.getX(i)*by,z=p.getZ(i)*by;pen.colour=[k.getX(i),k.getY(i),k.getZ(i)];vertex([X(f)+x*d-z*s,y+p.getY(i)*by,z0+x*s+z*d],[n.getX(i)*d-n.getZ(i)*s,n.getY(i),n.getX(i)*s+n.getZ(i)*d])}})
-    for(const i of mesh.index.array)index.push(first+i)
-    mesh.dispose()
+    const s=Math.sin(turn*rad),d=Math.cos(turn*rad)
+    if(!mount||!mount(name,X(f),y,z0,turn)){
+      if(!isPlane(name))continue
+      start('aircraft')
+      // Aircraft on their catapults: kind, place, off the centre line, height of the floats, bearing
+      const {mesh}=buildPlane(name,detail),[p,n,k]=['position','normal','aColour'].map(a=>mesh.getAttribute(a)),first=pos.length/3,by=1/enlarged
+      using({kind:5},()=>{for(let i=0;i<p.count;i++){const x=p.getX(i)*by,z=p.getZ(i)*by;pen.colour=[k.getX(i),k.getY(i),k.getZ(i)];vertex([X(f)+x*d-z*s,y+p.getY(i)*by,z0+x*s+z*d],[n.getX(i)*d-n.getZ(i)*s,n.getY(i),n.getX(i)*s+n.getZ(i)*d])}})
+      for(const i of mesh.index.array)index.push(first+i)
+      mesh.dispose()
+    }
     if(c.turntable)continue
+    start('catapult')
+    if(mount)using({colour:dark},()=>{
+      // Shoes under the float span the two rails of the sledge.
+      for(const u of [-.6,1.2])spar([X(f)+u*d+.72*s,y-.12,z0+u*s-.72*d],[X(f)+u*d-.72*s,y-.12,z0+u*s+.72*d],.15,.15,4)
+    })
     using({colour:dark},()=>{for(const q of [.55,-.55])spar([X(f)-7*d-q*s,y-.25,z0-7*s+q*d],[X(f)+7*d-q*s,y-.25,z0+7*s+q*d],.14,.14,4);tube(X(f),z0,.8,.8,y-1.6,y-.3,{n:10})})
   }
   start('searchlight')
@@ -410,7 +424,7 @@ function build(c,detail,fittings,name){
   // Turrets and guns. Everything of a mounting turns about its centre in the shader, and the barrels can run back.
   const heaviest=Math.max(...mounts(c).map(m=>gunTypes[m.type][5]))
   for(const m of mounts(c)){
-    start(m.type==='pt'?'tubes':m.type[0]==='c'?'casemate':gunTypes[m.type][0]>=5?'turret':'gun',m.type==='pt'?{}:{cm:gunTypes[m.type][5]*73,barrels:gunTypes[m.type][3]})
+    start(m.type==='pt'?'tubes':m.type[0]==='c'?'casemate':gunTypes[m.type][0]>=5?'turret':'gun',m.type==='pt'?{}:shipMount(m.type,gunTypes[m.type]))
     const [l,w,h,barrels,reach,r]=gunTypes[m.type],kick=kickOf(r,m.battery||r<heaviest*.6),big=l>5.5,cased=m.type[0]==='c',y=m.y+sheer(.5-m.x/L)
     if(!detail&&l<4)continue
     // The barbette, a fixed drum below the turret
@@ -528,6 +542,14 @@ function build(c,detail,fittings,name){
     start('flightdeck')
     if(fit)fit.flightDeck()
     else if(detail)for(const s of [1,-1])for(let f=from+.1;f<to-.06;f+=detail>1?.03:.09)line([X(f),high-1.2,s*(w+.9)],[X(f+.028),high-1.2,s*(w+.9)],[.2,.21,.22])
+    // Aircraft ranged aft for a strike, and one on its way to the bow.
+    const wing=c.flight.wing
+    if(mount&&wing?.length){
+      const many=Math.min(14,Math.floor((a-b)*.42/6.4))
+      for(let i=0;i<many;i++)mount(wing[Math.floor(i/many*wing.length)],b+15+(many-1-i)*6.4,high+.05,(i%2?1:-1)*wide*.235)
+      mount(wing[0],mix(b,a,.74),high+.05,0)
+      start('flightdeck')
+    }
   }
   start('deck')
   // Men on the bridge and the quarterdeck

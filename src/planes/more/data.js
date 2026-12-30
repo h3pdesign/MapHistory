@@ -1,3 +1,4 @@
+import {rows as carriers} from './carrierData.js'
 import {rows as britishOdd} from './britishOddData.js'
 import {rows as britishWar} from './britishWarData.js'
 import {rows as builds} from './buildsData.js'
@@ -17,4 +18,4 @@ import {rows as wonders} from './wondersData.js'
  * archive.org from which the model is measured, other: it shows another version. motor: a line of `planes` in src/motors.js.
  * a: marks of the themes it belongs to, the Second World War if left out.
  */
-export const morePlanes=[...britishWar,...britishOdd,...germanWar,...germanGiants,...jets,...builds,...sovietFighters,...sovietBombers,...sovietGiants,...sovietJets,...sovietLarge,...wonders]
+export const morePlanes=[...britishWar,...britishOdd,...germanWar,...germanGiants,...jets,...builds,...sovietFighters,...sovietBombers,...sovietGiants,...sovietJets,...sovietLarge,...wonders,...carriers]

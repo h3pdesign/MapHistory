@@ -717,7 +717,10 @@ export function createBattle(data,battles,choose){
   function mark(){loud.innerHTML=icon(gunSound.on?Volume2:VolumeX);loud.setAttribute('aria-pressed',gunSound.on)}
   loud.onclick=()=>{gunSound.toggle();mark();hear()}
   mark()
-  const cals=barrages.map(([, ,unit])=>calibreOf(unit[1],guns.find(([i])=>units[i]===unit)?.[1],fought))
+  const batteries=barrages.map(([, ,unit])=>{
+    const model=guns.find(([i])=>units[i]===unit)?.[1]
+    return {model,cal:calibreOf(unit[1],model,fought)}
+  })
   let heard=t,listened=0,nearest={}
   // Tanks, aircraft and ships of a land battle: the nearest of each is heard, asked eight times a second. The one heard before stays when another is about as near.
   function engines(ear){
@@ -750,7 +753,7 @@ export function createBattle(data,battles,choose){
         const [[,,unit],i]=firing.splice(Math.floor(Math.random()*firing.length),1)[0],at=place(unit,t)
         if(!at)continue
         const [far,pan]=ear(at)
-        later(n*140,()=>unit[1]==='Archers'?sound.cold('arrow',far,pan):sound.guns(far,{cal:cals[i],pan}))
+        later(n*140,()=>unit[1]==='Archers'?sound.cold('arrow',far,pan):sound.guns(far,{...batteries[i],pan}))
       }
     }
     if(!sea)clashes.forEach(([a,b,x,y],i)=>{if(t>=a&&t<b&&beats(fought<1450?9:5,i*.37))fought<1450?sound.cold('clash',...ear([x,y])):sound.muskets(...ear([x,y]))})

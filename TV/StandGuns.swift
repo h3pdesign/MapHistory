@@ -6,9 +6,10 @@ import simd
 @MainActor final class StandGuns {
     /// A gun, an aircraft or a tank, as src/tv/stand.js packs it. Places are metres of the stand, calibres those of the model.
     struct Battery:Decodable {
-        struct Muzzle:Decodable {let at,way:[Double];let cal:Double;let kind:String;let part:Int?}
+        struct Muzzle:Decodable {let at,way:[Double];let cal:Double;let kind:String;let part:Int?;let arm:String?}
         struct Part:Decodable {let kind:String;let run,r:Double;let way,at:[Double]}
         let grow:Double
+        let tankSpeed:Double?
         /// It stands on the ground and rocks when it fires.
         let footed:Bool
         /// The point about which the model turns.
@@ -28,7 +29,7 @@ import simd
     /// Triangles that are drawn in a place of their own.
     struct Range {let from,count:Int;let place:simd_float4x4}
     private struct Round {let part:Int?;let when,cal:Double;let rocket:Bool}
-    private struct Bang {let when,cal,loud:Double;let rocket:Bool}
+    private struct Bang {let when,cal,loud:Double;let rocket:Bool;var arm:String?;var gun:GunSound.Gun?}
     private struct Salvo {let from,side,aim,trained,turning,start:Double;var fired=false,done=false}
     private typealias Point=SIMD3<Double>
 
@@ -49,6 +50,8 @@ import simd
     private let still:Int
     private let limit,size,water,reach:Double
     private let black:Bool
+    private let model:String?
+    private let deck:GunSound.Battery?
     private var next=0
     private var flashes:[(when:Double,strength:Double,at:Point)]=[]
     private var rounds:[Round]=[]
@@ -57,7 +60,8 @@ import simd
     private var over=0.0,until=0.0,now=0.0
 
     /// Nothing for a model without guns. The year tells which powder they burn.
-    init?(_ facts:StandParts.Facts,arms:Arms?,year:Int) {
+    init?(_ facts:StandParts.Facts,arms:Arms?,year:Int,model:String?,deck:GunSound.Battery?) {
+        self.model=model;self.deck=deck
         battery=facts.battery
         side=facts.side ?? arms?.side ?? [];runs=facts.runs ?? [];turrets=arms?.turrets ?? [];still=facts.still ?? 0
         guard battery != nil || !side.isEmpty || !turrets.isEmpty else {return nil}
@@ -69,6 +73,11 @@ import simd
         // No puff is in the air at first.
         for i in 0..<Self.puffs {smoke[i*12+3] = -1e6}
         GunSound.shared.ready(black:black)
+        if let battery {
+            for m in battery.muzzles where m.cal>0 && m.kind != "rocket" {
+                GunSound.shared.prepare(m.cal,model:model,arm:m.arm,tankSpeed:battery.tankSpeed)
+            }
+        }
     }
     var busy:Bool {now<over || now<until || salvo.map { !$0.done || !$0.fired } == true || shot.x>=0 && shot.x<5}
 
@@ -106,7 +115,7 @@ import simd
                 let when=from+Double(i)*pause+(i>0 ? .random(in:0...0.012):0)
                 rounds.append(Round(part:m.part,when:when,cal:m.cal,rocket:rocket))
                 if rocket {launch(at,way,m.cal*b.grow,when)} else {burn(at,way,m.cal*b.grow,when,black:black && !burst,small:count>1)}
-                bangs.append(Bang(when:when,cal:m.cal,loud:count>1 ? mg ? 0.28:0.5:rockets>0 ? 0.6:1,rocket:rocket))
+                bangs.append(Bang(when:when,cal:m.cal,loud:count>1 ? mg ? 0.28:0.5:rockets>0 ? 0.6:1,rocket:rocket,arm:m.arm))
             }
             if rocket {t+=max(0.14,min(0.7,5/Double(rockets)))}
             else if m.kind=="gun" {t+=guns>4 ? 0.13:0.75}
@@ -139,7 +148,11 @@ import simd
         for g in list {burn(g.at,g.way,g.cal,s.start+g.after,black:black,rich:list.count>24 ? 0.27:list.count>8 ? 0.4:0.6)}
         // Many guns at once are heard as a few that are louder.
         let step=max(1,Int((Double(list.count)/16).rounded(.up))),loud=0.75/min(6,Double(list.count)/3+1).squareRoot()
-        for (i,g) in list.sorted(by:{ $0.after<$1.after }).enumerated() where i%step==0 {bangs.append(Bang(when:s.start+g.after,cal:g.cal,loud:loud,rocket:false))}
+        let largest=turrets.map(\.cal).max() ?? 0
+        for (i,g) in list.sorted(by:{ $0.at.y<$1.at.y }).enumerated() where i%step==0 {
+            let cal=deck?.bore(g.cal,largest) ?? g.cal
+            bangs.append(Bang(when:s.start+g.after,cal:cal,loud:loud,rocket:false,gun:deck?.gun(i,list.count)))
+        }
     }
 
     // Each picture ---------------------------------------------------------------------
@@ -160,7 +173,7 @@ import simd
             if s.fired {shot.x=Float(now-s.start)}
             salvo=s
         }
-        for b in bangs where b.when<=now {GunSound.shared.single(b.cal,b.loud,rocket:b.rocket)}
+        for b in bangs where b.when<=now {GunSound.shared.single(b.cal,b.loud,rocket:b.rocket,model:model,arm:b.arm,naval:battery==nil,tankSpeed:battery?.tankSpeed,gun:b.gun)}
         bangs.removeAll { $0.when<=now }
         flashes.removeAll { now-$0.when>0.7 }
         var sum=0.0,best=0.0

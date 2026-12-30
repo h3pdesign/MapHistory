@@ -48,14 +48,15 @@ export function plate(text,sub){
 /** The water of the stand: a fine sheet and the four sides below it. Lift says how far a corner takes part in the swell. */
 function water(mid,long,wide,sea,L,open){
   const points=[],index=[],put=(x,y,z,n,lift)=>points.push(mid+x,y,z,...n,lift)/7-1
-  for(let j=0;j<=40;j++)for(let i=0;i<=90;i++){
-    const x=(i/90-.5)*long,z=(j/40-.5)*wide
+  const nx=144,nz=64,stride=nx+1
+  for(let j=0;j<=nz;j++)for(let i=0;i<=nx;i++){
+    const x=(i/nx-.5)*long,z=(j/nz-.5)*wide
     put(x,0,z,[0,1,0],Math.min(1,(long/2-Math.abs(x))/(L*.03),(wide/2-Math.abs(z))/(L*.03)))
     // Cells that lie wholly in an open hull stay out. open is half her breadth at the water at 33 places from stern to bow.
-    const inside=open&&[0,1].every(a=>[0,1].every(b=>Math.abs((j+b)/40-.5)*wide<(open[Math.round((mid+((i+a)/90-.5)*long)/L*32+16)]||0)))
-    if(i<90&&j<40&&!inside){const k=j*91+i;index.push(k,k+91,k+1,k+91,k+92,k+1)}
+    const inside=open&&[0,1].every(a=>[0,1].every(b=>Math.abs((j+b)/nz-.5)*wide<(open[Math.round((mid+((i+a)/nx-.5)*long)/L*32+16)]||0)))
+    if(i<nx&&j<nz&&!inside){const k=j*stride+i;index.push(k,k+stride,k+1,k+stride,k+stride+1,k+1)}
   }
-  const a=long/2,b=wide/2,top=-.002,low=-sea-.002
+  const a=long/2,b=wide/2,top=0,low=-sea
   for(const [p,q,n] of [[[-a,b],[a,b],[0,0,1]],[[a,-b],[-a,-b],[0,0,-1]],[[a,b],[a,-b],[1,0,0]],[[-a,-b],[-a,b],[-1,0,0]]]){
     const k=points.length/7
     put(p[0],low,p[1],n,0);put(q[0],low,q[1],n,0);put(q[0],top,q[1],n,0);put(p[0],top,p[1],n,0)
@@ -73,7 +74,7 @@ const inOrder=meshes=>[...meshes].sort((a,b)=>(a.userData.part??-1)-(b.userData.
 function battery({muzzles=[],parts=[],footed},{elements:e},grow,[x0,y0,z0],ranges){
   if(!muzzles.length)return {}
   const spot=([x,y,z])=>[0,1,2].map(k=>e[k]*x+e[4+k]*y+e[8+k]*z+e[12+k]-[x0,y0,z0][k]),way=([x,y,z])=>[0,1,2].map(k=>(e[k]*x+e[4+k]*y+e[8+k]*z)/grow)
-  return {battery:{grow,footed:!!footed,origin:spot([0,0,0]),ranges,muzzles:muzzles.map(m=>({at:spot(m.at),way:way(m.way),cal:m.cal,kind:m.kind,part:m.part??null})),
+  return {battery:{grow,footed:!!footed,origin:spot([0,0,0]),ranges,muzzles:muzzles.map(m=>({at:spot(m.at),way:way(m.way),cal:m.cal,kind:m.kind,arm:m.arm,part:m.part??null})),
     parts:parts.map(p=>({kind:p.kind,run:(p.run||0)*grow,r:(p.r||1)*grow,way:p.way?way(p.way):[1,0,0],at:p.at?spot(p.at):[0,0,0]}))}}
 }
 /** The guns of a ship built from plans that run in: the triangles of each gun come together at the end of the index. */
@@ -282,6 +283,10 @@ function ground({land,bare,title,sub}){
     index.set([first,first+1,first+2,first,first+2,first+3],to);to+=6
   }
   const arms=battery(made,made.group.matrixWorld,grow,[x0,y0,z0],ranges)
+  if(arms.battery){
+    const engine=motorOf(land)
+    if(engine?.tank)arms.battery.tankSpeed=engine.arms?.speed||700
+  }
   if(made.props.length||made.run){
     const free=ranges.filter(([of])=>of===null||of<0||made.parts[of]&&made.parts[of].kind!=='motion').map(([,from,count])=>({from,count}))
     Object.assign(arms,{parked:true,glass:range(PANES),fixed:free,props:made.props.map((wheel,i)=>{const {elements:q}=wheel.matrixWorld,l=Math.hypot(q[0],q[1],q[2]);return {...range(AXLE+i),at:[q[12]-x0,q[13]-y0,q[14]-z0],way:[q[0]/l,q[1]/l,q[2]/l]}})})

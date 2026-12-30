@@ -236,6 +236,7 @@
 /* The spacecraft stand fills the model gallery below its shared header. */
 .spaceRoom{grid-row:2/-1;min-height:0;display:grid;grid-template-rows:minmax(0,1fr) auto;background:radial-gradient(light-dark(#fbfcfb,#36433f),light-dark(#e3ebea,#1a2322))}
 .spaceStand{position:relative;min-height:0}
+#models .spaceRoom:not(.wholeScreen) .spaceStand .fullScreen{right:60px;top:10px}
 .spaceStand :is(canvas,img){position:absolute;inset:0;width:100%;height:100%;object-fit:contain;touch-action:none}
 .spaceStand img{z-index:1;background:#05070c}
 .spaceTools{display:flex;align-items:center;justify-content:center;gap:8px;flex-wrap:wrap;padding:8px}

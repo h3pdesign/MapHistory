@@ -1,4 +1,3 @@
-import {isPlane,buildPlane,enlarged} from './aircraft.js'
 import {named,start} from './partMarks.js'
 
 // Fine parts of the steel warships, for the model that turns on its stand in the ships register. The 3D battles show them only on the one ship seen up close.
@@ -380,7 +379,7 @@ export function steelFittings(kit,c,{L,B,top,deckAt,half,point,X,paint,dark,late
 
   /** Aircraft, wires, nets and galleries of a carrier. */
   function flightDeck(){
-    const {from,to,high,wide,us,lifts=[],wing=[]}=c.flight,a=X(from),b=X(to),w=wide/2,mark=(x0,x1,z0,z1,colour)=>using({kind:5,colour},()=>face([[x0,high+.06,z0],[x1,high+.06,z0],[x1,high+.06,z1],[x0,high+.06,z1]],null,[0,1,0]))
+    const {from,to,high,wide,us,lifts=[]}=c.flight,a=X(from),b=X(to),w=wide/2,mark=(x0,x1,z0,z1,colour)=>using({kind:5,colour},()=>face([[x0,high+.06,z0],[x1,high+.06,z0],[x1,high+.06,z1],[x0,high+.06,z1]],null,[0,1,0]))
     for(const f of lifts){const x=X(f);using({colour:dark},()=>bar([[x+7,high+.04,-6.5],[x+7,high+.04,6.5],[x-7,high+.04,6.5],[x-7,high+.04,-6.5],[x+7,high+.04,-6.5]],.05,4))}
     // Arrester wires stand a little above the deck.
     const wires=us?9:7;for(let i=0;i<wires;i++){const x=b+14+i*(a-b)*.034;for(const s of [1,-1])box(x,high,s*w*.8,.5,.22,.6);line([x,high+.18,-w*.8],[x,high+.18,w*.8],dark)}
@@ -392,18 +391,6 @@ export function steelFittings(kit,c,{L,B,top,deckAt,half,point,X,paint,dark,late
     }
     // Windbreak forward, and lamps along the edge
     using({colour:dark},()=>{for(let i=1;i<8;i++)box(a-14.5,high+.01,mix(-w,w,i/8),.12,.05,w*.2)})
-    // Aircraft ranged aft for a strike, the lightest foremost, and one on its way to the bow
-    const many=Math.min(14,Math.floor((a-b)*.42/6.4)),range2=range(many,i=>[wing[Math.min(wing.length-1,Math.floor(i/many*wing.length))],b+15+(many-1-i)*6.4,(i%2?1:-1)*wide*.235]),built=new Map
-    for(const [name,x0,z] of wing.length?[...range2,[wing[0],mix(b,a,.74),0]]:[])if(isPlane(name)){
-      start('aircraft')
-      if(!built.has(name))built.set(name,buildPlane(name,1).mesh)
-      const mesh=built.get(name),[p,n,k]=['position','normal','aColour'].map(q=>mesh.getAttribute(q)),by=1/enlarged;let low=Infinity
-      for(let i=0;i<p.count;i++)low=Math.min(low,p.getY(i));const first=kit.count()
-      using({kind:5},()=>{for(let i=0;i<p.count;i++){using({colour:[k.getX(i),k.getY(i),k.getZ(i)]},()=>vertex([x0+p.getX(i)*by,high+.05+(p.getY(i)-low)*by,z+p.getZ(i)*by],[n.getX(i),n.getY(i),n.getZ(i)]))}})
-      for(const i of mesh.index.array)index.push(first+i)
-    }
-    start('flightdeck')
-    for(const mesh of built.values())mesh.dispose()
     let seed=7;const random=()=>(seed=seed*16807%2147483647)/2147483647,shirts=us?[[.5,.4,.03],[.05,.12,.4],[.45,.04,.04],[.4,.4,.38],[.1,.3,.08]]:[[.5,.49,.45],[.3,.26,.17]]
     for(let i=0;i<46;i++)man(mix(a-20,b+10,random()),high+.05,(random()*2-1)*w*.8,random()*6.3,shirts[i%shirts.length],shirts[i%shirts.length],[.06,.08,.13])
   }

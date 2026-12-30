@@ -2901,10 +2901,10 @@ fragment float4 skinInk(Out in [[stage_in]],bool front [[front_facing]],constant
 
 namespace resin {
 struct Point {packed_float3 position; packed_float3 normal; float aLift;};
-struct Out {float4 place [[position]]; float3 vWorld; float vSide;};
+struct Out {float4 place [[position]]; float3 vWorld; float vSide; float2 vSlope;};
 struct Vertex {
 constant Light &light_; constant float4x4 &view_;
-float3 position; float3 normal; float aLift;  float3 vWorld; float vSide; float4 gl_Position; float gl_PointSize;
+float3 position; float3 normal; float aLift;  float3 vWorld; float vSide; float2 vSlope; float4 gl_Position; float gl_PointSize;
 
 
 
@@ -2926,12 +2926,34 @@ float3 inHaze(float3 c,float3 world){
   return mix(c,skyColour(float3(d.x,abs(d.y)*.2,d.z)/max(far,1.)),k);
 }
 
-float swell(float2 p){return (sin(p.x*21./light_.uSpan+p.y*9./light_.uSpan-light_.uTime*.5)+sin(p.x*13./light_.uSpan-p.y*25./light_.uSpan+light_.uTime*.4)*.7+sin(p.y*47./light_.uSpan+p.x*31./light_.uSpan-light_.uTime*.7)*.35)*.0016*light_.uSpan;}
-void paint(){float3 p=position;vSide=normal.y;if(p.y>-.001)p.y=swell(p.xz)*aLift;vWorld=p;gl_Position=light_.projectionMatrix*light_.viewMatrix*float4(p,1.);}
+float relief(float2 p){
+  float2 e=float2(p.x*2.,p.y*light_.uSpan*2./light_.uHull.y);
+  float nearHull=ramp(.86,1.34,length(float2(pow(abs(e.x),2.2),e.y)));
+  float2 sea=p+float2(light_.uHull.z,0.);
+  float swell=sin(dot(sea,float2(21.,9.))-light_.uTime*1.35)
+    +sin(dot(sea,float2(13.,-25.))+light_.uTime*1.12)*.7
+    +sin(dot(sea,float2(31.,47.))-light_.uTime*1.73)*.35;
+  float shoulder=abs(e.y)-(.1+2.25*(1.-e.x));
+  float bow=ramp(.45,.87,e.x)*(1.-ramp(.97,1.08,e.x));
+  float ridge=bow*exp(-shoulder*shoulder*19.)*(.86+.14*sin(48.*p.x+light_.uTime*3.));
+  float trail=(1.-ramp(-1.04,-.85,e.x))*exp(-e.y*e.y*3.);
+  float underway=max(0.,light_.uHull.w-1.);
+  return (.0012+.0026*nearHull)*swell+min(1.,light_.uHull.w)*(.25+.75*underway)*(.005*ridge+.003*trail*sin(90.*sea.x+light_.uTime*4.));
+}
+void paint(){
+  float3 p=position;vSide=normal.y;vSlope=float2(0.);
+  if(vSide>.5){
+    float2 q=p.xz/light_.uSpan;float h=relief(q);
+    float lift=ramp(0.,1.,aLift);
+    p.y=h*light_.uSpan*lift;
+    vSlope=float2(relief(q+float2(.002,0.))-h,relief(q+float2(0.,.002))-h)*lift/.002;
+  }
+  vWorld=p;gl_Position=light_.projectionMatrix*light_.viewMatrix*float4(p,1.);
+}
 };
 struct Fragment {
 constant Light &light_; texture2d<float> uNoise; depth2d<float> uShadow;
-float3 vWorld; float vSide; bool gl_FrontFacing; float2 gl_PointCoord; float4 gl_FragCoord; float4 gl_FragColor; bool gone_;
+float3 vWorld; float vSide; float2 vSlope; bool gl_FrontFacing; float2 gl_PointCoord; float4 gl_FragCoord; float4 gl_FragColor; bool gone_;
 
 #ifndef OPEN
 
@@ -2985,23 +3007,47 @@ float sunlit(float3 world){
 
 
 void paint(){
-    float3 view=normalize(light_.uEye-vWorld);float2 p=vWorld.xz/light_.uSpan;
-  float4 a=uNoise.sample(tiled,p*2.6+light_.uTime*.004),b=uNoise.sample(tiled,p*6.3-light_.uTime*.006);
-  float3 n=vSide>.5?normalize(float3((a.x+b.x-1.004)*.34,1.,(a.y+b.y-1.004)*.34)):float3(0.,0.,sign(view.z));
+    float3 view=normalize(light_.uEye-vWorld);float2 p=vWorld.xz/light_.uSpan+float2(light_.uHull.z,0.);
+  // Wind ripples cross the displaced surface at two finer scales.
+  float4 a=uNoise.sample(tiled,p*float2(1.7,3.8)+float2(.008,-.003)*light_.uTime);
+  float4 b=uNoise.sample(tiled,p*float2(5.2,9.3)+float2(-.004,.012)*light_.uTime);
+  float2 slope=vSlope+(a.xy-.502)*.34+(b.xy-.502)*.17;
+  float3 n=normalize(float3(-slope.x,1.,-slope.y));
   float lit=sunlit(vWorld+float3(0.,.004*light_.uSpan,0.));
-  float3 deep=float3(.006,.05,.075),shallow=float3(.02,.15,.17),c=mix(deep,shallow,.35+.5*a.z*b.z);
+  float3 deep=float3(.004,.033,.068),shallow=float3(.014,.166,.197);
+  float foam=0.;
+  float3 c=mix(deep,shallow,ramp(.22,.91,.72*a.z+.28*b.w));
   if(vSide>.5){
-    float2 e=float2((vWorld.x-light_.uHull.z)/light_.uHull.x*2.,vWorld.z/light_.uHull.y*2.);
-    float hull=length(float2(pow(abs(e.x),2.2),e.y)),noise=uNoise.sample(tiled,p*11.).w*.6+uNoise.sample(tiled,p*29.).z*.4;
-    float near=ramp(1.28,1.,hull)*ramp(.45,.75,noise+.06),bow=ramp(.55,1.05,e.x)*ramp(.55,.0,abs(abs(e.y)-max(0.,(1.15-e.x)*1.5+.15))*1.1)*ramp(.4,.68,noise+.1);
-    float wake=ramp(-.96,-1.02,e.x)*ramp(1.15,.1,abs(e.y))*ramp(-1.75,-1.,e.x)*ramp(.42,.66,noise+.1);
-    float crest=ramp(.76,.86,a.z*.6+b.w*.45)*.35;
-    c=mix(c,float3(.62,.7,.7),clamp(near*.7+bow*.45+wake*.5+crest*.6,0.,.9)*light_.uHull.w);
-  }else c=mix(float3(.003,.03,.05),shallow*.8,ramp(-.03*light_.uSpan,0.,vWorld.y));
-  float f=.03+.97*pow(1.-max(dot(n,view),0.),5.);
+    float2 e=float2(vWorld.x/light_.uHull.x*2.,vWorld.z/light_.uHull.y*2.);
+    float hull=length(float2(pow(abs(e.x),2.2),e.y));
+    float spray=uNoise.sample(tiled,p*float2(9.,16.)+float2(.045*light_.uTime,0.)).w;
+    float bubbles=ramp(.35,.76,spray*.65+b.z*.35);
+    float edge=abs(hull-1.+.11*(a.z-.5));
+    float fringe=(1.-ramp(.012,.19,edge))*bubbles;
+    float shoulder=abs(abs(e.y)-(.1+2.25*(1.-e.x)+.12*(b.w-.5)));
+    float bow=ramp(.44,.9,e.x)*(1.-ramp(.99,1.08,e.x))*(1.-ramp(.03,.24,shoulder));
+    float trail=abs(e.y+.22*(a.w-.5));
+    float wake=(1.-ramp(-1.04,-.85,e.x))*(1.-ramp(.04,.77,trail));
+    float crest=ramp(.72,.91,a.z*.63+b.w*.37);
+    float underway=max(0.,light_.uHull.w-1.);
+    float diverging=abs(abs(e.y)-(1.01+.36*(.72-e.x)+.13*(a.z-.5)));
+    float wash=(1.-ramp(.0,.28,diverging))*(1.-ramp(.31,.77,e.x));
+    foam=clamp(fringe*(.29+.46*underway)+(bow*.99+wake*.92+wash*.54)*bubbles*(.12+underway)+crest*.14,0.,.9)*min(1.,light_.uHull.w);
+    c*=1.-.35*(1.-ramp(.0,.32,edge))*min(1.,light_.uHull.w);
+  }else{
+    // A band of light under the meniscus gives the exposed edge depth.
+    n=float3(0.,0.,sign(view.z));
+    float depth=max(0.,-vWorld.y/light_.uSpan);
+    c=mix(deep*.54,shallow*(.58+.37*a.z),exp(-depth*120.));
+    c+=float3(.05,.13,.13)*exp(-depth*550.)*(.25+b.z);
+  }
+  float f=.035+.965*pow(1.-clamp(dot(n,view),0.,1.),5.);
   float3 r=reflect(-view,n),colour=c*(light_.uSunColour*(.25+.75*lit)*max(n.y,.25)*.6+light_.uHorizon*.55+light_.uZenith*.3);
-  colour=mix(colour,skyColour(float3(r.x,abs(r.y),r.z)),f*.7);
-  colour+=light_.uSunColour*pow(max(dot(n,normalize(light_.uSun+view)),0.),260.)*.8*lit+flashAt(vWorld)*float3(.9,.42,.12)*(.12+f);
+  colour=mix(colour,skyColour(float3(r.x,abs(r.y),r.z)),f*(vSide>.5?.69:.11));
+  float shine=clamp(dot(n,normalize(light_.uSun+view)),0.,1.);
+  colour+=light_.uSunColour*(pow(shine,85.)*.14+pow(shine,420.)*.93)*lit*(1.-foam);
+  colour=mix(colour,float3(.78,.89,.87)*(.48+.52*lit),foam);
+  colour+=flashAt(vWorld)*float3(.9,.42,.12)*(.12+f);
   gl_FragColor=float4(colour,1.);
   
 gl_FragColor.rgb=filmic(gl_FragColor.rgb*light_.uExposure);
@@ -3013,12 +3059,12 @@ vertex Out resinVertex(uint id [[vertex_id]],uint nth [[instance_id]],const devi
   Vertex m{light_,view_};
   m.position=points[id].position;m.normal=points[id].normal;m.aLift=points[id].aLift;
   m.paint();
-  Out o;o.place=m.gl_Position;o.vWorld=m.vWorld;o.vSide=m.vSide;
+  Out o;o.place=m.gl_Position;o.vWorld=m.vWorld;o.vSide=m.vSide;o.vSlope=m.vSlope;
   return o;
 }
 fragment float4 resinInk(Out in [[stage_in]],bool front [[front_facing]],constant Light &light_ [[buffer(2)]],texture2d<float> uNoise [[texture(0)]],depth2d<float> uShadow [[texture(1)]]) {
   Fragment m{light_,uNoise,uShadow};
-  m.vWorld=in.vWorld;m.vSide=in.vSide;m.gl_FrontFacing=front;m.gl_FragCoord=in.place;
+  m.vWorld=in.vWorld;m.vSide=in.vSide;m.vSlope=in.vSlope;m.gl_FrontFacing=front;m.gl_FragCoord=in.place;
   m.paint();
   return m.gl_FragColor;
 }

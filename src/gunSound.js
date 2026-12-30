@@ -1,3 +1,5 @@
+import {artilleryShot,modelBore} from './artillerySound.js'
+import {rate} from './soundTools.js'
 import {bowSound,bowSounds} from './bowSound.js'
 import {lockTime,rattleOf,shotOf,smallArms,workOf} from './smallArms.js'
 import {siegeSound} from './siegeSound.js'
@@ -107,7 +109,13 @@ function place(context,loud,far,pan,wet=1){
 }
 /** A sound that was worked out sample by sample, kept for the next time. */
 function kept(context,name,draw,rate=context.sampleRate){
-  if(!made.has(name)){const data=draw(rate),b=context.createBuffer(1,data.length,rate);b.copyToChannel(data,0);made.set(name,b)}
+  if(!made.has(name)){
+    const data=draw(rate),b=context.createBuffer(1,data.length,rate)
+    b.copyToChannel(data,0)
+    // Different barrels and shot weights can otherwise retain hundreds of long tails.
+    if(made.size>=96)made.delete(made.keys().next().value)
+    made.set(name,b)
+  }
   return made.get(name)
 }
 function run(context,at,buffer,to,last=true,tune=1){
@@ -133,10 +141,16 @@ function tankGun(context,at,cal,speed,{loud,far,pan,tune}){
   run(context,Math.max(context.currentTime,at)+lag(far),kept(context,`tank ${mm} ${speed} ${n}`,()=>tankShot({mm,speed},n),shotRate),place(context,loud*1.5*Math.min(1.15,Math.max(.6,(mm/88)**.3)),far,pan,.45),true,tune)
 }
 /** One shot. tank: the gun of a tank, by cal and speed. gun: a gun of a ship under sail as src/shipCannon.js names it, with loud, far, pan and tune, how much higher than usual. arm: a musket, rifle or automatic arm of src/smallArms.js, which needs no more than loud, far and pan; its bang comes at the given time, the lock is heard before. cal: calibre in metres, black: old powder, which pushes more than it cracks, loud: 0 to 1, rocket: a howl in place of a bang, cold: a weapon without powder, which only swishes, or a sound of src/bowSound.js, wood: a sound of src/siegeSound.js, with big, the size of the engine from 0 to 1, and lasting in seconds, speed: that of the shell in m/s, a fast one cracks sharper, far: distance in metres, pan: -1 left to 1 right. */
-export function noise(context,at,{arm,gun,tank,tune=1,cal,black=false,loud=1,rocket=false,cold,speed=0,far=0,pan=0,wood,big=.3,lasting=1}){
+export function noise(context,at,{arm,gun,tank,tune=1,cal,model,naval=false,black=false,loud=1,rocket=false,cold,speed=0,far=0,pan=0,wood,big=.3,lasting=1}){
   if(gun)return shipGun(context,at,gun,{loud,far,pan,tune})
   if(tank)return tankGun(context,at,cal,speed||700,{loud,far,pan,tune})
   if(arm)return smallArm(context,at,arm,{loud,far,pan})
+  if((cal>=.02||modelBore(model))&&!wood&&!cold&&!rocket){
+    const n=any(),bore=modelBore(model)??Math.round(cal*10000)/10000
+    const key=['field',model,bore,black,naval,speed,n].join(':')
+    const sample=kept(context,key,()=>artilleryShot({model,cal:bore,black,naval,speed},n),rate)
+    return run(context,Math.max(context.currentTime,at)+lag(far),sample,place(context,loud,far,pan))
+  }
   const t=Math.max(context.currentTime,at)+lag(far),size=Math.min(1,Math.sqrt(cal/.4)),out=place(context,loud,far,pan)
   const burst=(buffer,type,from,to,long,level,attack=.002,q=.7,delay=0)=>{
     const start=t+delay
@@ -160,11 +174,4 @@ export function noise(context,at,{arm,gun,tank,tune=1,cal,black=false,loud=1,roc
   burst(white,'highpass',(black?1100:1900)*snap*grain,530,.038+size*.065,(black?.27:.52)*snap,.001)
   burst(white,'lowpass',(black?2450:4300)*snap*grain,135,.18+size*.58,.78,.004,.7,.002)
   burst(brown,'lowpass',(420-size*230)*grain,45,.5+size*2.6,1.25+size*.66,.011,.7,.007).onended=()=>out.disconnect()
-  if(cal<.02)return
-  // A short pressure pulse under a ragged midrange tail, audible on small speakers.
-  burst(white,'bandpass',(black?620:850)*grain,180,.2+size*.46,.3,.018,1.1,.035+Math.random()*.028)
-  const push=context.createOscillator(),g=context.createGain(),long=.16+size*.35
-  push.frequency.setValueAtTime((165-size*68)*grain,t);push.frequency.exponentialRampToValueAtTime(58-size*21,t+long*.38)
-  g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(.45+size*.48,t+.004);g.gain.exponentialRampToValueAtTime(.001,t+long)
-  push.connect(g).connect(out);push.start(t);push.stop(t+long+.02)
 }

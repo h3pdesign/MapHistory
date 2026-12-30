@@ -103,6 +103,9 @@ struct StandParts: @unchecked Sendable {
     /// Lets the propellers run fast while the engine is heard.
     @ObservationIgnored var driven=false
     @ObservationIgnored private var spin=0.0
+    @ObservationIgnored private(set) var passage:Float=0
+    @ObservationIgnored private(set) var way:Float=0
+    @ObservationIgnored private(set) var shipMotion=matrix_identity_float4x4
     /// Where the parts of an invention are now, and its sheets that were painted anew.
     @ObservationIgnored private(set) var live:[Float]=[]
     @ObservationIgnored var fresh:[String:CGImage]=[:]
@@ -197,7 +200,7 @@ struct StandParts: @unchecked Sendable {
         opening=false
     }
     /// Has the stand made, with the name of the ship on its plate.
-    func build(title:String,sub:String,year:Int?=nil,bare:Bool=false) async {
+    func build(title:String,sub:String,year:Int?=nil,bare:Bool=false,battery:GunSound.Battery?=nil) async {
         var order:[String:Any]=["title":title,"sub":sub]
         if let plane=spec.plane {order["plane"]=plane}
         else if let airship=spec.airship {order["airship"]=airship}
@@ -213,9 +216,9 @@ struct StandParts: @unchecked Sendable {
         guard let data=try? JSONSerialization.data(withJSONObject:order),let text=String(data:data,encoding:.utf8),
               let made=await DrawnMap.shared.stand(text),let f=made.facts,!Task.isCancelled else {return}
         if parts != nil {added=made}
-        set(up:made,f,year)
+        set(up:made,f,year,battery)
     }
-    private func set(up made:StandParts,_ f:StandParts.Facts,_ year:Int?=nil) {
+    private func set(up made:StandParts,_ f:StandParts.Facts,_ year:Int?=nil,_ battery:GunSound.Battery?=nil) {
         let air=f.air==true,tall=f.box[4],middle=SIMD3(f.mid,air ? 0:tall*0.42,0)
         let reach=(air ? f.length*0.62:simd_length(SIMD3(f.land==true ? max(f.long,f.box[3]-f.box[0])/2:f.long/2,tall*0.55,f.land==true ? max(f.wide,f.box[5]-f.box[2])/2:f.wide/2)))*1.04
         let sun=SIMD3(Double(light.sun.x),Double(light.sun.y),Double(light.sun.z)),cast=View3D.flat(reach,1,reach*4)*View3D.look(middle+sun*reach*2,middle)
@@ -223,7 +226,7 @@ struct StandParts: @unchecked Sendable {
         light.shadowFrom=View3D.single(simd_double4x4(SIMD4(0.5,0,0,0),SIMD4(0,-0.5,0,0),SIMD4(0,0,1,0),SIMD4(0.5,0.5,0,1))*cast)
         light.shadowOn=1
         if let year {
-            guns=StandGuns(f,arms:spec.arms.flatMap { CollectionFiles.read("sea/"+$0) },year:year)
+            guns=StandGuns(f,arms:spec.arms.flatMap { CollectionFiles.read("sea/"+$0) },year:year,model:spec.land,deck:battery)
             // Smoke drifts slowly past a model on the ground, however large it is.
             if f.battery != nil {light.wind=SIMD2(Float(-f.length*0.012),Float(f.length*0.004))}
         }
@@ -304,6 +307,18 @@ struct StandParts: @unchecked Sendable {
             light.shot=guns.shot;light.flash=guns.flash;light.flashAt=guns.flashAt
         }
         if turning {want.angle+=4.2*dt}
+        // The hull moves in the tracking view while the wood and plate stay still.
+        if f.air != true,f.land != true,!f.dry,parts?.meshes["water"] != nil {
+            let elapsed=Float(min(0.05,dt))
+            way=still ? 0:way+((driven ? 1:0)-way)*(1-exp(-elapsed*1.7))
+            if !driven && way<0.002 {way=0}
+            passage+=way*elapsed*0.12
+            let phase=Float(time)*1.52,span=Float(f.length)
+            let roll=simd_quatf(angle:0.038*way*sin(phase*0.79),axis:SIMD3(1,0,0))
+            let pitch=simd_quatf(angle:0.009*way*sin(phase+0.6),axis:SIMD3(0,0,1))
+            shipMotion=simd_float4x4(roll*pitch)
+            shipMotion.columns.3=SIMD4(span*0.013*way,span*0.002*way*sin(phase),0,1)
+        }
         if f.props != nil,!still {
             let past=min(0.05,dt),parked=f.parked==true
             spin+=((driven ? 1:0)-spin)*min(1,past*0.9)

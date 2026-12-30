@@ -30,10 +30,10 @@ function outside(p,box){
   return out.flatMap(q=>q.slice(2).map((_,i)=>[q[0],q[i+1],q[i+2]]))
 }
 /** Builds the model with its nose towards +x, from a name in src/planeForms.js or from a form such as those of src/navalPlaneForms.js. Gives back {group,props,box,dispose}. */
-export function buildPlane(id,{sharp=1}={}){
+export function buildPlane(id,{sharp=1,mounted=false}={}){
   const form=typeof id==='string'?planeForms[id]:id,{L,span,paint}=form,middle=L*.44,group=new T.Group(),props=[],trash=[]
   const at=(x,y,z)=>[middle-x,y,z]
-  const sheets=drawSheets(form,sharp),skins={},own=thing=>{trash.push(thing);return thing}
+  const sheets=mounted?{canvases:{}}:drawSheets(form,sharp),skins={},own=thing=>{trash.push(thing);return thing}
   for(const [key,canvas] of Object.entries(sheets.canvases)){
     const map=own(new T.CanvasTexture(canvas));map.colorSpace=T.SRGBColorSpace;map.anisotropy=8
     skins[key]=own(new T.MeshStandardMaterial({map,metalness:paint.metal?.72:.05,roughness:paint.metal?.36:.58,side:T.DoubleSide}))
@@ -61,6 +61,17 @@ export function buildPlane(id,{sharp=1}={}){
   const buckets={}
   function skin(points,index,bare,flat){
     const g=solid(points,index),p=g.attributes.position,n=g.attributes.normal,rear=new Map()
+    // A ship carries the same airframe in its own vertex-coloured mesh, including in workers with no canvas.
+    if(mounted){
+      const top=new T.Color(paint.top[0]),side=new T.Color(paint.side||paint.top[0]),under=new T.Color(paint.under),col=[]
+      for(let i=0;i<p.count;i++){
+        const up=n.getY(i)
+        col.push(...(up<-.35?under:up>.5?top:side).toArray())
+      }
+      g.setAttribute('color',new T.Float32BufferAttribute(col,3))
+      add(g,plain('#ffffff',{vertexColors:true}))
+      return
+    }
     // The trailing edge of a wing belongs to its upper and its lower side. Each keeps its own light there.
     if(flat)for(let i=0;i<index.length;i+=3){
       const [a,b,c]=index.slice(i,i+3).map(v=>new T.Vector3().fromBufferAttribute(p,v)),way=b.sub(a).cross(c.sub(a))
@@ -81,6 +92,7 @@ export function buildPlane(id,{sharp=1}={}){
   }
   // A body of rings. Square is the power of the outline: 2 is an ellipse, more is nearer to a box. A station may bring its own as a fifth number.
   function rings(stations,{z=0,square=2,around=32,close=true,fine=5}={}){
+    if(mounted){around=Math.min(around,20);fine=1}
     const rows=[]
     stations.forEach((a,i)=>{
       const b=stations[i+1]
@@ -114,10 +126,10 @@ export function buildPlane(id,{sharp=1}={}){
   }
   // A wing or a fin: sections along its length, with a rounded end. A row is [out, front, depth, height].
   function blade(rows,{thick=.14,round=.8,start=0,upright=false,z=0,side=1}={}){
-    const first=rows[0][0],last=rows.at(-1)[0],cuts=[],steps=26
+    const first=rows[0][0],last=rows.at(-1)[0],cuts=[],steps=mounted?6:26,tip=mounted?4:9
     for(let i=0;i<=steps;i++)cuts.push(lerp(first,last-round,i/steps))
-    for(let i=1;i<=9;i++)cuts.push(last-round+round*Math.sin(i/9*Math.PI/2))
-    if(start)for(let i=1;i<=9;i++)cuts.unshift(first-start*Math.sin(i/9*Math.PI/2))
+    for(let i=1;i<=tip;i++)cuts.push(last-round+round*Math.sin(i/tip*Math.PI/2))
+    if(start)for(let i=1;i<=tip;i++)cuts.unshift(first-start*Math.sin(i/tip*Math.PI/2))
     for(const row of rows.slice(1,-1))if(!cuts.some(c=>Math.abs(c-row[0])<.05))cuts.push(row[0])
     cuts.sort((a,b)=>a-b)
     const section=[[0,0],[.012,.32],[.05,.6],[.13,.86],[.3,1],[.5,.86],[.75,.45],[1,.02]],outline=[...section,...section.slice(1,-1).reverse().map(([x,y])=>[x,-y*.72])]
@@ -137,7 +149,8 @@ export function buildPlane(id,{sharp=1}={}){
   }
   const muzzles=[]
   const rod=(from,to,r,material=materials.dark,sides=8)=>{
-    const a=new T.Vector3(...at(...from)),b=new T.Vector3(...at(...to)),g=new T.CylinderGeometry(r,r,a.distanceTo(b),sides)
+    if(mounted)sides=Math.min(4,sides)
+    const a=new T.Vector3(...at(...from)),b=new T.Vector3(...at(...to)),g=new T.CylinderGeometry(r,r,a.distanceTo(b),sides,1,mounted)
     g.applyQuaternion(new T.Quaternion().setFromUnitVectors(new T.Vector3(0,1,0),b.clone().sub(a).normalize())).translate(...a.add(b).multiplyScalar(.5).toArray())
     return add(g,material)
   }
@@ -183,7 +196,7 @@ export function buildPlane(id,{sharp=1}={}){
     }
   }
   start()
-  form.extra?.({form,at,add,own,plain,solid,rings,blade,skin,rod,cabin:named('cockpit',cabin),turret:named('gunturret',turret),materials,muzzles,group,props})
+  form.extra?.({form,mounted,at,add,own,plain,solid,rings,blade,skin,rod,cabin:named('cockpit',cabin),turret:named('gunturret',turret),materials,muzzles,group,props})
   for(const [key,{pos,nor,uv,marks}] of Object.entries(buckets)){
     const g=new T.BufferGeometry()
     g.userData.marks=marks.list
@@ -191,7 +204,7 @@ export function buildPlane(id,{sharp=1}={}){
     add(g,skins[key])
   }
   const made={group,props,muzzles,length:L,span,lift:form.lift,tip:Math.min(0,middle-form.wing.at(-1)[1]-form.wing.at(-1)[2]),tail:form.tail?.at(-1)[0]||0,belly:Math.min(...form.body.map(([,,h,y])=>y-h)),box:new T.Box3().setFromObject(group),dispose(){for(const thing of trash)thing.dispose()}}
-  return form.draw?joined(made,trash):made
+  return form.draw&&!mounted?joined(made,trash):made
 }
 
 /** The sheets of paint in one scale, and the place of a point on them. */

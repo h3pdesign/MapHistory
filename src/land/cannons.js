@@ -1,50 +1,9 @@
 import {landKit} from './kit.js'
 
-// Guns on wheels with a wooden carriage. profile is the outline of the barrel where it is not that of the 18th century. calibre, barrel (its length) and wheel are in metres. The carriage is drawn after the common form of its army.
+import {cannons} from './artillery.js'
+export {cannons}
 const iron=['#2b2b2c','iron'],tan=['#8a5f36','wood']
-export const cannons={
-  'fr-12':{calibre:.121,barrel:2.11,wheel:1.46,wood:'#5d6b45',track:1.52},
-  'fr-8':{calibre:.1,barrel:1.84,wheel:1.46,wood:'#5d6b45',track:1.52},
-  'fr-6':{calibre:.096,barrel:1.66,wheel:1.46,wood:'#5d6b45',track:1.52,plain:true},
-  'fr-4':{calibre:.084,barrel:1.46,wheel:1.35,wood:'#5d6b45',track:1.5},
-  'fr-howitzer':{calibre:.166,barrel:.76,wheel:1.46,wood:'#5d6b45',track:1.52,howitzer:true},
-  'gb-9':{calibre:.107,barrel:1.83,wheel:1.52,wood:'#6b7078',track:1.55,block:true},
-  'gb-6':{calibre:.093,barrel:1.52,wheel:1.52,wood:'#6b7078',track:1.55,block:true},
-  'gb-howitzer':{calibre:.14,barrel:.84,wheel:1.52,wood:'#6b7078',track:1.55,howitzer:true,block:true},
-  'at-6':{calibre:.095,barrel:1.45,wheel:1.3,wood:'#c29a3c',track:1.45,seat:true},
-  'at-12':{calibre:.119,barrel:1.8,wheel:1.35,wood:'#c29a3c',track:1.48},
-  'pr-6':{calibre:.094,barrel:1.62,wheel:1.4,wood:'#5f7f9a',track:1.48},
-  'sx-6':{calibre:.094,barrel:1.6,wheel:1.4,wood:'#8b8f8c',track:1.42},
-  'ru-12':{calibre:.1204,barrel:1.98,wheel:1.4,wood:'#4f6b46',track:1.5},
-  'ru-6':{calibre:.0956,barrel:1.63,wheel:1.35,wood:'#4f6b46',track:1.48},
-  'ru-unicorn':{calibre:.155,barrel:1.63,wheel:1.4,wood:'#4f6b46',track:1.5,unicorn:true},
-  'half-cartaun':{calibre:.148,barrel:2.85,wheel:1.6,wood:'#7a5a3a',track:1.7},
-  'us-napoleon':{calibre:.117,barrel:1.68,wheel:1.45,wood:'#6b7048',track:1.52,block:true,profile:'smooth'},
-  'us-ordnance':{calibre:.076,barrel:1.75,wheel:1.45,wood:'#6b7048',track:1.52,block:true,profile:'ordnance'},
-  'us-parrott-10':{calibre:.0737,barrel:1.88,wheel:1.45,wood:'#6b7048',track:1.52,block:true,profile:'parrott'},
-  'us-parrott-20':{calibre:.0932,barrel:2.13,wheel:1.52,wood:'#6b7048',track:1.55,block:true,profile:'parrott'},
-  'fr-lahitte':{calibre:.0865,barrel:1.6,wheel:1.4,wood:'#5d6b45',track:1.45,block:true,profile:'smooth'},
-  'pr-c64':{calibre:.0785,barrel:1.94,wheel:1.4,wood:'#5a7088',track:1.45,profile:'krupp'},
-  'se-3':{calibre:.066,barrel:1.22,wheel:1.2,wood:'#7a5a3a',track:1.3,plain:true},
-  'pr-12-heavy':{calibre:.118,barrel:2.72,wheel:1.45,wood:'#5f7f9a',track:1.52},
-  'pr-3':{calibre:.0745,barrel:1.29,wheel:1.25,wood:'#5f7f9a',track:1.42},
-  'gb-armstrong':{calibre:.0762,barrel:2.13,wheel:1.52,wood:'#6b7078',track:1.55,block:true,profile:'armstrong'},
-  'en-culverin':{calibre:.132,barrel:3.33,wheel:1.5,wood:'#7a5a3a',track:1.6},
-  'en-saker':{calibre:.0927,barrel:2.11,wheel:1.35,wood:'#7a5a3a',track:1.45},
-  'en-falcon':{calibre:.0635,barrel:1.83,wheel:1.25,wood:'#7a5a3a',track:1.35,plain:true},
-  'en-pocket-pistol':{calibre:.121,barrel:7.32,wheel:1.75,wood:'#6f5339',track:1.75},
-  'cn-verbiest':{calibre:.125,barrel:3.15,wheel:1.4,wood:'#7c3b2c',track:1.5},
-  'se-leather':{calibre:.066,barrel:1.8,wheel:1.1,wood:'#7a5a3a',track:1.2,plain:true,metal:['#4b3226','leather']},
-  'ru-shuvalov':{calibre:.13,barrel:1.27,wheel:1.35,wood:'#7f2f27',track:1.48,howitzer:true,oval:[.178,.076]},
-  'fr-24':{calibre:.153,barrel:3.23,wheel:1.6,wood:'#5d6b45',track:1.6},
-  'us-whitworth':{calibre:.07,barrel:2.64,wheel:1.45,wood:'#6b7048',track:1.52,block:true,profile:'whitworth'},
-  'us-gatling':{calibre:.13,barrel:1.25,wheel:1.45,wood:'#6b7048',track:1.45,block:true,profile:'gatling'},
-  'de-c73':{calibre:.088,barrel:2.1,wheel:1.4,wood:'#5a7088',track:1.53,profile:'krupp'},
-  'fr-bange':{calibre:.155,barrel:4.2,wheel:1.6,wood:'#66705a',track:1.6,profile:'bange'},
-  'fr-long-tom':{calibre:.155,barrel:4.2,wheel:1.7,wood:'#7f8a7a',track:1.7,profile:'bange'},
-  'gb-screw':{calibre:.0635,barrel:1.68,wheel:.95,wood:'#5a5f58',track:.95,profile:'screw'},
-  'fr-mitrailleuse':{calibre:.155,barrel:1.5,wheel:1.4,wood:'#5d6b45',track:1.45,block:true,profile:'mitrailleuse'}
-}
+
 // Smooth barrels of the 19th century: Napoleon and La Hitte, the slim Ordnance rifle, the Parrott with its band, Krupp's breech-loader and others, [share of the length, radius]
 const outlines={
   smooth:[[0,1],[.3,.97],[.36,.9],[.92,.62],[.95,.63],[.985,.74],[1,.7]],

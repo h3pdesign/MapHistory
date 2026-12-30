@@ -1,3 +1,4 @@
+import {closeButton} from './closeDetail.js'
 import {modelSound} from './modelSound.js'
 import {fullScreenButton,leaveFullScreen} from './fullScreen.js'
 import {createElement,ArrowLeft,Minus,Plus,RotateCcw} from 'lucide'
@@ -102,6 +103,7 @@ export function createModels(leave){
     }
   }
   el.addEventListener('close',clear)
+  closeButton({name:'models',view:el,watch:[room],open:()=>current&&'space',close:()=>openLink('#models?kind='+current.group)})
   function tile(m){
     const picture=Object.assign(new Image(432,288),{src:m.picture,alt:'',decoding:'async',loading:'lazy',className:groups[m.group][2]||''})
     const facts=[m.year!==undefined&&yearText({y:m.year}),m.land&&of(m.land)].filter(Boolean).join(' · ')

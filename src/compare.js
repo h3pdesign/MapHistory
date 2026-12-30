@@ -176,7 +176,7 @@ export function createCompare(leave){
   }
   // One part of a model, what it is for and what is known about it, beside the part of the other model that does the same work.
   // part is {slot, mark} after a tap, {kind} after a choice from the list below the picture.
-  const like=(a,b)=>!a?.cm||!b?.cm||Math.abs(Math.log(a.cm/b.cm))<.12
+  const like=(a,b)=>a?.bore&&b?.bore?a.bore===b.bore:!a?.cm||!b?.cm||Math.abs(Math.log(a.cm/b.cm))<.12
   function choose(next){
     part=next
     drawPart()
@@ -193,13 +193,16 @@ export function createCompare(leave){
   function drawPart(){
     const box=q('.partCard'),kinds=parts.map(p=>new Set(p.map(m=>m.kind)))
     box.hidden=!part
-    pressKind(q('.partKinds'),part?.mark?.kind||part?.kind)
+    pressKind(q('.partKinds'),part?.mark?.kind||part?.kind,part?.mark?.bore||part?.bore)
     if(!part)return
     const kind=part.mark?.kind||part.kind
     part.sides=pair.map((e,i)=>{
       if(i===part.slot)return part.mark
       const twin=twinOf(kind,[...kinds[i]],bodyOf(e))
-      return twin&&(heavy(parts[i].filter(m=>m.kind===twin),part.mark?.cm)||{kind:twin})
+      if(!twin)return
+      const candidates=parts[i].filter(m=>m.kind===twin)
+      const same=candidates.filter(m=>m.bore===part.bore)
+      return heavy(!part.mark&&same.length?same:candidates,part.mark?.cm||part.bore/10)||{kind:twin}
     })
     fillCard(box,kind,pair.map((e,i)=>{
       const mark=part.sides[i]

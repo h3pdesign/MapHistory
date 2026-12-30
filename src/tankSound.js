@@ -101,23 +101,33 @@ export const shotRate=32000
  * thumps; then the breech opens and the case falls, small ones high, large ones low.
  */
 export function tankShot({mm,speed=700},seed=1){
-  const charge=(mm/75)**3*(speed/750)**2*2,big=clamp(Math.cbrt(charge/3),.3,1.9),fast=clamp(speed/800,.35,2),s=sheet(shotRate,.95+.75*big,seed*17+Math.round(mm+speed)),{roll}=s
-  const vary=.95+roll()*.1,top=2300*fast**.8/big**1.1*vary,floor=70/big
-  s.blast(0,.0068*big,1);s.blast(.0068*big*1.6,.004*big,-.45)
-  if(speed>380)s.hiss(0,.0016+.0012*big,1.5*fast,2400,13000)
-  s.hiss(0,.02+.02*big,1.1,floor*3,top*1.7,.0008);s.hiss(.003,.1*big+.02,.7,floor,top*.6,.006)
+  // The bore sets the pitch independently of the powder charge. A slow
+  // howitzer still has a much wider mouth than a fast anti-tank gun.
+  const bore=clamp(mm/75,.28,2.6),fast=clamp(speed/800,.28,2),snap=clamp((speed-340)/720,0,1)
+  const big=clamp(bore*(speed/750)**(2/3)*.875,.3,1.9),body=.65*bore+.35*big
+  const s=sheet(shotRate,.82+.89*body,seed*17+Math.round(mm+speed)),{roll}=s
+  const vary=.98+roll()*.04,top=clamp(2450*fast**.72/bore**1.1*vary,390,7800),floor=70/body
+  const pulse=.007*body*(1.28-.55*snap),rise=.00032+.0025*(1-snap)*body
+  s.blast(0,pulse,1);s.blast(pulse*1.6,pulse*.6,-.45)
+  if(snap>0)s.hiss(0,.0016+.0012*big,1.95*Math.sqrt(snap),2400,13000)
+  s.hiss(0,.02+.02*body,1.1,floor*3,top*1.7,rise);s.hiss(.003,.1*body+.02,.7,floor,top*.6,.006)
+  // Two brief resonances of the muzzle and its surroundings carry the
+  // weight of the shot above the bass cut-off of small speakers.
+  const throat=clamp((385+195*snap)*vary/bore,210,1650)
+  s.tap(.002,throat,.022*body,.67);s.tap(.008*body,throat*1.34,.033*body,.39)
+  s.hiss(.012*body,.064*body,.43,throat*.7,throat*1.8,.008)
   for(let i=0;i<10;i++){const f=roll();s.blast(.006+f*f*.2*big,(.0006+.0014*roll())*big,(roll()<.5?-1:1)*.3*(1-f)*fast)}
   // The barrel sounds after the shot, a long thin one higher.
   s.tap(.004,clamp(520*(75/mm)**.8*fast,170,1500)*vary,.03+.025*big,.16)
   // The shell tears away through the air.
-  if(speed>380)s.hiss(.05,.12,.13*fast,900,5200*fast**.5,.02);else s.hiss(.06,.2,.13,260,1100,.05)
+  if(speed>380)s.hiss(.065-.035*snap,.14-.06*snap,.13*fast,900,5200*fast**.5,.02);else s.hiss(.06,.2,.13,260,1100,.05)
   // The shot rolls back over open land.
-  let at=.16+.08*roll();for(let i=0;i<4;i++){s.hiss(at,.07*big+.05*i,.2*.62**i,floor*1.4,top*.5*.65**i+120,.03+.03*i);at+=.13+.15*roll()}
+  let at=.16+.08*roll();for(let i=0;i<4;i++){s.hiss(at,.07*body+.05*i,.2*.62**i,floor*1.4,top*.5*.65**i+120,.03+.03*i);at+=.13+.15*roll()}
   // Hearing and microphones are overdriven beside a gun.
   const {d}=s;peak(d,1);for(let i=0;i<d.length;i++)d[i]=Math.tanh(d[i]*(2.2+big))
-  const low1=1-Math.exp(-TAU*4600/big**1.2/shotRate);let y=0;for(let i=0;i<d.length;i++)d[i]=y+=low1*(d[i]-y)
+  const low1=1-Math.exp(-TAU*(1950+3700*snap)/body**1.2/shotRate);let y=0;for(let i=0;i<d.length;i++)d[i]=y+=low1*(d[i]-y)
   peak(d,1)
-  const open=.34+.12*big,ring=2600*(75/mm)**.75*vary
+  const open=.31+.15*body,ring=2600*(75/mm)**.75*vary
   s.tap(open,700*(75/mm)**.4,.014,.12);s.tap(open+.03,1500*(75/mm)**.4,.008,.08)
   if(mm<=110)for(const [t,l] of [[.16,.16],[.27,.09],[.35,.06]])s.tap(open+t*(.8+roll()*.4),ring*(.98+roll()*.04),.05*Math.sqrt(mm/50),l)
   for(let i=0,n=shotRate*.05;i<n;i++)d[d.length-1-i]*=i/n

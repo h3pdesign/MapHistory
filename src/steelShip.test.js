@@ -50,3 +50,49 @@ test('scuttles retain their radius and face out on both sides of a flared hull',
     }
   }
 })
+
+test('both Kingfishers on Iowa keep their gallery span, mount heights and opposite bearings on web and TV',()=>{
+  const {L,aircraft}=classOf('iowa')
+  const check=mesh=>{
+    const p=mesh.attributes.position,marks=mesh.userData.marks
+    const planes=marks.flatMap(([first,mark],i)=>mark?.kind==='aircraft'?[[first,marks[i+1]?.[0]??p.count]]:[])
+    assert.equal(planes.length,2)
+    for(const [i,[first,last]] of planes.entries()){
+      const [name,f,z,y,turn]=aircraft[i],a=turn*Math.PI/180
+      assert.equal(name,'kingfisher')
+      assert.ok(last-first>3000)
+      let low=Infinity,left=Infinity,right=-Infinity
+      for(let j=first;j<last;j++){
+        const span=(p.getZ(j)-z)*Math.cos(a)-(p.getX(j)-(.5-f)*L)*Math.sin(a)
+        low=Math.min(low,p.getY(j));left=Math.min(left,span);right=Math.max(right,span)
+      }
+      assert.ok(Math.abs(low-y)<.001)
+      assert.ok(Math.abs(left+5.46)<.01&&Math.abs(right-5.46)<.01)
+    }
+  }
+  const {mesh,lines}=fineSteel('iowa',3,steelFittings)
+  try{check(mesh)}finally{mesh.dispose();lines?.dispose()}
+  const scene=new T.Scene(),yard=steelYard(scene,{uniforms:{}},1,null,null,null,{near(){}})
+  try{
+    yard.add('iowa',2,{x:0,y:0,z:0,q:new T.Quaternion()})
+    check(scene.children.find(o=>o.isMesh).geometry)
+  }finally{yard.dispose()}
+})
+
+test('the Essex strike group uses the gallery aircraft and stands on the deck',()=>{
+  const {mesh,lines}=fineSteel('essex',3,steelFittings)
+  try{
+    const p=mesh.attributes.position,marks=mesh.userData.marks
+    let many=0
+    marks.forEach(([first,mark],i)=>{
+      if(mark?.kind!=='aircraft')return
+      many++
+      const last=marks[i+1]?.[0]??p.count
+      let low=Infinity
+      for(let j=first;j<last;j++)low=Math.min(low,p.getY(j))
+      assert.ok(last-first>3000)
+      assert.ok(Math.abs(low-classOf('essex').flight.high-.05)<.001)
+    })
+    assert.equal(many,15)
+  }finally{mesh.dispose();lines?.dispose()}
+})

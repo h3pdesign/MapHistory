@@ -1,3 +1,4 @@
+import {carriers} from './carrier.js'
 import {britishOdd} from './britishOdd.js'
 import {britishWar} from './britishWar.js'
 import {builds} from './builds.js'
@@ -12,4 +13,4 @@ import {sovietLarge} from './sovietLarge.js'
 import {wonders} from './wonders.js'
 
 /** British, German and Soviet aircraft since 1930 that stand only in the register, in the shape of the other forms of src/planes. */
-export const moreForms={...britishWar,...britishOdd,...germanWar,...germanGiants,...jets,...builds,...sovietFighters,...sovietBombers,...sovietGiants,...sovietJets,...sovietLarge,...wonders}
+export const moreForms={...britishWar,...britishOdd,...germanWar,...germanGiants,...jets,...builds,...sovietFighters,...sovietBombers,...sovietGiants,...sovietJets,...sovietLarge,...wonders,...carriers}

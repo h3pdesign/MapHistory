@@ -65,3 +65,30 @@ export const navalFacts={
     text:['Battleships and cruisers sent it ahead to search, for up to 15 hours. At Midway the one from the cruiser Tone found the American fleet but did not report the carriers at first. That cost Admiral Nagumo time he did not have.','Schlachtschiffe und Kreuzer schickten sie zur Suche voraus, bis zu 15 Stunden lang. Bei Midway fand die des Kreuzers Tone die amerikanische Flotte, meldete aber die Träger zunächst nicht. Das kostete Admiral Nagumo Zeit, die er nicht hatte.'],
     see:[hw('Aichi E13A “Jake”','weapons_aichi_E13A')]}
 }
+
+// Aircraft seen aboard particular ships. Dimensions constrain the reconstructions,
+// while the British versions share their US airframes with representative markings.
+Object.assign(drawings,{seagull:null,emily:null,farman:null,aeromarine:null})
+Object.assign(navalFacts,{
+  seagull:{since:1935,crew:2,length:9.58,span:10.97,
+    text:['A catapult sent this two-seat scout off a cruiser. After observing the fall of shells, the crew landed on the water and waited for the ship’s crane.','Ein Katapult startete diesen zweisitzigen Aufklärer vom Kreuzer. Nach der Beobachtung der Geschosseinschläge wasserte die Besatzung und wartete auf den Bordkran.'],
+    see:[hw('Curtiss SOC Seagull','weapons_curtiss_SOC_seagull'),['Warbirds Resource Group. SOC Seagull','https://www.warbirdsresourcegroup.org/NARG/seagull_specifications.html']]},
+  emily:{since:1943,length:28.13,span:38,
+    text:['The H8K was a four-engine patrol flying boat. Its deep hull supported it on the water and floats under the outer wings kept it upright. The model shows the aircraft serviced by Akitsushima.','Die H8K war ein viermotoriges Flugboot für Fernaufklärung. Der tiefe Rumpf trug es im Wasser, Stützschwimmer unter den Außenflügeln hielten es aufrecht. Das Modell zeigt den von der Akitsushima betreuten Flugzeugtyp.'],
+    see:[['United States Strategic Bombing Survey. Kawanishi Aircraft Co.','https://www.ibiblio.org/hyperwar/NHC/NewPDFs/USAAF/United%20States%20Strategic%20Bombing%20Survey/USSBS%20Kawanishi%20Aircraft%20Co.%20Report%20No.%20III.pdf#page=76'],['Kawanishi H8K2, Flying Boat – Emily','https://cyberaerobreton.fr/document/pdf-anglais/h8k.pdf'],['Combined Fleet. Kawanishi H8K','https://www.combinedfleet.com/ijna/h8k.htm']]},
+  farman:{since:1914,length:10.14,span:15.5,
+    text:['Wakamiya lowered Farman seaplanes onto the water to take off. The pusher propeller turned between the open tail booms. The model represents the 1914 type.','Die Wakamiya setzte Farman-Wasserflugzeuge zum Start aufs Wasser. Der Druckpropeller drehte sich zwischen den offenen Leitwerksträgern. Das Modell stellt den Typ von 1914 dar.'],
+    see:[['Naval Aviation. Farman 1914','https://naval-aviation.com/ww1/japan/IJNA.php']]},
+  aeromarine:{since:1921,length:9.27,span:14.33,crew:2,
+    text:['On 26 October 1922 Godfrey Chevalier brought an Aeromarine 39B down on Langley. It was the first landing on the US Navy’s first aircraft carrier.','Am 26. Oktober 1922 setzte Godfrey Chevalier mit einer Aeromarine 39B auf der Langley auf. Es war die erste Landung auf dem ersten Flugzeugträger der US Navy.'],
+    see:[['US Navy. Langley I (CV-1)','https://www.history.navy.mil/research/histories/ship-histories/danfs/l/langley-i.html'],['Aerofiles. Aeromarine 39-B','https://aerofiles.com/_aeromar.html']]}
+})
+for(const [id,base,since,text,source] of [
+  ['martlet','f4f',1941,['The Martlet II was a folding-wing Wildcat in British service. Folding the wings made room for more fighters in a carrier’s hangar.','Die Martlet II war eine Wildcat mit Klappflügeln in britischen Diensten. Eingeklappte Flügel schufen im Hangar des Trägers Platz für weitere Jäger.'],hw('Grumman Martlet','weapons_F4F_Martlet')],
+  ['hellcat','f6f',1943,['The Fleet Air Arm flew the American F6F-3 as the Hellcat I. The broad wings and widely spaced wheels helped on a moving flight deck.','Die britische Marine flog die amerikanische F6F-3 als Hellcat I. Die breiten Tragflächen und das weit gespreizte Fahrwerk halfen bei Landungen auf schwankendem Deck.'],['The Grumman F6F Hellcat','https://www.faqs.org/docs/air/avf6f.html']],
+  ['avenger','tbf',1943,['The Fleet Air Arm first called its Avenger the Tarpon. The large internal weapons bay could carry a torpedo or bombs.','Die britische Marine nannte ihre Avenger zunächst Tarpon. Im großen Waffenschacht konnte sie einen Torpedo oder Bomben tragen.'],hw('Grumman Avenger in British Service','weapons_grumman_avenger_UK')]
+]){
+  const {length,span,crew,see}=navalFacts[base]
+  drawings[id]=drawings[base];otherVersion.push(id)
+  navalFacts[id]={since,length,span,crew,text,see:[source,...see]}
+}

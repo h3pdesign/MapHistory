@@ -1,6 +1,9 @@
 // Draws the great nuclear carriers of the United States for the model on its stand, from the lists in src/navies/superCarriers.js: hull with bays and sponsons, angled deck with catapults, wires
 // and markings, lifts that hang outside the hull, island, masts, radars, weapons, aircraft and the crew in its coloured shirts. Loaded only where such a model is shown.
 // Metres; +x points to the bow, starboard is +z, the water lies at y 0. In the lists s counts from the fore end of the flight deck aft and z from the middle to starboard; way is a bearing in degrees.
+import {mountedAircraft} from './deckPlane.js'
+import {deckForms,parkedForms} from './planes/more/carrier.js'
+import {aircraft,seahawkBody} from './carrierAircraft.js'
 import {craft} from './steelShip.js'
 import {craftFittings,darkTone,blackTone,rail} from './craftFittings.js'
 import {start} from './partMarks.js'
@@ -22,23 +25,6 @@ function loft({vertex,index},at,rings,n){
   for(const r of rings)for(let i=0;i<=n;i++){const p=point(r,i),a=i/n*2*Math.PI,d=[0,Math.sin(a)*r[2],Math.cos(a)*r[3]],l=Math.hypot(...d)||1;first.push(vertex(at(...p),turn(0,d[1]/l,d[2]/l)))}
   for(let j=0;j<rings.length-1;j++)for(let i=0;i<n;i++){const a=first[j*(n+1)+i],b=first[j*(n+1)+i+1],c=first[(j+1)*(n+1)+i],d=first[(j+1)*(n+1)+i+1];index.push(a,b,c,b,d,c)}
 }
-// Aircraft in metres: f ahead of the middle, y above the deck, z to the right. wing and tail are outlines [f, z] of the right half, fold [z of the hinge, 1 up or 0 swept].
-const aircraft={
-  hornet:{rings:[[8.8,1.9,.03,.03],[8,1.95,.34,.32],[6.6,2.05,.56,.55],[5,2.15,.66,.72],[3,2.15,.8,.8,2.4],[1,2.05,1.25,.78,3],[-2,2.05,1.4,.76,3],[-5,2.05,1.35,.66,3],[-7,2.05,1.15,.56,2.6]],canopy:[[6.2,2.6,.1,.1],[5.4,2.85,.42,.46],[4.2,2.95,.46,.52],[2.6,2.85,.38,.42],[1.2,2.65,.1,.1]],
-    root:[[5,.62],[2.4,1.6],[1.4,2.1],[1.4,.8]],wing:[[1.4,1.2],[-.3,6.8],[-2.2,6.8],[-3.2,1.2]],fold:[4.6,1],tail:[[-4.6,1.1],[-6.4,3.6],[-8,3.6],[-7.4,1]],fins:[[[-3.2,2.5],[-5.2,5],[-6.7,5],[-6.2,2.5]],1.35,.42],nozzles:[[-7.8,.62,.52]],wheels:[[4.6,0],[-1.4,1.55]],stores:[[-1.4,3.5,4.6,.28],[-1.2,6.95,2.9,.07]]},
-  tomcat:{rings:[[9.4,2.05,.03,.03],[8.4,2.1,.38,.36],[6.8,2.25,.62,.62],[4.6,2.4,.78,.86],[2.6,2.4,.8,.86],[0,2.4,.7,.66],[-4,2.35,.6,.44],[-7.4,2.35,.5,.2]],canopy:[[7,2.75,.1,.1],[6,3.1,.46,.5],[4.4,3.25,.5,.56],[2.6,3.1,.4,.42],[1,2.9,.1,.1]],
-    root:[[3.6,.8],[.6,2.7],[-4.6,2.7],[-4.6,.4]],wing:[[.6,2.5],[-3.4,5.4],[-5.4,5.6],[-5.2,2.3]],tail:[[-5,1.7],[-7.2,4.6],[-8.6,4.6],[-8.6,1.7]],fins:[[[-4.4,2.7],[-6.6,5],[-8,5],[-7.8,2.7]],1.55,.1],engines:[1.5,1.95,.66,.66,3,-7.8],nozzles:[[-8.9,1.5,.58]],wheels:[[5.4,0],[-1.6,2.4]],stores:[[0,0,3.8,.18]]},
-  lightning:{rings:[[7.8,2,.04,.03],[7,2.05,.42,.36,2.4],[5.6,2.15,.72,.66,2.4],[3.6,2.2,1.05,.86,2.6],[1,2.2,1.6,.86,3],[-2,2.15,1.65,.78,3],[-5,2.1,1.1,.68,2.6],[-6.4,2.1,.8,.62]],canopy:[[5.7,2.7,.1,.1],[4.7,3.02,.5,.46],[3.4,3.1,.52,.5],[1.8,2.95,.2,.2]],
-    root:[[4.4,.9],[1.8,1.7],[1.8,.9]],wing:[[2,1.4],[-1.6,6.5],[-3.2,6.5],[-3.8,1.4]],fold:[4.4,1],tail:[[-3.8,1.2],[-6,3.9],[-7.6,3.9],[-7.4,1.2]],fins:[[[-2.6,2.7],[-5,4.7],[-6.7,4.7],[-6,2.7]],1.4,.5],nozzles:[[-7.3,0,.62]],wheels:[[4,0],[-1.2,1.7]]},
-  prowler:{rings:[[9,2.3,.12,.12],[8.2,2.35,.62,.6],[6.6,2.5,.95,1],[4,2.55,1.05,1.05],[1,2.4,.95,.95],[-3,2.35,.7,.7],[-7,2.45,.4,.42],[-8.8,2.6,.1,.12]],canopy:[[7.2,3.1,.1,.1],[6.2,3.5,.72,.5],[4.4,3.6,.76,.52],[2.2,3.4,.5,.4],[1,3.2,.1,.1]],
-    wing:[[1.8,.8],[-1,7.4],[-2.6,7.4],[-2.4,.8]],fold:[3.9,1],tail:[[-5.4,.4],[-7,3.1],[-8.2,3.1],[-7.8,.4]],fins:[[[-4,3],[-6.6,4.9],[-8.4,4.9],[-8.4,2.8]],0,0],pod:[-7.4,5,1.6,.28],engines:[1,1.95,.55,.5,3.4,-1.8],wheels:[[5.2,0],[-.8,1.7]],stores:[[-.3,2.7,3.8,.24]]},
-  phantom:{rings:[[9.2,2.1,.03,.03],[8.4,2.1,.42,.4],[6.6,2.25,.72,.68],[4,2.35,1.1,.8,2.6],[1,2.3,1.35,.8,3],[-3,2.25,1.2,.72,3],[-5.2,2.4,.75,.6],[-8.8,2.75,.14,.16]],canopy:[[6.8,2.8,.1,.1],[5.8,3.05,.42,.42],[4,3.1,.44,.44],[2,2.95,.3,.3],[.8,2.8,.1,.1]],
-    wing:[[1.8,1.2],[-3.6,5.9],[-5,5.9],[-4.6,1.2]],wingHigh:1.75,fold:[4.2,1],tail:[[-6,.3],[-8.2,2.7],[-9.2,2.7],[-8.4,.3]],tailHigh:2.6,fins:[[[-4.4,2.7],[-7.6,5],[-9,5],[-8.8,2.8]],0,0],nozzles:[[-5.6,.62,.52]],wheels:[[5,0],[-1.6,2.6]],stores:[[-.6,0,5,.4]]},
-  skyhawk:{rings:[[6.2,2.05,.05,.05],[5.4,2.1,.4,.4],[3.8,2.25,.66,.72],[1.6,2.3,.82,.82],[-1.4,2.25,.72,.7],[-4,2.35,.48,.46],[-5.4,2.4,.34,.34]],canopy:[[4.4,2.8,.1,.1],[3.6,3.05,.36,.36],[2.2,3.1,.38,.36],[1.2,2.95,.1,.1]],
-    wing:[[1.6,.6],[-1.9,4.2],[-2.9,4.2],[-3.1,.6]],wingHigh:1.7,tail:[[-3.8,.2],[-5.6,1.75],[-6.3,1.75],[-5.4,.2]],tailHigh:3,fins:[[[-2.4,2.8],[-5,4.9],[-6.1,4.9],[-5.3,2.6]],0,0],nozzles:[[-5.6,0,.34]],wheels:[[3.6,0],[-.4,1.2]],stores:[[-.2,1.9,4,.26]]},
-  hawkeye:{rings:[[8.4,2.3,.15,.15],[7.8,2.35,.72,.74],[6.4,2.5,1.05,1.1],[3,2.6,1.1,1.2],[-2,2.6,1.05,1.15],[-6,2.9,.62,.68],[-8.6,3.2,.15,.2]],canopy:[[7.6,2.9,.1,.1],[7,3.1,.66,.36],[6.2,3.3,.7,.36],[5.2,3.4,.2,.2]],wing:[[1.8,1],[1.3,12.2],[-.2,12.2],[-1,1]],wingHigh:3.75,fold:[4.4,0],tail:[[-6.6,.3],[-6.9,4],[-8.2,4],[-8.4,.3]],tailHigh:3.5,
-    fins:[[[-6.8,3],[-7.4,5],[-8.6,5],[-8.4,2.6]],3.9,0],engines:[3.5,3.3,.52,.62,3.6,-2.4],props:[3.7,3.5,3.3,2.05],dome:[-1.6,5.5,3.65],wheels:[[6.6,0],[-.2,3.4]]}
-}
 /** Drawing of one aircraft: place and bearing, spread or folded wings. */
 function plane(kit,fit,name,x,y,z,way,{spread,fine,tail,tone=skin}={}){
   const {using,face,spar,box}=kit,{turned}=fit,a=way*rad,cos=Math.cos(a),sin=Math.sin(a),d=aircraft[name],at=(f,h,q)=>[x+f*cos-q*sin,y+h,z+f*sin+q*cos]
@@ -48,7 +34,7 @@ function plane(kit,fit,name,x,y,z,way,{spread,fine,tail,tone=skin}={}){
     loft(kit,at,d.rings,fine?12:8)
     if(d.root)flat(d.root,wingY)
     const [hinge,up]=d.fold||[99],outer=d.wing[1][1],cut=clamp((hinge-d.wing[0][1])/(outer-d.wing[0][1])),fore=mix(d.wing[0][0],d.wing[1][0],cut),aft=mix(d.wing[3][0],d.wing[2][0],cut)
-    if(spread||!d.fold)flat(d.wing,wingY)
+    if(spread||!d.fold)flat(spread&&d.deployed||d.wing,wingY)
     else{
       flat([d.wing[0],[fore,hinge],[aft,hinge],d.wing[3]],wingY)
       const reach=outer-hinge
@@ -58,7 +44,7 @@ function plane(kit,fit,name,x,y,z,way,{spread,fine,tail,tone=skin}={}){
     flat(d.tail,d.tailHigh||2.1)
   });paint(tail||tone,()=>{
     for(const [shape,q,lean] of [d.fins])for(const s of q?[1,-1]:[1]){const low=shape[0][1],p=([f,h])=>at(f,h,s*(q+(h-low)*lean));face(shape.map(p),null,[0,0,s])}
-    if(name==='hawkeye')for(const q of [1.5,-1.5,-3.9]){const shape=d.fins[0];face(shape.map(([f,h])=>at(f,h,q)),null,[0,0,1])}
+    if(name==='hawkeye')for(const q of [1.5,-1.5]){const shape=d.fins[0];face(shape.map(([f,h])=>at(f,h,q)),null,[0,0,1])}
     if(d.pod)turned(at(d.pod[0]-d.pod[2],d.pod[1],0),at(d.pod[0]+d.pod[2],d.pod[1],0),[[0,.05],[.2,d.pod[3]],[.8,d.pod[3]],[1,.05]],8)
     if(d.engines){const [q,h,w,t,f0,f1]=d.engines;for(const s of [1,-1])loft(kit,(f,u,v)=>at(f,u,v+s*q),[[f0,h,w*.94,t*.94,3],[f0-1,h,w,t,3],[mix(f0,f1,.6),h,w,t,2.6],[f1,h,w*.8,t*.8]],fine?10:7)}
   })
@@ -82,7 +68,7 @@ function seahawk(kit,fit,x,y,z,way,{spread,fine}={}){
   const {using,face,spar}=kit,{turned}=fit,a=way*rad,cos=Math.cos(a),sin=Math.sin(a),at=(f,h,q)=>[x+f*cos-q*sin,y+h,z+f*sin+q*cos],paint=(colour,draw)=>using({kind:0,colour},draw),tone=[.3,.33,.35]
   start('helicopter')
   paint(tone,()=>{
-    loft(kit,at,[[4.9,1.35,.1,.1],[4.4,1.45,.7,.55,2.6],[3.2,1.6,1.1,.95,3],[0,1.6,1.15,1,3],[-1.6,1.75,1,.86,3],[-3.4,2.1,.48,.5],[-8.4,2.4,.26,.3],[-9.6,2.7,.1,.2]],fine?12:8)
+    loft(kit,at,seahawkBody,fine?12:8)
     loft(kit,at,[[2,2.8,.3,.2],[1.2,3,.95,.42,3],[-1.4,3,.85,.4,3],[-2.6,2.7,.2,.2]],fine?10:7)
     face([at(-7.8,2.5,0),at(-9.6,4.6,0),at(-10.3,4.6,0),at(-9.4,2.5,0)],null,[0,0,1])
     face([at(-8.4,2.4,2.1),at(-9.3,2.4,2.1),at(-9.3,2.4,-2.1),at(-8.4,2.4,-2.1)],null,[0,1,0])
@@ -242,8 +228,20 @@ craft.nuclear=(kit,c,detail)=>{
   // Flag and its staff
   start('mast');{const [x,y,z]=c.points.ensign,h=c.points.flag;using({kind:0,colour:rail},()=>spar([x+.02,c.points.foot,z],[x+.02,y+h/2+.3,z],.07,.05,6))}
 
-  // Aircraft
-  for(const [i,[name,s,z,way,spread,low]] of c.wing.entries()){if(!near&&i%2)continue;const y=low??high+.06;name==='seahawk'?seahawk(kit,fit,X(s),y,z,way,{spread,fine}):plane(kit,fit,name,X(s),y,z,way,{spread,fine,tail:i%7===3&&name!=='hawkeye'?tails[(i/7|0)%tails.length]:undefined})}
+  // The closest view shares the gallery geometry. Keep decorated leaders
+  // and tightly folded rotorcraft on the compact deck-specific shapes.
+  const mount=fine&&mountedAircraft(kit)
+  for(const [i,[name,s,z,way,spread,low]] of c.wing.entries()){
+    if(!near&&i%2)continue
+    const y=low??high+.06,tail=i%7===3&&name!=='hawkeye'?tails[(i/7|0)%tails.length]:undefined
+    const model=(spread?deckForms:parkedForms)[name]
+    if(mount&&model&&!tail){
+      const a=way*rad,offset=.08*model.L
+      if(mount(name+(spread?'':'-parked'),X(s)+offset*Math.cos(a),y,z+offset*Math.sin(a),way,model))continue
+    }
+    if(name==='seahawk')seahawk(kit,fit,X(s),y,z,way,{spread,fine})
+    else plane(kit,fit,name,X(s),y,z,way,{spread,fine,tail})
+  }
   if(!near)return
 
   // Walks below the edge of the deck, rafts in their white drums, whip aerials turned out, nets

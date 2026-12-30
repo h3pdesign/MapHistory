@@ -66,8 +66,9 @@ struct ModelData: Decodable, Sendable {
     }
     nonisolated private static func read()->([(model:ModelData.Model,words:String)],[ModelData.Model]) {
         guard let data=ModelData.shared,let register=ShipData.shared else {return ([],[])}
-        // Aircraft and airships of the register stand here already, with the place they come from.
-        let ships=register.ships.filter { !$0.id.hasPrefix("air-") }.map { s in
+        // Aircraft with a register link are packed only in the register. Other
+        // aircraft already appear under their historic flight or raid.
+        let ships=register.ships.filter { !$0.id.hasPrefix("air-") || $0.group=="planes" }.map { s in
             ModelData.Model(group:s.group ?? "ships",name:s.name,year:s.from,picture:s.file,link:"#ships?ship="+s.id,about:s.land==true ? s.type:register.kind(s.kind)?.one,land:register.country(s.country))
         }
         let names=Dictionary(uniqueKeysWithValues:data.groups.map { ($0.id,$0.name) })
@@ -207,6 +208,11 @@ private struct SpaceModelTV: View {
         }
         .overlay(alignment:.bottom) {StandHint(hold:.turn,tr:tr)}
         .standRemote(true,.turn,stand,exit:leave)
+        .overlay(alignment:.topTrailing) {
+            IconButton(title:tr("Close","Schließen"),icon:"xmark",action:leave)
+                .accessibilityIdentifier("closeSpaceModel")
+                .padding(24)
+        }
         .onPlayPauseCommand {ModelSound.shared.toggle(sound,item.id)}
         .onFrame(full:true,turns:true) { dt,input in
             if input.toggleFull {leave()}

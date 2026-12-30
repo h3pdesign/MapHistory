@@ -43,7 +43,7 @@ export const planeModels=[
     land:{air:true,facts:p,text:p.text,sources:withDrawing(p),look:german(shape(p.id,plain),sides[p.side],p.since||since[p.id]),links:[[['In the bombing of Germany','Im Bombenkrieg über Deutschland'],'#history?area=ĉ&raids='+p.id]]}})),
   ...morePlanes.map(p=>({id:'air-'+p.id,n:[p.name].flat().length>1?p.name:[p.name,p.name],c:p.c,k:p.kind,y:p.since,a:p.a||'2',type:p.role,picture:`./models/plane-${p.id}.webp`,
     land:{air:true,facts:p,text:p.text,sources:named(p.poster?[...p.links,poster(p.name,p.poster)]:p.links),look:german(p.b?drawn:measured[p.poster?p.other?2:0:1],p.c,p.since),links:[]}})),
-  ...navalPlanes.map(([id,name,type,c])=>{const f=navalFacts[id];return {id:'air-'+id,n:[name[0],name[0]],c,k:type[0]==='Fighter'?'fighter':'naval',y:f.since,a:'2n',type,picture:`./models/plane-${id}.webp`,
+  ...navalPlanes.map(([id,name,type,c])=>{const f=navalFacts[id];return {id:'air-'+id,n:[name[0],name[0]],c,k:type[0]==='Fighter'?'fighter':'naval',y:f.since,a:f.since<1930?'1n':'2n',type,picture:`./models/plane-${id}.webp`,
     land:{air:true,facts:f,text:f.text,battles:f.battles,...known(f.events),sources:named(drawings[id]?[...f.see,drawings[id]]:f.see),look:german(id in drawings?measured[otherVersion.includes(id)?2:drawings[id]?0:1]:naval,c,f.since),links:[]}}})
 ].map(p=>({...p,s:true,l:p.land.facts.length,b:p.land.facts.b}))
 for(const {land} of planeModels)land.sure=sureOf(land.look)

@@ -279,7 +279,7 @@ final class SeaCanvas: MTKView {
         func set(_ e:MTLRenderCommandEncoder,_ view:simd_float4x4,scale:Double=1) {
             var view=view
             light.scale=Float(scale);light.span=Float(facts.length)
-            light.hull=SIMD4(Float(facts.length),Float(facts.beam),0,facts.dry ? 0:1)
+            light.hull=SIMD4(Float(facts.length),Float(facts.beam),stand.passage,facts.dry ? 0:1+stand.way)
             let length=MemoryLayout<SeaLight>.stride
             e.setVertexBytes(&light,length:length,index:2);e.setFragmentBytes(&light,length:length,index:2)
             e.setVertexBytes(&view,length:64,index:4)
@@ -342,10 +342,16 @@ final class SeaCanvas: MTKView {
         flat("ground",Self.corners,3)
         flat("shadow",booth.table,5,.over)
         e.setDepthStencilState(near)
+        let fixedView=light.view
+        let movingView=view*stand.shipMotion
+        if stand.way>0 {
+            light.view=fixedView*stand.shipMotion
+            set(e,movingView,scale:scale)
+        }
         if let p=pipeline(name) {
             e.setRenderPipelineState(p)
             if let kit {e.setFragmentBuffer(kit.facts,offset:0,index:3)}
-            ship(e,view)
+            ship(e,movingView)
         }
         if let rope=booth.rope ?? kit?.rope,let p=pipeline(kit==nil ? "line":spec.steel==true ? "stay":"rope") {
             e.setRenderPipelineState(p)
@@ -359,6 +365,7 @@ final class SeaCanvas: MTKView {
             e.setVertexBytes(flags,length:4*flags.count,index:1)
             e.drawIndexedPrimitives(type:.triangle,indexCount:cloth.count,indexType:.uint32,indexBuffer:cloth.index,indexBufferOffset:0,instanceCount:flags.count/6)
         }
+        light.view=fixedView
         set(e,view,scale:facts.length/22)
         for part in ["stand","water"] {
             guard let mesh=booth.meshes[part],let p=pipeline(part=="water" ? "resin":part) else {continue}
@@ -394,6 +401,7 @@ final class SeaCanvas: MTKView {
             }
         }
         if let guns,guns.busy,let each=buffer(guns.smoke),let p=pipeline("cloud",.ready) {
+            if stand.way>0 {light.view=fixedView*stand.shipMotion;set(e,movingView,scale:scale)}
             e.setDepthStencilState(far)
             e.setRenderPipelineState(p)
             e.setVertexBytes(Self.corners,length:4*Self.corners.count,index:0)

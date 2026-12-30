@@ -1,12 +1,33 @@
 // Draws the carriers with an angled or very wide deck that were never finished: United States, CVA-01, Ulyanovsk and Habakkuk, see src/unbuiltClasses.js.
 // Metres; +x points to the bow, starboard is +z, the water lies at y 0. p counts from the bow (0) to the stern (1).
 import {craft} from './steelShip.js'
+import {mountedAircraft} from './deckPlane.js'
+import {sovietJets} from './planes/more/sovietJets.js'
+import {airscrew,canopy,wheel} from './navalPlaneParts.js'
 import {craftFittings,darkTone,rail} from './craftFittings.js'
 import {start,startFunnel} from './partMarks.js'
 const mix=(a,b,k)=>a+(b-a)*k,range=(n,make)=>Array.from({length:n},(_,i)=>make(i)),clamp=v=>Math.max(0,Math.min(1,v)),smooth=v=>{const k=clamp(v);return k*k*(3-2*k)}
 const read=(list,p)=>{const k=Math.max(1,list.findIndex(s=>s[0]>=p)),b=list.at(-1)[0]<p?list.length-1:k,a=list[b-1],z=list[b];return mix(a[1],z[1],clamp((p-a[0])/(z[0]-a[0]||1)))}
 const white=[.62,.62,.58],yellow=[.55,.38,.05],glass=[.02,.03,.04]
 
+// Only a silhouette is specified for the unbuilt air groups. Keep its length,
+// span and sweep, using the gallery builder without claiming a particular aircraft.
+function proposed(type,L,span,sweep,chord){
+  const prop=type==='prop',r=L*.055,tone={prop:'#606451',swept:'#92999b',bomber:'#acaca6',straight:'#415064'}[type]
+  return {L,span,paint:{top:[tone],under:'#a9afb2'},open:prop,
+    body:[[0,r*.26,r*.26,0],[.12*L,r*.8,r*.8,0],[.3*L,r,r,0],[.55*L,r,r,0],[.8*L,r*.68,r*.66,.08],[L,.08,.08,.2]],
+    wing:[[0,.5*L-chord*.7,chord*1.4,0],[span*.5,.5*L+sweep-chord*.15,chord*.5,.15]],
+    tail:[[0,.83*L,.13*L,.3],[span*.2,.89*L,.1*L,.42]],
+    fins:[{s:[[.2,.78*L,L*.2,0],[.2*L,.91*L,L*.08,0]]}],
+    extra(kit){
+      canopy(kit,{s:[[.17*L,.12,.08,r*.65],[.23*L,r*.64,r*.8,r*.75],[.32*L,r*.5,r*.5,r*.9],[.4*L,.12,.1,r*.92]],bars:[.5]})
+      if(prop)airscrew(kit,{x:0,r:1.32,spinner:[.16,.22]})
+      for(const [x,z] of [[.22*L,0],[.56*L,1.4],[.56*L,-1.4]]){
+        kit.rod([x,-.1,z],[x,-1.5,z],.085,kit.materials.steel)
+        wheel(kit,x,-1.5,z,.31)
+      }
+    }}
+}
 craft.wide=(kit,c,detail)=>{
   const {using,box,tube,face,spar,line}=kit,{sheet,turned,ball,railing,man,anchor}=craftFittings(kit),{L,B,high,main,paint}=c,fine=detail>2,X=p=>(.5-p)*L,n=[24,40,70,130][Math.ceil(detail)]
   const steel=(draw,colour=paint.grey)=>using({kind:0,colour},draw),shade=(k,colour=paint.grey)=>colour.map(v=>v*k),blunt=c.blunt
@@ -72,9 +93,14 @@ craft.wide=(kit,c,detail)=>{
   // Openings of the hangar in the side: [p, side, length, height, foot]
   for(const [p,side,l,h,y] of c.doors||[]){const v=.7+.3*(y+h/2-main)/(high-1.1-main),q=place(side)((p-from)/(to-from),clamp(v))[2];using({kind:0,colour:[.03,.032,.035]},()=>box(X(p),y,q,l,h,.5,.1))}
   // Aircraft, [kind, p, z, bearing in degrees]: straight, swept or propeller
+  const mount=kit.onStand&&mountedAircraft(kit)
   for(const [type,p,z,way] of c.aircraft||[]){
     start('aircraft')
     const t=way*Math.PI/180,y0=up(p),at=(f,y,q)=>[X(p)+f*Math.cos(t)-q*Math.sin(t),y0+y,z+f*Math.sin(t)+q*Math.cos(t)],[l,w,sweep,chord,colour]={swept:[17,11.6,4.4,4.6,[.3,.32,.33]],bomber:[23,15,6,5.6,[.42,.42,.4]],flanker:[21,14.7,5,6,[.2,.29,.38]],straight:[12,12.6,.5,2.6,[.05,.075,.13]],prop:[9.5,12,.4,2.4,[.13,.14,.1]],yak:[15.5,7.3,2.4,3.6,[.06,.1,.17]]}[type],r=l*.055
+    if(mount){
+      const form=type==='flanker'?sovietJets.su33:type==='yak'?sovietJets.yak38:proposed(type,l,w,sweep,chord)
+      if(form&&mount(type,X(p)+.08*form.L*Math.cos(t),y0,z+.08*form.L*Math.sin(t),way,form))continue
+    }
     using({kind:0,colour},()=>{
       turned(at(-l/2,1.9,0),at(l/2,1.8,0),[[0,r*.7],[.2,r],[.6,r*1.05],[.8,r*.75],[1,.05]],fine?9:6)
       for(const s of [1,-1]){

@@ -4,7 +4,7 @@ const row=(family,en,de,textEn,textDe)=>({family,n:[en,de],text:[textEn,textDe]}
 export const partWords={
   // Weapons
   turret:row('gun','Gun turret','Geschützturm','An armoured house that turns with its guns. Ammunition comes up from magazines deep in the hull.','Ein gepanzertes Gehäuse, das sich mit seinen Geschützen dreht. Die Munition kommt aus Kammern tief im Rumpf.'),
-  gun:row('gun','Gun','Geschütz','The barrel gives the shot its speed and direction. The longer it is, the faster the shot leaves it.','Das Rohr gibt dem Geschoss Geschwindigkeit und Richtung. Je länger es ist, desto schneller fliegt das Geschoss.'),
+  gun:row('gun','Gun','Geschütz','The mount turns the gun and raises its barrel to aim. The calibre is the inside diameter of the barrel.','Die Lafette richtet das Geschütz nach Seite und Höhe aus. Das Kaliber bezeichnet den Innendurchmesser des Rohrs.'),
   casemate:row('gun','Casemate gun','Kasemattgeschütz','A gun behind the armour of the ship’s side. It can only aim to its own side, and in a rough sea the low ones were often useless.','Ein Geschütz hinter der Panzerung der Bordwand. Es wirkt nur nach seiner Seite, und die tief liegenden waren bei Seegang oft nutzlos.'),
   cannon:row('gun','Cannon','Kanone','A muzzle-loader on a wooden carriage. The recoil threw it back, where it was loaded again and hauled out with tackles.','Ein Vorderlader auf hölzerner Lafette. Der Rückstoß warf ihn zurück, dort wurde er neu geladen und mit Taljen wieder ausgerannt.'),
   gunport:row('gun','Gun port','Stückpforte','An opening in the side for a cannon. A lid kept the sea out when the guns were not in use.','Eine Öffnung in der Bordwand für eine Kanone. Ein Deckel hielt das Wasser draußen, wenn nicht geschossen wurde.'),

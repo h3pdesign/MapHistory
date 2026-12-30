@@ -1,12 +1,11 @@
+import {modelBore} from './artillerySound.js'
 import {gunSound} from './gunSound.js'
 import {battery,poundsOf} from './shipCannon.js'
 
 const clamp=(v,a,b)=>Math.max(a,Math.min(b,v))
-/** Calibre in metres of the guns that a battery or ship stands for: by the pounds in the name of its model, else by its kind and year. */
+/** Bore in metres from the model. Fall back to the class only for unnamed weapons. */
 export function calibreOf(type,model,year){
-  const pounds=+/-(\d{1,2})$/.exec(model||'')?.[1]
-  if(pounds)return .053*Math.cbrt(pounds)
-  return {'half-cartaun':.15,'us-napoleon':.117,'us-ordnance':.076,'pr-c64':.091,'fr-lahitte':.086,'cz-lefh14':.1}[model]||
+  return modelBore(model)||
     (/^Battle(ship|cruiser)$|^Ships$/.test(type)?.32:type==='Cruiser'?.15:/Three-decker|Two-decker/.test(type)?.16:/Gunboat|boat|Destroyer|Light/.test(type)?.09:year>1855&&year<1900&&type!=='Artillery'?.2:.12)
 }
 /**
@@ -63,12 +62,12 @@ export function battleSound({year,sea=false}){
     },
     stop(){if(!on)return;on=false;gunSound.hush();quiet();wash?.stop();wash=null},
     /** One battery or broadside at a distance in metres: count shots over some seconds. pan is -1 for the left edge of the picture and 1 for the right one. */
-    guns(metres,{cal=.12,count=3,over=.9,pan=0}={}){
+    guns(metres,{cal=.12,bores,model,gun,count=3,over=.9,pan=0}={}){
       if(!on||document.hidden||!room(count,1.2+cal*3))return
       const spread=Math.min(.18,65/(metres+180))
       for(let k=0;k<count;k++){
-        const bore=cal*(.92+Math.random()*.16),side=count>1?pan+spread*(2*k/(count-1)-1):pan
-        gunSound.play({cal:bore,gun:sail?{pounds:poundsOf(bore),make,lock}:undefined,black,far:metres,pan:side,loud:.85/Math.sqrt(count),delay:count>1?(k+Math.random()*.6)/count*over:0})
+        const selected=typeof gun==='function'?gun(k):gun,side=count>1?pan+spread*(2*k/(count-1)-1):pan
+        gunSound.play({cal:bores?.[k]??cal,model,naval:sea,gun:selected??(sail?{pounds:poundsOf(cal),make,lock}:undefined),black,far:metres,pan:side,loud:.85/Math.sqrt(count),delay:count>1?(k+Math.random()*.6)/count*over:0})
       }
     },
     /** Before gunpowder: some arrows, or the noise of arms and shields, by the names of src/bowSound.js. */

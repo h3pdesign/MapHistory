@@ -58,6 +58,17 @@ test('every part that the models name has its words, and the guns find their lin
   assert.deepEqual(armsOf(w,'gun',{cm:9.5,barrels:2}),['16x10.5cm aa'])
   assert.deepEqual(armsOf(w,'gun',{cm:1}),[])
   const t=en=>en,number=String
+  const {shipMount}=await import('./shipMount.js'),{usGuns}=await import('./iowa.js'),{marksIn}=await import('./partPick.js')
+  const mounts=['u40','u20','u40'].map(type=>({kind:'gun',...shipMount(type,usGuns[type])}))
+  const geometry=new T.BoxGeometry(3,2,1).toNonIndexed()
+  geometry.userData.marks=mounts.map((m,i)=>[i*12,m])
+  const marks=marksIn(new T.Mesh(geometry),'hull')
+  assert.deepEqual(marks.map(m=>m.mounts),[2,1,2])
+  assert.equal(marks[0].extent.l,3)
+  for(const [index,name] of ['Bofors · 4 × 40 mm','Oerlikon · 1 × 20 mm'].entries()){
+    const facts=partFacts(byId.get('iowa'),marks[index],t,number)
+    assert.equal(facts.rows[0][1],name)
+  }
   assert.match(partFacts(byId.get('iowa'),{kind:'turret',cm:36.5,barrels:3},t,number).rows[0][1],/^9 × 16-inch gun/)
   assert.match(partFacts(byId.get('tiger1'),{kind:'tankturret'},t,number).rows[0][1],/88 mm/)
   assert.equal(twinOf('turret',['gun','track'],'armour'),'gun')

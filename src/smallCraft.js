@@ -1,3 +1,4 @@
+import {shipMount} from './shipMount.js'
 // Draws destroyers, torpedo boats, minesweepers and motor boats for the model on its stand, from the lists in src/smallCraftPlans.js.
 // Loaded only where such a model is shown, see src/shipStage.js and, for the ships seen up close in the 3D battles, src/fineShipWorker.js. Metres; +x points to the bow.
 import {craft} from './steelShip.js'
@@ -175,7 +176,7 @@ function draw(kit,c,ship,mounts,s,rich){
     b47:[[[1.7,.35],[1.8,1.2],[1.35,2.1],[-1.1,2.15],[-1.5,1],[-.8,.35]],1.75,1.6,3],q4:[[[.55,.75],[.62,1.2],[.5,1.8],[-.35,1.85],[-.35,.95]],.85,.75,3],r76:[[[1.35,.1],[.75,1],[-1,1],[-1.4,.1]],1.05,.72,9],ru10:[[[.8,.6],[.9,1.2],[.6,1.95],[-.7,2],[-.8,.9]],1,.9,3]
   }
   for(const m of mounts){
-    start('gun',{cm:m.dims[5]*73,barrels:m.dims[3]})
+    start('gun',shipMount(m.type,m.dims))
     const {x,z,y,dir,type,dims:[l,w,h,barrels,out,r,arc],kick}=m,shape=kinds[s.guns?.[type]||type],base=.3
     if(kit.still)kit.still.turning=true
     using({mount:[x,z,dir*rad,arc*rad]},()=>{
@@ -199,9 +200,11 @@ function draw(kit,c,ship,mounts,s,rich){
   function open0(shape){return shape[3]===undefined}
 
   // Light guns that do not fire: place, off the middle, floor, bearing, kind
-  start('gun')
   for(const [f,z,y0,way,kind] of s.light||[])for(const q of sides(z)){
     const x=X(f),y=y0||deckAt(f),t=(q<0?-way:way)*rad
+    const bore=kind==='37'?37:['40','404','pom'].includes(kind)?40:20
+    const barrels=({'40':2,'404':4,pom:4,'202':2,'203':3,'204':4})[kind]||1
+    start('gun',{cm:bore/10,bore,barrels})
     if(kind==='40')bofors(x,y,q,t,2);else if(kind==='404')bofors(x,y,q,t,4);else if(kind==='37')own.gun37([x,y,q],t);else if(kind==='pom')bofors(x,y,q,t,4,1.3);else own.gun20([x,y,q],t,{shield:kind!=='bare',barrels:kind==='202'?2:kind==='203'?3:kind==='204'?4:1})
   }
   function bofors(x,y,z,t,n,long=2.3){
@@ -285,7 +288,7 @@ function draw(kit,c,ship,mounts,s,rich){
   }
   start('crew')
   for(const [f,z,y,way=0,pose,cap] of rich&&s.men||[])for(const q of sides(z))man([X(f),y||deckAt(f),q],(q<0?-way:way)*rad,{pose,...cap&&{cap:[.5,.49,.45]}})
-  start('gun')
+  start('mg',{barrels:2})
   // Turrets with two heavy machine guns
   for(const [f,z,y,way] of s.twins||[])for(const q of sides(z)){const t=way*rad,x=X(f),u=Math.cos(t),v=Math.sin(t);using({kind:0,colour:darkTone},()=>{hoop([x,y+.08,q],[.5,0,0],[0,0,.5],.035,18,5);for(const d of [.12,-.12]){turned([x-.2*u-d*v,y+.32,q-.2*v+d*u],[x+1.35*u-d*v,y+.45,q+1.35*v+d*u],[[0,.06],[.4,.06],[.42,.04],[.8,.04],[.82,.02],[1,.02]],7);spar([x-d*v,y+.3,q+d*u],[x-.45*v*Math.sign(d),y+.05,q+.45*u*Math.sign(d)],.025,.025,4)}})}
   start('deck')

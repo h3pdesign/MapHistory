@@ -83,7 +83,7 @@ final class MotorSound {
 }
 
 /// Works out the loops on a queue of its own.
-private final class MotorMaker: @unchecked Sendable {
+final class MotorMaker: @unchecked Sendable {
     static let shared=MotorMaker()
     private let queue=DispatchQueue(label:"Motor",qos:.userInitiated)
     // Only for the queue.
@@ -100,6 +100,13 @@ private final class MotorMaker: @unchecked Sendable {
         await withCheckedContinuation { done in
             queue.async { [self] in
                 done.resume(returning:autoreleasepool {samples(script()?.invokeMethod("modelFoley",withArguments:[kind,id]))})
+            }
+        }
+    }
+    func discharge(_ profile:String,_ seed:Int) async->[Float] {
+        await withCheckedContinuation { done in
+            queue.async { [self] in
+                done.resume(returning:autoreleasepool {samples(script()?.invokeMethod("discharge",withArguments:[profile,seed]))})
             }
         }
     }

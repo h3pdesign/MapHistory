@@ -46,6 +46,7 @@ struct Battle: Decodable {
         let label,fate:[String]?
         /// The model that stands for a battery in 3D.
         let gun:String?
+        let battery:GunSound.Battery?
         func course(_ t:Double)->(at:CGPoint,heading:Double)? {
             guard let track,t>=(since ?? 0),t<=until else {return nil}
             let n=track.count/3,k=t*Double(Sea.steps),i=min(n-1,Int(k)),j=min(n-1,i+1),u=min(1,k-Double(i))
@@ -306,7 +307,7 @@ final class BattleModel {
                 guard let at=battle.troops[fire.unit].position(t),let (far,pan)=ear(at) else {continue}
                 Task {
                     if n>0 {try? await Task.sleep(for:.milliseconds(n*140))}
-                    sound.play(.guns(cal:fire.cal,count:3,over:0.9),far,pan:pan)
+                    sound.play(.guns(cal:fire.cal,count:3,over:0.9,model:battle.troops[fire.unit].gun,naval:battle.sea != nil,battery:battle.troops[fire.unit].battery),far,pan:pan)
                 }
             }
         }

@@ -31,7 +31,7 @@ function pair(kit,[x,y],long,[dx,dy],gap=.13){
  * A rotor of n blades, turning like an airscrew. side 0: upright axis, 1 or -1: a tail rotor that faces to starboard or port.
  * r radius, chord breadth of a blade, droop how far the blades hang.
  */
-function rotor(kit,[x,y,z],r,n,{chord,droop=0,side=0,hub=1,paint='#3b4044',tip='#b8a03a',thick=.12}){
+export function rotor(kit,[x,y,z],r,n,{chord,droop=0,side=0,hub=1,paint='#3b4044',tip='#b8a03a',thick=.12}){
   const stand=new T.Group(),turn=new T.Group(),put=(g,c)=>{const m=new T.Mesh(kit.own(g),tone(kit,c));m.castShadow=m.receiveShadow=true;turn.add(m)}
   for(let i=0;i<n;i++){
     const q=i/n*TAU+.3,arm=(a,b,w,t,c,sides=12)=>put(new T.CylinderGeometry(.5,.5,b-a,sides).scale(t,1,w).rotateY(side?.3:.12).translate(0,(a+b)/2,0).rotateZ(droop).rotateX(q),c)

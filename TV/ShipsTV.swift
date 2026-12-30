@@ -196,7 +196,7 @@ private struct ShipPage: View {
             let next=ship.land==true ? ShipStand(land:ship.id):ShipStand(ship.own==true ? "own-"+ship.id:ship.model)
             ready=false
             stand=nil
-            await next?.build(title:tr(ship.name),sub:ship.common==true ? ship.years(tr):ship.sort(tr)+" · "+ship.years(tr),year:ship.from)
+            await next?.build(title:tr(ship.name),sub:ship.common==true ? ship.years(tr):ship.sort(tr)+" · "+ship.years(tr),year:ship.from,battery:ship.battery)
             guard !Task.isCancelled else {return}
             stand=next
             ready=next?.parts != nil

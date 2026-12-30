@@ -22,11 +22,12 @@ function palette(kit){
 export const colour=(kit,name)=>palette(kit)[name]||kit.materials[name]
 /** A turned body along the aircraft: rows of [x, radius]. */
 export function turned(kit,rows,{y=0,z=0,material,sides=24,flat=1}){
+  if(kit.mounted)sides=Math.min(16,sides)
   const g=new T.LatheGeometry(rows.map(([x,r])=>new T.Vector2(Math.max(.0005,r),-x)),sides).rotateZ(-Math.PI/2).scale(1,flat,1)
   const [x0]=kit.at(0,0,0);material.side=T.DoubleSide
   return kit.add(g.translate(x0,y,z),material)
 }
-export const ball=(kit,x,y,z,[a,b,c],material,turn=0)=>kit.add(new T.SphereGeometry(1,16,12).scale(a,b,c).rotateZ(turn).translate(...kit.at(x,y,z)),material)
+export const ball=(kit,x,y,z,[a,b,c],material,turn=0)=>kit.add(new T.SphereGeometry(1,kit.mounted?8:16,kit.mounted?6:12).scale(a,b,c).rotateZ(turn).translate(...kit.at(x,y,z)),material)
 export const box=(kit,x,y,z,[l,h,w],material,turn=0,roll=0)=>kit.add(new T.BoxGeometry(l,h,w).rotateX(roll).rotateZ(turn).translate(...kit.at(x,y,z)),material)
 /** A flat sheet with a thickness through the corners given, for struts, doors and fins. */
 export function sheet(kit,corners,thick,material){
@@ -56,12 +57,14 @@ export function radial(kit,{x,y=0,z=0,r,rows=1,cylinders=9,deep=.55,lip=.045,nos
   for(let row=0;row<rows;row++)for(let i=0;i<cylinders;i++){
     const q=(i+row*.5)/cylinders*TAU,px=x+.17+row*.2,thick=Math.min(.105,big*Math.PI/cylinders*.36)
     rod([px,...off(q,r*.34)],[px,...off(q,big*.98)],thick*.72,c.fins,10)
+    if(kit.mounted)continue
     for(let k=0;k<9;k++){const from=lerp(r*.5,big*.94,k/8);rod([px,...off(q,from)],[px,...off(q,from+.007)],thick*(k>5?1.12:1),k>5?c.crank:c.fins,14)}
     // Rods to the valves and the lead to the plug
     for(const s of [-1,1]){rod([px-.1,...off(q+s*.05,r*.42)],[px-.075,...off(q+s*thick*.85/big,big*.93)],.011,c.metal,6);box(kit,px-.03,...off(q+s*thick*.7/big,big*.97),[.12,.05,.05],c.crank,0,q)}
     rod([px-.13,...off(q,r*.52)],[px-.05,...off(q,big*.8)],.006,c.brass,5)
   }
   turned(kit,[[x+.3,r*.44],[x+.12,r*.44],[x+.05,r*.38],[x+.02,r*.3],[x-nose*.35,r*.2],[x-nose*.62,.075],[x-shaft-nose*.4,.06]],{y,z,material:c.crank,sides:32})
+  if(kit.mounted)return
   kit.add(new T.TorusGeometry(r*.5,.016,8,40).rotateY(Math.PI/2).translate(...kit.at(x+.045,y,z)),c.brass)
   for(let i=0;i<cylinders;i++){const q=i/cylinders*TAU;rod([x+.03,...off(q,r*.35)],[x+.015,...off(q,r*.35)],.017,c.metal,6)}
 }
@@ -70,7 +73,7 @@ export function airscrew(kit,{x,y=0,z=0,r,blades=3,shape=[.055,.135,.105],spinne
   const c=palette(kit),wheel=new T.Group(),piece=(g,m)=>{const mesh=new T.Mesh(kit.own(stamped(g)),m);mesh.castShadow=mesh.receiveShadow=true;wheel.add(mesh)},skins=[kit.plain(paint,{roughness:.5}),kit.plain(tip)]
   const half=u=>r*.5*(u<.45?lerp(shape[0],shape[1],Math.sin(u/.45*Math.PI/2)):lerp(shape[1],shape[2],(u-.45)/.45))*Math.sqrt(Math.max(.03,1-Math.max(0,(u-.86)/.14)**2.4))
   function part(from,to,material){
-    const rows=10,n=14,pos=[],index=[]
+    const rows=kit.mounted?5:10,n=kit.mounted?6:14,pos=[],index=[]
     for(let k=0;k<=rows;k++){
       const u=lerp(from,to,k/rows),w=half(u),t=Math.max(.006,lerp(u<.18?.05:.032,.007,u)),a=1.02-u*.68
       for(let i=0;i<n;i++){const q=i/n*TAU,p=Math.cos(q)*w,o=Math.sin(q)*t*(Math.sin(q)>0?1:.45);pos.push(p*Math.sin(a)+o*Math.cos(a),u*r,p*Math.cos(a)-o*Math.sin(a))}
@@ -112,7 +115,7 @@ export function gills(kit,{x,y=0,z=0,r:[w,h],long=.2,open=.06,n=20,skip=[],mater
  * its outline, 0 to starboard, .5 on top, 1 to port. open: ranges of x without glass, for a gunner.
  */
 export function canopy(kit,{s,square=2.4,bars=[.2,.38,.62,.8],hoops,open=[],frame=.012,material}){
-  const {rod}=kit,paint=material||kit.materials.frame,n=24
+  const {rod}=kit,paint=material||kit.materials.frame,n=kit.mounted?8:24
   const edge=([x,w,h,y],u)=>{const q=u*Math.PI,m=Math.sin(q),c=Math.cos(q),e=2/square;return [x,y+h*Math.abs(m)**e,w*Math.sign(c)*Math.abs(c)**e]}
   for(let k=0;k<s.length-1;k++){
     if(open.some(([a,b])=>s[k][0]>=a-.001&&s[k+1][0]<=b+.001))continue
@@ -129,6 +132,7 @@ export function canopy(kit,{s,square=2.4,bars=[.2,.38,.62,.8],hoops,open=[],fram
 }
 /** Walls and floor of an open cockpit: x from and to, half width, height of the rim (or of its front and back) and of the floor. */
 export function tub(kit,[a,b,w,rims,floor],paint='zinc'){
+  if(kit.mounted)return
   const m=colour(kit,paint),[rim,back]=[rims].flat().length>1?rims:[rims,rims]
   for(const s of [1,-1])sheet(kit,[[a,rim,s*w],[b,back,s*w],[b,floor,s*w*.9],[a,floor,s*w*.9]],.02,m)
   for(const [x,top] of [[a,rim],[b,back]])sheet(kit,[[x,top,w],[x,top,-w],[x,floor,-w*.9],[x,floor,w*.9]],.02,m)
@@ -136,6 +140,7 @@ export function tub(kit,[a,b,w,rims,floor],paint='zinc'){
 }
 /** One of the crew from the seat up. way 1 looks forward, -1 aft. y is the height of the seat. */
 export function airman(kit,{x,y,way=1,vest=true,cap='leather',seat=true}){
+  if(kit.mounted)return
   const c=palette(kit),{rod}=kit,f=way
   if(seat){box(kit,x+f*.17,y+.32,0,[.04,.72,.42],c.crank,f*.12);box(kit,x-f*.02,y,0,[.4,.05,.42],c.crank)}
   ball(kit,x+f*.04,y+.3,0,[.15,.29,.2],vest?c.vest:c.suit);ball(kit,x+f*.05,y+.5,0,[.12,.1,.23],c.suit)
@@ -147,6 +152,7 @@ export function airman(kit,{x,y,way=1,vest=true,cap='leather',seat=true}){
 }
 /** Instrument panel with dials, stick and a sight on top. */
 export function board(kit,{x,y,w=.36,h=.34,stick=true}){
+  if(kit.mounted)return
   const c=palette(kit),{rod}=kit
   box(kit,x,y,0,[.03,h,w*2],kit.materials.black)
   for(let i=0;i<8;i++){const u=(i%4-1.5)*w*.44,v=(i>3?-.22:.2)*h;rod([x+.014,y+v,u],[x+.026,y+v,u],.042,c.metal,14);rod([x+.02,y+v,u],[x+.028,y+v,u],.036,kit.materials.dark,14)}
@@ -220,8 +226,9 @@ export function exhausts(kit,{x,y,z,n=6,step=.2,long=.16,r=.036,drop=.02,out=.07
 }
 /** A wheel. axle z rolls along the flight, axle y lies flat in its well. */
 export function wheel(kit,x,y,z,r,wide=.18,axle='z',fork=0){
+  if(kit.lowering&&z)return
   const c=palette(kit),turn=g=>axle==='y'?g.rotateX(Math.PI/2):g
-  kit.add(turn(new T.TorusGeometry(r-wide/2,wide/2,14,36)).translate(...kit.at(x,y,z)),c.tyre)
+  kit.add(turn(new T.TorusGeometry(r-wide/2,wide/2,kit.mounted?6:14,kit.mounted?14:36)).translate(...kit.at(x,y,z)),c.tyre)
   for(const [k,m] of [[r-wide*.42,c.metal],[r*.22,c.crank]])kit.add(turn(new T.CylinderGeometry(k,k,wide*(m===c.metal?.62:.9),24).rotateX(Math.PI/2)).translate(...kit.at(x,y,z)),m)
   if(fork)for(const s of [1,-1])kit.rod([x,y,z+s*wide*.75],[x-fork*.3,y+fork,z+s*wide*.55],.016,c.metal,8)
 }
@@ -256,7 +263,7 @@ export function torpedo(kit,{x,y,z=0,l,r,wood=false,nose}){
 /** A float with a keel and a step. s: rows of [x, half width, height of the deck, height of the chine, height of the keel]. over: another paint for all above the chine. */
 export function float(kit,{s,z=0,material,over,both=true}){
   const m=material||palette(kit).under,rows=[]
-  s.forEach((a,i)=>{const b=s[i+1];if(!b||b[0]-a[0]<.05)return rows.push(a);for(let k=0;k<6;k++)rows.push(a.map((v,j)=>{const q=k/6,p=s[i-1]||a,n=s[i+2]||b;if(!j)return lerp(v,b[0],q);const w=b[0]-a[0],m0=i&&a[0]-p[0]>.05?(b[j]-p[j])/(b[0]-p[0])*w:b[j]-v,m1=s[i+2]&&n[0]-b[0]>.05?(n[j]-v)/(n[0]-a[0])*w:b[j]-v;return (2*q**3-3*q*q+1)*v+(q**3-2*q*q+q)*m0+(-2*q**3+3*q*q)*b[j]+(q**3-q*q)*m1}))})
+  s.forEach((a,i)=>{const b=s[i+1];if(kit.mounted||!b||b[0]-a[0]<.05)return rows.push(a);for(let k=0;k<6;k++)rows.push(a.map((v,j)=>{const q=k/6,p=s[i-1]||a,n=s[i+2]||b;if(!j)return lerp(v,b[0],q);const w=b[0]-a[0],m0=i&&a[0]-p[0]>.05?(b[j]-p[j])/(b[0]-p[0])*w:b[j]-v,m1=s[i+2]&&n[0]-b[0]>.05?(n[j]-v)/(n[0]-a[0])*w:b[j]-v;return (2*q**3-3*q*q+1)*v+(q**3-2*q*q+q)*m0+(-2*q**3+3*q*q)*b[j]+(q**3-q*q)*m1}))})
   const shape=([x,w,top,chine,keel])=>[[0,top],[.45,top-(top-chine)*.06],[.8,top-(top-chine)*.3],[.97,top-(top-chine)*.65],[1,chine],[.55,lerp(chine,keel,.55)],[0,keel],[-.55,lerp(chine,keel,.55)],[-1,chine],[-.97,top-(top-chine)*.65],[-.8,top-(top-chine)*.3],[-.45,top-(top-chine)*.06]].map(([u,y])=>[x,y,u*w])
   const n=12,points=rows.flatMap(shape),index=[]
   for(let r=0;r<rows.length-1;r++)for(let i=0;i<n;i++){const j=(i+1)%n,a=r*n;index.push(a+i,a+j,a+n+j,a+i,a+n+j,a+n+i)}
@@ -289,7 +296,7 @@ export function pierced(kit,corners,{rows=3,n=16,r=.04,material,margin=.12}){
   const [a,b,c,d]=corners.map(p=>new T.Vector3(...p)),u=b.clone().sub(a),long=u.length();u.normalize()
   const w=d.clone().sub(a),v=w.clone().addScaledVector(u,-w.dot(u)),high=v.length();v.normalize()
   const flat=p=>{const q=p.clone().sub(a);return new T.Vector2(q.dot(u),q.dot(v))},shape=new T.Shape([a,b,c,d].map(flat)),[,,e,f]=[a,b,c,d].map(flat)
-  for(let j=0;j<rows;j++)for(let i=0;i<n;i++){const k=(j+.5+margin)/(rows+margin*2),left=f.x*k,right=lerp(long,e.x,k),hole=new T.Path();hole.absarc(lerp(left,right,(i+.5)/n),lerp(0,(e.y+f.y)/2,k),r,0,TAU,true);shape.holes.push(hole)}
+  if(!kit.mounted)for(let j=0;j<rows;j++)for(let i=0;i<n;i++){const k=(j+.5+margin)/(rows+margin*2),left=f.x*k,right=lerp(long,e.x,k),hole=new T.Path();hole.absarc(lerp(left,right,(i+.5)/n),lerp(0,(e.y+f.y)/2,k),r,0,TAU,true);shape.holes.push(hole)}
   const g=new T.ShapeGeometry(shape,5),p=g.attributes.position
   for(let i=0;i<p.count;i++){const q=a.clone().addScaledVector(u,p.getX(i)).addScaledVector(v,p.getY(i));p.setXYZ(i,...kit.at(...q.toArray()))}
   g.computeVertexNormals();material.side=T.DoubleSide

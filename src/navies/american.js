@@ -58,7 +58,7 @@ const connecticut06=baskets(at(pike,{L:139.1,B:23.4,guns:[...line('u12p',[[.2,7]
 const flat=(c,at,foot,top,n,l,w,arm)=>at===null?c:carrier(at===undefined?c:withTower(c,storeys(c.L,{at,foot,top,n,l,w,left:.84,over:.7,arm}))),wing=['f4f','sbd','tbf']
 // The Langley of 1922: a collier with a deck on girders and two funnels that swing outboard, on port
 const girders=(L,from,to,y,high,w,step=11)=>Array.from({length:Math.round((to-from)*L/step)+1},(_,i,k=Math.round((to-from)*L/step))=>from+(to-from)*i/k).flatMap((f,i,all)=>[[[f,w,y],[f,w*.96,high],.32,.28],...i?[[[all[i-1],w,y],[f,w*.96,high],.13,.13],[[all[i-1],w*.96,high-.4],[f,w*.96,high-.4],.2,.2]]:[]])
-const langley22=flat({L:165.2,B:19.9,paint:{...pre,flight:[.34,.27,.17]},island:0,rise:[1.4,.4],deck:[[0,8.4],[.13,6.4],[.72,8.4]],flight:{wing:['biplane'],from:.005,to:.99,high:16.6,wide:19.8,us:1,hangar:[.4,.41],lifts:[.425]},guns:both([.09,.93],6.4,9,'u5'),
+const langley22=flat({L:165.2,B:19.9,paint:{...pre,flight:[.34,.27,.17]},island:0,rise:[1.4,.4],deck:[[0,8.4],[.13,6.4],[.72,8.4]],flight:{wing:['aeromarine'],from:.005,to:.99,high:16.6,wide:19.8,us:1,hangar:[.4,.41],lifts:[.425]},guns:both([.09,.93],6.4,9,'u5'),
   houses:[[.05,.12,9,8.4,2.6],[.075,.1,15,11,2.4],[.73,.95,12,8.4,3]],bridge:undefined,funnels:[[.645,2,2,19,-12],[.706,2,2,19,-12]],masts:[],struts:girders(165.2,.14,.71,6.4,15.6,8.8),boats:[.76,.88,11.6]},null)
 x=on(6650,280)
 const ranger=flat({open:1,L:234.4,B:24.4,paint:sea,rise:[1,.2],clipper:3.4,deck:[[0,12.6],[.07,9.4]],island:13,flight:{wing,from:x(6480),to:x(400),high:17.1,wide:26.2,us:1,hangar:[.2,.95],lifts:[x(4140),x(3230),x(710)]},

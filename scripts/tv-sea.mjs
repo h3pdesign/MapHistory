@@ -462,15 +462,15 @@ float coat(int k,vec3 p){return ${coats.map((_,i)=>`k==${i}?coat${i}(p):`).join(
         ships:ships.map((s,i)=>{
           if(M.isSteel(s.kind)){
             const p=M.steelPoints(s.kind)
-            return {model:s.kind,steel:true,small:p.small,german:ensigns[s.army]!=='white',low:p.low,stands:!!s.stands,scale:1,army:s.army,look:0,big:false,schooner:false,hulk:false,wreck:false,bare:false,until:units[i][5]??null,since:s.since??null,masts:Array(7).fill(null),
+            return {battery:data.batteries?.[i],model:s.kind,steel:true,small:p.small,german:ensigns[s.army]!=='white',low:p.low,stands:!!s.stands,scale:1,army:s.army,look:0,big:false,schooner:false,hulk:false,wreck:false,bare:false,until:units[i][5]??null,since:s.since??null,masts:Array(7).fill(null),
               struck:null,blast:s.blast??null,sinking:s.sinking??null,fire:s.fire??null,lead:s.flag?+(s.flag==='Admiral'):null,colours:s.flag?flagName(flags[s.code]||'george'):0,label:[s.label,data.de?.[s.label]||s.label],
-              length:p.length,beam:p.beam,height:p.height,deck:p.deck,ports:[],tops:p.masts,ensign:p.ensign,flagSize:p.flag,staff:p.staff,jacks:p.jack,funnels:p.funnels,flight:p.flight,barrels:p.guns.map(g=>[g.x,g.y,g.z,g.dir,g.reach,g.out,g.size])}
+              length:p.length,beam:p.beam,height:p.height,deck:p.deck,ports:[],tops:p.masts,ensign:p.ensign,flagSize:p.flag,staff:p.staff,jacks:p.jack,funnels:p.funnels,flight:p.flight,barrels:p.guns.map(g=>[g.x,g.y,g.z,g.dir,g.reach,g.out,g.size,data.batteries?.[i]?.at?.(g)??g.size*.4])}
           }
           // A ship of oars or a galleon: when her sails are set, when she is held alongside another ship, and the flag that she shows.
           const oared=M.isOared(s.kind)?{oared:true,arms:M.armsOf(s.kind)==='side'?null:M.armsOf(s.kind),sailing:sailing[s.code]??sailing[s.army]??null,
             held:sea.grapples.filter(g=>g[2]===s.code||g[3]===s.code).map(g=>g.slice(0,2)),banner:ensign(banners[s.code]??ensigns[s.army]),own:flags[s.code]?flagName(flags[s.code]):null}:{}
           const p=M.pointsOf(M.formOf(s)),[model,scale]=M.modelOf[M.formOf(s)],m=s.masts
-          return {model:s.kind==='fort'?null:model,scale,army:s.army,look:M.lookOf[s.look]??0,big:s.kind>=50,schooner:s.kind==='schooner'||s.kind==='gunboat',hulk:!!s.hulk,wreck:!!s.wreck,bare:!!s.bare,until:units[i][5]??null,since:s.since??null,
+          return {battery:data.batteries?.[i],model:s.kind==='fort'?null:model,scale,army:s.army,look:M.lookOf[s.look]??0,big:s.kind>=50,schooner:s.kind==='schooner'||s.kind==='gunboat',hulk:!!s.hulk,wreck:!!s.wreck,bare:!!s.bare,until:units[i][5]??null,since:s.since??null,
             masts:['b','f','m','z','ft','mt','zt'].map(k=>m[k]??null),struck:s.struck??null,blast:s.blast??null,sinking:s.sinking??null,fire:s.fire??null,
             lead:s.flag?{Admiral:1,'Vice-Admiral':0,'Rear-Admiral':2}[s.flag]:null,colours:s.flag?flagName(flags[s.code]||'george'):0,label:[s.label,data.de?.[s.label]||s.label],
             length:p.length,beam:p.beam,height:p.height,deck:p.deck,ports:p.ports,tops:p.masts,ensign:p.ensign,staff:p.staff,jacks:p.jack,funnels:p.funnels,...oared,...oared.oared&&{sails:p.sails,oars:p.oars,ancient:p.ancient,bow:p.bow,tower:p.tower||null}}

@@ -1,5 +1,7 @@
 import {readdir,readFile,rm,writeFile} from 'node:fs/promises'
 import {join} from 'node:path'
+import {readFileSync} from 'node:fs'
+import {navalRegister} from './src/navalRegister.js'
 import {promisify} from 'node:util'
 import {gzip} from 'node:zlib'
 import {packable} from './src/files.js'
@@ -8,6 +10,7 @@ import {counts} from './scripts/counts.mjs'
 import {startTexts} from './scripts/start-texts.mjs'
 import {sharpPictures} from './scripts/sharp.mjs'
 
+const shipFile=name=>JSON.parse(readFileSync(new URL('./public/ships/'+name+'.json',import.meta.url),'utf8'))
 const pack=promisify(gzip)
 // Packs the data files in the build, so that the website stays under the 1 GB of GitHub Pages and the apps need less
 // space. public/ keeps the plain files. src/files.js unpacks them.
@@ -45,7 +48,7 @@ async function second(site,folder){
 }
 let out,media
 export default {
-  define:{__COUNTS__:JSON.stringify(counts()),__SHARP__:JSON.stringify(sharpPictures())},
+  define:{__NAVAL__:JSON.stringify(navalRegister(shipFile('index'),shipFile('details'))),__COUNTS__:JSON.stringify(counts()),__SHARP__:JSON.stringify(sharpPictures())},
   plugins:[{
     name:'start-texts',
     resolveId:id=>id==='virtual:start-texts'?'\0start-texts':undefined,

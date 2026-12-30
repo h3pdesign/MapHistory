@@ -685,3 +685,136 @@ function zero({span,tip,round,paint,signs,seed,blades,late}){
     },draw:lining
   }
 }
+
+// Embarked aircraft. Principal dimensions follow navalPlaneData, smaller contours
+// are reconstructions. The Royal Navy used versions of the US carrier aircraft.
+for(const [id,base] of [['martlet','f4f'],['hellcat','f6f'],['avenger','tbf']]){
+  const original=navalPlaneForms[base]
+  navalPlaneForms[id]={...original,paint:{top:['#455551','#394249'],frame:'#455551',under:'#b3beb2',spinner:'#26292a',pattern:'bands',limit:-.32},
+    signs:{kind:'raf',day:true,wing:original.signs.wing,body:original.signs.body}}
+}
+
+// A lower wing with interplane struts, crossed flying wires and a cabane.
+function lowerDeck(kit,x,chord,span,y,stations){
+  const [,[u,a,b,h]]=kit.form.wing,skin=colour(kit,'skin')
+  for(const s of [-1,1]){
+    kit.skin(...kit.blade([[0,x,chord,y,.11],[.65,x,chord,y,.11],[span,x,chord,y+.14,.105]],{round:.38,side:s}),true,true)
+    for(const f of [.18,.76]){
+      const top=a+f*b,bottom=x+f*chord
+      strut(kit,[bottom,.32,s*.32],[top,h,s*u],.08,.04,skin)
+      let last=u
+      for(const z of stations){
+        const low=y+.14*z/span,high=h+.12*(z-u)/(span-u)
+        strut(kit,[bottom,low,s*z],[top,high,s*z],.1,.04,skin)
+        wires(kit,[[top,high,s*z],[bottom,y+.14*last/span,s*last]],[[bottom,low,s*z],[top,h,s*last]])
+        last=z
+      }
+    }
+  }
+}
+function pontoon(kit,z,x,y,l,w){
+  const s=[[0,.06,.12,.02,-.04],[.08,.72,.08,-.42,-.8],[.27,1,0,-.8,-1.27],[.53,1,0,-.9,-1.5],[.532,.99,0,-.72,-1.14],[.8,.61,.09,-.42,-.61],[1,.08,.23,-.16,-.19]]
+  float(kit,{z,over:colour(kit,'skin'),s:s.map(([u,r,a,b,c])=>[x+l*u,w*r,y+w*a,y+w*b,y+w*c])})
+}
+const fabric={top:['#b8a37a'],under:'#d3c298',frame:'#715334',spinner:'#725337'}
+const fabricWing=(x,w,span)=>({ribs:[[[x,x+w,.45],[x,x+w,span-.34],Math.round(span*4)]],cuts:[[[x+w,span*.52],[x+w*.74,span*.52],[x+w*.74,span-.2]]]})
+navalPlaneForms.seagull={
+  L:9.58,span:10.97,scale:165,low:-2.7,high:2.5,around:48,round:.5,open:true,seed:319,paint:blue42,
+  body:[[.93,.48,.48,0],[1,.63,.63,0],[1.35,.67,.67,0],[1.95,.62,.65,0],[2.5,.57,.67,0],[3.6,.52,.65,0],[5.2,.43,.57,.03],[7,.31,.4,.1],[8.65,.15,.23,.19],[9.55,.025,.05,.22]],
+  wing:[[0,2.03,1.98,1.28],[.8,2.03,1.98,1.28],[5.485,2.03,1.9,1.4]],holes:[[2.83,5.23,.43,1.3,-.32,.32]],
+  tail:[[0,7.83,1.64,.27],[.65,7.85,1.56,.27],[2.05,8.35,.92,.3]],fins:[{s:[[.15,7.14,2.43,0],[.7,7.65,1.87,0],[1.64,8.28,1.13,0],[1.92,8.57,.65,0]]}],
+  plan:fabricWing(2.03,1.98,5.485),second:{plan:fabricWing(2.55,1.74,4.7)},profile:{lines:[1.9,2.5,5.4,6.6,7.8].map(x=>[[x,-.66],[x,.63]])},
+  signs:{kind:'star',wing:[4.35,.5,.61],body:[6.23,.09,.38],letters:[letters('NAVY',8.85,.89,.12)]},
+  extra(kit){
+    radial(kit,{x:.92,r:.49,cylinders:9,shaft:.09});airscrew(kit,{x:.72,r:1.35,blades:2,spinner:null})
+    lowerDeck(kit,2.55,1.74,4.7,-.51,[3.64])
+    tub(kit,[2.8,5.3,.32,[.45,.45],-.45]);airman(kit,{x:3.34,y:-.04});airman(kit,{x:4.7,y:-.05,way:-1})
+    canopy(kit,{s:[[2.55,.19,.09,.55],[2.97,.35,.57,.44],[3.55,.36,.61,.44],[4.83,.34,.53,.42],[5.48,.21,.17,.48]],bars:[.14,.28,.48,.63,.79],frame:.018})
+    flexible(kit,{x:5.18,y:.55,guns:1,rise:.16})
+    pontoon(kit,0,0,-1.39,7.34,.5);pontoon(kit,3.98,2.38,-1.29,2.39,.24)
+    for(const s of [-1,1]){
+      const skin=colour(kit,'skin')
+      for(const x of [2.78,4.04]){
+        strut(kit,[x,-.48,s*.29],[x-.35,-1.42,s*.2],.14,.065,skin)
+        strut(kit,[x,-.41,s*3.98],[x,-1.32,s*3.98],.11,.04,skin)
+      }
+      strut(kit,[4.1,-.54,s*1.28],[2.5,-1.43,s*.22],.105,.05,skin)
+    }
+    strut(kit,[6.7,-.22,0],[6.4,-1.39,0],.28,.074,colour(kit,'skin'))
+  },draw:lining
+}
+navalPlaneForms.aeromarine={
+  L:9.27,span:14.33,scale:145,low:-1.9,high:2.4,around:36,square:3.7,round:.35,seed:321,paint:{...fabric,top:['#adb2ad'],under:'#d3d5ca'},
+  body:[[.25,.25,.33,0],[.65,.41,.42,0],[1.55,.44,.47,0],[2.6,.45,.53,0],[4.4,.4,.46,.02],[6,.26,.33,.06],[8.8,.07,.13,.14],[9.12,.025,.05,.15]],
+  wing:[[0,1.85,1.65,1.19],[.71,1.85,1.65,1.19],[7.165,1.85,1.62,1.31]],holes:[2.64,3.72].map(x=>[x,x+.72,.33,1,-.27,.27]),
+  tail:[[0,7.58,1.66,.19],[.6,7.72,1.45,.19],[2.12,8.2,.82,.19]],fins:[{s:[[.12,7.12,2.14,0],[.61,7.85,1.37,0],[1.37,8.41,.7,0]]}],
+  plan:fabricWing(1.85,1.65,7.16),second:{plan:fabricWing(2.08,1.65,5.68)},signs:{kind:'star',wing:[5.6,.52,.62],body:[5.33,.06,.28]},
+  extra(kit){
+    lowerDeck(kit,2.08,1.65,5.68,-.46,[2.62,4.82])
+    airscrew(kit,{x:.15,r:1.22,blades:2,spinner:null,paint:'#8a5d37',tip:'#c19961'})
+    const wood=kit.plain('#775131')
+    for(const x of [2.64,3.72]){tub(kit,[x,x+.72,.27,[.38,.38],-.36]);airman(kit,{x:x+.43,y:-.04,vest:false})}
+    for(const s of [-1,1]){
+      for(let j=0;j<4;j++)box(kit,.6+j*.22,.38,s*.31,[.15,.24,.14],colour(kit,'crank'))
+      for(const x of [1.71,3.21])strut(kit,[x,-.31,s*.36],[2.04,-1.21,s*.81],.09,.05,wood)
+      wheel(kit,2.04,-1.21,s*.85,.35,.11)
+      kit.rod([7.47,-.15,s*.14],[9.07,-.5,0],.022,wood,7)
+    }
+    kit.rod([2.04,-1.21,-.85],[2.04,-1.21,.85],.042,wood,9)
+    kit.rod([8.19,-.04,0],[8.61,-.58,0],.054,wood,9)
+  },draw:lining
+}
+navalPlaneForms.farman={
+  L:10.14,span:15.5,scale:135,low:-2.3,high:2.1,around:36,square:3,round:.33,seed:322,paint:fabric,
+  // Just the crew nacelle. The tail is carried by two open, wire-braced booms.
+  body:[[.34,.12,.17,.07],[.6,.39,.39,.03],[1.2,.43,.45,0],[2.5,.4,.42,0],[3.1,.32,.3,.04],[3.61,.14,.21,.08]],
+  holes:[[.81,2.52,.23,1,-.29,.29]],wing:[[0,2.02,1.66,1.37],[.79,2.02,1.66,1.37],[7.75,2.02,1.66,1.49]],
+  tail:[[0,8.52,1.57,.79],[.85,8.52,1.57,.79],[2.05,8.66,1.29,.79]],fins:[{z:1.04,s:[[-.18,9.23,.86,0],[.71,9.21,.93,0],[1.53,9.38,.69,0]],round:.27}],
+  plan:fabricWing(2.02,1.66,7.75),second:{plan:fabricWing(2.02,1.66,5.55)},signs:{kind:'sun',wing:[6.05,.5,.61]},
+  extra(kit){
+    lowerDeck(kit,2.02,1.66,5.55,-.38,[1.75,3.34,5.08])
+    tub(kit,[.81,2.52,.29,[.32,.32],-.35]);for(const x of [1.32,2.18])airman(kit,{x,y:-.18,vest:false})
+    airscrew(kit,{x:3.88,y:.14,r:1.26,blades:2,spinner:null,spin:-1,paint:'#8a5d37',tip:'#c19961'})
+    const wood=kit.plain('#816045')
+    pontoon(kit,1.18,0,-1.47,5.43,.37)
+    for(const s of [-1,1]){
+      const z=1.64*s
+      for(const x of [2.23,3.44])strut(kit,[x,-.38,s*1.18],[x,-1.48,s*1.18],.11,.05,wood)
+      for(let i=0;i<4;i++)box(kit,2.91+i*.18,.28,s*.21,[.12,.36,.15],colour(kit,'crank'))
+      const p=(u,v)=>[3.4+5.88*u,(v?1.38:-.34)*(1-u)+.79*u,z*(1-u)+1.04*s*u]
+      for(const v of [0,1])kit.rod(p(0,v),p(1,v),.032,wood,7)
+      for(let i=0;i<4;i++){
+        const a=i/4,b=a+.25
+        kit.rod(p(a,0),p(a,1),.027,wood,7);wires(kit,[p(a,0),p(b,1)],[p(a,1),p(b,0)])
+      }
+    }
+  },draw:lining
+}
+navalPlaneForms.emily={
+  L:28.13,span:38,scale:82,low:-2.9,high:7.3,around:60,square:2.5,round:1.02,seed:326,
+  paint:{top:['#314a3e'],frame:'#314a3e',under:'#b5bcb9',spinner:'#573e31',limit:-.92},
+  body:[[.09,.12,.4,.22],[.47,.56,.97,.19],[1.4,1.07,1.47,.06],[3.65,1.34,1.93,.03],[6.5,1.41,2.13,.09],[11.4,1.45,2.14,.12],[12.15,1.41,2.06,.16],[12.25,1.39,1.87,.32],[16,1.09,1.49,.64],[20,.72,1.03,1.1],[24,.53,.73,1.48],[27.52,.48,.54,1.72],[28.13,.03,.08,1.73]],
+  wing:[[0,7.78,4.95,1.96],[4.67,7.78,4.95,1.96],[9.6,8.08,4.19,2.16],[19,9.47,1.88,2.72]],
+  tail:[[0,22.58,3.7,2.62],[1.7,22.8,3.36,2.62],[6.39,24.07,1.65,2.92]],fins:[{round:.61,s:[[1.6,20.8,6.41,0],[2.6,21.5,5.14,0],[5.81,24.23,2.27,0],[6.79,24.98,1.43,0]]}],
+  signs:{kind:'sunRim',wing:[14,.47,1.23],body:[16.94,.76,.98]},
+  plan:{cuts:[[[12.44,2],[11.27,2],[10.78,17.92],[11.4,17.92]]],lines:[[[8.47,4],[10,18.3]],[[11.1,3],[10.62,17.7]]]},
+  profile:{lines:[3.2,6.3,8.3,12,16,19,21].map(x=>[[x,2],[x,-1.9]]),cuts:[[[25.7,2.7],[25.7,6.71]]]},
+  extra(kit){
+    const skin=colour(kit,'skin'),glass=kit.plain('#374c59')
+    canopy(kit,{s:[[2.86,.42,.12,1.86],[3.65,1.06,.72,1.77],[4.59,1.08,.76,1.81],[5.82,.81,.21,2.01]],frame:.041})
+    pontoon(kit,14.2,8.39,-1.37,5.61,.45)
+    for(const s of [-1,1]){
+      for(const [x,y,z] of [[6.05,1.93,4.65],[6.53,2.13,9.51]]){
+        turned(kit,[[x,.64],[x+.19,.79],[x+1.47,.82],[x+2.7,.74],[x+5,.44],[x+6.19,.04]],{y,z:s*z,material:skin})
+        radial(kit,{x,y,z:s*z,r:.6,rows:2,cylinders:7,shaft:.22})
+        airscrew(kit,{x:x-.34,y,z:s*z,r:1.95,blades:4,spinner:[.32,.56]})
+      }
+      for(const x of [9.58,10.96])for(const offset of [-.54,.54])strut(kit,[x,2.38,s*(14.2+offset)],[x,-1.41,s*14.2],.2,.09,skin)
+      for(let i=0;i<8;i++)ball(kit,4.2+i*1.23,.42,s*(i<2?1.34:1.42),[.16,.16,.045],glass)
+      ball(kit,14.29,.99,s*1.22,[.95,.58,.52],glass)
+      kit.rod([1.54,-.58,s*.98],[11.96,-1.15,s*1.23],.072,colour(kit,'under'),8)
+    }
+    for(const [x,y] of [[.64,.74],[11.47,2.38],[27.43,1.81]])ball(kit,x,y,0,[.61,.55,.57],glass)
+    strut(kit,[5.8,2,0],[6.1,3.52,0],.19,.08,skin);wires(kit,[[6.1,3.52,0],[25.1,6.66,0]])
+  },draw:lining
+}

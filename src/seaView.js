@@ -13,6 +13,8 @@ import {planeLength as planeSize} from './aircraft.js'
 import {seaLand,shoalsOf} from './seaLand.js'
 import {wakeTrails} from './seaWake.js'
 import {gulls,wreckage} from './seaLife.js'
+/* global __NAVAL__ */
+import {fleetBatteries} from './navalGuns.js'
 import {motorOf,battleDrive} from './motors.js'
 
 // The sea battle in 3D. Everything about one battle comes from data.sea, see docs/battles.md.
@@ -396,7 +398,7 @@ function lanterns(scene,light,most){
 
 /**
  * @param host element that gets the canvas
- * @param options data of the battle, fleet from fleetOf(), time() in phases, playing(), changed() after a new picture, boom(distance, whether something blows up, {cal,count,over} of the guns) and engine(place, id, drive, metres, pan, tune) for sound
+ * @param options data of the battle, fleet from fleetOf(), time() in phases, playing(), changed() after a new picture, boom(distance, whether something blows up, {cal,gun,bores,count,over} of the guns) and engine(place, id, drive, metres, pan, tune) for sound
  */
 export function seaView(host,{data,year,fleet,time,playing,changed,free,boom,engine}){
   const {sea,units,barrages}=data,{ships}=sea,scenes=sea.scenes,metres=scenes?1:sea.metres,height=scenes?1200:data.plan.height
@@ -421,6 +423,12 @@ export function seaView(host,{data,year,fleet,time,playing,changed,free,boom,eng
   const oared=ships.map(s=>isOared(s.kind)),arms=ships.map(s=>armsOf(s.kind)),arrows=arms.some(a=>a==='arrows'||a==='shot')&&seaArrows(scene,light,phone?1500:4000)
   const metal=ships.map(s=>isSteel(s.kind)),steel=metal.some(Boolean)&&steelYard(scene,light,sea.planes?Math.max(ships.length,40):ships.length,yard.view,yard.shadowView),beams=steel&&searchlights(scene,light)
   const parts=ships.map((s,i)=>metal[i]?steelPoints(s.kind):pointsOf(formOf(s)))
+  const batteries=fleetBatteries(data,year,typeof __NAVAL__==='undefined'?undefined:__NAVAL__)
+  function report(i,far,count,over){
+    const {cal,gun}=batteries[i]
+    // Sample all decks even when only a few shots can be heard.
+    boom?.(far,false,{cal,gun:gun&&(k=>gun(k/Math.max(1,count-1))),count,over})
+  }
   // Aircraft, in battles that play in scenes
   const air=sea.planes&&airWing(sea.planes,{points:code=>parts[fleet.index[code]],seconds:k=>scenes[k][2]*60,place:(code,t)=>{const at=fleet.at(t)[fleet.index[code]];if(!at)return null;const [x,z]=world(at.x,at.y);return {x,z,h:at.h}}})
   // What the fleets fly, and what happens when: phases, or never.
@@ -538,7 +546,7 @@ export function seaView(host,{data,year,fleet,time,playing,changed,free,boom,eng
       for(let j=0;j<4;j++)smoke.puff(puff.splash,q,[Math.random()-.5,6+j*2.3+Math.random()*1.5,Math.random()-.5],late,2.2,.8,2.5-j*.35)
     }
     if(gap<260&&far<650)splinters(b,dx/gap,dz/gap,when+.35+gap/300,phone?2:4)
-    if(sound)boom?.(far,false,{cal:clamp(p.length/350,.07,.17),count:Math.min(4,count),over:1.6})
+    if(sound)report(g.a,far,Math.min(4,count),1.6)
   }
   // Ships of oars: arrows and javelins, fire pots where the battle has them, arquebuses, or the guns over the bow of a galley.
   function missiles(g,a,b,gap,when,eye,sound){
@@ -552,7 +560,7 @@ export function seaView(host,{data,year,fleet,time,playing,changed,free,boom,eng
           smoke.puff(puff.flash,out,ahead.map(v=>v*7),late,.2,.7,3.2);smoke.puff(puff.smoke,out,ahead.map(v=>v*(13+Math.random()*7)),late,16+Math.random()*12,1.4,9+Math.random()*8)
         }
         if(gap>60)for(let j=0;j<4;j++)smoke.puff(puff.splash,[b.x+(Math.random()-.5)*30,.3,b.z+(Math.random()-.5)*30],[0,8+j*2.5,0],when+1.1,2.2,.5,1.6-j*.3)
-        if(sound)boom?.(far,false,{cal:.13,count:Math.min(3,count),over:count*.12})
+        if(sound)report(g.a,far,Math.min(3,count),count*.12)
         if(kind==='bow'&&gap>90)return
       }else if(kind==='all')return
     }
@@ -627,7 +635,17 @@ export function seaView(host,{data,year,fleet,time,playing,changed,free,boom,eng
       }
       if(Math.random()<.16){const at=local(b,[(Math.random()-.5)*q.length*.6,q.deck+2,(Math.random()-.5)*q.beam*.5]);smoke.puff(puff.flash,at,[0,6,0],when+2.3,.5,4,24*size);for(let j=0;j<8;j++)smoke.puff(j%2?chip:puff.ember,at,[(Math.random()-.5)*26,8+Math.random()*20,(Math.random()-.5)*26],when+2.3,2+Math.random()*1.5,.5*size,.4*size);for(let j=0;j<3;j++)smoke.puff(puff.dark+glow(.4),at,[go[0]*4,9+j*4,go[2]*4],when+2.35,7+Math.random()*4,4,20*size)}
     }
-    if(sound)boom?.(far*.6,false,{cal:clamp(big*.42,.05,.46),count:clamp(bearing.length,1,4),over:.35})
+    if(sound&&bearing.length){
+      const {at,gun}=batteries[g.a]
+      if(gun)report(g.a,far*.6,Math.min(bearing.length,4),.35)
+      else{
+        const mounts=bearing.map(at).filter(Boolean).sort((a,b)=>b-a)
+        if(!mounts.length)return
+        // Keep the main and secondary batteries in the mix even when the salvo is capped at four reports.
+        const last=mounts.length-1,bores=last<4?mounts:[0,1,2,3].map(k=>mounts[Math.round(k*last/3)])
+        boom?.(far*.6,false,{cal:bores[0],bores,count:bores.length,over:.35})
+      }
+    }
   }
   // Smoke from the funnels: thick from coal, thin where sea.oil is set
   function steam(t,from,to,eye){

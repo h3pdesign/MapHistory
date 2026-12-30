@@ -27,3 +27,11 @@ export const rows=[
       'Ein großes Jagdflugzeug als Gegenstück zu den amerikanischen F-14 und F-15, bei dem Rumpf und Flügel ineinander übergehen. Der erste Prototyp, die T-10, flog am 20. Mai 1977; ein zweiter ging am 7. Mai 1978 bei einem tödlichen Absturz verloren. Der Serienbau begann 1982, offiziell eingeführt wurde das Muster im Juni 1985. China baute es in Lizenz als F-11. Aus ihm entstanden die Su-33 für Flugzeugträger, die Su-30 und die Su-35.'],
     links:[factory(71),[at,'https://www.airforce-technology.com/projects/su27/']],motor:['jet',2,u,u,u,u,1500,'Saturn AL-31F']}
 ]
+
+rows.push(
+  {id:'su33',name:['Sukhoi Su-33','Suchoi Su-33'],c:'russia',a:'ä',kind:'naval',role:['Carrier fighter','Trägerjäger'],since:1998,crew:1,span:14.7,length:21.19,engine:'2 × AL-31F',
+    text:['The Su-33 flew from Admiral Kuznetsov before formally entering service in 1998. Small foreplanes distinguish it from the original Su-27. The outer wings folded to save deck space.','Die Su-33 flog schon vor ihrer offiziellen Einführung 1998 von der Admiral Kusnezow. Kleine Vorflügel unterscheiden sie von der ursprünglichen Su-27. Die Außenflügel ließen sich platzsparend hochklappen.'],
+    links:[['DVIDS. Su-33','https://www.dvidshub.net/image/9065055/su-33-back'],['US Army ODIN. Su-33','https://odin.t2com.army.mil/WEG/Asset/Su-33_%28Flanker-D%29_Russian_Carrier-Based_Air_Superiority_Fighter']],motor:['jet',2,u,u,u,u,1500,'AL-31F']},
+  {id:'yak38',name:['Yakovlev Yak-38','Jakowlew Jak-38'],c:'russia',a:'ç',kind:'naval',role:['Vertical take-off attack aircraft','Senkrecht startendes Erdkampfflugzeug'],since:1976,crew:1,span:7.32,length:15.5,engine:['One main engine and two lift jets','Ein Haupttriebwerk und zwei Hubtriebwerke'],
+    text:['The Yak-38 flew from the Kiev class. Two lift engines behind the cockpit worked with the swivelling nozzles of the main engine for vertical take-off and landing.','Die Jak-38 flog von Schiffen der Kiew-Klasse. Für senkrechte Starts und Landungen arbeiteten zwei Hubtriebwerke hinter dem Cockpit mit den schwenkbaren Düsen des Haupttriebwerks zusammen.'],
+    links:[['Aerospaceweb. Yak-38','https://aerospaceweb.org/aircraft/fighter/yak38/'],['Federation of American Scientists. Yak-38','https://man.fas.org/dod-101/sys/ac/row/yak-38.htm']],motor:['jet',1,u,u,u,u,0,'Tumansky R-27V-300']})

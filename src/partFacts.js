@@ -6,7 +6,7 @@ import {airFacts} from './airRegister.js'
 import {carFacts} from './cars/data.js'
 import {trainFacts} from './trains/data.js'
 
-// What is known about one part of a model of src/compareData.js. It comes from the registers. Nothing is added here.
+// What is known about one part of a model of src/compareData.js. Register facts and measurements from the highlighted model are labelled separately.
 const stored={tubes:'torpedo',torpedo:'torpedo',bomb:'bomb',charges:'mine',mines:'mine',rocket:'rocket',rockets:'rocket',missiles:'rocket'}
 // Which facts of the register belong to which part or family of parts.
 const wanted={
@@ -24,7 +24,7 @@ const only=(facts,keys)=>({facts:Object.fromEntries(keys.filter(k=>facts[k]!==un
 // Calibres in cm of the light guns that the British named by the weight of the shot
 const pounders={1:3.7,2:4,3:4.7,6:5.7,12:7.6,14:7.6}
 /** The guns of a ship that a part can belong to: for a gun of steel those of the nearest calibre, for cannon all of them. */
-export function armsOf(list,kind,{cm,barrels}={}){
+export function armsOf(list,kind,{cm,barrels,bore}={}){
   if(kind==='tubes')return list.filter(w=>/ tt$/.test(w))
   if(kind==='ram')return list.filter(w=>w==='ram')
   if(kind==='mines')return list.filter(w=>/ mines$/.test(w))
@@ -34,12 +34,12 @@ export function armsOf(list,kind,{cm,barrels}={}){
   if(['cannon','gunport'].includes(kind)&&shot.length)return shot.map(g=>g.w)
   if(!cm)return kind==='mg'?[]:guns.map(g=>g.w)
   // Guns of 2 cm have barrels of 3 cm in the models, so that they can be seen.
-  if(cm>2&&cm<3)cm=2
+  if(!bore&&cm>2&&cm<3)cm=2
   // The barrels of the models are thicker or thinner than the calibre, so the nearest one counts, if it is near enough. A turret looks for the guns in turrets first.
   const off=g=>Math.abs(Math.log((g.scale==='steel'?g.value:pounders[g.value]||1e3)/cm))
   const far=g=>off(g)+(/\dt\d/.test(g.w)===(kind==='turret'||barrels>1)?0:.15)-(barrels&&new RegExp(`t${barrels}\\b`).test(g.w)||kind==='casemate'&&/ c$/.test(g.w)?.08:0)
   const best=guns.sort((a,b)=>far(a)-far(b))[0]
-  return best&&off(best)<.5?[best.w]:[]
+  return best&&off(best)<(bore?.035:.5)?[best.w]:[]
 }
 /** Rows of a name and a text, and links to the shells, torpedoes and bombs: {rows,links:[[name,address]]}. */
 export function partFacts(entry,mark,t,number){
@@ -52,6 +52,25 @@ export function partFacts(entry,mark,t,number){
       const [n,what,where]=gunWords(w,t,number),{value,scale}=gunBand(w)||{}
       rows.push(['',[n&&(/^\d+$/.test(n)?number(+n)+' ×':n),what+(where?', '+where:'')].filter(Boolean).join(' ')])
       if(scale==='steel')ordnance.filter(o=>o.facts.mm&&Math.abs(o.facts.mm/value/10-1)<.03&&ordnanceOf(entry.ship,[w],entry.ship.type).includes(o)).forEach(link)
+    }
+    if(mark?.bore){
+      const size=number(mark.bore)+' mm'
+      rows.push([t('Model mount','Modelllafette'),[mark.weapon,number(mark.barrels)+' × '+size].filter(Boolean).join(' · ')])
+      if(mark.mounts)rows.push([t('Mounts shown on model','Lafetten am Modell'),number(mark.mounts)])
+    }else if(mark?.barrels&&family==='gun'){
+      rows.push([t('Barrels per mount','Rohre je Lafette'),number(mark.barrels)])
+    }
+    const box=mark?.extent
+    if(box&&kind!=='hull'){
+      const {x,z,l,w,h}=box
+      if(entry.size.l){
+        const along=x/entry.size.l
+        const place=l>.45*entry.size.l?t('Along the deck','Entlang des Decks'):along>.16?t('Forward','Vorschiff'):along<-.16?t('Aft','Achterschiff'):t('Amidships','Mittschiffs')
+        const side=Math.abs(z)>w/2+.05?(z>0?t('starboard','Steuerbord'):t('port','Backbord')):''
+        rows.push([mark.mounts>1?t('Mount location','Position der Lafette'):t('On the model','Am Modell'),[place,side].filter(Boolean).join(', ')])
+      }
+      const longest=Math.max(l,w,h)
+      if(longest>=.1)rows.push([mark.mounts>1?t('One mount (L × W × H)','Eine Lafette (L × B × H)'):t('Highlighted area (L × W × H)','Markierter Bereich (L × B × H)'),[l,w,h].map(d=>d<.01?'<'+number(.01):number(d)).join(' × ')+' m'])
     }
     if(mine.length&&['cannon','gunport'].includes(kind))ordnanceOf(entry.ship,list,entry.ship.type).filter(o=>o.k==='shell').forEach(link)
     if(stored[kind])ordnanceOf(entry.ship,list,entry.ship.type).filter(o=>o.k===stored[kind]).forEach(link)

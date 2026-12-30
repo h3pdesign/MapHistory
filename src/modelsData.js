@@ -15,6 +15,13 @@ export const craft=[
 const fighter=['Fighter','Jagdflugzeug'],dive=['Dive bomber','Sturzkampfbomber'],torpedo=['Torpedo bomber','Torpedobomber']
 /** The models of src/aircraft.js, with the battle in which they fly or stand on their ships. */
 export const navalPlanes=[
+  ['seagull',['Curtiss SOC Seagull'],['Catapult scout','Katapultaufklärer'],'usa'],
+  ['emily',['Kawanishi H8K2 (Emily)'],['Long-range flying boat','Langstreckenflugboot'],'japan'],
+  ['farman',['Maurice Farman'],['Twin-float reconnaissance aircraft','Aufklärer mit Doppelschwimmern'],'japan'],
+  ['aeromarine',['Aeromarine 39B'],['Carrier trials trainer','Schulflugzeug für Trägerversuche'],'usa'],
+  ['martlet',['Grumman Martlet II'],fighter,'britain'],
+  ['hellcat',['Grumman Hellcat I'],fighter,'britain'],
+  ['avenger',['Grumman Tarpon I (Avenger)'],torpedo,'britain'],
   ['f4f',['Grumman F4F Wildcat'],fighter,'usa','midway'],['f6f',['Grumman F6F Hellcat'],fighter,'usa','leyte'],['sbd',['Douglas SBD Dauntless'],dive,'usa','midway'],['sb2c',['Curtiss SB2C Helldiver'],dive,'usa','leyte'],
   ['tbd',['Douglas TBD Devastator'],torpedo,'usa','midway'],['tbf',['Grumman TBF Avenger'],torpedo,'usa','midway'],['b26',['Martin B-26 Marauder'],['Medium bomber','Mittlerer Bomber'],'usa','midway'],
   ['zero',['Mitsubishi A6M2 Zero'],fighter,'japan','midway'],['zero44',['Mitsubishi A6M5 Zero'],fighter,'japan','leyte'],['val',['Aichi D3A (Val)'],dive,'japan','midway'],['judy',['Yokosuka D4Y (Judy)'],dive,'japan','leyte'],['kate',['Nakajima B5N (Kate)'],torpedo,'japan','midway'],

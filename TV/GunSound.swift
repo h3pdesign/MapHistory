@@ -25,11 +25,38 @@ import QuartzCore
 final class GunSound {
     static let shared=GunSound()
     /// What a ship lets hear. The calibre is in metres, the shots come over some seconds.
-    enum Shot {case guns(cal:Double,count:Int,over:Double),muskets,blast}
-    private struct Key:Hashable,Sendable {let cal,far:Int;let black:Bool}
+    enum Shot {case guns(cal:Double,count:Int,over:Double,model:String?=nil,naval:Bool=false,battery:Battery?=nil,bores:[Double]=[]),muskets,blast}
+    struct Gun:Hashable,Codable,Sendable {let pounds:Double;let make,lock:String}
+    struct Battery:Equatable,Decodable,Sendable {
+        let cal:Double?
+        let guns:[Gun]?
+        let sizes:[Double]?
+        func gun(_ index:Int,_ count:Int)->Gun? {
+            guard let guns,!guns.isEmpty else {return nil}
+            return guns[min(guns.count-1,(2*index+1)*guns.count/(2*max(1,count)))]
+        }
+        func bore(_ drawn:Double,_ largest:Double)->Double {
+            guard let sizes,let main=sizes.max() else {return drawn}
+            if drawn==largest {return main}
+            let near=sizes.min { abs($0-drawn)<abs($1-drawn) } ?? drawn
+            return abs(near-drawn)<drawn*0.25 ? near:drawn
+        }
+    }
+    private struct Key:Hashable,Encodable,Sendable {
+        let cal:Double
+        let model,arm:String?
+        let gun:Gun?
+        let black,naval:Bool
+        let tankSpeed:Double?
+        let far:Int
+    }
+    @ObservationIgnored private var order:[Key]=[]
+    @ObservationIgnored private var pending:[Key:[(AVAudioPCMBuffer)->Void]]=[:]
+    @ObservationIgnored private var session=0
+    @ObservationIgnored private var makingRattles=false
     private static let key="gunSoundOn"
-    private nonisolated static let rate=44100.0
-    private nonisolated static let calibres=[0.015,0.05,0.08,0.12,0.16,0.22,0.32,0.42],reaches=[100.0,300,700,1800]
+    private nonisolated static let rate=32000.0
+    private nonisolated static let reaches=[0.0,100,300,700,1800]
     private(set) var on=UserDefaults.standard.object(forKey:key)==nil || UserDefaults.standard.bool(forKey:key)
     /// The year of the battle. Black powder pushes more than it cracks.
     @ObservationIgnored private var black=true
@@ -72,14 +99,15 @@ final class GunSound {
         Task {howls=await Task.detached { (0..<3).map { _ in Self.howl() } }.value.compactMap(Self.buffer)}
     }
     /// One shot now, close at hand. loud runs from 0 to 1.
-    func single(_ cal:Double,_ loud:Double,rocket:Bool) {
+    func single(_ cal:Double,_ loud:Double,rocket:Bool,model:String?,arm:String?,naval:Bool,tankSpeed:Double?,gun:Gun?) {
         guard on,active else {return}
-        play(rocket ? howls.randomElement():shot(cal * .random(in:0.96...1.04),1),0,0,loud)
+        if rocket {play(howls.randomElement(),0,0,loud);return}
+        report(cal,0,0,loud,0,model:model,arm:arm,naval:naval,tankSpeed:tankSpeed,gun:gun)
     }
     func stop() {
         PassingSound.shared.stop()
         guard active else {return}
-        active=false;ends=[];recent=0
+        active=false;session+=1;ends=[];recent=0
         guard let engine else {return}
         fading=true
         gain.move(from:engine.mainMixerNode.outputVolume,to:0,apply:{engine.mainMixerNode.outputVolume=$0}) { [weak self] in
@@ -120,15 +148,11 @@ final class GunSound {
         if !engine.isRunning {do {try engine.start()} catch {active=false;return}}
         gain.move(from:engine.mainMixerNode.outputVolume,to:0.60,apply:{engine.mainMixerNode.outputVolume=$0})
         if waves {surf()} else {wash?.stop()}
-        let black=black
-        guard !shots.keys.contains(where:{ $0.black==black }) else {return}
-        // An empty list marks what is being made.
-        shots[Key(cal:-1,far:-1,black:black)]=[]
-        let missing=rattles.isEmpty
+        guard rattles.isEmpty,!makingRattles else {return}
+        makingRattles=true
         Task {
-            let made=await Task.detached(priority:.userInitiated) {Self.make(black)}.value
-            for (key,takes) in made {shots[key]=takes.compactMap(Self.buffer)}
-            if missing {rattles=await Task.detached { (0..<4).map { _ in Self.rattle() } }.value.compactMap(Self.buffer)}
+            rattles=await Task.detached { (0..<4).map { _ in Self.rattle() } }.value.compactMap(Self.buffer)
+            makingRattles=false
         }
     }
     private func surf() {
@@ -157,7 +181,7 @@ final class GunSound {
         var b0=0.0,b1=0.0,b2=0.0,a1=0.0,a2=0.0,x1=0.0,x2=0.0,y1=0.0,y2=0.0
         init(high:Bool=false) {self.high=high}
         mutating func set(_ cut:Double) {
-            let w=2*Double.pi*min(cut,20000)/GunSound.rate,c=cos(w),alpha=sin(w)/(2*(band>0 ? band:1.084)),a0=1+alpha
+            let w=2*Double.pi*min(cut,GunSound.rate*0.45)/GunSound.rate,c=cos(w),alpha=sin(w)/(2*(band>0 ? band:1.084)),a0=1+alpha
             b1=(high ? -(1+c):1-c)/a0;b0=abs(b1)/2;b2=b0;a1 = -2*c/a0;a2=(1-alpha)/a0
             if band>0 {b0=alpha/a0;b1=0;b2 = -b0}
         }
@@ -167,7 +191,7 @@ final class GunSound {
             return y
         }
     }
-    /// One shot, as noise() in src/gunSound.js makes it, with its echo over open land.
+    /// Native fallback for a missing or unreadable sound library.
     private nonisolated static func shot(_ cal:Double,_ black:Bool)->[Float] {
         let size=min(1,sqrt(cal/0.4)),whole=0.5+size*2.6,count=Int((whole+1.3)*rate)
         var out=[Double](repeating:0,count:count)
@@ -211,18 +235,6 @@ final class GunSound {
         var filter=Filter()
         filter.set(max(260,9000/(1+far/110)))
         return shot.map { Float(filter.pass(Double($0))) }
-    }
-    private nonisolated static func make(_ black:Bool)->[Key:[[Float]]] {
-        let takes=calibres.count*2
-        nonisolated(unsafe) var made=[[[Float]]](repeating:[],count:takes)
-        let lock=NSLock()
-        DispatchQueue.concurrentPerform(iterations:takes) { n in
-            let near=shot(calibres[n/2],black),all=reaches.map { dulled(near,$0) }
-            lock.withLock {made[n]=all}
-        }
-        var list:[Key:[[Float]]]=[:]
-        for n in 0..<takes {for far in reaches.indices {list[Key(cal:n/2,far:far,black:black),default:[]].append(made[n][far])}}
-        return list
     }
     /// Muskets of one side: single shots, some near and some far, that swell and fade.
     private nonisolated static func rattle()->[Float] {
@@ -296,21 +308,58 @@ final class GunSound {
         // Less late than in nature, so that sound and flash still belong together.
         voice.play(at:AVAudioTime(hostTime:mach_absolute_time()+AVAudioTime.hostTime(forSeconds:0.02+delay+min(1.1,metres/900))))
     }
-    private func shot(_ cal:Double,_ metres:Double)->AVAudioPCMBuffer? {
-        func nearest(_ list:[Double],_ v:Double)->Int {list.indices.min { abs(log(list[$0]/v))<abs(log(list[$1]/v)) } ?? 0}
-        return shots[Key(cal:nearest(Self.calibres,max(0.01,cal)),far:nearest(Self.reaches,max(1,metres)),black:black)]?.randomElement()
+    /// One off-thread render per battery, bore and distance. Coalesce simultaneous
+    /// salvos, retain up to two takes per key and discard late sounds on scene exit.
+    private func report(_ cal:Double,_ metres:Double,_ delay:Double,_ loud:Double,_ pan:Double,model:String?=nil,arm:String?=nil,naval:Bool=false,tankSpeed:Double?=nil,gun:Gun?=nil,prepare:Bool=false) {
+        let far=metres<50 ? 0:metres<175 ? 1:metres<460 ? 2:metres<1100 ? 3:4
+        let key=Key(cal:gun.map { 0.053*cbrt($0.pounds) } ?? cal,model:model,arm:arm,gun:gun,black:black,naval:naval,tankSpeed:tankSpeed,far:far)
+        let now=CACurrentMediaTime(),ticket=session
+        let emit:(AVAudioPCMBuffer)->Void = { [weak self] buffer in
+            let elapsed=CACurrentMediaTime()-now
+            guard let self,active,on,ticket==session,elapsed<delay+0.65 else {return}
+            let weight=gun.map { min(1.15,max(0.5,pow($0.pounds*($0.make=="carronade" ? 0.4:1)/32,0.2))) } ?? 1
+            play(buffer,metres,max(0,delay-elapsed),loud*weight,pan)
+        }
+        if let takes=shots[key],let sound=takes.randomElement() {
+            if !prepare {emit(sound)}
+            guard !prepare,takes.count<2,pending[key]==nil else {return}
+        }else if pending[key] != nil {
+            if !prepare,(pending[key]?.count ?? 0)<16 {pending[key]?.append(emit)}
+            return
+        }
+        guard pending.count<24 else {return}
+        pending[key]=prepare || shots[key] != nil ? []:[emit]
+        Task {
+            let profile=(try? JSONEncoder().encode(key)).map { String(decoding:$0,as:UTF8.self) } ?? "{}"
+            let data=await MotorMaker.shared.discharge(profile,Int.random(in:1...Int(Int32.max)))
+            let values=await Task.detached {
+                let dry=data.isEmpty ? Self.shot(key.cal,key.black):data
+                return key.far==0 ? dry:Self.dulled(dry,Self.reaches[key.far])
+            }.value
+            let waiting=pending.removeValue(forKey:key) ?? []
+            guard let buffer=Self.buffer(values) else {return}
+            if shots[key]==nil {
+                if order.count>=40 {shots[order.removeFirst()]=nil}
+                order.append(key)
+            }
+            shots[key,default:[]].append(buffer)
+            for emit in waiting {emit(buffer)}
+        }
+    }
+    func prepare(_ cal:Double,model:String?,arm:String?,tankSpeed:Double?) {
+        if on,active {report(cal,0,0,0,0,model:model,arm:arm,tankSpeed:tankSpeed,prepare:true)}
     }
     /// pan is -1 for the left edge of the picture and 1 for the right one.
     func play(_ what:Shot,_ metres:Double,pan:Double=0) {
         guard active else {return}
         switch what {
-        case .guns(let cal,let count,let over):
+        case .guns(let cal,let count,let over,let model,let naval,let battery,let bores):
             guard room(count,1.2+cal*3) else {return}
             for k in 0..<count {
-                play(shot(cal*Double.random(in:0.92...1.08),metres),metres,count>1 ? (Double(k)+Double.random(in:0...0.6))/Double(count)*over:0,0.85/sqrt(Double(count)),pan)
+                report(bores.indices.contains(k) ? bores[k]:cal,metres,count>1 ? (Double(k)+Double.random(in:0...0.6))/Double(count)*over:0,0.85/sqrt(Double(count)),pan,model:model,naval:naval,gun:battery?.gun(k,count))
             }
         case .muskets: if room(1,1.5) {play(rattles.randomElement(),metres*0.6,0,0.3,pan)}
-        case .blast: for (cal,delay,loud) in [(0.42,0.0,1.0),(0.4,0.16,0.8),(0.42,0.5,0.45)] {play(shot(cal,metres),metres,delay,loud,pan)}
+        case .blast: for (cal,delay,loud) in [(0.42,0.0,1.0),(0.4,0.16,0.8),(0.42,0.5,0.45)] {report(cal,metres,delay,loud,pan,naval:waves)}
         }
     }
     /// How far away a place on a plan sounds: near the middle of a close view it is loud, at the edges and from afar it is soft. x and y run from -1 to 1.

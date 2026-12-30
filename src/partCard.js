@@ -18,13 +18,25 @@ const number=v=>v.toLocaleString(language==='de'?'de':'en',{maximumFractionDigit
 export const heavy=(marks,cm)=>marks.reduce((a,b)=>cm?Math.abs(Math.log((b.cm||.1)/cm))<Math.abs(Math.log((a.cm||.1)/cm))?b:a:(b.cm||0)>(a.cm||0)?b:a,marks[0])
 /** Fills box with a line of words and a button for each kind of part among the marks. */
 export function kindButtons(box,marks,words,choose){
-  const kinds=new Set(marks.map(m=>m.kind))
-  box.replaceChildren(...kinds.size?[make('span','',words),make('div','',...Object.keys(partWords).filter(k=>kinds.has(k)).map(k=>{
-    const b=button('',()=>choose(b.getAttribute('aria-pressed')==='true'?null:{kind:k}),of(partWords[k].n));b.dataset.kind=k;return b
-  }))]:[])
+  const buttons=[]
+  for(const [kind,wordsForKind] of Object.entries(partWords)){
+    const parts=marks.filter(m=>m.kind===kind)
+    if(!parts.length)continue
+    // A single "Gun" button used to select only the largest gun.
+    const bores=[...new Set(parts.map(m=>m.bore))].sort((a,b)=>b-a)
+    for(const bore of bores){
+      const label=of(wordsForKind.n)+(bore?' · '+number(bore)+' mm':'')
+      const b=button('',()=>choose(b.getAttribute('aria-pressed')==='true'?null:{kind,bore}),label)
+      b.dataset.kind=kind
+      if(bore)b.dataset.bore=bore
+      buttons.push(b)
+    }
+  }
+  box.replaceChildren(...buttons.length?[make('span','',words),make('div','',...buttons)]:[])
 }
-/** Marks the button of the chosen kind. */
-export const pressKind=(box,kind)=>{for(const b of box.querySelectorAll('button'))b.setAttribute('aria-pressed',String(b.dataset.kind===kind))}
+export const pressKind=(box,kind,bore)=>{
+  for(const b of box.querySelectorAll('button'))b.setAttribute('aria-pressed',String(b.dataset.kind===kind&&Number(b.dataset.bore||0)===(bore||0)))
+}
 /** What is known about a part of entry, as lines. */
 export function factLines(entry,mark){
   const {rows,links}=mark?partFacts(entry,mark,t,number):{rows:[],links:[]}
@@ -49,12 +61,13 @@ export function modelParts(stage,entry,figure){
     part=next
     card.hidden=!part
     const {mark}=part||{},kind=mark?.kind||part?.kind
-    pressKind(list,kind)
+    const bore=mark?.bore||part?.bore
+    pressKind(list,kind,bore)
     if(!part)return stage.parts.light()
-    fillCard(card,kind,[make('div','',...factLines(entry,mark||heavy(marks.filter(m=>m.kind===kind))))],()=>{choose(null);stage.canvas.focus({preventScroll:true})})
+    fillCard(card,kind,[make('div','',...factLines(entry,mark||heavy(marks.filter(m=>m.kind===kind&&m.bore===bore))))],()=>{choose(null);stage.canvas.focus({preventScroll:true})})
     // On a phone the card stands below the picture.
     card.scrollIntoView({block:'nearest'})
-    stage.parts.light(m=>mark?m===mark?partWords[kind].family==='body'?.4:.62:0:m.kind===kind?.55:0)
+    stage.parts.light(m=>mark?m===mark?partWords[kind].family==='body'?.4:.62:0:m.kind===kind&&m.bore===bore?.55:0)
   }
   const offer=()=>{kindButtons(list,marks,t('Tap a part of the model, or choose one:','Tippen Sie auf ein Teil des Modells oder wählen Sie eines:'),choose);pressKind(list)}
   offer()

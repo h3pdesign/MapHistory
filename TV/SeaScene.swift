@@ -12,6 +12,7 @@ private func swing(_ a:Double,_ b:Double)->Double {remainder(b-a,360)}
 struct SeaPlan: Decodable {
     struct Ship:Decodable {
         let model:String?
+        let battery:GunSound.Battery?
         let scale,length,beam,height,deck:Double
         let army,look,colours:Int
         /// A hulk has no masts but a pole for signals, a wreck has nothing, a bare ship only her lower masts.
@@ -391,7 +392,7 @@ final class SeaScene {
                 for j in 0..<3 {puff(.splash,q,SIMD3(some()-0.5,9+Double(j)*3+some()*2,some()-0.5),late,2.2,0.5,1.7-Double(j)*0.3)}
             }
         }
-        if sound {boom?(.guns(cal:clamp(p.length/350,0.07,0.17),count:min(4,count),over:1.6),far)}
+        if sound {boom?(.guns(cal:p.battery?.cal ?? clamp(p.length/350,0.07,0.17),count:min(4,count),over:1.6,naval:true,battery:p.battery),far)}
     }
     /// Ships of oars: arrows and javelins, fire pots where the battle has them, arquebuses, or the guns over the bow of a galley.
     private func missiles(_ g:Int,_ when:Double,_ eye:SIMD3<Double>,_ sound:Bool) {
@@ -407,7 +408,7 @@ final class SeaScene {
                     puff(.flash,out,ahead*7,late,0.2,0.7,3.2);puff(.smoke,out,ahead*(13+some()*7),late,16+some()*12,1.4,9+some()*8)
                 }
                 if gap>60 {for j in 0..<4 {puff(.splash,SIMD3(b.at.x+(some()-0.5)*30,0.3,b.at.z+(some()-0.5)*30),SIMD3(0,8+Double(j)*2.5,0),when+1.1,2.2,0.5,1.6-Double(j)*0.3)}}
-                if sound {boom?(.guns(cal:0.13,count:min(3,count),over:Double(count)*0.12),far)}
+                if sound {boom?(.guns(cal:p.battery?.cal ?? 0.13,count:min(3,count),over:Double(count)*0.12,naval:true,battery:p.battery),far)}
                 if p.arms=="bow",gap>90 {return}
             }else if p.arms=="all" {return}
         }
@@ -485,7 +486,14 @@ final class SeaScene {
                 for j in 0..<3 {puff(.dark,at,SIMD3(go.x*4,9+Double(j)*4,go.z*4),when+2.35,7+some()*4,4,20*size)}
             }
         }
-        if sound {boom?(.guns(cal:clamp(big*0.42,0.05,0.46),count:min(4,max(1,bearing.count)),over:0.35),far*0.6)}
+        if sound,!bearing.isEmpty {
+            // Column 7 is the catalogue bore, zero for a torpedo tube. Preserve
+            // both primary and secondary guns when limiting the salvo to four.
+            let mounts=bearing.map { $0.count>7 ? $0[7]:$0[6]*0.4 }.filter { $0>0 }.sorted(by:>)
+            guard let main=mounts.first else {return}
+            let bores=mounts.count<=4 ? mounts:(0..<4).map { mounts[($0*(mounts.count-1)+1)/3] }
+            boom?(.guns(cal:main,count:bores.count,over:0.35,naval:true,battery:p.battery,bores:bores),far*0.6)
+        }
     }
     /// Coal smoke from the funnels.
     private func steam(_ t:Double,_ from:Double,_ to:Double,_ eye:SIMD3<Double>) {

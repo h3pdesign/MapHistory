@@ -22,8 +22,8 @@ import {craftFittings} from './craftFittings.js'
 import {isOared} from './oaredShip.js'
 import {firing,delayOf,shotDelay} from './firing.js'
 import {gunSound} from './gunSound.js'
-import {dice} from './soundTools.js'
-import {battery,poundsOf} from './shipCannon.js'
+import {navalCalibres,byWeight} from './navalGuns.js'
+import {battery} from './shipCannon.js'
 import {flagLocker,flagOf,streaming} from './seaView.js'
 import {modelKit,tint,WOOD,METAL} from './modelKit.js'
 import {voyageModel} from './voyageModels.js'
@@ -133,35 +133,81 @@ void main(){
   gl_FragColor=vec4(colour,1.);
   ${finish}
 }`.replace('uniform float uScale;','uniform float uScale,uSpan;')
-// The sea on the stand: cast resin, quite still, with a little foam at the hull.
-const seaVertex=`varying vec3 vWorld;varying float vSide;uniform float uSpan;
+// Low crossing swells on the stand. Keep their height small relative to the freeboard.
+const seaVertex=`varying vec3 vWorld;varying float vSide;varying vec2 vSlope;uniform float uSpan;uniform vec4 uHull;
 ${common}
-float swell(vec2 p){return (sin(p.x*21./uSpan+p.y*9./uSpan-uTime*.5)+sin(p.x*13./uSpan-p.y*25./uSpan+uTime*.4)*.7+sin(p.y*47./uSpan+p.x*31./uSpan-uTime*.7)*.35)*.0016*uSpan;}
-void main(){vec3 p=position;vSide=normal.y;if(p.y>-.001)p.y=swell(p.xz)*uv.x;vWorld=p;gl_Position=projectionMatrix*viewMatrix*vec4(p,1.);}`
-const seaFragment=`varying vec3 vWorld;varying float vSide;uniform float uSpan;
+float relief(vec2 p){
+  vec2 e=vec2(p.x*2.,p.y*uSpan*2./uHull.y);
+  float nearHull=smoothstep(.86,1.34,length(vec2(pow(abs(e.x),2.2),e.y)));
+  vec2 sea=p+vec2(uHull.z,0.);
+  float swell=sin(dot(sea,vec2(21.,9.))-uTime*1.35)
+    +sin(dot(sea,vec2(13.,-25.))+uTime*1.12)*.7
+    +sin(dot(sea,vec2(31.,47.))-uTime*1.73)*.35;
+  float shoulder=abs(e.y)-(.1+2.25*(1.-e.x));
+  float bow=smoothstep(.45,.87,e.x)*(1.-smoothstep(.97,1.08,e.x));
+  float ridge=bow*exp(-shoulder*shoulder*19.)*(.86+.14*sin(48.*p.x+uTime*3.));
+  float trail=(1.-smoothstep(-1.04,-.85,e.x))*exp(-e.y*e.y*3.);
+  float underway=max(0.,uHull.w-1.);
+  return (.0012+.0026*nearHull)*swell+min(1.,uHull.w)*(.25+.75*underway)*(.005*ridge+.003*trail*sin(90.*sea.x+uTime*4.));
+}
+void main(){
+  vec3 p=position;vSide=normal.y;vSlope=vec2(0.);
+  if(vSide>.5){
+    vec2 q=p.xz/uSpan;float h=relief(q);
+    float lift=smoothstep(0.,1.,uv.x);
+    p.y=h*uSpan*lift;
+    vSlope=vec2(relief(q+vec2(.002,0.))-h,relief(q+vec2(0.,.002))-h)*lift/.002;
+  }
+  vWorld=p;gl_Position=projectionMatrix*viewMatrix*vec4(p,1.);
+}`
+const seaFragment=`varying vec3 vWorld;varying float vSide;varying vec2 vSlope;uniform float uSpan;
 #ifndef OPEN
 uniform vec4 uHull;
 #endif
 ${common}${shade}${openHull}
 void main(){
   ${dryInside}
-  vec3 view=normalize(uEye-vWorld);vec2 p=vWorld.xz/uSpan;
-  vec4 a=texture2D(uNoise,p*2.6+uTime*.004),b=texture2D(uNoise,p*6.3-uTime*.006);
-  vec3 n=vSide>.5?normalize(vec3((a.x+b.x-1.004)*.34,1.,(a.y+b.y-1.004)*.34)):vec3(0.,0.,sign(view.z));
+  vec3 view=normalize(uEye-vWorld);vec2 p=vWorld.xz/uSpan+vec2(uHull.z,0.);
+  // Wind ripples cross the displaced surface at two finer scales.
+  vec4 a=texture2D(uNoise,p*vec2(1.7,3.8)+vec2(.008,-.003)*uTime);
+  vec4 b=texture2D(uNoise,p*vec2(5.2,9.3)+vec2(-.004,.012)*uTime);
+  vec2 slope=vSlope+(a.xy-.502)*.34+(b.xy-.502)*.17;
+  vec3 n=normalize(vec3(-slope.x,1.,-slope.y));
   float lit=sunlit(vWorld+vec3(0.,.004*uSpan,0.));
-  vec3 deep=vec3(.006,.05,.075),shallow=vec3(.02,.15,.17),c=mix(deep,shallow,.35+.5*a.z*b.z);
+  vec3 deep=vec3(.004,.033,.068),shallow=vec3(.014,.166,.197);
+  float foam=0.;
+  vec3 c=mix(deep,shallow,smoothstep(.22,.91,.72*a.z+.28*b.w));
   if(vSide>.5){
-    vec2 e=vec2((vWorld.x-uHull.z)/uHull.x*2.,vWorld.z/uHull.y*2.);
-    float hull=length(vec2(pow(abs(e.x),2.2),e.y)),noise=texture2D(uNoise,p*11.).w*.6+texture2D(uNoise,p*29.).z*.4;
-    float near=smoothstep(1.28,1.,hull)*smoothstep(.45,.75,noise+.06),bow=smoothstep(.55,1.05,e.x)*smoothstep(.55,.0,abs(abs(e.y)-max(0.,(1.15-e.x)*1.5+.15))*1.1)*smoothstep(.4,.68,noise+.1);
-    float wake=smoothstep(-.96,-1.02,e.x)*smoothstep(1.15,.1,abs(e.y))*smoothstep(-1.75,-1.,e.x)*smoothstep(.42,.66,noise+.1);
-    float crest=smoothstep(.76,.86,a.z*.6+b.w*.45)*.35;
-    c=mix(c,vec3(.62,.7,.7),clamp(near*.7+bow*.45+wake*.5+crest*.6,0.,.9)*uHull.w);
-  }else c=mix(vec3(.003,.03,.05),shallow*.8,smoothstep(-.03*uSpan,0.,vWorld.y));
-  float f=.03+.97*pow(1.-max(dot(n,view),0.),5.);
+    vec2 e=vec2(vWorld.x/uHull.x*2.,vWorld.z/uHull.y*2.);
+    float hull=length(vec2(pow(abs(e.x),2.2),e.y));
+    float spray=texture2D(uNoise,p*vec2(9.,16.)+vec2(.045*uTime,0.)).w;
+    float bubbles=smoothstep(.35,.76,spray*.65+b.z*.35);
+    float edge=abs(hull-1.+.11*(a.z-.5));
+    float fringe=(1.-smoothstep(.012,.19,edge))*bubbles;
+    float shoulder=abs(abs(e.y)-(.1+2.25*(1.-e.x)+.12*(b.w-.5)));
+    float bow=smoothstep(.44,.9,e.x)*(1.-smoothstep(.99,1.08,e.x))*(1.-smoothstep(.03,.24,shoulder));
+    float trail=abs(e.y+.22*(a.w-.5));
+    float wake=(1.-smoothstep(-1.04,-.85,e.x))*(1.-smoothstep(.04,.77,trail));
+    float crest=smoothstep(.72,.91,a.z*.63+b.w*.37);
+    float underway=max(0.,uHull.w-1.);
+    float diverging=abs(abs(e.y)-(1.01+.36*(.72-e.x)+.13*(a.z-.5)));
+    float wash=(1.-smoothstep(.0,.28,diverging))*(1.-smoothstep(.31,.77,e.x));
+    foam=clamp(fringe*(.29+.46*underway)+(bow*.99+wake*.92+wash*.54)*bubbles*(.12+underway)+crest*.14,0.,.9)*min(1.,uHull.w);
+    c*=1.-.35*(1.-smoothstep(.0,.32,edge))*min(1.,uHull.w);
+  }else{
+    // A band of light under the meniscus gives the exposed edge depth.
+    n=vec3(0.,0.,sign(view.z));
+    float depth=max(0.,-vWorld.y/uSpan);
+    c=mix(deep*.54,shallow*(.58+.37*a.z),exp(-depth*120.));
+    c+=vec3(.05,.13,.13)*exp(-depth*550.)*(.25+b.z);
+  }
+  float f=.035+.965*pow(1.-clamp(dot(n,view),0.,1.),5.);
   vec3 r=reflect(-view,n),colour=c*(uSunColour*(.25+.75*lit)*max(n.y,.25)*.6+uHorizon*.55+uZenith*.3);
-  colour=mix(colour,skyColour(vec3(r.x,abs(r.y),r.z)),f*.7);
-  colour+=uSunColour*pow(max(dot(n,normalize(uSun+view)),0.),260.)*.8*lit+flashAt(vWorld)*vec3(.9,.42,.12)*(.12+f);
+  colour=mix(colour,skyColour(vec3(r.x,abs(r.y),r.z)),f*(vSide>.5?.69:.11));
+  float shine=clamp(dot(n,normalize(uSun+view)),0.,1.);
+  colour+=uSunColour*(pow(shine,85.)*.14+pow(shine,420.)*.93)*lit*(1.-foam);
+  colour=mix(colour,vec3(.78,.89,.87)*(.48+.52*lit),foam);
+  colour+=flashAt(vWorld)*vec3(.9,.42,.12)*(.12+f);
   gl_FragColor=vec4(colour,1.);
   ${finish}
 }`
@@ -264,8 +310,8 @@ export function shipStage(host,spec,{title='',sub='',still=false,label='',year=1
   kit.using({kind:METAL,colour:tint('#b98f38')},()=>{for(const s of [1,-1]){kit.spar([mid-long/2-lip,-sea+lip*.05,s*(wide/2+lip*.8)],[mid+long/2+lip,-sea+lip*.05,s*(wide/2+lip*.8)],lip*.09);kit.spar([mid+s*(long/2+lip*.8),-sea+lip*.05,-wide/2-lip],[mid+s*(long/2+lip*.8),-sea+lip*.05,wide/2+lip],lip*.09)}})
   const none=new T.DataTexture(new Uint8Array([255,255,255,255]),1,1);none.needsUpdate=true
   const span={value:L},hull={value:new T.Vector4(L,B,0,ship.dry?0:1)},open=ship.water?{uWater:{value:ship.water},uFinds:ship.lifted,uHull:hull}:{},defines=ship.water?{OPEN:1}:{},base=new T.Mesh(kit.made().mesh,new T.ShaderMaterial({uniforms:{...u,uSide:{value:none},uCloth:{value:none},uScale:{value:L/22},uSpan:span,...open},defines,vertexShader,fragmentShader,side:T.DoubleSide}));scene.add(base)
-  const top=new T.PlaneGeometry(long,wide,90,40).rotateX(-Math.PI/2),rim=top.getAttribute('position'),lift=top.getAttribute('uv');for(let i=0;i<rim.count;i++)lift.setXY(i,Math.min(1,(long/2-Math.abs(rim.getX(i)))/(L*.03),(wide/2-Math.abs(rim.getZ(i)))/(L*.03)),0)
-  const walls=new T.BoxGeometry(long,sea,wide).translate(0,-sea/2-.002,0),seaMaterial=new T.ShaderMaterial({uniforms:{...u,uHull:hull,uSpan:span,...open},defines,vertexShader:seaVertex,fragmentShader:seaFragment})
+  const top=new T.PlaneGeometry(long,wide,144,64).rotateX(-Math.PI/2),rim=top.getAttribute('position'),lift=top.getAttribute('uv');for(let i=0;i<rim.count;i++)lift.setXY(i,Math.min(1,(long/2-Math.abs(rim.getX(i)))/(L*.03),(wide/2-Math.abs(rim.getZ(i)))/(L*.03)),0)
+  const walls=new T.BoxGeometry(long,sea,wide).translate(0,-sea/2,0),seaMaterial=new T.ShaderMaterial({uniforms:{...u,uHull:hull,uSpan:span,...open},defines,vertexShader:seaVertex,fragmentShader:seaFragment})
   for(const g of ship.ashore?[]:[walls,top]){if(g===walls){const a=g.getAttribute('uv');for(let i=0;i<a.count;i++)a.setXY(i,0,0);const n=g.getAttribute('normal'),index=[...g.index.array].filter((_,i,all)=>n.getY(all[i-i%3])<.5);g.setIndex(index)}g.translate(mid,0,0);const m=new T.Mesh(g,seaMaterial);m.frustumCulled=false;scene.add(m)}
   const text=title&&plateTexture(title,sub),wPlate=Math.min(long*.5,high*.54*1024/192),plate=text&&new T.Mesh(new T.PlaneGeometry(wPlate,wPlate*192/1024),new T.MeshBasicMaterial({map:text,toneMapped:false}))
   if(plate){const h=wPlate*192/1024,room=high*.54;plate.scale.setScalar(Math.min(1,room/h));plate.position.set(mid,-sea-high*.47,wide/2+lip*.8+.002*L);scene.add(plate)}
@@ -334,23 +380,51 @@ export function shipStage(host,spec,{title='',sub='',still=false,label='',year=1
     fire.flush()
   }
   // On a ship under sail every gun is heard, by its weight and from its place on her side. Her heaviest guns stand lowest.
-  const deck=!still&&ship.guns?.black&&!(warships[spec.kind]&&spec.model==='battle')?battery({...arms,count:arms.count||fire&&2*ship.guns.order(1,new T.Vector4()).length,year,oared:ship.oared}):null,tune=.9+.2*dice(title+year)() // no two foundries and hulls sound alike
+  const steam=spec.model==='battle'&&warships[spec.kind]
+  const deck=!still&&ship.guns&&(ship.guns.black&&!steam||byWeight(arms.weapons))?battery({...arms,count:arms.count||fire&&2*ship.guns.order(1,new T.Vector4()).length,year,oared:ship.oared}):null
   function sounds(list){
-    if(deck)return list.sort((a,b)=>ship.oared?b.cal-a.cal:a.height-b.height).forEach((g,i,{length:n})=>{const pan=(camera.position.z<0?-1:1)*g.at[0]/L*1.5;gunSound.play({gun:deck((i+.5)/n),tune,pan,delay:g.after,loud:1.8/n**.36})})
+    if(deck)return list.sort((a,b)=>ship.oared?b.cal-a.cal:a.height-b.height).forEach((g,i,{length:n})=>{const pan=(camera.position.z<0?-1:1)*g.at[0]/L*1.5;gunSound.play({gun:deck((i+.5)/n),pan,delay:g.after,loud:1.8/n**.36})})
     // Many guns at once are heard as a few that are louder.
-    const step=Math.max(1,Math.ceil(list.length/16))
-    list.sort((a,b)=>a.after-b.after).forEach((g,i)=>{if(i%step===0)gunSound.play({cal:g.cal,gun:ship.guns.black?{pounds:poundsOf(g.cal),make:'long',lock:'cap'}:undefined,black,delay:g.after,loud:.75/Math.sqrt(Math.min(6,list.length/3+1))})})
+    const step=Math.max(1,Math.ceil(list.length/16)),largest=Math.max(...list.map(g=>g.cal))
+    const main=steam?Math.max(0,...steelGuns(spec.kind).map(g=>g.cal))||largest:largest,bore=navalCalibres(arms.weapons,main)
+    list.sort((a,b)=>a.after-b.after).forEach((g,i)=>{if(i%step===0)gunSound.play({cal:bore(g.cal===largest?main:g.cal),naval:true,black:year<1892,delay:g.after,loud:.75/Math.sqrt(Math.min(6,list.length/3+1))})})
   }
   const ease=k=>{k=clamp(k,0,1);return k*k*(3-2*k)},busy=()=>!!salvo&&(fire.busy(time)||!!ship.guns.train&&!salvo.done||!salvo.fired||ship.shot?.x<5)
-  const parts=partTap({renderer,camera,canvas,model,stand,request:()=>request()})
+  // The travelling view follows the vessel. Only the ship, rigging and effects
+  // move together; the base, nameplate and water stay in the display frame.
+  const aboard=camera.clone(),motion=new T.Matrix4(),angles=new T.Euler()
+  let underway=false,pace=0
+  for(const item of stand)item.traverse(o=>o.layers.set(1))
+  camera.layers.enable(1)
+  const parts=partTap({renderer,camera:aboard,canvas,model,stand,request:()=>request()})
   function draw(){
     if(fire)guns()
     u.uEye.value.copy(camera.position);u.uTime.value=time
-    camera.updateMatrixWorld();both.multiplyMatrices(camera.projectionMatrix,camera.matrixWorldInverse);ship.update(both)
-    renderer.render(scene,camera);parts.train(aim,trained);parts.draw()
+    camera.updateMatrixWorld()
+    aboard.copy(camera,false)
+    if(pace){
+      const phase=time*1.52
+      angles.set(.038*pace*Math.sin(phase*.79),0,.009*pace*Math.sin(phase+.6))
+      motion.makeRotationFromEuler(angles).setPosition(L*.013*pace,L*.002*pace*Math.sin(phase),0)
+      aboard.matrixWorldInverse.multiply(motion)
+      aboard.matrixWorld.copy(aboard.matrixWorldInverse).invert()
+      aboard.matrixWorldAutoUpdate=false
+      aboard.layers.set(0)
+    }
+    both.multiplyMatrices(aboard.projectionMatrix,aboard.matrixWorldInverse);ship.update(both)
+    if(pace){
+      camera.layers.set(1);renderer.render(scene,camera);camera.layers.enable(0)
+      renderer.autoClear=false;renderer.render(scene,aboard);renderer.autoClear=true
+    }else renderer.render(scene,camera)
+    parts.train(aim,trained);parts.draw()
   }
   function tick(now){
     frame=0;const dt=Math.min(.05,(now-last)/1000||0);last=now;if(!calm||fire&&busy())time+=dt
+    const moving=underway&&gunSound.on&&!ship.lifted?.value
+    pace+=((moving?1:0)-pace)*(1-Math.exp(-dt*1.7))
+    if(!moving&&pace<.002)pace=0
+    hull.value.z+=dt*pace*.12
+    hull.value.w=ship.dry?0:1+pace
     if(plume){run+=((steaming?1:0)-run)*Math.min(1,dt*.7);plume.step(time,run<.02&&!steaming?0:run,dt)}
     controls.update(dt);draw();if((!calm||fire&&busy())&&shown&&w)request()
   }
@@ -375,9 +449,10 @@ export function shipStage(host,spec,{title='',sub='',still=false,label='',year=1
       gunSound.ready(true);last=performance.now();request()
       return turning+ship.guns.rest
     },
-    /** Lets her funnels smoke while a steam engine is heard. line is what src/motors.js has on her. */
+    /** Move the hull and wake with the engine, adding smoke for steam propulsion. line is what src/motors.js has on her. */
     drive(on,_,line){
-      steaming=on&&line?.drive==='steam'&&line.plant!=='nuclear'
+      underway=on&&!calm&&!ship.ashore&&!ship.dry
+      steaming=underway&&line?.drive==='steam'&&line.plant!=='nuclear'
       if(!steaming||calm||plume)return
       import('./plume.js').then(({funnelsOf,shipPlume})=>{
         if(plume||gone)return

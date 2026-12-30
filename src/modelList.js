@@ -1,4 +1,6 @@
 import {battles} from './battles/index.js'
+import {navalFacts} from './navalPlaneData.js'
+import {morePlanes} from './planes/more/data.js'
 import {planes} from './planeData.js'
 import {craft as early,craftPicture} from './aviationData.js'
 import {warPlanePicture,warPlanes} from './warPlaneData.js'
@@ -25,10 +27,8 @@ export function modelList({ships,airships,missions,machines,known,land=[],cars=[
     ...planes.map(p=>({group:'planes',name:[p.name],year:p.since,picture:`./bombing/planes/${p.id}.webp`,link:'#history?area=ĉ&raids='+p.id,about:p.role,land:airNations[p.side]})),
     ...warPlanes.map(p=>({group:'planes',name:[p.name],year:p.since,picture:warPlanePicture(p.id),link:'#ships?ship=air-'+p.id,about:p.role,land:airNations[p.side]})),
     ...early.map(p=>({group:'planes',name:p.german?[p.name,p.german]:[p.name],year:p.year,picture:craftPicture(p.id),link:'#history?area=ă&aviation='+p.id,about:p.role})),
-    ...navalPlanes.map(([id,name,about,land,battle])=>{
-      const b=battles.find(b=>b.id===battle)
-      return {group:'planes',name,year:b.year,picture:`./models/plane-${id}.webp`,link:`#${battle}-3d`,about,land:known.countries[land],where:b.name}
-    }),
+    ...morePlanes.map(p=>({group:'planes',name:[p.name].flat(),year:p.since,picture:`./models/plane-${p.id}.webp`,link:'#ships?ship=air-'+p.id,about:p.role,land:known.countries[p.c]})),
+    ...navalPlanes.map(([id,name,about,land,battle])=>({group:'planes',name,year:navalFacts[id].since,picture:`./models/plane-${id}.webp`,link:'#ships?ship=air-'+id,about,land:known.countries[land],where:battle?battles.find(b=>b.id===battle)?.name:undefined})),
     ...airships.map(s=>({group:'airships',name:s.n[0]===s.no?s.n:s.n.map(n=>`${n} (${s.no})`),year:+s.a.slice(0,4),picture:`./zeppelins/ships/${s.id}.webp`,link:'#zeppelins?ship='+s.id,about:airGroups[s.g]})),
     ...cars.map(s=>({group:'cars',name:s.n,year:s.y,picture:s.picture,link:'#ships?ship='+s.id,about:s.type,land:known.countries[s.c]})),
     ...trains.map(s=>({group:'trains',name:s.n,year:s.y,picture:s.picture,link:'#ships?ship='+s.id,about:s.type,land:known.countries[s.c]})),

@@ -77,6 +77,7 @@ struct ShipData: Decodable, Sendable {
         let drive:Int?
         /// The place of its guns in the list of all.
         let armed:Int?
+        let battery:GunSound.Battery?
         let badge:Badge?
         /// Its years are those from the commissioning to the end, not only those of this atlas.
         let dated:Bool?

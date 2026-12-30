@@ -1,5 +1,5 @@
 import * as T from 'three'
-import {ball,bomb,box,colour,lamps,lining,sheet,strut,turned} from '../../navalPlaneParts.js'
+import {ball,bomb,box,colour,lamps,lining,sheet,strut,turned,wheel} from '../../navalPlaneParts.js'
 import {both,cockpit,letter,on,plan,rings} from './jets.js'
 
 // Forms of Soviet jet aircraft for the register, see src/planes/more/index.js. No recognition posters: measured by the published length and span and the known outlines.
@@ -194,10 +194,77 @@ export const sovietJets={
       }
       fin(kit,[[.0,14.9,4.35,0,.03],[.4,15.6,3.7,0,.045],[3.4,18.75,1.55,0,.04]],{z:2.0});fin(kit,[[-1.35,17.3,1.25],[-.1,16.1,2.8]],{z:1.95})
       box(kit,7.0,.27,.84,[.45,.07,.06],black);gun(kit,6.78,.27,.84,.3,.022,.03)
+      if(kit.form===sovietJets.su33){
+        lamps(kit,[16,0,7.29],[21.12,.12,0])
+        return
+      }
       missiles(kit,{x:13.3,y:0,z:7.26,l:2.9,r:.08,f:[],nose:'#4b5052',blunt:.6})
       missiles(kit,{x:9.9,y:-.55,z:3.2,l:4.08,r:.115,f:[[.95,.35,.14],[1.7,.55,.3],[3.6,.35,.26]],up:.1,blunt:.25});missiles(kit,{x:12.3,y:-.3,z:5.6,l:2.9,r:.085,f:[[.32,.16,.11],[2.35,.4,.17]],up:.06,nose:'#4b5052',blunt:.6})
       missiles(kit,{x:10.2,y:-1.42,z:1.28,l:4.7,r:.13,f:[[.95,.35,.14],[1.7,.55,.3],[4.2,.35,.26]],up:-1.0,blunt:.25})
       lamps(kit,[16,.0,7.29],[21.85,.12,0])
     },draw:coat([[-1,2.82,'#d6d9d3'],[18,21,'#d6d9d3',3.0]])
   }
+}
+
+// Carrier airframes. The wheel contacts share one plane for parking on the deck.
+function deckGear(kit,nose,main,track,base,r,twin=false){
+  const metal=colour(kit,'metal')
+  for(const s of [-1,1]){
+    kit.rod([main-.38,-.16,s*track*.78],[main,base+r,s*track],r*.2,metal,10)
+    kit.rod([main+1,-.15,s*track*.89],[main-.12,base+r+.38,s*track*.95],r*.095,metal,8)
+    wheel(kit,main,base+r,s*track,r,r*.49)
+    if(twin)wheel(kit,nose,base+.71*r,s*r*.23,.71*r,.39*r)
+  }
+  kit.rod([nose+.25,-.25,0],[nose,base+.71*r,0],.18*r,metal,10)
+  if(!twin)wheel(kit,nose,base+.71*r,0,.71*r,.41*r)
+}
+
+const flanker=sovietJets.su27
+sovietJets.su33={
+  ...flanker,L:21.19,seed:411,low:-2.7,
+  paint:{...flanker.paint,top:['#86a9bc','#567996','#bbcbd1'],under:'#bdccd1'},
+  body:[...flanker.body.slice(0,-2),[20.76,.18,.17,.06],[21.19,.035,.04,.06]],
+  wing:[...wing27.slice(0,-1),[7.35,14.45,2.1,0,.045]],tail:[...tail27.slice(0,-1),[4.94,19.65,1.49,-.15,.04]],
+  signs:{...flanker.signs,letters:[letter('67',4.05,-.1,.66,'#c3372c')]},
+  extra(kit){
+    flanker.extra(kit)
+    // Forward canards, wing-fold hinges, short tail sting and arresting hook.
+    for(const s of [-1,1]){
+      kit.skin(...kit.blade([[.73,6.81,2.64,.26,.055],[1.3,7.27,2.1,.29,.055],[3.22,8.77,.84,.49,.055]],{round:.09,side:s}),false,true)
+      kit.rod([11.7,.22,s*3.71],[15.75,.2,s*3.71],.04,colour(kit,'metal'),8)
+    }
+    kit.rod([17.57,-.23,0],[20.7,-.81,0],.067,kit.materials.steel,10)
+    kit.rod([20.7,-.81,0],[20.48,-.93,0],.078,kit.materials.steel,10)
+    deckGear(kit,5.67,13.1,2.19,-2.36,.5,true)
+  }
+}
+
+const wing38=[[0,6.02,4.76,.52,.06],[1.02,6.57,3.98,.49,.065],[3.66,9.01,1.39,-.06,.07]]
+sovietJets.yak38={
+  L:15.5,span:7.32,seed:412,around:48,scale:120,round:.12,tailRound:.13,low:-2.05,high:3.18,
+  paint:{top:['#475f75'],frame:'#3f5264',cowl:'#435a70',under:'#6b918a',limit:-.27},
+  body:[[.75,.04,.04,-.2],[1.36,.28,.31,-.15],[2.5,.51,.51,0],[3.27,.53,.61,.03],[4.58,.65,.82,.08],[6.68,.7,.86,.06],[9.54,.71,.83,.03],[10.78,.6,.74,.08],[11.27,.45,.53,.22],[12.72,.29,.35,.34],[14.82,.11,.14,.41],[15.49,.018,.03,.45]],
+  holes:[[2.83,4.06,.37,1.6,-.32,.32]],wing:wing38,tail:[[.14,12.11,2.84,.17,.08],[.48,12.31,2.59,.18,.08],[2.56,14.22,.93,.29,.085]],
+  fins:[{round:.12,s:[[.33,10.81,4.67,0,.045],[.98,11.98,3.37,0,.05],[3.05,13.94,1.11,0,.062]]}],
+  signs:{kind:'redRim',wing:[2.43,.57,.45],body:[13.8,1.62,.45],letters:[letter('36',2.55,-.03,.42)]},
+  plan:plan(wing38,[1.15,1.95,2.58],[.18,.66],[[1.05,3.51,.77]]),
+  profile:{lines:rings([2.11,4.35,5.41,6.6,8.11,9.54,10.43,11.24],.93,-.9),cuts:[[[14.15,.56],[14.65,2.97]]]},
+  extra(kit){
+    probe(kit,0,.85,-.2)
+    cockpit(kit,{a:2.84,b:4.05,w:.32,sill:.46,ends:[.54,.82],floor:-.24,seat:[3.65,-.07],glass:{s:[[2.43,.15,.02,.46],[3.14,.36,.53,.48],[3.72,.37,.61,.51],[4.52,.23,.17,.75]],bars:[.31],frame:.024}})
+    ducts(kit,[[4.23,.33,.51,.11,2.5],[4.87,.39,.61,.03,2.7],[6.44,.41,.69,0,2.6],[8.65,.43,.63,-.04,2.5],[10.3,.35,.41,-.09,2]],{z:.71,to:.49,rake:.17})
+    // Two vertical lift engines under a common dorsal door, paired swivelling outlets aft.
+    for(const x of [5.06,5.99]){
+      box(kit,x,.902,0,[.84,.049,.65],colour(kit,'cowl'))
+      box(kit,x,-.796,0,[.73,.038,.52],kit.materials.dark)
+      for(let j=0;j<6;j++)box(kit,x-.3+j*.12,-.824,0,[.081,.02,.53],colour(kit,'metal'),.22)
+    }
+    for(const s of [-1,1]){
+      ball(kit,10.32,-.17,s*.68,[.59,.39,.36],colour(kit,'crank'))
+      turned(kit,[[10.36,.33],[10.91,.37],[11.24,.35],[11.23,.31],[10.65,.28]],{y:-.18,z:s*.78,material:colour(kit,'crank')})
+      ball(kit,11.04,-.18,s*.78,[.045,.307,.307],kit.materials.black)
+    }
+    deckGear(kit,3.32,8.61,1.27,-1.92,.34)
+    lamps(kit,[9.49,-.05,3.65],[15.43,.42,0])
+  },draw:coat([[-1,1.57,'#c3c6c7']])
 }

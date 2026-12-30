@@ -32,6 +32,9 @@ import {packSea} from './tv-sea.mjs'
 import {packGuns} from './tv-guns.mjs'
 import {packLandscapes} from './tv-fields.mjs'
 import {gunsOf} from '../src/battles/guns.js'
+import {battery as deckGuns} from '../src/shipCannon.js'
+import {byWeight,fleetBatteries,navalRegister} from '../src/navalGuns.js'
+import {isOared} from '../src/oaredShip.js'
 import {calibreOf} from '../src/battleSound.js'
 import {packLineages} from './tv-lineages.mjs'
 import {packRaids} from './tv-raids.mjs'
@@ -366,7 +369,7 @@ let shipNames
     ships:[...(await load('public/ships/index.json')).map(s=>{
       const {id,n,c,k,y,z,p,g,t,m,a}=s,d=ships[id],days=d.days&&hourly(parseInt(d.days[0].split('event=')[1]))
       if(d.days&&!days)throw Error('No event for '+d.days[0])
-      return {id,name:n,country:c,kind:k,from:y,to:z,model:p,own:d.model.own?true:undefined,drive:driveAt(s,d),guns:g,common:t?true:undefined,men:m,type:typed(d.type,s),story:d.story,about:d.kind,
+      return {id,name:n,country:c,kind:k,from:y,to:z,model:p,own:d.model.own?true:undefined,battery:standBattery(weapons[d.arms]?.w,g,y,d.model.kind,d.steel),drive:driveAt(s,d),guns:g,common:t?true:undefined,men:m,type:typed(d.type,s),story:d.story,about:d.kind,
         built:d.built&&both(de=>[/^\d+$/.test(d.built[0])?String(d.built[0]):'',d.built[1+de]].filter(Boolean).join(', ')),
         size:d.size&&both(de=>`${metres(d.size[0],de)} m ${de?'lang':'long'}, ${metres(d.size[1],de)} m ${de?'breit':'wide'}`+(d.rough?[' (estimated)',' (geschätzt)'][de]:d.between?[' (length between the perpendiculars)',' (Länge zwischen den Loten)'][de]:'')),
         rig:d.rig,armed:gunsOf(d),badge:m?undefined:badgeOf(g,weapons[d.arms]?.w),dated:d.as==null?undefined:true,crew:d.crew,fate:d.fate,doubts:doubts.map(f=>f(s,d)),themes:a,events:d.events,length:d.size?.[0],unsure:d.unsure&&(d.unsure==='all'?'all':'parts'),history:past.ships[id]?.map(([date,en,de])=>({date:both(de=>dated(date,de)),text:[en,de]})),voyager:d.model.model==='voyage'||undefined,liner:d.model.model==='liner'||undefined,steel:d.steel,link:d.link,
@@ -677,6 +680,19 @@ function course({units,sea,phases,de={}},fleet){
     return {track:tracks[i],struck,since,label:[label,de[label]||label],weight:(flag?3:0)+({'Three-decker':2,'Two-decker':1,Battleship:1.5,Battlecruiser:2,Cruiser:.5}[units[i][1]]||0)+(known.has(code)?4:0)}
   }
 }
+const registerGuns=navalRegister(await load('public/ships/index.json'),await load('public/ships/details.json'))
+// Sample a broadside from lower deck to upper deck, keeping lock type and shot weight.
+function tvBattery({gun,cal,sizes,at}){
+  // at is a pack-time lookup for tv-sea. JSON contains only the deck data.
+  const guns=gun&&Array.from({length:16},(_,i)=>gun((i+.5)/16))
+  if(guns&&guns.every(g=>g.pounds===guns[0].pounds&&g.make===guns[0].make&&g.lock===guns[0].lock))guns.length=1
+  return {at,cal:cal||undefined,sizes,guns}
+}
+function standBattery(weapons=[],count,year,model,steel){
+  const sizes=weapons.map(gunBand).filter(g=>g?.scale==='steel').map(g=>g.value/100)
+  if(sizes.length)return tvBattery({sizes})
+  if(byWeight(weapons)||!steel&&year>=1300&&year<1862&&count)return tvBattery({gun:deckGuns({weapons,count,year,oared:isOared(model)})})
+}
 const atSea=[],onLand=new Set(),fields=[]
 for(const {id} of battles){
   const data=await loadBattle(id),{phases,units,records,clashes,sectors,joins,barrages,plan,sea}=data
@@ -685,7 +701,9 @@ for(const {id} of battles){
     if(typeof text!=='string')throw Error(`Battle ${id}: a text is missing`)
     return [text,data.de?.[text]||de[text]||text]
   }
-  if(sea)atSea.push({...data,id,fleet,say,year:battles.find(b=>b.id===id).year})
+  const year=battles.find(b=>b.id===id).year
+  const batteries=sea?fleetBatteries({...data,id},year,registerGuns).map(tvBattery):[]
+  if(sea)atSea.push({...data,id,fleet,say,year,batteries})
   else fields.push({data:{...data,id},entry:battles.find(b=>b.id===id)})
   // The gun that stands for a battery in 3D.
   const guns=new Map(sea?[]:gunsOf(data))
@@ -721,7 +739,7 @@ for(const {id} of battles){
     troops:units.map(([army,type,name,path,square,until],i)=>{
       // The record of a ship ends with its fate.
       const [code,leader,strength,losses,scope,fate]=records[name],loss=sea&&scope?scope:losses
-      return {...ship?.(i),gun:guns.get(i),fate:fate?say(fate):undefined,army,type,kind:say(type),name:say(name),path:sea?.ways?[]:path,until:until??13,code,leader:say(leader||'—'),strength,
+      return {...ship?.(i),gun:guns.get(i),battery:batteries[i],fate:fate?say(fate):undefined,army,type,kind:say(type),name:say(name),path:sea?.ways?[]:path,until:until??13,code,leader:say(leader||'—'),strength,
         square:square?[square[0]??7,square[1]??11]:null,scope:!sea&&scope?say(scope):null,
         loss:sea?(typeof losses==="number"?losses:null):Array.isArray(loss)?loss.reduce((a,b)=>a+b):typeof loss==='number'?loss:null,
         lossText:typeof (sea?losses:loss)==="string"?say(sea?losses:loss):null,losses:Array.isArray(loss)?loss:null,
@@ -736,7 +754,7 @@ for(const {id} of battles){
     clashes:clashes.map(([from,to,x,y,name])=>({from,to,x,y,name:say(name),
       units:sectors[name].map(unit=>({unit:names.indexOf(unit),from:joins[unit]??0}))})),
     held:(data.held||[]).map(([army,stages])=>({army,stages:stages.map(([at,points])=>({at,points}))})),
-    fire:barrages.map(([from,to,unit,at])=>({from,to,unit:units.indexOf(unit),cal:calibreOf(unit[1],guns.get(units.indexOf(unit)),battles.find(b=>b.id===id).year),...sea?{x:0,y:0,target:units.indexOf(at)}:{x:at[0],y:at[1]}})),
+    fire:barrages.map(([from,to,unit,at])=>({from,to,unit:units.indexOf(unit),cal:batteries[units.indexOf(unit)]?.cal??calibreOf(unit[1],guns.get(units.indexOf(unit)),year),...sea?{x:0,y:0,target:units.indexOf(at)}:{x:at[0],y:at[1]}})),
     totals:(data.totals||[]).map(row=>row.map(say)),
     notes:{strength:say(data.strengthNote||'Campaign strength · parent units overlap · — unavailable'),
       loss:say(data.campaign?'Final losses · campaign totals except Prussia (18 June) · — unavailable':'Losses where a source gives them · — unavailable')}

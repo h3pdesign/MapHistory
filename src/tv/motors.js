@@ -1,4 +1,8 @@
 // The sound of a vehicle for the TV app: works out the same loops as the website, see src/motorSound.js. TV/MotorSound.swift plays them.
+import {artilleryShot} from '../artillerySound.js'
+import {tankShot} from '../tankSound.js'
+import {smallArms,shotOf} from '../smallArms.js'
+import {cannonShot} from '../shipCannon.js'
 import {motorLoops,hornOf} from '../motorSound.js'
 export {modelFoley} from '../modelFoley.js'
 
@@ -13,3 +17,12 @@ export function motor(order){
   })
 }
 export const samples=i=>made[i].data
+
+/** The stand and the battle send the same physical bore and gun profile. Mono, 32 kHz. */
+export function discharge(profile,seed){
+  const shot=JSON.parse(profile),kind=smallArms[shot.arm]?.kind
+  if(kind)return shotOf(kind,32000,seed).data
+  if(shot.gun)return cannonShot(shot.gun,seed)
+  if(shot.tankSpeed&&shot.cal>.03)return tankShot({mm:shot.cal*1000,speed:shot.tankSpeed},seed)
+  return artilleryShot(shot,seed)
+}
