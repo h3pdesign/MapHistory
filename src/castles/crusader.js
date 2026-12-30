@@ -53,16 +53,29 @@ export function crusader(k,ground,{stone='#c9b48c',trim='#ddcda8',roof='#b0a080'
   /** A road or path over the land. */
   const path=(P,w,{ink='#a89b82',kind=PAVING,lift=.12}={})=>loose(ink,kind,()=>{for(let i=1;i<P.length;i++){const f=face(P[i-1],P[i]),n=Math.ceil(f.long/4),p=(v,o)=>{const [x,z]=f.at(v,o);return [x,Math.max(ground(...f.at(v,0)),ground(x,z))+lift,z]};for(let j=0;j<n;j++){const a=j*f.long/n-(j?0:.3),b=(j+1)*f.long/n+.3;k.quad(p(a,w/2),p(b,w/2),p(b,-w/2),p(a,-w/2))}}})
   /** A face of living rock along a path: it looks to the right of somebody who walks along it. top and foot: heights or functions of x and z. */
-  const cliff=(P,top,foot,{ink=['#a89c88','#9f927d','#b3a48c'],rough=1,step=3,rows=6,lip=3,cap}={})=>{
+  const cliff=(P,top,foot,{ink=['#a89c88','#9f927d','#b3a48c'],rough=1,step=3,rows=6,lip=3,cap,kind=PLAIN}={})=>{
     const Q=[],y=(h,p)=>typeof h==='function'?h(...p):h
     for(let i=1;i<P.length;i++){const f=face(P[i-1],P[i]),n=Math.max(1,Math.round(f.long/step));for(let j=0;j<n+(i===P.length-1?1:0);j++){const p=f.at(f.long*j/n),a=y(top,p),b=y(foot,p);Q.push([f.at(f.long*j/n,-lip),a,Array.from({length:rows+1},(_,r)=>{const t=r/rows,o=r?rough*(.75*chance(p[0]+r,p[1],r)+.35*chance(p[0],p[1])+t*.8):0,[x,z]=f.at(f.long*j/n,o);return [x,a+(b-a)*t,z]})])}}
-    for(let i=1;i<Q.length;i++){const [a,b]=[Q[i-1],Q[i]];for(let r=0;r<rows;r++)loose(ink[(i*7+r*3)%ink.length],PLAIN,()=>{k.quad(a[2][r+1],b[2][r+1],b[2][r],a[2][r])});loose(cap||ink[0],EARTH,()=>k.quad(a[2][0],b[2][0],[b[0][0],b[1],b[0][1]],[a[0][0],a[1],a[0][1]]))}
+    for(let i=1;i<Q.length;i++){const [a,b]=[Q[i-1],Q[i]];for(let r=0;r<rows;r++)loose(ink[(i*7+r*3)%ink.length],kind,()=>{k.quad(a[2][r+1],b[2][r+1],b[2][r],a[2][r])});loose(cap||ink[0],EARTH,()=>k.quad(a[2][0],b[2][0],[b[0][0],b[1],b[0][1]],[a[0][0],a[1],a[0][1]]))}
   }
   /** A flag on a pole. */
   const flag=(x,z,y,h,stripes,[l,t]=[1.8,.9])=>{loose('#8a8a86',IRON,()=>k.beam([x,y,z],[x,y+h,z],.07));stripes.forEach(([ink,a,b])=>loose(ink,PLAIN,()=>{const p=(s,v)=>[x+s*.93,y+h-.1-t*v-s*.1,z+s*.36],q=[p(0,b),p(l,b),p(l,a),p(0,a)];k.quad(...q);k.quad(...[...q].reverse())}))}
   /** Low walls of ruined rooms: rings of the plan with a height above the ground. */
   const rooms=(list,{thick=.8,rag=.4,ink=stone,kind=RUBBLE,step=1.4}={})=>{for(const [r,h,y] of list)made(()=>{const t=turn(r);wall(t,(x,z)=>(y===undefined?ground(x,z):y)+h,{rag,step,inner:[grow(t,-thick)],...y===undefined?{}:{foot:y-1.2}})},ink,kind)}
-  return {...more,u,m,block,arch,loose,named,made,R,sides,on,slits,mass,wedges,hall,discs,arches,fallen,path,flag,rooms,cliff,person,tree,rock,hole,wall,line,breast,crag,palm,roll,chance}
+  const WALK=['#d2c19c',PAVING],at=(f,v,y,w,h,kind='rect',d=.9)=>[f.at(v),y,kind,w,h,d,'dark']
+  /** Courses of rough blocks on a face, light and dark mixed. */
+  const patch=(f,y0,y1,n=.35,free=[],tones=[trim,'#c0a67c',dark,'#c9aa80','#9d8a6c'])=>{for(let y=y0,j=0;y+.45<y1;y+=.62,j++)for(let v=.1+(j%2)*.5;v+.5<f.long;){const l=Math.min(f.long-v-.05,.7+roll()*.8);if(roll()<n&&!free.some(([a,b,p,q])=>v+l>a&&v<b&&y+.5>p&&y<q)){const o=.04+roll()*.08;loose(tones[Math.floor(roll()*tones.length)],ASHLAR,()=>block(f,v+.03,v+l-.03,y+.03,y+.56,o))}v+=l}}
+  /** An outer wall: broad to the level of the ward inside, a broken breastwork above. tops: heights at the corners of P. */
+  const curtain=(P,foot,tops,{thick=3.4,n=.3,cuts={},rag=.7,inks=['#c8ae83','#d4bc92'],tones}={})=>{for(let i=1;i<P.length;i++){
+    const f=face(P[i-1],P[i]),m=Math.max(1,Math.round(f.long/6));for(let j=0;j<m;j++){const a=f.long*j/m,b=f.long*(j+1)/m,[x,z]=f.at((a+b)/2,-thick-.8);made(()=>k.solid(R(f,a,b,-thick,0),foot,ground(x,z)+.3,{top:WALK}),[stone,...inks][(i+j)%3])}
+    const [x,z]=f.at(f.long/2,-thick-.8),y=ground(x,z)+.3,h=v=>Math.max(y+rag+.2,tops[i-1]+(tops[i]-tops[i-1])*v/f.long),o=f.at(0);made(()=>line(f.at(0,-.85),f.at(f.long,-.85),1.5,(a,b)=>h(Math.hypot(a-o[0],b-o[1])),{rag,step:1.5,foot:y-1.2,windows:(cuts[i]||[]).map(([v,s,w=.5,q=1])=>[...f.at(v,-.85),s,w,q,'rect'])}))
+    patch(f,foot+2,Math.min(...tops.slice(i-1,i+1))-1.4,n,[],tones)
+  }}
+  /** A piece of wall left standing: its outline across the face. */
+  const tooth=(a,b,y,tops,thick=1.2,ink=stone)=>{const f=face(a,b),l=f.long,n=tops.length-1;made(()=>k.plate(f.frame(l/2,-thick/2),[[-l/2,y],[l/2,y],...tops.map((t,i)=>[l/2-l*i/n,y+t])],[],thick),ink,RUBBLE)}
+  /** A wall along f with one pointed gate in it, thick metres deep. tops: heights along the wall from its left end. */
+  const portal=(f,m,y,w,h,tops,{thick=1.2,wide=.45,ink=stone,low=y-1.2}={})=>{const l=f.long,n=tops.length-1,s=y+h-w*.866;made(()=>k.plate(f.frame(l/2,-thick/2),[[-l/2,low],[m-l/2-w/2,low],[m-l/2-w/2,s],...point(m-l/2,w/2,s,y+h).slice(1,-1),[m-l/2+w/2,s],[m-l/2+w/2,low],[l/2,low],...tops.map((q,i)=>[l/2-l*i/n,q])],[],thick),ink);wedges(f,m,y,w,h,{wide,legs:false})}
+  return {...more,u,m,block,arch,loose,named,made,R,sides,on,slits,mass,wedges,hall,discs,arches,fallen,path,flag,rooms,cliff,WALK,at,patch,curtain,tooth,portal,person,tree,rock,hole,wall,line,breast,crag,palm,roll,chance}
 }
 
 /** The houses of a town with flat roofs, as they are built in these countries. */
