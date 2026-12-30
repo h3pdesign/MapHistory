@@ -38,6 +38,7 @@ import {onShipSize,shipControls,shipSize,shipStyle,stopSize} from './shipSize.js
 import {SHIP,drawShip,keel,moorings,shipPicture,flies,onFoot,vesselFor,vesselName} from './ships.js'
 import './atlas.css'
 import {app,macApp} from './app.js'
+import {fillScreenWith} from './fullScreen.js'
 import {withPro} from './pro.js'
 import {leaving} from './trail.js'
 import {detailOpen} from './closeDetail.js'
@@ -507,7 +508,7 @@ export function createAtlas(){
     el.classList.toggle('immersive',full)
     screenLabel()
     if(app)app.postMessage({fullscreen:full?'on':'off'})
-    else if(full)document.documentElement.requestFullscreen?.().catch(()=>{})
+    else if(full)fillScreenWith(el).catch(()=>{})
     else if(document.fullscreenElement)document.exitFullscreen().catch(()=>{})
   }
   expand.onclick=()=>fullscreen(!el.classList.contains('immersive'))

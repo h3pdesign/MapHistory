@@ -17,6 +17,25 @@ export function fillScreen(box,on,stillOpen){
   else if(document.fullscreenElement===box)document.exitFullscreen().catch(()=>{})
 }
 
+/**
+ * Gives a whole view the full screen, which has many parts beside each other and is itself a dialog. A dialog may not have the full screen, so the page gets it.
+ * Safari then lays the page over the dialogs that were open before, and the regional maps hide the view. So the view is opened again above the page.
+ */
+export async function fillScreenWith(view){
+  const page=document.documentElement
+  if(!page.requestFullscreen)return
+  await page.requestFullscreen()
+  if(!view.open||view.contains(document.elementFromPoint(innerWidth/2,innerHeight/2)))return
+  const focused=document.activeElement
+  // Nobody must take this for the end of the view.
+  const quiet=e=>{if(e.target===view)e.stopImmediatePropagation()}
+  addEventListener('close',quiet,true)
+  HTMLDialogElement.prototype.close.call(view)
+  HTMLDialogElement.prototype.showModal.call(view)
+  focused?.focus({preventScroll:true})
+  setTimeout(()=>removeEventListener('close',quiet,true),200)
+}
+
 /** A button for the upper right corner of a stage, which gives box the full screen and takes it back. box must not lie in an element with a transform or a container query. */
 export function fullScreenButton(box,changed=()=>{}){
   const button=Object.assign(document.createElement('button'),{type:'button',className:'fullScreen'})
