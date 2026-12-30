@@ -1,3 +1,10 @@
+import * as resolution from './resolution/plan.js'
+import * as endeavour from './shipyard/endeavour/plan.js'
+import * as bounty from './shipyard/bounty/plan.js'
+import * as beagle from './shipyard/beagle/plan.js'
+import * as vasa from './shipyard/vasa/plan.js'
+import {framHull} from './framHull.js'
+import {framRig} from './framRig.js'
 import * as T from 'three'
 import {vessels} from './ships.js'
 import {edges,marks} from './shipArt.js'
@@ -18,7 +25,7 @@ import {named,start} from './partMarks.js'
 export const sizes={
   egyptian:[22,5.4],trader:[19,6.2],corbita:[27,8],liburnian:[30,5],phoenician:[26,4.4],trireme:[36,4.6],sewn:[22,6.4],dhow:[23,6.6],embassy:[30,8.5],redseal:[36,8.6],bezaisen:[22,7],junk:[32,8.6],treasure:[70,17],longship:[27,4.9],knarr:[16,4.8],rusboat:[18,3.4],
   round:[26,8.4],caravel:[21,6.4],roundcaravel:[23,7],santamaria:[21,7],nina:[18,5.6],carrack:[27,8.6],nau:[35,11],saogabriel:[26,8.4],matthew:[20,6.1],victoria:[21,6.9],dauphine:[24.5,7],englishcarrack:[27,7.8],galleon:[36,10.4],goldenhind:[24,6.4],bautista:[35,11],gabriel:[14,4],
-  halvemaen:[21.3,5.3],vasa:[47.7,11.7],dutchship:[28,7],duyfken:[19.9,6],indiaman:[45,10.5],englishship:[27,7],koch:[19,6],strug:[18,4.6],frederik:[36,11],lineship:[43.9,12.2],packet:[24.4,6.7],stgabriel:[18.3,6.1],endeavour:[32.3,8.9],resolution:[33.7,10.8],frenchship:[41,8.9],etoile:[34,8.8],corvette:[38,9.7],spanishship:[33.3,8.8],bounty:[27.7,7.4],
+  halvemaen:[21.3,5.3],vasa:[47.7,11.7],dutchship:[28,7],duyfken:[19.9,6],indiaman:[45,10.5],englishship:[27,7],koch:[19,6],strug:[18,4.6],frederik:[36,11],lineship:[43.9,12.2],packet:[24.4,6.7],stgabriel:[18.3,6.1],endeavour:[29.8,8.9],resolution:[33.7,9.3],frenchship:[41,8.9],etoile:[34,8.8],corvette:[38,9.7],spanishship:[33.3,8.8],bounty:[27.7,7.4],
   investigator:[30.6,8.7],discoverer:[30.2,8.6],ship:[36,9.5],oldship:[32,8.8],russianship:[37,9.6],rurik:[24,6.7],brig:[23,6.9],hecla:[32,8.8],victory:[26,6.2],beagle:[27.5,7.5],vincennes:[38.7,10.6],erebus:[32,8.8],erebus1845:[32,8.8],investigator1850:[36,8.6],whaler:[33,8.5],novara:[51,14.3],tegetthoff:[38.3,7.3],
   challenger:[61,12.3],alert:[48.8,9.8],vega:[43.4,8.4],jeannette:[43.3,7.6],proteus:[57,9],fram:[39,11],framdrift:[39,11],belgica:[35.9,7.6],southerncross:[44.5,9.3],zarya:[43,8.4],discovery:[52.4,10.3],gauss:[46,11],antarctic:[42,8.6],argentine:[46.4,7.6],scotia:[42.7,8.8],francais:[32,7.5],pourquoipas:[40,9.2],
   nimrod:[41.6,8.2],kainan:[30.5,7.8],deutschland:[48.5,9],karluk:[39.3,7],endurance:[43.9,7.6],aurora:[50.3,9.3],maud:[36.5,12.3],gjoa:[21.3,6.1],spray:[11.2,4.3],stroch:[31.8,7.6],schooner:[24,6.4],gypsymoth:[16.5,3.2],suhaili:[9.8,3.4],mazurek:[9.5,2.7],brendan:[11,2.4],
@@ -85,7 +92,22 @@ function clothPaint({mark,flag,top}){
 const PLAIN=(u,v)=>[.01+.48*u,.99-.48*v],MARKED=(u,v)=>[.51+.48*u,.99-.48*v],ENSIGN=(u,v)=>[.006+.488*u,.494-.488*v],PENNANT=(u,v)=>[.506+.488*u,.494-.488*v]
 
 /** The body of a ship from its drawn upper edge. Gives back the places on it that masts, houses and lines need. */
-function hullOf(kit,spec,[L,B],{vh,entry,full,transom,home,draught=.09,open=false,steel=false,inside='#a97c4c',rail,floor}){
+// Use the measured body plans at the same relative height between water
+// and rail as the expedition drawing. Retain the drawing's deck breaks,
+// gun ports and stern fittings. The last stations close onto the stem.
+const bodyPlans={resolution:[resolution,resolution.water],endeavour:[endeavour,13.8],
+  bounty:[bounty,10.6],beagle:[beagle,10.9],vasa:[vasa,vasa.WATER]}
+function bodyLines([plan,water],B){
+  const length=plan.recorded.deck||plan.stem[0][0]
+  const sections=range(81,i=>plan.section(length*i/80))
+  const scale=B/(2*Math.max(...sections.flatMap(row=>row.map(p=>p[0]))))
+  return (s,y,h)=>{
+    const z=water+(y<0?y/.3048:Math.min(1,y/h)*(plan.railAt(s*length)-water))
+    const i=Math.min(79,Math.floor(s*80)),width=j=>resolution.halfAt(sections[j],z)
+    return Math.max(.035,mix(width(i),width(i+1),s*80-i)*scale*Math.sqrt(Math.min(1,(1-s)*18)))
+  }
+}
+function hullOf(kit,spec,[L,B],{plan,vh,entry,full,transom,home,draught=.09,open=false,steel=false,inside='#a97c4c',rail,floor}){
   // The drawn edge runs from stern to bow. Overhanging ends count only as far as the edge goes forward.
   const edge=[];for(const p of spec.edge)if(!edge.length||p[0]>edge.at(-1)[0])edge.push(p)
   const [x0,x1]=[edge[0][0],edge.at(-1)[0]],k=L/(x1-x0),v=k*vh,feet=spec.feet||[34,160],{curve}=spec
@@ -98,7 +120,9 @@ function hullOf(kit,spec,[L,B],{vh,entry,full,transom,home,draught=.09,open=fals
   const h0=top(0),h1=top(1),low=Math.min(...edge.map(p=>H(p[1])))
   const sternFoot=(Math.min(feet[0],x0+34)-x0)*k*.55,bowFoot=(x1-Math.max(feet[1],x1-34))*k*.8
   const ends=y=>[-L/2+sternFoot*(1-Math.min(1,Math.max(-.3,y/h0))**.8||0)*(y<0?1.1:1),L/2-bowFoot*(1-Math.sign(y)*Math.min(1,Math.abs(y/h1))**.85)]
+  const measured=plan&&bodyLines(plan,B)
   function half(s,y){
+    if(measured&&s>=0&&s<=1)return measured(s,y,top(s))
     const wet=smooth(low*.5,deep,y),e=entry*(1+.25*wet),fore=s>1-e?Math.sqrt(Math.max(0,1-((s-1+e)/e)**mix(full,1.7,wet))):1
     const q=transom?.34:.42,r=Math.max(0,(q-s)/q),aft=transom?1-(1-mix(transom,.06,smooth(low*.45,deep*.6,y)))*r**2:Math.sqrt(Math.max(0,1-r**mix(2.4,1.7,wet)))
     const fall=1-home*smooth(low*.55,Math.max(h0,low*1.6),y)
@@ -193,8 +217,12 @@ function shipsBoat(kit,x,y,z,l,w,colour='#e9e2d0',cover){
 
 /** Sailing ships of every kind, from the words of `sailing` in shipArt.js. */
 function sailing(kit,look,id,size){
+  if(id==='fram'||id==='framdrift'){
+    const hull=framHull(kit,id==='framdrift',funnel)
+    return {hull,...framRig(kit,hull,look)}
+  }
   const {build='bark',hull:own={},masts,jibs=2,sprit=[194,96],colour:canvas='#e6d8b4',mark,funnels=[],flag,top}=look,spec={colour:'#8a5a30',...edges[build],...own},form={...byBuild[build],...own.body,...forms[id],...finds[id]?.form}
-  const hull=hullOf(kit,spec,size,{...form,open:form.open,rail:look.rail||undefined}),{L,B,k,at,deckAt,v}=hull,deckPx=x=>150-(hull.top(hull.s(at(x))))/v
+  const hull=hullOf(kit,spec,size,{...form,plan:bodyPlans[id],open:form.open,rail:look.rail||undefined}),{L,B,k,at,deckAt,v}=hull,deckPx=x=>150-(hull.top(hull.s(at(x))))/v
   const up=k*(form.up||1.12),Y=(x,py)=>hull.top(hull.s(at(x)))+(deckPx(x)-py)*up,thick=L*.0062+.05,shade=tint(canvas),lead=masts.at(-1),bow=hull.place(1,hull.h1,0)
   const wide=w=>Math.min(w*k*1.42,B*(form.yards||2.5))
   // Bowsprit with jib-boom
@@ -290,7 +318,7 @@ function fittings(kit,hull,{build,masts,funnels,castle,head,id,forms:form,spec})
 // What a vessel has beyond its drawing.
 const forms={
   koch:{open:false,transom:0},gabriel:{transom:.5},brendan:{open:true,transom:0,vh:.7,yards:1.9},gypsymoth:{yacht:true,transom:.2,entry:.6,full:1.7,vh:.42,beak:0},suhaili:{transom:0},mazurek:{transom:.45,entry:.6,full:1.7,vh:.42},gjoa:{transom:.3},bezaisen:{transom:.7,vh:.6},trader:{transom:0,sideRudder:true},corbita:{transom:0,sideRudder:true},round:{transom:0,sideRudder:true},spray:{transom:.7},
-  fram:{transom:0,entry:.34,beak:0,gallery:0},framdrift:{transom:0,entry:.34,beak:0,gallery:0},maud:{transom:0,entry:.36,beak:0,gallery:0},stroch:{transom:.2,beak:0},gauss:{transom:0,beak:0},endeavour:{beak:0,entry:.17,gallery:0},bounty:{figure:'#4f7fb0'},goldenhind:{figure:'#d9b45a'},halvemaen:{figure:'#c8302a'}
+  maud:{transom:0,entry:.36,beak:0,gallery:0},stroch:{transom:.2,beak:0},gauss:{transom:0,beak:0},endeavour:{beak:0,entry:.17,gallery:0},bounty:{figure:'#4f7fb0'},goldenhind:{figure:'#d9b45a'},halvemaen:{figure:'#c8302a'}
 }
 
 /** Hulls that the other painters draw freely. */
@@ -672,10 +700,11 @@ export function voyageModel(name){
   if(find?.look.kind==='skuldelev')return {...skuldelevModel(name),cloth:clothPaint({})}
   const look=find?{...find.look,mark:find.look.stripes?marks.stripes(find.look.stripes):find.look.mark}:vessels[name][2].look||{},kind=without[name]||look.kind,size=find?.size||sizes[name]||usual[kind],kit=modelKit()
   const {hull,...made}=builders[kind](kit,look,name,size)
-  if(name==='framdrift')windmill(kit,hull);if(name==='victory')paddles(kit,hull);if(name==='stroch')wheelhouse(kit,hull)
+  if(name==='victory')paddles(kit,hull);if(name==='stroch')wheelhouse(kit,hull)
   const own=look.hull?{...edges[look.build||'bark'],...look.hull}:null,colour=own?.colour||look.colour||drawn[kind]?.colour||'#8a5a30'
   const defaults={galley:{bands:[[2,3.2,look.stripe||'#b3382a']],colour:look.colour||'#6d3f20'},junk:{colour:look.colour||'#7c4526'},dhow:{bands:[[3,3.5,look.band||'#e8dcc0']],colour:look.colour||'#7b4d2a'},boat:{bands:look.band===null?[]:[[1,4.5,look.band||'#2f5f8f']],colour:look.colour||'#e9e2d0'},longship:{colour:look.colour||'#7a4c28'},canoe:{colour:look.colour||'#c98d4e'}}
   const spec=kind==='sailing'?{colour:'#8a5a30',edge:edges[look.build||'bark'].edge,...own}:{edge:[[0,110],[200,110]],...drawn[kind==='canoe'&&look.dug?'dug':kind],...defaults[kind]||{colour}}
+  if(name==='fram'||name==='framdrift')Object.assign(spec,{edge:[[0,100],[200,100]],colour:'#7d5a38',bands:[[-40,40,'#ebe8de'],[0,9,'#45413b']]})
   const side=sidePaint(spec,{paint:kind==='canoe'&&!look.dug?c=>{c.fillStyle='#4a2d18cc';for(const x of [30,48,74,100,126,152,170])c.fillRect(x,100,.9,60);for(let i=0;i<60;i++){c.fillStyle='#5a351a55';c.fillRect(20+i*37%160,118+i*13%36,2.6,.3)}}:null})
   const flags={kontiki:norway,trieste:stars}[name]
   const cloth=clothPaint({mark:look.mark||look.masts?.find?.(m=>m.mark)?.mark||(kind==='raft'&&raftFace),flag:look.flag,top:look.top||flags||kind==='junk'&&(look.flag===undefined?[['#d9352b','#f0c23b']]:look.flag)})
@@ -683,7 +712,7 @@ export function voyageModel(name){
   return {...mesh,guns:guns.length?guns:undefined,side,cloth,length:size[0],beam:size[1],...made}
 }
 const raftFace=(c,box)=>{const s=88,x=47,y=50,ink='#9c2f1f';c.strokeStyle=c.fillStyle=ink;c.beginPath();c.ellipse(x,y,s*.27,s*.36,0,0,7);c.lineWidth=s*.05;c.stroke();for(const d of [-.11,.11]){c.beginPath();c.arc(x+d*s,y-s*.09,s*.07,0,7);c.fill()}c.fillRect(x-s*.03,y-s*.06,s*.06,s*.17);c.fillRect(x-s*.13,y+s*.15,s*.26,s*.07);for(let i=-2;i<3;i++){c.lineWidth=s*.035;c.beginPath();c.moveTo(x+i*s*.07,y-s*.36);c.lineTo(x+i*s*.1,y-s*.48);c.stroke()}}
-// The windmill that gave the Fram light while she drifted
-function windmill(kit,hull){const x=-hull.L*.22,y=hull.deckAt(x);kit.using({kind:WOOD,colour:tint('#e9e4d6')},()=>{for(const [a,b] of [[.7,.7],[.7,-.7],[-.7,.7],[-.7,-.7]])kit.spar([x+a,y,b],[x+a*.3,y+6,b*.3],.08);kit.spar([x-.6,y+6.2,0],[x+1,y+6.2,0],.16)});for(let i=0;i<4;i++){const a=.5+i*Math.PI/2,at=(r,w)=>[x+1.05,y+6.2+r*Math.cos(a)-w*Math.sin(a),r*Math.sin(a)+w*Math.cos(a)];kit.using({kind:CLOTH,colour:tint('#f4efe2')},()=>kit.face([at(.4,-.35),at(3,-.45),at(3,.45),at(.4,.35)],[[.01,.99],[.4,.99],[.4,.8],[.01,.8]]));kit.using({kind:WOOD,colour:pine},()=>kit.spar(at(0,0),at(3,0),.06))}}
 function paddles(kit,hull){const x=0,r=2;for(const s of [1,-1]){const z=hull.half(.5,1)+.7,arc=Array.from({length:15},(_,i)=>[x+r*1.15*Math.cos(i/14*Math.PI),.4+r*1.1*Math.sin(i/14*Math.PI)]);kit.using({kind:PAINT,colour:tint('#4a3a2a')},()=>{for(const e of [-1,1])kit.face(arc.map(([u,v])=>[u,v,s*(z+e*.65)]),null,[0,0,e*s]);for(let i=0;i<14;i++)kit.face([[...arc[i],s*(z-.65)],[...arc[i+1],s*(z-.65)],[...arc[i+1],s*(z+.65)],[...arc[i],s*(z+.65)]],null,[0,1,0])})}}
 function wheelhouse(kit,hull){const x=-hull.L*.3,y=hull.deckAt(x);kit.using({kind:WINDOWS,colour:tint('#f4f1e8')},()=>{kit.box(x,y,0,hull.L*.16,2.3,hull.B*.55);kit.box(x+1,y+2.3,0,2.8,2,2.6)})}
+
+export {plainSail,squareSail,flagAt,ENSIGN}

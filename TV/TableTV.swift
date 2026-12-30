@@ -116,7 +116,7 @@ struct TableShot: @unchecked Sendable {
     func open(_ tr:Lang) {
         let wide=table.staged ? 480:Self.wide
         open=true;lost=false;state=TableState();hand=nil;Self.laid=self
-        var order:[String:Any]=["kind":table.kind,"id":table.id,"title":tr(table.name),"sub":table.when.map { tr($0) } ?? "","german":tr.de,"wide":wide,"high":Self.high,"dense":TablePage.wide/wide]
+        var order:[String:Any]=["kind":table.kind,"id":table.study ?? table.id,"title":tr(table.name),"sub":table.when.map { tr($0) } ?? "","german":tr.de,"wide":wide,"high":Self.high,"dense":TablePage.wide/wide]
         order["preset"]=part
         send(order) {DrawnMap.shared.table($0)}
     }
@@ -313,7 +313,7 @@ struct TablePage: View {
         }
         .onChange(of:model.stand?.parts==nil) { _,none in
             // An object that is only turned has no controls.
-            if !none,table.kind=="object",focused==nil,model.state.controls?.isEmpty != false {focused = -2}
+            if !none,(table.kind=="object" || table.kind=="invention"),focused==nil,model.state.controls?.isEmpty != false {focused = -2}
         }
         .alert(writing.flatMap { w in model.state.controls?.first { $0.key==w.key }?.name } ?? "",isPresented:Binding(get:{writing != nil},set:{ if !$0 {writing=nil} })) {
             TextField("",text:Binding(get:{writing?.text ?? ""},set:{writing?.text=$0}))
@@ -350,8 +350,8 @@ struct TablePage: View {
             Spacer()
             if place.count>1 {
             Text("\(place.at+1) / \(place.count)").font(.small).monospacedDigit().foregroundStyle(Color.quiet).padding(.top,18)
-            IconButton(title:table.kind=="element" ? tr("Previous element","Voriges Element"):tr("Previous experiment","Voriges Experiment"),icon:"chevron.left") {step(-1)}.disabled(place.at==0)
-            IconButton(title:table.kind=="element" ? tr("Next element","Nächstes Element"):tr("Next experiment","Nächstes Experiment"),icon:"chevron.right") {step(1)}.disabled(place.at+1>=place.count).accessibilityIdentifier("nextTable")
+            IconButton(title:table.kind=="element" ? tr("Previous element","Voriges Element"):table.kind=="invention" ? tr("Previous invention","Vorige Erfindung"):tr("Previous experiment","Voriges Experiment"),icon:"chevron.left") {step(-1)}.disabled(place.at==0)
+            IconButton(title:table.kind=="element" ? tr("Next element","Nächstes Element"):table.kind=="invention" ? tr("Next invention","Nächste Erfindung"):tr("Next experiment","Nächstes Experiment"),icon:"chevron.right") {step(1)}.disabled(place.at+1>=place.count).accessibilityIdentifier("nextTable")
             }
             if table.sound==true {
                 Button {GunSound.shared.toggle()} label: {Label(tr("Sound","Ton"),systemImage:GunSound.shared.on ? "speaker.wave.2":"speaker.slash").labelStyle(.iconOnly)}.buttonStyle(.tv).accessibilityValue(GunSound.shared.on ? "1":"0")
@@ -364,7 +364,9 @@ struct TablePage: View {
             if let event=table.event {
                 if table.kind=="animal" {
                     NavigationLink(value:Destination.history(area:"A",event:event)) {Label(tr("On the map","Auf der Karte"),systemImage:"map")}.buttonStyle(.tv).accessibilityIdentifier("tableEntry")
-                }else {NavigationLink(value:Destination.inventions(.init(event:event))) {Label(tr("The invention","Die Erfindung"),systemImage:"book")}.buttonStyle(.tv).accessibilityIdentifier("tableEntry")}
+                }else if let engine=table.engine {
+                    NavigationLink(value:Destination.inventions(.init(kind:"specials",engine:engine))) {Label(tr("See it at work","In Bewegung sehen"),systemImage:"play.circle")}.buttonStyle(.tv).accessibilityIdentifier("tableEntry")
+                }else {NavigationLink(value:Destination.inventions(.init(kind:table.special==true ? "specials":"inventions",event:event))) {Label(tr("The invention","Die Erfindung"),systemImage:"book")}.buttonStyle(.tv).accessibilityIdentifier("tableEntry")}
             }
             if let entry=table.entries.first.map({ data.entries[$0] }) {
                 NavigationLink(value:Destination.science(.init(entry:"\(entry.year) \(entry.name[0])"))) {Label(tr("The discovery","Die Entdeckung"),systemImage:"book")}.buttonStyle(.tv).accessibilityIdentifier("tableEntry")

@@ -60,6 +60,9 @@ struct ScienceData: Decodable, Sendable {
         let sound:Bool?
         /// An experiment with a model on a stand, such as a telescope.
         var model:Bool?
+        /// Shared geometry for a repeated drawing, and the original page for a special.
+        var study,engine:String?
+        var special:Bool?
         /// Of an invention: its event, its date and what its model follows.
         let event:Int?
         let when,note:[String]?
@@ -469,7 +472,7 @@ struct LaboratoryTV: View {
         let tr=Lang(de:de)
         VStack(alignment:.leading,spacing:16) {
             if let data=ScienceData.shared {
-                let found=(data.tables+ScienceData.inventions).filter { hall.isEmpty || $0.halls.contains(hall) }
+                let found=(data.tables+ScienceData.inventions.filter { $0.study==nil }).filter { hall.isEmpty || $0.halls.contains(hall) }
                 HStack(alignment:.firstTextBaseline,spacing:24) {
                     Text(tr("The laboratory","Das Labor")).font(.story(48)).accessibilityAddTraits(.isHeader)
                     Text(tr("\(found.count+(hall.isEmpty || hall=="open" ? data.benches.count:0)) to try for yourself","\(found.count+(hall.isEmpty || hall=="open" ? data.benches.count:0)) zum Ausprobieren")).font(.small).foregroundStyle(Color.quiet).accessibilityIdentifier("tableCount")
@@ -491,7 +494,7 @@ struct LaboratoryTV: View {
                         if let own=data.halls.first(where:{ $0.id==hall }) {Text(tr(own.text)).font(.system(size:23)).lineSpacing(3).frame(maxWidth:1400,alignment:.leading).fixedSize(horizontal:false,vertical:true)}
                         if hall.isEmpty || hall=="open" {benches(data,tr)}
                         shelf(tr("Experiments","Experimente"),found.filter { $0.kind=="lab" },data,tr)
-                        shelf(tr("Inventions to use","Erfindungen zum Benutzen"),found.filter { $0.kind=="invention" },data,tr)
+                        shelf(tr("Inventions in 3D","Erfindungen in 3D"),found.filter { $0.kind=="invention" },data,tr)
                         shelf(tr("Please touch","Bitte anfassen"),found.filter { $0.kind=="exhibit" },data,tr)
                     }.padding(.horizontal,90).padding(.top,6).padding(.bottom,70)
                 }.padding(.horizontal,-90).focusSection()

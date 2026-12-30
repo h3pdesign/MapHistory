@@ -2,14 +2,19 @@
 //   npm install --no-save playwright && npx playwright install chromium
 //   node scripts/invention-pictures.mjs      draws what is missing, or only those named
 import {createRequire} from 'node:module'
-import {existsSync} from 'node:fs'
+import {existsSync,readFileSync} from 'node:fs'
 import {mkdir,writeFile} from 'node:fs/promises'
 import {createServer} from 'vite'
 import {looks} from '../src/inventions/index.js'
+import {drawingId,engineId,technicalId} from '../src/inventions/catalogue.js'
+import {engines} from '../src/engines/list.js'
+const read=name=>JSON.parse(readFileSync(new URL('../public/'+name+'.json',import.meta.url)))
+const catalogue=new Set([...Object.keys(looks),...read('inventions/browse').inventions.map(row=>drawingId(...row)),
+  ...engines.map(e=>engineId(e.id)),...read('specials/specials').flatMap(g=>g[6].map(a=>technicalId(a[2])))].filter(Boolean))
 let load=createRequire(import.meta.url)
 try{load.resolve('playwright')}catch{load=createRequire('/')}
 const {chromium}=load('playwright')
-const file=id=>new URL(`../public/inventions/models/${id}.webp`,import.meta.url),named=process.argv.slice(2),left=(named.length?named:Object.keys(looks)).filter(id=>named.length||!existsSync(file(id))),total=left.length
+const file=id=>new URL(`../public/inventions/models/${id}.webp`,import.meta.url),named=process.argv.slice(2),left=(named.length?named:[...catalogue]).filter(id=>named.length||!existsSync(file(id))),total=left.length
 await mkdir(new URL('./',file('x')),{recursive:true})
 const server=await createServer({server:{port:5397},logLevel:'error',optimizeDeps:{include:['three']}});await server.listen()
 const browser=await chromium.launch({args:['--use-gl=angle','--use-angle=swiftshader','--enable-unsafe-swiftshader']})

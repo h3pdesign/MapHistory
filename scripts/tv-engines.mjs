@@ -1,6 +1,7 @@
 // The words of the running engines for the TV app, from src/engines. The app draws and moves them with src/tv/engines.js, see TV/EngineTV.swift.
 import {readFile} from 'node:fs/promises'
 import {engines,loadEngine} from '../src/engines/list.js'
+import {engineId} from '../src/inventions/catalogue.js'
 import {packRunner} from './tv-maps.mjs'
 
 /** known: the events by year and title. */
@@ -18,7 +19,7 @@ export async function packEngines({out,save,copy,known}){
     const {machine:m}=await loadEngine(id),file=picture.replace(/^\.\//,'')
     await copy(file)
     list.push({
-      id,event:known.get(event),year,name:names,kind,words,picture:file,drawing:drawing?'specials/'+drawing:undefined,cut:m.cut.split(' ').map(Number),intro:m.intro,note:m.note,more:m.more,
+      id,model:engineId(id),event:known.get(event),year,name:names,kind,words,picture:file,drawing:drawing?'specials/'+drawing:undefined,cut:m.cut.split(' ').map(Number),intro:m.intro,note:m.note,more:m.more,
       sources:m.links.map(([name])=>name),speed:m.speed,hand:m.hand||['Turn by hand','Von Hand drehen'],
       speeds:(m.speeds||all.filter(([v])=>v>=m.slowest).map(([v,words])=>v===1?[v,'Real speed','Echtes Tempo']:[v,words+' speed',words+' Tempo'])).map(([value,...name])=>({value,name})),
       load:{name:m.load.label,most:m.load.max,least:m.load.least||0,unit:m.load.unit||''},key:m.key.map(([colour,...name])=>({colour,name})),

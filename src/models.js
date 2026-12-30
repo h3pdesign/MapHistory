@@ -42,7 +42,7 @@ const groups={
   trains:[['Trains','Züge'],'#ships?part=trains'],
   rockets:[['Rockets','Raketen'],'#moon','night'],
   craft:[['Spacecraft, landers and rovers','Raumschiffe, Landegeräte und Fahrzeuge'],'#moon','night'],
-  machines:[['Machines in drawings','Maschinen in Zeichnungen'],'#history?specials','sheet'],
+  machines:[['Machines in 3D','Maschinen in 3D'],'#history?specials','model'],
   castles:[['Castles','Burgen'],'#castles'],
   cities:[['Cities in 3D','Städte in 3D'],'#history'],
   battles:[['Battles in 3D','Schlachten in 3D'],'#battles']

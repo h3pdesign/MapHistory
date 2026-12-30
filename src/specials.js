@@ -17,7 +17,7 @@ export function specialItems(specials,known,normalize,date){
 }
 export const running=['running','','Machines at work','Maschinen in Bewegung','Engines, tools and works that changed the world, cut open and running, from the pendulum clock to the jet engine. Slow them down, turn them by hand, move the sliders or tap a part. A tour explains each.','Motoren, Werkzeuge und Technik, die die Welt veränderten, aufgeschnitten und in Bewegung, von der Pendeluhr bis zum Strahltriebwerk. Machen Sie sie langsamer, drehen Sie sie von Hand, bewegen Sie die Regler oder tippen Sie auf ein Teil. Ein Rundgang erklärt jede.']
 /** The page of a machine: its drawing, how it works, and its event with the source and where it leads. */
-export function specialPage(section,item,{t,make,date,place,note,person,event,engine}){
+export function specialPage(section,item,{reference=true,t,make,date,place,note,person,event,engine}){
   const {file,kind,rest:[en,de,english,german,credit,herkunft,licence,source,key,parts]}=item.special,{row}=item
   const action=(words,act)=>{
     const b=make('button',words)
@@ -33,7 +33,7 @@ export function specialPage(section,item,{t,make,date,place,note,person,event,en
   if(row[2].includes('9'))links.append(action(t('About the invention','Zur Erfindung'),event))
   if(key)links.append(action(t('About the person','Zur Person'),()=>person(key)))
   section.append(make('small',date(row)+' · '+place(row)),make('h2',t(en,de)),make('p',t(english,german)),
-    technicalDrawing({picture:'./specials/'+file,title:[en,de],kind,credit:[credit,herkunft],licence,source,parts}),links,what)
+    ...reference?[technicalDrawing({picture:'./specials/'+file,title:[en,de],kind,credit:[credit,herkunft],licence,source,parts})]:[],links,what)
   note(what,row)
 }
 /** The page of a running engine. */

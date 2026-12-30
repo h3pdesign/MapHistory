@@ -130,3 +130,36 @@
   #atlas .placeBody.galleryOne section:has(>.inventionDrawing){display:grid;grid-template-columns:minmax(0,1fr)}
   #atlas .placeBody.galleryOne section>.inventionDrawing+p{grid-column:1}
 }
+
+/* The exhibit and its catalogue entry share the viewport. Keep the text
+   together even when the exhibit is much taller than its description. */
+#atlas .galleryOne.exhibited{grid-template-columns:minmax(0,1.52fr) clamp(390px,38%,720px);grid-template-rows:minmax(0,1fr)}
+#atlas .galleryOne.exhibited>section{align-content:start;grid-auto-rows:max-content;gap:16px;box-sizing:border-box;max-width:none;padding:clamp(24px,3vw,60px);margin:0;border-left:1px solid var(--line);scrollbar-gutter:stable}
+#atlas .galleryOne.exhibited>section>h2{font:normal clamp(30px,2.4vw,48px)/1.1 var(--serif);letter-spacing:-.025em;text-wrap:balance;overflow-wrap:anywhere}
+#atlas .galleryOne.exhibited>section>p{margin:0;font-size:clamp(15px,1vw,18px);line-height:1.55;text-wrap:pretty}
+#atlas .galleryOne.exhibited>section>small:first-child{padding:0;font-size:13px;font-weight:600;letter-spacing:.015em}
+#atlas .galleryOne.exhibited .connected{align-content:start;gap:9px}
+#atlas .galleryOne.exhibited .battleLinks{align-items:center;gap:8px;margin:0}
+#atlas .galleryOne.exhibited .modelNote{font-size:13px;line-height:1.5;padding:0 0 16px;margin:0 0 4px;border-bottom:1px solid var(--line)}
+#atlas .galleryOne.exhibited :is(.connected,.battleLinks) :is(a,button){min-height:32px;height:auto;align-self:start}
+#atlas .galleryOne.exhibited .onShow{min-width:0;min-height:0;overflow:hidden;padding:0;background:radial-gradient(ellipse at 50% 36%,light-dark(#fff,#343736),light-dark(#eeeae3,#191c1b))}
+.onShow .studyMenu{position:absolute;top:18px;left:50%;transform:translateX(-50%);display:flex;align-items:center;gap:2px;max-width:calc(100% - 24px);z-index:3;padding:4px;border-radius:26px;background:light-dark(#fffcf8f5,#252827f5);border:1px solid var(--line);box-shadow:0 2px 8px #0001}
+#atlas .studyMenu button,#atlas .studyBack{line-height:1.2;font-family:inherit;font-weight:600;font-size:13px;min-height:36px;border-radius:20px;padding:8px 14px;white-space:nowrap;justify-content:center;flex:none}
+#atlas .studyMenu button[aria-pressed=true],#atlas .studyBack{background:var(--fill);color:#fff}
+#atlas .galleryOne>.studyBack{display:flex;margin:12px auto}
+#atlas .galleryOne.exhibited .studyBack{justify-self:start}
+.onShow .studySource{position:absolute;inset:76px 5% 10%;display:grid;place-items:center}
+.onShow .studySource img{display:block;max-width:100%;max-height:100%;width:100%;height:100%;object-fit:contain;min-height:0;background:#fff;border-radius:12px;box-shadow:0 4px 20px #0002}
+.onShow .showCredit{display:none}
+.onShow.archiveView .showCredit{display:block;position:absolute;bottom:2%;max-width:90%;color:var(--muted)}
+.onShow .studySource[hidden],.onShow .onStand[hidden]{display:none}
+#atlas .exhibited .onShow>.onStand{top:58px}
+@media(max-width:900px){
+  #atlas .galleryOne.exhibited{display:block;overflow:auto}
+  #atlas .galleryOne.exhibited>section{border:0;gap:12px;overflow:visible;padding:22px 18px 34px}
+  #atlas .galleryOne.exhibited>section>h2{font-size:30px}
+  #atlas .galleryOne.exhibited .onShow{height:clamp(320px,47dvh,520px)}
+  .onShow .studyMenu{top:10px}
+  #atlas .studyMenu button{font-size:12px;white-space:normal;flex:0 1 auto;padding:6px 10px}
+  .onShow .studyMenu{width:max-content}
+}

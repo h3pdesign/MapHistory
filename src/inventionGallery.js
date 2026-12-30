@@ -1,3 +1,5 @@
+import {sharper} from './sharper.js'
+import {drawingId,technicalId,engineId,study} from './inventions/catalogue.js'
 import {modelSound} from './modelSound.js'
 import {enlargeable} from './enlarge.js'
 import {placeLabel} from './placeLabel.js'
@@ -8,7 +10,6 @@ import {exhibit,hall,hallPlan,museumNav} from './museum.js'
 import {exhibits} from './exhibits.js'
 import {fairHalls,halls,machineWalls} from './halls.js'
 import {personPage} from './personPage.js'
-import {sharper} from './sharper.js'
 import {platesOf} from './plates.js'
 import {livesOfInventors} from './details.js'
 import {backButton,goBack,leaving} from './trail.js'
@@ -26,7 +27,7 @@ function withPictures(rows,inventions,photos,normalize){
   const known=new Map(rows.filter(r=>r[2].includes('9')).map(row=>[row[0]+row[9],row])),working=new Map(engines.map(e=>[e.event,e]))
   return inventions.flatMap(([year,name,file,subject,names])=>{
     const row=known.get(year+name),key=year+' '+name
-    return row?[{row,subject,drawing:file,photo:photos[key],model:exhibits[key],machine:working.get(year+name),names:[row[9],row[10]],words:row.text+' '+normalize(names+' '+(working.get(year+name)?.words||'')),src:'./inventions/'+(/^us\d/.test(file)?file:file.replace('.webp','.svg'))}]:[]
+    return row?[{row,subject,drawing:file,photo:photos[key],model:exhibits[key]||study(drawingId(year,name,file)),machine:working.get(year+name),names:[row[9],row[10]],words:row.text+' '+normalize(names+' '+(working.get(year+name)?.words||'')),src:'./inventions/'+(/^us\d/.test(file)?file:file.replace('.webp','.svg'))}]:[]
   })
 }
 const json=name=>fetch('./'+name+'.json',{cache:'no-cache'}).then(r=>{if(!r.ok)throw Error(name);return r.json()})
@@ -104,18 +105,20 @@ export function inventionGallery(host,{records,t,make,title,date,place,line,norm
       name.append(make('strong',t(p[2],p[3])),make('small',count(cards.length)))
       label.append(name)
       drawer.append(label,inside)
-      drawer.ontoggle=()=>{if(drawer.open&&!inside.childElementCount)inside.append(...cards.map(item=>shown(item,true)))}
+      drawer.ontoggle=()=>{if(drawer.open&&!inside.childElementCount)inside.append(...cards.map(item=>item.model?stands(item):shown(item,true)))}
       el.append(drawer)
     }
     return el
   }
-  // The exhibits of a hall: models, then the most important inventions, each drawing only once. What is left goes into the drawers.
+  // Keep the original working exhibits and a selection of distinct studies on display. The drawers retain every entry.
   function choose(list){
-    const standing=list.filter(item=>item.model),seen=new Set(),worth=item=>item.row[4]*2+(item.photo?3:0)+(item.machine?4:0)
-    const hanging=list.filter(item=>!item.model&&worth(item)>1).sort((a,b)=>worth(b)-worth(a)||a.row[0]-b.row[0])
-      .filter(item=>item.photo||item.machine||!seen.has(item.drawing)&&seen.add(item.drawing)).slice(0,12).sort((a,b)=>a.row[0]-b.row[0])
-    const out=new Set([...standing,...hanging])
-    return {standing,hanging,rest:list.filter(item=>!out.has(item))}
+    const standing=list.filter(item=>item.model&&!item.model.id),seen=new Set()
+    const samples=list.filter(item=>item.model?.id).sort((a,b)=>b.row[4]-a.row[4]||a.row[0]-b.row[0])
+      .filter(item=>!seen.has(item.model.id)&&seen.add(item.model.id)).slice(0,12)
+    standing.push(...samples)
+    standing.sort((a,b)=>a.row[0]-b.row[0])
+    const out=new Set(standing)
+    return {standing,hanging:[],rest:list.filter(item=>!out.has(item))}
   }
   const many=n=>count(n)+' '+t(...walls[wallOf].slice(n===1?4:2))
   // Draws the halls with what the search and the period leave.
@@ -208,7 +211,7 @@ export function inventionGallery(host,{records,t,make,title,date,place,line,norm
     },
     async specials(){
       const data=await json('specials/specials')
-      return {data,rooms:[running,...data].map(([id,,en,de,...text],i)=>({id,number:i+1,title:[en,de],wall:machineWalls[id],text:text.slice(0,2)})),periods:[],items:specialItems(data,new Map(rows.map(row=>[row[0]+row[9],row])),normalize,date)}
+      return {data,rooms:[running,...data].map(([id,,en,de,...text],i)=>({id,number:i+1,title:[en,de],wall:machineWalls[id],text:text.slice(0,2)})),periods:[],items:specialItems(data,new Map(rows.map(row=>[row[0]+row[9],row])),normalize,date).map(item=>({...item,model:study(item.engine?engineId(item.engine.id):technicalId(item.special.file))}))}
     }
   }
   async function enter(id){
@@ -316,22 +319,22 @@ export function inventionGallery(host,{records,t,make,title,date,place,line,norm
       const drive=model.tools&&await engineOf(model),stand=()=>({title:name,sub:date(row),year:row[0],label,...drive?.arms&&{arms:drive.arms}})
       if(model.ship){
         const [{shipStage},details]=await Promise.all([import('./shipStage.js'),json('ships/details')])
-        if(current!==item)return
+        if(current!==item||!box.isConnected)return
         const own=details.ships[model.ship];made=shipStage(box,own.model,{...stand(),arms:{weapons:details.arms[own.arms]?.w,count:own.guns}})
         made.view(28,9,1)
       }else{
         const [{planeStage},built]=await Promise.all([import('./planeStage.js'),model.build()])
-        if(current!==item)return built.dispose()
+        if(current!==item||!box.isConnected)return built.dispose()
         // Most machines can be used, with controls below the model. The others only move.
         const use=built.use&&await import('./inventions/use.js'),bench=use?.bench(box,label)
-        if(current!==item){bench?.dispose();return built.dispose()}
+        if(current!==item||!box.isConnected){bench?.dispose();return built.dispose()}
         made=planeStage(bench?.screen||box,built,stand())
         made.view(...built.look||[34,small?12:14,1.02])
         if(bench){
           use.start(bench,built,made)
           const {dispose}=made
           made.dispose=()=>{bench.dispose();dispose()}
-        }else if(built.motion&&!matchMedia('(prefers-reduced-motion:reduce)').matches){
+        }else if(built.run&&built.motion&&!matchMedia('(prefers-reduced-motion:reduce)').matches){
           const b=make('button'),say=on=>{b.replaceChildren(createElement(on?Square:Play),t(...on?['Stop','Anhalten']:built.motion));b.setAttribute('aria-pressed',on)}
           let on=false
           say(on)
@@ -342,7 +345,7 @@ export function inventionGallery(host,{records,t,make,title,date,place,line,norm
       }
       if(model.tools){
         const {modelTools}=await import('./modelTools.js')
-        if(current!==item)return made.dispose()
+        if(current!==item||!box.isConnected)return made.dispose()
         box.append(modelTools(made,{id:model.tools,drive,guns:true}))
       }
       stage=made
@@ -353,44 +356,63 @@ export function inventionGallery(host,{records,t,make,title,date,place,line,norm
       box.replaceChildren(still)
     }
   }
-  // An invention: on the left the model, photograph or drawing on the wall of its hall, on the right the label with everything about it.
+  // Keep the source alongside the turnable model. Reopening the model
+  // disposes a machine that was running in the previous view.
+  function displayModel(show,item){
+    const box=make('div'),menu=make('div'),image=make('div')
+    box.className='onStand'
+    image.className='studySource'
+    menu.className='studyMenu'
+    image.hidden=true
+    box.append(Object.assign(new Image(),{alt:t(...item.names),src:item.model.picture}))
+    show.append(box,image,menu)
+    const options=[]
+    function choice(name,action){
+      const b=make('button',name)
+      b.type='button'
+      b.onclick=()=>{
+        if(action===true)return open(item,true)
+        for(const other of options)other.setAttribute('aria-pressed',String(other===b))
+        box.hidden=!!action
+        image.hidden=!action
+        show.classList.toggle('archiveView',!!item.photo&&action==='./'+item.photo[0])
+        if(action){
+          image.replaceChildren(Object.assign(new Image(),{src:action,alt:t(...item.names)}))
+          enlargeable(image.firstChild)
+        }
+      }
+      if(action!==true){
+        options.push(b)
+        b.setAttribute('aria-pressed',String(!action))
+      }
+      menu.append(b)
+    }
+    choice(t('3D model','3D-Modell'),null)
+    choice(item.engine?t('Working drawing','Animation'):t('2D drawing','2D-Zeichnung'),item.special?true:item.src)
+    if(item.photo)choice(t('Archive image','Archivbild'),'./'+item.photo[0])
+    turn(box,item)
+  }
   async function invention(show,section,item){
     const {photo,model,machine}=item,room=rooms.find(r=>r.id===item.subject)
     show.style.setProperty('--wall',room.wall)
-    if(model){
-      const box=make('div')
-      box.className='onStand'
-      box.append(Object.assign(new Image(),{alt:'',src:model.picture}))
-      show.append(box)
-      turn(box,item)
-    }else if(machine){
-      const b=make('button'),sign=make('i')
-      b.className='atWork'
-      sign.append(createElement(Play))
-      b.setAttribute('aria-label',t(...machine.names))
-      b.append(framed(machine.picture,3,2,'screen'),sign)
-      b.onclick=()=>follow('specials',other=>other.engine===machine)
-      show.append(b)
-    }else{
-      show.append(photo?framed('./'+photo[0],photo[1],photo[2],/plates/.test(photo[0])?'paper':''):framed(item.src,240,150,'paper'))
-      const img=show.querySelector('img')
-      if(img)enlargeable(img)
-    }
+    displayModel(show,item)
     if(photo?.[3]){
-      const licences=ready.inventions.museum.licences,words=make('p'),[file,,,original,author,licence,large]=photo
-      if(large&&!model&&!machine)sharper(show.querySelector('img'),'./science/large/'+file.slice(8,-5)+'.avif')
+      const licences=ready.inventions.museum.licences,words=make('p'),[file,,,original,author,licence]=photo
       words.className='showCredit'
       words.append(link(original.replace(/\.\w+$/,''),commons(original.replaceAll(' ','_'))),author?' · '+author:'',' · ',licences[licence][1]?link(licences[licence][0],licences[licence][1]):t('Public domain','Gemeinfrei'))
-      if(!model&&!machine)show.append(words)
+      show.querySelector('.studySource').after(words)
     }
     await note(section,item.row,followRow)
     if(!section.isConnected)return
-    // The simplified drawing explains what the model or photograph shows, otherwise it is on the wall already.
+    // The drawing is available at full size in the model controls.
     const drawn=section.querySelector(':scope>.inventionDrawing')
-    if(drawn&&!photo&&!model&&!machine){show.replaceChildren(drawn);drawn.className='framed paper';drawn.style.cssText='--w:240;--h:150'}
-    // The original drawing with its explanation takes the place of its picture.
+    if(drawn)drawn.remove()
     const plate=section.querySelector(':scope>.technicalDrawing')
-    if(plate&&!model&&!machine)show.replaceChildren(plate)
+    if(plate){
+      const details=make('details')
+      plate.before(details)
+      details.append(make('summary',t('Technical drawing','Technische Zeichnung')),plate)
+    }
     // An experiment of the science museum that belongs to it, such as a cipher machine to type on
     const lab=(await import('./scienceLabs.js')).labOf(item.row[0]+' '+item.row[9])
     if(!section.isConnected)return
@@ -404,8 +426,14 @@ export function inventionGallery(host,{records,t,make,title,date,place,line,norm
       links.className='battleLinks'
       // These exhibits have no sound of their own when operated.
       if(['leo-spindle','leo-weather','microscope','telescope','reflector','fakhri','bicycle','highwheel'].includes(model?.own))links.append(modelSound('machine',model.own))
+      if(machine){
+        const run=make('button',t('Working drawing','Animation'))
+        run.onclick=()=>follow('specials',other=>other.engine===machine)
+        links.append(run)
+      }
       if(lab)links.append(opens('#science?lab='+lab.id,FlaskConical,t('Try it: ','Ausprobieren: ')+t(...lab.title)))
       if(model?.own)links.append(Object.assign(make('small',t(...(await import('./inventions/index.js')).looks[model.own])),{className:'modelNote'}))
+      else if(model?.id)links.append(Object.assign(make('small',t('Illustrative 3D reconstruction. Depth, finishes and hidden parts are estimated from the drawing.','Anschauliche 3D-Rekonstruktion. Tiefen, Materialien und verdeckte Teile sind nach der Zeichnung geschätzt.')),{className:'modelNote'}))
       else if(model)links.append(opens(model.link,Rotate3d,t('More about this model','Mehr zu diesem Modell')))
       // Leonardo's machines: the sheet, the purpose, whether it was ever built and whether it would work
       const sheet=model?.own?.startsWith('leo-')&&(await import('./inventions/leonardoSheets.js')).sheets[model.own]
@@ -422,7 +450,7 @@ export function inventionGallery(host,{records,t,make,title,date,place,line,norm
     stage?.dispose()
     stage=null
   }
-  function open(item){
+  function open(item,reference=false){
     if(!item)return
     if(!wall.hidden)top=wall.scrollTop
     quiet()
@@ -439,15 +467,36 @@ export function inventionGallery(host,{records,t,make,title,date,place,line,norm
     // A fresh section, so that a slow answer for the one before cannot end up here.
     const section=make('section')
     one.replaceChildren(section)
-    one.classList.toggle('exhibited',wallOf==='inventions')
+    const studyPage=!!item.special&&!reference
+    one.classList.toggle('exhibited',wallOf==='inventions'||studyPage)
+    if(studyPage){
+      const show=make('div')
+      show.className='onShow'
+      show.style.setProperty('--wall',rooms.find(r=>r.id===item.subject).wall)
+      section.before(show)
+      displayModel(show,item)
+    }
+    if(reference){
+      const back=make('button',t('Back to 3D model','Zurück zum 3D-Modell'))
+      back.className='studyBack'
+      back.onclick=()=>open(item)
+      section.before(back)
+    }
     if(item.person)life(section,item).catch(console.error)
+    else if(item.engine&&studyPage){
+      section.append(make('small',date(item.row)+' · '+place(item.row)),make('h2',t(...item.names)),make('p',t(...item.engine.kind)))
+      const run=make('button',t('Explore the working drawing','Animation erkunden'))
+      run.className='studyBack'
+      run.onclick=()=>open(item,true)
+      section.append(run)
+    }
     else if(item.engine)enginePage(section,item,{t,make,drawing(){
       const other=items.find(other=>other.special.file===item.engine.drawing)
       if(!other)return followRow(item.row)
       leaving()
-      open(other)
+      open(other,true)
     }}).catch(console.error)
-    else if(item.special)specialPage(section,item,{t,make,date,place,note:(host,row)=>note(host,row,followRow),person:key=>follow('inventors',other=>other.person[0]===key),event:()=>followRow(item.row),engine:()=>{leaving();open(items.find(other=>other.engine?.drawing===item.special.file))}})
+    else if(item.special)specialPage(section,item,{reference,t,make,date,place,note:(host,row)=>note(host,row,followRow),person:key=>follow('inventors',other=>other.person[0]===key),event:()=>followRow(item.row),engine:()=>{leaving();open(items.find(other=>other.engine?.drawing===item.special.file),true)}})
     else if(item.first)fair(section,item).catch(console.error)
     else{
       const show=make('div')

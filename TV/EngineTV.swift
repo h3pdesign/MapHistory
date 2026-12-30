@@ -27,7 +27,7 @@ struct EngineData: Decodable, Sendable {
         let about:[String]
     }
     struct Engine:Decodable,Sendable,Identifiable {
-        let id:String
+        let id,model:String
         let event,year:Int
         let name,kind:[String]
         let words,picture:String
@@ -415,6 +415,7 @@ struct EngineTV: View {
         ScrollView {
             VStack(alignment:.leading,spacing:12) {
                 Reading {Text(tr(engine.intro))}
+                NavigationLink(value:Destination.table(.init(kind:"invention",id:engine.model))) {Label(tr("View in 3D","In 3D ansehen"),systemImage:"cube")}.buttonStyle(.tv(.prominent)).accessibilityIdentifier("engineModel")
                 Button(action:invention) {Label(tr("About the invention","Zur Erfindung"),systemImage:"lightbulb")}.buttonStyle(.tv).accessibilityIdentifier("engineInvention")
                 if let drawing {Button(action:drawing) {Label(tr(engine.more),systemImage:"compass.drawing")}.buttonStyle(.tv).accessibilityIdentifier("engineDrawing")}
                 Button(action:map) {Label(tr("Show on the map","Auf der Karte zeigen"),systemImage:"mappin.and.ellipse")}.buttonStyle(.tv)

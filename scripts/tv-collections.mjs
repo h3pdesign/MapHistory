@@ -53,6 +53,8 @@ import {packSearch} from './tv-search.mjs'
 import {packLooks} from './tv-looks.mjs'
 import {exhibits as models} from '../src/exhibits.js'
 import {looks} from '../src/inventions/index.js'
+import {drawingId,engineId,technicalId} from '../src/inventions/catalogue.js'
+import {engines as runningEngines} from '../src/engines/list.js'
 import {startLiners} from '../src/startLiners.js'
 import {startFiring} from '../src/startFiring.js'
 import {startSeaBattles} from '../src/startSeaBattles.js'
@@ -519,19 +521,37 @@ await save('rulers',Object.fromEntries(Object.entries(await load('public/genealo
   const id=known.get(event.replace(' ',''))
   return id?[[id,people.map(([person,...name])=>({id:person,name}))]]:[]
 })))
-await save('inventions',{subjects:browse.subjects.map(([id,...name])=>({id,name})),periods:browse.periods.map(([from,to,...name])=>({from,to,name})),
-  items:browse.inventions.map(([year,name,,subject,words])=>({id:known.get(year+name),subject,words}))})
-// The machines that can be used, in the order of their years. TV/TableTV.swift opens them.
+// Keep a title and return path for every event. The same geometry and cover can illustrate several drawings.
 {
   await mkdir(out+'/inventions/models',{recursive:true})
-  const made=Object.entries(models).filter(([,model])=>model.own&&model.used).map(([title,{own}])=>{
-    const cut=title.indexOf(' '),event=known.get(title.slice(0,cut)+title.slice(cut+1)),row=rows[event-1]
-    if(!event)throw Error('No event for the model of '+title)
-    return {kind:'invention',id:own,halls:['inventions'],event,year:row[0],name:[row[9],row[10]],place:[row[7],row[8]],note:looks[own]}
-  }).sort((a,b)=>a.year-b.year)
-  console.log(made.slice(0,2))
-  for(const {id} of made)await copy('inventions/models/'+id+'.webp')
-  await save('inventions/models',made.map(({year,place,...rest})=>{const when=year<0?[-year+' BCE',-year+' v. Chr.']:year<1000?[year+' CE',year+' n. Chr.']:[String(year),String(year)];return {...rest,ask:place.map((p,i)=>when[i]+', '+p),entries:[],when,picture:'inventions/models/'+rest.id+'.webp',sound:true}}))
+  const covers=new Set(),made=new Map()
+  function table(event,model,origin={}){
+    const row=rows[event-1]
+    if(!row||!model)throw Error('Missing invention or model: '+event+' '+model)
+    const key=event+' '+model
+    if(made.has(key))return made.get(key).id
+    const repeated=covers.has(model),id=repeated?model+'@'+event:model,year=row[0]
+    const when=year<0?[-year+' BCE',-year+' v. Chr.']:year<1000?[year+' CE',year+' n. Chr.']:[String(year),String(year)]
+    covers.add(model)
+    made.set(key,{kind:'invention',id,study:repeated?model:undefined,halls:['inventions'],event,year,name:[row[9],row[10]],note:looks[model],
+      ask:[row[7],row[8]].map((p,i)=>when[i]+', '+p),entries:[],when,picture:'inventions/models/'+model+'.webp',sound:!!models[year+' '+row[9]]?.own&&!!looks[model],...origin})
+    return id
+  }
+  const items=browse.inventions.map(([year,name,file,subject,words])=>{
+    const id=known.get(year+name),model=drawingId(year,name,file)
+    const destination=model?table(id,model):models[year+' '+name]?.link
+    if(!id||!destination)throw Error('Missing model of '+year+' '+name)
+    return {id,subject,words,destination}
+  })
+  for(const [,,,,,,machines] of await load('public/specials/specials.json'))for(const [year,name,file] of machines){
+    if(table(known.get(year+name),technicalId(file),{special:true})!==technicalId(file))throw Error('Ambiguous machine '+file)
+  }
+  for(const {event,id} of runningEngines){
+    if(table(known.get(event),engineId(id),{engine:id})!==engineId(id))throw Error('Ambiguous engine '+id)
+  }
+  await save('inventions',{subjects:browse.subjects.map(([id,...name])=>({id,name})),periods:browse.periods.map(([from,to,...name])=>({from,to,name})),items})
+  for(const model of covers)await copy('inventions/models/'+model+'.webp')
+  await save('inventions/models',[...made.values()].sort((a,b)=>a.year-b.year).map(({year,...rest})=>rest))
 }
 // How each invention works and, for major ones, what followed, by the number of the event.
 {
@@ -580,7 +600,7 @@ await save('inventions',{subjects:browse.subjects.map(([id,...name])=>({id,name}
     const list=[]
     for(const [year,name,file,kind,title,titel,text,words,credit,herkunft,licence,,person,marks] of machines){
       const event=known.get(year+name)
-      if(event)list.push({event,name:[title,titel],text:[text,words],person:person||undefined,drawing:{file:await drawn('specials',file),title:[title,titel],kind,credit:[credit,herkunft],licence,parts:parts(marks)}})
+      if(event)list.push({event,model:technicalId(file),name:[title,titel],text:[text,words],person:person||undefined,drawing:{file:await drawn('specials',file),title:[title,titel],kind,credit:[credit,herkunft],licence,parts:parts(marks)}})
     }
     specials.push({id,area,name:[en,de],text:[english,german],machines:list})
   }

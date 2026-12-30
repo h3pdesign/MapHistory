@@ -22,7 +22,20 @@ let night=null,model=null,items=[],off=null,lamps=[],numbers=null,before=null,pa
 
 /** Builds the model and gives what the app needs to know of it. bench is that of src/labs/bench.js. */
 export async function invention(id,title,sub){
-  return stand(await buildInvention(id),title,sub)
+  const made=await buildInvention(id)
+  // Illustrated studies turn on the stand. Where a motion is provided, the remote can also run and stop it.
+  made.use??=bench=>{
+    bench.tell(say('Illustrative reconstruction. Details and proportions are approximate.','Anschauliche Rekonstruktion. Details und Proportionen sind geschätzt.'))
+    if(!made.run)return
+    let moving=false
+    const button=bench.button(say(...(made.motion||['Run the model','Modell starten'])),()=>{
+      moving=!moving
+      button.setAttribute('aria-pressed',String(moving))
+    })
+    button.setAttribute('aria-pressed','false')
+    return dt=>{if(moving)made.run(dt)}
+  }
+  return stand(made,title,sub)
 }
 /** An object of the Napoleon museum. Only the arms of the telegraph can be moved. */
 export async function object(id,title,sub){

@@ -230,7 +230,7 @@ craft.nuclear=(kit,c,detail)=>{
 
   // The closest view shares the gallery geometry. Keep decorated leaders
   // and tightly folded rotorcraft on the compact deck-specific shapes.
-  const mount=fine&&mountedAircraft(kit)
+  const mount=kit.onStand&&mountedAircraft(kit)
   for(const [i,[name,s,z,way,spread,low]] of c.wing.entries()){
     if(!near&&i%2)continue
     const y=low??high+.06,tail=i%7===3&&name!=='hawkeye'?tails[(i/7|0)%tails.length]:undefined

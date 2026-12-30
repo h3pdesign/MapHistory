@@ -10,6 +10,8 @@ import {modelled} from '../napoleonMuseum/models.js'
 import {elements} from '../chemistry/elements.js'
 import {experiments} from '../chemistry/labList.js'
 import {looks} from '../inventions/index.js'
+import {drawingId,engineId,technicalId} from '../inventions/catalogue.js'
+import {engines} from '../engines/list.js'
 
 // The Apple TV app runs the experiments without a browser. Here each is opened there, and every control is used once.
 test('every experiment, every exhibit, every invention, every element and every chemical experiment can be used in the Apple TV app',async t=>{
@@ -24,7 +26,15 @@ test('every experiment, every exhibit, every invention, every element and every 
   }})
   vm.runInContext(await readFile(out+'/maps.js','utf8'),world)
   const atlas=vm.runInContext('atlas',world),rest=()=>new Promise(done=>setTimeout(done,6)),act=order=>atlas.tableAct(JSON.stringify(order))
-  for(const [kind,list] of [['lab',labs],['exhibit',exhibits],['invention',Object.keys(looks).map(id=>({id}))],['object',modelled.map(id=>({id}))],['mix',['H,O','CuO,C@950','CaCO3','Cu,AgNO3(aq)','Na,Cl@105','Xe,F@300','Og,O','Cu,Sn@1050'].map(id=>({id}))],['element',elements.map(({sign})=>({id:sign}))],['chemistry',experiments]])for(const {id} of list){
+  const browse=JSON.parse(await readFile('public/inventions/browse.json','utf8')),specials=JSON.parse(await readFile('public/specials/specials.json','utf8'))
+  const models=new Set(Object.keys(looks))
+  for(const [year,name,file] of browse.inventions){
+    const id=drawingId(year,name,file)
+    if(id)models.add(id) // Vehicles have separate viewers.
+  }
+  for(const {id} of engines)models.add(engineId(id))
+  for(const group of specials)for(const row of group[6])models.add(technicalId(row[2]))
+  for(const [kind,list] of [['lab',labs],['exhibit',exhibits],['invention',[...models].map(id=>({id}))],['object',modelled.map(id=>({id}))],['mix',['H,O','CuO,C@950','CaCO3','Cu,AgNO3(aq)','Na,Cl@105','Xe,F@300','Og,O','Cu,Sn@1050'].map(id=>({id}))],['element',elements.map(({sign})=>({id:sign}))],['chemistry',experiments]])for(const {id} of list){
     lost=false;errors=[]
     let state,facts
     painted=0
@@ -37,8 +47,9 @@ test('every experiment, every exhibit, every invention, every element and every 
     }
     atlas.openTable(JSON.stringify({kind,id,title:id,sub:'1900',german:id.length%2===0,wide:kind==='lab'?660:480,high:412,dense:1.7}))
     await look()
-    // Most objects of the Napoleon museum are only turned.
-    if(kind!=='object'||id==='chappe')assert.ok(state?.controls?.length,id+' has no controls')
+    assert.ok(state,id+' did not open: '+errors.join(' '))
+    // Static studies and most objects of the Napoleon museum are only turned.
+    if(kind==='invention'?looks[id]:kind!=='object'||id==='chappe')assert.ok(state?.controls?.length,id+' has no controls')
     if(!['object','element','mix'].includes(kind))assert.ok(state.told,id+' says nothing')
     assert.ok(painted,id+' is not drawn')
     if(kind==='mix')assert.ok(state.mix.title&&state.mix.text,id+' has no outcome')

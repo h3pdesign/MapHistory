@@ -10,8 +10,8 @@ const turned=(x,y,z,a)=>new T.Matrix4().makeRotationZ(a).setPosition(x,y,z)
 const round=[[.18,0],[0,.2],[0,.8],[.18,1],[.47,1],[.65,.8],[.65,.2],[.47,0],[.18,0]]
 const glyphs={O:[round],0:[round],U:[[[0,1],[0,.2],[.18,0],[.47,0],[.65,.2],[.65,1]]],N:[[[0,0],[0,1],[.65,0],[.65,1]]],I:[[[.1,0],[.1,1]]],P:[[[0,0],[0,1],[.5,1],[.65,.85],[.65,.6],[.5,.45],[0,.45]]],A:[[[0,0],[0,.75],[.32,1],[.65,.75],[.65,0]],[[0,.4],[.65,.4]]],C:[[[.65,.75],[.47,1],[.18,1],[0,.8],[0,.2],[.18,0],[.47,0],[.65,.25]]],F:[[[0,0],[0,1],[.65,1]],[[0,.52],[.5,.52]]],4:[[[.5,0],[.5,1],[0,.35],[.65,.35]]]}
 
-export function railKit(gauge=1.435,fine=1){
-  const k=landKit(fine),{add,at,box,bar,loft,moves}=k,round=n=>fine<1?Math.max(8,Math.round(n*fine)):n
+export function railKit(gauge=1.435,fine=1,k=landKit(fine)){
+  const {add,at,box,bar,loft,moves}=k,round=n=>fine<1?Math.max(8,Math.round(n*fine)):n
   // Everything that moves follows the metres run.
   k.cycle({state:d=>d,rolls:true})
   // Where steam and smoke come out, for src/plume.js

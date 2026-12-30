@@ -1,7 +1,7 @@
 import * as T from 'three'
 import {common,shade,finish} from './seaLight.js'
 import {shotDelay} from './firing.js'
-import {plain,addHulls} from './sailHulls.js'
+import {plain,addHulls,hullLines} from './sailHulls.js'
 import {oaredClasses,oaredModels,oaredLooks,isOared,oaredPoints} from './oaredShip.js'
 
 // Sailing warships about 1800, built from a few measurements. The bow points to +x, starboard is +z, the water lies at y 0.
@@ -31,7 +31,7 @@ const pitch=3.5
  * Heights, rig and form stay those of the type. Gives the kind for shipYard and pointsOf.
  */
 export function ownKind(kind,[length,beam,ports]){
-  const [name,scale]=modelOf[kind],c=classes[name],L=length*1.03,own=[kind,length,beam,ports].join(' '),high=y=>y&&y*scale
+  const [name,scale]=modelOf[kind],c=classes[name],L=length,own=[kind,length,beam,ports].join(' '),high=y=>y&&y*scale
   classes[own]={...c,L,B:beam,ports:c.ports.map(high),upperPort:high(c.upperPort),waist:high(c.waist),upper:high(c.upper),poop:high(c.poop),royal:high(c.royal),beak:high(c.beak),counter:high(c.counter),channel:high(c.channel),masts:c.masts.map(h=>h*L/c.L),pitch:ports?.81*L/ports:pitch*L/c.L}
   modelOf[own]=[own,1]
   return own
@@ -49,18 +49,22 @@ export function shape(c){
   const [royal,poop,quarter,fore]=f.at
   const steps=[...c.royal?[[royal,c.royal]]:[],...c.poop?[[poop,c.poop]]:[],[quarter,c.upper],[fore,c.waist],...c.beak?[[.458,c.upper],[.5,c.beak]]:[[.5,c.upper]]]
   const high=Math.max(c.upper,c.poop||0,c.royal||0)
-  const sheer=s=>(2*s)**2*f.sheer[s>0?1:0]*L/57
+  const {sheer,half}=c.keel?{sheer:s=>(2*s)**2*f.sheer[s>0?1:0]*L/57,half:boatHalf}:hullLines(c,f,high)
   const top=s=>(steps.find(([to])=>s<to)||steps.at(-1))[1]
   const deck=s=>top(s)-(c.beak&&s>=.458?.3:c.poop&&s<poop?.95:1.25)
-  function half(s,y){
+  function boatHalf(s,y){
     const bow=s>f.entry?Math.sqrt(Math.max(0,1-((s-f.entry)/(.5-f.entry))**(y>1?f.bow:f.bow-.5))):1
     const k=Math.max(0,(-.2-s)/.3),stern=1-(f.stern+(.94-f.stern)*smooth(...f.tuck,y))*k**1.6
     const under=y<0?1-.32*(y/-3.6)**2:1,lean=smooth(c.old?1.4:2.4,high,y),home=1-(f.home+f.pinch*k)*lean
     return B/2*bow*stern*under*home
   }
+  // Rake from the measured gun deck. Let the sheer die away below it so
+  // that the sampled waterlines stay level even under a high stern.
+  const datum=c.ports.length?c.ports[0]-(L<35?.72:.98):0
   function point(s,y,side){
-    const lift=sheer(s)*Math.min(1,(y+3.6)/3.6)
-    const rake=(s>.3?(s-.3)/.2*(y*.17):0)-(s<-.4?(-.4-s)/.1*Math.max(0,y)*f.rake:0)
+    const lift=sheer(s)*(c.keel?Math.min(1,(y+3.6)/3.6):smooth(0,datum,y))
+    const rise=y-datum
+    const rake=(s>.3?(s-.3)/.2*(rise*.17):0)-(s<-.4?(-.4-s)/.1*Math.max(0,rise)*f.rake:0)
     return [s*L+rake,(y<0?y*(c.keel||1):y)+lift,side*half(s,y)]
   }
   return {sheer,top,deck,half,point,steps,high,f}
@@ -117,6 +121,7 @@ function build(c,detail){
   for(const cut of cuts)stations.push(cut-.0008,cut+.0008)
   stations.sort((a,b)=>a-b)
   const rows=detail>1?14:detail?8:4,levels=Array.from({length:rows+1},(_,j)=>-3.6+(high+3.6)*j/rows)
+  if(!c.keel)levels.push(0)
   if(detail)levels.push(...steps.slice(c.royal||c.poop?1:0).map(([,y])=>y))
   levels.sort((a,b)=>a-b)
   for(const side of [1,-1])using({surface:1},()=>{
@@ -124,7 +129,7 @@ function build(c,detail){
     for(const y0 of levels)for(const s of stations){
       const y=Math.min(y0,top(s)),e=.004,q=Math.min(s,.492)
       const a=point(Math.max(-.5,q-e),y,side),b=point(Math.min(.5,q+e),y,side),d=point(q,y-.3,side),f=point(q,y+.3,side)
-      const normal=unit(cross(sub(b,a),sub(f,d)).map(v=>v*-side))
+      const normal=unit(cross(sub(b,a),sub(f,d)).map(v=>v*side))
       vertex(point(s,y,side),normal[2]*side<-.2?[0,0,side]:normal,[s*L,y])
     }
     const w=stations.length
@@ -210,24 +215,129 @@ function build(c,detail){
   })
   const deckAt=s=>deck(s)+sheer(s)
   // Head, figurehead and stern lanterns
-  const stem=point(.5,c.waist*.8,1),tip=[stem[0]+L*f.head[0],c.waist*f.head[1]+sheer(.5),0]
   if(detail){
-    const foot=point(.5,.6,1),up=point(.5,c.beak||c.waist,1),lift=f.head[2],m=detail>1?7:4
-    const bend=(a,b,d,k)=>a.map((v,i)=>(1-k)**2*v+2*k*(1-k)*b[i]+k*k*d[i])
-    // The knee between the cutwater and its upper edge
-    const cut=k=>bend(foot,[foot[0]+(tip[0]-foot[0])*(.62+.33*lift),foot[1]+(tip[1]-foot[1])*(.42-.32*lift),0],tip,k),edge=k=>bend([up[0]-.4,up[1]-.5,0],[(up[0]+tip[0])/2,Math.min(up[1],tip[1])-.4-1.5*Math.max(0,lift),0],[tip[0]-.3,tip[1],0],k)
-    if(!c.oars)using({colour:[.05,.045,.04]},()=>{for(let i=0;i<m;i++)for(const z of [.24,-.24]){const [a,b,d,e]=[cut(i/m),cut((i+1)/m),edge((i+1)/m),edge(i/m)].map(p=>[p[0],p[1],z]);z>0?quad(a,b,d,e):quad(e,d,b,a)}})
-    if(!c.oars)using({colour:[.62,.45,.13]},()=>{
-      for(const side of [1,-1])for(const drop of [0,1.1]){
-        const a=point(.452,(c.beak||c.waist)-.1-drop,side),end=[tip[0]-.3,tip[1]-.2-drop*.6,side*.25],mid=[(a[0]+tip[0])/2,Math.min(a[1],tip[1])-.5-1.3*Math.max(0,lift)-drop*.4,side*Math.abs(a[2])*.42]
-        for(let i=0;i<m;i++)spar(bend(a,mid,end,i/m),bend(a,mid,end,(i+1)/m),.11,.1,4)
-        // Timbers and grating of the head
-        if(!drop&&c.L>25)for(let i=1;i<m;i++){const p=bend(a,mid,end,i/m);spar(p,[p[0]-.25,edge(i/m)[1]-.9,side*.2],.08,.07,4)}
+    if(!c.oars){
+      const close=detail>1,scale=Math.min(1.25,L/45),sides=[1,-1],m=close?10:4
+      const beak=c.beak||c.waist,stem=point(.5,c.waist*.8,1),foot=point(.5,.2,1),up=point(.5,beak,1)
+      const [reach,height,lift,[along,rise]=[.62+.33*lift,.42-.32*lift]]=f.head
+      const tip=[stem[0]+L*reach,c.waist*height+sheer(.5),0],gold=[.62,.45,.13],oak=[.23,.125,.055],tar=[.048,.039,.031]
+      const bend=(a,b,d,k)=>a.map((v,i)=>(1-k)**2*v+2*k*(1-k)*b[i]+k*k*d[i])
+      const cut=k=>bend(foot,[foot[0]+(tip[0]-foot[0])*along,foot[1]+(tip[1]-foot[1])*rise,0],tip,k)
+      const brow=k=>bend([up[0]-.4*scale,up[1]-.45*scale,0],[(up[0]+tip[0])/2,Math.min(up[1],tip[1])-(.4+1.5*Math.max(0,lift))*scale,0],[tip[0]-.15*scale,tip[1],0],k)
+      const width=k=>(.26-.13*k)*scale
+      const face=(path,k,side)=>{const [x,y]=path(k);return [x,y,side*width(k)]}
+      const run=(path,r,n=m)=>{let a=path(0);for(let i=1;i<=n;i++){const b=path(i/n);spar(a,b,r*scale,r*scale,4);a=b}}
+      // The knee is thick at the stem and tapers towards the figure.
+      // Keep the separate lower bend supplied for the long English beak.
+      using({colour:c.old?oak:tar},()=>{
+        for(let i=0;i<m;i++){
+          const a=i/m,b=(i+1)/m
+          for(const side of sides){
+            const strip=[face(cut,a,side),face(cut,b,side),face(brow,b,side),face(brow,a,side)]
+            quad(...(side>0?strip:strip.reverse()))
+          }
+          quad(face(brow,a,1),face(brow,b,1),face(brow,b,-1),face(brow,a,-1))
+          quad(face(cut,a,-1),face(cut,b,-1),face(cut,b,1),face(cut,a,1))
+        }
+        spar(point(.5,-1,1),up,.21*scale,.26*scale,6)
+      })
+      // A trailboard lies between the mouldings on each face of the knee.
+      const trail=(k,v,side)=>{const a=cut(k),b=brow(k);return [a[0]+v*(b[0]-a[0]),a[1]+v*(b[1]-a[1]),side*(width(k)+.012*scale)]}
+      if(close&&L>25)for(const side of sides){
+        using({colour:gold},()=>{
+          for(const v of [.43,.71])run(t=>trail(.18+.7*t,v,side),.034,8)
+          // Small pairs of leaves follow the curve, with the longest
+          // frieze on ships with a long projecting head.
+          const count=reach>.13?8:c.old?6:4
+          for(let i=0;i<count;i++){
+            const k=.23+.48*i/count
+            for(const h of [.46,.68])spar(trail(k,.56,side),trail(k+.048,h,side),.063*scale,.013*scale,4)
+          }
+        })
       }
-      if(c.L>25)using({colour:[.3,.2,.1]},()=>quad(...[[.03,1],[.8,1],[.8,-1],[.03,-1]].map(([k,z])=>{const p=edge(k),w=Math.abs(point(.452,c.beak||c.waist,1)[2])*(1-k)*.72+.2;return [p[0],p[1]-.1,z*w]})))
-    })
-    if(f.lion&&c.L>25)using({colour:f.lion},()=>{const k=c.L/45;blob([tip[0]+.1*k,tip[1]+.45*k,0],[.95*k,.5*k,.4*k]);blob([tip[0]+.75*k,tip[1]+1.1*k,0],[.45*k,.75*k,.36*k]);blob([tip[0]+.95*k,tip[1]+1.75*k,0],[.4*k,.42*k,.36*k]);using({colour:[.6,.42,.1]},()=>blob([tip[0]+.72*k,tip[1]+1.7*k,0],[.34*k,.55*k,.5*k]))})
-    else if(c.L>40)using({colour:[.78,.74,.64]},()=>{blob([tip[0]+.35,tip[1]+.35,0],[.55,1.15,.5]);blob([tip[0]+.55,tip[1]+1.75,0],[.33,.4,.33]);using({colour:[.6,.42,.1]},()=>blob([tip[0]+.2,tip[1]-.6,0],[.7,.5,.6]))})
+      if(L>25){
+        const rails=close&&L>35&&!c.funnel?3:2
+        // The rails sweep out from the actual bow planking, then converge
+        // at the cheeks. Brackets connect their lower ends to the knee.
+        const rail=(row,side,k)=>{
+          const drop=row*.69*scale,a=point(.452,beak-.05-drop,side)
+          const b=[tip[0]-(.23+.14*row)*scale,tip[1]-.13*scale-drop*.59,side*(width(1)+.05*scale)]
+          return bend(a,[(a[0]+b[0])/2,Math.min(a[1],b[1])-(.39+1.18*Math.max(0,lift))*scale,a[2]*.435],b,k)
+        }
+        for(const side of sides){
+          for(let row=0;row<rails;row++){
+            using({colour:close?(c.old?oak:tar):gold},()=>run(k=>rail(row,side,k),row?.091:.115))
+            if(close)using({colour:gold},()=>run(k=>{const [x,y,z]=rail(row,side,k);return [x,y+.033*scale,z+side*(row?.082:.103)*scale]},.039))
+          }
+          using({colour:c.old?gold:tar},()=>{
+            for(const k of close?[.14,.31,.48,.65,.82]:[.25,.55,.8]){
+              const a=rail(0,side,k),b=rail(rails-1,side,k)
+              spar(a,b,.083*scale,.074*scale,4)
+              spar(b,trail(k,.78,side),.074*scale,.098*scale,4)
+            }
+          })
+        }
+        // Bolsters around the hawse holes follow the curvature of the bow.
+        if(close&&L>35)for(const side of sides)for(const s of [.464,.478]){
+          const y=Math.min(beak-1.42*scale,c.ports[0]+.68*scale)
+          const seat=(a,b,out)=>{const [x,h,z]=point(s+a*scale/L,y+b*scale,side);return [x+out*scale,h,z+side*out*scale]}
+          using({colour:oak},()=>run(t=>seat(.193*Math.cos(2*Math.PI*t),.222*Math.sin(2*Math.PI*t),.049),.058,8))
+          using({colour:[.012,.01,.009]},()=>sheet(8,1,(u,v)=>({p:seat(.19*v*Math.cos(2*Math.PI*u),.22*v*Math.sin(2*Math.PI*u),.045),n:[.71,0,.71*side]})))
+        }
+        // Open gratings drain through the gaps between the crosspieces.
+        const floor=(k,z)=>{const [x,y]=brow(k);return [x,y+.045*scale,z*Math.abs(rail(0,1,k)[2])*.81]}
+        using({colour:[.38,.245,.113]},()=>{
+          if(close){
+            const bars=Math.max(7,Math.round(reach*L/.41))
+            for(let i=0;i<=bars;i++){
+              const k=.02+.77*i/bars
+              spar(floor(k,-1),floor(k,1),.077*scale,.077*scale,4)
+            }
+            for(const z of [-.9,-.47,.47,.9])run(t=>floor(.02+.77*t,z),.053,5)
+          }else quad(floor(.02,1),floor(.79,1),floor(.79,-1),floor(.02,-1))
+        })
+      }
+      // A coloured lion, a draped half-figure or a plain scroll. These are
+      // class motifs, not portraits of the carvings of particular ships.
+      const at=(x,y,z=0)=>[tip[0]+x*scale,tip[1]+y*scale,z*scale]
+      const carve=(x,y,z,a,b,d,n=6)=>blob(at(x,y,z),[a*scale,b*scale,d*scale],close?n:5)
+      using({colour:gold},()=>{
+        if(close)run(t=>{const a=5.8*t,r=.41-.32*t;return at(.024+Math.sin(a)*r,.03-Math.cos(a)*r)},.107,11)
+        else carve(.04,0,0,.38,.32,.25)
+      })
+      if(f.lion&&L>25)using({colour:f.lion},()=>{
+        carve(.04,.36,0,.89,.395,.36)
+        carve(.655,.785,0,.469,.702,.39)
+        carve(.943,1.39,0,.421,.407,.375,8)
+        using({colour:gold},()=>carve(.664,1.32,0,.371,.527,.49,8))
+        if(close){
+          carve(1.266,1.295,0,.253,.168,.247)
+          using({colour:tar},()=>carve(1.454,1.36,0,.084,.085,.139,5))
+          for(const side of sides){
+            carve(.885,1.705,side*.262,.109,.158,.099,5)
+            using({colour:tar},()=>carve(1.203,1.492,side*.256,.055,.049,.043,5))
+            spar(at(.661,.846,side*.26),at(1.135,.506,side*.289),.157*scale,.11*scale,6)
+            carve(1.158,.469,side*.282,.211,.106,.114,5)
+            using({colour:gold},()=>{for(const y of [.98,1.21,1.44])spar(at(.774,y,side*.405),at(.303,y-.185,side*.285),.124*scale,.015*scale,5)})
+          }
+        }
+      })
+      else if(L>40){
+        using({colour:[.756,.709,.588]},()=>{
+          spar(at(.09,-.09),at(.493,1.037),.366*scale,.414*scale,8)
+          carve(.49,1.02,0,.334,.296,.507)
+          carve(.64,1.481,0,.252,.34,.262,8)
+          if(close)carve(.868,1.5,0,.088,.096,.067,5)
+        })
+        if(close)using({colour:gold},()=>{
+          carve(.503,1.63,0,.265,.239,.282)
+          for(const side of sides){
+            spar(at(.365,1.58,side*.123),at(.176,1.004,side*.271),.14*scale,.051*scale,6)
+            run(t=>bend(at(.583,1.1,side*.418),at(.43,.551,side*.363),at(.366,.097,side*.141),t),.051,4)
+          }
+        })
+      }
+    }
     if(c.upperPort)using({colour:[.7,.52,.18]},()=>{const r=f.lanterns.at(-1)*Math.min(1,L/45);for(const z of c.poop?f.lanterns.slice(0,-1):[0]){const p=point(-.5,high,1),y=p[1]+f.crest*.6,x=p[0]-out(z/p[2],1);spar([x-.2,y-.4,z],[x-.9*r,y+.9*r,z],.06,.06,4);box([x-r,y+.9*r,z],[.6*r,.95*r,.6*r],1.25);spar([x-r,y+1.85*r,z],[x-r,y+2.3*r,z],.4*r,.06,6)}})
     // Planks that spread the shrouds
     if(c.channel)using({colour:[.07,.055,.04]},()=>{for(const side of [1,-1])for(let m=0;m<3;m++){const s=place[m]-.055,p=point(s,c.channel,side);box([p[0],p[1]-.1,p[2]+side*.35],[L*(m===2?.075:.115),.16,.95])}})

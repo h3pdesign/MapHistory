@@ -226,16 +226,73 @@ function build(kind,{look:name='yellow1',hull,title,year=1800}={}){
   paint(look.old?oak:black,()=>{for(const s of [1,-1])sheet(12,3,(a,v)=>{const p=between(cut(a),brow(a),v);return [p[0],p[1],s*flat(a)]});for(const e of [cut,brow])sheet(12,1,(a,v)=>{const p=e(a);return [p[0]+.01,p[1],(v*2-1)*flat(a)]});bar(range(9,i=>{const p=point(.5,mix(-1,beakTop,i/8),1);return [p[0],p[1],0]}),.26*Math.min(1,L/45),8)})
   let headRail
   if(L>25){
-    const rails=c.L>35?3:2,rail=(i,side,k)=>{const y=beakTop-.05-i*.75*Math.min(1,L/45),a=point(.452,y,side),e=[tip[0]-.35-.2*i,tip[1]-.15-i*.5,side*(flat(1)+.08)],m=[(a[0]+tip[0])/2,Math.min(a[1],tip[1])-.45-1.3*Math.max(0,lift)-i*.35,side*Math.abs(a[2])*.46];return bend(a,m,e,k)};headRail=(v,side,k)=>between(rail(0,side,k),rail(rails-1,side,k),v)
+    // Drop of the upper rail below its chord, sampled at eighths of
+    // the horizontal run in shipyard/{beagle,constitution,dannebroge,victory}/ship.js.
+    // Adapt the curves to the class, keeping the older carved heads intact.
+    const dannebrog=hull==='danish1800'&&year===1801&&/^Dannebroge?$/i.test(title)
+    const constitution=year===1812&&/^(USS )?Constitution$/i.test(title)
+    const frigate=c.ports.length===1,rails=old?(small?2:3):frigate?2:3
+    const drops=old?null:small?[0,.007,.014,.016,.017,.017,.017,.008,0]:
+      dannebrog?[0,.265,.305,.313,.297,.259,.194,.094,0]:
+      frigate?[0,.202,.249,.255,.237,.214,.169,.106,0]:
+      [0,.115,.161,.17,.174,.16,.136,.097,0]
+    const rail=(i,side,k)=>{
+      const y=(old?beakTop:edge(.452))-.05-i*.75*Math.min(1,L/45),a=point(.452,y,side)
+      const e=[tip[0]-.35-.2*i,tip[1]-.15-i*.5,side*(flat(1)+.08)]
+      const p=bend(a,[(a[0]+e[0])/2,Math.min(a[1],tip[1])-.45-1.3*Math.max(0,lift)-i*.35,a[2]*.46],e,k)
+      if(drops){
+        const j=Math.min(7,Math.floor(k*8)),sag=mix(drops[j],drops[j+1],k*8-j)
+        p[1]=mix(a[1],e[1],k)-(e[0]-a[0])*sag
+      }
+      return p
+    }
+    headRail=(v,side,k)=>between(rail(0,side,k),rail(rails-1,side,k),v)
     for(const side of [1,-1]){
       for(let i=0;i<rails;i++){paint(look.old?oak:black,()=>bar(range(15,j=>rail(i,side,j/14)),k=>.12-.03*k,6));paint(gold,()=>bar(range(15,j=>{const p=rail(i,side,j/14);return [p[0],p[1]+.03,p[2]+side*.08]}),.05,5))}
-      paint(look.old?gold:black,()=>{for(const k of [.12,.3,.48,.66]){const a=rail(0,side,k),b=rail(rails-1,side,k),d=between(cut(k),brow(k),.85);bar([a,b,[d[0]-.1,d[1],side*flat(k)]],.085,5)}})
+      // Four head timbers with a short return to the knee. The cheeks
+      // run forward from the planking below them, framing the trailboard.
+      const timbers=old?[.12,.3,.48,.66]:dannebrog?[.184,.413,.607,.827]:[.255,.462,.653,.828]
+      paint(look.old?gold:black,()=>{for(const k of timbers){
+        const d=between(cut(k),brow(k),.85)
+        bar([...range(rails,i=>rail(i,side,k)),[d[0]-.1,d[1],side*flat(k)]],.085,5)
+      }})
+      if(!old)for(const v of [.42,.62]){
+        const end=between(cut(.22),brow(.22),v),a=P(.472,Math.min(beakTop-.62,end[1]-sheer(.472)),side,.06)
+        const path=range(8,i=>bend(a,[mix(a[0],end[0],.72),a[1],a[2]*.72],[end[0],end[1],side*(flat(.22)+.05)],i/7))
+        paint(black,()=>bar(path,.098,6))
+        paint(gold,()=>bar(path.map(([x,y,z])=>[x,y+.035,z+side*.078]),.036,5))
+      }
       paint(gold,()=>{for(const v of [.42,.62])bar(range(9,j=>{const k=.22+.72*j/8,p=between(cut(k),brow(k),v);return [p[0],p[1],side*(flat(k)+.05)]}),.055,5)});leaves(k=>{const q=.3+.6*k,p=between(cut(q),brow(q),.52);return [p[0],p[1],side*(flat(q)+.04)]},7,.24*Math.min(1,L/45))
       // Hawse holes, a cable, and seats of ease
       if(c.L>35){const s=.478,y=Math.min(beakTop-1,p0+.85);for(const d of [0,.35]){const p=P(s-d*.03,y+d*.2,side),n=outward(s-d*.03,y,side);paint(tint('#8a8a86'),()=>spar(p.map((q,i)=>q-n[i]*.05),p.map((q,i)=>q+n[i]*.08),.27,.27,12));paint(dark,()=>spar(p,p.map((q,i)=>q+n[i]*.09),.19,.19,10))}const q=brow(.3);paint(fresh,()=>box(q[0],q[1],side*.95*Math.min(1,B/12),.9*u,.45*u,.6*u))}
     }
     paint(fresh,()=>{const w=k=>Math.abs(point(.452,beakTop,1)[2])*(1-k)*.74+.15;for(let i=0;i<12;i++){const k=.06+i*.065,p=brow(k);box(p[0],p[1]-.02,0,.1,.07,w(k)*2)}for(const z of [-.75,-.4,.4,.75])bar(range(6,j=>{const k=.06+j*.145,p=brow(k);return [p[0],p[1]+.06,z*w(k)]}),.05,4)})
-    const k=Math.min(1.25,L/42);if(f.carved)carvings[f.carved]({kit,parts,S,P,glazed:[...c.ports.slice(1),c.upperPort].filter(y=>y-.62>low),high,crest,tip,cut,brow,flat,half,rails:headRail});else if(f.lion)parts.lion(tip[0]+.25*k,tip[1]+.2*k,2*k,f.lion.map(v=>v*.9));else if(c.L>28)parts.bust(tip[0]+.1,tip[1]+.05*k,2.1*k,navy==='french'?{robe:'#e9e3d2',cloak:'#24408a'}:navy==='spanish'?{robe:'#c9983a',cloak:'#8c2f22'}:{cloak:'#8c2f22'});else paint(gold,()=>bar(range(13,i=>{const w=i/12*5,r=.34*(1-i/16);return [tip[0]-.05+Math.sin(w)*r,tip[1]+.28-Math.cos(w)*r,0]}),t=>.1-.05*t,6))
+    const k=Math.min(1.25,L/42)
+    if(dannebrog){
+      // Rigsarkivet b 70 (1772), shipyard/dannebroge: crowned warrior.
+      // The earlier Dannebroge lost in 1710 retains her class lion.
+      const h=2.1*k,x=tip[0]+.1,y=tip[1]+.05*k,at=(a,b,z)=>[x+a*h,y+b*h,z*h]
+      parts.bust(x,y,h,{robe:'#b9bfc2',cloak:'#a8452f'})
+      paint(gold,()=>{
+        tube(x+.13*h,0,.101*h,.103*h,y+.96*h,y+1.015*h,{n:12})
+        for(let i=0;i<6;i++){
+          const a=Math.PI*i/3,p=.105*Math.cos(a),q=.105*Math.sin(a)
+          spar(at(.13+p,1,q),at(.13+p,1.1,q),.034*h,.006*h,5)
+        }
+        spar(at(.17,.43,.207),at(.32,.396,.207),.013*h,.013*h,6)
+        ball(...at(.2,.34,.2),.052*h,.047*h,.045*h,8)
+      },METAL)
+      paint('#dfe4e6',()=>spar(at(.2,.34,.2),at(.429,1.055,.248),.024*h,.004*h,5),METAL)
+    }else if(constitution){
+      // Her Hercules was lost in 1804. The 1812 plan shows a white billethead.
+      paint('#f4ecd8',()=>{
+        bar([[tip[0]-.48*k,tip[1]-.52*k,0],tip,[tip[0]+.36*k,tip[1]+.39*k,0]],.236*k,10)
+        for(const side of [1,-1])bar(range(26,i=>{
+          const a=i/25*8.6,r=(.53-.015*i)*k
+          return [tip[0]+.22*k+Math.sin(a)*r,tip[1]+.37*k-Math.cos(a)*r,side*.206*k]
+        }),t=>(.119-.052*t)*k,8)
+      })
+    }else if(f.carved)carvings[f.carved]({kit,parts,S,P,glazed:[...c.ports.slice(1),c.upperPort].filter(y=>y-.62>low),high,crest,tip,cut,brow,flat,half,rails:headRail});else if(f.lion)parts.lion(tip[0]+.25*k,tip[1]+.2*k,2*k,f.lion.map(v=>v*.9));else if(c.L>28)parts.bust(tip[0]+.1,tip[1]+.05*k,2.1*k,navy==='french'?{robe:'#e9e3d2',cloak:'#24408a'}:navy==='spanish'?{robe:'#c9983a',cloak:'#8c2f22'}:{cloak:'#8c2f22'});else paint(gold,()=>bar(range(13,i=>{const w=i/12*5,r=.34*(1-i/16);return [tip[0]-.05+Math.sin(w)*r,tip[1]+.28-Math.cos(w)*r,0]}),t=>.1-.05*t,6))
   }else paint(gold,()=>bar(range(13,i=>{const w=i/12*5,r=.24*(1-i/16);return [tip[0]-.05+Math.sin(w)*r,tip[1]+.2-Math.cos(w)*r,0]}),t=>.07-.03*t,6))
   start('anchor')
   // Anchors: one catted at the bow, one lashed to the fore channel

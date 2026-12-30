@@ -78,9 +78,114 @@ export function addHulls(classes,modelOf){
   const kinds=Object.entries(modelOf)
   for(const [form,all] of Object.entries(sizes))for(const [size,own] of Object.entries(all)){
     const name=form+size,base=classes[size]||{}
-    classes[name]={...base,...own,form:{...plain,...forms[form]}}
+    classes[name]={...base,...own,form:{...plain,...forms[form],early:/1637$|1640$/.test(form)}}
     // Three decks were rare in the navies without a three-decker here; their largest ships had two.
     for(const [kind,[of,scale]] of kinds)if(of===size||own.old&&size==='small'&&(of==='frigate'||of==='brig')||of==='four'&&size==='three'&&!all.four)modelOf[form+' '+kind]=[name,scale*(of==='four'&&size==='three'?1.05:1)]
     if(size==='two'&&!all.three)for(const [kind,[of,scale]] of kinds)if(of==='three'||of==='four')modelOf[form+' '+kind]=[name,1.06*scale]
   }
+}
+
+// Class templates sampled from each namesake's src/shipyard/<ship>/plan.js.
+// At fractions of the recorded deck length, take the rise of gunDeck (Beagle:
+// upperDeck) above its minimum in cm. Then read section(x) at .5, .8, 1, 1.3
+// and 1.9 times the water height in ship.js, in percent of the greatest sampled
+// half-breadth. Close the stem at the last station. Keeping the reduced lines
+// here avoids loading six complete shipyards in the fleet renderer.
+const stations=[0,.05,.1,.2,.3,.4,.5,.6,.7,.8,.85,.9,.95,.975,1]
+function curve(row){
+  // Monotone cubic interpolation through the stations, without overshooting the beam.
+  const slopes=row.slice(1).map((w,i)=>(w-row[i])/(stations[i+1]-stations[i]))
+  const tangent=row.map((_,i)=>{
+    const a=slopes[i-1]??slopes[0],b=slopes[i]??slopes.at(-1)
+    return a*b>0?2*a*b/(a+b):0
+  })
+  return x=>{
+    if(x<=0)return row[0]
+    if(x>=1)return row.at(-1)
+    let i=0
+    while(stations[i+1]<x)i++
+    const h=stations[i+1]-stations[i],t=(x-stations[i])/h,u=1-t
+    return (1+2*t)*u*u*row[i]+(1+2*u)*t*t*row[i+1]+t*u*h*(u*tangent[i]-t*tangent[i+1])
+  }
+}
+function lines(length,...rows){
+  const [rise,lower,bilge,water,gun,upper]=rows.map(curve)
+  return {length,rise,lower,bilge,water,gun,upper}
+}
+const vasa=lines(47.7,
+  [276,242,203,117,70,28,9,0,3,22,36,52,70,74,74],
+  [17,24,40,73,85,92,92,92,90,75,54,26,4,4,0],
+  [36,44,59,80,90,97,98,98,98,89,80,60,6,4,0],
+  [46,53,66,82,92,98,100,100,99,93,86,69,21,4,0],
+  [53,60,69,83,91,95,97,97,97,94,88,74,42,12,0],
+  [56,60,67,76,80,81,80,80,80,82,80,70,50,31,0])
+const jylland=lines(64.1,
+  [48,36,27,12,5,1,0,1,13,37,54,75,98,110,122],
+  [4,4,24,59,78,88,91,87,72,52,37,16,3,3,0],
+  [3,12,43,78,91,97,99,96,86,69,54,33,5,3,0],
+  [3,33,58,87,96,99,99,98,91,78,65,47,17,3,0],
+  [57,73,83,94,98,100,100,99,95,87,82,69,47,30,0],
+  [66,73,78,85,89,90,91,90,88,83,79,71,53,40,0])
+const dannebroge=lines(49.6,
+  [113,97,84,47,28,14,1,0,6,26,37,48,65,74,80],
+  [3,3,11,49,72,81,84,83,77,62,44,23,6,3,0],
+  [3,15,55,82,93,97,98,97,96,87,76,54,20,6,0],
+  [2,52,76,92,98,100,100,100,99,93,85,69,40,18,0],
+  [48,70,79,91,97,99,99,99,99,94,88,76,48,25,0],
+  [56,58,62,73,78,80,81,81,81,80,75,69,54,47,0])
+const victory=lines(56.7,
+  [81,64,48,28,12,4,0,1,6,19,23,30,35,37,39],
+  [2,12,26,64,82,88,90,90,86,78,66,43,14,3,0],
+  [19,52,66,87,93,96,97,97,96,92,87,76,53,33,0],
+  [37,63,74,90,95,98,100,100,98,95,91,80,58,38,0],
+  [60,72,79,90,96,98,100,100,100,96,93,84,64,42,0],
+  [61,66,70,74,76,77,77,76,76,75,75,71,56,39,0])
+const constitution=lines(53.3,
+  [108,87,73,52,27,9,0,0,1,12,21,31,41,47,55],
+  [3,7,18,45,68,80,88,90,87,76,63,41,11,3,0],
+  [4,26,50,77,87,94,97,98,96,90,83,66,36,11,0],
+  [3,55,72,84,91,97,99,100,98,93,85,74,49,27,0],
+  [18,71,79,87,92,95,96,96,95,90,84,74,53,36,0],
+  [63,72,75,79,83,85,86,87,87,84,82,77,67,53,0])
+const beagle=lines(27.4,
+  [51,47,40,25,17,10,5,3,2,1,0,0,0,0,0],
+  [4,4,13,39,61,74,81,81,74,57,45,25,4,3,0],
+  [4,18,44,79,90,96,98,98,94,83,74,53,21,4,0],
+  [4,54,74,88,95,98,100,100,97,90,83,66,36,16,0],
+  [66,72,80,88,94,96,97,97,95,91,86,73,50,32,0],
+  [64,69,77,85,90,93,94,94,93,89,84,73,52,37,0])
+
+export function hullLines(c,f,high){
+  const p=c.old?(f.early?vasa:dannebroge):c.funnel?jylland:
+    c.ports.length>1?victory:c.upperPort?constitution:beagle
+  // The two-decker carries one fewer full tier above its lower battery.
+  const home=f.home/plain.home*(p===victory&&c.ports.length===2?.8:1)
+  const gap=c.ports[0],mix=(a,b,t)=>a+(b-a)*t
+  const clamp=t=>Math.max(0,Math.min(1,t))
+  function sheer(s){
+    // Retain period sheer at both ends of early ships with raised castles.
+    const rise=p.rise(s+.5),end=s>0?1:0
+    return c.old?rise/p.rise(end)*f.sheer[end]*c.L/57:rise*.01*c.L/p.length*f.sheer[end]/plain.sheer[end]
+  }
+  function half(s,y){
+    // Warp the forward stations for the navy's specified entry and fullness.
+    const bow=clamp(s*2),x=s+.5-bow*bow*(1-bow)*(f.entry-plain.entry+.08*(f.bow-plain.bow))
+    const aft=clamp((-s-.25)*4)**2
+    let w
+    if(y< -1.3)w=mix(p.bilge(x),p.lower(x),clamp((-y-1.3)/2.3))
+    else if(y<0)w=mix(p.water(x),p.bilge(x),-y/1.3)
+    else if(y<gap)w=mix(p.water(x),p.gun(x),y/gap)
+    else{
+      const gun=p.gun(x),t=clamp((y-gap)/(high-gap)),lean=t*t*(3-2*t)
+      const change=p.upper(x)-gun
+      w=gun+change*lean*(change<0?home:1)
+      w*=1-f.pinch*aft*lean
+    }
+    // A flat tuck carries more of the transom down to the waterline.
+    const tuck=clamp((y-f.tuck[1])/(f.tuck[0]-f.tuck[1]))
+    w+=aft*(plain.stern-f.stern)*100*tuck
+    if(f.square)w=mix(w,100*(1-f.stern),aft*tuck*(1-clamp(y/high)))
+    return c.B*.005*Math.max(0,Math.min(100,w))
+  }
+  return {sheer,half}
 }

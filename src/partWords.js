@@ -116,6 +116,7 @@ export const partWords={
   wires:row('mast','Wires','Drähte','They brace the structure, or serve as aerials.','Sie verspannen den Bau oder dienen als Antenne.'),
   struts:row('mast','Struts','Streben','They hold the wings of a biplane together and give them strength.','Sie halten die Flügel eines Doppeldeckers zusammen und machen sie fest.'),
   anchor:row('gear','Anchor','Anker','It holds the ship by its flukes and the weight of its chain.','Er hält das Schiff mit seinen Flunken und dem Gewicht der Kette.'),
+  windmill:row('gear','Windmill','Windmühle','During the ice drift, the windmill drove a dynamo for electric lighting.','Während der Eisdrift trieb die Windmühle einen Dynamo für die elektrische Beleuchtung an.'),
   capstan:row('gear','Capstan','Ankerspill','It hauls in the anchor and heavy ropes, turned by men, steam or electricity.','Es holt Anker und schwere Taue ein, gedreht von Männern, Dampf oder Strom.'),
   bollard:row('gear','Bollards','Poller','The ropes that hold the ship at the quay are made fast to them.','An ihnen werden die Taue belegt, die das Schiff am Kai halten.'),
   reel:row('gear','Reel','Trommel','Ropes and hoses are wound on it.','Darauf sind Taue und Schläuche gewickelt.'),

@@ -100,7 +100,7 @@ export const looks={
 }
 /** A model for src/planeStage.js. run(seconds) lets its parts move on, motion is the name of the button for it, look the first view. */
 const felt='#24443a'
-export const buildInvention=async id=>buildModel(await files[id]())
+export const buildInvention=async id=>buildModel(files[id]?await files[id]():await (await import('./collection.js')).collection(id))
 /** The same for the module of a model that does not stand in this museum. */
 export async function buildModel({draw,build,motion,look,finish,use}){
   const k=landKit()

@@ -80,6 +80,7 @@ struct TechnicalDrawing: Decodable, Hashable, Sendable {
 /// The specials on steam engine, diesel engine and rockets, and the original drawings of other inventions by their event.
 struct DrawingData: Decodable, Sendable {
     struct Machine:Decodable,Sendable {
+        let model:String
         let event:Int
         let name,text:[String]
         let person:String?
@@ -106,6 +107,7 @@ struct DrawingData: Decodable, Sendable {
         enum What:Sendable {case invention(Event),person(InventorData.Person),fair(InventorData.Fair,Event),engine(EngineData.Engine,Event),machine(DrawingData.Machine,Event,area:String)}
         let what:What
         let subject,words:String
+        var destination:String?
         var id:String {switch what {case .invention(let e): "invention \(e.id)";case .person(let p): "inventor "+p.id;case .fair(_,let e): "fair \(e.id)";case .engine(let e,_): "engine "+e.id;case .machine(_,let e,_): "machine \(e.id)"}}
         var name:[String] {switch what {case .invention(let e): e.title;case .person(let p): p.name;case .fair(let f,_): f.name;case .engine(let e,_): e.name;case .machine(let m,_,_): m.name}}
         var event:Event? {switch what {case .invention(let e),.fair(_,let e),.engine(_,let e),.machine(_,let e,_): e;case .person: nil}}
@@ -120,7 +122,7 @@ struct DrawingData: Decodable, Sendable {
     struct Head:Sendable {let id:String;let name,text:[String]}
     private nonisolated static let heads=(EngineData.shared.map { [Head(id:"running",name:$0.name,text:$0.text)] } ?? [])+(DrawingData.shared?.specials ?? []).map { Head(id:$0.id,name:$0.name,text:$0.text) }
     private struct File:Decodable,Sendable {
-        struct Row:Decodable,Sendable {let id:Int;let subject,words:String}
+        struct Row:Decodable,Sendable {let id:Int;let subject,words,destination:String}
         let subjects:[Subject],periods:[Period],items:[Row]
     }
     private struct Wall:Sendable {var subjects:[Subject]=[],periods:[Period]=[],items:[Item]=[],counts:[String:Int]=[:]}
@@ -162,7 +164,7 @@ struct DrawingData: Decodable, Sendable {
         }
         if let file=CollectionFiles.read("inventions") as File? {
             add("inventions",Wall(subjects:file.subjects,periods:file.periods,items:file.items.compactMap { row in
-                events[row.id].map { Item(what:.invention($0),subject:row.subject,words:$0.terms+" "+Archive.normalize(row.words)) }
+                events[row.id].map { Item(what:.invention($0),subject:row.subject,words:$0.terms+" "+Archive.normalize(row.words),destination:row.destination) }
             }))
         }
         if let data=InventorData.shared {
@@ -409,6 +411,7 @@ private struct InventionPage: View {
     @ViewBuilder private func explain(_ machine:DrawingData.Machine,_ event:Event)->some View {
         Text(event.date(tr)+" · "+tr(event.place)).font(.caption24).foregroundStyle(EventKind.named(event.category).color)
         Text(tr(machine.name)).font(.story(46)).fixedSize(horizontal:false,vertical:true)
+        modelLink(machine.model)
         Text(tr(machine.text)).font(.system(size:29)).lineSpacing(6).fixedSize(horizontal:false,vertical:true)
         let known=event.groups.contains("9"),person=machine.person.flatMap(wall.person)
         if known || person != nil {
@@ -460,7 +463,15 @@ private struct InventionPage: View {
             let line=[fair.days(tr),fair.visits(tr)].compactMap { $0 }
             if !line.isEmpty {Text(line.joined(separator:" · ")).font(.small).foregroundStyle(Color.quiet)}
         }
+        if let route=item.destination {modelLink(route)}
         story(event)
+    }
+    /// Existing aircraft, land vehicles and ships have their own viewers.
+    @ViewBuilder private func modelLink(_ route:String)->some View {
+        let target:Destination?=route.hasPrefix("#") ? Destination(link:route):.table(.init(kind:"invention",id:route))
+        if let target {
+            NavigationLink(value:target) {Label(tr("View in 3D","In 3D ansehen"),systemImage:"cube")}.buttonStyle(.tv(.prominent)).accessibilityIdentifier("useInvention")
+        }
     }
     /// The text of an event, its drawings and what belongs together with it.
     @ViewBuilder private func story(_ event:Event)->some View {
@@ -471,9 +482,6 @@ private struct InventionPage: View {
             Text(tr(text)).font(.system(size:29)).lineSpacing(6).fixedSize(horizontal:false,vertical:true)
         }
         small([event.source,URL(string:event.url)?.host()?.replacing(/^www\./,with:"") ?? ""].filter { !$0.isEmpty }.joined(separator:" · "))
-        if let table=ScienceData.inventions.first(where:{ $0.event==event.id }) {
-            NavigationLink(value:Destination.table(.init(kind:"invention",id:table.id))) {Label(tr("Use it as a 3D model","Als 3D-Modell benutzen"),systemImage:"hand.tap")}.buttonStyle(.tv(.prominent)).accessibilityIdentifier("useInvention")
-        }
         if let engine=EngineData.of(event:event.id) {if case .machine=item.what {} else {run(engine)}}
         plates(DrawingData.plates(of:event.id))
         if DrawingData.holds(event),item.id != "machine \(event.id)" {
