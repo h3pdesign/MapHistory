@@ -27,8 +27,7 @@ test('every look has all colours, and its texts are readable in light and dark',
       }
       for(const ground of ['fill','accent-deep']){
         const value=contrast('#ffffff',colour(ground))
-        // The hover colour of the first look is older than this rule.
-        assert(value>=(ground==='fill'?4.5:4),`${id} ${side?'dark':'light'}: white on --${ground} is ${value.toFixed(2)}`)
+        assert(value>=4.5,`${id} ${side?'dark':'light'}: white on --${ground} is ${value.toFixed(2)}`)
       }
     }
   }
@@ -38,4 +37,17 @@ test('the page sets the saved look before it is painted',async()=>{
   const key=(await readFile(new URL('./looks.js',import.meta.url),'utf8')).match(/key='([^']+)'/)[1]
   assert(page.includes(`localStorage.getItem('${key}')`))
   assert(page.includes(`dataset.look='${looks[0][0]}'`),'index.html names another default than looks.js')
+})
+
+test('Apple TV receives every named palette and a readable header',async()=>{
+  const {packLooks}=await import('../scripts/tv-looks.mjs')
+  await packLooks((key,rows)=>{
+    assert.equal(key,'looks')
+    assert.deepEqual(rows.map(({id,name})=>[id,name]),looks)
+    assert.equal(new Set(rows.map(row=>row.id)).size,rows.length)
+    for(const {id,colours} of rows){
+      assert.ok(contrast('#ffffff',colours.hero)>=4.5,id)
+      assert.ok(contrast('#ffffff',colours.night)>=4.5,id)
+    }
+  })
 })

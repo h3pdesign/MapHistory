@@ -11,7 +11,10 @@ export const looks=[
   ['graphite',['Graphite','Graphit']],
   ['lapis',['Lapis lazuli','Lapislazuli']],
   ['baltic',['Baltic amber','Ostseebernstein']],
-  ['olive',['Olive grove','Olivenhain']]
+  ['olive',['Olive grove','Olivenhain']],
+  ['aurora',['Aurora','Polarlicht']],
+  ['kyoto',['Kyoto','Kyoto']],
+  ['eclipse',['Eclipse','Finsternis']]
 ]
 const key='maphistory.look',t=(en,de)=>language==='de'?de:en
 const current=()=>document.documentElement.dataset.look
@@ -37,7 +40,7 @@ function choices(box){
   mark()
   addEventListener('look',mark)
   onLanguage(()=>{
-    box.setAttribute('aria-label',t('Colours of the site','Farben der Seite'))
+    box.setAttribute('aria-label',t('Colour themes','Farbthemen'))
     buttons.forEach((button,i)=>{button.title=button.lastChild.textContent=t(...looks[i][1])})
   })
   return box
@@ -54,7 +57,7 @@ export function lookCards(section){
   box.className='lookCards'
   section.append(text,choices(box))
   onLanguage(()=>{
-    text.innerHTML=`<h2>${t('Colours of the site','Farben der Seite')}</h2><p>${t('Choose a look. Each has a light and a dark version, which follows your device. The maps keep their colours.','Wähle ein Farbschema. Jedes hat eine helle und eine dunkle Fassung, die deinem Gerät folgt. Die Karten behalten ihre Farben.')}</p>`
+    text.innerHTML=`<h2>${t('Colour themes','Farbthemen')}</h2><p>${t('Each theme follows your device’s light or dark setting. Map colours stay the same.','Jedes Farbthema folgt dem hellen oder dunklen Modus deines Geräts. Die Kartenfarben bleiben gleich.')}</p>`
   })
 }
 

@@ -825,7 +825,9 @@ private struct MuseumTile: View {
     let tr:Lang
     var body: some View {
         VStack(alignment:.leading,spacing:0) {
-            FilledPicture(file:card.picture,size:700).aspectRatio(1.6,contentMode:.fit)
+            FilledPicture(file:card.picture,size:960).aspectRatio(1.6,contentMode:.fit)
+                .overlay { Rectangle().strokeBorder(Color(red:0.91,green:0.79,blue:0.57).opacity(0.65),lineWidth:1) }
+                .padding(4).background(Color(red:0.19,green:0.14,blue:0.11))
             VStack(alignment:.leading,spacing:6) {
                 Text(tr(card.name)).font(.system(size:25,weight:.semibold)).lineLimit(2,reservesSpace:true).minimumScaleFactor(0.85)
                 Text(tr(card.text)).font(.system(size:19)).foregroundStyle(Color.quiet).lineLimit(4,reservesSpace:true)

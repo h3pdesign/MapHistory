@@ -133,10 +133,11 @@ test('the numbers on the start page are counted, not written by hand',async()=>{
   assert.ok(n.registered<=all&&n.registered>all-100,`${n.registered} of ${all}`)
 })
 test('every museum has a picture, both languages and links into the site',async()=>{
-  for(const {id,to,image,short,name,text,more} of museums){
+  for(const {id,to,image,cover,short,name,text,more} of museums){
     for(const pair of [short,name,text,...more.map(([words])=>words)])assert.ok(pair.length===2&&pair.every(Boolean),id)
     for(const link of [to,...more.map(([,link])=>link)])assert.ok(sectionOf(link),link)
     await stat(new URL('../public/'+image,import.meta.url))
+    if(cover)await stat(new URL('../public/'+cover,import.meta.url))
   }
 })
 test('every museum takes its turn as the large one, never twice in a row',()=>{

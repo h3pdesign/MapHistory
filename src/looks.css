@@ -2,7 +2,7 @@
    A sample of a look carries data-look itself. Colours with a meaning (topics, borders, sides in a battle) do not belong here.
    --page lies behind the panels, --soft and --well are quiet areas on them, --stripe to --veil are for the History timeline. looks.test.js checks that texts stay readable. */
 :root,[data-look=orbiseum]{
-  --text:light-dark(#18231f,#e6edea);--muted:light-dark(#5a6864,#a3b1ac);--accent:light-dark(#116654,#7fcdb7);--fill:light-dark(#116654,#1b7561);--accent-deep:light-dark(#0b4d40,#238a73);--tint:light-dark(#e9f2ee,#24403a);
+  --text:light-dark(#18231f,#e6edea);--muted:light-dark(#5a6864,#b0bfb9);--accent:light-dark(#116654,#7fcdb7);--fill:light-dark(#116654,#1b7561);--accent-deep:light-dark(#0b4d40,#166657);--tint:light-dark(#e9f2ee,#24403a);
   --surface:light-dark(#fff,#1c2624);--page:light-dark(#f6f8f7,#121918);--soft:light-dark(#f3f6f4,#243230);--track:light-dark(#e2e8e4,#3b4945);--off:light-dark(#cbd2cf,#4c5b56);
   --line:light-dark(#e3e7e5,#32403c);--edge:light-dark(#ccd5d0,#465650);--sunken:#2a3633;--hero:#0c2b32;--night:#133e44;--lobby:#17443b;--lobbyLit:#2f6a5d;
   --well:light-dark(#e9edeb,var(--sunken));--bar:light-dark(#e6ebe8,#35433f);--mapGlow:light-dark(#fafbfa,#26312e);--mapGround:light-dark(#eaeeec,#161e1c);
@@ -14,55 +14,84 @@
   --stripe:light-dark(var(--soft),var(--sunken));--stripe2:light-dark(var(--page),var(--surface));--pale:color-mix(in srgb,var(--accent) 38%,var(--surface));--veil:color-mix(in srgb,var(--surface) 72%,transparent)
 }
 [data-look=parchment]{
-  --text:light-dark(#2b2118,#f0e7d8);--muted:light-dark(#6b5a45,#bdae97);--accent:light-dark(#7d4a16,#e3b36f);--fill:light-dark(#7d4a16,#8a5721);--accent-deep:light-dark(#613709,#a0682c);--tint:light-dark(#f1e4cb,#43341f);
+  --text:light-dark(#2b2118,#f0e7d8);--muted:light-dark(#6b5a45,#c4b59f);--accent:light-dark(#7d4a16,#e3b36f);--fill:light-dark(#7d4a16,#8a5721);--accent-deep:light-dark(#613709,#885321);--tint:light-dark(#f1e4cb,#43341f);
   --surface:light-dark(#fdf8ec,#29221a);--page:light-dark(#f4ecd9,#1c1711);--soft:light-dark(#f6eedb,#332a1f);--track:light-dark(#e4d8bf,#4d4030);--off:light-dark(#cfc1a5,#5f503d);
   --line:light-dark(#e7dcc4,#41362a);--edge:light-dark(#d3c4a5,#5b4c3a);--sunken:#382e22;--hero:#2e2012
 }
 [data-look=aegean]{
-  --text:light-dark(#14222f,#e4ecf4);--muted:light-dark(#526474,#a2b3c4);--accent:light-dark(#1a5a96,#86bdee);--fill:light-dark(#1a5a96,#23649f);--accent-deep:light-dark(#114475,#2f78ba);--tint:light-dark(#e4eff9,#1f3a54);
+  --text:light-dark(#14222f,#e4ecf4);--muted:light-dark(#526474,#b2c2d4);--accent:light-dark(#1a5a96,#86bdee);--fill:light-dark(#1a5a96,#23649f);--accent-deep:light-dark(#114475,#215e96);--tint:light-dark(#e4eff9,#1f3a54);
   --surface:light-dark(#fff,#19232e);--page:light-dark(#f4f7fa,#10171f);--soft:light-dark(#f0f5f9,#212e3b);--track:light-dark(#dde6ee,#384959);--off:light-dark(#c6d1db,#495b6c);
   --line:light-dark(#dfe7ee,#2f3d4b);--edge:light-dark(#c6d2de,#45576a);--sunken:#273442;--hero:#0c2340
 }
 [data-look=porphyry]{
-  --text:light-dark(#2a1a26,#f0e6ed);--muted:light-dark(#6c5766,#bca9b6);--accent:light-dark(#8a2a5b,#eda3c6);--fill:light-dark(#8a2a5b,#96386a);--accent-deep:light-dark(#6c1c45,#ad4a7e);--tint:light-dark(#f7e8ef,#482a3b);
+  --text:light-dark(#2a1a26,#f0e6ed);--muted:light-dark(#6c5766,#ccb6c5);--accent:light-dark(#8a2a5b,#eda3c6);--fill:light-dark(#8a2a5b,#96386a);--accent-deep:light-dark(#6c1c45,#90315e);--tint:light-dark(#f7e8ef,#482a3b);
   --surface:light-dark(#fff,#271d25);--page:light-dark(#f9f5f7,#1a1318);--soft:light-dark(#f7f1f4,#32262f);--track:light-dark(#eadfe5,#4b3a46);--off:light-dark(#d6c7d0,#5d4a57);
   --line:light-dark(#ebe1e7,#40323b);--edge:light-dark(#d8c8d1,#5a4753);--sunken:#372a34;--hero:#32122a
 }
 [data-look=terracotta]{
-  --text:light-dark(#2c1c16,#f3e8e2);--muted:light-dark(#6f574d,#c2aca1);--accent:light-dark(#a03a1c,#f2a284);--fill:light-dark(#a03a1c,#a5431f);--accent-deep:light-dark(#7f2a11,#b9522e);--tint:light-dark(#fbe6dc,#4b2c20);
+  --text:light-dark(#2c1c16,#f3e8e2);--muted:light-dark(#6f574d,#c2aca1);--accent:light-dark(#a03a1c,#ffac87);--fill:light-dark(#a03a1c,#a5431f);--accent-deep:light-dark(#7f2a11,#973e21);--tint:light-dark(#fce8dd,#48291f);
   --surface:light-dark(#fffaf7,#2a1f1a);--page:light-dark(#f9f0ea,#1c1411);--soft:light-dark(#f8eee8,#352821);--track:light-dark(#ecdcd2,#503d34);--off:light-dark(#d8c3b7,#634e43);
   --line:light-dark(#eddfd6,#44342c);--edge:light-dark(#dbc7bb,#5f4a40);--sunken:#3a2c25;--hero:#381a10
 }
 [data-look=graphite]{
-  --text:light-dark(#16181a,#eceeef);--muted:light-dark(#55595d,#adb2b6);--accent:light-dark(#2c3237,#d5dade);--fill:light-dark(#2c3237,#596068);--accent-deep:light-dark(#14181b,#6d757d);--tint:light-dark(#e9ebed,#373c41);
+  --text:light-dark(#16181a,#eceeef);--muted:light-dark(#55595d,#b9bec2);--accent:light-dark(#2c3237,#d5dade);--fill:light-dark(#2c3237,#596068);--accent-deep:light-dark(#14181b,#50585f);--tint:light-dark(#e9ebed,#373c41);
   --surface:light-dark(#fff,#212427);--page:light-dark(#f5f6f6,#151719);--soft:light-dark(#f1f2f3,#2b2f32);--track:light-dark(#dfe2e4,#454a4f);--off:light-dark(#c8ccd0,#575d63);
   --line:light-dark(#e2e4e6,#3a3f43);--edge:light-dark(#cbcfd3,#52585d);--sunken:#303438;--hero:#1b1f23
 }
 
 [data-look=lapis]{
-  --text:light-dark(#191d3a,#eeedff);--muted:light-dark(#53597a,#b9bbda);--accent:light-dark(#4338a2,#bcb3ff);--fill:light-dark(#483fb2,#6052c0);--accent-deep:light-dark(#312780,#5245ad);--tint:light-dark(#eae8ff,#323057);
+  --text:light-dark(#191d3a,#eeedff);--muted:light-dark(#53597a,#b9bbda);--accent:light-dark(#41389b,#c2bdff);--fill:light-dark(#483fb2,#6052c0);--accent-deep:light-dark(#312780,#5245ad);--tint:light-dark(#eae8ff,#323057);
   --surface:light-dark(#fffeff,#1c1e39);--page:light-dark(#f5f5fc,#101126);--soft:light-dark(#f1f0fa,#262845);--track:light-dark(#dfdff2,#404365);--off:light-dark(#c2c4dc,#57597b);
   --line:light-dark(#e2e1f3,#343759);--edge:light-dark(#c8c9e5,#515277);--sunken:#2c2d50;--hero:#131841
 }
 [data-look=baltic]{
-  --text:light-dark(#102b36,#f6f1e7);--muted:light-dark(#465f67,#afc3c9);--accent:light-dark(#844100,#ffca78);--fill:light-dark(#914900,#925017);--accent-deep:light-dark(#693602,#743808);--tint:light-dark(#fff0cc,#453322);
+  --text:light-dark(#102b36,#f6f1e7);--muted:light-dark(#465f67,#afc3c9);--accent:light-dark(#814106,#ffca78);--fill:light-dark(#914900,#925017);--accent-deep:light-dark(#693602,#743808);--tint:light-dark(#fff0cc,#453322);
   --surface:light-dark(#fffefa,#162b35);--page:light-dark(#eff5f5,#0b1c25);--soft:light-dark(#e9f1f2,#1e3640);--track:light-dark(#d5e3e5,#38535d);--off:light-dark(#b6ced1,#536b73);
   --line:light-dark(#dae6e7,#2d4650);--edge:light-dark(#bccfd2,#496570);--sunken:#233d47;--hero:#092e40
 }
 [data-look=olive]{
-  --text:light-dark(#222b1c,#ebefdd);--muted:light-dark(#566349,#bdc8aa);--accent:light-dark(#465f1c,#c0df86);--fill:light-dark(#4a621f,#536c2b);--accent-deep:light-dark(#344815,#425922);--tint:light-dark(#edf2d7,#344526);
+  --text:light-dark(#222b1c,#ebefdd);--muted:light-dark(#566349,#bdc8aa);--accent:light-dark(#405c1e,#c0df86);--fill:light-dark(#4a621f,#536c2b);--accent-deep:light-dark(#344815,#425922);--tint:light-dark(#edf2d7,#344526);
   --surface:light-dark(#fffef8,#232b1d);--page:light-dark(#f6f7ed,#141b11);--soft:light-dark(#f2f4e6,#2b3524);--track:light-dark(#dfe6ce,#445339);--off:light-dark(#c8d1b3,#59694e);
   --line:light-dark(#e2e7d4,#394531);--edge:light-dark(#cbd4b8,#506047);--sunken:#303d29;--hero:#253518
 }
 
+/* Aurora pairs sea glass with polar blue, Kyoto pairs vermilion with ink,
+   and Eclipse sets warm brass against violet. */
+[data-look=aurora]{
+  --text:light-dark(#102a39,#ebf9fb);--muted:light-dark(#435f6e,#aecad5);--accent:light-dark(#006456,#6debc7);--fill:light-dark(#006e62,#087163);--accent-deep:light-dark(#004e4a,#065a52);--tint:light-dark(#d5f5ec,#153c42);
+  --surface:light-dark(#fbfeff,#142339);--page:light-dark(#edf5fa,#0a1225);--soft:light-dark(#e9f3f6,#1a2e47);--track:light-dark(#cde4e9,#304962);--off:light-dark(#aecad3,#47647d);
+  --line:light-dark(#d6e8ed,#263f58);--edge:light-dark(#b5d3dc,#405d75);--sunken:#1c344b;--hero:#131b47
+}
+[data-look=kyoto]{
+  --text:light-dark(#261e2b,#fff1ed);--muted:light-dark(#70505b,#d8bbbf);--accent:light-dark(#a12140,#ff96a1);--fill:light-dark(#b02240,#b22b4a);--accent-deep:light-dark(#83152f,#922039);--tint:light-dark(#ffe5e6,#492637);
+  --surface:light-dark(#fffdf9,#29222f);--page:light-dark(#faf3ec,#19161f);--soft:light-dark(#f8eee8,#342939);--track:light-dark(#ebdad6,#503747);--off:light-dark(#d1bbba,#684c5c);
+  --line:light-dark(#eee0d9,#493443);--edge:light-dark(#d8c4c0,#65495a);--sunken:#3b2b3b;--hero:#251b36
+}
+[data-look=eclipse]{
+  --text:light-dark(#242039,#f5f0ff);--muted:light-dark(#5d536d,#c6bbd9);--accent:light-dark(#754400,#ffcf72);--fill:light-dark(#744710,#87520a);--accent-deep:light-dark(#583208,#693d02);--tint:light-dark(#fff0cc,#413025);
+  --surface:light-dark(#fffcf8,#211c32);--page:light-dark(#f3eff8,#100e1e);--soft:light-dark(#f0ecf6,#2b253e);--track:light-dark(#e0d8eb,#483d5e);--off:light-dark(#c7bad6,#615377);
+  --line:light-dark(#e6dded,#3b324e);--edge:light-dark(#cec0dc,#584971);--sunken:#312941;--hero:#21153f
+}
+
 /* The choice: named on the start page, dots in the menu. */
 [data-look]:is(i){display:block;flex:none;width:22px;height:22px;border-radius:50%;background:linear-gradient(135deg,var(--page) 32%,var(--fill) 33% 67%,var(--hero) 68%);box-shadow:inset 0 0 0 1px var(--edge)}
-.lookCards{display:grid;grid-template-columns:repeat(3,auto);flex:none;gap:8px}
-.lookCards button{justify-content:flex-start;gap:9px;height:44px;padding:0 14px 0 11px;border:1px solid var(--line);border-radius:9px;font-size:13.5px;font-weight:570;white-space:nowrap}
-.lookCards [aria-pressed=true]{border-color:var(--accent);box-shadow:inset 0 0 0 1px var(--accent);color:var(--accent)}
+.lookCards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));flex:0 0 min(570px,61%);min-width:0;gap:8px}
+.lookCards i[data-look]{width:38px;height:30px;border-radius:6px;background:
+  radial-gradient(ellipse 96% 60% at 85% 102%,var(--hero) 98%,transparent 100%),
+  radial-gradient(ellipse 95% 70% at 9% 104%,var(--fill) 98%,transparent 100%),
+  radial-gradient(circle 4px at 66% 30%,var(--accent) 90%,transparent 100%),
+  linear-gradient(160deg,var(--page),var(--tint))}
+.lookCards button:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+@media(hover:hover){.lookCards button:hover{border-color:var(--accent);background:var(--soft)}}
+@media(max-width:1000px){.lookCards{flex-basis:auto}}
+.lookCards button{justify-content:flex-start;gap:8px;min-height:48px;height:auto;padding:6px 8px;border:1px solid var(--line);border-radius:9px;font-size:13.5px;font-weight:570;white-space:normal;text-align:left;line-height:1.2;overflow-wrap:anywhere}
+.lookCards [aria-pressed=true]{background:var(--tint);border-color:var(--accent);box-shadow:inset 0 0 0 1px var(--accent);color:var(--accent)}
 .siteMenu .lookDots{grid-column:1/-1;display:flex;flex-wrap:wrap;justify-content:center;gap:4px}
 .siteMenu:not(#_#_) .lookDots button{display:grid;place-items:center;width:34px;height:40px;min-width:0;min-height:0;padding:0;border:0;border-radius:8px;background:none}
 .siteMenu:not(#_#_) .lookDots [aria-pressed=true] i{outline:2px solid var(--accent);outline-offset:2px}
 .siteMenu:not(#_#_) .lookDots button:focus-visible{outline:2px solid var(--accent);outline-offset:-1px}
 .lookDots span{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
 @media(max-width:700px){.lookCards{grid-template-columns:repeat(2,minmax(0,1fr))}.lookCards button{white-space:normal;text-align:left;line-height:1.2}}
+
+@media(max-width:530px){.siteMenu .lookDots{display:grid;grid-template-columns:repeat(6,34px);gap:3px 6px}}
+@media(max-width:420px){.lookCards i[data-look]{width:30px;height:27px}.lookCards button{font-size:12.5px;gap:6px}}

@@ -185,7 +185,7 @@ export function createStart(go){
     cover.querySelector('span').innerHTML=`<strong>${name}</strong> ${t(...text)}`
   }
   const setStages=stages(q('.page'))
-  const houseList=()=>[opener,...museums.filter(m=>m!==opener)].map(({to,image,name,text,more},k)=>`<li style="--wide:${share(k,4)};--narrow:${share(k,3)}"><a class="house" href="${to}"><img src="./${image}" alt="" loading="lazy"><strong>${t(...name)}</strong><span>${t(...text)}</span></a>
+  const houseList=()=>[opener,...museums.filter(m=>m!==opener)].map(({to,image,cover=image,name,text,more},k)=>`<li style="--wide:${share(k,4)};--narrow:${share(k,3)}"><a class="house" href="${to}"><img src="${locate('./'+cover)}" width="1600" height="1000" alt="" loading="lazy" decoding="async"><strong>${t(...name)}</strong><span>${t(...text)}</span></a>
         <nav aria-label="${t(...name)}">${more.map(([name,to])=>`<a href="${to}">${t(...name)}</a>`).join('')}</nav></li>`).join('')
   function render(){
     el.setAttribute('aria-label',t('Start page','Startseite'))

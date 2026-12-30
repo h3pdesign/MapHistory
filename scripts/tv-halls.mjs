@@ -107,6 +107,7 @@ export async function packHalls({out,save,copy,known,rows:events,run,sips}){
 
   // The museums with their pictures, for the start page.
   await mkdir(out+'/start',{recursive:true})
-  for(const {image} of museums)await copy(image)
-  await save('museums/list',museums.map(({id,to,image,name,text,more})=>({id,to,picture:image,name,text,more:more.map(([name,to])=>({name,to}))})))
+  const tile=({id,image,cover})=>cover?'start/museum-'+id+cover.slice(cover.lastIndexOf('.')):image
+  for(const card of museums)await copy(card.cover??card.image,tile(card))
+  await save('museums/list',museums.map(card=>({id:card.id,to:card.to,picture:tile(card),name:card.name,text:card.text,more:card.more.map(([name,to])=>({name,to}))})))
 }

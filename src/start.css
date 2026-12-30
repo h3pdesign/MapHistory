@@ -17,9 +17,9 @@
 .hero{color:#fff;background:linear-gradient(90deg,var(--hero) 0,color-mix(in srgb,var(--hero) 96.1%,transparent) 34%,color-mix(in srgb,var(--hero) 65.9%,transparent) 62%,color-mix(in srgb,var(--hero) 25.1%,transparent)),url(/start/header.webp) 60% 45%/cover var(--hero)}
 .hero .wrap{padding:42px 0 32px}
 .hero h1{max-width:620px;margin:0;font:normal 46px/1.1 var(--serif);letter-spacing:-1px;text-wrap:balance}
-.hero p{max-width:520px;margin:14px 0 26px;font-size:16px;line-height:1.55;color:#dfe9e7}
+.hero p{max-width:520px;margin:14px 0 26px;font-size:16px;line-height:1.55;color:color-mix(in srgb,var(--hero) 10%,white)}
 .hero form{display:flex;flex-direction:row;align-items:center;gap:0;width:min(480px,100%);height:48px;padding:0 5px 0 15px;background:var(--surface);border-radius:11px;color:var(--text);box-shadow:var(--floating)}
-.hero form:focus-within{outline:3px solid #8fd3c1}
+.hero form:focus-within{outline:3px solid color-mix(in srgb,var(--accent) 42%,white)}
 .hero form svg{color:var(--muted)}
 .hero input{flex:1;min-width:0;height:100%;padding:0 11px;border:0;outline:0;background:none;font-size:15px}
 .hero form button{height:38px;padding:0 18px;background:var(--fill);color:#fff}
@@ -42,7 +42,7 @@
 .hero dl{display:grid;grid-template-columns:repeat(4,max-content);gap:16px 40px;margin:28px 0 0}
 @media(max-width:960px){.hero dl{grid-template-columns:repeat(2,max-content)}}
 .hero dl div{display:flex;flex-direction:column-reverse;gap:3px}
-.hero dt{font-size:13px;color:#c9d8d5}
+.hero dt{font-size:13px;color:color-mix(in srgb,var(--hero) 16%,white)}
 .hero dd{margin:0;font-size:21px;font-weight:640;letter-spacing:-.4px;font-variant-numeric:tabular-nums}
 .sectionCards{display:flex;flex-direction:column;gap:20px;padding:28px 0 26px}
 .sectionCards section{scroll-margin-top:76px;padding:0;background:var(--surface);border:1px solid var(--line);border-radius:12px;overflow:hidden}
@@ -184,7 +184,9 @@
 .museums .head p{margin:0;font-size:14px;color:#ffffffc4}
 .museums ul{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:26px 24px;margin:18px 0 0;padding:0;list-style:none}
 #start .museums .house{display:block;height:auto;padding:0;border:0;background:none;color:#fff;text-decoration:none;white-space:normal}
-.museums img{display:block;box-sizing:border-box;width:100%;aspect-ratio:16/10;object-fit:cover;border:9px solid;border-color:#4a382b #2b2019 #1d1510 #3a2b20;box-shadow:0 8px 14px -4px #000a;transition:filter .15s}
+/* The rooms are composed edge to edge at 16:10. Keep the frame outside the picture so the side exhibits stay visible. */
+.museums img{display:block;width:100%;height:auto;aspect-ratio:16/10;object-fit:cover;background:#201e1c;outline:1px solid #e8c991a6;box-shadow:0 0 0 4px #30241c,0 0 0 5px #ae905f99,0 8px 17px 1px #0008;transition:filter .15s}
+.museums .house:focus-visible img{outline:3px solid #ffe9bd}
 .museums .house:hover img{filter:brightness(1.08)}
 .museums .house:hover strong{text-decoration:underline;text-underline-offset:3px}
 .museums strong{display:block;margin-top:13px;font-size:18px;font-weight:640;line-height:1.3}
@@ -196,7 +198,7 @@
 @media(min-width:701px){
   .museums li:first-child{grid-column:1/-1;display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr);grid-template-rows:1fr auto auto 1fr;column-gap:30px}
   #start .museums li:first-child .house{display:contents}
-  .museums li:first-child img{grid-row:1/-1;aspect-ratio:2;border-width:12px}
+  .museums li:first-child img{grid-row:1/-1;align-self:center}
   .museums li:first-child strong{grid-area:2/2;margin:0;font:normal clamp(24px,3vw,36px)/1.15 var(--serif)}
   .museums li:first-child .house span{grid-area:3/2;margin-top:10px;font-size:16px}
   .museums li:first-child nav{grid-area:4/2;align-content:start;margin-top:12px}
@@ -204,9 +206,8 @@
 @media(max-width:700px){
   #start .museums{padding:16px 0 14px}
   .museums .head{padding:0 16px}
-  .museums ul{display:flex;gap:14px;margin-top:14px;padding:0 16px 10px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding:16px;scrollbar-width:none}
+  .museums ul{display:flex;gap:14px;margin-top:8px;padding:6px 16px 10px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding:16px;scrollbar-width:none}
   .museums li{flex:0 0 88%;scroll-snap-align:start}
-  .museums img{aspect-ratio:4/3}
   .museums strong{font-size:20px}
   #start .museums nav a{padding:7px 0}
 }
