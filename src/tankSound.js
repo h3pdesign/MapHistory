@@ -92,7 +92,7 @@ export function tankVoice(d,fires,e,m,load,name){
 }
 /** The gas turbine of a tank: hardly any roar, but a high whistle and rushing air. */
 export function turbine(load,name){
-  const real=loopOf(load?'jet':'jet-idle',name+load,1.3)
+  const real=loopOf('gas-turbine',name+load,load?1.12:.86)
   if(real)return real
   const roll=dice(name+'turbine'+load),n=rate*3,d=band(noise(n,roll),mix(700,1500,load),.5),air=high(noise(n,roll),2600),rumble=low(noise(n,roll),160)
   wander(air,roll,8,.38);wander(rumble,roll,1.8,.26)
