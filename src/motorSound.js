@@ -97,8 +97,15 @@ function blades(d,beats,roll,loud){
   add(d,level(wash),loud)
   return add(d,level(bubbles),loud*.42)
 }
+/** A pulse jet has no recording of its own: its bursts, hz a second, cut up the roar of another jet. */
+function beaten(d,hz){
+  if(!d)return
+  const turns=Math.round(hz*d.length/rate)
+  each(d,p=>.15+Math.max(0,Math.sin(TAU*((p*turns)%1)))**2)
+  return level(d)
+}
 function jet(load,name,burn,passes){
-  const real=burn!=='pulse'&&(passes&&passes<40?loopOf('rotor',name+load,clamp(passes/recordings.rotor?.hz,.75,1.35)):!passes&&loopOf(load?'jet':'jet-idle',name+load,.94+.12*dice(name)()))
+  const real=burn==='rocket'&&load?loopOf('rocket',name):burn==='pulse'?beaten(loopOf('jet',name+load),45):(passes&&passes<40?loopOf('rotor',name+load,clamp(passes/recordings.rotor?.hz,.75,1.35)):!passes&&loopOf(load?'jet':'jet-idle',name+load,.94+.12*dice(name)()))
   if(real)return real
   const roll=dice(name+'jet'+load),n=rate*4,rpm=mix(3000,8700,load),d=low(noise(n,roll),mix(500,2400,load)),deep=band(noise(n,roll),mix(120,210,load),.7),tear=high(low(noise(n,roll),5200),1100)
   wander(deep,roll,2,.22);wander(tear,roll,12,.54);wander(d,roll,4,.16)
