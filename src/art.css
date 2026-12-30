@@ -44,7 +44,7 @@
 /* Large, on the page of a work and in the slide show. */
 :is(.large,.slides) .work{--w:290}
 :is(.large,.slides) .work img{width:auto;max-height:calc(100dvh - var(--head) - 285px)}
-.large .standingExhibit .work img{max-height:calc(100dvh - var(--head) - 305px)}
+.large .onPlinth .work img{max-height:calc(100dvh - var(--head) - 305px)}
 .large .work{transform:none}
 #art .large .exhibit{cursor:zoom-in}
 .hall .work{--m:var(--show)}
@@ -219,7 +219,7 @@
   .faceTile :is(img,.noFace){width:88px;height:88px}
   #art .artBar{padding:8px 14px}
   .artPage{grid-template-columns:minmax(0,1fr);gap:20px;padding:16px 14px 28px}
-  .large .work img,.large .standingExhibit .work img{max-height:52dvh}
+  .large .work img,.large .onPlinth .work img{max-height:52dvh}
   .slides .work img{max-height:calc(64dvh - 130px)}
   .onWall .artPage{grid-template-columns:minmax(0,1fr)}
   #art .artText h2{font-size:27px}

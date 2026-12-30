@@ -6,14 +6,14 @@ import {dateText,spanText,yearOf} from './lineageData.js'
 import {halls} from './rulersHalls.js'
 import {button,hanging,make,of,onShow,plain,standing,t} from './rulersParts.js'
 
-// The wing of Rome: busts, coins in showcases and the consuls of every year on marble tablets, like those that
+// The wing of Rome: busts on plinths, coins in showcases and the consuls of every year on marble tablets, like those that
 // Augustus had put up at the Forum. The people come from lineage.js, which also shows the page of each.
 // What the label need not say, because the thing itself shows it.
 export const usual=/^(Ancient (portrait|bust|statue)|Coin with (this|his) portrait)$/
 const SLAB=10
 export const rome={
   id:'rome',tab:['Rome','Rom'],title:['Consuls and emperors of Rome','Konsuln und Kaiser Roms'],letters:'SENATVS POPVLVSQVE ROMANVS',
-  text:['A walk through a thousand years, from the first consuls to Justinian. Explore portrait busts and coins, and find the consuls of each year on marble tablets. A tap on a face or a name tells more.','Ein Gang durch tausend Jahre, von den ersten Konsuln bis Justinian. Entdecken Sie Büsten und Münzen. Auf Marmortafeln finden Sie die Konsuln jedes Jahres. Ein Tipp auf ein Gesicht oder einen Namen erzählt mehr.'],
+  text:['A walk through a thousand years, from the first consuls to Justinian. Busts stand on plinths, coins lie in the showcases, and marble tablets name the consuls of every year. A tap on a face or a name tells more.','Ein Gang durch tausend Jahre, von den ersten Konsuln bis Justinian. Büsten stehen auf Sockeln, Münzen liegen in den Vitrinen, und Marmortafeln nennen die Konsuln jedes Jahres. Ein Tipp auf ein Gesicht oder einen Namen erzählt mehr.'],
   note:['Many busts carry their name by tradition or by comparison with coins, not by an inscription. Where a name is known to be doubtful, the label says so. Coins of the Republic mostly show a god or an ancestor. Author and licence of each picture stand on the page of the person.','Viele Büsten tragen ihren Namen nach der Überlieferung oder dem Vergleich mit Münzen, nicht nach einer Inschrift. Wo ein Name als zweifelhaft bekannt ist, steht es auf dem Schild. Münzen der Republik zeigen meist einen Gott oder einen Ahnen. Urheber und Lizenz jedes Bildes stehen auf der Seite der Person.'],
   entrance:['caesar','augustus','trajan','hadrian','commodus','caracalla','constantius2'],
   ways:[['consuls',List,['Consuls as a list','Konsuln als Liste']],['tree',Network,['Family trees','Stammbäume']]],

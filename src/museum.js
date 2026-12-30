@@ -71,17 +71,17 @@ export function sizeSlider(scroller,items='.exhibit'){
   tell(input)
   return make('div','sizeSlider',createElement(ZoomOut),input,createElement(ZoomIn))
 }
-/** Something on show, as a button. thing is a picture, drawing or canvas, label a list of lines, the first of them the title. cased puts it under glass, standing keeps the caption below a freestanding piece. */
-export function exhibit({thing,label:[title,...lines],open,cased,standing}){
+/** Something on show, as a button. thing is a picture, drawing or canvas, label a list of lines, the first of them the title. cased puts it under glass, plinth on a stone outside a hall. */
+export function exhibit({thing,label:[title,...lines],open,cased,plinth}){
   thing.classList.add('exhibitThing')
-  const el=make('button','exhibit'+(standing?' standingExhibit':''),cased?make('span','exhibitCase',thing):thing,make('span','exhibitLabel',make('strong','',title),...lines.filter(Boolean).map(line=>make('small','',line))))
+  const el=make('button','exhibit'+(plinth?' onPlinth':''),cased?make('span','exhibitCase',thing):thing,make('span','exhibitLabel',make('strong','',title),...lines.filter(Boolean).map(line=>make('small','',line))))
   el.type='button'
   el.onclick=open
   return el
 }
 /** Exhibits without a room, on whatever ground the page has. large gives one of them all the place. */
 export const display=(exhibits,large)=>make('div','display'+(large?' large':''),...exhibits)
-/** A room. hanging and standing are exhibits for the wall and the floor. wall is a colour like #41616f, and light for dark lettering follows from it. */
+/** A room. hanging and standing are exhibits for the wall and for plinths. wall is a colour like #41616f, and light for dark lettering follows from it. */
 export function hall({number,title,dates,text,wall='#5b6b66',light=pale(wall),hanging=[],standing=[]}){
   const el=make('section','hall'+(light?' light':''),
     make('div','hallHead',number&&make('span','hallNo',String(number)),make('h2','',title),dates&&make('small','',dates),text&&make('p','',text)),

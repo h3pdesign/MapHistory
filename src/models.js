@@ -142,7 +142,7 @@ export function createModels(leave){
       b.dataset.group=id
       return b
     }))
-    q('.shipLead').textContent=t('Everything this atlas shows as a model: ships, tanks, cannons and soldiers, aircraft, airships, cars, trains, rockets and landers, the machines that drove them, castles, whole cities and the battles in 3D. Choose one to open it.','Alles, was dieser Atlas als Modell zeigt: Schiffe, Panzer, Kanonen und Soldaten, Flugzeuge, Luftschiffe, Autos, Züge, Raketen und Landegeräte, die Maschinen, die sie antrieben, Burgen, ganze Städte und die Schlachten in 3D. Wählen Sie eines, um es zu öffnen.')
+    q('.shipLead').textContent=t('Everything this atlas shows as a model: ships on their stands, tanks, cannons and soldiers, aircraft, airships, cars, trains, rockets and landers, the machines that drove them, castles, whole cities and the battles in 3D. Choose one to open it.','Alles, was dieser Atlas als Modell zeigt: Schiffe auf ihren Sockeln, Panzer, Kanonen und Soldaten, Flugzeuge, Luftschiffe, Autos, Züge, Raketen und Landegeräte, die Maschinen, die sie antrieben, Burgen, ganze Städte und die Schlachten in 3D. Wählen Sie eines, um es zu öffnen.')
     q('.shipLead').append(' ',button('',()=>openLink('#compare'),t('Compare the sizes of two models','Zwei Modelle in der Größe vergleichen')))
     if(current)labels()
     else filter()
