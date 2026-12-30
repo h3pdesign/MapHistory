@@ -125,7 +125,7 @@ URA|0|kagero|Urakaze|||||||||
 YUK|0|kagero|Yukikaze|||||||||
 KIY|0|kagero|Kiyoshimo|||||||||rescue
 HMK|0|kagero|Hamakaze|||||||||rescue
-YMS|0|fuso|Yamashiro|Vice Admiral Nishimura Shōji|12|||||||yamashiro
+YMS|0|yamashiro|Yamashiro|Vice Admiral Nishimura Shōji|12|||||||yamashiro
 FUS|0|fuso|Fusō|Rear Admiral Ban Masami|12|||||||fuso
 MOG|0|mogami44|Mogami|Captain Tōma Ryō|6|||||||mogami
 MIC|0|kagero|Michishio|||||||||
@@ -152,11 +152,11 @@ PRI|1|independence|Princeton|Captain W. H. Buracker||108||||||princeton
 BIR|1|cleveland|Birmingham|Captain T. B. Inglis|12|233|426|||||birmingham
 NJE|1|iowa|New Jersey|Admiral W. F. Halsey|9|||||||newjersey
 IOW|1|iowa|Iowa||9|||||||
-WVA|1|colorado|West Virginia||8|||||||westvirginia
-MDX|1|colorado|Maryland||8|||||||
+WVA|1|westvirginia|West Virginia||8|||||||westvirginia
+MDX|1|maryland|Maryland||8|||||||
 TEN|1|tennessee|Tennessee||12|||||||
 CAL|1|tennessee|California||12|||||||
-MIS|1|tennessee|Mississippi|Rear Admiral G. L. Weyler|12|||||||mississippi
+MIS|1|mississippi|Mississippi|Rear Admiral G. L. Weyler|12|||||||mississippi
 PEN|1|pennsylvania|Pennsylvania||12|||||||pennsylvania
 LOU|1|northampton|Louisville|Rear Admiral J. B. Oldendorf|9|||||||louisville
 POR|1|portland|Portland||9|||||||
@@ -259,7 +259,7 @@ export default steamBattle({
     ['39:22',['Outcome','Ausgang'],['The Zuihō sinks at 15:27, the Chiyoda in the late afternoon. Japan has lost four carriers, three battleships and most of its heavy cruisers. Without fuel and planes its fleet never fights as a whole again. From now on Japan sends its pilots to their death. The Americans keep their hold on the Philippines.','Um 15:27 sinkt die Zuihō, am späten Nachmittag die Chiyoda. Japan hat vier Träger, drei Schlachtschiffe und die meisten seiner Schweren Kreuzer verloren. Ohne Treibstoff und Flugzeuge kämpft seine Flotte nie wieder als Ganzes. Von nun an schickt Japan seine Piloten in den Tod. Die Amerikaner behaupten sich auf den Philippinen.']]
   ],
   ships,fates,
-  types:{'Aircraft carrier':'zuikaku zuiho chitose2 essex independence casablanca',Battleship:'yamato musashi nagato kirishima fuso ise iowa colorado tennessee pennsylvania',Cruiser:'myoko takao mogami mogami44 tone agano nagara cleveland northampton portland astoria','Destroyer or torpedo boat':'kagero fubuki akizuki fletcher butler ptboat'},
+  types:{'Aircraft carrier':'zuikaku zuiho chitose2 essex independence casablanca',Battleship:'yamato musashi nagato kirishima fuso yamashiro ise iowa westvirginia maryland tennessee mississippi pennsylvania',Cruiser:'myoko takao mogami mogami44 tone agano nagara cleveland northampton portland astoria','Destroyer or torpedo boat':'kagero fubuki akizuki fletcher butler ptboat'},
   burning:{PRI:[.53,'17:50'],MUS:[1.35,2.6],PTB:['26:07',3.99],FUS:[4.5,'27:50'],YMS:['27:56','28:19'],MOG:['28:02','37:00'],ASA:['27:20','31:20'],MIC:['27:20','27:58'],KUM:[9.55,'34:00'],GAM:['32:12','33:07'],HOE:['31:55','32:55'],JOH:[9.75,12.99],ROB:['32:52',12.99],CTS:['32:38','33:37'],CYD:['33:00',16],AKI:[11.4,11.55],ZUH:['33:05','34:20'],CHO:['32:58',16],CHI:['33:08',16],STL:[13.52,13.99],KAL:[13.75,13.99],ZUI:[14.5,'38:14'],SUZ:['36:00','37:22']},
   sinking:{MUS:[2.42,2.95,-85,9],YMS:[7.45,7.96,-88,3],ZUI:[15.42,15.95,-80,-8],AKI:[11.52,11.9,14,-16]},
   blast:{YMG:5.5},

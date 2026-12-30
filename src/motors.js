@@ -151,7 +151,7 @@ const boats={
 }
 // Ironclads and cruisers after 1905 that still had steam engines with pistons
 const pistons=/^(nassau|helgoland|deutschland|braunschweig|schlesien36|target37|hampshire|edinburgh|warrior|minotaur|scharnhorst|goodhope|monmouth|bremen|frauenlob|casablanca|otranto|m19\d\d|coaster|flower|gazelle99|trygg|kjell|hvas|yacht98|gladiateur|aviso)$/
-const electric=/^(tennessee|colorado)$/,oneOff={mississippi:'turbine',texas:'triple',nurnberg:'triple'}
+const electric=/^(tennessee|colorado|westvirginia|maryland)$/,oneOff={mississippi:'turbine',texas:'triple',nurnberg:'triple'}
 const say=(en,de)=>[en,de]
 const plants={
   side:say('Early steam engine with paddle wheels','Frühe Dampfmaschine mit Schaufelrädern'),simple:say('Steam engine and screw','Dampfmaschine und Schraube'),triple:say('Steam engines with pistons','Kolbendampfmaschinen'),mixed:say('Steam engines and a turbine','Dampfmaschinen und eine Turbine'),

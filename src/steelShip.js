@@ -34,9 +34,18 @@ export const craft={}
 const late=new Set([pacific,atlantic,kriegsmarine,capitalLate].flatMap(list=>Object.keys(list).map(name=>steel[name]))) // ships of the Second World War
 // Where the barrels of a turret lie beside each other, by their number
 const abreast=[[0],[-1,1],[-1,0,1],[-1.15,-.38,.38,1.15]]
+// French quadruples had two paired cradles. Gun axes in metres from
+// NavWeaps, 380 mm Mle 1935 and 330 mm Mle 1931. Share with battle flashes.
+const pairs={f38:[-3.425,-1.475,1.475,3.425],f33:[-2.96,-1.27,1.27,2.96]}
+const axes=(type,barrels,w)=>pairs[type]||abreast[barrels-1].map(s=>s*w*(barrels>2?.29:.2))
 // How far a barrel runs back in centimetres. From 500 on it is one of the lighter guns, which fire after the heavy ones.
 const kickOf=(r,light)=>r<.05?0:Math.round(Math.min(1.1,r*2.6)*100)+(light?500:0)
-const turretForms={...germanTurrets,...japaneseTurrets,...hipperTurrets,...usTurrets}
+// Broad gunhouse with clipped shoulders, slanted face and rangefinder hoods.
+function frenchQuad(l,w,h){
+  const edge=(front,back,b)=>[[front*l,b*w*.78],[.16*l,b*w],[-.34*l,b*w],[back*l,b*w*.74]]
+  return [[[.12,edge(.46,-.54,.5)],[h*.46,edge(.435,-.54,.5)],[h,edge(.32,-.51,.47)]],[-l*.28,w*.51,l*.21,h*.56,1.25,1.65]]
+}
+const turretForms={f38:frenchQuad(14.8,13.4,3.8),f33:frenchQuad(13.4,12,3.6),...germanTurrets,...japaneseTurrets,...hipperTurrets,...usTurrets}
 /** Every mounting that trains: x, height, z, bearing and type. Guns of a battery stand in both sides. */
 function mounts(c){
   if(c.mounts)return c.mounts
@@ -162,6 +171,13 @@ function build(c,detail,fittings,name){
       if(rows[j]>=Math.min(top(stations[i]),top(stations[i+1])))continue
       const a=first+j*w+i,b=a+w
       index.push(a,b,a+1,a+1,b,b+1)
+    }
+  })
+  // A cut-off stern needs an end face between its last pair of stations.
+  if(c.lines?.at(-1)[1]>1)using({colour:paint.hull},()=>{
+    for(let i=1;i<rows.length&&rows[i-1]<top(1);i++){
+      const lo=rows[i-1],hi=Math.min(rows[i],top(1))
+      face([point(1,lo,-1),point(1,lo,1),point(1,hi,1),point(1,hi,-1)],null,[-1,0,0])
     }
   })
   start('deck')
@@ -297,6 +313,45 @@ function build(c,detail,fittings,name){
   start('searchlight')
   if(detail)for(const [f,z,y] of c.lamps||[])if(fit)fit.lamp(X(f),y-.6,z,f<.5?.4*Math.sign(z):Math.PI-.4*Math.sign(z),.72,false);else{spar([X(f),y-.9,z],[X(f),y+.6,z],.22);using({colour:[.3,.31,.31]},()=>spar([X(f)-.6,y+1.2,z],[X(f)+.5,y+1.2,z],.75,.75,10))}
   start('catapult')
+  // French quarterdeck: a long, low hangar with its doors facing the
+  // launch rails. Richelieu carried staggered tracks, Dunkerque a single one.
+  if(c.aviation){
+    const [aft,length,width,rails,crane]=c.aviation,x=X(aft),floor=top(aft),roof=floor+7.25
+    start('hangar')
+    box(x+length/2,floor,0,length,roof-floor,width,.55)
+    box(x+length/2,roof,0,length+.3,.18,width+.3,.5)
+    if(detail)for(const side of [-1,1]){
+      const z=side*width*.5
+      for(let d=1.1;d<length-.5;d+=3.1)box(x+d,roof-3.6,z,.11,3.6,.18)
+      for(const h of [.12,.94])line([x+.6,roof+h,z],[x+length-.6,roof+h,z])
+      for(let d=.6;d<length-.5;d+=1.55)line([x+d,roof+.1,z],[x+d,roof+.94,z])
+      using({colour:dark},()=>{for(const d of [2.4,5.5])box(x+d,roof-3.35,z,.88,1.87,.08)})
+    }
+    if(detail)using({colour:dark},()=>{
+      box(x-.04,floor+.19,0,.1,6.65,width-1.6)
+      for(let i=0;i<14;i++)line([x-.11,floor+.4+i*.46,1-width/2],[x-.11,floor+.4+i*.46,width/2-1],paint.grey)
+    })
+    start('catapult')
+    for(const [f,z] of rails){
+      const u=X(f),base=deckAt(f),y=base+1.45
+      tube(u,z,1.45,1.12,base,y)
+      box(u,y,z,18,.24,1.42)
+      if(detail)using({colour:dark},()=>{
+        for(const side of [-.61,.61]){
+          spar([u-9,y+1,z+side],[u+9,y+1,z+side],.085)
+          for(let j=0;j<16;j++)spar([u-9+j*1.125,y+.22+.78*(j%2),z+side],[u-9+(j+1)*1.125,y+1-.78*(j%2),z+side],.055)
+        }
+      })
+    }
+    start('crane')
+    const pivot=X(crane),base=deckAt(crane),reach=rails.length===1?-12:15
+    tube(pivot,0,1.27,.85,base,base+6.6)
+    for(const s of [-1,1]){
+      spar([pivot,base+3,s*.75],[pivot+reach,base+10,s*.25],.21,.1)
+      line([pivot,base+6.6,s*.55],[pivot+reach,base+10,s*.25])
+    }
+    line([pivot+reach,base+10,0],[pivot+reach,base+6,0])
+  }
   // A catapult that turns on a round foot: place, foot, top of its beam, which is 12 m long, and how far that reaches ahead. The aeroplane stands on a sledge with two cross-bars.
   if(detail&&c.turntable){
     const [f,foot,top,ahead=0]=c.turntable,at=X(f),x=at+ahead,low=top-.85
@@ -461,8 +516,8 @@ function build(c,detail,fittings,name){
       if(fit&&(own||l>=5))fit.turret(x,y,z,l,w,h,own)
       if(fit&&l<5&&!cased&&!(l>1.5&&barrels<3&&r>.1))return
       const from=l*.42,gy=y+h*.52,rise=reach*.07
-      using({kick},()=>{for(const s of abreast[barrels-1]){
-        const gz=z+s*w*(barrels>2?.29:.2)
+      using({kick},()=>{for(const lateral of axes(m.type,barrels,w)){
+        const gz=z+lateral
         if(fit){if(big)fit.bag(x+from-.2,gy,gz,r);else if(l<5&&!cased)fit.breech(x+from-.4,gy,gz,l,r);fit.barrel(x+from-(l<5?.4:.1),gy,gz,reach+(l<5?.4:.1),rise,r,big);continue}
         using({colour:big?[.05,.05,.052]:paint.grey},()=>spar([x+from-.6,gy,gz],[x+from+.9,gy+.06,gz],r*1.7,r*1.5))
         spar([x+from,gy,gz],[x+from+reach*.5,gy+rise*.5,gz],r*1.15,r*.9);spar([x+from+reach*.5,gy+rise*.5,gz],[x+from+reach,gy+rise,gz],r*.85,r*.62)
@@ -817,7 +872,7 @@ export function steelGuns(name){
   const all=mounts(c).filter(m=>m.type!=='pt'),lift=c.mounts?()=>0:hull(c).sheer,heaviest=Math.max(...all.map(m=>gunTypes[m.type][5]))
   return all.flatMap(m=>{
     const [l,w,h,barrels,out,r,arc]=gunTypes[m.type],light=!!m.battery||r<heaviest*.6
-    return r<.05&&light?[]:[{x:m.x,z:m.z,dir:m.dir*rad,reach:arc*rad,cal:r*.8,light,mouths:abreast[barrels-1].map(s=>[l*.42+out,m.y+lift(.5-m.x/c.L)+h*.52+out*.07,s*w*(barrels>2?.29:.2)])}]
+    return r<.05&&light?[]:[{x:m.x,z:m.z,dir:m.dir*rad,reach:arc*rad,cal:r*.8,light,mouths:axes(m.type,barrels,w).map(z=>[l*.42+out,m.y+lift(.5-m.x/c.L)+h*.52+out*.07,z])}]
   })
 }
 /** Points on a steel ship in metres, for flags, guns, smoke and labels. ensign is the middle of the flag at the hoist, flag its height. */

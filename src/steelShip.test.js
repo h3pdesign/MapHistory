@@ -1,7 +1,7 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
 import * as T from 'three'
-import {classOf,fineSteel,steelYard} from './steelShip.js'
+import {classOf,fineSteel,steelGuns,steelYard} from './steelShip.js'
 import {steelFittings} from './steelFittings.js'
 
 test('generic hull scuttles follow deck breaks and clear the side battery',()=>{
@@ -95,4 +95,64 @@ test('the Essex strike group uses the gallery aircraft and stands on the deck',(
     })
     assert.equal(many,15)
   }finally{mesh.dispose();lines?.dispose()}
+})
+
+test('French fast battleships keep paired gun axes and their own quarterdeck equipment',async()=>{
+  await import('./navies/latin.js')
+  for(const name of ['richelieu','jeanbart','dunkerque','strasbourg']){
+    const c=classOf(name),large=['richelieu','jeanbart'].includes(name)
+    const guns=steelGuns(name),[a,b]=guns
+    assert.ok(a.x>b.x&&b.x>0&&a.dir===0&&b.dir===0)
+    assert.ok(Math.abs(a.x-b.x-(large?33.5:27))<1e-5)
+    for(const gun of [a,b])assert.deepEqual(gun.mouths.map(m=>m[2]),large?[-3.425,-1.475,1.475,3.425]:[-2.96,-1.27,1.27,2.96])
+    assert.equal(c.aviation?.[3].length??0,name==='jeanbart'?0:large?2:1)
+    const {mesh,lines}=fineSteel(name,3,steelFittings)
+    try{
+      const marks=mesh.userData.marks.map(([,mark])=>mark).filter(Boolean)
+      assert.equal(marks.some(m=>m.kind==='hangar'),name!=='jeanbart')
+      for(const attr of Object.values(mesh.attributes))assert.ok(attr.array.every(Number.isFinite),name)
+      assert.equal(marks.filter(m=>m.bore===(large?380:330)).length,2)
+      assert.equal(marks.filter(m=>m.bore===(large?100:130)&&m.barrels===2).length,large?(name==='jeanbart'?12:6):2)
+    }finally{mesh.dispose();lines?.dispose()}
+  }
+})
+
+test('sister ships retain their individual batteries and refits',()=>{
+  assert.equal(steelGuns('fuso')[2].dir,0)
+  assert.equal(steelGuns('yamashiro')[2].dir,Math.PI)
+  assert.deepEqual(classOf('kgv41').guns.slice(0,3).map(g=>g[4]),['b14q','b14t','b14q'])
+  assert.deepEqual(steelGuns('kgv41').slice(0,3).map(g=>g.mouths.length),[4,2,4])
+  for(const name of ['tennessee','westvirginia','pennsylvania']){
+    assert.equal(classOf(name).guns.filter(g=>g[4]==='u38').length,8,name)
+  }
+  assert.equal(classOf('westvirginia').funnels.length,1)
+  assert.equal(classOf('maryland').funnels.length,2)
+})
+
+test('Surigao Strait uses the October 1944 US battleships, including separate Colorado-class refits',async()=>{
+  const {loadBattle}=await import('./battles/index.js')
+  const {pacificGuns}=await import('./pacificClasses.js'),{usGuns}=await import('./iowa.js')
+  const {units,sea}=await loadBattle('leyte')
+  for(const [name,id,heavy,twins,casemates,open] of [
+    ['Tennessee','tennessee',12,8,0,0],['California','tennessee',12,8,0,0],
+    ['West Virginia','westvirginia',8,8,0,0],['Maryland','maryland',8,0,8,8],
+    ['Pennsylvania','pennsylvania',12,8,0,0],['Mississippi','mississippi',12,0,6,8]
+  ]){
+    assert.equal(sea.ships[units.findIndex(u=>u[2]===name)].kind,id)
+    const c=classOf(id),main=steelGuns(id).filter(g=>!g.light)
+    assert.equal(c.funnels.length,name==='Maryland'?2:1)
+    assert.equal(main.length,4)
+    assert.equal(main.flatMap(g=>g.mouths).length,heavy)
+    assert.equal(c.guns.filter(g=>g[4]==='u38').length,twins)
+    assert.equal(c.guns.filter(g=>g[4]==='u5o').length,open)
+    assert.equal((c.battery||[]).reduce((n,g)=>n+2*g[2],0),casemates)
+    // Clearance between the mounts at their resting bearings.
+    const boxes=c.guns.map(([f,z,y,a,type])=>{
+      const [l,w,h]=pacificGuns[type]||usGuns[type]
+      return {x:f*c.L,z,y,h,l:a%180?w:l,w:a%180?l:w}
+    })
+    for(const [i,p] of boxes.entries())for(const q of boxes.slice(i+1)){
+      assert.ok(Math.abs(p.x-q.x)>=(p.l+q.l)/2||Math.abs(p.z-q.z)>=(p.w+q.w)/2||p.y>=q.y+q.h||q.y>=p.y+p.h,name+' mount '+i)
+    }
+  }
 })

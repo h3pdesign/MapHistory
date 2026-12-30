@@ -2,6 +2,7 @@
 // Only the stand and the build of the register load this file.
 // Most are measured on the Navy's own booklets of general plans (public domain, archive.org, see docs/ships.md). `on` turns a place on such a sheet into the share of the length
 // from the bow: length, then where the bow and the stern stand on the sheet in pixels. Classes without `on` follow published sizes and photographs.
+import {idaho44} from '../pacificClasses.js'
 import {boatsBelow} from './americanSubmarines.js'
 import {auxiliaries,auxiliaryGuns} from './americanAuxiliaries.js'
 import {classOf,enrol} from '../steelShip.js'
@@ -36,9 +37,7 @@ x=on(5850,690)
 const arkansas=tower({L:171.3,B:32.3,paint:navy,ram:1,sheer:flush,deck:[[0,7.4]],guns:[...line('u12a',[[.201,8.8],[.268,11.3]],[[.582,9.6],[.649,7.2],[.776,9.2],[.843,6.6]]),...both([x(4180),x(3950),x(3800)],9.4,10.4,'u5o'),...both([x(3480),x(4330)],9.6,10.6,'q40'),...both([x(2300)],7,8.2,'q40')],
   funnels:[[x(3600),6.8,5,22.6]],masts:[[x(3990),47,'t',30],[x(2190),32,'t',19]],houses:[[x(4320),x(2880),16,7.4,3],[x(4260),x(3500),12,10.4,2.8],[x(2960),x(2810),6,10.4,8]],battery:[[x(4300),x(3750),3,5.4,'c6']],catapult:[.582,13.4],boats:[x(3400),x(3050),10.8],cranes:[[x(3560),1],[x(3560),-1]]},x(4110),13.2,21,3,10,9.4,{left:.8,arm:2})
 // The Idaho as rebuilt until 1944: a block of bridges in place of the baskets
-x=on(4080,125)
-const idaho=tower({L:190.2,B:32.5,paint:navy,clipper:3,rise:[1.2,.2],deck:[[0,7.8],[x(1735),5.8]],guns:[...line('u14',[[x(3060),8.2],[x(2790),11]],[[.715,9.6],[.795,6.4]]),...both([x(2310),x(2160),x(2010),x(1860)],12.6,11.2,'u5'),...both([x(2500),x(1920)],9.6,13.6,'q40'),...both([x(1790)],13.4,8.6,'q40')],
-  funnels:[[x(2100),6.4,5,25.6]],masts:[[x(2230),39.6,'p',33],[x(1755),33,'p',24]],houses:[[x(2700),x(1735),24,7.8,3],[x(2560),x(1720),13,10.8,2.8],[x(1740),x(1560),8,13.6,7]],cranes:[[.985,0]]},x(2400),13.6,26.6,5,12,10.4,{left:.72,arm:3.4,over:.9})
+const idaho=idaho44()
 // The older battleships, still at sea in 1917: a turret at each end, eight inch guns in pairs along the sides
 const indiana95={L:106.9,B:21.1,paint:parade,ram:1,deck:[[0,3.6]],guns:[...line('u13',[[.225,5.2]],[[.755,5.2]]),[.345,7.4,9.2,20,'u8s'],[.345,-7.4,9.2,-20,'u8s'],[.63,7.4,9.2,160,'u8s'],[.63,-7.4,9.2,-160,'u8s']],funnels:[[.43,4,4,22],[.55,4,4,22]],masts:[[.355,36,'h',19]],
   houses:[[.3,.68,17,3.6,3],[.32,.66,9,6.6,2.6]],bridge:[.335,12,1],battery:[[.42,.56,2,4.4,'c6'],[.4,.6,4,7.4,'q3']],boats:[.44,.6,11],cranes:[[.49,1],[.49,-1]]}
@@ -49,7 +48,7 @@ const kearsarge=at(indiana95,{L:114.4,B:22,deck:[[0,4.4]],guns:[...line('u13',[[
 const illinois=at(kearsarge,{L:114.4,deck:[[0,6.4],[.68,4]],guns:line('u13',[[.215,7.6]],[[.785,5.4]]),funnels:[[.46,3.6,3.4,28,-4.4],[.46,3.6,3.4,28,4.4]],houses:[[.28,.68,16,6.4,2.8],[.3,.67,9,9.2,2.4]],bridge:[.305,13.6,1],battery:[[.34,.64,5,4.6,'c6'],[.38,.6,2,7.4,'c6'],[.38,.62,4,10,'q3']],boats:[.5,.62,12.4]})
 const maine02=at(illinois,{L:120,guns:line('u12p',[[.21,7.6]],[[.79,5.4]]),funnels:[.37,.46,.55].map(f=>[f,3.8,3.8,28]),masts:[[.31,38,'h',20],[.68,38,'h',20]],boats:[.42,.62,12.4]})
 const pike={paint:pre,ram:1,L:134.5,B:23.2,deck:[[0,6.2]]}
-const virginia06=baskets(at(pike,{guns:[...line('u12p',[[.2,7]],[[.8,7]]),...line('u8s',[[.193,10]],[[.807,10]]),[.375,8.6,9.4,60,'u8s'],[.375,-8.6,9.4,-60,'u8s'],[.625,8.6,9.4,120,'u8s'],[.625,-8.6,9.4,-120,'u8s']],funnels:[.4,.5,.6].map(f=>[f,3.6,3.6,25]),
+const virginia06=baskets(at(pike,{guns:[...line('u12p',[[.2,7]],[[.8,7]]),...line('u8s',[[.193,10]],[[.807,10]]),...both([.5],8.6,9.4,'u8s')],funnels:[.4,.5,.6].map(f=>[f,3.6,3.6,25]),
   houses:[[.27,.73,18,6.2,2.8],[.29,.71,10,9,2.4]],bridge:[.305,13.6,1],battery:[[.34,.66,6,4.6,'c6'],[.36,.64,5,7.4,'q3']],boats:[.42,.6,12],cranes:[[.55,1],[.55,-1]]}),[.315,11.4,33,2.9,1.6,12],[.69,11.4,33,2.9,1.6,12])
 const connecticut06=baskets(at(pike,{L:139.1,B:23.4,guns:[...line('u12p',[[.2,7]],[[.8,7]]),[.33,8.4,9.6,30,'u8s'],[.33,-8.4,9.6,-30,'u8s'],[.67,8.4,9.6,150,'u8s'],[.67,-8.4,9.6,-150,'u8s']],funnels:[.42,.5,.58].map(f=>[f,3.6,3.6,25]),
   houses:[[.27,.73,19,6.2,2.8],[.29,.71,10,9,2.4]],bridge:[.3,13.6,1],battery:[[.36,.64,6,4.6,'c6'],[.38,.62,5,7.4,'q3']],boats:[.42,.6,12],cranes:[[.545,1],[.545,-1]]}),[.315,11.4,34,2.9,1.6,12],[.685,11.4,34,2.9,1.6,12])

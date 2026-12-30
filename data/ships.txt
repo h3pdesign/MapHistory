@@ -2016,6 +2016,8 @@ crew 1,670 | 1670
 fate Broken up in 1968 | 1968 abgebrochen
 en With all eight heavy guns in two turrets before the bridge, she escaped from Brest unfinished on 18 June 1940. At Dakar British and Free French ships attacked her. From 1943 she fought on the Allied side, off Norway and in the Indian Ocean.
 de Mit allen acht schweren Geschützen in zwei Türmen vor der Brücke entkam sie am 18. Juni 1940 unfertig aus Brest. In Dakar griffen britische und freifranzösische Schiffe sie an. Ab 1943 kämpfte sie auf der Seite der Alliierten, vor Norwegen und im Indischen Ozean.
+look 1940 layout with paired 380 mm guns in two forward quadruple turrets, three aft 152 mm triples and staggered catapults. Hull sections, heights and light fittings are approximate. | Anordnung von 1940 mit paarweise montierten 38-cm-Geschützen in zwei Vierlingstürmen vorn, drei 15,2-cm-Drillingstürmen achtern und versetzten Katapulten. Rumpfquerschnitte, Höhen und kleine Beschläge sind angenähert.
+see https://www.navweaps.com/Weapons/WNFR_15-45_m1935.php NavWeaps, Richelieu
 
 = steel:Dunkerque | armour | france | 1937
 model dunkerque french
@@ -2025,6 +2027,8 @@ crew 1,381 | 1381
 fate Scuttled at Toulon on 27 November 1942 | Am 27. November 1942 in Toulon selbst versenkt
 en Built as an answer to the German pocket battleships, she lay at Mers el-Kébir when France had signed the armistice. The Royal Navy, until then an ally, opened fire so that the ships would not fall to Germany. At Toulon her own crew destroyed her in dock.
 de Als Antwort auf die deutschen Panzerschiffe gebaut, lag sie nach dem französischen Waffenstillstand in Mers-el-Kébir. Die bis dahin verbündete Royal Navy eröffnete das Feuer, damit die Schiffe nicht in deutsche Hände fielen. In Toulon zerstörte die eigene Besatzung sie im Dock.
+look 1940 layout with two forward 330 mm quadruples, aft quadruple and amidships twin 130 mm mounts and a single stern catapult. Hull sections, heights and light fittings are approximate. | Anordnung von 1940 mit zwei 33-cm-Vierlingen vorn, 13-cm-Vierlingen achtern und 13-cm-Zwillingen mittschiffs sowie einem Heckkatapult. Rumpfquerschnitte, Höhen und kleine Beschläge sind angenähert.
+see https://www.navweaps.com/Weapons/WNFR_13-50_m1931.php NavWeaps, Dunkerque
 
 = steel:Nelson | armour | britain | 1927
 model rodney41 white

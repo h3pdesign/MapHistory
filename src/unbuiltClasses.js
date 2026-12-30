@@ -3,21 +3,13 @@
 // the same navy and time, so they are estimates. Only the stand and the build of the register load this file.
 import {classOf,enrol} from './steelShip.js'
 import {body,oval,sub} from './famousCraft.js'
-import {carrier,round,storeys,withTower} from './steelTowers.js'
+import {baskets,carrier,round,storeys,withTower} from './steelTowers.js'
+export {baskets}
 const at=(base,more)=>({...base,...more})
 const sides=(list,z,h,type)=>list.flatMap(f=>[[f,z,h,90,type],[f,-z,h,-90,type]])
 /** Heavy turrets on the middle line: [place, height] forward and aft. */
 const line=(type,fore,aft)=>[...fore.map(([f,h])=>[f,0,h,0,type]),...aft.map(([f,h])=>[f,0,h,180,type])]
 const tower=(c,at,foot,top,n,l,w,more)=>withTower(c,storeys(c.L,{at,foot,top,n,l,w,...more})),tube=(c,at,foot,top,r,decks,more)=>withTower(c,round(c.L,{at,foot,top,r,decks,...more}))
-/** The masts of American ships until the thirties: a basket of straight tubes that cross each other. Place, foot, top, radius below and above. */
-function basket(L,f,foot,top,low,high){
-  const struts=[],drums=[],n=14,p=(a,r,y)=>[f-r*Math.cos(a)/L,r*Math.sin(a),y]
-  for(let i=0;i<n;i++){const a=(i+.5)/n*Math.PI;struts.push([p(a,low,foot),p(Math.min(Math.PI-.01,a+1.35),high,top),.13,.1]);struts.push([p(a,low,foot),p(Math.max(.01,a-1.35),high,top),.13,.1])}
-  for(const k of [.33,.66])drums.push([f,0,foot+(top-foot)*k,foot+(top-foot)*k+.18,low+(high-low)*k*1.25-1.1*k*(1-k),low+(high-low)*k*1.25-1.1*k*(1-k)])
-  drums.push([f,0,top,top+.35,high+.9,high+.9],[f,0,top+.35,top+1.5,high+.8,high+.8,'open'],[f,0,top+.35,top+3,high-.2,high-.2],[f,0,top+3,top+3.3,high+.2,high+.2])
-  return {struts,drums}
-}
-export const baskets=(c,...list)=>list.reduce((c,[f,foot,top,low=4.4,high=2.2,pole=13])=>{const b=basket(c.L,f,foot,top,low,high);return {...c,struts:[...c.struts||[],...b.struts,[[f,0,top],[f,0,top+pole],.16,.08]],drums:[...c.drums||[],...b.drums],masts:[...c.masts,[f,top+pole,'n',top]],finders:[...c.finders||[],[f,top+3.3,1.6,2.6,0,.9]]}},{...c,masts:[]})
 
 // Germany
 const fleet={grey:[.2,.213,.218],hull:[.125,.137,.143],deck:[.27,.2,.125]}

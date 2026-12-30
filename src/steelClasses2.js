@@ -69,7 +69,7 @@ const drache=at(kaisermax,{L:70.1,B:13.9,battery:[[.2,.8,10,2.6,'cm']]})
 const reditalia={old:1,L:99.6,B:16.8,ram:1,paint:italian,deck:[[0,7]],guns:[],funnels:[[.36,2.6,2.6,16],[.46,2.6,2.6,16]],masts:rig(100,46,[.2,.95],[.55,1],[.82,.8]),battery:[[.18,.84,13,2.9,'cm']],single:[[.1,7.1,0,'s6'],[.92,7.1,180,'s6']],boats:[.58,.76,8.4]}
 const mariapia=at(reditalia,{L:81.2,B:15.2,funnels:[[.44,3,2.8,16]],masts:rig(81,42,[.2,.95],[.55,1],[.82,.8]),battery:[[.2,.82,11,2.8,'cm']]})
 const palestro=at(mariapia,{L:64.8,B:12.9,deck:[[0,6]],funnels:[[.45,2.2,2.2,13]],masts:rig(65,34,[.2,.95],[.55,1],[.82,.8]),battery:[[.42,.6,2,2.4,'cm']],single:[[.12,6.1,0,'s6'],[.9,6.1,180,'s6']]})
-const affondatore={old:1,L:93.9,B:12.2,ram:4,paint:italian,deck:[[0,4.2]],guns:[[.22,0,4.5,0,'u10'],[.78,0,4.5,180,'u10']],funnels:[[.44,2.4,2.4,13],[.53,2.4,2.4,13]],masts:[[.34,24,'p',12],[.66,24,'p',12]],houses:[[.38,.6,5,4.2,2.4]],bridge:[.37,6.6,1],boats:[.56,.66,6.8]}
+const affondatore={old:1,L:93.9,B:12.2,ram:4,paint:italian,deck:[[0,4.2]],guns:[[.22,0,4.5,0,'arm300'],[.78,0,4.5,180,'arm300']],funnels:[[.44,2.4,2.4,13],[.53,2.4,2.4,13]],masts:[[.34,24,'p',12],[.66,24,'p',12]],houses:[[.38,.6,5,4.2,2.4]],bridge:[.37,6.6,1],boats:[.56,.66,6.8]}
 const terribile=at(mariapia,{L:65.8,B:14.4,deck:[[0,6]],funnels:[[.45,2.4,2.4,14]],masts:rig(66,36,[.2,.95],[.55,1],[.82,.8]),battery:[[.26,.76,8,2.4,'cm']]})
 
 // 1914, off South America
@@ -94,4 +94,4 @@ export const steel2={goodhope,monmouth,scharnhorst,glasgow,otranto,spee,scheer34
   mikasa,shikishima,fuji,nisshin,kasuga,asama,izumo,yakumo,azuma,chitose,naniwa,niitaka,destroyer,borodino,oslyabya,sissoi,navarin,nakhimov,nikolai,ushakov,apraxin,oleg,aurora,donskoi,monomakh,izumrud,svetlana,steamer,
   kamchatka:at(steamer,{L:85,B:15.2,deck:[[0,8],[.2,6],[.84,7.6]],funnels:[[.48,4,3.2,20]],masts:[[.22,34,'p',0],[.72,34,'p',0]],houses:[[.34,.62,10,6,5]],bridge:[.37,11,1],boats:[.42,.58,11.4]}),
   ruDestroyer:at(destroyer,{L:64,B:6.4,paint:russia})}
-export const gunTypes2={...germanGuns,s62:[5.4,5,2.4,2,4.8,.18,130],g21:[7.4,6.4,2.6,2,6.6,.28,130],k21:[3.4,3.4,2.4,1,6,.28,70],t28:[10.8,10.4,3,3,11,.4,140],k15:[3.2,3.2,2.4,1,5.6,.2,120],e8:[7,6.4,2.6,2,7.4,.28,140],l6:[5.4,5.4,2.4,2,5.4,.2,140],u10:[7,7,2.6,2,2.6,.34,140],n6:[5.4,4.8,2.3,2,5.2,.17,120],cm:[1.4,1.4,1.2,1,1.8,.3,40]}
+export const gunTypes2={...germanGuns,s62:[5.4,5,2.4,2,4.8,.18,130],g21:[7.4,6.4,2.6,2,6.6,.28,130],k21:[3.4,3.4,2.4,1,6,.28,70],t28:[10.8,10.4,3,3,11,.4,140],k15:[3.2,3.2,2.4,1,5.6,.2,120],e8:[7,6.4,2.6,2,7.4,.28,140],l6:[5.4,5.4,2.4,2,5.4,.2,140],u10:[7,7,2.6,2,2.6,.34,140],arm300:[7,7,2.6,1,2.6,.31,140],n6:[5.4,4.8,2.3,2,5.2,.17,120],cm:[1.4,1.4,1.2,1,1.8,.3,40]}

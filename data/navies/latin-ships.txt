@@ -85,7 +85,7 @@ crew About 1,300 | Etwa 1300
 fate Scuttled at Toulon on 27 November 1942, sunk again by bombers in August 1944 | Am 27. November 1942 in Toulon selbst versenkt, im August 1944 von Bombern erneut versenkt
 en She was the only large ship to escape from Mers el-Kébir on 3 July 1940. Hidden by smoke, she left the harbour under fire, passed the mines at the entrance and outran the Hood and aircraft of the Ark Royal to Toulon. When German troops reached that port in 1942, her admiral had her sunk at the quay.
 de Sie war das einzige große Schiff, das am 3. Juli 1940 aus Mers-el-Kébir entkam. Im Rauch verborgen verließ sie unter Feuer den Hafen, fuhr an den Minen der Einfahrt vorbei und entkam der Hood und den Flugzeugen der Ark Royal nach Toulon. Als deutsche Truppen 1942 diesen Hafen erreichten, ließ ihr Admiral sie am Kai versenken.
-look Length, beam and guns are published ones. Superstructure, masts and small guns follow descriptions and are estimated. | Länge, Breite und Geschütze sind veröffentlichte Angaben. Aufbauten, Masten und leichte Geschütze folgen Beschreibungen und sind geschätzt.
+look 1940 layout with the raised flag bridge, forward quadruples and a single stern catapult. Hull sections, heights and light fittings are approximate. | Anordnung von 1940 mit erhöhter Admiralsbrücke, Vierlingstürmen vorn und einem Heckkatapult. Rumpfquerschnitte, Höhen und kleine Beschläge sind angenähert.
 see http://www.navypedia.org/ships/france/fr_bb_dunkerque.htm Navypedia, Dunkerque class
 see https://www.hazegray.org/navhist/battleships/fran_dr.htm Haze Gray, French battleships
 unsure part
@@ -98,7 +98,7 @@ crew 2,134 | 2134
 fate Sold for breaking up in 1970 | 1970 zum Abbruch verkauft
 en On 19 June 1940, with German troops a few kilometres away, tugs pulled her out of her dock at Saint-Nazaire, with one turret and engines that had never turned. She reached Casablanca, where she fought the American battleship Massachusetts in November 1942 without leaving the quay. She was finished only after the war, the last battleship ever completed, and shelled Port Said in 1956. The model shows her in the 1950s.
 de Am 19. Juni 1940, als deutsche Truppen nur noch wenige Kilometer entfernt waren, zogen Schlepper sie in Saint-Nazaire aus dem Dock, mit einem Turm und Maschinen, die noch nie gelaufen waren. Sie erreichte Casablanca, wo sie im November 1942 vom Kai aus gegen das amerikanische Schlachtschiff Massachusetts kämpfte. Erst nach dem Krieg wurde sie fertig, als letztes Schlachtschiff überhaupt, und beschoss 1956 Port Said. Das Modell zeigt sie in den 1950er Jahren.
-look Length, beam and guns are published ones. Superstructure, masts and small guns follow descriptions and are estimated. | Länge, Breite und Geschütze sind veröffentlichte Angaben. Aufbauten, Masten und leichte Geschütze folgen Beschreibungen und sind geschätzt.
+look Completed outfit of 1955 with radar, twelve twin 100 mm mounts and fourteen twin 57 mm mounts, without the seaplane hangar. Hull sections, heights and light fittings are approximate. | Ausrüstung von 1955 mit Radar, zwölf 10-cm- und vierzehn 5,7-cm-Zwillingslafetten, ohne Flugzeughalle. Rumpfquerschnitte, Höhen und kleine Beschläge sind angenähert.
 see https://www.navypedia.org/ships/france/fr_bb_richelieu.htm Navypedia, Richelieu class
 unsure part
 

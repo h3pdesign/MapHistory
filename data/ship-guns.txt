@@ -252,7 +252,7 @@ asagumo michishio yamagumo | Asashio-class destroyer | Zerstörer der Asashio-Kl
 shimakaze | Destroyer, single ship | Zerstörer, Einzelschiff | 1944 | oni222 | 6x12.7cm 3t2;15x61cm tt
 ~akizuki | Akizuki-class destroyer against aircraft | Flugabwehrzerstörer der Akizuki-Klasse | 1944 | oni222 | 8x10cm 4t2;4x61cm tt
 shigure | Shiratsuyu-class destroyer | Zerstörer der Shiratsuyu-Klasse | 1942 | oni41 | 5x12.7cm 2t2+1t1;8x61cm tt
-~fuso | Fuso-class battleship | Schlachtschiff der Fusō-Klasse | 1944 | oni41 | 12x14in 6t2;14x6in c;8x12.7cm aa
+~fuso ~yamashiro | Fuso-class battleship | Schlachtschiff der Fusō-Klasse | 1944 | oni41 | 12x14in 6t2;14x6in c;8x12.7cm aa
 ~ise | Ise-class battleship with a flight deck aft | Schlachtschiff der Ise-Klasse mit Flugdeck am Heck | 1944 | oni222 | 8x14in 4t2;16x12.7cm aa
 nagato | Nagato-class battleship | Schlachtschiff der Nagato-Klasse | 1944 | oni222 | 8x16in 4t2;8x12.7cm aa
 ~yamato | Yamato-class battleship | Schlachtschiff der Yamato-Klasse | 1944 | cfyamato | 9x46cm 3t3;6x15.5cm 2t3;24x12.7cm aa
@@ -278,7 +278,11 @@ monssen | Fletcher-class destroyer | Zerstörer der Fletcher-Klasse | 1944 | dan
 ~fletcher | Fletcher-class destroyer | Zerstörer der Fletcher-Klasse | 1944 | danfs | 5x5in s;10x21in tt
 ~cleveland43 | Cleveland-class light cruiser | Leichter Kreuzer der Cleveland-Klasse | 1944 | danfs | 12x6in 4t3;12x5in 6t2
 california tennessee | Tennessee-class battleship | Schlachtschiff der Tennessee-Klasse | 1944 | danfs | 12x14in 4t3;16x5in 8t2
-mississippi | New Mexico-class battleship | Schlachtschiff der New-Mexico-Klasse | 1944 | danfs | 12x14in 4t3
+@nm44 https://www.navypedia.org/ships/usa/us_bb_new_mexico.htm Navypedia, New Mexico class, modernizations
+@co44 https://www.navypedia.org/ships/usa/us_bb_colorado.htm Navypedia, Colorado class, modernizations
+mississippi | New Mexico-class battleship | Schlachtschiff der New-Mexico-Klasse | 1944 | nm44 | 12x14in 4t3;6x5in c;8x5in aa
+maryland | Colorado-class battleship | Schlachtschiff der Colorado-Klasse | 1944 | co44 | 8x16in 4t2;8x5in c;8x5in aa
+west-virginia | Colorado-class battleship | Schlachtschiff der Colorado-Klasse | 1944 | co44 | 8x16in 4t2;16x5in 8t2
 pennsylvania | Pennsylvania-class battleship | Schlachtschiff der Pennsylvania-Klasse | 1944 | danfs | 12x14in 4t3;16x5in 8t2
 ~colorado | Colorado-class battleship | Schlachtschiff der Colorado-Klasse | 1944 | danfs | 8x16in 4t2
 ~iowa | Iowa-class battleship | Schlachtschiff der Iowa-Klasse | 1944 | danfs | 9x16in 3t3;20x5in 10t2

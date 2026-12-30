@@ -1,8 +1,9 @@
 // French warships of both World Wars. Fields of a class: see ../steelShip.js and ../steelClasses.js.
 // Ships in service in 1914: turrets, funnels, masts and casemates are measured on the small profiles and deck plans of the Naval Annual 1915 (docs/ships.md), length and beam are published ones.
 // Later ships follow published measures and descriptions. Houses, platforms and heights are set by hand.
+import {frenchTower} from '../steelTowers.js'
 import {classOf} from '../steelShip.js'
-import {at,plate,mid,wings,sides,tower,turret,tops,tumble} from './latinParts.js'
+import {at,plate,mid,wings,sides,tower,tops,tumble} from './latinParts.js'
 
 const war={grey:[.155,.18,.205],hull:[.13,.155,.18],deck:[.31,.235,.15]},late={grey:[.2,.228,.25],hull:[.18,.206,.23],deck:[.3,.23,.145]}
 
@@ -58,9 +59,15 @@ const henri={L:108,B:22.2,lines:tumble(22.2,0.16),paint:war,ram:1,deck:[[0,7.2],
 
 // Fast battleships and carriers
 const dunkerque=classOf('dunkerque'),richelieu=classOf('richelieu')
-const strasbourg=turret(at(dunkerque,{forms:[],drums:[],finders:[],struts:[],lamps:[],paint:late,houses:[[.38,.76,18,9.6,3.2],[.395,.63,13,12.8,3],[.555,.63,9,15.8,8]],boats:[.645,.68,13],cranes:[[.86,1],[.86,-1]],catapult:[.93,8]}),.405,12.8,30.4,3.6,[18.6,21.6,24.6,28],[14,13],[6,4,2.8])
-const jeanbart=turret(at(richelieu,{forms:[],drums:[],finders:[],struts:[],lamps:[],paint:late,B:35.5,guns:[[.235,0,10.6,0,'f38'],[.34,0,14.2,0,'f38'],[.715,0,14,180,'f15'],...sides([.77],8.6,10.6,'f15'),...sides([.47,.505,.54,.575,.61,.645],13.8,12.6,'f10t'),...sides([.41,.445,.68,.7],11,15.6,'f57')],
-  houses:[[.38,.75,20,9.6,3.4],[.395,.66,14,13,3.2],[.545,.63,10,16.2,9]]}),.4,13,29,3.5,[19.6,22.8,26,28.6],[14,14],[6,4,2.8])
+const foundations={forms:[],drums:[],finders:[],struts:[],lamps:[],paint:late}
+const strasbourg=frenchTower(at(dunkerque,foundations),'strasbourg')
+// The completed Jean Bart had bulges and an AA battery in place of the
+// seaplane installation. Keep the same main and secondary turret stations.
+const jeanbart=frenchTower(at(richelieu,{...foundations,B:35.5,aviation:null,boats:[.525,.58,13.2],
+  houses:[...richelieu.houses,[.799,.89,15.7,6.6,3]],
+  lines:richelieu.lines.map(([f,d,w])=>[f,d,w+1.25*Math.max(0,Math.min(1,(f-.15)*5,(.85-f)*5))]),
+  guns:[...richelieu.guns.slice(0,5),...sides([.425,.467,.509,.551,.593,.635],13.45,10,'f10t'),
+    ...sides([.399,.487,.612,.657],9,13.15,'f57'),...sides([.79,.833,.874],6.5,10,'f57')]}),'jeanbart')
 const bearn={L:182.6,B:27.1,paint:{...late,flight:[.2,.21,.2]},rise:[.5,.2],deck:[[0,9.4]],open:1,island:16.6,flight:{wing:[],from:.015,to:.985,high:15.6,wide:27,us:1,hangar:[.14,.88],lifts:[.2,.5,.8]},guns:[],battery:[[.16,.205,2,5.4,'c6'],[.8,.85,2,4.6,'c6']],
   houses:[[.385,.475,5.4,15.6,2.8],[.39,.45,5.2,18.4,2.8],[.395,.43,4.6,21.2,2.4]],bridge:[.41,23.6,1],funnels:[[.505,9,6,27]],masts:[[.445,42,'t',29]],cranes:[[.56,1]]}
 const teste={L:167,B:27,paint:late,clipper:2.4,rise:[2,.3],deck:[[0,9.4],[.8,7.6]],guns:[...mid([[.15,10.4],[.225,13],[.79,11.4,180]],'f10s'),...sides([.33,.41,.49,.57,.7],11.4,13.4,'f10s')],funnels:[[.505,7.4,5.2,28.5]],masts:[[.335,40,'t',27],[.665,34,'p',0]],

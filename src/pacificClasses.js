@@ -1,6 +1,7 @@
 // Ships of the Pacific war, 1942 and 1944. Fields as in steelClasses.js; flight is the flight deck of a carrier, island how far its island stands to starboard.
 import {musashi,yamato} from './yamato.js'
 import {iowa} from './iowa.js'
+import {baskets,storeys,withTower} from './steelTowers.js'
 import {trim} from './steelClasses2.js'
 const at=(base,more)=>({...base,...more})
 const navy={grey:[.075,.1,.135],hull:[.055,.08,.115],deck:[.05,.07,.09],flight:[.075,.1,.125]},sea={...navy,grey:[.13,.165,.2],hull:[.07,.1,.14]}
@@ -45,9 +46,45 @@ const ptboat={...trim({small:1,L:24.4,B:6.3,deck:[[0,2.4],[.3,1.9]]},[[0,2.75],[
 // Battleships
 const colorado={L:190.2,B:29.7,paint:navy,deck:[[0,9.4],[.72,6.6]],guns:[[.18,0,10.4,0,'u162'],[.255,0,13.4,0,'u162'],[.755,0,10.4,180,'u162'],[.835,0,7.6,180,'u162'],...pairs([.41,.62],11.4,10,'u5'),...pairs([.47,.54],11.4,12.6,'q40')],
   funnels:[[.435,5,4.4,27],[.535,5,4.4,27]],masts:[[.36,48,'t',34],[.62,38,'p',24]],houses:[[.31,.68,15,9.4,3],[.32,.5,11,12.4,3],[.325,.38,10,15.4,3]],bridge:[.345,18.4,2],battery:[[.36,.64,4,9.8,'u5o']]}
-const tennessee=at(colorado,{L:190.3,B:34.8,guns:[[.18,0,10.4,0,'u14'],[.255,0,13.4,0,'u14'],[.755,0,10.4,180,'u14'],[.835,0,7.6,180,'u14'],...pairs([.41,.5,.59],14,10.4,'u52'),...pairs([.36,.66],11,13,'q40')],
-  funnels:[[.475,8,6,29]],masts:[[.44,46,'p',0],[.6,38,'p',0]],houses:[[.31,.68,19,9.4,3.4],[.33,.62,13,12.8,3],[.335,.42,10,15.8,4],[.35,.41,8,19.8,8],[.56,.62,7,15.8,8]],bridge:[.36,19.8,1],battery:undefined})
-const pennsylvania=at(colorado,{L:185.3,B:32.4,guns:tennessee.guns.map(g=>g[4]==='u14'?g:[g[0],Math.sign(g[1])*12.6,...g.slice(2)]),funnels:[[.5,7,5,27]],masts:[[.36,46,'t',32],[.6,36,'p',0]]})
+// Surigao Strait, October 1944. Maryland still had her cage foremast, two stacks and mixed single 5-inch batteries.
+// West Virginia had received the extensive Puget Sound rebuild, like Tennessee and California.
+const maryland=baskets(at(colorado,{B:32.9,guns:[...colorado.guns.slice(0,4),...pairs([.38,.445,.529,.606],11.7,12.6,'u5o'),
+  ...pairs([.345,.57,.647],10,10,'u40'),...pairs([.412,.5],14,10,'q40')],battery:[[.36,.588,4,7,'c51']],
+  houses:[...colorado.houses,[.586,.643,7.6,12.4,8]]}),[.36,18.3,31.5])
+maryland.masts.push([.615,35,'p',22])
+// Stations from shipyard/tennessee/ship.js (1945 booklet). The two inner 5-inch mounts stand one deck higher.
+// Heights and bridge outlines simplified for the battle scene. The sister ships' light guns varied.
+const station=n=>1-(182.88-n*1.2192)/190.2
+const wing=(n,z,y,d,type)=>[1,-1].map(s=>[station(n),s*z,y,d,type])
+const tennessee={L:190.2,B:34.78,paint:navy,deck:[[0,6.7],[station(88),4.3]],guns:[
+  [station(34.25),0,7.6,0,'u14'],[station(45.75),0,10.95,0,'u14'],[station(106.2),0,8.6,180,'u14'],[station(117.6),0,5.2,180,'u14'],
+  ...wing(60.8,14.7,6.8,0,'u38'),...wing(68.6,14.95,9,0,'u38'),...wing(76.8,14.95,9,180,'u38'),...wing(84.75,15,6.8,180,'u38'),
+  [station(53.5),0,15.4,0,'u40'],...wing(59,8.25,9,0,'u40'),...wing(64,9.6,11.9,0,'u40'),...wing(80,9.6,11.9,180,'u40'),
+  [station(96.7),0,11.5,180,'u40'],...wing(101.1,13.5,4.5,180,'u40')],
+  funnels:[[station(76.6),3.3,2.45,24.8]],masts:[[station(71.4),37.9,'t',0],[station(82.8),26.9,'t',0]],
+  houses:[[station(53),station(88),21.4,6.7,2.2],[station(53),station(74),6.8,8.9,2.5],[station(60),station(74),8.6,11.4,2.3],
+    [station(88),station(98),4.8,4.3,4.6],[station(84),station(93),6.5,8.9,11.7]],cranes:[[.985,0]]}
+const westvirginia=at(tennessee,{guns:tennessee.guns.map(g=>g[4]==='u14'?g.with(4,'u162'):g)})
+// Pennsylvania lost the old casemate battery in her 1943 refit. Keep her tripod mast and the earlier hull.
+const pennsylvania=at(colorado,{L:185.3,B:32.4,guns:[[.18,0,10.4,0,'u14'],[.255,0,13.4,0,'u14'],[.755,0,10.4,180,'u14'],[.835,0,7.6,180,'u14'],
+  ...pairs([.355,.613],12.9,9.5,'u38'),...pairs([.399,.556],9.6,12.5,'u38'),...pairs([.322,.357,.599,.628,.694],8.3,13,'u40')],
+  funnels:[[.5,7,5,27]],masts:[[.36,46,'t',32],[.6,36,'p',0]],battery:undefined})
+
+// New Mexico class, using the Idaho plan stations common to the register and the battle.
+export function idaho44(){
+  const x=p=>Math.round((4080-p)/3955*1e4)/1e4
+  const c={L:190.2,B:32.5,paint:navy,clipper:3,rise:[1.2,.2],deck:[[0,7.8],[x(1735),5.8]],
+    guns:[[x(3060),0,8.2,0,'u14'],[x(2790),0,11,0,'u14'],[.715,0,9.6,180,'u14'],[.795,0,6.4,180,'u14'],
+      ...pairs([x(2310),x(2160),x(2010),x(1860)],12.6,11.2,'u5'),...pairs([x(2500),x(1920)],9.6,13.6,'q40'),...pairs([x(1790)],13.4,8.6,'q40')],
+    funnels:[[x(2100),6.4,5,25.6]],masts:[[x(2230),39.6,'p',33],[x(1755),33,'p',24]],houses:[[x(2700),x(1735),24,7.8,3],[x(2560),x(1720),13,10.8,2.8],[x(1740),x(1560),8,13.6,7]],cranes:[[.985,0]]}
+  return withTower(c,storeys(c.L,{at:x(2400),foot:13.6,top:26.6,n:5,l:12,w:10.4,left:.72,arm:3.4,over:.9}))
+}
+// Mississippi kept six 5-inch/51s until 1945, in addition to eight open 5-inch/25s.
+const mississippi=idaho44()
+// Leave clearance between the full-sized turret houses at the bow.
+mississippi.guns[0][0]=.252
+mississippi.guns=mississippi.guns.map(g=>g[4]==='u5'?g.with(4,'u5o'):g)
+mississippi.battery=[[.39,.552,3,8.1,'c51']]
 
 // Japan: carriers
 const akagi={L:260.7,B:31.3,paint:kure,deck:[[0,12]],island:-13.6,flight:{wing:['zero','val','kate'],from:.03,to:.985,high:19.4,wide:30,hangar:[.12,.95],trunks:[[.47,8.4,15.8]],lifts:[.29,.55,.8]},
@@ -68,8 +105,12 @@ const kongo={L:222,B:31,paint:iron,deck:[[0,9.2],[.75,6.6]],guns:[[.2,0,10,0,'j1
   houses:[[.305,.6,12,9.2,3.2],...pagoda(.335,12.4,38),[.57,.62,7,12.4,6]],battery:[[.33,.62,6,6.2,'c6']],boats:[.46,.5,12.8]}
 const kirishima=kongo
 const nagato=at(kongo,{L:224.9,B:34.6,guns:[[.215,0,10,0,'j16'],[.285,0,13.2,0,'j16'],[.735,0,12.6,180,'j16'],[.805,0,8,180,'j16'],...pairs([.46,.6],12.4,12.6,'j5a')],funnels:[[.49,7.4,6,28]],masts:[[.59,40,'t',24]],houses:[[.325,.7,13,9.2,3.2],...pagoda(.375,12.4,41,11),[.57,.63,8,12.4,7]]})
-const fuso=at(kongo,{L:212.8,B:33.1,guns:[[.15,0,10,0,'j14'],[.215,0,13,0,'j14'],[.4,0,12.6,0,'j14'],[.605,0,14,180,'j14'],[.75,0,12.4,180,'j14'],[.815,0,7.6,180,'j14'],...pairs([.33,.54],11.4,13,'j5a')],funnels:[[.475,6.4,5.4,27]],masts:[[.66,38,'t',22]],
-  houses:[[.26,.36,11,9.2,3.2],...pagoda(.29,12.4,43),[.44,.57,10,9.2,3.6],[.64,.71,8,9.2,9]],battery:[[.27,.68,7,6.2,'c6']],boats:[.51,.55,13]})
+// The six barbettes kept their stations after the stern extension. Distances
+// from the bow on the Yamashiro plans in shipyard/yamashiro/ship.js.
+// Only Fusō reversed No. 3 to train forward after reconstruction.
+const fusoClass=third=>at(kongo,{L:212.8,B:33.1,guns:[[.229,0,10,0,'j14'],[.292,0,13.4,0,'j14'],[.461,0,10.4,third,'j14'],[.612,0,11.2,180,'j14'],[.748,0,11.1,180,'j14'],[.812,0,7.6,180,'j14'],...pairs([.37,.54],11.4,13,'j5a')],funnels:[[.56,6.4,5.4,27]],masts:[[.703,38,'t',22]],
+  houses:[[.33,.397,11,9.2,3.2],...pagoda(.355,12.4,43),[.501,.58,10,9.2,2.6],[.696,.719,8,9.2,9]],battery:[[.27,.68,7,6.2,'c6']],boats:[.506,.54,12]})
+const fuso=fusoClass(0),yamashiro=fusoClass(180)
 const ise=at(kongo,{L:219.6,B:33.8,deck:[[0,9.2]],guns:[[.165,0,10,0,'j14'],[.235,0,13,0,'j14'],[.545,0,13.4,180,'j14'],[.61,0,10.4,180,'j14'],...pairs([.33,.42,.47],11.4,12.6,'j5a')],funnels:[[.425,6.4,5.4,27]],masts:[[.64,34,'t',22]],
   houses:[[.27,.52,12,9.2,3.2],...pagoda(.31,12.4,40),[.67,.985,22,9.2,5],[.665,.99,25,14.2,.7]],battery:undefined,boats:undefined})
 // Cruisers and destroyers of Japan
@@ -90,8 +131,8 @@ const kagero=trim({small:1,L:118.5,B:10.8,paint:iron,deck:[[0,6.8],[.24,4.2]],gu
 const fubuki=trim(kagero,...japan,[[.16,0,0,'j5'],[.76,5.65,180,'j5'],[.84,0,180,'j5']],{L:118.4,B:10.4,masts:[[.3,27,'t',0],[.6,23,'t',0]],tubes:[.415,.575,.64]})
 const akizuki=trim(kagero,[[0,7.6],[.08,6.7],[.16,6.1],[.25,5.7]],japan[1],[[.135,0,0,'j5'],[.198,8.1,0,'j5'],[.752,5.8,180,'j5'],[.828,0,180,'j5']],{L:134.2,B:11.6,funnels:[[.42,6,3.2,16]],tubes:[.52]})
 
-export const pacific={yorktown,essex,independence,casablanca,northampton,portland,astoria,pensacola,atlanta,cleveland,sims,benham,porter,fletcher,sumner,butler,ptboat,iowa,colorado,tennessee,pennsylvania,
-  akagi,kaga,soryu,hiryu,zuikaku,zuiho,chitose2,kirishima,nagato,fuso,ise,yamato,musashi,tone,mogami,mogami44,takao,myoko,nagara,agano,kagero,fubuki,akizuki}
-export const pacificGuns={u5h:[4,3,2.8,1,3,.13,150],u5:[4.2,3,3,1,3.8,.15,150],u5o:[1.6,1.8,1.8,1,3,.14,110],u52:[4.6,4.2,3,2,3.6,.15,150],q28:[2.4,2.4,1.6,2,1.4,.08,150],q40:[2.4,2.4,1.8,2,1.8,.09,150],pt:[1,1,.8,1,4.4,.3,10],u6:[8,6.8,2.8,3,5.4,.2,140],u8:[8.8,7.4,2.8,3,8.4,.26,140],u82:[8,6.4,2.8,2,8.4,.26,140],
+export const pacific={yorktown,essex,independence,casablanca,northampton,portland,astoria,pensacola,atlanta,cleveland,sims,benham,porter,fletcher,sumner,butler,ptboat,iowa,colorado,maryland,westvirginia,mississippi,tennessee,pennsylvania,
+  akagi,kaga,soryu,hiryu,zuikaku,zuiho,chitose2,kirishima,nagato,fuso,yamashiro,ise,yamato,musashi,tone,mogami,mogami44,takao,myoko,nagara,agano,kagero,fubuki,akizuki}
+export const pacificGuns={c51:[2.2,2.6,2.2,1,4.7,.14,60],u5h:[4,3,2.8,1,3,.13,150],u5:[4.2,3,3,1,3.8,.15,150],u5o:[1.6,1.8,1.8,1,3,.14,110],u52:[4.6,4.2,3,2,3.6,.15,150],q28:[2.4,2.4,1.6,2,1.4,.08,150],q40:[2.4,2.4,1.8,2,1.8,.09,150],pt:[1,1,.8,1,4.4,.3,10],u6:[8,6.8,2.8,3,5.4,.2,140],u8:[8.8,7.4,2.8,3,8.4,.26,140],u82:[8,6.4,2.8,2,8.4,.26,140],
   u14:[13.4,11,3.4,3,12.4,.46,140],u162:[12.6,9.6,3.4,2,12.8,.5,140],
   j18:[16.6,14.4,4.4,3,15.6,.62,140],j16:[13.4,11,3.8,2,13.4,.54,140],j14:[12,9.6,3.4,2,11.6,.46,140],j8:[7.4,6,2.6,2,7.2,.26,140],j8s:[2.4,2.6,2.2,1,6,.24,60],j61:[8,7,2.8,2,6.8,.22,140],j55:[2.6,2.8,2.2,1,4.8,.16,130],j5:[4.8,4,2.8,2,4,.16,150],j5a:[2.4,3,2,2,3.4,.13,120],a25:[1.5,1.7,1.5,3,1.7,.045,85]}
