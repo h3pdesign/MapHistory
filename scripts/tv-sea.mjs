@@ -83,7 +83,7 @@ async function sources(){
 // Metal ---------------------------------------------------------------------------
 const lightFields=[['float4x4','projectionMatrix'],['float4x4','viewMatrix'],['float4x4','uShadowFrom'],...['uSun','uSunColour','uZenith','uHorizon','uEye','uFlashAt'].map(n=>['float3',n]),
   ['float4','uWave',6],['float4','uMarksAt'],['float4','uShoalAt'],['float4','uHull'],['float4','uShot'],['float2','uWind'],...['uTime','uCloud','uHaze','uSwell','uFlash','uShadowOn','uRain','uScale','uSpan','uExposure'].map(n=>['float',n])]
-const kitFields=[['float3','uPivot',5],['float','uPorts',5],['float','uLength'],['float','uWaist'],['float','uUpper'],['float','uTop'],['float','uPitch']]
+const kitFields=[['float3','uPivot',5],['float','uPorts',5],['float','uLength'],['float','uWaist'],['float','uUpper'],['float','uTop'],['float','uPitch'],['float4','uDeckBreaks'],['float4','uScuttles']]
 const textures={uNoise:['texture2d<float>',0,'tiled'],uShadow:['depth2d<float>',1,'nearby'],uMarks:['texture2d<float>',2,'edged'],uShoal:['texture2d<float>',3,'edged'],uSheet:['texture2d<float>',4,'edged'],uSide:['texture2d<float>',5,'edged'],uCloth:['texture2d<float>',6,'edged']}
 export const types={float:'float',vec2:'float2',vec3:'float3',vec4:'float4',int:'int',mat4:'float4x4'}
 export const list=(source,word)=>[...source.matchAll(new RegExp('(flat )?'+word+' (\\w+) ([^;]+);','g'))].flatMap(([,flat,type,names])=>names.split(',').map(n=>({flat:!!flat,type:types[type],name:n.trim()})))
@@ -285,7 +285,9 @@ export async function packSea(out,battles,shaders,models={},measured={}){
       await writeFile(out+'/sea/'+file+'.hull',columns(body.geometry,steelHull))
       await writeFile(out+'/sea/'+file+'.index',steps(body.geometry.index.array))
       if(lines)await writeFile(out+'/sea/'+file+'.rope',weave(lines.geometry,steelRope))
-      kits.push({name,detail,steel:true,pivots:[],ports:[],length:body.material.uniforms.uLength.value,waist:0,upper:0,top:body.material.uniforms.uTop.value})
+      const {uLength,uTop,uDeckBreaks,uScuttles}=body.material.uniforms
+      kits.push({name,detail,steel:true,pivots:[],ports:[],length:uLength.value,waist:0,upper:0,top:uTop.value,
+        deckBreaks:uDeckBreaks.value.toArray(),scuttles:uScuttles.value.toArray()})
     }
     const grid=M.seaMesh(150,170)
     await writeFile(out+'/sea/water.mesh',floats(grid.attributes.position.array));await writeFile(out+'/sea/water.index',steps(grid.index.array))

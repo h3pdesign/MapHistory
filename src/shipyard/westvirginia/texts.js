@@ -1,5 +1,5 @@
 /** Words of the page on the West Virginia, always as [English, German]. */
-import {common,p,proofs,sheets as all} from '../steel/words.js'
+import {common,p,tracedPorts,proofs,sheets as all} from '../steel/words.js'
 export {proofs}
 export const sheets=all
 export const sources={
@@ -26,7 +26,7 @@ export const notes={
 }
 const plan=(name,text,cut)=>p('plan','yard',name,text,cut)
 export const parts={...common,
-  ports:plan(['Portholes','Bullaugen'],['They stand where the plan has them.','Sie stehen, wo der Plan sie zeigt.']),
+  ports:tracedPorts,
   rails:plan(['Rails and awning posts','Reling und Sonnensegelstützen'],['Tall posts along the deck carried awnings in the harbour.','Hohe Stützen entlang des Decks trugen im Hafen Sonnensegel.']),
   aerials:plan(['Aerials','Antennen'],['Wires between the masts and the deck.','Drähte zwischen den Masten und dem Deck.']),
   catapult:p('plan','yard report',['Catapults','Katapulte'],['Two of them, one on the roof of turret 3 and one on the quarterdeck. They threw the seaplanes into the air. On 7 December 1941 the planes on turret 3 burned.','Zwei Stück, eines auf der Decke von Turm 3 und eines auf dem Achterdeck. Sie schleuderten die Wasserflugzeuge in die Luft. Am 7. Dezember 1941 brannten die Flugzeuge auf Turm 3.']),

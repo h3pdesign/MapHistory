@@ -235,7 +235,16 @@ function build(c,detail,fittings,name){
       if(detail>1){
         const at=(q,b,z)=>[x+(x2-x)*q,b,s*(w+(v-w)*q)+s*z]
         if(how!=='open')for(let q=0;q<l;q+=2)line(at(q/l,up,0),at(q/l,up+.95,0),plain)
-        if(!how&&h>1.9&&x2-x>.6*l)for(let q=1.1;q<l-.5;q+=2.2)using({colour:dark},()=>{const b=.17/l,door=Math.round(q/2.2)%5===2,g=door?.33/l:b;if(fit){const o=Math.hypot(out[0],out[2])||1,p=at(q/l,y,0);using({colour:paint.grey},()=>door?fit.door(p[0],y+.1,p[2],[out[0]/o,out[2]/o],Math.min(1.75,h-.4)):fit.scuttle(p[0],y+Math.min(1.55,h*.62),p[2],[out[0]/o,out[2]/o],.17));return}face(door?[at(q/l-g,y+.25,.03),at(q/l+g,y+.25,.03),at(q/l+g,y+2,.03),at(q/l-g,y+2,.03)]:[at(q/l-b,y+1.4,.03),at(q/l+b,y+1.4,.03),at(q/l+b,y+1.74,.03),at(q/l-b,y+1.74,.03)],null,[0,0,s])})
+        if(!how&&h>1.9&&x2-x>.6*l)for(let q=1.1;q<l-.5;q+=2.2){
+          const door=Math.round(q/2.2)%5===2,mid=y+Math.min(1.55,h*.62),r=c.small?.13:.15
+          if(fit){
+            const o=Math.hypot(out[0],out[2])||1,p=at(q/l,y,0),normal=[out[0]/o,out[2]/o]
+            using({colour:paint.grey},()=>door?fit.door(p[0],y+.1,p[2],normal,Math.min(1.75,h-.4)):fit.scuttle(p[0],mid,p[2],normal,r))
+          }else if(door){
+            const point=(d,k)=>at((q+d)/l,y+k,.03),high=Math.min(2,h-.08)
+            using({colour:dark},()=>face([point(-.33,.25),point(.33,.25),point(.33,high),point(-.33,high)],null,out))
+          }else using({kind:7,colour:[.012,.02,.028]},()=>face(ring(q,mid,r,r,8).map(([u,v])=>at(u/l,v,.03)),null,out))
+        }
       }
     }}
     const lid=how==='open'?y+.12:up
@@ -593,6 +602,7 @@ varying vec2 vUv2;
 flat varying vec3 vWhat;
 flat varying float vShow;
 uniform float uLength,uTop;
+uniform vec4 uDeckBreaks,uScuttles;
 ${common}${shade}
 void main(){
   ${cut}
@@ -607,10 +617,25 @@ void main(){
     // Plates, scuttles, rust, and the boot-topping at the waterline
     float seam=max((1.-smoothstep(.02,.05+w.y,abs(fract(q.y/2.1)-.5)*2.1))*(1.-smoothstep(.25,.7,w.y)),(1.-smoothstep(.02,.05+w.x,abs(fract(q.x/7.3+floor(q.y/2.1)*.5)-.5)*7.3))*(1.-smoothstep(.25,.7,w.x)));
     c*=1.-.16*seam;
-    float row=step(uLength*.09,q.x)*step(q.x,uLength*.93);
-    vec2 hole=vec2((fract(q.x/3.6)-.5)*3.6,min(abs(q.y-uTop*.42),abs(q.y-uTop*.68)));
-    float glass=(1.-smoothstep(.2,.25+max(w.x,w.y),length(hole)))*row*(1.-smoothstep(.25,.6,max(w.x,w.y)));
-    c=mix(c,vec3(.012),glass);
+    // Hull UVs are metres before sheer. Use the local deck, leave breaks and
+    // gun batteries clear, and omit the lower row on low-freeboard sections.
+    float radius=uScuttles.x,pitch=uScuttles.y,px=max(w.x,w.y);
+    if(radius>0. && px<radius*2.){
+      float x=(floor(q.x/pitch)+.5)*pitch;
+      float deck=x<uDeckBreaks.x?uTop:(x<uDeckBreaks.z?uDeckBreaks.y:uDeckBreaks.w);
+      float upper=deck*.65,lower=deck*.35;
+      float y=upper-lower>1.6 && q.y<deck*.5?lower:upper;
+      float gap=min(abs(x-uDeckBreaks.x),abs(x-uDeckBreaks.z));
+      if(x>uLength*.09 && x<uLength*.93 && gap>.5 && (x<uScuttles.z || x>uScuttles.w) && y>1.15 && deck-y>.45){
+        vec2 p=vec2(q.x-x,q.y-y);
+        float d=length(p),aa=px*.55,fade=1.-smoothstep(radius*.5,radius*2.,px);
+        float rim=1.-smoothstep(radius+.022-aa,radius+.022+aa,d);
+        float pane=1.-smoothstep(radius-aa,radius+aa,d);
+        c=mix(c,c*(1.1+.45*p.y/radius),rim*fade);
+        c=mix(c,vec3(.012,.02,.028)+.025*max(0.,p.y/radius),pane*fade);
+        gloss=mix(gloss,.6,pane*fade);
+      }
+    }
     c=mix(c,vec3(.2,.1,.05),smoothstep(.66,.95,texture2D(uNoise,q*vec2(.09,.006)).w)*.3*smoothstep(uTop,0.,q.y));
     c=mix(c,vec3(.02,.021,.022),1.-smoothstep(.75,.85+w.y,q.y));
     c=mix(c,vec3(.17,.035,.025),1.-smoothstep(-.9,-.75,q.y));
@@ -625,6 +650,11 @@ void main(){
     float pane=clamp((.42-abs(fract(q.x/1.15)-.5)*1.15)/w.x+.5,0.,1.)*clamp((q.y-1.25)/w.y+.5,0.,1.)*clamp((2.05-q.y)/w.y+.5,0.,1.);
     vec3 r=reflect(-view,n);
     c=mix(c*(.9+.2*grain.z),vec3(.015)+.18*skyColour(vec3(r.x,abs(r.y),r.z)),pane*step(abs(n.y),.5));
+  }else if(kind==7){
+    // Recessed glass in the deckhouses, not the riveted armour of kind 6.
+    vec3 r=reflect(-view,n);
+    c+=.12*skyColour(vec3(r.x,abs(r.y),r.z));
+    gloss=.65;
   }else if(kind==0)c*=.88+.24*grain.z;
   else if(kind==6){
     // Rolled iron: one plate is one step of the pattern, with bolts along its edges. Shot leaves dents and bright scars.
@@ -675,6 +705,18 @@ function fineBuilder(done){
   try{worker=new Worker(new URL('./fineShipWorker.js',import.meta.url),{type:'module'});worker.onmessage=({data:[key,mesh,lines]})=>done(key,revive(mesh),revive(lines));worker.onerror=()=>{worker=null}}catch{}
   return {ask:(...what)=>worker?.postMessage(what),end:()=>worker?.terminate()}
 }
+// Generic sides only. Use the range of radii and pitches in smallCraftPlans;
+// the detailed hulls with measured scuttles retain their own geometry.
+function hullDetails(c){
+  const [,[a,h]=[2,0],[b,k]=[2,0]]=c?.deck||[],L=c?.L||1
+  let fore=L,aft=0
+  for(const [from,to,,height] of c?.battery||[])if(height<=c.deck[0][1]+.5){
+    fore=Math.min(fore,Math.min(from,to)*L-1)
+    aft=Math.max(aft,Math.max(from,to)*L+1)
+  }
+  const radius=!c||c.old||c.draw?0:c.small?.13:.15
+  return {uDeckBreaks:{value:new T.Vector4(a*L,h,b*L,k)},uScuttles:{value:new T.Vector4(radius,c?.small?2.7:3.4,fore,aft)}}
+}
 /** All steel ships of a scene: two draws for each class and level of detail. */
 export function steelYard(scene,light,most,view,shadowView,shot,fittings){
   const kits=new Map(),fine=new Map()
@@ -684,7 +726,7 @@ export function steelYard(scene,light,most,view,shadowView,shot,fittings){
     const key=name+detail
     if(kits.has(key))return kits.get(key)
     const c=steel[name],air=isPlane(name),{mesh,lines}=air?buildPlane(name,detail):fine.get(key)||build(c,detail,fittings,name)
-    const uniforms={...light.uniforms,uLength:{value:air?planeLength(name):c.L},uTop:{value:air||c.old?40:c.deck[0][1]}}
+    const uniforms={...light.uniforms,uLength:{value:air?planeLength(name):c.L},uTop:{value:air||c.old?40:c.deck[0][1]},...hullDetails(air?null:c)}
     const store=Object.fromEntries(slots.map(s=>[s,new T.InstancedBufferAttribute(new Float32Array(most*8),4).setUsage(T.DynamicDrawUsage)]))
     const part=(geometry,Kind,line)=>{
       const g=new T.InstancedBufferGeometry()

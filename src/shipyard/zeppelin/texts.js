@@ -1,5 +1,5 @@
 /** Words of the page on the Graf Zeppelin, always as [English, German]. */
-import {common,p,proofs,sheets as all} from '../steel/words.js'
+import {common,p,tracedPorts,proofs,sheets as all} from '../steel/words.js'
 export {proofs}
 export const sheets={...all,enlarged:['Aircraft, guns and engines','Flugzeuge, Geschütze und Maschinen']}
 export const sources={
@@ -17,7 +17,7 @@ export const notes={
   enlarged:['The naval Messerschmitt Bf 109 T and the Junkers Ju 87 C from the side, from above and with folded wings. Below, each at its own scale and with a man of 1.75 m: 10.5 cm twin gun, 15 cm twin gun, 2 cm gun with four barrels, bow propeller in its shaft, propeller and rudder. At the bottom the engines from above: 16 boilers, four turbines, four shafts.','Die Marineausführung der Messerschmitt Bf 109 T und die Junkers Ju 87 C von der Seite, von oben und mit gefalteten Flügeln. Darunter, jeweils in eigenem Maßstab und mit einem Mann von 1,75 m: 10,5-cm-Zwilling, 15-cm-Zwilling, 2-cm-Vierling, Bugpropeller in seinem Schacht, Schraube und Ruder. Unten die Maschinen von oben: 16 Kessel, vier Turbinen, vier Wellen.']
 }
 export const parts={...common,
-  ports:p('plan','yard',['Portholes','Bullaugen'],['Several hundred, each at its place on the plan.','Mehrere Hundert, jedes an seiner Stelle auf dem Plan.']),
+  ports:tracedPorts,
   hatches:p('plan','yard',['Hatches and vents','Luken und Lüfter'],['Small openings on quarterdeck and forecastle.','Kleine Öffnungen auf Achterdeck und Back.']),
   catapult:p('plan','yard data',['Catapults','Katapulte'],['Two tracks of about 23 m at the forward end of the flight deck. Aircraft stood on trolleys and were thrown off by compressed air.','Zwei Bahnen von rund 23 m am vorderen Ende des Flugdecks. Die Flugzeuge standen auf Wagen und wurden mit Druckluft abgeschleudert.']),
   flight:p('plan','yard data',['Flight deck','Flugdeck'],['About 243 m long and up to 30 m wide, of steel, 22.7 m above the keel. At the stern it bends down, at the bow it stands on pillars above the open forecastle.','Rund 243 m lang und bis zu 30 m breit, aus Stahl, 22,7 m über dem Kiel. Am Heck neigt es sich nach unten, am Bug steht es auf Stützen über der offenen Back.'],123),

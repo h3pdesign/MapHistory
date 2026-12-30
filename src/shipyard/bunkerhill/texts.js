@@ -1,5 +1,5 @@
 /** Words of the page on the Bunker Hill, always as [English, German]. */
-import {common,p,proofs,sheets as all} from '../steel/words.js'
+import {common,p,tracedPorts,proofs,sheets as all} from '../steel/words.js'
 export {proofs}
 export const sheets={...all,enlarged:['Aircraft, guns and edge lift','Flugzeuge, Geschütze und Außenaufzug']}
 export const sources={
@@ -20,7 +20,7 @@ export const notes={
 }
 const yard=(...a)=>p('plan','yard',...a)
 export const parts={...common,
-  ports:yard(['Portholes','Bullaugen'],['Each one is measured on the plan.','Jedes einzelne ist am Plan gemessen.']),
+  ports:tracedPorts,
   flight:yard(['Flight deck','Flugdeck'],['About 265 m long, planks on thin steel without armour. On 11 May 1945 two bombs went through it within half a minute.','Rund 265 m lang, Planken auf dünnem Stahl ohne Panzer. Am 11. Mai 1945 schlugen binnen einer halben Minute zwei Bomben hindurch.'],100),
   joints:yard(['Expansion joints','Dehnungsfugen'],['Gaps through deck and side, so that the light structure above the hull does not tear when the ship bends in the waves.','Fugen durch Deck und Seitenwand, damit der leichte Aufbau über dem Rumpf nicht reißt, wenn sich das Schiff in den Wellen biegt.']),
   hangar:p('plan','yard data',['Hangar','Hangar'],['It stands on the main deck, about 199 m long, up to 27 m wide and over 5 m high. The aircraft in it are placed freely.','Er steht auf dem Hauptdeck, rund 199 m lang, bis zu 27 m breit und über 5 m hoch. Die Flugzeuge darin sind frei verteilt.'],100),

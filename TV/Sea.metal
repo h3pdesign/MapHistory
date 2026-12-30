@@ -6,7 +6,7 @@ constexpr sampler tiled(filter::linear,mip_filter::linear,address::repeat);
 constexpr sampler edged(filter::linear,mip_filter::linear,address::clamp_to_edge);
 constexpr sampler nearby(filter::nearest,address::clamp_to_edge);
 struct Light {float4x4 projectionMatrix; float4x4 viewMatrix; float4x4 uShadowFrom; float3 uSun; float3 uSunColour; float3 uZenith; float3 uHorizon; float3 uEye; float3 uFlashAt; float4 uWave[6]; float4 uMarksAt; float4 uShoalAt; float4 uHull; float4 uShot; float2 uWind; float uTime; float uCloud; float uHaze; float uSwell; float uFlash; float uShadowOn; float uRain; float uScale; float uSpan; float uExposure;};
-struct Kit {float3 uPivot[5]; float uPorts[5]; float uLength; float uWaist; float uUpper; float uTop; float uPitch;};
+struct Kit {float3 uPivot[5]; float uPorts[5]; float uLength; float uWaist; float uUpper; float uTop; float uPitch; float4 uDeckBreaks; float4 uScuttles;};
 
 static float3x3 turnOf(float4x4 m) {return float3x3(m[0].xyz,m[1].xyz,m[2].xyz);}
 static float glmod(float a,float b) {return a-b*floor(a/b);}
@@ -1201,6 +1201,7 @@ float3 vWorld; float3 vNormal2; float3 vColour; float3 vBody; float2 vUv2; float
 
 
 
+
 float3 skyColour(float3 d){
   float h=max(d.y,0.),s=max(dot(normalize(d),light_.uSun),0.);
   float3 c=mix(light_.uHorizon,light_.uZenith,1.-exp(-h*4.2));
@@ -1255,10 +1256,25 @@ void paint(){
     // Plates, scuttles, rust, and the boot-topping at the waterline
     float seam=max((1.-ramp(.02,.05+w.y,abs(fract(q.y/2.1)-.5)*2.1))*(1.-ramp(.25,.7,w.y)),(1.-ramp(.02,.05+w.x,abs(fract(q.x/7.3+floor(q.y/2.1)*.5)-.5)*7.3))*(1.-ramp(.25,.7,w.x)));
     c*=1.-.16*seam;
-    float row=step(kit_.uLength*.09,q.x)*step(q.x,kit_.uLength*.93);
-    float2 hole=float2((fract(q.x/3.6)-.5)*3.6,min(abs(q.y-kit_.uTop*.42),abs(q.y-kit_.uTop*.68)));
-    float glass=(1.-ramp(.2,.25+max(w.x,w.y),length(hole)))*row*(1.-ramp(.25,.6,max(w.x,w.y)));
-    c=mix(c,float3(.012),glass);
+    // Hull UVs are metres before sheer. Use the local deck, leave breaks and
+    // gun batteries clear, and omit the lower row on low-freeboard sections.
+    float radius=kit_.uScuttles.x,pitch=kit_.uScuttles.y,px=max(w.x,w.y);
+    if(radius>0. && px<radius*2.){
+      float x=(floor(q.x/pitch)+.5)*pitch;
+      float deck=x<kit_.uDeckBreaks.x?kit_.uTop:(x<kit_.uDeckBreaks.z?kit_.uDeckBreaks.y:kit_.uDeckBreaks.w);
+      float upper=deck*.65,lower=deck*.35;
+      float y=upper-lower>1.6 && q.y<deck*.5?lower:upper;
+      float gap=min(abs(x-kit_.uDeckBreaks.x),abs(x-kit_.uDeckBreaks.z));
+      if(x>kit_.uLength*.09 && x<kit_.uLength*.93 && gap>.5 && (x<kit_.uScuttles.z || x>kit_.uScuttles.w) && y>1.15 && deck-y>.45){
+        float2 p=float2(q.x-x,q.y-y);
+        float d=length(p),aa=px*.55,fade=1.-ramp(radius*.5,radius*2.,px);
+        float rim=1.-ramp(radius+.022-aa,radius+.022+aa,d);
+        float pane=1.-ramp(radius-aa,radius+aa,d);
+        c=mix(c,c*(1.1+.45*p.y/radius),rim*fade);
+        c=mix(c,float3(.012,.02,.028)+.025*max(0.,p.y/radius),pane*fade);
+        gloss=mix(gloss,.6,pane*fade);
+      }
+    }
     c=mix(c,float3(.2,.1,.05),ramp(.66,.95,uNoise.sample(tiled,q*float2(.09,.006)).w)*.3*ramp(kit_.uTop,0.,q.y));
     c=mix(c,float3(.02,.021,.022),1.-ramp(.75,.85+w.y,q.y));
     c=mix(c,float3(.17,.035,.025),1.-ramp(-.9,-.75,q.y));
@@ -1273,6 +1289,11 @@ void paint(){
     float pane=clamp((.42-abs(fract(q.x/1.15)-.5)*1.15)/w.x+.5,0.,1.)*clamp((q.y-1.25)/w.y+.5,0.,1.)*clamp((2.05-q.y)/w.y+.5,0.,1.);
     float3 r=reflect(-view,n);
     c=mix(c*(.9+.2*grain.z),float3(.015)+.18*skyColour(float3(r.x,abs(r.y),r.z)),pane*step(abs(n.y),.5));
+  }else if(kind==7){
+    // Recessed glass in the deckhouses, not the riveted armour of kind 6.
+    float3 r=reflect(-view,n);
+    c+=.12*skyColour(float3(r.x,abs(r.y),r.z));
+    gloss=.65;
   }else if(kind==0)c*=.88+.24*grain.z;
   else if(kind==6){
     // Rolled iron: one plate is one step of the pattern, with bolts along its edges. Shot leaves dents and bright scars.
@@ -1400,6 +1421,7 @@ float3 vWorld; float3 vNormal2; float3 vColour; float3 vBody; float2 vUv2; float
 
 
 
+
 float3 skyColour(float3 d){
   float h=max(d.y,0.),s=max(dot(normalize(d),light_.uSun),0.);
   float3 c=mix(light_.uHorizon,light_.uZenith,1.-exp(-h*4.2));
@@ -1454,10 +1476,25 @@ void paint(){
     // Plates, scuttles, rust, and the boot-topping at the waterline
     float seam=max((1.-ramp(.02,.05+w.y,abs(fract(q.y/2.1)-.5)*2.1))*(1.-ramp(.25,.7,w.y)),(1.-ramp(.02,.05+w.x,abs(fract(q.x/7.3+floor(q.y/2.1)*.5)-.5)*7.3))*(1.-ramp(.25,.7,w.x)));
     c*=1.-.16*seam;
-    float row=step(kit_.uLength*.09,q.x)*step(q.x,kit_.uLength*.93);
-    float2 hole=float2((fract(q.x/3.6)-.5)*3.6,min(abs(q.y-kit_.uTop*.42),abs(q.y-kit_.uTop*.68)));
-    float glass=(1.-ramp(.2,.25+max(w.x,w.y),length(hole)))*row*(1.-ramp(.25,.6,max(w.x,w.y)));
-    c=mix(c,float3(.012),glass);
+    // Hull UVs are metres before sheer. Use the local deck, leave breaks and
+    // gun batteries clear, and omit the lower row on low-freeboard sections.
+    float radius=kit_.uScuttles.x,pitch=kit_.uScuttles.y,px=max(w.x,w.y);
+    if(radius>0. && px<radius*2.){
+      float x=(floor(q.x/pitch)+.5)*pitch;
+      float deck=x<kit_.uDeckBreaks.x?kit_.uTop:(x<kit_.uDeckBreaks.z?kit_.uDeckBreaks.y:kit_.uDeckBreaks.w);
+      float upper=deck*.65,lower=deck*.35;
+      float y=upper-lower>1.6 && q.y<deck*.5?lower:upper;
+      float gap=min(abs(x-kit_.uDeckBreaks.x),abs(x-kit_.uDeckBreaks.z));
+      if(x>kit_.uLength*.09 && x<kit_.uLength*.93 && gap>.5 && (x<kit_.uScuttles.z || x>kit_.uScuttles.w) && y>1.15 && deck-y>.45){
+        float2 p=float2(q.x-x,q.y-y);
+        float d=length(p),aa=px*.55,fade=1.-ramp(radius*.5,radius*2.,px);
+        float rim=1.-ramp(radius+.022-aa,radius+.022+aa,d);
+        float pane=1.-ramp(radius-aa,radius+aa,d);
+        c=mix(c,c*(1.1+.45*p.y/radius),rim*fade);
+        c=mix(c,float3(.012,.02,.028)+.025*max(0.,p.y/radius),pane*fade);
+        gloss=mix(gloss,.6,pane*fade);
+      }
+    }
     c=mix(c,float3(.2,.1,.05),ramp(.66,.95,uNoise.sample(tiled,q*float2(.09,.006)).w)*.3*ramp(kit_.uTop,0.,q.y));
     c=mix(c,float3(.02,.021,.022),1.-ramp(.75,.85+w.y,q.y));
     c=mix(c,float3(.17,.035,.025),1.-ramp(-.9,-.75,q.y));
@@ -1472,6 +1509,11 @@ void paint(){
     float pane=clamp((.42-abs(fract(q.x/1.15)-.5)*1.15)/w.x+.5,0.,1.)*clamp((q.y-1.25)/w.y+.5,0.,1.)*clamp((2.05-q.y)/w.y+.5,0.,1.);
     float3 r=reflect(-view,n);
     c=mix(c*(.9+.2*grain.z),float3(.015)+.18*skyColour(float3(r.x,abs(r.y),r.z)),pane*step(abs(n.y),.5));
+  }else if(kind==7){
+    // Recessed glass in the deckhouses, not the riveted armour of kind 6.
+    float3 r=reflect(-view,n);
+    c+=.12*skyColour(float3(r.x,abs(r.y),r.z));
+    gloss=.65;
   }else if(kind==0)c*=.88+.24*grain.z;
   else if(kind==6){
     // Rolled iron: one plate is one step of the pattern, with bolts along its edges. Shot leaves dents and bright scars.

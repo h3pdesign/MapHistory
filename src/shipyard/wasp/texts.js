@@ -1,5 +1,5 @@
 /** Words of the page on the Wasp, always as [English, German]. */
-import {common,p,proofs,sheets as all} from '../steel/words.js'
+import {common,p,tracedPorts,proofs,sheets as all} from '../steel/words.js'
 export {proofs}
 export const sheets={...all,enlarged:['Aircraft, guns and edge lift','Flugzeuge, Geschütze und Außenaufzug']}
 export const sources={
@@ -19,7 +19,7 @@ export const notes={
 }
 const yard=(...a)=>p('plan','yard',...a)
 export const parts={...common,
-  ports:yard(['Portholes','Bullaugen'],['Each one is measured on the plan.','Jedes einzelne ist am Plan gemessen.']),
+  ports:tracedPorts,
   flight:yard(['Flight deck','Flugdeck'],['About 226 m long, planks on thin steel without armour. The stripes across it are joints in which it can move.','Rund 226 m lang, Planken auf dünnem Stahl ohne Panzer. Die Querfugen lassen ihm Spiel.'],109),
   joints:yard(['Expansion joints','Dehnungsfugen'],['Gaps through deck and side, so that the light structure above the hull does not tear when the ship bends in the waves.','Fugen durch Deck und Seitenwand, damit der leichte Aufbau über dem Rumpf nicht reißt, wenn sich das Schiff in den Wellen biegt.']),
   hangar:p('plan','yard data',['Hangar','Hangar'],['It stands on the main deck, about 159 m long and over 5 m high, and is open to the sides through roller curtains. The aircraft in it are placed freely.','Er steht auf dem Hauptdeck, rund 159 m lang und über 5 m hoch, und öffnet sich durch Rolltore zu den Seiten. Die Flugzeuge darin sind frei verteilt.'],98),

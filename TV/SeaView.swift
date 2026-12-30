@@ -167,8 +167,9 @@ final class SeaCanvas: MTKView {
             for i in 0..<5 {facts+=k.pivots[3*i..<3*i+3].map(Float.init)+[0]}
             facts+=k.ports.map(Float.init)+[k.length,k.waist,k.upper,0].map(Float.init)
         }
-        // Metres from port to port, and the rest up to the size in the shader.
+        // Pitch, then pad to the next float4 boundary for the two steel hull vectors.
         facts+=[Float(k.pitch ?? 3.5),0,0]
+        for v in [k.deckBreaks ?? .zero,k.scuttles ?? .zero] {facts+=[v.x,v.y,v.z,v.w]}
         guard let hull=mesh(file+".hull",file+".index"),let list=buffer(facts) else {return nil}
         return Kit(hull:hull,rope:rope,ropes:(rope?.length ?? 0)/(steel ? 16:20),facts:list)
     }

@@ -6,6 +6,25 @@ const mix=(a,b,k)=>a+(b-a)*k,sub=(a,b)=>a.map((v,i)=>v-b[i]),cross=(a,b)=>[a[1]*
 const unit=a=>{const l=Math.hypot(...a)||1;return a.map(v=>v/l)}
 export const steelTone=[.13,.137,.142],darkTone=[.045,.048,.052],blackTone=[.018,.019,.021],rubber=[.03,.031,.033],brass=[.42,.31,.12],rail=[.2,.21,.22]
 
+// Side lights in metres. Orthogonal axes keep the glass circular even on flared or raked plating.
+// The 300 mm clear diameter is an estimate for modern ships without a specified size (ISO 1751).
+export function sideLight({using,face},point,along,up,outward,r=.15,rim,glass=[.02,.03,.04]){
+  const n=unit(cross(along,up)),u=unit(along),v=cross(n,u)
+  if(Math.hypot(...n)<.99)return
+  if(n.some((x,i)=>x*outward[i]<0))for(let i=0;i<3;i++)n[i]*=-1
+  const disk=(radius,offset,colour,kind)=>using({kind,colour},()=>face(Array.from({length:rim?12:8},(_,i)=>{
+    const angle=2*Math.PI*i/(rim?12:8)
+    return point.map((x,j)=>x+n[j]*offset+radius*(u[j]*Math.cos(angle)+v[j]*Math.sin(angle)))
+  }),null,n))
+  if(rim)disk(r+Math.min(.025,r*.18),.012,rim,0)
+  disk(r,.017,glass,6)
+}
+
+export function hullLight(kit,skin,p,y,s,L,r,rim){
+  const d=r/L
+  sideLight(kit,skin(p,y,s),sub(skin(p-d,y,s),skin(p+d,y,s)),sub(skin(p,y+r,s),skin(p,y-r,s)),[0,0,s],r,rim)
+}
+
 /** An outline of [along, half breadth] points drawn as a smooth curve through them, n points for each stretch. */
 export function smoothed(list,n=5){
   const out=[]

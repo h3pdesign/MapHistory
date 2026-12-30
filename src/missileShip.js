@@ -2,7 +2,7 @@
 // Loaded only where such a model is shown, see src/shipStage.js. Metres; +x points to the bow, starboard is +z, the water lies at y 0. p counts from the bow (0) to the stern (1),
 // all heights count from the water. way is a bearing in degrees: 0 ahead, 90 starboard, 180 astern. The parts also serve the carriers of src/unbuiltModel.js.
 import {craft} from './steelShip.js'
-import {craftFittings,darkTone,blackTone,rail} from './craftFittings.js'
+import {craftFittings,sideLight,darkTone,blackTone,rail} from './craftFittings.js'
 import {outfit} from './shipOutfit.js'
 import {start,startFunnel} from './partMarks.js'
 const mix=(a,b,k)=>a+(b-a)*k,rad=Math.PI/180,range=(n,make)=>Array.from({length:n},(_,i)=>make(i)),clamp=v=>Math.max(0,Math.min(1,v))
@@ -32,7 +32,15 @@ export function parts(kit,c,detail){
       if(front)for(let i=0,m=Math.max(1,Math.floor((half*2-.4)/step));i<m;i++)box(x1,y+k,z+mix(-half+.2,half-.2,(i+.5)/m),.07,tall,wide2)
     })
     if(panes===1)pane(h-1.55,.85,1.15,.92)
-    if(panes===2)for(let k=1.3;k<h-.6;k+=2.7)pane(k,.34,2.3,.34,k<h-3)
+    if(panes===2)for(let k=1.47;k<h-.43;k+=2.7){
+      const u=k/h,x0=x-l/2+astern*u,x1=x+l/2-ahead*u,half=w/2-side*u
+      const row=(a,b,draw)=>{
+        const count=Math.floor((b-a-.6)/2.3)+1
+        for(let i=0;i<count;i++)draw((a+b)/2+(i-(count-1)/2)*2.3)
+      }
+      for(const s of [1,-1])row(x0,x1,t=>sideLight(kit,[t,y+k,z+s*half],[1,0,0],[0,1,-s*side/h],[0,0,s],.15,colour??paint.grey,glass))
+      if(k<h-2.83)row(-half,half,t=>sideLight(kit,[x1,y+k,z+t],[0,0,1],[-ahead/h,1,0],[1,0,0],.15,colour??paint.grey,glass))
+    }
     if(panes===4)for(let k=.2;k<h-1;k+=2.9){
       using({kind:0,colour:[.05,.075,.09]},()=>{for(const s of [1,-1])box(x,y+k+.25,z+s*(w/2-side*k/h+.02),l-ahead-astern-1.2,2,.06);box(x+l/2-ahead*k/h+.02,y+k+.25,z,.06,2,w-2*side-1.4)})
       steel(()=>{for(const s of [1,-1]){box(x,y+k,z+s*(w/2-side*k/h+.35),l-ahead-astern-1,.2,.9);const m=Math.floor(l/(fine?l>250?5:3.4:8));for(let i=0;i<=m;i++)box(mix(x-l/2+astern+.6,x+l/2-ahead-.6,i/m),y+k,z+s*(w/2-side*k/h+.35),.14,2.7,.8)}},colour)

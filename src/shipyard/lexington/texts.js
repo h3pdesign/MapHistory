@@ -1,6 +1,6 @@
 /** Words of the page on the Lexington, always as [English, German]. What is the same in her sister comes from there. */
 import {parts as sister} from '../saratoga/texts.js'
-import {common,p,proofs,sheets as all} from '../steel/words.js'
+import {common,p,tracedPorts,proofs,sheets as all} from '../steel/words.js'
 export {proofs}
 export const sheets={...all,enlarged:['Aircraft and electric drive','Flugzeuge und elektrischer Antrieb']}
 export const sources={
@@ -26,7 +26,7 @@ export const notes={
 }
 const same=(...ids)=>Object.fromEntries(ids.map(id=>[id,sister[id]]))
 export const parts={...common,...same('hangarDeck','barriers','palisades','ladders','openings','davits','hawse','bell','platforms','shaft','shafts','propeller','rudder','steering','sanitary','motor','uptake','fans'),
-  ports:p('plan','yard',['Portholes','Bullaugen'],['Each one is measured on the plan.','Jedes einzelne ist am Plan gemessen.']),
+  ports:tracedPorts,
   flight:p('plan','yard',['Flight deck','Flugdeck'],['About 270 m long and up to 32 m wide, planks on thin steel without armour. It narrows towards the bow. Below it runs a full deck of cabins, kitchens and mess rooms.','Rund 270 m lang und bis zu 32 m breit, Planken auf dünnem Stahl ohne Panzer. Zum Bug hin wird es schmaler. Darunter liegt ein volles Deck mit Kabinen, Küchen und Messen.'],120),
   hangar:p('plan','yard',['Hangar','Hangar'],['Inside the hull, about 119 m long, 21 m wide and over 6 m high. Behind it lie the workshops for engines, wings and torpedoes. The aircraft in it are placed freely.','Im Inneren des Rumpfs, rund 119 m lang, 21 m breit und über 6 m hoch. Dahinter liegen die Werkstätten für Motoren, Flügel und Torpedos. Die Flugzeuge darin sind frei verteilt.'],100),
   elevator:p('plan','yard damage',['Lifts','Aufzüge'],['Two for aircraft, the forward one shaped like a T so that a tail could lie in its stem. Small ones carry bombs, torpedoes and stores. In the Coral Sea the great explosion came up near the forward lift.','Zwei für Flugzeuge, der vordere in Form eines T, damit ein Heck in seinem Stiel Platz fand. Kleine fördern Bomben, Torpedos und Vorräte. Im Korallenmeer brach die große Explosion nahe dem vorderen Aufzug aus.'],168),

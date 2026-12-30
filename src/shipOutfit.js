@@ -1,8 +1,8 @@
 // Small fittings of ships of the missile age and merchant ships, for the model that turns on its stand: seams and marks of the hull, doors, scuttles and pipes of the houses, stages and
-// ladders of the masts, hatches, ventilators, lockers and crew on the open deck. src/missileShip.js calls it after the parts of the class. They are what ships of the time commonly had and
-// follow no plan, so nothing here is a fact about one ship. Metres and places as in missileShip.js.
+// ladders of the masts, hatches, ventilators, lockers and crew on the open deck. src/missileShip.js calls it after the parts of the class. Listed rows use the class spacing and local deck height.
+// Unspecified openings, sizes and other fittings are estimates. Metres and places as in missileShip.js.
 import {start} from './partMarks.js'
-import {craftFittings,darkTone,blackTone} from './craftFittings.js'
+import {craftFittings,hullLight,sideLight,darkTone,blackTone} from './craftFittings.js'
 const mix=(a,b,k)=>a+(b-a)*k,range=(n,make)=>Array.from({length:n},(_,i)=>make(i)),glass=[.02,.03,.04],pale=[.58,.58,.55],red=[.3,.028,.02]
 
 // Letters of 5 by 7 points, one number for each row from the top
@@ -63,7 +63,15 @@ export function outfit(kit,c,hull){
   // Rows of scuttles in the side: [from, to, height below the deck, step], and the number at the bow: [number, p, height of the foot, height]
   if(hull){
     const {skin,deck}=hull
-    for(const [p,q,below,step=2.6] of c.scuttles||[])for(const s of [1,-1])for(let i=0,m=Math.round((q-p)*L/step);i<=m;i++){if(i%7===5)continue;const o=skin(mix(p,q,i/m),deck(mix(p,q,i/m))-below,s);paintIn(shade(.85),()=>spar([o[0],o[1],o[2]-s*.1],[o[0],o[1],o[2]+s*.07],.24,.23,10));using({kind:6,colour:glass},()=>face(disc(o[0],o[1],o[2]+s*.075,s,.17,10),null,[0,0,s]))}
+    for(const [p,q,below,step=2.6,r=.15] of c.scuttles||[])for(let f=p;f<=q+1e-9;f+=step/L){
+      const y=deck(f)-below,edge=r+.025
+      if(y<=edge||below<=edge)continue
+      if(c.number){
+        const [text,at,foot,height]=c.number
+        if(Math.abs(f-at)*L<.44*height*String(text).length+edge&&y+edge>foot&&y-edge<foot+height)continue
+      }
+      for(const s of [1,-1])hullLight(kit,skin,f,y,s,L,r,shade(.85))
+    }
     if(c.number)numbered(kit,skin,L,...c.number)
   }
 
@@ -85,7 +93,9 @@ export function outfit(kit,c,hull){
       }
       if(!panes)for(let u=x0(foot)+1.4;u<x1(foot)-1;u+=2.3){
         if(doors.some(d=>Math.abs(d-u)<.95)||!clear(u,s,y+foot+1.5))continue;const what=random(),k=foot+Math.min(1.55,high*.62),q=wall(s,k)
-        if(what<.52){using({kind:0,colour:shade(.8,colour)},()=>spar([u,y+k,q-.05*s],[u,y+k,q+.05*s],.25,.24,10));using({kind:6,colour:glass},()=>face(disc(u,y+k,q+s*.055,s,.17,10),null,[0,0,s]))}
+        if(what<.52){
+          if(!c.boat&&u>x0(k)+.2&&u<x1(k)-.2)sideLight(kit,[u,y+k,q],[1,0,0],[0,1,-s*side/h],[0,0,s],.15,shade(.8,colour))
+        }
         else if(what<.66){paintIn(darkTone,()=>box(u,y+k-.4,q,.9,.8,.09));using({kind:0,colour},()=>range(4,i=>box(u,y+k-.36+i*.2,q+s*.05,.96,.07,.1)))}
         else if(what<.76)paintIn(plain?red:shade(.75,colour),()=>box(u,y+k-.5,q+s*.12,.6,.75,.26,.03))
         else if(what<.82)fit.buoy([u,y+k,q],[0,s],.34)
@@ -134,7 +144,15 @@ export function outfit(kit,c,hull){
   const {skin,deck}=hull,half=p=>Math.abs(skin(p,deck(p),1)[2])
   if(c.boat){ // a fast boat: small hatches, ventilators, handrails along the house, cable on the forecastle
     let k=0;for(let p=.06;p<.97;p+=1.5/L)for(const f of [0,.62,-.62]){const x=X(p),y=deck(p),z=f*half(p);if(!free(x,z,.42,y)||f&&random()<.5)continue;hold(x,z,1.1,.9,y-.5,1.2);if(k++%2)steel(()=>turned([x,y,z],[x,y+.42,z],[[0,.08],[.5,.08],[.52,.19],[.85,.17],[1,.04]],9));else fit.hatch([x,y,z],.66,.6,.14)}
-    for(const [p,z,l,w,y,h,lean=[]] of c.houses||[])for(const s of [1,-1]){const v=z+s*(w/2-(lean[2]||0)*.7+.06),x=X(p);steel(()=>spar([x-l*.4,y+h*.72,v],[x+l*.3,y+h*.72,v],.022,.022,5));if(!c.houses[0]||h<1)continue;for(const d of [-.28,-.05,.18]){const u=x+d*l;paintIn(shade(.8),()=>spar([u,y+h*.5,v-s*.12],[u,y+h*.5,v-s*.01],.15,.14,9));using({kind:6,colour:glass},()=>face(disc(u,y+h*.5,v-s*.005,s,.1,9),null,[0,0,s]))}}
+    for(const [p,z,l,w,y,h,lean=[],panes] of c.houses||[])for(const s of [1,-1]){
+      const [ahead=0,astern=0,side=0]=lean,v=z+s*(w/2-side*.72+.06),x=X(p)
+      steel(()=>spar([x-l*.4,y+h*.72,v],[x+l*.3,y+h*.72,v],.022,.022,5))
+      if(panes||h<1)continue
+      for(const d of [-.28,-.05,.18]){
+        const u=x+d*l
+        if(u>x-l/2+astern*.5+.13&&u<x+l/2-ahead*.5-.13)sideLight(kit,[u,y+h*.5,z+s*(w-side)/2],[1,0,0],[0,1,-s*side/h],[0,0,s],.1,shade(.8))
+      }
+    }
     return
   }
   for(const s of [1,-1])for(let i=2,n=90;i<n;i++){const p=i/n,q=(i+1)/n-1e-4;if(Math.abs(deck(p)-deck(q))>.5)continue;const a=skin(p,deck(p),s),b=skin(q,deck(q),s);paintIn(shade(.7),()=>face([[a[0],a[1]+.025,a[2]-s*.05],[b[0],b[1]+.025,b[2]-s*.05],[b[0],b[1]+.025,b[2]-s*.42],[a[0],a[1]+.025,a[2]-s*.42]],null,[0,1,0]))}

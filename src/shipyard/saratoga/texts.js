@@ -1,5 +1,5 @@
 /** Words of the page on the Saratoga, always as [English, German]. */
-import {common,p,proofs,sheets as all} from '../steel/words.js'
+import {common,p,tracedPorts,proofs,sheets as all} from '../steel/words.js'
 export {proofs}
 export const sheets={...all,enlarged:['Aircraft and electric drive','Flugzeuge und elektrischer Antrieb']}
 export const sources={
@@ -22,6 +22,7 @@ export const notes={
   enlarged:['Hellcat and Avenger from the side, from above and with folded wings. Below, each at its own scale and with a man of 1.75 m: twin 5-inch mount, single 5-inch gun, 40 mm gun with four barrels, rudder and propeller. At the bottom the electric drive from above: steam goes from 16 boilers (red) to four turbines with generators, current (yellow) through the control room to eight motors on four shafts.','Hellcat und Avenger von der Seite, von oben und mit gefalteten Flügeln. Darunter, jeweils in eigenem Maßstab und mit einem Mann von 1,75 m: 12,7-cm-Zwillingsturm, einzelnes 12,7-cm-Geschütz, 40-mm-Vierling, Ruder und Schraube. Unten der elektrische Antrieb von oben: Dampf geht von 16 Kesseln (rot) zu vier Turbinen mit Generatoren, Strom (gelb) durch den Fahrstand zu acht Motoren auf vier Wellen.']
 }
 export const parts={...common,
+  ports:tracedPorts,
   flight:p('plan','yard data',['Flight deck','Flugdeck'],['About 274 m long and up to 32 m wide, planks on thin steel without armour. It forms the top of the hull at bow and amidships, below it runs a full deck of cabins, kitchens and mess rooms.','Rund 274 m lang und bis zu 32 m breit, Planken auf dünnem Stahl ohne Panzer. Am Bug und mittschiffs schließt es den Rumpf nach oben ab, darunter liegt ein volles Deck mit Kabinen, Küchen und Messen.'],120),
   hangar:p('plan','yard data parks',['Hangar','Hangar'],['Inside the hull, about 119 m long, 21 m wide and over 6 m high: small for so large a ship. In 1945 the space behind it was filled with berths. The aircraft in it are placed freely.','Im Inneren des Rumpfs, rund 119 m lang, 21 m breit und über 6 m hoch: klein für ein so großes Schiff. 1945 wurde der Raum dahinter mit Kojen gefüllt. Die Flugzeuge darin sind frei verteilt.'],100),
   hangarDeck:p('plan','yard',['Hangar deck','Hangardeck'],['The floor of the hangar, 13.4 m above the keel, between second and middle half deck.','Der Boden des Hangars, 13,4 m über dem Kiel, zwischen zweitem und mittlerem Halbdeck.'],100),

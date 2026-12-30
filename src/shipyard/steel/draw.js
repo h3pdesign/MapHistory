@@ -1,5 +1,5 @@
 import {part,line,area,many,box,ring,words,clip,sheet,span,arc,areas,square,n,INK,FINE} from '../../resolution/pen.js'
-import {HULL,SIDE,PALE,DIM,RED,BOOT,TEAK,GLASS,GUN,BLUE,OIL,HEAT,ROOM,PAPER,SHELL,RADIO,mirror,bar,man,scale,boat,lamp,railing,breadth,drum,fills,label,shade,ruler} from './parts.js'
+import {HULL,SIDE,PALE,DIM,RED,BOOT,TEAK,GLASS,portLight,GUN,BLUE,OIL,HEAT,ROOM,PAPER,SHELL,RADIO,mirror,bar,man,scale,boat,lamp,railing,breadth,drum,fills,label,shade,ruler} from './parts.js'
 import {gunAbove,gunFront,gunSide,inside,layersOf,muzzle,planeAbove,planeSide,screw,shellAt} from './fit.js'
 import {hullOf,lineAt} from './hull.js'
 
@@ -49,7 +49,12 @@ export function steelDraw(ship){
     const corners=edge.slice(1,-1).filter(([q])=>q>x+.6&&q<x2-.6&&!long).map(([q])=>[[q,z],[q,z2]]),floors=high>3.6?span(z+2.6,z2-1.2,2.6):[]
     return part(id,box(x,z,x2,z2,paint.house,{w:.55}),x2-x>2?[area([[x,z],[x+.6,z],[x+.6,z2],[x,z2]],DIM,{w:0,o:.3}),area([[x2-.6,z],[x2,z],[x2,z2],[x2-.6,z2]],'#fff',{w:0,o:.25})]:'',many(corners,{w:.28,c:DIM}),line([[x-.12,z2],[x2+.12,z2]],{w:.7,c:DIM}),
       many(floors.map(q=>[[x,q],[x2,q]]),{w:.25,c:DIM}),
-      high>1.9&&x2-x>2.4&&id!=='funnel'?[z,...floors].map((b,i)=>[span(x+1.2,x2-.9,long?2.9:2.2).map(q=>ring(q,b+1.5,.17,{f:GLASS,w:.22})),i?'':span(x+2.8,x2-2.4,long?11:7.7).map(q=>box(q-.36,b+.1,q+.36,b+1.9,PALE,{w:.28}))]):'')
+      high>1.9&&x2-x>2.4&&id!=='funnel'?[z,...floors].map((b,i)=>{
+        const doors=i?[]:span(x+2.8,x2-2.4,long?11:7.7),high=(floors[i]??z2)-b
+        const edges=[...doors,...corners.map(c=>c[0][0])]
+        const ports=span(x+1.2,x2-.9,long?2.9:2.2).filter(q=>edges.every(a=>Math.abs(a-q)>.36+.17))
+        return [ports.map(q=>portLight(q,b+Math.min(1.5,high/2),.17)),doors.map(q=>box(q-.36,b+.1,q+.36,b+1.9,PALE,{w:.28}))]
+      }):'')
   }
   const round=({id,x,z,z2,a,how})=>{const lean=how>0?-how:0;return part(id,area([[x-a,z],[x+a,z],[x+a+lean,z2],[x-a+lean,z2]],how==='dark'?BOOT:how==='open'?PALE:paint.house,{w:.45}),how==='open'?'':line([[x-a+lean*.5+.12,(z+z2)/2],[x+a+lean*.5-.12,(z+z2)/2]],{w:.2,c:DIM}))}
   const funnelSide=f=>{const q=k=>[f.x+f.rake*k,f.foot+(f.top-f.foot)*k],[a,b]=[q(0),q(1)],r=f.l/2;return part('funnel',area([[a[0]-r,a[1]],[a[0]+r,a[1]],[b[0]+r,b[1]],[b[0]-r,b[1]]],paint.funnel||paint.house,{w:.8}),area([[a[0]-r,a[1]],[a[0]-r+1.1,a[1]],[b[0]-r+1.1,b[1]],[b[0]-r,b[1]]],DIM,{w:0,o:.35}),
@@ -76,6 +81,27 @@ export function steelDraw(ship){
   }
   const under=()=>[part('rudder',rudders.map(r=>area(r.side,DIM,{w:.6}))),part('propeller',ship.skegs?areas(ship.skegs,DIM,{w:.5}):'',screws.map(q=>[bar([q.x,q.z],[q.x+q.shaft,q.z+(q.rise||0)],.5,DIM),area([[q.x-1.6,q.z],[q.x-.5,q.z+.55],[q.x+.8,q.z+.5],[q.x+.8,q.z-.5],[q.x-.5,q.z-.55]],'#c9a24b',thin),area([[q.x-.45,q.z+.4],[q.x-.6,q.z+q.r],[q.x+.1,q.z+q.r*.9],[q.x+.5,q.z+.4]],'#c9a24b',thin),area([[q.x-.4,q.z-.4],[q.x+.15,q.z-q.r*.95],[q.x+.8,q.z-q.r*.8],[q.x+.5,q.z-.4]],'#c9a24b',thin)]))]
   const rail=(from,to)=>{const at=k=>deckLine(from,to,2.5).map(([x,z])=>[x,z+k]);return part('rails',many([at(1.05),at(.55),...deckLine(from,to,2.5).map(([x,z])=>[[x,z],[x,z+1.05]])],{w:.22,c:DIM}))}
+  // Only for inferred rows. The specified drop selects a deck interval. Keep the
+  // whole rim clear of deck edges, the waterline band, outside armour and anchors.
+  function hullPorts(o,belt){
+    const r=o.r||.18
+    return o.rows.flatMap(([a,b,down,step=2.4])=>span(a,b,step).map(x=>{
+      const target=deck(x)-down
+      let low=0,high=deck(x)
+      for(const [,path] of platforms){
+        if(x<path[0][0]||x>path.at(-1)[0])continue
+        const level=lineAt(path,x)
+        if(level>target)high=Math.min(high,level)
+        else low=Math.max(low,level)
+      }
+      // A run follows its deck even where the armour changes height.
+      const z=low?(low+high)/2:target
+      if(z-r<=Math.max(low,T+.5)||z+r>=high)return ''
+      if(belt.some(([,from,to,foot,top])=>x+r>=from&&x-r<=to&&z+r>=foot&&z-r<=top))return ''
+      if(!half(x-r,z-r)||!half(x+r,z-r)||(ship.anchor||[]).some(([a,b])=>Math.abs(x-a)<1.3+r&&z+r>b-1&&z-r<b+1.9))return ''
+      return portLight(x,z,r,o.fill)
+    }))
+  }
   function side({sail=true,banks=false,key='s'}={}){
     const o=ship.ports||{},belt=plates.filter(p=>p[8]!=='inner'),sea=along(x=>T+.12*Math.sin(x*.55),-9,L+9,1)
     return sheet([R[0],-(ship.height+4)*10,R[1],(ship.height+4)*10+75],ship.name,[
@@ -83,7 +109,7 @@ export function steelDraw(ship){
       area(h.outline,paint.hull,{w:.9}),part('bottom',area(h.under,ship.bottom||RED,{w:.4}),area([...along(()=>T+.5,h.from,h.to-.2,20),...along(()=>T-.7,h.from+.3,h.to,20).reverse()],BOOT,{w:.3})),
       banks&&ship.pattern?ship.pattern(kit,key):'',
       belt.length?part('belt',many(belt.filter(p=>p[4]>T).flatMap(([,a,b,z,z2])=>[[[a,z2],[b,z2]],[[a,z],[b,z]],[[a,z],[a,z2]],[[b,z],[b,z2]]]),{w:.3,c:DIM})):'',
-      o.rows?part('ports',o.rows.flatMap(([a,b,down,step=2.4])=>span(a,b,step).map(x=>ring(x,deck(x)-down,o.r||.18,{f:o.fill||GLASS,w:.22})))):'',
+      o.rows?part('ports',hullPorts(o,belt)):'',
       ship.onSide?.(kit)||'',
       ship.degauss?part('degaussing',line(along(x=>deck(x)-ship.degauss,6,L-14,4),{w:.7,c:DIM})):'',
       ship.anchor?part('anchor',ship.anchor.map(([x,z])=>[ring(x,z+1.4,.5,{f:BOOT,w:.5}),box(x-.17,z-.6,x+.17,z+1.4,DIM,{w:.4}),area([[x-1.3,z+1],[x-1.1,z-.4],[x-.5,z-1],[x+.5,z-1],[x+1.1,z-.4],[x+1.3,z+1],[x+.7,z],[x+.35,z-.3],[x-.35,z-.3],[x-.7,z]],BOOT,{w:.5})])):'',

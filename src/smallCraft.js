@@ -1,7 +1,7 @@
 // Draws destroyers, torpedo boats, minesweepers and motor boats for the model on its stand, from the lists in src/smallCraftPlans.js.
 // Loaded only where such a model is shown, see src/shipStage.js and, for the ships seen up close in the 3D battles, src/fineShipWorker.js. Metres; +x points to the bow.
 import {craft} from './steelShip.js'
-import {craftFittings,smoothed,darkTone,blackTone,brass,rail} from './craftFittings.js'
+import {craftFittings,hullLight,smoothed,darkTone,blackTone,brass,rail} from './craftFittings.js'
 import {plans} from './smallCraftPlans.js'
 import './navies/centralPlans.js'
 import './navies/latinPlans.js'
@@ -72,10 +72,9 @@ function draw(kit,c,ship,mounts,s,rich){
   const run=(k,from,to)=>{for(const q of [1,-1]){let was;for(let i=0;i<=70;i++){const p=skin(mix(from,to,i/70),k,q,.012);was&&line(was,p,seam);was=p}}}
   if(!rich);else if(!s.wooden){run(.35,.02,.985);run(.68,.015,.985);for(let x=.03;x<.98;x+=5.2/L)for(const q of [1,-1]){let was;for(let i=0;i<=5;i++){const p=skin(x,mix(.14,1,i/5),q,.012);was&&line(was,p,seam);was=p}}}
   else for(const k of [.2,.4,.6,.8])run(k,.03,.99)
-  for(const [from,to,step,k,r=.15] of rich&&s.scuttles||[])for(let f=from;f<=to;f+=step/L)for(const q of [1,-1]){
-    const p=skin(f,k,q,.02),a=skin(f,k+.05,q,.02),t=[a[0]-p[0],a[1]-p[1],a[2]-p[2]],l=Math.hypot(...t),u=t.map(v=>v/l),b=skin(f+.002,k,q,.02),w=[b[0]-p[0],b[1]-p[1],b[2]-p[2]],m=Math.hypot(...w),h=w.map(v=>v/m),n=[u[1]*h[2]-u[2]*h[1],u[2]*h[0]-u[0]*h[2],u[0]*h[1]-u[1]*h[0]],o=n[2]*q<0?-1:1
-    using({kind:4,colour:[.012,.016,.02]},()=>face(range(9,i=>{const e=i/9*2*Math.PI;return p.map((v,j)=>v+u[j]*r*Math.cos(e)+h[j]*r*Math.sin(e))}),null,[0,0,q]))
-    using({kind:0,colour:shade(.75,paint.hull)},()=>hoop(p.map((v,j)=>v+n[j]*o*.01),u.map(v=>v*r),h.map(v=>v*r),.022,9,3))
+  const plate=(f,y,q)=>skin(f,y/deckAt(f),q)
+  for(const [from,to,step,k,r=.15] of rich&&s.scuttles||[])for(let f=from;f<=to+1e-9;f+=step/L)for(const q of [1,-1]){
+    hullLight(kit,plate,f,deckAt(f)*k,q,L,r,shade(.75,paint.hull))
   }
   if(s.rubbing)for(const k of s.rubbing)using({kind:0,colour:shade(.8,paint.hull)},()=>{for(const q of [1,-1])pipe(range(41,i=>skin(mix(.02,.99,i/40),k,q,.03)),.06,5)})
   start('deck')

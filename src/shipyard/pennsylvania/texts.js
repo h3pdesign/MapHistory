@@ -1,5 +1,5 @@
 /** Words of the page on the Pennsylvania, always as [English, German]. */
-import {common,p,proofs,sheets as all} from '../steel/words.js'
+import {common,p,tracedPorts,proofs,sheets as all} from '../steel/words.js'
 export {proofs}
 export const sheets=all
 export const sources={
@@ -21,7 +21,7 @@ export const notes={
   enlarged:['Cut through the foremost turret down to the shells and the powder. Beside it, each at its own scale and with a man of 1.75 m: a shell, a charge in bags, a propeller and the rudder.','Schnitt durch den vordersten Turm bis hinunter zu Granaten und Pulver. Daneben, jeweils in eigenem Maßstab und mit einem Mann von 1,75 m: eine Granate, eine Ladung in Beuteln, eine Schraube und das Ruder.']
 }
 export const parts={...common,
-  ports:p('plan','yard',['Portholes','Bullaugen'],['They stand where the plan has them.','Sie stehen, wo der Plan sie zeigt.']),
+  ports:tracedPorts,
   rails:p('plan','yard',['Rails','Reling'],['Posts and wires around decks and platforms.','Stützen und Drähte rund um Decks und Plattformen.']),
   aerials:p('plan','yard',['Aerials','Antennen'],['Tall whips on deck and at the bridge.','Hohe Stäbe an Deck und an der Brücke.']),
   capstan:p('plan','yard',['Capstans','Spille'],['Two forward for the anchor chains, one aft for lines.','Zwei vorn für die Ankerketten, eines achtern für Leinen.']),

@@ -75,6 +75,7 @@ struct SeaPlan: Decodable {
         let top:Double?
         /// Metres from port to port, where they are not those of the types.
         let pitch:Double?
+        let deckBreaks,scuttles:SIMD4<Float>?
     }
     struct Kits:Decodable {
         let kits:[Kit]

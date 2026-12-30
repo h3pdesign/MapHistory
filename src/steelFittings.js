@@ -221,10 +221,15 @@ export function steelFittings(kit,c,{L,B,top,deckAt,half,point,X,paint,dark,late
     face([at(-a,y0,deep),at(a,y0,deep),at(a,y1,deep),at(-a,y1,deep)],null,[out[0],0,out[1]]);face([at(-a,y1,0),at(a,y1,0),at(a,y1,deep),at(-a,y1,deep)],null,[0,1,0])
     for(const q of [1,-1])face([at(q*a,y0,0),at(q*a,y0,deep),at(q*a,y1,deep),at(q*a,y1,0)],null,[u*q,0,v*q])
   }
-  function scuttle(x,y,z,out,r=.19){
-    const [u,v]=alongOf(out);spar([x-out[0]*.03,y,z-out[1]*.03],[x+out[0]*.07,y,z+out[1]*.07],r*1.35,r*1.28,9)
-    using({kind:6,colour:[.02,.03,.04]},()=>face(range(9,i=>{const w=i/9*2*Math.PI;return [x+out[0]*.075+u*r*Math.cos(w),y+r*Math.sin(w),z+out[1]*.075+v*r*Math.cos(w)]}),null,[out[0],0,out[1]]))
-    using({colour:dark},()=>slab([x+out[0]*.05,z+out[1]*.05],out,r*2.5,y+r*1.35,y+r*1.6,.1)) // the lip that keeps rain off
+  function scuttle(x,y,z,out,r=small?.13:.15){
+    // The pane sits just behind the inner lip. Close the annulus so the wall
+    // never shows through the gap between the glass and the tapered collar.
+    const [u,v]=alongOf(out),n=16,at=(a,b,d)=>[x+out[0]*d+u*a,y+b,z+out[1]*d+v*a]
+    const rim=(radius,depth)=>range(n+1,i=>{const a=i/n*2*Math.PI;return at(radius*Math.cos(a),radius*Math.sin(a),depth)})
+    skin([rim(r+.035,-.01),rim(r+.024,.035),rim(r,.041),rim(r,.022)])
+    using({kind:7,colour:[.012,.02,.028]},()=>face(rim(r,.023).slice(0,n),null,[out[0],0,out[1]]))
+    const brow=(radius,depth)=>range(9,i=>{const a=Math.PI*(.12+.76*i/8);return at(radius*Math.cos(a),radius*Math.sin(a),depth)})
+    skin([brow(r+.065,-.004),brow(r+.054,.05),brow(r+.042,.05),brow(r+.05,-.004)])
   }
   function door(x,y,z,out,high=1.75){
     using({colour:dark},()=>slab([x,z],out,.86,y,y+high+.12,.05));slab([x,z],out,.7,y+.1,y+high,.1)
@@ -246,7 +251,11 @@ export function steelFittings(kit,c,{L,B,top,deckAt,half,point,X,paint,dark,late
       }
       for(let i=0;i<Math.max(1,Math.round(l/9));i++){const u=mix(a,b,random());spar([u,y,z+s*.1],[u,roof-.12,z+s*.1],.06,.06,6);if(i%2)turned(u,roof,z-s*.4,[[.07,0],[.07,.9],[.13,.95],[.02,1.15]],7)}
     }
-    if(w-cut*2>1.6)for(const s of [1,-1])if((s>0?x+l/2:x-l/2)&&h>1.9){door(x+s*l/2,y+.12,(random()-.5)*(w-cut*2-1.4),[s,0]);scuttle(x+s*l/2,y+1.6,(w/2-cut)*.8,[s,0]);scuttle(x+s*l/2,y+1.6,-(w/2-cut)*.8,[s,0])}
+    if(w-cut*2>1.6&&h>1.9)for(const s of [1,-1]){
+      const end=x+s*l/2,offset=(random()-.5)*(w-cut*2-1.4),edge=w/2-cut-.3
+      door(end,y+.12,offset,[s,0],Math.min(1.75,h-.45))
+      for(const z of [edge,-edge])if(Math.abs(z-offset)>.7)scuttle(end,y+Math.min(1.6,high*.62),z,[s,0])
+    }
     const e=[[x+l/2,-w/2+cut],[a,-w/2]],ring=[...e,[b,-w/2],[x-l/2,-w/2+cut],[x-l/2,w/2-cut],[b,w/2],[a,w/2],[x+l/2,w/2-cut]].map(([u,v])=>[u-Math.sign(u-x)*.12,roof,v-Math.sign(v)*.12]);fence(ring,{close:true,every:1.9})
     // Clear places of the roof
     const over=[...(c.houses||[]).filter(([,,,k,q])=>k+q>roof+.2).map(([p,q,v])=>[X(q)-.6,X(p)+.6,v/2+.6]),...(c.forms||[]).filter(([k,q])=>k+q>roof+.2).map(([,,d])=>[X(Math.max(...d.map(p=>p[0])))-.6,X(Math.min(...d.map(p=>p[0])))+.6,Math.max(...d.map(p=>p[1]))+.6]),...c.funnels.map(([p,q,v])=>[X(p)-q/2-2.4,X(p)+q/2+2.4,v/2+2.4]),...c.masts.map(([p])=>[X(p)-1.6,X(p)+1.6,1.6]),...(c.bridge?[[X(c.bridge[0])-5,X(c.bridge[0])+8,99]]:[])]

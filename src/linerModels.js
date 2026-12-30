@@ -1,8 +1,9 @@
 import * as T from 'three'
 import {modelKit,tint,mix,smooth,SIDE} from './modelKit.js'
 import {partsOf,sideSheet,clothSheet,HULL,SAIL,ENSIGN,PAINT,DECK,WINDOWS,CLOTH,WOOD,white,black,buff,red,teak,gilt,deckWood,glass,rope,wire,railing} from './linerParts.js'
+import {linerPlan,openings} from './linerPorts.js'
 import {arm} from './warshipParts.js'
-import {start,startFunnel} from './partMarks.js'
+import {part,start,startFunnel} from './partMarks.js'
 
 // Ocean liners and other steamers for the ships register, each built from her own length, beam, funnels, masts and houses.
 // The words of a form stand in data/liners.txt and are explained in docs/ships.md. Places along the ship count from 0 at
@@ -28,7 +29,8 @@ export function linerModel([L,B],form,extra){
   let seed=11;const random=()=>(seed=seed*16807%2147483647)/2147483647
   const size=Math.min(1,.45+L*.003) // small ships have small fittings
   // The hull. `edge` is the line of the main deck, `rim` the top of the side with the raised ends.
-  const clipper=o.bow==='clipper',cruiser=o.stern!=='counter',over=L*(cruiser?.014:.042),rake=L*({straight:.002,clipper:.05,raked:.028,sharp:.045,ram:.022}[o.bow])
+  const plan=linerPlan(o.name,L)
+  const clipper=o.bow==='clipper',cruiser=o.stern!=='counter',over=plan?.overhang??L*(cruiser?.014:.042),rake=L*({straight:.002,clipper:.05,raked:.028,sharp:.045,ram:.022}[o.bow])
   const edge=s=>free+sheer*(s>.5?((s-.5)*2)**2.2:.55*((.5-s)*2)**2.2),up=Number(o.rise)||2.4,ends=[[Number(o.fore||100)/100,1],[0,Number(o.poop||0)/100]].filter(([a,b])=>b>a)
   const raised=s=>ends.some(([a,b])=>s>=a&&s<=b)?up:0,rim=s=>edge(s)+raised(s),stem=rim(1),tail=rim(0)
   const x0=v=>-L/2+over*(cruiser?(v>.45?(v-.45)*.6:(.45-v)*1.6):Math.max(0,1-v)**1.3),x1=v=>L/2-rake*(clipper?Math.max(0,1-v)**1.7:o.bow==='ram'?Math.max(0,v)**.8:1-v)
@@ -57,12 +59,55 @@ export function linerModel([L,B],form,extra){
   for(const [a,b] of ends){const s=a||b,[x,,z]=place(s,rim(s),1),y=edge(s),way=a?-1:1;painted(o.ends||(o.white?white:o.hull),()=>kit.face([[x,y,z],[x,y,-z],[x,y+up,-z],[x,y+up,z]],null,[way,0,0]));painted(teak,()=>{for(const q of [-.55,.55])kit.box(x+way*.04,y+.1,q*z,.1,1.9,.85)},WOOD);painted(white,()=>{for(const q of [-.8,.8])for(let i=0;i<7;i++)kit.box(x+way*(1.7-i*.24),y+i*up/7,q*z,.26,.07,.8)})}
   painted(o.white?white:o.hull,()=>{for(const side of [1,-1]){const line=along.filter(s=>!jumps.some(j=>Math.abs(j-s)<.001)).map(s=>place(s,rim(s),side,.03));for(let i=0;i<line.length-1;i++)if(Math.abs(line[i][1]-line[i+1][1])<1)kit.spar(line[i],line[i+1],.09,.09,4)}})
   start('windows')
-  // Holes in the side: portholes in rows, painted rims round glass. One paint serves both sides.
-  const holes=[],hole=(s,y,r=.19)=>holes.push([s,y,r])
-  const ports=Number(o.ports??Math.max(1,Math.min(5,Math.floor((o.white?free-o.white:free)/2.7))))
-  for(let r=0;r<ports;r++)for(let q=5;q<95.5;){const s=q/100,y=skirt(s)-1.5-r*2.6;if(y>foot+.7&&random()>.08)hole(s,y);q+=(year>1880&&random()<.3?120:random()<.12?420:235)/L}
-  if(o.white||year>1880&&jumps.length)for(let q=3;q<97;q+=250/L){const s=q/100,h=raised(s);if(o.white&&edge(s)-1.3>skirt(s))hole(s,edge(s)-1.3,.23);if(h)hole(s,edge(s)+h-1.25,.2)}
-  metal(()=>{for(const side of [1,-1])for(const [s,y,r] of holes){const [x,,z]=place(s,y,side,.025);kit.face(steps(7,t=>[x+r*Math.cos(t*Math.PI*1.75),y+r*Math.sin(t*Math.PI*1.75),z]),null,[0,0,side])}},glass)
+  // The drawing gives metres along the ship. A station moves forward with the overhang
+  // at the stern, so invert place() at each height. Mirror starboard on the other side.
+  const traced=plan&&openings(plan)
+  const station=(x,y)=>(x-L/2-x0(y/tail))/(x1(y/stem)-x0(y/tail))
+  const holes=[],doors=traced?traced.doors.map(([x,y,w,h])=>[station(x,y),y,w,h]):
+    (L>90?[.24,.36,.52,.63,.75]:[.4,.62]).map(s=>[s,foot+(edge(s)-foot)*.36,1.5,2])
+  if(traced){
+    for(const [x,height,r,row] of traced.holes){
+      if(row==='shelter'||row==='boat')continue // Houses above the main deck
+      const s=station(x,height)
+      if(s<=0||s>=1)continue
+      // At the raised bow the simplified sheer can fall just short of the drawing.
+      const y=Math.min(height,rim(s)-r-.05)
+      holes.push([station(x,y),y,r])
+    }
+  }else{
+    // Inferred rows follow the sheer. Allow for doorways, gun ports and the waterline.
+    const ports=Number(o.ports??Math.max(1,Math.min(5,Math.floor((o.white?free-o.white:free)/2.7))))
+    const guns=spots(o.guns).map(([span,,y,cal=.1])=>[...span.split('-').map(x=>x/100),y,cal])
+    const hole=(s,y,r)=>{
+      if(y-r<foot+.36||y+r>rim(s)-.12)return
+      if(doors.some(([at,h,w,t])=>Math.abs(s-at)*L<w/2+r+.14&&y+r>h-.1&&y-r<h+t+.1))return
+      if(guns.some(([a,b,h,cal])=>s>=a-.012&&s<=b+.012&&Math.abs(h-y)<r+.55+2*cal))return
+      holes.push([s,y,r])
+    }
+    const pitch=year<1880?2.45:year<1930?2.72:2.8
+    for(let i=0;i<ports;i++){
+      const radius=(navy?.145:year<1880?.155:Math.max(.14,.20-i*.018))*Math.min(1,.76+L/450)
+      const spacing=navy?3.5:year<1880?2.5:2.15,limit=.94-i*.018
+      for(let x=L*(.055+.018*i);x<L*limit;x+=spacing){
+        const s=x/L
+        hole(s,skirt(s)-Math.min(1.42,free*.43)-i*pitch,radius)
+      }
+    }
+    if(ports&&(o.white||year>1880&&jumps.length))for(let q=3;q<97;q+=250/L){
+      const s=q/100,h=raised(s)
+      if(o.white&&edge(s)-1.3>skirt(s))hole(s,edge(s)-1.3,.20)
+      if(h)hole(s,edge(s)+h-1.25,.18)
+    }
+  }
+  // Follow the curvature of the plating instead of hovering in a vertical plane.
+  const pane=(radius,point,side)=>{
+    const r=radius-.02 // leave the rim within the stated diameter
+    kit.face(Array.from({length:16},(_,i)=>point(r*Math.cos(i*Math.PI/8),r*Math.sin(i*Math.PI/8))),null,[0,0,side])
+  }
+  metal(()=>{for(const side of [1,-1])for(const [s,y,r] of holes){
+    const x=place(s,y,side)[0]+L/2
+    pane(r,(dx,dy)=>place(station(x+dx,y+dy),y+dy,side,.012),side)
+  }},glass)
   start('house')
   // Houses, one storey on the other. A storey is a plated side (p), a house with windows (h), an open promenade (o), one behind glass (g) or half behind glass (m), cabins with balconies (b), or the recess that holds the boats (r).
   const tops=[],tiers=spots(o.tiers),kinds=(o.kinds||'').split(','),nine=year<1885
@@ -79,6 +124,21 @@ export function linerModel([L,B],form,extra){
       const y=lift+rise*i/storeys,z=lift+rise*(i+1)/storeys,first=!i&&!under,floor=first?x=>Math.min(deck(x)-.1,z-1):y,h=x=>first?deck(x):y
       const kind=(kinds[n]||'')[i]||(nine||l<20||width<.8?'h':flush&&!n?'p':year<1922?'o':year<1934?'m':'g')
       if(kind==='a')painted(o.hull,()=>kit.prism(walls,walls,floor,z,{lid:false})) // armour without windows
+      else if(kind==='p'&&first&&traced){
+        // Match the forward rows above the hull and retain rectangular windows aft.
+        const lights=traced.holes.filter(p=>p[3]==='shelter'||p[3]==='boat'),join=lights[0][0]-L/2-.65
+        const flank=walls.slice(0,us.length)
+        for(const side of [1,-1])for(let j=1;j<flank.length;j++){
+          const [x,w]=flank[j-1],[x2,w2]=flank[j],width=q=>mix(w,w2,(q-x)/(x2-x))
+          const wall=(l,h,kind)=>{if(h>l)painted(colour,()=>kit.face([[l,floor(l),side*width(l)],[h,floor(h),side*width(h)],[h,z,side*width(h)],[l,z,side*width(l)]],[[l,0],[h,0],[h,z-floor(h)],[l,z-floor(l)]],[0,0,side]),kind)}
+          wall(x,Math.min(join,x2),WINDOWS);wall(Math.max(join,x),x2,PAINT)
+          for(const [along,y,r] of lights){
+            const q=along-L/2
+            if(q>=x&&q<x2)part('windows',()=>metal(()=>pane(r,(dx,dy)=>[q+dx,Math.min(y,z-r-.05)+dy,side*(width(q+dx)+.012)],side),glass))
+          }
+        }
+        for(const [x,w] of [flank[0],flank.at(-1)])painted(colour,()=>kit.face([[x,floor(x),-w],[x,floor(x),w],[x,z,w],[x,z,-w]],null,[Math.sign(x),0,0]))
+      }
       else if(kind==='h'||kind==='p')kit.using({kind:WINDOWS,colour:tint(colour)},()=>kit.prism(walls,walls,floor,z,{lid:false}))
       else{
         // The wall of the cabins stands back behind the deck, the fore end is plated.
@@ -306,7 +366,7 @@ export function linerModel([L,B],form,extra){
   start('hull')
   // Letters of the name on both bows and across the stern
   const side=sideSheet(),name=(o.name||'').replace(/_/g,' ').toUpperCase(),g=side.getContext('2d')
-  const lettered=paintSide(g,{o,L,edge,rim,skirt,foot,high,low,holes,name,ends,year,cruiser})
+  const lettered=paintSide(g,{o,L,edge,rim,skirt,foot,high,low,holes,doors,name,ends,year,cruiser})
   if(name){
     const strip=(row,wideAt,h,at)=>kit.using({kind:SIDE,colour:tint(o.hull)},()=>kit.sheet(12,1,at,(u,v)=>[(row?.5:0)+.002+u*wideAt,(row?.0:.0)+.012+v*.226]))
     const h=Math.min(1.5,.55+L*.0036),l=h*lettered[0],y=s=>(o.ends?edge(s)-.5:rim(s)-(o.white||line.length?h*.9:h*.8))-h*(o.ends?.7:.35)
@@ -320,7 +380,7 @@ export function linerModel([L,B],form,extra){
 }
 
 /** The side of the hull: colours by height, plates with their butts and rivets, rims of the portholes, draught marks and streaks. Below it the name. */
-function paintSide(c,{o,L,edge,rim,skirt,foot,high,low,holes,name,ends,year,cruiser}){
+function paintSide(c,{o,L,edge,rim,skirt,foot,high,low,holes,doors,name,ends,year,cruiser}){
   const W=4096,H=1024*HULL,X=s=>(.002+.996*s)*W,Y=y=>H*(1-(y-low)/(high-low)),m=W*.996/L,n=H/(high-low),bow=s=>Array.from({length:s?33:65},(_,i)=>i/(s?32:64))
   const under=(line,colour)=>{c.beginPath();c.moveTo(0,H);for(const s of bow())c.lineTo(X(s),Y(line(s)));c.lineTo(W,Y(line(1)));c.lineTo(W,H);c.closePath();c.fillStyle=colour;c.fill()}
   const stroke=(line,w,colour,dash=[])=>{c.beginPath();bow().forEach((s,i)=>c[i?'lineTo':'moveTo'](X(s),Y(line(s))));c.lineWidth=w;c.strokeStyle=colour;c.setLineDash(dash);c.stroke();c.setLineDash([])}
@@ -338,11 +398,11 @@ function paintSide(c,{o,L,edge,rim,skirt,foot,high,low,holes,name,ends,year,crui
   for(const [span,top] of spots(o.armour)){const [a,b]=span.split('-').map(q=>q/100);for(let y=foot,k=0;y<top-.2;y+=1.05,k++)for(let x=a*L+(k%2)*2.2;x<b*L-1;x+=4.4){const s=x/L,w=Math.min(4.4,b*L-x)*m,h=1.05*n;c.strokeStyle=seam;c.lineWidth=2;c.strokeRect(X(s),Y(y+1.05),w,h);c.fillStyle=shine;c.fillRect(X(s)+1,Y(y+1.05)+1.5,w-2,1.2);c.fillStyle=dark?'#ffffff2e':'#00000038';for(let i=0;i<4;i++)for(const q of [.24,.76])c.fillRect(X(s)+w*(i+.5)/4-1.2,Y(y+1.05*q)-1.2,2.6,2.6)}}
   under(()=>foot,o.foot);if(o.belt)stroke(()=>foot+Math.max(.18,foot*.25),Math.max(.35,foot*.5)*n,o.belt)
   // Rims and runs of water below the portholes
-  for(const [s,y,r] of holes){c.fillStyle=dark?'#6d655688':'#8c867a';c.beginPath();c.ellipse(X(s),Y(y),(r+.07)*m,(r+.07)*n,0,0,7);c.fill();c.fillStyle='#0c1114';c.beginPath();c.ellipse(X(s),Y(y),r*m,r*n,0,0,7);c.fill()}
+  for(const [s,y,r] of holes){c.fillStyle=dark?'#6d655688':'#8c867a';c.beginPath();c.ellipse(X(s),Y(y),r*m,r*n,0,0,7);c.fill();c.fillStyle='#0c1114';c.beginPath();c.ellipse(X(s),Y(y),(r-.02)*m,(r-.02)*n,0,0,7);c.fill()}
   let seed=5;const random=()=>(seed=seed*16807%2147483647)/2147483647
   for(let i=0;i<70;i++){const s=.03+random()*.94,y=foot+random()*(edge(s)-foot)*.9,l=(.6+random()*2.2)*n;c.fillStyle=random()<.3?'#7a452a22':dark?'#ffffff0b':'#4a3a2a14';c.fillRect(X(s),Y(y),1.5+random()*2.5,l)}
   // Doors for passengers and coal
-  for(const s of L>90?[.24,.36,.52,.63,.75]:[.4,.62]){const y=foot+(edge(s)-foot)*.36,w=1.5*m,h=2*n;c.strokeStyle=seam;c.lineWidth=1.6;c.strokeRect(X(s)-w/2,Y(y)-h,w,h);c.strokeStyle=shine;c.lineWidth=1;c.strokeRect(X(s)-w/2+2,Y(y)-h+2,w-4,h-4)}
+  for(const [s,y,width,height] of doors){const w=width*m,h=height*n;c.strokeStyle=seam;c.lineWidth=1.6;c.strokeRect(X(s)-w/2,Y(y)-h,w,h);c.strokeStyle=shine;c.lineWidth=1;c.strokeRect(X(s)-w/2+2,Y(y)-h+2,w-4,h-4)}
   // Draught marks at bow and stern, streaks under the hawse
   c.fillStyle=dark?'#efe9dacc':'#2a2a2acc';for(const s of [.985,cruiser?.03:.05])for(let k=0;k<7;k++)c.fillRect(X(s),Y(foot*.4+k*.42),.3*m,.16*n)
   c.fillStyle='#7a452a30';c.fillRect(X(.967),Y(edge(.967)*.72),.5*m,edge(.967)*.42*n)

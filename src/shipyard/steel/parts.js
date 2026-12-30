@@ -4,6 +4,9 @@ import {lineAt} from '../bismarck/plan.js'
 /** Colours and fittings that the drawings of the steel ships share. Ten units are one metre. */
 export const HULL='#99a1a5',SIDE='#c3c9cb',PALE='#dfe3e4',DIM='#7d868b',RED='#93493d',BOOT='#3a3836',TEAK='#d8bb88',GLASS='#33444c',GUN='#6f787d',CUT='#b98d5d',BLUE='#5d87a1',OIL='#8a7a5a',HEAT='#d8a08a',POWDER='#d9c27a',ROOM='#eef0ee',PAPER='#fbf7ec',SHELL='#8d959a',RADIO='#c5cfe0',SHELLS='#a9b59a'
 export const thin={w:.45}
+// Keep the bevel inside the profile's outer radius. Stroke widths are drawing units (10 per metre).
+export const portLight=(x,z,r,f=GLASS)=>ring(x,z,r-.02,{f,c:f===GLASS?DIM:BOOT,w:.4})
+
 export const mirror=points=>[...points,...points.map(([x,y])=>[x,-y]).reverse()]
 export const bar=(a,b,t,f=SIDE,o={})=>{const l=Math.hypot(b[0]-a[0],b[1]-a[1]),u=[-(b[1]-a[1])/l*t/2,(b[0]-a[0])/l*t/2];return area([[a[0]+u[0],a[1]+u[1]],[b[0]+u[0],b[1]+u[1]],[b[0]-u[0],b[1]-u[1]],[a[0]-u[0],a[1]-u[1]]],f,{w:.4,...o})}
 export const man=(x,z,c='#5b4a3c')=>`<g fill="${c}" opacity=".85">${ring(x,z+1.62,.12,{f:c,c:'none'})}${area([[x-.2,z+1.45],[x+.2,z+1.45],[x+.24,z+.85],[x+.14,z+.85],[x+.13,z],[x-.13,z],[x-.14,z+.85],[x-.24,z+.85]],c,{w:0})}</g>`

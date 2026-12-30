@@ -1,5 +1,5 @@
 import {area,line,many,part,ring,span,INK} from '../../resolution/pen.js'
-import {BOOT,DIM,GLASS,GUN,PALE,bar,boat,lamp} from './parts.js'
+import {BOOT,DIM,GLASS,GUN,PALE,bar,boat,lamp,portLight} from './parts.js'
 import {gunSide} from './fit.js'
 
 /** The part of an outline between two places. */
@@ -24,7 +24,24 @@ export function tracer({x:x0,k,base,skew=0,up=k},{paint,ship}){
     return part(id,area(p,f,{w}),dark?area(p,'#0d1a24',{w:0,o:dark}):'',round?[strip(0,.1,'#0d1a24',.2),strip(.1,.24,'#0d1a24',.09),strip(.62,.82,'#fff',.2),strip(.92,1,'#0d1a24',.1)]:'')
   }
   const lines=(id,lists,o={})=>part(id,many(lists.map(open),{w:.28,c:DIM,...o}))
-  const ports=(id,y,xs,r=.19)=>part(id,xs.map(x=>ring(...q(x,y),r,{f:GLASS,w:.22})))
+  // Adjacent strips of the traced elevation can repeat their end opening. Keep the
+  // first centre in ship coordinates, even if the second scan has a different skew.
+  const seen=new Map()
+  const ports=(id,y,xs,r=.19)=>{
+    const earlier=seen.get(id)||[],row=[]
+    for(const x of xs){
+      const [a,z]=q(x,y)
+      if(earlier.some(([u,v,r0])=>Math.abs(u-a)<r+r0&&Math.hypot(u-a,v-z)<r+r0)||row.some(([u,v])=>a===u&&z===v))continue
+      row.push([a,z,r])
+    }
+    earlier.push(...row)
+    seen.set(id,earlier)
+    // Keep distinct, tightly spaced centres within one row, reducing only a rim that would overlap.
+    return part(id,row.map(([a,z],i)=>{
+      const gap=Math.min(...row.map(([u,v],j)=>i===j?Infinity:Math.hypot(a-u,z-v)))
+      return portLight(a,z,Math.min(r,gap/2))
+    }))
+  }
   /** Doors by the middle of their sill. */
   const doors=(id,list,wide=.75,high=1.75)=>part(id,list.map(([x,y])=>{const [a,z]=q(x,y),h=wide/2;return area([[a-h,z+.2],[a-h+.15,z],[a+h-.15,z],[a+h,z+.2],[a+h,z+high-.2],[a+h-.15,z+high],[a-h+.15,z+high],[a-h,z+high-.2]],PALE,{w:.32})}))
   /** Windows between two places, all in one row. */

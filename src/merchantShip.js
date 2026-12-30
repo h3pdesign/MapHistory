@@ -3,7 +3,7 @@
 // Loaded only where such a model is shown, see src/shipStage.js. Places and heights as in src/missileShip.js.
 import {craft} from './steelShip.js'
 import './missileShip.js'
-import {craftFittings,darkTone} from './craftFittings.js'
+import {craftFittings,hullLight,darkTone} from './craftFittings.js'
 import {lettering} from './shipOutfit.js'
 const mix=(a,b,k)=>a+(b-a)*k,noise=x=>{const v=Math.sin(x*127.1)*43758.5;return v-Math.floor(v)}
 const boxTones=[[.33,.05,.035],[.05,.12,.27],[.4,.17,.03],[.42,.42,.4],[.05,.2,.12],[.2,.2,.21],[.18,.05,.04],[.08,.27,.4],[.36,.29,.12]]
@@ -54,7 +54,14 @@ craft.merchant=(kit,c,detail)=>{
   for(const [p,y,h,half,reach,colour] of c.gantries||[]){const x=X(p);steel(()=>{for(const f of [3.4,-3.4])for(const s of [1,-1]){spar([x+f,y+.8,s*half],[x+f*.55,y+h,s*half],.42,.34,8);box(x+f,y,s*half,1.5,.9,.9);spar([x+f,y+h*.45,s*half],[x-f,y+h*.45,s*half],.16,.16,6)}
     for(const f of [1.9,-1.9]){box(x+f,y+h,0,.5,1.3,(half+reach)*2);for(let i=0;i<(half+reach)/1.6;i++)for(const s of [1,-1])spar([x+f,y+h+1.3,s*i*1.6],[x+f,y+h+2.6,s*(i+.5)*1.6],.08,.08,4)}for(const f of [1.9,-1.9])box(x+f,y+h+2.55,0,.3,.3,(half+reach)*2);for(const s of [1,-1])box(x,y+h+.1,s*(half+reach-.3),4.2,.9,.4);box(x,y+h+1.35,half*.3,4,1.8,2.6,.2)},colour)}
   // Rows of scuttles or windows on the side: [from p, to p, height, distance, breadth, height of the opening]
-  for(const [p,q,y,step,w=.45,h=.45] of c.ports||[])using({kind:0,colour:[.03,.04,.045]},()=>{for(const s of [1,-1])for(let x=X(p);x>X(q);x-=step){const k=.5-x/L,a=skin(k+w/2/L,y,s),b=skin(k-w/2/L,y,s),u=.06*s;if(h>.6||!fine)face([[a[0],y-h/2,a[2]+u],[b[0],y-h/2,b[2]+u],[b[0],y+h/2,b[2]+u],[a[0],y+h/2,a[2]+u]],null,[0,0,s]);else{const m=[(a[0]+b[0])/2,y,(a[2]+b[2])/2+u];face(Array.from({length:8},(_,i)=>[m[0]+w/2*Math.cos(i*Math.PI/4),y+h/2*Math.sin(i*Math.PI/4),m[2]]),null,[0,0,s])}}})
+  for(const [p,q,y,step,w=.30,h=w] of c.ports||[])for(const s of [1,-1])for(let f=p;f<q;f+=step/L){
+    if(y-h/2<=0||y+h/2>deck(f))continue
+    if(h===w&&h<=.6)hullLight(kit,skin,f,y,s,L,w/2,fine?shade(.8):null)
+    else using({kind:0,colour:[.03,.04,.045]},()=>face([[1,-1],[-1,-1],[-1,1],[1,1]].map(([i,j])=>{
+      const [x,t,z]=skin(f+i*w/(2*L),y+j*h/2,s)
+      return [x,t,z+.018*s]
+    }),null,[0,0,s]))
+  }
   // Letters on the side: [text, p of the middle, height of the foot, height of the letters, colour]
   if(fine||detail>1)for(const entry of c.letters||[])lettering(kit,skin,L,...entry)
   // Lifeboats that slide off the stern: [p, z, foot of the ramp, length]

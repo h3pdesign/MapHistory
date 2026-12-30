@@ -1,5 +1,5 @@
 /** Words of the page on the Arizona, always as [English, German]. */
-import {common,p,proofs,sheets as all} from '../steel/words.js'
+import {common,p,tracedPorts,proofs,sheets as all} from '../steel/words.js'
 export {proofs}
 export const sheets=all
 export const sources={
@@ -22,7 +22,7 @@ export const notes={
   enlarged:['Cut through turret 2 down to the shells and the powder. Beside it, each at its own scale and with a man of 1.75 m: a shell, a charge in bags, a seaplane, a propeller and the rudder.','Schnitt durch Turm 2 bis hinunter zu Granaten und Pulver. Daneben, jeweils in eigenem Maßstab und mit einem Mann von 1,75 m: eine Granate, eine Ladung in Beuteln, ein Wasserflugzeug, eine Schraube und das Ruder.']
 }
 export const parts={...common,
-  ports:p('plan','yard',['Portholes','Bullaugen'],['They stand where the plan has them.','Sie stehen, wo der Plan sie zeigt.']),
+  ports:tracedPorts,
   catapult:p('plan','yard data',['Catapults','Katapulte'],['Two of them, one on the roof of turret 3 and one on the quarterdeck. They threw the seaplanes into the air.','Zwei Stück, eines auf der Decke von Turm 3 und eines auf dem Achterdeck. Sie schleuderten die Wasserflugzeuge in die Luft.']),
   masts:p('plan','yard',['Masts on three legs','Dreibeinmasten'],['The refit put them in place of the lattice masts. The mainmast ends 44.2 m above the water, the foremast 40.4 m.','Beim Umbau ersetzten sie die Gittermasten. Der Großmast endet 44,2 m über dem Wasser, der Fockmast 40,4 m.'],107),
   turret:p('plan','yard data gun',['14-inch turret','35,6-cm-Turm'],['Four turrets with three guns each. One weighs about 730 tonnes and turns 1.7 degrees a second. The face is 457 mm thick, the roof 127 mm.','Vier Türme mit je drei Geschützen. Einer wiegt rund 730 Tonnen und dreht 1,7 Grad in der Sekunde. Die Stirn ist 457 mm dick, die Decke 127 mm.'],58),
