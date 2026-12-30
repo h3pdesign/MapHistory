@@ -1052,7 +1052,8 @@ function scene({city,items,town,buffer,host,names,year,show,from,stand,turned}){
       }else if(item.bridge)part(item,list=>{for(const way of town?spans(item.ways):item.ways)item.top=(city.crossings?.[item.name[0]]?.(list,way,lift,land.at,y0)??bridge(list,way,lift,land.at,item.name[0]==='Pons Sublicius',town?7.5:4.2,city.refuges?.test(item.name[0])))+2;const ruler=city.riders?.[item.name[0]];if(ruler?.[0]<=y0){const [,lon,lat,tall,turn]=ruler,[x,z]=place(lon,lat),a=turn*Math.PI/180;rider(list,{x,z,ux:-Math.cos(a),uz:-Math.sin(a)},item.top-2,tall,land.at(x,z)-3)}if(city.housed?.[item.name[0]]>=y0)onBridge(list,spans(item.ways),item.top-1.5)})
     }
 
-    if(river)for(const [first,a,b] of city.quays||[])if(first<=y0)shapes.quay(mesh,bank(place(...a),b&&place(...b)),lift,land.at)
+    if(river)for(const [first,a,b,top] of city.quays||[])if(first<=y0)shapes.quay(mesh,bank(place(...a),b&&place(...b)),lift,land.at,top)
+    if(river)for(const [first,...at] of city.stages||[])if(first<=y0)shapes.stage(mesh,ringsOf(river)[0],place(...at),lift,land.at)
 
     /* Houses, first as a map of what is free. */
     const {kind:style,share,tall:high,sizes,gap}=city.houses(y0),[cx,cz]=heart

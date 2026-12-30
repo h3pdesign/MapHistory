@@ -2,6 +2,7 @@ import {saxon} from './saxonModels.js'
 import {augustus} from './augustus.js'
 import {saxonHouse} from './saxonHouses.js'
 import {greatGarden} from './greatGarden.js'
+import {elbeGround,elbeQuay,landingStage} from './elbe.js'
 
 // Dresden from the years after the Seven Years' War back to 1750, and on to the last year before the raids of 13 to 15 February
 // 1945; it opens around 1930. See src/rome3d.js and src/paris3d.js for what each entry means. The outlines and years come from
@@ -12,6 +13,7 @@ import {greatGarden} from './greatGarden.js'
 //   paved   ground of streets and squares: first and last year, colour, outline, and whether it hides the ways of the plan
 //   roofed  kinds of models whose roof rises from every edge of the outline
 //   common  the models of unnamed buildings, by the kind of the plan
+//   stages  landing stages of the steamers: first year and place
 //   turn    direction of a building or of its choir, clockwise from north, for src/saxonModels.js; at is its middle
 const known={
   frauenkirche:['Frauenkirche Dresden','https://www.frauenkirche-dresden.de/statistical-data'],
@@ -20,13 +22,16 @@ const known={
   hall:['Landeshauptstadt Dresden','https://www.dresden.de/media/pdf/presseamt/rathausturm_dt.pdf']
 }
 const tile={roof:'tile'},copper={roof:'copper'},gothic=(turn,ridge,towers,more)=>({turn,ridge,towers,...more}),round=(turn,ridge,towers,more)=>({turn,ridge,towers,round:true,...more})
+const quays=[[1857,[13.7304,51.0608],[13.7362,51.0557],110.9],[1857,[13.7364,51.0556],[13.7540,51.0562],107.9]]
 export const dresden3d={
-  id:'dresden',name:['Dresden','Dresden'],span:[1750,1944],usual:1930,shapes:{...saxon,garden:greatGarden},town:true,timed:true,fields:true,labels:'light',
+  id:'dresden',name:['Dresden','Dresden'],span:[1750,1944],usual:1930,shapes:{...saxon,garden:greatGarden,quay:elbeQuay,stage:landingStage},town:true,timed:true,fields:true,labels:'light',
   ground:{file:'plans/dresden.dem',west:13.695,south:51.028,east:13.785,north:51.078,nx:394,ny:348,far:{cells:72,reach:110}},
-  river:104.5,water:'',waterName:['Elbe','Elbe'],waterAt:[13.7480,51.0547],beyond:'plans/dresden-river',heart:[13.7390,51.0515],country:'#a9ad6c',haze:'#d3d8c8',fog:[4500,26000],
-  // The permanent quay below Brühl’s Terrace follows the southern bank.
-  quays:[[1857,[13.7389,51.0543],[13.7476,51.0535]]],
-  riverRank:0,bankWidth:3,
+  river:104.5,water:'Elbe',waterName:['Elbe','Elbe'],waterAt:[13.7480,51.0547],beyond:'plans/dresden-river',heart:[13.7390,51.0515],country:'#a9ad6c',haze:'#d3d8c8',fog:[4500,26000],
+  // The quays: the high one of the customs yard, and the lower one from Theaterplatz past Brühl’s Terrace. The last number is the height of
+  // its top in the survey.
+  quays,form:o=>elbeGround(o,{level:104.5,quays}),riverRank:0,bankWidth:4,
+  // Those that the map of 1938 marks (D.A.).
+  stages:[[1857,13.7424,51.0538],[1857,13.7594,51.0600],[1857,13.7652,51.0615],[1857,13.7739,51.0640],[1857,13.7221,51.0721],[1857,13.6998,51.0695]],
   crossings:{'Augustus Bridge':(m,way,river,ground,year)=>augustus(m,way,river,ground,year,year<1850||year>=1910&&year<1925?'sandstone':'sooty')},
   bridges:'^(Augustus|Marien|Albert|Carola) Bridge',
   gates:/(Tor|Seetor|Black Gate)( \(|$)/,squareGates:true,groves:/friedhof|burial ground|cemetery/i,
@@ -123,18 +128,20 @@ export const dresden3d={
     'Palais Moszczyńska':['house',14],'Narrenhäusel':['house',14,null,tile]
   },
   about:[`<h2>What is known, what is rebuilt</h2>
-    <p><b>Streets, river and landmarks</b> stand on the lines of the city plan. Buildings that still stand, or stand again, have their outline of today. Those that are gone were placed after old plans, to about 30 metres. The great buildings are drawn by hand after ground plans, today’s survey and photographs, but simplified: windows, figures and dormers follow the kind of the building, not a count. A card names the source of a height; heights without one are estimates.</p>
+    <p><b>Streets and landmarks</b> stand on the lines of the city plan. Buildings that still stand, or stand again, have their outline of today. Those that are gone were placed after old plans, to about 30 metres. The great buildings are drawn by hand after ground plans, today’s survey and photographs, but simplified: windows, figures and dormers follow the kind of the building, not a count. A card names the source of a height; heights without one are estimates.</p>
     <p><b>Houses up to 1944</b> follow the official map 1:25,000 of 1938, which draws every closed block and every single house. Houses that still stand have the outline, eaves and roof measured today. Where a block burned in February 1945, its edge and its streets are known; how it was divided into houses, and how high they were, is derived. The button “Which houses are known?” colours each house by this.</p>
     <p><b>Before about 1850</b> the suburbs stand on the ground that the Saxon survey of about 1781 (Meilenblätter) shows as built on. The blocks inside the old walls are those of 1938 in all years, so streets widened later, such as that to Pirnaischer Platz, already show too wide. In which year a house came is a guess; the plan only says when the city reached a place.</p>
     <p><b>In the Great Garden</b> the palace, pavilions and statues are drawn by hand as they stand today; trees and paths are those of today, so in earlier years they are only likely.</p>
     <p><b>Other trees, fields, people and the soot on the sandstone are invented.</b> Until 1820 the ramparts are shown as they were about 1781.</p>
+    <p><b>The Elbe</b> has the banks of the official map of 1938 and the quays the height measured today; their stairs are placed freely. Until 1856 it is as wide as the survey of about 1781 suggests, but how much wider is estimated, and so is the year of the change, which came step by step.</p>
     <p><b>Ground:</b> today’s surface without buildings, so later embankments can show.</p>`,
     `<h2>Was bekannt ist, was ergänzt ist</h2>
-    <p><b>Straßen, Fluss und Wahrzeichen</b> stehen auf den Linien des Stadtplans. Gebäude, die noch oder wieder stehen, haben ihren heutigen Umriss. Verschwundene sind nach alten Plänen auf etwa 30 Meter genau platziert. Die großen Bauten sind nach Grundrissen, heutiger Vermessung und Fotografien von Hand gezeichnet, aber vereinfacht: Fenster, Figuren und Gauben folgen der Art des Gebäudes und sind nicht abgezählt. Die Karte eines Bauwerks nennt die Quelle seiner Höhe; Höhen ohne Quelle sind geschätzt.</p>
+    <p><b>Straßen und Wahrzeichen</b> stehen auf den Linien des Stadtplans. Gebäude, die noch oder wieder stehen, haben ihren heutigen Umriss. Verschwundene sind nach alten Plänen auf etwa 30 Meter genau platziert. Die großen Bauten sind nach Grundrissen, heutiger Vermessung und Fotografien von Hand gezeichnet, aber vereinfacht: Fenster, Figuren und Gauben folgen der Art des Gebäudes und sind nicht abgezählt. Die Karte eines Bauwerks nennt die Quelle seiner Höhe; Höhen ohne Quelle sind geschätzt.</p>
     <p><b>Häuser bis 1944</b> folgen dem Messtischblatt 1:25.000 von 1938, das jeden geschlossenen Block und jedes einzelne Haus zeigt. Häuser, die noch stehen, haben Umriss, Traufe und Dach der heutigen Vermessung. Wo ein Block im Februar 1945 verbrannte, sind sein Rand und seine Straßen bekannt; seine Teilung in Häuser und deren Höhe sind abgeleitet. Der Knopf „Welche Häuser sind belegt?“ färbt jedes Haus danach.</p>
     <p><b>Vor etwa 1850</b> stehen die Vorstädte auf dem Grund, den die sächsischen Meilenblätter um 1781 als bebaut zeigen. Die Blöcke innerhalb der alten Mauern sind in allen Jahren die von 1938; später verbreiterte Straßen wie die zum Pirnaischen Platz erscheinen also zu früh so breit. In welchem Jahr ein Haus entstand, ist geschätzt; der Plan sagt nur, wann die Stadt einen Ort erreichte.</p>
     <p><b>Im Großen Garten</b> sind Palais, Pavillons und Statuen nach ihrem heutigen Stand von Hand gezeichnet; Bäume und Wege sind die von heute, für frühere Jahre also nur wahrscheinlich.</p>
     <p><b>Andere Bäume, Felder, Menschen und der Ruß auf dem Sandstein sind erfunden.</b> Die Wälle erscheinen bis 1820 so, wie sie um 1781 waren.</p>
+    <p><b>Die Elbe</b> hat die Ufer der amtlichen Karte von 1938, die Kais ihre heute vermessene Höhe; ihre Treppen sind frei gesetzt. Bis 1856 ist sie so breit, wie es die Aufnahme um 1781 nahelegt; wie viel breiter, ist geschätzt, ebenso das Jahr des Wechsels, der in Schritten kam.</p>
     <p><b>Gelände:</b> die heutige Oberfläche ohne Gebäude, spätere Aufschüttungen können also sichtbar sein.</p>`],
   sources:[['GeoSN: Messtischblatt 4948, 1938; 3D-Stadtmodell LoD2, dl-de/by-2-0, changed','https://www.landesvermessung.sachsen.de/'],['Sächsische Meilenblätter, HTW Dresden','https://kosm.geoinformation.htw-dresden.de/'],['Overture Maps','https://docs.overturemaps.org/attribution/'],known.frauenkirche,known.views]
 }
