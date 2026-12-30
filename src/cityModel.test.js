@@ -186,12 +186,29 @@ test('Paris from 1889 to today has its tower, monuments and houses',async()=>{
 test('Dresden in 3D has its monuments, houses and ground',async()=>{
   const {town,houses,trees,at}=await timedCity(dresden3d,[1755,1930])
   const quay=new Mesh()
-  dresden3d.shapes.quay(quay,[[0,0],[20,5],[40,5]],dresden3d.river,()=>110)
+  dresden3d.shapes.quay(quay,[[0,0],[20,5],[40,5]],dresden3d.river,()=>110,108)
   assert.ok(quay.size>0)
   assert.ok(at(1755)>5000&&at(1880)>at(1800)&&at(1930)>18000&&trees.length>10000)
   // Most houses have their place from the map of 1938, see timedCity for the rest.
   assert.ok(houses.filter(h=>h.last===Infinity&&h.sure<3).length>30000)
   assert.ok(town.blocks.length>500&&town.blocks.every(([first,...rings])=>first>=1700&&rings.length&&rings.every(r=>r.length>5&&r.length%2===0)))
+})
+test('The Elbe in Dresden has a wide and a narrow bed, and flat quays beside it',async()=>{
+  const {items}=JSON.parse(await open('plans/dresden-town.json')),{ground,river:level,quays,stages}=dresden3d,{nx,ny}=ground,data=await open(ground.file)
+  const k=111195*Math.cos((ground.south+ground.north)/360*Math.PI),place=(lon,lat)=>[(lon-(ground.west+ground.east)/2)*k,((ground.south+ground.north)/2-lat)*111195],[x1,z1]=place(ground.east,ground.south),dx=2*x1/(nx-1),dz=2*z1/(ny-1)
+  const size=ring=>Math.abs(ring.reduce((sum,[x,z],i)=>{const [a,b]=ring[(i+1)%ring.length];return sum+x*b-a*z},0)/2)
+  const beds=[1855,1930].map(year=>{
+    const now=items.filter(i=>i[5]==='Elbe'&&(i[2]??-1e4)<=year&&(i[3]??1e4)>=year);assert.equal(now.length,1)
+    let lon=0,lat=0;const ring=[],numbers=now[0][10][0];for(let i=0;i<numbers.length;i+=2)ring.push(place((lon+=numbers[i])/1e6,(lat+=numbers[i+1])/1e6))
+    const heights=Float32Array.from({length:nx*ny},(_,i)=>data.readInt16LE(2*i)/10),cover=dresden3d.form({heights,nx,ny,dx,dz,x1,z1,place,year,river:{parts:[{ring,holes:[]}]}})
+    // The water lies level.
+    for(let j=0;j<ny;j+=7)for(let i=0;i<nx;i+=7)if(inside(ring,i*dx-x1,j*dz-z1))assert.equal(heights[j*nx+i],level)
+    return {ring,cover}
+  })
+  assert.ok(size(beds[0].ring)>size(beds[1].ring)*1.2)
+  const [x,z]=place(13.7424,51.0535)
+  assert.equal(beds[0].cover(x,z),undefined);assert.equal(beds[1].cover(x,z),quays[1][3]);assert.equal(beds[1].cover(...place(13.7424,51.0560)),undefined)
+  for(const [,...at] of stages)assert.ok(Math.min(...beds[1].ring.map(p=>Math.hypot(p[0]-place(...at)[0],p[1]-place(...at)[1])))<45,at.join())
 })
 test('Berlin in 3D has its monuments, houses and ground, and grows from the fortress to the city of tenements',async()=>{
   const {houses,trees,at}=await timedCity(berlin3d,[1695,1800,1908,1935],{height:115}),plan=JSON.parse(await open('plans/berlin.json')).items
