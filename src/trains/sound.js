@@ -1,5 +1,5 @@
 import {TAU,rate,clamp,mix,dice,low,high,band,noise,add,each,level,knock,tone} from '../soundTools.js'
-import {has,lay,loopOf,strike} from '../recorded.js'
+import {has,hornFile,lay,loopOf,strike} from '../recorded.js'
 import {recordings} from '../recordings.js'
 
 // The sound of trains, worked out from the data in src/motors.js like that of all other engines: the beats of the steam in the chimney, the clank of the rods,
@@ -53,6 +53,12 @@ export function wheels({pace,joints},name){
 }
 /** Electric motors: hz is that of the wire, 0 for direct current, whine the tone of motors and gears at speed. */
 function motors({hz,whine,rods},run,name){
+  const real=run?loopOf('electric',name,clamp((whine/420)**.4,.8,1.25)):loopOf('electric-idle',name)
+  if(real){
+    // The tone of its own motors and the beat of its rods stay, softly.
+    if(run){tone(real,whine,.03,[1,.4,.2]);if(rods){const n=real.length,knocks=new Float32Array(n),beats=Math.round(n/rate*5),roll=dice(name+'rods');for(let i=0;i<beats;i++)knock(knocks,i*n/rate/beats+roll()*.004,760+(i%2)*260,.008,.7+roll()*.4,{hiss:.4,roll});add(real,level(knocks),.25)}}
+    return level(real)
+  }
   const roll=dice(name+'hum'),n=rate*4,d=low(noise(n,roll),run?700:420),fan=band(noise(n,roll),run?520:380,.7)
   level(d,.1);add(d,level(fan),run?.4:.55)
   if(hz)tone(d,hz*2,.1,[1,.9,.55,.4,.25,.2,.1,.1])
@@ -70,7 +76,11 @@ export function railLoops(m,name,put){
 /** Whistle or horn before the start. cry is a list of tones in hertz that sound together; a list in the list sounds after the one before. */
 export function cryOf(m,name){
   if(!m.cry)return
-  const file=m.power==='steam'?'whistle':'air-horn',first=[m.cry].flat(2)[0]
+  const file=m.power==='steam'?'whistle':hornFile(m.cry),first=[m.cry].flat(2)[0]
+  if(has(file)&&file==='horn'){
+    const d=new Float32Array(rate*2.2|0);let t=0
+    m.cry.forEach(([hz],i)=>{const long=i?.95:.6;lay(d,file,t,1,{seed:i,tune:hz/recordings[file].hz,long});t+=long-.05});return strike(d,.16)
+  }
   if(has(file)){
     const tune=clamp(first/recordings[file].hz,.7,1.45),d=new Float32Array(Math.ceil(rate*4.5/Math.max(1,tune)))
     lay(d,file,0,1,{seed:dice(name)()*9,tune});return strike(d,.16)

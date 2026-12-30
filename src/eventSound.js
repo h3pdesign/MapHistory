@@ -75,7 +75,8 @@ const makers={
   },
   rocket({howl,size,black},roll){
     const d=new Float32Array(rate*6),end=3.1
-    rush(d,.05,end,t=>mix(black?900:1500,500,t/end),t=>1.5*Math.min(1,t*12)*Math.exp(-t*(black?.35:.8)),roll,1);if(black)each(d,p=>.7+.3*Math.sin(p*230)*Math.sin(p*91))
+    const real=lay(d,'rocket-by',.05,1.6,{seed:roll()*99,tune:black?.85:1.1,long:end+.4})
+    rush(d,.05,end,t=>mix(black?900:1500,500,t/end),t=>(real?.35:1.5)*Math.min(1,t*12)*Math.exp(-t*(black?.35:.8)),roll,1);if(black)each(d,p=>.7+.3*Math.sin(p*230)*Math.sin(p*91))
     if(howl)for(const k of [1,1.5,2.02])whistle(d,.05,end,t=>k*mix(560,300,clamp(t/2.2,0,1))*(1+.02*Math.sin(TAU*11*t)),t=>.5/k*Math.min(1,t*6)*Math.exp(-t*.7))
     blast(d,end,size,roll);return d
   },
