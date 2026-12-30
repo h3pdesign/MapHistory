@@ -121,6 +121,14 @@ final class MotorMaker: @unchecked Sendable {
             }
         }
     }
+    /// A recorded rocket that leaves its rail, or nothing.
+    func rocket(_ seed:Int) async->[Float] {
+        await withCheckedContinuation { done in
+            queue.async { [self] in
+                done.resume(returning:autoreleasepool {load("guns");return samples(script()?.invokeMethod("rocket",withArguments:[seed]))})
+            }
+        }
+    }
     /// The small arms of a year, near and far.
     func rattle(_ year:Int,_ seed:Int) async->[Float] {
         await withCheckedContinuation { done in
