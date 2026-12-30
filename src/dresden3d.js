@@ -31,7 +31,7 @@ export const dresden3d={
   // its top in the survey.
   quays,form:o=>elbeGround(o,{level:104.5,quays}),riverRank:0,bankWidth:4,
   // Those that the map of 1938 marks (D.A.).
-  stages:[[1857,13.7424,51.0538],[1857,13.7594,51.0600],[1857,13.7652,51.0615],[1857,13.7739,51.0640],[1857,13.7221,51.0721],[1857,13.7003,51.0692]],
+  stages:[[1857,13.7424,51.0538],[1857,13.7594,51.0600],[1857,13.7652,51.0615],[1857,13.7739,51.0640],[1857,13.7221,51.0721],[1857,13.6998,51.0695]],
   crossings:{'Augustus Bridge':(m,way,river,ground,year)=>augustus(m,way,river,ground,year,year<1850||year>=1910&&year<1925?'sandstone':'sooty')},
   bridges:'^(Augustus|Marien|Albert|Carola) Bridge',
   gates:/(Tor|Seetor|Black Gate)( \(|$)/,squareGates:true,groves:/friedhof|burial ground|cemetery/i,
