@@ -1,3 +1,4 @@
+import {fetch} from './files.js'
 import {language} from './i18n.js'
 import {openLink} from './links.js'
 import {current,label,publicRoute} from './visits.js'
