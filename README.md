@@ -108,7 +108,7 @@ Orbiseum is an interactive atlas and a set of museums for the browser and Apple 
 | [Battles](https://orbiseum.com/#battlefields) | A table model of each of the 110 battles, with measured hills, tin soldiers and ships |
 | [Castles and palaces](https://orbiseum.com/#castles) | Nearly 300 models on tables in halls by age, and what each part of a castle was for |
 | [Cities in 3D](https://orbiseum.com/#cities) | Great cities from Athens to Berlin as models on tables, each in several years, and old towns of today |
-| [Archaeological sites](https://orbiseum.com/#sites) | Temples, tombs and lost cities from Stonehenge to Angkor, in 3D and as 123 ground plans that grow stage by stage |
+| [Archaeological sites](https://orbiseum.com/#sites) | Temples, tombs and lost cities from Stonehenge to Angkor, in 3D and as 131 ground plans that grow stage by stage |
 | [Egypt](https://orbiseum.com/#egypt) | From [mastaba to pyramid](https://orbiseum.com/#egypt?hall=mastaba) in a drawing to click through, and 16 halls from the first boats on the Nile to the Suez Canal |
 | [Greece and Rome](https://orbiseum.com/#antiquity) | 16 halls from Knossos to Constantine, and 20 inscribed stones drawn letter by letter, translated, with a [guide to reading them](https://orbiseum.com/#antiquity?hall=reading) |
 | [Danish history](https://orbiseum.com/#denmark) | 18 halls from the Ice Age to today with 114 pictures, castles in 3D, maps of the borders and the wars of 1848 and 1864 |
@@ -123,6 +123,8 @@ Orbiseum is an interactive atlas and a set of museums for the browser and Apple 
 | [Biology](https://orbiseum.com/#biology) | Famous animals that walk, swim and fly, the human body, and how a life begins |
 | [Chemistry](https://orbiseum.com/#chemistry) | All 118 elements in 3D, a laboratory, and a table to combine them |
 | [Old maps](https://orbiseum.com/#maps?all) | Old maps framed in halls, each to lay over the terrain in 3D |
+
+The [museum newspaper](https://orbiseum.com/#newspaper) prints the history of [this day](https://orbiseum.com/#newspaper) and [this week](https://orbiseum.com/#newspaper?week) in the look of the age most of its events come from ([how it is made](docs/event-database.md#museum-newspaper)).
 
 Visitors can [request an exhibit](https://orbiseum.com/#request) and see how many others want the same, see [requests](docs/requests.md). They can also [report an error](https://orbiseum.com/#report) from every page, see [error reports](docs/error-reports.md).
 
