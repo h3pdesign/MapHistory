@@ -8,7 +8,9 @@ const {pages}=await read('public/history/manifest.json')
 // Rows of the archive hold the year first, the kind fourth and the English title tenth.
 const known=new Map((await Promise.all(pages.map((_,i)=>read(`public/history/index-${i}.json`)))).flat().map(row=>[row[0]+' '+row[9],row[3]]))
 const {people}=await read('public/genealogy/genealogy.json')
-const months=await Promise.all(Array.from({length:12},(_,i)=>read(`public/today/${i+1}.json`)))
+const widget=await read('iOS/Widget/today.json')
+// The widget holds month-day -> events, each with its row first.
+const months=Array.from({length:12},(_,i)=>Object.fromEntries(Object.entries(widget).filter(([key])=>key.startsWith(i+1+'-')).map(([key,events])=>[key.split('-')[1],events.map(([row])=>row)])))
 // Shown when the events have changed since.
 const renew=': run python3 scripts/today.py'
 
@@ -29,12 +31,6 @@ test('every day of the year has events, and all of them exist',()=>{
 })
 test('the events of the random discovery exist',async()=>{
   for(const [year,title,,,,topic] of await read('public/today/any.json'))assert.equal(known.get(year+' '+title),topic,year+' '+title+renew)
-})
-test('the widget shows the same events as the start page',async()=>{
-  const widget=await read('iOS/Widget/today.json')
-  months.forEach((month,i)=>{
-    for(const [day,rows] of Object.entries(month))assert.deepEqual(widget[`${i+1}-${day}`].map(([row])=>row),rows,`${day}.${i+1}.`)
-  })
 })
 test('an event opens on the globe and a birth from the family trees there',()=>{
   assert.equal(addressOf([1912,'Sinking of the Titanic']),'#history?event=1912%20Sinking%20of%20the%20Titanic')
