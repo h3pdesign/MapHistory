@@ -1,0 +1,4 @@
+# Events of other files that happened at a castle of Lower Saxony or Schleswig-Holstein. Format: data/castle-ties.txt.
+wolfenbuettel 1641 Battle of Wolfenbüttel
+wolfenbuettel 1774 Lessing publishes the Fragments
+wolfenbuettel 1779 Lessing’s Nathan the Wise
