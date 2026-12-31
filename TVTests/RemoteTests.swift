@@ -2858,18 +2858,18 @@ final class RemoteTests: XCTestCase {
         focus(all,.down,in:app)
         snapshot("Groups of models")
         remote.press(.select)
-        let plane=app.buttons.matching(NSPredicate(format:"identifier CONTAINS 'raids=lancaster'")).firstMatch
+        let plane=app.buttons.matching(NSPredicate(format:"identifier CONTAINS 'air-eindecker'")).firstMatch
         XCTAssertTrue(plane.waitForExistence(timeout:10))
         sleep(1)
         XCTAssertTrue(plane.hasFocus,"The first of the group does not have the focus")
         XCTAssertGreaterThan(plane.frame.minY,app.frame.height*0.1,"The first of the group is above the page")
         remote.press(.select)
-        XCTAssertTrue(app.staticTexts["Avro Lancaster"].firstMatch.waitForExistence(timeout:20))
+        XCTAssertTrue(app.staticTexts.matching(NSPredicate(format:"label CONTAINS 'Fokker E.III'")).firstMatch.waitForExistence(timeout:20))
         sleep(4)
         snapshot("An aircraft from the overview")
-        // Back leads by way of the list of aircraft.
+        // Back leads by way of the register.
         remote.press(.menu)
-        XCTAssertTrue(app.buttons["plane lancaster"].waitForExistence(timeout:15))
+        XCTAssertTrue(app.staticTexts["Ships, aircraft and armies"].waitForExistence(timeout:15))
         remote.press(.menu)
         XCTAssertTrue(plane.waitForExistence(timeout:15))
         remote.press(.menu)
