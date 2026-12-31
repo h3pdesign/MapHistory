@@ -99,6 +99,7 @@ To add or replace one, put a line into `sources` and `plan` of the script, run i
 | `rotor` | Helicopter | [USC Optical Sound Effects Library](https://archive.org/details/Red_Library_Aircraft_Misc) | [CC0](https://creativecommons.org/publicdomain/zero/1.0/) |
 | `paddle` | Paddle-wheel boat | [USC Optical Sound Effects Library](https://archive.org/details/GOLD_TAPE_22_Boats) | [CC0](https://creativecommons.org/publicdomain/zero/1.0/) |
 | `steamship` | Steam barge | [USC Optical Sound Effects Library](https://archive.org/details/GOLD_TAPE_22_Boats) | [CC0](https://creativecommons.org/publicdomain/zero/1.0/) |
+| `steam-engine` | Engine room of the steam tug Rex of 1902, half speed | [Torsten Nilsson, Work With Sounds](https://commons.wikimedia.org/wiki/File:WWS_Halfspeed.ogg) | [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) |
 | `turbine` | Generator building | [USC Optical Sound Effects Library](https://archive.org/details/SSE_Library_MACHINES) | [CC0](https://creativecommons.org/publicdomain/zero/1.0/) |
 | `wake` | Water at the bow of a boat | [USC Optical Sound Effects Library](https://archive.org/details/SSE_Library_BOATS) | [CC0](https://creativecommons.org/publicdomain/zero/1.0/) |
 | `sea` | Ocean waves | [USC Optical Sound Effects Library](https://archive.org/details/Red_Library_Water_2) | [CC0](https://creativecommons.org/publicdomain/zero/1.0/) |
@@ -138,6 +139,7 @@ To add or replace one, put a line into `sources` and `plan` of the script, run i
 | Jaguar E-Type | [A Jaguar D-Type of 1956, a racing car with the same kind of engine](https://commons.wikimedia.org/wiki/File:Jaguar_D-Type_Long_Nose_%281956%29.ogg) | Edvvc | [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/) |
 | Ferrari 250 GTO | [A Ferrari 250 GT SWB “Breadvan” of 1961, with the same kind of engine](https://commons.wikimedia.org/wiki/File:Ferrari_250_GT_SWB_Breadvan_%281961%29.ogg) | Edvvc | [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/) |
 | Ford Mustang | [An AC Cobra of 1964, with a Ford V8 of the same family](https://commons.wikimedia.org/wiki/File:AC_Cobra_%281964%29.ogg) | Edvvc | [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/) |
+| Citroën 2CV | [A 2CV6 Charleston of 1987](https://commons.wikimedia.org/wiki/File:WWS_CITROEN2CV6Charlestonengine.ogg) | Work With Sounds, Technical Museum of Slovenia | [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) |
 | Nissan Fairlady 240ZG | [A Datsun 240Z, the export version](https://commons.wikimedia.org/wiki/File:Datsun_240Z_-_engine_and_exhaust_sound_%28YouTube_onKs-1u-Aeo%29.opus) | Played N Faved | [CC BY](https://creativecommons.org/licenses/by/3.0/) |
 | Nissan Skyline GT-R R32 | [A Skyline GT-R R34, the later sister, through its gears](https://commons.wikimedia.org/wiki/File:Nissan_Skyline_-_engine_and_exhaust_sound_%28YouTube_96H5NNx74rQ%29.opus) | D9 x | [CC BY](https://creativecommons.org/licenses/by/3.0/) |
 | Porsche 911 | [A Porsche 911 R of 1967, the light racing version](https://commons.wikimedia.org/wiki/File:Porsche_911R_%281967%29.ogg) | Edvvc | [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/) |

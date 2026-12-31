@@ -148,9 +148,10 @@ export function engineLoop(m,e,rpm,load,name){
   const firing=e.cylinders*rpm/(e.two?60:120)
   return loopOf(pick,name+e.id+load,clamp(firing/recordings[pick].hz,.7,1.65))
 }
-const steamPlant=plant=>plant==='side'?'paddle':/simple|triple|mixed|unknown/.test(plant)?'steamship':'turbine'
+// Of the two engines with pistons, the one with the nearer number of turns.
+const steamPlant=({plant,rpm})=>plant==='side'?'paddle':!/simple|triple|mixed|unknown/.test(plant)?'turbine':rpm<110?'steam-engine':'steamship'
 export function steamLoop(m,rpm,load,name){
-  const pick=steamPlant(m.plant)
+  const pick=steamPlant(m)
   return loopOf(pick,name+load,clamp(rpm/(recordings[pick]?.rpm||rpm),.75,1.35)*(load?1:.85))
 }
 /** The recording for the horn of a train without steam: one for two tones that follow each other, one for a chord. A high single tone is a whistle. */
@@ -164,7 +165,7 @@ export function needs(m){
   if(m.at==='rail'||m.drive==='rail')want('rails')
   if(m.power==='steam'&&m.drive!=='torpedo')want('chuff','simmer','whistle')
   else if(m.cry)want(hornFile(m.cry))
-  if(m.drive==='steam')want(steamPlant(m.plant),'wake','ship-horn')
+  if(m.drive==='steam')want(steamPlant(m),'wake','ship-horn')
   if(m.horn)want('ship-horn')
   if(m.drive==='jet')want(...m.geared?['gas-turbine']:['jet-idle','jet',m.beat?'rotor':'',m.burn==='rocket'?'rocket':''])
   if(m.power==='electric'&&m.drive==='rail'||m.electric)want('electric','electric-idle')
