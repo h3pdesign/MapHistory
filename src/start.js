@@ -22,6 +22,7 @@ import {startComputers} from './startComputers.js'
 import {exhibits} from './exhibits.js'
 import {benches} from './workshop/list.js'
 import {museums,nextMuseum} from './museums.js'
+import {mapFigure,mapModel} from './startMap.js'
 import {stories} from './stories/index.js'
 import {castles3d,kindOfCastle} from './castles/index.js'
 import {startOrders} from './startOrders.js'
@@ -186,9 +187,11 @@ export function createStart(go){
     cover.querySelector('span').innerHTML=`<strong>${name}</strong> ${t(...text)}`
   }
   const setStages=stages(q('.page'))
-  const houseList=()=>[opener,...museums.filter(m=>m!==opener)].map(({to,image,cover=image,name,text,more},k)=>`<li style="--wide:${share(k,4)};--narrow:${share(k,3)}"><a class="house" href="${to}"><img src="${locate('./'+cover)}" width="1600" height="1000" alt="" loading="lazy" decoding="async"><strong>${t(...name)}</strong><span>${t(...text)}</span></a>
-        <nav aria-label="${t(...name)}">${more.map(([name,to])=>`<a href="${to}">${t(...name)}</a>`).join('')}</nav></li>`).join('')
-  const refreshWelcome=welcome(el)
+  const houseList=()=>[opener,...museums.filter(m=>m!==opener)].map(({id,to,image,cover=image,name,text,more},k)=>{
+    const img=`<img src="${locate('./'+cover)}" width="1600" height="1000" alt="" loading="lazy" decoding="async">`
+    return `<li style="--wide:${share(k,4)};--narrow:${share(k,3)}"><a class="house" href="${to}">${id==='maps'?mapFigure(img):img}<strong>${t(...name)}</strong><span>${t(...text)}</span></a>
+        <nav aria-label="${t(...name)}">${more.map(([name,to])=>`<a href="${to}">${t(...name)}</a>`).join('')}</nav></li>`}).join('')
+  const refreshWelcome=welcome(el),refreshMap=mapModel(el)
   function render(){
     refreshWelcome()
     el.setAttribute('aria-label',t('Start page','Startseite'))
@@ -371,6 +374,7 @@ export function createStart(go){
     runEngines(q('.engines'))
     signFlight()
     setStages()
+    refreshMap()
     el.querySelectorAll('.groupTabs [aria-selected=true]').forEach(reveal)
     if(donations.length)q('.support').innerHTML=`<div><h2>${t('Support Orbiseum','Orbiseum unterstützen')}</h2>
       <p>${t('The website is free and has no ads. If you enjoy it, you can help pay for further work on it.','Die Website ist kostenlos und werbefrei. Wenn sie Ihnen gefällt, können Sie die weitere Arbeit daran unterstützen.')}</p></div>
@@ -437,6 +441,7 @@ export function createStart(go){
     const list=q('.museums ul')
     list.innerHTML=houseList()
     list.scrollLeft=0
+    refreshMap()
   }
   startSearch(q('form'),go)
   // There is nothing behind the start page to return to.

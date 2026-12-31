@@ -10,6 +10,8 @@
 4. **Compare** lays a line over the view, with the chosen sheet on its left and today or another sheet on its right. Drag it, or use the arrow keys. **Through the years** fades from the oldest sheet to today. **Museum of old maps**, at the foot of the list of maps, hangs every sheet in the halls of a museum, one hall for each landscape, century or maker. The panel tells a little about each sheet and has buttons that fly to sights. **Terrain** and **3D models** unfold at the bottom.
 5. Choose **Measure** and click two points for horizontal great-circle distance. Click A or B to clear. Choose **Pin** and click a point, then click the label to rename or delete it.
 
+On the start page the card of the museum shows the Grand Canyon sheet of 1886 as a turning model, with heights enlarged 1.7 times ([startMapModel.js](../src/startMapModel.js)). `node scripts/start-map-model.mjs` writes its heights and its picture again.
+
 Links can open all of this: `#maps?region=helens&map=1958&compare=today`, `#maps?region=canyon&play` and `#maps?all`. `compare` also takes the name of a sheet, such as `1983`.
 
 ## Archaeological records
