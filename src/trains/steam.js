@@ -391,5 +391,197 @@ export const steamers={
     tender(k,{x1:-8,x0:-21.5,y0:1.2,y1:3.95,w:1.55,r:.457,pairs:[[4,[1.6,0,-1.6]],[-4,[1.6,0,-1.6]]],american:true,coalTo:.36,coal:.4,wheel:black});for(const q of flip){k.box([-14.7,2.5,q*1.556],[13,.42,.006],stripe);for(const y of [2.27,2.75])k.box([-14.7,y,q*1.557],[13,.036,.006],gold)}
     Object.assign(k.steam,{chimneys:[[6.05,4.7,.18],[6.65,4.7,.18]],valve:[-4,4.6,0],whistle:[5.2,4.66,.2]})
     k.track(-23,11.2,{gap:.6})
+  },
+  puffingbilly(k){
+    const r=.4955,at=[.955,-.955],y=1.5,R=.6,c=.2285,G=.239,ash=['#6b4b2c','wood'],pivot=[1.12,2.72],long=2.17
+    for(const x of at)k.wheelset(x,r,{spokes:10,tone:iron,rim:dull,weight:0})
+    // Boiler of wrought iron. Fire door and chimney are at the same end, as the flue turns round inside.
+    k.turned([[-1.45,.01],[-1.45,R],[1.45,R],[1.45,.01]],black,{n:36,centre:[0,y,0]});for(let i=0;i<7;i++)k.turned([[-.025,R],[-.025,R+.014],[.025,R+.014],[.025,R]],iron,{n:36,centre:[-1.4+i*.466,y,0]})
+    k.box([1.5,y-.12,.26],[.05,.34,.34],iron);k.tube([[1.4,y+.1,-.24],[1.68,y+.3,-.24],[1.75,y+.7,-.24]],[.2,.2,.18],black,{n:16});k.chimney(1.75,y+.62,4.572,.17,black,'cap');k.steam.chimneys=[[1.75,4.572,.17]]
+    // Five gears in a row pass the turn of the crank on to both axles.
+    for(let i=-2;i<=2;i++)k.moves(d=>new T.Matrix4().makeRotationZ((i%2?1:-1)*d/r+(i%2?Math.PI/18:0)).setPosition(i*.4775,r,0),()=>{k.spun([[-.05,.02],[-.05,G-.015],[.05,G-.015],[.05,.02]],iron,28);for(let j=0;j<18;j++){const a=j/18*Math.PI*2;k.at([Math.cos(a)*G,Math.sin(a)*G,0],[0,0,a],()=>k.box([0,0,0],[.05,.04,.1],iron))}})
+    const Z=k.across+.12,pin=(d,s)=>{const a=-d/r+(s>0?0:Math.PI/2);return [Math.cos(a)*c,r+Math.sin(a)*c]},L=2.2
+    // The great beams swing about the chimney end; the pistons lift their other end.
+    const beam=(d,s)=>{const [px,py]=pin(d,s);let a=Math.PI;for(let i=0;i<6;i++){const x=pivot[0]+Math.cos(a)*long/2,h=py+Math.sqrt(L*L-(px-x)**2);a=Math.PI-Math.asin(Math.max(-1,Math.min(1,(h-pivot[1])/(long/2))))}return a}
+    for(const s of flip){
+      k.moves(d=>new T.Matrix4().makeRotationZ(-d/r+(s>0?0:Math.PI/2)).setPosition(0,r,s*Z),()=>{k.bar([0,0,0],[c,0,0],.05,iron,.05,8);k.spun([[-.06,.01],[-.06,.08],[.06,.08],[.06,.01]],iron,14);k.spun([[-.05,.01],[-.05,.05],[.09,.05],[.09,.01]],steel,14,[c,0,0])})
+      k.moves(d=>new T.Matrix4().makeRotationZ(beam(d,s)).setPosition(pivot[0],pivot[1],s*Z),()=>{k.loft([[0,.06],[long/2,.11],[long,.05]].map(([x,h])=>[[x,-h,-.05],[x,h,-.05],[x,h,.05],[x,-h,.05]]),ash);for(const x of [0,long/2,long])k.spun([[-.08,.01],[-.08,.06],[.08,.06],[.08,.01]],iron,12,[x,0,0])})
+      k.moves(d=>{const [px,py]=pin(d,s),a=beam(d,s),x=pivot[0]+Math.cos(a)*long/2,h=pivot[1]+Math.sin(a)*long/2;return new T.Matrix4().makeRotationZ(Math.atan2(px-x,h-py)).setPosition(px,py,s*Z)},()=>k.bar([0,0,0],[0,L,0],.032,steel,.032,8))
+      const X=pivot[0]-long
+      k.moves(d=>new T.Matrix4().makeTranslation(X,pivot[1]+Math.sin(beam(d,s))*long,s*Z),()=>k.bar([0,0,0],[0,-1.35,0],.026,steel,.026,8))
+      k.vase([[1.0,.02],[1.0,.135],[1.05,.135],[1.06,.12],[2.0,.12],[2.01,.138],[2.08,.138],[2.1,.05],[2.16,.05]],black,[X,0,s*Z],20);k.tube([[X+.1,1.95,s*(Z-.1)],[-.6,2.2,s*.5],[-.2,2.08,s*.2]],[.05,.05,.05],copper,{n:8});k.tube([[X+.12,1.2,s*(Z-.05)],[-.2,1.75,s*(R+.12)],[1.2,1.95,s*(R+.05)],[1.7,2.15,s*.02-.1]],[.055,.055,.055,.055],black,{n:8})
+      for(const o of [0,.32])k.bar([pivot[0]+o*.9,.95,s*(Z+.02)],[pivot[0],pivot[1],s*(Z+.02)],.03,iron,.03,7);k.bar([X+.32,.95,s*(Z+.08)],[X+.32,3.1,s*(Z+.08)],.022,iron,.022,7);k.bar([X-.3,.95,s*(Z+.08)],[X-.3,3.1,s*(Z+.08)],.022,iron,.022,7);k.bar([X-.3,3.1,s*(Z+.08)],[X+.32,3.1,s*(Z+.08)],.022,iron,.022,7)
+      k.box([0,.88,s*.74],[4.2,.2,.14],ash);k.box([0,1,s*.87],[3.6,.04,.42],ash)
+    }
+    for(const e of flip)k.box([e*2.05,.88,0],[.16,.22,1.9],ash);k.bar([pivot[0],pivot[1],-Z-.05],[pivot[0],pivot[1],Z+.05],.035,iron);k.box([-1.95,1.02,0],[.6,.05,1.9],ash)
+    k.vase([[y+R-.05,.13],[y+R+.2,.13],[y+R+.22,.02]],brass,[-.1,0,0],16)
+    // Tender for coal and water, coupled to the chimney end, where the fire is
+    const m=3.28;for(const x of [.55,-.55])k.wheelset(m+x,.38,{spokes:8,tone:iron,rim:dull,weight:0})
+    k.box([m,.86,0],[2.5,.16,1.3],ash);for(const s of flip){k.box([m,1.15,s*.72],[2.4,.4,.05],ash);k.box([m,.7,s*.9],[2,.12,.08],ash)}for(const e of flip)k.box([m+e*1.2,1.15,0],[.05,.4,1.44],ash)
+    k.turned([[-.72,.01],[-.72,.4],[0,.46],[.72,.4],[.72,.01]],ash,{n:26,centre:[m+.35,1.42,0]});for(const x of [-.5,0,.5])k.turned([[-.02,.455-Math.abs(x)*.06],[-.02,.475-Math.abs(x)*.06],[.02,.475-Math.abs(x)*.06],[.02,.455-Math.abs(x)*.06]],iron,{n:26,centre:[m+.35+x,1.42,0]});k.heap(m-1.15,m-.45,.6,1,.3)
+    Object.assign(k.steam,{valve:[-.1,y+R+.22,0],driver:r});k.track(-3,5.6,{gap:.9})
+  },
+  saxonia(k){
+    const green=paint('#24543b'),b={y:1.62,r:.52,front:2.35,smoke:1.75,back:-.55,end:-1.3,R:.52},lag=['#7a4f2b','wood']
+    steam(k,{unit:{at:[1.25,-.3],r:.708,c:.2,spokes:16,tone:red,gear:false},trail:{at:[-1.8],r:.46,spokes:12},boiler:{...b,tone:lag,box:black,band:brass,bands:4,low:.75},chimney:{x:2.05,top:3.95,r:.2,look:[black,'cap',brass]},domes:[[.75,.55,.2,'round',brass]],
+      tones:{main:green,frame:green,wheels:red},buffers:2.48,buffing:{tone:lag,wide:2.2,apart:.78,y:.98},pipes:false,whistle:-.4,rail:false,frame:false,tender:{x1:-2.62,x0:-5.05,y0:1.05,y1:1.75,w:1.05,r:.46,axles:[.7,-.7],coal:.35,low:0,beam:lag,spokes:12}})
+    // High firebox with a round top of copper sheet, outside frame, open place for the driver
+    k.vase([[1.6,.6],[2.2,.6],[2.5,.48],[2.68,.26],[2.74,.01]],copper,[-.95,0,0],32);k.box([-.95,1.3,0],[1.1,1.1,1.15],green)
+    for(const s of flip){k.box([.1,.98,s*1.0],[4.9,.2,.08],green);for(const x of [1.25,-.3,-1.8])k.sheet([[x-.16,.9],[x+.16,.9],[x+.11,x<-1?.36:.6],[x-.11,x<-1?.36:.6]],s*1.0,.07,green);k.box([-.1,1.13,s*.95],[4.7,.04,.5],lag)
+      k.bar([-2.3,1.1,s*1.05],[-2.3,2.05,s*1.05],.02,brass);k.bar([-1.55,1.1,s*1.05],[-1.55,2.05,s*1.05],.02,brass);k.bar([-2.3,2.05,s*1.05],[-1.55,2.05,s*1.05],.02,brass);k.sign(.1,1.62,s*.545,.8,.16,black,brass)}
+    splashers(k,[1.25,-.3],.708,1.13,green,brass,k.across,.2);k.box([-2.05,1.08,0],[1.05,.05,2],lag);k.track(-6.6,3.9,{gap:.85})
+  },
+  general(k){
+    const crimson=paint('#8e2420'),oak=['#7a3f22','wood'],b={y:1.98,r:.58,front:5.1,smoke:4.3,back:.25,end:-.95,R:.68}
+    steam(k,{unit:{at:[1.07,-1.07],r:.762,c:.28,main:0,cyl:{x:4.45,y:.9,r:.25,l:.8,z:1.1},gear:false,spokes:14,chest:'slide',tone:crimson,paint:black},lead:{at:[5.18,3.72],r:.36,spokes:9},boiler:{...b,tone:['#54606a','metal'],box:black,band:brass,bands:4,low:1.05},chimney:{x:4.7,top:4.35,r:.23,look:[black,'balloon']},domes:[[1.45,.85,.3,'bell',brass]],
+      tones:{main:crimson,frame:black,wheels:crimson,cab:oak,roof:black,line:brass},cab:{x0:-2.35,x1:-.9,y0:1.3,y1:3.15,w:1.3,rise:.24,windows:[[-1.25,2.55,.45,.75],[-1.9,2.55,.45,.75]]},board:{y:1.55,w:1.18,inner:.58,x0:-.9,x1:4.85,tone:brass,edge:.05},pipes:false,whistle:-.1,
+      tender:{x1:-2.85,x0:-7.05,y1:1.95,w:1.22,r:.36,pairs:[[1.2,[.7,-.7]],[-1.2,[.7,-.7]]],american:true,tone:paint('#23462f'),coal:0,line:brass,wheel:crimson,frame:crimson}})
+    k.vase([[b.y+.5,.24],[b.y+.95,.22],[b.y+1.08,.02]],crimson,[3.35,0,0]);for(const s of flip)k.bar([2.4,b.y+.55,s*.2],[2.4,b.y+1.02,s*.2],.022,brass);k.vase([[b.y+.68,.17],[b.y+.75,.13],[b.y+.92,.09],[b.y+.98,.02]],brass,[2.4,0,0])
+    k.box([5.25,b.y+.72,0],[.48,.07,.55],crimson);k.box([5.25,b.y+1,0],[.46,.48,.46],crimson);k.lamp(5.48,b.y+1,0,.19,brass);for(const s of flip)k.bar([5.05,b.y+.3,s*.28],[5.42,b.y+.7,s*.22],.02,brass)
+    k.pilot(5.65,{tone:crimson,long:1.2,half:1.15,y:.78});k.box([5.35,1.25,0],[.75,.1,1.45],black)
+    for(const s of flip){k.letters('GENERAL',-1.6,1.78,s*1.325,.2,paint('#e2c068'));k.box([-4.95,1.5,s*1.226],[2.4,.36,.006],crimson)}
+    let s=7;const roll=()=>(s=s*16807%2147483647)/2147483647;for(let i=0;i<52;i++){const x=-3.15-(i%13)*.22,h=2.0+Math.floor(i/13)*.15;k.bar([x,h,-.9+roll()*.12],[x+(roll()-.5)*.06,h+roll()*.03,.9-roll()*.12],.075,['#8c6a45','wood'],.07,7)}
+    k.track(-8.2,7.7)
+  },
+  metropolitan(k){
+    const green=paint('#3d5a34'),b={y:1.98,r:.6,front:4.75,smoke:3.85,back:-.15,end:-1.45,R:.62}
+    steam(k,{unit:{at:[1.2,-1.49],r:.889,c:.305,main:0,cyl:{x:4.17,y:1.02,r:.25,l:.78,z:1.12,rod:2.0},gear:false,spokes:16,tone:green,chest:'slide',tilt:.1},lead:{at:[4.84,3.5],r:.457,spokes:10},boiler:{...b,tone:green,box:black,band:black,bands:3,low:1,door:'dome'},chimney:{x:4.3,top:3.8,r:.2,look:[black,'cap',copper]},domes:[[1.95,.72,.29,'round',brass]],
+      tones:{main:green,frame:black,wheels:green},board:{y:1.5,w:1.2,inner:.55,x0:-3.3,x1:5.2,tone:green},buffers:5.35,pipes:false,whistle:-.8,lamps:[[5.15,1.68,.8,.1],[4.9,2.92,0,.1]],frame:false})
+    splashers(k,[1.2,-1.49],.889,1.5,green,brass,k.across+.02,.22)
+    // Water tanks, bunker, and only a sheet with two round windows against the wind: in the tunnel a cab would have been too hot.
+    for(const s of flip){k.pad([-.25,2.02,s*.96],[2.9,.96,.5],green,[],.04);for(const y of [1.68,2.36])k.box([-.25,y,s*1.214],[2.6,.016,.006],cream);k.box([.8,.98,s*.52],[9.0,.42,.05],black)
+      k.box([-3.02,1.95,s*1.16],[1.05,.86,.05],green);k.turned([[-.02,.19],[-.02,.17],[.02,.17],[.02,.19]],brass,{n:20,centre:[-1.48,2.86,s*.5]});k.turned([[0,.17],[.012,.01]],glass,{n:20,centre:[-1.49,2.86,s*.5]})
+      // The used steam does not leave by the chimney here: these pipes lead it into the water.
+      k.tube([[4.17,1.5,s*.98],[4.1,2.05,s*.86],[3.3,2.42,s*.78],[1.6,2.5,s*.85],[1.1,2.46,s*.95]],[.1,.11,.11,.11,.1],green,{n:12});k.bar([-3.5,1.55,s*1.2],[-3.5,2.4,s*1.2],.018,steel);k.steps(-2.1,1.12,[.5,.9])}
+    k.box([-1.5,2.55,0],[.04,1.5,2.3],green);k.box([-2.4,1.52,0],[1.9,.05,2.3],wood);k.box([-3.52,1.95,0],[.06,.86,2.36],green);k.heap(-3.45,-2.75,1.05,2.1,.32);k.buffers(-3.75,-1);k.track(-5,6.6)
+  },
+  fairlie(k){
+    const maroon=paint('#6d1f24'),y=1.36,Z=.61
+    for(const e of flip){
+      const X=x=>e*x
+      k.engine({at:[3.05,1.63].map(X),r:.406,c:.178,main:1,cyl:{x:X(4.0),y:.5,r:.16,l:.46,z:Z+.02},spokes:8,tone:maroon,wide:.1,gear:false,chest:'slide',box:false})
+      for(const s of flip){k.box([X(2.75),.62,s*.24],[3.7,.22,.04],black);k.pad([X(1.98),1.2,s*.72],[2.5,.86,.46],maroon,[],.05);for(const h of [.86,1.54])k.box([X(1.98),h,s*.952],[2.25,.012,.006],cream);k.bar([X(.9),1.86,s*.46],[X(4),1.86,s*.46],.014,steel,.014,6)}
+      k.at([0,0,0],e>0?[]:[0,Math.PI,0],()=>{k.boiler({y,r:.42,front:4.2,smoke:3.6,back:.75,end:.55,tone:maroon,band:brass,bands:4,box:black,low:.95});k.dome(2.35,y+.4,.42,.17,brass,'bell');k.lamp(4.35,1.95,0,.11,black);k.bar([4.25,1.86,0],[4.05,1.76,0],.02,black)})
+      k.chimney(X(3.9),y+.38,2.55,.13,black,'cap',brass)
+      k.box([X(4.63),.62,0],[.1,.34,1.5],red);k.turned([[0,.07],[.2,.07],[.22,.16],[.27,.16],[.28,.01]].map(([a,b])=>[a*e,b]),black,{n:18,centre:[X(4.68),.62,0]});k.box([X(4.25),.82,0],[.6,.04,1.5],black);for(const s of flip)k.bar([X(4.5),.8,s*.62],[X(4.5),1.15,s*.62],.014,steel,.014,6)
+    }
+    // The fire is in the middle: the driver stands on one side of it, the fireman on the other.
+    k.box([0,1.35,0],[1.5,1.1,.82],black);k.dome(.35,1.88,.24,.13,brass,'round');k.dome(-.35,1.88,.24,.13,brass,'round');k.box([0,.76,0],[1.7,.06,1.9],wood)
+    for(const e of flip){k.box([e*.8,1.95,0],[.035,.75,1.9],maroon);for(const s of flip)k.turned([[-.012,.12],[.012,.12]],glass,{n:16,centre:[e*.82,2.08,s*.62]}),k.turned([[-.012,.12],[-.012,.14],[.012,.14],[.012,.12]],brass,{n:16,centre:[e*.822,2.08,s*.62]})}
+    for(const s of flip){k.box([0,1.2,s*.94],[.72,.86,.03],maroon);k.sign(0,1.32,s*.96,.5,.12);for(const e of flip)k.box([e*.8,1.55,s*.93],[.05,1.5,.05],maroon)}
+    k.roof(-1.05,1.05,1.0,2.34,.18,black,.035)
+    Object.assign(k.steam,{valve:[.35,2.12,0],whistle:[-.35,2.2,.1]});k.track(-5.7,5.7,{gap:.6,long:1.3})
+  },
+  rigi(k){
+    const green=paint('#2d5240'),r=.32,R=.31,deck=.95,hx=.35,hy=.86,c=.2
+    for(const x of [1.5,-1.5])k.wheelset(x,r,{spokes:8,tone:red})
+    // The wheel with cogs climbs on the ladder between the rails, another one drives it.
+    const cog=(x,y,q,n,turn)=>k.moves(d=>new T.Matrix4().makeRotationZ(turn*d/R).setPosition(x,y,0),()=>{k.spun([[-.07,.02],[-.07,q-.03],[.07,q-.03],[.07,.02]],iron,30);for(let j=0;j<n;j++){const a=(j+.5)/n*Math.PI*2;k.at([Math.cos(a)*q,Math.sin(a)*q,0],[0,0,a],()=>k.box([0,0,0],[.09,.05,.13],steel))}k.bar([0,0,-.55],[0,0,.55],.05,dull)})
+    cog(-1.5,R+.05,R,18,-1);cog(-1.5+Math.sqrt(.62**2-.5**2)+.55,R+.35,.3,18,1)
+    for(const s of flip){
+      k.box([0,.72,s*.62],[5.6,.24,.06],red);k.box([0,.42,s*.62],[3.7,.12,.05],red);for(const x of [1.5,-1.5])k.box([x,.45,s*.66],[.3,.4,.08],red)
+      const Z=s*.98,pin=d=>{const a=d/R+(s>0?0:Math.PI/2);return [-.65+Math.cos(a)*c,.68+Math.sin(a)*c]},L=1.35,head=d=>{const [px,py]=pin(d);return px+Math.sqrt(L*L-(py-.8)**2)}
+      k.moves(d=>new T.Matrix4().makeRotationZ(d/R+(s>0?0:Math.PI/2)).setPosition(-.65,.68,Z-s*.1),()=>{k.spun([[-.04,.01],[-.04,.3],[.04,.3],[.04,.01]],iron,26);k.spun([[-.04,.01],[-.04,.05],[.13,.05],[.13,.01]].map(([a,b])=>[a*s,b]),steel,12,[c,0,0])})
+      k.moves(d=>{const [px,py]=pin(d);return new T.Matrix4().makeRotationZ(Math.atan2(.8-py,head(d)-px)).setPosition(px,py,Z)},()=>{k.box([L/2,0,0],[L,.07,.035],steel);for(const x of [0,L])k.spun([[-.03,.01],[-.03,.07],[.03,.07],[.03,.01]],steel,14,[x,0,0])})
+      k.moves(d=>new T.Matrix4().makeTranslation(head(d),.8,Z),()=>{k.box([0,0,0],[.16,.14,.08],steel);k.bar([0,0,0],[.75,0,0],.024,steel)});for(const q of [-.12,.12])k.box([.75,.8+q,Z],[.75,.03,.08],steel)
+      k.cylinder(1.55,.8,Z,.16,.56,green,{chest:'slide',s});k.steam.cocks.push([1.55,.6,Z,.56])
+      for(const x of [2.7,.55])k.bar([x,deck,s*1.12],[x,3.05,s*1.12],.028,green,.028,8);for(const h of [1.4,1.85])k.bar([.55,h,s*1.12],[2.7,h,s*1.12],.018,steel);k.box([1.62,1.2,s*1.12],[2.15,.5,.03],green)
+    }
+    k.box([0,deck-.04,0],[5.85,.08,2.35],wood);for(const e of flip)k.box([e*2.92,.76,0],[.1,.3,2.2],red);for(const e of flip)k.turned([[0,.09],[.16*e,.09],[.17*e,.19],[.24*e,.19],[.25*e,.01]],iron,{n:20,centre:[e*2.95,.78,0]})
+    // The boiler leans down the hill. On the slope of the Rigi it stands upright, so that the fire tubes stay under water.
+    k.at([-1.55,deck,0],[0,0,.17],()=>{k.vase([[0,.62],[.75,.62],[.78,.56],[2.0,.56],[2.03,.6],[2.1,.6],[2.3,.3],[2.35,.02]],green,[0,0,0],36);for(const h of [.05,.76,1.15,1.6,2.02])k.vase([[h,.6],[h,.64],[h+.04,.64],[h+.04,.6]],brass,[0,0,0],36);k.box([.6,.35,0],[.08,.34,.4],iron);k.vase([[2.2,.2],[3.05,.17],[3.05,.22],[3.12,.22],[3.12,.14],[2.9,.13]],black,[0,0,0],24)
+      k.turned([[0,.09],[.04,.09],[.05,.01]],brass,{n:14,centre:[.58,1.5,.15]});k.bar([.62,.9,-.2],[.62,1.35,-.2],.02,glass);k.vase([[1.9,.07],[2.45,.07],[2.5,.02]],brass,[.42,0,.2],12)})
+    k.tube([[-1.55,2.5,.5],[-1.0,2.35,.8],[-.5,1.3,1.0],[1.2,1.05,1.0],[1.5,.95,.98]],[.035,.035,.035,.035,.035],copper,{n:8});k.tube([[-1.55,2.5,-.5],[-1.0,2.35,-.8],[-.5,1.3,-1.0],[1.2,1.05,-1.0],[1.5,.95,-.98]],[.035,.035,.035,.035,.035],copper,{n:8})
+    k.pad([1.9,1.35,0],[1.1,.75,1.5],green,[],.04);k.heap(-.55,.25,.7,deck+.05,.4);k.box([.3,deck+.2,0],[.05,.45,1.6],green);k.box([-.6,deck+.2,0],[.05,.4,1.6],green)
+    for(const s of flip)k.bar([1.1,deck,s*.4],[1.1,2,s*.4],.025,iron);k.turned([[-.02,.24],[-.02,.27],[.02,.27],[.02,.24]],brass,{n:24,centre:[1.0,2.0,.4]});k.roof(.35,2.95,1.28,3.05,.22,black,.04)
+    const tip=[-1.55-Math.sin(.17)*3.12,deck+Math.cos(.17)*3.12];Object.assign(k.steam,{chimneys:[[tip[0],tip[1],.17]],valve:[-1.55,deck+2.45,.2],whistle:[-1.5,deck+2.5,.2],driver:R})
+    k.track(-3.9,3.9,{gap:.75});for(const s of flip)k.box([0,.0,s*.075],[7.8,.1,.02],iron);for(let i=0;i<78;i++)k.bar([-3.85+i*.1,.0,-.07],[-3.85+i*.1,.0,.07],.017,steel,.017,6)
+  },
+  harz(k){
+    const b={y:2.35,r:.68,front:4.35,smoke:2.95,back:-1.35,end:-2.55,R:.68}
+    steam(k,{unit:{at:[2.4,1.2,0,-1.2,-2.4],r:.5,c:.275,main:2,cyl:{x:3.35,y:.72,r:.25,l:.68,z:.95,rod:2.2},spokes:10,wide:.12},lead:{at:[4.15],r:.275,spokes:8},trail:{at:[-3.95],r:.275,spokes:8},boiler:{...b,low:1.35,bands:4},chimney:{x:3.65,top:3.65,r:.2,look:[black,'cap']},domes:[[2.05,.5,.32,'round'],[.55,.45,.32,'round'],[-.7,.34,.26,'flat']],sand:.55,pump:[3.55,1],
+      cab:{x0:-4.45,x1:-2.6,y0:1.2,y1:3.0,w:1.27,rise:.4,windows:[[-3.1,2.5,.5,.6],[-3.85,2.5,.5,.6]],open:false},board:{y:1.32,w:1.27,inner:.55,x0:-2.6,x1:5.3,tone:black},buffers:false,lamps:[[5.8,1.5,.72,.13],[4.65,3.12,0,.13]],steamPipes:true,whistle:-1.6,frame:false})
+    for(const s of flip){k.pad([.55,1.88,s*1.0],[5.4,1.08,.52],black,[],.04);k.box([0,.82,s*.36],[11.6,.4,.05],red);k.sign(-3.45,1.75,s*1.3,.8,.17);k.sign(3.9,1.0,s*.62,.02,.02);k.ladder(-4.75,.45,1.2,1.05,s)}
+    k.pad([-5.05,1.95,0],[1.25,1.45,2.4],black,[],.04);k.heap(-5.6,-4.5,1.05,2.6,.32)
+    for(const e of flip){const x=e*5.84;k.box([x,.85,0],[.1,.42,2.2],red);k.turned([[0,.1],[.3*e,.1],[.32*e,.2],[.4*e,.21],[.41*e,.01]],black,{n:22,centre:[x,.72,0]});for(const s of flip)k.lamp(x-e*.05,e>0?1.5:1.35,s*.72,.12,black,e)}
+    k.steps(5.1,1.05,[.4,.75]);k.track(-7.2,7.2,{gap:.65})
+  },
+  p36(k){
+    // From a dimensioned drawing: 16.661 m without tender, 3.208 m wide, chimney 5.115 m, middle of the boiler 3.35 m above the rails, drivers 1.95 m apart
+    const green=paint('#1f5a3a'),stripe=paint('#c0281f'),pale=paint('#e5e2d6'),b={y:3.35,r:.98,front:6.96,smoke:3.6,back:-3.4,end:-6.65,R:.98}
+    steam(k,{unit:{at:[2.925,.975,-.975,-2.925],r:.925,c:.4,main:1,cyl:{x:5.63,y:1.0,r:.32,l:1.05,z:1.24},spokes:0,pockets:9,tone:red,rim:pale},lead:{at:[6.775,4.475],r:.45,spokes:0},trail:{at:[-5.075,-6.675],r:.525,outside:true,spokes:0},boiler:{...b,tone:green,band:green,box:black,low:1.75,bands:6},chimney:{x:5.63,top:5.115,r:.3,look:[black,'low']},
+      tones:{main:green,frame:black,wheels:red,cab:green,roof:black,line:pale},cab:{x0:-9.05,x1:-6.63,y0:2.06,y1:4.28,w:1.6,rise:.55,windows:[[-7.1,3.57,.7,.68],[-7.9,3.57,.7,.68]],open:false},board:{y:2.76,w:1.6,x0:-6.63,x1:6.9,tone:stripe,edge:.16},nose:8.0,steamPipes:true,whistle:-5.2,pipes:false,
+      tender:{x1:-9.2,x0:-21.05,y0:1.25,y1:3.75,w:1.6,r:.525,pairs:[[3.1,[1.65,0,-1.65]],[-3.1,[1.65,0,-1.65]]],spokes:0,coalTo:.42,coal:.35,line:pale,low:0,beam:null}})
+    // The steam dome lies low with its drier behind it, a sandbox stands before the chimney.
+    k.turned([[-.42,.01],[-.4,.24],[-.3,.35],[.3,.35],[.4,.24],[.42,.01]],green,{n:28,centre:[-.55,4.6,0]});k.turned([[-1,.16],[1,.16]],green,{n:18,centre:[1.2,4.62,0]});k.pad([1.15,4.68,0],[1.15,.76,.9],green,[],.08);k.pad([3.03,4.55,0],[.56,.66,.9],green,[],.08);for(const s of flip)k.box([3.6,2.72,s*1.6],[6.6,.08,.02],black)
+    for(const s of flip){k.box([-7.84,2.76,s*1.63],[2.4,.16,.01],stripe);k.box([-15.1,2.6,s*1.61],[11.7,.16,.012],stripe);k.box([7.45,1.62,s*.95],[1.0,.05,1.0],black);k.lamp(7.9,1.75,s*1.05,.13,black);k.ladder(-8.75,.55,2.0,1.45,s)
+      for(let i=0;i<5;i++)k.box([7.05+i*.16,2.55-i*.2,s*1.32],[.2,.03,.4],black);for(const q of [1.13,1.51])k.sheet([[6.9,2.7],[7.05,2.7],[7.95,1.6],[7.8,1.6]],s*q,.02,black)}
+    k.box([7.9,1.15,0],[.12,.5,3.0],stripe);k.pilot(7.85,{y:.75,long:.5,half:1.35,tone:stripe});k.knuckle(7.85);k.knuckle(-21.05,-1);k.lamp(7.3,b.y+.98,0,.22,black);k.box([7.05,b.y+.86,0],[.5,.08,.4],black);k.turned([[0,.3],[.02,.3],[.03,.01]],stripe,{n:5,centre:[7.06,b.y,0]})
+    k.track(-22.3,9.6)
+  },
+  eveningstar(k){
+    const green=paint('#2b4a30'),orange=paint('#d8772c'),b={y:2.93,r:.8,front:6.95,smoke:5.1,back:-1.6,end:-3.75,R:.91}
+    steam(k,{unit:{at:[3.3,1.65,0,-1.65,-3.3],r:.762,c:.356,main:2,cyl:{x:4.95,y:1.0,r:.29,l:.95,z:1.14,rod:3.1},spokes:15,tone:black},lead:{at:[5.9],r:.457,spokes:10},boiler:{...b,tone:green,band:green,box:black,style:'belpaire',low:1.6,bands:4},chimney:{x:6.2,top:3.97,r:.24,look:[black,'low',copper]},domes:[[2.55,.2,.38,'round',green]],
+      tones:{main:green,frame:black,wheels:black,cab:green,roof:black,line:orange},cab:{x0:-5.4,x1:-3.7,y0:1.75,y1:3.25,w:1.346,rise:.55,windows:[[-4.25,2.75,.5,.6],[-4.9,2.75,.45,.6]]},board:{y:2.2,w:1.346,x0:-3.7,x1:6.5,tone:green,edge:.14},buffers:7.14,lamps:[[7.2,1.65,.85,.09]],shields:'small',steamPipes:true,whistle:-1.4,
+      tender:{x1:-5.75,x0:-11.8,y1:2.95,w:1.32,r:.5,axles:[1.9,0,-1.9],spokes:0,line:orange,wheel:black,coal:.45}})
+    lined(k,{y:b.y,r:b.r},[4.2,3.1],orange);k.chimney(5.75,b.y+.75,3.97,.24,black,'low',copper);k.box([6.95,1.3,0],[.6,.05,2.5],black);k.tube([[6.5,2.2,1.25],[6.9,1.75,1.25],[7.25,1.35,1.25]],[.02,.02,.02],black,{n:6})
+    for(const s of flip){k.letters('92220',-4.55,2.1,s*1.371,.2,cream);k.sign(6.3,2.75,s*1.145,1.1,.16,black,brass)}
+    k.box([7.1,b.y+.35,0],[.02,.13,.55],black);k.track(-13.2,8.7)
+  },
+  br18201(k){
+    const green=paint('#1e5b45'),pale=paint('#e6e2d2'),b={y:3.1,r:.9,front:8.7,smoke:6.3,back:-1.3,end:-3.8,R:.95}
+    steam(k,{unit:{at:[2.55,0,-2.55],r:1.15,c:.33,main:1,cyl:{x:5.75,y:1.15,r:.28,l:.95,z:1.14},spokes:18},lead:{at:[6.95,4.55],r:.55,spokes:10},trail:{at:[-6.43],r:.625,outside:true,spokes:10},boiler:{...b,tone:green,band:green,box:green,low:1.6,bands:5,door:'dome'},chimney:{x:7.45,top:4.5,r:.33,look:[black,'low']},
+      tones:{main:green,frame:black,wheels:red,cab:green,roof:black,rods:steel},cab:{x0:-6.35,x1:-3.75,y0:1.8,y1:3.65,w:1.5,rise:.42,windows:[[-4.45,3.05,.6,.7],[-5.3,3.05,.6,.7]],open:false},board:{y:2.5,w:1.48,x0:-3.75,x1:8.6,tone:green,edge:.5},buffers:9.04,lamps:[],shields:'big',steamPipes:false,whistle:-2,pipes:false,
+      tender:{x1:-6.75,x0:-14.88,y1:3.4,w:1.48,r:.5,pairs:[[2.15,[.95,-.95]],[-2.15,[.95,-.95]]],coal:0,spokes:10}})
+    // Half streamlined: a pointed door, a smooth cover on the boiler, an apron below
+    k.turned([[0,.88],[.25,.78],[.6,.42],[.78,.02]],green,{n:36,centre:[8.72,b.y,0]});part('dome',()=>k.loft([-3.7,-3.2,6.5,6.95].map((x,i)=>{const h=i%3?.34:.14;return k.oval(0,0,0,1,1,24,3).map(([a,,q])=>[x,b.y+.75+(q>0?q*(h+.16):q*.2),a*.46])}),green))
+    k.loft([[7.6,.75,1.45],[8.7,.8,1.4],[9.15,.95,1.1]].map(([x,y0,w])=>[[x,y0,-w],[x,1.9+(9.15-x)*.4,-w],[x,1.9+(9.15-x)*.4,w],[x,y0,w]]),green)
+    for(const s of flip){k.box([2.4,2.5,s*1.5],[12.3,.05,.012],pale);k.box([-5.05,2.5,s*1.525],[2.6,.05,.012],pale);k.box([-10.95,2.5,s*1.485],[8.3,.05,.012],pale);k.lamp(9.05,1.72,s*.82,.14,green);k.letters('18 201',-5.05,2.15,s*1.53,.24,pale)}
+    k.lamp(9.2,b.y+.72,0,.13,green);k.bar([8.6,b.y+.7,0],[9.1,b.y+.7,0],.03,green);k.track(-16.6,10.7)
+  },
+  duchess(k){
+    const blue=paint('#1c4a86'),silver=paint('#ccd2d6')
+    k.engine({at:[2.21,0,-2.21],r:1.0285,c:.3555,main:1,cyl:{x:4.75,y:1.12,r:.27,l:.9,z:1.12},spokes:20,tone:blue});for(const x of [6.3,4.0])k.wheelset(x,.457,{tone:blue,spokes:10});k.wheelset(-4.98,.572,{tone:blue,spokes:10})
+    // A round, upright nose; four bright lines meet at its lowest point and run on to the end of the train.
+    const E=8.15,nose=x=>Math.sqrt(Math.max(.002,1-Math.max(0,(x-6.2)/(E-6.2))**2.3)),form=x=>{const q=nose(x);return {w:1.35*(.06+.94*q),y0:x>5.62?.78+.75*(1-q):2.0,ys:1.6+1.45*q,y1:1.75+2.05*q,p:2.35,tuck:x>5.62?.1:0}}
+    const s=k.skin(form,[...k.span(-3.4,5.3,12),5.6,5.64,5.9,6.2,...k.tip(E-.01,1.8,13)],blue)
+    const line=i=>x=>2.62-i*.2-(x>5?((x-5)/(E-5))**1.7*(1.06-i*.2):0);for(let i=0;i<4;i++)s.side(-3.4,E-.05,x=>line(i)(x)-.035,x=>line(i)(x)+.035,silver,.014)
+    for(const q of flip){const top=1.98,xs=k.span(-3.35,5.62,18);k.sheet([...xs.map(x=>[x,x>3.7?1.45+.25*Math.max(0,(4.6-x)):1.7]),...xs.toReversed().map(x=>[x,top+.06])],q*1.35,.03,blue);k.lamp(7.55,1.18,q*.72,.09,blue);k.letters('6220',-4.45,2.05,q*1.385,.22,silver);for(let i=0;i<4;i++){k.box([-4.45,2.62-i*.2,q*1.386],[2.1,.07,.006],silver)}}
+    k.vase([[3.68,.34],[3.85,.3],[3.886,.22]],black,[5.6,0,0]);k.vase([[3.68,.34],[3.85,.3],[3.886,.22]],black,[5.05,0,0]);k.cab({x0:-5.5,x1:-3.4,y0:1.6,y1:3.25,w:1.36,rise:.56,windows:[[-3.95,3.0,.5,.5],[-4.7,3.0,.5,.5]],tone:blue,top:blue});k.buffers(7.66,1,{tone:blue,y:1.05,wide:1.7,high:.24})
+    tender(k,{x1:-5.85,x0:-13.62,y1:3.05,w:1.33,r:.648,axles:[2.3,0,-2.3],tone:blue,wheel:blue,spokes:12,coal:.4,frame:black,low:0});for(const q of flip)for(let i=0;i<4;i++)k.box([-9.8,2.62-i*.2,q*1.34],[7.8,.07,.008],silver)
+    Object.assign(k.steam,{chimneys:[[5.6,3.886,.22],[5.05,3.886,.22]],valve:[-2.3,3.82,0],whistle:[-2.7,3.82,.2]});k.track(-15.1,9.5)
+  },
+  hudson(k){
+    const grey=paint('#868d92'),dark=paint('#4c5358'),silver=['#d4d8da','bright'],E=9.0
+    k.engine({at:[2.134,0,-2.134],r:1.0035,c:.368,main:1,cyl:{x:5.2,y:1.08,r:.33,l:1.0,z:1.22},spokes:0,pockets:12,tone:silver,centre:dark});for(const x of [6.45,4.4])k.wheelset(x,.457,{tone:silver});k.wheelset(-4.35,.457,{tone:silver});k.wheelset(-5.84,.648,{tone:silver});for(const q of flip)k.box([-5.1,.72,q*(k.across+.16)],[3.1,.35,.1],dark)
+    // Boiler and nose in one skin, by Henry Dreyfuss, with a crest that runs over the front like that of a helmet
+    const q0=x=>Math.sqrt(Math.max(.002,1-Math.max(0,(x-7.55)/(E-7.55))**2.05)),form=x=>{const q=q0(x),c=3.1;return {w:1.28*(.03+.97*q),y0:c-1.05*(.03+.97*q),ys:c+.12*q,y1:c+1.38*(.02+.98*q),p:2.05,tuck:.3*Math.min(1,Math.max(0,x-4))}}
+    const s=k.skin(form,[...k.span(-4.8,7.3,14),...k.tip(E-.01,1.5,13)],grey);s.side(-4.8,6.9,2.95,3.0,silver,.012)
+    const arc=(o)=>Array.from({length:17},(_,i)=>{const a=1.95-i/16*3.1;return [7.55+Math.cos(a)*(1.45+o),3.1+Math.sin(a)*(a>0?1.38+o:1.05+o)]});k.sheet([...arc(.13),...arc(-.12).reverse()],0,.09,silver);k.lamp(E+.02,3.3,0,.21,silver)
+    // The panel along the wheels and the round shield in front
+    for(const q of flip){k.box([.5,2.16,q*1.45],[11.2,.44,.05],dark);k.box([.5,2.4,q*1.3],[11.2,.05,.34],grey);for(const h of [2.02,2.3])k.box([.5,h,q*1.478],[11.2,.035,.008],silver);k.letters('5445',-5.95,2.62,q*1.565,.3,silver);k.box([-5.95,2.16,q*1.565],[2.2,.44,.012],dark);for(const h of [2.02,2.3])k.box([-5.95,h,q*1.572],[2.2,.035,.008],silver)}
+    k.loft([[6.1,.55,1.47,2.38],[7.9,.4,1.42,2.38],[8.9,.35,1.12,2.2],[9.45,.38,.55,1.7]].map(([x,a,w,h])=>[[x,a,-w],[x,h-.25,-w],[x,h,-w*.82],[x,h,w*.82],[x,h-.25,w],[x,a,w]]),grey);for(const h of [.8,1.05,1.3])k.tube([[8.0,h,1.44],[8.92,h,1.16],[9.46,h,.4],[9.46,h,-.4],[8.92,h,-1.16],[8.0,h,-1.44]],Array(6).fill(.022),silver,{n:6});k.knuckle(9.35,1,.95)
+    k.box([5.9,4.45,0],[1.5,.22,.8],dark);for(const x of [6.2,5.6])k.vase([[4.4,.24],[4.66,.24],[4.66,.17]],soot,[x,0,0]);k.cab({x0:-7.1,x1:-4.8,y0:1.95,y1:3.85,w:1.54,rise:.5,windows:[[-5.4,3.3,.6,.62],[-6.2,3.3,.6,.62]],open:false,tone:grey,top:dark})
+    tender(k,{x1:-7.45,x0:-20.6,y0:1.15,y1:4.0,w:1.54,r:.457,pairs:[[3.9,[1.6,0,-1.6]],[-3.9,[1.6,0,-1.6]]],american:true,coalTo:.5,coal:.35,wheel:silver,tone:grey,frame:dark});for(const q of flip){k.box([-14.05,2.16,q*1.548],[12.9,.44,.008],dark);for(const h of [2.02,2.3])k.box([-14.05,h,q*1.553],[12.9,.035,.008],silver)}
+    Object.assign(k.steam,{chimneys:[[6.2,4.66,.17],[5.6,4.66,.17]],valve:[-3.4,4.5,0],whistle:[3.5,4.5,.2]});k.track(-22,11,{gap:.6})
+  },
+  daylight(k){
+    const orange=paint('#dd6a1f'),scarlet=paint('#b3261e'),silver=paint('#d5d8d8'),b={y:3.3,r:1.1,R:1.22,front:9.7,smoke:7.2,back:-1.2,end:-5.2}
+    steam(k,{unit:{at:[3.27,1.09,-1.09,-3.27],r:1.016,c:.4065,main:1,cyl:{x:6.0,y:1.08,r:.35,l:1.1,z:1.25,rod:3.3},spokes:0,pockets:11,tone:black},lead:{at:[7.45,5.3],r:.457,spokes:0},trail:{at:[-5.38,-7.08],r:.52,outside:true,spokes:0},boiler:{...b,low:1.9,bands:6},chimney:{x:8.35,top:4.88,r:.34,look:[black,'low']},tones:{main:black,wheels:black},rail:false,pipes:false,steamPipes:true,
+      cab:{x0:-7.75,x1:-5.2,y0:2.0,y1:4.2,w:1.52,rise:.42,windows:[[-5.9,3.62,.66,.66],[-6.75,3.62,.66,.66]],open:false},board:{y:3.02,w:1.525,inner:.95,x0:-5.2,x1:8.9,edge:.04},buffers:false,nose:9.9,
+      tender:{x1:-8.2,x0:-21.75,y0:1.25,y1:4.3,w:1.52,r:.53,pairs:[[4.2,[1.68,0,-1.68]],[-4.2,[1.68,0,-1.68]]],american:true,coal:0,spokes:0,wheel:black,n:32}})
+    // The long cover on the boiler, the silver front with two lamps, and the colours that run through the whole train
+    part('dome',()=>k.loft([-5.0,-4.5,8.9,9.35].map((x,i)=>{const h=i%3?.4:.18;return k.oval(0,0,0,1,1,24,3).map(([a,,q])=>[x,b.y+.95+(q>0?q*(h+.2):q*.25),a*.62])}),black))
+    k.turned([[0,1.12],[.05,1.1],[.16,.86],[.24,.5],[.27,.01]],silver,{n:40,centre:[9.74,b.y,0]});k.box([10.0,b.y+.02,0],[.12,.95,.42],silver);k.lamp(10.12,b.y+.24,0,.18,silver);k.lamp(10.12,b.y-.2,0,.15,silver)
+    for(const s of flip){
+      k.sheet([[-5.2,2.14],[-5.2,3.0],[8.1,3.0],[8.6,2.94],[9.0,2.76],[9.4,2.42],[9.8,1.9],[10.15,1.62],[10.3,1.55],[10.3,.42],[9.3,.42],[9.05,.95],[8.7,1.5],[8.3,1.9],[7.8,2.1],[7.3,2.14]],s*1.5,.04,orange)
+      const band=(a,b,o)=>[...Array.from({length:7},(_,i)=>[a+(b-a)*i/6,o]),...Array.from({length:7},(_,i)=>[b-(b-a)*i/6,-.02])];k.loft([-5.15,6.6].map(x=>band(-.22,.33,.014).map(([t,o])=>[x,b.y+Math.sin(t)*(b.R+o),s*Math.cos(t)*(b.R+o)])),scarlet);k.loft([-5.15,6.6].map(x=>band(.33,.36,.018).map(([t,o])=>[x,b.y+Math.sin(t)*(b.R+o),s*Math.cos(t)*(b.R+o)])),silver)
+      k.box([-6.48,2.57,s*1.545],[2.55,.86,.012],orange);k.box([-5.38,3.35,s*1.545],[.3,.7,.012],scarlet);k.box([-7.4,3.35,s*1.545],[.6,.7,.012],scarlet)
+      k.box([-14.98,3.3,s*1.526],[13.35,.62,.012],scarlet);k.box([-14.98,2.56,s*1.526],[13.35,.86,.012],orange);k.box([-15.8,1.72,s*1.526],[11.7,.8,.012],scarlet)
+      k.box([1.3,2.15,s*1.524],[13,.03,.01],silver);k.box([1.4,2.985,s*1.524],[13.2,.03,.01],silver);k.box([-6.48,2.15,s*1.553],[2.55,.03,.01],silver);for(const y of [3.62,2.99,2.13])k.box([-14.98,y,s*1.534],[13.35,.035,.01],silver);k.box([-15.8,1.32,s*1.534],[11.7,.035,.01],silver)
+      k.letters('4449',-6.45,2.62,s*1.55,.3,silver);k.box([8.75,b.y+1.28,s*.7],[1.0,.3,.03],black);k.letters('4449',8.75,b.y+1.28,s*.72,.2,silver)
+    }
+    k.loft([[9.2,.45,1.55,1.75],[10.2,.35,1.45,1.75],[10.9,.32,1.0,1.55],[11.1,.35,.5,1.3]].map(([x,a,w,h])=>[[x,a,-w],[x,h,-w],[x,h,w],[x,a,w]]),orange);for(const h of [.55,.68,.81,.94])k.tube([[10.2,h,1.47],[10.92,h,1.02],[11.22,h,.4],[11.22,h,-.4],[10.92,h,-1.02],[10.2,h,-1.47]],Array(6).fill(.022),silver,{n:6});k.knuckle(10.62,1,.95);k.box([9.9,1.85,0],[1.2,.05,2.6],black)
+    k.track(-23.7,12.9,{gap:.6})
   }
 }
