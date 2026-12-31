@@ -16,6 +16,15 @@ const coats=['fur','wool','shaggy','hide','scale','feather','wet'],COAT=30
 let live=null
 const spot=new T.Matrix4
 
+// The app melts balls, not slices. So that balls keep within the outline of a sliced chain, each is no greater than its neighbours and the free ends allow.
+const rounded=chain=>{
+  const {points}=chain,way=points[0][5]
+  if(!way)return chain
+  const c=way==='x'?0:1,ends=[points[0],points.at(-1)]
+  return {...chain,points:points.map(([x,y,z,r,w])=>{
+    const s=c?y:x,fit=Math.min(r,...points.map(q=>Math.hypot(q[3],q[c]-s)),...ends.map(q=>Math.abs(q[c]-s)+q[3]*.6));return [x,y,z,Math.max(r*.6,fit),w]
+  })}
+}
 /** Bones, chains and hard parts of a plan, ready to be put together with those of another. */
 function rig(plan){
   const full=both(plan),names=Object.keys(full.bones),group=new T.Group,bones=names.map(()=>new T.Object3D)
@@ -30,7 +39,7 @@ function rig(plan){
 }
 /** Has the app make the skin. Gives its box. */
 function skinned({plan,full,names,...own},from,name){
-  const parts=full.chains.map(chain=>smooth(chain,names)),rows=[]
+  const parts=full.chains.map(chain=>smooth(rounded(chain),names)),rows=[]
   parts.forEach((line,n)=>{for(const {a,b,k,bone,colour:c,cut} of line)rows.push(...a,...b,k,bone,c.r,c.g,c.b,n,cut?1:0,names[bone]==='head'||names[bone]==='jaw'?1:0)})
   const {kind='fur',size=.012,paint}=plan.coat||{},fine=Math.round((plan.fine||120)*1.2),made=new Float32Array(native.skin(new Float32Array(rows),fine,plan.sea?7:1)),c=new T.Color
   // The app gives place, slope and colour of each corner, so that a coat can be painted with the code of the website.

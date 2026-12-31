@@ -12,7 +12,7 @@ const dice=seed=>()=>{seed=seed+0x6D2B79F5|0;let t=Math.imul(seed^seed>>>15,1|se
  */
 export function pelt(mesh,names,coat,count){
   const kind=kinds[coat.kind||'fur'];if(!kind||!count)return null
-  const g=mesh.geometry,p=g.attributes.position.array,n=g.attributes.normal.array,c=g.attributes.color.array,si=g.attributes.skinIndex.array,sw=g.attributes.skinWeight.array,index=g.index.array,rand=dice(7)
+  const g=mesh.geometry,p=g.attributes.position.array,n=g.attributes.normal.array,c=g.attributes.color.array,seen=g.attributes.shade?.array,si=g.attributes.skinIndex.array,sw=g.attributes.skinWeight.array,index=g.index.array,rand=dice(7)
   const tris=index.length/3,sum=new Float32Array(tris);let area=0
   for(let i=0;i<tris;i++){
     const a=index[i*3]*3,b=index[i*3+1]*3,d=index[i*3+2]*3,ux=p[b]-p[a],uy=p[b+1]-p[a+1],uz=p[b+2]-p[a+2],vx=p[d]-p[a],vy=p[d+1]-p[a+1],vz=p[d+2]-p[a+2]
@@ -36,7 +36,7 @@ export function pelt(mesh,names,coat,count){
     fx+=(rand()-.5)*.5;fy+=(rand()-.5)*.5;fz+=(rand()-.5)*.6
     const dot=fx*nx+fy*ny+fz*nz;fx-=dot*nx;fy-=dot*ny;fz-=dot*nz;const m=Math.hypot(fx,fy,fz)||1
     root.set([x,y,z],made*3);way.set([fx/m,fy/m,fz/m,long*(coat.grow?.(x,y,z,name)??1)*(.6+rand()*.7)*(face?feather?.24:.36:low?.42:limb?.62:1)],made*4);normal.set([nx,ny,nz],made*3)
-    const shade=.8+rand()*.42;colour.set([r*shade,q*shade,s*shade],made*3)
+    const shade=(.8+rand()*.42)*(seen?.42+.58*mix(seen,1,0):1);colour.set([r*shade,q*shade,s*shade],made*3)
     for(let k=0;k<4;k++){bone[made*4+k]=si[a*4+k];weight[made*4+k]=sw[a*4+k]}
     made++
   }
