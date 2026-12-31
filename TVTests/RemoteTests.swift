@@ -299,7 +299,7 @@ final class RemoteTests: XCTestCase {
         XCTAssertFalse(app.buttons.matching(NSPredicate(format:"label CONTAINS 'Eudoxus of Cyzicus'")).firstMatch.exists)
     }
 
-    /// Journeys open with the expedition theme, then Next cycles through the original score.
+    /// Journeys open with the expedition theme, then Next brings a historical piece of the time.
     func testJourneyMusic() {
         var app=launch("expeditions/0",["-musicOn","YES"])
         focus(app.buttons.matching(NSPredicate(format:"label BEGINSWITH 'Select Hanno'")).firstMatch,.down,in:app)
@@ -315,7 +315,7 @@ final class RemoteTests: XCTestCase {
         for _ in 0..<5 {remote.press(.left);usleep(400_000)}
         focus(app.buttons["nextPiece"],.up,in:app)
         remote.press(.select)
-        XCTAssertTrue(app.staticTexts["The Meridian"].waitForExistence(timeout:10))
+        XCTAssertTrue(app.staticTexts["Across the steppe"].waitForExistence(timeout:10))
         snapshot("Marco Polo")
     }
 

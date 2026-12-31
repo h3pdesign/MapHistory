@@ -1,5 +1,5 @@
-// The historical catalogue is retained for exhibits. Background playback uses only the original score.
-// The pieces are in pieces.json, their sound comes from scripts/music.py:
+// Background music: the six pieces of the original score (score.json) in turn with the historical pieces.
+// The historical pieces are in pieces.json, their sound comes from scripts/music.py:
 //   span     first and last year of the piece
 //   areas    regions with this music, by the letters of the history panel. x stands for the expeditions,
 //            w for the battles of Napoleon
@@ -32,13 +32,21 @@ export function choosePieces({area='A',years:[lo,hi],first,sides,places=[]}){
   return wide.length?wide:pieces.filter(p=>p.id==='modern')
 }
 
-// Keep this priority in sync with TV/Music.swift. The theme sets the opening,
-// then Next cycles through the complete score without repeating a cue.
+// The theme sets the opening, the rest of the score follows.
 export function chooseScore({area,years:[lo,hi]}){
   const year=Math.trunc((lo+hi)/2)
   const lead=score.find(p=>area&&p.areas.includes(area))||score.find(p=>year>=p.span[0]&&year<=p.span[1])||score[0]
   return [lead,...score.filter(p=>p!==lead)]
 }
+
+/** Everything that plays in a scene: its theme, then the historical pieces of its place and time in turn with the rest of the score. Keep the order in sync with TV/Music.swift. */
+export function chooseMusic(scene){
+  const [theme,...others]=chooseScore(scene),old=choosePieces(scene),list=[theme]
+  for(let i=0;i<Math.max(old.length,others.length);i++)list.push(...old.slice(i,i+1),...others.slice(i,i+1))
+  return list
+}
+// A theme goes on until another scene brings another theme, a historical piece as long as it fits the scene.
+const goesOn=list=>score.includes(music.piece)?list[0]===lead:list.includes(music.piece)
 
 const listeners=new Set()
 const read=key=>{try{return localStorage.getItem('maphistory.'+key)}catch{}}
@@ -50,7 +58,7 @@ let song,loaded,lead,scene={area:'A',years:[1919,2026]},timer,turn=0,address,wai
 let mixer,gain,fade=1,finishFade,request,unlock
 const tell=()=>{for(const fn of listeners)fn()}
 function applyVolume(){
-  const value=music.volume*fade
+  const value=music.volume*fade*(loaded?.gain??1)
   if(gain)gain.gain.setTargetAtTime(value,mixer.currentTime,.012)
   else if(song&&music.adjustable)song.volume=value
 }
@@ -118,8 +126,8 @@ async function start(piece){
   tell()
   try{
     // Blob playback also supports the Mac app's local URL scheme without range requests.
-    const response=await fetch('./'+piece.file,{signal:request.signal})
-    if(!response.ok)throw Error('Score unavailable')
+    const response=await fetch('./'+(piece.file||'music/'+piece.id+'.mp3'),{signal:request.signal})
+    if(!response.ok)throw Error('Music unavailable')
     const blob=await response.blob()
     if(mine!==turn)return
     await ramp(0,480)
@@ -149,13 +157,13 @@ export function setMusic(on){
   music.failed=false
   keep('music',on?'on':'off')
   if(on){
-    const first=chooseScore(scene)[0]
+    const list=chooseMusic(scene),same=goesOn(list)
+    lead=list[0]
     mixer?.resume().catch(()=>{})
-    if(loaded&&loaded===music.piece&&lead===first&&!waiting)play()
+    if(loaded&&loaded===music.piece&&same&&!waiting)play()
     else{
       if(!loaded){song.src=silence;song.play().catch(()=>{})}
-      lead=first
-      start(first)
+      start(lead)
     }
   }else{
     turn++
@@ -169,7 +177,7 @@ export function setMusic(on){
 export function nextPiece(){
   if(!music.on)return
   clearTimeout(timer)
-  const list=chooseScore(scene)
+  const list=chooseMusic(scene)
   lead=list[0]
   start(list[(list.indexOf(music.piece)+1)%list.length])
 }
@@ -184,11 +192,9 @@ export function setScene(next){
   clearTimeout(timer)
   if(!music.on||!song||unlock)return
   timer=setTimeout(()=>{
-    const first=chooseScore(scene)[0]
-    if(first!==lead){
-      lead=first
-      if(music.piece!==first)start(first)
-    }
+    const list=chooseMusic(scene),same=goesOn(list)
+    lead=list[0]
+    if(!same&&music.piece!==lead)start(lead)
   },1200)
 }
 export function onMusic(fn){
