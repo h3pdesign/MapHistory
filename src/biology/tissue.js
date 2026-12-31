@@ -1,5 +1,6 @@
 import * as T from 'three'
 import {noise} from './creature.js'
+import {closeHead,closeLight,closeNormal,closeUp} from './face.js'
 
 // The surface of organs, muscles and bones: fine relief and shades, computed on the graphics card. Nothing is downloaded for it.
 export const kinds={
@@ -12,9 +13,11 @@ export const kinds={
   skin:['float coat(vec3 p){return n3(p*.3)*.35+(1.-abs(n3(p*2.6)-.5)*2.)*.65;}','.88+.2',.3]
 }
 // Lips, nipples, cheeks, elbows, knees, fingers and toes are redder, as places of the measured body.
-export const blush=`{vec3 p=vec3(abs(vRest.x),vRest.yz);vec2 b=(p.xy-vec2(.088,1.198))/.0125,c=(p.xy-vec2(.036,1.5))/.02;float knee=(p.y-.45)/.035,r=dot(b,b),smile=1.-pow(p.x/.027,2.),lip=p.y-1.4702;
+const warmth=`{vec3 p=vec3(abs(vRest.x),vRest.yz);vec2 b=(p.xy-vec2(.088,1.198))/.0125,c=(p.xy-vec2(.036,1.5))/.02;float knee=(p.y-.45)/.035,r=dot(b,b),smile=1.-pow(p.x/.027,2.),lip=p.y-1.4702;
 float lips=smile<0.||p.z<.15?0.:smoothstep(-.0078*sqrt(smile),-.0055*sqrt(smile),lip)*(1.-smoothstep(.0045*sqrt(smile),.0066*sqrt(smile)-.0012*exp(-pow(p.x/.004,2.)),lip)),nipple=exp(-r*r*r)*step(.12,p.z),warm=exp(-dot(c,c))*step(.14,p.z)*.5+exp(-knee*knee)*step(.08,p.z)*step(p.x,.2)*.35+(1.-smoothstep(.66,.76,p.y))*step(.215,p.x)*.4+(1.-smoothstep(0.,.05,p.y))*smoothstep(.1,.2,p.z)*.4;
-diffuseColor.rgb*=mix(vec3(1.),vec3(.8,.5,.47),clamp(lips*.8+nipple*.7+warm*.55,0.,1.));wet=lips*.45;
+diffuseColor.rgb*=mix(vec3(1.),vec3(.8,.5,.47),clamp(lips*.8+nipple*.7+warm*.55,0.,1.));wet=lips*.45;`
+// The plain eyes of the Apple TV app. The website draws those of face.js.
+const eyes=`
 if(p.z>.13&&p.x>.014&&p.x<.046&&abs(p.y-1.5275)<.012){
   // The open eyes: white, brown iris, pupil, and the dark line of the lashes.
   float t=clamp((p.x-.0152)/.0278,0.,1.),arc=pow(4.*t*(1.-t),.62),up=1.5252+.0028*t+.0058*arc,low=1.5252+.0028*t-.0042*arc,e=max(fwidth(p.y),.0002);
@@ -23,11 +26,12 @@ if(p.z>.13&&p.x>.014&&p.x<.046&&abs(p.y-1.5275)<.012){
   diffuseColor.rgb=mix(diffuseColor.rgb,eye,open);wet=max(wet,open);
   diffuseColor.rgb*=1.-.75*(1.-smoothstep(.0003,.0011,abs(p.y-up-.0003)))*smoothstep(.0,.25,arc);diffuseColor.rgb*=1.-.3*(1.-smoothstep(.0002,.0008,abs(p.y-low)))*smoothstep(.3,.7,arc);
 }}`
+export const blush=warmth+eyes
 // The depth of living skin: hollows are darker and redder, veins shine through on arms, hands and feet, and the man has the shadow of a beard.
-const depth=`{vec3 p=vec3(abs(vRest.x),vRest.yz);float dark=clamp(vHollow,0.,1.),high=clamp(-vHollow,0.,1.);
+const depth=`{vec3 p=vec3(abs(vRest.x),vRest.yz);float dark=clamp(vHollow,0.,1.),high=clamp(-vHollow,0.,1.);dark*=1.-.7*step(.15,p.z)*exp(-pow(p.x/.034,4.)-pow((p.y-1.4695)/.008,2.));
 diffuseColor.rgb*=mix(vec3(1.),vec3(.62,.44,.38),dark*.55);diffuseColor.rgb*=1.+high*vec3(.07,.06,.05);
 float cloud=n3(vRest*38.)*.6+n3(vRest*95.)*.4;diffuseColor.rgb*=mix(vec3(.97,.925,.915),vec3(1.02,1.015,1.),smoothstep(.3,.7,cloud));
-float arm=smoothstep(.17,.215,p.x)*(1.-smoothstep(1.02,1.12,p.y)),foot=1.-smoothstep(.1,.3,p.y),bend=n3(vRest*vec3(30.,16.,30.))*1.3,vein=(1.-smoothstep(.0,.05,abs(n3(vRest*vec3(34.,11.,34.)+bend)-.5)))*max(arm*.5,foot*.35);
+float arm=smoothstep(.17,.215,p.x)*(1.-smoothstep(1.02,1.12,p.y)),foot=1.-smoothstep(.1,.3,p.y),bend=n3(vRest*vec3(30.,16.,30.))*1.3,own=smoothstep(.84,.8,p.y)*step(.2,p.x),vein=(1.-smoothstep(.0,mix(.05,.075,own),abs(n3(vRest*vec3(34.,11.,34.)+bend)-.5)))*max(arm*.5*(1.-.45*own)*(1.-own*smoothstep(-.2,.3,(normalize(vNormal)*vBent).z)),foot*.35);
 diffuseColor.rgb=mix(diffuseColor.rgb,diffuseColor.rgb*vec3(.72,.82,.84),vein);
 float jaw=smoothstep(1.425,1.445,p.y)*(1.-smoothstep(1.478,1.5,p.y-p.x*.42))*smoothstep(.085,.12,p.z),beard=jaw*manly*(1.-smoothstep(.02,.0,abs(p.y-1.47))*step(p.x,.02)*.6);
 diffuseColor.rgb*=mix(vec3(1.),vec3(.76,.77,.79),beard*(.55+.45*step(.52,n3(vRest*2600.))));}`
@@ -42,11 +46,12 @@ export function tissue(m,{kind='organ',size=.0012,vessels=0,deep=1,nails=0,manly
     if(live)s.uniforms.manly=manly
     if(nails)Object.assign(s.uniforms,{nailAt:{value:nails.map(n=>new T.Vector3(...n.slice(0,3)))},nailWay:{value:nails.map(n=>new T.Vector4(...n.slice(3,6),n[9]))},nailUp:{value:nails.map(n=>new T.Vector4(...n.slice(6,9),n[10]))}})
     s.vertexShader=s.vertexShader.replace('#include <common>',`#include <common>\nvarying vec3 vRest;varying mat3 vBent;${fibre?'attribute vec3 grain;varying vec3 vGrain;':''}${live?'attribute float hollow;varying float vHollow;':''}`).replace('#include <begin_vertex>',`#include <begin_vertex>\nvRest=position;vBent=normalMatrix;${fibre?'vGrain=grain;':''}${live?'vHollow=hollow;':''}`)
-    s.fragmentShader=s.fragmentShader.replace('#include <common>',`#include <common>\nvarying vec3 vRest;varying mat3 vBent;${fibre?'varying vec3 vGrain;':''}${nails?`uniform vec3 nailAt[${nails.length}];uniform vec4 nailWay[${nails.length}],nailUp[${nails.length}];`:''}${live?'uniform float manly;varying float vHollow;':''}float coatHigh,coatFar;vec3 coatAt;${noise}${coat}`)
-      .replace('#include <color_fragment>',`#include <color_fragment>\ncoatAt=vRest/${size.toFixed(6)};coatFar=1.-smoothstep(.35,1.6,length(fwidth(coatAt)));coatHigh=mix(.5,coat(coatAt),coatFar);diffuseColor.rgb*=${shade}*coatHigh;${vessels?`{vec3 v=coatAt*.13+n3(coatAt*.3)*.7;float net=(1.-smoothstep(.0,.045,abs(n3(v)-.5)))*.8+(1.-smoothstep(.0,.05,abs(n3(v*2.3+7.)-.5)))*.4;diffuseColor.rgb=mix(diffuseColor.rgb,vec3(.42,.03,.05),net*${vessels.toFixed(2)}*coatFar);}`:''}${kind==='skin'?`float wet=0.;${live?depth:''}${blush}${nails?nail(nails.length):''}`:''}`)
-      .replace('#include <roughnessmap_fragment>',`#include <roughnessmap_fragment>${kind==='skin'?'\nroughnessFactor*=1.-.8*wet;':''}`)
+    s.fragmentShader=s.fragmentShader.replace('#include <common>',`#include <common>\nvarying vec3 vRest;varying mat3 vBent;${fibre?'varying vec3 vGrain;':''}${nails?`uniform vec3 nailAt[${nails.length}];uniform vec4 nailWay[${nails.length}],nailUp[${nails.length}];`:''}${live?'uniform float manly;varying float vHollow;':''}float coatHigh,coatFar;vec3 coatAt;${noise}${coat}${live?closeHead:''}`)
+      .replace('#include <color_fragment>',`#include <color_fragment>\ncoatAt=vRest/${size.toFixed(6)};coatFar=1.-smoothstep(.35,1.6,length(fwidth(coatAt)));coatHigh=mix(.5,coat(coatAt),coatFar);diffuseColor.rgb*=${shade}*coatHigh;${vessels?`{vec3 v=coatAt*.13+n3(coatAt*.3)*.7;float net=(1.-smoothstep(.0,.045,abs(n3(v)-.5)))*.8+(1.-smoothstep(.0,.05,abs(n3(v*2.3+7.)-.5)))*.4;diffuseColor.rgb=mix(diffuseColor.rgb,vec3(.42,.03,.05),net*${vessels.toFixed(2)}*coatFar);}`:''}${kind==='skin'?`float wet=0.;${live?depth:''}${live?warmth.replace('lips*.8+','lips*.8*smoothstep(0.,.5,smile)+')+'}':blush}${nails?nail(nails.length):''}${live?'vec3 normal0=normalize(vNormal);'+closeUp:''}`:''}`)
+      .replace('#include <roughnessmap_fragment>',`#include <roughnessmap_fragment>${kind==='skin'?'\nroughnessFactor*=1.-.8*wet;'+(live?'roughnessFactor=mix(roughnessFactor,.07,eyeOn);':''):''}`)
       .replace('#include <normal_fragment_maps>',`#include <normal_fragment_maps>
-        if(coatFar>.02){vec3 slope=vec3(coat(coatAt+vec3(.25,0,0)),coat(coatAt+vec3(0,.25,0)),coat(coatAt+vec3(0,0,.25)))-coat(coatAt);vec3 lean=vBent*slope*${(relief*deep).toFixed(3)}*coatFar;normal=normalize(normal-lean+normal*dot(normal,lean));}`)
+        if(coatFar>.02){vec3 slope=vec3(coat(coatAt+vec3(.25,0,0)),coat(coatAt+vec3(0,.25,0)),coat(coatAt+vec3(0,0,.25)))-coat(coatAt);vec3 lean=vBent*slope*${(relief*deep).toFixed(3)}*coatFar;normal=normalize(normal-lean+normal*dot(normal,lean));}${live?closeNormal:''}`)
+    if(live)s.fragmentShader=s.fragmentShader.replace('#include <lights_fragment_end>','#include <lights_fragment_end>'+closeLight)
   }
   m.userData.tissue={size,vessels}
   m.customProgramCacheKey=()=>['tissue',kind,size,vessels,deep,!!nails,live].join()
