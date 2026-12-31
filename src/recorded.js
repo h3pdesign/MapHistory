@@ -137,7 +137,7 @@ function engineOf(m,e){
   if(m.at==='sea'){
     // The recording with the nearer beat: slow engines chug, fast ones hum.
     const fast=e.cylinders*e.rpm/(e.two?60:120)>60
-    return e.big?['ship-engine',fast?'boat':'ship-engine']:fast?['boat-idle','boat']:['launch','launch']
+    return e.big?['ship-engine',fast?'boat':'ship-engine']:fast?['boat-idle','boat']:e.cylinders<2?['hot-bulb','hot-bulb']:['launch','launch']
   }
   if(m.at==='rail')return ['loco-idle','loco']
   return e.cylinders<3?['twin','twin']:['car-idle','car']
@@ -148,8 +148,8 @@ export function engineLoop(m,e,rpm,load,name){
   const firing=e.cylinders*rpm/(e.two?60:120)
   return loopOf(pick,name+e.id+load,clamp(firing/recordings[pick].hz,.7,1.65))
 }
-// Of the two engines with pistons, the one with the nearer number of turns.
-const steamPlant=({plant,rpm})=>plant==='side'?'paddle':!/simple|triple|mixed|unknown/.test(plant)?'turbine':rpm<110?'steam-engine':'steamship'
+// Of the three engines with pistons, the one with the nearest number of turns.
+const steamPlant=({plant,rpm})=>plant==='side'?'paddle':!/simple|triple|mixed|unknown/.test(plant)?'turbine':rpm<110?'steam-engine':rpm>142?'steam-engine-fast':'steamship'
 export function steamLoop(m,rpm,load,name){
   const pick=steamPlant(m)
   return loopOf(pick,name+load,clamp(rpm/(recordings[pick]?.rpm||rpm),.75,1.35)*(load?1:.85))

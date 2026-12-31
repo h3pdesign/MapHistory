@@ -90,7 +90,8 @@ To add or replace one, put a line into `sources` and `plan` of the script, run i
 | `ship-engine` | Large motor vessel | [USC Optical Sound Effects Library](https://archive.org/details/GOLD_TAPE_22_Boats) | [CC0](https://creativecommons.org/publicdomain/zero/1.0/) |
 | `boat` | Motor boat | [USC Optical Sound Effects Library](https://archive.org/details/GOLD_TAPE_22_Boats) | [CC0](https://creativecommons.org/publicdomain/zero/1.0/) |
 | `boat-idle` | Boat engine at medium speed | [USC Optical Sound Effects Library](https://archive.org/details/GOLD_TAPE_22_Boats) | [CC0](https://creativecommons.org/publicdomain/zero/1.0/) |
-| `launch` | Motor boat chugging through the water | [USC Optical Sound Effects Library](https://archive.org/details/GOLD_TAPE_22_Boats) | [CC0](https://creativecommons.org/publicdomain/zero/1.0/) |
+| `launch` | Motorboat Tähti of 1922, 24 hp at 1,200 turns | [Teemu Ahola, Work With Sounds](https://commons.wikimedia.org/wiki/File:WWS_MSThti.ogg) | [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) |
+| `hot-bulb` | Hot bulb engine of a boat, 10 hp | [Torsten Nilsson, Work With Sounds](https://commons.wikimedia.org/wiki/File:WWS_Seffleboatengine.ogg) | [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) |
 | `loco` | Low-pitched marine engine | [USC Optical Sound Effects Library](https://archive.org/details/GOLD_TAPE_22_Boats) | [CC0](https://creativecommons.org/publicdomain/zero/1.0/) |
 | `loco-idle` | Diesel train at a halt | [stephan, PDSounds](https://commons.wikimedia.org/wiki/File:Droning_train_motor_on_halt.ogg) | Public domain |
 | `car` | Old car at speed | [USC Optical Sound Effects Library](https://archive.org/details/Red_Library_Cars_2) | [CC0](https://creativecommons.org/publicdomain/zero/1.0/) |
@@ -100,6 +101,7 @@ To add or replace one, put a line into `sources` and `plan` of the script, run i
 | `paddle` | Paddle-wheel boat | [USC Optical Sound Effects Library](https://archive.org/details/GOLD_TAPE_22_Boats) | [CC0](https://creativecommons.org/publicdomain/zero/1.0/) |
 | `steamship` | Steam barge | [USC Optical Sound Effects Library](https://archive.org/details/GOLD_TAPE_22_Boats) | [CC0](https://creativecommons.org/publicdomain/zero/1.0/) |
 | `steam-engine` | Engine room of the steam tug Rex of 1902, half speed | [Torsten Nilsson, Work With Sounds](https://commons.wikimedia.org/wiki/File:WWS_Halfspeed.ogg) | [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) |
+| `steam-engine-fast` | Engine of the steamship Nixe, three cylinders, built in 1939 | [Konrad Gutkowski, Work With Sounds](https://commons.wikimedia.org/wiki/File:WWS_Steamengineandsignalbell.ogg) | [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) |
 | `turbine` | Generator building | [USC Optical Sound Effects Library](https://archive.org/details/SSE_Library_MACHINES) | [CC0](https://creativecommons.org/publicdomain/zero/1.0/) |
 | `wake` | Water at the bow of a boat | [USC Optical Sound Effects Library](https://archive.org/details/SSE_Library_BOATS) | [CC0](https://creativecommons.org/publicdomain/zero/1.0/) |
 | `sea` | Ocean waves | [USC Optical Sound Effects Library](https://archive.org/details/Red_Library_Water_2) | [CC0](https://creativecommons.org/publicdomain/zero/1.0/) |
@@ -140,11 +142,13 @@ To add or replace one, put a line into `sources` and `plan` of the script, run i
 | Ferrari 250 GTO | [A Ferrari 250 GT SWB “Breadvan” of 1961, with the same kind of engine](https://commons.wikimedia.org/wiki/File:Ferrari_250_GT_SWB_Breadvan_%281961%29.ogg) | Edvvc | [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/) |
 | Ford Mustang | [An AC Cobra of 1964, with a Ford V8 of the same family](https://commons.wikimedia.org/wiki/File:AC_Cobra_%281964%29.ogg) | Edvvc | [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/) |
 | Citroën 2CV | [A 2CV6 Charleston of 1987](https://commons.wikimedia.org/wiki/File:WWS_CITROEN2CV6Charlestonengine.ogg) | Work With Sounds, Technical Museum of Slovenia | [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) |
+| Mini | [A Morris Mini Cooper of 1969](https://commons.wikimedia.org/wiki/File:Morris_Mini_-_engine_and_exhaust_sound_%28YouTube_K-j53v8lwzM%29.opus) | Luciano's Classics | [CC BY](https://creativecommons.org/licenses/by/3.0/) |
+| Lamborghini Miura | [A Lamborghini Espada, V12 of the same family](https://commons.wikimedia.org/wiki/File:Lamborghini_Espada_-_engine_and_exhaust_sound_%28YouTube_3D3ryefwttM%29.opus) | NICKATION | [CC BY](https://creativecommons.org/licenses/by/3.0/) |
 | Nissan Fairlady 240ZG | [A Datsun 240Z, the export version](https://commons.wikimedia.org/wiki/File:Datsun_240Z_-_engine_and_exhaust_sound_%28YouTube_onKs-1u-Aeo%29.opus) | Played N Faved | [CC BY](https://creativecommons.org/licenses/by/3.0/) |
 | Nissan Skyline GT-R R32 | [A Skyline GT-R R34, the later sister, through its gears](https://commons.wikimedia.org/wiki/File:Nissan_Skyline_-_engine_and_exhaust_sound_%28YouTube_96H5NNx74rQ%29.opus) | D9 x | [CC BY](https://creativecommons.org/licenses/by/3.0/) |
 | Porsche 911 | [A Porsche 911 R of 1967, the light racing version](https://commons.wikimedia.org/wiki/File:Porsche_911R_%281967%29.ogg) | Edvvc | [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/) |
 
-No free recording was found of the Benz, the Silver Ghost, the 300 SL, the DS 19 and the Trabant. Recordings that forbid commercial use or changes were left out.
+No free recording was found of the Benz, the Silver Ghost, the 300 SL, the DS 19 and the Trabant. Of one of a Cadillac Series 62 only wind and a voice can be measured, so the Eldorado keeps its worked out sound. Recordings that forbid commercial use or changes were left out.
 
 ## iPhone on silent
 

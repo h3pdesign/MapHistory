@@ -20,6 +20,8 @@ CUTS = {
     'mustang': ('cobra.ogg', 5.3, 16),
     'p911': ('p911r.ogg', 2.3, 12.3),
     'cv2': ('2cv.ogg', 48.5, 66.5),
+    'mini': ('mini.opus', 3.2, 21, 4, 20.6),
+    'miura': ('espada.opus', 46, 58.6),
     'fairlady240zg': ('z240.opus', 18.3, 29.4),
     'skyline32': ('gtr34.opus', .3, 15.2),
 }
