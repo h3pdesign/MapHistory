@@ -1,2 +1,3 @@
 # Events of other files that happened at a castle of Hesse or Thuringia, see castle-ties.txt.
 marburg 1529 Marburg Colloquy
+wartburg 1522 Luther's German New Testament
