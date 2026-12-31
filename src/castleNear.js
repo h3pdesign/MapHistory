@@ -35,3 +35,12 @@ export async function castleNear(link,view){
   link.href=found.three.link
   link.replaceChildren(Object.assign(new Image(),{src:found.three.picture,alt:''}),Object.assign(document.createElement('span'),{textContent:name}),Object.assign(document.createElement('strong'),{textContent:text}))
 }
+// The events that happened at each castle, by the id of its plan: year, whether it is approximate, title in English and German. scripts/history.py writes them.
+let happened
+const events=()=>happened??=read('castles/events').catch(error=>{happened=null;throw error})
+export const eventsAt=async castle=>(await events())[castle.plan]||[]
+/** The castles in 3D at which an event of the timeline happened. */
+export async function castlesOf([year,,,,,,,,,title]){
+  const all=await events()
+  return castles3d.filter(({plan},i,list)=>all[plan]?.some(e=>e[0]===year&&e[2]===title)&&list.findIndex(c=>c.plan===plan)===i)
+}

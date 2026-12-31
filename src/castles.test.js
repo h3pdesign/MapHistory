@@ -29,6 +29,17 @@ test('every castle stands in one hall of the museum, and every part of a castle 
 // Without its table a castle hangs in its hall as a framed view. That is no mistake, only not finished.
 test('tables of the museum',t=>{const missing=castles3d.filter(c=>!existsSync(file(c.table))).map(c=>c.id);if(missing.length)t.diagnostic(`node scripts/castle-pictures.mjs --tables ${missing.join(' ')}`)})
 
+test('events of a castle stand in the timeline, and castles without one are named',t=>{
+  const events=JSON.parse(readFileSync(file('castles/events.json'),'utf8')),known=new Set()
+  for(let i=0;existsSync(file(`history/index-${i}.json`));i++)for(const r of JSON.parse(readFileSync(file(`history/index-${i}.json`),'utf8')))known.add(r[0]+' '+r[9])
+  for(const [id,list] of Object.entries(events)){
+    assert.ok(plans.has(id)||cities.some(c=>c.id===id),id)
+    for(const [year,,en] of list)assert.ok(known.has(year+' '+en),`${id}: ${year} ${en}: run python3 scripts/history.py`)
+  }
+  const missing=castles3d.filter(c=>!events[c.plan]).map(c=>c.id)
+  if(missing.length)t.diagnostic('no event yet, see docs/castles-3d.md: '+missing.join(' '))
+})
+
 for(const entry of castles3d)test(`${entry.id}: texts, pictures and masonry of the castle in 3D`,async()=>{
   assert.ok(plans.has(entry.plan)||entry.list in planned&&cities.some(c=>c.id===entry.plan),entry.plan+' is not in data/castles.txt')
   assert.ok(sectionOf(entry.link)&&[entry.name,entry.place,entry.about].every(both))
