@@ -62,6 +62,7 @@ export const recordings={
  "rotor":{"loop":5.1709,"hz":11.6,"what":"Helicopter","from":[{"by":"USC Optical Sound Effects Library","licence":"CC0","url":"https://archive.org/details/Red_Library_Aircraft_Misc"}]},
  "paddle":{"loop":8.272,"rpm":29,"what":"Paddle-wheel boat","from":[{"by":"USC Optical Sound Effects Library","licence":"CC0","url":"https://archive.org/details/GOLD_TAPE_22_Boats"}]},
  "steamship":{"loop":6.0048,"rpm":125,"what":"Steam barge","from":[{"by":"USC Optical Sound Effects Library","licence":"CC0","url":"https://archive.org/details/GOLD_TAPE_22_Boats"}]},
+ "steam-engine":{"loop":8.5556,"rpm":91,"what":"Engine room of the steam tug Rex of 1902, half speed","from":[{"by":"Torsten Nilsson, Work With Sounds","licence":"CC BY 4.0","url":"https://commons.wikimedia.org/wiki/File:WWS_Halfspeed.ogg"}]},
  "turbine":{"loop":6.0716,"rpm":300,"what":"Generator building","from":[{"by":"USC Optical Sound Effects Library","licence":"CC0","url":"https://archive.org/details/SSE_Library_MACHINES"}]},
  "wake":{"loop":11.2547,"what":"Water at the bow of a boat","from":[{"by":"USC Optical Sound Effects Library","licence":"CC0","url":"https://archive.org/details/SSE_Library_BOATS"}]},
  "sea":{"loop":19.2168,"what":"Ocean waves","from":[{"by":"USC Optical Sound Effects Library","licence":"CC0","url":"https://archive.org/details/Red_Library_Water_2"}]},
