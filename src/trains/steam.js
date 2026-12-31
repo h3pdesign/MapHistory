@@ -113,7 +113,8 @@ export const steamers={
     k.track(-6.5,2.8,{gap:.9})
   },
   adler(k){
-    const green=paint('#1f4a33'),yellow=paint('#c99a35'),b={y:1.52,r:.5,front:1.55,smoke:1.0,back:-1.0,end:-1.65,R:.5}
+    // Colours, boards on the boiler, dome, valve and chimney after a photograph of the replica in Nuremberg
+    const green=paint('#2c6a2c'),yellow=paint('#b5281f'),b={y:1.52,r:.5,front:1.55,smoke:1.0,back:-1.0,end:-1.65,R:.5}
     k.wheelset(0,.686,{spokes:16,tone:red,rim:dull});for(const x of [1.14,-1.14])k.wheelset(x,.457,{spokes:12,tone:red,rim:dull})
     // Outside frame of wood between iron plates
     for(const s of flip){k.box([0,.98,s*.98],[4,.17,.1],yellow);for(const x of [0,1.14,-1.14]){k.sheet([[x-.12,.9],[x+.12,.9],[x+.1,(x?.457:.686)-.12],[x-.1,(x?.457:.686)-.12]],s*.98,.09,yellow);k.bar([x-.4,1.12,s*.98],[x+.4,1.12,s*.98],.03,black,.03,6)}k.box([.2,1.1,s*.84],[3.6,.03,.4],wood)}
@@ -121,14 +122,18 @@ export const steamers={
     for(const s of flip)for(const e of flip)k.turned([[0,.14],[.32*e,.17],[.36*e,.01]],['#4a2c1c','leather'],{n:16,centre:[2*e,.98,s*.78]})
     k.boiler({...b,style:'round',bands:4,tone:green,band:brass,box:black,low:.75})
     k.box([1.28,b.y-.55,0],[.55,.35,.9],black)
-    k.chimney(1.28,b.y+.45,3.85,.2,black,'cap',brass);k.vase([[b.y+.35,.46],[b.y+.55,.42],[b.y+.95,.3],[b.y+1.05,.1],[b.y+1.07,.01]],brass,[-1.35,0,0]);k.vase([[b.y+.4,.2],[b.y+.75,.18],[b.y+.86,.02]],brass,[.4,0,0])
+    k.chimney(1.28,b.y+.45,4.1,.19,black);k.vase([[3.82,.2],[3.84,.21],[4.05,.24],[4.24,.31],[4.27,.32],[4.27,.27],[4.0,.17]],brass,[1.28,0,0]);for(const y of [2.55,3.2])k.vase([[y,.2],[y+.02,.21],[y+.04,.2]],brass,[1.28,0,0])
+    k.vase([[b.y+.42,.2],[b.y+.45,.19],[b.y+.82,.19],[b.y+.83,.21],[b.y+.86,.2],[b.y+.97,.15],[b.y+1.03,.07],[b.y+1.05,.01]],copper,[.62,0,0]);k.vase([[b.y+.45,.1],[b.y+.5,.05],[b.y+.66,.05],[b.y+.7,.1],[b.y+.82,.1],[b.y+.84,.045],[b.y+1.35,.045],[b.y+1.37,.07],[b.y+1.39,.01]],brass,[.12,0,0]);k.vase([[b.y+.45,.07],[b.y+.8,.035],[b.y+.95,.02]],brass,[-1.35,0,0])
+    for(let i=0;i<22;i++){const a=i/22*Math.PI*2;k.bar([-.98,b.y+Math.cos(a)*(b.r+.001),Math.sin(a)*(b.r+.001)],[.98,b.y+Math.cos(a)*(b.r+.001),Math.sin(a)*(b.r+.001)],.006,black,.006,4)}
+    for(const s of flip){k.sheet([...Array.from({length:15},(_,i)=>{const a=.35+i/14*(Math.PI-.7);return [Math.cos(a)*.8,.686+Math.sin(a)*.8]}),...Array.from({length:15},(_,i)=>{const a=Math.PI-.35-i/14*(Math.PI-.7);return [Math.cos(a)*.73,.686+Math.sin(a)*.73]})],s*.88,.16,brass);k.sign(-.2,b.y+.2,s*.53,.55,.13);k.lamp(1.5,b.y+.12,s*.6,.13,brass)}
+    k.turned([[-1.68,.01],[-1.67,.42],[-1.6,.53],[-1.02,.53],[-1.02,.5]],black,{n:32,centre:[0,b.y,0]})
     // The driver stood in the open behind the firebox.
     k.box([-1.72,1.12,0],[.6,.05,1.9],wood);for(const s of flip){k.bar([-1.97,1.12,s*.92],[-1.97,2.05,s*.92],.02,steel);k.bar([-1.48,1.12,s*.92],[-1.48,2.05,s*.92],.02,steel);k.bar([-1.48,2.05,s*.92],[-1.97,2.05,s*.92],.02,steel)}
     const m=-3.6;for(const x of [.72,-.72])k.wheelset(m+x,.457,{spokes:12,tone:red,rim:dull})
     for(const s of flip){k.box([m,.9,s*.98],[2.7,.16,.1],yellow);for(const x of [.72,-.72])k.box([m+x,.6,s*.98],[.22,.45,.1],yellow)}
     k.box([m,1.02,0],[2.7,.06,2],wood);k.pad([m-.28,1.45,0],[2.05,.8,1.9],green,[],.12);k.box([m-.28,1.82,0],[2.09,.05,1.95],black);for(const s of flip)k.box([m+1.0,1.35,s*.93],[.7,.6,.05],green);k.heap(m+.72,m+1.3,.88,1.1,.45)
     for(const s of flip)k.turned([[0,.14],[-.32,.17],[-.36,.01]],['#4a2c1c','leather'],{n:16,centre:[m-1.35,.98,s*.78]})
-    Object.assign(k.steam,{valve:[.4,b.y+.86,0],whistle:[-1.35,b.y+1.07,0],driver:.686})
+    Object.assign(k.steam,{valve:[.12,b.y+1.39,0],whistle:[-1.35,b.y+.95,0],driver:.686})
     k.track(-6.4,3.2,{gap:.85})
   },
   crampton(k){
@@ -586,5 +591,13 @@ export const steamers={
     }
     k.loft([[9.2,.45,1.55,1.75],[10.2,.35,1.45,1.75],[10.9,.32,1.0,1.55],[11.1,.35,.5,1.3]].map(([x,a,w,h])=>[[x,a,-w],[x,h,-w],[x,h,w],[x,a,w]]),orange);for(const h of [.55,.68,.81,.94])k.tube([[10.2,h,1.47],[10.92,h,1.02],[11.22,h,.4],[11.22,h,-.4],[10.92,h,-1.02],[10.2,h,-1.47]],Array(6).fill(.022),silver,{n:6});k.knuckle(10.62,1,.95);k.box([9.9,1.85,0],[1.2,.05,2.6],black)
     k.track(-23.7,12.9,{gap:.6})
+  },
+  p241(k){
+    // 27.12 m long, the engine 17.17 m of it, 13.46 m from its first axle to the last, drivers of 2.02 m
+    const green=paint('#24493a'),line=paint('#b8362a'),b={y:3.05,r:.93,front:8.15,smoke:5.9,back:-2.1,end:-4.5,R:1}
+    steam(k,{unit:{at:[3.18,1.06,-1.06,-3.18],r:1.01,c:.35,main:1,cyl:{x:5.95,y:1.05,r:.34,l:.95,z:1.16,rod:3.2},spokes:20,tone:green},lead:{at:[7.05,4.85],r:.5,spokes:10},trail:{at:[-6.41],r:.665,outside:true,spokes:10},boiler:{...b,tone:green,band:green,box:green,style:'belpaire',low:1.6,bands:6},chimney:{x:7.05,top:4.28,r:.36,look:[black,'low']},domes:[[2.6,.22,.42,'round',green]],sand:3.4,pump:[4.6,1],
+      tones:{main:green,frame:black,wheels:green,cab:green,roof:black,line},cab:{x0:-7.6,x1:-4.55,y0:1.8,y1:3.6,w:1.5,rise:.42,windows:[[-5.35,3.05,.55,.66],[-6.15,3.05,.55,.66]],open:false},board:{y:2.35,w:1.48,x0:-4.55,x1:7.6,tone:line,edge:.05},buffers:8.62,lamps:[[8.4,1.6,.85,.16],[8.2,4.0,0,.15]],shields:'big',steamPipes:true,whistle:-2.6,
+      tender:{x1:-8.15,x0:-17.6,y1:3.45,w:1.5,r:.6235,pairs:[[2.25,[1.025,-1.025]],[-2.25,[1.025,-1.025]]],spokes:10,line,frame:black,beam:line}})
+    for(const s of flip)k.letters('241 P 17',-6,2.32,s*1.525,.2,line);k.box([8.1,1.35,0],[.9,.05,2.7],black);k.track(-19.2,10.2)
   }
 }
