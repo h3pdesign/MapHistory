@@ -47,3 +47,7 @@ CaDrachenburg 7.2063 50.6687 Drachenburg~Schloss Drachenburg
 CaStahleck 7.7655 50.0579 Stahleck Castle~Burg Stahleck
 CaDoornenburg 5.9991 51.8939 Doornenburg Castle~Kasteel Doornenburg
 CaWeibertreu 9.283 49.1539 Weibertreu Castle~Burg Weibertreu
+CaMaulbronn 8.8126 49.0011 Maulbronn Monastery~Kloster Maulbronn
+CaWienhausen 10.1855 52.5809 Wienhausen Abbey~Kloster Wienhausen
+CaSchwerinDom 11.4146 53.6297 Schwerin Cathedral~Schweriner Dom
+CaLindholm 9.9122 57.0769 Lindholm Høje
