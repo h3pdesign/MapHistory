@@ -262,10 +262,10 @@ export function createBattle(data,battles,choose){
       if(g.lastElementChild.textContent!==caption)g.lastElementChild.textContent=caption
       const x=morning?(i?1080-(t+2)*45:562):(i?640:524)
       const y=morning?(i?350:600-(t+2)*45):440+(t-13)*79-i*47
-      const [a,b]=screen([x,y]),name=g.lastElementChild,half=name.getComputedTextLength()*scale/2+6,wide=relief.clientWidth
-      // In 3D the name stays within the picture. Where the arrow lies outside, a part of its name would only be a riddle.
+      const [a,b]=screen([x,y]),name=g.lastElementChild,half=name.getComputedTextLength()*scale/2+6*scale,wide=relief.hidden?1200:relief.clientWidth
+      // The name stays within the picture. Where the arrow lies outside, a part of its name would only be a riddle.
       name.style.visibility=!relief.hidden&&(a<0||a>wide)?'hidden':''
-      name.setAttribute('x',relief.hidden?0:(Math.min(wide-half,Math.max(half,a))-a)/scale)
+      name.setAttribute('x',(Math.min(wide-half,Math.max(half,a))-a)/scale)
       const [c,d]=screen(morning?(i?[x-10,y]:[x,y-10]):[x,y+10])
       g.setAttribute('transform','translate('+a+' '+b+') scale('+scale+')')
       g.firstElementChild.setAttribute('transform','rotate('+Math.atan2(a-c,d-b)*180/Math.PI+')')

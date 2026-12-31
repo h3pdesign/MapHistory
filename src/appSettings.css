@@ -14,7 +14,7 @@
   background-image:var(--shine);
   box-shadow:var(--rim);
 }
-.appControls :is(header,.atlasBar,.battleTop,.transport,.musicPanel,.mapControls,.tools,.storyHead,.dayPlayer,#appSettings) button:not(.sections *,[aria-pressed=true],[aria-selected=true],.primary,.store,.windRose,#playBattle,#tripPlay,#eraPlay,[data-play],:has(img)),
+.appControls :is(header,.atlasBar,.battleTop,.transport,.musicPanel,.mapControls,.tools,.storyHead,.dayPlayer,#appSettings) button:not(.sections *,[aria-pressed=true],[aria-selected=true],.primary,.store,.windRose,#battleMode,#playBattle,#tripPlay,#eraPlay,[data-play],:has(img)),
 .appControls :is(#navigation .card,#atlas .atlasZoom.card,#atlas #tripStart,#atlas #tripPin,#research .zoom,.tools.card){
   background:var(--shine),var(--glass);
   box-shadow:var(--rim),var(--liftGlass);
@@ -153,6 +153,7 @@
 .touchApp.nativeTabs #start>header>:is(.storeControls,.musicChoice,.languageChoice){visibility:hidden}
 .touchApp.nativeTabs #start>header>.storeControls{width:106px}
 .touchApp.nativeTabs #start>header>:is(.musicChoice,.languageChoice){width:36px;min-width:36px}
+.touchApp:not(.solidControls) #start>header .goBack:not(#_#_){color:white;border-color:#ffffff70}
 .touchApp:not(.solidControls) #start>header :is(.brand,.by){
   background:var(--shine),#0003;color:white;text-shadow:0 1px 3px #000b
 }
