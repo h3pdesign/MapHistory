@@ -87,7 +87,7 @@ function more(k,ground,p,data){
     }
     loose(TRIM,PLAIN,()=>m.arch(w,8.8,.05,2,.8,.28,.1,12))
     // The hipped roof runs against the tower.
-    const o=B.grow(PALAS,.6).map(q=>P(q,24.95)),a=[-22.3,28.4,-33.4],b=[-22.1,28.4,-47.6],cut=[-15.95,24.95+3.4*.12,-33.4];u({ink:TILE,kind:4},()=>{for(const w of [[o[0],[-25.7,24.95+3.4*.55,-31.7],[-25.7,24.95+3.4*.58,-33.7],a,b,o[5]],[cut,o[2],b,a],[o[2],o[3],b],[o[3],o[4],b],[o[4],o[5],b]])R.up(w,[-22,-43])});u({ink:'#8f5a43',kind:PLAIN},()=>k.lid(B.grow(PALAS,.6),24.93,[],true))
+    const o=B.grow(PALAS,.6).map(q=>P(q,24.95)),a=[-22.3,28.4,-33.4],b=[-22.1,28.4,-47.6],cut=o[1].map((v,i)=>mix(v,o[2][i],.05));u({ink:TILE,kind:4},()=>{for(const w of [[o[0],[-25.7,24.95+3.4*.55,-31.7],[-25.7,24.95+3.4*.58,-33.7],a,b,o[5]],[cut,o[2],b,a],[o[2],o[3],b],[o[3],o[4],b],[o[4],o[5],b]])R.up(w,[-22,-43])});u({ink:'#8f5a43',kind:PLAIN},()=>k.lid(B.grow(PALAS,.6),24.93,[],true))
     loose('#b3623f',PLAIN,()=>{for(const [c,d] of [[a,b],[b,o[2]],[b,o[3]],[b,o[4]],[b,o[5]]])k.beam(c.map((v,i)=>i===1?v+.05:v),d.map((v,i)=>i===1?v+.06:v),.26,.16)})
     // Rows of hollow tiles on the slopes, and their dark ends along the eaves.
     loose('#b8653f',PLAIN,()=>{tiles(cut,o[2],b,a);tiles(o[5],o[0],[-22.3,28.4,-31.7],b);tiles(o[2],o[3],b,b);tiles(o[3],o[4],b,b);tiles(o[4],o[5],b,b)})
