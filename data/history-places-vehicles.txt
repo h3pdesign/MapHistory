@@ -1,0 +1,92 @@
+VehRinggold -85.11 34.94 Ringgold, Georgia
+VehLondonCity -0.087 51.5105 King William Street, London
+VehDoncaster -1.142 53.522 Doncaster
+VehCologne 6.958 50.943 Cologne~Köln
+VehGotthard 8.648 46.77 Erstfeld
+VehKarstaedt 11.74 53.16 Karstädt
+VehChicago -87.632 41.875 Chicago
+VehStoke -0.53 52.80 Stoke Bank
+VehMadeley -2.42 53.05 Madeley Bank, near Crewe~Madeley Bank bei Crewe
+VehGrandCentral -73.977 40.753 Grand Central Terminal, New York
+VehWashington -77.006 38.898 Union Station, Washington
+VehSanFrancisco -122.395 37.777 San Francisco
+VehOgden -111.98 41.22 Ogden, Utah
+VehLaGrange -87.865 41.79 La Grange, Illinois
+VehKingsCross -0.124 51.531 King’s Cross, London
+VehPortmadoc -4.10 52.92 Boston Lodge, Porthmadog
+VehBernina 9.76 46.60 Albula line, Bergün~Albulabahn, Bergün
+VehKolomna 38.77 55.08 Kolomna
+VehBerlin 13.369 52.525 Berlin
+VehLugansk 39.31 48.57 Luhansk~Luhansk
+VehSwindon -1.80 51.565 Swindon
+VehMombasa 39.66 -4.05 Mombasa
+VehRoanoke -79.94 37.27 Roanoke, Virginia
+VehMilan 9.204 45.486 Milan~Mailand
+VehVelim 15.07 50.06 Velim
+VehGoerlitz 14.98 51.15 Görlitz
+VehMunichShow 11.545 48.133 Munich~München
+VehBristol -2.581 51.449 Bristol
+VehHamburg 10.007 53.553 Hamburg
+VehHakata 130.42 33.59 Hakata, Fukuoka
+VehTokyoStation 139.768 35.68 Tokyo
+VehBeijingSouth 116.379 39.865 Beijing~Peking
+VehWinterthur 8.72 47.50 Winterthur
+VehCopenhagen 12.565 55.673 Copenhagen~Kopenhagen
+VehBrescia 10.22 45.54 Brescia
+VehLyon 4.77 45.62 Givors, near Lyon~Givors bei Lyon
+VehParis 2.3125 48.866 Grand Palais, Paris
+VehWolfsburg 10.79 52.44 Wolfsburg
+VehStuttgart 8.97 48.71 Sindelfingen
+VehMunichCar 11.56 48.177 Munich~München
+VehTurin 7.64 45.03 Turin
+VehLosAngeles -118.27 34.04 Los Angeles
+VehDetroit -83.05 42.33 Detroit
+VehLongbridge -1.98 52.395 Longbridge, Birmingham
+VehGeneva 6.14 46.20 Geneva~Genf
+VehModena 10.86 44.53 Maranello
+VehFrankfurt 8.65 50.112 Frankfurt
+VehFlushing -73.845 40.746 Flushing Meadows, New York
+VehZwickau 12.48 50.735 Zwickau
+VehBirdsville 139.35 -25.90 Birdsville
+VehNairobi 36.82 -1.29 Nairobi
+VehYokohama 139.62 35.47 Yokohama
+VehMakuhari 140.035 35.648 Makuhari, Tokyo
+VehLangres 5.45 47.95 North-east of Langres~Nordöstlich von Langres
+VehHamminkeln 6.59 51.73 Hamminkeln
+VehMunichTank 11.46 48.20 Munich~München
+VehMunster 10.09 52.99 Munster
+VehKremlin 37.618 55.751 The Kremlin, Moscow~Kreml, Moskau
+VehBerlinAlkett 13.24 52.53 Berlin
+VehMimoyecques 1.76 50.854 Mimoyecques
+VehLahore 74.36 31.57 Lahore
+VehBiscay -9.4 42.2 Off north-western Spain~Vor Nordwestspanien
+VehRohna 5.2 37.05 Off Béjaïa~Vor Bejaia
+VehHeuberg 9.0 48.13 Heuberg
+VehZhukovsky 38.15 55.55 Zhukovsky~Schukowski
+VehKrefeld 6.65 51.35 Uerdingen, Krefeld~Uerdingen, Krefeld
+VehJining 118.05 43.6 Inner Mongolia~Innere Mongolei
+VehAomori 140.69 40.83 Aomori
+VehMorcenx -0.91 44.04 Morcenx, Landes
+VehTromso 18.807 69.647 Håkøya, near Tromsø~Håkøya bei Tromsø
+VehRoma 8.32 41.17 Off the Asinara~Vor Asinara
+VehBielefeld 8.55 52.05 Schildesche, Bielefeld
+VehOrsha 30.41 54.51 Orsha~Orscha
+VehDonbas 39.0 47.6 Southern front in the Donbas~Südfront im Donbass
+VehHostomel 30.19 50.60 Hostomel
+VehUtrecht 5.11 52.089 Utrecht
+VehBR05 11.8 53.0 Between Hamburg and Berlin~Zwischen Hamburg und Berlin
+VehWylam -1.823 54.976 Wylam
+VehParisNord 2.355 48.881 Gare du Nord, Paris
+VehLeipheim 10.235 48.44 Leipheim
+VehPeenemuende 13.77 54.16 Peenemünde
+VehHakodate 140.82 41.77 Hakodate
+VehGlasgow -4.258 55.86 Glasgow
+VehCreusot 4.42 46.80 Le Creusot
+VehPistoia 10.90 43.93 Pistoia
+VehMadrid -3.69 40.407 Madrid
+VehEschede 10.238 52.734 Eschede
+VehHennigsdorf 13.21 52.64 Hennigsdorf, near Berlin~Hennigsdorf bei Berlin
+VehFrankfurtAirport 8.57 50.053 Frankfurt Airport~Flughafen Frankfurt
+VehBrocken 10.617 51.799 Brocken
+VehDmitrov 37.52 56.3 Woods near Dmitrov~Wald bei Dmitrow
+VehSaaremaa 22.25 58.35 Kogula, Saaremaa

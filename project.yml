@@ -35,6 +35,8 @@ targets:
         ENABLE_USER_SCRIPT_SANDBOXING: NO
       configs:
         Debug:
+          # iCloud needs a profile, which local signing does not have.
+          CODE_SIGN_ENTITLEMENTS: ''
           CODE_SIGN_IDENTITY: '-'
           CODE_SIGN_STYLE: Manual
     postBuildScripts:

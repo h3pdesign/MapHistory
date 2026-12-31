@@ -29,6 +29,7 @@ import math
 import os
 import re
 import sys
+import urllib.error
 import urllib.parse
 import urllib.request
 import zipfile
@@ -256,7 +257,8 @@ def rhine(kind, start, x, y, reach, size=1):
 # Hesse packs each kind of data by municipality: its name there, and about where its castle lies, in kilometres. Add a line for a new one; the names stand at
 # https://gds.hessen.de/INTERSHOP/rest/WFS/HLBG-Geodaten-Site/-/downloadcenter?path=3D-Daten and further down its links.
 HESSE = {'Landkreis Kassel/Calden': (529, 5694), 'Kreisfreie Stadt Kassel/Kassel': (530, 5685), 'Landkreis Hersfeld-Rotenburg/Friedewald': (561, 5637),
-         'Werra-Meißner-Kreis/Witzenhausen': (563, 5686), 'Kreisfreie Stadt Frankfurt am Main/Frankfurt_am_Main': (477, 5551)}
+         'Werra-Meißner-Kreis/Witzenhausen': (563, 5686), 'Kreisfreie Stadt Frankfurt am Main/Frankfurt_am_Main': (477, 5551),
+         'Landkreis Marburg-Biedenkopf/Marburg': (484, 5628), 'Lahn-Dill-Kreis/Braunfels': (457, 5596), 'Wetteraukreis/Münzenberg': (484, 5589)}
 
 
 def hesse(kind, end, x, y, reach):
@@ -264,11 +266,19 @@ def hesse(kind, end, x, y, reach):
     place = min(HESSE, key=lambda p: math.hypot(HESSE[p][0] - x / 1000, HESSE[p][1] - y / 1000))
     assert math.hypot(HESSE[place][0] - x / 1000, HESSE[place][1] - y / 1000) < 12, 'add the municipality to HESSE'
     day = datetime.now(ZoneInfo('Europe/Berlin')).strftime('%Y%m%d')
-    # The houses of this district lie under another spelling.
-    url = 'https://gds.hessen.de/downloadcenter/' + urllib.parse.quote(f'{day}/{kind}/{place}{end}.zip'.replace('Meißner', 'Meissner' if 'LoD2' in end else 'Meißner'))
+    # The spelling differs from district to district and between the kinds: with or without spaces around the dash, with or without umlauts.
+    plain = place.translate(str.maketrans({'ä': 'ae', 'ö': 'oe', 'ü': 'ue', 'ß': 'ss'}))
+    urls = ['https://gds.hessen.de/downloadcenter/' + urllib.parse.quote(f'{day}/{kind}/{folder}/{town}{dash}{end}.zip')
+            for folder in dict.fromkeys(p.split('/')[0] for p in (place, plain)) for town in dict.fromkeys(p.split('/')[1] for p in (place, plain)) for dash in ('-', ' - ')]
     # Names begin in many ways, but an archive holds one kind of file; houses lie in a single one.
     pick = [f'_32_{e}_{n}_' for e, n in each(x, y, reach, 1)] if reach else ['.gml']
-    return [seated(f, 25832) if f.suffix == '.jpg' else f for f in packed(url, pick, f'_{x:.0f}_{y:.0f}_{reach}')]
+    for i, url in enumerate(urls):
+        try:
+            # Heights come without the name of their grid, and without it newer versions of rasterio find nothing in them.
+            return [seated(f, 25832) if f.suffix == '.jpg' else placed(f, 'EPSG:25832') if f.suffix == '.tif' else f for f in packed(url, pick, f'_{x:.0f}_{y:.0f}_{reach}')]
+        except urllib.error.HTTPError as error:
+            if error.code != 404 or i == len(urls) - 1:
+                raise
 
 
 def drawn_land(kind):
@@ -310,13 +320,13 @@ OFFICES = {
            lambda x, y: [f for e, n in each(x, y, 270, 2) for f in packed(f'{SAXONY}JCcXyifaNdLDnxZ/dgm1_33{e}_{n}_2_sn_tiff.zip', ['.tif'])],
            lambda x, y: [f for e, n in each(x, y, 255, 2) for f in packed(f'{SAXONY}S6wwnFwX7882sZm/dom1_33{e}_{n}_2_sn_tiff.zip', ['.tif'])],
            lambda x, y: [pictured('https://geodienste.sachsen.de/wms_geosn_dop-rgb/guest' + MAP.format('sn_dop_020', 25833), 'dop_sn', x, y, 25833)]),
-    'he': (25832, lambda x, y, r: hesse('3D-Daten/3D-Gebäudemodelle/3D-Gebäudemodelle LoD2', '-LoD2', x, y, 0),
-           lambda x, y: hesse('3D-Daten/Digitales Geländemodell (DGM1)', '-DGM1', x, y, 270),
-           lambda x, y: hesse('3D-Daten/Digitales Oberflächenmodell (DOM1)', '-DOM1', x, y, 255),
-           lambda x, y: hesse('Luftbildinformationen/Digitale Orthophotos DOP20', ' - DOP20', x, y, 255)),
+    'he': (25832, lambda x, y, r: hesse('3D-Daten/3D-Gebäudemodelle/3D-Gebäudemodelle LoD2', 'LoD2', x, y, 0),
+           lambda x, y: hesse('3D-Daten/Digitales Geländemodell (DGM1)', 'DGM1', x, y, 270),
+           lambda x, y: hesse('3D-Daten/Digitales Oberflächenmodell (DOM1)', 'DOM1', x, y, 255),
+           lambda x, y: hesse('Luftbildinformationen/Digitale Orthophotos DOP20', 'DOP20', x, y, 255)),
     # Thuringia along the border: Hesse's tiles as far as they reach, beyond them scripts/castle_shade.py. The state's own downloads did not answer in December 2026.
-    'thhe': (25832, lambda x, y, r: [], lambda x, y: drawn_land('ground') + hesse('3D-Daten/Digitales Geländemodell (DGM1)', '-DGM1', x, y, 270),
-           lambda x, y: drawn_land('surface') + hesse('3D-Daten/Digitales Oberflächenmodell (DOM1)', '-DOM1', x, y, 255),
+    'thhe': (25832, lambda x, y, r: [], lambda x, y: drawn_land('ground') + hesse('3D-Daten/Digitales Geländemodell (DGM1)', 'DGM1', x, y, 270),
+           lambda x, y: drawn_land('surface') + hesse('3D-Daten/Digitales Oberflächenmodell (DOM1)', 'DOM1', x, y, 255),
            lambda x, y: [pictured(WOODS + 'DOP' + MAP.format('th_dop', 25832), 'dop_th', x, y, 25832)]),
     'mv': (25833, lambda x, y, r: [f for e, n in each(x, y, r, 2) for f in packed(f'{COAST}gebaeude_download?index=0&dataset=8397b554-5cb9-4274-8be8-c20490d9a6e8&file=lod2_33_{e}_{n}_2_gml.zip', ['.gml', '.xml'])],
            lambda x, y, r=265: [window(COAST + 'dgm_wcs' + COVER.format('mv_dgm'), 'dgm_mv', x, y, r)], lambda x, y, r=265: [window(COAST + 'ndom_wcs' + COVER.format('mv_ndom'), 'ndom_mv', x, y, r)],
