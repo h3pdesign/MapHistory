@@ -5,7 +5,7 @@ import {seaSmoke,puff} from './seaSmoke.js'
 // src/planeStage.js and src/shipStage.js load this with the first press of Engine. Without an engine nothing is drawn at all.
 const TAU=Math.PI*2,flip=[1,-1],between=(a,b)=>a+Math.random()*(b-a),clamp=(v,a,b)=>Math.max(a,Math.min(b,v)),mix=(a,b,k)=>a+(b-a)*k
 /** How dark the smoke is that a fire gives, 0 for pure steam to 1. Railways burned coke at first, as they were not to make smoke. */
-const soot={coke:.12,wood:.34,coal:.8}
+const soot={coke:.12,wood:.34,oil:.5,coal:.8}
 
 function plume(scene,light,most){
   const smoke=seaSmoke(scene,light,most,true)
