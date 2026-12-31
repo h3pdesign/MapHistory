@@ -1,9 +1,10 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
 import {readFile,readdir,stat} from 'node:fs/promises'
-import {choosePieces,chooseScore} from './music.js'
+import {chooseMusic,choosePieces,chooseScore} from './music.js'
 import {battles} from './battles/index.js'
 import pieces from './pieces.json' with {type:'json'}
+import score from './score.json' with {type:'json'}
 
 const root=new URL('../',import.meta.url)
 const first=(area,...years)=>choosePieces({area,years})[0].id
@@ -90,4 +91,15 @@ test('the original score leads with the scene and keeps all six movements availa
     assert.ok((await stat(new URL('public/'+file,root))).size>0)
   }
   assert.equal(files.size,0)
+})
+test('the historical pieces play in turn with the original score',()=>{
+  const ids=scene=>chooseMusic(scene).map(p=>p.id),egypt=ids({area:'E',years:[-3000,-30]})
+  assert.deepEqual(egypt.slice(0,2),['clay','egypt'])
+  assert.deepEqual(ids({area:'w',years:[1815,1815],first:'grenadiers'}).slice(0,2),['field','grenadiers'])
+  for(const scene of [{area:'A',years:[1919,2026]},{area:'x',years:[1768,1790]},{area:'n',years:[1805,1805],sides:'British and French'}]){
+    const list=ids(scene)
+    assert.equal(new Set(list).size,list.length)
+    assert.deepEqual(new Set(list),new Set([...score,...choosePieces(scene)].map(p=>p.id)))
+    assert.ok(score.some(p=>p.id===list[0])&&pieces.some(p=>p.id===list[1])&&score.some(p=>p.id===list[2]))
+  }
 })
