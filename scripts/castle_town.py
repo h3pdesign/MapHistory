@@ -5,7 +5,7 @@ the houses with their heights. The folder holds extracts of Overture Maps as ID_
 ID_land_use and ID_land (columns id, class, subtype, geometry, height, num_floors). The place is the `spot` of the castle's own file.
 Houses whose middle lies in a circle x,z,r of --skip are left out, because the castle's file draws them by hand.
 --high gives the house whose middle lies within 3 m of x,z another height, where the map names only that of its highest part.
---valley adds rivers, woods and vineyards, which src/castles/valley.js draws; --lakes counts lakes and bays as rivers, for a castle by a lake.
+--valley adds rivers, woods and vineyards, which src/castles/valley.js draws; --lakes counts lakes, bays and moats as rivers, for a castle by a lake.
 Needs numpy, pyarrow and shapely.
 """
 import argparse
@@ -161,7 +161,7 @@ for far, high, lean, rings in houses:
         corners += len(q)
 if a.valley:
     river = [r['g'] for r in rows('water') if r['subtype'] in ('river', 'canal', *(('lake', 'water', 'reservoir') if a.lakes else ())) and r['g'].geom_type.endswith('Polygon')]
-    areas(unary_union(river or [MultiPolygon()]).intersection(disc).simplify(1.5), 5000)
+    areas(unary_union(river or [MultiPolygon()]).intersection(disc).simplify(1.5), 1500 if a.lakes else 5000)
     woods = [r['g'] for r in rows('land') if r['subtype'] == 'forest'] + [r['g'] for r in uses if r['class'] == 'forest']
     areas(unary_union(woods or [MultiPolygon()]).intersection(land).simplify(5), 900)
     areas(unary_union([r['g'] for r in uses if r['class'] == 'vineyard'] or [MultiPolygon()]).intersection(land).simplify(4), 900)
