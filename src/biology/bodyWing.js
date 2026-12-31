@@ -1,11 +1,13 @@
 import {modelSound} from '../modelSound.js'
 import {createElement,ArrowRight,RotateCcw,X} from 'lucide'
 import {links} from '../links.js'
-import {anterior,closed,credit,forms,only,layers,parts} from './anatomy.js'
+import {anterior,credit,forms,only,layers,shown as parts} from './anatomy.js'
 import {filling} from './filling.js'
 import {button,make,of,plain,t} from './parts.js'
+import {lifeModels} from './lifeViewer.js'
+import {skinModels,skinParts,skinSource} from './skinTexts.js'
 import {stand} from './stand.js'
-import {cycles,latin,lessonLayers,palettes,sections,views} from './study.js'
+import {cycles,latin,lessonLayers,palettes,sections} from './study.js'
 import {touches} from './touchList.js'
 
 // The human body: the measured model with its layers, a list of its parts, and the discoveries that opened it.
@@ -22,7 +24,6 @@ export function bodyWing({chosen='',shown=first,form='man',choose,rests}){
   const host=make('div','bioStage'),card=make('div','bioCard'),list=make('div','bioParts'),keys=make('div','bioLayers'),wait=make('p','bioWait',t('The body is being opened …','Der Körper wird geöffnet …'))
   host.append(wait);card.setAttribute('role','status')
   const on=new Set(shown);let part=parts.some(p=>p.id===chosen)?chosen:'',stage,ended=false
-  const outside=()=>closed[part] // The body on whose closed skin alone the part is seen.
   const fits=layer=>forms.find(f=>f.layer===layer)?.id||form,say=()=>choose(part,[...on],form)
   const rows=new Map
   const groups=layers.map(layer=>{
@@ -47,30 +48,13 @@ export function bodyWing({chosen='',shown=first,form='man',choose,rests}){
   function turnTo(id){
     if(id===form)return
     form=id
-    const {layer}=forms.find(f=>f.id===id),was=other[layer],back=outside()
+    const {layer}=forms.find(f=>f.id===id),was=other[layer]
     if(on.delete(was))on.add(layer)
-    if(parts.find(p=>p.id===part)?.layer===was||only[part]||outside())part=''
-    paint();say();stage?.shape(form);stage?.choose(part,back).then(()=>stage?.show([...on]))
+    if(parts.find(p=>p.id===part)?.layer===was||only[part])part=''
+    paint();say();stage?.shape(form);stage?.choose(part,false).then(()=>stage?.show([...on]))
   }
-  // The whole figure from outside, its skin closed. A second press brings back the layers from before.
-  let before=first
-  const whole=()=>on.size===1&&on.has('skin'),full=button('bioFull',()=>{
-    const next=whole()?before:['skin'];if(!whole())before=[...on]
-    on.clear();for(const id of next)on.add(fits(id)===form?id:other[id])
-    part='';paint();say();stage?.choose('',true);stage?.show([...on])
-  },t('Full body','Ganzer Körper'))
   const front=make('div','bioAnterior',make('span','',t('Front view','Vorderansicht')),anterior.map(id=>{
     const b=button('',()=>pick(id,true,true),of(parts.find(p=>p.id===id).name))
-    b.disabled=true
-    return b
-  }))
-  // Face and hands from near by, on the closed skin.
-  const close=make('div','bioAnterior',make('span','',t('Close-up','Nahansicht')),views.map(({id,name})=>{
-    const b=button('',async()=>{
-      if(!whole()){before=[...on];on.clear();on.add('skin')}
-      part='';paint();say();await stage.choose('',false);await stage.show([...on]);stage.near(id)
-      if(host.getBoundingClientRect().top<0)host.scrollIntoView({block:'center'})
-    },of(name))
     b.disabled=true
     return b
   }))
@@ -122,7 +106,6 @@ export function bodyWing({chosen='',shown=first,form='man',choose,rests}){
       make('small','',t('Motion and timing are schematic. Sections show the visible surfaces at the selected cut.','Bewegungen und zeitliche Abläufe sind schematisch. Schnitte zeigen die sichtbaren Flächen an der gewählten Schnittebene.'))))
   function paint(){
     for(const {id} of layers)sliders.get(id).label.hidden=!on.has(id)
-    full.setAttribute('aria-pressed',String(whole()))
     switches.forEach((b,i)=>{b.setAttribute('aria-pressed',String(on.has(layers[i].id)));b.hidden=fits(layers[i].id)!==form})
     forms.forEach((f,i)=>bodies.children[i].setAttribute('aria-pressed',String(f.id===form)))
     for(const [id,b] of rows)b.toggleAttribute('aria-current',id===part)
@@ -138,18 +121,19 @@ export function bodyWing({chosen='',shown=first,form='man',choose,rests}){
     part=id
     const own=parts.find(p=>p.id===id)
     if(own){on.add(own.layer);on.delete(other[own.layer]);form=only[id]||fits(own.layer)}
-    if(outside()){if(!whole())before=[...on];on.clear();on.add('skin');form=outside()}
     paint()
     if(id)rows.get(id).closest('details').open=true
     say();stage?.shape(form)
-    if(own&&stage&&(outside()||stage.layers.has(other[own.layer])))await stage.show([...on])
+    if(own&&stage&&stage.layers.has(other[own.layer]))await stage.show([...on])
     await stage?.choose(id,fly,study)
     if(study&&host.getBoundingClientRect().top<0)host.scrollIntoView({block:'center'})
   }
   const turn=button('icon',()=>pick('',true),createElement(RotateCcw));turn.title=t('Back to the first view','Zurück zur ersten Ansicht');turn.setAttribute('aria-label',turn.title)
-  const el=make('section','bioBody',make('div','bioShow',host,make('div','bioCorner',full,turn),bodies,keys),make('div','bioSide',tools,close,front,card,list))
+  const el=make('section','bioBody',make('div','bioShow',host,make('div','bioCorner',turn),bodies,keys),make('div','bioSide',tools,front,card,list))
   const stands=touches.map(own=>stand(own,{load:()=>import('./touch.js'),rests,see(id){pick(id,true);el.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'})}}))
   const touch=make('section','bioTouch',make('h2','',t('Please touch','Bitte anfassen')),make('p','',t('Eight parts of the body at work. Take the golden knob, or watch.','Acht Teile des Körpers bei der Arbeit. Fassen Sie den goldenen Knopf an, oder sehen Sie zu.')),make('div','bioStands',stands.map(own=>own.el)))
+  const block=lifeModels({rests,set:{models:skinModels,organs:skinParts,load:()=>import('./skinBlock.js')}})
+  const skin=make('section','bioSkin',make('h2','',t('Skin, cut open','Haut, aufgeschnitten')),make('p','',t('What lies in a few millimetres of skin. Turn the block and tap a number.','Was in wenigen Millimetern Haut steckt. Drehen Sie den Block und tippen Sie auf eine Zahl.')),block.el,make('p','bioNote',t('Shaped by hand. Source: ','Von Hand geformt. Quelle: '),Object.assign(make('a','',skinSource[0]),{href:skinSource[1],target:'_blank',rel:'noopener'})))
   const more=make('section','bioFound',make('h2','',t('How people learned this','Wie man das herausfand')),make('div','',found.map(([key,...name])=>Object.assign(make('a','',make('small','',year(key)),make('strong','',of(name)),createElement(ArrowRight)),{href:links.science+'?entry='+encodeURIComponent(key)}))),
     make('p','bioSource',t('Model: ','Modell: '),Object.assign(make('a','',credit.name),{href:credit.source,target:'_blank',rel:'noopener'}),', ',Object.assign(make('a','',credit.licence),{href:credit.licence.startsWith('CC')?credit.href:credit.source,target:'_blank',rel:'noopener'}),t('. The shapes were measured from scans of an adult man, then simplified and coloured here. The woman, her organs and the penis were shaped by hand after textbooks. Every body differs a little. This is no medical advice.','. Die Formen wurden aus Aufnahmen eines erwachsenen Mannes gemessen und hier vereinfacht und gefärbt. Die Frau, ihre Organe und der Penis wurden nach Lehrbüchern von Hand geformt. Jeder Körper ist ein wenig anders. Kein medizinischer Rat.')))
   paint()
@@ -163,14 +147,14 @@ export function bodyWing({chosen='',shown=first,form='man',choose,rests}){
       await stage.show([...on])
       if(ended)return
       wait.remove()
-      for(const b of [close,front].flatMap(box=>[...box.querySelectorAll('button')]))b.disabled=false
+      for(const b of front.querySelectorAll('button'))b.disabled=false
       if(part)await pick(part,true)
     }catch(error){
       console.error(error)
       if(!ended)wait.textContent=t('The model could not be opened. Please try again later.','Das Modell ließ sich nicht öffnen. Bitte versuchen Sie es später noch einmal.')
     }
   },30)
-  return {els:[el,touch,more],pick,
+  return {els:[el,skin,touch,more],pick,
     /** Shows only the parts whose names or texts have all words. */
     filter(words){
       let n=0
@@ -182,5 +166,5 @@ export function bodyWing({chosen='',shown=first,form='man',choose,rests}){
       return n
     },
     state:()=>({chosen:part,shown:[...on]}),
-    dispose(){ended=true;stage?.dispose();stands.forEach(own=>own.dispose())}}
+    dispose(){ended=true;stage?.dispose();block.dispose();stands.forEach(own=>own.dispose())}}
 }

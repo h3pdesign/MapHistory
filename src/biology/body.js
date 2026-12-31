@@ -3,10 +3,10 @@ import * as T from 'three'
 import {MeshoptDecoder} from 'three/addons/libs/meshopt_decoder.module.js'
 import {fetch} from '../files.js'
 import {anterior,closed,layers,only as single,parts} from './anatomy.js'
-import {lesson,pose,section,studyColour,views} from './study.js'
+import {lesson,pose,section,studyColour} from './study.js'
 import {space} from './space.js'
-import {calm,hairline,lashes} from './face.js'
-import {strands} from './hair.js'
+import {calm} from './face.js'
+import {closer,inner,sinew} from './inner.js'
 import {grain,hollow,tissue} from './tissue.js'
 import {change as reshape,woman} from './woman.js'
 
@@ -149,11 +149,10 @@ async function layer(id){
   if(!files.has(id))files.set(id,(async()=>{
     table??=await fetch('./biology/body/index.json').then(r=>{if(!r.ok)throw Error('body');return r.json()})
     const [data]=await Promise.all([fetch(`./biology/body/${id}.bin`).then(r=>{if(!r.ok)throw Error(id);return r.arrayBuffer()}),MeshoptDecoder.ready]),bytes=new Uint8Array(data)
-    return table[id].map(row=>{
+    return table[id].filter(row=>!closed[row[0]]).map(row=>{
       const g=bodyMesh(bytes,row)
-      if(id==='muscles')grain(g)
-      if(row[0]==='skin')hollow(g)
-      if(/hair$/.test(row[0]))hairline(g)
+      if(id==='muscles'){grain(g);sinew(g)}
+      if(inner(id,row[0]))hollow(g)
       return [row[0],g]
     })
   })().catch(error=>{files.delete(id);throw error}))
@@ -170,9 +169,9 @@ export function bodyStage(host,{label,rests,change,still,only,phase}={}){
     change?.(hits.find(h=>!cut||cut.distanceToPoint(h.point)>=0)?.object.userData.part||'')
   }})
   const group=new T.Group;s.scene.add(group);s.fit(whole);s.look(whole,[24,4,1],false)
-  const manly={value:1}
-  // The backs of the hands look away from the sun.
-  const lamp=new T.DirectionalLight('#fff1dc',0);lamp.position.set(.9,1.5,-1.2);s.scene.add(lamp)
+  const natural={value:1},torch=new T.DirectionalLight('#fff3e6',.9)
+  // Seen from behind the inside would lie in the dark: a weak light goes with the eye.
+  torch.position.set(-.25,.35,1);torch.target.position.set(0,0,-1);s.camera.add(torch,torch.target);s.scene.add(s.camera)
   let chosen='',time=0,beating=false,asked=0,form=0,goal=0
   let isolated=false,cut=null,mode='natural',cycle='rest',elbow=0,knee=0,highlight=''
   const opacity={}
@@ -197,24 +196,21 @@ export function bodyStage(host,{label,rests,change,still,only,phase}={}){
     dress();s.each(move)
   }
   function dress(){
-    const deep=on.size>1,home=meshes.get(chosen)?.userData.layer
+    natural.value=+(mode==='natural')
+    const home=meshes.get(chosen)?.userData.layer
     for(const [id,m] of meshes){
-      const {layer:own}=m.userData,mine=id===chosen||id==='coronary'&&chosen==='heart',skin=own==='skin',ghost=closed[id]||skin&&closed[chosen]?false:skin?deep||chosen&&!mine:chosen&&!mine&&!(own===home&&(own==='female'||own==='male')) // These organs are understood together.
-      m.visible=(!isolated||mine)&&on.has(own)&&(!only||only.includes(id))&&(!closed[id]||!deep&&closed[id]===(goal?'woman':'man'))&&(!single[id]||single[id]===(goal?'woman':'man'))
+      const {layer:own}=m.userData,mine=id===chosen||id==='coronary'&&chosen==='heart',skin=own==='skin',ghost=skin||chosen&&!mine&&!(own===home&&(own==='female'||own==='male')) // These organs are understood together.
+      m.visible=(!isolated||mine)&&on.has(own)&&(!only||only.includes(id))&&(!single[id]||single[id]===(goal?'woman':'man'))
       const alpha=opacity[own]??1
       if(alpha===0)m.visible=false
-      if(/hair$/.test(id)&&m.visible){
-        comb(m)
-        for(const child of m.children)child.visible=alpha===1
-      }
       const material=m.material
       const veil=id==='breasts'&&!mine,glass=veil||skin&&ghost||!!ghost
       if(material.userData.glass!==glass){
         material.dispose()
         const colour=tint[id]||layers.find(l=>l.id===own).colour
         m.material=glass?glassy(new T.MeshStandardMaterial({color:colour,transparent:true,depthWrite:false,roughness:.5,opacity:veil?1.4:skin?.55:.38}))
-          :tissue(new T.MeshPhysicalMaterial({color:colour,roughness:own==='bones'?.62:own==='skin'?.6:.44,clearcoat:own==='bones'||own==='skin'?0:.3,clearcoatRoughness:.4,sheen:own==='skin'&&!/hair$/.test(id)?.4:0,sheenColor:new T.Color('#ffb59a')}),{...look(own,id),nails:id==='skin'&&table.nails,manly:id==='skin'&&manly})
-        if(!glass&&/hair$/.test(id))Object.assign(m.material,{roughness:1,specularIntensity:.15})
+          :tissue(new T.MeshPhysicalMaterial({color:colour,roughness:own==='bones'?.62:own==='skin'?.6:.44,clearcoat:own==='bones'||own==='skin'?0:.3,clearcoatRoughness:.4,sheen:own==='skin'&&!/hair$/.test(id)?.4:0,sheenColor:new T.Color('#ffb59a')}),{...look(own,id)})
+        if(!glass&&inner(own,id))closer(m.material,inner(own,id),natural)
         m.material.userData.glass=glass
       }
       const mat=m.material,fade=glass||alpha<1,side=cut?T.DoubleSide:T.FrontSide
@@ -222,7 +218,6 @@ export function bodyStage(host,{label,rests,change,still,only,phase}={}){
       mat.side=side;mat.transparent=fade;mat.depthWrite=!fade
       mat.opacity=alpha*(glass?veil?1.4:skin?.55:.38:1)
       mat.color.set(studyColour(mode,id,own,tint[id]||layers.find(l=>l.id===own).colour))
-      if(/hair$/.test(id)&&mode==='natural')mat.color.multiplyScalar(.6) // The ground between the single hairs.
       m.castShadow=!fade;m.receiveShadow=!fade;m.renderOrder=fade?skin?3:2:0
       mat.emissive.set(mine?'#2a0f04':'#000');mat.emissiveIntensity=1
     }
@@ -242,13 +237,6 @@ export function bodyStage(host,{label,rests,change,still,only,phase}={}){
     // What beats and breathes.
     beating=!s.calm&&(on.has('blood')||on.has('organs'))
     dress();s.each(move)
-  }
-  /** Lays single hairs on the hair, once it is seen. They stand in the shape of the one who wears them. */
-  function comb(m){
-    if(m.children.length)return
-    const g=m.geometry,own=(name)=>{const list=g.attributes[name].array.slice(),other=closed[m.userData.part]==='woman'&&g.morphAttributes[name]?.[0].array;if(other)for(let i=0;i<list.length;i++)list[i]+=other[i];return list}
-    m.add(strands(own('position'),own('normal'),g.index.array,closed[m.userData.part]==='woman',g.userData.edge))
-    const skin=meshes.get('skin')?.geometry;if(skin)m.add(lashes(skin.attributes.position.array,skin.attributes.normal.array,closed[m.userData.part]==='woman'&&skin.morphAttributes.position?.[0].array))
   }
   /** Gives a mesh the second shape, once it is needed. */
   function bend(m){
@@ -275,7 +263,6 @@ export function bodyStage(host,{label,rests,change,still,only,phase}={}){
     if(change){
       form=goal>form?Math.min(goal,form+past/.9):Math.max(goal,form-past/.9)
       for(const m of meshes.values())if(m.morphTargetInfluences)m.morphTargetInfluences[0]=form*form*(3-2*form)
-      manly.value=1-form
     }
     if(cycle==='pause'||cycle==='rest'&&!beating)return change
     time+=past
@@ -300,7 +287,7 @@ export function bodyStage(host,{label,rests,change,still,only,phase}={}){
   /** Woman or man. The body changes in about a second, or at once for those who want no movement. */
   function shape(name){
     const next=+(name==='woman');if(next===goal)return
-    goal=next;pivot.clear();if(s.calm){form=goal;manly.value=1-form}
+    goal=next;pivot.clear();if(s.calm){form=goal}
     for(const m of meshes.values())if(goal||m.morphTargetInfluences)bend(m)
     dress();s.each(move)
   }
@@ -310,7 +297,6 @@ export function bodyStage(host,{label,rests,change,still,only,phase}={}){
       if(part&&!on.has(part.layer))await show([...on,part.layer])
       chosen=part?id:''
       isolated=study&&anterior.includes(chosen)
-      if(fly)lamp.intensity=0
       dress()
       if(!fly)return
       if(!part)return s.look(whole,[24,4,1])
@@ -319,12 +305,6 @@ export function bodyStage(host,{label,rests,change,still,only,phase}={}){
       if(anterior.includes(id))return s.look(own,[0,0,1])
       const back=['trapezius','latissimus','erector','gluteus','hamstrings','calf','achilles','deepcalf','shoulderdeep','hipdeep','triceps','scapula','occipital','sacrum','kidneys','cuff'].includes(id)
       s.look(own,[back?205:id==='callosum'||part.layer==='brain'?68:24,part.layer==='brain'?12:5,1])
-    },
-    /** Flies close to the face or a hand on the closed skin. */
-    near(id){
-      const {box:corners,from,lamp:lit}=views.find(v=>v.id===id),own=new T.Box3
-      for(const corner of corners)own.expandByPoint(new T.Vector3(...goal?woman(...corner,'skin'):corner))
-      lamp.intensity=lit?1.9:0;s.look(own,from)
     },
     view(angle,height=4){const all=new T.Box3;if(only)for(const id of only)all.union(box(id));s.look(only?all:whole,[angle,height,1],!still)},
     dispose(){s.dispose()}}

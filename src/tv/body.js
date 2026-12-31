@@ -1,7 +1,7 @@
 // The human body of the museum of biology for the Apple TV app, layer by layer, as src/biology/body.js shows it on the website.
 // The app reads the measured shapes itself, see TV/Creature.swift. Here is said what is to be seen, in which colour, and what beats and breathes.
 import * as T from 'three'
-import {anterior,closed,forms,layers,parts} from '../biology/anatomy.js'
+import {anterior,closed,forms,layers,shown as parts} from '../biology/anatomy.js'
 import {cycles,flexion,latin,lesson,lessonLayers,palettes,section,sections,studyColour} from '../biology/study.js'
 import {tint} from '../biology/body.js'
 import {say} from '../labs/bench.js'
@@ -19,7 +19,7 @@ export function openBody(id,title,sub,first){
     const table=JSON.parse(native.read('biology/body.json')),rows=[],bodies={woman:new Map,man:new Map}
     // Each body has rows of its own. Only those of the body that is shown are drawn.
     for(const {id:form} of forms)for(const {id:layer} of layers)for(const own of table[form][layer]||[]){const row={...own,form,layer,row:rows.length,colour:new T.Color(tint[own.id]||layers.find(l=>l.id===layer).colour)};rows.push(row);bodies[form].set(own.id,row)}
-    let form='man',found=bodies.man,before=null
+    let form='man',found=bodies.man
     const fits=layer=>forms.find(f=>f.layer===layer)?.id||form
     const on=new Set(['skin','bones','organs','blood']),loaded=new Set,name=plate(title,sub)
     const {off,facts}=pedestal(new T.Box3().setFromArray([...whole.slice(0,3),0,0,0,0,0,0,...whole.slice(3)]),{look:[24,4,1],skin:[]})
@@ -41,15 +41,13 @@ export function openBody(id,title,sub,first){
       bench.tell(of(name)+(own?' · '+latin[own.id]:'')+'\n'+of(text))
       layers.forEach(({id},i)=>{switches.keys[i].setAttribute('aria-pressed',String(on.has(id)));switches.keys[i].hidden=fits(id)!==form;lists[i].box.hidden=!on.has(id);sliders[i].input.parentNode.hidden=!on.has(id);
         parts.filter(p=>p.layer===id&&(bodies.man.has(p.id)||bodies.woman.has(p.id))).forEach((p,k)=>{lists[i].keys[k].hidden=!found.has(p.id)});lists[i].set(live.chosen)})
-      away.hidden=!live.chosen;shapes.set(form);full.setAttribute('aria-pressed',String(skinOnly()))
+      away.hidden=!live.chosen;shapes.set(form)
     }
     const pick=(id,study=false)=>{
       live.isolated=study===true&&anterior.includes(id)
       live.chosen=!live.isolated&&id===live.chosen?'':id
       const own=found.get(live.chosen)
       if(!own){live.aim=[];tell();live.before=null;return}
-      // Hair and the outer organs are seen on the closed skin only.
-      if(closed[own.id]&&!skinOnly()){before=[...on];on.clear();on.add('skin')}
       const [a,b,c,d,e,f]=own.box,size=Math.hypot(d-a,e-b,f-c),brain=own.layer==='brain'
       live.aim=[(a+d)/2+off[0],(b+e)/2+off[1],(c+f)/2+off[2],Math.min(9,Math.max(1,1.7/(size*1.36+.06))),back.has(own.id)?205:own.id==='callosum'||brain?68:24,brain?12:5]
       if(anterior.includes(id))live.aim.splice(4,2,0,0)
@@ -61,20 +59,14 @@ export function openBody(id,title,sub,first){
       form=id;found=bodies[id]
       const {layer}=forms.find(f=>f.id===id),was=other[layer]
       if(on.delete(was))on.add(layer)
-      if(live.chosen&&(!found.has(live.chosen)||closed[live.chosen])){live.chosen='';live.aim=[]}
+      if(live.chosen&&!found.has(live.chosen)){live.chosen='';live.aim=[]}
       dress();tell()
     })
     const switches=bench.choice(say('Layers','Schichten'),layers.map(l=>[l.id,of(l.name)]),'',id=>{
       live.isolated=false
       if(on.has(id)){if(on.size>1)on.delete(id)}else{on.add(id);on.delete(other[id])}
-      if(live.chosen&&(!on.has(found.get(live.chosen).layer)||closed[live.chosen]&&!skinOnly())){live.chosen='';live.aim=[]}
+      if(live.chosen&&!on.has(found.get(live.chosen).layer)){live.chosen='';live.aim=[]}
       dress();tell()
-    })
-    // The whole figure from outside, its skin closed. A second press brings back the layers from before.
-    const skinOnly=()=>on.size===1&&on.has('skin'),full=bench.button(say('Full body','Ganzer Körper'),()=>{
-      const next=skinOnly()?before||['skin','bones','organs','blood']:['skin'];if(!skinOnly())before=[...on]
-      on.clear();for(const id of next)on.add(fits(id)===form?id:other[id])
-      live.isolated=false;live.chosen='';live.aim=[];dress();tell()
     })
     const away=bench.button(say('Back to the body','Zurück zum Körper'),()=>pick(live.chosen))
     for(const id of anterior){
@@ -138,13 +130,13 @@ export function moveBody(past){
   const cue=lesson(live.cycle,live.time),plane=section(live.plane,live.depth)
   const cut=plane?[1,6,4][plane.axis]+plane.d:0
   // Seventy beats and fourteen breaths a minute.
-  const b=live.time*70/60%1,pump=Math.exp(-(((b-.18)/.09)**2)),breath=Math.sin(live.time*14/60*2*Math.PI)*.5+.5,deep=on.size>1
+  const b=live.time*70/60%1,pump=Math.exp(-(((b-.18)/.09)**2)),breath=Math.sin(live.time*14/60*2*Math.PI)*.5+.5
   const swell={heart:1-.055*pump,coronary:1-.055*pump,lungs:1+.028*breath,airway:1+.008*breath,lungarteries:1+.008*breath,lungveins:1+.008*breath},lift={diaphragm:.006,liver:.004,stomach:.004,spleen:.003}
   for(const {id,row,layer,colour,size,box,form:own} of rows){
     const o=row*EACH;if(own!==form){numbers[o+15]=-1;continue}
-    const flash=cue?.id===id?cue.amount:0,s=(swell[id]||1)*(live.cycle==='food'?1-.035*flash:1),mine=id===chosen||id==='coronary'&&chosen==='heart',skin=layer==='skin',veil=id==='breasts'&&!mine,ghost=veil||(closed[id]||skin&&closed[chosen]?false:skin?deep||chosen&&!mine:chosen&&!mine&&!(layer===home&&other[layer]))
+    const flash=cue?.id===id?cue.amount:0,s=(swell[id]||1)*(live.cycle==='food'?1-.035*flash:1),mine=id===chosen||id==='coronary'&&chosen==='heart',skin=layer==='skin',veil=id==='breasts'&&!mine,ghost=veil||skin||chosen&&!mine&&!(layer===home&&other[layer])
     numbers.fill(0,o,o+EACH)
-    if(live.opacity[layer]===0||live.isolated&&!mine||!on.has(layer)||closed[id]&&deep){numbers[o+15]=-1;continue}
+    if(live.opacity[layer]===0||live.isolated&&!mine||!on.has(layer)||closed[id]){numbers[o+15]=-1;continue}
     for(let c=0;c<3;c++){numbers[o+c*5]=s;numbers[o+c*4+3]=(box[c]+box[c+3])/2*(1-s)+off[c]-(c===1?(lift[id]||0)*breath:0)}
     const glow=mine&&!skin?.025:0,alpha=(live.opacity[layer]??1)*(ghost?veil?.9:skin?.55:.38:1)
     numbers.set([colour.r+glow+flash*.68,colour.g+flash*.31,colour.b,size,...flexion(id,live.elbow,live.knee),cut,alpha],o+12)
