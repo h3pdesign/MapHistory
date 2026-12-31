@@ -12,41 +12,14 @@ const EDGE=[[-20,25],[-20,34],[-10.3,44.2],[4.2,44.2],[14,34.5],[14,25]]
 
 function more(k,ground,p){
   const m=carpenter(k,{stone:WALL,trim:TRIM,roof:SLATES,bar:RED}),{loose,block,arch,frieze,finial,figure}=m
-  const {item,solid,wall,plane,tube,ridge,bell,vane,smoke,band,win,pair,shaped}=wings(k,m,L,{wall:WALL,trim:TRIM,tile:TILE,slate:SLATES,copper:COPPER,casement:RED,door:'#743631',chimney:'#c49a72'})
-  /** Breastwork with merlons on small arches. */
-  const crenel=(f,y,{a=0,b=f.long,o=.28,merlon=.95,gap=.62,h=.62,breast=.5,thick=.5,hang=true,ink=WALL}={})=>{
-    const n=Math.max(1,Math.round((b-a-merlon)/(merlon+gap))),e=(b-a-merlon)/n
-    if(hang)frieze(f,a,b,y-.2,{every:.7,drop:.5,out:o-.04,top:.2,ink:FINE});k.using({ink,kind:ASHLAR},()=>{block(f,a-o,b+o,y,y+breast,o,o-thick);for(let i=0;i<=n;i++)block(f,a+i*e-(i?0:o),a+i*e+merlon+(i===n?o:0),y+breast-.02,y+breast+h,o,o-thick)})
-    loose(TRIM,PLAIN,()=>{for(let i=0;i<=n;i++)block(f,a+i*e-.05-(i?0:o),a+i*e+merlon+.05+(i===n?o:0),y+breast+h,y+breast+h+.12,o+.07,o-thick-.07);for(let i=0;i<n;i++)block(f,a+i*e+merlon,a+(i+1)*e,y+breast,y+breast+.08,o+.04,o-thick-.04)})}
+  const {item,solid,wall,plane,tube,ridge,bell,vane,smoke,band,win,pair,shaped,crenel,tracery,niche,gate,stepped,dormer}=wings(k,m,L,{wall:WALL,trim:TRIM,fine:FINE,tile:TILE,slate:SLATES,copper:COPPER,casement:RED,door:'#743631',chimney:'#c49a72'})
   /** The same around a round or eight-sided body. */
   const crown=(ring,y,{out=.35,merlon=.8,gap=.55,breast=.5,high=.6,thick=.32}={})=>k.using({ink:WALL,kind:ASHLAR},()=>{k.corbels(ring,y-.75,{out,high:.75,wide:.26,every:.75});const big=ring.map(([x,z])=>{const c=ring.reduce((q,r)=>[q[0]+r[0]/ring.length,q[1]+r[1]/ring.length],[0,0]),l=Math.hypot(x-c[0],z-c[1]);return [x+(x-c[0])/l*(out+.05),z+(z-c[1])/l*(out+.05)]});k.solid(big,y-.05,y+.12);k.parapet(big,y+.1,{thick,breast,high,merlon,gap,loops:false,cope:TRIM})})
 
   /** Three lights, the middle one higher, under a stepped frame. */
   const steps=(f,c,y,h=2.1)=>{loose(TRIM,PLAIN,()=>{block(f,c-1.75,c-.62,y+h+.02,y+h+.24,.12);block(f,c+.62,c+1.75,y+h+.02,y+h+.24,.12);for(const s of [-1,1]){block(f,c+s*.75-.12,c+s*.75+.12,y+h+.02,y+h+1.05,.12);block(f,c+s*1.65-.1,c+s*1.65+.1,y+h-.3,y+h+.1,.1)}block(f,c-.85,c+.85,y+h+1,y+h+1.22,.12)});return [...win(f,c-.98,y,h,{n:1,w:.7}),...win(f,c,y,h+.75,{n:1,w:.7}),...win(f,c+.98,y,h,{n:1,w:.7})]}
-  /** A tall pointed window with tracery. */
-  const tracery=(f,c,y,w,h,{n=2,ink=TRIM,glass='pane'}={})=>{const s=y+h-w*.95,o=-.1;loose(ink,PLAIN,()=>{for(const e of [-1,1])block(f,c+e*(w/2+.12)-.12,c+e*(w/2+.12)+.12,y,s+.1,.09);block(f,c-w/2-.3,c+w/2+.3,y-.22,y,.18)
-      const P=(q,y1,d)=>spot(f,c+q,d,y1),R=w;for(const e of [-1,1])for(let i=0;i<5;i++){const t=j=>{const a=j/5*1.047;return [e*(w/2-w*(1-Math.cos(a)))*1.02+e*.1*(1-j/5),s+Math.sin(a)*R+.12*j/5]},[a,b]=[t(i),t(i+1)];k.beam(P(a[0],a[1],.03),P(b[0],b[1],.03),.24,.2)}
-      for(let i=1;i<n;i++)block(f,c-w/2+w*i/n-.05,c-w/2+w*i/n+.05,y,s+.1,o,-.34);block(f,c-w/2,c+w/2,y+(s-y)*.45,y+(s-y)*.45+.09,o,-.34);const e=w/n/2;for(let i=0;i<n;i++){const q=-w/2+w*(i+.5)/n;for(const d of [-1,1])k.beam(P(q+d*e,s,o-.1),P(q,s+e*1.5,o-.1),.08,.12)}
-      const r=w*.18;for(let i=0;i<8;i++){const a=i*.7854;k.beam(P(Math.cos(a)*r,s+w*.42+Math.sin(a)*r,o-.1),P(Math.cos(a+.7854)*r,s+w*.42+Math.sin(a+.7854)*r,o-.1),.08,.12)}})
-    return [[f.at(c),y,'pointed',w,h,.42,glass]]}
-  /** A pointed or round recess whose back carries a small window: an outline of stone on the wall. */
-  const niche=(f,c,y,w,h,ink=TRIM)=>loose(ink,PLAIN,()=>{const s=y+h-w*.86,q=[];for(const e of [-1,1])for(let i=0;i<6;i++){const t=j=>[c+e*(w/2-w*(1-Math.cos(j/6*1.047))),s+Math.sin(j/6*1.047)*w];q.push([t(i),t(i+1)])}for(const [a,b] of q)k.beam(spot(f,a[0],.05,a[1]),spot(f,b[0],.05,b[1]),.2,.18);for(const e of [-1,1])block(f,c+e*w/2-.1,c+e*w/2+.1,y,s,.12)})
-  /** A gate: a pointed way through, its arch in dressed stone. */
-  const gate=(f,c,y,w,h,deep=4)=>{niche(f,c,y,w+.5,h+.35,FINE);niche(f,c,y,w+1.1,h+.75,TRIM);return [[f.at(c),y,'pointed',w,h,deep,'dark']]}
-  /** The wall of a gable in steps over a face, top its highest step. */
-  const stepped=(f,y,top,n,{c=f.long/2,half=f.long/2,narrow=.8,ops=[],y0=y-1,thick=.55}={})=>{
-    const side=[];for(let i=0;i<=n;i++){const w=half-(half-narrow)*i/n,b=y+(top-y)*(i+.55)/(n+.55),a=i?y+(top-y)*(i-.45)/(n+.55):y0;side.push([w,a],[w,b])}
-    shaped(f,side,{c,ops,thick,cope:0})
-    loose(TRIM,PLAIN,()=>{for(let i=1;i<side.length;i+=2){const [w,q]=side[i],v=side[i+1]?.[0]??0;for(const s of [-1,1])block(f,Math.min(c+s*w+s*.08,c+s*v-s*.02),Math.max(c+s*w+s*.08,c+s*v-s*.02),q,q+.14,.09,-thick-.09)}})}
   /** Two-part cross of stone on a wall. */
   const cross=(f,c,y,s=.45)=>loose('#3a342c',DARK,()=>{block(f,c-.07,c+.07,y-s,y+s,.02);block(f,c-s*.6,c+s*.6,y+.02,y+.16,.02)})
-  /** Dormers. red: a wooden one under a steep gable; else of stone with a pointed roof. o: how far its front lies behind the face. */
-  const dormer=(f,c,y,o,{slope,red=false,w=1.1,h=1.35}={})=>{
-    const g=f.part(c-w/2,c+w/2,-o),back=t=>-(y+t-y)/slope-.1,q=(a,d,t)=>spot(g,w/2+a,d,y+t)
-    loose(red?RED:FINE,red?WOOD:ASHLAR,()=>{block(g,0,w,-.6+y,y+h,0,-h/slope-.3);k.polygon([q(-w/2-.05,.02,h),q(w/2+.05,.02,h),q(0,.02,h+w*(red?1.25:.95))])})
-    loose('#343b41',GLASS,()=>{for(const s of [-1,1])k.quad(q(s*w*.21-w*.16,.035,.2),q(s*w*.21+w*.16,.035,.2),q(s*w*.21+w*.16,.035,h-.1),q(s*w*.21-w*.16,.035,h-.1))})
-    const t=h+w*(red?1.3:1);loose(red?TILE:SLATES,PLAIN,()=>{k.quad(q(-w/2-.16,.14,h-.14),q(0,.14,t),q(0,back(t),t),q(-w/2-.16,back(h),h-.14));k.quad(q(w/2+.16,.14,h-.14),q(w/2+.16,back(h),h-.14),q(0,back(t),t),q(0,.14,t))})
-    if(!red)loose(TRIM,PLAIN,()=>{const [x,z]=g.at(w/2,0);k.cone(x,z,.1,.05,y+t-.1,y+t+.5,6);k.cone(x,z,.16,.05,y+t+.5,y+t+.72,6)})}
   /** A dormer of the south front under a tall pointed roof of lead. */
   const hat=(f,c,y,o)=>{const [x,z]=f.at(c,-o);loose('#93806a',WOOD,()=>k.solid(arc(x,z,.95,f.turn+45,f.turn+405,4),y-.3,y+1.05));loose('#2e3338',GLASS,()=>{const g=f.part(c-.5,c+.5,-o+.69);block(g,.08,.46,y+.1,y+.95,.02);block(g,.54,.92,y+.1,y+.95,.02)});loose('#8c98a5',PLAIN,()=>{const r=(q,t)=>arc(x,z,q,f.turn+22.5,f.turn+382.5,8).map(([a,b])=>[a,t,b]),list=[[1.4,y+1],[.88,y+1.6],[.44,y+2.6],[.02,y+3.8]].map(([a,b])=>r(a,b));for(let i=1;i<4;i++)for(let j=0;j<8;j++){const e=(j+1)%8,[A,B]=[list[i-1],list[i]];k.quad(A[e],A[j],B[j],B[e])}k.cone(x,z,.04,.02,y+3.7,y+4.5,5)})}
   /** A slim corner turret under a pointed roof. */

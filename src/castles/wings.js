@@ -1,5 +1,5 @@
 import {F,front,spot} from './timber.js'
-import {arc,ASHLAR,BRICK,PLAIN,TILES} from './kit.js'
+import {arc,ASHLAR,BRICK,GLASS,PLAIN,TILES,WOOD} from './kit.js'
 
 // What castles with many wings share, each wing drawn in axes of its own. marienburghannover.js and bueckeburg.js show it.
 
@@ -24,8 +24,8 @@ export const faces=ring=>{
 }
 
 /** Drawing helpers for walls, roofs and windows. m: the carpenter of the castle; the rest: its colours, tile and slate for flat and round roofs. */
-export function wings(k,m,L,{wall:WALL,trim:TRIM,tile:TILE,slate:SLATES,copper:COPPER,casement:CASEMENT,door:DOOR,chimney:CHIMNEY,kind:KIND=ASHLAR}){
-  const {loose,block}=m
+export function wings(k,m,L,{wall:WALL,trim:TRIM,fine:FINE=TRIM,tile:TILE,slate:SLATES,copper:COPPER,casement:CASEMENT,door:DOOR,chimney:CHIMNEY,kind:KIND=ASHLAR}){
+  const {loose,block,frieze}=m
   const item=(name,text,draw)=>k.using({item:{name,text}},draw),solid=(ink,kind,ring,y0,y1,o)=>k.using({ink,kind},()=>k.solid(ring,y0,y1,o))
   /** A wall from y0 to y1, or with an outline [[along, y] ...] for y1, and its openings; doors get their boards. */
   const wall=(f,y0,y1,ops=[],ink=WALL,kind=KIND)=>{k.using({ink,kind},()=>front(k,f,Array.isArray(y1)?y1:[[0,y0],[f.long,y0],[f.long,y1],[0,y1]],ops));for(const [[x,z],y,shape,w,h,deep,back] of ops)if(back==='door')boards(f,Math.hypot(x-f.at(0)[0],z-f.at(0)[1]),y,shape,w,h,deep-.05)}
@@ -56,5 +56,32 @@ export function wings(k,m,L,{wall:WALL,trim:TRIM,tile:TILE,slate:SLATES,copper:C
     k.using({ink,kind},()=>{front(k,f,ring,ops);front(k,b,ring.map(([q,s])=>[f.long-q,s]).reverse(),[]);for(let i=1;i<list.length;i++)for(const s of [-1,1]){const [p,q]=[list[i-1],list[i]],a=[spot(f,c+s*p[0],0,p[1]),spot(f,c+s*p[0],-thick,p[1]),spot(f,c+s*q[0],-thick,q[1]),spot(f,c+s*q[0],0,q[1])];k.quad(...s>0?a:a.reverse())}})
     if(cope)loose(TRIM,PLAIN,()=>{for(let i=1;i<list.length;i++)for(const s of [-1,1]){const [p,q]=[list[i-1],list[i]];if(p[1]!==q[1]||p[0]!==q[0])k.beam(spot(f,c+s*p[0],-thick/2,p[1]),spot(f,c+s*q[0],-thick/2,q[1]),thick+.2,cope)}})
   }
-  return {item,solid,wall,boards,plane,tube,ridge,bell,vane,smoke,band,win,pair,shaped}
+  /** Breastwork with merlons on small arches. */
+  const crenel=(f,y,{a=0,b=f.long,o=.28,merlon=.95,gap=.62,h=.62,breast=.5,thick=.5,hang=true,ink=WALL}={})=>{
+    const n=Math.max(1,Math.round((b-a-merlon)/(merlon+gap))),e=(b-a-merlon)/n
+    if(hang)frieze(f,a,b,y-.2,{every:.7,drop:.5,out:o-.04,top:.2,ink:FINE});k.using({ink,kind:ASHLAR},()=>{block(f,a-o,b+o,y,y+breast,o,o-thick);for(let i=0;i<=n;i++)block(f,a+i*e-(i?0:o),a+i*e+merlon+(i===n?o:0),y+breast-.02,y+breast+h,o,o-thick)})
+    loose(TRIM,PLAIN,()=>{for(let i=0;i<=n;i++)block(f,a+i*e-.05-(i?0:o),a+i*e+merlon+.05+(i===n?o:0),y+breast+h,y+breast+h+.12,o+.07,o-thick-.07);for(let i=0;i<n;i++)block(f,a+i*e+merlon,a+(i+1)*e,y+breast,y+breast+.08,o+.04,o-thick-.04)})}
+  /** A tall pointed window with tracery. */
+  const tracery=(f,c,y,w,h,{n=2,ink=TRIM,glass='pane'}={})=>{const s=y+h-w*.95,o=-.1;loose(ink,PLAIN,()=>{for(const e of [-1,1])block(f,c+e*(w/2+.12)-.12,c+e*(w/2+.12)+.12,y,s+.1,.09);block(f,c-w/2-.3,c+w/2+.3,y-.22,y,.18)
+      const P=(q,y1,d)=>spot(f,c+q,d,y1),R=w;for(const e of [-1,1])for(let i=0;i<5;i++){const t=j=>{const a=j/5*1.047;return [e*(w/2-w*(1-Math.cos(a)))*1.02+e*.1*(1-j/5),s+Math.sin(a)*R+.12*j/5]},[a,b]=[t(i),t(i+1)];k.beam(P(a[0],a[1],.03),P(b[0],b[1],.03),.24,.2)}
+      for(let i=1;i<n;i++)block(f,c-w/2+w*i/n-.05,c-w/2+w*i/n+.05,y,s+.1,o,-.34);block(f,c-w/2,c+w/2,y+(s-y)*.45,y+(s-y)*.45+.09,o,-.34);const e=w/n/2;for(let i=0;i<n;i++){const q=-w/2+w*(i+.5)/n;for(const d of [-1,1])k.beam(P(q+d*e,s,o-.1),P(q,s+e*1.5,o-.1),.08,.12)}
+      const r=w*.18;for(let i=0;i<8;i++){const a=i*.7854;k.beam(P(Math.cos(a)*r,s+w*.42+Math.sin(a)*r,o-.1),P(Math.cos(a+.7854)*r,s+w*.42+Math.sin(a+.7854)*r,o-.1),.08,.12)}})
+    return [[f.at(c),y,'pointed',w,h,.42,glass]]}
+  /** A pointed or round recess whose back carries a small window: an outline of stone on the wall. */
+  const niche=(f,c,y,w,h,ink=TRIM)=>loose(ink,PLAIN,()=>{const s=y+h-w*.86,q=[];for(const e of [-1,1])for(let i=0;i<6;i++){const t=j=>[c+e*(w/2-w*(1-Math.cos(j/6*1.047))),s+Math.sin(j/6*1.047)*w];q.push([t(i),t(i+1)])}for(const [a,b] of q)k.beam(spot(f,a[0],.05,a[1]),spot(f,b[0],.05,b[1]),.2,.18);for(const e of [-1,1])block(f,c+e*w/2-.1,c+e*w/2+.1,y,s,.12)})
+  /** A gate: a pointed way through, its arch in dressed stone. */
+  const gate=(f,c,y,w,h,deep=4)=>{niche(f,c,y,w+.5,h+.35,FINE);niche(f,c,y,w+1.1,h+.75,TRIM);return [[f.at(c),y,'pointed',w,h,deep,'dark']]}
+  /** The wall of a gable in steps over a face, top its highest step. */
+  const stepped=(f,y,top,n,{c=f.long/2,half=f.long/2,narrow=.8,ops=[],y0=y-1,thick=.55}={})=>{
+    const side=[];for(let i=0;i<=n;i++){const w=half-(half-narrow)*i/n,b=y+(top-y)*(i+.55)/(n+.55),a=i?y+(top-y)*(i-.45)/(n+.55):y0;side.push([w,a],[w,b])}
+    shaped(f,side,{c,ops,thick,cope:0})
+    loose(TRIM,PLAIN,()=>{for(let i=1;i<side.length;i+=2){const [w,q]=side[i],v=side[i+1]?.[0]??0;for(const s of [-1,1])block(f,Math.min(c+s*w+s*.08,c+s*v-s*.02),Math.max(c+s*w+s*.08,c+s*v-s*.02),q,q+.14,.09,-thick-.09)}})}
+  /** Dormers. red: a wooden one under a steep gable; else of stone with a pointed roof. o: how far its front lies behind the face. */
+  const dormer=(f,c,y,o,{slope,red=false,w=1.1,h=1.35}={})=>{
+    const g=f.part(c-w/2,c+w/2,-o),back=t=>-(y+t-y)/slope-.1,q=(a,d,t)=>spot(g,w/2+a,d,y+t)
+    loose(red?CASEMENT:FINE,red?WOOD:ASHLAR,()=>{block(g,0,w,-.6+y,y+h,0,-h/slope-.3);k.polygon([q(-w/2-.05,.02,h),q(w/2+.05,.02,h),q(0,.02,h+w*(red?1.25:.95))])})
+    loose('#343b41',GLASS,()=>{for(const s of [-1,1])k.quad(q(s*w*.21-w*.16,.035,.2),q(s*w*.21+w*.16,.035,.2),q(s*w*.21+w*.16,.035,h-.1),q(s*w*.21-w*.16,.035,h-.1))})
+    const t=h+w*(red?1.3:1);loose(red?TILE:SLATES,PLAIN,()=>{k.quad(q(-w/2-.16,.14,h-.14),q(0,.14,t),q(0,back(t),t),q(-w/2-.16,back(h),h-.14));k.quad(q(w/2+.16,.14,h-.14),q(w/2+.16,back(h),h-.14),q(0,back(t),t),q(0,.14,t))})
+    if(!red)loose(TRIM,PLAIN,()=>{const [x,z]=g.at(w/2,0);k.cone(x,z,.1,.05,y+t-.1,y+t+.5,6);k.cone(x,z,.16,.05,y+t+.5,y+t+.72,6)})}
+  return {item,solid,wall,boards,plane,tube,ridge,bell,vane,smoke,band,win,pair,shaped,crenel,tracery,niche,gate,stepped,dormer}
 }
