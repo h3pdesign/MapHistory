@@ -1,0 +1,11 @@
+# Dún Aonghasa on Inishmore. Walls and cliff after OpenStreetMap, dates after
+# https://scispace.com/papers/short-contribution-marine-erosion-and-archaeological-2lunal6t8d . The cliff is that of today; in the time of the fort the land reached further out.
+# scripts/plans.py describes the columns: kind | rank | first year | last year | certainty | English | German | shape | notes
+h|0||||Atlantic Ocean|Atlantik|sea:
+g|9|-800||~|-||poly:-9.76805,53.12565 -9.76745,53.12625 -9.76715,53.12668 -9.76670,53.12686 -9.76630,53.12688 -9.76480,53.12687 -9.76490,53.12665 -9.76535,53.12600 -9.76555,53.12575 -9.76553,53.12508 -9.76600,53.12516 -9.76680,53.12521 -9.76750,53.12528
+g|9|-1300|-801|~|-||circle:-9.76690,53.12545,60
+j|1|-1300|-800|~|Bronze Age houses|Häuser der Bronzezeit|l:-9.76690,53.12545|People lived here before the great walls. Hearths, moulds for bronze and limpet shells were found.|Hier lebten Menschen vor den großen Mauern. Man fand Feuerstellen, Gussformen für Bronze und Schalen von Napfschnecken.
+w|0|-800|||Walls of the fort|Mauern der Burg|every:infrastructure;*;60;-9.7682,53.1256 -9.7672,53.1267 -9.7667,53.12695 -9.7647,53.12695 -9.7647,53.1267 -9.7655,53.1262 -9.7653,53.1249 -9.7676,53.1251|Three walls and the rest of a fourth, open to the cliff. The inner one is up to 5 metres thick. They were raised higher in the early Middle Ages and repaired in the 1880s.|Drei Mauern und der Rest einer vierten, offen zur Klippe. Die innere ist bis zu 5 Meter dick. Sie wurden im frühen Mittelalter erhöht und in den 1880er Jahren ausgebessert.
+a|1|-800||~|Inner enclosure|Innerer Bezirk|l:-9.76690,53.12530|A platform of natural rock stands at the very edge, 87 metres above the sea.|Eine Plattform aus gewachsenem Fels steht direkt am Rand, 87 Meter über dem Meer.
+j|1|-700||~|Spiked stones|Spitze Steine|l:-9.76735,53.12590|A belt of upright stones set close together made an attack slow.|Ein Gürtel dicht gesetzter, aufrechter Steine machte einen Angriff langsam.
+j|0|||~|Dún Aonghasa|Dún Aonghasa|l:-9.76620,53.12640

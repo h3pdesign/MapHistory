@@ -1,0 +1,18 @@
+# La Quemada in Zacatecas. Outlines after OpenStreetMap, dates and meaning after
+# https://www.encyclopedia.com/humanities/encyclopedias-almanacs-transcripts-and-maps/la-quemada . Most of the terraces and all but the nearest roads are not surveyed there.
+# scripts/plans.py describes the columns: kind | rank | first year | last year | certainty | English | German | shape | notes
+g|9|500|900|~|-||round:-102.8220,22.4546 -102.8203,22.4549 -102.8202,22.4570 -102.8207,22.4590 -102.8213,22.4615 -102.8220,22.4648 -102.8240,22.4648 -102.8243,22.4632 -102.8234,22.4612 -102.8232,22.4590 -102.8223,22.4572 -102.8220,22.4558
+b|0|500|900||Hall of Columns|Säulenhalle|osm:Salón de las Columnas|About 40 by 30 metres. Eleven columns carried the roof. Bones of many people lay on the floor when it burned.|Etwa 40 mal 30 Meter. Elf Säulen trugen das Dach. Knochen vieler Menschen lagen auf dem Boden, als sie brannte.
+a|1|500|900||Great Plaza|Großer Platz|osm:Plaza Mayor
+s|0|600|900||Ball court|Ballspielplatz|osm:Juego de Pelota|One of the longest of Mesoamerica.|Einer der längsten Mesoamerikas.
+p|0|600|900||Votive Pyramid|Votivpyramide|osm:Pirámide Votiva|So steep that it looks almost like a cone, more than 10 metres high.|So steil, dass sie fast wie ein Kegel wirkt, über 10 Meter hoch.
+a|1|500|900||Court of the Masters|Hof der Meister|osm:Conjunto de los Maestros
+a|1|500|900||Court of the Sacrifices|Hof der Opfer|osm:Plaza de los Sacrificios
+p|1|500|900||Upper pyramid|Obere Pyramide|osm:Basamento piramidal superior
+a|2|500|900||Terrace 18|Terrasse 18|osm:Terraza 18|People lived on this terrace. It had a small ball court and a temple of its own.|Auf dieser Terrasse wohnten Menschen. Sie hatte einen kleinen Ballspielplatz und einen eigenen Tempel.
+p|2|600|900||Citadel|Zitadelle|osm:Basamento piramidal de la Ciudadela|The northern end of the hill, closed off late by a wall.|Das Nordende des Berges, spät durch eine Mauer abgeriegelt.
+s|2|600|900||Ball court of the citadel|Ballspielplatz der Zitadelle|osm:Juego de Pelota de la Ciudadela
+x|2|600|900||Watchtower|Wachturm|osm:Torre de vigilancia
+j|0|||~|La Quemada|La Quemada|l:-102.82160,22.45640|The name means the burnt one. Fire ended the town about 900.|Der Name bedeutet die Verbrannte. Feuer beendete die Stadt um 900.
+g|9|901||~|-||round:-102.8220,22.4546 -102.8203,22.4549 -102.8202,22.4570 -102.8207,22.4590 -102.8213,22.4615 -102.8220,22.4648 -102.8240,22.4648 -102.8243,22.4632 -102.8234,22.4612 -102.8232,22.4590 -102.8223,22.4572 -102.8220,22.4558
+x|1|901||~|Ruins|Ruinen|osm:Salón de las Columnas+osm:Juego de Pelota+osm:Pirámide Votiva+osm:Basamento piramidal superior+osm:Basamento piramidal de la Ciudadela
