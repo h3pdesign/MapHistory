@@ -162,7 +162,7 @@ test('no ship without an engine sounds like one',()=>{
   for(const id of ['alabama','kearsarge','victory'])assert.ok(drive(id).drive==='steam'&&drive(id).sails,id)
 })
 test('trains whistle before they start, except the first ones and the propeller',()=>{
-  assert.deepEqual(trainModels.filter(s=>!cryOf(motorOf(s.id),s.id)).map(s=>s.id),['rail-locomotion','rail-siemens','rail-zeppelin'])
+  assert.deepEqual(trainModels.filter(s=>!cryOf(motorOf(s.id),s.id)).map(s=>s.id),['rail-puffingbilly','rail-locomotion','rail-siemens','rail-zeppelin'])
   for(const s of trainModels)assert.ok((cryOf(motorOf(s.id),s.id)||[]).every(v=>Math.abs(v)<=1),s.id)
 })
 test('no kind of the register is silent',()=>{

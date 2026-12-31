@@ -1,6 +1,6 @@
 # Trains in the register
 
-The register [Ships, vehicles and armies](https://orbiseum.com/#ships?part=trains) holds 37 famous trains, from Locomotion No. 1 of 1825 to the Fuxing of today: 21 steam locomotives, 8 with diesel or petrol engines and 8 electric ones. Each is a model on a piece of track, with facts, a short story and sources in English and German. **Engine** starts it: the whistle blows, wheels and rods turn, and the engine is heard. Stephenson's Rocket has [a page of its own](https://orbiseum.com/#history?specials=rocket-engine), and railway guns stand among the guns. [The comparison](ships.md#two-models-side-by-side) shows them without the rails, and only the leading car of whole trains.
+The register [Ships, vehicles and armies](https://orbiseum.com/#ships?part=trains) holds 61 famous trains, from Puffing Billy of 1813 to the Fuxing of today: 34 steam locomotives, 11 with diesel or petrol engines and 16 electric ones. Each is a model on a piece of track, with facts, a short story and sources in English and German. **Engine** starts it: the whistle blows, wheels and rods turn, and the engine is heard. Stephenson's Rocket has [a page of its own](https://orbiseum.com/#history?specials=rocket-engine), and railway guns stand among the guns. [The comparison](ships.md#two-models-side-by-side) shows them without the rails, and only the leading car of whole trains.
 
 ## Files
 
@@ -13,7 +13,7 @@ The register [Ships, vehicles and armies](https://orbiseum.com/#ships?part=train
 | [plume.js](../src/plume.js) | Smoke and steam while the engine runs, also of steamships |
 | [sound.js](../src/trains/sound.js), `trains` in [motors.js](../src/motors.js) | The sound, see [Sounds of the vehicles](sounds.md) |
 
-The models are drawn in the browser, so there is nothing to load but a small picture for the tile. They have 12,000 to 87,000 triangles, and their code is only fetched when one is opened.
+The models are drawn in the browser, so there is nothing to load but a small picture for the tile. They have 7,000 to 87,000 triangles, and their code is only fetched when one is opened.
 
 ## Smoke and steam
 
@@ -29,7 +29,7 @@ A press of Stop lets the last cloud drift away. Diesel and electric trains give 
 ## Adding a train
 
 1. Draw it in `steam.js` or `motors.js`, x forwards, in metres, with the top of the rail at y = 0.
-2. Add its line to `list` in `data.js`, and one to `trains` in `src/motors.js`.
+2. Add its line to `list` in `data.js`, say in `taken` there what of it is measured, and one to `trains` in `src/motors.js`.
 3. `node scripts/train-pictures.mjs` makes the picture for the tile.
 
 `src/trains/trains.test.js` and `src/motors.test.js` name what is missing.
@@ -38,10 +38,12 @@ A press of Stop lets the last cloud drift away. Diesel and electric trains give 
 
 - Most figures come from [loco-info.com](https://www.loco-info.com/). Where a museum or railway gives its own, that one stands beside it: Science Museum Group, Deutsches Museum, DB Museum, National Park Service, Union Pacific, LNER Encyclopedia, American-Rails.com. The page of each train names its own.
 - Smoke and steam: that Adler and Crampton burned coke, how dark each smoke is, and places of valves and whistles are general knowledge. No source says which engine of the Big Boy blows through which chimney, so both blow at every beat. The Apple TV shows no smoke.
-- Length, gauge and driving wheels of the models follow these figures. **Estimated**, after general knowledge and photographs: height, width, form of the noses, small parts, spokes and paint. No drawings were measured.
+- **Measured.** The 24 trains added on 31 December 2026 are built to published length, width, height, wheels and distances between axles, as far as a source gives them. The page of each says which of these were found and what is still estimated (`taken` in `data.js`). The Soviet П36 is read off [a drawing with dimensions](https://commons.wikimedia.org/wiki/File:Parovoz_P36_razmeri.jpg), the colours of the Daylight off a photograph.
+- **Estimated.** Of the 37 older trains only length, gauge and driving wheels follow figures so far; height, width, form of the noses, small parts, spokes and paint follow general knowledge and photographs. Of all 61, small parts and exact shades do.
+- No published height or width was found for the Saxonia, the General, the Metropolitan, Rigi No. 7, Merddin Emrys, the Red Arrow, the Hudson, the CC 7107, the Uerdingen railbus, the 18 201 and the class 103.
 - The Big Boy is No. 4000 as delivered in 1941. Its length, wheelbases, wheels and boiler diameter are published figures ([Old Machine Press](https://oldmachinepress.com/2016/12/20/union-pacific-4-8-8-4-big-boy-locomotive/), [Union Pacific](https://www.up.com/about-us/history/steam/big-boy-4014), [steamlocomotive.com](https://www.steamlocomotive.com/locobase.php?country=USA&wheel=4-8-8-4&railroad=up)). The places of domes, pipes, pumps, coolers and rails were read off [one photograph of 1941](https://commons.wikimedia.org/wiki/File:Union_Pacific_Big_Boy_4000_1941.JPG), so they are estimated, as are the spaces between the carrying axles and the lower part of the tender.
 - Power of steam locomotives is in part an estimate of the source, not a measurement. The table therefore says "about".
 - No source with a figure was found for the length of Locomotion No. 1, the Crampton, the Jupiter, the Darjeeling engine and the Norfolk and Western class J, and for the top speed of the Jupiter, the Darjeeling engine and the Big Boy. Their pages leave these rows out.
 - Long trains are shown by their leading car. The Flying Hamburger has both of its cars, the Siemens railway one of its three carriages.
-- Parts of the texts follow general knowledge: the Rheingold, the run of the Zephyr from Denver, the first days of the Shinkansen, TGV and ICE, and the accident at Eschede.
+- Parts of the texts follow general knowledge: the Rheingold, the run of the Zephyr from Denver, the first days of the Shinkansen, TGV and ICE, the accident at Eschede, the points at Crewe, the melted current collectors of 1955, the kingfisher and the reason for the length of the Eurostar.
 - Apple TV shows the same models and facts. `rolling()` in `src/tv/stand.js` works out 40 places of each wheel and rod on one round, and the app moves between them.
