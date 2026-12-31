@@ -109,7 +109,7 @@
 #start .told small{margin-top:3px;font-size:14px;font-weight:550;color:#ffffffd9}
 #start .told>span{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:3;overflow:hidden;max-width:860px;min-height:3em;margin-top:6px;font-size:14.5px;line-height:1.5;color:#ffffffde}
 #start .stage .view:focus-visible{outline:3px solid #fff;outline-offset:-5px}
-.turns{position:absolute;right:18px;bottom:20px;display:flex;gap:8px}
+#start .turns{position:absolute;right:18px;bottom:20px;display:flex;gap:8px}
 #start .turns button{width:44px;height:44px;padding:0;border-radius:50%;background:color-mix(in srgb,var(--hero) 55%,transparent);box-shadow:inset 0 0 0 1px #ffffff5c;color:#fff}
 #start .turns button:hover{background:var(--fill)}
 /* Tables of the battles and portraits stand on a wall of the museums. */
@@ -462,7 +462,7 @@
   #start .stage:is(.tables,.figures) .view{height:auto}
   #start .stage.tables img{inset:10px 0 auto;height:auto}
   #start .stage.figures img{inset:14px 0 auto;width:100%;height:auto;margin:0;max-height:min(58vw,300px)!important}
-  .turns{bottom:auto;right:12px;top:calc((100vw - 32px)*2/3 + 8px)}
+  #start .turns{bottom:auto;right:12px;top:calc((100vw - 32px)*2/3 + 8px)}
   .wide .shelf:not([hidden]){grid-auto-columns:68%;padding:12px 12px 14px;scroll-padding:12px;scrollbar-width:none}
   .wide .shelf.rows1:not([hidden]){grid-auto-columns:78%}
   .about{padding:15px 16px}
