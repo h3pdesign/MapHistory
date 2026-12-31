@@ -2,3 +2,6 @@
 wolfenbuettel 1641 Battle of Wolfenbüttel
 wolfenbuettel 1774 Lessing publishes the Fragments
 wolfenbuettel 1779 Lessing’s Nathan the Wise
+rastatt 1714 Peace of Rastatt
+rastatt 1797 Congress of Rastatt
+rastatt 1849 Fall of Rastatt
