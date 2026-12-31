@@ -609,6 +609,9 @@ export function createShips(leave){
     allStacks=shipStacks(ships)
     for(const s of others){
       details.ships[s.id]={type:s.type}
+      // The events that data/model-atlas.txt names, beside those of the model's own file
+      const more=(details.tied[s.id]||[]).map(i=>details.events[i])
+      if(more.length)s.land={...s.land,events:[...new Set([...s.land.events||[],...more.map(([year,en])=>year+' '+en)])].sort((a,b)=>parseInt(a)-parseInt(b)),german:{...s.land.german,...Object.fromEntries(more.map(([year,en,de])=>[year+' '+en,de]))}}
       byId.set(s.id,s)
       s.words=normalize([...s.n,...kinds[s.k],...s.type,...s.b?builds[s.b]:[],...countries[s.c],...[...s.a].flatMap(id=>themes.get(id)||[]),s.y,...(s.land.events||[]),...Object.values(s.land.german||{}),...(s.land.links||[]).flatMap(l=>l[0]),...(s.land.battles||[]).flatMap(id=>battles.find(b=>b.id===id)?.name||[])].join(' '))
     }

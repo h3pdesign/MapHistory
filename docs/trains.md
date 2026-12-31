@@ -31,6 +31,7 @@ A press of Stop lets the last cloud drift away. Diesel and electric trains give 
 1. Draw it in `steam.js` or `motors.js`, x forwards, in metres, with the top of the rail at y = 0.
 2. Add its line to `list` in `data.js`, say in `taken` there what of it is measured, and one to `trains` in `src/motors.js`.
 3. `node scripts/train-pictures.mjs` makes the picture for the tile.
+4. Name an event of History of the World for it in `data/model-atlas.txt`, see [Themes, events and journeys](ships.md#themes-events-and-journeys).
 
 `src/trains/trains.test.js` and `src/motors.test.js` name what is missing.
 

@@ -17,7 +17,7 @@ button.musicChoice[aria-pressed=true],#atlas button.musicChoice[aria-pressed=tru
 .musicPanel .soundMix label[hidden],#appSettings .soundMix label[hidden]{display:none}
 .musicPanel .soundMix span{display:block;border:0!important;padding:0!important;font:inherit;color:inherit}
 .musicPanel .soundMix input,#appSettings .soundMix input{width:100%;margin:0;min-width:0;height:32px;accent-color:var(--fill);background:linear-gradient(var(--line),var(--line)) center/100% 4px no-repeat}
-.soundMix output{font-variant-numeric:tabular-nums;color:var(--muted);text-align:right}
+.soundMix output{margin:0;padding:0;background:none;font-variant-numeric:tabular-nums;color:var(--muted);text-align:right}
 .soundMix label:has(input:disabled){opacity:.6}
 #appSettings .soundMix{margin:0;padding:6px 0;border-bottom:1px solid var(--line)}
 @media(max-width:760px){button.musicChoice span,.battleTop button.musicChoice span{display:none}button.musicChoice,#atlas button.musicChoice,#battle button.musicChoice,.battleTop button.musicChoice{padding:0}}

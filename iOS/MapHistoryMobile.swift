@@ -156,12 +156,12 @@ private struct GlassTabs: View {
                     if side {
                         VStack(spacing: 0) { controls(side: true, height: min(52, (space - 8) / 6)) }
                             .frame(width: 44).padding(4)
-                            .glassEffect(.clear.tint(.black.opacity(0.22)), in: .capsule)
+                            .glassEffect(.clear.tint(.black.opacity(0.4)), in: .capsule)
                             .position(x: proxy.size.width + inset / 2, y: top + space / 2)
                     } else {
                         HStack(spacing: 0) { controls(side: compact || narrow, height: compact ? 44 : 50) }
                             .padding(compact ? 2 : 4).frame(width: barWidth)
-                            .glassEffect(.clear.tint(.black.opacity(0.22)), in: .capsule)
+                            .glassEffect(.clear.tint(.black.opacity(0.4)), in: .capsule)
                             .position(x: center, y: height + proxy.safeAreaInsets.bottom - (compact ? 38 : 43))
                     }
                     if session.edgeToEdge {
