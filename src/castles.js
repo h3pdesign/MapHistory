@@ -1,5 +1,5 @@
 import {modelSound} from './modelSound.js'
-import {createElement,ArrowLeft,ArrowUpRight,Building2,Camera,Globe,Landmark,LayoutGrid,Map as MapIcon,Maximize,Minimize,Minus,Moon,Plus,Scissors,Sun,Sunrise,Sunset,Tag,X,Pause,Hammer} from 'lucide'
+import {createElement,ArrowLeft,ArrowUpRight,Building2,Camera,Globe,Landmark,LayoutGrid,Map as MapIcon,Maximize,Minimize,Minus,Moon,Plus,Scissors,Sun,Sunrise,Sunset,Tag,X,Pause,Hammer,MapPin} from 'lucide'
 import {language,onLanguage,languageButton} from './i18n.js'
 import {sureMark} from './certainty.js'
 import {musicButton} from './musicSwitch.js'
@@ -59,7 +59,7 @@ export function createCastles(leave){
   const search=q('[type=search]'),order=q('select'),chips=q('.shipPeriods'),lands=grouped(castles3d,c=>c.place[0]).sort((a,b)=>b[1].length-a[1].length).map(([,all])=>all[0].place)
   const wall=tileWall({host:q('.shipTiles'),root:q('.shipWall'),more:q('.shipMore'),tile:c=>button('shipTile',()=>{leaving();show(c)},Object.assign(new Image(480,320),{src:c.picture,alt:'',decoding:'async',loading:'lazy'}),make('strong','',of(c.name)),make('small','',[of(c.place),spanText(c.years)].join(' · ')),make('small','',of(c.about)))})
   let land=''
-  let onMap,entry=null,castle=null,stage=null,year=0,cut=null,named=false,asked=0,labels=[],light='day'
+  let onMap,past=[],entry=null,castle=null,stage=null,year=0,cut=null,named=false,asked=0,labels=[],light='day'
 
   const whole=()=>el.classList.contains('immersive')
   function fullscreen(on){
@@ -239,6 +239,8 @@ export function createCastles(leave){
       castle?.cuts.length&&make('h3','',t('Cut open','Aufgeschnitten')),
       castle?.cuts.length&&make('div','castleSights',...castle.cuts.map(c=>button('',()=>{shown();setCut(c)},icon(Scissors),of(c[0])))),
       castle?.story&&make('div','castleStory',...castle.story.map(p=>make('p','',of(p)))),
+      past.length&&make('h3','',t('On the timeline','Auf der Zeitleiste')),
+      past.length&&make('div','castleSights',...past.map(([y,about,...title])=>button('',()=>openLink('#history?event='+encodeURIComponent(y+' '+title[0])),icon(MapPin),(about?t('c. ','um '):'')+dated(y)+' · '+of(title)))),
       make('div','castleActions',button('',()=>openLink('#history?area=ã'),icon(Globe),t('Castles on the map','Burgen auf der Karte')),...castle?.city?[button('',()=>openLink(castle.city[0]),icon(Building2),of(castle.city[1]))]:[],...(castle?.themes||[]).map(([area,name])=>button('',()=>openLink('#history?area='+area),icon(MapIcon),of(name)))),
       castle&&make('details','',make('summary','',t('How exact is this?','Wie genau ist das?')),make('p','',of(castle.about)),make('p','',alpine[entry.id]?t('Mountains, valleys and lakes out to 70 km have their measured heights, from the Copernicus elevation model. Woods, meadows, rock, snow and water lie where satellite pictures of 2021 show them; single trees and the fine drawing of the rock are made up.','Berge, Täler und Seen bis in 70 km Entfernung haben ihre gemessenen Höhen, aus dem Höhenmodell Copernicus. Wald, Wiesen, Fels, Schnee und Wasser liegen dort, wo Satellitenbilder von 2021 sie zeigen; einzelne Bäume und die feine Zeichnung der Felsen sind erfunden.'):castle.region==='schwerindom'?t('From beyond the Pfaffenteich to the castle garden, 2.9 by 2.5 km, land, lakes, streets, trees and houses come from the survey of the state and OpenStreetMap. The houses far from the churches are plain boxes with their measured size. Beyond, the land follows the Copernicus elevation model, and its fields and trees are made up.','Von jenseits des Pfaffenteichs bis zum Schlossgarten, auf 2,9 mal 2,5 km, stammen Gelände, Seen, Straßen, Bäume und Häuser aus der Vermessung des Landes und von OpenStreetMap. Die Häuser fern der Kirchen sind einfache Quader in ihrer gemessenen Größe. Jenseits davon folgt das Land dem Höhenmodell Copernicus, Felder und Bäume darauf sind erfunden.'):castle.region==='coburghofgarten'?t('From the old town to beyond the fortress, 2.7 by 2.1 km, land, waters, ways, trees and houses come from the survey of the state and OpenStreetMap. Beyond, the land follows the Copernicus elevation model, and its fields and trees are made up.','Von der Altstadt bis hinter die Veste, auf 2,7 mal 2,1 km, stammen Gelände, Gewässer, Wege, Bäume und Häuser aus der Vermessung des Landes und von OpenStreetMap. Jenseits davon folgt das Land dem Höhenmodell Copernicus, Felder und Bäume darauf sind erfunden.'):castle.region==='berlin'?t('From the palace park of Charlottenburg to the Reichstag, 7.8 by 3.4 km, land, waters, streets, trees and houses come from the survey of Berlin and OpenStreetMap. The houses are plain boxes with their measured size, and bridges and railways are missing. Beyond, the land follows the Copernicus elevation model, and its fields and trees are made up: there the real city goes on.','Vom Schlosspark Charlottenburg bis zum Reichstag, auf 7,8 mal 3,4 km, stammen Gelände, Gewässer, Straßen, Bäume und Häuser aus der Vermessung von Berlin und von OpenStreetMap. Die Häuser sind einfache Körper in ihrer gemessenen Größe, Brücken und Eisenbahnen fehlen. Jenseits davon folgt das Land dem Höhenmodell Copernicus, Felder und Bäume darauf sind erfunden: Dort geht in Wirklichkeit die Stadt weiter.'):castle.region==='potsdam'?t('From the New Palace to Glienicke, 7 by 4 km, land, waters, ways, trees and houses come from the survey of the state and OpenStreetMap. Beyond, the land follows the Copernicus elevation model, and its fields and trees are made up.','Vom Neuen Palais bis Glienicke, auf 7 mal 4 km, stammen Gelände, Gewässer, Wege, Bäume und Häuser aus der Vermessung des Landes und von OpenStreetMap. Jenseits davon folgt das Land dem Höhenmodell Copernicus, Felder und Bäume darauf sind erfunden.'):castle.region?t('The land around, with its waters, ways, trees and houses, is drawn after the sources named below. Beyond, the land follows the Copernicus elevation model, and its fields and trees are made up.','Das Land ringsum mit Gewässern, Wegen, Bäumen und Häusern ist nach den unten genannten Quellen gezeichnet. Jenseits davon folgt das Land dem Höhenmodell Copernicus, Felder und Bäume darauf sind erfunden.'):castle.survey?t('Beyond the garden the land follows the Copernicus elevation model; its fields and trees are made up.','Jenseits des Gartens folgt das Land dem Höhenmodell Copernicus, Felder und Bäume darauf sind erfunden.'):t('The land around follows the Copernicus elevation model. Its fields, trees and rocks are made up, and so are colours, people and tents.','Das Land ringsum folgt dem Höhenmodell Copernicus. Felder, Bäume und Felsen darauf sind erfunden, ebenso Farben, Menschen und Zelte.')),make('p','',t('The sun stands where it can stand at that hour in the course of the year. The lamps at the walls and the lit windows are made up.','Die Sonne steht dort, wo sie zu dieser Stunde im Lauf des Jahres stehen kann. Die Lampen an den Mauern und die hellen Fenster sind erfunden.')),make('p','castleSources',t('Sources: ','Quellen: '),...[...castle.sources,...alpine[entry.id]?[['ESA WorldCover 2021, contains modified Copernicus Sentinel data, CC BY 4.0','https://esa-worldcover.org/'],['Copernicus DEM GLO-30, DLR e.V. and Airbus Defence and Space','https://dataspace.copernicus.eu/explore-data/data-collections/copernicus-contributing-missions/collections-description/COP-DEM']]:[]].flatMap((s,i)=>[i?', ':'',outward(s)]))),
       others.length&&make('h3','',t('Next in this hall','Als Nächstes in diesem Saal')),
@@ -267,19 +269,19 @@ export function createCastles(leave){
   }
   async function show(next,at){
     const mine=++asked
-    if(entry!==next){clear();castle=null;cut=null}
+    if(entry!==next){clear();castle=null;cut=null;past=[]}
     entry=next;el.classList.add('one')
     if(!castle){
       wait.hidden=false;wait.textContent=t('The castle is being built…','Die Burg wird gebaut…')
       view.style.backgroundImage=`url(${entry.picture})`
       switches.replaceChildren();times.replaceChildren();cuts.hidden=true
       story();page.scrollTop=0
-      const [made,buffer,{castleStage},spot]=await Promise.all([entry.load(),fetch(`./castles/${entry.id}.dem`).then(r=>{if(!r.ok)throw Error(t('The land could not be loaded.','Das Gelände konnte nicht geladen werden.'));return r.arrayBuffer()}),import('./castles/view.js'),import('./castleNear.js').then(m=>m.castleOnMap(next.id)).catch(console.warn)])
+      const [made,buffer,{castleStage},spot,events]=await Promise.all([entry.load(),fetch(`./castles/${entry.id}.dem`).then(r=>{if(!r.ok)throw Error(t('The land could not be loaded.','Das Gelände konnte nicht geladen werden.'));return r.arrayBuffer()}),import('./castles/view.js'),import('./castleNear.js').then(m=>m.castleOnMap(next.id)).catch(console.warn),import('./castleNear.js').then(m=>m.eventsAt(next)).catch(()=>[])])
       if(mine!==asked||!el.open)return
       // Without what lies beyond, the castle still stands on its own land.
       const far=await beyond(made).catch(console.warn)
       if(mine!==asked||!el.open)return
-      castle=made;onMap=spot;year=castle.stages.some(s=>s[0]===at)?at:castle.usual
+      castle=made;onMap=spot;past=events;year=castle.stages.some(s=>s[0]===at)?at:castle.usual
       story();drawTimes();tell()
       await new Promise(done=>setTimeout(done,30))
       if(mine!==asked||!el.open)return

@@ -29,6 +29,20 @@ True to the original: each front drawn after photographs, window by window, with
 5. **Compare** views from every side with photographs, and correct.
 6. **Pictures.** `node scripts/castle-pictures.mjs <id>` draws the view, the small castle on the map and the castle on its table in the museum; then the line in the list; then `node --test src/castles.test.js`.
 
+7. **The timeline.** Every castle has at least one event, see below.
+
+## Events of a castle
+
+The map finds a castle by itself, through its line in `data/castles.txt` and its line in the list. Its events have to be written. Every castle in 3D needs at least one; a test names those without.
+
+- **Files.** Groups of castles that are built at the same time keep a file each, `data/chronology-castles-NAME.txt`, so that they never touch the same lines. `scripts/history.py` reads all of them.
+- **A line.** `1327 B castle:boppard ã|English title|German title|English text|German text|Source|https://…`. Format and letters: [event-database.md](event-database.md). `castle:ID` is the place, with the id from `data/castles.txt`; it needs no line in `history-places`. Always give `ã`. Letters of other themes follow it where the event belongs there, such as `ß` for the Peasants’ War; regions, German, French, British and Danish history come by themselves from place and year.
+- **What to choose.** A siege, a founding, a fire, a famous guest: one thing that happened in one year, in two or three short sentences, not the whole history of the house. `~1230` marks an approximate year. Use capital letters (`B`, `P`, `C`) for an event that matters beyond the place and `!` only for a highlight.
+- **Source.** The page that gives the year, no Wikipedia. Add the castle to an `@` line in `data/castles.txt` when its dates there were compared.
+- **Events that exist already.** Search `data/chronology*.txt` first. If another theme tells the event, write no second one but a line in `data/castle-ties-NAME.txt`: id, year and English title, as in `data/castle-ties.txt`.
+- **Build.** `python3 scripts/castles.py`, then `python3 scripts/history.py`. This also writes `public/castles/events.json`: the page of the castle lists its events under “On the timeline”, and each event leads to the castle in 3D.
+- **Conflicts** in `public/history/` or `public/castles/events.json`: take the files of main (`git checkout --theirs` while merging main), run both scripts again and commit. Never merge these files by hand.
+
 ## The museum
 
 The Museum of castles and palaces (Museum der Burgen und Schlösser), `#castles`, shows them in halls (`src/castles/halls.js`). A new one finds its hall by itself: by its list (Rhine, Britain, crusaders), otherwise by the first of its years, the first year of building and not of the state shown. Name it in `also` of a hall if it belongs elsewhere.
