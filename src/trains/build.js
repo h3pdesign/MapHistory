@@ -5,7 +5,7 @@ import {motorOf} from '../motors.js'
 
 export const trainForms={...steamers,...motors}
 // Gauge in metres where it is not that of Stephenson.
-const gauges={siemens:.48,darjeeling:.61,d51:1.067,garratt:1,russianE:1.524}
+const gauges={siemens:.48,darjeeling:.61,d51:1.067,garratt:1,russianE:1.524,puffingbilly:1.519,fairlie:.597,harz:1,p36:1.524}
 
 /** The model of a train by its id, such as rail-mallard, for src/planeStage.js. run(seconds) lets wheels and rods move on, at the pace that is heard, but no faster than the eye can follow. */
 export function buildTrain(entry,fine=1,{bare}={}){
