@@ -134,7 +134,7 @@ export function storeControls(menu){
 // as the current dialog, including its own More popover.
 if(app&&window.mapHistoryTouch){
   const nav=()=>{
-    if(document.querySelector('dialog[open]:not(.tabbed)'))return []
+    if(document.querySelector('dialog[open]:not(.tabbed,.inventionGallery)'))return []
     const dialogs=document.querySelectorAll('dialog[open]')
     const scope=dialogs[dialogs.length-1]||document.body
     return [...scope.querySelectorAll('.sections>button:not(.yields)')].filter(b=>b.closest('dialog')===(scope===document.body?null:scope))
