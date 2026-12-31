@@ -180,6 +180,8 @@ struct ModelSoundButton: View {
             if remote {
                 Label(tr("Play/Pause","Wiedergabe/Pause")+" · "+title,systemImage:icon)
                     .font(.small).foregroundStyle(Color.ink)
+                    // One element, so that its value below is read with it.
+                    .accessibilityElement(children:.combine)
             }else{
                 IconButton(title:title,icon:icon,on:playing) {ModelSound.shared.toggle(kind,id)}
             }
