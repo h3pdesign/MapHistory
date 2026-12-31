@@ -5,6 +5,7 @@ import re
 import sqlite3
 import tempfile
 from itertools import accumulate
+from math import cos, radians
 from pathlib import Path
 from urllib.parse import quote
 
@@ -107,6 +108,9 @@ for line in lines('history-places*.txt'):
     key,x,y,name=line.split(' ',3)
     assert key not in places and -180<=float(x)<=180 and -90<=float(y)<=90
     places[key]=(float(x),float(y),name.split('~')[0],name.split('~')[-1])
+# castle:ID is the place of a castle of data/castles.txt. scripts/castles.py must have run.
+castles={row[-1]:(*row[2:4],*row[4:6]) for row in json.loads((root/'public/castles/map.json').read_text())}
+places.update({'castle:'+key:place for key,place in castles.items()})
 events=[]
 for line in (root/'data/history.txt').read_text().splitlines():
     if not line or line.startswith('#'):continue
@@ -366,6 +370,18 @@ for i,r in enumerate(events):
     if (r[0],r[9]) in beside:
         beside.discard((r[0],r[9]));events[i]=(*r[:2],r[2]+'ã',*r[3:])
 assert not beside,beside
+# data/castle-ties*.txt names further events of other files that happened at a castle: its id, year and English title.
+tied={}
+for line in lines('castle-ties*.txt'):
+    if not line or line[0]=='#':continue
+    key,year,name=line.split(' ',2)
+    tied.setdefault((int(year),name),[]).append(key)
+unused=set(tied)
+for i,r in enumerate(events):
+    if (r[0],r[9]) in tied:
+        unused.discard((r[0],r[9]))
+        if 'ã' not in r[2] and any(key in castles for key in tied[r[0],r[9]]):events[i]=(*r[:2],r[2]+'ã',*r[3:])
+assert not unused,unused
 # The establishing of Christianity: events up to the schism of 1054 that name the faith, its people, places and councils, but not Buddhist ones, and a few that do not name it.
 christian=re.compile(r"\bChrist|[Cc]hurch|\b[Bb]ishop|Archbishop|\b[Pp]opes?\b|\b[Pp]apal|[Mm]issionar|\bmonks?\b|[Mm]onast|\b[Aa]bb(?:ey|ot|ess)|[Bb]apti|\b[Cc]athedral|\b[Gg]ospel|\bBible|Jesus|\b[Pp]atriarch|\bicons?\b|\b[Ss]aints?\b|\bSt\.? [A-Z]")
 beside={(203,'Perpetua and Felicity are executed'),(312,'Battle of the Milvian Bridge'),(313,'Agreement at Milan'),(363,'Work begins to rebuild the Jewish Temple'),(391,'Serapeum of Alexandria is destroyed'),
@@ -823,5 +839,15 @@ for i in range(0,len(events),INDEX):
     pages.append([batch[0][0],batch[-1][0]])
 for i in range(0,len(events),NOTES):
     write(out/f'notes-{i//NOTES}.json',[[*r[11:16],*trimmed(extra.get(n))] for n,r in enumerate(events[i:i+NOTES],i)])
+# The events of each castle, for its page in 3D and for the way from an event to the castle: those named above, those with the place castle:ID,
+# and those of the castles theme within 400 metres. A line for each castle, so that branches which add different ones merge without a conflict.
+there={}
+for r in events:
+    here=tied.get((r[0],r[9]),[])
+    if not here and 'ã' in r[2]:
+        far,key=min((((c[0]-r[5])*cos(radians(r[6])))**2+(c[1]-r[6])**2,c[2:]!=r[7:9],key) for key,c in castles.items())[::2]
+        here=[key]*(far**.5*111<.4)
+    for key in here:there.setdefault(key,[]).append([r[0],r[1],r[9],r[10]])
+(root/'public/castles/events.json').write_text('{\n'+',\n'.join(json.dumps(key)+':'+json.dumps(there[key],ensure_ascii=False,separators=(',',':')) for key in sorted(there))+'\n}\n')
 write(out/'manifest.json',dict(count=len(events),size=INDEX,notes=NOTES,pages=pages))
 print(len(events),'events,',len(links),'History Vision records,',len(places),'places')
