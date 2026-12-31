@@ -20,8 +20,8 @@ targets:
         INFOPLIST_KEY_CFBundleDisplayName: Orbiseum
         ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
         GENERATE_INFOPLIST_FILE: YES
-        MARKETING_VERSION: 1.0.0
-        CURRENT_PROJECT_VERSION: 28
+        MARKETING_VERSION: 1.0.1
+        CURRENT_PROJECT_VERSION: 29
         SWIFT_VERSION: 6.0
         ENABLE_HARDENED_RUNTIME: YES
         INFOPLIST_KEY_LSApplicationCategoryType: public.app-category.education
@@ -90,8 +90,8 @@ targets:
         ASSETCATALOG_COMPILER_APPICON_NAME: App Icon & Top Shelf Image
         GENERATE_INFOPLIST_FILE: YES
         INFOPLIST_FILE: TV/Info.plist
-        MARKETING_VERSION: 1.0.0
-        CURRENT_PROJECT_VERSION: 28
+        MARKETING_VERSION: 1.0.1
+        CURRENT_PROJECT_VERSION: 29
         SWIFT_VERSION: 6.0
         CODE_SIGN_STYLE: Automatic
         DEVELOPMENT_TEAM: CS727NF72U
@@ -164,8 +164,8 @@ targets:
         INFOPLIST_KEY_CFBundleDisplayName: Orbiseum
         INFOPLIST_KEY_ITSAppUsesNonExemptEncryption: NO
         INFOPLIST_KEY_LSApplicationCategoryType: public.app-category.education
-        MARKETING_VERSION: 1.0.0
-        CURRENT_PROJECT_VERSION: 28
+        MARKETING_VERSION: 1.0.1
+        CURRENT_PROJECT_VERSION: 29
         SWIFT_VERSION: 6.0
         CODE_SIGN_STYLE: Automatic
         DEVELOPMENT_TEAM: CS727NF72U
@@ -187,8 +187,8 @@ targets:
         INFOPLIST_FILE: iOS/Widget/Widget.plist
         INFOPLIST_KEY_CFBundleDisplayName: Orbiseum
         INFOPLIST_KEY_ITSAppUsesNonExemptEncryption: NO
-        MARKETING_VERSION: 1.0.0
-        CURRENT_PROJECT_VERSION: 28
+        MARKETING_VERSION: 1.0.1
+        CURRENT_PROJECT_VERSION: 29
         SWIFT_VERSION: 6.0
         CODE_SIGN_STYLE: Automatic
         DEVELOPMENT_TEAM: CS727NF72U
@@ -224,8 +224,8 @@ targets:
         INFOPLIST_KEY_CFBundleDisplayName: Orbiseum
         INFOPLIST_KEY_ITSAppUsesNonExemptEncryption: NO
         INFOPLIST_KEY_LSApplicationCategoryType: public.app-category.education
-        MARKETING_VERSION: 1.0.0
-        CURRENT_PROJECT_VERSION: 28
+        MARKETING_VERSION: 1.0.1
+        CURRENT_PROJECT_VERSION: 29
         SWIFT_VERSION: 6.0
         CODE_SIGN_STYLE: Automatic
         DEVELOPMENT_TEAM: CS727NF72U
@@ -250,8 +250,8 @@ targets:
         INFOPLIST_KEY_CFBundleDisplayName: Orbiseum
         INFOPLIST_KEY_ITSAppUsesNonExemptEncryption: NO
         INFOPLIST_KEY_LSApplicationCategoryType: public.app-category.education
-        MARKETING_VERSION: 1.0.0
-        CURRENT_PROJECT_VERSION: 28
+        MARKETING_VERSION: 1.0.1
+        CURRENT_PROJECT_VERSION: 29
         SWIFT_VERSION: 6.0
         CODE_SIGN_STYLE: Automatic
         DEVELOPMENT_TEAM: CS727NF72U
