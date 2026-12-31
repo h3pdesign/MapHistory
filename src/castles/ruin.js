@@ -37,9 +37,10 @@ export function ruins(k,ground){
   /**
    * A wall over a ring with a broken top. top: a height, a function or places with heights; rag: how much the top is broken, in
    * metres; step: length of its pieces; inner: rings of yards and rooms in it; foot: height of its lower edge, else below the ground.
+   * cover: false leaves the top open, for a caller who draws it.
    * windows: [[x, z, sill, wide, high, kind, back]]; without `back` they go right through the wall, else see `pierced` in kit.js.
    */
-  function wall(ring,top,{rag=.45,step=1.3,inner=[],foot,sink=2.6,windows=[],seed=0}={}){
+  function wall(ring,top,{rag=.45,step=1.3,inner=[],foot,sink=2.6,windows=[],seed=0,cover=true}={}){
     const tops=between(top),low=foot===undefined?(x,z)=>ground(x,z)-sink:between(foot),high=(x,z)=>tops(x,z)+rag*(.65*chance(x,z,seed)+.35*chance(z,x,seed+3))
     const rings=[ring,...inner].map((r,i)=>area(r)>0===(i===0)?r:[...r].reverse()),edges=[],crown=rings.map(()=>[])
     rings.forEach((r,j)=>{
@@ -74,7 +75,7 @@ export function ruins(k,ground){
       e.cuts.push(mine);f.cuts.push(other);tunnel(mine.map(c=>point(e,...c)),other.map(c=>point(f,...c)))
     }
     for(const e of edges)face(e,point,low)
-    k.lid(crown[0],high,crown.slice(1))
+    if(cover)k.lid(crown[0],high,crown.slice(1))
     // Closed below as well, or a cut through the castle shows its fill where it should not.
     k.lid(rings[0],low,rings.slice(1),true)
   }
