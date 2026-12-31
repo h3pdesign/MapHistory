@@ -1,29 +1,14 @@
 import {pave,surveyed} from './survey.js'
 import {side} from './facade.js'
-import {carpenter,F,front,spot} from './timber.js'
-import {abbey} from './abbey.js'
+import {F,front,spot} from './timber.js'
+import {crafts} from './hesse.js'
 import {arc,ASHLAR,GLASS,LEAVES,PLAIN,RUBBLE,SLATE,WOOD} from './kit.js'
 
 // Hall, north-east wing, New Building and outer houses stand on walls of the survey. West wing, south wing, chapel, roof tower, chancery,
 // bridge and terrace walls are drawn by hand: the survey simplifies them. Fronts were read from photographs straightened after the survey.
 const STONE='#cbae97',FIELD='#c6a78e',TRIM='#b3917b',RED='#a5705e',GREY='#a89c8f',DARKER='#94816f',ROOF='#83868a',CLAD='#6f757b',BRIDGE='#ab8371',WHITE='#ddd9cf',BAR='#6f6a63'
 const item=(name,text,span)=>({item:{name,text},...span?{span}:{}})
-const tools=(k,ground)=>{
-  const m=carpenter(k,{stone:STONE,trim:TRIM,roof:ROOF,dark:CLAD,bar:BAR}),a=abbey(k,ground,{stone:STONE,trim:TRIM,tile:ROOF,slate:ROOF,bar:BAR,tiled:SLATE}),{block,loose}=m
-  /** A window of n lights in a stone frame, with a stone cross where across is given. */
-  const win=(f,u,y,n,w,h,{ink=TRIM,across,...o}={})=>{if(across)loose(ink,PLAIN,()=>block(f,u-(n*w+(n-1)*.16)/2,u+(n*w+(n-1)*.16)/2,y+h*across-.07,y+h*across+.07,.03,-.3));return m.pane(f,u,y,w,h,{n,ink,gap:.16,bars:[2,Math.max(3,Math.round(h/.4))],frame:.15,...o})}
-  const pair=(f,u,y,o)=>win(f,u,y,2,.72,1.95,o)
-  const gothic=(f,u,y,w,h,o)=>a.light(f,u,y,w,h,{n:2,rows:6,deep:.6,...o})
-  const lancet=(f,u,y,w,h,o)=>a.light(f,u,y,w,h,{tracery:false,rows:4,deep:.55,...o})
-  /** A round or eight-sided turret with a slate cap: levels [foot of its stem, floor, eaves, tip]. */
-  const spire=(x,z,r,y0,y1,{n=8,turn=22.5,foot=.3,curve=.45}={})=>{a.needle(x,z,[[r+foot,y0],[r*.92,y0+(y1-y0)*.12],[r*curve,y0+(y1-y0)*.5],[.01,y1]],{n,turn});loose('#5d6268',PLAIN,()=>{k.cone(x,z,.16,.05,y1-.25,y1+.3,6);k.cone(x,z,.05,.17,y1+.3,y1+.45,7);k.cone(x,z,.17,.03,y1+.45,y1+.65,7);k.cone(x,z,.03,.02,y1+.6,y1+1.5,5)})}
-  const onion=(x,z,r,y0,y1)=>{const h=y1-y0;a.needle(x,z,[[r+.32,y0],[r+.12,y0+h*.12],[r*.98,y0+h*.3],[r*.72,y0+h*.52],[r*.34,y0+h*.7],[.14,y0+h*.82],[.01,y1]],{n:8,turn:22.5});loose('#5d6268',PLAIN,()=>k.cone(x,z,.14,.04,y1-.5,y1+.5,6))}
-  const octagon=(x,z,r,y0,y1,{ink=STONE,kind=ASHLAR,ops=()=>[]}={})=>{const ring=arc(x,z,r,22.5,-337.5,8);k.using({ink,kind},()=>k.solid(ring,y0,y1,{openings:ring.flatMap((p,i)=>ops(F(p,ring[(i+1)%8]),i))}));return ring}
-  /** Small shed dormers on a roof above a face, in rows. */
-  const dormers=(f,low,high,back,rows,look)=>m.sheds(f,low,high,back,rows.flatMap(([y,...us])=>us.map(u=>[u,y])),{w:.95,h:.6,...look})
-  const strings=(f,ys,u0=0,u1=f.long,ink=TRIM)=>loose(ink,PLAIN,()=>{for(const y of ys)block(f,u0-.05,u1+.05,y-.12,y+.12,.16,-.05,.08)})
-  return {m,a,block,loose,win,pair,gothic,lancet,spire,onion,octagon,dormers,strings}
-}
+const tools=(k,ground)=>crafts(k,ground,{stone:STONE,trim:TRIM,roof:ROOF,clad:CLAD,bar:BAR,red:RED})
 
 // ---------------------------------------------------------------------- Windows and doors in the measured walls
 function openings(k,ground,data){
@@ -78,14 +63,8 @@ function openings(k,ground,data){
 
 // ---------------------------------------------------------------------- What the survey leaves out or simplifies
 function more(k,ground,p,data){
-  const t=tools(k,ground),{m,a,block,loose,win,pair,gothic,lancet,spire,onion,octagon,dormers,strings}=t,{slab,wall}=a,story=(name,text,draw,span)=>k.using(item(name,text,span),draw),P=([x,z],y)=>[x,y,z],slate={ink:ROOF,kind:SLATE},clad=(f,ring,ops=[],o=0)=>k.using({ink:CLAD,kind:SLATE},()=>front(k,f,ring,ops,o)),D=-11
+  const t=tools(k,ground),{m,a,block,loose,win,pair,gothic,lancet,spire,onion,octagon,dormers,strings,cross:gable}=t,cross=(f,u0,u1,y0,y1,top,d,ops,o)=>gable(f,u0,u1,y0,y1,top,d,ops,{edge:WHITE,...o}),{slab,wall}=a,story=(name,text,draw,span)=>k.using(item(name,text,span),draw),P=([x,z],y)=>[x,y,z],slate={ink:ROOF,kind:SLATE},clad=(f,ring,ops=[],o=0)=>k.using({ink:CLAD,kind:SLATE},()=>front(k,f,ring,ops,o)),D=-11
   const {slit}=m
-  /** A slated gable before a roof: a face, its foot, eaves and top, d metres deep. */
-  const cross=(f,u0,u1,y0,y1,top,d,ops=[],{ink=CLAD,kind=SLATE,edge=WHITE,over=.18}={})=>{
-    const c=(u0+u1)/2;k.using({ink,kind},()=>{front(k,f,[[u0,y0],[u1,y0],[u1,y1],[c,top],[u0,y1]],ops);for(const [u,s] of [[u0,0],[u1,1]]){const q=[spot(f,u,0,y0),spot(f,u,-d,y0),spot(f,u,-d,y1),spot(f,u,0,y1)];k.quad(...s?q:q.reverse())}})
-    for(const s of [-1,1]){const u=s<0?u0-over:u1+over,y=y1-over*(top-y1)/(c-u0);slab([spot(f,u,over,y),spot(f,u,-d,y),spot(f,c,-d,top),spot(f,c,over,top)],slate)}
-    if(edge)loose(edge,PLAIN,()=>{for(const u of [u0,u1])k.beam(spot(f,u,.05,y1),spot(f,c,.05,top),.16,.1)})
-  }
   story(['West wing','Westflügel'],['The oldest part. Under its floor diggers found in 1989 and 1990 the walls of towers from the first castle, about a thousand years old. Dark sloping stones protect its foot.','Der älteste Teil. Unter seinem Boden fand man 1989 und 1990 die Mauern von Türmen der ersten Burg, rund tausend Jahre alt. Dunkle schräge Steine schützen seinen Fuß.'],()=>{
     const A=[-20.6,5.6],B=[-19.4,31],C=[-5.7,30.9],E=[-5.2,21.8],G=[-4.5,7.9],H=[-17.1,5.4],w=F(A,B),s=F(B,C),e=F(E,G),n=F(H,A),h=F(G,H)
     const two=[5.3,9.7,14.4,18.6,23.3].flatMap(u=>[pair(w,u,20.2),pair(w,u,15.1)]).flat();wall(w,D,24.1,[...two,...win(w,1.5,20.3,1,.6,1),...slit(w,1.5,16,.8)],{ink:STONE})
