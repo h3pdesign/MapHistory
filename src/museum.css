@@ -99,7 +99,7 @@
 
 /* The plan of the halls. */
 .hallPlan{flex:none;display:flex;align-items:center;background:var(--surface);border-bottom:1px solid var(--line)}
-.hallPlan nav{flex:1;min-width:0;display:flex;gap:4px;overflow-x:auto;scrollbar-width:none;padding:8px 20px}
+.hallPlan nav{flex:1;min-width:0;mask-image:linear-gradient(90deg,#000 calc(100% - 20px),transparent);display:flex;gap:4px;overflow-x:auto;scrollbar-width:none;padding:8px 20px}
 .sizeSlider{flex:none;display:flex;align-items:center;gap:8px;color:var(--muted)}
 .sizeSlider svg{flex:none;width:16px;height:16px}
 .sizeSlider input[type=range]{--bar:linear-gradient(to right,var(--fill) var(--pct),var(--track) var(--pct));flex:none;width:130px;height:5px;margin:0;padding:0;border:0;background:var(--bar);touch-action:none}
@@ -136,7 +136,7 @@
 }
 @media(prefers-reduced-motion:reduce){.exhibitThing{transition:none}}
 
-.hallPlan .pedestalChoice{display:flex;align-items:center;gap:5px;flex:none;min-height:38px;padding:0 10px;cursor:pointer;font-size:12px;font-weight:550}
+.hallPlan .pedestalChoice{display:flex;align-items:center;gap:5px;flex:none;margin:0;min-height:38px;padding:0 10px;cursor:pointer;font-size:12px;font-weight:550}
 .pedestalChoice input{width:16px;height:16px;margin:0;accent-color:var(--fill)}
 .hallPlan:not(:has(~ * .hallFloor,~ * .onPlinth)) .pedestalChoice{display:none}
 :root:not(.museumPedestals) .hallFloor{background:none}
@@ -144,6 +144,7 @@
 :root:not(.museumPedestals) :is(.hallFloor,.onPlinth) .exhibitLabel::before{content:none}
 :root:not(.museumPedestals) :is(.hallFloor,.onPlinth) .exhibitLabel small:not(.buildMark){color:inherit}
 @media(max-width:540px){
-  .hallPlan .pedestalChoice{padding:0 6px}
+  /* Settings hold the same switch. Here the names of the halls need the room. */
+  .hallPlan .pedestalChoice{display:none}
   .hallPlan .sizeSlider input[type=range]{width:clamp(54px,19vw,96px)}
 }
