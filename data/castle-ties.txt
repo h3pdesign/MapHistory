@@ -1,3 +1,188 @@
 # Events of other files that happened at a castle, read by scripts/history.py: id in data/castles.txt (or, for a church or temple, of its plan), year, English title.
 # The event then belongs to the castles theme and is linked with the castle in 3D. Other groups of castles keep files of their own, castle-ties-NAME.txt.
 montreal 1115 Baldwin I builds Montreal
+falaise 1027 Birth of William the Conqueror
+falaise 1123 Henry I builds great keeps
+falaise 1174 Scotland becomes a fief at Falaise
+montsegur 1244 Montségur surrenders
+avignon 1309 Papacy at Avignon
+louvre 1190 Philip II walls Paris and builds the Louvre
+louvre 1546 Pierre Lescot rebuilds the Louvre
+saintgermain 1919 Treaty of Saint-Germain
+saintgermain 1570 Peace of Saint-Germain
+casteldelmonte 1240 Castel del Monte is built
+castelsantangelo 1084 Robert Guiscard frees the pope and burns Rome
+bellver 1801 Jovellanos is locked up
+castelnuovo 1442 Alfonso of Aragon captures Naples
+escorial 1563 El Escorial built
+tomar 1160 Tomar is founded
+tomar 1190 Tomar withstands the Almohads
+alhambra 1492 Granada surrenders
+miramare 1864 A Habsburg leaves for Mexico
+lagranja 1777 Treaty of San Ildefonso
+este 1598 Ferrara falls to the Papal States
+lucera 1223 The Muslims of Sicily are moved to Lucera
+almansa 1707 Battle of Almansa
+nyborg 1282 The first Danish charter for a king
+nyborg 1659 Battle of Nyborg
+hammershus 1290 Hammershus on Bornholm
+hammershus 1661 Corfitz Ulfeldt and Leonora Christina leave prison
+sonderborg 1864 Sønderborg burns
+aalborghus 1534 Skipper Clement’s rising
+munkholmen 1680 Griffenfeld is moved to Munkholmen
+kristiansten 1684 Kristiansten Fortress guards Trondheim
+olavinlinna 1714 Nyslott taken
+narva 1704 Storming of Narva
+loevestein 1621 Grotius escapes in a book chest
+bouillon 1096 Godfrey of Bouillon sets out
+hohensalzburg 1525 Siege of Hohensalzburg
+praguecastle 1583 Rudolf II moves the court to Prague
+schoenbrunn 1752 Zoo at Schönbrunn
+schoenbrunn 1809 Treaty of Schönbrunn
+schoenbrunn 1916 Franz Joseph dies
+budacastle 1541 Buda comes under Ottoman rule
+budacastle 1686 Buda is retaken from the Ottomans
+budacastle 1849 Görgei storms Buda
+kamianets 1672 Kamianets-Podilskyi falls to Mehmed IV
+khotyn 1621 Poles and Cossacks hold Khotyn
+khotyn 1673 Sobieski wins at Khotyn
+tsarskoye 1773 Treaty of Tsarskoye Selo
+sanjuan 1595 San Juan drives off Drake and Hawkins
+sanjuan 1598 Cumberland takes San Juan
+morrohavana 1762 Britain takes Havana
+barajas 1697 Pointis and the buccaneers take Cartagena
+barajas 1741 Cartagena withstands Vernon
+brimstone 1690 First British gun on Brimstone Hill
+montsaintmichel 966 Benedictines on Mont-Saint-Michel
+montsaintmichel 1423 Siege of Mont-Saint-Michel
+melk 1418 Reform begins at Melk
+church-paris 1163 Notre-Dame begins to rise
+church-ulm 1377 The citizens of Ulm found their minster
+church-ulm 1392 Ulrich of Ensingen builds Ulm Minster
+church-ulm 1890 Ulm gets the highest church tower
+pharos -280 Lighthouse of Pharos
+eiffeltower 1889 The Eiffel Tower opens
+eiffeltower 1910 The Eiffel Tower sends the time by radio
+voelkerschlachtdenkmal 1813 Battle of Leipzig
+berlin 1873 Victory Column in Berlin
+tikal -200 Tikal begins its North Acropolis
+tikal 378 Siyaj K’ahk’ arrives at Tikal
+tikal 562 Tikal is defeated in a star war
+tikal 869 The last dated stela of Tikal
+chichen 1000 Chichén Itzá dominates Yucatán
+chichen 1150 Offerings in the Sacred Well
+palenque 599 The Kaanu’l sack Palenque
+palenque 615 Pakal becomes king at twelve
+palenque 692 Temples of the Cross Group
+palenque 1952 The tomb of Pakal is opened
+uxmal 900 Uxmal at its height
+copan 435 The end of the ninth baktun at Copán
+copan 1839 Stephens and Catherwood reach Copán
+hedeby 808 Godfred moves merchants to Hedeby
+hedeby 850 Ansgar builds a church at Hedeby
+hedeby 934 Henry I defeats the Danes
+abusimbel -1250 Temples of Ramesses II and Nefertari
+abusimbel -591 Greek soldiers carve their names at Abu Simbel
+abusimbel 1963 Saving the Nubian temples
+saqqara -2650 Djoser’s Step Pyramid
+saqqara -2350 Pyramid Texts of Unas
+giza -2560 Khufu’s Great Pyramid
+giza -2520 Khafre’s pyramid at Giza
+giza -2500 The Great Sphinx
+giza -2490 Menkaure’s pyramid at Giza
+giza -1399 Thutmose IV and the Sphinx
+dybbol 1864 Prussians storm Dybbøl
+dybbol 1920 Christian X at Dybbøl
+machupicchu 1460 A royal estate at Machu Picchu
+machupicchu 1911 Hiram Bingham reaches Machu Picchu
+sidonsea 1260 Sidon and Beaufort pass to the Templars
+beaufort 1260 Sidon and Beaufort pass to the Templars
+saone 1188 Saladin conquers the north
+montfort 1271 Montfort of the Teutonic Order falls
+shaizar 1138 John II besieges Shaizar
+arwad 1302 The Templars lose Ruad
+arsuf 1265 Caesarea and Arsuf fall to Baybars
+tortosa 1102 Raymond of Toulouse takes Tortosa
+aleppo 1183 Saladin takes Aleppo
+aleppo 1260 Hülegü captures Aleppo
+aleppo 1400 Aleppo falls to Timur
+herrenchiemsee 1948 Experts draft a constitution
+regensburg 1140 Stone Bridge of Regensburg
+regensburg 1459 The masons of the Empire unite in Regensburg
+regensburg 1541 Last attempt at agreement in Regensburg
+regensburg 1630 Wallenstein dismissed
+rothenburg 1525 Kasimir occupies Rothenburg
+rothenburg 1505 Riemenschneider’s Holy Blood altar
+windsor 1348 Order of the Garter
+dover 1185 The keep of Dover is ready
+stirling 1297 Wallace and Murray win at Stirling Bridge
+harlech 1468 Harlech surrenders
+rochester 1088 Odo’s revolt fails at Rochester
+arundel 1139 Empress Matilda lands in England
+balmoral 1852 Victoria and Albert buy Balmoral
+balmoral 2022 Elizabeth II dies at Balmoral
+carisbrooke 1377 French raids on the English coast
+carisbrooke 1647 The king flees to the Isle of Wight
+carrickfergus 1760 Thurot lands at Carrickfergus
+oybin 1369 Charles IV founds a monastery on Mount Oybin
+ludwigsburg 1793 Hölderlin meets Schiller
+trausnitz 1809 Battle of Landshut
+blois 1588 The duke of Guise is murdered at Blois
+amboise 1560 The conspiracy of Amboise
+closluce 1516 Leonardo moves to France
+closluce 1519 Leonardo da Vinci dies at Amboise
+saumur 1793 The Vendéans take Saumur
+langeais 1491 Anne of Brittany marries Charles VIII
+loches 1508 Ludovico Sforza dies as a prisoner
+chinon 1308 Cardinals absolve the leaders at Chinon
+chinon 1429 Joan of Arc meets Charles VII
+chantilly 1671 Vatel’s last dinner
+fontainebleau 1814 Napoleon abdicates
+fontainebleau 1528 Italian artists at Fontainebleau
+fontainebleau 1685 Revocation of the Edict of Nantes
+vaux 1656 Vaux-le-Vicomte is begun
+vaux 1661 Fouquet’s party and fall
+freteval 1194 Philip II loses his archives at Fréteval
+nantes 1598 Edict of Nantes
+rheinsberg 1737 Frederick at Rheinsberg
+grunewald 1542 Grunewald hunting lodge
+wilhelmsthal 1762 Battle of Wilhelmsthal
+wilhelmsburg 1531 League of Schmalkalden
+wismar 1716 Fall of Wismar
+moyland 1740 Voltaire and Frederick meet at last
+weselzitadelle 1809 Schill’s officers are executed
+church-cologne 1248 Cologne Cathedral begun
+church-cologne 1842 Work on Cologne Cathedral resumes
+church-cologne 1880 Cologne Cathedral is finished
+thebes -1455 A stone garden at Karnak
+lindholm 1000 The last burials at Lindholm Høje
+maulbronn 1147 Cistercians settle at Maulbronn
+wienhausen 1330 The nuns’ choir of Wienhausen is painted
+church-schwerin 1892 Schwerin Cathedral gets its slender tower
+louvre 1989 The glass pyramid of the Louvre
+champtoce 1440 Gilles de Rais executed
+kristiansten 1718 Armfelt before Trondheim
+munkholmen 1658 Siege of Swedish Trondheim
+narva 1346 Denmark sells Estonia
+muiden 1296 Floris V is murdered
+sooneck 1282 King Rudolf destroys the robber castles
+tirolo 1363 Tyrol goes to the Habsburgs
+wuerzburgresidenz 1720 Work begins on the Würzburg Residence
+potsdam 1745 Sanssouci built in Potsdam
+potsdam 1763 New Palace in Potsdam
+marmorpalais 1787 Marble House in Potsdam
+babelsberg 1862 Bismarck becomes minister president
+fuerstenberg 1689 The French destroy the castles of the Rhine
+klopp 1689 The French destroy the castles of the Rhine
+stahlberg 1689 The French destroy the castles of the Rhine
+amalienborg 1748 Frederiksstaden is founded
+christiansborg 1160 Absalon’s castle at Copenhagen
+kalmarcastle 1397 The Kalmar Union
+kalmarcastle 1611 The Danes storm Kalmar
+reichstag 1894 Reichstag building
+reichstag 1933 The Reichstag fire
+reichstag 1995 Christo wraps the Reichstag
+sanssouci 1745 Sanssouci built in Potsdam
+neuespalais 1763 New Palace in Potsdam
+reichenstein 1282 King Rudolf destroys the robber castles
+ehrenfels 1689 The French destroy the castles of the Rhine
