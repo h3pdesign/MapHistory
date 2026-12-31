@@ -1,0 +1,3 @@
+# Events of other files that happened at a castle, read by scripts/history.py: id in data/castles.txt (or, for a church or temple, of its plan), year, English title.
+# The event then belongs to the castles theme and is linked with the castle in 3D. Other groups of castles keep files of their own, castle-ties-NAME.txt.
+montreal 1115 Baldwin I builds Montreal
