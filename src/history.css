@@ -50,6 +50,8 @@
 .relatedThemes svg{width:13px;height:13px;flex:none;color:var(--accent)}
 .campaigns{display:flex;flex-wrap:wrap;gap:5px}
 #atlas .campaigns button{min-height:28px;padding:0 9px;border:1px solid var(--edge);font-size:12px}
+#atlas .campaigns .modelLink{display:inline-flex;align-items:center;gap:7px;padding-left:4px;text-align:left}
+.modelLink img{width:48px;height:32px;object-fit:contain}
 #atlas .campaigns [aria-pressed=true]{background:var(--fill);border-color:var(--fill);color:#fff}
 .planRegion{margin:0;border-bottom:1px solid var(--line)}.planRegion .planRegion:last-child{border:0}.planRegion .campaigns{padding:4px 0 8px}.planRegion .planRegion{margin-left:14px}
 #cityPlans:not([hidden]){gap:2px}#cityPlans>.campaigns{padding:4px 0 8px}
