@@ -32,6 +32,8 @@ struct MapWindow: View {
             }
             .onDisappear { session.closeInspector() }
             .toolbarBackgroundVisibility(.hidden, for: .windowToolbar)
+            // The system lays one field behind neighbouring buttons with pictures. A glass style of their own would give
+            // each a bubble, and a button with text gets a field of its own, so "Pro" and the language are drawn as pictures.
             .toolbar {
                 ToolbarItem(placement: .navigation) {
                     Button(session.language == "de" ? "Zurück" : "Back", systemImage: "chevron.left") { session.send("back") }
@@ -46,9 +48,7 @@ struct MapWindow: View {
                         .keyboardShortcut("l", modifiers: [.command, .option])
                 }
                 ToolbarItem(placement: .navigation) {
-                    Button("Pro") { session.showsPro = true }
-                        .buttonStyle(.glass(.clear.tint(.accentColor.opacity(0.48))))
-                        .accessibilityLabel("Orbiseum Pro")
+                    Button { session.showsPro = true } label: { Label { Text("Orbiseum Pro") } icon: { Image(word: "Pro") } }
                 }
                 ToolbarItem(placement: .navigation) {
                     Button(session.language == "de" ? "Einstellungen" : "Settings", systemImage: "gearshape") {
@@ -58,7 +58,6 @@ struct MapWindow: View {
                 ToolbarItem(placement: .principal) {
                     Button(session.region, systemImage: "map") { session.send("region") }
                         .labelStyle(.titleAndIcon)
-                        .buttonStyle(.glass(.clear))
                 }
                 ToolbarItem {
                     Button(session.language == "de" ? "Weltgeschichte" : "History of the World", systemImage: "clock.arrow.circlepath") { session.send("historyWorld") }
@@ -83,13 +82,14 @@ struct MapWindow: View {
                         .keyboardShortcut("f")
                 }
                 ToolbarItem {
-                    Button(session.language.uppercased()) { session.switchLanguage() }
+                    Button { session.switchLanguage() } label: {
+                        Label { Text(session.language == "de" ? "Switch to English" : "Auf Deutsch wechseln") } icon: { Image(word: session.language.uppercased()) }
+                    }
                         .help(session.language == "de" ? "Switch to English" : "Auf Deutsch wechseln")
                 }
                 ToolbarItem {
                     Button(session.language == "de" ? "Objektinformationen" : "Exhibit inspector", systemImage: "info.circle") { session.toggleInspector() }
                 }
-                ToolbarSpacer(.fixed)
                 ToolbarItemGroup {
                     Button("Import", systemImage: "square.and.arrow.down") { session.send("import") }
                         .help(store.hasPro ? "Import" : "Import (Pro)")
@@ -102,7 +102,16 @@ struct MapWindow: View {
                     Button(session.language == "de" ? "Anleitung" : "Guide to the maps", systemImage: "questionmark.circle") { session.send("help") }
                 }
             }
-            .buttonStyle(.glass(.clear))
+    }
+}
+
+private extension Image {
+    /// A short word as a picture in the colour of the toolbar's symbols.
+    init(word: String) {
+        let text = NSAttributedString(string: word, attributes: [.font: NSFont.systemFont(ofSize: 13, weight: .semibold)])
+        let picture = NSImage(size: text.size(), flipped: false) { text.draw(in: $0); return true }
+        picture.isTemplate = true
+        self.init(nsImage: picture)
     }
 }
 
