@@ -5,7 +5,7 @@ import {anterior,closed,credit,forms,only,layers,parts} from './anatomy.js'
 import {filling} from './filling.js'
 import {button,make,of,plain,t} from './parts.js'
 import {stand} from './stand.js'
-import {cycles,latin,lessonLayers,palettes,sections} from './study.js'
+import {cycles,latin,lessonLayers,palettes,sections,views} from './study.js'
 import {touches} from './touchList.js'
 
 // The human body: the measured model with its layers, a list of its parts, and the discoveries that opened it.
@@ -61,6 +61,16 @@ export function bodyWing({chosen='',shown=first,form='man',choose,rests}){
   },t('Full body','Ganzer Körper'))
   const front=make('div','bioAnterior',make('span','',t('Front view','Vorderansicht')),anterior.map(id=>{
     const b=button('',()=>pick(id,true,true),of(parts.find(p=>p.id===id).name))
+    b.disabled=true
+    return b
+  }))
+  // Face and hands from near by, on the closed skin.
+  const close=make('div','bioAnterior',make('span','',t('Close-up','Nahansicht')),views.map(({id,name})=>{
+    const b=button('',async()=>{
+      if(!whole()){before=[...on];on.clear();on.add('skin')}
+      part='';paint();say();await stage.choose('',false);await stage.show([...on]);stage.near(id)
+      if(host.getBoundingClientRect().top<0)host.scrollIntoView({block:'center'})
+    },of(name))
     b.disabled=true
     return b
   }))
@@ -137,7 +147,7 @@ export function bodyWing({chosen='',shown=first,form='man',choose,rests}){
     if(study&&host.getBoundingClientRect().top<0)host.scrollIntoView({block:'center'})
   }
   const turn=button('icon',()=>pick('',true),createElement(RotateCcw));turn.title=t('Back to the first view','Zurück zur ersten Ansicht');turn.setAttribute('aria-label',turn.title)
-  const el=make('section','bioBody',make('div','bioShow',host,make('div','bioCorner',full,turn),bodies,keys),make('div','bioSide',tools,front,card,list))
+  const el=make('section','bioBody',make('div','bioShow',host,make('div','bioCorner',full,turn),bodies,keys),make('div','bioSide',tools,close,front,card,list))
   const stands=touches.map(own=>stand(own,{load:()=>import('./touch.js'),rests,see(id){pick(id,true);el.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'})}}))
   const touch=make('section','bioTouch',make('h2','',t('Please touch','Bitte anfassen')),make('p','',t('Eight parts of the body at work. Take the golden knob, or watch.','Acht Teile des Körpers bei der Arbeit. Fassen Sie den goldenen Knopf an, oder sehen Sie zu.')),make('div','bioStands',stands.map(own=>own.el)))
   const more=make('section','bioFound',make('h2','',t('How people learned this','Wie man das herausfand')),make('div','',found.map(([key,...name])=>Object.assign(make('a','',make('small','',year(key)),make('strong','',of(name)),createElement(ArrowRight)),{href:links.science+'?entry='+encodeURIComponent(key)}))),
@@ -153,7 +163,7 @@ export function bodyWing({chosen='',shown=first,form='man',choose,rests}){
       await stage.show([...on])
       if(ended)return
       wait.remove()
-      for(const b of front.querySelectorAll('button'))b.disabled=false
+      for(const b of [close,front].flatMap(box=>[...box.querySelectorAll('button')]))b.disabled=false
       if(part)await pick(part,true)
     }catch(error){
       console.error(error)

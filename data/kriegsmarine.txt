@@ -612,7 +612,7 @@ M 804 | schk | 1944-11-01 | 1945-01-23 | air 1945-03-11
 M 805 | schk | 1944-11-09 | 1945-01-26 | air 1945-03-11
 
 = coast | s1931 | Motor torpedo boat, Type 1931 | Schnellboot, Typ 1931 | 28.0 x 4.3 | 12 to 13 / 12 bis 13 | gns
-rig Three diesel engines, 33.8 knots | Drei Dieselmotoren, 33,8 Knoten
+rig Three petrol engines, 33.8 knots | Drei Benzinmotoren, 33,8 Knoten
 arms 1x2cm aa;2x53.3cm tt
 ? The first motor torpedo boats after the First World War. Germany sold them to Franco in 1936. | Die ersten Schnellboote nach dem Ersten Weltkrieg. Deutschland verkaufte sie 1936 an Franco.
 S 2 | lur | 1931-12-01 | 1932-04-22 | es 1936, fire 1937-06-18

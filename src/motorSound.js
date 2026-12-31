@@ -141,7 +141,7 @@ export function motorLoops(m,name=m.soundId||'',passing=false){
     const loud=clamp(.55+m.length/500,.55,.95)
     put(()=>steam(m,0,name),loud*.6,0,1,1.8);put(()=>steam(m,1,name),0,loud,.5,1);put(()=>water(m.length,m.light?1:.6,name),.14,.5)
     if(m.sails)hullLoops({drive:'rig',length:m.length},name,put,passing)
-  }else if(m.drive==='jet'&&m.tank){put(()=>turbine(0,name),.5,0,1,1.6);put(()=>turbine(1,name),0,.85,.55,1);roll()}
+  }else if(m.drive==='jet'&&m.geared){put(()=>turbine(0,name),.5,0,1,1.6);put(()=>turbine(1,name),0,.85,.55,1);roll();if(m.at==='sea')put(()=>water(m.length,1,name),.12,.5)}
   else if(m.drive==='jet'){put(()=>jet(0,name,m.burn,m.beat),.5,0,1,1.7,m.count);put(()=>jet(1,name,m.burn,m.beat),0,1,.55,1,m.count)}
   else if(m.drive==='rail')railLoops(m,name,put)
   else if(m.drive==='glide'){hullLoops(m,name,put,passing)}

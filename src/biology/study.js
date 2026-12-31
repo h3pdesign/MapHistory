@@ -96,3 +96,10 @@ export function pose(g,id,elbow,knee){
   at.needsUpdate=true
   g.computeVertexNormals();g.computeBoundingBox();g.computeBoundingSphere()
 }
+
+/** What the close views show: the lowest and highest corner at the measured body, and from where. */
+export const views=[
+  {id:'face',name:['Face','Gesicht'],box:[[-.08,1.437,.06],[.08,1.625,.2]],from:[16,2,1]},
+  {id:'palm',name:['Palm','Handfläche'],box:[[.208,.665,.11],[.328,.835,.19]],from:[12,-8,1]},
+  {id:'back',name:['Back of the hand','Handrücken'],box:[[.208,.665,.11],[.328,.835,.19]],from:[158,-14,1],lamp:1}
+]

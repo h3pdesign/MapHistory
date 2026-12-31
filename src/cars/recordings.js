@@ -10,7 +10,9 @@ export const recordings={
   etype:{what:['a Jaguar D-Type of 1956, a racing car with the same kind of engine','ein Jaguar D-Type von 1956, ein Rennwagen mit einem Motor derselben Bauart'],...goodwood('Jaguar D-Type Long Nose (1956).ogg')},
   gto250:{what:['a Ferrari 250 GT SWB “Breadvan” of 1961, with the same kind of engine','ein Ferrari 250 GT SWB „Breadvan“ von 1961 mit einem Motor derselben Bauart'],...goodwood('Ferrari 250 GT SWB Breadvan (1961).ogg')},
   mustang:{what:['an AC Cobra of 1964, with a Ford V8 of the same family','ein AC Cobra von 1964 mit einem Ford V8 derselben Familie'],...goodwood('AC Cobra (1964).ogg')},
-  p911:{what:['a Porsche 911 R of 1967, the light racing version','ein Porsche 911 R von 1967, die leichte Rennausführung'],...goodwood('Porsche 911R (1967).ogg')}
+  p911:{what:['a Porsche 911 R of 1967, the light racing version','ein Porsche 911 R von 1967, die leichte Rennausführung'],...goodwood('Porsche 911R (1967).ogg')},
+  fairlady240zg:{what:['a Datsun 240Z, the export version with the same kind of engine','ein Datsun 240Z, die Exportausführung mit einem Motor derselben Bauart'],by:'Played N Faved',licence:'CC BY',url:commons('Datsun 240Z - engine and exhaust sound (YouTube onKs-1u-Aeo).opus')},
+  skyline32:{what:['a Skyline GT-R R34, the later sister with the same kind of engine','ein Skyline GT-R R34, die spätere Schwester mit einem Motor derselben Bauart'],by:'D9 x',licence:'CC BY',url:commons('Nissan Skyline - engine and exhaust sound (YouTube 96H5NNx74rQ).opus')}
 }
 /** The recording as a source on the page of the car: [[English, German], address]. */
 export const recordingSource=id=>{const r=recordings[id];return r&&[[`Sound: ${r.what[0]}. Recorded by ${r.by}, ${r.licence}, shortened and made even in loudness`,`Ton: ${r.what[1]}. Aufnahme von ${r.by}, ${r.licence}, gekürzt und in der Lautstärke angeglichen`],r.url]}

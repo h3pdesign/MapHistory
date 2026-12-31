@@ -2,9 +2,9 @@
 
 ## Original score
 
-The **Music** button starts the soundtrack and opens its controls. Music is off by default. **Next piece** cycles through the complete score. On the web and in the apps that use the web viewer, **Settings** offers separate switches and volume sliders for music and effects.
+The **Music** button starts the soundtrack and opens its controls. Music is off by default. **Next piece** goes through everything that suits the scene: the six themes below in turn with the pieces of the [historical collection](#historical-collection) from its region and period. On the web and in the apps that use the web viewer, **Settings** offers separate switches and volume sliders for music and effects.
 
-Orbiseum uses six original instrumentals generated with OpenAI Sound. They accompany the atlas and are modern interpretations. The scene selects a starting theme, using the middle of the visible period when no specific theme applies. Moving within a theme preserves a manually selected piece.
+Orbiseum uses six original instrumentals generated with OpenAI Sound. They accompany the atlas and are modern interpretations. The scene selects a starting theme, using the middle of the visible period when no specific theme applies. A theme goes on until another scene brings another theme, a historical piece as long as it suits what is on the screen.
 
 | Piece | Setting |
 | --- | --- |
@@ -23,7 +23,7 @@ Use the speaker control to hear an exhibit. Vehicles use a combination of record
 
 ## Historical collection
 
-The recordings and arrangements below remain available to exhibits that reference them. The background player uses the six original themes above.
+The 109 recordings and arrangements below play in the background in turn with the six original themes, each where its region and period fit. Exhibits use some of them too. Their list is [src/pieces.json](../src/pieces.json).
 
 ### Three kinds of historical catalogue entries
 
