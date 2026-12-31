@@ -23,6 +23,7 @@
 - Not in the model: labia (they are in the labelled sections of the third wing), body hair, small vessels, nerves of the limbs and lymph nodes.
 - “Full body” shows the figure with closed skin and nothing else, the man with his outer organs at rest, like a statue (part `outer`, not on Apple TV). A second press brings the layers back.
 - `src/biology/filling.js` explains an erection beside the part “Penis”, as a labelled section of the spongy tissue at rest and filled with blood, after [OpenStax 27.1](https://openstax.org/books/anatomy-and-physiology-2e/pages/27-1-anatomy-and-physiology-of-the-testicular-reproductive-system). The body itself is shown at rest.
+- Face and hands: `src/biology/face.js` draws them finer than the rest of the closed skin. `calm` smooths the facets of the simplified scan, `closeUp` draws eyes behind the open lids (the ray goes on to the eyeball, bends in the cornea and meets the iris), lips, the lines of palms and finger joints. The joints were read from the measured hand bones. `lashes` lays brows and lashes as single hairs. Eye colour, brows and lines are drawn by hand and do not show a real person. The buttons under “Close-up” use `views` in `study.js`. Rule: only head and hands get this, the rest of the body stays the plain anatomical model. The Apple TV app has the smoother shape, but keeps its simpler eyes and brows.
 - Heartbeat (70 a minute) and breath (14 a minute) are shown a little larger than life.
 
 ## Exhibits to touch

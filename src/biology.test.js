@@ -162,3 +162,19 @@ test('study labels cover each structure, sections cross the trunk and joints ret
     g.dispose()
   }
 })
+
+test('brows and lashes lie on the face of both bodies, and the hair keeps no coarse brows',async()=>{
+  await MeshoptDecoder.ready
+  const {hairline,lashes}=await import('./biology/face.js')
+  const table=JSON.parse(read('../public/biology/body/index.json')).skin,bytes=readFileSync(new URL('../public/biology/body/skin.bin',import.meta.url)),mesh=id=>bodyMesh(bytes,table.find(([part])=>part===id))
+  const skin=mesh('skin'),[shift]=change(skin,'skin'),{position,normal}=skin.attributes
+  for(const way of [undefined,shift]){
+    const {root,tip}=lashes(position.array,normal.array,way).geometry.attributes
+    assert.ok(root.count>600&&[...root.array,...tip.array].every(Number.isFinite))
+    for(let i=0;i<root.count;i++)assert.ok(Math.hypot(root.getX(i)-tip.getX(i),root.getY(i)-tip.getY(i),root.getZ(i)-tip.getZ(i))<.012)
+  }
+  for(const id of ['hair','longhair']){
+    const g=mesh(id),before=g.index.count;hairline(g)
+    assert.ok(g.index.count<before&&g.index.count>before*.8,id)
+  }
+})

@@ -2,7 +2,7 @@ import AVFoundation
 import SwiftUI
 
 /// Background music that follows the period and theme on the screen. One switch counts for the whole app and stays for the next visit.
-/// The original score accompanies exploration. Historical recordings remain available to exhibits by name.
+/// The six pieces of the original score play in turn with the historical pieces, in the same order as in src/music.js.
 @MainActor @Observable
 final class Music:NSObject {
     struct Piece:Decodable,Identifiable {
@@ -19,6 +19,8 @@ final class Music:NSObject {
         let places:[String]?
         let file:String?
         let gain:Double?
+        /// Years shared with a time, negative without any.
+        func shared(_ from:Int,_ to:Int)->Int {min(span[1],to)-max(span[0],from)}
     }
     struct Scene:Equatable {
         var area="A",from=1919,to=2026
@@ -48,26 +50,62 @@ final class Music:NSObject {
     static func named(_ id:String)->Piece? {pieces.first { $0.id==id }}
     static func file(_ piece:Piece)->URL {CollectionFiles.url(piece.file ?? "music/"+piece.id+".mp3")}
 
-    /// The area's theme comes first, then the remaining tracks in catalogue order.
-    static func choose(_ scene:Scene)->[Piece] {
+    /// The area's theme comes first, then the rest of the score.
+    private static func themes(_ scene:Scene)->[Piece] {
         let year=(scene.from+scene.to)/2
         let theme=score.first { $0.areas.contains(scene.area) }
         let period=score.first { $0.span.count==2 && $0.span[0]<=year && year<=$0.span[1] }
         guard let first=theme ?? period ?? score.first else {return []}
         return [first]+score.filter { $0.id != first.id }
     }
+    /// Historical pieces for a region and its visible years, the best first.
+    private static func historical(_ scene:Scene)->[Piece] {
+        // A piece fits well when its years and the visible ones cover much of each other.
+        func fit(_ p:Piece)->Double {Double(p.shared(scene.from,scene.to)+1)/Double(max(p.span[1],scene.to)-min(p.span[0],scene.from)+1)}
+        func best(_ list:[Piece])->[Piece] {
+            list.filter { $0.shared(scene.from,scene.to)>=0 }.sorted { a,b in a.id==scene.first ? b.id != scene.first:b.id==scene.first ? false:fit(a)>fit(b) }
+        }
+        var own=best(pieces.filter { $0.areas.contains(scene.area) })
+        if let sides=scene.sides {
+            let theirs=own.filter { $0.nations?.contains { sides.contains($0) }==true },alone=theirs.filter { $0.alone==true }
+            own=alone.isEmpty ? theirs+own.filter { $0.nations==nil }:alone
+        }else if scene.area=="n" {own.removeAll { $0.alone==true }}
+        if scene.area=="x" {
+            own=own.filter { $0.places?.contains { scene.places.contains($0) }==true }+own.filter { $0.places==nil }
+        }
+        if !own.isEmpty {return own}
+        let wide=best(pieces.filter { $0.general==true })
+        return wide.isEmpty ? pieces.filter { $0.id=="modern" }:wide
+    }
+    /// Everything that plays in a scene: its theme, then the historical pieces in turn with the rest of the score.
+    static func choose(_ scene:Scene)->[Piece] {
+        let score=themes(scene),old=historical(scene),others=Array(score.dropFirst())
+        var list=Array(score.prefix(1))
+        for i in 0..<max(old.count,others.count) {
+            if i<old.count {list.append(old[i])}
+            if i<others.count {list.append(others[i])}
+        }
+        return list
+    }
+    /// A theme goes on until another scene brings another theme, a historical piece as long as it fits the scene.
+    private func goesOn(_ list:[Piece])->Bool {
+        guard let piece else {return false}
+        return Self.score.contains { $0.id==piece.id } ? list.first?.id==lead:list.contains { $0.id==piece.id }
+    }
     func toggle() {
         on.toggle()
         UserDefaults.standard.set(on,forKey:Self.key)
         if on {continueScore()} else {quiet()}
     }
-    /// A manually selected track survives changes within the same theme.
+    /// Says what is on the screen.
     func set(_ next:Scene) {
         guard next != scene else {return}
         scene=next
         guard audible else {return}
         change?.cancel()
-        guard let first=Self.choose(scene).first,first.id != lead else {return}
+        let list=Self.choose(scene),same=goesOn(list)
+        guard let first=list.first else {return}
+        if same {lead=first.id;return}
         change=Task {
             try? await Task.sleep(for:.seconds(1.5))
             if !Task.isCancelled,audible {start(first)}
@@ -91,8 +129,10 @@ final class Music:NSObject {
     private func continueScore() {
         guard audible else {return}
         change?.cancel()
-        guard let first=Self.choose(scene).first else {return}
-        if let player,let piece,first.id==lead {
+        let list=Self.choose(scene)
+        guard let first=list.first else {return}
+        if let player,let piece,goesOn(list) {
+            lead=first.id
             if !player.isPlaying {player.volume=0;player.play()}
             player.setVolume(Self.volume(piece),fadeDuration:0.36)
         }else {start(first)}
