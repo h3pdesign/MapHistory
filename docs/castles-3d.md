@@ -40,8 +40,8 @@ The map finds a castle by itself, through its line in `data/castles.txt` and its
 - **What to choose.** A siege, a founding, a fire, a famous guest: one thing that happened in one year, in two or three short sentences, not the whole history of the house. `~1230` marks an approximate year. Use capital letters (`B`, `P`, `C`) for an event that matters beyond the place and `!` only for a highlight.
 - **Source.** The page that gives the year, no Wikipedia. Add the castle to an `@` line in `data/castles.txt` when its dates there were compared.
 - **Events that exist already.** Search `data/chronology*.txt` first. If another theme tells the event, write no second one but a line in `data/castle-ties-NAME.txt`: id, year and English title, as in `data/castle-ties.txt`.
-- **Build.** `python3 scripts/castles.py`, then `python3 scripts/history.py`. This also writes `public/castles/events.json`: the page of the castle lists its events under “On the timeline”, and each event leads to the castle in 3D.
-- **Conflicts** in `public/history/` or `public/castles/events.json`: take the files of main (`git checkout --theirs` while merging main), run both scripts again and commit. Never merge these files by hand.
+- **Build.** `python3 scripts/castles.py`, then `python3 scripts/history.py`, to check the lines. This also writes `public/castles/events.json`: the page of the castle lists its events under “On the timeline”, and each event leads to the castle in 3D.
+- **Do not commit the generated files.** While several castles are built at the same time, leave `public/history/` and `public/castles/events.json` as they are on main (`git checkout origin/main -- public/history public/castles/events.json`) and commit only your own files in `data/`. One pull request after each round of castles builds them for all, with `scripts/castles.py`, `scripts/history.py`, `scripts/introductions.py` and `scripts/today.py`, and always before an app version. Until then the test may name a new castle as one without an event.
 
 ## The museum
 
