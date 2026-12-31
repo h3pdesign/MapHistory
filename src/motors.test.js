@@ -43,6 +43,18 @@ test('every ship moves by something',()=>{
   assert.ok(kinds.size>25)
   for(const [m,id] of kinds.values())sound(motorLoops(m,id,true),id)
 })
+test('ships are heard with the machinery that their page names',()=>{
+  const list=new Map(read('index.json').map(s=>[s.id,s])),wrong=[]
+  const drive=id=>{const d={...classes[ships[id].as],...ships[id]};return [driveOf(list.get(id),d),d.rig?.[0]||'']}
+  for(const id of list.keys()){
+    const [m,rig]=drive(id),petrol=/petrol engine/i.test(rig)
+    if(petrol&&!(m.drive==='motor'&&!m.engines[0].diesel)||/reactor/i.test(rig)&&m.plant!=='nuclear'||/^(piston engines|triple[- ]expansion)/i.test(rig)&&!/turbines/i.test(rig)&&!/triple|simple/.test(m.plant)||/^gas turbines/i.test(rig)&&m.drive!=='jet'||/^(two |three |four |six )?diesel engines?\b/i.test(rig)&&!m.engines?.[0].diesel)wrong.push(`${id}: ${rig} / ${say(m)}`)
+    const count=/^(two|three|four|six) (petrol|diesel) engines/i.exec(rig)
+    if(count&&m.engines?.[0].count!=={two:2,three:3,four:4,six:6}[count[1].toLowerCase()])wrong.push(`${id}: ${rig} / ${say(m)}`)
+  }
+  assert.deepEqual(wrong,[])
+  for(const [id,text] of [['pt-109','3 × Packard 4M-2500, V12'],['mtb-617','4 × Packard 4M-2500, V12'],['g-5-motor-torpedo-boat','2 × Mikulin GAM-34, V12'],['mtb-102','3 × Isotta Fraschini, W18'],['nimitz','Reactor and steam turbines'],['kerch','Gas turbines']])assert.equal(say(drive(id)[0]),text)
+})
 test('vehicle voices follow individual register entries, including ships sharing a model',()=>{
   const list=read('index.json'),voices=new Set()
   for(const s of [...list,...vehicles]){

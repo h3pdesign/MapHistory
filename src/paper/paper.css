@@ -1,0 +1,212 @@
+/* The museum newspaper. Its layout and its looks follow h3p's news app Broadside: masthead with folio and date line, a lead with a rail beside it,
+   columns with rules, one look for each age (EditionStyle.swift there). An age only sets the tokens at the end of this file. */
+#newspaper{inset:0;width:100vw;height:100dvh;max-width:none;max-height:none;margin:0;border-radius:0;background:var(--page)}
+#newspaper[open]{display:flex;flex-direction:column}
+#newspaper>header{flex:none}
+#newspaper h1{margin:0;font-size:16px;font-weight:650;letter-spacing:-.3px}
+#newspaper.tabbed>header h1{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+#newspaper :is(button,a,input):focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.npTools{flex:none;display:flex;align-items:center;gap:12px;padding:9px 20px;border-bottom:1px solid var(--line);background:var(--surface)}
+.npTools .spacer{flex:1}
+#newspaper .npTools button{height:38px;margin:0;border:1px solid var(--edge);border-radius:9px;background:var(--surface);color:var(--text);font:600 13.5px 'Inter Variable',sans-serif;cursor:pointer}
+#newspaper .npTools button:hover{background:var(--tint)}
+.npKinds{display:flex}
+#newspaper .npKinds button{padding:0 16px}
+#newspaper .npKinds button:first-child{border-radius:9px 0 0 9px}
+#newspaper .npKinds button:last-child{margin-left:-1px;border-radius:0 9px 9px 0}
+#newspaper .npKinds [aria-pressed=true]{border-color:var(--fill);background:var(--fill);color:#fff}
+.npDays{display:flex;align-items:center;gap:5px}
+#newspaper .npDays button{display:grid;place-items:center;width:38px;padding:0}
+#newspaper .npDays input{box-sizing:border-box;width:148px;height:38px;margin:0;padding:0 9px;border:1px solid var(--edge);border-radius:9px;background:var(--surface);color:var(--text);font:500 14px 'Inter Variable',sans-serif}
+#newspaper :is(.npNow,.npPrint){display:flex;align-items:center;gap:7px;width:auto;padding:0 14px}
+.npPrint svg{width:17px;height:17px}
+.npDesk{position:relative;flex:1;min-height:0;overflow:auto;overscroll-behavior:contain;padding:26px 24px 60px;background:var(--well)}
+.npDesk:focus{outline:0}
+.npDesk[aria-busy=true] .npSheet{opacity:.55}
+.npFailed{display:grid;justify-items:center;gap:12px;padding:80px 0}
+
+/* The sheet. Its width, not that of the window, decides the number of columns. */
+.npSheet{box-sizing:border-box;max-width:1240px;margin:0 auto;padding:26px 40px 30px;container-type:inline-size;background:var(--grain),var(--paper);color:var(--ink);font:400 calc(16px*var(--size,1))/1.5 var(--body);box-shadow:0 1px 2px #0003,0 10px 34px #0000001f;hyphens:auto;
+  --grain:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .45 0 0 0 0 .4 0 0 0 0 .3 0 0 0 .16 0'/%3E%3C/filter%3E%3Crect width='220' height='220' filter='url(%23g)'/%3E%3C/svg%3E")}
+#newspaper .npSheet a{color:inherit;text-decoration:none}
+#newspaper .npSheet :is(h2,h3) a:hover,#newspaper .npSheet :is(li,.npSource,.npFoot) a:hover{text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:3px}
+#newspaper .npSheet :is(a,button):focus-visible{outline-color:var(--red)}
+.npSheet :where(p,h2,h3,ul,ol,figure,section,article,footer){height:auto;margin:0;padding:0;border:0}
+.npSheet :where(ul,ol){list-style:none}
+#newspaper .npSheet small{font-size:.8em;color:var(--faint)}
+
+.npMast{text-align:var(--side,center)}
+.npFolio,.npDate{display:grid;grid-template-columns:1fr auto 1fr;gap:16px;align-items:baseline;font:var(--label);letter-spacing:var(--track);text-transform:var(--case)}
+.npFolio{color:var(--faint)}
+.npFolio>:first-child,.npDate>:first-child{text-align:left}
+.npFolio>:last-child,.npDate>:last-child{text-align:right}
+#newspaper .npTitle{margin:10px 0 4px;font:var(--mast);line-height:1.04;letter-spacing:var(--mastTrack,0);text-transform:var(--mastCase,none);color:var(--mastInk,var(--ink));text-wrap:balance;hyphens:none}
+#newspaper .npMotto{margin-bottom:12px;font-style:var(--italic,italic);color:var(--faint)}
+#newspaper .npDate{padding:8px 0 7px;border-block:var(--rule) var(--ink)}
+.npDate strong{font-weight:inherit;text-align:center}
+
+.npFront{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,31%);padding:24px 0}
+.npFront.npAlone{grid-template-columns:minmax(0,1fr)}
+.np-lead{padding-right:26px}
+.npAlone .np-lead{padding-right:0}
+.npSide{display:grid;align-content:start;gap:18px;padding-left:26px;border-left:var(--hair)}
+.npSide>*+*{padding-top:18px;border-top:var(--hair)}
+.npStory{break-inside:avoid}
+#newspaper .npKicker{margin-bottom:5px;font:var(--label);letter-spacing:var(--track);text-transform:var(--case);color:var(--red);hyphens:none}
+.npWhen{white-space:nowrap}
+#newspaper .npStory :is(h2,h3){display:block;font-family:var(--head);font-weight:var(--weight);font-style:normal;line-height:var(--lead,1.12);letter-spacing:var(--headTrack,-.005em);text-transform:var(--headCase,none);text-wrap:balance;hyphens:none;overflow-wrap:break-word;color:var(--ink)}
+#newspaper .np-lead h2{margin-bottom:16px;font-size:calc(clamp(32px,5.4cqi,62px)*var(--headSize,1))}
+#newspaper .np-side h3{margin-bottom:8px;font-size:calc(25px*var(--headSize,1))}
+#newspaper .np-column h3{margin-bottom:7px;font-size:calc(22px*var(--headSize,1))}
+#newspaper .np-brief h3{margin-bottom:4px;font-size:calc(18px*var(--headSize,1))}
+.npText{text-wrap:pretty}
+.np-lead .npText{font-size:1.25em;line-height:1.5}
+.npPlace{font-weight:var(--placeWeight,400);font-style:var(--italic,italic)}
+#newspaper .npPlace abbr{text-decoration:none;cursor:help}
+#newspaper .npSheet .npSource{margin-top:5px;font-size:12.5px;line-height:1.35;color:var(--faint);overflow-wrap:anywhere}
+.np-lead .npText::first-letter{float:var(--drop,left);margin:.06em .06em 0 0;font:var(--initial);line-height:.78;color:var(--red)}
+
+/* Pictures are printed with a thin line around them. What was cut out of its photograph stands free on the paper. */
+.npStory figure{margin:0 0 14px!important}
+.npStory figure>a{display:block}
+.npStory img{display:block;box-sizing:border-box;width:100%;height:auto;max-height:440px;object-fit:contain;filter:var(--print,none)}
+.npStory figure:not(.npFree) img{width:auto;max-width:100%;border:1px solid var(--ink)}
+.np-lead figure:not(.npTall,.npFree) img{width:100%;max-height:540px;object-fit:cover}
+.np-lead .npTall{float:right;width:min(38%,300px);margin:4px 0 12px 24px!important}
+.np-lead .npTall img{width:100%!important}
+:is(.np-side,.np-column) img{max-height:230px}
+.npStory figcaption{margin-top:6px;font-size:13.5px;line-height:1.35;font-style:var(--italic,italic)}
+.npStory figcaption small{font-style:normal}
+
+.npBoxes{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);border-block:var(--rule) var(--ink)}
+.npBoxes>*{padding:18px 22px}
+.npBoxes>:first-child{padding-left:0}
+.npBoxes>:last-child{padding-right:0}
+.npBoxes>*+*{border-left:var(--hair)}
+.npStack{display:grid;align-content:start;gap:24px}
+#newspaper .npBox h2,#newspaper .npDayName{display:block;margin:0 0 12px;font-family:var(--head);font-weight:var(--weight);font-size:calc(21px*var(--headSize,1));line-height:1.15;letter-spacing:var(--headTrack,0);text-transform:var(--headCase,none);color:var(--ink);hyphens:none}
+.np-lead+.npMapBox{margin:20px 26px 0 0}
+.npAlone .npMapBox{margin-right:0}
+.npMap{border:1px solid var(--ink);background:var(--sea)}
+.npMap svg{display:block;width:100%;height:auto}
+.npLand{fill:var(--land);stroke:var(--ink);stroke-width:.7;stroke-linejoin:round}
+.npDot{fill:var(--red)}
+.npLead{fill:none;stroke:var(--red);stroke-width:1.2}
+.npMark{fill:var(--red);stroke:var(--paper);stroke-width:1.5}
+.npMap text{fill:var(--paper);font:700 13px 'Inter Variable',sans-serif;text-anchor:middle;dominant-baseline:central}
+#newspaper .npWhere ol{columns:2 150px;column-gap:18px;margin-top:10px;font-size:14px;line-height:1.35;counter-reset:place}
+.npWhere li{counter-increment:place;break-inside:avoid;padding:3px 0 3px 22px;text-indent:-22px;hyphens:none}
+.npWhere li::before{content:counter(place);display:inline-block;width:22px;text-indent:0;font-weight:700;color:var(--red)}
+#newspaper .npAges button{display:grid;grid-template-columns:minmax(0,1fr) 70px 24px;align-items:center;gap:9px;width:100%;height:auto;min-height:30px;margin:0;padding:3px 7px;border:0;border-radius:0;background:none;color:var(--ink);font:inherit;font-size:14px;line-height:1.2;text-align:left;cursor:pointer;hyphens:none}
+#newspaper .npAges button:hover{background:color-mix(in srgb,var(--ink) 8%,transparent)}
+#newspaper .npAges [aria-pressed=true]{background:var(--ink);color:var(--paper)}
+.npAges i{height:9px;background:linear-gradient(var(--red),var(--red)) no-repeat 0/calc(var(--share)*100%) 100%}
+.npAges [aria-pressed=true] i{background-image:linear-gradient(var(--paper),var(--paper))}
+.npAges b{text-align:right;font-variant-numeric:tabular-nums}
+#newspaper .npAges p{margin-top:9px;font-size:13.5px;line-height:1.4;color:var(--faint)}
+#newspaper :is(.npNotices,.npWeek) li{display:flex;gap:11px;padding:8px 0;border-top:var(--hair);line-height:1.35}
+#newspaper :is(.npNotices,.npWeek) li:first-child{padding-top:0;border-top:0}
+#newspaper .npWeek li{display:block}
+.npStrip{padding:18px 0;border-bottom:var(--rule) var(--ink)}
+#newspaper .npStrip ul{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px 26px}
+#newspaper .npStrip li{padding:0;border:0}
+:is(.npNotices,.npWeek) :is(small,.npNotices p){display:block}
+.npNotices a{font-weight:var(--placeWeight,600)}
+#newspaper .npNotices p{font-size:14px}
+.npNotices img{flex:none;width:44px;height:56px;border:1px solid var(--ink);object-fit:cover;object-position:50% 20%;filter:var(--print,none)}
+#newspaper .npAd{display:grid;gap:7px;justify-items:center;padding:14px;border:var(--frame) var(--ink);text-align:center;line-height:1.35}
+.npAd img{width:100%;height:auto;filter:var(--print,none)}
+.npAd strong{font-family:var(--head);font-weight:var(--weight);font-size:calc(22px*var(--headSize,1));line-height:1.12;text-transform:var(--headCase,none);hyphens:none}
+.npAd span{font-size:14px}
+.npAd em{font-size:14px;font-style:var(--italic,italic);color:var(--red)}
+
+#newspaper .npDayName{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 12px;margin:22px 0 14px;font-size:calc(28px*var(--headSize,1))}
+#newspaper .npDayName small{font-size:.6em;letter-spacing:0;text-transform:none}
+.npOneDay{border-bottom:var(--hair)}
+.npColumns{columns:var(--many,4) 240px;column-gap:40px;column-rule:var(--hair)}
+.npColumns .npStory{padding-bottom:15px;margin-bottom:15px;border-bottom:var(--hair)}
+#newspaper .npMore{display:inline-flex;align-items:center;gap:7px;width:auto;height:auto;min-height:38px;margin:0 0 12px;padding:0;border:0;background:none;color:var(--red);font:inherit;font-weight:700;text-align:left;cursor:pointer}
+#newspaper .npMore:hover{text-decoration:underline;text-underline-offset:3px}
+.npMore svg{flex:none;width:16px;height:16px}
+.npFoot{margin-top:18px;padding-top:10px;border-top:var(--rule) var(--ink);font-size:13px;line-height:1.45;color:var(--faint)}
+#newspaper .npFoot a{text-decoration:underline}
+
+@container(max-width:900px){
+  .npBoxes:has(>:nth-child(3)){grid-auto-flow:row;grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+  .npBoxes>:first-child:nth-last-child(3){grid-column:1/-1;padding-inline:0}
+  .npBoxes>:nth-child(n+2):nth-last-child(-n+2):not(:nth-child(2):last-child){border-top:var(--hair)}
+  .npBoxes>:nth-child(2):nth-last-child(2){padding-left:0;border-left:0}
+}
+@container(max-width:760px){
+  .npFront{grid-template-columns:minmax(0,1fr)}
+  .np-lead{padding:0 0 20px}
+  .np-lead+.npMapBox{margin:0 0 20px}
+  .npSide{grid-template-columns:repeat(auto-fit,minmax(min(100%,270px),1fr));gap:18px 26px;padding:18px 0 0;border-left:0;border-top:var(--hair)}
+  .npSide>*+*{padding:0;border:0}
+}
+@container(max-width:660px){
+  .npBoxes,.npBoxes:has(>:nth-child(3)){grid-auto-flow:row;grid-template-columns:minmax(0,1fr)}
+  .npBoxes>*{padding-inline:0!important;border-left:0!important}
+  .npBoxes>*+*{border-top:var(--hair)}
+  .npMark{r:15px}
+  .npMap text{font-size:18px}
+  .npFolio,.npDate{gap:10px}
+  .npSide>*+*{padding-top:18px;border-top:var(--hair)}
+  .npFolio>:nth-child(2),.npDate span{display:none}
+  .npFolio{grid-template-columns:auto 1fr}
+  .npDate{grid-template-columns:1fr}
+}
+@media(max-width:760px){
+  .npDesk{padding:0 0 calc(80px + env(safe-area-inset-bottom))}
+  .npSheet{padding:18px 18px 26px;box-shadow:none}
+  .npTools{gap:8px;padding:8px 12px;overflow-x:auto;scrollbar-width:none}
+  .npTools>*{flex:none}
+  .npTools .spacer{flex:1 0 0}
+  #newspaper .npTools button{height:44px}
+  #newspaper .npKinds button{padding:0 12px}
+  #newspaper .npDays button{width:36px}
+  #newspaper .npDays input{width:138px;height:44px;font-size:16px;padding:0 6px}
+  .npPrint{display:none!important}
+  #newspaper .npAges button{min-height:44px}
+}
+
+/* The looks. --mast to --initial are fonts, --rule and --hair lines, --print is how pictures are printed. */
+.npSheet{--red:light-dark(#8c1f17,#f0a08f);--hair:1px solid color-mix(in srgb,var(--ink) 32%,transparent);--rule:3px double;--frame:3px double;--track:.09em;--case:uppercase;--weight:700;
+  --sea:color-mix(in srgb,var(--ink) 4%,transparent);--land:color-mix(in srgb,var(--ink) 17%,var(--paper));--faint:color-mix(in srgb,var(--ink) 74%,var(--paper))}
+.npSheet[data-age=ancient]{--paper:light-dark(#ece7dc,#23211d);--ink:light-dark(#2b2622,#ebe4d8);--red:light-dark(#96281b,#f0a08f);
+  --head:'Paper Cinzel',var(--serif);--body:'Paper EB Garamond',var(--serif);--size:1.12;--mast:700 clamp(30px,6.6cqi,76px) var(--head);--mastCase:uppercase;--headCase:uppercase;--headSize:.8;--lead:1.2;
+  --label:700 12px var(--head);--rule:2px solid;--frame:2px solid;--italic:normal;--drop:none;--initial:inherit;--print:sepia(.35) saturate(.7)}
+.npSheet[data-age=medieval]{--paper:light-dark(#f1e5c8,#282115);--ink:light-dark(#33240f,#f0e2c4);--red:light-dark(#a3221a,#f59b86);
+  --head:'Paper EB Garamond',var(--serif);--body:var(--head);--size:1.14;--weight:600;--headSize:1.08;--mast:400 clamp(40px,8.8cqi,104px) 'Paper UnifrakturMaguntia',var(--serif);--mastInk:var(--red);
+  --label:600 14px var(--head);--case:none;--track:.02em;--rule:2px solid;--frame:6px double;--initial:400 4.4em 'Paper UnifrakturMaguntia',var(--serif);--print:sepia(.5)}
+.npSheet[data-age=print]{--paper:light-dark(#efe4cd,#25201a);--ink:light-dark(#241b12,#efe3d0);
+  --head:'Paper IM Fell English',var(--serif);--body:var(--head);--size:1.1;--weight:400;--headSize:1.12;--mast:400 clamp(38px,8.4cqi,98px) var(--head);
+  --label:italic 400 15px var(--head);--case:none;--track:0;--rule:5px double;--frame:5px double;--initial:400 4.5em var(--head);--print:grayscale(1) sepia(.45) contrast(1.12)}
+.npSheet[data-age=gazette]{--paper:light-dark(#f3ecdc,#23201b);--ink:light-dark(#26201a,#efe7d9);--red:light-dark(#7a2a1e,#eda891);
+  --head:'Paper Libre Baskerville',var(--serif);--body:var(--head);--size:.92;--headSize:.88;--lead:1.22;--mast:400 clamp(32px,7cqi,82px) var(--head);
+  --label:400 11.5px var(--head);--rule:4px double;--frame:1px solid;--initial:400 4.1em var(--head);--print:grayscale(1) sepia(.3) contrast(1.05)}
+.npSheet[data-age=empire]{--paper:light-dark(#f2eee4,#1f2024);--ink:light-dark(#17191f,#ebe9e4);--red:light-dark(#1f3f78,#a5c3f3);
+  --head:'Paper Libre Bodoni',Didot,var(--serif);--body:'Paper Old Standard TT',var(--serif);--size:1.06;--headSize:1.02;--mast:700 clamp(36px,7.9cqi,94px) var(--head);
+  --label:700 12.5px var(--body);--rule:4px double;--frame:4px double;--initial:700 4.4em var(--head);--print:grayscale(1) contrast(1.05)}
+.npSheet[data-age=steam]{--paper:light-dark(#f0ebdd,#211f1a);--ink:light-dark(#1c1a16,#ece6d8);--red:light-dark(#6b2f12,#ecb08b);
+  --head:'Paper Old Standard TT',var(--serif);--body:var(--head);--size:1.05;--headSize:1.04;--mast:900 clamp(36px,7.9cqi,94px) 'Paper Playfair Display',var(--serif);
+  --label:700 12px var(--head);--track:.12em;--rule:3px double;--frame:3px solid;--initial:900 4.1em 'Paper Playfair Display',var(--serif);--print:grayscale(1) sepia(.2) contrast(1.08)}
+.npSheet[data-age=wars]{--paper:light-dark(#e6e2d8,#1f1f1e);--ink:light-dark(#161616,#e8e5de);--red:light-dark(#4b463c,#c9c1b0);
+  --head:'Paper League Gothic','Arial Narrow',sans-serif;--body:var(--serif);--weight:400;--headSize:1.36;--lead:1.02;--headTrack:.012em;--headCase:uppercase;--mast:400 clamp(50px,11.4cqi,138px) var(--head);--mastCase:uppercase;--mastTrack:.02em;
+  --label:700 12px var(--serif);--rule:2px solid;--frame:2px solid;--drop:none;--initial:inherit;--print:grayscale(1) contrast(1.1)}
+.npSheet[data-age=modern]{--grain:none;--paper:light-dark(#fff,#1b1c1e);--ink:light-dark(#141414,#ededed);--red:light-dark(#c01f1f,#ff9c92);
+  --head:'Inter Variable',sans-serif;--body:var(--serif);--headSize:.92;--headTrack:-.025em;--weight:750;--mast:800 clamp(34px,7.2cqi,86px) var(--head);--mastTrack:-.045em;--side:left;--italic:normal;--placeWeight:600;
+  --label:650 12px var(--head);--case:none;--track:0;--rule:3px solid;--frame:1px solid;--drop:none;--initial:inherit}
+.npSheet[data-age=modern] .npDate strong{text-align:center}
+
+@media print{
+  :is(html,body):has(#newspaper[open]){height:auto!important;overflow:visible!important;background:#fff!important}
+  body:has(#newspaper[open])>:not(#newspaper){display:none!important}
+  #newspaper[open]{position:static;display:block;width:auto;height:auto;overflow:visible;color-scheme:light;background:none}
+  #newspaper>:is(header,.npTools){display:none}
+  .npDesk{overflow:visible;padding:0;background:none}
+  .npSheet{max-width:none;padding:0;box-shadow:none;--grain:none;--paper:#fff}
+  .npMore{display:none!important}
+  .npBox,.npAges,.npStack>*{break-inside:avoid}
+  .npSheet :is(h2,h3){break-after:avoid}
+}

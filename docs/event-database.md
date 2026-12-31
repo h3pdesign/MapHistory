@@ -6,4 +6,15 @@ The database uses [FTS5](https://sqlite.org/fts5.html) for text and [R*Tree](htt
 
 ## On this day
 
-`python3 scripts/today.py` chooses the events for *On this day* and the random discovery on the start page and for the widget. Run it after `scripts/history.py` or `scripts/genealogy.py` when an event or a birthday has changed; a test tells when one of the chosen events is gone. An event counts only if its English and German texts give the same exact day. `data/today.txt` adds the days of great events, whose texts often leave them out, and says which files count by the Julian calendar. Days before 15 October 1582 are Julian, later ones Gregorian unless that file says otherwise. The page marks Julian days and does not convert them.
+`python3 scripts/today.py` chooses the events for the widget *On this day*, the random discovery on the start page and the museum newspaper. Run it after `scripts/history.py` or `scripts/genealogy.py` when an event or a birthday has changed; a test tells when one of the chosen events is gone. An event counts only if its English and German texts give the same exact day. `data/today.txt` adds the days of great events, whose texts often leave them out, and says which files count by the Julian calendar. Days before 15 October 1582 are Julian, later ones Gregorian unless that file says otherwise. The newspaper marks Julian days and does not convert them.
+
+## Museum newspaper
+
+[`#newspaper`](https://orbiseum.com/#newspaper) prints the events of a day or a week as a newspaper. `#newspaper?day=2026-12-02` opens a day, `#newspaper?week=2026-12-02` the week around it.
+
+- **Contents.** All dated events of the archive and the births of rulers. `python3 scripts/today.py` writes them to `public/paper`, one file a month. Run `node scripts/paper.mjs` afterwards for the pictures. It takes only pictures that a museum already joins with the event, never a similar one.
+- **Looks.** The age with most reports decides how the paper looks: eight manners from a Roman inscription to a daily of our time. Where two ages are level, the weight of their events decides, then the later age. Bounds, names and the choice of the lead stand in `src/paper/edition.js`, colours and typefaces in `src/paper/paper.css`. The looks imitate a time; they are no copies of a newspaper.
+- **Days.** An event stands on the day of the calendar used at its time. Julian days are marked and not converted.
+- **Typefaces.** Files from the Fontsource packages in `src/paper/fonts`, all under the SIL Open Font License, texts in `public/paper/OFL.txt`.
+- **Start page.** `src/paper/front.js` prints the upper part of today’s front page there, with the same lead, look and picture. It loads after the page itself.
+- **Not there yet.** Apple TV has no newspaper.

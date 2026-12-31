@@ -77,7 +77,10 @@ const engines={
   f46:['Germaniawerft F 46','I6',345,470,160,{diesel:1,out:'pipe',big:1}],f46a9:['Germaniawerft F 46','I9',518,470,160,{diesel:1,out:'pipe',big:1}],man8:['MAN M8V 40/46','I8',462,470,160,{diesel:1,out:'pipe',big:1}],man9:['MAN M9V 40/46','I9',520,470,160,{diesel:1,out:'pipe',big:1}],man6:['MAN M6V 40/46','I6',347,520,180,{diesel:1,out:'pipe',big:1}],
   mwm127:['MWM RS 127 S','I6',50,1000,300,{diesel:1,big:1}],mwm134:['MWM RS 134 S','I6',90,850,280,{diesel:1,big:1}],deutz17:['Deutz','I8',22,1500,500,{diesel:1}],launchDiesel:[['Diesel engine','Dieselmotor'],'I6',70,900,300,{diesel:1,big:1}],boatDiesel:[['Diesel engine','Dieselmotor'],'V12',60,1500,400,{diesel:1,out:'pipe',big:1}],
   mb501:['Daimler-Benz MB 501','V20',134.4,1550,400,{diesel:1,out:'pipe',big:1}],mb502:['Daimler-Benz MB 502','V16',88.5,1575,400,{diesel:1,out:'pipe',big:1}],man7:['MAN L 7','I7',60,1050,300,{diesel:1,big:1}],packardM:['Packard 4M-2500','V12',41,2400,600,{out:'open'}],
-  man42:['MAN M9Zu 42/58','I9',1446,450,150,{diesel:1,two:1,out:'pipe',big:1}],shipDiesel:[['Marine diesel','Schiffsdiesel'],'I8',4000,115,50,{diesel:1,two:1,out:'pipe',big:1}],fastDiesel:[['Marine diesel','Schiffsdiesel'],'V12',900,520,250,{diesel:1,out:'pipe',big:1}],smallMotor:[['Paraffin motor','Glühkopfmotor'],'I1',4,420,300,{two:1,out:'open'}],subPetrol:[['Petrol engine','Benzinmotor'],'I4',30,500,200,{plain:1}],subParaffin:[['Paraffin engine','Petroleummotor'],'I6',40,500,200,{plain:1}],auxDiesel:[['Diesel engine','Dieselmotor'],'I6',60,320,160,{diesel:1,out:'pipe',big:1}]
+  man42:['MAN M9Zu 42/58','I9',1446,450,150,{diesel:1,two:1,out:'pipe',big:1}],shipDiesel:[['Marine diesel','Schiffsdiesel'],'I8',4000,115,50,{diesel:1,two:1,out:'pipe',big:1}],fastDiesel:[['Marine diesel','Schiffsdiesel'],'V12',900,520,250,{diesel:1,out:'pipe',big:1}],smallMotor:[['Paraffin motor','Glühkopfmotor'],'I1',4,420,300,{two:1,out:'open'}],asso1000:['Isotta Fraschini','W18',57.3,2000,550,{out:'open'}],isottaL6:['Isotta Fraschini','I6',17,1300,400,{out:'open'}],hallScott:['Hall-Scott Defender','V12',37.2,2200,600,{out:'open'}],seaLion:['Napier Sea Lion','W12',23.9,2200,550,{out:'open'}],gam34:['Mikulin GAM-34','V12',46.7,1850,500,{out:'open'}],
+  thornycroft:['Thornycroft','V12',30,1500,450,{out:'open'}],fiatBoat:['Fiat','I6',21.7,1400,400,{out:'open'}],standard:['Standard','I6',85,460,180,{out:'pipe'}],sterling:['Sterling','I8',38,1200,350,{out:'pipe'}],boatPetrol:[['Petrol engine','Benzinmotor'],'V12',40,2000,550,{out:'open'}],boatPetrolSix:[['Petrol engine','Benzinmotor'],'I6',17,1300,400,{out:'open'}],
+  bfz:['Daimler-Benz BFz','V12',53.9,1700,450,{out:'open'}],man11:['MAN L 11','I11',94,1050,300,{diesel:1,big:1}],fleetDiesel:[['Diesel engine','Dieselmotor'],'V16',165,750,280,{diesel:1,two:1,blower:.04,out:'pipe',big:1}],subMotor:[['Combustion engine','Verbrennungsmotor'],'I6',40,500,200,{plain:1}],
+  subPetrol:[['Petrol engine','Benzinmotor'],'I4',30,500,200,{plain:1}],subParaffin:[['Paraffin engine','Petroleummotor'],'I6',40,500,200,{plain:1}],auxDiesel:[['Diesel engine','Dieselmotor'],'I6',60,320,160,{diesel:1,out:'pipe',big:1}]
 }
 const engineOf=(id,count)=>{
   const [name,plan,litres,rpm,idle,more]=engines[id]
@@ -146,15 +149,30 @@ const cars={datsun220:'nissanC',bluebird510:'nissanL13',patrol60:'nissanP',fairl
 // Ships whose engines are known by their kind of model
 const boats={
   uia:['man8',2],uii:['mwm127',2],uiib:['mwm127',2],uiic:['mwm127',2],uiid:['mwm127',2],uxb:['f46a9',2],uxiv:['f46',2],uxvii:['deutz17',1],uxviib:['deutz17',1],uxxi:['man6',2],uxxiii:['mwm134',1],
-  s1931:['boatDiesel',3],s1933:['man7',3],s1939:['mb502',3],s1940:['mb501',3],r2:['launchDiesel',2],r17:['launchDiesel',2],r41:['launchDiesel',2],r130:['launchDiesel',2],r218:['launchDiesel',2],ptboat:['packardM',3],spee:['man42',8],deutschland33:['man42',8],scheer34:['man42',8],bremse32:['man42',8],
+  s1931:['bfz',3],s1933:['man7',3],s1939:['mb502',3],s1940:['mb501',3],r2:['launchDiesel',2],r17:['launchDiesel',2],r41:['launchDiesel',2],r130:['launchDiesel',2],r218:['launchDiesel',2],ptboat:['packardM',3],
+  // Motor boats with petrol engines
+  pt109:['packardM',3],vosper40:['packardM',3],mgb81:['packardM',3],fairmiled42:['packardM',4],fairmilec41:['hallScott',3],mtb1:['seaLion',3],mtb102:['asso1000',3],mas526:['asso1000',2],ms11:['asso1000',3],vtb8:['boatPetrol',2],mas15:['isottaL6',2],cmb40:['thornycroft',1],cmb55:['thornycroft',2],sc17:['standard',3],g5:['gam34',2],bk1124:['gam34',2],mo4:['gam34',3],
+  spee:['man42',8],deutschland33:['man42',8],scheer34:['man42',8],bremse32:['man42',8],
   gjoa:['smallMotor',1],maud:['auxDiesel',1],stroch:['auxDiesel',1],polarstern:['fastDiesel',4],bowring:['auxDiesel',2]
 }
+// Boats and ships whose engines differ from those of their kind
+const ownEngines={
+  ...Object.fromEntries(['mtb-31','mtb-32','mtb-34'].map(id=>[id,['asso1000',3]])),'mtb-71':['asso1000',2],...Object.fromEntries(['mtb-35','mtb-57','mtb-61','mtb-63','mtb-64'].map(id=>[id,['hallScott',3]])),'mtb-219':['boatPetrol',2],
+  ...Object.fromEntries([41,42,44,47,48,50].map(n=>['cmb-'+n,['fiatBoat',1]])),...Object.fromEntries(['mas-7','mas-9','mas-13'].map(id=>[id,['boatPetrolSix',2]])),
+  ...Object.fromEntries([10,11,12,13].map(n=>['s-'+n,['mb502',3]])),...Object.fromEntries([14,15,16,17].map(n=>['s-'+n,['man11',3]])),
+  krab:['subParaffin',4],dykkeren:['subMotor',2],'john-j-harvey':['sterling',5],'elbe-1':['auxDiesel',1],'icon-of-the-seas':['fastDiesel',6]
+}
+const electricDrive=/^(john-j-harvey|icon-of-the-seas|kormoran)$/
 // Ironclads and cruisers after 1905 that still had steam engines with pistons
 const pistons=/^(nassau|helgoland|deutschland|braunschweig|schlesien36|target37|hampshire|edinburgh|warrior|minotaur|scharnhorst|goodhope|monmouth|bremen|frauenlob|casablanca|otranto|m19\d\d|coaster|flower|gazelle99|trygg|kjell|hvas|yacht98|gladiateur|aviso)$/
-const electric=/^(tennessee|colorado|westvirginia|maryland)$/,oneOff={mississippi:'turbine',texas:'triple',nurnberg:'triple'}
+const electric=/^(tennessee|colorado|westvirginia|maryland)$/
+// Where the page names the engines of the whole class, or leaves them open. false is a ship with diesel engines.
+const oneOff={mississippi:'turbine',texas:'triple',nurnberg:'triple',delaware:'triple','north-dakota':'turbine','san-marco':'turbine',garm:'turbine',draug:'triple','troll-1910':'triple','birmingham-cl-2':'triple','hessen-1937':'turbine',kanawha:'triple',cuyama:'triple',
+  ...Object.fromEntries('ashland belle-grove carter-hall epping-forest gunston-hall lindenwald oak-hill white-marsh'.split(' ').map(id=>[id,'triple'])),
+  ...Object.fromEntries('maumee lassen mauna-loa mount-baker rainier shasta mazama atlantis pinguin komet kormoran michel stier sg-1 sg-2 sg-3 sg-4 sg-14 sg-15 sg-16-la-curieuse sg-17-limpetueuse sg-18-gladiateur sg-21 sg-22 sg-25-les-eparges'.split(' ').map(id=>[id,false]))}
 const say=(en,de)=>[en,de]
 const plants={
-  side:say('Early steam engine with paddle wheels','Frühe Dampfmaschine mit Schaufelrädern'),simple:say('Steam engine and screw','Dampfmaschine und Schraube'),triple:say('Steam engines with pistons','Kolbendampfmaschinen'),mixed:say('Steam engines and a turbine','Dampfmaschinen und eine Turbine'),
+  side:say('Steam engine with paddle wheels','Dampfmaschine mit Schaufelrädern'),simple:say('Steam engine and screw','Dampfmaschine und Schraube'),triple:say('Steam engines with pistons','Kolbendampfmaschinen'),mixed:say('Steam engines and a turbine','Dampfmaschinen und eine Turbine'),
   turbine:say('Steam turbines','Dampfturbinen'),electric:say('Steam turbines with electric drive','Dampfturbinen mit elektrischem Antrieb'),nuclear:say('Reactor and steam turbines','Reaktor und Dampfturbinen'),unknown:say('Kind of engine not known, heard as a steam engine','Art der Maschine unbekannt, zu hören als Dampfmaschine')
 }
 /** Turns of the screws a minute: paddle wheels and the first screws go slowly, small fast ships quickly. */
@@ -164,27 +182,40 @@ function turns(plant,k,y,length){
   if(plant==='triple'||plant==='unknown')return k==='destroyer'?300:k==='cruiser'?135:k==='coast'?200:k==='carrier'?160:length>150?80:100
   return k==='destroyer'||k==='coast'?370:k==='cruiser'?310:k==='liner'?200:260
 }
+const numbers=['one','two','three','four','five','six','seven','eight']
+/** How many engines of a kind the page names: "Three petrol engines", "Diesel engine". Two where it says only that there are several. */
+const countOf=(rig,kind)=>{const [,n,many]=new RegExp(`(?:\\b(${numbers.join('|')}) )?(?:${kind}) engine(s?)`,'i').exec(rig)||[,,'s'];return n?numbers.indexOf(n.toLowerCase())+1:many?2:1}
+/** The diesel that a ship of this size, year and navy may have had. Its make is seldom known. */
+function dieselOf({k,c,y,rig,length}){
+  if(y>1950&&k==='coast')return 'boatDiesel'
+  if(y>1970&&/civil|steam/.test(k)&&(length<80||/electric|four|six/i.test(rig)))return 'fastDiesel'
+  if(c==='usa'&&y>1933&&length>=50&&!/carrier|liner|cargo|civil/.test(k)&&(k!=='submarine'||/four/i.test(rig)))return 'fleetDiesel'
+  return length>140?'shipDiesel':y>1929&&k==='coast'&&length<50?'launchDiesel':'auxDiesel'
+}
 /**
  * How a ship moves. rig is the text on her page, kind the name of her model. Gives {drive:'motor'|'steam'|'sail'|'oars'|'drift', …} for src/motorSound.js.
  */
-export function shipDrive({id='',k,y,kind='',rig='',length=60}){
-  const own=boats[kind]||/^uvii/.test(kind)&&['f46',2]||/^uix/.test(kind)&&['man9',2],size={length,...id&&{soundId:id},...signals(k,y,kind),horn:/liner|steam|auxiliary|cargo|civil/.test(k)&&y>1845}
-  if(own)return {drive:'motor',engines:[engineOf(...own)],at:'sea',...size}
+export function shipDrive({id='',k,c,y,kind='',rig='',length=60}){
+  const own=ownEngines[id]||boats[kind]||/^uvii/.test(kind)&&['f46',2]||/^uix/.test(kind)&&['man9',2],size={length,...id&&{soundId:id},...signals(k,y,kind),horn:/liner|steam|auxiliary|cargo|civil/.test(k)&&y>1845}
+  if(own)return {drive:'motor',engines:[engineOf(...own)],at:'sea',...electricDrive.test(id)&&{pods:true},...size}
   if(k==='galley'||/oars/i.test(rig)&&k==='boat')return {drive:'oars',beat:timeOf(k,kind,y),sails:!/^Oars, /.test(rig),...size}
   if(kind==='trieste')return {drive:'drift',deep:true,...size}
   if(k==='boat')return {drive:/sail|mast/i.test(rig)?'sail':'drift',...size}
   // Before the diesel: boats that men cranked along, and the first ones with a motor for the surface
   if(/turned by/i.test(rig))return {drive:'drift',hand:true,...size}
-  if(k==='submarine'&&/petrol|paraffin/i.test(rig)||/^petrol/i.test(rig))return {drive:'motor',engines:[engineOf(/petrol/i.test(rig)?'subPetrol':'subParaffin',/engines/i.test(rig)?2:1)],at:'sea',...size}
-  if(k==='submarine'&&/reactor/i.test(rig))return {drive:'steam',plant:'nuclear',rpm:190,...size}
+  if(k==='submarine'&&/petrol|paraffin/i.test(rig)){const kind=/petrol/i.test(rig)?'petrol':'paraffin';return {drive:'motor',engines:[engineOf(kind==='petrol'?'subPetrol':'subParaffin',countOf(rig,kind+'(?: or diesel)?'))],at:'sea',...size}}
+  if(/petrol engine/i.test(rig))return {drive:'motor',engines:[engineOf('boatPetrol',countOf(rig,'petrol'))],at:'sea',...size}
+  if(/reactor/i.test(rig))return {drive:'steam',plant:'nuclear',rpm:k==='submarine'?190:turns('nuclear',k,y,length),...size}
+  if(/^electric motor,/i.test(rig))return {drive:'drift',deep:true,...size}
+  if(/gas turbines/i.test(rig)&&!/diesel/i.test(rig))return {drive:'jet',name:['Gas turbines','Gasturbinen'],count:/four/i.test(rig)?4:2,geared:true,at:'sea',...size}
   if(/gas turbines/i.test(rig))return {drive:'motor',engines:[engineOf('fastDiesel',4)],at:'sea',pods:true,...size}
-  if(/^(?!Steam).*diesel|motor ship/i.test(rig)&&!/ or steam/.test(rig))return {drive:'motor',engines:[engineOf(length>140?'shipDiesel':'auxDiesel',/Four/.test(rig)?4:2)],at:'sea',...size}
+  if(oneOff[id]===false||/^(?!Steam|Turbines).*diesel|motor ship/i.test(rig)&&!/ or steam/.test(rig))return {drive:'motor',engines:[engineOf(dieselOf({k,c,y,rig,length}),countOf(rig,'diesel'))],at:'sea',...electricDrive.test(id)&&{pods:true},...size}
   // HMS Terror got her engine late in life and is shown as the sailing ship she was before.
   const sails=/\bline\b|frigate|small|sail/.test(k)&&(!/steam engine|and an engine|a small motor/i.test(rig)||/from \d{4} a steam engine/i.test(rig))
   if(sails)return {drive:'sail',...size}
   const plant=oneOff[id]||(/paddle|side wheels/i.test(rig)||/^(preussischer-adler|andreas-hofer|geiser|hekla|patrick-henry|paddler|nilesteamer)$/.test(id)?'side':
-    /engines and a turbine/i.test(rig)?'mixed':/electric drive/i.test(rig)&&!/from 1987/.test(rig)||electric.test(kind)?'electric':/turbines?/i.test(rig)&&!/from 1929/.test(rig)?'turbine':
-    pistons.test(kind)||/steam engines/i.test(rig)?'triple':y<1880?'simple':y<1906?'triple':k==='steam'||/small engine|and an engine|steam engine/i.test(rig)?'simple':k==='liner'&&y<1912?'triple':/^Engines| or steam/.test(rig)?'unknown':'turbine')
+    /engines and a turbine|turbines and piston engines/i.test(rig)?'mixed':/electric drive|^electric motors/i.test(rig)&&!/from 1987/.test(rig)||k!=='submarine'&&/turbines? and electric motor/i.test(rig)||electric.test(kind)?'electric':/^piston engines|triple[- ]expansion/i.test(rig)&&y>1879?'triple':/turbines?/i.test(rig)&&!/from 1929/.test(rig)?'turbine':
+    pistons.test(kind)||/steam engines/i.test(rig)||k==='coast'&&y>1905&&/steam engine/i.test(rig)?'triple':y<1880?'simple':y<1906?'triple':k==='steam'||/small engine|and an engine|steam engine/i.test(rig)?'simple':k==='liner'&&y<1912?'triple':/^Engines| or steam/.test(rig)||k==='coast'&&y>1938&&/^[\d.]+ knots$/.test(rig)?'unknown':'turbine')
   // Ironclads and polar ships of the 19th century still had canvas for a long passage.
   return {drive:'steam',plant,rpm:turns(plant,k,y,length),geared:plant==='turbine'&&y>1916,light:/destroyer|coast/.test(k),sails:/masts/i.test(rig)&&y<1916&&k!=='liner',...size}
 }
@@ -244,7 +275,7 @@ function vehicleMotor(id){
 // Weight and speed of a tank stand on its page. Under way it goes at a little over half its best speed.
 function tankOf({id,c,y,k,land:{facts:{t,kmh}={}}}){const m=k==='tank'&&motorOf(id);return m?{...m,nation:c,era:y,mass:number(t)||undefined,pace:number(kmh)?number(kmh)*.56/3.6:undefined}:undefined}
 /** The same for any entry of the register: s from its list, d what details.json has on a ship. */
-export const driveOf=(s,d)=>s.land?tankOf(s)||motorOf(s.id)||(/torpedo|mine|bomb|rocket|shell/.test(s.k)?ordnanceDrive(s):/^(greek|roman|ancient|medieval|foot|horse)$/.test(s.k)?unitDrive(s):undefined):shipDrive({id:s.id,k:s.k,y:d.built?.[0]>1700&&d.built[0]<s.y?d.built[0]:s.y,kind:d.model.kind||d.model.name,rig:d.rig?.[0],length:d.size?.[0]||s.l})
+export const driveOf=(s,d)=>s.land?tankOf(s)||motorOf(s.id)||(/torpedo|mine|bomb|rocket|shell/.test(s.k)?ordnanceDrive(s):/^(greek|roman|ancient|medieval|foot|horse)$/.test(s.k)?unitDrive(s):undefined):shipDrive({id:s.id,k:s.k,c:s.c,y:d.built?.[0]>1700&&d.built[0]<s.y?d.built[0]:s.y,kind:d.model.kind||d.model.name,rig:d.rig?.[0],length:d.size?.[0]||s.l})
 
 /** A ship of a sea battle by its kind of model and the type in the list of units. steam: she is drawn as a ship of iron or steam, oars: she is rowed. */
 export const battleDrive=(kind,type,{y,steam,oars,length})=>shipDrive({kind,y,length,k:oars?'galley':!steam?'frigate':/estroyer/.test(type)?'destroyer':/carrier/i.test(type)?'carrier':/^Cruiser/.test(type)?'cruiser':/attle|Ironclad/.test(type)?'armour':'steam',rig:/^(aviso|jamestown|patrickhenry)$/.test(kind)?'paddle wheels':''})
@@ -279,7 +310,8 @@ export const movingAt=(battle,units,t,place)=>Object.keys(fielded[battle]||{}).l
 const plans={I:['in line','in Reihe'],V:['V','V'],R:['radial','Stern'],F:['flat','Boxer'],H:['H','H'],W:['fan','Fächer'],X:['five blocks','fünf Blöcke'],D:['in triangles','im Dreieck']}
 /** The machinery in a few words. t picks the language, number writes a number in it. */
 export function driveText(m,t,number){
-  if(m.drive==='motor')return [...m.engines.map(e=>`${e.count>1?e.count+' × ':''}${t(e.name[0],e.name[1]||e.name[0])}${e.plain?'':', '+(/[VH]/.test(e.form)?e.plan:t(`${e.cylinders} cylinder${e.cylinders>1?'s':''}${e.cylinders>1?' '+plans[e.form][0]:''}`,`${e.cylinders} Zylinder${e.cylinders>1?' '+plans[e.form][1]:''}`))}`+(e.diesel?', '+t('diesel','Diesel'):'')),m.electric||m.pods?t('electric drive','elektrischer Antrieb'):''].filter(Boolean).join(', ')+(m.at==='sea'?'':`, ${number(m.engines[0].litres)} ${t(m.engines[0].count>1?'litres each':'litres','Liter')}`)
+  if(m.drive==='motor')return [...m.engines.map(e=>`${e.count>1?e.count+' × ':''}${t(e.name[0],e.name[1]||e.name[0])}${e.plain?'':', '+(/[VH]/.test(e.form)||e.form==='W'&&e.cylinders>9?e.plan:t(`${e.cylinders} cylinder${e.cylinders>1?'s':''}${e.cylinders>1?' '+plans[e.form][0]:''}`,`${e.cylinders} Zylinder${e.cylinders>1?' '+plans[e.form][1]:''}`))}`+(e.diesel?', '+t('diesel','Diesel'):'')),m.electric||m.pods?t('electric drive','elektrischer Antrieb'):''].filter(Boolean).join(', ')+(m.at==='sea'?'':`, ${number(m.engines[0].litres)} ${t(m.engines[0].count>1?'litres each':'litres','Liter')}`)
+  if(m.drive==='jet'&&m.at==='sea')return t(...m.name)
   if(m.drive==='jet'&&m.geared)return `${m.name[0]}, ${t('gas turbine','Gasturbine')}`
   if(m.drive==='jet')return `${m.count} × ${t(m.name[0],m.name[1]||m.name[0])}, ${m.burn==='rocket'?t('rocket engine','Raketentriebwerk'):m.burn==='pulse'?t('pulse jet','Pulsstrahltriebwerk'):m.burn==='ram'?m.count>1?t('ramjets','Staustrahltriebwerke'):t('ramjet','Staustrahltriebwerk'):m.burn==='shaft'?t(m.count>1?'gas turbines':'gas turbine',m.count>1?'Gasturbinen':'Gasturbine'):m.count>1?t('jet engines','Strahltriebwerke'):t('jet engine','Strahltriebwerk')}`
   if(m.drive==='steam')return t(...plants[m.plant])

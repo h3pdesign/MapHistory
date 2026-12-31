@@ -2,10 +2,12 @@
 
 Run after scripts/history.py and scripts/genealogy.py. An event counts only if its text gives one exact day for it, the same
 one in both languages. Births of rulers come from the family trees. data/today.txt holds calendars, exceptions and the days of great events.
-Writes public/today/1.json to 12.json, one for each month: day -> up to four rows of
+Writes iOS/Widget/today.json for the widget, which cannot load the website: month-day -> up to four events, each with short texts and its row of
   [year, title en, title de, place en, place de, topic, 1 for the Julian calendar, person of the family trees]
 where the last two are left out if empty; public/today/any.json with great events of all ages, in rows of the first six;
-and iOS/Widget/today.json, the same days with texts for the widget, which cannot load the website.
+and public/paper/1.json to 12.json for the museum newspaper (src/paper), day -> every event of that day, the weightiest first, in rows of
+  [year, title en, title de, place en, place de, topic, 1 for the Julian calendar, text en, text de, longitude, latitude, weight, source address, source, person]
+Then run node scripts/paper.mjs, which finds their pictures.
 """
 import json,re,sqlite3
 from collections import Counter,defaultdict
@@ -62,17 +64,17 @@ def calendar(year,title):
     return int(own=='julian' or own!='gregorian' and (file in julian or file in until1700 and year<1700))
 
 db=sqlite3.connect((root/'public/history/events.sqlite').as_uri()+'?mode=ro',uri=True)
-events=db.execute('SELECT year,approximate,category,importance,title_en,title_de,place_en,place_de,description_en,description_de FROM events ORDER BY id').fetchall()
+events=db.execute('SELECT year,approximate,category,importance,title_en,title_de,place_en,place_de,description_en,description_de,longitude,latitude,source_url,source FROM events ORDER BY id').fetchall()
 known={(e[0],e[4]) for e in events}
 days=defaultdict(list)
-for year,about,topic,weight,en,de,place,ort,text,german in events:
+for year,about,topic,weight,en,de,place,ort,text,german,lon,lat,address,source in events:
     # Older Roman days belong to a calendar that had drifted by months.
     # Topic x holds journeys, whose titles are long.
     if about or topic=='x' or year<-45 or rule.get((year,en))=='skip':continue
     first=great.get((year,en))
     if found:=(*first,0) if first else day_of(year,text,german):
         month,day,opens=found
-        days[month,day].append(dict(row=[year,en,de,place,ort,topic,calendar(year,en)],text=[text,german],weight=weight*4+opens*3+20*bool(first)))
+        days[month,day].append(dict(row=[year,en,de,place,ort,topic,calendar(year,en)],text=[text,german],weight=weight*4+opens*3+20*bool(first),more=[lon,lat,address or '',source or '']))
 
 # Births of rulers. Wikidata does not tell its calendar here, so between 1582 and 1752 only thrones count that had the Gregorian one.
 trees=json.loads((root/'public/genealogy/genealogy.json').read_text())
@@ -95,7 +97,7 @@ for key,person in trees['people'].items():
     throne,start,end=max(reigns[key],key=lambda r:(r[2] or 2026)-r[1])
     span=f"{start}–{end or ''}"
     born[month,day].append((len(person['e']),dict(row=[year,f'Birth of {name}',f'Geburt von {german}',place[0],place[1],'l',int(year<1582),key],
-        text=[f"Throne: {throne['name'][0]}, {span}",f"Thron: {throne['name'][1]}, {span}"])))
+        text=[f"Throne: {throne['name'][0]}, {span}",f"Thron: {throne['name'][1]}, {span}"],more=[*place[2:4],'https://www.wikidata.org/wiki/'+key,'Wikidata'])))
 
 assert not (missing:=[e for e in {**rule,**great} if e not in known]),('data/today.txt names events that are gone',missing)
 
@@ -126,7 +128,6 @@ def plain(row):
 
 widget={}
 for month in range(1,13):
-    page={}
     for day in range(1,LENGTH[month-1]+1):
         births=sorted(born[month,day],key=lambda b:-b[0])[:1]
         kept=choose(days[month,day],3 if births else 4)
@@ -134,10 +135,21 @@ for month in range(1,13):
         # The weightiest event stays in front, as small widgets show only that one.
         rows=kept+births
         assert rows,(month,day)
-        page[day]=[plain(r['row']) for r in rows]
         widget[f'{month}-{day}']=[[plain(r['row']),*map(short,r['text'])] for r in rows]
-    write(root/f'public/today/{month}.json',page)
 write(root/'iOS/Widget/today.json',widget)
+
+# The museum newspaper prints every event of the day and all births of rulers that the archive does not hold itself.
+def report(entry,weight):
+    year,en,de,place,ort,topic,old,*person=entry['row']
+    lon,lat,address,source=entry['more']
+    return [year,en,de,place,ort,topic,old,*entry['text'],lon and round(lon,2),lat and round(lat,2),weight,address,source,*person]
+for month in range(1,13):
+    page={}
+    for day in range(1,LENGTH[month-1]+1):
+        rows=[report(e,e['weight']) for e in sorted(days[month,day],key=lambda e:(-e['weight'],-e['row'][0]))]
+        births={r[0] for r in rows if r[1].startswith('Birth of ')}
+        page[day]=rows+[report(e,2) for _,e in sorted(born[month,day],key=lambda b:-b[0]) if e['row'][0] not in births]
+    write(root/f'public/paper/{month}.json',page)
 
 # Great events for the random discovery: the same number from each age, in turn from every topic.
 best=[e for e in events if e[3]==2 and e[2]!='x']

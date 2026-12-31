@@ -1,5 +1,5 @@
-// "On this day" and the random discovery on the start page. scripts/today.py chooses the events, one small file a month.
-import {createElement,Shuffle} from 'lucide'
+// The front page of the day's museum newspaper and the random discovery on the start page. scripts/today.py chooses the events.
+import {createElement,ArrowRight,Shuffle} from 'lucide'
 import {language} from './i18n.js'
 import {links} from './links.js'
 import {fetch,locate} from './files.js'
@@ -19,34 +19,31 @@ const any=list=>list[Math.floor(Math.random()*list.length)]
 export function startToday(groups){
   const el=document.createElement('section')
   el.className='today'
-  el.innerHTML=`<div class="days"><h2></h2><ul></ul></div>
+  el.innerHTML=`<div class="days"><h2></h2><div class="fold"></div></div>
     <div class="surprise"><a aria-live="polite"></a><button type="button">${createElement(Shuffle).outerHTML}<span></span></button></div>`
   const q=s=>el.querySelector(s)
-  let date,rows,great,found=any(any(groups))
+  let date,front,great,found=any(any(groups))
   async function load(){
     const now=new Date(),key=now.toDateString()
     if(date?.toDateString()===key)return
-    date=now;rows=undefined
-    render()
+    date=now
     try{
-      const month=await (await fetch(`./today/${now.getMonth()+1}.json`,{cache:'no-cache'})).json()
-      if(date===now)rows=month[now.getDate()]
-    }catch{
-      // Without the file the discovery stands alone. The next look at the page tries again.
-      if(date===now){rows=[];date=undefined}
+      // The paper and its typefaces are a file of their own, so that the page does not wait for them.
+      const next=await (await import('./paper/front.js')).loadFront(now)
+      if(date===now)front=next
+    }catch(error){
+      // Without its files the discovery stands alone. The next look at the page tries again.
+      console.error(error)
+      if(date===now){front=null;date=undefined}
     }
     render()
   }
   function render(){
-    const day=(date??new Date()).toLocaleDateString(language==='de'?'de':'en-GB',{day:'numeric',month:'long'})
-    q('h2').innerHTML=`${t('On this day','An diesem Tag')} <small>${day}</small>`
-    q('.days').hidden=rows?.length===0
-    // Empty places keep the height until the file is there.
-    q('ul').innerHTML=(rows??Array(4).fill(null)).map(row=>{
-      if(!row)return '<li></li>'
-      const [year,en,de,place,ort,topic,julian]=row
-      return `<li><a href="${addressOf(row)}" style="--tone:${topics[topic][2]}"><small${julian?` title="${t('Date in the Julian calendar, which was in use then','Datum im damals gebräuchlichen julianischen Kalender')}"`:''}>${yearOf(year)}${julian?` · ${t('Julian calendar','julianisch')}`:''}</small><strong>${t(en,de)}</strong><span>${t(place,ort)}</span></a></li>`
-    }).join('')
+    const to=(href,...words)=>`<a href="${href}">${t(...words)}${createElement(ArrowRight).outerHTML}</a>`
+    q('h2').innerHTML=`<span>${t('On this day','An diesem Tag')}</span> ${to(links.newspaper,'Read the newspaper','Zur Zeitung')}${to(links.newspaper+'?week','The week','Die Woche')}`
+    q('.days').hidden=front===null
+    // The empty sheet keeps the height until the paper is there.
+    front?.(q('.fold'))
     discover()
   }
   function discover(){
