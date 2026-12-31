@@ -1,0 +1,2 @@
+# Events of other files that happened at a castle in the southwest of Germany, as in castle-ties.txt.
+hambach 1832 Hambach Festival
