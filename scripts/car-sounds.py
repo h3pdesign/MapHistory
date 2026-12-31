@@ -19,6 +19,8 @@ CUTS = {
     'gto250': ('gto.ogg', 17, 27.8),
     'mustang': ('cobra.ogg', 5.3, 16),
     'p911': ('p911r.ogg', 2.3, 12.3),
+    'fairlady240zg': ('z240.opus', 18.3, 29.4),
+    'skyline32': ('gtr34.opus', .3, 15.2),
 }
 SEAM = .3
 

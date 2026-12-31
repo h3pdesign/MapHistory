@@ -134,7 +134,11 @@ export function rocketShot(seed){
 function engineOf(m,e){
   if(m.at==='air'||m.prop)return e.form==='R'||e.angles&&e.air?['radial-idle','radial']:['inline-idle','inline']
   if(m.tank||m.tracks)return ['tank-idle',e.diesel?'tank-diesel':'tank-petrol']
-  if(m.at==='sea')return e.big?['ship-engine','ship-engine']:e.diesel||e.litres>25?['boat-idle','boat']:['launch','launch']
+  if(m.at==='sea'){
+    // The recording with the nearer beat: slow engines chug, fast ones hum.
+    const fast=e.cylinders*e.rpm/(e.two?60:120)>60
+    return e.big?['ship-engine',fast?'boat':'ship-engine']:fast?['boat-idle','boat']:['launch','launch']
+  }
   if(m.at==='rail')return ['loco-idle','loco']
   return e.cylinders<3?['twin','twin']:['car-idle','car']
 }
@@ -162,7 +166,7 @@ export function needs(m){
   else if(m.cry)want(hornFile(m.cry))
   if(m.drive==='steam')want(steamPlant(m.plant),'wake','ship-horn')
   if(m.horn)want('ship-horn')
-  if(m.drive==='jet')want(...m.tank?['gas-turbine']:['jet-idle','jet',m.beat?'rotor':'',m.burn==='rocket'?'rocket':''])
+  if(m.drive==='jet')want(...m.geared?['gas-turbine']:['jet-idle','jet',m.beat?'rotor':'',m.burn==='rocket'?'rocket':''])
   if(m.power==='electric'&&m.drive==='rail'||m.electric)want('electric','electric-idle')
   if(m.drive==='torpedo')want('torpedo','torpedo-fire',m.power==='electric'?'sub-motor':'')
   if(m.deep)want('sub-motor')
