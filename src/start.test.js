@@ -23,6 +23,7 @@ import {startLarge,startLineages} from './startLineages.js'
 import {startOrders} from './startOrders.js'
 import {startHistorians} from './startHistorians.js'
 import {museums,nextMuseum} from './museums.js'
+import {grid} from './startMapGrid.js'
 import {mixCastles} from './startCastles.js'
 import {castles3d} from './castles/index.js'
 import {startComputers} from './startComputers.js'
@@ -139,6 +140,10 @@ test('every museum has a picture, both languages and links into the site',async(
     await stat(new URL('../public/'+image,import.meta.url))
     if(cover)await stat(new URL('../public/'+cover,import.meta.url))
   }
+})
+test('the map model on the start page has a height for every point of its grid',async()=>{
+  const {size}=await stat(new URL('../public/start/map-model.dem',import.meta.url))
+  assert.equal(size,grid.nx*grid.ny*2)
 })
 test('every museum takes its turn as the large one, never twice in a row',()=>{
   const seen=new Set()
