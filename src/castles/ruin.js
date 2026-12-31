@@ -1,5 +1,5 @@
 import {ShapeUtils,Vector2} from 'three'
-import {area,outline,DARK,GLASS,WOOD} from './kit.js'
+import {area,outline,DARK,GLASS,PAVING,PLAIN,ROCK,RUBBLE,TURF,WOOD} from './kit.js'
 
 // Walls of ruins: their tops are broken and rise and fall, and the sky shows through their windows. Every body is closed.
 const flat=r=>r.map(p=>new Vector2(...p))
@@ -125,4 +125,86 @@ export function ruins(k,ground){
     k.sweep(out)
   }
   return {wall,line,breast,crag}
+}
+
+export const mix=(a,b,t)=>a+(b-a)*t
+export const grain=(a,b,s)=>{const i=Math.floor(a),j=Math.floor(b),e=v=>v*v*(3-2*v),t=e(a-i),v=e(b-j);return mix(mix(chance(i,j,s),chance(i+1,j,s),t),mix(chance(i,j+1,s),chance(i+1,j+1,s),t),v)}
+/** A line moved d metres to its right side; lines run so that their right side is the outer one. */
+export const beside=(line,d,closed)=>line.map((p,i)=>{const n=line.length,a=line[closed?(i+n-1)%n:Math.max(0,i-1)],b=line[closed?(i+1)%n:Math.min(n-1,i+1)],u=[p[0]-a[0],p[1]-a[1]],v=[b[0]-p[0],b[1]-p[1]],e=w=>{const l=Math.hypot(...w);return l>1e-6&&[-w[1]/l,w[0]/l]},s=e(u)||e(v),t=e(v)||s,q=Math.max(.45,1+s[0]*t[0]+s[1]*t[1]);return [p[0]+(s[0]+t[0])/q*d,p[1]+(s[1]+t[1])/q*d]})
+/** Points of a round tower from one bearing to another, falling bearings run with the outer side on the right; top: a height or a function of the bearing. */
+export const round=(x,z,r,from,to,top,n=Math.ceil(Math.abs(to-from)/360*Math.max(12,r*6.6)))=>Array.from({length:Math.abs(to-from)>=360?n:n+1},(_,i)=>{const b=from+(to-from)*i/n,t=b/57.2958;return [x+Math.sin(t)*r,z-Math.cos(t)*r,typeof top==='function'?top((b+720)%360):top]})
+export const on=(x,z,r,b)=>[x+Math.sin(b/57.2958)*r,z-Math.cos(b/57.2958)*r]
+
+/** Ruined walls of hewn stones, drawn one by one, beds of rock, steps and railings; B: what `builder` of upper.js returns. */
+export function masonry(k,ground,B,{red,mix:stock,pale,core,rocks,flag,turf}){
+  const {u,loose,block,F}=B,W=ruins(k,ground)
+  const stones=new Map(),put=(ink,q)=>{if(!stones.has(ink))stones.set(ink,[]);stones.get(ink).push(q)}
+  /** Draws the stones collected so far. */
+  const lay=()=>{for(const [ink,list] of stones)loose(ink,PLAIN,()=>{for(const [q,r] of list){k.quad(...r);for(let j=0;j<4;j++){const t=(j+1)%4;k.quad(q[j],q[t],r[t],r[j])}}});stones.clear()}
+  /**
+   * Hewn stones on one side of a wall along a line, between the foot and a broken top, that leave the openings free.
+   * Openings [x, z, sill, wide, high, kind, back, deep, frame]; frame: 0 none, 1 arch stones or a dressed frame.
+   */
+  function coat(line,top,foot,{ops=[],inks=stock,high=.5,wide=1.05,out=.065,reach=1.2,share=.74,closed}={}){
+    const pts=closed?[...line,line[0]]:line,segs=[];let s=0
+    for(let i=1;i<pts.length;i++){const a=pts[i-1],b=pts[i],l=Math.hypot(b[0]-a[0],b[1]-a[1]);if(l<.02)continue;segs.push({a,l,s,d:[(b[0]-a[0])/l,(b[1]-a[1])/l]});s+=l}
+    if(!segs.length)return
+    const seg=v=>{for(const g of segs)if(v<=g.s+g.l)return g;return segs.at(-1)},at=(v,o,y)=>{const g=seg(v),t=v-g.s;return [g.a[0]+g.d[0]*t-g.d[1]*o,y,g.a[1]+g.d[1]*t+g.d[0]*o]}
+    const breaks=[0];for(let i=1;i<segs.length;i++)if(segs[i].d[0]*segs[i-1].d[0]+segs[i].d[1]*segs[i-1].d[1]<.9)breaks.push(segs[i].s);breaks.push(s)
+    const cuts=[];for(const [x,z,y,w,h,kind='rect',,,rim=1] of ops){
+      let best=reach,c;for(const g of segs){const t=Math.max(0,Math.min(g.l,(x-g.a[0])*g.d[0]+(z-g.a[1])*g.d[1])),e=Math.hypot(g.a[0]+g.d[0]*t-x,g.a[1]+g.d[1]*t-z);if(e<best){best=e;c=g.s+t}}
+      if(c===undefined)continue
+      const e=rim?.24:.02;cuts.push([c-w/2-e,c+w/2+e,y-(rim?.2:.02),y+h+(rim?.3:.05)])
+      if(!rim)continue
+      const o=out+.03,stone=(q,i)=>put(i%2?pale:red[2],[q.map(([a,b])=>at(c+a,.004,b)),q.map(([a,b])=>at(c+a,o,b))])
+      if(kind==='rect'){for(const [i,q] of [[-w/2-.22,-w/2,y,y+h],[w/2,w/2+.22,y,y+h],[-w/2-.22,w/2+.22,y+h,y+h+.26],[-w/2-.22,w/2+.22,y-.18,y]].entries())stone([[q[0],q[2]],[q[1],q[2]],[q[1],q[3]],[q[0],q[3]]],i)}
+      else{const l=outline(kind,w,h).slice(2),m=l.length,mid=y+(kind==='segment'?h-w*.75:h-w/2),far=l.map(([a,b])=>{const d=Math.hypot(a,y+b-mid);return [a*(d+.3)/d,mid+(y+b-mid)*(d+.3)/d]});for(let i=1;i<m;i++)stone([[l[i-1][0],y+l[i-1][1]],[far[i-1][0],far[i-1][1]],[far[i][0],far[i][1]],[l[i][0],y+l[i][1]]],i)
+        const v=y+l[0][1];for(const q of [[-w/2-.22,-w/2],[w/2,w/2+.22]])for(let b=y,i=0;b<v-.05;b+=.5,i++)stone([[q[0],b],[q[1],b],[q[1],Math.min(v,b+.49)],[q[0],Math.min(v,b+.49)]],i)}
+    }
+    const X=v=>at(v,0,0),peak=Math.max(...Array.from({length:Math.ceil(s*2)+1},(_,i)=>{const q=at(Math.min(s,i/2),0,0);return top(q[0],q[2])})),low=v=>{const q=X(v);return typeof foot==='function'?foot(q[0],q[2]):foot},base=Math.min(...segs.map(g=>low(g.s)),low(s))
+    for(let b=1;b<breaks.length;b++)for(let y=base,i=0;y<peak-.2;y+=high,i++){
+      const full=y+high-.03,free=cuts.filter(c=>c[2]<full-.05&&c[3]>y+.05).sort((a,c)=>a[0]-c[0]);let v=breaks[b-1]
+      for(const [e,next] of [...free.map(c=>[Math.min(c[0],breaks[b]),c[1]]),[breaks[b],breaks[b]]]){
+        for(let q=v,j=0;q<e-.12;j++){let r=q+wide*(1+.5*chance(i+base,j+breaks[b],3));if(e-r<.35)r=e;const c=(q+r)/2,h=X(c),z=chance(q+base,y,1);const A=X(q+.03),E=X(r-.03),y1=Math.min(full,Math.min(top(A[0],A[2]),top(E[0],E[2]),top(h[0],h[2]))-.06);if(y1>y+.16&&y1>low(c)&&chance(q,y,9)*.5+.5<share){const g=grain(c/6+base,y/3.5,4)*.6+z*.42,ink=inks[Math.max(0,Math.min(inks.length-1,Math.floor((g+1)/2*inks.length)))],w=out*(1+.55*chance(q,y,7)),d=.05;put(ink,[[[q+.015,y],[r-.015,y],[r-.015,y1],[q+.015,y1]].map(([a,b])=>at(a,.004,b)),[[q+d,y+d],[r-d,y+d],[r-d,y1-d],[q+d,y1-d]].map(([a,b])=>at(a,w,b))])}q=r}
+        v=Math.max(v,next)
+      }
+    }
+  }
+  /**
+   * A ruined wall along [[x, z, top]] with its outer side on the right. foot: lower edge of the wall; base: where the hewn stones begin outside
+   * and inside, false for a side nobody sees; ops: see coat.
+   */
+  function run(line,{thick=1,foot=-4,base=[foot,foot],ops=[],rag=.2,step=1,ink=core,closed,inks=stock,...o}={}){
+    line=line.filter((q,i)=>!i||Math.hypot(q[0]-line[i-1][0],q[1]-line[i-1][1])>.008)
+    // Straight pieces become one face, and a wide opening gets one straight piece of a curved wall.
+    let body=[];line.forEach((q,i)=>{const a=body.at(-1),b=line[(i+1)%line.length];if(!a||!closed&&i===line.length-1)return body.push(q);const l=Math.hypot(b[0]-a[0],b[1]-a[1]);if(l<.01||Math.abs((q[0]-a[0])*(b[1]-a[1])-(q[1]-a[1])*(b[0]-a[0]))/l>.03)body.push(q)});if(body.length<line.length)step=Math.min(step,.45)
+    for(const [x,z,,w,,,back] of ops){
+      const n=nearest(body,x,z,closed),L=closed?[...body,body[0]]:body,a=L[n.at],b=L[n.at+1],l=Math.hypot(b[0]-a[0],b[1]-a[1]),e=(w/2+.3)*(back?1:1+thick*.18);if(l>2*e||L.length<9)continue
+      const c=a.map((v,i)=>mix(v,b[i],n.t)),d=[(b[0]-a[0])/l,(b[1]-a[1])/l],far=q=>(q[0]-x)*d[0]+(q[1]-z)*d[1],kept=body.filter(q=>Math.hypot(q[0]-x,q[1]-z)>e+.15),i=closed&&!kept.some(q=>far(q)>0)?kept.length:kept.findIndex(q=>Math.hypot(q[0]-x,q[1]-z)<e+4&&far(q)>0)
+      kept.splice(i<0?kept.length:i,0,[c[0]-d[0]*e,c[1]-d[1]*e],[c[0]+d[0]*e,c[1]+d[1]*e]);body=kept
+    }
+    const out=body.map(q=>[q[0],q[1]]),inn=beside(out,-thick,closed),top=(x,z)=>{const n=nearest(line,x,z,closed),a=line[n.at],b=line[(n.at+1)%line.length];return mix(a[2],b[2],n.t)},broken=(x,z)=>top(x,z)+rag*(.65*chance(x,z)+.35*chance(z,x,3))
+    u({ink,kind:RUBBLE},()=>{
+      W.wall(closed?out:[...out,...[...inn].reverse()],top,{rag,step,foot,windows:ops,inner:closed?[inn]:[],cover:false})
+      // The broken top, from the outer edge straight across to the inner one.
+      const cut=(a,b)=>{const n=Math.max(1,Math.round(Math.hypot(b[0]-a[0],b[1]-a[1])/step));return Array.from({length:n+1},(_,i)=>{const x=mix(a[0],b[0],i/n),z=mix(a[1],b[1],i/n);return [x,broken(x,z),z]})},t=(...v)=>k.tri(...v,v.map(q=>[q[0]*.9+q[2]*.5,q[2]*.9-q[0]*.5]))
+      for(let i=0;i<out.length-(closed?0:1);i++){const j=(i+1)%out.length,A=cut(out[i],out[j]),C=cut(inn[i],inn[j]);let a=0,c=0;while(a<A.length-1||c<C.length-1){if(c===C.length-1||a<A.length-1&&(a+1)/(A.length-1)<=(c+1)/(C.length-1)+1e-6){t(A[a],A[a+1],C[c]);a++}else{t(A[a],C[c+1],C[c]);c++}}}
+    })
+    const back=ops.filter(w=>!w[6]);if(base[0]!==false)coat(out,broken,base[0],{ops,inks,closed,...o});if(base[1]!==false)coat([...inn].reverse(),broken,base[1],{ops:back,inks,closed,...o});lay()
+  }
+  const flags=(ring,y,ink=flag,kind=PAVING)=>u({ink,kind},()=>k.lid(ring,y)),grass=(ring,y,ink=turf)=>u({ink,kind:TURF},()=>k.lid(ring,y)),flat=l=>l.map(q=>[q[0],q[1]])
+  /** Steps from a to b, wide metres broad, between two heights. */
+  const stairs=(a,b,wide,y0,y1,foot=1)=>{const f=F(a,b),n=Math.max(2,Math.round(Math.abs(y1-y0)/.19));u({ink:'#a68d80',kind:PLAIN,loose:true},()=>{for(let i=0;i<n;i++)block(f,f.long*i/n,f.long*(i+1)/n+.02,Math.min(y0,y1)-foot,mix(y0,y1,(i+1)/n),wide/2,-wide/2)})}
+  const rail=(line,h=1.05)=>loose('#55524f',PLAIN,()=>{for(let i=1;i<line.length;i++){const [a,b]=[line[i-1],line[i]],n=Math.max(1,Math.round(Math.hypot(b[0]-a[0],b[1]-a[1])/2)),q=t=>a.map((v,j)=>mix(v,b[j],t));for(const e of [h,h*.55])k.beam([a[0],a[2]+e,a[1]],[b[0],b[2]+e,b[1]],.05);for(let j=0;j<=n;j++){const [x,z,y]=q(j/n);k.cone(x,z,.03,.03,y-.1,y+h,5)}}})
+  /** Beds of sandstone below a rim [[x, z, top, foot]] with the lower land on the right. */
+  function cliff(rim,{every=1.1,rows=.8,lean=.05,seed=0,ink=rocks,rough=1}={}){
+    const cols=[];let s=0;for(let i=1;i<rim.length;i++){const a=rim[i-1],b=rim[i],l=Math.hypot(b[0]-a[0],b[1]-a[1]),n=Math.max(1,Math.round(l/every));for(let j=i>1?1:0;j<=n;j++)cols.push([...a.map((v,q)=>mix(v,b[q],j/n)),s+l*j/n]);s+=l}
+    const peak=Math.max(...cols.map(c=>c[2])),m=Math.ceil((peak-Math.min(...cols.map(c=>c[3])))/rows),out=cols.map((c,i)=>{const a=cols[Math.max(0,i-1)],b=cols[Math.min(cols.length-1,i+1)],l=Math.hypot(b[0]-a[0],b[1]-a[1]),nx=-(b[1]-a[1])/l,nz=(b[0]-a[0])/l;return Array.from({length:m+1},(_,j)=>{const y=j===m?c[3]:Math.max(c[3],Math.min(c[2],peak-j*rows)),d=c[2]-y,bed=y/2.3+.4*grain(c[4]/9,0,seed),e=bed-Math.floor(bed),o=d>.01?.2+d*lean+rough*(.34*chance(Math.floor(bed),seed,2)*Math.min(1,d/1.5)-(e<.18?.3:0)+.7*grain(c[4]/3.4,y/5,seed+1)+.25*grain(c[4]/1.3,y/1.1,seed+2)):.05;return [c[0]+nx*o,y+(d>.01?.09*chance(i,j,seed):0),c[1]+nz*o]})})
+    u({ink,kind:ROCK},()=>{for(let i=1;i<cols.length;i++)for(let j=0;j<m;j++){const [a,b,c,d]=[out[i-1][j+1],out[i][j+1],out[i][j],out[i-1][j]],t=v=>k.tri(...v,v.map(q=>[q[0]+q[2],q[1]]));if(a[1]<d[1]-.01){if(b[1]<c[1]-.01)k.quad(a,b,c,d);else t([a,b,d])}else if(b[1]<c[1]-.01)t([a,b,c])}})
+  }
+  /** A moulding along a line, from y to y + h. */
+  const mould=(line,y,h=.22,out=.16,ink=pale)=>loose(ink,PLAIN,()=>{for(let i=1;i<line.length;i++)block(F(line[i-1],line[i]),-.02,F(line[i-1],line[i]).long+.02,y,y+h,out,-.05)})
+  /** A row of teeth on a wall between two places, from y0 to y1. */
+  const teeth=(a,b,y0,y1,n,{thick=.6,gap=.36,inks=stock}={})=>{for(let i=0;i<n;i++){const q=t=>[mix(a[0],b[0],(i+t)/n),mix(a[1],b[1],(i+t)/n)],h=y1+.3*chance(i,a[0]);run([[...q(gap/2),h],[...q(1-gap/2),h]],{thick,foot:y0-.4,base:[y0,y0],rag:.12,high:.42,wide:.7,inks,share:1})}}
+  return {coat,run,lay,flags,grass,flat,stairs,rail,cliff,mould,teeth}
 }
