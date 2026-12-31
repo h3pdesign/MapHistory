@@ -80,7 +80,7 @@
 #appSettings .store svg{grid-area:1/2/3/3}
 #appSettings label{margin:0;min-height:54px;border-bottom:1px solid var(--line);font-size:15px}
 #appSettings select{width:auto;min-height:40px}
-#appSettings input{accent-color:var(--fill);width:22px;height:22px;flex:none}
+#appSettings input{accent-color:var(--fill);flex:none}
 #appSettings section h2{font-size:16px;margin-top:20px}
 #appSettings p{line-height:1.45;color:var(--muted)}
 #appSettings .lookCards{grid-template-columns:repeat(2,minmax(0,1fr))}

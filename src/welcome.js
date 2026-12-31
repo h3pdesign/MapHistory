@@ -19,7 +19,7 @@ export function welcome(el){
       shelf.children[row].append(b)
     }
     add(0,t('My collections','Meine Sammlungen'),()=>import('./library.js').then(m=>m.openLibrary()))
-    const history=recent().slice(0,4)
+    const history=[...new Map(recent().map(link=>[label(link),link])).values()].slice(0,4)
     if(history.length)shelf.firstChild.append(t('Continue','Weiter'))
     for(const link of history)add(0,label(link),()=>openLink(link))
     for(const tour of tours)add(1,tour.name[i],()=>import('./library.js').then(m=>m.present(tour)),tour.steps[0][3])
