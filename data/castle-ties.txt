@@ -186,3 +186,4 @@ sanssouci 1745 Sanssouci built in Potsdam
 neuespalais 1763 New Palace in Potsdam
 reichenstein 1282 King Rudolf destroys the robber castles
 ehrenfels 1689 The French destroy the castles of the Rhine
+hambach 1832 Hambach Festival

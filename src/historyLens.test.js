@@ -1,5 +1,6 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
+import {existsSync} from 'node:fs'
 import {readFile} from 'node:fs/promises'
 import {nextYear,economyPoints} from './historyLens.js'
 
@@ -32,4 +33,20 @@ test('reverse ship links resolve to catalogued models and published events',asyn
     for(const [id,en,de] of list)assert.ok(ships.has(id)&&en&&de,id)
     assert.equal(new Set(list.map(s=>s[0])).size,list.length)
   }
+})
+test('the models of an event have a picture and lead back to it',async()=>{
+  const {landModels}=await import('./land/register.js'),{planeModels}=await import('./airRegister.js'),{carModels}=await import('./cars/data.js'),{trainModels}=await import('./trains/data.js')
+  const known=new Map([...landModels,...planeModels,...carModels,...trainModels].map(s=>[s.id,s])),{events,tied}=await read('ships/details')
+  const {pages}=await read('history/manifest'),keys=new Set((await Promise.all(pages.map((_,i)=>read('history/index-'+i)))).flat().map(r=>r[0]+' '+r[9])),met=new Set
+  for(const [key,list] of Object.entries(await read('history/event-models'))){
+    assert.ok(keys.has(key),key)
+    assert.equal(new Set(list.map(s=>s[0])).size,list.length,key)
+    for(const [id,en,de,picture] of list){
+      const {land}=known.get(id)
+      assert.ok(en&&de&&existsSync(new URL('../public/'+picture,import.meta.url)),id)
+      assert.ok(land.events?.includes(key)||land.battles?.length||(tied[id]||[]).some(i=>events[i][0]+' '+events[i][1]===key),`${id}: ${key}`)
+      met.add(id)
+    }
+  }
+  for(const s of [...carModels,...trainModels])assert.ok(met.has(s.id),`${s.id} has no event: add one to data/model-atlas.txt`)
 })

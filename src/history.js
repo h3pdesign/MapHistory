@@ -708,7 +708,7 @@ export function historyLayer(el,camera,draw,journeys,clear,routes){
   }
   // Events before and after an invention, and the themes to which it belongs.
   async function connections(section,row,ties,follow){
-    const [all,ships]=await Promise.all([records(),read('event-ships').catch(()=>({}))]),box=make('div')
+    const [all,ships,models]=await Promise.all([records(),read('event-ships').catch(()=>({})),read('event-models').catch(()=>({}))]),box=make('div')
     if(!section.isConnected||section.querySelector('h2')?.textContent!==title(row))return
     box.className='connected'
     if(ties){
@@ -721,16 +721,21 @@ export function historyLayer(el,camera,draw,journeys,clear,routes){
         box.append(b)
       }
     }
-    const vessels=ships[row[0]+' '+row[9]]
-    if(vessels?.length){
+    for(const [heading,found] of [[t('Ships in the register','Schiffe im Register'),ships],[t('Models in 3D','Modelle in 3D'),models]]){
+      const those=found[row[0]+' '+row[9]]
+      if(!those?.length)continue
       const list=make('div'),more=make('details')
       list.className='campaigns'
-      more.append(make('summary',t('Ships in the register','Schiffe im Register')+' · '+vessels.length),list)
-      more.open=vessels.length<=5
+      more.append(make('summary',heading+' · '+those.length),list)
+      more.open=those.length<=5
       more.ontoggle=()=>{
         if(!more.open||list.childElementCount)return
-        for(const [id,en,de] of vessels){
+        for(const [id,en,de,picture] of those){
           const b=make('button',t(en,de))
+          if(picture){
+            b.className='modelLink'
+            b.prepend(Object.assign(new Image(64,43),{src:picture,alt:'',loading:'lazy'}))
+          }
           b.onclick=()=>openLink('#ships?ship='+encodeURIComponent(id))
           list.append(b)
         }
