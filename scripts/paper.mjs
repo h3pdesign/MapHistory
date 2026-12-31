@@ -80,6 +80,10 @@ for(const [event,ships] of Object.entries(read('public/history/event-ships.json'
   const file=`ships/models/${id}.webp`
   if(there(file))add(event,file,sizeOf(file),[en+', model',de+', Modell'],own,'','#ships?ship='+id,1)
 }
+for(const [event,[[id,en,de,picture]]] of Object.entries(read('public/history/event-models.json'))){
+  const file=picture.slice(2)
+  if(there(file))add(event,file,sizeOf(file),[en+', model',de+', Modell'],own,'','#ships?ship='+id,1)
+}
 writeFileSync(new URL('public/paper/pictures.json',root),JSON.stringify(found)+'\n')
 
 // Points nearer than a tenth of a degree to the line between their neighbours are left out, and so are islets.
