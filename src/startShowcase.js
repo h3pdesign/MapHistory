@@ -15,7 +15,7 @@ export function showcase(el,host){
   function tell(){
     const [,to,names,year]=startModels[at]
     link.href=to
-    name.textContent=`${names[language==='de'?1:0]||names[0]} · ${year}　${t('Explore in 3D','In 3D erkunden')}`
+    name.replaceChildren(...[`${names[language==='de'?1:0]||names[0]} · ${year}`,t('Explore in 3D','In 3D erkunden')].map(text=>Object.assign(document.createElement('b'),{textContent:text})))
     host.setAttribute('role','group');host.setAttribute('aria-label',t('Models','Modelle'))
     buttons[0].title=t('Previous model','Voriges Modell');buttons[1].title=t('Next model','Nächstes Modell')
     for(const b of buttons)b.setAttribute('aria-label',b.title)
