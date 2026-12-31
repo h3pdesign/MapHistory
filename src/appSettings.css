@@ -20,6 +20,10 @@
   box-shadow:var(--rim),var(--liftGlass);
   backdrop-filter:var(--blur,none);
 }
+/* Over a dark globe their dark signs need a lighter pane. */
+@supports (backdrop-filter:blur(1px)){
+  .appControls:not(.solidControls) #atlas :is(#tripStart,#tripPin,.atlasZoom.card){--glass:color-mix(in srgb,var(--surface) 78%,transparent)}
+}
 .appControls :is(.atlasZoom.card,#research .zoom,#navigation div.card,.tools.card) button:not([aria-pressed=true]){
   background:transparent!important;box-shadow:none;backdrop-filter:none
 }
@@ -154,6 +158,7 @@
 .touchApp.nativeTabs #start>header>.storeControls{width:106px}
 .touchApp.nativeTabs #start>header>:is(.musicChoice,.languageChoice){width:36px;min-width:36px}
 .touchApp:not(.solidControls) #start>header .goBack:not(#_#_){color:white;border-color:#ffffff70}
+.touchApp:not(.solidControls) #start>header :is(.musicChoice,.languageChoice,.storeControls button:not(.primary)):not(#_#_){background:var(--shine),#0007;color:white}
 .touchApp:not(.solidControls) #start>header :is(.brand,.by){
   background:var(--shine),#0003;color:white;text-shadow:0 1px 3px #000b
 }
