@@ -12,7 +12,7 @@ The published website loads its largest files from a second website: relief pict
 
 ## Mac app
 
-The Mac app opens on the same start page as the website and has a house button for it in its toolbar. The Back button beside it (⌘[) returns to the view before.
+The Mac app opens on the same start page as the website and has a house button for it in its toolbar. The Back button beside it (⌘[) returns to the view before. The buttons on each side stand in one common field. The system draws it, and a button with text would get a field of its own, so `Image(word:)` in [MapHistory.swift](../Mac/MapHistory.swift) draws “Pro” and the language as pictures.
 
 `src/trail.js` keeps the way back for the website and these apps. A view calls `leaving()` before a choice changes what it shows, and its `place()` returns a function that brings the present state back. `goBack()` and the browser's own buttons follow the same steps.
 
