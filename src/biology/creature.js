@@ -4,6 +4,8 @@ import {pelt} from './pelt.js'
 // Animals from a few points: chains of round bodies melt into one skin, which bends with the bones inside it.
 // Metres, y up, the head towards +x. What stands at z>0 is mirrored to the other side.
 //   chain   [bone,k,colour,[x,y,z,radius,width=1],…]   bone: one name for all, or a list with one name for each stretch. k: how softly it melts
+//           A point may go on with 'x' or 'y', egg and cap: such a chain is not round balls but slices across that axis, so the outline is just what
+//           the points say. radius is then half the slice in the side view, radius*width half of it across, egg>0 narrows its top or its front, cap tells how far the free ends bulge (1 like a ball).
 //   bones   {name:[parent,x,y,z]}
 //   parts   stretches between two points of a chain, more for smooth wet skins
 //   cuts    chains that take away instead
@@ -17,7 +19,7 @@ export function both(plan){
   for(const [n,[up,x,y,z]] of Object.entries(plan.bones))if(z)for(const [s,m] of sides)bones[n+s]=[own(up,s),x,y,z*m];else bones[n]=[up,x,y,0]
   for(const [[bone,k,colour,...points],cut] of all){
     const list=[bone].flat(),two=list.some(n=>paired.has(n))||points.some(p=>p[2])
-    for(const [s,m] of two?sides:sides.slice(0,1))chains.push({bones:list.map(n=>own(n,s)),k,colour,cut,parts:plan.parts,points:points.map(([x,y,z,r,w=1])=>[x,y,z*m,r,w])})
+    for(const [s,m] of two?sides:sides.slice(0,1))chains.push({bones:list.map(n=>own(n,s)),k,colour,cut,parts:plan.parts,points:points.map(([x,y,z,r,w=1,...form])=>[x,y,z*m,r,w,...form])})
   }
   for(const [bone,geometry,look={}] of plan.extras||[]){
     if(!paired.has(bone)&&!look.both){extras.push([bone,geometry,look]);continue}
@@ -28,8 +30,16 @@ export function both(plan){
   }
   return {bones,chains,extras}
 }
+/** Distance to a stretch of slices. The free ends of the chain are rounded like balls. */
+const slice=({a,b,way,first,last,eggs,cap},x,y,z)=>{
+  const up=way===1,s=up?x:y,u=up?y:x,i=way-1,o=2-way,long=b[i]-a[i]||1e-9,full=(s-a[i])/long,t=full<0?0:full>1?1:full,over=Math.abs(full-t)*Math.abs(long)
+  const r=a[3]+(b[3]-a[3])*t,w=a[4]+(b[4]-a[4])*t,X=(u-a[o]-(b[o]-a[o])*t)/r,h=r*w*(1-(eggs[0]+(eggs[1]-eggs[0])*t)*(X<-1?-1:X>1?1:X)),Z=(z-a[2]-(b[2]-a[2])*t)/h,round=over&&(full<0?first:last),S=round?over/r/cap:0
+  const f=X*X+Z*Z+S*S||1e-9,lean=over?0:(X*((b[o]-a[o])+X*(b[3]-a[3]))/r+Z*Z*(b[3]*b[4]-a[3]*a[4])/h)/long,q=Math.sqrt(f),d=(q-1)*q/Math.sqrt((X*X)/(r*r)+(S*S)/(r*r*cap*cap)+Z*Z/(h*h)+lean*lean)
+  return over&&!round?d>0?Math.hypot(d,over):Math.max(d,over):d
+}
 // Distance to the hull of the balls along a stretch: m leans the foot of the perpendicular towards the greater end, which keeps the skin free of rings.
 const near=(s,x,y,z)=>{
+  if(s.way)return slice(s,x,y,z)
   const {a,d,l,m}=s,dx=x-a[0],dy=y-a[1],dz=z-a[2],o=(dx*d[0]+dy*d[1]+dz*d[2])/l,w=a[4]+(s.b[4]-a[4])*(o<0?0:o>1?1:o),qz=dz/w
   const lean=m?o+Math.sqrt(Math.max(0,(dx*dx+dy*dy+qz*qz)/l-o*o))*m:o,t=lean<0?0:lean>1?1:lean
   const u=dx-d[0]*t,v=dy-d[1]*t,q=(dz-d[2]*t)/w
@@ -38,16 +48,16 @@ const near=(s,x,y,z)=>{
 /** A smooth line through the points of a chain, in short stretches that know their bone. */
 export function smooth({bones,k,colour,points,cut,parts=4},names){
   if(points.length<2)points=[points[0],points[0]]
-  const list=[],n=points.length,many=n>2?parts:1,tint=new T.Color(colour)
+  const list=[],n=points.length,many=n>2?parts:1,form=points[0][5],egg=(i,t)=>(points[i][6]||0)*(1-t)+(points[i+1][6]||0)*t,tint=new T.Color(colour)
   const mix=(i,t,c)=>{const p=points[Math.max(0,i-1)][c],a=points[i][c],b=points[i+1][c],q=points[Math.min(n-1,i+2)][c],v=.5*(2*a+(b-p)*t+(2*p-5*a+4*b-q)*t*t+(3*a-p-3*b+q)*t*t*t);return c===3?Math.max(Math.min(a,b)*.9,Math.min(Math.max(a,b)*1.06,v)):v}
   for(let i=0;i<n-1;i++)for(let m=0;m<many;m++){
     const at=t=>[0,1,2,3,4].map(c=>mix(i,t,c)),a=at(m/many),b=at((m+1)/many),d=[b[0]-a[0],b[1]-a[1],b[2]-a[2]]
-    const l=d[0]**2+d[1]**2+d[2]**2||1e-9,grow=Math.max(-.9,Math.min(.9,(b[3]-a[3])/Math.sqrt(l)));list.push({a,b,d,l,m:l>1e-8?grow/Math.sqrt(1-grow*grow):0,k,bone:names.indexOf(bones[Math.min(i,bones.length-1)]),colour:tint,cut})
+    const l=d[0]**2+d[1]**2+d[2]**2||1e-9,grow=Math.max(-.9,Math.min(.9,(b[3]-a[3])/Math.sqrt(l)));list.push({a,b,d,l,m:l>1e-8?grow/Math.sqrt(1-grow*grow):0,k,bone:names.indexOf(bones[Math.min(i,bones.length-1)]),colour:tint,cut,...form&&{way:form==='x'?1:2,first:!i&&!m,last:i===n-2&&m===many-1,cap:points[0][7]||1,eggs:[egg(i,m/many),egg(i,(m+1)/many)]}})
   }
   return list
 }
 /** The skin of the plan as a mesh whose points know their bones. mouth: points [x,y] from its corner to its front, above goes with the head, below with the jaw. fine: cells along its longest side. Chains in cuts take away what they touch: nostrils, mouth, folds. */
-function skin({chains},names,fine,paint,soft=1,mouth){
+function skin({chains},names,fine,paint,soft=1,mouth,shades=true){
   const lines=chains.map(chain=>smooth(chain,names)),parts=lines.flat()
   const low=[1e9,1e9,1e9],high=[-1e9,-1e9,-1e9]
   for(const s of parts)if(!s.cut)for(const p of [s.a,s.b])for(let c=0;c<3;c++){const r=p[3]*(c===2?Math.max(1,p[4]):1);low[c]=Math.min(low[c],p[c]-r);high[c]=Math.max(high[c],p[c]+r)}
@@ -61,7 +71,20 @@ function skin({chains},names,fine,paint,soft=1,mouth){
   const g=new T.BufferGeometry,total=nets.reduce((a,n)=>a+n.position.length/3,0),index=[]
   for(const [name,n,Kind] of [['position',3,Float32Array],['normal',3,Float32Array],['color',3,Float32Array],['skinIndex',4,Uint16Array],['skinWeight',4,Float32Array]]){const all=new Kind(total*n);let o=0;for(const m of nets){all.set(m[name],o);o+=m[name].length}g.setAttribute(name,new T.BufferAttribute(all,n))}
   let o=0;for(const m of nets){for(const i of m.index)index.push(i+o);o+=m.position.length/3}
-  g.setIndex(index);return g
+  g.setIndex(index)
+  if(shades)g.setAttribute('shade',new T.BufferAttribute(shaded(g,nets[0].room,step,size),1))
+  return g
+}
+/** How much sky each point of the skin sees, 0 to 1: less in folds, between the legs and under the belly. room tells how far a place is from the skin. */
+function shaded(g,room,step,size){
+  const p=g.attributes.position.array,n=g.attributes.normal.array,index=g.index.array,count=p.length/3,reach=[step*1.6,step*4,size*.05,size*.1];let list=new Float32Array(count)
+  for(let i=0,k=0;i<count;i++,k+=3){let dark=0;for(const h of reach)dark+=Math.max(0,1-Math.max(0,room(p[k]+n[k]*h,p[k+1]+n[k+1]*h,p[k+2]+n[k+2]*h))/h);list[i]=Math.max(0,1-dark/reach.length*1.25)*(.86+.14*n[k+1])}
+  for(let times=6;times;times--){
+    const sum=new Float32Array(count),many=new Float32Array(count)
+    for(let i=0;i<index.length;i+=3){const a=index[i],b=index[i+1],c=index[i+2],v=list[a]+list[b]+list[c];sum[a]+=v;sum[b]+=v;sum[c]+=v;many[a]+=3;many[b]+=3;many[c]+=3}
+    list=sum.map((v,i)=>many[i]?v/many[i]:list[i])
+  }
+  return list
 }
 /** Evens out the light on the skin: each point takes the mean direction of its neighbours. */
 function even(normal,index,times){
@@ -145,7 +168,12 @@ function net(lines,parts,names,low,high,step,paint,soft,mouth,keep){
   }
   // No skin from lip to lip.
   if(mouth)faces=faces.filter((_,i)=>{const o=i-i%3,a=lip[faces[o]]|lip[faces[o+1]]|lip[faces[o+2]];return a!==3})
-  return {position,normal,color:colours,skinIndex:si,skinWeight:sw,index:faces}
+    const room=(x,y,z)=>{
+    const u=(x-low[0])/step,v=(y-low[1])/step,w=(z-low[2])/step,i=Math.floor(u),j=Math.floor(v),m=Math.floor(w);if(i<0||j<0||m<0||i>nx-2||j>ny-2||m>nz-2)return 9
+    const a=u-i,b=v-j,c=w-m,o=(i*ny+j)*nz+m,at=o=>(field[o]*(1-c)+field[o+1]*c)*(1-b)+(field[o+nz]*(1-c)+field[o+nz+1]*c)*b
+    return at(o)*(1-a)+at(o+ny*nz)*a
+  }
+  return {room,position,normal,color:colours,skinIndex:si,skinWeight:sw,index:faces}
 }
 // Finer detail of the same kind comes in when one looks closely.
 export const noise=`
@@ -265,6 +293,8 @@ export function creature(plan,{fine=plan.fine||120,hairs=0}={}){
   plan.move?.(pose,0,0);settle(0);blink(0);group.updateMatrixWorld(true)
   const box=new T.Box3().setFromObject(group,true);mesh.boundingSphere=box.getBoundingSphere(new T.Sphere)
   const hair=hairs&&pelt(mesh,names,plan.coat||{},hairs);if(hair)group.add(hair)
+  // Colours are darkened only now, as the pelt finds naked skin by its colour.
+  {const c=geometry.attributes.color.array,d=geometry.attributes.shade.array;for(let i=0;i<d.length;i++)for(let k=0;k<3;k++)c[i*3+k]*=.42+.58*d[i]}
   return {group,names,box,turn(time,way,go=0,past=0,shut=0){plan.move?.(pose,time,way,go);settle(past);blink(shut);if(!plan.sea&&!plan.air)chest.scale.z=1+.014*Math.sin(time*1.7);group.updateMatrixWorld(true)}}
 }
 /**
@@ -274,11 +304,13 @@ export function creature(plan,{fine=plan.fine||120,hairs=0}={}){
 export function walk(pose,time,on,{far=.36,quick=1,lift=.02,trot=false,gallop=quick>.65}={}){
   const p=time*quick*2*Math.PI,run=gallop?Math.max(0,on-1):0,mix=(a,b)=>a+(b-a)*run
   on=Math.min(on,1)+Math.max(0,on-1)*(gallop?.45:.15)
-  for(const [leg,side,at] of [['hind','L',0],['fore','L',mix(trot?.5:.25,.42)],['hind','R',mix(.5,.12)],['fore','R',mix(trot?0:.75,trot?-.46:.54)]]){
+  // At rest no leg stands exactly beside the other.
+  const rest=1-Math.min(1,on)
+  for(const [leg,side,at,s] of [['hind','L',0,.12],['fore','L',mix(trot?.5:.25,.42),-.08],['hind','R',mix(.5,.12),-.13],['fore','R',mix(trot?0:.75,trot?-.46:.54),.1]]){
     const a=p-at*2*Math.PI,swing=Math.max(0,Math.cos(a)),k=on,front=leg==='fore'
-    pose(leg+side,{z:k*far*Math.sin(a)})
+    pose(leg+side,{z:k*far*Math.sin(a)+rest*s})
     pose(leg+'Low'+side,{z:k*(front?-1.25:-1.05)*far*swing*(front?1:.9)})
-    pose(leg+'Foot'+side,{z:k*(front?-.9:1.1)*far*swing})
+    pose(leg+'Foot'+side,{z:k*(front?-.9:1.1)*far*swing-rest*s})
   }
   pose.lift(k2(p)*lift*on*(1-run)+run*lift*2.2*Math.sin(p-.6));pose.tip(run*.055*Math.sin(p+.5));pose('chest',{z:run*-.09*Math.sin(p+.9)})
 }
