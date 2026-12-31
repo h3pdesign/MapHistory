@@ -314,7 +314,7 @@ export const castle={
   spot:[7.153,51.1375],zero:197,dem:'schlossburg',usual:2025,seed:48,reach:300,sea:{y:SEA,ink:'#5f7466'},
   soil:{uGrass:'#6d8440',uDry:'#8a8a50',uSoil:'#7d705a',uRock:'#7a7469',uTree:'#4c6130'},sun:[222,42],air:['#86aed0','#dce5e8'],haze:.00012,fade:[900,1700],fields:0,farthest:800,
   stages:[[2025,['Today','Heute'],['The castle as it was rebuilt from 1890 on, with museum, chapel and Knights’ Hall.','Die Burg, wie sie ab 1890 wieder aufgebaut wurde, mit Museum, Kapelle und Rittersaal.']]],
-  home:[[-28,2,-4],236,20,165],cover:[[-28,4,-8],238,14,140],mini:{view:[[-24,0,-6],232,30,230],foot:-14},table:[-22,8,-8,150],
+  home:[[-28,2,-4],236,20,165],cover:[[-28,4,-8],238,14,140],mini:{view:[[-24,0,-6],232,30,230],foot:-14},table:[-32,-8,70,225],
   sights:[
     [['Palas from the lower ward','Palas von der Vorburg'],[-38,6,-6],268,8,48,0,[250,38]],[['Keep above the court','Bergfried über dem Hof'],[-11,16,-19],236,15,60],[['Court with palas and chapel','Hof mit Palas und Kapelle'],[-28,7,-1],78,14,36,0,[120,44]],[['Moat gate','Grabentor'],[5,3,17],72,6,38,0,[120,40]],
     [['Gate lane','Torgasse'],[-4,0,23],244,3,17,0,[230,60]],[['Battery tower and middle gate','Batterieturm und Mitteltor'],[-62,3,20],98,17,24,0,[140,40]],[['Shield wall and keep','Schildmauer und Bergfried'],[0,8,-26],92,6,82,0,[130,38]],[['Whole castle from the air','Ganze Burg aus der Luft'],[-26,-2,-8],152,36,190]
