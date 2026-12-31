@@ -1,0 +1,17 @@
+# Silchester, the Roman Calleva Atrebatum. Wall and amphitheatre after OpenStreetMap, dates after
+# https://www.treccani.it/enciclopedia/silchester_(Enciclopedia-dell'-Arte-Antica)/ and the boards at the site. The streets and houses found between 1890 and 1909 lie under
+# fields again and are not surveyed there; only the place of the forum is named, to about 50 metres.
+# scripts/plans.py describes the columns: kind | rank | first year | last year | certainty | English | German | shape | notes
+h|2||||Silchester Brook|Silchester Brook|streams:200;-1.0935,51.3480 -1.0700,51.3480 -1.0700,51.3625 -1.0935,51.3625
+g|9|-50|450|~|-||poly:-1.08455,51.36060 -1.08395,51.36060 -1.08130,51.36013 -1.07700,51.35835 -1.07690,51.35780 -1.07700,51.35650 -1.07770,51.35580 -1.08120,51.35405 -1.08430,51.35400 -1.08770,51.35530 -1.08800,51.35760 -1.08690,51.35850
+w|0|270|||Town wall|Stadtmauer|every:infrastructure;city_wall;60;-1.0883,51.3530 -1.0760,51.3530 -1.0760,51.3612 -1.0883,51.3612|About 2.4 kilometres of flint and stone, still up to 4.5 metres high. It was set before an earthen rampart of the late 2nd century.|Rund 2,4 Kilometer aus Feuerstein und Bruchstein, noch bis zu 4,5 Meter hoch. Sie wurde vor einen Erdwall des späten 2. Jahrhunderts gesetzt.
+f|1|190||~|North Gate|Nordtor|l:-1.08431,51.36062
+f|1|190||~|South Gate|Südtor|l:-1.08367,51.35393
+f|1|190||~|West Gate|Westtor|l:-1.08710,51.35835|The road to Bath and Cirencester left here.|Hier begann die Straße nach Bath und Cirencester.
+f|1|190||~|East Gate|Osttor|l:-1.07700,51.35640|The road to London left here.|Hier begann die Straße nach London.
+s|0|60|400||Amphitheatre|Amphitheater|poly:-1.07560,51.35908 -1.07527,51.35908 -1.07510,51.35895 -1.07508,51.35880 -1.07522,51.35868 -1.07548,51.35865 -1.07568,51.35872 -1.07573,51.35888|First of earth and timber, in stone from the 3rd century.|Zuerst aus Erde und Holz, seit dem 3. Jahrhundert aus Stein.
+s|2|401||~|Ruin of the amphitheatre|Ruine des Amphitheaters|poly:-1.07560,51.35908 -1.07527,51.35908 -1.07510,51.35895 -1.07508,51.35880 -1.07522,51.35868 -1.07548,51.35865 -1.07568,51.35872 -1.07573,51.35888
+a|0|85|450|?|Forum and basilica|Forum und Basilika|l:-1.08213,51.35745|First of timber, then of stone, in the middle of the town. A bronze eagle found here gave Rosemary Sutcliff the idea for a novel.|Zuerst aus Holz, dann aus Stein, in der Stadtmitte. Ein hier gefundener Bronzeadler brachte Rosemary Sutcliff auf die Idee zu einem Roman.
+t|1|1150|||St Mary the Virgin|St Mary the Virgin|osm:Saint Mary The Virgin|The medieval church stands inside the Roman wall, but the town was never settled again.|Die mittelalterliche Kirche steht innerhalb der römischen Mauer, doch die Stadt wurde nie wieder bewohnt.
+j|0|||~|Calleva Atrebatum|Calleva Atrebatum|l:-1.08420,51.35600|Town of the Atrebates, whose king Eppillus had coins struck here.|Stadt der Atrebaten, deren König Eppillus hier Münzen prägen ließ.
+g|9|451||~|-||poly:-1.08455,51.36060 -1.08395,51.36060 -1.08130,51.36013 -1.07700,51.35835 -1.07690,51.35780 -1.07700,51.35650 -1.07770,51.35580 -1.08120,51.35405 -1.08430,51.35400 -1.08770,51.35530 -1.08800,51.35760 -1.08690,51.35850

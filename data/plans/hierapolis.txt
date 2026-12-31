@@ -1,0 +1,25 @@
+# Hierapolis above the terraces of Pamukkale. Outlines after OpenStreetMap, dates after https://whc.unesco.org/en/list/485 and handbooks, most of them to a generation.
+# The ground of the city is simplified. The grid of streets is only surveyed in part, so the main street alone is drawn, between its two gates.
+# scripts/plans.py describes the columns: kind | rank | first year | last year | certainty | English | German | shape | notes
+g|9|-190|1350|~|-||round:29.1212,37.9320 29.1230,37.9328 29.1262,37.9308 29.1296,37.9300 29.1312,37.9284 29.1313,37.9262 29.1309,37.9237 29.1293,37.9225 29.1268,37.9217 29.1252,37.9228 29.1240,37.9243 29.1236,37.9262 29.1228,37.9285 29.1216,37.9300
+r|1|84||~|Frontinus Street|Frontinusstraße|way:29.12199,37.93175 29.12295,37.93043 29.12638,37.92640 29.12886,37.92237,12|The main street, more than a kilometre long, with a channel under its slabs. Julius Frontinus, governor of Asia, built its gate about 84 CE.|Die Hauptstraße, über einen Kilometer lang, mit einem Kanal unter den Platten. Julius Frontinus, Statthalter von Asia, baute ihr Tor um 84 n. Chr.
+f|1|84|||Gate of Frontinus|Frontinustor|osm:Frontinus Gate (Gate of Domitian)|Three arches between two round towers.|Drei Bögen zwischen zwei runden Türmen.
+s|0|206|||Theatre|Theater|osm:Hierapolis Theatre|Its stage carries reliefs of Apollo and Artemis from the time of Septimius Severus. It has been set up again in part.|Die Bühne trägt Reliefs von Apollo und Artemis aus der Zeit des Septimius Severus. Sie ist zum Teil wieder aufgerichtet.
+t|0|-100|||Plutonium|Plutonium|osm:Plutonium|The Gate to Hell: gas rising from a cleft killed the animals that priests led in. Strabo threw in sparrows to try it.|Das Tor zur Unterwelt: Gas aus einer Spalte tötete die Tiere, die Priester hineinführten. Strabon warf zur Probe Spatzen hinein.
+x|2|14|||House of the Ionic Capitals|Haus der ionischen Kapitelle|osm:House with the Ionic Columns
+x|1|220|||Nymphaeum|Nymphäum|osm:Monumental Nymphaeum|A fountain house that shared out the water of the hills.|Ein Brunnenhaus, das das Wasser der Berge verteilte.
+m|0|150||~|Great Baths|Große Thermen|l:29.12460,37.92500|Built over the hot springs. Vaults of these baths now hold the museum.|Über den heißen Quellen errichtet. In den Gewölben ist heute das Museum.
+h|2||||Sacred pool|Heiliges Becken|lake:29.12559,37.92610|Columns fell into the warm water in an earthquake and still lie there.|Säulen stürzten bei einem Erdbeben in das warme Wasser und liegen noch dort.
+w|1|396|||Byzantine wall|Byzantinische Mauer|walls:Byzantaine Wall+walls:Byzantine Wall|Built in haste about 400 from the stones of older buildings.|Um 400 eilig aus Steinen älterer Bauten errichtet.
+f|2|396|||North Byzantine Gate|Nördliches byzantinisches Tor|osm:The Northern Byzantine Gate
+f|2|396|||South Byzantine Gate|Südliches byzantinisches Tor|osm:South Byzantine Gate
+t|0|430|||Martyrion of Saint Philip|Martyrion des heiligen Philippus|at:29.13010,37.93129|An eight-sided church in a square of small rooms, where pilgrims remembered the death of the apostle.|Eine achteckige Kirche in einem Quadrat kleiner Räume, in der Pilger des Todes des Apostels gedachten.
+t|2|430|||Church of the Sepulchre|Grabeskirche|osm:Church of the Sepulchre|In 2011 excavators named a Roman tomb inside it as that of Philip.|2011 bezeichneten Ausgräber ein römisches Grab darin als das des Philippus.
+m|2|430|||Octagonal baths|Achteckiges Bad|osm:Octagonal Baths|Pilgrims washed here on their way up.|Hier wuschen sich Pilger auf dem Weg nach oben.
+t|1|530|||Cathedral|Kathedrale|osm:Basilica (Cathedral)
+n|2|50|||Tomb of Flavius Zeuxis|Grab des Flavius Zeuxis|osm:Tomb of Flavius Zeuxis and his sons (1st century AD)|A merchant who, as his inscription says, sailed 72 times round Cape Malea to Italy.|Ein Kaufmann, der laut Inschrift 72-mal um Kap Malea nach Italien fuhr.
+n|1|-150||~|Northern necropolis|Nordnekropole|l:29.12110,37.93420|More than a thousand tombs line the road outside the gate.|Über tausend Gräber säumen die Straße vor dem Tor.
+j|1||||White terraces|Weiße Terrassen|l:29.12220,37.92560|Hot water rich in lime has built the basins of Pamukkale.|Heißes, kalkreiches Wasser hat die Becken von Pamukkale gebaut.
+f|2|1100||~|Medieval castle|Mittelalterliche Burg|walls:Seldjuk Fortress Wall
+j|0|||~|Hierapolis|Hierapolis|l:29.12700,37.92800
+g|9|1351||~|-||round:29.1212,37.9320 29.1230,37.9328 29.1262,37.9308 29.1296,37.9300 29.1312,37.9284 29.1313,37.9262 29.1309,37.9237 29.1293,37.9225 29.1268,37.9217 29.1252,37.9228 29.1240,37.9243 29.1236,37.9262 29.1228,37.9285 29.1216,37.9300
