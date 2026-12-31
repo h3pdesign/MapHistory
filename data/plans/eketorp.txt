@@ -1,0 +1,13 @@
+# Eketorp on Öland. Wall and houses as they were rebuilt on the excavated remains, after OpenStreetMap. Dates after
+# https://scispace.com/papers/the-weaving-of-a-tapestry-with-migration-period-elements-at-58q9g6vafd . The first fort was a smaller ring, about 57 metres wide, set here in the middle.
+# The houses of the Iron Age fort filled the ring more closely than those rebuilt today.
+# scripts/plans.py describes the columns: kind | rank | first year | last year | certainty | English | German | shape | notes
+g|9|300|399|~|-||circle:16.48618,56.295545,57
+w|0|300|399|~|First fort|Erste Burg|circle:16.48618,56.295545,57,51|A small ring, perhaps a refuge.|Ein kleiner Ring, vielleicht eine Fluchtburg.
+g|9|400||~|-||circle:16.48618,56.295545,89
+w|0|400|||Ring wall|Ringmauer|every:infrastructure;city_wall;20;16.4850,56.2950 16.4870,56.2950 16.4870,56.29605 16.4850,56.29605|About 80 metres across and some 5 metres high, of dry limestone.|Etwa 80 Meter im Durchmesser und rund 5 Meter hoch, aus trocken gesetztem Kalkstein.
+x|0|400|650|~|Houses of farmers|Bauernhäuser|every:building;*;10;16.4850,56.2950 16.4870,56.2950 16.4870,56.29605 16.4850,56.29605|Some fifty houses, with stables, stood along the wall and in a block in the middle.|Rund fünfzig Häuser mit Ställen standen an der Mauer und in einem Block in der Mitte.
+x|0|1170|1240|~|Houses of the Middle Ages|Häuser des Mittelalters|every:building;*;10;16.4850,56.2950 16.4870,56.2950 16.4870,56.29605 16.4850,56.29605|The fort was used again, perhaps by a garrison.|Die Burg wurde wieder benutzt, vielleicht von einer Besatzung.
+x|0|1978|||Rebuilt houses|Wiederaufgebaute Häuser|every:building;*;10;16.4850,56.2950 16.4870,56.2950 16.4870,56.29605 16.4850,56.29605|The whole fort was excavated from 1964 to 1974. Part of the houses were then built up again.|Die ganze Burg wurde von 1964 bis 1974 ausgegraben. Ein Teil der Häuser wurde danach wieder aufgebaut.
+h|1|||~|Offerdammen|Offerdammen|round:16.48692,56.29540 16.48695,56.29550 16.48705,56.29551 16.48715,56.29546 16.48720,56.29538 16.48712,56.29532 16.48700,56.29531 16.48694,56.29534|A pond in front of the wall.|Ein Teich vor der Mauer.
+j|0|||~|Eketorp|Eketorp|l:16.48640,56.29562

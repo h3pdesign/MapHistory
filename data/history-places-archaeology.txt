@@ -1,132 +1,354 @@
+ArcAbuHureyra 38.400 35.866 Abu Hureyra~Abu Hureyra
 ArcAcacus 10.42 24.83 Tadrart Acacus~Tadrart Acacus
+ArcAinBoucherit 5.650 36.201 Ain Boucherit, Sétif~Ain Boucherit, Sétif
 ArcAinGhazal 35.976 31.988 Ain Ghazal, Amman~Ain Ghasal, Amman
 ArcAlFaw 45.166 19.783 Qaryat al-Faw~Qaryat al-Faw
 ArcAlta 23.18 69.946 Alta~Alta
 ArcAltamira -4.119 43.377 Altamira~Altamira
+ArcAltynDepe 60.420 36.860 Altyn-Depe~Altyn-Depe
+ArcAmaravati 80.358 16.575 Amaravati~Amaravati
+ArcAnau 58.529 37.898 Anau~Anau
+ArcAnzick -110.652 45.985 Anzick, Montana~Anzick, Montana
 ArcAphrodisias 28.724 37.709 Aphrodisias~Aphrodisias
+ArcApolloCave 17.100 -27.750 Apollo 11 Cave~Apollo-11-Höhle
 ArcAreni 45.204 39.731 Areni-1 cave~Höhle Areni-1
+ArcArikamedu 79.821 11.899 Arikamedu, Puducherry~Arikamedu, Puducherry
 ArcArkaim 59.571 52.649 Arkaim~Arkaim
 ArcArslantepe 38.361 38.382 Arslantepe~Arslantepe
 ArcArzhan 93.65 52.05 Arzhan~Arschan
 ArcAsikli 34.23 38.349 Aşıklı Höyük~Aşıklı Höyük
+ArcAspero -77.741 -10.815 Áspero, Supe valley~Áspero, Supe-Tal
+ArcAttirampakkam 79.890 13.230 Attirampakkam~Attirampakkam
+ArcAztalan -88.862 43.065 Aztalan, Wisconsin~Aztalan, Wisconsin
+ArcBabEdhDhra 35.534 31.254 Bab edh-Dhra~Bab edh-Dhra
 ArcBamiyan 67.827 34.832 Bamiyan~Bamiyan
+ArcBanNonWat 102.269 15.274 Ban Non Wat~Ban Non Wat
 ArcBanditaccia 12.103 42.008 Banditaccia, Cerveteri~Banditaccia, Cerveteri
+ArcBanpo 109.047 34.273 Banpo, Xi’an~Banpo, Xi’an
 ArcBatOman 56.745 23.27 Bat~Bat
 ArcBegramHoard 69.32 35.0 Begram~Begram
+ArcBeidha 35.448 30.371 Beidha, near Petra~Beidha bei Petra
+ArcBerel 86.375 49.340 Berel, Kazakhstan~Berel, Kasachstan
+ArcBeycesultan 29.700 38.250 Beycesultan~Beycesultan
 ArcBhimbetka 77.613 22.938 Bhimbetka~Bhimbetka
 ArcBilzingsleben 11.068 51.283 Bilzingsleben~Bilzingsleben
 ArcBiskupin 17.745 52.789 Biskupin~Biskupin
 ArcBlombos 21.218 -34.414 Blombos Cave~Blombos-Höhle
+ArcBluefishCaves -140.750 67.150 Bluefish Caves, Yukon~Bluefish-Höhlen, Yukon
+ArcBoncukluTarla 41.830 37.530 Boncuklu Tarla~Boncuklu Tarla
+ArcBorderCave 31.988 -27.025 Border Cave~Border Cave
 ArcBorobudurTemple 110.2038 -7.6079 Borobudur~Borobudur
+ArcBosra 36.482 32.518 Bosra~Bosra
 ArcBotai 67.65 53.31 Botai~Botai
 ArcBoxgrove -0.71 50.87 Boxgrove~Boxgrove
+ArcBrewarrina 146.856 -29.957 Brewarrina, Australia~Brewarrina, Australien
+ArcBurzahom 74.867 34.170 Burzahom~Burzahom
+ArcButmir 18.317 43.823 Butmir, Sarajevo~Butmir, Sarajevo
+ArcButo 30.745 31.196 Buto, Tell el-Fara’in~Buto, Tell el-Fara’in
 ArcButrintColony 20.0204 39.7456 Butrint~Butrint
+ArcButuan 125.553 8.952 Butuan~Butuan
+ArcBylany 15.232 49.933 Bylany near Kutná Hora~Bylany bei Kutná Hora
+ArcCacaxtla -98.340 19.244 Cacaxtla~Cacaxtla
 ArcCahuachi -75.117 -14.818 Cahuachi~Cahuachi
+ArcCallaoCave 121.824 17.703 Callao Cave, Luzon~Callao-Höhle, Luzon
 ArcCapivara -42.55 -8.83 Serra da Capivara~Serra da Capivara
 ArcCarmel 34.966 32.671 Caves of Mount Carmel~Höhlen am Karmel
 ArcCasarabe -64.62 -14.99 Cotoca, Llanos de Mojos~Cotoca, Llanos de Mojos
 ArcCayonu 39.726 38.216 Çayönü~Çayönü
 ArcCerroSechin -78.259 -9.48 Cerro Sechín~Cerro Sechín
+ArcChapelleAuxSaints 1.727 44.988 La Chapelle-aux-Saints~La Chapelle-aux-Saints
+ArcChengtoushan 111.655 29.692 Chengtoushan, Hunan~Chengtoushan, Hunan
 ArcChinchorro -70.31 -18.49 Arica~Arica
 ArcChoirokoitia 33.343 34.797 Choirokoitia, Cyprus~Choirokoitia, Zypern
+ArcCoLoa 105.873 21.114 Co Loa~Co Loa
 ArcCoa -7.1 41.03 Côa valley~Côa-Tal
+ArcConimbriga -8.493 40.099 Conimbriga~Conimbriga
 ArcCosquer 5.45 43.203 Cosquer Cave~Cosquer-Höhle
+ArcCreswellCrags -1.193 53.263 Creswell Crags~Creswell Crags
+ArcCucuteni 26.880 47.300 Cucuteni~Cucuteni
 ArcCuevaManos -70.655 -47.156 Cueva de las Manos~Cueva de las Manos
+ArcCuicuilco -99.181 19.301 Cuicuilco, Mexico City~Cuicuilco, Mexiko-Stadt
+ArcDadan 37.914 26.654 Dadan, al-Ula~Dadan, al-Ula
 ArcDanebury -1.535 51.137 Danebury~Danebury
+ArcDidyma 27.256 37.385 Didyma~Didyma
 ArcDiepkloof 18.453 -32.387 Diepkloof Rock Shelter~Felsdach von Diepkloof
+ArcDjemila 5.737 36.320 Djémila (Cuicul)~Djémila (Cuicul)
 ArcDmanisi 44.34 41.336 Dmanisi~Dmanissi
 ArcDolniVestonice 16.654 48.884 Dolní Věstonice~Dolní Věstonice (Unterwisternitz)
 ArcDongSon 105.7981 19.7939 Đông Sơn~Đông Sơn
+ArcDougga 9.219 36.423 Dougga (Thugga)~Dougga (Thugga)
 ArcDrakensberg 29.4 -29.05 Drakensberg~Drakensberge
+ArcDunAonghasa -9.767 53.126 Dún Aonghasa, Inishmore~Dún Aonghasa, Inishmore
+ArcDurbiTakusheyi 7.882 12.946 Durbi Takusheyi~Durbi Takusheyi
+ArcEketorp 16.4862 56.2955 Eketorp, Öland~Eketorp, Öland
+ArcElArgar -1.918 37.247 El Argar~El Argar
+ArcEnserune 3.115 43.310 Ensérune~Ensérune
 ArcErebuni 44.538 40.1405 Erebuni, Yerevan~Erebuni, Jerewan
+ArcEtowah -84.808 34.125 Etowah, Georgia~Etowah, Georgia
+ArcFailaka 48.273 29.440 Failaka~Failaka
+ArcFishbourne -0.810 50.837 Fishbourne~Fishbourne
+ArcFolsom -104.070 36.880 Folsom, New Mexico~Folsom, New Mexico
+ArcFontDeGaume 1.026 44.936 Font-de-Gaume, Les Eyzies~Font-de-Gaume, Les Eyzies
 ArcGamzigrad 22.186 43.899 Gamzigrad (Felix Romuliana)~Gamzigrad (Felix Romuliana)
+ArcGanjDareh 47.476 34.272 Ganj Dareh~Gandsch Dareh
+ArcGarni 44.730 40.112 Garni~Garni
+ArcGault -97.666 30.903 Gault, Texas~Gault, Texas
 ArcGaya 128.256 35.725 Jisan-dong, Goryeong~Jisan-dong, Goryeong
+ArcGedi 40.017 -3.310 Gedi, Kenya~Gedi, Kenia
 ArcGla 23.182 38.484 Gla~Gla
+ArcGlanum 4.832 43.774 Glanum, Saint-Rémy~Glanum, Saint-Rémy
+ArcGlastonburyLake -2.727 51.165 Glastonbury Lake Village~Seedorf Glastonbury
 ArcGlauberg 9.007 50.306 Glauberg~Glauberg
+ArcGobero 9.496 16.915 Gobero~Gobero
 ArcGobustan 49.375 40.11 Gobustan~Gobustan
 ArcGonurDepe 62.038 38.214 Gonur Depe~Gonur Depe
 ArcGordionMound 32.0115 39.6556 Gordion~Gordion
+ArcGoreme 34.845 38.640 Göreme, Cappadocia~Göreme, Kappadokien
+ArcGournay 2.682 49.488 Gournay-sur-Aronde~Gournay-sur-Aronde
 ArcGuachimontones -103.836 20.695 Guachimontones, Teuchitlán~Guachimontones, Teuchitlán
 ArcGuila -96.3089 16.9753 Guilá Naquitz~Guilá Naquitz
 ArcHacilar 30.084 37.575 Hacılar~Hacılar
+ArcHadda 70.470 34.363 Hadda~Hadda
+ArcHaihun 115.935 29.033 Haihun tombs, Nanchang~Gräber von Haihun, Nanchang
 ArcHappisburgh 1.537 52.825 Happisburgh~Happisburgh
+ArcHastinapura 78.010 29.160 Hastinapura~Hastinapura
+ArcHauaFteah 22.051 32.899 Haua Fteah~Haua Fteah
 ArcHazor 35.568 33.018 Hazor~Hazor
 ArcHegraTombs 37.955 26.791 Hegra (Mada’in Salih)~Hegra (Mada’in Salih)
+ArcHerto 40.550 10.250 Herto, Middle Awash~Herto, Mittlerer Awash
+ArcHeuneburg 9.411 48.094 Heuneburg~Heuneburg
+ArcHierapolisPhrygia 29.126 37.926 Hierapolis, Pamukkale~Hierapolis, Pamukkale
 ArcHili 55.79 24.293 Hili, Al Ain~Hili, Al Ain
+ArcHjortspring 9.854 55.009 Hjortspring, Als~Hjortspring, Alsen
 ArcHochdorfKelt 9.0097 48.8886 Hochdorf an der Enz~Hochdorf an der Enz
 ArcHohleFels 9.755 48.379 Hohle Fels~Hohle Fels
+ArcHouseOfTaga 145.619 14.966 Tinian, Mariana Islands~Tinian, Marianen
 ArcHuacaPrieta -79.307 -7.924 Huaca Prieta~Huaca Prieta
+ArcIllerup 9.930 56.055 Illerup Ådal~Illerup Ådal
+ArcIngapirca -78.875 -2.545 Ingapirca~Ingapirca
+ArcIshango 29.600 -0.127 Ishango~Ishango
 ArcIssyk 77.44 43.36 Issyk~Issyk (Esik)
 ArcJebelIrhoud -8.873 31.855 Jebel Irhoud~Jebel Irhoud
+ArcJerash 35.891 32.281 Jerash (Gerasa)~Gerasch (Gerasa)
+ArcJerichoTower 35.444 31.871 Jericho, Tell es-Sultan~Jericho, Tell es-Sultan
+ArcJiahu 113.667 33.613 Jiahu~Jiahu
+ArcJinsha 104.012 30.682 Jinsha, Chengdu~Jinsha, Chengdu
 ArcJiroft 57.79 28.45 Konar Sandal, Jiroft~Konar Sandal, Dschiroft
+ArcJuukan 117.158 -22.618 Juukan Gorge~Juukan-Schlucht
+ArcJwalapuram 78.133 15.322 Jwalapuram~Jwalapuram
+ArcKabwe 28.427 -14.459 Kabwe (Broken Hill)~Kabwe (Broken Hill)
+ArcKalamboFalls 31.240 -8.597 Kalambo Falls~Kalambofälle
 ArcKapova 57.065 53.044 Shulgan-Tash (Kapova Cave)~Schulgan-Tasch (Kapowa-Höhle)
+ArcKarain 30.571 37.078 Karain cave~Karain-Höhle
 ArcKarampuang 119.65 -4.93 Leang Karampuang, Sulawesi~Leang Karampuang, Sulawesi
+ArcKaranis 30.903 29.518 Karanis, Fayum~Karanis, Fayum
+ArcKarmirBlur 44.451 40.154 Teishebaini, Yerevan~Teischebaini, Jerewan
 ArcKazanlakTomb 25.3993 42.6257 Kazanlak~Kasanlak
+ArcKeeladi 78.182 9.863 Keeladi~Keeladi
+ArcKerkenes 35.060 39.751 Kerkenes Dağ~Kerkenes Dağ
+ArcKeyMarco -81.728 25.959 Key Marco, Florida~Key Marco, Florida
 ArcKhorRori 54.434 17.039 Khor Rori~Khor Rori
+ArcKivik 14.234 55.682 Kivik~Kivik
 ArcKondoa 35.834 -4.724 Kondoa~Kondoa
 ArcKoobiFora 36.1872 3.9478 Koobi Fora~Koobi Fora
 ArcKostenki 39.05 51.39 Kostenki~Kostjonki
 ArcKotosh -76.279 -9.931 Kotosh~Kotosh
+ArcKourion 32.888 34.664 Kourion, Cyprus~Kourion, Zypern
 ArcKrapina 15.86 46.165 Krapina~Krapina
 ArcKrzemionki 21.5 50.967 Krzemionki~Krzemionki
 ArcKuelap -77.923 -6.418 Kuélap~Kuélap
+ArcKuhikugu -53.111 -12.558 Kuhikugu, Upper Xingu~Kuhikugu, oberer Xingu
 ArcKuk 144.33 -5.784 Kuk Swamp~Kuk-Sumpf
 ArcLaBastida -1.56 37.763 La Bastida, Totana~La Bastida, Totana
+ArcLaMarche 0.727 46.405 La Marche, Vienne~La Marche, Vienne
+ArcLaQuemada -102.821 22.457 La Quemada, Zacatecas~La Quemada, Zacatecas
+ArcLabraunda 27.820 37.419 Labraunda~Labraunda
 ArcLachish 34.849 31.565 Lachish~Lachisch
 ArcLaetoli 35.193 -3.224 Laetoli~Laetoli
+ArcLagoaSanta -43.900 -19.620 Lagoa Santa~Lagoa Santa
+ArcLajia 102.810 35.860 Lajia~Lajia
+ArcLantian 109.489 34.181 Gongwangling, Lantian~Gongwangling, Lantian
+ArcLeangTedongnge 119.672 -4.940 Leang Tedongnge, Sulawesi~Leang Tedongnge, Sulawesi
 ArcLefkandi 23.683 38.413 Lefkandi~Lefkandi
+ArcLeluh 163.020 5.332 Leluh, Kosrae~Leluh, Kosrae
 ArcLenggong 100.97 5.12 Lenggong valley~Lenggong-Tal
+ArcLeubingen 11.170 51.189 Leubingen~Leubingen
+ArcLindowMoss -2.271 53.325 Lindow Moss, Cheshire~Lindow Moss, Cheshire
+ArcLixus -6.110 35.200 Lixus, Larache~Lixus, Larache
 ArcLomekwi 35.8503 3.9108 Lomekwi~Lomekwi
+ArcLowerPecos -101.312 29.700 Lower Pecos Canyonlands~Schluchten am unteren Pecos
+ArcMagnesia 27.527 37.853 Magnesia on the Maeander~Magnesia am Mäander
+ArcMahasthangarh 89.343 24.961 Mahasthangarh~Mahasthangarh
 ArcMaidenCastle -2.468 50.695 Maiden Castle~Maiden Castle
+ArcMaikop 40.131 44.610 Maikop~Maikop
+ArcMalta 103.522 52.835 Mal’ta~Malta (Sibirien)
+ArcManching 11.525 48.709 Manching~Manching
+ArcMarajo -49.400 -0.800 Marajó Island~Insel Marajó
+ArcMarcahuamachuco -78.080 -7.790 Marcahuamachuco, Peru~Marcahuamachuco, Peru
+ArcMaribDam 45.340 15.427 Marib~Marib
+ArcMarlik 49.459 36.831 Marlik~Marlik
+ArcMarzabotto 11.204 44.335 Marzabotto~Marzabotto
+ArcMauer 8.803 49.350 Mauer near Heidelberg~Mauer bei Heidelberg
+ArcMeadowcroft -80.491 40.286 Meadowcroft Rockshelter~Felsdach Meadowcroft
 ArcMesAynak 69.305 34.265 Mes Aynak~Mes Aynak
 ArcMezhyrich 31.4033 49.6355 Mezhyrich~Meschyritsch
+ArcMezin 33.070 51.816 Mezin (Mizyn)~Mesin (Misyn)
+ArcMikulcice 17.050 48.806 Mikulčice~Mikulčice
+ArcMildenhall 0.486 52.373 Mildenhall, Suffolk~Mildenhall, Suffolk
+ArcMitla -96.360 16.927 Mitla~Mitla
+ArcMleiha 55.858 25.126 Mleiha, Sharjah~Mleiha, Schardscha
+ArcMontePrama 8.449 39.966 Mont’e Prama, Sardinia~Mont’e Prama, Sardinien
 ArcMonteVerde -73.204 -41.505 Monte Verde~Monte Verde
+ArcMorgantina 14.479 37.431 Morgantina~Morgantina
+ArcMoundville -87.632 33.005 Moundville, Alabama~Moundville, Alabama
 ArcMountSandel -6.66 55.115 Mount Sandel~Mount Sandel
+ArcMousa -1.182 59.995 Mousa, Shetland~Mousa, Shetland
+ArcMuaraJambi 103.667 -1.478 Muara Jambi, Sumatra~Muara Jambi, Sumatra
 ArcMurujuga 116.8 -20.6 Murujuga, Burrup Peninsula~Murujuga, Burrup-Halbinsel
+ArcMusawwarat 33.325 16.415 Musawwarat es-Sufra~Musawwarat es-Sufra
 ArcMySon 108.124 15.764 Mỹ Sơn~Mỹ Sơn
+ArcNagarjunakonda 79.243 16.522 Nagarjunakonda~Nagarjunakonda
 ArcNahalMishmar 35.36 31.38 Cave of the Treasure, Nahal Mishmar~Schatzhöhle, Nahal Mischmar
+ArcNariokotome 35.933 4.133 Nariokotome, Lake Turkana~Nariokotome, Turkana-See
+ArcNavan -6.719 54.345 Navan Fort, Armagh~Navan Fort, Armagh
+ArcNemea 22.711 37.809 Nemea~Nemea
 ArcNemrutDag 38.741 37.981 Nemrut Dağ~Nemrut Dağ
 ArcNiah 113.781 3.815 Niah Caves~Höhlen von Niah
+ArcNiuheliang 119.528 41.334 Niuheliang~Niuheliang
+ArcNiya 82.733 38.021 Niya, Taklamakan~Niya, Taklamakan
 ArcNuzi 44.255 35.302 Nuzi, Yorgan Tepe~Nuzi, Yorgan Tepe
 ArcOhalo 35.57 32.72 Ohalo II, Sea of Galilee~Ohalo II, See Genezareth
 ArcOhinga 34.326 -0.891 Thimlich Ohinga~Thimlich Ohinga
+ArcOlbiaPontica 31.902 46.692 Olbia on the Black Sea~Olbia am Schwarzen Meer
 ArcOlduvai 35.35 -2.99 Olduvai Gorge~Olduvai-Schlucht
+ArcOlorgesailie 36.446 -1.578 Olorgesailie~Olorgesailie
+ArcOlsenChubbuck -102.930 38.600 Olsen-Chubbuck, Colorado~Olsen-Chubbuck, Colorado
 ArcOmoValley 35.97 4.8 Lower Omo valley~Unteres Omo-Tal
 ArcOnega 35.99 61.68 Cape Besov Nos, Lake Onega~Kap Bessow Nos, Onegasee
+ArcOxyrhynchus 30.650 28.536 Oxyrhynchus, el-Bahnasa~Oxyrhynchos, el-Bahnasa
+ArcOzette -124.668 48.153 Ozette, Washington~Ozette, Washington
+ArcPageLadson -83.958 30.170 Page-Ladson, Aucilla River~Page-Ladson, Aucilla
+ArcPanagyurishte 24.180 42.505 Panagyurishte, Bulgaria~Panagjurischte, Bulgarien
 ArcPantalica 15.027 37.142 Pantalica~Pantalica
+ArcPanticapaeum 36.468 45.351 Panticapaeum, Kerch~Pantikapaion, Kertsch
+ArcPataliputra 85.183 25.598 Pataliputra, Patna~Pataliputra, Patna
 ArcPazyryk 88.07 50.74 Pazyryk~Pasyryk
+ArcPechMerle 1.644 44.507 Pech Merle~Pech Merle
+ArcPedraPintada -54.070 -2.020 Pedra Pintada, Monte Alegre~Pedra Pintada, Monte Alegre
+ArcPetralona 23.159 40.368 Petralona cave~Höhle von Petralona
+ArcPikillacta -71.718 -13.612 Pikillacta, near Cusco~Pikillacta bei Cusco
 ArcPileDwellings 9.227 47.725 Unteruhldingen, Lake Constance~Unteruhldingen, Bodensee
+ArcPincevent 2.894 48.369 Pincevent~Pincevent
+ArcPinnaclePoint 22.090 -34.208 Pinnacle Point~Pinnacle Point
 ArcPoemmelte 11.800 51.997 Pömmelte~Pömmelte
+ArcPorBajin 97.385 50.615 Por-Bajin~Por-Baschyn
 ArcPrambananTemple 110.4915 -7.752 Prambanan~Prambanan
+ArcPredmosti 17.440 49.470 Předmostí near Přerov~Předmostí bei Přerov
+ArcPriene 27.298 37.660 Priene~Priene
 ArcQalatBahrain 50.52 26.233 Qal’at al-Bahrain~Qal’at al-Bahrain
+ArcQatna 36.866 34.836 Qatna~Qatna
+ArcQustul 31.617 22.233 Qustul~Qustul
+ArcRakhigarhi 76.113 29.291 Rakhigarhi~Rakhigarhi
 ArcRealAlto -80.6536 -2.3653 Real Alto~Real Alto
 ArcRisingStar 27.7092 -26.0204 Rising Star Cave~Rising-Star-Höhle
+ArcRocAuxSorciers 0.877 46.705 Roc-aux-Sorciers, Angles-sur-l’Anglin~Roc-aux-Sorciers, Angles-sur-l’Anglin
+ArcRoiMata 168.234 -17.694 Chief Roi Mata’s Domain, Efate~Gebiet des Häuptlings Roi Mata, Efate
+ArcSaar 50.478 26.177 Saar, Bahrain~Saar, Bahrain
+ArcSabratha 12.485 32.805 Sabratha~Sabratha
+ArcSagalassos 30.519 37.678 Sagalassos~Sagalassos
 ArcSamaipata -63.819 -18.178 El Fuerte de Samaipata~El Fuerte de Samaipata
+ArcSamothrace 25.530 40.501 Samothrace~Samothrake
 ArcSangiran 110.84 -7.45 Sangiran~Sangiran
 ArcSantaAna -79.13 -4.63 Santa Ana-La Florida~Santa Ana-La Florida
 ArcSarazm 67.46 39.508 Sarazm~Sarasm
 ArcSchoeningen 10.99 52.135 Schöningen~Schöningen
+ArcSerpentMound -83.430 39.025 Serpent Mound, Ohio~Serpent Mound, Ohio
+ArcShabwa 47.018 15.369 Shabwa, Yemen~Schabwa, Jemen
+ArcShanga 41.068 -2.130 Shanga, Pate Island~Shanga, Insel Pate
 ArcShanidar 44.2433 36.8006 Shanidar Cave~Höhle von Shanidar
 ArcSialk 51.4022 33.9689 Tepe Sialk, Kashan~Tepe Sialk, Kaschan
+ArcSibudu 31.086 -29.523 Sibudu~Sibudu
+ArcSide 31.390 36.767 Side~Side
 ArcSigiriya 80.76 7.957 Sigiriya~Sigiriya
+ArcSilchester -1.083 51.357 Silchester (Calleva)~Silchester (Calleva)
+ArcSintashta 60.178 52.492 Sintashta~Sintaschta
+ArcSitioConte -80.520 8.380 El Caño and Sitio Conte~El Caño und Sitio Conte
+ArcSnettisham 0.503 52.879 Snettisham, Norfolk~Snettisham, Norfolk
 ArcSokhta 61.327 30.594 Shahr-e Sukhteh~Schahr-e Suchte
+ArcSolutre 4.719 46.299 Solutré, Burgundy~Solutré, Burgund
 ArcSriKsetra 95.29 18.81 Sri Ksetra~Sri Ksetra
+ArcStaffordshireHoard -1.908 52.655 Hammerwich, Staffordshire~Hammerwich, Staffordshire
+ArcStarcevo 20.713 44.810 Starčevo, Serbia~Starčevo, Serbien
+ArcSteinheim 9.278 48.967 Steinheim an der Murr~Steinheim an der Murr
+ArcStobi 21.974 41.551 Stobi~Stobi
 ArcSungir 40.505 56.176 Sungir~Sungir
+ArcSurkhKotal 68.567 36.050 Surkh Kotal~Surkh Kotal
 ArcSveshtari 26.766 43.745 Sveshtari~Sweschtari
+ArcSwartkrans 27.724 -26.017 Swartkrans, South Africa~Swartkrans, Südafrika
+ArcSzazhalombatta 18.912 47.330 Százhalombatta, Hungary~Százhalombatta, Ungarn
+ArcTabon 117.984 9.279 Tabon Cave, Palawan~Tabon-Höhle, Palawan
+ArcTaforalt -2.408 34.810 Taforalt, Morocco~Taforalt, Marokko
+ArcTalepakemalai 149.639 -1.572 Talepakemalai, Mussau~Talepakemalai, Mussau
+ArcTanais 39.335 47.269 Tanais~Tanais
 ArcTanbaly 75.535 43.803 Tanbaly~Tamgaly
 ArcTanum 11.34 58.701 Tanum~Tanum
+ArcTaosi 111.490 35.893 Taosi~Taosi
 ArcTarquiniaTombs 11.785 42.249 Tarquinia~Tarquinia
+ArcTartaria 23.414 45.934 Tărtăria~Tărtăria
 ArcTassili 9 25.5 Tassili n’Ajjer~Tassili n’Ajjer
+ArcTautavel 2.755 42.839 Tautavel, Arago cave~Tautavel, Höhle von Arago
+ArcTayma 38.544 27.629 Tayma~Tayma
+ArcTeleilatGhassul 35.600 31.800 Teleilat Ghassul~Teleilat Ghassul
 ArcTellBrak 41.0586 36.6678 Tell Brak~Tell Brak
+ArcTellHalaf 40.040 36.827 Tell Halaf~Tell Halaf
+ArcTellSawwan 43.900 34.117 Tell es-Sawwan~Tell es-Sawwan
+ArcTeouma 168.385 -17.788 Teouma, Efate~Teouma, Efate
+ArcTepeHissar 54.388 36.155 Tepe Hissar~Tepe Hissar
+ArcTermessos 30.465 36.982 Termessos~Termessos
+ArcTerraAmata 7.290 43.698 Terra Amata, Nice~Terra Amata, Nizza
+ArcTeshikTash 67.050 38.300 Teshik-Tash~Teschik-Tasch
 ArcTeyuna -73.925 11.038 Ciudad Perdida (Teyuna)~Ciudad Perdida (Teyuna)
+ArcThapsos 15.232 37.155 Thapsos, Magnisi~Thapsos, Magnisi
+ArcTianluoshan 121.380 30.023 Tianluoshan, Yuyao~Tianluoshan, Yuyao
+ArcTibes -66.622 18.043 Tibes, Puerto Rico~Tibes, Puerto Rico
 ArcTierradentro -76.034 2.582 Tierradentro~Tierradentro
+ArcTilcara -65.402 -23.587 Pucará de Tilcara~Pucará de Tilcara
+ArcTillyaTepe 65.789 36.700 Tillya Tepe~Tilla Tepe
+ArcTintagel -4.760 50.668 Tintagel, Cornwall~Tintagel, Cornwall
 ArcToumai 17.49 16.25 Toros-Menalla, Chad~Toros-Menalla, Tschad
+ArcTovstaMohyla 34.132 47.673 Tovsta Mohyla, Ukraine~Towsta Mohyla, Ukraine
+ArcTresZapotes -95.436 18.467 Tres Zapotes, Veracruz~Tres Zapotes, Veracruz
+ArcTrinil 111.358 -7.374 Trinil, Java~Trinil, Java
+ArcTrowulan 112.381 -7.558 Trowulan~Trowulan
 ArcTsodilo 21.733 -18.75 Tsodilo~Tsodilo
 ArcTurunuelo -6.0647 38.9492 Turuñuelo, Guareña~Turuñuelo, Guareña
 ArcTwyfelfontein 14.373 -20.596 Twyfelfontein~Twyfelfontein
 ArcUkok 87.55 49.32 Ukok plateau~Ukok-Hochebene
+ArcUmmAnNar 54.514 24.441 Umm an-Nar, Abu Dhabi~Umm an-Nar, Abu Dhabi
 ArcUpano -78.09 -2.13 Upano valley~Upano-Tal
+ArcUplistsikhe 44.208 41.967 Uplistsikhe, Georgia~Uplisziche, Georgien
+ArcVaison 5.072 44.240 Vaison-la-Romaine~Vaison-la-Romaine
 ArcValcamonica 10.347 46.027 Capo di Ponte, Val Camonica~Capo di Ponte, Val Camonica
+ArcVani 42.503 42.086 Vani, Colchis~Wani, Kolchis
+ArcVeii 12.402 42.024 Veii~Veji
 ArcVillaCasale 14.334 37.365 Villa Romana del Casale~Villa Romana del Casale
+ArcViminacium 21.216 44.737 Viminacium~Viminacium
+ArcVindija 16.071 46.299 Vindija cave~Vindija-Höhle
+ArcVrable 18.310 48.240 Vráble~Vráble
+ArcVucedol 19.058 45.332 Vučedol, Vukovar~Vučedol, Vukovar
+ArcVulci 11.630 42.419 Vulci~Vulci
+ArcWairauBar 174.065 -41.505 Wairau Bar~Wairau Bar
+ArcWariBateshwar 90.822 24.092 Wari-Bateshwar, Bangladesh~Wari-Bateshwar, Bangladesch
 ArcWillendorf 15.399 48.323 Willendorf~Willendorf
+ArcWindover -80.845 28.538 Windover, Florida~Windover, Florida
+ArcWonderwerk 23.555 -27.845 Wonderwerk Cave~Wonderwerk-Höhle
 ArcWritingOnStone -111.617 49.082 Writing-on-Stone (Áísínai’pi)~Writing-on-Stone (Áísínai’pi)
+ArcXanthos 29.319 36.357 Xanthos~Xanthos
+ArcXianrendong 117.177 28.738 Xianrendong Cave~Xianrendong-Höhle
+ArcXiaohe 88.672 40.336 Xiaohe cemetery~Friedhof Xiaohe
+ArcYanaRHS 135.420 70.720 Yana RHS~Jana RHS
+ArcYarkhoto 89.064 42.951 Jiaohe, Turfan~Jiaohe, Turfan
+ArcYeavering -2.117 55.567 Yeavering, Northumberland~Yeavering, Northumberland
+ArcZaraysk 38.871 54.759 Zaraysk~Saraisk
+ArcZavist 14.402 49.963 Závist, near Prague~Závist bei Prag
+ArcZhengzhouShang 113.683 34.752 Zhengzhou~Zhengzhou

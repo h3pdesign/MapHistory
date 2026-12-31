@@ -1,0 +1,35 @@
+# Dougga, the ancient Thugga. Outlines after OpenStreetMap, dates after https://whc.unesco.org/en/list/794 and the inscriptions of the buildings.
+# The ground of the town is simplified; most houses are not surveyed there.
+# scripts/plans.py describes the columns: kind | rank | first year | last year | certainty | English | German | shape | notes
+g|9|-200|1000|~|-||round:9.2166,36.4236 9.2172,36.4246 9.2181,36.4262 9.2196,36.4262 9.2207,36.4258 9.2212,36.4240 9.2211,36.4228 9.2215,36.4219 9.2205,36.4205 9.2190,36.4210 9.2172,36.4205 9.2167,36.4215
+n|0|-140|||Libyco-Punic mausoleum|Libysch-punisches Mausoleum|at:9.22018,36.42017|A tower tomb 21 metres high for Ateban. Its text in Punic and Libyan was the key to the Libyan script.|Ein 21 Meter hohes Turmgrab für Ateban. Sein Text auf Punisch und Libysch war der Schlüssel zur libyschen Schrift.
+t|0|166|||Capitol|Kapitol|at:9.21817,36.42280|A temple for Jupiter, Juno and Minerva, given by two citizens in 166 or 167.|Ein Tempel für Jupiter, Juno und Minerva, 166 oder 167 von zwei Bürgern gestiftet.
+a|1|14|||Forum|Forum|osm:منتدى
+t|2|180|||Temple of Mercury|Merkurtempel|at:9.21838,36.42293
+a|1|54|||Market|Markt|at:9.21851,36.42249
+s|0|168|||Theatre|Theater|at:9.22025,36.42371|Cut into the hill for about 3,500 people by Publius Marcius Quadratus, in 168 or 169.|Von Publius Marcius Quadratus 168 oder 169 für rund 3.500 Menschen in den Hang gebaut.
+t|0|195|||Temple of Saturn|Saturntempel|at:9.22047,36.42556|It stands over an older shrine of Baal Hammon and looks out over the valley.|Er steht über einem älteren Heiligtum des Baal Hammon und blickt über das Tal.
+t|0|222|||Temple of Juno Caelestis|Tempel der Juno Caelestis|at:9.21574,36.42281|A temple in a half circle of columns, for the goddess who was Tanit in Carthage.|Ein Tempel in einem Halbkreis aus Säulen für die Göttin, die in Karthago Tanit hieß.
+t|2|117|||Temple of Concordia|Concordiatempel|at:9.21905,36.42243
+t|2|117|||Temple of Frugifer and Liber Pater|Tempel des Frugifer und Liber Pater|at:9.21915,36.42227
+t|2|214|||Temple of Victory of Caracalla|Tempel der Victoria des Caracalla|at:9.21742,36.42203
+t|2|164|||Dar Lachheb temple|Tempel Dar Lachheb|at:9.21781,36.42182
+t|2|261|||Temple of Tellus|Tellustempel|at:9.21834,36.42222
+t|2|150|||Temple of Minerva|Minervatempel|at:9.21715,36.42564
+t|2|200||~|Temple of Pluto|Plutotempel|at:9.22074,36.42207
+m|1|260|||Licinian Baths|Licinische Thermen|at:9.21960,36.42367|Slaves carried wood and water through a tunnel that can still be walked.|Sklaven trugen Holz und Wasser durch einen Gang, der noch begehbar ist.
+m|2|250||~|Cyclops Baths|Zyklopenthermen|at:9.22024,36.42173|Named after a mosaic of three Cyclopes at the forge. The latrine beside it has twelve seats.|Benannt nach einem Mosaik mit drei Kyklopen in der Schmiede. Die Latrine daneben hat zwölf Sitze.
+m|2|230||~|Baths of Ain Doura|Thermen von Ain Doura|at:9.21717,36.42076
+t|3|200||~|Temple of Neptune|Neptuntempel|at:9.22074,36.42497
+x|3|250||~|House of Venus|Haus der Venus|at:9.21766,36.42199
+x|2|250||~|House of the Trefoil|Haus des Dreiblatts|at:9.21995,36.42147
+x|2|260||~|House of Dionysus and Ulysses|Haus des Dionysos und Odysseus|at:9.21854,36.42142|Its mosaic of Odysseus and the Sirens is now in the Bardo Museum in Tunis.|Sein Mosaik mit Odysseus und den Sirenen ist heute im Bardo-Museum in Tunis.
+x|3|250||~|House of the Gorgon|Haus der Gorgo|at:9.22028,36.42054
+f|1|205|||Arch of Septimius Severus|Bogen des Septimius Severus|at:9.22142,36.42185
+f|1|222|||Arch of Severus Alexander|Bogen des Severus Alexander|at:9.21686,36.42326
+s|1|225|||Circus|Circus|at:9.21562,36.42658|A race track on a natural terrace.|Eine Rennbahn auf einer natürlichen Terrasse.
+q|2|184||~|Cisterns of Ain Mizeb|Zisternen Ain Mizeb|at:9.21738,36.42500|Seven vaults held the water of an aqueduct.|Sieben Gewölbe fassten das Wasser einer Leitung.
+q|2|184||~|Cisterns of Ain el Hammam|Zisternen Ain el-Hammam|at:9.21652,36.42350
+t|2|400||~|Church of Victoria|Kirche der Victoria|at:9.22109,36.42510
+j|0|||~|Dougga (Thugga)|Dougga (Thugga)|l:9.21880,36.42420
+g|9|1001||~|-||round:9.2166,36.4236 9.2172,36.4246 9.2181,36.4262 9.2196,36.4262 9.2207,36.4258 9.2212,36.4240 9.2211,36.4228 9.2215,36.4219 9.2205,36.4205 9.2190,36.4210 9.2172,36.4205 9.2167,36.4215

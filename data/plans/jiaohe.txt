@@ -1,0 +1,15 @@
+# Jiaohe, also Yarkhoto, near Turfan. Edge of the plateau, streams and paths after OpenStreetMap, dates after https://whc.unesco.org/en/list/1442 and handbooks.
+# Streets and quarters are simplified after the paths of today, which follow them; the houses are not surveyed there.
+# scripts/plans.py describes the columns: kind | rank | first year | last year | certainty | English | German | shape | notes
+h|1||||Yarnaz valley|Yarnaz-Tal|streams:300;89.05,42.942 89.078,42.942 89.078,42.962 89.05,42.962
+g|9|-108|1383||-||osm:交河故城
+r|0|500|1383|~|Central avenue|Mittelallee|way:89.06190,42.95215 89.06400,42.95040 89.06570,42.94905 89.06660,42.94880 89.06760,42.94715,9|About 350 metres long and up to 10 metres wide, cut deep into the ground between high walls without doors.|Etwa 350 Meter lang und bis zu 10 Meter breit, tief in den Boden geschnitten zwischen hohen Wänden ohne Türen.
+t|0|500|1383|~|Great Buddhist temple|Großer buddhistischer Tempel|rect:89.06185,42.95220,88,59,40|The largest building, at the head of the avenue, with a shrine pillar in its court.|Der größte Bau am Kopf der Allee, mit einem Schreinpfeiler im Hof.
+t|0|500|1383|~|Forest of Stupas|Stupa-Wald|rect:89.06018,42.95520,85,85,45|A great stupa stood amid four fields of 25 small ones each, 101 in all.|Ein großer Stupa stand zwischen vier Feldern mit je 25 kleinen, zusammen 101.
+f|1|-108|1383|~|South gate|Südtor|l:89.06880,42.94690
+f|1|-108|1383|~|East gate|Osttor|l:89.06600,42.95050
+b|1|640|1383|~|Office quarter|Amtsviertel|l:89.06490,42.95130|Rooms around a sunken court. The Tang seated their first governor of the western lands here in 640.|Räume um einen versenkten Hof. Die Tang setzten hier 640 ihren ersten Statthalter für die westlichen Länder ein.
+n|2|-108|1383|~|Cemetery|Gräberfeld|l:89.05640,42.95700
+j|0|||~|Jiaohe|Jiaohe|l:89.06300,42.95360|Capital of the kingdom of Jushi, later a town of Gaochang, of the Tang and of the Uighurs. The cliffs up to 30 metres high served as its wall.|Hauptstadt des Reichs Jushi, später Stadt von Gaochang, der Tang und der Uiguren. Bis zu 30 Meter hohe Klippen dienten als Mauer.
+g|9|1384||~|-||osm:交河故城
+r|1|1384||~|Ruins|Ruinen|way:89.06190,42.95215 89.06400,42.95040 89.06570,42.94905 89.06660,42.94880 89.06760,42.94715,9

@@ -1,0 +1,12 @@
+# Pikillacta near Cusco. Walls after OpenStreetMap, dates and meaning after G. F. McEwan,
+# https://scispace.com/papers/pikillacta-the-wari-empire-in-cuzco-4p92gos55p . The walls are those that can still be traced; not all of the compound was ever finished.
+# scripts/plans.py describes the columns: kind | rank | first year | last year | certainty | English | German | shape | notes
+h|1||||Lake Huacarpay|Huacarpay-See|lake:-71.7217,-13.6193
+g|9|600|900|~|-||poly:-71.7195,-13.6086 -71.7179,-13.6081 -71.7134,-13.6122 -71.7165,-13.6158 -71.7170,-13.6164 -71.7212,-13.6132 -71.7213,-13.6108
+w|0|600|900||Walls of Pikillacta|Mauern von Pikillacta|every:infrastructure;*;8;-71.7196,-13.6084 -71.7178,-13.6079 -71.7131,-13.6122 -71.7170,-13.6166 -71.7215,-13.6130 -71.7216,-13.6108|Fieldstone walls, some still 12 metres high. Most rooms had no windows, and only a few had doors on the ground.|Mauern aus Feldstein, manche noch 12 Meter hoch. Die meisten Räume hatten keine Fenster, und nur wenige hatten Türen am Boden.
+x|0|600|900|~|Five hundred small rooms|Fünfhundert kleine Räume|poly:-71.7194,-13.6100 -71.7187,-13.6106 -71.7194,-13.6112 -71.7201,-13.6106|About 500 nearly equal rooms in rows. They were taken for storehouses, but hearths show that people stayed in some of them.|Rund 500 fast gleiche Räume in Reihen. Man hielt sie für Speicher, doch Feuerstellen zeigen, dass in einigen Menschen wohnten.
+a|1|600|900|~|Central court|Zentraler Hof|l:-71.71730,-13.61290
+r|2|600|900|~|Avenue between walls|Allee zwischen Mauern|l:-71.71760,-13.61400
+j|0|||~|Pikillacta|Pikillacta|l:-71.71650,-13.61080|The largest provincial centre of the Wari. Its Quechua name, Flea Town, is much younger.|Das größte Provinzzentrum der Wari. Der Quechua-Name, Flohstadt, ist viel jünger.
+g|9|901||~|-||poly:-71.7195,-13.6086 -71.7179,-13.6081 -71.7134,-13.6122 -71.7165,-13.6158 -71.7170,-13.6164 -71.7212,-13.6132 -71.7213,-13.6108
+w|1|901||~|Ruins of the walls|Ruinen der Mauern|every:infrastructure;*;8;-71.7196,-13.6084 -71.7178,-13.6079 -71.7131,-13.6122 -71.7170,-13.6166 -71.7215,-13.6130 -71.7216,-13.6108
