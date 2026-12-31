@@ -11,6 +11,10 @@ import {creature} from './biology/creature.js'
 import {layers,parts} from './biology/anatomy.js'
 import {beginnings,touches} from './biology/touchList.js'
 import {makers} from './biology/lifeModels.js'
+import {inner,sinew} from './biology/inner.js'
+import {makers as skinMakers} from './biology/skinBlock.js'
+import {skinModels,skinParts} from './biology/skinTexts.js'
+import {grain,hollow} from './biology/tissue.js'
 import {models as lifeList,organs,weeks} from './biology/lifeTexts.js'
 
 const read=path=>readFileSync(new URL(path,import.meta.url),'utf8')
@@ -163,18 +167,21 @@ test('study labels cover each structure, sections cross the trunk and joints ret
   }
 })
 
-test('brows and lashes lie on the face of both bodies, and the hair keeps no coarse brows',async()=>{
+test('the block of skin shows every part that it names',()=>{
+  const {group,marks}=skinMakers.skin(),box=new Box3().setFromObject(group)
+  assert.deepEqual(Object.keys(marks).sort(),Object.keys(skinParts).sort());assert.deepEqual(skinModels[0].parts,Object.keys(skinParts))
+  for(const [id,at] of Object.entries(marks))assert.ok(at.every(Number.isFinite)&&box.min.y<=at[1]&&at[1]<=box.max.y,id)
+  for(const [id,words] of Object.entries(skinParts))assert.ok(words.length===4&&words.every(s=>s.length>3),id)
+})
+
+test('muscles end in tendons, and the inside has its close looks, but not the skin and the organs of reproduction',async()=>{
   await MeshoptDecoder.ready
-  const {hairline,lashes}=await import('./biology/face.js')
-  const table=JSON.parse(read('../public/biology/body/index.json')).skin,bytes=readFileSync(new URL('../public/biology/body/skin.bin',import.meta.url)),mesh=id=>bodyMesh(bytes,table.find(([part])=>part===id))
-  const skin=mesh('skin'),[shift]=change(skin,'skin'),{position,normal}=skin.attributes
-  for(const way of [undefined,shift]){
-    const {root,tip}=lashes(position.array,normal.array,way).geometry.attributes
-    assert.ok(root.count>600&&[...root.array,...tip.array].every(Number.isFinite))
-    for(let i=0;i<root.count;i++)assert.ok(Math.hypot(root.getX(i)-tip.getX(i),root.getY(i)-tip.getY(i),root.getZ(i)-tip.getZ(i))<.012)
-  }
-  for(const id of ['hair','longhair']){
-    const g=mesh(id),before=g.index.count;hairline(g)
-    assert.ok(g.index.count<before&&g.index.count>before*.8,id)
+  for(const {id,layer} of parts)if(['skin','female','male'].includes(layer))assert.equal(inner(layer,id),'',id)
+  const bytes=readFileSync(new URL('../public/biology/body/muscles.bin',import.meta.url)),rows=JSON.parse(read('../public/biology/body/index.json')).muscles
+  for(const id of ['biceps','quadriceps','calf']){
+    const g=bodyMesh(bytes,rows.find(r=>r[0]===id));grain(g);sinew(g);hollow(g)
+    const cord=g.attributes.sinew.array;let tendon=0,flesh=0;for(const v of cord){assert.ok(v>=0&&v<=1,id);v>.6?tendon++:v<.2&&flesh++}
+    assert.ok(tendon>cord.length*.01&&flesh>cord.length*.5,`${id}: ${tendon} ${flesh} ${cord.length}`)
+    assert.ok(g.attributes.hollow.array.every(Number.isFinite),id)
   }
 })

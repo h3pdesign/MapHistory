@@ -85,8 +85,8 @@ export const sources=[
       ...rows.map(r=>entry([r[1],r[5]],both(bce(r[0]),[r[9],r[10]]),links.science+'?entry='+encodeURIComponent(r[0]+' '+r[1])))]
   }},
   {id:'biology',name:['Biology','Biologie'],async load(){
-    const [{animals},{layers,parts}]=await Promise.all([import('./biology/animals.js'),import('./biology/anatomy.js')])
-    return [...animals.map(a=>entry(a.name,a.what,links.biology+'?animal='+a.id,'animal tier')),...parts.map(p=>entry(p.name,both(['Human body','Menschlicher Körper'],layers.find(l=>l.id===p.layer).name),links.biology+'?organ='+p.id,'anatomy anatomie'))]
+    const [{animals},{layers,shown}]=await Promise.all([import('./biology/animals.js'),import('./biology/anatomy.js')])
+    return [...animals.map(a=>entry(a.name,a.what,links.biology+'?animal='+a.id,'animal tier')),...shown.map(p=>entry(p.name,both(['Human body','Menschlicher Körper'],layers.find(l=>l.id===p.layer).name),links.biology+'?organ='+p.id,'anatomy anatomie'))]
   }},
   {id:'chemistry',name:['Chemistry','Chemie'],async load(){
     const [{elements},{experiments}]=await Promise.all([import('./chemistry/elements.js'),import('./chemistry/labList.js')])

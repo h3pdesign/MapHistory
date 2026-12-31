@@ -2,15 +2,17 @@ import {modelSound} from '../modelSound.js'
 import {button,make,of,t} from './parts.js'
 import {models,organs,weeks} from './lifeTexts.js'
 
-// The models of the wing on the beginning of life on one stage: a row of names, numbers on the model, and a slider for days and weeks.
+// Models on one stage: a row of names, numbers on the model, and a slider for days and weeks. It opens with those of the wing on the beginning of life.
 const grown=weeks.slice(1)
 const size=([,cm,gram])=>t('about ','etwa ')+(cm<1?Math.round(cm*10)+' mm':cm+' cm')+(gram?', '+(gram<1000?gram+' g':(gram/1000).toLocaleString(t('en','de'))+' kg'):'')
 
-export function lifeModels({rests}){
+/** set: other models, their parts and the file that makes them, as lifeTexts.js and lifeModels.js give them. */
+export function lifeModels({rests,set={models,organs,load:()=>import('./lifeModels.js')}}){
+  const {models,organs}=set
   const host=make('div','bioStage'),wait=make('p','bioWait',t('The model is being made …','Das Modell wird gebaut …')),dots=make('div','lifeDots'),card=make('div','bioCard'),list=make('div','lifeNames'),slide=make('label','lifeSlide'),range=Object.assign(make('input'),{type:'range',min:0,step:1}),shown=make('output')
   slide.append(make('span'),range,shown);card.setAttribute('role','status');card.style.setProperty('--own','#c98078')
   const tabs=models.map(m=>button('',()=>open(m.id),of(m.name))),keys=make('div','lifeTabs',modelSound('life',()=>own?.id),tabs)
-  const el=make('div','lifeModels',keys,make('div','bioShow',host,dots,slide),make('div','lifeSide',card,list))
+  const el=make('div','lifeModels',models.length>1&&keys,make('div','bioShow',host,dots,slide),make('div','lifeSide',card,list))
   let own,step=0,part='',room,T,makers,ended=false,asked=0,marks=[];const made=new Map
   const steps=()=>own.weeks?grown:own.steps
   function tell(){
@@ -68,7 +70,7 @@ export function lifeModels({rests}){
     if(!entry.isIntersecting)return
     near.disconnect();host.append(wait)
     try{
-      const [three,{space},code]=await Promise.all([import('three'),import('./space.js'),import('./lifeModels.js')])
+      const [three,{space},code]=await Promise.all([import('three'),import('./space.js'),set.load()])
       if(ended)return
       T=three;makers=code.makers;room=space(host,{label:t('Model of organs and cells','Modell von Organen und Zellen'),rests,floor:false})
       room.canvas.addEventListener('pointerdown',()=>room.free(true),{once:true});room.controls.addEventListener('change',place);fits.observe(host)

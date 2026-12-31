@@ -8,7 +8,7 @@ import {animals} from './biology/animals.js'
 import {animalPage,animalsWing} from './biology/animalsWing.js'
 import {bodyWing} from './biology/bodyWing.js'
 import {lifeWing} from './biology/lifeWing.js'
-import {parts} from './biology/anatomy.js'
+import {shown as parts} from './biology/anatomy.js'
 import {button,make,of,plain,t} from './biology/parts.js'
 import './biology.css'
 

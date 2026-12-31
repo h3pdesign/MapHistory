@@ -131,8 +131,10 @@ export const forms=[{id:'woman',layer:'female',name:['Woman','Frau'],text:['A wi
   {id:'man',layer:'male',name:['Man','Mann'],text:['A higher, narrower pelvis with a steep arch, broader shoulders, and a skull with stronger brows. These are averages: many women and men lie in between.','Ein höheres, engeres Becken mit steilem Bogen, breitere Schultern und ein Schädel mit stärkeren Brauen. Das sind Durchschnitte: Viele Frauen und Männer liegen dazwischen.']}]
 /** Parts that only one of the two bodies has, beside its organs. */
 export const only={breasts:'woman'}
-/** Parts that are seen only on the closed skin, and on which body. */
+/** Parts of the closed figure, and on which body. The museum no longer shows it: the skin is only a glass outline round the inside. */
 export const closed={hair:'man',outer:'man',longhair:'woman'}
+/** The parts that visitors find in the lists and in the search. */
+export const shown=parts.filter(p=>!closed[p.id])
 export const credit={name:'BodyParts3D, © The Database Center for Life Science',licence:'CC BY-SA 2.1 JP',href:'https://creativecommons.org/licenses/by-sa/2.1/jp/deed.en',source:'https://doi.org/10.18908/lsdba.nbdc00837-000'}
 
 // Anterior study views use the dissection layer, separate from the external skin.

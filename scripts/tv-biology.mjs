@@ -53,7 +53,7 @@ async function body(out,save){
     let from=0
     for(const row of table[id]){
       const [part]=row
-      if((closed[part]||only[part]||form)!==form)continue
+      if(closed[part]||(only[part]||form)!==form)continue
       const g=bodyMesh(bytes,row),at=g.attributes.position.array,index=g.index.array,n=at.length/3,count=index.length
       // Muscles have the way of their fibres in place of a colour.
       const normal=id==='skin'?g.attributes.normal.array:undefined
