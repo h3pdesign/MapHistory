@@ -781,6 +781,18 @@ export function historyLayer(el,camera,draw,journeys,clear,routes){
     links.append(open)
     p.before(links)
   }
+  // The castles in 3D at which an event happened.
+  async function castles(section,p,row){
+    const {castlesOf}=await import('./castleNear.js'),found=await castlesOf(row)
+    if(!found.length||!section.isConnected||section.querySelector('h2')?.textContent!==title(row))return
+    const links=Object.assign(make('div'),{className:'battleLinks'})
+    for(const c of found){
+      const a=Object.assign(make('a'),{href:c.link})
+      a.append(createElement(Rotate3d),found.length>1?t(...c.name):t('See the place in 3D','Den Ort in 3D ansehen'))
+      links.append(a)
+    }
+    p.before(links)
+  }
   // The machines among the events on steam engine, diesel engine and rockets.
   async function original(section,p,row){
     const machines=(await (await fetch('./specials/specials.json',{cache:'no-cache'})).json()).flatMap(s=>s.at(-1))
@@ -854,6 +866,7 @@ export function historyLayer(el,camera,draw,journeys,clear,routes){
       if(engine&&!section.closest('.specialPage'))special(p,engine.id,Cog,'See it at work','Maschine in Bewegung')
       if(/[ŧđř]/.test(row[2])&&!section.closest('.specialPage'))original(section,p,row)
       if(row[2].includes('ŏ'))moonFlight(section,p,row)
+      if(/[ãúïYVE6I]/.test(row[2]))castles(section,p,row).catch(console.warn)
       if(row[2].includes('ś')){
         const links=Object.assign(make('div'),{className:'battleLinks'}),a=Object.assign(make('a'),{href:'#science?entry='+encodeURIComponent(row[0]+' '+row[9])})
         a.append(createElement(FlaskConical),t('In the science section','Im Bereich Wissenschaft'))
