@@ -106,38 +106,38 @@ export const steamers={
     k.tube([[1.45,y+.25,0],[1.85,y+.42,0],[2,y+.8,0],[2,y+1.1,0]],[.24,.24,.22,.21],black,{n:18});k.vase([[y+.9,.21],[4.15,.19],[4.15,.25],[4.22,.25],[4.22,.16],[4,.15]],black,[2,0,0])
     k.vase([[y+R-.05,.12],[y+R+.18,.12],[y+R+.2,.02]],brass,[0,0,0],16);k.box([-1.75,y-.55,0],[.06,.5,.6],iron);k.bar([-1.63,y+.1,0],[-1.75,y+.1,0],.2,iron)
     // Tender: a wooden cart with an iron water butt
-    const m=-3.35;for(const x of [.55,-.55])k.wheelset(m+x,.38,{spokes:8,tone:wheels,rim:dull})
-    k.box([m,.86,0],[2.5,.16,1.3],wood);for(const s of flip){k.box([m,1.12,s*.72],[2.4,.36,.05],wood);k.box([m,.7,s*.86],[2,.12,.08],wood)}k.box([m-1.2,1.12,0],[.05,.36,1.44],wood);k.box([m+1.2,1.05,0],[.05,.24,1.44],wood)
-    k.turned([[-.75,.01],[-.75,.42],[.75,.42],[.75,.01]],iron,{n:28,centre:[m-.35,1.36,0]});k.heap(m+.45,m+1.15,.6,.98,.3)
+    const m=-4.05;for(const x of [.8,-.8])k.wheelset(m+x,.38,{spokes:8,tone:wheels,rim:dull})
+    k.box([m,.86,0],[3.6,.16,1.3],wood);for(const s of flip){k.box([m,1.12,s*.72],[3.5,.36,.05],wood);k.box([m,.7,s*.86],[2.8,.12,.08],wood)}k.box([m-1.76,1.12,0],[.05,.36,1.44],wood);k.box([m+1.76,1.05,0],[.05,.24,1.44],wood)
+    k.turned([[-.75,.01],[-.75,.42],[.75,.42],[.75,.01]],iron,{n:28,centre:[m-.35,1.36,0]});k.heap(m+.6,m+1.7,.6,.98,.3)
     Object.assign(k.steam,{chimneys:[[2,4.22,.19]],valve:[0,y+R+.2,0],driver:r})
-    k.track(-5.1,2.8,{gap:.9})
+    k.track(-6.5,2.8,{gap:.9})
   },
   adler(k){
     const green=paint('#1f4a33'),yellow=paint('#c99a35'),b={y:1.52,r:.5,front:1.55,smoke:1.0,back:-1.0,end:-1.65,R:.5}
-    k.wheelset(0,.686,{spokes:16,tone:red,rim:dull});for(const x of [1.32,-1.32])k.wheelset(x,.457,{spokes:12,tone:red,rim:dull})
+    k.wheelset(0,.686,{spokes:16,tone:red,rim:dull});for(const x of [1.14,-1.14])k.wheelset(x,.457,{spokes:12,tone:red,rim:dull})
     // Outside frame of wood between iron plates
-    for(const s of flip){k.box([0,.98,s*.98],[4.5,.17,.1],yellow);for(const x of [0,1.32,-1.32]){k.sheet([[x-.12,.9],[x+.12,.9],[x+.1,(x?.457:.686)-.12],[x-.1,(x?.457:.686)-.12]],s*.98,.09,yellow);k.bar([x-.4,1.12,s*.98],[x+.4,1.12,s*.98],.03,black,.03,6)}k.box([.2,1.1,s*.84],[4,.03,.4],wood)}
-    for(const x of [2.2,-2.2])k.box([x,.98,0],[.16,.26,2.25],yellow)
-    for(const s of flip)for(const e of flip)k.turned([[0,.14],[.32*e,.17],[.36*e,.01]],['#4a2c1c','leather'],{n:16,centre:[2.26*e,.98,s*.78]})
+    for(const s of flip){k.box([0,.98,s*.98],[4,.17,.1],yellow);for(const x of [0,1.14,-1.14]){k.sheet([[x-.12,.9],[x+.12,.9],[x+.1,(x?.457:.686)-.12],[x-.1,(x?.457:.686)-.12]],s*.98,.09,yellow);k.bar([x-.4,1.12,s*.98],[x+.4,1.12,s*.98],.03,black,.03,6)}k.box([.2,1.1,s*.84],[3.6,.03,.4],wood)}
+    for(const x of [1.95,-1.95])k.box([x,.98,0],[.16,.26,2.25],yellow)
+    for(const s of flip)for(const e of flip)k.turned([[0,.14],[.32*e,.17],[.36*e,.01]],['#4a2c1c','leather'],{n:16,centre:[2*e,.98,s*.78]})
     k.boiler({...b,style:'round',bands:4,tone:green,band:brass,box:black,low:.75})
     k.box([1.28,b.y-.55,0],[.55,.35,.9],black)
     k.chimney(1.28,b.y+.45,3.85,.2,black,'cap',brass);k.vase([[b.y+.35,.46],[b.y+.55,.42],[b.y+.95,.3],[b.y+1.05,.1],[b.y+1.07,.01]],brass,[-1.35,0,0]);k.vase([[b.y+.4,.2],[b.y+.75,.18],[b.y+.86,.02]],brass,[.4,0,0])
     // The driver stood in the open behind the firebox.
-    k.box([-1.95,1.12,0],[.6,.05,1.9],wood);for(const s of flip){k.bar([-2.2,1.12,s*.92],[-2.2,2.05,s*.92],.02,steel);k.bar([-1.65,1.12,s*.92],[-1.65,2.05,s*.92],.02,steel);k.bar([-1.65,2.05,s*.92],[-2.2,2.05,s*.92],.02,steel)}
-    const m=-4.1;for(const x of [.8,-.8])k.wheelset(m+x,.457,{spokes:12,tone:red,rim:dull})
-    for(const s of flip){k.box([m,.9,s*.98],[3,.16,.1],yellow);for(const x of [.8,-.8])k.box([m+x,.6,s*.98],[.22,.45,.1],yellow)}
-    k.box([m,1.02,0],[3,.06,2],wood);k.pad([m-.35,1.45,0],[2.2,.8,1.9],green,[],.12);k.box([m-.35,1.82,0],[2.24,.05,1.95],black);for(const s of flip)k.box([m+1.05,1.35,s*.93],[.7,.6,.05],green);k.heap(m+.72,m+1.4,.88,1.1,.45)
-    for(const s of flip)k.turned([[0,.14],[-.32,.17],[-.36,.01]],['#4a2c1c','leather'],{n:16,centre:[m-1.5,.98,s*.78]})
+    k.box([-1.72,1.12,0],[.6,.05,1.9],wood);for(const s of flip){k.bar([-1.97,1.12,s*.92],[-1.97,2.05,s*.92],.02,steel);k.bar([-1.48,1.12,s*.92],[-1.48,2.05,s*.92],.02,steel);k.bar([-1.48,2.05,s*.92],[-1.97,2.05,s*.92],.02,steel)}
+    const m=-3.6;for(const x of [.72,-.72])k.wheelset(m+x,.457,{spokes:12,tone:red,rim:dull})
+    for(const s of flip){k.box([m,.9,s*.98],[2.7,.16,.1],yellow);for(const x of [.72,-.72])k.box([m+x,.6,s*.98],[.22,.45,.1],yellow)}
+    k.box([m,1.02,0],[2.7,.06,2],wood);k.pad([m-.28,1.45,0],[2.05,.8,1.9],green,[],.12);k.box([m-.28,1.82,0],[2.09,.05,1.95],black);for(const s of flip)k.box([m+1.0,1.35,s*.93],[.7,.6,.05],green);k.heap(m+.72,m+1.3,.88,1.1,.45)
+    for(const s of flip)k.turned([[0,.14],[-.32,.17],[-.36,.01]],['#4a2c1c','leather'],{n:16,centre:[m-1.35,.98,s*.78]})
     Object.assign(k.steam,{valve:[.4,b.y+.86,0],whistle:[-1.35,b.y+1.07,0],driver:.686})
     k.track(-6.4,3.2,{gap:.85})
   },
   crampton(k){
-    const green=paint('#23573a'),b={y:1.58,r:.62,front:4.35,smoke:3.55,back:.95,end:.25,R:.62}
-    steam(k,{unit:{at:[0],r:1.05,c:.275,cyl:{x:2.75,y:1.05,r:.24,l:.72,z:1.14,rod:1.7},gear:false,spokes:20,chest:'slide',tone:green},lead:{at:[4.3,2.65],r:.62,spokes:12,outside:true},boiler:{...b,box:green,band:brass,bands:4,low:.7},
-      chimney:{x:3.95,top:3.95,r:.23,look:[black,'cap',copper]},domes:[[1.6,.62,.3,'round',brass]],tones:{main:green,frame:black,wheels:green},board:{y:1.42,w:1.25,inner:.6,parts:[[.98,4.5]],edge:.16,tone:green},buffers:4.95,beam:red,pipes:false,whistle:.6,
+    const green=paint('#23573a'),b={y:1.58,r:.62,front:4.75,smoke:3.95,back:.95,end:.25,R:.62}
+    steam(k,{unit:{at:[0],r:1.05,c:.275,cyl:{x:2.75,y:1.05,r:.24,l:.72,z:1.14,rod:1.7},gear:false,spokes:20,chest:'slide',tone:green},lead:{at:[4.89,2.95],r:.62,spokes:12,outside:true},boiler:{...b,box:green,band:brass,bands:4,low:.7},
+      chimney:{x:4.35,top:3.95,r:.23,look:[black,'cap',copper]},domes:[[1.6,.62,.3,'round',brass]],tones:{main:green,frame:black,wheels:green},board:{y:1.42,w:1.25,inner:.6,parts:[[.98,5.0]],edge:.16,tone:green},buffers:5.45,beam:red,pipes:false,whistle:.6,
       tender:{x1:-1.75,x0:-6.2,y1:2.05,w:1.2,r:.6,axles:[1.2,-1.2],coal:.45}})
     splashers(k,[0],1.05,1.45,green,brass,k.across,.24)
-    for(const s of flip){k.box([1.8,.98,s*1.02],[6.2,.24,.05],green);k.sheet([[-1.35,1.42],[-.2,1.42],[-.2,2.35],[-.7,2.35],[-1.1,1.9],[-1.35,1.9]],s*1.16,.03,green)}
+    for(const s of flip){k.box([2.05,.98,s*1.02],[6.7,.24,.05],green);k.sheet([[-1.35,1.42],[-.2,1.42],[-.2,2.35],[-.7,2.35],[-1.1,1.9],[-1.35,1.9]],s*1.16,.03,green)}
     k.box([-.8,1.4,0],[1.3,.06,2.3],wood);k.box([.2,2.55,0],[.03,.75,1.7],green);for(const s of flip)k.turned([[0,.17],[.012,.17]],glass,{n:18,centre:[.22,2.66,s*.5]})
     k.track(-7.2,6)
   },
@@ -157,10 +157,10 @@ export const steamers={
   },
   stirling(k){
     const green=paint('#2f6b3b'),dark=paint('#16331f'),b={y:2.2,r:.6,front:4.7,smoke:3.9,back:.72,end:-.8,R:.62}
-    steam(k,{unit:{at:[0],r:1.232,c:.355,cyl:{x:3.55,y:1.12,r:.3,l:.85,z:1.1},gear:false,spokes:22,tone:green,chest:'none'},lead:{at:[4.5,2.55],r:.6,spokes:12},trail:{at:[-2.45],r:.62,spokes:12},boiler:{...b,tone:green,box:black,band:black,bands:3,door:'dome',low:1.1},
-      chimney:{x:4.35,top:4.05,r:.23,look:[black,'cap']},domes:[],tones:{main:green,frame:dark,wheels:green,line:white},board:{y:1.35,w:1.18,inner:.6,x0:-3.3,x1:5.15,edge:.1,tone:dark},buffers:5.35,
+    steam(k,{unit:{at:[0],r:1.232,c:.355,cyl:{x:3.55,y:1.12,r:.27,l:.85,z:.97},gear:false,spokes:22,tone:green,chest:'none'},lead:{at:[4.5,2.55],r:.6,spokes:12},trail:{at:[-2.45],r:.62,spokes:12},boiler:{...b,tone:green,box:black,band:black,bands:3,door:'dome',low:1.1},
+      chimney:{x:4.35,top:4.05,r:.23,look:[black,'cap']},domes:[],tones:{main:green,frame:dark,wheels:green,line:white},board:{y:1.35,w:1.17,inner:.6,x0:-3.3,x1:5.15,edge:.1,tone:dark},buffers:5.35,
       cab:{x0:-2.35,x1:-.85,y0:1.35,y1:3.2,w:1.15,rise:.28,windows:[[-1.45,2.65,.55,.6]],notch:.5,round:0},pipes:false,lamps:[[5.05,1.62,.85,.1]],
-      tender:{x1:-3.55,x0:-9.2,y1:2.1,w:1.2,r:.6,axles:[2,0,-2],coal:.5,line:white}})
+      tender:{x1:-3.55,x0:-8.97,y1:2.1,w:1.2,r:.6,axles:[2,0,-2],coal:.5,line:white}})
     lined(k,b,[2.85,1.8],white);splashers(k,[0],1.232,1.35,green,brass,k.across+.02,.26);splashers(k,[-2.45],.62,1.35,green)
     // Openings in the great splasher
     for(const s of flip)for(let i=0;i<9;i++){const a=.35+i*(Math.PI-.7)/8;k.at([Math.cos(a)*1.02,1.232+Math.sin(a)*1.02,s*(k.across+.155)],[0,0,a],()=>k.box([0,0,0],[.26,.1,.012],black))}
@@ -170,10 +170,10 @@ export const steamers={
   t3(k){
     const green=paint('#2b4d36'),b={y:1.95,r:.58,front:2.95,smoke:2.2,back:-.35,end:-1.45,R:.58}
     steam(k,{unit:{at:[1.5,0,-1.5],r:.55,c:.275,main:1,cyl:{x:2.75,y:.62,r:.2,l:.68,z:1.13},spokes:10,chest:'slide',wide:.13,gear:false},boiler:{...b,tone:green,band:green,box:black,low:1.05},chimney:{x:2.55,top:3.85,r:.17,look:[black,'cap']},domes:[[1.05,.75,.3,'round',green],[.1,.42,.2,'flat',green]],
-      tones:{main:green,frame:black,wheels:red,roof:black},cab:{x0:-3.05,x1:-1.4,y0:1.2,y1:2.95,w:1.32,rise:.22,windows:[[-2.05,2.45,.55,.55]],open:false},board:{y:1.22,w:1.32,inner:.5,x0:-1.4,x1:3.3,tone:red},buffers:3.6,sand:.1,whistle:-1,lamps:[[3.45,1.42,.9,.12],[3.2,2.85,0,.13]],frame:false})
+      tones:{main:green,frame:black,wheels:red,roof:black},cab:{x0:-3.05,x1:-1.4,y0:1.2,y1:2.95,w:1.32,rise:.22,windows:[[-2.05,2.45,.55,.55]],open:false},board:{y:1.22,w:1.32,inner:.5,x0:-1.4,x1:3.3,tone:red},buffers:3.48,sand:.1,whistle:-1,lamps:[[3.45,1.42,.9,.12],[3.2,2.85,0,.13]],frame:false})
     // Water tanks at the sides, coal behind, buffers there as well
     for(const s of flip)k.pad([-.35,1.62,s*1.08],[2.05,.78,.44],green,[],.03)
-    k.box([-3.35,1.75,0],[.6,1.1,2.5],green);k.heap(-3.62,-3.08,1.1,2.25,.3);k.buffers(-3.75,-1);for(const s of flip)k.box([-.2,.85,s*.5],[7.3,.4,.04],black)
+    k.box([-3.35,1.75,0],[.6,1.1,2.5],green);k.heap(-3.62,-3.08,1.1,2.25,.3);k.buffers(-3.63,-1);for(const s of flip)k.box([-.2,.85,s*.5],[7.3,.4,.04],black)
     k.vase([[0,.1],[.45,.1],[.47,.01]],brass,[-.75,b.y+.55,0],14);k.track(-4.9,4.7)
   },
   darjeeling(k){
@@ -188,16 +188,16 @@ export const steamers={
   },
   p8(k){
     const b={y:2.75,r:.8,front:6.15,smoke:4.65,back:-1.25,end:-3.15,R:.8}
-    steam(k,{unit:{at:[1.85,-.05,-2.29],r:.875,c:.315,main:0,cyl:{x:4.96,y:.95,r:.32,l:.9,z:1.13},spokes:15},lead:{at:[6.06,3.86],r:.5},boiler:{...b,style:'belpaire',low:1.5},chimney:{x:5.45,top:4.5,r:.24,look:[black,'cap']},domes:[[3.35,.62,.36,'round'],[1.5,.55,.32,'round'],[.05,.42,.3,'flat']],sand:1.5,pump:[4.15,1],
-      cab:{x0:-4.45,x1:-3.1,y0:1.6,y1:3.45,w:1.45,rise:.42,windows:[[-3.55,2.85,.42,.75],[-4.05,2.85,.42,.75]]},board:{y:1.95,w:1.42,parts:[[-3.1,4.3],[4.3,6.35,1.62]]},buffers:6.65,lamps:[[6.5,1.52,.88],[6.1,4,0]],shields:'small',steamPipes:true,whistle:-1.6,
-      tender:{x1:-4.75,x0:-11.4,y1:2.75,pairs:[[1.85,[.88,-.88]],[-1.85,[.88,-.88]]]}})
+    steam(k,{unit:{at:[2.29,0,-2.29],r:.875,c:.315,main:0,cyl:{x:4.96,y:.95,r:.32,l:.9,z:1.13},spokes:15},lead:{at:[6.06,3.86],r:.5},boiler:{...b,style:'belpaire',low:1.5},chimney:{x:5.45,top:4.5,r:.24,look:[black,'cap']},domes:[[3.35,.62,.36,'round'],[1.5,.55,.32,'round'],[.05,.42,.3,'flat']],sand:1.5,pump:[4.15,1],
+      cab:{x0:-4.45,x1:-3.1,y0:1.6,y1:3.45,w:1.45,rise:.42,windows:[[-3.55,2.85,.42,.75],[-4.05,2.85,.42,.75]]},board:{y:1.95,w:1.42,parts:[[-3.1,4.3],[4.3,6.15,1.62]]},buffers:6.25,lamps:[[6.2,1.52,.88],[6.1,4,0]],shields:'small',steamPipes:true,whistle:-1.6,
+      tender:{x1:-4.75,x0:-11.1,y1:2.75,pairs:[[1.85,[.88,-.88]],[-1.85,[.88,-.88]]]}})
     k.track(-12.6,7.9)
   },
   s36(k){
     const green=paint('#234b34'),b={y:2.85,r:.86,front:6.7,smoke:4.9,back:-1.6,end:-3.6,R:.86}
-    steam(k,{unit:{at:[2,0,-2],r:.935,c:.335,main:1,cyl:{x:4.75,y:.98,r:.33,l:.95,z:1.13},spokes:16},lead:{at:[5.85,3.65],r:.475},trail:{at:[-5.2],r:.6,outside:true},boiler:{...b,tone:green,band:brass,box:black,door:'dome',low:1.5},chimney:{x:5.75,top:4.55,r:.27,look:[black,'cap',brass]},domes:[[3.05,.6,.4,'round',green],[.75,.5,.34,'flat',green]],sand:.75,pump:[2,-1],
+    steam(k,{unit:{at:[2.08,0,-2.08],r:.935,c:.335,main:1,cyl:{x:4.95,y:.98,r:.33,l:.95,z:1.13},spokes:16},lead:{at:[6.05,3.85],r:.475},trail:{at:[-5.33],r:.6,outside:true},boiler:{...b,tone:green,band:brass,box:black,door:'dome',low:1.5},chimney:{x:5.75,top:4.55,r:.27,look:[black,'cap',brass]},domes:[[3.05,.6,.4,'round',green],[.75,.5,.34,'flat',green]],sand:.75,pump:[2,-1],
       tones:{main:green,frame:black,wheels:red,cab:green,roof:black,line:brass},cab:{x0:-5.15,x1:-3.55,y0:1.65,y1:3.5,w:1.48,rise:.42,windows:[[-4.05,2.9,.5,.75],[-4.65,2.9,.5,.75]]},board:{y:2.02,w:1.45,parts:[[-3.55,6.05]]},buffers:7.15,lamps:[[7,1.55,.88],[6.75,4.05,0]],steamPipes:true,whistle:-2,
-      tender:{x1:-5.55,x0:-13.7,y1:2.75,pairs:[[2.2,[1,-1]],[-2.2,[1,-1]]],line:brass}})
+      tender:{x1:-5.55,x0:-12.91,y1:2.75,pairs:[[1.95,[1,-1]],[-1.95,[1,-1]]],line:brass}})
     k.track(-15,8.4)
   },
   russianE(k){
@@ -209,10 +209,10 @@ export const steamers={
     k.track(-14.5,7.4)
   },
   a3(k){
-    const green=paint('#3f7a3a'),b={y:2.86,r:.83,front:7.15,smoke:5.35,back:-1.2,end:-3.4,R:.97}
-    steam(k,{unit:{at:[2.21,0,-2.21],r:1.016,c:.33,main:1,cyl:{x:4.95,y:1.1,r:.29,l:.9,z:1.1},spokes:20,tone:green},lead:{at:[6.02,4.1],r:.483},trail:{at:[-4.88],r:.559,outside:true},boiler:{...b,tone:green,band:black,box:black,bands:6,door:'dome',low:1.5},chimney:{x:6.1,top:3.98,r:.27,look:[black,'cap']},domes:[[1.7,.22,.36,'round',green]],
-      tones:{main:green,frame:black,wheels:green,cab:green,roof:black,line:white},cab:{x0:-5.4,x1:-3.35,y0:1.55,y1:3.25,w:1.37,rise:.46,windows:[[-4.0,2.72,.5,.62],[-4.6,2.72,.5,.62]]},board:{y:1.62,w:1.36,x0:-3.35,x1:7.2,tone:green,edge:.1},buffers:7.55,lamps:[[7.45,1.75,.9,.1]],whistle:-2.2,pipes:false,
-      tender:{x1:-5.7,x0:-13.75,y1:2.85,w:1.32,r:.635,axles:[2.45,.8,-.8,-2.45],line:white,spokes:12}})
+    const green=paint('#3f7a3a'),b={y:2.86,r:.83,front:6.85,smoke:5.2,back:-1.2,end:-3.4,R:.97}
+    steam(k,{unit:{at:[2.21,0,-2.21],r:1.016,c:.33,main:1,cyl:{x:4.95,y:1.1,r:.29,l:.9,z:1.1},spokes:20,tone:green},lead:{at:[6.02,4.1],r:.483},trail:{at:[-4.88],r:.559,outside:true},boiler:{...b,tone:green,band:black,box:black,bands:6,door:'dome',low:1.5},chimney:{x:5.95,top:3.98,r:.27,look:[black,'cap']},domes:[[1.7,.12,.36,'round',green]],
+      tones:{main:green,frame:black,wheels:green,cab:green,roof:black,line:white},cab:{x0:-5.4,x1:-3.35,y0:1.55,y1:3.25,w:1.37,rise:.46,windows:[[-4.0,2.72,.5,.62],[-4.6,2.72,.5,.62]]},board:{y:1.62,w:1.36,x0:-3.35,x1:6.95,tone:green,edge:.1},buffers:7.07,lamps:[[7.0,1.75,.9,.1]],whistle:-2.2,pipes:false,
+      tender:{x1:-5.9,x0:-13.09,y1:2.85,w:1.32,r:.635,axles:[1.83,.23,-1.45,-3.05],line:white,spokes:12}})
     lined(k,{y:b.y,r:b.r},[4.0,2.9],white);splashers(k,[2.21,0,-2.21],1.016,1.62,green,brass,k.across+.02,.22)
     k.track(-15,8.9)
   },
@@ -227,9 +227,9 @@ export const steamers={
     k.track(-15.2,10.3)
   },
   d51(k){
-    const b={y:2.65,r:.78,front:5.9,smoke:4.25,back:-1.55,end:-3.3,R:.8}
-    steam(k,{unit:{at:[2.33,.78,-.78,-2.33],r:.7,c:.33,main:1,cyl:{x:4.25,y:.86,r:.3,l:.88,z:.98,rod:2.35},spokes:0,pockets:8},lead:{at:[5],r:.43,spokes:0},trail:{at:[-4.35],r:.43,outside:true,spokes:0},boiler:{...b,box:black,low:1.3},chimney:{x:5.15,top:3.95,r:.23,look:[black,'cap']},tones:{main:black,wheels:black},sand:2.4,
-      cab:{x0:-5.05,x1:-3.25,y0:1.35,y1:3.3,w:1.35,rise:.38,windows:[[-3.8,2.75,.5,.62],[-4.4,2.75,.5,.62]]},board:{y:1.95,w:1.36,x0:-3.25,x1:5.4,tone:white,edge:.04},nose:6.35,lamps:[[6,3.65,0,.2,brass]],shields:'big',steamPipes:true,whistle:-1.6,
+    const b={y:2.5,r:.78,front:5.9,smoke:4.25,back:-1.55,end:-3.3,R:.8}
+    steam(k,{unit:{at:[2.33,.78,-.78,-2.33],r:.7,c:.33,main:1,cyl:{x:4.25,y:.86,r:.3,l:.88,z:.98,rod:2.35},spokes:0,pockets:8},lead:{at:[5],r:.43,spokes:0},trail:{at:[-4.35],r:.43,outside:true,spokes:0},boiler:{...b,box:black,low:1.3},chimney:{x:5.15,top:3.98,r:.23,look:[black,'cap']},tones:{main:black,wheels:black},sand:2.4,
+      cab:{x0:-5.05,x1:-3.25,y0:1.35,y1:3.3,w:1.35,rise:.38,windows:[[-3.8,2.75,.5,.62],[-4.4,2.75,.5,.62]]},board:{y:1.95,w:1.36,x0:-3.25,x1:5.4,tone:white,edge:.04},nose:6.35,lamps:[[6,3.5,0,.2,brass]],shields:'big',steamPipes:true,whistle:-1.6,
       tender:{x1:-5.35,x0:-12.4,y1:2.6,w:1.32,r:.43,pairs:[[2,[.85,-.85]],[-2,[.85,-.85]]],beam:null,spokes:0}})
     // One long cover for steam dome and sand box, the pre-heater in front of the chimney
     k.loft([.5,.75,3.2,3.45].map((x,i)=>{const h=i%3?.52:.36,w=i%3?.42:.36;return k.oval(0,0,0,1,1,24,3).map(([a,,c])=>[x,b.y+.55+(c>0?c*(h+.18):c*.2),a*w])}),black)
@@ -304,14 +304,14 @@ export const steamers={
     const grey=paint('#3a3d3f'),b={y:3.05,r:.86,front:7.05,smoke:5.1,back:-1.75,end:-3.8,R:.86}
     steam(k,{unit:{at:[3.3,1.65,0,-1.65,-3.3],r:.7,c:.33,main:2,cyl:{x:4.75,y:.9,r:.32,l:.92,z:1.14,rod:3},spokes:0},lead:{at:[5.9],r:.425,spokes:0},boiler:{...b,tone:grey,band:grey,box:grey,low:1.4},chimney:{x:6.1,top:4.35,r:.27,look:[grey,'low']},domes:[[3.5,.5,.38,'round'],[1.6,.5,.38,'round']],sand:1.6,pump:[4.6,1],pipe:grey,
       tones:{main:grey,frame:grey,wheels:red,cab:grey,roof:grey,fittings:grey},cab:{x0:-5.6,x1:-3.75,y0:1.65,y1:3.5,w:1.48,rise:.42,windows:[[-4.5,2.95,.55,.65]],open:false},board:{y:2.15,w:1.42,x0:-3.75,x1:5.9},buffers:7.4,lamps:[[7.25,1.55,.88],[7,4.0,0]],shields:'small',steamPipes:true,
-      tender:{x1:-5.95,x0:-15,y1:3.15,w:1.42,style:'tub',pairs:[[2.35,[.9,-.9]],[-2.35,[.9,-.9]]],spokes:0,coal:.4}})
+      tender:{x1:-5.95,x0:-14.34,y1:3.15,w:1.42,style:'tub',pairs:[[2.15,[.9,-.9]],[-2.15,[.9,-.9]]],spokes:0,coal:.4}})
     k.track(-16.4,8.8)
   },
   r141(k){
-    const green=paint('#28503f'),b={y:3.0,r:.9,front:7.15,smoke:5.15,back:-1.75,end:-3.7,R:1}
-    steam(k,{unit:{at:[2.7,.95,-.8,-2.55],r:.8255,c:.356,main:1,cyl:{x:4.85,y:.98,r:.36,l:1,z:1.18,rod:2.85},spokes:0},lead:{at:[5.95],r:.457,spokes:0},trail:{at:[-4.75],r:.533,outside:true,spokes:0},boiler:{...b,tone:green,band:green,box:black,low:1.5},chimney:{x:6.3,top:4.2,r:.33,look:[black,'low']},domes:[[3.1,.4,.5,'round',green],[.9,.42,.5,'round',green]],sand:3.1,pump:[4.3,1],
-      tones:{main:green,frame:black,wheels:black,cab:green,roof:black,line:red},cab:{x0:-6,x1:-3.65,y0:1.85,y1:3.65,w:1.5,rise:.32,windows:[[-4.35,3.1,.5,.65],[-5,3.1,.5,.65]],open:false},board:{y:2.3,w:1.5,parts:[[-3.65,6.1]],tone:red,edge:.05},buffers:7.75,lamps:[[7.55,1.62,.8,.17],[7.2,4.1,0,.17]],shields:'big',steamPipes:true,whistle:-1.4,
-      tender:{x1:-6.35,x0:-16.05,y1:3.2,w:1.5,pairs:[[2.7,[.9,-.9]],[-2.7,[.9,-.9]]],spokes:0,line:red}})
+    const green=paint('#28503f'),b={y:2.845,r:.9,front:7.15,smoke:5.15,back:-1.75,end:-3.7,R:1}
+    steam(k,{unit:{at:[2.59,.863,-.863,-2.59],r:.8255,c:.356,main:1,cyl:{x:4.85,y:.98,r:.36,l:1,z:1.18,rod:2.85},spokes:0},lead:{at:[5.95],r:.457,spokes:0},trail:{at:[-4.77],r:.533,outside:true,spokes:0},boiler:{...b,tone:green,band:green,box:black,low:1.5},chimney:{x:6.3,top:4.267,r:.33,look:[black,'low']},domes:[[3.1,.4,.5,'round',green],[.9,.42,.5,'round',green]],sand:3.1,pump:[4.3,1],
+      tones:{main:green,frame:black,wheels:black,cab:green,roof:black,line:red},cab:{x0:-6,x1:-3.65,y0:1.85,y1:3.65,w:1.5,rise:.32,windows:[[-4.35,3.1,.5,.65],[-5,3.1,.5,.65]],open:false},board:{y:2.3,w:1.5,parts:[[-3.65,6.1]],tone:red,edge:.05},buffers:7.75,lamps:[[7.55,1.62,.8,.17],[7.2,3.95,0,.17]],shields:'big',steamPipes:true,whistle:-1.4,
+      tender:{x1:-6.4,x0:-15.14,y1:3.35,w:1.5,pairs:[[1.71,[.9,-.9]],[-2.71,[.9,-.9]]],spokes:0,line:red}})
     k.box([7.35,1.35,0],[.8,.05,2.7],black);k.track(-17.4,9.2)
   },
   garratt(k){
@@ -320,14 +320,14 @@ export const steamers={
     for(const e of flip){
       const X=x=>e*x
       k.engine({at:[7.0,8.52,10.04,11.56].map(X),r:.686,c:.33,main:2,cyl:{x:X(13.35),y:.86,r:.3,l:.85,z:.98,rod:2.75},spokes:0,tone:wheels})
-      for(const x of [4.35,5.2,12.95,14.05])k.wheelset(X(x),.36,{tone:wheels})
+      for(const x of [4.35,5.2,12.95,14.1])k.wheelset(X(x),.36,{tone:wheels})
       for(const s of flip)k.box([X(4.8),.42,s*.68],[1.7,.24,.12],black)
       for(const s of flip)k.box([X(9.6),1.32,s*.42],[11,.35,.06],black)
       k.box([X(9.7),1.5,0],[10.4,.05,2.7],maroon)
       const [f,h]=e>0?[6.0,14.6]:[6.4,14.8]
       k.pad([X((f+h)/2),2.45,0],[h-f,1.85,2.72],maroon,[],.28);for(const s of flip)for(const y of [1.75,3.15])k.box([X((f+h)/2),y,s*1.363],[h-f-.7,.02,.006],cream)
       k.vase([[0,.28],[.1,.28],[.12,.01]],maroon,[X(12.6),3.36,0]);if(e<0)k.heap(-9.6,-6.5,1.15,3.3,.55)
-      k.box([X(14.95),1.15,0],[.1,.5,2.6],red);k.knuckle(X(15),e,.9);k.lamp(X(14.72),3.05,0,.22,black,e);k.ladder(X(14.98),.4,1.5,1.1,1);k.ladder(X(14.98),.4,1.5,1.1,-1)
+      k.box([X(15.1),1.15,0],[.1,.5,2.6],red);k.knuckle(X(15.15),e,.9);k.lamp(X(14.72),3.05,0,.22,black,e);k.ladder(X(15.12),.4,1.5,1.1,1);k.ladder(X(15.12),.4,1.5,1.1,-1)
     }
     k.boiler({...b,style:'belpaire',tone:maroon,box:black,band:maroon,low:1.35});k.chimney(4,b.y+1,4.05,.4,black,'low');k.dome(1.1,b.y+1.06,.26,.42,maroon);k.dome(-.6,b.y+1.06,.24,.36,maroon,'flat')
     k.cab({x0:-6.15,x1:-4.35,y0:1.45,y1:3.55,w:1.42,rise:.36,windows:[[-4.9,2.95,.5,.62],[-5.6,2.95,.5,.62]],tone:maroon,top:cream,line:cream})
@@ -336,10 +336,10 @@ export const steamers={
     k.track(-16.8,16.8,{gap:.65})
   },
   qj(k){
-    const b={y:3.25,r:1,front:8.1,smoke:5.7,back:-1.7,end:-4.2,R:1.1}
-    steam(k,{unit:{at:[3.2,1.6,0,-1.6,-3.2],r:.75,c:.4,main:2,cyl:{x:5.0,y:.98,r:.36,l:1,z:1.25,rod:3.05},spokes:0,tone:red},lead:{at:[6.35],r:.457,spokes:0},trail:{at:[-5.55],r:.533,outside:true,spokes:0},boiler:{...b,box:black,style:'belpaire',low:1.55},chimney:{x:7.2,top:4.75,r:.36,look:[black,'low']},tones:{main:black,wheels:red},sand:3.6,
+    const b={y:3.181,r:1,front:8.1,smoke:5.7,back:-1.7,end:-4.2,R:1.1}
+    steam(k,{unit:{at:[3.2,1.6,0,-1.6,-3.2],r:.75,c:.4,main:2,cyl:{x:5.0,y:.98,r:.36,l:1,z:1.25,rod:3.05},spokes:0,tone:red},lead:{at:[6.35],r:.457,spokes:0},trail:{at:[-5.55],r:.533,outside:true,spokes:0},boiler:{...b,box:black,style:'belpaire',low:1.55},chimney:{x:7.2,top:4.791,r:.36,look:[black,'low']},tones:{main:black,wheels:red},sand:3.6,
       cab:{x0:-6.6,x1:-4.15,y0:1.85,y1:3.95,w:1.6,rise:.4,windows:[[-4.85,3.3,.55,.7],[-5.6,3.3,.55,.7]],open:false},board:{y:2.35,w:1.6,x0:-4.15,x1:7.3,tone:red,edge:.05},nose:8.8,shields:'big',steamPipes:true,whistle:-2.2,
-      tender:{x1:-7,x0:-17.4,y1:3.4,w:1.55,pairs:[[2.9,[.9,-.9]],[-2.9,[.9,-.9]]],spokes:0,american:true,wheel:red}})
+      tender:{x1:-7,x0:-16.05,y1:3.4,w:1.55,pairs:[[2.4,[.9,-.9]],[-2.4,[.9,-.9]]],spokes:0,american:true,wheel:red}})
     k.loft([1.4,1.75,4.6,4.95].map((x,i)=>{const h=i%3?.5:.32,w=i%3?.5:.4;return k.oval(0,0,0,1,1,24,3).map(([a,,c])=>[x,b.y+.78+(c>0?c*(h+.12):c*.2),a*w])}),black)
     k.lamp(8.3,b.y+.95,0,.24,black);k.box([8.45,1.45,0],[.9,.05,2.9],black);k.box([8.8,1.1,0],[.12,.75,3],red);k.knuckle(8.85);k.pilot(8.75,{y:.7,long:.55,half:1.4,tone:red})
     k.box([8.25,b.y,0],[.02,.5,.5],red);k.track(-18.8,10.6)
@@ -347,7 +347,7 @@ export const steamers={
   // Three in a smooth skin
   br05(k){
     const wine=paint('#6e1420')
-    k.engine({at:[2.55,0,-2.55],r:1.15,c:.33,main:1,cyl:{x:5.95,y:1.18,r:.29,l:.92,z:1.12},spokes:18});for(const x of [7.05,4.8])k.wheelset(x,.55,{spokes:10});for(const x of [-4.9,-6.75])k.wheelset(x,.55,{spokes:10})
+    k.engine({at:[2.55,0,-2.55],r:1.15,c:.33,main:1,cyl:{x:5.95,y:1.18,r:.29,l:.92,z:1.12},spokes:18});for(const x of [7.1,4.85])k.wheelset(x,.55,{spokes:10});for(const x of [-4.95,-6.8])k.wheelset(x,.55,{spokes:10})
     const form=x=>{const d=Math.max(0,(x-7.6)/2.2),q=Math.sqrt(Math.max(.003,1-d*d));return {w:1.52*(.2+.8*q),y0:x>6.9?.45:x<-3.9&&x>-7.7?1.35:1.95,ys:1.2+2.1*q,y1:1.6+2.75*q,p:2.6,tuck:x>6.9?.18:0}}
     const xs=[...k.span(-8.05,6.85,18),6.95,...k.tip(9.8,2.75,12)],s=k.skin(form,xs,wine)
     s.windows([-6.2,-7],.55,2.9,3.55);s.side(-8.05,9.2,2.72,2.78,brass);k.box([7.25,4.28,0],[1.1,.24,.75],black)
@@ -355,8 +355,8 @@ export const steamers={
     for(const q of flip)k.turned([[0,.17],[.5,.2],[.52,.01]],steel,{n:20,centre:[9.25,1.02,q*.86]})
     for(const q of flip)for(let i=0;i<7;i++)s.side(-3.4+i*1.35-.02,-3.4+i*1.35+.02,2.0,2.6,black,.008)
     // The tender goes on in the same line.
-    const t=k.skin(x=>({w:1.52,y0:.62,ys:3.3,y1:4.35-(x<-15.5?(x+15.5)**2*.12:0),p:2.6,tuck:.12}),k.span(-16.6,-8.25,10),wine);t.side(-16.6,-8.25,2.72,2.78,brass);k.box([-10.6,4.33,0],[3.2,.08,1.6],black)
-    for(const x of [-9.7,-11.2,-12.7,-14.1,-15.5])k.wheelset(x,.5,{spokes:10});k.buffers(-16.6,-1);k.box([-8.15,2.4,0],[.3,3.2,2.7],black)
+    const t=k.skin(x=>({w:1.52,y0:.62,ys:3.3,y1:4.35-(x<-14.8?(x+14.8)**2*.12:0),p:2.6,tuck:.12}),k.span(-15.87,-8.25,10),wine);t.side(-15.87,-8.25,2.72,2.78,brass);k.box([-10.6,4.33,0],[3.2,.08,1.6],black)
+    for(const x of [-9.6,-10.95,-12.3,-13.65,-14.97])k.wheelset(x,.5,{spokes:10});k.buffers(-15.87,-1);k.box([-8.15,2.4,0],[.3,3.2,2.7],black)
     Object.assign(k.steam,{chimneys:[[7.25,4.42,.3]],valve:[-5.2,4.38,0],whistle:[-5.6,4.38,.2]})
     k.track(-18,11.2)
   },
@@ -372,15 +372,15 @@ export const steamers={
     for(const q of flip){const top=x=>x>2.6?1.96-.34*((x-2.6)/3.1)**2:1.96-.3*((2.6-x)/6)**2,bottom=x=>x>4?1.62-.5*((x-4)/1.8)**1.5:1.6,xs=k.span(-3.35,5.75,20);k.sheet([...xs.map(x=>[x,Math.min(top(x)-.1,bottom(x))]),...xs.toReversed().map(x=>[x,2.05])],q*1.37,.03,blue)
       k.tube(k.span(-3.35,5.75,10).map(x=>[x,Math.min(top(x)-.1,bottom(x)),q*1.39]),Array(11).fill(.013),steel,{n:6,steps:2})}
     k.vase([[3.75,.36],[4.05,.3],[4.08,.32],[4.1,.24]],black,[5.35,0,0]);k.vase([[3.75,.36],[4.05,.3],[4.08,.32],[4.1,.24]],black,[4.75,0,0])
-    k.cab({x0:-5.4,x1:-3.35,y0:1.55,y1:3.25,w:1.37,rise:.62,windows:[[-3.95,2.72,.52,.62],[-4.6,2.72,.52,.62]],tone:blue,top:black});k.box([6.7,.92,0],[.9,.3,2.2],black);k.buffers(7.5,1,{tone:black})
+    k.cab({x0:-5.4,x1:-3.35,y0:1.55,y1:3.25,w:1.37,rise:.62,windows:[[-3.95,2.72,.52,.62],[-4.6,2.72,.52,.62]],tone:blue,top:black});k.box([6.7,.92,0],[.9,.3,2.2],black);k.buffers(7.27,1,{tone:black})
     s.side(-3.35,4.2,2.66,2.68,steel,.006);for(const q of flip){k.sign(1.3,2.75,q*1.375,1.6,.17,['#8e1c22','enamel'],steel);k.lamp(7.35,1.62,q*.75,.09,black)}
-    tender(k,{x1:-5.7,x0:-13.85,y1:2.95,w:1.32,r:.635,axles:[2.45,.8,-.8,-2.45],tone:blue,wheel:wheels,spokes:12,coal:.4,frame:black,line:steel})
+    tender(k,{x1:-5.7,x0:-13.14,y1:2.95,w:1.32,r:.635,axles:[1.76,.16,-1.52,-3.12],tone:blue,wheel:wheels,spokes:12,coal:.4,frame:black,line:steel})
     Object.assign(k.steam,{chimneys:[[5.35,4.1,.24],[4.75,4.1,.24]],valve:[-2.2,3.95,0],whistle:[4.2,3.98,.1]})
     k.track(-15.1,9)
   },
   j611(k){
     const stripe=paint('#7c1a24'),gold=paint('#d6a93a')
-    k.engine({at:[2.9,.95,-1,-2.95],r:.889,c:.406,main:1,cyl:{x:5.45,y:1.0,r:.34,l:1.05,z:1.2,rod:2.95},spokes:0,tone:black});for(const x of [7.15,4.55])k.wheelset(x,.457,{tone:black});for(const x of [-5.1,-6.8])k.wheelset(x,.533,{tone:black});for(const q of flip)k.box([-5.95,.62,q*(k.across+.16)],[3,.35,.1],black)
+    k.engine({at:[2.857,.952,-.952,-2.857],r:.889,c:.406,main:1,cyl:{x:5.95,y:1.0,r:.34,l:1.05,z:1.2,rod:2.95},spokes:0,tone:black});for(const x of [7.35,4.75])k.wheelset(x,.457,{tone:black});for(const x of [-5.3,-7.06])k.wheelset(x,.533,{tone:black});for(const q of flip)k.box([-6.18,.62,q*(k.across+.16)],[3,.35,.1],black)
     const form=x=>{const d=Math.max(0,(x-7.4)/1.65),q=Math.sqrt(Math.max(.002,1-d*d));return {w:x>6.2?1.2*(.1+.9*q)+.12*(x<7.4?1:q):1.32,y0:x>6.2?3.15-1.25*q:2.0,ys:3.1+.15*q,y1:3.1+1.45*q,p:2.15,tuck:x>6.2?.35:.05}}
     const s=k.skin(form,[...k.span(-5.35,6.1,14),6.3,...k.tip(9.05,2.6,12)],black);s.side(-5.35,7.6,2.3,2.72,stripe);for(const y of [2.27,2.75])s.side(-5.35,7.6,y-.018,y+.018,gold,.016)
     k.lamp(9.1,3.3,0,.2,black);k.box([1.2,4.55,0],[8.6,.18,.7],black);k.box([6.35,4.55,0],[1.3,.2,.85],black);for(const x of [6.05,6.65])k.vase([[4.5,.2],[4.7,.2],[4.7,.14]],soot,[x,0,0])
@@ -388,15 +388,15 @@ export const steamers={
     // Front platform and pilot in one sheet
     k.loft([[[6.9,.3],[1.3,1.35]],[[8.4,.3],[1.3,1.3]],[[9.15,.35],[1.2,1]],[[9.55,.45],[1.05,.55]]].map(([[x,lo],[h,w]])=>[[x,lo,-w],[x,h+.25,-w],[x,h+.25,w],[x,lo,w]]),black);k.knuckle(9.5);k.loft([[6.4,1.15],[8.5,.95]].map(([x,w])=>[[x,1.2,-w],[x,2.25,-w*.8],[x,2.25,w*.8],[x,1.2,w]]),black)
     for(const q of flip)k.box([.6,2.02,q*1.42],[11.8,.05,.3],black)
-    tender(k,{x1:-8,x0:-21.5,y0:1.2,y1:3.95,w:1.55,r:.457,pairs:[[4,[1.6,0,-1.6]],[-4,[1.6,0,-1.6]]],american:true,coalTo:.36,coal:.4,wheel:black});for(const q of flip){k.box([-14.7,2.5,q*1.556],[13,.42,.006],stripe);for(const y of [2.27,2.75])k.box([-14.7,y,q*1.557],[13,.036,.006],gold)}
+    tender(k,{x1:-8,x0:-22.75,y0:1.2,y1:3.95,w:1.55,r:.457,pairs:[[4.4,[1.8,0,-1.8]],[-4.5,[1.8,0,-1.8]]],american:true,coalTo:.36,coal:.4,wheel:black});for(const q of flip){k.box([-15.375,2.5,q*1.556],[14.2,.42,.006],stripe);for(const y of [2.27,2.75])k.box([-15.375,y,q*1.557],[14.2,.036,.006],gold)}
     Object.assign(k.steam,{chimneys:[[6.05,4.7,.18],[6.65,4.7,.18]],valve:[-4,4.6,0],whistle:[5.2,4.66,.2]})
-    k.track(-23,11.2,{gap:.6})
+    k.track(-24.5,11.2,{gap:.6})
   },
   puffingbilly(k){
     const r=.4955,at=[.955,-.955],y=1.5,R=.6,c=.2285,G=.239,ash=['#6b4b2c','wood'],pivot=[1.12,2.72],long=2.17
     for(const x of at)k.wheelset(x,r,{spokes:10,tone:iron,rim:dull,weight:0})
     // Boiler of wrought iron. Fire door and chimney are at the same end, as the flue turns round inside.
-    k.turned([[-1.45,.01],[-1.45,R],[1.45,R],[1.45,.01]],black,{n:36,centre:[0,y,0]});for(let i=0;i<7;i++)k.turned([[-.025,R],[-.025,R+.014],[.025,R+.014],[.025,R]],iron,{n:36,centre:[-1.4+i*.466,y,0]})
+    k.turned([[-1.4,R-.02],[1.3,R-.02]],ash,{n:36,centre:[0,y,0]});k.turned([[1.3,.01],[1.3,R+.03],[1.45,R+.03],[1.45,.01]],black,{n:36,centre:[0,y,0]});k.turned([[-1.45,.01],[-1.45,R],[-1.4,R],[-1.4,.01]],black,{n:36,centre:[0,y,0]});for(let i=0;i<7;i++)k.turned([[-.025,R],[-.025,R+.014],[.025,R+.014],[.025,R]],iron,{n:36,centre:[-1.4+i*.466,y,0]})
     k.box([1.5,y-.12,.26],[.05,.34,.34],iron);k.tube([[1.4,y+.1,-.24],[1.68,y+.3,-.24],[1.75,y+.7,-.24]],[.2,.2,.18],black,{n:16});k.chimney(1.75,y+.62,4.572,.17,black,'cap');k.steam.chimneys=[[1.75,4.572,.17]]
     // Five gears in a row pass the turn of the crank on to both axles.
     for(let i=-2;i<=2;i++)k.moves(d=>new T.Matrix4().makeRotationZ((i%2?1:-1)*d/r+(i%2?Math.PI/18:0)).setPosition(i*.4775,r,0),()=>{k.spun([[-.05,.02],[-.05,G-.015],[.05,G-.015],[.05,.02]],iron,28);for(let j=0;j<18;j++){const a=j/18*Math.PI*2;k.at([Math.cos(a)*G,Math.sin(a)*G,0],[0,0,a],()=>k.box([0,0,0],[.05,.04,.1],iron))}})
@@ -415,11 +415,14 @@ export const steamers={
     }
     for(const e of flip)k.box([e*2.05,.88,0],[.16,.22,1.9],ash);k.bar([pivot[0],pivot[1],-Z-.05],[pivot[0],pivot[1],Z+.05],.035,iron);k.box([-1.95,1.02,0],[.6,.05,1.9],ash)
     k.vase([[y+R-.05,.13],[y+R+.2,.13],[y+R+.22,.02]],brass,[-.1,0,0],16)
-    // Tender for coal and water, coupled to the chimney end, where the fire is
-    const m=3.28;for(const x of [.55,-.55])k.wheelset(m+x,.38,{spokes:8,tone:iron,rim:dull,weight:0})
-    k.box([m,.86,0],[2.5,.16,1.3],ash);for(const s of flip){k.box([m,1.15,s*.72],[2.4,.4,.05],ash);k.box([m,.7,s*.9],[2,.12,.08],ash)}for(const e of flip)k.box([m+e*1.2,1.15,0],[.05,.4,1.44],ash)
-    k.turned([[-.72,.01],[-.72,.4],[0,.46],[.72,.4],[.72,.01]],ash,{n:26,centre:[m+.35,1.42,0]});for(const x of [-.5,0,.5])k.turned([[-.02,.455-Math.abs(x)*.06],[-.02,.475-Math.abs(x)*.06],[.02,.475-Math.abs(x)*.06],[.02,.455-Math.abs(x)*.06]],iron,{n:26,centre:[m+.35+x,1.42,0]});k.heap(m-1.15,m-.45,.6,1,.3)
-    Object.assign(k.steam,{valve:[-.1,y+R+.22,0],driver:r});k.track(-3,5.6,{gap:.9})
+    // Tender, coupled to the chimney end where the fire is: a frame of beams, an iron tank in front, room for coal and the fireman behind it
+    const m=3.66;for(const x of [.72,-.72])k.wheelset(m+x,.43,{spokes:12,tone:iron,rim:dull,weight:0})
+    for(const s of flip){k.box([m,.8,s*.62],[2.76,.3,.1],ash);k.box([m-.1,1.02,s*.6],[2.5,.12,.2],ash);for(const x of [-1.05,0,1.05])k.box([m+x,.8,s*.68],[.07,.34,.03],iron)}
+    for(const x of [-1.3,-.4,.5,1.3])k.box([m+x,.86,0],[.12,.16,1.2],ash);k.box([m,1.1,0],[2.5,.04,1.36],ash)
+    k.box([m+.7,1.2,0],[1.36,.2,1.2],black);k.box([m+.7,1.77,0],[1.36,.96,1.42],black)
+    for(const y of [1.33,1.78,2.21])k.box([m+.7,y,0],[1.385,.05,1.445],iron);for(const x of [.03,1.37])for(const s of flip)k.box([m+x,1.77,s*.7],[.05,.96,.05],iron)
+    k.heap(m-1.05,m-.2,.5,1.1,.3)
+    Object.assign(k.steam,{valve:[-.1,y+R+.22,0],driver:r});k.track(-3,5.9,{gap:.9})
   },
   saxonia(k){
     const green=paint('#24543b'),b={y:1.62,r:.52,front:2.35,smoke:1.75,back:-.55,end:-1.3,R:.52},lag=['#7a4f2b','wood']
