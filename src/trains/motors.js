@@ -208,34 +208,47 @@ export const motors={
     k.track(-10.3,10.3)
   },
   tgv(k){
+    // Power car, 22.15 m long. Bonnet, windscreen, lamps, cap and apron follow a photograph of set 01 in Annecy; the paint is the orange of the first years
     const orange=paint('#e2601f'),grey=paint('#54585c'),pale=paint('#e9e7df'),r=.46,E=11.05
     for(const x of [6.95,-7.05])k.bogie(x,[1.5,-1.5],r,{high:.2})
-    const form=x=>{const t=Math.max(0,(x-5.9)/(E-5.9)),q=Math.sqrt(Math.max(.01,1-t**4.6));return {w:1.41*(1-.3*t*t)*(.25+.75*q),y0:.42+.2*(1-q),ys:2.85-1.6*t**1.1-.12*(1-q),y1:3.8-2.35*t**1.12-.1*(1-q),p:2.5+t,tuck:.12}}
-    const s=k.skin(form,[...k.span(-11,5.6,16),5.9,6.4,7,7.6,8.2,8.8,9.3,9.7,10,10.3,10.55,10.75,10.9,11,11.04],orange)
-    s.patch(-11,8.2,.8,1,grey,.008,true);s.side(-11,10.4,x=>x>5.9?Math.max(.95,2.0-(x-5.9)*.22):2.0,x=>x>5.9?Math.max(1.1,2.62-(x-5.9)*.3):2.62,grey,.012);s.side(-11,10.2,x=>x>5.9?Math.max(.9,1.86-(x-5.9)*.21):1.86,x=>x>5.9?Math.max(.94,1.93-(x-5.9)*.21):1.93,pale,.014);s.side(-11,10.8,.44,.78,grey,.012)
-    s.patch(7.15,8.5,x=>.58,1,glass,.018,true);s.side(5.5,6.1,2.05,2.58,glass,.02);doors(s,[4.7,-10.1],.8,2.75);for(const x of [-7.6,-5.6,-3.6,-1.6,.6,2.6])s.side(x-.75,x+.75,2.1,2.55,grille,.02)
-    s.side(9.55,10.35,x=>1.34-(x-9.55)*.16,x=>1.56-(x-9.55)*.2,lampLight,.02);k.box([8.9,1.98,0],[.3,.06,.7],grille);k.pantograph(-4.2,3.72,{style:'arm',high:1.15,tone:dull});k.pantograph(-8.2,3.72,{style:'arm',down:true,tone:dull});for(let i=0;i<4;i++)k.box([.4+i*1.1,3.84,0],[.8,.14,1.1],grey);k.box([-11,2.1,0],[.2,2.7,2.4],['#2a2a2c','rubber'])
+    const top=through([[-11,3.8],[5.3,3.8],[5.9,3.62],[6.9,3.56],[7.25,3.4],[8.05,2.72],[9.4,2.22],[10.15,1.84],[10.6,1.56],[10.9,1.36],[E,1.14]]),low=through([[-11,.46],[9.7,.46],[10.5,.62],[10.9,.76],[E,.9]]),turn=through([[5,2.85],[7.3,2.5],[9.4,1.8],[10.6,1.2],[E,1.02]]),half=through([[5.6,1.407],[8,1.32],[9.6,1.15],[10.5,1.0],[10.85,.85],[11,.68],[E,.5]])
+    const s=k.skin(x=>({w:half(x),y0:low(x),ys:turn(x),y1:top(x),p:2.9,tuck:.09}),[...k.span(-11,5.1,16),5.5,5.9,6.4,6.9,7.1,7.3,7.55,7.8,8.05,8.3,8.8,9.3,9.7,10,10.25,10.5,10.7,10.85,10.95,11.01,E],orange)
+    const line=x=>1.95-Math.max(0,x-6.4)*.215;s.patch(-11,8.15,.74,1,grey,.008,true);s.side(-11,9.9,line,x=>2.64-Math.max(0,x-6.4)*.29,grey,.012);s.side(-11,9.95,x=>line(x)-.12,x=>line(x)-.05,pale,.014);s.side(-11,10.4,.48,.8,grey,.012)
+    // Two wide panes, a small window beside them, the large grating behind the door
+    s.patch(7.22,8.02,x=>.54,1,glass,.024,true);s.patch(7.18,8.06,.975,1,grey,.034,true);s.side(6.55,7.0,2.45,3.0,glass,.03);s.side(5.95,6.2,2.3,2.95,glass,.03);doors(s,[5.35,-10.1],.8,2.85);s.side(.6,4.6,2.02,2.58,grille,.022);for(const x of [-7.6,-5.6,-3.6,-1.6])s.side(x-.75,x+.75,2.1,2.55,grille,.022)
+    // Lamps under dark glass on both sides of a grating, white outside and red inside
+    s.patch(9.86,10.34,x=>.42,.86,glass,.018,true);s.patch(9.88,10.32,.9,1,grille,.016,true);for(const q of flip){k.lamp(10.18,1.78,q*.74,.1,black);k.ball([10.17,1.83,q*.47],[.05,.09,.09],red,{n:14})}
+    s.side(10.36,10.39,.66,x=>top(x)-.06,black,.014);k.loft([[9.3,1.2],[10.1,1.08],[10.6,.86],[10.72,.6]].map(([x,w])=>[[x,.2,-w],[x,.62,-w*.9],[x,.62,w*.9],[x,.2,w]]),grey,{smooth:true})
+    k.pantograph(-4.2,3.72,{style:'arm',high:1.15,tone:dull});k.pantograph(-8.2,3.72,{style:'arm',down:true,tone:dull});for(let i=0;i<4;i++)k.box([.4+i*1.1,3.84,0],[.8,.14,1.1],grey);k.box([-11,2.1,0],[.2,2.7,2.4],['#2a2a2c','rubber'])
     k.track(-12.6,12.4,{sleeper:['#9c988d','iron'],gap:.6})
   },
   ice1(k){
-    const pale=paint('#e9e9e4'),stripe=paint('#c21f2b'),rose=paint('#d98f97'),r=.515,E=10.25
+    // Power car, 20.56 m long. Windows, door, stripe, letters and the cap over the coupling follow a photograph of 401 570
+    const pale=paint('#e6e6e1'),stripe=paint('#c21f2b'),seam=paint('#8d9396'),r=.515,E=10.25
     for(const x of [5.73,-5.73])k.bogie(x,[1.5,-1.5],r,{high:.2})
-    const form=x=>{const t=Math.max(0,(x-5.5)/(E-5.5)),q=Math.sqrt(Math.max(.004,1-t**3.4));return {w:1.53*(.18+.82*q),y0:.35+.2*(1-q),ys:2.75-1.25*t**1.35-.25*(1-q),y1:3.84-2.0*t**1.5-.35*(1-q),p:2.4,tuck:.12}}
-    const s=k.skin(form,[...k.span(-10.2,5.2,15),5.5,6,6.5,7,7.5,8,...k.tip(E-.02,1.9,10)],pale)
-    const fall=x=>x>5.5?(x-5.5)**1.4*.105:0;s.side(-10.2,9.9,x=>1.32-fall(x)*.45,x=>1.62-fall(x)*.62,stripe,.012);s.side(-10.2,9.8,x=>1.12-fall(x)*.35,x=>1.27-fall(x)*.42,rose,.012);s.side(-10.2,10,.38,.72,paint('#6d7276'),.01)
-    s.patch(6.95,8.75,x=>.52,1,glass,.016,true);s.side(5.75,6.45,2.0,2.55,glass,.014);doors(s,[4.9],.75,2.65);for(const x of [-8.4,-6.6,-4.8,-1.2,.6,2.4])s.side(x-.7,x+.7,2.1,2.7,paint('#9da3a6'),.012);s.patch(-10.2,5,.86,1,paint('#8d9396'),.008,true)
-    s.side(9.35,9.85,1.2,1.38,lampLight,.018);k.box([9.62,1.72,0],[.04,.02,.5],stripe);k.pantograph(-2.9,3.78,{style:'arm',high:1.15,tone:dull});k.pantograph(-8.2,3.78,{style:'arm',down:true,tone:dull});for(let i=0;i<3;i++)k.box([.4+i*1.4,3.82,0],[1.0,.1,1.2],paint('#8d9396'));k.box([-10.23,2.1,0],[.2,2.8,2.5],['#2a2a2c','rubber'])
+    const top=through([[-10.2,3.84],[5.4,3.84],[6.3,3.74],[7,3.46],[8.4,2.6],[9.2,2.12],[9.7,1.88],[10.02,1.66],[10.18,1.4],[E,1.1]]),low=x=>x<7.55?.98:x<7.8?.98-(x-7.55)*2.5:.355+Math.max(0,x-9.7)**2*1.3,turn=through([[4.8,2.75],[7.6,2.3],[9.6,1.5],[E,.98]]),half=through([[6.4,1.53],[8.4,1.47],[9.4,1.34],[9.9,1.12],[10.12,.84],[E,.35]])
+    const s=k.skin(x=>({w:half(x),y0:low(x),ys:turn(x),y1:top(x),p:2.5,tuck:.08}),[...k.span(-10.2,5,15),5.5,6,6.5,7,7.5,7.55,7.8,8.2,8.6,9,9.35,9.62,9.8,9.95,10.06,10.14,10.2,E],pale)
+    const fall=x=>x<6.4?0:Math.min(.32,(x-6.4)*.115);s.side(-10.2,9.45,x=>1.36-fall(x),x=>1.64-fall(x)*1.25,stripe,.014);s.side(9.5,10.2,1.03,1.17,stripe,.014);s.side(-10.2,9.4,.985,1.01,seam,.01);s.side(9.44,9.48,.42,x=>top(x)-.35,seam,.016)
+    s.patch(7.15,8.3,x=>.6,1,glass,.018,true);s.patch(7.12,8.33,.985,1,pale,.03,true)
+    for(const x of [-9,-8.55,4.72,5.3])s.windows([x],x<0?.38:.52,x<0?2.25:2.12,x<0?2.75:2.78);s.side(6.05,6.75,2.14,x=>2.8-(x-6.05)*.85,glass,.016);doors(s,[3.85],.98,2.8);for(const q of flip)k.letters('ICE',-5.4,2.3,q*1.545,.76,['#b4b7b7','enamel'],.13)
+    s.side(9.72,10.06,1.36,1.54,lampLight,.02);for(let i=0;i<3;i++)k.box([10.2,1.36+i*.07,0],[.05,.03,.62],black);k.box([10.26,1.1,0],[.02,.14,.75],stripe)
+    // The transformer hangs open between the bogies
+    k.box([0,.66,0],[6.4,.62,2.7],['#4b4f52','iron']);s.patch(-10.2,5,.88,1,seam,.008,true)
+    k.pantograph(-2.9,3.78,{style:'arm',high:1.15,tone:dull});k.pantograph(-8.2,3.78,{style:'arm',down:true,tone:dull});for(let i=0;i<3;i++)k.box([.4+i*1.4,3.82,0],[1.0,.1,1.2],seam);k.box([-10.23,2.25,0],[.2,2.5,2.5],['#2a2a2c','rubber'])
     k.track(-11.8,11.7,{sleeper:['#9c988d','iron'],gap:.6})
   },
   fuxing(k){
-    const silver=paint('#cfd4d6'),gold=paint('#c79a45'),redPaint=paint('#b5272d'),r=.46,E=13.6
+    // The leading car of the CR400AF. Mask, windows, lamps and red line follow a photograph of No. 2021 in Beijing
+    const silver=paint('#b9bfc2'),scarlet=paint('#c8202f'),mask=['#2b2f33','enamel'],dark=['#1d2126','glass'],r=.46,E=13.6
     for(const x of [7.65,-10.15])k.bogie(x,[1.25,-1.25],r,{high:.2,tone:['#7c7f82','iron']})
-    const form=x=>{const t=Math.max(0,(x-5)/(E-5)),q=Math.sqrt(Math.max(.002,1-t**3.2));return {w:1.68*(.1+.9*q),y0:.3+.2*(1-q),ys:2.7-1.55*t**1.2-.1*(1-q),y1:4.05-2.75*t**1.28-.2*(1-q),p:2.25,tuck:.14}}
-    const s=k.skin(form,[...k.span(-13.7,4.7,18),5,5.6,6.3,7,7.8,8.6,9.4,10.2,...k.tip(E-.02,2.9,13)],silver)
-    s.side(-13.7,6.6,x=>1.86,x=>2.66,['#1d2126','glass'],.01);const at=x=>1.62-Math.max(0,x-5.6)*.09;s.side(-13.7,12.7,x=>at(x)-.14,x=>at(x),gold,.013);s.side(-13.7,12.2,x=>at(x)-.24,x=>at(x)-.18,redPaint,.013);s.side(-13.7,12.9,.34,.7,paint('#70767a'),.01)
-    s.windows(Array.from({length:14},(_,i)=>-11.7+i*1.2),.85,1.96,2.56,['#39444e','glass'],.016);doors(s,[-13,5.2],.8,2.75);s.side(6.75,7.35,1.92,2.4,glass,.016)
-    // A dark mask runs from the windscreen down between the lights.
-    s.patch(7.7,10.0,x=>.6,1,glass,.016,true);s.patch(10.0,11.6,x=>.74,1,['#23282d','enamel'],.013,true);s.side(11.0,12.35,x=>1.12+(12.35-x)*.22,x=>1.3+(12.35-x)*.24,lampLight,.018);s.side(10.9,12.4,x=>1.06+(12.4-x)*.22,x=>1.12+(12.4-x)*.22,redPaint,.016)
+    const top=through([[-13.7,4.05],[5.6,4.05],[7,3.93],[8.5,3.52],[10,2.86],[11.5,2.17],[12.5,1.78],[13.1,1.5],[13.45,1.2],[E,.92]]),low=through([[11,.3],[12.8,.38],[13.4,.6],[E,.8]]),turn=through([[5,2.7],[9,2.05],[12,1.35],[E,.88]]),half=through([[7.6,1.68],[10.4,1.55],[12,1.25],[12.9,.88],[13.4,.5],[E,.06]])
+    const s=k.skin(x=>({w:half(x),y0:low(x),ys:turn(x),y1:top(x),p:2.25,tuck:.14}),[...k.span(-13.7,4.7,18),5.2,5.9,6.6,7.3,8,8.7,9.4,10,10.6,11.2,11.7,12.1,12.5,12.8,13.05,13.25,13.4,13.5,E],silver)
+    // The dark mask with its red edge runs from the roof down to the cap over the coupling
+    const edge=through([[4.5,3.98],[6.6,3.72],[8,3.28],[10,2.42],[11.6,1.86],[12.45,1.68]]),upto=(x,d)=>s.level(x,Math.min(edge(x)-d,top(x)-.01));s.patch(4.5,12.5,x=>upto(x,.09),1,scarlet,.012,true);s.patch(4.4,12.4,x=>upto(x,0),1,mask,.022,true);s.patch(8.7,11.3,x=>.66,1,glass,.034,true)
+    // The windows end in a point, the red line below them spreads in front of it
+    const base=x=>1.84-Math.max(0,x-6)**1.3*.045,arch=(x,a,b)=>x<a?1:Math.sqrt(Math.max(0,1-((x-a)/(b-a))**2));s.side(-13.7,10.8,x=>base(x)-.1,x=>base(x)+(x<6?.02:.94*arch(x,6,10.8)*Math.min(1,(x-6)/2.4)),scarlet,.024);s.side(-13.7,9.3,base,x=>base(x)+.84*arch(x,6,9.3),dark,.04);s.side(-13.7,12.6,.34,.62,paint('#70767a'),.01)
+    s.windows(Array.from({length:14},(_,i)=>-11.7+i*1.2),.85,1.94,2.58,['#39444e','glass'],.05);doors(s,[-13,5.4],.8,2.75)
+    s.side(8.1,9.35,x=>edge(x)-.52+(x-8.1)*.16,x=>edge(x)-.16,glass,.045);s.side(9.75,11,x=>edge(x)-.36+(x-9.75)*.1,x=>edge(x)-.15,lampLight,.045)
     k.pad([-7,3.95,0],[4.2,.3,1.9],paint('#aab0b3'),[],.12);k.pantograph(-10.6,3.98,{style:'arm',high:1.1,tone:dull});k.pad([1.5,3.97,0],[2.8,.24,1.7],paint('#aab0b3'),[],.1);k.box([-13.75,2.1,0],[.2,2.9,2.7],['#2a2a2c','rubber'])
     k.track(-15.2,14.8,{sleeper:['#9c988d','iron'],gap:.6})
   },
