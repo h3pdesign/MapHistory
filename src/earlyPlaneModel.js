@@ -328,6 +328,6 @@ export function buildEarlyPlane(id,{sharp=1}={}){
   // The post of the stand reaches up between the wheels or floats to the body.
   // The stage lifts the nose by 3 degrees. The post leans against that, so that it stands upright on its foot.
   const box=new T.Box3().setFromObject(group),belly=box.min.y,size=Math.max(span,L)
-  if(form.hold>belly){const post=new T.Mesh(own(new T.CylinderGeometry(size*.0065,size*.0065,form.hold-belly,20)),basic.brass);const y=(form.hold+belly)/2,lift=Math.PI/60;post.rotation.z=-lift;post.position.set(y*Math.sin(lift),y*Math.cos(lift),0);group.add(post)}
+  if(form.hold>belly){const post=new T.Mesh(own(new T.CylinderGeometry(size*.0065,size*.0065,form.hold-belly,20)),basic.brass);const y=(form.hold+belly)/2,lift=Math.PI/60;post.name='post';post.rotation.z=-lift;post.position.set(y*Math.sin(lift),y*Math.cos(lift),0);group.add(post)}
   return {group,props,muzzles,length:L,span,belly,box,dispose(){for(const thing of trash)thing.dispose()}}
 }
