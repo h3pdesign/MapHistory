@@ -74,6 +74,22 @@ export function kit({grid=.5}={}){
       for(let j=0;j<nv;j++)for(let i=0;i<nu;i++){const o=first+j*(nu+1)+i;tri(o,o+1,o+nu+2);tri(o,o+nu+2,o+nu+1)}
     },
     tri(a,b,c){const n=unit(cross(sub(b,a),sub(c,a))),i=[a,b,c].map(p=>corner(p,n,...flat(p,n)));tri(...i)},
+    /**
+     * Triangles that are there already: nine numbers each in at and normal, and for each a surface with its colour, or nothing to leave it out. Long ones
+     * are cut, so that each part keeps its own light; corners that meet are one.
+     */
+    shape(at,normal,choose,cut=step){
+      const known=new Map(),was=[surface,ink],mid=(a,b)=>a.map((v,i)=>(v+b[i])/2)
+      for(let i=0;i<at.length;i+=9){
+        const c=choose(i/9);if(!c)continue
+        surface=c[0];ink=c[1];pick();let map=known.get(surface);if(!map)known.set(surface,map=new Map())
+        const P=q=>[at[i+q],at[i+q+1],at[i+q+2],normal[i+q],normal[i+q+1],normal[i+q+2]]
+        const put=q=>{const n=unit(q.slice(3)),key=q.slice(0,3).map(v=>round(v*200))+','+n.map(v=>round(v*9))+','+ink.map(v=>round(v*60));let j=map.get(key);if(j===undefined)map.set(key,j=corner(q.slice(0,3),n,...flat(q,n)));return j}
+        const split=(a,b,c,deep)=>{const l=[[a,b,c],[b,c,a],[c,a,b]].map(([p,q])=>hypot(p[0]-q[0],p[1]-q[1],p[2]-q[2])),m=max(...l);if(m<=cut||!deep)return tri(put(a),put(b),put(c));const [p,q,r]=[[a,b,c],[b,c,a],[c,a,b]][l.indexOf(m)],h=mid(p,q);split(p,h,r,deep-1);split(h,q,r,deep-1)}
+        split(P(0),P(3),P(6),12)
+      }
+      [surface,ink]=was;pick()
+    },
     /** A box. skip names sides to leave out: x X y Y z Z for the lower and upper end of each axis. */
     box(x0,x1,y0,y1,z0,z1,{skip='',cut}={}){
       if(x0>x1)[x0,x1]=[x1,x0];if(y0>y1)[y0,y1]=[y1,y0];if(z0>z1)[z0,z1]=[z1,z0]

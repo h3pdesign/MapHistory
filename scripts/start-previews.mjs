@@ -107,7 +107,7 @@ const sights={'city-paris':'Île de la Cité','city-rome':'Forum','city-athens':
 const years={'city-rome':320}
 lists.cities=startCities.map(([hash,id])=>[id,years[id]?`${hash}?year=${years[id]}`:hash,sights[id]])
 // The stop of each tour that shows most of the place.
-const stops={uboat:3,titanic:1,neuschwanstein:2,rome:1,hagiasophia:2,chartres:1,petersdom:1}
+const stops={uboat:3,titanic:1,neuschwanstein:2,rome:1,olympia:4,colossus:2,halicarnassus:2,babylon:2,hagiasophia:2,chartres:1,petersdom:1}
 lists.walks=walks.map(({id})=>[id,'#walks?place='+id,stops[id]||1])
 lists.fleets=[['fleets','#history?area=7&years=1759-1759']]
 const wanted=process.argv.slice(2),jobs=[]

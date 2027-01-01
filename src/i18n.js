@@ -33,9 +33,10 @@ export function t(text){
 // The texts of a third language, by the English ones. Empty in English and German.
 let table=null
 /** The English text in a third language, or as it is where no translation exists yet. The build puts this around every choice between English and German. */
-export function say(text){
+export function say(text,german){
   if(!table||typeof text!=='string')return text
-  const own=table.get(text)
+  // A word with two meanings is told apart by the German one: "Mercury@Merkur".
+  const own=german&&text.length<30&&table.get(text+'@'+german)||table.get(text)
   if(own!==undefined)return own
   const plain=text.trim(),found=plain!==text&&table.get(plain)
   if(found)return text.replace(plain,()=>found)

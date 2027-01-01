@@ -1,0 +1,369 @@
+# French, Spanish and Danish for the panel of the History of the World, city plans and castles: English|French|Spanish|Danish.
+# The panel and the timeline of the History of the World
+Moon with flights|Lune avec les vols|Luna con los vuelos|Månen med flyvninger
+The Moon beside the globe, not to scale. Drag it to turn it, tap a point to open the flight.|La Lune à côté du globe, pas à l’échelle. Glissez pour la tourner, touchez un point pour ouvrir le vol.|La Luna junto al globo, no a escala. Arrástrala para girarla, toca un punto para abrir el vuelo.|Månen ved siden af globussen, ikke i målestok. Træk for at dreje den, tryk på et punkt for at åbne flyvningen.
+Play years|Dérouler les années|Reproducir los años|Afspil årene
+Time & comparison|Temps et comparaison|Tiempo y comparación|Tid og sammenligning
+years / s|ans / s|años / s|år / s
+Compare dates|Comparer deux dates|Comparar fechas|Sammenlign årstal
+Left year|Année de gauche|Año de la izquierda|Venstre år
+Voyage ships · world map|Navires des voyages · carte du monde|Barcos de los viajes · mapa del mundo|Rejsernes skibe · verdenskort
+Trade routes|Routes commerciales|Rutas comerciales|Handelsruter
+Migrations · 375–568|Migrations · 375–568|Migraciones · 375–568|Folkevandringer · 375–568
+Layer opacity|Opacité de la couche|Opacidad de la capa|Lagets dækning
+National figures at capital locations. Rounded values, gaps omitted.|Chiffres nationaux placés sur les capitales. Valeurs arrondies, lacunes omises.|Cifras nacionales situadas en las capitales. Valores redondeados, lagunas omitidas.|Landstal vist ved hovedstæderne. Afrundede værdier, huller udeladt.
+Off|Désactivé|Desactivado|Fra
+People / km²|Habitants / km²|Habitantes / km²|Indbyggere / km²
+GDP / person · 2015 US$|PIB / habitant · US$ 2015|PIB / persona · US$ de 2015|BNP / indbygger · 2015-US$
+Years per second|Années par seconde|Años por segundo|År pr. sekund
+Divider|Séparateur|Separador|Skillelinje
+Explore city plans and historical waters|Explorer les plans de villes et les eaux d’autrefois|Explorar planos de ciudades y aguas históricas|Udforsk byplaner og fortidens vande
+Previous stage|Étape précédente|Etapa anterior|Forrige trin
+Next stage|Étape suivante|Etapa siguiente|Næste trin
+Back to the timeline|Retour à la chronologie|Volver a la cronología|Tilbage til tidslinjen
+Stages of the city|Étapes de la ville|Etapas de la ciudad|Byens udvikling
+Previous moment|Moment précédent|Momento anterior|Forrige øjeblik
+Next moment|Moment suivant|Momento siguiente|Næste øjeblik
+Civilisation & region|Civilisation et région|Civilización y región|Civilisation og region
+Related themes|Thèmes liés|Temas relacionados|Beslægtede temaer
+Topics|Sujets|Asuntos|Emner
+Shipwrecks|Épaves|Naufragios|Skibsvrag
+Politics|Politique|Política|Politik
+Nature|Nature|Naturaleza|Natur
+Inventions & science|Inventions et science|Inventos y ciencia|Opfindelser og videnskab
+Births|Naissances|Nacimientos|Fødsler
+Lives|Vies|Vidas|Liv
+Sagas|Sagas|Sagas|Sagaer
+Ships on the routes|Navires sur les routes|Barcos en las rutas|Skibe på ruterne
+More on this theme|En savoir plus sur ce thème|Más sobre este tema|Mere om dette tema
+Routes and roads|Itinéraires et routes|Rutas y caminos|Ruter og veje
+Places and monuments|Lieux et monuments|Lugares y monumentos|Steder og monumenter
+Confessions|Confessions|Confesiones|Trosretninger
+Contents of the panel|Contenu du panneau|Contenido del panel|Panelets indhold
+Places|Lieux|Lugares|Steder
+Routes, roads, railways and towns need a drawn map. This view shows the plain relief or an old map.|Itinéraires, routes, chemins de fer et villes ont besoin d’une carte dessinée. Cette vue montre le relief seul ou une carte ancienne.|Rutas, caminos, ferrocarriles y ciudades necesitan un mapa dibujado. Esta vista muestra solo el relieve o un mapa antiguo.|Ruter, veje, jernbaner og byer kræver et tegnet kort. Denne visning viser kun relieffet eller et gammelt kort.
+There are no city plans for this theme.|Il n’y a pas de plans de villes pour ce thème.|No hay planos de ciudades para este tema.|Der er ingen byplaner til dette tema.
+Highlights only|Temps forts seulement|Solo lo más destacado|Kun højdepunkter
+Roads in Europe|Routes d’Europe|Caminos de Europa|Veje i Europa
+Roads elsewhere|Routes ailleurs|Caminos en otros lugares|Veje andre steder
+Railways|Chemins de fer|Ferrocarriles|Jernbaner
+Small towns|Petites villes|Ciudades pequeñas|Småbyer
+Protestant|Protestant|Protestante|Protestantisk
+Catholic|Catholique|Católico|Katolsk
+Inventions, inventors, specials|Inventions, inventeurs, dossiers|Inventos, inventores, especiales|Opfindelser, opfindere, særtemaer
+Download SQLite|Télécharger SQLite|Descargar SQLite|Hent SQLite
+Expedition routes|Itinéraires des expéditions|Rutas de las expediciones|Ekspeditionsruter
+Previous event|Événement précédent|Acontecimiento anterior|Forrige begivenhed
+Next event|Événement suivant|Acontecimiento siguiente|Næste begivenhed
+Visible years: arrow keys move, plus and minus zoom|Années visibles : les flèches déplacent, plus et moins zooment|Años visibles: las flechas desplazan; más y menos hacen zum|Viste år: piletaster flytter, plus og minus zoomer
+Remove routes|Retirer les itinéraires|Quitar las rutas|Fjern ruter
+All years|Toutes les années|Todos los años|Alle år
+▶ Play|▶ Lancer|▶ Reproducir|▶ Afspil
+City plans|Plans de villes|Planos de ciudades|Byplaner
+City, castle or monastery|Ville, château ou monastère|Ciudad, castillo o monasterio|By, borg eller kloster
+Other sites by kind|Autres sites par genre|Otros sitios por clase|Andre steder efter art
+Siege of Dybbøl, 1864|Siège de Dybbøl, 1864|Asedio de Dybbøl, 1864|Belejringen af Dybbøl, 1864
+February 1864|Février 1864|Febrero de 1864|Februar 1864
+The Danes hold the line|Les Danois tiennent la ligne|Los daneses mantienen la línea|Danskerne holder linjen
+Feb|févr.|feb|feb.
+15 Mar|15 mars|15 mar|15. mar.
+15 to 28 March|15 au 28 mars|15 a 28 de marzo|15. til 28. marts
+Fire across the bay|Tirs par-dessus la baie|Fuego a través de la bahía|Ild over bugten
+2 Apr|2 avr.|2 abr|2. apr.
+30 March to 2 April|30 mars au 2 avril|30 de marzo a 2 de abril|30. marts til 2. april
+First parallel|Première parallèle|Primera paralela|Første parallel
+8 Apr|8 avr.|8 abr|8. apr.
+8 to 10 April|8 au 10 avril|8 a 10 de abril|8. til 10. april
+Half-parallel and mortars|Demi-parallèle et mortiers|Media paralela y morteros|Halvparallel og morterer
+11 Apr|11 avr.|11 abr|11. apr.
+11 to 13 April|11 au 13 avril|11 a 13 de abril|11. til 13. april
+Second parallel|Deuxième parallèle|Segunda paralela|Anden parallel
+17 Apr|17 avr.|17 abr|17. apr.
+15 to 17 April|15 au 17 avril|15 a 17 de abril|15. til 17. april
+Third parallel|Troisième parallèle|Tercera paralela|Tredje parallel
+10 am|10 h|10 h|kl. 10
+18 April, 10 am|18 avril, 10 h|18 de abril, 10 h|18. april kl. 10
+The assault|L’assaut|El asalto|Stormen
+11 am|11 h|11 h|kl. 11
+18 April, about 11 am|18 avril, vers 11 h|18 de abril, hacia las 11 h|18. april, omkring kl. 11
+Counterattack at the mill|Contre-attaque au moulin|Contraataque en el molino|Modangreb ved møllen
+2 pm|14 h|14 h|kl. 14
+18 April, noon to 2 pm|18 avril, de midi à 14 h|18 de abril, de 12 a 14 h|18. april kl. 12 til 14
+Retreat to Als|Repli sur Als|Retirada a Als|Tilbagetoget til Als
+# Groups in the list of city plans and castles
+Greece and the Adriatic|Grèce et Adriatique|Grecia y el Adriático|Grækenland og Adriaterhavet
+The East|L’Orient|Oriente|Østen
+The Gulf|Le Golfe|El Golfo|Golfen
+North Africa|Afrique du Nord|Norte de África|Nordafrika
+Western Europe|Europe de l’Ouest|Europa occidental|Vesteuropa
+Central Europe|Europe centrale|Europa central|Centraleuropa
+Eastern Europe|Europe de l’Est|Europa oriental|Østeuropa
+Scandinavia|Scandinavie|Escandinavia|Skandinavien
+North America|Amérique du Nord|América del Norte|Nordamerika
+East Asia|Asie de l’Est|Asia oriental|Østasien
+Aztecs and central Mexico|Aztèques et Mexique central|Aztecas y centro de México|Aztekerne og det centrale Mexico
+Hanseatic towns|Villes hanséatiques|Ciudades hanseáticas|Hansestæder
+Hanseatic towns: the coast|Villes hanséatiques : la côte|Ciudades hanseáticas: la costa|Hansestæder: kysten
+Hanseatic towns: Saxony to Silesia|Villes hanséatiques : de la Saxe à la Silésie|Ciudades hanseáticas: de Sajonia a Silesia|Hansestæder: Sachsen til Schlesien
+Hanseatic towns: Westphalia and Rhine|Villes hanséatiques : Westphalie et Rhin|Ciudades hanseáticas: Westfalia y Rin|Hansestæder: Westfalen og Rhinen
+Hanseatic towns: Netherlands and Meuse|Villes hanséatiques : Pays-Bas et Meuse|Ciudades hanseáticas: Países Bajos y Mosa|Hansestæder: Nederlandene og Maas
+Castles of the Loire|Châteaux de la Loire|Castillos del Loira|Loireslottene
+Castles of Denmark|Châteaux du Danemark|Castillos de Dinamarca|Danske borge og slotte
+Castles along the Rhine|Châteaux du Rhin|Castillos del Rin|Borge langs Rhinen
+Castles of Germany|Châteaux d’Allemagne|Castillos de Alemania|Tyske borge og slotte
+Castles of France|Châteaux de France|Castillos de Francia|Franske borge og slotte
+Castles of Britain and Ireland|Châteaux de Grande-Bretagne et d’Irlande|Castillos de Gran Bretaña e Irlanda|Borge i Storbritannien og Irland
+Castles of the Low Countries|Châteaux des Pays-Bas et de Belgique|Castillos de los Países Bajos y Bélgica|Borge i Nederlandene og Belgien
+Castles of Spain and Portugal|Châteaux d’Espagne et du Portugal|Castillos de España y Portugal|Borge i Spanien og Portugal
+Castles of Italy|Châteaux d’Italie|Castillos de Italia|Italienske borge
+Castles of the Alps|Châteaux des Alpes|Castillos de los Alpes|Borge i Alperne
+Castles of Central Europe|Châteaux d’Europe centrale|Castillos de Europa central|Borge i Centraleuropa
+Castles of the Balkans|Châteaux des Balkans|Castillos de los Balcanes|Borge på Balkan
+Castles of Scandinavia and Finland|Châteaux de Scandinavie et de Finlande|Castillos de Escandinavia y Finlandia|Borge i Skandinavien og Finland
+Castles of the Baltic and Eastern Europe|Châteaux de la Baltique et d’Europe de l’Est|Castillos del Báltico y Europa oriental|Borge i Baltikum og Østeuropa
+# Places with a name of their own in French, Spanish or Danish
+ and temples| et temples| y templos| og templer
+Syracuse|Syracuse|Siracusa|Syrakus
+Tarentum (Taras)|Tarente (Taras)|Tarento (Taras)|Tarent (Taras)
+Pompeii|Pompéi|Pompeya|Pompeji
+Herculaneum|Herculanum|Herculano|Herculaneum
+Ravenna|Ravenne|Rávena|Ravenna
+Milan|Milan|Milán|Milano
+Ostia and Portus|Ostie et Portus|Ostia y Portus|Ostia og Portus
+Pavia|Pavie|Pavía|Pavia
+Bologna|Bologne|Bolonia|Bologna
+Messina|Messine|Mesina|Messina
+Valletta|La Valette|La Valeta|Valletta
+Delphi|Delphes|Delfos|Delfi
+Troy|Troie|Troya|Troja
+Troy: citadel|Troie : citadelle|Troya: ciudadela|Troja: borgen
+Troy: old bay|Troie : ancienne baie|Troya: antigua bahía|Troja: den gamle bugt
+Split and Salona|Split et Salone|Split y Salona|Split og Salona
+Dubrovnik with Gruž and Lokrum|Dubrovnik avec Gruž et Lokrum|Dubrovnik con Gruž y Lokrum|Dubrovnik med Gruž og Lokrum
+Korčula with Badija|Korčula avec Badija|Korčula con Badija|Korčula med Badija
+Thessaloniki|Thessalonique|Tesalónica|Thessaloniki
+Sparta|Sparte|Esparta|Sparta
+Istanbul|Istanbul|Estambul|Istanbul
+Hattusa: Great Temple|Hattusa : Grand Temple|Hattusa: Gran Templo|Hattusa: det store tempel
+Hattusa: royal citadel|Hattusa : citadelle royale|Hattusa: ciudadela real|Hattusa: kongeborgen
+Hattusa: temple quarter|Hattusa : quartier des temples|Hattusa: barrio de los templos|Hattusa: tempelkvarteret
+Palmyra|Palmyre|Palmira|Palmyra
+Jerusalem|Jérusalem|Jerusalén|Jerusalem
+Acre|Acre|Acre|Akko
+Tyre|Tyr|Tiro|Tyros
+Tripoli|Tripoli|Trípoli|Tripoli
+Tripoli: castle and new town|Tripoli : château et ville neuve|Trípoli: castillo y ciudad nueva|Tripoli: borg og ny by
+Jaffa|Jaffa|Jafa|Jaffa
+Ascalon|Ascalon|Ascalón|Askalon
+Edessa|Édesse|Edesa|Edessa
+Antioch|Antioche|Antioquía|Antiokia
+Ephesus|Éphèse|Éfeso|Efesos
+Damascus|Damas|Damasco|Damaskus
+Old Dubai on the creek|Le vieux Dubaï sur la crique|El viejo Dubái junto a la ría|Det gamle Dubai ved creeken
+Dubai|Dubaï|Dubái|Dubai
+Abu Dhabi: fort and Corniche|Abou Dabi : fort et corniche|Abu Dabi: fuerte y Corniche|Abu Dhabi: fort og Corniche
+Abu Dhabi|Abou Dabi|Abu Dabi|Abu Dhabi
+Saadiyat Island|Île de Saadiyat|Isla de Saadiyat|Saadiyat-øen
+Alexandria|Alexandrie|Alejandría|Alexandria
+Giza|Gizeh|Guiza|Giza
+Saqqara and Abusir|Saqqarah et Abousir|Saqqara y Abusir|Saqqara og Abusir
+Thebes|Thèbes|Tebas|Theben
+Valley of the Kings|Vallée des Rois|Valle de los Reyes|Kongernes Dal
+Memphis|Memphis|Menfis|Memfis
+Temple of Ptah|Temple de Ptah|Templo de Ptah|Ptahs tempel
+Palace of Apries|Palais d’Apriès|Palacio de Apries|Apries’ palads
+Elephantine|Éléphantine|Elefantina|Elefantine
+Babylon|Babylone|Babilonia|Babylon
+Palace and Ishtar Gate of Babylon|Palais et porte d’Ishtar de Babylone|Palacio y puerta de Ishtar de Babilonia|Babylons palads og Ishtarporten
+Tower and temple of Marduk|Tour et temple de Marduk|Torre y templo de Marduk|Marduks tårn og tempel
+Precinct of Ur|Enceinte d’Ur|Recinto de Ur|Urs helligdom
+Eanna and the White Temple|Eanna et le Temple blanc|Eanna y el Templo Blanco|Eanna og Det Hvide Tempel
+City wall and gate|Mur et porte de la ville|Muralla y puerta de la ciudad|Bymur og port
+Palace of Mari|Palais de Mari|Palacio de Mari|Paladset i Mari
+Nineveh|Ninive|Nínive|Nineve
+Citadel of Nimrud|Citadelle de Nimroud|Ciudadela de Nimrud|Borgen i Nimrud
+Citadel of Khorsabad|Citadelle de Khorsabad|Ciudadela de Jorsabad|Borgen i Khorsabad
+Sanctuary and Great Iwans|Sanctuaire et grands iwans|Santuario y grandes iwanes|Helligdom og store iwaner
+Temple of Nabu and ziggurat|Temple de Nabou et ziggourat|Templo de Nabu y zigurat|Nabus tempel og ziggurat
+Ctesiphon and Seleucia|Ctésiphon et Séleucie|Ctesifonte y Seleucia|Ktesifon og Seleukia
+Arch of Khosrow|Arc de Khosro|Arco de Cosroes|Khosraus bue
+Palace A|Palais A|Palacio A|Palads A
+Red Temple|Temple rouge|Templo Rojo|Det røde tempel
+Baghdad|Bagdad|Bagdad|Bagdad
+Persepolis|Persépolis|Persépolis|Persepolis
+Tehran|Téhéran|Teherán|Teheran
+Marrakesh|Marrakech|Marrakech|Marrakesh
+Marseille|Marseille|Marsella|Marseille
+Cartagena|Carthagène|Cartagena|Cartagena
+Tarragona (Tarraco)|Tarragone (Tarraco)|Tarragona (Tarraco)|Tarragona (Tarraco)
+London|Londres|Londres|London
+Greater London|Grand Londres|Gran Londres|Storlondon
+Greenwich and Woolwich|Greenwich et Woolwich|Greenwich y Woolwich|Greenwich og Woolwich
+Docks of London|Docks de Londres|Muelles de Londres|Londons dokke
+Richmond, Kew and Twickenham|Richmond, Kew et Twickenham|Richmond, Kew y Twickenham|Richmond, Kew og Twickenham
+The whole landscape|Tout le paysage|Todo el paisaje|Hele landskabet
+Palace|Palais|Palacio|Slot
+Gardens and groves|Jardins et bosquets|Jardines y bosquetes|Haver og lunde
+The Trianons|Les Trianons|Los Trianones|Trianonerne
+Queen’s Hamlet|Hameau de la Reine|Aldea de la Reina|Dronningens landsby
+Town|Ville|Ciudad|By
+Amsterdam|Amsterdam|Ámsterdam|Amsterdam
+Dublin|Dublin|Dublín|Dublin
+Brussels|Bruxelles|Bruselas|Bruxelles
+Antwerp|Anvers|Amberes|Antwerpen
+Bruges|Bruges|Brujas|Brugge
+Granada|Grenade|Granada|Granada
+Seville|Séville|Sevilla|Sevilla
+Barcelona|Barcelone|Barcelona|Barcelona
+The Hague|La Haye|La Haya|Haag
+Old town and canal|Vieille ville et canal|Casco antiguo y canal|Den gamle by og kanalen
+Sanssouci Park|Parc de Sanssouci|Parque de Sanssouci|Sanssouci-parken
+New Garden|Nouveau Jardin|Jardín Nuevo|Den Nye Have
+The whole fjord with the canal|Tout le fjord avec le canal|Todo el fiordo con el canal|Hele fjorden med kanalen
+The coast to the JadeWeserPort|La côte jusqu’au JadeWeserPort|La costa hasta el JadeWeserPort|Kysten til JadeWeserPort
+Imperial harbour and container port|Port impérial et terminal à conteneurs|Puerto imperial y terminal de contenedores|Kejserhavnen og containerhavnen
+Fishing harbour and Geestemünde|Port de pêche et Geestemünde|Puerto pesquero y Geestemünde|Fiskerihavnen og Geestemünde
+Bern|Berne|Berna|Bern
+Zurich|Zurich|Zúrich|Zürich
+Basel|Bâle|Basilea|Basel
+Geneva|Genève|Ginebra|Genève
+Regensburg|Ratisbonne|Ratisbona|Regensburg
+Stockholm|Stockholm|Estocolmo|Stockholm
+Dybbøl redoubts|Redoutes de Dybbøl|Reductos de Dybbøl|Dybbøl Skanser
+The harbour|Le port|El puerto|Havnen
+The harbours|Les ports|Los puertos|Havnene
+Saint Petersburg|Saint-Pétersbourg|San Petersburgo|Sankt Petersborg
+Warsaw|Varsovie|Varsovia|Warszawa
+Kraków|Cracovie|Cracovia|Kraków
+Belgrade|Belgrade|Belgrado|Beograd
+Tenochtitlan and Tlatelolco|Tenochtitlan et Tlatelolco|Tenochtitlan y Tlatelolco|Tenochtitlan og Tlatelolco
+Sacred precinct|Enceinte sacrée|Recinto sagrado|Det hellige område
+Hedeby|Hedeby|Hedeby|Hedeby (Haithabu)
+New York|New York|Nueva York|New York
+Philadelphia|Philadelphie|Filadelfia|Philadelphia
+Montreal|Montréal|Montreal|Montreal
+Quebec|Québec|Quebec|Quebec
+Honolulu|Honolulu|Honolulú|Honolulu
+Bayon and the royal palace|Le Bayon et le palais royal|El Bayón y el palacio real|Bayon og kongepaladset
+Royal palace and Wat Phra Si Sanphet|Palais royal et Wat Phra Si Sanphet|Palacio real y Wat Phra Si Sanphet|Kongepaladset og Wat Phra Si Sanphet
+Tokyo|Tokyo|Tokio|Tokyo
+Seoul|Séoul|Seúl|Seoul
+Pyongyang|Pyongyang|Pionyang|Pyongyang
+Beijing|Pékin|Pekín|Beijing
+Sydney|Sydney|Sídney|Sydney
+Imperial palace of Kaiserswerth|Palais impérial de Kaiserswerth|Palacio imperial de Kaiserswerth|Kejserpaladset i Kaiserswerth
+# The museum of castles and palaces
+Whole castle|Château entier|Castillo entero|Hele borgen
+Search the castles|Chercher un château|Buscar en los castillos|Søg i borgene
+In halls|Par salles|Por salas|I sale
+By country|Par pays|Por país|Efter land
+By year|Par année|Por año|Efter år
+Visited by me|Visités par moi|Visitados por mí|Besøgt af mig
+Country|Pays|País|Land
+Spain|Espagne|España|Spanien
+Syria|Syrie|Siria|Syrien
+Austria|Autriche|Austria|Østrig
+Scotland|Écosse|Escocia|Skotland
+Sweden|Suède|Suecia|Sverige
+Cyprus|Chypre|Chipre|Cypern
+Ireland|Irlande|Irlanda|Irland
+Finland|Finlande|Finlandia|Finland
+Belgium|Belgique|Bélgica|Belgien
+Turkey|Turquie|Turquía|Tyrkiet
+Hungary|Hongrie|Hungría|Ungarn
+Latvia|Lettonie|Letonia|Letland
+Estonia|Estonie|Estonia|Estland
+Luxembourg|Luxembourg|Luxemburgo|Luxembourg
+Peru|Pérou|Perú|Peru
+Ukraine|Ukraine|Ucrania|Ukraine
+Show more castles|Afficher plus de châteaux|Mostrar más castillos|Vis flere borge
+The Maya|Les Mayas|Los mayas|Mayaerne
+The Inca|Les Incas|Los incas|Inkaerne
+The great age of castles|Le grand âge des châteaux|La gran época de los castillos|Borgenes store tid
+Britain and Ireland|Grande-Bretagne et Irlande|Gran Bretaña e Irlanda|Storbritannien og Irland
+19th century|XIXᵉ siècle|Siglo XIX|19. århundrede
+The parts of a castle|Les parties d’un château|Las partes de un castillo|Borgens dele
+What each wall, tower and ditch was for. Choose a part to stand before it in the model of its castle.|À quoi servaient chaque mur, chaque tour et chaque fossé. Choisissez une partie pour vous tenir devant elle dans la maquette de son château.|Para qué servía cada muro, torre y foso. Elige una parte para situarte ante ella en la maqueta de su castillo.|Hvad hver mur, hvert tårn og hver grav var til. Vælg en del for at stå foran den i modellen af dens borg.
+Gatehouse|Châtelet d’entrée|Torre de entrada|Porttårn
+Keep|Donjon|Torre del homenaje|Hovedtårn
+Chapel|Chapelle|Capilla|Kapel
+Well|Puits|Pozo|Brønd
+Siege|Siège|Asedio|Belejring
+Building site|Chantier|Obra|Byggeplads
+Pyramids of Giza|Pyramides de Gizeh|Pirámides de Guiza|Pyramiderne i Giza
+Tower of London|Tour de Londres|Torre de Londres|Tower of London
+Alcázar of Segovia|Alcazar de Ségovie|Alcázar de Segovia|Alcázar i Segovia
+Tower of Belém|Tour de Belém|Torre de Belém|Belémtårnet
+Citadel of Aleppo|Citadelle d’Alep|Ciudadela de Alepo|Citadellet i Aleppo
+Castel Sant’Angelo|Château Saint-Ange|Castillo de Sant’Angelo|Engelsborg
+Chartres Cathedral|Cathédrale de Chartres|Catedral de Chartres|Katedralen i Chartres
+Reims Cathedral|Cathédrale de Reims|Catedral de Reims|Katedralen i Reims
+Cologne Cathedral|Cathédrale de Cologne|Catedral de Colonia|Kölnerdomen
+Schwerin Cathedral|Cathédrale de Schwerin|Catedral de Schwerin|Domkirken i Schwerin
+Frankfurt Cathedral|Cathédrale de Francfort|Catedral de Fráncfort|Domkirken i Frankfurt
+Florence Cathedral|Cathédrale de Florence|Catedral de Florencia|Domkirken i Firenze
+Lisbon Cathedral|Cathédrale de Lisbonne|Catedral de Lisboa|Katedralen i Lissabon
+Cluny Abbey|Abbaye de Cluny|Abadía de Cluny|Klostret i Cluny
+Clairvaux Abbey|Abbaye de Clairvaux|Abadía de Claraval|Klostret i Clairvaux
+Fontenay Abbey|Abbaye de Fontenay|Abadía de Fontenay|Klostret i Fontenay
+Cîteaux Abbey|Abbaye de Cîteaux|Abadía de Císter|Klostret i Cîteaux
+Fontevraud Abbey|Abbaye de Fontevraud|Abadía de Fontevraud|Klostret i Fontevraud
+Saint Gall|Saint-Gall|San Galo|Sankt Gallen
+Monte Cassino|Mont-Cassin|Montecassino|Monte Cassino
+Castle or country|Château ou pays|Castillo o país|Borg eller land
+Wales|Pays de Galles|Gales|Wales
+Israel|Israël|Israel|Israel
+Lebanon|Liban|Líbano|Libanon
+Jordan|Jordanie|Jordania|Jordan
+Slovakia|Slovaquie|Eslovaquia|Slovakiet
+Slovenia|Slovénie|Eslovenia|Slovenien
+Lithuania|Lituanie|Lituania|Litauen
+Türkiye|Turquie|Turquía|Tyrkiet
+Golan Heights|Plateau du Golan|Altos del Golán|Golanhøjderne
+Northern Ireland|Irlande du Nord|Irlanda del Norte|Nordirland
+Iraq|Irak|Irak|Irak
+Puerto Rico, United States|Porto Rico, États-Unis|Puerto Rico, Estados Unidos|Puerto Rico, USA
+Havana, Cuba|La Havane, Cuba|La Habana, Cuba|Havana, Cuba
+Yucatán, Mexico|Yucatán, Mexique|Yucatán, México|Yucatán, Mexico
+Chiapas, Mexico|Chiapas, Mexique|Chiapas, México|Chiapas, Mexico
+South Tyrol, Italy|Tyrol du Sud, Italie|Tirol del Sur, Italia|Sydtyrol, Italien
+Cartagena, Colombia|Carthagène, Colombie|Cartagena, Colombia|Cartagena, Colombia
+Milot, Haiti|Milot, Haïti|Milot, Haití|Milot, Haiti
+Santo Domingo, Dominican Republic|Saint-Domingue, République dominicaine|Santo Domingo, República Dominicana|Santo Domingo, Den Dominikanske Republik
+Vatican City|Cité du Vatican|Ciudad del Vaticano|Vatikanstaten
+Paris, France|Paris, France|París, Francia|Paris, Frankrig
+Saint Petersburg, Russia|Saint-Pétersbourg, Russie|San Petersburgo, Rusia|Sankt Petersborg, Rusland
+Zeus at Olympia|Zeus à Olympie|Zeus en Olimpia|Zeus i Olympia
+Lighthouse of Alexandria|Phare d’Alexandrie|Faro de Alejandría|Fyrtårnet i Alexandria
+Colossus of Rhodes|Colosse de Rhodes|Coloso de Rodas|Kolossen på Rhodos
+Mausoleum at Halicarnassus|Mausolée d’Halicarnasse|Mausoleo de Halicarnaso|Mausolæet i Halikarnassos
+Hanging Gardens of Babylon|Jardins suspendus de Babylone|Jardines Colgantes de Babilonia|Babylons hængende haver
+Temple of Artemis at Ephesus|Temple d’Artémis à Éphèse|Templo de Artemisa en Éfeso|Artemistemplet i Efesos
+Saqqara: Djoser and the mastaba|Saqqarah : Djéser et le mastaba|Saqqara: Zoser y la mastaba|Saqqara: Djoser og mastabaen
+Temple of Karnak|Temple de Karnak|Templo de Karnak|Templet i Karnak
+Cathedrals and churches|Cathédrales et églises|Catedrales e iglesias|Katedraler og kirker
+The Viking Age|L’âge des Vikings|La era vikinga|Vikingetiden
+5th to 11th century|Vᵉ au XIᵉ siècle|Siglos V a XI|5. til 11. århundrede
+The first castles of stone|Les premiers châteaux de pierre|Los primeros castillos de piedra|De første borge af sten
+before 1200|avant 1200|antes de 1200|før 1200
+Knights of the cross|Chevaliers de la croix|Caballeros de la cruz|Korsets riddere
+from the 11th century|à partir du XIᵉ siècle|desde el siglo XI|fra 11. århundrede
+from the 12th century|à partir du XIIᵉ siècle|desde el siglo XII|fra 12. århundrede
+from the 26th century BCE|à partir du XXVIᵉ siècle av. J.-C.|desde el siglo XXVI a. C.|fra 26. århundrede f.Kr.
+26th century BCE to 280 BCE|XXVIᵉ siècle av. J.-C. à 280 av. J.-C.|siglo XXVI a. C. a 280 a. C.|26. århundrede f.Kr. til 280 f.Kr.
+from about 600 BCE|à partir de 600 av. J.-C. environ|desde hacia 600 a. C.|fra omkring 600 f.Kr.
+1200 to 1350|1200 à 1350|1200 a 1350|1200 til 1350
+from 1066|à partir de 1066|desde 1066|fra 1066
+from Eltville to Bonn|d’Eltville à Bonn|de Eltville a Bonn|fra Eltville til Bonn
+Castles and palaces, rebuilt from official surveys and measured plans, with walls, roofs, gardens and the land around them. Choose one to walk around it. Heidelberg, Krak, Bodiam and Conwy can also be seen in their building stages, the last three cut open too.|Châteaux et palais, reconstruits d’après des relevés officiels et des plans mesurés, avec murs, toits, jardins et paysage alentour. Choisissez-en un pour en faire le tour. Heidelberg, le Krak, Bodiam et Conwy se voient aussi à chaque étape de leur construction, et les trois derniers en coupe.|Castillos y palacios, reconstruidos a partir de levantamientos oficiales y planos medidos, con muros, tejados, jardines y el paisaje de alrededor. Elige uno para recorrerlo. Heidelberg, el Krak, Bodiam y Conwy se ven también en sus fases de construcción, y los tres últimos en sección.|Borge og slotte, genopbygget efter officielle opmålinger og målte planer, med mure, tage, haver og landet omkring. Vælg en for at gå rundt om den. Heidelberg, Krak, Bodiam og Conwy kan også ses i deres byggefaser, de tre sidste også i snit.
+Around 225 BCE the writer Philo of Byzantium described the sights that every Greek should see. Of the seven only the pyramids of Giza still stand. The others were thrown down by earthquakes, burnt or carried off, and the gardens of Babylon may never have existed.|Vers 225 av. J.-C., Philon de Byzance décrivit les merveilles que tout Grec devait voir. Des sept, seules les pyramides de Gizeh sont encore debout. Les autres furent renversées par des séismes, brûlées ou emportées, et les jardins de Babylone n’ont peut-être jamais existé.|Hacia 225 a. C., Filón de Bizancio describió lo que todo griego debía ver. De las siete solo siguen en pie las pirámides de Guiza. Las demás cayeron por terremotos, ardieron o fueron desmanteladas, y los jardines de Babilonia quizá nunca existieron.|Omkring 225 f.Kr. beskrev Filon af Byzans de seværdigheder, enhver græker burde se. Af de syv står kun Gizas pyramider endnu. De andre blev væltet af jordskælv, brændt eller båret bort, og Babylons haver har måske aldrig eksisteret.
+Three thousand years before the castles the kings of Egypt built for eternity: pyramids over their graves, temples for the gods and statues as high as houses. Every wall was carved and painted. What looks like bare stone today was once as bright as a picture book.|Trois mille ans avant les châteaux, les rois d’Égypte bâtissaient pour l’éternité : des pyramides sur leurs tombes, des temples pour les dieux et des statues hautes comme des maisons. Chaque mur était sculpté et peint. Ce qui semble aujourd’hui de la pierre nue était jadis coloré comme un livre d’images.|Tres mil años antes de los castillos, los reyes de Egipto construían para la eternidad: pirámides sobre sus tumbas, templos para los dioses y estatuas altas como casas. Cada muro estaba tallado y pintado. Lo que hoy parece piedra desnuda fue tan colorido como un libro ilustrado.|Tre tusind år før borgene byggede Egyptens konger for evigheden: pyramider over deres grave, templer til guderne og statuer så høje som huse. Hver væg var udhugget og malet. Det, der i dag ligner nøgen sten, var engang farverigt som en billedbog.
+Without metal tools, wheels or beasts of burden the Maya raised pyramids higher than most church towers. On their tops stood small temples for gods and dead kings, plastered and often painted red. Here each city can be seen in its great days and as a ruin today.|Sans outils de métal, sans roues ni bêtes de somme, les Mayas élevèrent des pyramides plus hautes que la plupart des clochers. À leur sommet se dressaient de petits temples pour les dieux et les rois morts, enduits et souvent peints en rouge. Ici, chaque ville se voit à sa grande époque et en ruine aujourd’hui.|Sin herramientas de metal, ruedas ni bestias de carga, los mayas levantaron pirámides más altas que la mayoría de los campanarios. En lo alto había pequeños templos para dioses y reyes muertos, estucados y a menudo pintados de rojo. Aquí cada ciudad se ve en su esplendor y como ruina actual.|Uden metalværktøj, hjul eller lastdyr rejste mayaerne pyramider, der var højere end de fleste kirketårne. På toppen stod små templer for guder og døde konger, pudsede og ofte malet røde. Her kan hver by ses i sin storhedstid og som ruin i dag.
+Before the first castles of stone the North built in timber, earth and reed. Ships tied its towns and farms together, from the Schlei to the Limfjord and far beyond. Hardly a wall of that time still stands, so digs, ships from the seabed and houses built again tell what it looked like.|Avant les premiers châteaux de pierre, le Nord bâtissait en bois, en terre et en roseau. Les navires reliaient villes et fermes, de la Schlei au Limfjord et bien au-delà. Presque aucun mur de ce temps n’est resté debout : fouilles, épaves et maisons reconstruites disent à quoi il ressemblait.|Antes de los primeros castillos de piedra, el norte construía con madera, tierra y caña. Los barcos unían sus ciudades y granjas, del Schlei al Limfjord y mucho más allá. Apenas queda en pie un muro de entonces, así que excavaciones, barcos del fondo del mar y casas reconstruidas cuentan cómo era.|Før de første borge af sten byggede Norden i træ, jord og rør. Skibe bandt byer og gårde sammen, fra Slien til Limfjorden og langt videre. Næppe en væg fra den tid står endnu, så udgravninger, skibe fra havbunden og genopførte huse fortæller, hvordan det så ud.
+Around the year 1000 lords began to replace timber with stone: a tower to live in, a wall around the yard, a well. Some stand on much older work, such as the tomb of Emperor Hadrian or the Roman walls of Carcassonne. Most were enlarged over centuries.|Vers l’an mil, les seigneurs commencèrent à remplacer le bois par la pierre : une tour pour habiter, un mur autour de la cour, un puits. Certains châteaux reposent sur des ouvrages bien plus anciens, comme le tombeau de l’empereur Hadrien ou les murs romains de Carcassonne. La plupart furent agrandis au fil des siècles.|Hacia el año 1000 los señores empezaron a cambiar la madera por piedra: una torre para vivir, un muro alrededor del patio, un pozo. Algunos se alzan sobre obras mucho más antiguas, como la tumba del emperador Adriano o las murallas romanas de Carcasona. La mayoría creció durante siglos.|Omkring år 1000 begyndte herremænd at erstatte træ med sten: et tårn at bo i, en mur om gården, en brønd. Nogle står på langt ældre værker, som kejser Hadrians grav eller Carcassonnes romerske mure. De fleste blev udvidet gennem århundreder.
+Orders of knights and bishops at the edges of Christendom built castles for garrisons rather than families: with dormitories, chapels and stores for a long siege. Their work reaches from Syria to the Tagus, the Baltic and Malta.|Aux confins de la chrétienté, ordres de chevaliers et évêques bâtirent des châteaux pour des garnisons plutôt que pour des familles, avec dortoirs, chapelles et réserves pour un long siège. Leur œuvre s’étend de la Syrie au Tage, à la Baltique et à Malte.|En los confines de la cristiandad, órdenes de caballeros y obispos construyeron castillos para guarniciones más que para familias: con dormitorios, capillas y almacenes para un largo asedio. Su obra va de Siria al Tajo, el Báltico y Malta.|Ridderordener og biskopper i kristenhedens udkant byggede borge til garnisoner snarere end familier: med sovesale, kapeller og forråd til en lang belejring. Deres værk rækker fra Syrien til Tajo, Østersøen og Malta.
+Monks built as large as kings: a church, a cloister with its halls around it, and workshops, barns and mills that fed the house. Walls kept the world out, and on Mont-Saint-Michel an army too.|Les moines bâtissaient aussi grand que les rois : une église, un cloître entouré de ses salles, et des ateliers, granges et moulins qui nourrissaient la maison. Les murs tenaient le monde à distance et, au Mont-Saint-Michel, une armée aussi.|Los monjes construían tan en grande como los reyes: una iglesia, un claustro rodeado de salas y talleres, graneros y molinos que alimentaban la casa. Los muros dejaban fuera al mundo y, en el Monte Saint-Michel, también a un ejército.|Munke byggede lige så stort som konger: en kirke, en korsgang med sale omkring og værksteder, lader og møller, der brødfødte huset. Mure holdt verden ude, og på Mont-Saint-Michel også en hær.
+Pointed arches, ribs and half arches outside carried the vaults, so that walls could open into windows of coloured glass. A city built at its cathedral for a century and more, and each age changed it again. Architects of the 17th and 18th centuries set domes over their cities, in Vienna, Dresden, Munich and Lisbon. In 1875 Paris went back to round arches and domes for Sacré-Cœur.|Arcs brisés, nervures et arcs-boutants portaient les voûtes, si bien que les murs pouvaient s’ouvrir en vitraux. Une ville bâtissait sa cathédrale pendant un siècle et plus, et chaque époque la changeait encore. Aux XVIIᵉ et XVIIIᵉ siècles, les architectes posèrent des coupoles sur leurs villes, à Vienne, Dresde, Munich et Lisbonne. En 1875, Paris revint aux arcs en plein cintre et aux coupoles pour le Sacré-Cœur.|Arcos apuntados, nervios y arbotantes sostenían las bóvedas, de modo que los muros podían abrirse en vidrieras de colores. Una ciudad construía su catedral durante un siglo o más, y cada época volvía a cambiarla. Los arquitectos de los siglos XVII y XVIII pusieron cúpulas sobre sus ciudades, en Viena, Dresde, Múnich y Lisboa. En 1875 París volvió a los arcos de medio punto y las cúpulas con el Sacré-Cœur.|Spidsbuer, ribber og stræbebuer udenfor bar hvælvingerne, så murene kunne åbne sig i vinduer af farvet glas. En by byggede på sin katedral i hundrede år og mere, og hver tid ændrede den igen. Arkitekter i 1600- og 1700-tallet satte kupler over deres byer, i Wien, Dresden, München og Lissabon. I 1875 vendte Paris tilbage til rundbuer og kupler med Sacré-Cœur.
+Round towers replaced square ones, and gatehouses grew into fortresses of their own. Emperor Frederick II drew an octagon in Apulia, the Nasrids built the palaces of the Alhambra, and almost every lord in the Empire wanted a tower on a rock.|Les tours rondes remplacèrent les carrées, et les châtelets d’entrée devinrent de vraies forteresses. L’empereur Frédéric II traça un octogone dans les Pouilles, les Nasrides bâtirent les palais de l’Alhambra, et presque chaque seigneur de l’Empire voulut sa tour sur un rocher.|Las torres redondas sustituyeron a las cuadradas y las puertas se convirtieron en auténticas fortalezas. El emperador Federico II trazó un octógono en Apulia, los nazaríes levantaron los palacios de la Alhambra y casi todos los señores del Imperio querían una torre sobre una roca.|Runde tårne afløste de firkantede, og porthuse voksede til hele fæstninger. Kejser Frederik 2. tegnede en ottekant i Apulien, nasriderne byggede Alhambras paladser, og næsten hver herre i riget ville have et tårn på en klippe.
+The Normans held a conquered country with keeps like the White Tower. Two centuries later Edward I closed a ring around Snowdonia: Conwy, Caernarfon, Harlech and Beaumaris. In Scotland and Ireland lords lived in tower houses long after that.|Les Normands tinrent un pays conquis avec des donjons comme la Tour Blanche. Deux siècles plus tard, Édouard Iᵉʳ ferma un anneau autour de la Snowdonia : Conwy, Caernarfon, Harlech et Beaumaris. En Écosse et en Irlande, les seigneurs vécurent encore longtemps dans des maisons-tours.|Los normandos dominaron un país conquistado con torres como la Torre Blanca. Dos siglos después, Eduardo I cerró un anillo en torno a Snowdonia: Conwy, Caernarfon, Harlech y Beaumaris. En Escocia e Irlanda los señores vivieron aún mucho tiempo en casas torre.|Normannerne holdt et erobret land med tårne som White Tower. To århundreder senere sluttede Edward 1. en ring om Snowdonia: Conwy, Caernarfon, Harlech og Beaumaris. I Skotland og Irland boede herremænd i tårnhuse længe efter.
+No river has more castles. Archbishops and counts watched their borders from them and took toll from every ship. French troops blew up many in 1689, and in the 19th century Prussian princes and rich citizens raised them again.|Aucun fleuve n’a plus de châteaux. Archevêques et comtes y surveillaient leurs frontières et prélevaient un péage sur chaque navire. Les troupes françaises en firent sauter beaucoup en 1689 ; au XIXᵉ siècle, princes prussiens et riches bourgeois les relevèrent.|Ningún río tiene más castillos. Arzobispos y condes vigilaban desde ellos sus fronteras y cobraban peaje a cada barco. Las tropas francesas volaron muchos en 1689, y en el siglo XIX príncipes prusianos y burgueses ricos los levantaron de nuevo.|Ingen flod har flere borge. Ærkebiskopper og grever vogtede deres grænser derfra og tog told af hvert skib. Franske tropper sprængte mange i 1689, og i 1800-tallet rejste preussiske prinser og rige borgere dem igen.
