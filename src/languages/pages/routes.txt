@@ -47,7 +47,7 @@ Start: type a place|Départ : saisissez un lieu|Salida: escribe un lugar|Start: 
 Destination|Destination|Destino|Mål
 Destination, or empty for a round trip|Destination, ou vide pour un circuit|Destino, o vacío para un circuito|Mål, eller tomt for en rundtur
 Start at my location|Partir de ma position|Salir de mi ubicación|Start ved min placering
-Length|Durée|Duración|Længde
+Length@Dauer|Durée|Duración|Længde
 What to see|À voir|Qué ver|Hvad vil du se
 Leave out castles I have visited|Laisser de côté les châteaux que j’ai visités|Dejar fuera los castillos que ya he visitado|Udelad borge, jeg har besøgt
 Find a route|Trouver un itinéraire|Buscar una ruta|Find en rute

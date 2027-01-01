@@ -1,0 +1,274 @@
+# French, Spanish and Danish for src/expeditionLeaders: English|French|Spanish|Danish.
+{} million km|{} millions de km|{} millones de km|{} millioner km
+{} BCE to {}|{} av. J.-C. à {}|{} a. C. a {}|{} f.Kr. til {}
+Photographs and statues stand free, paintings and prints hang in a frame. Where nobody was portrayed, the line of the journey stands in.|Photographies et statues sont détourées, tableaux et gravures pendent dans un cadre. Là où personne ne fut représenté, la ligne du voyage le remplace.|Las fotografías y estatuas van sueltas, los cuadros y grabados cuelgan en un marco. Donde no se retrató a nadie, la línea del viaje ocupa su lugar.|Fotografier og statuer står frit, malerier og tryk hænger i en ramme. Hvor ingen blev portrætteret, står rejsens linje i stedet.
+{} journeys, |{} voyages, |{} viajes, |{} rejser, 
+{} leaders and groups|{} chefs et groupes|{} líderes y grupos|{} ledere og grupper
+{} in all|{} en tout|{} en total|{} i alt
+Nobody found. Try another word.|Personne trouvé. Essayez un autre mot.|No se ha encontrado a nadie. Prueba con otra palabra.|Ingen fundet. Prøv et andet ord.
+Crew, supplies and results are given for {} expeditions so far. Each figure was read in the source linked on the page of the expedition: reports of the travellers themselves, museums, archives and naval offices. Where sources differ, the page says so.|Équipage, provisions et résultats sont donnés pour {} expéditions jusqu’ici. Chaque chiffre fut lu dans la source liée sur la page de l’expédition : récits des voyageurs eux-mêmes, musées, archives et services de la marine. Là où les sources divergent, la page le dit.|Hasta ahora se dan tripulación, provisiones y resultados de {} expediciones. Cada cifra se leyó en la fuente enlazada en la página de la expedición: relatos de los propios viajeros, museos, archivos y oficinas navales. Donde las fuentes difieren, la página lo dice.|Besætning, forsyninger og resultater er angivet for {} ekspeditioner indtil nu. Hvert tal er læst i den kilde, der linkes til på ekspeditionens side: de rejsendes egne beretninger, museer, arkiver og flådekontorer. Hvor kilderne er uenige, siger siden det.
+All lengths are measured along the lines drawn on the globe. For old journeys these lines are partly conjecture, and some show only the way out. They tell the order of size, not the exact distance.|Toutes les longueurs sont mesurées le long des lignes dessinées sur le globe. Pour les voyages anciens, ces lignes sont en partie supposées, et certaines ne montrent que l’aller. Elles donnent l’ordre de grandeur, pas la distance exacte.|Todas las longitudes se miden por las líneas dibujadas en el globo. En los viajes antiguos estas líneas son en parte conjetura, y algunas muestran solo la ida. Dan el orden de magnitud, no la distancia exacta.|Alle længder er målt langs de linjer, der er tegnet på globussen. For gamle rejser er linjerne delvis gætteri, og nogle viser kun udrejsen. De angiver størrelsesordenen, ikke den præcise afstand.
+way of travel|moyen de voyage|forma de viajar|rejsemåde
+drawn on the globe|dessiné sur le globe|dibujado en el globo|tegnet på globussen
+people set out|personnes parties|personas partieron|mennesker drog ud
+ship or boat|navire ou bateau|barco o bote|skib eller båd
+ships or boats|navires ou bateaux|barcos o botes|skibe eller både
+Follow on the globe|Suivre sur le globe|Seguir en el globo|Følg på globussen
+Map of the route|Carte de la route|Mapa de la ruta|Kort over ruten
+What they carried|Ce qu’ils emportaient|Qué llevaban|Hvad de havde med
+Weights in kilograms|Poids en kilogrammes|Pesos en kilogramos|Vægt i kilogram
+What it cost, in |Ce que cela coûta, en |Lo que costó, en |Hvad det kostede, i 
+Results|Résultats|Resultados|Resultater
+The route|La route|La ruta|Ruten
+Sources of the figures|Sources des chiffres|Fuentes de las cifras|Kilder til tallene
+No checked figures on crew and supplies yet for this journey. Its length is measured on the globe.|Pas encore de chiffres vérifiés sur l’équipage et les provisions de ce voyage. Sa longueur est mesurée sur le globe.|Aún no hay cifras comprobadas de tripulación y provisiones de este viaje. Su longitud está medida en el globo.|Endnu ingen kontrollerede tal for besætning og forsyninger på denne rejse. Dens længde er målt på globussen.
+Course of the journey: |Cours du voyage : |Curso del viaje: |Rejsens forløb: 
+On rivers|Sur les fleuves|Por ríos|På floder
+Through ice|À travers les glaces|A través del hielo|Gennem is
+Through the air|Par les airs|Por el aire|Gennem luften
+The small ones: |Les petits : |Los pequeños: |De små: 
+came back|revinrent|volvieron|kom hjem
+did not come back|ne revinrent pas|no volvieron|kom ikke hjem
+left on the way|partis en chemin|se fueron por el camino|forlod undervejs
+set out|partirent|partieron|drog ud
+About 90 men sailed. 39 stayed behind at La Navidad, and all of them were found dead a year later.|Environ 90 hommes partirent. 39 restèrent à La Navidad, et tous furent trouvés morts un an plus tard.|Zarparon unos 90 hombres. 39 se quedaron en La Navidad, y a todos los hallaron muertos un año después.|Omkring 90 mand sejlede. 39 blev tilbage i La Navidad, og alle blev fundet døde et år senere.
+After Castanheda and Goes. Other old reports give 118 to 170 men.|D’après Castanheda et Goes. D’autres récits anciens donnent 118 à 170 hommes.|Según Castanheda y Goes. Otros relatos antiguos dan de 118 a 170 hombres.|Efter Castanheda og Goes. Andre gamle beretninger angiver 118 til 170 mand.
+Over 27,000 men by the Chinese records.|Plus de 27 000 hommes selon les documents chinois.|Más de 27 000 hombres según los registros chinos.|Over 27.000 mand ifølge de kinesiske optegnelser.
+18 came home on the Victoria in 1522. Others returned later from captivity.|18 rentrèrent sur la Victoria en 1522. D’autres revinrent plus tard de captivité.|18 volvieron en la Victoria en 1522. Otros regresaron más tarde del cautiverio.|18 kom hjem på Victoria i 1522. Andre vendte senere tilbage fra fangenskab.
+311 reached Mexico.|311 atteignirent le Mexique.|311 llegaron a México.|311 nåede Mexico.
+260 horsemen, 70 on foot and more than 1,000 Native allies and servants, after Mota Padilla. Other reports differ.|260 cavaliers, 70 à pied et plus de 1000 alliés et serviteurs autochtones, d’après Mota Padilla. D’autres récits diffèrent.|260 jinetes, 70 a pie y más de 1000 aliados y sirvientes indígenas, según Mota Padilla. Otros relatos difieren.|260 ryttere, 70 til fods og over 1.000 indfødte allierede og tjenere, efter Mota Padilla. Andre beretninger afviger.
+17 wintered on Novaya Zemlya, 12 came home.|17 hivernèrent en Nouvelle-Zemble, 12 rentrèrent.|17 invernaron en Nueva Zembla, 12 volvieron.|17 overvintrede på Novaja Zemlja, 12 kom hjem.
+Jens Munk and two of his men sailed the smaller ship home.|Jens Munk et deux de ses hommes ramenèrent le plus petit navire.|Jens Munk y dos de sus hombres llevaron a casa el barco menor.|Jens Munk og to af hans mænd sejlede det mindre skib hjem.
+about 1 tonne|environ 1 tonne|cerca de 1 tonelada|cirka 1 ton
+The men of the St Peter. The survivors built a new ship from the wreck.|Les hommes du St Peter. Les survivants construisirent un nouveau navire avec l’épave.|Los hombres del St Peter. Los supervivientes construyeron un barco nuevo con los restos.|Mændene fra St Peter. De overlevende byggede et nyt skib af vraget.
+Only Carsten Niebuhr survived.|Seul Carsten Niebuhr survécut.|Solo sobrevivió Carsten Niebuhr.|Kun Carsten Niebuhr overlevede.
+94 sailed, 54 of them came home. 38 died, 31 of these after the ship had reached the fevers of Batavia. The others left the ship.|94 partirent, 54 d’entre eux rentrèrent. 38 moururent, dont 31 après que le navire eut atteint les fièvres de Batavia. Les autres quittèrent le navire.|Zarparon 94 y volvieron 54. 38 murieron, 31 de ellos después de que el barco llegara a las fiebres de Batavia. Los demás dejaron el barco.|94 sejlede, 54 af dem kom hjem. 38 døde, heraf 31 efter at skibet var nået til feberen i Batavia. De andre forlod skibet.
+The people of the Resolution. Only one of the four died of illness.|Les gens du Resolution. Un seul des quatre mourut de maladie.|La gente del Resolution. Solo uno de los cuatro murió de enfermedad.|Folkene på Resolution. Kun én af de fire døde af sygdom.
+3 years 18 days|3 ans 18 jours|3 años 18 días|3 år 18 dage
+All were lost near Vanikoro. A few had left the ships before with letters and journals.|Tous périrent près de Vanikoro. Quelques-uns avaient quitté les navires auparavant avec des lettres et des journaux.|Todos se perdieron cerca de Vanikoro. Unos pocos habían dejado antes los barcos con cartas y diarios.|Alle omkom ved Vanikoro. Nogle få havde forladt skibene forinden med breve og dagbøger.
+One man was killed on Tofua. The others reached Timor, where and after which several more died of fever.|Un homme fut tué à Tofua. Les autres atteignirent Timor, où et après quoi plusieurs autres moururent de fièvre.|Un hombre fue muerto en Tofua. Los demás llegaron a Timor, donde y después de lo cual varios más murieron de fiebre.|Én mand blev dræbt på Tofua. De andre nåede Timor, hvor og hvorefter flere døde af feber.
+127 litres|127 litres|127 litros|127 liter
+6 quarts|6 quarts|6 cuartos|6 quarts
+The permanent party. Only Sergeant Charles Floyd died, in 1804.|Le groupe permanent. Seul le sergent Charles Floyd mourut, en 1804.|El grupo permanente. Solo murió el sargento Charles Floyd, en 1804.|Det faste hold. Kun sergent Charles Floyd døde, i 1804.
+113 litres|113 litres|113 litros|113 liter
+105 men left the ships in April 1848. Nobody came back.|105 hommes quittèrent les navires en avril 1848. Aucun ne revint.|105 hombres dejaron los barcos en abril de 1848. Nadie volvió.|105 mand forlod skibene i april 1848. Ingen kom tilbage.
+Ten people left the last farm. John Gilbert was killed on the way.|Dix personnes quittèrent la dernière ferme. John Gilbert fut tué en chemin.|Diez personas dejaron la última granja. A John Gilbert lo mataron en el camino.|Ti mennesker forlod den sidste gård. John Gilbert blev dræbt undervejs.
+Seven men died. Four reached the Gulf of Carpentaria, and only John King of these came back.|Sept hommes moururent. Quatre atteignirent le golfe de Carpentarie, et seul John King en revint.|Murieron siete hombres. Cuatro llegaron al golfo de Carpentaria, y de ellos solo volvió John King.|Syv mand døde. Fire nåede Carpentariabugten, og af dem kom kun John King tilbage.
+Four men left the party. Three of them were killed.|Quatre hommes quittèrent le groupe. Trois d’entre eux furent tués.|Cuatro hombres dejaron el grupo. A tres de ellos los mataron.|Fire mænd forlod holdet. Tre af dem blev dræbt.
+Almost 250 crew and six scientists.|Près de 250 hommes d’équipage et six savants.|Casi 250 tripulantes y seis científicos.|Næsten 250 i besætningen og seks videnskabsmænd.
+115 stood with Stanley near the Atlantic in August 1877. Of the others many had died, others had run away or been left behind.|115 se tenaient avec Stanley près de l’Atlantique en août 1877. Des autres, beaucoup étaient morts, d’autres s’étaient enfuis ou avaient été laissés en arrière.|115 estaban con Stanley cerca del Atlántico en agosto de 1877. De los demás, muchos habían muerto, otros habían huido o se habían quedado atrás.|115 stod med Stanley nær Atlanten i august 1877. Af de øvrige var mange døde, andre stukket af eller efterladt.
+The ship was crushed on 12 June 1881. Only the boat of Melville came through, and two men of De Long’s.|Le navire fut écrasé le 12 juin 1881. Seul le canot de Melville s’en sortit, et deux hommes de celui de De Long.|El barco fue aplastado el 12 de junio de 1881. Solo se salvó el bote de Melville, y dos hombres del de De Long.|Skibet blev knust den 12. juni 1881. Kun Melvilles båd klarede sig, og to mand fra De Longs.
+Seven were found alive in 1884. One of them died soon after.|Sept furent retrouvés vivants en 1884. L’un d’eux mourut peu après.|A siete los hallaron vivos en 1884. Uno de ellos murió poco después.|Syv blev fundet i live i 1884. Én af dem døde kort efter.
+1 barrel|1 tonneau|1 barril|1 tønde
+3 years 2 months|3 ans 2 mois|3 años 2 meses|3 år 2 måneder
+The sailor Wiencke fell overboard, Lieutenant Danco died in the ice.|Le matelot Wiencke tomba par-dessus bord, le lieutenant Danco mourut dans les glaces.|El marinero Wiencke cayó por la borda, el teniente Danco murió en el hielo.|Matrosen Wiencke faldt over bord, løjtnant Danco døde i isen.
+The balloon flew for two days. Their last camp was found in 1930.|Le ballon vola deux jours. Leur dernier camp fut trouvé en 1930.|El globo voló dos días. Su último campamento se halló en 1930.|Ballonen fløj i to dage. Deres sidste lejr blev fundet i 1930.
+over 200 kg|plus de 200 kg|más de 200 kg|over 200 kg
+400 litres|400 litres|400 litros|400 liter
+The party that set out over the ice. Ross Marvin did not come back; at first he was said to have drowned.|Le groupe qui partit sur la glace. Ross Marvin ne revint pas ; on dit d’abord qu’il s’était noyé.|El grupo que partió por el hielo. Ross Marvin no volvió; al principio se dijo que se había ahogado.|Holdet, der drog ud over isen. Ross Marvin kom ikke tilbage; først hed det sig, at han var druknet.
+1 pound|1 livre|1 libra|1 pund
+The five who went to the pole. 11 of the 52 dogs came back.|Les cinq qui allèrent au pôle. 11 des 52 chiens revinrent.|Los cinco que fueron al polo. Volvieron 11 de los 52 perros.|De fem, der tog til polen. 11 af de 52 hunde kom tilbage.
+60 tons|60 tonnes|60 toneladas|60 tons
+The five who went to the pole. They reached it on 17 January 1912 and died on the way back.|Les cinq qui allèrent au pôle. Ils l’atteignirent le 17 janvier 1912 et moururent au retour.|Los cinco que fueron al polo. Lo alcanzaron el 17 de enero de 1912 y murieron a la vuelta.|De fem, der tog til polen. De nåede den den 17. januar 1912 og døde på vejen tilbage.
+The far eastern sledging party. Ninnis fell into a crevasse with nearly all the food, Mertz died, Mawson came back alone.|Le groupe de traîneaux de l’Extrême-Est. Ninnis tomba dans une crevasse avec presque toute la nourriture, Mertz mourut, Mawson revint seul.|El grupo de trineos del lejano este. Ninnis cayó en una grieta con casi toda la comida, Mertz murió, Mawson volvió solo.|Slædeholdet længst mod øst. Ninnis faldt i en gletsjerspalte med næsten al maden, Mertz døde, Mawson kom alene tilbage.
+Everyone on board when the ship went down, with an Inuit family.|Tous ceux qui étaient à bord quand le navire sombra, avec une famille inuite.|Todos los que iban a bordo cuando se hundió el barco, con una familia inuit.|Alle om bord, da skibet sank, med en inuitfamilie.
+The people who went down the river. One drowned, one was murdered, and the murderer stayed in the forest.|Ceux qui descendirent le fleuve. L’un se noya, un autre fut assassiné, et le meurtrier resta dans la forêt.|Los que bajaron por el río. Uno se ahogó, a otro lo asesinaron, y el asesino se quedó en la selva.|De, der tog ned ad floden. Én druknede, én blev myrdet, og morderen blev i skoven.
+The men of the Endurance. Three men of the other party, in the Ross Sea, died.|Les hommes de l’Endurance. Trois hommes de l’autre groupe, dans la mer de Ross, moururent.|Los hombres del Endurance. Murieron tres hombres del otro grupo, en el mar de Ross.|Mændene fra Endurance. Tre mand fra det andet hold, i Rosshavet, døde.
+1 month|1 mois|1 mes|1 måned
+3,932 litres|3932 litres|3932 litros|3.932 liter
+16 h 28 min|16 h 28 min|16 h 28 min|16 t. 28 min.
+33 h 30 min|33 h 30 min|33 h 30 min|33 t. 30 min.
+no radio|pas de radio|sin radio|ingen radio
+20 minutes|20 minutes|20 minutos|20 minutter
+1 h 58 min|1 h 58 min|1 h 58 min|1 t. 58 min.
+19 days 21 h|19 jours 21 h|19 días 21 h|19 dage 21 t.
+Everyone who took turns on the ice in a year, from 20 nations.|Tous ceux qui se relayèrent sur la glace en un an, de 20 nations.|Todos los que se turnaron en el hielo durante un año, de 20 naciones.|Alle, der skiftedes på isen i løbet af et år, fra 20 nationer.
+70 tonnes|70 tonnes|70 toneladas|70 tons
+7.6 km|7,6 km|7,6 km|7,6 km
+MOSAiC in numbers|MOSAiC en chiffres|MOSAiC en cifras|MOSAiC i tal
+to 499|jusqu’à 499|hasta 499|til 499
+the longest route on the globe, on whalers and home again|la plus longue route sur le globe, sur des baleiniers et retour|la ruta más larga del globo, en balleneros y de vuelta a casa|den længste rute på globussen, på hvalfangere og hjem igen
+over 27,000|plus de 27 000|más de 27 000|over 27.000
+people on 317 ships of the Ming fleet|personnes sur 317 navires de la flotte Ming|personas en 317 barcos de la flota Ming|mennesker på 317 skibe i Ming-flåden
+alone round the world under sail|seul autour du monde à la voile|solo alrededor del mundo a vela|alene jorden rundt for sejl
+specimens of natural history, collected in eight years|spécimens d’histoire naturelle, réunis en huit ans|especímenes de historia natural, reunidos en ocho años|naturhistoriske eksemplarer, samlet på otte år
+99 days|99 jours|99 días|99 dage
+to the South Pole and back|jusqu’au pôle Sud et retour|al Polo Sur y de vuelta|til Sydpolen og tilbage
+28 of 28|28 sur 28|28 de 28|28 af 28
+came home after the ice had crushed the ship|rentrèrent après que la glace eut écrasé le navire|volvieron después de que el hielo aplastara el barco|kom hjem, efter at isen havde knust skibet
+the highest point on Earth|le point le plus haut de la Terre|el punto más alto de la Tierra|det højeste punkt på Jorden
+deep in the Mariana Trench, by the first count|au fond de la fosse des Mariannes, selon la première mesure|en lo hondo de la fosa de las Marianas, según la primera medición|dybt i Marianergraven, efter den første måling
+Food for three years on Erebus and Terror.|Nourriture pour trois ans sur l’Erebus et le Terror.|Comida para tres años en el Erebus y el Terror.|Mad til tre år på Erebus og Terror.
+The largest costs of the fleet of five ships, which came to 8,751,125 in all.|Les plus grosses dépenses de la flotte de cinq navires, qui s’élevèrent à 8 751 125 en tout.|Los mayores gastos de la flota de cinco barcos, que sumaron 8 751 125 en total.|De største udgifter til flåden på fem skibe, som i alt løb op i 8.751.125.
+One party of three men with dog sledges.|Un groupe de trois hommes avec traîneaux à chiens.|Un grupo de tres hombres con trineos de perros.|Et hold på tre mand med hundeslæder.
+Supplies of ten people for the march through Australia.|Provisions de dix personnes pour la marche à travers l’Australie.|Provisiones de diez personas para la marcha por Australia.|Ti menneskers forsyninger til marchen gennem Australien.
+Some of the stores of Lewis and Clark.|Une partie des provisions de Lewis et Clark.|Parte de las provisiones de Lewis y Clark.|Nogle af Lewis og Clarks forsyninger.
+Some of the load of two men on the way to the pole.|Une partie de la charge de deux hommes en route vers le pôle.|Parte de la carga de dos hombres camino del polo.|Noget af to mænds last på vej til polen.
+The longest routes|Les routes les plus longues|Las rutas más largas|De længste ruter
+Kilometres of the line drawn on the globe.|Kilomètres de la ligne dessinée sur le globe.|Kilómetros de la línea dibujada en el globo.|Kilometer af den linje, der er tegnet på globussen.
+What they loaded|Ce qu’ils chargeaient|Qué cargaban|Hvad de lastede
+To the expedition|Vers l’expédition|A la expedición|Til ekspeditionen
+Who came back|Qui revint|Quién volvió|Hvem der kom hjem
+died or did not return|morts ou jamais revenus|murieron o no volvieron|døde eller vendte ikke tilbage
+{} people set out on these {} journeys. Only journeys for which a source gives both numbers are counted, so this is no average of all. The page of each tells who is counted.|{} personnes partirent pour ces {} voyages. Seuls comptent les voyages dont une source donne les deux nombres ; ce n’est donc pas une moyenne de tous. La page de chacun dit qui est compté.|{} personas partieron en estos {} viajes. Solo cuentan los viajes de los que una fuente da ambos números, así que no es una media de todos. La página de cada uno dice a quién se cuenta.|{} mennesker drog ud på disse {} rejser. Kun rejser, hvor en kilde angiver begge tal, er talt med, så dette er ikke et gennemsnit af alle. Hver rejses side fortæller, hvem der tælles.
+Hardest first|Les plus durs d’abord|Los más duros primero|Hårdeste først
+Largest first|Les plus grands d’abord|Los más grandes primero|Største først
+Animals that came along|Les animaux du voyage|Animales que iban con ellos|Dyr, der var med
+One dot for each animal.|Un point par animal.|Un punto por animal.|En prik for hvert dyr.
+What they brought home|Ce qu’ils rapportèrent|Qué trajeron a casa|Hvad de bragte hjem
+All journeys on one line of time|Tous les voyages sur une ligne du temps|Todos los viajes en una línea de tiempo|Alle rejser på én tidslinje
+Each circle is a journey. The larger it is, the longer the route. Point at one or tap it to see who it was.|Chaque cercle est un voyage. Plus il est grand, plus la route est longue. Pointez-en un ou touchez-le pour voir qui c’était.|Cada círculo es un viaje. Cuanto mayor es, más larga la ruta. Señala uno o tócalo para ver quién era.|Hver cirkel er en rejse. Jo større den er, jo længere er ruten. Peg på en, eller tryk på den for at se, hvem det var.
+To the list of all leaders|Vers la liste de tous les chefs|A la lista de todos los líderes|Til listen over alle ledere
+Farthest, highest, deepest|Le plus loin, le plus haut, le plus profond|Lo más lejos, lo más alto, lo más hondo|Længst, højest, dybest
+Time line of all journeys. The arrow keys lead from one to the next, Enter opens it.|Ligne du temps de tous les voyages. Les flèches mènent de l’un à l’autre, Entrée l’ouvre.|Línea de tiempo de todos los viajes. Las flechas llevan de uno a otro, Intro lo abre.|Tidslinje over alle rejser. Piletasterne fører fra den ene til den næste, Enter åbner den.
+ships, of which the Santa María was wrecked on Hispaniola|navires, dont la Santa María fit naufrage devant Hispaniola|barcos, de los que la Santa María naufragó en La Española|skibe, hvoraf Santa María forliste ved Hispaniola
+captives taken to Spain|captifs emmenés en Espagne|cautivos llevados a España|fanger ført til Spanien
+pieces of striped cloth as a gift for the ruler of Calicut, who found the gifts too poor|pièces d’étoffe rayée en cadeau pour le souverain de Calicut, qui trouva les cadeaux trop pauvres|piezas de tela a rayas como regalo para el soberano de Calicut, que halló los regalos demasiado pobres|stykker stribet stof som gave til herskeren af Calicut, der fandt gaverne for ringe
+wash-hand basins, six hats and four scarlet hoods|cuvettes, six chapeaux et quatre capuchons écarlates|jofainas, seis sombreros y cuatro capuchas escarlata|vaskefade, seks hatte og fire skarlagenrøde hætter
+casks of oil and two of honey, with a case of sugar|tonneaux d’huile et deux de miel, avec une caisse de sucre|barriles de aceite y dos de miel, con una caja de azúcar|fade olie og to med honning samt en kasse sukker
+ships of the first voyage|navires du premier voyage|barcos del primer viaje|skibe på den første rejse
+with porcelain, tea, iron, gold and cotton for gifts and trade|avec porcelaine, thé, fer, or et coton pour cadeaux et commerce|con porcelana, té, hierro, oro y algodón para regalos y comercio|med porcelæn, te, jern, guld og bomuld til gaver og handel
+of many countries came to the court of the Ming|de nombreux pays vinrent à la cour des Ming|de muchos países acudieron a la corte Ming|fra mange lande kom til Ming-hoffet
+years of supplies for five ships|ans de provisions pour cinq navires|años de provisiones para cinco barcos|års forsyninger til fem skibe
+maravedis for the whole fleet, 1,154,504 of them for pay in advance|maravédis pour toute la flotte, dont 1 154 504 de solde versée d’avance|maravedíes para toda la flota, 1 154 504 de ellos para pagas adelantadas|maravedier til hele flåden, heraf 1.154.504 til forudbetalt hyre
+tons of cloves in 381 sacks|tonnes de clous de girofle en 381 sacs|toneladas de clavo en 381 sacos|tons kryddernelliker i 381 sække
+Goods for trade|Marchandises à échanger|Mercancías para comerciar|Handelsvarer
+Provisions|Provisions|Provisiones|Proviant
+Pay in advance|Solde versée d’avance|Paga adelantada|Forudbetalt hyre
+sows, whose offspring grew to 300 animals on the way|truies, dont la descendance atteignit 300 bêtes en route|cerdas, cuya descendencia llegó a 300 animales por el camino|søer, hvis afkom voksede til 300 dyr undervejs
+horsemen and 70 men on foot|cavaliers et 70 hommes à pied|jinetes y 70 hombres a pie|ryttere og 70 mand til fods
+warships of the squadron|navires de guerre de l’escadre|buques de guerra de la escuadra|krigsskibe i eskadren
+pensioners put on board instead of marines, most of whom died of scurvy and cold|invalides embarqués à la place de fusiliers, dont la plupart moururent du scorbut et du froid|inválidos embarcados en lugar de infantes de marina, la mayoría de los cuales murió de escorbuto y frío|pensionister sat om bord i stedet for marinesoldater, hvoraf de fleste døde af skørbug og kulde
+pieces of eight from the Spanish galleon|pièces de huit du galion espagnol|reales de a ocho del galeón español|pjastre fra den spanske galeon
+of other silver, 35,682 ounces|d’autre argent, 35 682 onces|de otra plata, 35 682 onzas|andet sølv, 35.682 unser
+described for the first time, by the naturalist Steller|décrits pour la première fois, par le naturaliste Steller|descritos por primera vez, por el naturalista Steller|beskrevet for første gang af naturforskeren Steller
+with compass, magnifying glass and thermometer|avec boussole, loupe et thermomètre|con brújula, lupa y termómetro|med kompas, lup og termometer
+species of plants recorded by Forsskål near Cairo alone|espèces de plantes notées par Forsskål rien que près du Caire|especies de plantas registradas por Forsskål solo cerca de El Cairo|plantearter registreret af Forsskål alene ved Kairo
+of Cairo, Jeddah, Sanaa, Aleppo, Bombay and Muscat|du Caire, de Djeddah, Sanaa, Alep, Bombay et Mascate|de El Cairo, Yeda, Saná, Alepo, Bombay y Mascate|over Kairo, Jeddah, Sanaa, Aleppo, Bombay og Muscat
+months of provisions, with sauerkraut, malt and portable soup against scurvy|mois de provisions, avec choucroute, malt et bouillon sec contre le scorbut|meses de provisiones, con chucrut, malta y sopa seca contra el escorbuto|måneders proviant med surkål, malt og tørret suppe mod skørbug
+carriage guns and 12 swivels|canons sur affût et 12 pierriers|cañones de cureña y 12 pedreros|kanoner på lavetter og 12 svingbasser
+half barrels of concentrated beer wort against scurvy|demi-tonneaux de moût de bière concentré contre le scorbut|medios barriles de mosto de cerveza concentrado contra el escorbuto|halvtønder koncentreret ølurt mod skørbug
+away, without a single death from scurvy|en mer, sans un seul mort du scorbut|de viaje, sin una sola muerte por escorbuto|borte uden et eneste dødsfald af skørbug
+years of supplies|ans de provisions|años de provisiones|års forsyninger
+scientists, engineers and artists|savants, ingénieurs et artistes|científicos, ingenieros y artistas|videnskabsmænd, ingeniører og kunstnere
+of bread|de pain|de pan|brød
+pieces of pork, two pounds each|morceaux de porc, de deux livres chacun|trozos de cerdo, de dos libras cada uno|stykker svinekød på to pund hver
+of water, 28 gallons|d’eau, 28 gallons|de agua, 28 galones|vand, 28 gallon
+of rum and six bottles of wine|de rhum et six bouteilles de vin|de ron y seis botellas de vino|rom og seks flasker vin
+days for 3,618 nautical miles in an open boat of 23 feet|jours pour 3618 milles marins dans un canot ouvert de 23 pieds|días para 3618 millas náuticas en un bote abierto de 23 pies|dage til 3.618 sømil i en åben båd på 23 fod
+young breadfruit plants in pots, thrown overboard after the mutiny|jeunes arbres à pain en pots, jetés par-dessus bord après la mutinerie|plantones del árbol del pan en macetas, arrojados por la borda tras el motín|unge brødfrugtplanter i potter, smidt over bord efter mytteriet
+plants for the herbarium|plantes pour l’herbier|plantas para el herbario|planter til herbariet
+of the species were unknown in Europe|des espèces étaient inconnues en Europe|de las especies eran desconocidas en Europa|af arterne var ukendte i Europa
+volumes of the great work on the journey|volumes du grand ouvrage sur le voyage|tomos de la gran obra sobre el viaje|bind af det store værk om rejsen
+orphan boys, who passed the cowpox from arm to arm across the ocean|garçons orphelins, qui portèrent la vaccine de bras en bras à travers l’océan|niños huérfanos, que llevaron la vacuna de brazo en brazo por el océano|forældreløse drenge, der bar kokopperne fra arm til arm over havet
+fishhooks|hameçons|anzuelos|fiskekroge
+rolls of tobacco as gifts|rouleaux de tabac en cadeau|rollos de tabaco como regalo|ruller tobak som gaver
+brooches, 72 rings and 73½ dozen beads|broches, 72 bagues et 73 douzaines et demie de perles|broches, 72 anillos y 73 docenas y media de cuentas|brocher, 72 ringe og 73½ dusin perler
+of wine in six kegs|de vin en six tonnelets|de vino en seis barriletes|vin i seks ankre
+was the cost in the end|coûta finalement l’expédition|fue el coste final|blev prisen til sidst
+Sheet lead|Plomb en feuilles|Plomo en láminas|Blyplader
+Portable soup|Bouillon sec|Sopa seca|Tørret suppe
+Tobacco|Tabac|Tabaco|Tobak
+of plants and animals described that science in the USA did not know|de plantes et d’animaux décrites, que la science ne connaissait pas aux États-Unis|de plantas y animales descritas que la ciencia en EE. UU. no conocía|af planter og dyr beskrevet, som videnskaben i USA ikke kendte
+kilometres there and back, 8,000 miles|kilomètres aller et retour, 8000 milles|kilómetros de ida y vuelta, 8000 millas|kilometer ud og hjem, 8.000 miles
+kilometres on foot and by canoe, 5,550 miles. On the way back the men ate their old shoes|kilomètres à pied et en canoë, 5550 milles. Au retour, les hommes mangèrent leurs vieilles chaussures|kilómetros a pie y en canoa, 5550 millas. A la vuelta los hombres se comieron sus zapatos viejos|kilometer til fods og i kano, 5.550 miles. På hjemvejen spiste mændene deres gamle sko
+years of provisions on two ships|ans de provisions sur deux navires|años de provisiones en dos barcos|års proviant på to skibe
+Flour|Farine|Harina|Mel
+Biscuit|Biscuit|Galleta|Skibskiks
+Tinned meat|Viande en conserve|Carne en lata|Kød på dåse
+Salt beef|Bœuf salé|Carne de vaca salada|Saltet oksekød
+Salt pork|Porc salé|Cerdo salado|Saltet svinekød
+Lemon juice|Jus de citron|Zumo de limón|Citronsaft
+Tinned vegetables|Légumes en conserve|Verduras en lata|Grøntsager på dåse
+horses and cattle|chevaux et bovins|caballos y vacas|heste og kvæg
+head of cattle, eaten one by one|têtes de bétail, mangées une à une|cabezas de ganado, comidas una a una|stykker kvæg, spist ét for ét
+Powder|Poudre|Pólvora|Krudt
+species kept in spirits|espèces conservées dans l’alcool|especies conservadas en alcohol|arter bevaret i sprit
+skins, bones and other dried specimens|peaux, os et autres spécimens séchés|pieles, huesos y otros especímenes secos|skind, knogler og andre tørrede eksemplarer
+pages of notes on zoology|pages de notes de zoologie|páginas de notas de zoología|sider noter om zoologi
+specimens of natural history, among them 83,200 beetles|spécimens d’histoire naturelle, dont 83 200 coléoptères|especímenes de historia natural, entre ellos 83 200 escarabajos|naturhistoriske eksemplarer, heraf 83.200 biller
+birds|oiseaux|aves|fugle
+shells|coquilles|conchas|skaller
+mammals|mammifères|mamíferos|pattedyr
+camels|chameaux|camellos|kameler
+camels and 80 sets of shoes for them|chameaux et 80 jeux de chaussures pour eux|camellos y 80 juegos de zapatos para ellos|kameler og 80 sæt sko til dem
+rockets and a Chinese gong|fusées et un gong chinois|cohetes y un gong chino|raketter og en kinesisk gongong
+American wagons|chariots américains|carros americanos|amerikanske vogne
+boats|canots|botes|både
+months of rations|mois de rations|meses de raciones|måneders rationer
+and more of rope for dredging the sea floor|et plus de corde pour draguer le fond de la mer|y más de cuerda para dragar el fondo del mar|og mere reb til at skrabe havbunden
+new species|espèces nouvelles|especies nuevas|nye arter
+deep soundings|sondages profonds|sondeos profundos|dybe lodninger
+volumes of results|volumes de résultats|tomos de resultados|bind med resultater
+kilometres sailed|kilomètres parcourus|kilómetros navegados|sejlede kilometer
+of goods, carried on the heads of 300 people in loads of 27 kg|de marchandises, portées sur la tête de 300 personnes par charges de 27 kg|de mercancías, llevadas en la cabeza por 300 personas en cargas de 27 kg|varer, båret på hovedet af 300 mennesker i læs på 27 kg
+rations were sent after them, fewer than 1,000 were landed|rations leur furent envoyées, moins de 1000 furent débarquées|raciones se enviaron tras ellos, menos de 1000 llegaron a tierra|rationer blev sendt efter dem, færre end 1.000 kom i land
+observations a day at Fort Conger|observations par jour à Fort Conger|observaciones al día en Fort Conger|observationer om dagen i Fort Conger
+was the farthest north so far|fut le point le plus au nord jusque-là|fue el punto más al norte hasta entonces|var det nordligste punkt hidtil
+years and more of provisions|ans et plus de provisions|años y más de provisiones|års proviant og mere til
+months of coal at full steam|mois de charbon à toute vapeur|meses de carbón a toda máquina|måneders kul for fuld damp
+dogs|chiens|perros|hunde
+dogs, three sledges and two kayaks|chiens, trois traîneaux et deux kayaks|perros, tres trineos y dos kayaks|hunde, tre slæder og to kajakker
+Special food|Aliments spéciaux|Comida especial|Særlig mad
+Bread|Pain|Pan|Brød
+One kayak|Un kayak|Un kayak|Én kajak
+for a tin clock, the only timepiece on board|pour une horloge de fer-blanc, la seule montre à bord|por un reloj de hojalata, el único a bordo|for et blikur, det eneste ur om bord
+of potatoes and six barrels of water at the start|de pommes de terre et six barils d’eau au départ|de patatas y seis barriles de agua al salir|kartofler og seks tønder vand ved starten
+for material and 13 months of work built the Spray|de matériel et 13 mois de travail construisirent le Spray|en material y 13 meses de trabajo construyeron el Spray|til materialer og 13 måneders arbejde byggede Spray
+kilometres alone, 46,000 miles|kilomètres en solitaire, 46 000 milles|kilómetros en solitario, 46 000 millas|kilometer alene, 46.000 miles
+and two days round the world|et deux jours autour du monde|y dos días alrededor del mundo|og to dage jorden rundt
+months in the pack ice, the first winter south of the polar circle|mois dans la banquise, le premier hivernage au sud du cercle polaire|meses en la banquisa, el primer invierno al sur del círculo polar|måneder i pakisen, den første overvintring syd for polarcirklen
+on each man’s sledge at first, later about 130 kg|sur le traîneau de chacun au début, plus tard environ 130 kg|en el trineo de cada hombre al principio, luego unos 130 kg|på hver mands slæde først, senere cirka 130 kg
+with meat, cheese and tins, guns, a tent and a boat|avec viande, fromage et conserves, fusils, une tente et un canot|con carne, queso y latas, escopetas, una tienda y un bote|med kød, ost og dåser, geværer, et telt og en båd
+horses and mules|chevaux et mulets|caballos y mulas|heste og muldyr
+horses and 36 mules from Leh|chevaux et 36 mulets de Leh|caballos y 36 mulas de Leh|heste og 36 muldyr fra Leh
+of petrol in two tanks on the Itala|d’essence dans deux réservoirs de l’Itala|de gasolina en dos depósitos del Itala|benzin i to tanke på Italaen
+dogs and 19 sledges|chiens et 19 traîneaux|perros y 19 trineos|hunde og 19 slæder
+of pemmican and one of biscuit a day for each man|de pemmican et une de biscuit par jour et par homme|de pemmican y una de galleta al día por hombre|pemmikan og et pund kiks om dagen til hver mand
+tonnes of walrus and whale meat for the dogs|tonnes de viande de morse et de baleine pour les chiens|toneladas de carne de morsa y ballena para los perros|tons hvalros- og hvalkød til hundene
+dogs and four sledges|chiens et quatre traîneaux|perros y cuatro trineos|hunde og fire slæder
+months of food|mois de nourriture|meses de comida|måneders mad
+of seal meat in the winter camp|de viande de phoque au camp d’hiver|de carne de foca en el campamento de invierno|sælkød i vinterlejren
+days to the South Pole and back|jours jusqu’au pôle Sud et retour|días hasta el Polo Sur y de vuelta|dage til Sydpolen og tilbage
+kilometres, 1,860 miles|kilomètres, 1860 milles|kilómetros, 1860 millas|kilometer, 1.860 miles
+dogs, with ponies|chiens, avec des poneys|perros, con ponis|hunde samt ponyer
+motor sledges, one of them lost through the ice|traîneaux à moteur, dont un perdu sous la glace|trineos de motor, uno de ellos perdido bajo el hielo|motorslæder, hvoraf én gik gennem isen
+tons of coal|tonnes de charbon|toneladas de carbón|tons kul
+with fossils, which the men pulled on their sledge to the end|avec des fossiles, que les hommes tirèrent jusqu’au bout sur leur traîneau|con fósiles, que los hombres arrastraron en su trineo hasta el final|med fossiler, som mændene trak på slæden til det sidste
+Food for the dogs|Nourriture des chiens|Comida para los perros|Mad til hundene
+Food for the men|Nourriture des hommes|Comida para los hombres|Mad til mændene
+Everything else|Tout le reste|Todo lo demás|Alt andet
+dugout canoes, of which five were lost|pirogues, dont cinq furent perdues|canoas de tronco, de las que se perdieron cinco|stammebåde, hvoraf fem gik tabt
+days of rations|jours de rations|días de raciones|dages rationer
+kilometres of river put on the map|kilomètres de fleuve portés sur la carte|kilómetros de río puestos en el mapa|kilometer flod sat på kortet
+days without seeing another person|jours sans voir un autre être humain|días sin ver a otra persona|dage uden at se et andet menneske
+dogs when the ship was lost|chiens quand le navire fut perdu|perros cuando se perdió el barco|hunde, da skibet gik tabt
+of food for six men in the James Caird|de nourriture pour six hommes dans le James Caird|de comida para seis hombres en el James Caird|mad til seks mand i James Caird
+kilograms of ballast and 110 of ice to drink|kilogrammes de lest et 110 de glace à boire|kilogramos de lastre y 110 de hielo para beber|kilogram ballast og 110 kg is til at drikke
+of petrol|d’essence|de gasolina|benzin
+mascots, Lucky Jim and Twinkletoes, with white heather and a horseshoe|mascottes, Lucky Jim et Twinkletoes, avec de la bruyère blanche et un fer à cheval|mascotas, Lucky Jim y Twinkletoes, con brezo blanco y una herradura|maskotter, Lucky Jim og Twinkletoes, med hvid lyng og en hestesko
+in the air|dans les airs|en el aire|i luften
+kilometres, 1,880 miles|kilomètres, 1880 milles|kilómetros, 1880 millas|kilometer, 1.880 miles
+alone from New York to Paris|seul de New York à Paris|solo de Nueva York a París|alene fra New York til Paris
+for the Orteig Prize|pour le prix Orteig|por el premio Orteig|for Orteig-prisen
+and no parachute, to save weight for petrol|et pas de parachute, pour gagner du poids pour l’essence|y sin paracaídas, para ahorrar peso para gasolina|og ingen faldskærm for at spare vægt til benzin
+men and a parrot|hommes et un perroquet|hombres y un loro|mand og en papegøje
+days on a raft of balsa wood|jours sur un radeau de balsa|días en una balsa de madera de balsa|dage på en tømmerflåde af balsatræ
+porters from Kathmandu|porteurs depuis Katmandou|porteadores desde Katmandú|bærere fra Kathmandu
+loads carried to the South Col|charges portées au col Sud|cargas llevadas al collado Sur|læs båret til Sydsadlen
+Sherpas in two groups|sherpas en deux groupes|sherpas en dos grupos|sherpaer i to hold
+reached by Hillary and Tenzing on 29 May 1953|atteints par Hillary et Tenzing le 29 mai 1953|alcanzados por Hillary y Tenzing el 29 de mayo de 1953|nået af Hillary og Tenzing den 29. maj 1953
+on 3 August 1958 at 11.15 p.m., the first ship at the North Pole|le 3 août 1958 à 23 h 15, le premier navire au pôle Nord|el 3 de agosto de 1958 a las 23:15, el primer barco en el Polo Norte|den 3. august 1958 kl. 23.15, det første skib på Nordpolen
+litres of petrol in the float, 22,000 gallons|litres d’essence dans le flotteur, 22 000 gallons|litros de gasolina en el flotador, 22 000 galones|liter benzin i flyderen, 22.000 gallon
+deep by the first count, 35,814 feet|de profondeur selon la première mesure, 35 814 pieds|de profundidad según la primera medición, 35 814 pies|dybt efter den første måling, 35.814 fod
+on the bottom after five hours of diving|au fond après cinq heures de plongée|en el fondo tras cinco horas de inmersión|på bunden efter fem timers dyk
+from the launch at 06:07 to the landing at 08:05 UTC|du lancement à 6 h 07 à l’atterrissage à 8 h 05 UTC|del lanzamiento a las 06:07 al aterrizaje a las 08:05 UTC|fra opsendelsen kl. 6.07 til landingen kl. 8.05 UTC
+above the ground he left the capsule by parachute|au-dessus du sol, il quitta la capsule en parachute|sobre el suelo dejó la cápsula en paracaídas|over jorden forlod han kapslen med faldskærm
+cylinders of propane|bouteilles de propane|bombonas de propano|flasker propan
+kilometres without a stop|kilomètres sans escale|kilómetros sin parar|kilometer uden stop
+and 55 minutes in the air|et 55 minutes dans les airs|y 55 minutos en el aire|og 55 minutter i luften
+of equipment on the ice|de matériel sur la glace|de equipo sobre el hielo|udstyr på isen
+of cable for data and power|de câble pour données et courant|de cable para datos y corriente|kabel til data og strøm
+ice cores|carottes de glace|testigos de hielo|iskerner
+kilometres of drift|kilomètres de dérive|kilómetros de deriva|kilometers drift
+polar bears seen from the ship|ours polaires vus du navire|osos polares vistos desde el barco|isbjørne set fra skibet

@@ -1,0 +1,47 @@
+# French, Spanish and Danish for src/zeppelins: English|French|Spanish|Danish.
+Nothing matches.|Rien ne correspond.|Nada coincide.|Intet passer.
+Drag to turn, pinch or scroll to come closer.|Faites glisser pour tourner, pincez ou faites défiler pour approcher.|Arrastra para girar, pellizca o desplaza para acercarte.|Træk for at dreje, knib eller rul for at komme tættere på.
+First flight|Premier vol|Primer vuelo|Første flyvning
+Places, days and times come from the sources named with each flight. Between the places the way is drawn by hand; logs of the raids often contradict each other. The ship, her height and the mountains are drawn much larger than they were. Clouds and the finest grain of the ground are made up. Day and night follow the time of the place; on journeys of many weeks it stays day.|Lieux, jours et heures viennent des sources nommées à chaque vol. Entre les lieux, le chemin est dessiné à la main ; les journaux de bord des raids se contredisent souvent. Le navire, son altitude et les montagnes sont dessinés bien plus grands qu’ils n’étaient. Les nuages et le grain le plus fin du sol sont inventés. Le jour et la nuit suivent l’heure du lieu ; sur les voyages de plusieurs semaines, il reste jour.|Lugares, días y horas vienen de las fuentes citadas en cada vuelo. Entre los lugares el camino está dibujado a mano; los diarios de los ataques se contradicen a menudo. La nave, su altura y las montañas están dibujadas mucho más grandes de lo que eran. Las nubes y el grano más fino del suelo son inventados. El día y la noche siguen la hora del lugar; en viajes de muchas semanas siempre es de día.|Steder, dage og tider stammer fra de kilder, der er nævnt ved hver flyvning. Mellem stederne er vejen tegnet i hånden; togternes logbøger modsiger ofte hinanden. Skibet, dets højde og bjergene er tegnet meget større, end de var. Skyer og jordens fineste korn er opfundet. Dag og nat følger stedets tid; på rejser over mange uger forbliver det dag.
+The models follow published measures and photographs. The ships of 1936 to 1940 carried swastikas on their tail fins. The models leave them out.|Les maquettes suivent des mesures et des photographies publiées. Les navires de 1936 à 1940 portaient des croix gammées sur leurs dérives. Les maquettes les omettent.|Los modelos siguen medidas y fotografías publicadas. Las naves de 1936 a 1940 llevaban esvásticas en las aletas de cola. Los modelos las omiten.|Modellerne følger offentliggjorte mål og fotografier. Skibene fra 1936 til 1940 bar hagekors på halefinnerne. Modellerne udelader dem.
+Airships from LZ 1 to today|Dirigeables, du LZ 1 à aujourd’hui|Dirigibles, del LZ 1 a hoy|Luftskibe fra LZ 1 til i dag
+119 rigid airships of the Zeppelin works flew between 1900 and 1940. {} of them stand here with a modern successor and {} airships of other builders. Choose one to turn it, to look inside and to read its life story.|119 dirigeables rigides des usines Zeppelin volèrent entre 1900 et 1940. {} d’entre eux sont ici, avec un successeur moderne et {} dirigeables d’autres constructeurs. Choisissez-en un pour le tourner, regarder à l’intérieur et lire son histoire.|119 dirigibles rígidos de los talleres Zeppelin volaron entre 1900 y 1940. {} de ellos están aquí con un sucesor moderno y {} dirigibles de otros constructores. Elige uno para girarlo, mirar dentro y leer su historia.|119 stive luftskibe fra Zeppelin-værkerne fløj mellem 1900 og 1940. {} af dem står her med en moderne efterfølger og {} luftskibe fra andre bygmestre. Vælg et for at dreje det, se ind i det og læse dets livshistorie.
+The longest, LZ 129 Hindenburg, measured 245 metres. An Airbus A380 is 73 metres long.|Le plus long, le LZ 129 Hindenburg, mesurait 245 mètres. Un Airbus A380 a 73 mètres de long.|El más largo, el LZ 129 Hindenburg, medía 245 metros. Un Airbus A380 tiene 73 metros de largo.|Det længste, LZ 129 Hindenburg, målte 245 meter. En Airbus A380 er 73 meter lang.
+Every Zeppelin, LZ 1 to LZ 130|Tous les Zeppelin, du LZ 1 au LZ 130|Todos los zepelines, del LZ 1 al LZ 130|Alle zeppelinere, LZ 1 til LZ 130
+Ships in bold stand here as models. The numbers 70, 115 to 119, 122 to 125 and 128 were planned or begun but never flew.|Les navires en gras sont ici en maquette. Les numéros 70, 115 à 119, 122 à 125 et 128 furent projetés ou commencés, mais ne volèrent jamais.|Las naves en negrita están aquí como modelos. Los números 70, 115 a 119, 122 a 125 y 128 se planearon o empezaron, pero nunca volaron.|Skibe med fed skrift står her som modeller. Numrene 70, 115 til 119, 122 til 125 og 128 blev planlagt eller påbegyndt, men fløj aldrig.
+Life stories|Histoires de vie|Historias de vida|Livshistorier
+The people behind the airships|Les personnes derrière les dirigeables|Las personas detrás de los dirigibles|Menneskene bag luftskibene
+Count Zeppelin’s giants carried the first airline passengers, bombed London, crossed the Atlantic and circled the world. Choose a flight and follow the ship over the landscape.|Les géants du comte Zeppelin portèrent les premiers passagers d’une compagnie aérienne, bombardèrent Londres, traversèrent l’Atlantique et firent le tour du monde. Choisissez un vol et suivez le navire au-dessus du paysage.|Los gigantes del conde Zeppelin llevaron a los primeros pasajeros de una aerolínea, bombardearon Londres, cruzaron el Atlántico y dieron la vuelta al mundo. Elige un vuelo y sigue la nave sobre el paisaje.|Grev Zeppelins kæmper bar de første flypassagerer, bombede London, krydsede Atlanten og fløj jorden rundt. Vælg en flyvning, og følg skibet over landskabet.
+Life story|Histoire de sa vie|Historia de su vida|Livshistorie
+How she was held|Comment on le retenait|Cómo se sujetaba|Sådan blev det holdt
+Her sisters, type {}|Ses navires jumeaux, type {}|Sus naves gemelas, tipo {}|Dets søsterskibe, type {}
+All flyovers|Tous les survols|Todos los sobrevuelos|Alle overflyvninger
+Follow the flight|Suivre le vol|Seguir el vuelo|Følg flyvningen
+As an expedition|Comme expédition|Como expedición|Som ekspedition
+Picture of {}|Image : {}|Imagen de {}|Billede af {}
+The ship|Le navire|La nave|Skibet
+The model follows the published length and diameter and photographs. Small parts are simplified.|La maquette suit la longueur et le diamètre publiés et des photographies. Les petites pièces sont simplifiées.|El modelo sigue la longitud y el diámetro publicados y fotografías. Las piezas pequeñas están simplificadas.|Modellen følger den offentliggjorte længde og diameter og fotografier. Små dele er forenklet.
+Follow the journey|Suivre le voyage|Seguir el viaje|Følg rejsen
+Follow her flights|Suivre ses vols|Seguir sus vuelos|Følg dets flyvninger
+Number|Numéro|Número|Nummer
+Designation|Désignation|Designación|Betegnelse
+Length|Longueur|Longitud|Længde
+Diameter|Diamètre|Diámetro|Diameter
+Engines|Moteurs|Motores|Motorer
+Top speed|Vitesse maximale|Velocidad máxima|Topfart
+On board|À bord|A bordo|Om bord
+All people|Toutes les personnes|Todas las personas|Alle personer
+Model of {}. The arrow keys turn it.|Maquette : {}. Les flèches la tournent.|Modelo de {}. Las flechas lo giran.|Model af {}. Piletasterne drejer den.
+{} of {} km|{} km sur {}|{} de {} km|{} af {} km
+The airships could not be loaded.|Les dirigeables n’ont pas pu être chargés.|No se han podido cargar los dirigibles.|Luftskibene kunne ikke hentes.
+Flights of the Zeppelins|Vols des Zeppelin|Vuelos de los zepelines|Zeppelinernes flyvninger
+This device cannot draw the flyovers. The stories can still be read.|Cet appareil ne peut pas dessiner les survols. On peut quand même lire les histoires.|Este dispositivo no puede dibujar los sobrevuelos. Aun así puedes leer las historias.|Denne enhed kan ikke tegne overflyvningerne. Historierne kan stadig læses.
+Lake Constance|Lac de Constance|Lago de Constanza|Bodensøen
+Britain and the North Sea|Grande-Bretagne et mer du Nord|Gran Bretaña y el mar del Norte|Storbritannien og Nordsøen
+London and Essex|Londres et l’Essex|Londres y Essex|London og Essex
+Way to Africa|Route de l’Afrique|Camino de África|Vejen til Afrika
+South Atlantic|Atlantique Sud|Atlántico Sur|Sydatlanten
+{} places and the routes of the best known flights. The ways of the raids of 1915 to 1918 are approximate, because the crews themselves often did not know where they were.|{} lieux et les routes des vols les plus connus. Les routes des raids de 1915 à 1918 sont approximatives, car les équipages eux-mêmes ne savaient souvent pas où ils étaient.|{} lugares y las rutas de los vuelos más conocidos. Las rutas de los ataques de 1915 a 1918 son aproximadas, porque las propias tripulaciones a menudo no sabían dónde estaban.|{} steder og ruterne for de mest kendte flyvninger. Vejene på togterne 1915 til 1918 er omtrentlige, fordi besætningerne ofte ikke selv vidste, hvor de var.
+Follow the flights in 3D|Suivre les vols en 3D|Seguir los vuelos en 3D|Følg flyvningerne i 3D
+All airships as models|Tous les dirigeables en maquettes|Todos los dirigibles como modelos|Alle luftskibe som modeller
+No.@Nr.|N°|N.º|Nr.

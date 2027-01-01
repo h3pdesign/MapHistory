@@ -70,7 +70,6 @@ No castle marked yet. Open one and choose “I have been here”.|Aucun château
 No castle matches. Try another word.|Aucun château ne correspond. Essayez un autre mot.|Ningún castillo coincide. Prueba con otra palabra.|Ingen borg passer. Prøv et andet ord.
 {} of {} visited|{} visités sur {}|{} de {} visitados|{} af {} besøgt
 Cut open|Vue en coupe|En sección|Skær op
-Exit full screen|Quitter le plein écran|Salir de pantalla completa|Afslut fuld skærm
 Time of day|Heure du jour|Hora del día|Tid på dagen
 Place of the cut|Emplacement de la coupe|Lugar del corte|Snittets placering
 Building stages|Étapes de construction|Fases de construcción|Byggefaser
@@ -80,8 +79,6 @@ Open {}|Ouvrir {}|Abrir {}|Åbn {}
 I have been here|J’y suis allé|He estado aquí|Jeg har været her
 Stamp in my passport|Cachet dans mon passeport|Sello en mi pasaporte|Stempel i mit pas
 show on the map|montrer sur la carte|mostrar en el mapa|vis på kortet
-model|modèle|modelo|model
-Look around|Regarder autour|Mirar alrededor|Se dig omkring
 Whole view|Vue entière|Vista completa|Hele visningen
 Walk through it|Le parcourir à pied|Recorrerlo a pie|Gå igennem den
 On the timeline|Sur la frise chronologique|En la línea de tiempo|På tidslinjen

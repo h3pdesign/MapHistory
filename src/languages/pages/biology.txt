@@ -658,7 +658,6 @@ Size|Taille|Tamaño|Størrelse
 The model is built by hand after measurements and pictures. Coat, colour and build of this single animal are approximate.|Le modèle est fait à la main d’après des mesures et des images. Pelage, couleur et stature de cet animal précis sont approximatifs.|El modelo está hecho a mano según medidas e imágenes. El pelaje, el color y la complexión de este animal concreto son aproximados.|Modellen er bygget i hånden efter mål og billeder. Pels, farve og bygning hos netop dette dyr er omtrentlige.
 Swim|Nager|Nadar|Svøm
 Fly|Voler|Volar|Flyv
-Walk|Marcher|Andar|Gå
 Faster|Plus vite|Más rápido|Hurtigere
 Run|Courir|Correr|Løb
 Beside a person|À côté d’une personne|Junto a una persona|Ved siden af et menneske
@@ -738,7 +737,6 @@ Model: |Modèle : |Modelo: |Model:
 . The shapes were measured from scans of an adult man, then simplified and coloured here. The woman, her organs and the penis were shaped by hand after textbooks. Every body differs a little. This is no medical advice.|. Les formes ont été mesurées sur les images en coupe d’un homme adulte, puis simplifiées et colorées ici. La femme, ses organes et le pénis ont été modelés à la main d’après des manuels. Chaque corps diffère un peu. Ceci n’est pas un avis médical.|. Las formas se midieron en escáneres de un hombre adulto y aquí se simplificaron y colorearon. La mujer, sus órganos y el pene se modelaron a mano según libros de texto. Cada cuerpo es algo distinto. Esto no es un consejo médico.|. Formerne er målt ud fra scanninger af en voksen mand og derefter forenklet og farvelagt her. Kvinden, hendes organer og penis er formet i hånden efter lærebøger. Hver krop er lidt anderledes. Dette er ikke lægelig rådgivning.
 Model of the human body|Modèle du corps humain|Modelo del cuerpo humano|Model af menneskekroppen
 The model could not be opened. Please try again later.|Le modèle n’a pas pu être ouvert. Réessayez plus tard.|No se pudo abrir el modelo. Inténtalo más tarde.|Modellen kunne ikke åbnes. Prøv igen senere.
-about |environ |unos |omkring 
 The model is being made …|Le modèle se construit …|Creando el modelo …|Modellen bygges …
 Model of organs and cells|Modèle d’organes et de cellules|Modelo de órganos y células|Model af organer og celler
 Open the jaws|Ouvrir les mâchoires|Abrir las fauces|Åbn gabet
@@ -793,7 +791,6 @@ Bright light: a ring of muscle closes the pupil to about 2 millimetres.|Lumière
 In the dark the pupil opens to as much as 8 millimetres.|Dans le noir, la pupille s’ouvre jusqu’à 8 millimètres.|En la oscuridad la pupila se abre hasta 8 millímetros.|I mørke åbner pupillen sig til op mod 8 millimeter.
 To see what is near, a muscle lets the lens grow round. From about 45 on it is too stiff for that, and glasses help.|Pour voir de près, un muscle laisse le cristallin s’arrondir. Vers 45 ans, il devient trop raide, et des lunettes aident.|Para ver lo cercano, un músculo deja que el cristalino se redondee. Desde los 45 años está demasiado rígido, y ayudan las gafas.|For at se det nære lader en muskel linsen blive rund. Fra omkring 45 år er den for stiv til det, og briller hjælper.
 Far away the lens is flat. The picture in the eye stands upside down; the brain turns it.|De loin, le cristallin est plat. L’image dans l’œil est à l’envers ; le cerveau la retourne.|A lo lejos el cristalino está plano. La imagen en el ojo está al revés; el cerebro le da la vuelta.|På afstand er linsen flad. Billedet i øjet står på hovedet; hjernen vender det.
-dark|sombre|oscuro|mørkt
 bright|clair|claro|lyst
 Candle|Bougie|Vela|Stearinlys
 Pitch|Hauteur du son|Altura del tono|Tonehøjde

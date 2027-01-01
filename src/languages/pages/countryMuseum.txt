@@ -1,0 +1,4 @@
+# French, Spanish and Danish for src/countryMuseum: English|French|Spanish|Danish.
+The borders in {}|Les frontières en {}|Las fronteras en {}|Grænserne i {}
+Go on from here|Continuer d’ici|Sigue desde aquí|Gå videre herfra
+Search the museum|Chercher dans le musée|Buscar en el museo|Søg i museet

@@ -895,3 +895,20 @@ Visited|Visité|Visitado|Besøgt
 1 castle|1 château|1 castillo|1 borg
 {} castles|{} châteaux|{} castillos|{} borge
 Sources: |Sources : |Fuentes: |Kilder: 
+End|Fin|Final|Endeligt
+model|modèle|modelo|model
+From the beginning|Depuis le début|Desde el principio|Fra begyndelsen
+Exit full screen|Quitter le plein écran|Salir de pantalla completa|Afslut fuld skærm
+No.|Non.|No.|Nej.
+Distance|Distance|Distancia|Afstand
+about |environ |unos |omkring 
+Photograph of {}|Photographie : {}|Fotografía de {}|Fotografi af {}
+Moment of the flight|Moment du vol|Momento del vuelo|Øjeblik i flyvningen
+The people|Les personnes|Las personas|Menneskene
+Walk|Marcher|Andar|Gå
+Look around|Regarder autour|Mirar alrededor|Se dig omkring
+Athens in 3D|Athènes en 3D|Atenas en 3D|Athen i 3D
+With answers|Avec les réponses|Con respuestas|Med svar
+Very capable|Très capable|Muy capaz|Meget dygtig
+dark|sombre|oscuro|mørkt
+copper|cuivre|cobre|kobber
