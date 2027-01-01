@@ -1,0 +1,22 @@
+# French, Spanish and Danish for src/near: English|French|Spanish|Danish.
+Sites|Sites|Yacimientos|Fundsteder
+Other events|Autres événements|Otros acontecimientos|Andre begivenheder
+NE|NE|NE|NØ
+SE|SE|SE|SØ
+Finding you …|Recherche de votre position …|Buscando tu ubicación …|Finder dig …
+Update my location|Actualiser ma position|Actualizar mi ubicación|Opdater min placering
+Your location could not be found. Try again outdoors, or type a place.|Votre position est introuvable. Réessayez dehors ou saisissez un lieu.|No se ha encontrado tu ubicación. Inténtalo de nuevo al aire libre o escribe un lugar.|Din placering kunne ikke findes. Prøv igen udendørs, eller skriv et sted.
+Your location is not stored. Apple Maps draws the map of the area.|Votre position n’est pas enregistrée. Apple Plans dessine la carte de la zone.|Tu ubicación no se guarda. Mapas de Apple dibuja el mapa de la zona.|Din placering gemmes ikke. Apple Kort tegner kortet over området.
+Your location is not stored. OpenStreetMap learns the area of the map.|Votre position n’est pas enregistrée. OpenStreetMap apprend la zone de la carte.|Tu ubicación no se guarda. OpenStreetMap conoce la zona del mapa.|Din placering gemmes ikke. OpenStreetMap får kortets område at vide.
+Around you|Autour de vous|A tu alrededor|Omkring dig
+The nearest {} of {} places|Les {} plus proches sur {} lieux|Los {} más cercanos de {} lugares|De {} nærmeste af {} steder
+Directions|Itinéraire|Cómo llegar|Rutevejledning
+Directions to |Itinéraire vers |Cómo llegar a |Rutevejledning til 
+Within |Dans un rayon de |En un radio de |Inden for 
+Distance|Distance|Distancia|Afstand
+Kinds of places|Types de lieux|Tipos de lugares|Slags steder
+Around |Autour de |Alrededor de |Omkring 
+Plan a route from here|Planifier un itinéraire d’ici|Planear una ruta desde aquí|Planlæg en rute herfra
+Nothing in this circle yet. Choose a wider one or another kind.|Encore rien dans ce cercle. Choisissez-en un plus large ou un autre type.|Aún no hay nada en este círculo. Elige uno más amplio u otro tipo.|Intet i denne cirkel endnu. Vælg en større eller en anden slags.
+Show more|En voir plus|Ver más|Vis flere
+Distances run in a straight line. Events often stand in the middle of their town. Megaliths: © OpenStreetMap contributors, Wikidata, National Monuments Service, Historic England.|Les distances sont en ligne droite. Les événements sont souvent placés au milieu de leur ville. Mégalithes : © contributeurs d’OpenStreetMap, Wikidata, National Monuments Service, Historic England.|Las distancias van en línea recta. Los acontecimientos suelen estar en el centro de su ciudad. Megalitos: © colaboradores de OpenStreetMap, Wikidata, National Monuments Service, Historic England.|Afstande er i lige linje. Begivenheder står ofte midt i deres by. Megalitter: © OpenStreetMap-bidragydere, Wikidata, National Monuments Service, Historic England.

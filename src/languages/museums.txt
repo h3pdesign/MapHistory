@@ -873,3 +873,25 @@ This experiment could not be opened. |Impossible d’ouvrir cette expérience. |
 Time|Durée|Tiempo|Tid
 strong|fort|fuerte|stærk
 small|petit|pequeño|lille
+Machicolations|Mâchicoulis|Matacanes|Skoldehuller
+Drawbridge|Pont-levis|Puente levadizo|Vindebro
+en|fr|es|da
+ BCE| av. J.-C.| a. C.| f.Kr.
+Travel routes|Itinéraires de voyage|Rutas de viaje|Rejseruter
+Link copied.|Lien copié.|Enlace copiado.|Link kopieret.
+Share|Partager|Compartir|Del
+No place of this name here. Try a larger town nearby.|Aucun lieu de ce nom ici. Essayez une plus grande ville proche.|No hay aquí ningún lugar con ese nombre. Prueba con una ciudad mayor cercana.|Intet sted med det navn her. Prøv en større by i nærheden.
+1 event|1 événement|1 acontecimiento|1 begivenhed
+Type a place|Saisissez un lieu|Escribe un lugar|Skriv et sted
+Orbiseum may not see your location. Allow it in the settings, or type a place.|Orbiseum n’a pas accès à votre position. Autorisez-le dans les réglages ou saisissez un lieu.|Orbiseum no puede ver tu ubicación. Permítelo en los ajustes o escribe un lugar.|Orbiseum må ikke se din placering. Tillad det i indstillingerne, eller skriv et sted.
+The places could not be loaded. Try again.|Les lieux n’ont pas pu être chargés. Réessayez.|No se han podido cargar los lugares. Inténtalo de nuevo.|Stederne kunne ikke hentes. Prøv igen.
+Open|Ouvrir|Abrir|Åbn
+Hide the map|Masquer la carte|Ocultar el mapa|Skjul kortet
+Show on OpenStreetMap|Afficher sur OpenStreetMap|Mostrar en OpenStreetMap|Vis på OpenStreetMap
+The map could not be loaded. Try again.|La carte n’a pas pu être chargée. Réessayez.|No se ha podido cargar el mapa. Inténtalo de nuevo.|Kortet kunne ikke hentes. Prøv igen.
+The map comes from the servers of OpenStreetMap, which then learn your internet address and the area.|La carte vient des serveurs d’OpenStreetMap, qui apprennent alors votre adresse internet et la zone.|El mapa viene de los servidores de OpenStreetMap, que conocen entonces tu dirección de internet y la zona.|Kortet kommer fra OpenStreetMaps servere, som så får din internetadresse og området at vide.
+Visited|Visité|Visitado|Besøgt
+{} castles and palaces as models on the table, rebuilt from surveys and measured plans, with walls, roofs, gardens and the land around them. Each opens in 3D.|{} châteaux et palais en maquettes sur la table, reconstitués d’après des relevés et des plans mesurés, avec murs, toits, jardins et paysage alentour. Chacun s’ouvre en 3D.|{} castillos y palacios como maquetas sobre la mesa, reconstruidos a partir de levantamientos y planos medidos, con muros, tejados, jardines y el terreno que los rodea. Cada uno se abre en 3D.|{} borge og slotte som modeller på bordet, genskabt efter opmålinger og målte planer, med mure, tage, haver og landet omkring. Hver af dem åbner i 3D.
+1 castle|1 château|1 castillo|1 borg
+{} castles|{} châteaux|{} castillos|{} borge
+Sources: |Sources : |Fuentes: |Kilder: 

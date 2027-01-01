@@ -57,9 +57,9 @@ export function createPassport(leave){
     said.setAttribute('role','status')
     const share=button('primary',async()=>{
       const parts=[
-        castles.length&&t(`${castles.length} ${castles.length===1?'castle':'castles'} in ${lands.size} ${lands.size===1?'country':'countries'}`,`${castles.length} ${castles.length===1?'Burg':'Burgen'} in ${lands.size} ${lands.size===1?'Land':'Ländern'}`),
-        stories.length&&t(`${stories.length} ${stories.length===1?'story':'stories'}`,`${stories.length} ${stories.length===1?'Geschichte':'Geschichten'}`),
-        days.length&&t(`${days.length} quiz ${days.length===1?'day':'days'}`,`${days.length} ${days.length===1?'Quiztag':'Quiztage'}`),
+        castles.length&&`${castles.length===1?t('1 castle','1 Burg'):t(`${castles.length} castles`,`${castles.length} Burgen`)} ${lands.size===1?t('in 1 country','in 1 Land'):t(`in ${lands.size} countries`,`in ${lands.size} Ländern`)}`,
+        stories.length&&(stories.length===1?t('1 story','1 Geschichte'):t(`${stories.length} stories`,`${stories.length} Geschichten`)),
+        days.length&&(days.length===1?t('1 quiz day','1 Quiztag'):t(`${days.length} quiz days`,`${days.length} Quiztage`)),
         earned&&t(`${earned} of ${all} badges`,`${earned} von ${all} Abzeichen`)].filter(Boolean)
       const text=t('My Orbiseum passport: ','Mein Orbiseum-Pass: ')+parts.join(', ')+'\nhttps://orbiseum.com/'+links.passport
       try{

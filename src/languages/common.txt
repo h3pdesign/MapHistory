@@ -147,3 +147,53 @@ The small town of Goethe and Schiller, with their houses, the palace and the par
 The university town in the valley of the Saale, from Schiller and the Romantics through the battle of 1806 to Zeiss, Schott and the round tower.|La ville universitaire de la vallée de la Saale, de Schiller et des romantiques à la bataille de 1806, à Zeiss, à Schott et à la tour ronde.|La ciudad universitaria del valle del Saale, de Schiller y los románticos a la batalla de 1806, Zeiss, Schott y la torre redonda.|Universitetsbyen i Saaledalen, fra Schiller og romantikerne over slaget i 1806 til Zeiss, Schott og det runde tårn.
 From the first huts to the city of the emperors, with the Colosseum, forums and baths.|Des premières cabanes à la ville des empereurs, avec le Colisée, les forums et les thermes.|De las primeras cabañas a la ciudad de los emperadores, con el Coliseo, los foros y las termas.|Fra de første hytter til kejsernes by, med Colosseum, fora og termer.
 The Acropolis, the Agora and the Long Walls down to the sea.|L’Acropole, l’Agora et les Longs Murs jusqu’à la mer.|La Acrópolis, el Ágora y los Muros Largos hasta el mar.|Akropolis, Agora og De Lange Mure ned til havet.
+ to today| à aujourd’hui| hasta hoy| til i dag
+ CE| apr. J.-C.| d. C.| e.Kr.
+1912 Sinking of the Titanic|1912 Naufrage du Titanic|1912 Hundimiento del Titanic|1912 Titanics forlis
+1915 Sinking of the Lusitania|1915 Naufrage du Lusitania|1915 Hundimiento del Lusitania|1915 Lusitanias forlis
+1956 The Andrea Doria and the Stockholm collide|1956 Collision de l’Andrea Doria et du Stockholm|1956 Choque del Andrea Doria y el Stockholm|1956 Andrea Doria og Stockholm støder sammen
+1642 Pascal's calculating machine|1642 La machine à calculer de Pascal|1642 La máquina de calcular de Pascal|1642 Pascals regnemaskine
+1918 Enigma cipher machine|1918 Machine à chiffrer Enigma|1918 Máquina de cifrado Enigma|1918 Krypteringsmaskinen Enigma
+1948 The Manchester Baby runs a program from memory|1948 La Manchester Baby exécute un programme en mémoire|1948 La Manchester Baby ejecuta un programa desde su memoria|1948 Manchester Baby kører et program fra hukommelsen
+1969 The Apollo Guidance Computer lands on the Moon|1969 L’ordinateur de guidage d’Apollo se pose sur la Lune|1969 El ordenador de guiado del Apolo llega a la Luna|1969 Apollos styrecomputer lander på Månen
+1976 Apple computer|1976 L’ordinateur Apple|1976 El ordenador Apple|1976 Apple-computeren
+88 mm Flak 36|Flak 36 de 88 mm|Flak 36 de 88 mm|88 mm Flak 36
+Jacquard’s loom|Le métier Jacquard|El telar de Jacquard|Jacquards væv
+Follow the castles of the Rhine or the Loire day by day, or plan a route of your own.|Suivez jour après jour les châteaux du Rhin ou de la Loire, ou planifiez votre itinéraire.|Sigue día a día los castillos del Rin o del Loira, o planea tu propia ruta.|Følg borgene ved Rhinen eller Loire dag for dag, eller planlæg din egen rute.
+Stamps for the castles you have visited, the stories you finished and your quiz days, and 21 badges to earn.|Des cachets pour les châteaux que vous avez visités, les récits terminés et vos jours de quiz, et 21 badges à obtenir.|Sellos para los castillos que has visitado, las historias terminadas y tus días de quiz, y 21 insignias por conseguir.|Stempler for de borge, du har besøgt, de fortællinger, du har gennemført, og dine quizdage samt 21 mærker at optjene.
+Walk through the Seven Wonders|Parcourir les sept merveilles|Pasea por las siete maravillas|Gå gennem de syv vidundere
+Stand before Zeus at Olympia, climb the Pharos or enter the Great Pyramid, among more walking tours from the Titanic to the Forum of Rome.|Tenez-vous devant Zeus à Olympie, montez au Phare ou entrez dans la Grande Pyramide, parmi d’autres visites à pied, du Titanic au Forum de Rome.|Ponte ante Zeus en Olimpia, sube al Faro o entra en la Gran Pirámide, entre otros paseos, del Titanic al Foro de Roma.|Stå foran Zeus i Olympia, gå op i Faros, eller træd ind i Keopspyramiden, blandt flere vandringer fra Titanic til Forum i Rom.
+Inside the great churches|À l’intérieur des grandes églises|Dentro de las grandes iglesias|Inde i de store kirker
+Walk through Hagia Sophia, Chartres and St Peter’s, with light falling through the windows.|Parcourez Sainte-Sophie, Chartres et Saint-Pierre, où la lumière tombe par les fenêtres.|Recorre Santa Sofía, Chartres y San Pedro, con la luz que entra por las ventanas.|Gå gennem Hagia Sophia, Chartres og Peterskirken, hvor lyset falder ind ad vinduerne.
+215 BCE|215 av. J.-C.|215 a. C.|215 f.Kr.
+100 BCE|100 av. J.-C.|100 a. C.|100 f.Kr.
+Turn and move the view until you like it.|Tournez et déplacez la vue jusqu’à ce qu’elle vous plaise.|Gira y mueve la vista hasta que te guste.|Drej og flyt visningen, til du kan lide den.
+Take the photo|Prendre la photo|Hacer la foto|Tag billedet
+Shape of the photo|Format de la photo|Formato de la foto|Billedets format
+Leave the photo mode|Quitter le mode photo|Salir del modo foto|Forlad fototilstand
+Photo mode|Mode photo|Modo foto|Fototilstand
+The photo could not be taken.|La photo n’a pas pu être prise.|No se ha podido hacer la foto.|Billedet kunne ikke tages.
+Sharing did not work here. Save the photo and copy the link instead.|Le partage n’a pas fonctionné ici. Enregistrez la photo et copiez plutôt le lien.|Aquí no ha funcionado compartir. Guarda la foto y copia el enlace.|Deling virkede ikke her. Gem billedet, og kopier linket i stedet.
+Copy the marked link.|Copiez le lien marqué.|Copia el enlace marcado.|Kopier det markerede link.
+Save photo|Enregistrer la photo|Guardar la foto|Gem billedet
+Copy link|Copier le lien|Copiar el enlace|Kopier link
+The photo could not be made.|La photo n’a pas pu être créée.|No se ha podido crear la foto.|Billedet kunne ikke laves.
+Link to this view|Lien vers cette vue|Enlace a esta vista|Link til denne visning
+Your photo|Votre photo|Tu foto|Dit billede
+Name and address on the photo|Nom et adresse sur la photo|Nombre y dirección en la foto|Navn og adresse på billedet
+Another photo|Autre photo|Otra foto|Nyt billede
+This link opens the same view:|Ce lien ouvre la même vue :|Este enlace abre la misma vista:|Dette link åbner den samme visning:
+Take and share a photo|Prendre et partager une photo|Hacer y compartir una foto|Tag og del et billede
+Open a place in 3D first.|Ouvrez d’abord un lieu en 3D.|Abre primero un lugar en 3D.|Åbn først et sted i 3D.
+Model settings|Réglages du modèle|Ajustes del modelo|Modelindstillinger
+Previous step|Étape précédente|Paso anterior|Forrige trin
+Next step|Étape suivante|Paso siguiente|Næste trin
+End the story|Terminer le récit|Terminar la historia|Afslut fortællingen
+SW|SO|SO|SV
+NW|NO|NO|NV
+E@O|E|E|Ø
+{} days|{} jours|{} días|{} dage
+{} stops|{} étapes|{} paradas|{} stop
+{} events|{} événements|{} acontecimientos|{} begivenheder
+{} visited|{} visités|{} visitados|{} besøgt
+{} removed.|{} retiré.|{} quitado.|{} fjernet.

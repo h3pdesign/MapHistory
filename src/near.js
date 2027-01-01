@@ -86,7 +86,7 @@ export function createNear(leave){
     },make('strong','',of(p.name)),make('small','',p.events?count(p.events.length):of(p.note))))))
     if(typed.value.trim().length>1&&all.length&&!picks.childElementCount)picks.append(make('li','none',t('No place of this name here. Try a larger town nearby.','Kein Ort dieses Namens. Versuchen Sie eine größere Stadt in der Nähe.')))
   }
-  const count=n=>n===1?t('1 event','1 Ereignis'):t(n+' events',n+' Ereignisse')
+  const count=n=>n===1?t('1 event','1 Ereignis'):t(`${n} events`,`${n} Ereignisse`)
   typed.oninput=()=>ready().then(suggest,error=>{console.error(error);state='files';words()})
   finder.onsubmit=e=>{e.preventDefault();picks.querySelector('button')?.click();typed.blur()}
 
