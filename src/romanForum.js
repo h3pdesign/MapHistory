@@ -1,4 +1,4 @@
-import {ARCADE,ASHLAR,FIGURES,FLUTES,FRIEZE,LATTICE,MERLONS,PLAIN,TILES,area,at2,back,box,chariot,cornice,disc,drum,frame,gable,horse,lid,limb,pediment,pierced,pool,put,rider,ringLid,side,skirt,statue} from './cityModel.js'
+import {close,ARCADE,ASHLAR,FIGURES,FLUTES,FRIEZE,LATTICE,MERLONS,PLAIN,TILES,area,at2,back,box,chariot,cornice,disc,drum,frame,gable,horse,lid,limb,pediment,pierced,pool,put,rider,ringLid,side,skirt,statue} from './cityModel.js'
 
 // The monuments of the Forum Romanum. Outlines come from the plan, measures from Platner and Ashby's dictionary where it
 // has them (see docs/history-of-the-world.md); the rest follows what was usual, and inscriptions are the recorded ones. The last argument of a model holds the year
@@ -22,6 +22,7 @@ export const front=(m,f,a,b0,b1,y0,y1,ink,...pattern)=>m.quad(put(f,a,b1,y0),put
 // A band of figures in relief on such a face, in fields of one height.
 export function reliefs(m,f,a,b0,b1,y0,y1){
   const n=Math.max(1,Math.round((b1-b0)/(y1-y0)/.5)),p=[put(f,a,b1,y0),put(f,a,b0,y0),put(f,a,b0,y1),put(f,a,b1,y1)],at=[[-n/2,0],[n/2,0],[n/2,1],[-n/2,1]]
+  if(close.take?.('relief',{a:p[0],b:p[1],c:p[2],d:p[3]}))return
   for(const [i,j,k] of [[0,1,2],[0,2,3]])m.tri(p[i],p[j],p[k],S.old,FIGURES+.95,at[i],at[j],at[k])
 }
 
@@ -33,7 +34,7 @@ export function post(m,f,a,b,r,y0,y1,{ink=S.white,cap=S.white,order='corinthian'
   box(m,g,-r*1.4,r*1.4,-r*1.4,r*1.4,y0,y0+foot*.42,cap);drum(m,x,z,r*1.36,r*1.12,y0+foot*.42,y0+foot,cap,n)
   const mid=y0+foot+(top-y0-foot)*.38,skin=plain?PLAIN:FLUTES
   drum(m,x,z,r,r*.985,y0+foot,mid,ink,n,skin,n);drum(m,x,z,r*.985,r*.84,mid,top,ink,n,skin,n)
-  if(order==='corinthian'){
+  if(order==='corinthian'&&close.take?.('capital',{x,y:top,z,r,h:head,ink:cap,turn:Math.atan2(f.ux,f.uz)}));else if(order==='corinthian'){
     // Two rings of leaves below the slab.
     drum(m,x,z,r*.9,r*1.16,top,top+head*.42,cap,n,FLUTES,n);drum(m,x,z,r*.92,r*1.42,top+head*.36,top+head*.86,cap,n,FLUTES,n)
     box(m,g,-r*1.34,r*1.34,-r*1.34,r*1.34,top+head*.86,y1,cap)
@@ -111,7 +112,7 @@ export function cella(m,f,a0,a1,half,y0,y1,{ink=S.luna,pillars=true,order,door=t
   if(!door)return
   const w=Math.min(2.4,half*.42),h=(y1-y0)*.72
   box(m,f,a1,a1+.4,-w-.7,w+.7,y0,y0+h+.8,S.white);cornice(m,f,a1,a1+.4,-w-.7,w+.7,y0+h+.8,.35,.4,S.white)
-  front(m,f,a1+.45,-w,w,y0,y0+h,S.door,ASHLAR,2,5)
+  const [x,z]=spot(f,a1+.45,0);if(!close.take?.('door',{x,y:y0,z,w,h,turn:Math.atan2(f.ux,f.uz)}))front(m,f,a1+.45,-w,w,y0,y0+h,S.door,ASHLAR,2,5)
 }
 // A temple with columns only in its porch. The whole outline is that of the podium with its stair.
 export function prostyle(m,f,y,{foot,high,bear,rise,cols=6,flank=2,r,ink,cap,order,plain,run=foot*.9,stair,porch,wall,text,textInk,engaged,stucco,...top}){

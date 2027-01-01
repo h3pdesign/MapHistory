@@ -3,8 +3,8 @@
 // The halls lie DEEP below their places in the city. x points east, z south, in metres from the middle of the city model.
 import {kit,luck} from './kit.js'
 import {on} from './decor.js'
-import {arches,balustrade,column} from './halls.js'
-import {carved,passerBy,roman} from './romans.js'
+import {arches,column,corinthian} from './halls.js'
+import {carved,constantine,passerBy,roman} from './romans.js'
 import {BOX,DEEP} from './romeTour.js'
 
 const {sin,cos,PI,max,min,abs,sqrt,hypot,floor}=Math
@@ -16,13 +16,13 @@ export const halls={curia:{x:-175.4,y:DEEP,z:-106,turn:40.1},basilica:{x:78.6,y:
 
 /** around comes from romeCity.js: {solid: corners of the city's triangles, land: {x0,z0,step,nx,heights}, forum: outline of the square, road: line of the Sacred Way}. */
 export function build(around){
-  const k=kit({grid:.6}),next=luck(320),{forum,road,solid}=around,G=around.land
+  const k=kit({grid:.6}),next=luck(320),{forum,road,solid,near}=around,G=around.land
   const land=(x,z)=>{const u=max(0,min(G.nx-1.001,(x-G.x0)/G.step)),v=max(0,min(G.heights.length/G.nx-1.001,(z-G.z0)/G.step)),i=floor(u),j=floor(v),h=(a,b)=>G.heights[a+b*G.nx],p=u-i,q=v-j;return (h(i,j)*(1-p)+h(i+1,j)*p)*(1-q)+(h(i,j+1)*(1-p)+h(i+1,j+1)*p)*q}
   // The level faces near the ground: paving and steps of the city model, found by squares of 4 metres
   const cells=new Map();for(let i=0;i<solid.length;i+=9){const a=solid,y=max(a[i+1],a[i+4],a[i+7]);if(y-min(a[i+1],a[i+4],a[i+7])>.05||y>34)continue
     for(let u=floor(min(a[i],a[i+3],a[i+6])/4);u<=floor(max(a[i],a[i+3],a[i+6])/4);u++)for(let v=floor(min(a[i+2],a[i+5],a[i+8])/4);v<=floor(max(a[i+2],a[i+5],a[i+8])/4);v++){const key=u*4096+v;cells.has(key)?cells.get(key).push(i):cells.set(key,[i])}}
   const top=(x,z)=>{const base=land(x,z);let best=-1e9;for(const i of cells.get(floor(x/4)*4096+floor(z/4))||[]){const a=solid,y=a[i+1];if(y>base+1.6||y<best)continue;if(inside([[a[i],a[i+2]],[a[i+3],a[i+5]],[a[i+6],a[i+8]]],x,z))best=y}return best}
-  curia(k,next);basilica(k,next);street(k,next,{land,forum:{ring:forum,y:top(-165,-25)},road,top})
+  curia(k,next);basilica(k,next);street(k,next,{carved:near,land,forum:{ring:forum,y:top(-165,-25)},road,top})
   // Through the doors one passes from the city into the halls.
   const out=(h,x,z,y)=>{const o=halls[h],a=o.turn*PI/180,p=o.x+x*cos(a)+z*sin(a),q=o.z-x*sin(a)+z*cos(a);return [p,y??max(land(p,q),top(p,q)),q]}
   k.link([out('curia',-14.6,0),out('curia',-11.4,0,DEEP)],{inside:true});k.link([[-109,max(land(-109,51.9),top(-109,51.9)),51.9],[-98,15.6,57]],{inside:true});k.link([out('basilica',0,34.2),out('basilica',0,27.6,DEEP)],{inside:true})
@@ -79,7 +79,7 @@ function curia(k,next){
     // Statues in the niches, between small columns of porphyry
     for(const s of [-1,1])niches.forEach(([a],i)=>{const x=(s>0?-L+a+1.5:-(-L+a+1.5));k.at({x,z:s*W,y:1.5,turn:s>0?180:0},()=>{
       k.use('marble',[GREEN,RED,GREEN][i],()=>k.sheet(12,5,(u,v)=>{const q=(u-.5)*PI;return [1.5*sin(q),4.4*v,-.5*sqrt(max(0,cos(q)))]}));k.use('marble',WHITE,()=>{k.quad([-1.5,0,0],[1.5,0,0],[1.5,0,-.5],[-1.5,0,-.5]);k.box(-.45,.45,0,.35,-.35,.5)})
-      for(const q of [-1,1])column(k,q*1.5,.28,-.15,4.1,.16,{ink:RED,cap:'marble',capInk:WHITE});k.use('marble',WHITE,()=>{k.box(-1.85,1.85,4.1,4.5,-.05,.55);k.plate([[-1.95,4.5],[1.95,4.5],[0,5.35]],-.05,.6,'z')})
+      for(const q of [-1,1])column(k,q*1.5,.28,-.15,4.1,.16,{ink:RED,cap:'marble',capInk:WHITE,leaves:true});k.use('marble',WHITE,()=>{k.box(-1.85,1.85,4.1,4.5,-.05,.55);k.plate([[-1.95,4.5],[1.95,4.5],[0,5.35]],-.05,.6,'z')})
       k.at({y:.35,z:.05,turn:-90,size:1.45},()=>carved(k,'#dcd8ce','marble',{seed:i*3+s,dress:i===1?'stola':'toga',arm:i===0?'speak':undefined,veil:i===1?'#dcd8ce':undefined}))})})
     const window=(x,z,turn,w,y,h)=>{k.at({x,y,z,turn},()=>pane(k,w,h,4,5));k.at({x,z,turn},()=>k.lamp(0,y+h/2,2.2,[7,7.4,8],{size:1.2,reach:24}))}
     for(const z of [-5.3,0,5.3])window(-L,z,90,3.4,12,4.6);for(const s of [-1,1])window(0,s*W,s>0?180:0,3.4,12.5,4.5)
@@ -149,7 +149,7 @@ function basilica(k,next){
           }
         }
         // Columns of Proconnesian marble, 14.5 metres from one stone, with their piece of cornice
-        for(const x of [-L+1.55,-half,half,L-1.55]){column(k,x,N-1.35,0,15.9,.88,{ink:'#d9dcdf',cap:'marble',capInk:WHITE,base:'marble',n:26});k.use('marble',WHITE,()=>{k.box(x-1.35,x+1.35,15.9,17.2,N-2.6,N);k.box(x-1.5,x+1.5,17.2,18.1,N-2.8,N);k.box(x-1.95,x+1.95,18.1,18.9,N-3.2,N)});k.use('plaster','#e8dcc4',()=>k.box(x-1.2,x+1.2,18.9,C+1.5,N-1.3,N))}
+        for(const x of [-L+1.55,-half,half,L-1.55]){column(k,x,N-1.35,0,15.9,.88,{ink:'#d9dcdf',cap:'marble',capInk:WHITE,base:'marble',n:26,leaves:true});k.use('marble',WHITE,()=>{k.box(x-1.35,x+1.35,15.9,17.2,N-2.6,N);k.box(x-1.5,x+1.5,17.2,18.1,N-2.8,N);k.box(x-1.95,x+1.95,18.1,18.9,N-3.2,N)});k.use('plaster','#e8dcc4',()=>k.box(x-1.2,x+1.2,18.9,C+1.5,N-1.3,N))}
       })
       k.use('marble',WHITE,()=>{k.at({flip:s<0},()=>{k.mould([[0,0],[.25,.1],[.3,.4],[.7,.6],[.75,.9],[0,.95]],[[-L,N],[L,N]],C-.2)})})
     }
@@ -170,7 +170,7 @@ function basilica(k,next){
         k.at({y:2.6,x:-1.1,size:7.3},()=>{k.use('marble','#e9ded0',()=>{k.soft(-.33,.25,0,.46,-.36,.36,.02);k.box(-.36,-.26,0,1.18,-.36,.36)});k.use('gold',()=>{for(const z of [-.36,.36]){k.ball(-.31,1.22,z,.05,12);k.soft(-.3,.25,.66,.72,z-.04,z+.04,.02);k.box(.17,.23,.46,.66,z-.03,z+.03)}})
           const real=k.use;k.use=(s,i,d)=>{const draw=typeof i==='function'?i:d;const [a,b]=s==='skin'?['plaster',i==='#1b1512'?'#5a5048':undefined]:['gold','#e0b25c'];return draw?real(a,b??'#efe8dc',draw):real(a,b)};const inks=k.hex;k.hex=()=>inks('#efe8dc')
           const gild=inks('#e0b25c');k.hex=v=>v==='#skin'?inks('#efe8dc'):v==='#hair'?inks('#cfc4b2'):gild
-          roman(k,{sit:true,fine:2.4,skin:'#skin',hair:'#hair',eyes:'#1b1512',arm:'speak',seed:1.3});k.use=real;k.hex=inks
+          roman(k,{sit:true,fine:2.4,skin:'#skin',arm:'speak',seed:1.3,face:y=>real('plaster','#efe8dc',()=>constantine(k,y))});k.use=real;k.hex=inks
           k.use('gold',()=>{k.pipe([[.37,-.0,.33],[.37,1.52,.33]],.013,10);k.ball(.37,1.55,.33,.035,12)})})})
     })
     // People, small beside all this
@@ -178,9 +178,40 @@ function basilica(k,next){
   }))
 }
 
+/** Two leaves of bronze in panels, closed: w from the middle to the side. They stand before the plane z 0. */
+function bronzeDoor(k,w,h,rows=3){
+  for(const s of [-1,1])k.at({x:s*w/2},()=>{const b=w/2
+    k.use('gold','#5d5236',()=>k.box(-b+.01,b-.01,0,h,0,.06,{skip:'zy'}))
+    k.use('gold','#857448',()=>{const e=b*.2,t=(h-.2-e)/rows;for(let i=0;i<rows;i++){const y0=.1+e*.6+i*t,y1=y0+t-e;for(const [p,q,g,j] of [[-b+e,b-e,y0,y0+.07],[-b+e,b-e,y1-.07,y1],[-b+e,-b+e+.07,y0,y1],[b-e-.07,b-e,y0,y1]])k.box(p,q,g,j,.06,.1,{skip:'z'});k.box(-b+e*1.7,b-e*1.7,y0+e*.7,y1-e*.7,.06,.085,{skip:'z'})}
+      for(let i=0;i<=rows;i++)for(let j=0;j<5;j++)k.ball(-b*.84+j*b*.42,.1+e*.1+i*t,.06,.04,6);for(let i=0;i<=rows*3;i++)for(const p of [-.9,.9])k.ball(p*b,.2+i*(h-.4)/(rows*3),.06,.032,6)
+      k.at({x:-s*b*.62,y:min(1.35,h*.35),z:.12,tip:90,turn:90},()=>{});k.pipe(Array.from({length:13},(_,i)=>[-s*b*.55+.13*sin(i/12*2*PI),min(1.35,h*.35)-.13*cos(i/12*2*PI),.13]),.018,5,{caps:false})})})
+}
+// ---- What the city model leaves to us near the way: statues, capitals, reliefs, doors and the front of the Curia
+function carvings(k,near,road){
+  const way=(x,z)=>min(...road.map(([a,b])=>hypot(a-x,b-z)))
+  const text=c=>'#'+c.map(v=>Math.round(max(0,min(1,v))*255).toString(16).padStart(2,'0')).join('')
+  near.statue.forEach((o,i)=>{const q=abs(Math.round(o.x*7+o.z*13)),house=o.x>-100&&o.x<-25&&o.z>45&&o.made!=='gold',d=way(o.x,o.z)
+    const dress=house?'stola':['toga','toga','tunic','stola'][q%4]
+    k.at({x:o.x,y:o.y,z:o.z,turn:Math.atan2(-cos(o.turn),sin(o.turn))*180/PI,size:o.h/1.74},()=>carved(k,o.made?o.made==='gold'?'#f0c565':'#9c8a5e':text(o.ink),o.made?'gold':'marble',{dress,veil:house?text(o.ink):undefined,beard:!house&&q%3===0,arm:house?q%2?'speak':undefined:[undefined,'speak','torch'][q%3===2&&dress!=='tunic'?0:q%3],seed:q%9,fine:d>70?.28:o.h<1.9?.36:d>50?.45:house?.8:.6}))
+  })
+  for(const o of near.capital)k.at({x:o.x,y:o.y,z:o.z,turn:o.turn===undefined?hypot(o.x-halls.curia.x,o.z-halls.curia.z)<30?halls.curia.turn:-24.4:o.turn*180/PI},()=>{const draw=()=>corinthian(k,o.r*.9,o.h,o.r>.4&&way(o.x,o.z)<30?1:o.r<.3||way(o.x,o.z)>50?.2:.5);o.made?k.use(o.made,o.made==='gold'?'#f0c565':undefined,draw):k.use('marble',text(o.ink),draw)})
+  near.relief.forEach(({a,b,c,d},i)=>{const w=hypot(b[0]-a[0],b[2]-a[2]),h=d[1]-a[1],rows=h>2.2&&w<h*.8?1:max(1,Math.round(h/1.15)),n=w/(h/rows)/2,u=(i*.37)%1
+    const e=[(b[2]-a[2])/w*-.02,0,(b[0]-a[0])/w*.02],P=p=>p.map((v,j)=>v+e[j]);k.use('triumph',[1.9,1.85,1.75],()=>k.quad(P(a),P(b),P(c),P(d),{uv:[u*2,rows+(i%2)+.0,(u+n)*2,(i%2)],cut:9}))
+    k.use('marble',WHITE,()=>{const t=.06,U=(b[0]-a[0])/w,V=(b[2]-a[2])/w;k.at({x:a[0],y:a[1],z:a[2],turn:Math.atan2(-V,U)*180/PI},()=>{for(const [p,q,g,j] of [[-t,w+t,-t,0],[-t,w+t,h,h+t],[-t,0,0,h],[w,w+t,0,h]])k.box(p,q,g,j,0,.07,{skip:'z'})})})
+  })
+  for(const o of near.door)k.at({x:o.x,y:o.y,z:o.z,turn:o.turn*180/PI},()=>bronzeDoor(k,o.w,o.h,o.h>8?4:3))
+  for(const o of near.curia)k.at({x:o.x,y:o.y,z:o.z,turn:o.turn*180/PI},()=>{
+    k.at({y:.9,z:.36},()=>{bronzeDoor(k,2,o.h*.27-.9,3);k.use('marble',WHITE,()=>{const t=o.h*.27-.9;for(const s of [-1,1]){k.box(s*2,s*2.5,0,t,0,.22);k.box(s*2.08,s*2.16,0,t,.22,.27)}k.box(-2.5,2.5,t,t+.5,0,.22);k.box(-2.8,2.8,t+.5,t+.75,0,.42);for(const s of [-1,1])k.soft(s*2.42,s*2.66,t-.45,t+.5,0,.36,.06)})})
+    // Gratings in the three windows, brackets under the cornice.
+    for(const b of [-1,0,1])k.at({x:b*o.w*.24,y:o.h*.46,z:.12},()=>{const h=o.h*.18;k.use('marble',WHITE,()=>{for(let i=1;i<5;i++)k.box(-1.5+i*.6-.045,-1.5+i*.6+.045,0,h,0,.1);for(let j=1;j<6;j++)k.box(-1.5,1.5,h*j/6-.045,h*j/6+.045,0,.1);k.box(-1.95,1.95,-.5,-.25,-.05,.35);k.box(-2,2,h+.4,h+.62,-.05,.4)})})
+    k.use('marble','#dbcfb2',()=>{const n=Math.round(o.w/.9);for(let i=0;i<=n;i++)k.box(-o.w/2+i*o.w/n-.13,-o.w/2+i*o.w/n+.13,o.top-o.y-.34,o.top-o.y+.02,0,.62)})
+  })
+}
+
 // ---- Outside: what lies and stands on the ground of the city model. It takes its light from there.
-function street(k,next,{land,forum,road,top}){
+function street(k,next,{carved:taken,land,forum,road,top}){
   k.zone('street',{bare:true,sees:[]})
+  if(taken)carvings(k,taken,road)
   // The paving of the square: slabs of travertine, laid along it
   const t=Math.atan2(39.9,87.8),c=cos(t),s=sin(t),y=forum.y+.035,o=forum.ring[0]
   k.use('limestone',()=>{for(let j=-50;j<75;j++){const w=1.05;let u=-30-next()*2;while(u<175){const l=1.3+next()*1.3,mu=u+l/2,mv=j*w+w/2,x=o[0]+mu*c-mv*s,z=o[1]+mu*s+mv*c;if(inside(forum.ring,x,z)){const P=(a,b)=>[o[0]+a*c-b*s,y,o[1]+a*s+b*c],q=.66+next()*.16,g=.011;k.use('limestone',[q*.93,q*.88,q*.78],()=>k.quad(P(u+g,(j+1)*w-g),P(u+l-g,(j+1)*w-g),P(u+l-g,j*w+g),P(u+g,j*w+g),{cut:9}))}u+=l}}})

@@ -154,12 +154,12 @@ export function build(){
 
   for(const s of [-1,1])hung(18.8,25.9,s,30,68,{dense:1.3})
   /* ---- Galley ---- */
-  room('galley',26.13,27.7,{lamps:[[26.9,-.1]],power:1.1,sees:['diesel','petty'],plates:'lino'})
+  room('galley',26.13,27.7,{lamps:[[26.95,.05]],power:2,sees:['diesel','petty'],plates:'lino'})
   box(26.2,26.9,-.06,.8,-1.22,-.5,'#55595b','dark',.02);k.use('dark','#1c1d1f',()=>{for(const [x,z,r] of [[26.38,-.7,.14],[26.38,-1.04,.14],[26.7,-.86,.1]])k.cyl(x,z,r,.8,.815,24)})
   k.use('iron',()=>{k.pipe([[26.2,.9,-.49],[26.9,.9,-.49]],.01,6);k.pipe([[26.25,.34,-.47],[26.85,.34,-.47]],.01,6);k.quad([26.25,.06,-.497],[26.85,.06,-.497],[26.85,.3,-.497],[26.25,.3,-.497]);k.quad([26.25,.4,-.497],[26.85,.4,-.497],[26.85,.72,-.497],[26.25,.72,-.497])})
   k.use('iron',[.9,.9,.9],()=>{k.lathe(26.38,-.7,[[0,.815],[.13,.815],[.14,.84],[.14,1.03],[.13,1.03],[.13,.84],[0,.84]],22);k.lathe(26.38,-1.04,[[0,.815],[.1,.815],[.11,.83],[.11,.95],[.02,.97],[.02,.99],[0,.99]],20);k.pipe([[26.38,.99,-.56],[26.38,1.0,-.4]],.01,6);k.pipe([[26.38,.9,-.95],[26.38,.92,-.72]],.01,6)})
   k.use('linen',[.96,.92,.8],()=>{k.soft(26.98,27.3,.83,.94,-1.05,-.9,.045);k.soft(27.02,27.34,.94,1.04,-1.03,-.9,.045)});cupboard(26.95,27.66,-.06,.82,-1.3,-.56,{n:2});cupboard(26.2,27.66,1.14,1.56,-1.35,-1.02,{n:3})
-  cupboard(26.2,26.92,-.06,.78,1.15,.52,{n:1});k.use('silver',()=>{k.lathe(26.56,.82,[[.24,.8],[.22,.79],[.18,.66],[0,.65]],22);k.pipe([[26.56,.78,1.1],[26.56,1.02,1.1],[26.56,1.02,.9],[26.56,.97,.88]],.014,8,{round:.06})});k.use('oak',()=>k.box(26.2,26.92,.78,.8,.5,.57))
+  cupboard(26.2,26.92,-.06,.6,1.15,.52,{n:1});k.use('oak',OAK,()=>{k.wall([26.92,.52],[26.2,.52],.6,.79);k.wall([26.92,1.15],[26.92,.52],.6,.79)});k.use('oak',[1.15,1.08,1],()=>k.sheet(40,1,(u,v)=>{const a=u*2*PI,c=cos(a),q=-sin(a),t=min(c>0?.37/c:c<0?-.37/c:9,q>0?.33/q:q<0?-.32/q:9),d=.22+(t-.22)*v;return [26.56+c*d,.8,.82+q*d]}));k.use('silver',()=>{k.lathe(26.56,.82,[[.25,.802],[.235,.812],[.215,.8],[.2,.72],[.14,.645],[.03,.635],[0,.635]],28);k.ball(26.56,.64,.82,.018,8);k.pipe([[26.56,.78,1.1],[26.56,1.02,1.1],[26.56,1.02,.9],[26.56,.97,.88]],.014,8,{round:.06})});k.use('oak',()=>k.box(26.2,26.92,.78,.8,.5,.57))
   // The after toilet was full of food at the beginning of a patrol.
   k.use('oak',OAK,()=>{k.box(26.98,27.02,-.06,1.7,.55,1.5);k.box(27.02,27.66,-.06,1.72,.55,.58)});k.at({x:27.34,y:1.18,z:.545,turn:180},()=>sign(k,'WC',.14,.09));k.use('brass',()=>facing(k,27.56,.9,.55,'z',()=>k.ball(0,.03,0,.022,10)))
   k.at({x:26.58,y:1.25,z:.98},()=>{for(let i=0;i<5;i++)k.use('silver',()=>k.at({x:-.28+i*.14},()=>{k.lathe(0,0,[[.035,0],[.04,.09],[.037,.09],[.032,.01],[0,.01]],12)}));k.use('oak',()=>k.box(-.36,.36,-.03,0,-.1,.2))})
@@ -236,6 +236,17 @@ export function build(){
   box(36.9,37.2,3.0,3.7,-.5,-.12,'#6e7671');dial(36.9,3.48,-.31,'x',.1,{ticks:36,needle:55});dial(36.9,3.22,-.31,'x',.08,{needle:30});box(35.7,36.3,3.0,3.72,.68,.84,'#4b5153','dark');for(let i=0;i<4;i++)dial(35.84+(i%2)*.3,3.2+(i>>1)*.34,.68,'z',.1,{needle:20+next()*70,ticks:18});k.at({x:36,y:3.8,z:.74,turn:180},()=>sign(k,'VORHALTRECHNER',.42,.055))
   box(35.7,36.2,2.9,3.3,-.86,-.7,'#4b5153','dark');for(let i=0;i<5;i++)k.use('paint',i<4?RED:GREEN,()=>facing(k,35.78+i*.08,3.1,-.7,'Z',()=>k.cyl(0,0,.018,0,.02,10)));k.at({x:35.95,y:3.38,z:-.77},()=>sign(k,'ROHR  I  II  III  IV  V',.44,.05))
   for(const [x,z] of [[35.9,.35],[36.1,-.4]])k.at({x,y:T1-.01,z},()=>facing(k,0,0,0,'y',()=>cage(k,{power:.5,ink:WARM,reach:4})))
+  const at=(a,y,g=.05)=>{const t=a*rad;return [36+(1.48-g)*cos(t),y,-(.92-g)*sin(t)]},ring=(a,b,y,g,n=14)=>Array.from({length:n+1},(_,i)=>at(a+(b-a)*i/n,y,g))
+  for(const [y,w,ink] of [[4.22,.03,GREY],[4.13,.018,RED],[4.07,.018,GREEN],[4.01,.012,DARK],[3.97,.012,DARK]])k.use('steel',ink,()=>k.pipe(ring(24,336,y,.05),w,8,{caps:false}))
+  for(const [a,w,ink] of [[62,.026,GREY],[68,.014,RED],[112,.02,GREY],[140,.03,'copper'],[152,.014,GREEN],[205,.03,GREY],[214,.014,DARK],[238,.02,'copper'],[300,.022,GREY],[306,.014,RED]])k.use(ink==='copper'?'copper':'steel',ink==='copper'?[1,1,1]:ink,()=>k.pipe([at(a,2.32,.05),at(a,3.2,.05),at(a,4.2,.05)],w,8))
+  for(const [a,y,w,ink] of [[62,2.9,.1,RED],[112,2.75,.09,GREEN],[140,3.35,.07,RED],[205,2.95,.11,DARK],[238,3.3,.07,GREEN],[300,2.95,.09,RED]]){const t=a*rad,[x,,z]=at(a,y,.09);k.at({x,y,z,turn:a+180},()=>facing(k,0,0,0,'X',()=>{k.use('brass',()=>k.cyl(0,0,w*.4,-.05,.03,10));k.at({y:.03},()=>wheel(k,w,{ink,stem:.07,spokes:w>.08?5:3}))}));void t}
+  // Frames of the tower, rivets, a clock, a speaking tube with its whistle, the lever box of the firing switch, a switch box with cables
+  k.use('steel',WHITE,()=>{for(const a of [30,80,125,180,225,280,330])k.pipe([at(a,T0,.02),at(a,T1,.02)],.022,6)})
+  k.at({x:at(164,3.62,.07)[0],y:3.62,z:at(164,3.62,.07)[2],turn:344},()=>facing(k,0,0,0,'X',()=>gauge(k,.11,{needle:64,ticks:12})));k.at({x:at(194,3.6,.07)[0],y:3.6,z:at(194,3.6,.07)[2],turn:14},()=>facing(k,0,0,0,'X',()=>gauge(k,.13,{needle:22,ticks:20,red:80})))
+  for(const a of [176,182]){const [x,,z]=at(a,3,.09);k.use('brass',()=>{k.pipe([[x,2.34,z],[x,3.1,z],[x+.06,3.2,z],[x+.13,3.22,z]],.02,9,{round:.05});facing(k,x+.13,3.22,z,'X',()=>k.lathe(0,0,[[.02,0],[.045,.05],[.04,.05],[.015,0]],14))})}
+  {const [x,,z]=at(222,3.5,.1);k.at({x,y:3.5,z,turn:42},()=>{k.use('steel','#8b9189',()=>k.soft(-.02,.1,-.16,.16,-.14,.14,.015));k.use('dark','#1d1f20',()=>{for(let i=0;i<3;i++)k.soft(.1,.13,-.1,.1,-.1+i*.08,-.05+i*.08,.006)});k.use('dark',()=>{for(const d of [-.06,0,.06])k.pipe([[.03,.16,d],[.0,.5,d]],.008,5)})})}
+  k.use('copper',()=>k.pipe([[35.35,T1,.14],[35.47,4.1,.15],[35.47,3.86,.12]],.014,7,{round:.08}));k.use('iron',()=>{for(const s of [-1,1])k.pipe([[35.35+s*.16,T0,-.2],[35.35+s*.16,T1,-.2]],.02,8)})
+  k.use('brass',()=>k.lathe(35.35,0,[[.13,4.28],[.16,4.3],[.16,4.4],[.13,4.42]],22))
   ladder(k,[36.98,T0,0],[36.9,4.95,0],.32);k.link([[36.05,Fl,0],[36.3,1,0],[36.36,2.32,0],[36.75,T0+.01,.36]],{inside:true,narrow:true})
 
   /* ---- Captain, radio, listening room ---- */
@@ -244,18 +255,18 @@ export function build(){
   const cabin=(x0,x1,z,doors,top=1.95)=>k.use('oak',OAK,()=>{k.wall([x1,z],[x0,z],0,top,doors.map(([a,b,c=0,d=1.72])=>[x1-b,x1-a,c,d]),{deep:.035});for(let x=x0+.02;x<x1-.3;x+=.5)if(!doors.some(([a,b])=>x+.46>a&&x<b)){for(const [a,b] of [[.1,.95],[1.05,1.8]]){k.box(x,x+.46,a,a+.04,z-.012,z);k.box(x,x+.46,b-.04,b,z-.012,z);k.box(x,x+.04,a,b,z-.012,z);k.box(x+.42,x+.46,a,b,z-.012,z)}}})
   cabin(39.3,42.4,.32,[[39.9,40.55],[41.5,42.1]]);k.use('oak',OAK,()=>k.box(40.98,41.02,0,2.1,.35,2.2))
   const radio=(x0,x1)=>{k.use('oak',[1.1,1.05,.95],()=>k.soft(x0,x1,.68,.72,1.32,1.95,.01));box(x0,x1,0,.66,1.5,1.95,'#4b5153','dark')
-    for(let x=x0+.03;x<x1-.3;x+=.5)for(const y of [.74,1.1]){box(x,x+.46,y,y+.33,1.5,1.82,'#43484a','dark',.01);dial(x+.12,y+.2,1.5,'z',.06,{needle:next()*90});dial(x+.34,y+.2,1.5,'z',.06,{needle:next()*90});for(let i=0;i<4;i++)k.use('dark','#111',()=>facing(k,x+.07+i*.105,y+.07,1.5,'z',()=>k.cyl(0,0,.022,0,.025,12)));k.use('glow',[1.6,1.1,.4],()=>k.box(x+.21,x+.25,y+.25,y+.27,1.492,1.5))}}
+    for(let x=x0+.03;x<x1-.3;x+=.5)for(const y of [.74,1.1]){box(x,x+.46,y,y+.33,1.5,1.82,'#43484a','dark',.01);dial(x+.12,y+.2,1.5,'z',.06,{needle:next()*90});dial(x+.34,y+.2,1.5,'z',.06,{needle:next()*90});for(let i=0;i<4;i++)k.use('dark','#111111',()=>facing(k,x+.07+i*.105,y+.07,1.5,'z',()=>k.cyl(0,0,.022,0,.025,12)));k.use('glow',[1.6,1.1,.4],()=>k.box(x+.21,x+.25,y+.25,y+.27,1.492,1.5))}}
   radio(39.45,40.9);radio(41.1,42.3);k.use('dark','#191a1b',()=>{k.soft(40.2,40.42,.72,.78,1.34,1.48,.01);k.pipe([[40.25,.8,1.41],[40.4,.8,1.41]],.01,6);k.at({x:41.6,y:.74,z:1.42},()=>{for(const s of [-1,1])k.at({x:s*.08},()=>k.cyl(0,0,.045,0,.03,14));k.pipe([[-.08,.02,0],[-.07,.02,.16],[.07,.02,.16],[.08,.02,0]],.006,5,{round:.06})})});valve(42.05,.98,1.5,'z',.17,DARK,.12)
   for(const x of [39.95,41.7])k.at({x,z:.98},()=>{k.use('leather','#4a2f20',()=>k.soft(-.17,.17,.4,.46,-.17,.17,.025));k.use('iron',()=>{for(const [a,b] of [[-.13,-.13],[.13,-.13],[-.13,.13],[.13,.13]])k.pipe([[a,0,b],[a*.8,.4,b*.8]],.012,6)})});for(const x of [40.15,41.7])k.at({x,y:1.9,z:1},()=>facing(k,0,0,0,'y',()=>cage(k,{power:.6,ink:WARM,reach:3})))
   k.at({x:40.22,y:1.79,z:.3,turn:180},()=>sign(k,'FUNKRAUM',.3,.06));k.at({x:41.8,y:1.79,z:.3,turn:180},()=>sign(k,'HORCHRAUM',.32,.06))
   // The captain's corner: a bunk, a folding desk, a green curtain instead of a door
   k.at({x:40.26,y:.46,z:-1.72},()=>berth(k,1.88,.66,{seed:4,cover:'linen',blanket:'#35506b'}));k.use('oak',OAK,()=>{k.box(40.26,42.14,0,.3,-1.72,-1.08);k.box(40.22,40.26,0,2,-1.8,-1.0);k.box(42.14,42.18,0,2,-1.8,-.45);k.box(40.26,42.14,0,2,-1.76,-1.73)});cupboard(40.26,42.14,1.34,1.78,-1.72,-1.44,{n:3})
   cupboard(41.5,42.14,0,.74,-1.05,-.52,{rows:2});k.use('oak',[1.15,1.08,1],()=>k.soft(41.46,42.14,.74,.77,-1.06,-.5,.01));k.use('linen',()=>k.at({x:41.78,y:.772,z:-.78,turn:8},()=>k.box(-.15,.15,0,.012,-.1,.1)));k.use('leather','#262a33',()=>k.at({x:41.95,y:.77,z:-.94},()=>k.lathe(0,0,[[.12,0],[.12,.05],[.15,.09],[0,.1]],20)));k.use('linen',()=>k.at({x:41.95,y:.865,z:-.94},()=>k.lathe(0,0,[[.15,0],[.13,.03],[0,.035]],20)))
-  k.ghost(()=>k.use('cloth','#3e6144',()=>k.sheet(40,10,(u,v)=>[40.3+.62*u,.12+1.72*v,-.98+.035*sin(u*50)*(1.1-v*.5)],{both:true})));k.use('brass',()=>k.pipe([[40.26,1.86,-.98],[42.14,1.86,-.98]],.01,7));box(39.6,40.15,.1,1.3,-1.85,-1.5,DARK,'dark')
+  k.ghost(()=>k.use('cloth','#3e6144',()=>k.sheet(40,10,(u,v)=>[40.3+.62*u,.12+1.72*v,-.98+.035*sin(u*50)*(1.1-v*.5)],{both:true})));k.use('brass',()=>k.pipe([[40.26,1.86,-.98],[42.14,1.86,-.98]],.01,7));box(39.6,40.15,.1,1.3,-1.85,-1.5,'#8b9189');for(let i=0;i<4;i++)dial(39.74+(i%2)*.27,.95+(i>>1)*.2,-1.5,'Z',.07,{needle:30+i*14});for(let i=0;i<5;i++)k.use('dark','#1d1f20',()=>k.box(39.66+i*.09,39.72+i*.09,.55,.72,-1.5,-1.47))
   pipes(39.5,42.4,runs);wall(42.42,0,-.02,.66,1.8,{surface:'oak',ink:OAK,rim:false,thick:.04})
 
   /* ---- Officers and chief petty officers ---- */
-  room('officers',42.45,44.25,{lamps:[[43.3,0]],power:1.5,sees:['captain','chiefs'],plates:'lino'})
+  room('officers',42.45,44.25,{lamps:[[42.9,.1],[43.9,.1]],power:1.35,sees:['captain','chiefs'],plates:'lino'})
   const mess=(x0,x1,tz)=>{const L=x1-x0;for(const s of [-1,1]){const z=s>0?.78:-1.06-.58+.58;pair(x0,L,s>0?.76:-1.04,s,[.44,1.2],0);k.use('oak',OAK,()=>{const q=s>0?1.36:-1.64;k.box(x0,x1,0,1.9,q,q+s*.02)});cupboard(x0,x1,1.55,1.84,s>0?1.36:-1.64,s>0?1.1:-1.36,{n:3})}
     k.use('oak',[1.2,1.12,1],()=>k.soft(x0+.3,x1-.35,.66,.69,-.98,-.42,.012));k.use('iron',()=>{for(const x of [x0+.5,x1-.55])k.cyl(x,-.7,.022,0,.66,10)})}
   mess(42.48,44.22);k.use('silver',()=>{k.lathe(43.1,-.72,[[0,.69],[.1,.69],[.12,.71],[.11,.71],[.09,.695],[0,.695]],20);k.lathe(43.5,-.8,[[0,.69],[.06,.69],[.075,.76],[.06,.84],[.03,.86],[0,.87]],18)});k.use('linen',()=>{k.lathe(43.32,-.56,[[0,.69],[.035,.69],[.042,.75],[.036,.75],[.03,.7],[0,.7]],14)})
@@ -283,7 +294,7 @@ export function build(){
   /* ---- Bridge and deck ---- */
   outside(k,{cage,facing,wheel,gauge})
   k.link([[36.75,T0+.01,.36],[36.9,3.4,0],[36.62,4.92,0],[37.3,4.9,.45]],{inside:true,narrow:true})
-  const done=k.done();done.sky={sun:[.42,.34,-.76],zenith:'#44647e',horizon:'#b9c4c6',glow:'#ffcf96',cloud:.62,sea:{level:SEA,deep:'#0d2b33',wave:.8}};done.start={at:[37.45,4.9,-.35],to:[44,5.3,-1]};return done
+  const done=k.done();done.sky={sun:[.42,.34,-.76],zenith:'#44647e',horizon:'#b9c4c6',glow:'#ffcf96',cloud:.62,sea:{level:SEA,deep:'#0d2b33',wave:.8,run:5,hull:[36.35,0,1.85,1.08]}};done.start={at:[37.45,4.9,-.35],to:[44,5.3,-1]};return done
 }
 
 /** The boat above the water, drawn as far as one can see it from the bridge and from her deck. */
@@ -322,7 +333,12 @@ function outside(k,{cage,facing}){
   // Attack periscope in its bock, sky periscope, torpedo aimer, compass
   k.use('steel',SHIP,()=>{k.lathe(35.35,0,[[.34,B],[.26,5.6],[.2,6.5],[.2,6.9]],22);k.lathe(37.75,0,[[.24,B],[.18,5.9],[.16,6.5]],20)});k.use('iron',()=>{k.cyl(35.35,0,.09,6.9,8.3,16);k.cyl(35.35,0,.035,8.3,9.2,12,.025);k.cyl(37.75,0,.09,6.5,7.1,16)})
   k.at({x:36.98,z:-.62},()=>{k.use('steel',LOW,()=>{k.lathe(0,0,[[.12,B],[.08,B+.1],[.08,6.0],[.12,6.06]],16)});k.at({y:6.12},()=>k.use('dark','#26292b',()=>{for(const s of [-1,1]){k.pipe([[-.14,0,s*.05],[.12,0,s*.05]],s=>.036+.014*s,12)}k.soft(-.06,.04,-.05,.03,-.04,.04,.015)}))})
-  k.use('steel','#8a9291',()=>k.at({x:38.02,y:5.6},()=>k.soft(-.12,.12,-.2,.2,-.18,.18,.03)));k.at({x:37.9,y:5.68},()=>facing(k,0,0,0,'x',()=>gauge3(k)))
+  k.use('steel',LOW,()=>{k.at({x:38.06,y:5.72},()=>k.soft(-.09,.09,-.16,.16,-.16,.16,.04));k.pipe([[38.1,5.6,0],[38.22,5.45,0],[38.26,5.2,0]],.035,8,{round:.06})});k.at({x:37.97,y:5.74},()=>facing(k,0,0,0,'x',()=>gauge3(k)))
+  // Inside the bulwark: wooden slats, a hand rail, voice pipes, the bell for the alarm
+  const lip=(a,g,y)=>{const [x,z]=P(a,g);return [x,y,z]};k.use('deck',[.5,.46,.4],()=>{for(let i=-15;i<=15;i++){const a=i*.108;if(Math.abs(i)<3)continue;const p=lip(a-.03,-.075,0),q=lip(a+.03,-.075,0);k.quad([q[0],B+.12,q[2]],[p[0],B+.12,p[2]],[p[0],B+.98,p[2]],[q[0],B+.98,q[2]])}})
+  k.use('steel',LOW,()=>{for(const s of [-1,1])k.pipe(Array.from({length:13},(_,i)=>lip(s*(.3+i*.11),-.11,B+1.12)),.018,7);for(const a of [-1.2,-.7,.7,1.2])k.pipe([lip(a,-.05,B+1.12),lip(a,-.11,B+1.12)],.014,6)})
+  k.use('brass',()=>{for(const a of [.2,-.2]){const [x,,z]=lip(a,-.09,0);k.pipe([[x,B,z],[x,B+.72,z],[x-.1,B+.84,z]],.028,9,{round:.06});k.at({x:x-.1,y:B+.84,z,tip:45},()=>k.lathe(0,0,[[.028,0],[.07,.07],[.062,.07],[.02,0]],16))}})
+  {const [x,y,z]=lip(-.5,-.09,B+.9);k.use('steel','#8b9189',()=>k.at({x,y,z},()=>k.soft(-.06,.06,-.09,.09,-.07,.07,.015)));k.use('paint',RED,()=>facing(k,x-.06,y,z,'x',()=>k.cyl(0,0,.028,0,.02,12)))}
   function gauge3(k){k.use('brass',()=>k.lathe(0,0,[[.13,0],[.13,.03],[.115,.035]],22));k.use('paint','#e8e4d4',()=>k.lathe(0,0,[[.118,.025],[0,.025]],22));k.use('paint','#16181a',()=>{for(let i=0;i<36;i++){const a=i/36*2*PI,p=(q,w)=>[cos(a)*q-sin(a)*w,.028,-sin(a)*q-cos(a)*w],l=i%9?.09:.07;k.quad(p(l,-.0016),p(.11,-.0016),p(.11,.0016),p(l,.0016),{n:[0,1,0]})}})}
   // 2 cm gun
   k.at({x:32.7,y:B},()=>{k.use('steel',LOW,()=>k.lathe(0,0,[[.3,0],[.3,.05],[.16,.12],[.1,.7],[.13,.8],[0,.82]],20));k.at({y:1.16,turn:168,tip:12},()=>{k.use('dark','#2a2d2f',()=>{k.soft(-.62,.26,-.07,.08,-.055,.055,.02);k.pipe([[.24,.02,0],[1.6,.02,0]],t=>.03-.014*t,12);k.pipe([[1.58,.02,0],[1.74,.02,0]],.028,10);k.cyl(-.05,.12,.11,-.02,.14,20);k.pipe([[-.6,0,0],[-.78,-.04,.16]],.018,7);k.pipe([[-.6,0,0],[-.78,-.04,-.16]],.018,7)});k.use('steel',LOW,()=>{for(const s of [-1,1])k.box(-.25,.05,-.36,.02,s*.07,s*.09)})})})

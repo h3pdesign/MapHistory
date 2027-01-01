@@ -1,6 +1,6 @@
 # Walking tours in 3D
 
-Places that one can walk through at eye level, freely or on a guided tour: `#walks`, one of them `#walks?place=titanic`, one stop `&stop=3`.
+Places that one can walk through at eye level, freely or on a guided tour: `#walks`, one of them `#walks?place=titanic`, one stop `&stop=3`, on the U-boat a sea `&sea=storm`.
 
 | Place | What is known | What is reconstructed |
 | --- | --- | --- |
@@ -17,6 +17,9 @@ Photographs were only looked at. None is part of the website.
 - `src/walks/kit.js` builds rooms from walls, mouldings, turned bodies and sheets, in metres. It needs no three.js, so it runs in a worker. `fittings.js`, `decor.js`, `halls.js` and `romans.js` hold furniture, painted halls and people; `signs.js` and `murals.js` draw signs and pictures; `surfaces.js` draws wood, steel, cloth and marble. Nothing has to be downloaded.
 - `src/walks/light.js` works out how much light of lamps, sky and sun reaches each corner. Up to four workers share the rooms. Only rooms in sight are drawn.
 - The Forum stands in the city model of `src/cityView.js`. `romeCity.js` opens it, `rome.js` adds paving, people and stalls. The two halls lie below the city; one enters them through their doors.
+- A finer Forum than the city draws from afar: while `close.take` of `src/cityModel.js` is set, statues, capitals, reliefs and doors near the walk are handed to `romeCity.js` instead of being drawn, and `rome.js` carves them anew.
+- The legends on the walls of Neuschwanstein are in `legends.js`, the measured Alps outside its windows in `land.js`. The world map in the gymnasium of the Titanic is drawn from the coasts of [Natural Earth](https://www.naturalearthdata.com) (public domain).
+- `src/seaState.js` holds the sea to choose, from calm to storm, for the U-boat and the Bismarck. A place offers it if its `sky.sea` has a `hull`, the part that no water may fill. The boat stays where it is; sea, sky and the head of the visitor lean. With reduced motion asked for, only the sea moves.
 
 ## Adding a place
 

@@ -8,7 +8,8 @@ const keys={ArrowUp:'forward',KeyW:'forward',ArrowDown:'back',KeyS:'back',KeyA:'
  * canvas: takes the pointer and the keys. camera: is moved in the coordinates of its parent, so a place may itself move, as a ship does.
  * place: {ground: walkable() of src/walkGround.js, start:{at:[x,y,z],to:[x,y,z]}, eye: height of the eyes, pace: metres in a second,
  *   stops:[{at:[x,y,z],look:[x,y,z],seconds}]}. at is a place on the floor.
- * tell: {changed(state), step(running) at each footfall, fade(k) from 0 to 1 while one passes a door, tap(from,way) true if the tap was for something else}
+ * tell: {changed(state), step(running) at each footfall, fade(k) from 0 to 1 while one passes a door, tap(from,way) true if the tap was for something else,
+ *   lean(way) turns a way of looking if the head leans}
  * Drag turns the head, a tap on the floor goes there, arrows and W A S D walk, Shift runs; on a touch screen there is a stick.
  */
 export function walkControl(canvas,camera,{ground,start,eye=1.66,pace=1.9,stops=[]},tell={}){
@@ -122,7 +123,7 @@ export function walkControl(canvas,camera,{ground,start,eye=1.66,pace=1.9,stops=
     put,reset(){control.leave();put(start.at,start.to)},
     /** Seconds the tour still stays at this stop, for a voice that reads longer. */
     stay(seconds){rest=Math.max(rest,seconds)},
-    get state(){return state()},get feet(){return feet},get yaw(){return yaw},get moving(){return !!route||!!ride||held.size>0||pushed.some(Boolean)},
+    get state(){return state()},get feet(){return feet},get yaw(){return yaw},get tip(){return tip},get moving(){return !!route||!!ride||held.size>0||pushed.some(Boolean)},
     set enabled(v){on=v;held.clear();pushed=[0,0]},
     dispose(){for(const [target,name,f] of list)target.removeEventListener(name,f);stick.remove()}
   }
@@ -139,7 +140,7 @@ export function walkControl(canvas,camera,{ground,start,eye=1.66,pace=1.9,stops=
     const was=drag;drag=null;if(e.type!=='pointerup'||was.far>6||e.timeStamp-was.when>600)return
     // The way the eye looks through the point that was tapped
     const box=canvas.getBoundingClientRect(),h=Math.tan(camera.fov*Math.PI/360),x=((e.clientX-box.left)/box.width*2-1)*h*camera.aspect,y=-((e.clientY-box.top)/box.height*2-1)*h,ct=Math.cos(tip),st=Math.sin(tip),cy=Math.cos(yaw),sy=Math.sin(yaw)
-    const v=[x,y*ct+st,y*st-ct],l=Math.hypot(...v),way=[(v[0]*cy+v[2]*sy)/l,v[1]/l,(-v[0]*sy+v[2]*cy)/l],from=[feet[0],height+eye,feet[2]]
+    const v=[x,y*ct+st,y*st-ct],l=Math.hypot(...v),level=[(v[0]*cy+v[2]*sy)/l,v[1]/l,(-v[0]*sy+v[2]*cy)/l],way=tell.lean?.(level)||level,from=[feet[0],height+eye,feet[2]]
     if(tell.tap?.(from,way))return
     const to=ground.meet(from,way);if(to)control.walkTo(to);wake()
   }
