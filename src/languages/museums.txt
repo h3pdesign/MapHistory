@@ -853,3 +853,11 @@ Landers|Atterrisseurs|Módulos de aterrizaje|Landere
 Soil brought to the Earth|Sol rapporté sur Terre|Suelo traído a la Tierra|Jord bragt til Jorden
 Fly-bys, orbiters, first hits|Survols, orbiteurs, premiers impacts|Sobrevuelos, orbitadores, primeros impactos|Forbiflyvninger, kredsløb, første træffere
 Landings that failed|Atterrissages manqués|Aterrizajes fallidos|Mislykkede landinger
+unknown|inconnu|desconocido|ukendt
+Everyday life|Vie quotidienne|Vida cotidiana|Dagligliv
+Museum of everyday life|Musée de la vie quotidienne|Museo de la vida cotidiana|Museum for dagligliv
+Twelve homes cut open in 3D, from Çatalhöyük to a flat of 1960: what people ate, wore and earned, and how they built.|Douze maisons ouvertes en 3D, de Çatalhöyük à un appartement de 1960 : ce que les gens mangeaient, portaient et gagnaient, et comment ils construisaient.|Doce casas abiertas en 3D, de Çatalhöyük a un piso de 1960: qué comía, vestía y ganaba la gente y cómo construía.|Tolv hjem skåret op i 3D, fra Çatalhöyük til en lejlighed fra 1960: hvad folk spiste, gik i og tjente, og hvordan de byggede.
+What they ate|Ce qu’on mangeait|Qué comían|Hvad de spiste
+What they wore|Ce qu’on portait|Qué vestían|Hvad de gik i
+What a day’s work bought|Ce que valait une journée de travail|Lo que compraba un día de trabajo|Hvad en dags arbejde kunne købe
+A Roman flat|Un appartement romain|Un piso romano|En romersk lejlighed

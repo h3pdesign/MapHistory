@@ -70,7 +70,8 @@ export function translatable(code,known){
       if(isText(yes,'de','de-DE')&&isText(no,'en','en-GB','en-US')){
         // The language of numbers and dates. Elsewhere these are keys.
         if(parent.type==='ArrayExpression')parent=parents.get(parent)
-        if(parent.type==='CallExpression'&&/^toLocale/.test(parent.callee.property?.name)||parent.type==='NewExpression'&&parent.callee.object?.name==='Intl')wrap(node,'$place')
+        if(parent.type==='CallExpression'&&/^toLocale/.test(parent.callee.property?.name)||parent.type==='NewExpression'&&parent.callee.object?.name==='Intl'||
+          parent.type==='ArrowFunctionExpression'&&isText(no,'en-GB'))wrap(node,'$place')
       }else wrap(node,'$say',yes.type==='Identifier'||isText(yes,yes.value)&&typeof yes.value==='string'&&yes.value.length<30?','+code.slice(yes.start,yes.end):'')
     }else if(node.type==='CallExpression'&&node.arguments.length===2&&isText(node.arguments[0],'en')&&isText(node.arguments[1],'de')){
       // t('en','de') is how some pages ask for the language of numbers.

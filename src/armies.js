@@ -95,7 +95,7 @@ export function createArmies(leave){
     const w=wars[war],most=Math.max(...w.battles.flatMap(b=>b.sides.flatMap(s=>[middle(s.strength),middle(s.losses)])))
     const men=v=>Array.isArray(v)?`${number(v[0]*1000)}–${number(v[1]*1000)}`:number(v*1000)
     const list=make('ol','armyBattles',w.battles.map(b=>{
-      const other=b.other?of(b.other).split(' | '):[],whole=[...other]
+      const other=b.other?of(b.other).split(' / '):[],whole=[...other]
       const side=(s,i)=>{
         const who=s.who.map(id=>id==='ot'?(whole.length>1?whole[i]:whole[0]):of(names[id])).join(', ')
         const bar=(name,v,label)=>{
