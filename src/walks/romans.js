@@ -70,6 +70,26 @@ export function roman(k,{dress='toga',ink='#e9e4d6',edge='#6a2545',under='#efe9d
 }
 /** A statue: a person of one stone or metal. */
 export const carved=(k,ink,surface,more)=>{const real=k.use;k.use=(s,i,d)=>{const draw=typeof i==='function'?i:d;return draw?real(surface,ink,draw):real(surface,ink)};const inks=k.hex;k.hex=()=>inks(ink);roman(k,{eyes:null,...more});k.use=real;k.hex=inks}
+/** A winged child of bronze, one unit high, that lifts a torch in its right hand. */
+export function putto(k,ink){
+  const real=k.use;k.use=(s,i,d)=>{const draw=typeof i==='function'?i:d;return draw?real('brass',ink,draw):real('brass',ink)};const inks=k.hex;k.hex=()=>inks(ink)
+  const sum=(list,v)=>line(list,v)[0]
+  k.use('',()=>{
+    // Round belly and chest, the weight on one leg
+    k.sheet(22,16,(u,v)=>{const a=u*2*PI,y=.36+.42*v,x=.012*sin(v*PI),w=sum([[0,.088],[.14,.118],[.4,.112],[.62,.1],[.8,.112],[.93,.07],[1,.046]],v),d=sum([[0,.08],[.14,.108],[.42,.112],[.62,.088],[.8,.086],[.93,.06],[1,.044]],v)+.016*bump(v-.34,0,.2,1)*Math.max(0,cos(a));return [x+d*cos(a)-.014*bump(a>PI?a-2*PI:a,(v-.36)*12,.14,.9),y,-w*sin(a)]})
+    for(const s of [-1,1]){const f=s<0?.06:0;k.pipe([[0,.43,s*.055],[.02+f*.5,.32,s*.068],[.012+f,.21,s*.07],[-.004+f*.6,.12,s*.07],[f*.2,.035,s*.072]],t=>sum([[0,.072],[.25,.07],[.52,.046],[.68,.05],[.9,.03],[1,.03]],t),12);k.soft(f*.2-.04,f*.2+.085,0,.045,s*.072-.032,s*.072+.032,.022,4)}
+    k.pipe([[0,.715,.1],[.035,.79,.17],[.045,.87,.175],[.045,.96,.165]],t=>sum([[0,.048],[.4,.042],[.55,.034],[.75,.036],[1,.022]],t),10);k.ball(.045,.985,.165,.03,8)
+    k.pipe([[0,.715,-.1],[.01,.64,-.175],[.08,.575,-.185],[.155,.56,-.15]],t=>sum([[0,.048],[.4,.042],[.55,.034],[.75,.036],[1,.022]],t),10);k.ball(.175,.557,-.14,.027,8)
+    // A cloth that blows around the hips
+    k.sheet(26,5,(u,v)=>{const a=(u*1.75-.3)*PI,r=.122+.018*sin(a*7+v*3)+.02*v;return [r*cos(a)*.98,.47-.1*v+.035*sin(a+.5)-.03*u*v,-r*1.04*sin(a)]},{both:true});k.sheet(5,8,(u,v)=>[-.1-.05*v+.02*sin(v*6+u*5),.45-.3*v,-.1-.09*u-.05*v+.02*sin(u*9)],{both:true})
+    // Wings of three rows of feathers
+    for(const s of [-1,1])for(let r=0;r<3;r++)for(let f=0;f<7-r;f++){const t=f/(6-r),a=.5+1.25*t,l=(.3-.085*r)*(.62+.5*sin((1-t)*2.2));k.sheet(2,4,(u,v)=>{const w=(u-.5)*.06*(1-.55*v**3),q=l*v;return [-.085-.018*r*-1-.07*v-.004*f,.69+.035*(1-t)+q*cos(a)+w*sin(a),s*(.035+.018*(1-t)+q*sin(a)-w*cos(a))]},{both:true})}
+    k.at({y:-.68,size:.965},()=>head(k,1.6,{skin:ink,hair:ink,fine:1.3,eyes:null}))
+    // The torch
+    k.pipe([[.045,.9,.165],[.045,1.08,.165],[.045,1.13,.165],[.045,1.15,.165]],t=>sum([[0,.013],[.7,.02],[.85,.04],[1,.045]],t),10)
+  });k.use=real;k.hex=inks
+  return [.045,1.2,.165]
+}
 const skins=['#c08d6c','#a97350','#8a5a3c','#cf9f7f','#6b452f'],hairs=['#241812','#3b2718','#57391f','#7d7468','#a9a297']
 /** One of the crowd, different for each number. */
 export function passerBy(k,next,more={}){

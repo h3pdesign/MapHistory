@@ -2,7 +2,7 @@
 // x in metres from the stern, heights from the keel, z to starboard. Woodwork, furniture and lamps follow the photographs of her sister Olympic.
 import {along,kit,luck} from './kit.js'
 import {cage,facing,gauge,ladder,rivets,sign,wheel} from './fittings.js'
-import {carved} from './romans.js'
+import {putto} from './romans.js'
 import {bed,bowl,chair,crown,curtains,door,easy,fireplace,frame,on,palm,panels,rug,table,wicker} from './decor.js'
 
 const {sin,cos,PI,max,min,abs,sqrt}=Math
@@ -65,7 +65,7 @@ export function build(){
     for(const s of [-1,1]){rail([wa,y,s*iz],[turnX,mid,s*iz],{posts:[1,1]});rail([turnX,mid,s*iz],[wa,up,s*iz],{posts:[0,0]});newel(wa,up,s*iz)}
     for(const s of [-1,1])k.at({x:turnX+.5,y:mid+(up-y)*.9,z:s*(wz-.08)},()=>{k.use('gold',()=>k.pipe([[0,-.3,0],[0,-.15,-s*.12],[0,0,-s*.12]],.014,6));k.ghost(()=>k.use('glow',[2.4,1.7,1.05],()=>k.ball(0,.06,-s*.12,.07,10)));k.lamp(0,.06,-s*.24,NIGHT.map(v=>v*.55),{size:.1,reach:5})})
     // The cherub with the torch at the foot of the stairs on deck A
-    if(y===A){k.at({x:wa-.25,y:A},()=>{k.use('oak',OAK,()=>{k.box(-.17,.17,0,.95,-.17,.17);k.soft(-.21,.21,.95,1.02,-.21,.21,.02)});k.at({y:1.02,turn:180,size:.6},()=>{carved(k,'#a08c70','brass',{dress:'tunic',arm:'torch',child:true,fine:1.2,seed:2});k.use('brass',[.36,.27,.17],()=>{k.pipe([[.1,1.8,.25],[.1,2.16,.25]],t=>.018+.02*t,8);for(const s of [-1,1])k.sheet(7,7,(u,v)=>[-.16-.3*v,1.1+.42*u+.16*v,s*(.05+.34*u*(1-.4*v)+.03*Math.sin(u*18))],{both:true})})});k.ghost(()=>k.use('glow',[3,2.1,1.2],()=>k.ball(-.06,2.38,-.15,.06,12,.09)));k.lamp(-.06,2.38,-.15,NIGHT.map(v=>v*1.1),{size:.1,reach:6})})}
+    if(y===A){k.at({x:wa-.25,y:A},()=>{k.use('oak',OAK,()=>{k.box(-.17,.17,0,.95,-.17,.17);k.soft(-.21,.21,.95,1.02,-.21,.21,.02)});k.at({y:1.02,turn:180,size:.9},()=>{const [x,y,z]=putto(k,'#8d7350');k.ghost(()=>k.use('glow',[3,2.1,1.2],()=>k.lathe(x,z,[[.03,y-.05],[.05,y-.02],[.046,y+.03],[.022,y+.08],[0,y+.115]],12)));k.lamp(x,y,z,NIGHT.map(v=>v*1.1),{size:.1,reach:6})})})}
   })
   // Walls of the well, from landing to landing
   {const mids=levels.slice(0,-1).map((y,i)=>(y+levels[i+1])/2)
@@ -127,7 +127,7 @@ export function build(){
   for(const s of [-1,1]){const face=(a,b,more)=>panels(k,...(s>0?[a,b]:[[b[0],-b[1]],[a[0],-a[1]]]),D,ceilingD,{...oak,...more})
     face([131.6,3],[da,3]);face([db,3],[151,3]);face([da,3],[da,dz]);face([db,dz],[db,3],{openings:[s>0?[dz-3-7.2,dz-3-5.2,0,2.35]:[5.2,7.2,0,2.35]]})
     on(k,...(s>0?[[da,dz],[db,dz]]:[[db,-dz],[da,-dz]]),D,l=>{for(let x=2;x<l-1;x+=3.07)k.at({x,z:.035},()=>porthole(1.5))})
-    for(let x=125;x<157;x+=4.4)for(const z of [6.1,10.2])k.at({x,y:D,z:s*z},()=>{k.use('paint','#f3eee2',()=>{k.lathe(0,0,[[.19,0],[.19,.28],[.14,.34],[.125,2.5],[.16,2.56],[.2,2.72],[.22,3.02]],14)});k.use('gold',()=>k.lathe(0,0,[[.145,2.5],[.165,2.53],[.15,2.57]],14))})
+    for(let x=125;x<157;x+=4.4)for(const z of [6.1,10.2])k.at({x,y:D,z:s*z},()=>{k.use('paint','#f3eee2',()=>{k.box(-.2,.2,0,.1,-.2,.2);k.lathe(0,0,[[.2,.1],[.2,.14],[.165,.17],[.18,.22],[.145,.27],[.14,.33],[.14,1],[.145,1.02],[.145,1.06],[.135,1.08],[.122,2.45],[.14,2.47],[.14,2.5],[.125,2.52],[.13,2.62],[.185,2.76],[.2,2.78]],18);k.box(-.21,.21,2.78,2.86,-.21,.21);k.box(-.24,.24,2.86,3.02,-.24,.24);for(let i=0;i<8;i++)k.at({turn:i*45},()=>k.sheet(2,4,(u,v)=>{const w=(u-.5)*.085*(1-.6*v*v);return [.128+.06*v*v+.01*sin(u*PI),2.53+.2*v-(v>.9?.015:0),-w]}))});k.use('gold',()=>k.lathe(0,0,[[.141,2.465],[.15,2.485],[.141,2.505]],18))})
     for(let x=127;x<157;x+=4.4)for(const z of [4.5,8.2,12])k.at({x,y:ceilingD,z:s*z},()=>bowl(k,.25,{power:1.75,reach:8.5}))
   }
   panels(k,[131.6,-3],[131.6,3],D,ceilingD,oak);panels(k,[151,3],[151,-3],D,ceilingD,oak)
@@ -234,7 +234,7 @@ export function build(){
   })
 
   // ---- Bridge and wheelhouse
-  k.zone('bridge',{ambient:[.02,.021,.026],sky:[.035,.045,.07],sees:['deck','ship'],near:['deck'],open:true})
+  k.zone('bridge',{ambient:[.05,.05,.056],sky:[.035,.045,.07],sees:['deck','ship'],near:['deck'],open:true})
   const by=29.72;k.use('paint',WHITE,()=>{
     const ringW=[[201.3,4.2],[205,4.2],[206.4,2.5],[206.4,-2.5],[205,-4.2],[201.3,-4.2]],high=32.2
     for(let i=0;i<5;i++){const a=ringW[i],b=ringW[i+1],l=Math.hypot(a[0]-b[0],a[1]-b[1]),n=max(1,Math.round(l/.95)),gate=i===0||i===4;const holes=[];for(let j=0;j<n;j++){const p=l*j/n+.1,q=l*(j+1)/n-.1;holes.push(gate&&j===(i?n-2:1)?[p-.06,q+.06,by-.1,by+2.05]:[p,q,by+1.1,by+1.98])}k.wall(a,b,by-.15,high,holes,{deep:.09})}
@@ -247,7 +247,7 @@ export function build(){
   const binnacle=()=>{k.use('mahogany',()=>k.lathe(0,0,[[.28,0],[.24,.1],[.2,.2],[.19,1.02],[.24,1.08]],12));k.use('brass',()=>{k.lathe(0,0,[[.24,1.08],[.25,1.16],[.2,1.32],[.1,1.42],[0,1.44]],18);k.ball(0,1.47,0,.04,8)});k.use('iron',[.35,.1,.08],()=>{for(const s of [-1,1])k.ball(0,1.13,s*.38,.11,12)})}
   k.at({x:205.3,y:by},binnacle);k.at({x:208.2,y:by+.05},binnacle)
   on(k,[201.29,-4.1],[201.29,4.1],by,l=>{for(const [x,t] of [[l/2-.35,[11,10]],[l/2+.35,[11,10]]])k.at({x,y:1.72,z:.02},()=>{k.use('brass',()=>facing(k,0,0,0,'Z',()=>k.lathe(0,0,[[.17,0],[.18,.05],[.15,.06],[.145,.045]],20)));k.use('paint','#f2eede',()=>facing(k,0,0,0,'Z',()=>k.lathe(0,0,[[.15,.045],[0,.045]],20)));k.at({z:.046},()=>sign(k,'',.28,.28,{kind:'clock',time:t,clear:true}))});k.at({x:l/2+1.9,y:1.45,z:.02},()=>sign(k,'',.95,.68,{kind:'chart',border:false}));k.at({x:1.2,y:1.55,z:.02},()=>sign(k,'ICE REPORTED\n41° 50′ N   49° 52′ W',.55,.3,{ink:'#2a2622',ground:'#efe7cd'}))})
-  k.at({x:203.4,y:32.18},()=>{k.use('brass',()=>k.lathe(0,0,[[.1,-.06],[.12,0]],12));k.ghost(()=>k.use('glow',[1.5,.9,.45],()=>k.lathe(0,0,[[0,-.12],[.08,-.06]],12)));k.lamp(0,-.22,0,[1,.68,.4],{size:.15,reach:7})})
+  k.at({x:203.4,y:32.18},()=>{k.use('brass',()=>k.lathe(0,0,[[.1,-.06],[.12,0]],12));k.ghost(()=>k.use('glow',[1.5,.9,.45],()=>k.lathe(0,0,[[0,-.12],[.08,-.06]],12)));k.lamp(0,-.22,0,[1.7,1.15,.68],{size:.15,reach:8})})
   k.at({x:202,y:32,z:3.2},()=>k.lamp(0,0,0,[.3,.2,.12],{size:.15,reach:4}));k.lamp(205.1,by+1.3,0,[.14,.1,.05],{size:.1,reach:2.5})
   // Telegraphs to the engine rooms, and the front of the bridge
   const telegraph=()=>{k.use('brass',()=>{k.lathe(0,0,[[.2,0],[.17,.06],[.075,.14],[.065,.9],[.1,.98]],14)});for(const s of [-1,1])facing(k,0,1.18,s*.02,s>0?'Z':'z',()=>{k.use('brass',()=>k.lathe(0,0,[[.25,0],[.25,.1],[.2,.115],[.19,.1]],22));k.use('paint','#f1ecd9',()=>k.lathe(0,0,[[.2,.1],[0,.1]],22));k.ghost(()=>k.at({y:.104,roll:-90},()=>sign(k,'',.38,.38,{kind:'telegraph',clear:true})))});k.use('brass',()=>{k.pipe([[0,1.18,.15],[.2,1.5,.15]],.014,6);k.ball(.2,1.5,.15,.035,8)})}
@@ -300,19 +300,19 @@ export function build(){
   k.at({x:179.5,y:top,z:-5},()=>bowl(k,.2,{power:1.6,reach:6}));k.at({x:181.86,y:y+1.5,z:-5,turn:-90},()=>{sign(k,'MARCONI\nINTERNATIONAL MARINE\nCOMMUNICATION CO. LTD.',.7,.34,{ground:'#22324a',ink:'#f0e6c8'})})}
 
   // ---- A cabin of the third class on deck E
-  k.zone('steerage',{ambient:[.13,.115,.095],sees:[]})
+  k.zone('steerage',{ambient:[.2,.18,.15],sees:[]})
   {const y=14.85,top=17.1,x0=30.2,x1=32.5,z0=7.1,z1=10.25
   k.use('lino','#8c6a4f',()=>k.quad([x0,y,z1],[x1,y,z1],[x1,y,z0],[x0,y,z0]));clad(k,x0,x1,z0,z1,top,WHITE,.5);k.use('pine',[1.15,1.15,1.15],()=>{for(const [a,b] of [[[x0,z1],[x1,z1]],[[x1,z1],[x1,z0]],[[x1,z0],[x0,z0]],[[x0,z0],[x0,z1]]])k.wall(a,b,y,top)});k.use('paint','#e8e6dc',()=>{for(const [a,b] of [[[x1,z1],[x1,z0]],[[x0,z0],[x0,z1]],[[x1,z0],[x0,z0]]])on(k,a,b,y,l=>{for(let x=.02;x<l;x+=.115)k.box(x,x+.108,0,top-y,0,.008,{skip:'z'})})})
   k.use('steel',WHITE,()=>{for(const x of [x0+.5,x1-.5])k.box(x-.04,x+.04,y,top,z1-.12,z1);for(const z of [7.6,8.6,9.6])k.box(x0,x1,top-.14,top,z-.03,z+.03)});k.at({x:31.35,y:y+1.55,z:z1},()=>{facing(k,0,0,0,'z',()=>{k.use('brass',()=>{k.lathe(0,0,[[.22,0],[.22,.04],[.17,.05],[.16,.03]],20);for(let i=0;i<4;i++)k.cyl(.2*cos(i*1.57+.8),.2*sin(i*1.57+.8),.018,.04,.07,7)});k.use('paint','#0b1018',()=>k.lathe(0,0,[[.165,.022],[0,.022]],18))})})
   // Two berths above each other on both sides
   for(const s of [-1,1])for(const h of [.5,1.42]){const x=s<0?x0+.03:x1-.73;k.use('iron',[1.4,1.4,1.4],()=>{for(const a of [x+.02,x+.68])for(const z of [7.95,9.95])k.pipe([[a,y,z],[a,y+1.75,z]],.018,6);for(const a of [x+.02,x+.68])k.pipe([[a,y+h-.06,7.95],[a,y+h-.06,9.95]],.016,6);const e=s<0?x+.68:x+.02;k.pipe([[e,y+h,8.3],[e,y+h+.2,8.35],[e,y+h+.2,9.5],[e,y+h,9.55]],.011,5,{round:.05})});k.use('cloth','#a9a394',()=>k.soft(x+.02,x+.68,y+h-.05,y+h+.07,7.95,9.95,.04));k.use('linen',()=>k.soft(x+.1,x+.6,y+h+.05,y+h+.15,9.5,9.85,.05,4));k.use('cloth','#8f2b27',()=>k.sheet(8,12,(u,v)=>[x+.01+.68*u,y+h+.085+.01*sin(u*8+v*9)-(u<.06||u>.94?.08:0),9.4-1.43*v]));k.at({x:x+.35,y:y+h+.1,z:8.7,roll:-90,turn:180},()=>sign(k,'WHITE STAR LINE',.44,.1,{ground:'#8f2b27',ink:'#e9dcc4',border:false}))}
-  k.at({x:31.35,y,z:z1-.13,turn:180},()=>{k.use('mahogany',()=>{k.soft(-.3,.3,.0,.78,0,.34,.02);frame(k,-.25,.25,.08,.7,.05,.016,.34)});k.use('marble',()=>k.soft(-.32,.32,.78,.81,0,.38,.01));k.use('paint','#faf8f0',()=>k.lathe(0,.2,[[.08,.81],[.15,.88],[.155,.885],[.13,.88],[.06,.82],[0,.82]],16))});k.at({x:31.35,y,z:z0+.02},()=>door(k,.72,1.95,{surface:'paint',ink:WHITE}))
-  k.at({x:31.35,y:top,z:8.5},()=>cage(k,{r:.08,power:2.6,reach:6,ink:[1,.8,.55]}));k.at({x:30.6,y,z:7.5},()=>{k.use('leather','#5b3a22',()=>k.soft(-.32,.32,0,.36,-.2,.2,.03));k.use('brass',()=>{for(const x of [-.2,.2])k.box(x-.02,x+.02,.01,.37,-.205,.205);k.box(-.04,.04,.24,.32,.2,.21)})});}
+  k.at({x:31.35,y,z:z1-.13,turn:180},()=>{k.use('mahogany',()=>{k.soft(-.3,.3,.0,.78,0,.34,.02);frame(k,-.25,.25,.08,.7,.05,.016,.34)});k.use('marble',()=>k.soft(-.32,.32,.78,.81,0,.38,.01));k.use('paint','#faf8f0',()=>k.lathe(0,.2,[[.06,.81],[.13,.84],[.17,.9],[.18,.91],[.165,.91],[.125,.855],[.05,.83],[0,.828]],16))});k.at({x:31.35,y,z:z0+.02},()=>door(k,.72,1.95,{surface:'paint',ink:WHITE}))
+  k.at({x:31.35,y:top,z:8.5},()=>cage(k,{r:.08,power:3.6,reach:6,ink:[1,.82,.6]}));k.at({x:30.6,y,z:7.5},()=>{k.use('leather','#5b3a22',()=>k.soft(-.32,.32,0,.36,-.2,.2,.03));k.use('brass',()=>{for(const x of [-.2,.2])k.box(x-.02,x+.02,.01,.37,-.205,.205);k.box(-.04,.04,.24,.32,.2,.21)})});}
 
   // ---- Boiler room 6, where the side was opened first
-  k.zone('boilers',{ambient:[.05,.042,.036],sees:[]})
+  k.zone('boilers',{ambient:[.075,.062,.05],sees:[]})
   {const y=2,x0=194.6,x1=206.4,z=11.6,top=10.5,cy=4.6,r=2.32,cs=[-7.65,-2.55,2.55,7.65]
-  k.use('tread',[.55,.53,.5],()=>k.quad([x0,y,z],[x1,y,z],[x1,y,-z],[x0,y,-z]));k.use('steel','#55524c',()=>{k.wall([x0,-z],[x0,z],y,top,cs.slice(0,3).map(c=>[z+c+2.55-.45,z+c+2.55+.45,y,y+1.2]));k.use('dark',()=>k.box(x0-1,x0-.9,y-.1,y+1.5,-z,z));k.use('coal',()=>{for(const c of cs.slice(0,3))k.quad([x0+.25,y,c+3.05],[x0+.25,y,c+2.05],[x0-.9,y+1,c+2.05],[x0-.9,y+1,c+3.05])});k.wall([x0,z],[x1,z],y,top);k.wall([x1,z],[x1,-z],y,top);k.wall([x1,-z],[x0,-z],y,top);for(let a=-z+1;a<z;a+=1.5){k.box(x0,x0+.14,y,top,a-.05,a+.05);k.box(x1-.14,x1,y,top,a-.05,a+.05)}for(let a=x0+.9;a<x1;a+=.9)for(const s of [-1,1])k.box(a-.05,a+.05,y,top,s*z,s*(z-.24))});clad(k,x0,x1,-z,z,top,'#2c2a28',1.5)
+  k.use('tread',[.36,.34,.32],()=>k.quad([x0,y,z],[x1,y,z],[x1,y,-z],[x0,y,-z]));k.use('steel','#55524c',()=>{k.wall([x0,-z],[x0,z],y,top,cs.slice(0,3).map(c=>[z+c+2.55-.45,z+c+2.55+.45,y,y+1.2]));k.use('dark',()=>k.box(x0-1,x0-.9,y-.1,y+1.5,-z,z));k.use('coal',()=>{for(const c of cs.slice(0,3))k.quad([x0+.25,y,c+3.05],[x0+.25,y,c+2.05],[x0-.9,y+1,c+2.05],[x0-.9,y+1,c+3.05])});k.wall([x0,z],[x1,z],y,top);k.wall([x1,z],[x1,-z],y,top);k.wall([x1,-z],[x0,-z],y,top);for(let a=-z+1;a<z;a+=1.5){k.box(x0,x0+.14,y,top,a-.05,a+.05);k.box(x1-.14,x1,y,top,a-.05,a+.05)}for(let a=x0+.9;a<x1;a+=.9)for(const s of [-1,1])k.box(a-.05,a+.05,y,top,s*z,s*(z-.24))});clad(k,x0,x1,-z,z,top,'#2c2a28',1.5)
   k.use('steel','#4a4742',()=>{for(let a=x0+1;a<x1;a+=1.8)k.box(a-.06,a+.06,top-.35,top,-z,z)})
   for(const c of cs){
     k.use('steel','#6a665f',()=>{k.at({x:197.6,y:cy,z:c,tip:-90},()=>{k.lathe(0,0,[[0,0],[r-.12,0],[r,.14],[r,6],[r-.12,6.1],[0,6.1]],40)})})
@@ -323,16 +323,16 @@ export function build(){
       k.use('iron',[.6,.56,.52],()=>{facing(k,0,0,0,'Z',()=>k.lathe(0,0,[[.58,0],[.58,.08],[.5,.1]],22));if(on){k.soft(-.4,.4,-.3,.36,.06,.14,.03);for(const s of [-1,1])k.box(-.38,.38,s*.17-.02,s*.17+.02,.14,.17);k.pipe([[.3,-.08,.15],[.36,-.08,.22],[.36,.1,.22]],.014,5)}else{k.at({x:-.42,turn:-105},()=>k.soft(-.02,.78,-.3,.36,0,.08,.03))}k.soft(-.42,.42,-.56,-.36,.05,.2,.02)})
       if(!on){k.ghost(()=>{k.use('glow',[6,2.1,.35],()=>{k.quad([-.4,-.28,.101],[.4,-.28,.101],[.4,.33,.101],[-.4,.33,.101])});k.use('glow',[9,4.5,1],()=>{for(let j=0;j<9;j++)k.ball(-.32+j*.08,-.2+.06*((j*5)%3),.11,.07,6)})});k.lamp(0,0,.75,[5,1.55,.3],{size:.35,reach:11})}
       else k.ghost(()=>k.use('glow',[3.5,1,.15],()=>{for(const s of [-1,1])k.box(-.2,.2,s*.24-.008,s*.24+.008,.14,.1405)}))}))}
-    k.use('steel','#58544e',()=>{k.sheet(8,3,(u,v)=>{const w=1.75-.4*v;return [197.15+.2*v,cy+.45+3*v,c-w/1+2*w*u]},{both:true});for(const s of [-1,1])k.quad([197.15,cy+.45,c+s*1.75],[197.6,cy+.45,c+s*1.75],[197.6,cy+3.45,c+s*1.35],[197.35,cy+3.45,c+s*1.35]);k.pipe([[198.1,cy+3.3,c],[200.6,top+1,c*.55]],.9,18,{caps:false})})
-    k.use('iron',()=>{for(const s of [-1,1]){k.box(197.08,197.13,cy+.6,cy+1.5,c+s*.75-.5,c+s*.75+.5)}});k.at({x:197.14,y:cy+1.95,z:c},()=>facing(k,0,0,0,'x',()=>gauge(k,.16,{needle:82,red:40})));k.use('clear',()=>k.cyl(197.05,c+.35,.018,cy+1.7,cy+2.2,8));k.use('brass',()=>{for(const h of [1.68,2.2])k.cyl(197.05,c+.35,.03,cy+h,cy+h+.05,8)})
+    k.use('steel','#3c3934',()=>{k.sheet(8,3,(u,v)=>{const w=1.75-.4*v;return [197.15+.2*v,cy+.45+3*v,c-w/1+2*w*u]},{both:true});for(const s of [-1,1])k.quad([197.15,cy+.45,c+s*1.75],[197.6,cy+.45,c+s*1.75],[197.6,cy+3.45,c+s*1.35],[197.35,cy+3.45,c+s*1.35]);k.pipe([[198.1,cy+3.3,c],[200.6,top+1,c*.55]],.9,18,{caps:false})})
+    k.use('iron',()=>{for(const s of [-1,1]){k.box(197.08,197.13,cy+.6,cy+1.5,c+s*.75-.5,c+s*.75+.5);for(const q of [-.38,.38])for(const h of [.7,1.4])facing(k,197.08,cy+h,c+s*.75+q,'x',()=>k.lathe(0,0,[[.03,0],[.024,.025],[0,.03]],6));k.pipe([[197.05,cy+1.0,c+s*.75-.16],[197,cy+1.0,c+s*.75-.16],[197,cy+1.0,c+s*.75+.16],[197.05,cy+1.0,c+s*.75+.16]],.014,5)}});k.at({x:197.14,y:cy+1.95,z:c},()=>facing(k,0,0,0,'x',()=>gauge(k,.16,{needle:82,red:40})));k.use('clear',()=>k.cyl(197.05,c+.35,.018,cy+1.7,cy+2.2,8));k.use('brass',()=>{for(const h of [1.68,2.2])k.cyl(197.05,c+.35,.03,cy+h,cy+h+.05,8)})
     k.use('coal',()=>{for(const [x,q,h] of [[195.2,0,.75],[195.5,.9,.35]])k.lathe(x+next()*.2,c+q+2.4,[[.95*h/.6,y],[.6*h/.6,y+h*.5],[.18,y+h],[0,y+h*1.04]],11);for(let i=0;i<40;i++){const a=next()*6.28,q=.5+next()*1.5;k.ball(195.6+q*cos(a)*.5,y+.03,c+1.9+q*sin(a),.03+next()*.04,5)}})
   }
   // Shovels, slice bars, a barrow and the steam pipes
   for(const c of [-5.1,0,5.1]){k.use('iron',()=>{k.pipe([[196.9,y+.03,c-.3],[197.35,y+2,c-.25]],.016,6);k.pipe([[197,y+.03,c],[197.35,y+2.3,c]],.014,6)});k.at({x:196.2,y:y+.02,z:c+.5,turn:30},()=>{k.use('iron',()=>k.sheet(4,4,(u,v)=>[-.18+.36*u,.02+.06*(2*v-1)**2,-.14+.28*v],{both:true}));k.use('oak',()=>{k.pipe([[.18,.03,0],[1,.12,0]],.017,6);k.pipe([[1,.12,-.08],[1,.12,.08]],.016,6)})})}
   k.at({x:195.6,y,z:-9.8,turn:80},()=>{k.use('steel','#4d4a45',()=>k.sheet(12,3,(u,v)=>{const a=u*2*PI,q=.28+.14*v;return [q*1.3*Math.sign(cos(a))*abs(cos(a))**.5,.3+.4*v,-q*Math.sign(sin(a))*abs(sin(a))**.5]},{both:true}));k.use('coal',()=>k.lathe(0,0,[[.45,.55],[.3,.72],[0,.8]],10));k.use('iron',()=>{for(const s of [-1,1]){k.pipe([[-.3,.35,s*.2],[-1,.7,s*.28]],.018,6);k.pipe([[-.4,.3,s*.2],[-.45,0,s*.2]],.018,6)}k.at({x:.45,y:.16,roll:90},()=>k.lathe(0,0,[[.16,-.03],[.16,.03]],14))})})
   k.use('steel','#bdb8aa',()=>{for(const q of [-1,1])k.pipe([[196,top-.9,q*z],[196,top-.9,q*2]],.19,12);k.pipe([[196,top-.9,-z],[196,top-.9,z]],.16,12);for(const c of cs)k.pipe([[196,top-.9,c],[198.8,top-.9,c],[199.2,cy+r-.1,c]],.13,10,{round:.4})});for(const c of [-7.65,0,7.65])facing(k,196,top-.72,c,'Y',()=>wheel(k,.22))
-  ladder(k,[195.1,y,10.6],[195.1,top,10.6],.4);for(const c of [-10,-5.1,0,5.1,10])k.at({x:195,y:6.6,z:c},()=>facing(k,0,0,0,'X',()=>cage(k,{power:2.4,reach:9,ink:[1,.72,.4]})));rivets(k,[x0+.01,y+2,-11],[x0+.01,y+2,11],60,'X')
-  k.at({x:x0+.02,y:y+2.35,z:-4.5,turn:90},()=>sign(k,'BOILER ROOM No. 6',1.1,.2));k.at({x:x0+.02,y:y+3,z:2.55,turn:90},()=>{k.use('iron',()=>k.soft(-.35,.35,-.22,.22,0,.12,.02));k.ghost(()=>k.use('glow',[2.2,.3,.12],()=>k.quad([-.28,-.14,.122],[.28,-.14,.122],[.28,.14,.122],[-.28,.14,.122])));k.at({z:.124},()=>sign(k,'FULL',.5,.2,{clear:true,ink:'#1a0e0a'}))})}
+  ladder(k,[195.1,y,10.6],[195.1,top,10.6],.4);for(const c of [-10,-5.1,0,5.1,10])k.at({x:195,y:6.6,z:c},()=>facing(k,0,0,0,'X',()=>cage(k,{power:1.7,reach:10,ink:[1,.72,.4]})));rivets(k,[x0+.01,y+2,-11],[x0+.01,y+2,11],60,'X')
+  k.at({x:x0+.02,y:y+2.35,z:-3.85,turn:90},()=>k.at({z:.14},()=>sign(k,'BOILER ROOM No. 6',1.6,.28)));k.at({x:x0+.14,y:y+3,z:2.15,turn:90},()=>{k.use('iron',()=>k.soft(-.35,.35,-.22,.22,0,.12,.02));k.ghost(()=>k.use('glow',[2.2,.3,.12],()=>k.quad([-.28,-.14,.122],[.28,-.14,.122],[.28,.14,.122],[-.28,.14,.122])));k.at({z:.124},()=>sign(k,'FULL',.5,.2,{clear:true,ink:'#1a0e0a'}))})}
 
   // ---- Doors between parts that one cannot walk between on foot
   k.link([[182.5,29.37,-7.75],[177.7,29.3,-6.1]],{inside:true})
