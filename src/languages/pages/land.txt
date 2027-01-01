@@ -1,0 +1,624 @@
+# French, Spanish and Danish for src/land.js: English|French|Spanish|Danish.
+Rolls-Royce Armoured Car|Automitrailleuse Rolls-Royce|Automóvil blindado Rolls-Royce|Rolls-Royce-panserbil
+Armoured car|Automitrailleuse|Automóvil blindado|Panserbil
+Austin Armoured Car|Automitrailleuse Austin|Automóvil blindado Austin|Austin-panserbil
+Lanchester Armoured Car|Automitrailleuse Lanchester|Automóvil blindado Lanchester|Lanchester-panserbil
+Tsar Tank|Char Tsar|Tanque Zar|Zartanken
+Wheeled giant, prototype|Géant à roues, prototype|Gigante con ruedas, prototipo|Kæmpe på hjul, prototype
+Mark I (male)|Mark I (mâle)|Mark I (macho)|Mark I (han)
+Heavy tank|Char lourd|Tanque pesado|Tung kampvogn
+Mark IV (male)|Mark IV (mâle)|Mark IV (macho)|Mark IV (han)
+Assault tank|Char d’assaut|Tanque de asalto|Stormkampvogn
+Mark IV (female)|Mark IV (femelle)|Mark IV (hembra)|Mark IV (hun)
+Gun carrier|Porte-canon|Portacañones|Kanonbærer
+Heavy tank, prototype|Char lourd, prototype|Tanque pesado, prototipo|Tung kampvogn, prototype
+Mark V (male)|Mark V (mâle)|Mark V (macho)|Mark V (han)
+Medium tank|Char moyen|Tanque medio|Mellemsvær kampvogn
+Light tank|Char léger|Tanque ligero|Let kampvogn
+Holt Gas-Electric Tank|Char gaz-électrique Holt|Tanque gasoeléctrico Holt|Holt gas-elektrisk kampvogn
+Tank, prototype|Char, prototype|Tanque, prototipo|Kampvogn, prototype
+Light tank, prototype|Char léger, prototype|Tanque ligero, prototipo|Let kampvogn, prototype
+Troop carrier|Transport de troupes|Transporte de tropas|Troppetransporter
+Vickers 6-Ton|Vickers 6 tonnes|Vickers de 6 toneladas|Vickers 6-tons
+Type 89 I-Go|Type 89 I-Gō|Tipo 89 I-Gō|Type 89 I-Gō
+Sd.Kfz. 231 (six wheels)|Sd.Kfz. 231 (six roues)|Sd.Kfz. 231 (seis ruedas)|Sd.Kfz. 231 (seks hjul)
+Armoured supply carrier|Ravitailleur blindé|Vehículo blindado de suministros|Pansret forsyningsvogn
+Infantry tank|Char d’infanterie|Tanque de infantería|Infanterikampvogn
+T-26 Model 1933|T-26 modèle 1933|T-26 modelo 1933|T-26 model 1933
+Amphibious light tank|Char léger amphibie|Tanque ligero anfibio|Let amfibiekampvogn
+Type 92 cavalry tank|Char de cavalerie Type 92|Tanque de caballería Tipo 92|Type 92 kavalerikampvogn
+Type 94 tankette|Chenillette Type 94|Tanqueta Tipo 94|Type 94 tankette
+Type 95 Ha-Go|Type 95 Ha-Gō|Tipo 95 Ha-Gō|Type 95 Ha-Gō
+Sd.Kfz. 10 (1 tonne)|Sd.Kfz. 10 (1 tonne)|Sd.Kfz. 10 (1 tonelada)|Sd.Kfz. 10 (1 ton)
+Half-track tractor|Tracteur semi-chenillé|Tractor semioruga|Halvbæltetraktor
+Sd.Kfz. 231 (eight wheels)|Sd.Kfz. 231 (huit roues)|Sd.Kfz. 231 (ocho ruedas)|Sd.Kfz. 231 (otte hjul)
+Sd.Kfz. 232 (eight wheels)|Sd.Kfz. 232 (huit roues)|Sd.Kfz. 232 (ocho ruedas)|Sd.Kfz. 232 (otte hjul)
+Armoured car with long-range radio|Automitrailleuse avec radio à longue portée|Automóvil blindado con radio de largo alcance|Panserbil med langtrækkende radio
+Fast tank|Char rapide|Tanque rápido|Hurtig kampvogn
+Type 97 Chi-Ha|Type 97 Chi-Ha|Tipo 97 Chi-Ha|Type 97 Chi-Ha
+Sd.Kfz. 11 (3 tonnes)|Sd.Kfz. 11 (3 tonnes)|Sd.Kfz. 11 (3 toneladas)|Sd.Kfz. 11 (3 tons)
+Sd.Kfz. 7 (8 tonnes)|Sd.Kfz. 7 (8 tonnes)|Sd.Kfz. 7 (8 toneladas)|Sd.Kfz. 7 (8 tons)
+Armoured radio car|Voiture radio blindée|Automóvil blindado de radio|Pansret radiovogn
+Sd.Kfz. 263 (eight wheels)|Sd.Kfz. 263 (huit roues)|Sd.Kfz. 263 (ocho ruedas)|Sd.Kfz. 263 (otte hjul)
+Type 97 Te-Ke tankette|Chenillette Type 97 Te-Ke|Tanqueta Tipo 97 Te-Ke|Type 97 Te-Ke tankette
+Sd.Kfz. 10/4 with 2 cm Flak|Sd.Kfz. 10/4 avec Flak de 2 cm|Sd.Kfz. 10/4 con Flak de 2 cm|Sd.Kfz. 10/4 med 2 cm Flak
+Anti-aircraft gun on a half-track|Canon antiaérien sur semi-chenillé|Cañón antiaéreo sobre semioruga|Antiluftskyts på halvbælte
+Sd.Kfz. 9 FAMO (18 tonnes)|Sd.Kfz. 9 FAMO (18 tonnes)|Sd.Kfz. 9 FAMO (18 toneladas)|Sd.Kfz. 9 FAMO (18 tons)
+Armoured personnel carrier|Transport de troupes blindé|Transporte blindado de personal|Pansret mandskabsvogn
+M2 medium tank|Char moyen M2|Tanque medio M2|M2 mellemsvær kampvogn
+Cruiser tank|Char croiseur|Tanque crucero|Krydserkampvogn
+Medium tank, prototype|Char moyen, prototype|Tanque medio, prototipo|Mellemsvær kampvogn, prototype
+Cavalry tank|Char de cavalerie|Tanque de caballería|Kavalerikampvogn
+Sd.Kfz. 7/1 with 2 cm Flakvierling|Sd.Kfz. 7/1 avec Flakvierling de 2 cm|Sd.Kfz. 7/1 con Flakvierling de 2 cm|Sd.Kfz. 7/1 med 2 cm Flakvierling
+Observation vehicle of the assault guns|Véhicule d’observation des canons d’assaut|Vehículo de observación de los cañones de asalto|Stormkanonernes observationsvogn
+Tank destroyer|Chasseur de chars|Cazacarros|Panserjager
+Assault gun|Canon d’assaut|Cañón de asalto|Stormkanon
+M2A4 light tank|Char léger M2A4|Tanque ligero M2A4|M2A4 let kampvogn
+Scout car|Voiture de reconnaissance|Vehículo de reconocimiento|Spejdervogn
+Armoured carrier|Chenillette blindée|Transporte blindado ligero|Pansret transportvogn
+Tracked motorcycle|Motocyclette chenillée|Motocicleta con orugas|Bæltemotorcykel
+Armoured staff car|Voiture de commandement blindée|Vehículo blindado de mando|Pansret stabsvogn
+Flamethrower tank|Char lance-flammes|Tanque lanzallamas|Flammekasterkampvogn
+M3 75 mm gun motor carriage|Canon automoteur de 75 mm M3|Cañón autopropulsado de 75 mm M3|M3 selvkørende 75 mm kanon
+M3 half-track|Semi-chenillé M3|Semioruga M3|M3 halvbæltevogn
+Super-heavy tank, prototype|Char superlourd, prototype|Tanque superpesado, prototipo|Supertung kampvogn, prototype
+Humber armoured car|Automitrailleuse Humber|Automóvil blindado Humber|Humber-panserbil
+M3 Lee and Grant|M3 Lee et Grant|M3 Lee y Grant|M3 Lee og Grant
+Sd.Kfz. 7/2 with 3.7 cm Flak|Sd.Kfz. 7/2 avec Flak de 3,7 cm|Sd.Kfz. 7/2 con Flak de 3,7 cm|Sd.Kfz. 7/2 med 3,7 cm Flak
+Self-propelled gun|Canon automoteur|Cañón autopropulsado|Selvkørende kanon
+Armoured car with a heavy gun|Automitrailleuse à canon lourd|Automóvil blindado con cañón pesado|Panserbil med svær kanon
+M6 heavy tank|Char lourd M6|Tanque pesado M6|M6 tung kampvogn
+M12 155 mm gun motor carriage|Canon automoteur de 155 mm M12|Cañón autopropulsado de 155 mm M12|M12 selvkørende 155 mm kanon
+M8 howitzer motor carriage|Obusier automoteur M8|Obús autopropulsado M8|M8 selvkørende haubits
+Self-propelled howitzer|Obusier automoteur|Obús autopropulsado|Selvkørende haubits
+AEC armoured car Mk I|Automitrailleuse AEC Mk I|Automóvil blindado AEC Mk I|AEC-panserbil Mk I
+Type 2 Ka-Mi|Type 2 Ka-Mi|Tipo 2 Ka-Mi|Type 2 Ka-Mi
+Light tank for landing by air|Char léger aéroporté|Tanque ligero aerotransportado|Let kampvogn til luftlanding
+Type 1 Ho-Ni I|Type 1 Ho-Ni I|Tipo 1 Ho-Ni I|Type 1 Ho-Ni I
+Landkreuzer P. 1000 “Ratte”|Landkreuzer P. 1000 « Ratte »|Landkreuzer P. 1000 «Ratte»|Landkreuzer P. 1000 »Ratte«
+Land cruiser, a tank of 1,000 tonnes|Croiseur terrestre, un char de 1 000 tonnes|Crucero terrestre, un tanque de 1000 toneladas|Landkrydser, en kampvogn på 1.000 tons
+Remote-controlled demolition vehicle|Engin de démolition télécommandé|Vehículo de demolición teledirigido|Fjernstyret sprængningsvogn
+Ferdinand or Elefant|Ferdinand ou Elefant|Ferdinand o Elefant|Ferdinand eller Elefant
+M10 tank destroyer|Chasseur de chars M10|Cazacarros M10|M10 panserjager
+Rocket launcher on a half-track|Lance-roquettes sur semi-chenillé|Lanzacohetes sobre semioruga|Raketkaster på halvbælte
+Armoured half-track for scouts|Semi-chenillé blindé de reconnaissance|Semioruga blindado de reconocimiento|Pansret halvbæltevogn til spejdere
+Sd.Kfz. 251/16 with flamethrowers|Sd.Kfz. 251/16 avec lance-flammes|Sd.Kfz. 251/16 con lanzallamas|Sd.Kfz. 251/16 med flammekastere
+Flamethrower vehicle|Véhicule lance-flammes|Vehículo lanzallamas|Flammekastervogn
+Anti-aircraft tank|Char antiaérien|Tanque antiaéreo|Luftværnskampvogn
+Armoured recovery vehicle|Char de dépannage|Vehículo blindado de recuperación|Pansret bjærgningsvogn
+Heavy assault gun|Canon d’assaut lourd|Cañón de asalto pesado|Tung stormkanon
+M16 multiple gun motor carriage|Automoteur M16 à mitrailleuses multiples|Autopropulsado M16 con ametralladoras múltiples|M16 selvkørende luftværnsmaskingeværer
+Anti-aircraft half-track|Semi-chenillé antiaérien|Semioruga antiaéreo|Halvbæltevogn med antiluftskyts
+Type 1 Chi-He|Type 1 Chi-He|Tipo 1 Chi-He|Type 1 Chi-He
+Hornisse or Nashorn|Hornisse ou Nashorn|Hornisse o Nashorn|Hornisse eller Nashorn
+Light tank for scouting|Char léger de reconnaissance|Tanque ligero de reconocimiento|Let spejderkampvogn
+Sd.Kfz. 251/22 with Pak 40|Sd.Kfz. 251/22 avec Pak 40|Sd.Kfz. 251/22 con Pak 40|Sd.Kfz. 251/22 med Pak 40
+Tank destroyer on wheels|Chasseur de chars à roues|Cazacarros con ruedas|Panserjager på hjul
+Assault mortar|Mortier d’assaut|Mortero de asalto|Stormmorter
+M36 tank destroyer|Chasseur de chars M36|Cazacarros M36|M36 panserjager
+Close support tank|Char d’appui rapproché|Tanque de apoyo cercano|Støttekampvogn
+Self-propelled howitzer, prototype|Obusier automoteur, prototype|Obús autopropulsado, prototipo|Selvkørende haubits, prototype
+Type 2 Ke-To|Type 2 Ke-To|Tipo 2 Ke-To|Type 2 Ke-To
+Type 3 Ho-Ni III|Type 3 Ho-Ni III|Tipo 3 Ho-Ni III|Type 3 Ho-Ni III
+Type 4 Ho-Ro|Type 4 Ho-Ro|Tipo 4 Ho-Ro|Type 4 Ho-Ro
+Type 3 Chi-Nu|Type 3 Chi-Nu|Tipo 3 Chi-Nu|Type 3 Chi-Nu
+Super-heavy tank|Char superlourd|Tanque superpesado|Supertung kampvogn
+M40 155 mm gun motor carriage|Canon automoteur de 155 mm M40|Cañón autopropulsado de 155 mm M40|M40 selvkørende 155 mm kanon
+M19 40 mm gun motor carriage|Canon automoteur de 40 mm M19|Cañón autopropulsado de 40 mm M19|M19 selvkørende 40 mm kanon
+Super-heavy assault gun, prototype|Canon d’assaut superlourd, prototype|Cañón de asalto superpesado, prototipo|Supertung stormkanon, prototype
+Infantry tank, prototype|Char d’infanterie, prototype|Tanque de infantería, prototipo|Infanterikampvogn, prototype
+Type 4 Chi-To|Type 4 Chi-To|Tipo 4 Chi-To|Type 4 Chi-To
+Type 5 Chi-Ri|Type 5 Chi-Ri|Tipo 5 Chi-Ri|Type 5 Chi-Ri
+Super-heavy assault tank, prototype|Char d’assaut superlourd, prototype|Tanque de asalto superpesado, prototipo|Supertung stormkampvogn, prototype
+Main battle tank|Char de combat principal|Carro de combate principal|Hovedkampvogn
+Gastraphetes (belly bow)|Gastraphète (arc de ventre)|Gastrafetes (arco de vientre)|Gastraphetes (mavebue)
+Bolt-thrower with a bow|Lance-traits à arc|Lanzadardos con arco|Boltkaster med bue
+Bolt-thrower on a cart|Lance-traits sur chariot|Lanzadardos sobre carro|Boltkaster på vogn
+Stone-thrower with one arm|Lance-pierres à un bras|Lanzapiedras de un brazo|Stenkaster med én arm
+Traction trebuchet|Trébuchet à traction humaine|Trabuquete de tracción|Trækblide
+Lever for stones, pulled by men|Levier lance-pierres tiré par des hommes|Palanca lanzapiedras tirada por hombres|Stenslynge trukket af mænd
+Triple-bow crossbow|Arbalète à trois arcs|Ballesta de tres arcos|Armbrøst med tre buer
+Siege crossbow|Arbalète de siège|Ballesta de asedio|Belejringsarmbrøst
+Whirlwind trebuchet (xuanfeng pao)|Trébuchet tourbillon (xuanfeng pao)|Trabuquete torbellino (xuanfeng pao)|Hvirvelvindsblide (xuanfeng pao)
+Lever for stones on one post|Levier lance-pierres sur un poteau|Palanca lanzapiedras sobre un poste|Stenslynge på én stolpe
+Light stone-thrower, pulled by men|Lance-pierres léger tiré par des hommes|Lanzapiedras ligero tirado por hombres|Let stenkaster trukket af mænd
+Seven-pole trebuchet|Trébuchet à sept perches|Trabuquete de siete pértigas|Blide med syv stænger
+Heavy lever for stones, pulled by men|Levier lance-pierres lourd tiré par des hommes|Palanca lanzapiedras pesada tirada por hombres|Tung stenslynge trukket af mænd
+Mangonel with a fixed weight|Mangonneau à poids fixe|Mangonel de peso fijo|Mangonel med fast vægt
+Stone-thrower with a fixed counterweight|Lance-pierres à contrepoids fixe|Lanzapiedras con contrapeso fijo|Stenkaster med fast kontravægt
+Hand cannon from Heilongjiang|Canon à main du Heilongjiang|Cañón de mano de Heilongjiang|Håndkanon fra Heilongjiang
+Hand cannon|Canon à main|Cañón de mano|Håndkanon
+Trebuchet (Warwolf)|Trébuchet (Warwolf)|Trabuquete (Warwolf)|Blide (Warwolf)
+Stone-thrower with a counterweight|Lance-pierres à contrepoids|Lanzapiedras con contrapeso|Stenkaster med kontravægt
+Springald|Espringale|Espringal|Springald
+Bolt-thrower on a frame|Lance-traits sur châssis|Lanzadardos sobre bastidor|Boltkaster i ramme
+Loshult gun|Canon de Loshult|Cañón de Loshult|Loshult-kanonen
+Early cannon|Canon primitif|Cañón primitivo|Tidlig kanon
+Stone-thrower with two hanging weights|Lance-pierres à deux poids suspendus|Lanzapiedras con dos pesos colgantes|Stenkaster med to hængende vægte
+Bombard|Bombarde|Bombarda|Bombarde
+Bombard of Charles the Bold|Bombarde de Charles le Téméraire|Bombarda de Carlos el Temerario|Karl den Dristiges bombarde
+Ribaudequin (organ gun)|Ribaudequin (orgue)|Ribadoquín (órgano)|Ribaudequin (orgelkanon)
+Many small barrels on a cart|Nombreux petits tubes sur un chariot|Muchos tubos pequeños sobre un carro|Mange små løb på en vogn
+Hwacha (fire cart)|Hwacha (char de feu)|Hwacha (carro de fuego)|Hwacha (ildvogn)
+Launcher for rocket arrows|Lanceur de flèches-fusées|Lanzador de flechas cohete|Kaster til raketpile
+Dardanelles gun|Canon des Dardanelles|Cañón de los Dardanelos|Dardanellerkanonen
+Falcon|Faucon|Falcón|Falkon
+Light field gun|Canon de campagne léger|Cañón de campaña ligero|Let feltkanon
+Queen Elizabeth’s Pocket Pistol|Pistolet de poche de la reine Élisabeth|Pistola de bolsillo de la reina Isabel|Dronning Elizabeths lommepistol
+Very long culverin|Très longue couleuvrine|Culebrina muy larga|Meget lang feltslange
+Malik-i-Maidan (Lord of the Plain)|Malik-i-Maidan (Seigneur de la plaine)|Malik-i-Maidan (Señor de la llanura)|Malik-i-Maidan (Slettens herre)
+Fortress gun|Canon de forteresse|Cañón de fortaleza|Fæstningskanon
+Saker|Sacre|Sacre|Saker
+Cheonja chongtong (Heaven)|Cheonja chongtong (Ciel)|Cheonja chongtong (Cielo)|Cheonja chongtong (Himmel)
+Largest Korean ship and fortress gun|Plus gros canon coréen de navire et de forteresse|Mayor cañón coreano de barco y fortaleza|Største koreanske skibs- og fæstningskanon
+Kunikuzushi (Destroyer of Provinces)|Kunikuzushi (Destructeur de provinces)|Kunikuzushi (Destructor de provincias)|Kunikuzushi (Provinsødelæggeren)
+Swivel gun loaded from behind|Pierrier à pivot chargé par l’arrière|Falconete giratorio de retrocarga|Drejekanon, bagladt
+Tsar Cannon|Tsar Pouchka|Cañón del Zar|Zarkanonen
+Culverin|Couleuvrine|Culebrina|Feltslange
+Long gun for distance|Canon long pour tir lointain|Cañón largo para gran distancia|Lang kanon til lang afstand
+Siege gun of the Kunitomo smiths|Canon de siège des forgerons de Kunitomo|Cañón de asedio de los herreros de Kunitomo|Belejringskanon fra Kunitomo-smedene
+Siege gun|Canon de siège|Cañón de asedio|Belejringskanon
+Swedish 24-pounder, half cartaun|Pièce suédoise de 24 livres, demi-canon|Pieza sueca de 24 libras, medio cañón|Svensk 24-pundig halvkartove
+Field gun|Canon de campagne|Cañón de campaña|Feltkanon
+Leather gun|Canon de cuir|Cañón de cuero|Læderkanon
+Very light field gun|Canon de campagne très léger|Cañón de campaña muy ligero|Meget let feltkanon
+Swedish 3-pounder regimental gun|Canon régimentaire suédois de 3 livres|Cañón de regimiento sueco de 3 libras|Svensk 3-pundig regimentskanon
+Cannon of Ferdinand Verbiest|Canon de Ferdinand Verbiest|Cañón de Ferdinand Verbiest|Ferdinand Verbiests kanon
+Prussian heavy 12-pounder “Brummer”|Canon lourd prussien de 12 livres « Brummer »|Cañón pesado prusiano de 12 libras «Brummer»|Preussisk svær 12-pundig »Brummer«
+13-inch land mortar|Mortier terrestre de 13 pouces|Mortero terrestre de 13 pulgadas|13-tommers landmorter
+Siege mortar|Mortier de siège|Mortero de asedio|Belejringsmorter
+Shuvalov’s secret howitzer|Obusier secret de Chouvalov|Obús secreto de Shuválov|Sjuvalovs hemmelige haubits
+Howitzer for canister|Obusier à mitraille|Obús para metralla|Haubits til kardæsker
+Zamzama (Kim’s Gun)|Zamzama (canon de Kim)|Zamzama (cañón de Kim)|Zamzama (Kims kanon)
+Siege and field gun|Canon de siège et de campagne|Cañón de asedio y de campaña|Belejrings- og feltkanon
+Prussian 3-pounder of 1758|Canon prussien de 3 livres de 1758|Cañón prusiano de 3 libras de 1758|Preussisk 3-pundig fra 1758
+French 12-pounder, Gribeauval|Canon français de 12 livres, Gribeauval|Cañón francés de 12 libras, Gribeauval|Fransk 12-pundig, Gribeauval
+French 8-pounder, Gribeauval|Canon français de 8 livres, Gribeauval|Cañón francés de 8 libras, Gribeauval|Fransk 8-pundig, Gribeauval
+French 4-pounder, Gribeauval|Canon français de 4 livres, Gribeauval|Cañón francés de 4 libras, Gribeauval|Fransk 4-pundig, Gribeauval
+French 6-inch howitzer|Obusier français de 6 pouces|Obús francés de 6 pulgadas|Fransk 6-tommers haubits
+Siege 24-pounder (Gribeauval)|Pièce de siège de 24 livres (Gribeauval)|Pieza de asedio de 24 libras (Gribeauval)|24-pundig belejringskanon (Gribeauval)
+68-pounder carronade|Caronade de 68 livres|Carronada de 68 libras|68-pundig karronade
+Ship gun|Canon de marine|Cañón naval|Skibskanon
+Austrian 6-pounder for mounted crews|Canon autrichien de 6 livres à servants montés|Cañón austriaco de 6 libras para sirvientes montados|Østrigsk 6-pundig til beredne kanonerer
+Austrian 12-pounder|Canon autrichien de 12 livres|Cañón austriaco de 12 libras|Østrigsk 12-pundig
+Mysore rocket|Fusée de Mysore|Cohete de Mysore|Raket fra Mysore
+War rocket|Fusée de guerre|Cohete de guerra|Krigsraket
+British light 6-pounder|Canon léger britannique de 6 livres|Cañón ligero británico de 6 libras|Britisk let 6-pundig
+French 6-pounder, Year XI|Canon français de 6 livres, an XI|Cañón francés de 6 libras, año XI|Fransk 6-pundig, år XI
+British 5½-inch heavy howitzer|Obusier lourd britannique de 5½ pouces|Obús pesado británico de 5½ pulgadas|Britisk svær 5½-tommers haubits
+Russian 12-pounder of 1805|Canon russe de 12 livres de 1805|Cañón ruso de 12 libras de 1805|Russisk 12-pundig fra 1805
+Russian 6-pounder of 1805|Canon russe de 6 livres de 1805|Cañón ruso de 6 libras de 1805|Russisk 6-pundig fra 1805
+Russian half-pud unicorn|Licorne russe d’un demi-poud|Unicornio ruso de medio pud|Russisk halvpuds enhjørning
+Congreve rocket, 32-pounder|Fusée Congreve de 32 livres|Cohete Congreve de 32 libras|Congreve-raket, 32-pundig
+Saxon 6-pounder of 1812|Canon saxon de 6 livres de 1812|Cañón sajón de 6 libras de 1812|Sachsisk 6-pundig fra 1812
+Prussian 6-pounder|Canon prussien de 6 livres|Cañón prusiano de 6 libras|Preussisk 6-pundig
+24-pounder Coehorn mortar|Mortier Coehorn de 24 livres|Mortero Coehorn de 24 libras|24-pundig Coehorn-morter
+Mortar|Mortier|Mortero|Morter
+12-pounder Napoleon, Model 1857|Napoléon de 12 livres, modèle 1857|Napoleón de 12 libras, modelo 1857|12-pundig Napoleon, model 1857
+French 4-pounder, La Hitte system|Canon français de 4 livres, système La Hitte|Cañón francés de 4 libras, sistema La Hitte|Fransk 4-pundig, La Hittes system
+Armstrong 12-pounder|Canon Armstrong de 12 livres|Cañón Armstrong de 12 libras|Armstrong 12-pundig
+3-inch Ordnance rifle|Canon rayé Ordnance de 3 pouces|Cañón rayado Ordnance de 3 pulgadas|3-tommers Ordnance-kanon
+10-pounder Parrott rifle|Canon Parrott de 10 livres|Cañón Parrott de 10 libras|10-pundig Parrott-kanon
+13-inch mortar “Dictator”|Mortier de 13 pouces « Dictator »|Mortero de 13 pulgadas «Dictator»|13-tommers morter »Dictator«
+15-inch Rodman gun|Canon Rodman de 15 pouces|Cañón Rodman de 15 pulgadas|15-tommers Rodman-kanon
+Coastal gun|Canon côtier|Cañón de costa|Kystkanon
+20-pounder Parrott rifle|Canon Parrott de 20 livres|Cañón Parrott de 20 libras|20-pundig Parrott-kanon
+Gatling gun|Mitrailleuse Gatling|Ametralladora Gatling|Gatling-kanon
+Gun with six turning barrels|Arme à six canons rotatifs|Arma de seis cañones giratorios|Skyts med seks drejende løb
+Whitworth 12-pounder|Canon Whitworth de 12 livres|Cañón Whitworth de 12 libras|Whitworth 12-pundig
+Rifled gun loaded from behind|Canon rayé chargé par l’arrière|Cañón rayado de retrocarga|Riflet bagladekanon
+Prussian 4-pounder, Krupp C/64|Canon prussien de 4 livres, Krupp C/64|Cañón prusiano de 4 libras, Krupp C/64|Preussisk 4-pundig, Krupp C/64
+Mitrailleuse de Reffye|Mitrailleuse de Reffye|Ametralladora de Reffye|Reffyes mitrailleuse
+Volley gun|Canon à salves|Cañón de descargas|Salvekanon
+9 cm field gun C/73|Canon de campagne de 9 cm C/73|Cañón de campaña de 9 cm C/73|9 cm feltkanon C/73
+155 mm long gun, de Bange 1877|Canon de 155 mm long, de Bange 1877|Cañón largo de 155 mm, de Bange 1877|155 mm lang kanon, de Bange 1877
+Siege and fortress gun|Canon de siège et de forteresse|Cañón de asedio y de fortaleza|Belejrings- og fæstningskanon
+2.5-inch screw gun|Canon démontable de 2,5 pouces|Cañón desmontable de 2,5 pulgadas|2,5-tommers skruekanon
+Mountain gun in pieces|Canon de montagne démontable|Cañón de montaña desmontable|Bjergkanon i dele
+75 mm gun, Model 1897|Canon de 75 mm modèle 1897|Cañón de 75 mm, modelo 1897|75 mm kanon, model 1897
+155 mm Creusot “Long Tom”|Creusot de 155 mm « Long Tom »|Creusot de 155 mm «Long Tom»|155 mm Creusot »Long Tom«
+Fortress gun used in the field|Canon de forteresse employé en campagne|Cañón de fortaleza usado en campaña|Fæstningskanon brugt i felten
+37 mm Maxim “pom-pom”|Maxim de 37 mm « pom-pom »|Maxim de 37 mm «pom-pom»|37 mm Maxim »pom-pom«
+Automatic light gun|Canon léger automatique|Cañón ligero automático|Let maskinkanon
+Three-inch gun, Model 1902|Canon de trois pouces, modèle 1902|Cañón de tres pulgadas, modelo 1902|Tretommers kanon, model 1902
+18-pounder|Canon de 18 livres|Cañón de 18 libras|18-pundig
+7.7 cm field gun 96 n.A.|Canon de campagne de 7,7 cm 96 n.A.|Cañón de campaña de 7,7 cm 96 n.A.|7,7 cm feltkanon 96 n.A.
+BL 60-pounder|BL de 60 livres|BL de 60 libras|BL 60-pundig
+Heavy field gun|Canon de campagne lourd|Cañón de campaña pesado|Svær feltkanon
+QF 4.5-inch howitzer|Obusier QF de 4,5 pouces|Obús QF de 4,5 pulgadas|QF 4,5-tommers haubits
+Light howitzer|Obusier léger|Obús ligero|Let haubits
+21 cm Mörser (1910)|Mortier de 21 cm (1910)|Mortero de 21 cm (1910)|21 cm Mörser (1910)
+Siege howitzer|Obusier de siège|Obús de asedio|Belejringshaubits
+122 mm howitzer Model 1910|Obusier de 122 mm modèle 1910|Obús de 122 mm modelo 1910|122 mm haubits model 1910
+152 mm howitzer Model 1910|Obusier de 152 mm modèle 1910|Obús de 152 mm modelo 1910|152 mm haubits model 1910
+Heavy howitzer|Obusier lourd|Obús pesado|Svær haubits
+30.5 cm mortar M.11, Skoda|Mortier de 30,5 cm M.11, Škoda|Mortero de 30,5 cm M.11, Škoda|30,5 cm morter M.11, Škoda
+15 cm heavy field howitzer 13|Obusier lourd de campagne de 15 cm 13|Obús pesado de campaña de 15 cm 13|15 cm svær felthaubits 13
+65 mm mountain gun, 65/17|Canon de montagne de 65 mm, 65/17|Cañón de montaña de 65 mm, 65/17|65 mm bjergkanon, 65/17
+Mountain gun|Canon de montagne|Cañón de montaña|Bjergkanon
+42 cm M-Gerät “Big Bertha”|M-Gerät de 42 cm « Grosse Bertha »|M-Gerät de 42 cm «Gran Berta»|42 cm M-Gerät »Dicke Bertha«
+10 cm field howitzer M.14 (Škoda)|Obusier de campagne de 10 cm M.14 (Škoda)|Obús de campaña de 10 cm M.14 (Škoda)|10 cm felthaubits M.14 (Škoda)
+BL 6-inch 26 cwt howitzer|Obusier BL de 6 pouces 26 cwt|Obús BL de 6 pulgadas 26 cwt|BL 6-tommers 26 cwt haubits
+QF 3.7-inch mountain howitzer|Obusier de montagne QF de 3,7 pouces|Obús de montaña QF de 3,7 pulgadas|QF 3,7-tommers bjerghaubits
+3-inch Stokes mortar|Mortier Stokes de 3 pouces|Mortero Stokes de 3 pulgadas|3-tommers Stokes-morter
+Trench mortar|Mortier de tranchée|Mortero de trinchera|Skyttegravsmorter
+10.5 cm light field howitzer 16|Obusier léger de campagne de 10,5 cm 16|Obús ligero de campaña de 10,5 cm 16|10,5 cm let felthaubits 16
+7.58 cm light Minenwerfer|Minenwerfer léger de 7,58 cm|Minenwerfer ligero de 7,58 cm|7,58 cm let Minenwerfer
+15 cm field howitzer M.14/16 (Škoda)|Obusier de campagne de 15 cm M.14/16 (Škoda)|Obús de campaña de 15 cm M.14/16 (Škoda)|15 cm felthaubits M.14/16 (Škoda)
+155 mm GPF gun|Canon de 155 mm GPF|Cañón de 155 mm GPF|155 mm GPF-kanon
+Heavy gun|Canon lourd|Cañón pesado|Svær kanon
+10 cm gun 17|Canon de 10 cm 17|Cañón de 10 cm 17|10 cm kanon 17
+Long-range gun|Canon à longue portée|Cañón de largo alcance|Langtrækkende kanon
+155 mm short howitzer, Schneider 1917|Canon de 155 mm court, Schneider 1917|Obús corto de 155 mm, Schneider 1917|155 mm kort haubits, Schneider 1917
+Paris Gun|Canon de Paris|Cañón de París|Pariserkanonen
+10 cm howitzer 14/19 (t)|Obusier de 10 cm 14/19 (t)|Obús de 10 cm 14/19 (t)|10 cm haubits 14/19 (t)
+Field howitzer|Obusier de campagne|Obús de campaña|Felthaubits
+75 mm pack howitzer M1|Obusier démontable de 75 mm M1|Obús desmontable de 75 mm M1|75 mm pakhaubits M1
+Howitzer in pieces|Obusier démontable|Obús desmontable|Haubits i dele
+75 mm anti-aircraft gun Type 88|Canon antiaérien de 75 mm Type 88|Cañón antiaéreo de 75 mm Tipo 88|75 mm luftværnskanon Type 88
+Anti-aircraft gun|Canon antiaérien|Cañón antiaéreo|Luftværnskanon
+203 mm howitzer M1931 (B-4)|Obusier de 203 mm M1931 (B-4)|Obús de 203 mm M1931 (B-4)|203 mm haubits M1931 (B-4)
+Heavy howitzer on tracks|Obusier lourd sur chenilles|Obús pesado sobre orugas|Svær haubits på larvefødder
+70 mm battalion gun Type 92|Canon de bataillon de 70 mm Type 92|Cañón de batallón de 70 mm Tipo 92|70 mm bataljonskanon Type 92
+Infantry gun|Canon d’infanterie|Cañón de infantería|Infanterikanon
+15 cm heavy field howitzer 18|Obusier lourd de campagne de 15 cm 18|Obús pesado de campaña de 15 cm 18|15 cm svær felthaubits 18
+10.5 cm light field howitzer 18|Obusier léger de campagne de 10,5 cm 18|Obús ligero de campaña de 10,5 cm 18|10,5 cm let felthaubits 18
+47 mm gun 47/32|Canon de 47 mm 47/32|Cañón de 47 mm 47/32|47 mm kanon 47/32
+Infantry and anti-tank gun|Canon d’infanterie et antichar|Cañón de infantería y antitanque|Infanteri- og panserværnskanon
+15 cm gun C/36 of a coastal battery|Canon de 15 cm C/36 d’une batterie côtière|Cañón de 15 cm C/36 de una batería de costa|15 cm kanon C/36 fra et kystbatteri
+8.8 cm Flak 36|Flak 36 de 8,8 cm|Flak 36 de 8,8 cm|8,8 cm Flak 36
+40 mm Bofors L/60|Bofors de 40 mm L/60|Bofors de 40 mm L/60|40 mm Bofors L/60
+3.7 cm anti-tank gun, Pak 36|Canon antichar de 3,7 cm, Pak 36|Cañón antitanque de 3,7 cm, Pak 36|3,7 cm panserværnskanon, Pak 36
+Anti-tank gun|Canon antichar|Cañón antitanque|Panserværnskanon
+45 mm anti-tank gun M1937 (53-K)|Canon antichar de 45 mm M1937 (53-K)|Cañón antitanque de 45 mm M1937 (53-K)|45 mm panserværnskanon M1937 (53-K)
+152 mm howitzer-gun M1937 (ML-20)|Canon-obusier de 152 mm M1937 (ML-20)|Cañón obús de 152 mm M1937 (ML-20)|152 mm kanonhaubits M1937 (ML-20)
+QF 2-pounder|QF de 2 livres|QF de 2 libras|QF 2-pundig
+QF 3.7-inch anti-aircraft gun|Canon antiaérien QF de 3,7 pouces|Cañón antiaéreo QF de 3,7 pulgadas|QF 3,7-tommers luftværnskanon
+Heavy anti-aircraft gun|Canon antiaérien lourd|Cañón antiaéreo pesado|Svær luftværnskanon
+120 mm mortar M1938|Mortier de 120 mm M1938|Mortero de 120 mm M1938|120 mm morter M1938
+Heavy mortar|Mortier lourd|Mortero pesado|Svær morter
+37 mm anti-aircraft gun M1939 (61-K)|Canon antiaérien de 37 mm M1939 (61-K)|Cañón antiaéreo de 37 mm M1939 (61-K)|37 mm luftværnskanon M1939 (61-K)
+Light anti-aircraft gun|Canon antiaérien léger|Cañón antiaéreo ligero|Let luftværnskanon
+85 mm anti-aircraft gun M1939 (52-K)|Canon antiaérien de 85 mm M1939 (52-K)|Cañón antiaéreo de 85 mm M1939 (52-K)|85 mm luftværnskanon M1939 (52-K)
+90 mm gun 90/53|Canon de 90 mm 90/53|Cañón de 90 mm 90/53|90 mm kanon 90/53
+Anti-aircraft and anti-tank gun|Canon antiaérien et antichar|Cañón antiaéreo y antitanque|Luftværns- og panserværnskanon
+25-pounder|Canon de 25 livres|Cañón de 25 libras|25-pundig
+Gun-howitzer|Canon-obusier|Cañón obús|Kanonhaubits
+2 cm Flakvierling 38|Flakvierling 38 de 2 cm|Flakvierling 38 de 2 cm|2 cm Flakvierling 38
+Light anti-aircraft gun with four barrels|Canon antiaérien léger à quatre tubes|Cañón antiaéreo ligero de cuatro tubos|Let luftværnskanon med fire løb
+28 cm railway gun K5 “Leopold”|Canon sur voie ferrée de 28 cm K5 « Leopold »|Cañón ferroviario de 28 cm K5 «Leopold»|28 cm jernbanekanon K5 »Leopold«
+Railway gun|Canon sur voie ferrée|Cañón ferroviario|Jernbanekanon
+37 mm anti-tank gun M3|Canon antichar de 37 mm M3|Cañón antitanque de 37 mm M3|37 mm panserværnskanon M3
+155 mm gun M1 “Long Tom”|Canon de 155 mm M1 « Long Tom »|Cañón de 155 mm M1 «Long Tom»|155 mm kanon M1 »Long Tom«
+105 mm howitzer M2A1|Obusier de 105 mm M2A1|Obús de 105 mm M2A1|105 mm haubits M2A1
+Rocket launcher|Lance-roquettes|Lanzacohetes|Raketkaster
+7.5 cm Pak 40|Pak 40 de 7,5 cm|Pak 40 de 7,5 cm|7,5 cm Pak 40
+17 cm gun 18|Canon de 17 cm 18|Cañón de 17 cm 18|17 cm kanon 18
+15 cm Nebelwerfer 41|Nebelwerfer 41 de 15 cm|Nebelwerfer 41 de 15 cm|15 cm Nebelwerfer 41
+Rocket launcher with six tubes|Lance-roquettes à six tubes|Lanzacohetes de seis tubos|Raketkaster med seks rør
+QF 6-pounder|QF de 6 livres|QF de 6 libras|QF 6-pundig
+76 mm divisional gun ZiS-3|Canon divisionnaire de 76 mm ZiS-3|Cañón divisional de 76 mm ZiS-3|76 mm divisionskanon ZiS-3
+80 cm railway gun “Dora”|Canon sur voie ferrée de 80 cm « Dora »|Cañón ferroviario de 80 cm «Dora»|80 cm jernbanekanon »Dora«
+Heaviest gun ever used|Plus gros canon jamais employé|El cañón más pesado jamás usado|Den tungeste kanon nogensinde brugt
+8-inch howitzer M1|Obusier de 8 pouces M1|Obús de 8 pulgadas M1|8-tommers haubits M1
+8.8 cm anti-tank gun, Pak 43|Canon antichar de 8,8 cm, Pak 43|Cañón antitanque de 8,8 cm, Pak 43|8,8 cm panserværnskanon, Pak 43
+QF 17-pounder|QF de 17 livres|QF de 17 libras|QF 17-pundig
+Heavy anti-tank gun|Canon antichar lourd|Cañón antitanque pesado|Svær panserværnskanon
+V-3, the “High-Pressure Pump”|V-3, la « pompe à haute pression »|V-3, la «bomba de alta presión»|V-3, »Højtrykspumpen«
+Gun with many chambers|Canon à chambres multiples|Cañón de muchas cámaras|Kanon med mange kamre
+57 mm anti-aircraft gun S-60|Canon antiaérien de 57 mm S-60|Cañón antiaéreo de 57 mm S-60|57 mm luftværnskanon S-60
+130 mm gun M-46|Canon de 130 mm M-46|Cañón de 130 mm M-46|130 mm kanon M-46
+122 mm howitzer D-30|Obusier de 122 mm D-30|Obús de 122 mm D-30|122 mm haubits D-30
+Howitzer on three legs|Obusier sur trois jambes|Obús sobre tres patas|Haubits på tre ben
+23 mm twin gun ZU-23-2|Bitube de 23 mm ZU-23-2|Cañón doble de 23 mm ZU-23-2|23 mm tvillingkanon ZU-23-2
+Rocket launcher on a lorry|Lance-roquettes sur camion|Lanzacohetes sobre camión|Raketkaster på lastbil
+Light gun|Canon léger|Cañón ligero|Let kanon
+155 mm field howitzer FH70|Obusier de campagne de 155 mm FH70|Obús de campaña de 155 mm FH70|155 mm felthaubits FH70
+Howitzer with an engine of its own|Obusier avec son propre moteur|Obús con motor propio|Haubits med egen motor
+155 mm howitzer M198|Obusier de 155 mm M198|Obús de 155 mm M198|155 mm haubits M198
+155 mm howitzer M777|Obusier de 155 mm M777|Obús de 155 mm M777|155 mm haubits M777
+Light heavy howitzer|Obusier lourd allégé|Obús pesado aligerado|Let svær haubits
+Athenian hoplite|Hoplite athénien|Hoplita ateniense|Athensk hoplit
+Heavy infantry|Infanterie lourde|Infantería pesada|Tungt infanteri
+Light infantry|Infanterie légère|Infantería ligera|Let infanteri
+Macedonian phalangite|Phalangite macédonien|Falangita macedonio|Makedonsk falangit
+Heavy infantry with pikes|Infanterie lourde à piques|Infantería pesada con picas|Tungt infanteri med lanser
+Companion cavalry|Cavalerie des Compagnons|Caballería de los Compañeros|Hetairernes rytteri
+Thessalian cavalry|Cavalerie thessalienne|Caballería tesalia|Thessalisk rytteri
+Light infantry of the Republic|Infanterie légère de la République|Infantería ligera de la República|Republikkens lette infanteri
+First line of the Republic’s legion|Première ligne de la légion républicaine|Primera línea de la legión republicana|Første linje i Republikkens legion
+Triarius|Triaire|Triario|Triarier
+Third line of the Republic’s legion|Troisième ligne de la légion républicaine|Tercera línea de la legión republicana|Tredje linje i Republikkens legion
+Legionary of the Empire|Légionnaire de l’Empire|Legionario del Imperio|Legionær i kejsertiden
+Centurion|Centurion|Centurión|Centurion
+Officer of a century|Officier d’une centurie|Oficial de una centuria|Officer for en centurie
+Eagle bearer (aquilifer)|Porte-aigle (aquilifer)|Portaáguila (aquilifer)|Ørnebærer (aquilifer)
+Standard bearer|Porte-enseigne|Portaestandarte|Fanebærer
+Auxiliary infantryman|Fantassin auxiliaire|Infante auxiliar|Auxiliærsoldat
+Infantry of the allies|Infanterie des alliés|Infantería de los aliados|Forbundsfællernes infanteri
+Auxiliary cavalryman|Cavalier auxiliaire|Jinete auxiliar|Auxiliærrytter
+Cavalry of the allies|Cavalerie des alliés|Caballería de los aliados|Forbundsfællernes rytteri
+Praetorian|Prétorien|Pretoriano|Prætorianer
+Guard of the emperor|Garde de l’empereur|Guardia del emperador|Kejserens livvagt
+Late Roman infantryman|Fantassin romain tardif|Infante romano tardío|Senromersk fodsoldat
+Cataphract|Cataphractaire|Catafracto|Katafrakt
+Armoured lancer|Lancier cuirassé|Lancero acorazado|Pansret lansenér
+Egyptian soldier of Ramesses II|Soldat égyptien de Ramsès II|Soldado egipcio de Ramsés II|Ægyptisk soldat under Ramses 2.
+Infantry and archers|Infanterie et archers|Infantería y arqueros|Infanteri og bueskytter
+Assyrian spearman and archer|Lancier et archer assyriens|Lancero y arquero asirios|Assyrisk spydkæmper og bueskytte
+Scythian horse archer|Archer à cheval scythe|Arquero a caballo escita|Skytisk bueskytte til hest
+Light cavalry|Cavalerie légère|Caballería ligera|Let kavaleri
+Crossbowman of the First Emperor|Arbalétrier du Premier Empereur|Ballestero del Primer Emperador|Den Første Kejsers armbrøstskytte
+Germanic warrior|Guerrier germain|Guerrero germano|Germansk kriger
+Dacian warrior|Guerrier dace|Guerrero dacio|Dakisk kriger
+Persian Immortal|Immortel perse|Inmortal persa|Persisk udødelig
+Gallic warrior|Guerrier gaulois|Guerrero galo|Gallisk kriger
+Libyan infantryman of Hannibal|Fantassin libyen d’Hannibal|Infante libio de Aníbal|Hannibals libyske fodsoldat
+Numidian horseman|Cavalier numide|Jinete númida|Numidisk rytter
+Arab warrior of the conquests|Guerrier arabe des conquêtes|Guerrero árabe de las conquistas|Arabisk kriger fra erobringerne
+Mamluk horseman|Cavalier mamelouk|Jinete mameluco|Mamlukisk rytter
+Mongol horse archer|Archer à cheval mongol|Arquero a caballo mongol|Mongolsk bueskytte til hest
+Warrior|Guerrier|Guerrero|Kriger
+English longbowman|Archer anglais à l’arc long|Arquero inglés de arco largo|Engelsk langbueskytte
+Genoese crossbowman|Arbalétrier génois|Ballestero genovés|Genuesisk armbrøstskytte
+Crossbowman|Arbalétrier|Ballestero|Armbrøstskytte
+French knight in plate armour|Chevalier français en armure de plates|Caballero francés con armadura de placas|Fransk ridder i pladerustning
+Man-at-arms on foot|Homme d’armes à pied|Hombre de armas a pie|Sværtbevæbnet til fods
+Swiss halberdier|Hallebardier suisse|Alabardero suizo|Schweizisk hellebardist
+Aztec jaguar and eagle warriors|Guerriers jaguar et aigle aztèques|Guerreros jaguar y águila aztecas|Aztekiske jaguar- og ørnekrigere
+Conquistador of Cortés|Conquistador de Cortés|Conquistador de Cortés|Cortés’ conquistador
+Janissary|Janissaire|Jenízaro|Janitshar
+Infantry with pikes|Infanterie à piques|Infantería con picas|Infanteri med lanser
+Swedish pikeman|Piquier suédois|Piquero sueco|Svensk pikenér
+Swedish musketeer|Mousquetaire suédois|Mosquetero sueco|Svensk musketer
+Ashigaru with matchlock|Ashigaru à l’arquebuse à mèche|Ashigaru con arcabuz de mecha|Ashigaru med luntegevær
+Soldier of the New Model Army|Soldat de la New Model Army|Soldado del New Model Army|Soldat i New Model Army
+Polish winged hussar|Hussard ailé polonais|Húsar alado polaco|Polsk bevinget husar
+Carolean of Charles XII|Carolin de Charles XII|Carolino de Carlos XII|Karl 12.s karoliner
+Prussian musketeer|Mousquetaire prussien|Mosquetero prusiano|Preussisk musketer
+Prussian grenadier|Grenadier prussien|Granadero prusiano|Preussisk grenader
+Elite infantry|Infanterie d’élite|Infantería de élite|Eliteinfanteri
+Austrian fusilier|Fusilier autrichien|Fusilero austriaco|Østrigsk fusiler
+Nádasdy hussar|Hussard de Nádasdy|Húsar de Nádasdy|Nádasdy-husar
+French fusilier|Fusilier français|Fusilero francés|Fransk fusiler
+British redcoat|Tunique rouge britannique|Casaca roja británico|Britisk rødjakke
+Highlander of the 42nd|Highlander du 42e|Highlander del 42.º|Highlander fra 42. regiment
+Russian musketeer|Mousquetaire russe|Mosquetero ruso|Russisk musketer
+Don Cossack|Cosaque du Don|Cosaco del Don|Donkosak
+Continental soldier|Soldat continental|Soldado continental|Kontinentalsoldat
+Grenadier of the Old Guard|Grenadier de la Vieille Garde|Granadero de la Vieja Guardia|Grenader af Den Gamle Garde
+French line infantryman|Fantassin de ligne français|Infante de línea francés|Fransk linjeinfanterist
+Polish lancer of the Guard|Lancier polonais de la Garde|Lancero polaco de la Guardia|Polsk lansenér af Garden
+Light cavalry of the Guard|Cavalerie légère de la Garde|Caballería ligera de la Guardia|Gardens lette kavaleri
+British line infantryman|Fantassin de ligne britannique|Infante de línea británico|Britisk linjeinfanterist
+Rifleman of the 95th|Tirailleur du 95th Rifles|Tirador del 95.º de Rifles|Skytte fra 95th Rifles
+Light infantry with rifles|Infanterie légère à carabines rayées|Infantería ligera con rifles|Let infanteri med rifler
+Trooper of the Scots Greys|Cavalier des Scots Greys|Jinete de los Scots Greys|Rytter fra Scots Greys
+Austrian line infantryman|Fantassin de ligne autrichien|Infante de línea austriaco|Østrigsk linjeinfanterist
+Pavlov grenadier|Grenadier Pavlovski|Granadero Pávlovski|Pavlovskij-grenader
+Prussian Landwehr|Landwehr prussienne|Landwehr prusiana|Preussisk landeværn
+Militia infantry|Infanterie de milice|Infantería de milicia|Militsinfanteri
+Union infantryman|Fantassin de l’Union|Infante de la Unión|Unionens infanterist
+Confederate infantryman|Fantassin confédéré|Infante confederado|Konfødereret infanterist
+Danish infantryman of 1864|Fantassin danois de 1864|Infante danés de 1864|Dansk infanterist fra 1864
+Prussian infantryman of 1870|Fantassin prussien de 1870|Infante prusiano de 1870|Preussisk infanterist fra 1870
+French infantryman of 1870|Fantassin français de 1870|Infante francés de 1870|Fransk infanterist fra 1870
+British infantryman of the Zulu War|Fantassin britannique de la guerre des Zoulous|Infante británico de la guerra zulú|Britisk infanterist fra zulukrigen
+Zulu warrior|Guerrier zoulou|Guerrero zulú|Zulukriger
+Boer commando|Combattant boer|Comando bóer|Boerkriger
+Mounted rifleman|Tirailleur monté|Tirador montado|Bereden skytte
+German infantryman of 1914|Fantassin allemand de 1914|Infante alemán de 1914|Tysk infanterist fra 1914
+German stormtrooper|Soldat des troupes d’assaut allemandes|Soldado de asalto alemán|Tysk stormtropsoldat
+Assault infantry|Infanterie d’assaut|Infantería de asalto|Storminfanteri
+French infantryman of 1914|Fantassin français de 1914|Infante francés de 1914|Fransk infanterist fra 1914
+British Tommy|Tommy britannique|Tommy británico|Britisk Tommy
+Australian of the Anzacs|Australien de l’Anzac|Australiano del Anzac|Australier fra Anzac
+American doughboy|Doughboy américain|Doughboy estadounidense|Amerikansk doughboy
+Mountain infantry|Infanterie de montagne|Infantería de montaña|Bjerginfanteri
+Austro-Hungarian infantryman|Fantassin austro-hongrois|Infante austrohúngaro|Østrig-ungarsk infanterist
+Russian infantryman of 1914|Fantassin russe de 1914|Infante ruso de 1914|Russisk infanterist fra 1914
+Ottoman infantryman|Fantassin ottoman|Infante otomano|Osmannisk infanterist
+German grenadier|Grenadier allemand|Granadero alemán|Tysk grenader
+German paratrooper|Parachutiste allemand|Paracaidista alemán|Tysk faldskærmsjæger
+Airborne infantry|Infanterie aéroportée|Infantería aerotransportada|Luftlandeinfanteri
+British infantryman of 1944|Fantassin britannique de 1944|Infante británico de 1944|Britisk infanterist fra 1944
+Nepalese infantry of the Indian Army|Infanterie népalaise de l’armée des Indes|Infantería nepalesa del Ejército de la India|Nepalesisk infanteri i den indiske hær
+American infantryman of 1944|Fantassin américain de 1944|Infante estadounidense de 1944|Amerikansk infanterist fra 1944
+American paratrooper|Parachutiste américain|Paracaidista estadounidense|Amerikansk faldskærmssoldat
+United States Marine|Marine des États-Unis|Marine de Estados Unidos|Amerikansk marineinfanterist
+Marine infantry|Infanterie de marine|Infantería de marina|Marineinfanteri
+Japanese infantryman|Fantassin japonais|Infante japonés|Japansk infanterist
+Chinese infantryman|Fantassin chinois|Infante chino|Kinesisk infanterist
+French infantryman of 1940|Fantassin français de 1940|Infante francés de 1940|Fransk infanterist fra 1940
+Finnish infantryman of the Winter War|Fantassin finlandais de la guerre d’Hiver|Infante finlandés de la guerra de Invierno|Finsk infanterist fra Vinterkrigen
+Polish infantryman of 1939|Fantassin polonais de 1939|Infante polaco de 1939|Polsk infanterist fra 1939
+US infantryman in Vietnam|Fantassin américain au Viêt Nam|Infante estadounidense en Vietnam|Amerikansk infanterist i Vietnam
+Viet Cong fighter|Combattant du Viêt-cong|Combatiente del Viet Cong|Viet Cong-kæmper
+Guerrilla|Guérilla|Guerrilla|Guerilla
+Soviet soldier in Afghanistan|Soldat soviétique en Afghanistan|Soldado soviético en Afganistán|Sovjetisk soldat i Afghanistan
+Hoplite of Marathon|Hoplite de Marathon|Hoplita de Maratón|Hoplit fra Marathon
+Persian shield-bearer|Porteur de bouclier perse|Portaescudo persa|Persisk skjoldbærer
+Persian archer|Archer perse|Arquero persa|Persisk bueskytte
+Archers|Archers|Arqueros|Bueskytter
+Sacan warrior|Guerrier sace|Guerrero saca|Sakisk kriger
+Persian horseman|Cavalier perse|Jinete persa|Persisk rytter
+Cavalry|Cavalerie|Caballería|Kavaleri
+Iberian swordsman|Épéiste ibère|Espadachín íbero|Iberisk sværdkæmper
+Balearic slinger|Frondeur baléare|Hondero balear|Balearisk slyngekaster
+Iberian and Celtic horsemen|Cavaliers ibères et celtes|Jinetes íberos y celtas|Iberiske og keltiske ryttere
+Roman horseman of the Republic|Cavalier romain de la République|Jinete romano de la República|Romersk rytter fra Republikken
+Princeps, second line|Princeps, deuxième ligne|Princeps, segunda línea|Princeps, anden linje
+English housecarl|Housecarl anglais|Housecarl inglés|Engelsk huskarl
+Man of the English fyrd|Homme du fyrd anglais|Hombre del fyrd inglés|Mand fra den engelske fyrd
+Norman archer|Archer normand|Arquero normando|Normannisk bueskytte
+Norman foot soldier|Fantassin normand|Infante normando|Normannisk fodsoldat
+English man-at-arms|Homme d’armes anglais|Hombre de armas inglés|Engelsk sværtbevæbnet
+French knight on horseback|Chevalier français à cheval|Caballero francés a caballo|Fransk ridder til hest
+Armoured cavalry|Cavalerie cuirassée|Caballería acorazada|Pansret rytteri
+Imperial pikeman|Piquier impérial|Piquero imperial|Kejserlig pikenér
+Imperial musketeer|Mousquetaire impérial|Mosquetero imperial|Kejserlig musketer
+Imperial cuirassier|Cuirassier impérial|Coracero imperial|Kejserlig kyrasser
+Mounted arquebusier|Arquebusier à cheval|Arcabucero a caballo|Bereden arkebuser
+Croat horseman|Cavalier croate|Jinete croata|Kroatisk rytter
+Finnish horseman, Hakkapeliitta|Cavalier finlandais, Hakkapeliitta|Jinete finlandés, Hakkapeliitta|Finsk rytter, Hakkapeliitta
+Swedish horseman|Cavalier suédois|Jinete sueco|Svensk rytter
+Dragoon of the Thirty Years’ War|Dragon de la guerre de Trente Ans|Dragón de la guerra de los Treinta Años|Dragon fra Trediveårskrigen
+Mounted infantry|Infanterie montée|Infantería montada|Beredent infanteri
+Soldier of a Spanish tercio|Soldat d’un tercio espagnol|Soldado de un tercio español|Soldat fra en spansk tercio
+Scot in Swedish service|Écossais au service de la Suède|Escocés al servicio de Suecia|Skotte i svensk tjeneste
+French infantryman of 1796|Fantassin français de 1796|Infante francés de 1796|Fransk infanterist fra 1796
+French infantryman in Egypt|Fantassin français en Égypte|Infante francés en Egipto|Fransk infanterist i Egypten
+French grenadier of the line|Grenadier de ligne français|Granadero de línea francés|Fransk linjegrenader
+Grenadiers|Grenadiers|Granaderos|Grenaderer
+French light infantryman|Fantassin léger français|Infante ligero francés|Fransk let infanterist
+Young Guard|Jeune Garde|Joven Guardia|Den Unge Garde
+French foot gunner|Artilleur à pied français|Artillero a pie francés|Fransk fodartillerist
+French hussar|Hussard français|Húsar francés|Fransk husar
+French chasseur à cheval|Chasseur à cheval français|Cazador a caballo francés|Fransk jæger til hest
+French dragoon|Dragon français|Dragón francés|Fransk dragon
+Medium cavalry|Cavalerie moyenne|Caballería media|Mellemsvært kavaleri
+Horse grenadier of the Guard|Grenadier à cheval de la Garde|Granadero a caballo de la Guardia|Gardens grenader til hest
+Heavy cavalry of the Guard|Cavalerie lourde de la Garde|Caballería pesada de la Guardia|Gardens tunge kavaleri
+Chasseur à cheval of the Guard|Chasseur à cheval de la Garde|Cazador a caballo de la Guardia|Gardens jæger til hest
+Austrian fusilier with the casquet|Fusilier autrichien à casquet|Fusilero austriaco con casquete|Østrigsk fusiler med kasket
+Austrian infantryman with the crested helmet|Fantassin autrichien au casque à cimier|Infante austriaco con casco de cresta|Østrigsk infanterist med kamhjelm
+Austrian grenadier|Grenadier autrichien|Granadero austriaco|Østrigsk grenader
+Austrian border soldier, Grenzer|Soldat autrichien des confins, Grenzer|Soldado austriaco de frontera, Grenzer|Østrigsk grænsesoldat, Grenzer
+Austrian hussar|Hussard autrichien|Húsar austriaco|Østrigsk husar
+Austrian uhlan|Uhlan autrichien|Ulano austriaco|Østrigsk ulan
+Austrian cuirassier|Cuirassier autrichien|Coracero austriaco|Østrigsk kyrasser
+Mamluk of 1798|Mamelouk de 1798|Mameluco de 1798|Mamluk fra 1798
+Bedouin horseman|Cavalier bédouin|Jinete beduino|Beduinrytter
+Fellah and Albanian of Embabeh|Fellah et Albanais d’Embabeh|Fellah y albanés de Embabeh|Fellah og albaner fra Embabeh
+Russian musketeer of 1805|Mousquetaire russe de 1805|Mosquetero ruso de 1805|Russisk musketer fra 1805
+Russian infantryman of 1812|Fantassin russe de 1812|Infante ruso de 1812|Russisk infanterist fra 1812
+Russian Jäger|Chasseur russe|Cazador ruso|Russisk jæger
+Russian Chevalier Guard|Chevalier-garde russe|Caballero de la Guardia ruso|Russisk chevaliergardist
+Russian dragoon|Dragon russe|Dragón ruso|Russisk dragon
+Russian hussar|Hussard russe|Húsar ruso|Russisk husar
+Cossack of 1812|Cosaque de 1812|Cosaco de 1812|Kosak fra 1812
+Prussian musketeer of 1806|Mousquetaire prussien de 1806|Mosquetero prusiano de 1806|Preussisk musketer fra 1806
+Prussian dragoon of 1806|Dragon prussien de 1806|Dragón prusiano de 1806|Preussisk dragon fra 1806
+Prussian infantryman of 1813|Fantassin prussien de 1813|Infante prusiano de 1813|Preussisk infanterist fra 1813
+Prussian uhlan of 1815|Uhlan prussien de 1815|Ulano prusiano de 1815|Preussisk ulan fra 1815
+Prussian hussar of 1815|Hussard prussien de 1815|Húsar prusiano de 1815|Preussisk husar fra 1815
+Saxon infantryman|Fantassin saxon|Infante sajón|Sachsisk infanterist
+Polish infantryman of the Duchy of Warsaw|Fantassin polonais du duché de Varsovie|Infante polaco del Ducado de Varsovia|Polsk infanterist fra Hertugdømmet Warszawa
+Westphalian infantryman|Fantassin westphalien|Infante westfaliano|Westfalsk infanterist
+Baden infantryman of 1809|Fantassin badois de 1809|Infante de Baden de 1809|Badensisk infanterist fra 1809
+Portuguese infantryman|Fantassin portugais|Infante portugués|Portugisisk infanterist
+Portuguese caçador|Caçador portugais|Cazador portugués|Portugisisk caçador
+Portuguese dragoon|Dragon portugais|Dragón portugués|Portugisisk dragon
+Spanish infantryman of 1812|Fantassin espagnol de 1812|Infante español de 1812|Spansk infanterist fra 1812
+Infantryman of King Joseph|Fantassin du roi Joseph|Infante del rey José|Kong Josephs infanterist
+King’s German Legion|Légion allemande du roi|Legión Alemana del Rey|Kongens Tyske Legion
+British Foot Guard|Garde à pied britannique|Guardia a pie británico|Britisk fodgardist
+Highlander of 1815|Highlander de 1815|Highlander de 1815|Highlander fra 1815
+Nassau infantryman|Fantassin de Nassau|Infante de Nassau|Nassauisk infanterist
+British gunner|Canonnier britannique|Artillero británico|Britisk kanoner
+British heavy dragoon of 1812|Dragon lourd britannique de 1812|Dragón pesado británico de 1812|Britisk svær dragon fra 1812
+British Life Guard|Life Guard britannique|Life Guard británico|Britisk Life Guard
+British hussar|Hussard britannique|Húsar británico|Britisk husar
+Swedish infantryman of 1813|Fantassin suédois de 1813|Infante sueco de 1813|Svensk infanterist fra 1813
+Union cavalryman|Cavalier de l’Union|Soldado de caballería de la Unión|Unionens kavalerist
+Confederate cavalryman|Cavalier confédéré|Soldado de caballería confederado|Konfødereret kavalerist
+Zouave of the Union|Zouave de l’Union|Zuavo de la Unión|Unionens zuav
+Soldier of the US Colored Troops|Soldat des US Colored Troops|Soldado de las US Colored Troops|Soldat i US Colored Troops
+Soldier of the Iron Brigade|Soldat de l’Iron Brigade|Soldado de la Iron Brigade|Soldat i Iron Brigade
+Gunner of the Union|Canonnier de l’Union|Artillero de la Unión|Unionens kanoner
+Bavarian infantryman of 1870|Fantassin bavarois de 1870|Infante bávaro de 1870|Bayersk infanterist fra 1870
+Prussian uhlan of 1870|Uhlan prussien de 1870|Ulano prusiano de 1870|Preussisk ulan fra 1870
+French cuirassier of 1870|Cuirassier français de 1870|Coracero francés de 1870|Fransk kyrasser fra 1870
+French marine of 1870|Soldat d’infanterie de marine français de 1870|Infante de marina francés de 1870|Fransk marineinfanterist fra 1870
+Turco and Zouave|Turco et zouave|Turco y zuavo|Turko og zuav
+Grenadier of the Imperial Guard|Grenadier de la Garde impériale|Granadero de la Guardia Imperial|Kejsergardens grenader
+Canadian infantryman of 1944|Fantassin canadien de 1944|Infante canadiense de 1944|Canadisk infanterist fra 1944
+Commando with the green beret|Commando au béret vert|Comando con boina verde|Commando med grøn baret
+Assault troops|Troupes de choc|Tropas de asalto|Stødtropper
+British paratrooper|Parachutiste britannique|Paracaidista británico|Britisk faldskærmssoldat
+US Army Ranger|Ranger de l’US Army|Ranger del Ejército de EE. UU.|Ranger i US Army
+American engineer of Omaha|Sapeur américain d’Omaha|Zapador estadounidense de Omaha|Amerikansk ingeniørsoldat fra Omaha
+Engineers|Génie|Ingenieros|Ingeniørtropper
+German Panzergrenadier|Panzergrenadier allemand|Panzergrenadier alemán|Tysk panzergrenadier
+Motorised infantry|Infanterie motorisée|Infantería motorizada|Motoriseret infanteri
+Whitehead torpedo Mark 1|Torpille Whitehead Mark 1|Torpedo Whitehead Mark 1|Whitehead-torpedo Mark 1
+45 cm torpedo C/06|Torpille de 45 cm C/06|Torpedo de 45 cm C/06|45 cm torpedo C/06
+50 cm torpedo G/6|Torpille de 50 cm G/6|Torpedo de 50 cm G/6|50 cm torpedo G/6
+50 cm torpedo G7|Torpille de 50 cm G7|Torpedo de 50 cm G7|50 cm torpedo G7
+60 cm torpedo H8|Torpille de 60 cm H8|Torpedo de 60 cm H8|60 cm torpedo H8
+G7e (T2 and T3)|G7e (T2 et T3)|G7e (T2 y T3)|G7e (T2 og T3)
+Homing torpedo|Torpille autoguidée|Torpedo autoguiado|Målsøgende torpedo
+Aerial torpedo|Torpille aérienne|Torpedo aéreo|Lufttorpedo
+21-inch Mark VIII|Mark VIII de 21 pouces|Mark VIII de 21 pulgadas|21-tommers Mark VIII
+21-inch Mark IX|Mark IX de 21 pouces|Mark IX de 21 pulgadas|21-tommers Mark IX
+18-inch Mark XII|Mark XII de 18 pouces|Mark XII de 18 pulgadas|18-tommers Mark XII
+Type 93 “Long Lance”|Type 93 « Long Lance »|Tipo 93 «Long Lance»|Type 93 »Long Lance«
+Type 95|Type 95|Tipo 95|Type 95
+Type 91|Type 91|Tipo 91|Type 91
+Contact mine EMC|Mine de contact EMC|Mina de contacto EMC|Kontaktmine EMC
+Moored mine|Mine à orin|Mina de orinque|Forankret mine
+Parachute mine LMB|Mine à parachute LMB|Mina con paracaídas LMB|Faldskærmsmine LMB
+Magnetic mine|Mine magnétique|Mina magnética|Magnetisk mine
+Depth charge Mark 6|Grenade sous-marine Mark 6|Carga de profundidad Mark 6|Dybdebombe Mark 6
+Depth charge|Grenade sous-marine|Carga de profundidad|Dybdebombe
+50 kg bomb P.u.W.|Bombe de 50 kg P.u.W.|Bomba de 50 kg P.u.W.|50 kg bombe P.u.W.
+High-explosive bomb|Bombe explosive|Bomba explosiva|Sprængbombe
+20 lb Cooper bomb|Bombe Cooper de 20 livres|Bomba Cooper de 20 libras|20-punds Cooper-bombe
+1,650 lb bomb SN|Bombe SN de 1 650 livres|Bomba SN de 1650 libras|1.650-punds bombe SN
+1 kg incendiary B1E|Incendiaire de 1 kg B1E|Incendiaria de 1 kg B1E|1 kg brandbombe B1E
+Incendiary bomb|Bombe incendiaire|Bomba incendiaria|Brandbombe
+SC 1000 “Hermann”|SC 1000 « Hermann »|SC 1000 «Hermann»|SC 1000 »Hermann«
+Guided bomb|Bombe guidée|Bomba guiada|Styret bombe
+4 lb incendiary|Incendiaire de 4 livres|Incendiaria de 4 libras|4-punds brandbombe
+500 lb M.C. bomb|Bombe M.C. de 500 livres|Bomba M.C. de 500 libras|500-punds M.C.-bombe
+Upkeep, the bouncing bomb|Upkeep, la bombe rebondissante|Upkeep, la bomba de rebote|Upkeep, den hoppende bombe
+Depth charge for dams|Charge de profondeur contre les barrages|Carga de profundidad para presas|Dybdebombe mod dæmninger
+Deep penetration bomb|Bombe à grande pénétration|Bomba de penetración profunda|Dybtgående bombe
+4,000 lb “Cookie”|« Cookie » de 4 000 livres|«Cookie» de 4000 libras|4.000-punds »Cookie«
+Blast bomb|Bombe à effet de souffle|Bomba de onda expansiva|Trykbølgebombe
+500 lb AN-M64|AN-M64 de 500 livres|AN-M64 de 500 libras|500-punds AN-M64
+1,000 lb AN-M65|AN-M65 de 1 000 livres|AN-M65 de 1000 libras|1.000-punds AN-M65
+Type 99 No. 80 Mark 5|Type 99 no 80 modèle 5|Tipo 99 n.º 80 Mark 5|Type 99 nr. 80 Mark 5
+Armour-piercing bomb|Bombe perforante|Bomba perforante|Panserbrydende bombe
+Atomic bomb|Bombe atomique|Bomba atómica|Atombombe
+15 cm Wurfgranate 41|Wurfgranate 41 de 15 cm|Wurfgranate 41 de 15 cm|15 cm Wurfgranate 41
+M-13 “Katyusha”|M-13 « Katioucha »|M-13 «Katiusha»|M-13 »Katjusja«
+RP-3 with 60 lb head|RP-3 à tête de 60 livres|RP-3 con cabeza de 60 libras|RP-3 med 60-punds hoved
+Aircraft rocket|Roquette d’avion|Cohete de avión|Flyraket
+Cruise missile|Missile de croisière|Misil de crucero|Krydsermissil
+Ballistic missile|Missile balistique|Misil balístico|Ballistisk missil
+Stone ball of a bombard|Boulet de pierre d’une bombarde|Bola de piedra de una bombarda|Stenkugle til en bombarde
+Round shot|Boulet plein|Bala rasa|Rundkugle
+Chain shot|Boulets à chaîne|Bala encadenada|Kædekugle
+Shot against rigging|Projectile contre le gréement|Proyectil contra la jarcia|Skud mod rigning
+Bar shot|Boulet à barre|Palanqueta|Stangkugle
+Grapeshot|Grappe de raisin|Racimo de metralla|Druehagl
+Scatter shot|Mitraille|Metralla|Spredeskud
+Canister|Boîte à mitraille|Bote de metralla|Kardæsk
+Spherical case of Shrapnel|Obus de Shrapnel|Granada de Shrapnel|Shrapnels granatkardæsk
+Shell with time fuze|Obus à fusée à temps|Granada con espoleta de tiempo|Granat med tidsrør
+3-inch rifle shell|Obus de 3 pouces pour canon rayé|Granada de 3 pulgadas para cañón rayado|3-tommers granat til riflet kanon
+High-explosive shell|Obus explosif|Granada rompedora|Sprænggranat
+75 mm shrapnel round|Cartouche shrapnel de 75 mm|Cartucho shrapnel de 75 mm|75 mm shrapnelpatron
+Shrapnel round|Cartouche shrapnel|Cartucho shrapnel|Shrapnelpatron
+42 cm shell of the Big Bertha|Obus de 42 cm de la Grosse Bertha|Granada de 42 cm de la Gran Berta|42 cm granat til Dicke Bertha
+8.8 cm Panzergranate 39|Panzergranate 39 de 8,8 cm|Panzergranate 39 de 8,8 cm|8,8 cm Panzergranate 39
+Armour-piercing shell|Obus perforant|Proyectil perforante|Panserbrydende granat
+75 mm M61 round|Cartouche M61 de 75 mm|Cartucho M61 de 75 mm|75 mm patron M61
+76 mm M62 round|Cartouche M62 de 76 mm|Cartucho M62 de 76 mm|76 mm patron M62
+105 mm M1 round|Obus M1 de 105 mm|Proyectil M1 de 105 mm|105 mm granat M1
+40 mm round of the Bofors gun|Cartouche de 40 mm du Bofors|Cartucho de 40 mm del Bofors|40 mm patron til Bofors-kanonen
+Anti-aircraft round|Cartouche antiaérienne|Cartucho antiaéreo|Luftværnspatron
+80 cm shell of the Dora|Obus de 80 cm du Dora|Proyectil de 80 cm del Dora|80 cm granat til Dora
+Concrete-piercing shell|Obus antibéton|Proyectil perforante de hormigón|Betonbrydende granat
+15-inch shell of the Royal Navy|Obus de 15 pouces de la Royal Navy|Proyectil de 15 pulgadas de la Royal Navy|Royal Navys 15-tommers granat
+38 cm shell of the Bismarck|Obus de 38 cm du Bismarck|Proyectil de 38 cm del Bismarck|38 cm granat til Bismarck
+16-inch Mark 8 “super-heavy”|Mark 8 « super-lourd » de 16 pouces|Mark 8 «superpesado» de 16 pulgadas|16-tommers Mark 8 »supertung«
+46 cm shell of the Yamato|Obus de 46 cm du Yamato|Proyectil de 46 cm del Yamato|46 cm granat til Yamato
+Guided glide bomb with a rocket|Bombe planante guidée à fusée|Bomba planeadora guiada con cohete|Styret glidebombe med raket
+Guided missile against aircraft, fired from aircraft|Missile guidé air-air|Misil guiado aire-aire|Styret luft til luft-missil
+Guided anti-aircraft missile|Missile antiaérien guidé|Misil antiaéreo guiado|Styret luftværnsmissil
+Rocket of four stages|Fusée à quatre étages|Cohete de cuatro etapas|Raket med fire trin
+Unguided anti-aircraft rocket|Roquette antiaérienne non guidée|Cohete antiaéreo no guiado|Ustyret luftværnsraket
+A9/A10 “America rocket”|A9/A10 « fusée Amérique »|A9/A10 «cohete América»|A9/A10 »Amerika-raketten«
+Rocket of two stages with a range of 5,000 km|Fusée à deux étages d’une portée de 5 000 km|Cohete de dos etapas con 5000 km de alcance|Totrinsraket med en rækkevidde på 5.000 km

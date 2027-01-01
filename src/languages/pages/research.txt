@@ -1,0 +1,154 @@
+# French, Spanish and Danish for src/research.js: English|French|Spanish|Danish.
+Research view|Vue de recherche|Vista de investigación|Forskningsvisning
+Dataset|Jeu de données|Conjunto de datos|Datasæt
+Danish register|Registre danois|Registro danés|Dansk register
+Open data|Ouvrir des données|Abrir datos|Åbn data
+Projection|Projection|Proyección|Projektion
+3D terrain|Relief en 3D|Terreno en 3D|3D-terræn
+Main light 315° / 45°, with softer light from west and north. Its strength adapts to the scale.|Lumière principale 315° / 45°, avec une lumière plus douce de l’ouest et du nord. Son intensité s’adapte à l’échelle.|Luz principal 315° / 45°, con luz más suave del oeste y del norte. Su intensidad se adapta a la escala.|Hovedlys 315° / 45° med blødere lys fra vest og nord. Styrken tilpasser sig målestokken.
+Grid spacing|Maille de la grille|Espaciado de la cuadrícula|Gitterafstand
+Copernicus water body mask, modern lakes and rivers|Masque des eaux de Copernicus, lacs et rivières actuels|Máscara de aguas de Copernicus, lagos y ríos actuales|Copernicus’ vandmaske, nutidens søer og floder
+Figure · SVG|Figure · SVG|Figura · SVG|Figur · SVG
+Figure · PNG, 300 dpi|Figure · PNG, 300 dpi|Figura · PNG, 300 dpi|Figur · PNG, 300 dpi
+Filtered sites · CSV|Sites filtrés · CSV|Yacimientos filtrados · CSV|Filtrerede fundsteder · CSV
+Map content|Contenu de la carte|Contenido del mapa|Kortets indhold
+sites|sites|yacimientos|fundsteder
+Site|Site|Yacimiento|Fundsted
+Ritual|Rituel|Ritual|Ritual
+Other or unspecified|Autre ou non précisé|Otro o sin especificar|Andet eller uoplyst
+Longest dating interval|Intervalle de datation maximal|Intervalo de datación máximo|Længste dateringsinterval
+longest dating interval|intervalle de datation maximal|intervalo de datación máximo|længste dateringsinterval
+500 years|500 ans|500 años|500 år
+1,000 years|1 000 ans|1000 años|1.000 år
+1,500 years|1 500 ans|1500 años|1.500 år
+2,500 years|2 500 ans|2500 años|2.500 år
+sites meet the dating rule|sites remplissent la règle de datation|yacimientos cumplen la regla de datación|fundsteder opfylder dateringsreglen
+Network|Réseau|Red|Netværk
+Minimum probability|Probabilité minimale|Probabilidad mínima|Mindste sandsynlighed
+Symbol size|Taille des symboles|Tamaño de los símbolos|Symbolstørrelse
+Uniform|Uniforme|Uniforme|Ens
+Degree|Degré|Grado|Grad
+Betweenness|Intermédiarité|Intermediación|Mellemliggenhed
+Least-cost paths|Chemins de moindre coût|Caminos de menor coste|Veje med mindst omkostning
+Select a site to see its paths.|Choisissez un site pour voir ses chemins.|Elige un yacimiento para ver sus caminos.|Vælg et fundsted for at se dets veje.
+Water level scenario|Scénario de niveau d’eau|Escenario de nivel del agua|Vandstandsscenarie
+Map. Drag to pan, scroll to zoom.|Carte. Glissez pour déplacer, faites défiler pour zoomer.|Mapa. Arrastra para mover, desplaza para ampliar.|Kort. Træk for at flytte, rul for at zoome.
+Summary|Résumé|Resumen|Sammendrag
+Method|Méthode|Método|Metode
+Previous time slice|Tranche précédente|Tramo anterior|Forrige tidsudsnit
+Next time slice|Tranche suivante|Tramo siguiente|Næste tidsudsnit
+Time slice|Tranche de temps|Tramo de tiempo|Tidsudsnit
+Whole period|Toute la période|Todo el período|Hele perioden
+Direct material evidence|Preuve matérielle directe|Prueba material directa|Direkte materielt bevis
+Context association|Association de contexte|Asociación de contexto|Kontekstforbindelse
+Statistical similarity (modelled)|Similitude statistique (modélisée)|Semejanza estadística (modelada)|Statistisk lighed (modelleret)
+Accessibility (modelled)|Accessibilité (modélisée)|Accesibilidad (modelada)|Tilgængelighed (modelleret)
+Visibility (modelled)|Visibilité (modélisée)|Visibilidad (modelada)|Synlighed (modelleret)
+Hypothetical|Hypothétique|Hipotético|Hypotetisk
+Probability of use|Probabilité d’utilisation|Probabilidad de uso|Sandsynlighed for brug
+Aoristic weight|Poids aoristique|Peso aorístico|Aoristisk vægt
+Expected number of sites in use per slice|Nombre attendu de sites utilisés par tranche|Número esperado de yacimientos en uso por tramo|Forventet antal fundsteder i brug pr. tidsudsnit
+Aoristic sum: expected number of records per slice|Somme aoristique : nombre attendu d’entrées par tranche|Suma aorística: número esperado de registros por tramo|Aoristisk sum: forventet antal poster pr. tidsudsnit
+Name, number or type|Nom, numéro ou type|Nombre, número o tipo|Navn, nummer eller type
+Search sites|Chercher des sites|Buscar yacimientos|Søg fundsteder
+Dating|Datation|Datación|Datering
+Back to the list|Retour à la liste|Volver a la lista|Tilbage til listen
+Identifier|Identifiant|Identificador|Kode
+Accuracy not recorded|Précision non indiquée|Precisión no registrada|Nøjagtighed ikke angivet
+Approximate location|Position approximative|Ubicación aproximada|Omtrentlig placering
+Notes|Remarques|Notas|Noter
+Dated records|Entrées datées|Registros datados|Daterede poster
+Radiocarbon dates|Dates au radiocarbone|Dataciones por radiocarbono|Kulstof 14-dateringer
+Radiocarbon dates, uncalibrated|Dates au radiocarbone, non calibrées|Dataciones por radiocarbono, sin calibrar|Kulstof 14-dateringer, ukalibrerede
+maximum|maximum|máximo|maksimum
+Hypotheses|Hypothèses|Hipótesis|Hypoteser
+Inequality of rare goods (Gini)|Inégalité des biens rares (Gini)|Desigualdad de bienes raros (Gini)|Ulighed i sjældne varer (Gini)
+Records by category|Entrées par catégorie|Registros por categoría|Poster efter kategori
+Records by dating interval|Entrées par intervalle de datation|Registros por intervalo de datación|Poster efter dateringsinterval
+Most frequent types|Types les plus fréquents|Tipos más frecuentes|Hyppigste typer
+A record counts if at least half of its dating interval lies in 4000–1701 BCE and the interval is no longer than the chosen limit.|Une entrée compte si au moins la moitié de son intervalle de datation tombe entre 4000 et 1701 av. J.-C. et si l’intervalle ne dépasse pas la limite choisie.|Un registro cuenta si al menos la mitad de su intervalo de datación cae entre 4000 y 1701 a. C. y el intervalo no supera el límite elegido.|En post tæller, hvis mindst halvdelen af dens dateringsinterval ligger i 4000–1701 f.Kr., og intervallet ikke er længere end den valgte grænse.
+The aoristic weight is the share of the dating interval within a 100-year slice. It assumes that every year is equally likely. It is not a probability of use.|Le poids aoristique est la part de l’intervalle de datation qui tombe dans une tranche de 100 ans. Il suppose que chaque année est également probable. Ce n’est pas une probabilité d’utilisation.|El peso aorístico es la parte del intervalo de datación que cae en un tramo de 100 años. Supone que todos los años son igual de probables. No es una probabilidad de uso.|Den aoristiske vægt er den andel af dateringsintervallet, der falder i et udsnit på 100 år. Den forudsætter, at hvert år er lige sandsynligt. Den er ikke en sandsynlighed for brug.
+With several records at a site, the largest weight counts on the map. The chart adds all records.|S’il y a plusieurs entrées pour un site, le poids le plus grand compte sur la carte. Le graphique additionne toutes les entrées.|Si un yacimiento tiene varios registros, en el mapa cuenta el peso mayor. El gráfico suma todos los registros.|Har et fundsted flere poster, tæller den største vægt på kortet. Diagrammet lægger alle poster sammen.
+Density on the map also reflects survey intensity, building work and preservation.|La densité sur la carte reflète aussi l’intensité des prospections, les constructions et la conservation.|La densidad en el mapa refleja también la intensidad de la prospección, las obras y la conservación.|Tætheden på kortet afspejler også undersøgelser, byggeri og bevaring.
+The register has no positional accuracy, inventories, radiocarbon dates or relationships. No network is shown for this reason.|Le registre n’a ni précision de position, ni inventaires, ni dates au radiocarbone, ni relations. C’est pourquoi aucun réseau n’est montré.|El registro no tiene precisión de posición, inventarios, dataciones por radiocarbono ni relaciones. Por eso no se muestra ninguna red.|Registret har ingen positionsnøjagtighed, inventarer, kulstof 14-dateringer eller relationer. Derfor vises intet netværk.
+Dating and reading|Datation et lecture|Datación y lectura|Datering og læsning
+Not on the map|Absents de la carte|No están en el mapa|Ikke på kortet
+sites without usable coordinates|sites sans coordonnées utilisables|yacimientos sin coordenadas utilizables|fundsteder uden brugbare koordinater
+sites outside the terrain model|sites hors du modèle de terrain|yacimientos fuera del modelo de terreno|fundsteder uden for terrænmodellen
+Coordinates|Coordonnées|Coordenadas|Koordinater
+No terrain model|Aucun modèle de terrain|Sin modelo de terreno|Ingen terrænmodel
+Imported GeoTIFF|GeoTIFF importé|GeoTIFF importado|Importeret GeoTIFF
+Copernicus DEM GLO-30 (surface model, 30 m)|Copernicus DEM GLO-30 (modèle de surface, 30 m)|Copernicus DEM GLO-30 (modelo de superficie, 30 m)|Copernicus DEM GLO-30 (overflademodel, 30 m)
+Modern coastline and modern surface. Prehistoric shorelines differ.|Côte et surface actuelles. Les rivages préhistoriques étaient différents.|Costa y superficie actuales. Las costas prehistóricas eran distintas.|Nutidens kystlinje og overflade. Forhistoriske kyster lå anderledes.
+Files you open stay on this device.|Les fichiers que vous ouvrez restent sur cet appareil.|Los archivos que abres se quedan en este dispositivo.|Filer, du åbner, bliver på denne enhed.
+exaggerated|exagéré|exagerado|overhøjet
+Terrain unavailable|Relief indisponible|Terreno no disponible|Terræn ikke tilgængeligt
+Site index unavailable|Index des sites indisponible|Índice de yacimientos no disponible|Fundstedsindeks ikke tilgængeligt
+No sites to export.|Aucun site à exporter.|No hay yacimientos que exportar.|Ingen fundsteder at eksportere.
+The export failed. Try again.|L’exportation a échoué. Réessayez.|La exportación falló. Inténtalo de nuevo.|Eksporten mislykkedes. Prøv igen.
+Study regions|Régions d’étude|Regiones de estudio|Undersøgelsesområder
+Opened file|Fichier ouvert|Archivo abierto|Åbnet fil
+Research database · GeoPackage|Base de données de recherche · GeoPackage|Base de datos de investigación · GeoPackage|Forskningsdatabase · GeoPackage
+The bundled study regions come from a GeoPackage database. Export it for QGIS or PostGIS. Its OpenStreetMap records are licensed under the ODbL.|Les régions d’étude fournies viennent d’une base GeoPackage. Exportez-la pour QGIS ou PostGIS. Ses entrées OpenStreetMap sont sous licence ODbL.|Las regiones de estudio incluidas proceden de una base GeoPackage. Expórtala para QGIS o PostGIS. Sus registros de OpenStreetMap tienen licencia ODbL.|De medfølgende undersøgelsesområder kommer fra en GeoPackage-database. Eksportér den til QGIS eller PostGIS. Dens OpenStreetMap-poster har licensen ODbL.
+Select sites.csv from the ArchaeoScape catalogue.|Choisissez sites.csv du catalogue ArchaeoScape.|Elige sites.csv del catálogo ArchaeoScape.|Vælg sites.csv fra ArchaeoScape-kataloget.
+Select sources.csv from the ArchaeoScape catalogue.|Choisissez sources.csv du catalogue ArchaeoScape.|Elige sources.csv del catálogo ArchaeoScape.|Vælg sources.csv fra ArchaeoScape-kataloget.
+This HTML file is not an ArchaeoScape atlas.|Ce fichier HTML n’est pas un atlas ArchaeoScape.|Este archivo HTML no es un atlas ArchaeoScape.|Denne HTML-fil er ikke et ArchaeoScape-atlas.
+This atlas has no usable terrain.|Cet atlas n’a pas de relief utilisable.|Este atlas no tiene terreno utilizable.|Dette atlas har intet brugbart terræn.
+This catalogue contains synthetic data. The research view shows real records only.|Ce catalogue contient des données synthétiques. La vue de recherche ne montre que des données réelles.|Este catálogo contiene datos sintéticos. La vista de investigación solo muestra registros reales.|Dette katalog indeholder syntetiske data. Forskningsvisningen viser kun rigtige poster.
+This atlas contains synthetic data. The research view shows real records only.|Cet atlas contient des données synthétiques. La vue de recherche ne montre que des données réelles.|Este atlas contiene datos sintéticos. La vista de investigación solo muestra registros reales.|Dette atlas indeholder syntetiske data. Forskningsvisningen viser kun rigtige poster.
+No sites with coordinates in this catalogue.|Aucun site avec coordonnées dans ce catalogue.|No hay yacimientos con coordenadas en este catálogo.|Ingen fundsteder med koordinater i dette katalog.
+All sites are outside the terrain model.|Tous les sites sont hors du modèle de terrain.|Todos los yacimientos están fuera del modelo de terreno.|Alle fundsteder ligger uden for terrænmodellen.
+Dating basis|Base de datation|Base de la datación|Dateringsgrundlag
+Data quality|Qualité des données|Calidad de los datos|Datakvalitet
+Radiocarbon|Radiocarbone|Radiocarbono|Kulstof 14
+Other dating evidence|Autre indice de datation|Otra prueba de datación|Anden datering
+Typological frame|Cadre typologique|Marco tipológico|Typologisk ramme
+Not stated|Non indiqué|No indicado|Ikke angivet
+Location only ± 5 km or worse|Position à ± 5 km ou pire|Ubicación solo a ± 5 km o peor|Placering kun ± 5 km eller dårligere
+Restricted sources|Sources restreintes|Fuentes restringidas|Spærrede kilder
+Restricted source|Source restreinte|Fuente restringida|Spærret kilde
+Restricted sources: not for publication|Sources restreintes : ne pas publier|Fuentes restringidas: no publicar|Spærrede kilder: ikke til offentliggørelse
+Contains restricted sources. Not for publication without permission|Contient des sources restreintes. Ne pas publier sans autorisation|Contiene fuentes restringidas. No publicar sin permiso|Indeholder spærrede kilder. Må ikke offentliggøres uden tilladelse
+Without locations known only to 5 km or worse|Sans les positions connues seulement à 5 km ou pire|Sin ubicaciones conocidas solo a 5 km o peor|Uden placeringer, der kun kendes på 5 km eller dårligere
+open bars: typological frame|barres vides : cadre typologique|barras huecas: marco tipológico|åbne søjler: typologisk ramme
+Records by dating basis|Entrées par base de datation|Registros por base de datación|Poster efter dateringsgrundlag
+undated sites|sites non datés|yacimientos sin datar|udaterede fundsteder
+Black outlines mark radiocarbon dates. Broken outlines mark a typological frame: a range assumed for the type of monument, not a measurement. The chart shows both parts separately.|Les contours noirs marquent les dates au radiocarbone. Les contours en tirets marquent un cadre typologique : une durée supposée pour ce type de monument, non une mesure. Le graphique montre les deux parts séparément.|Los contornos negros marcan dataciones por radiocarbono. Los discontinuos marcan un marco tipológico: un intervalo supuesto para ese tipo de monumento, no una medición. El gráfico muestra ambas partes por separado.|Sorte omrids markerer kulstof 14-dateringer. Stiplede omrids markerer en typologisk ramme: et tidsrum, man antager for monumenttypen, ikke en måling. Diagrammet viser de to dele hver for sig.
+A dotted ring marks a location known only to about 5 km or worse. The symbol stands for a district.|Un anneau pointillé marque une position connue à environ 5 km ou pire. Le symbole représente alors un secteur.|Un anillo punteado marca una ubicación conocida solo a unos 5 km o peor. El símbolo representa una zona.|En prikket ring markerer en placering, der kun kendes på omkring 5 km eller dårligere. Symbolet står for en egn.
+Records from restricted sources are left out until you switch them on. Check the rights before you publish them.|Les entrées de sources restreintes sont masquées jusqu’à ce que vous les activiez. Vérifiez les droits avant de les publier.|Los registros de fuentes restringidas quedan fuera hasta que los actives. Comprueba los derechos antes de publicarlos.|Poster fra spærrede kilder er udeladt, til du slår dem til. Tjek rettighederne, før du offentliggør dem.
+Copernicus DEM GLO-30 (surface model)|Copernicus DEM GLO-30 (modèle de surface)|Copernicus DEM GLO-30 (modelo de superficie)|Copernicus DEM GLO-30 (overflademodel)
+Western German corridor|Corridor d’Allemagne de l’Ouest|Corredor de Alemania occidental|Den vesttyske korridor
+dolmen|dolmen|dolmen|dysse
+megalithic tomb|tombe mégalithique|tumba megalítica|storstensgrav
+passage grave|tombe à couloir|tumba de corredor|jættestue
+gallery grave|allée couverte|galería cubierta|gallerigrav
+long barrow|tumulus allongé|túmulo alargado|langhøj
+stone circle|cercle de pierres|círculo de piedras|stencirkel
+standing stone|menhir|menhir|menhir
+megalithic structure|structure mégalithique|estructura megalítica|megalitanlæg
+grave|tombe|tumba|grav
+layer|couche|estrato|lag
+settlement|habitat|asentamiento|boplads
+Location|Situation|Ubicación|Beliggenhed
+Elevation tints|Teintes d’altitude|Tintas de altitud|Højdefarver
+Elevation|Altitude|Altitud|Højde
+Overview map|Carte d’ensemble|Mapa general|Oversigtskort
+Stray finds|Trouvailles isolées|Hallazgos sueltos|Løsfund
+dagger|poignard|puñal|dolk
+thick butted axe|hache à talon épais|hacha de talón grueso|tyknakket økse
+thin butted axe|hache à talon mince|hacha de talón delgado|tyndnakket økse
+point butted axe|hache à talon pointu|hacha de talón apuntado|spidsnakket økse
+battle axe|hache de combat|hacha de combate|stridsøkse
+stone cist|ciste en pierre|cista de piedra|stenkiste
+hoard|dépôt de trésor|tesoro|skattefund
+deposition|dépôt|depósito|deponering
+enclosure|enceinte|recinto|indhegning
+causewayed enclosure|enceinte à fossés interrompus|recinto de fosos interrumpidos|sarupanlæg
+burial mound|tumulus|túmulo|gravhøj
+cave|grotte|cueva|hule
+mine|mine|mina|mine
+flint mine|mine de silex|mina de sílex|flintmine
+trackway|chemin de planches|camino de madera|trævej
+stone row|alignement de pierres|hilera de piedras|stenrække
+bog find|trouvaille de tourbière|hallazgo de turbera|mosefund
+of|sur|de|af

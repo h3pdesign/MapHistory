@@ -11,3 +11,7 @@ Chosen for one of the next months.|Choisie pour l’un des prochains mois.|Elegi
 Sources are checked and the exhibit is drawn, with the help of Claude.|Les sources sont vérifiées et la pièce est dessinée, avec l’aide de Claude.|Se comprueban las fuentes y se dibuja la pieza, con la ayuda de Claude.|Kilder kontrolleres, og genstanden tegnes med hjælp fra Claude.
 On the site|Sur le site|En el sitio|På siden
 Finished and open to visit.|Terminée et ouverte à la visite.|Terminada y abierta a la visita.|Færdig og åben for besøg.
+Vehicle|Véhicule|Vehículo|Køretøj
+Ship|Navire|Barco|Skib
+Planned|Prévu|Previsto|Planlagt
+In the works|En préparation|En preparación|Under arbejde
