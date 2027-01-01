@@ -208,7 +208,9 @@ export function railKit(gauge=1.435,fine=1,k=landKit(fine)){
   /** Rails, sleepers and ballast from x0 to x1. third: a conductor rail in the middle. */
   function track(x0,x1,{sleeper=wood,gap=.65,third=false,long=gauge*1.75,beam=false}={}){
     // A concrete beam for a train that floats: its table is 2.8 m wide, the magnets grip below its edges.
-    if(beam){const m=(x0+x1)/2,l=x1-x0,stone=['#aaa79d','stone'];box([m,.77,0],[l,.26,2.8],stone);box([m,.915,0],[l,.03,2.2],['#8d9193','iron']);for(const s of flip)box([m,.6,s*1.26],[l,.1,.26],['#3c3f42','iron']);loft([k.rect(x0,x1,.95,-.2),k.rect(x0,x1,.62,.3),k.rect(x0,x1,.95,.66)],stone);loft([k.rect(x0,x1,2.3,-.49),k.rect(x0,x1,1.9,-.2)],['#8b8478','fur']);return}
+    if(beam){const m=(x0+x1)/2,l=x1-x0,stone=['#aaa79d','stone'];box([m,.77,0],[l,.26,2.8],stone);box([m,.915,0],[l,.03,2.2],['#8d9193','iron']);for(const s of flip)box([m,.6,s*1.26],[l,.1,.26],['#3c3f42','iron']);loft([k.rect(x0,x1,.95,-.2),k.rect(x0,x1,.62,.3),k.rect(x0,x1,.95,.66)],stone);loft([k.rect(x0,x1,2.3,-.49),k.rect(x0,x1,1.9,-.2)],['#8b8478','fur'])
+      // The joints of the magnets in the beam, which pass by as the train runs
+      moves(d=>new T.Matrix4().makeTranslation(-(((d%1)+1)%1),0,0),()=>{for(const s of flip)for(let x=x0+1.1;x<x1;x+=1)box([x,.77,s*1.405],[.3,.1,.02],['#3c9cc6','enamel'])});return}
     const h=.15,top=-h,count=Math.max(3,Math.round((x1-x0)/gap)),step=(x1-x0)/count
     for(const s of flip){box([(x0+x1)/2,-.025,s*(gauge/2+.035)],[x1-x0,.05,.07],steel);box([(x0+x1)/2,-.08,s*(gauge/2+.035)],[x1-x0,.08,.02],['#5b4032','iron']);box([(x0+x1)/2,-.135,s*(gauge/2+.035)],[x1-x0,.025,.13],['#5b4032','iron'])}
     if(third)box([(x0+x1)/2,-.03,0],[x1-x0,.09,.05],copper)

@@ -54,21 +54,33 @@
 1972 A steam engine at 182 km/h | rail-br18201
 1972 The SD40-2, America's freight engine | rail-sd40
 1976 InterCity 125, at 125 miles an hour by diesel | rail-hst
+1990 Sweden’s train that leans into the curves | rail-x2000
 1991 The ICE begins its service | rail-ice1
 1991 The rubber-nosed train of Denmark | rail-ic3
 1991 The Lok 2000 | rail-re460
 1992 Steam trains climb the Brocken again | rail-harz
+1994 A blue train like a knight for the new airport | rail-rapit
+1996 A TGV with two floors | rail-duplex
 1997 A Shinkansen with a kingfisher's beak | rail-shin500
+1997 The class 101 takes over the InterCity | rail-br101
 1998 The train disaster of Eschede | rail-ice1
 1998 The Great Belt link opens to cars | rail-ic3
+2000 Acela, America’s first fast train | rail-acela
 2002 From Cologne to Frankfurt at 300 km/h | rail-ice3
+2002 The Transrapid reaches Shanghai | rail-transrapid
 2004 The Duck, Spain's train for 350 km/h | rail-talgo350
 2005 The last main line under steam | rail-qj
+2006 A locomotive runs at 357 km/h | rail-taurus
+2007 The Shinkansen that leans by one degree | rail-n700
 2011 The green Shinkansen to the north | rail-e5
+2012 Italo, a private rival for the fast trains of Italy | rail-agv
 2013 Italy builds the Frecciarossa 1000 | rail-etr1000
+2013 The red Komachi to Akita | rail-e6
+2015 The ICE 4 is presented | rail-ice4
 2016 Gotthard Base Tunnel | rail-re460
 2017 From Beijing to Shanghai at 350 km/h | rail-fuxing
 2019 Big Boy steams again | rail-bigboy
+2026 The end of Doctor Yellow is announced | rail-yellow
 # Cars
 1907 15,000 miles in the Silver Ghost | car-silverghost
 1924 Bugatti brings the Type 35 to Lyon | car-bugatti35
