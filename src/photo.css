@@ -1,0 +1,38 @@
+/* The camera in the header of a view, beside the heart, and the photo mode. The ids only make the rules stronger than those of the pages. */
+button.photoChoice:is(#_,*){display:inline-flex;align-items:center;justify-content:center;flex:none;width:32px;min-width:32px;height:32px;padding:0;border:1px solid var(--line);border-radius:8px;background:var(--surface);color:var(--accent)}
+button.photoChoice[hidden]:is(#_,*){display:none}
+button.photoChoice svg{width:17px;height:17px}
+/* The bar of a battle is full on a phone, so the camera lies on the picture there, below the heart. */
+@media(max-width:760px){#battle.tabbed .battleTop>button.photoChoice:is(#_,*){position:fixed;z-index:3;top:calc(var(--head) + 52px);left:10px;width:36px;height:36px;border-radius:18px;box-shadow:0 1px 6px #0003}}
+.photoAway:is(#_,*),.photoAway:is(#_,*) *{visibility:hidden!important}
+.photoMode{position:absolute;inset:0;z-index:50;overflow:hidden;pointer-events:none;color:#fff;font-size:14px}
+.photoMode button{pointer-events:auto}
+.photoFrame{position:absolute;box-sizing:border-box;border:1px solid #fffc;box-shadow:0 0 0 200vmax #0009}
+.photoNote:is(#_,*){position:absolute;top:12px;left:60px;right:60px;margin:0 auto;width:fit-content;padding:6px 13px;border-radius:16px;background:#0b1216d9;color:#fff;font-size:13px;line-height:1.35;text-align:center}
+.photoMode button:is(#_,*){display:grid;place-items:center;height:36px;min-width:44px;padding:0 9px;border:0;border-radius:18px;background:none;color:#fff;font-size:13px;font-weight:600;cursor:pointer}
+.photoMode button:focus-visible{outline:2px solid #fff;outline-offset:2px}
+.photoMode .photoShut:is(#_,*){position:absolute;top:10px;right:10px;width:40px;min-width:40px;height:40px;padding:0;border-radius:50%;background:#0b1216d9}
+.photoBar{position:absolute;right:0;bottom:max(12px,env(safe-area-inset-bottom));left:0;display:flex;flex-direction:column;align-items:center;gap:10px}
+.photoShapes{display:flex;padding:3px;border-radius:21px;background:#0b1216d9}
+.photoShapes button[aria-pressed=true]:is(#_,*){background:#fff;color:#10191d}
+.photoMode .photoShutter:is(#_,*){width:62px;height:62px;border-radius:50%;background:#fff;color:#10191d;box-shadow:0 0 0 3px #0b1216d9,0 0 0 5px #fff}
+.photoShutter svg{width:25px;height:25px}
+.photoShut svg{width:18px;height:18px}
+.photoResult{box-sizing:border-box;width:min(640px,calc(100vw - 20px));max-height:calc(100dvh - 20px);margin:auto;padding:16px;overflow:auto;border:1px solid var(--line);border-radius:16px;background:var(--surface);color:var(--text);font-size:14px}
+.photoResult::backdrop{background:#0009}
+.photoHead{display:flex;align-items:center;justify-content:space-between;margin-bottom:12px}
+.photoHead h2{margin:0;font-size:20px}
+.photoResult img{display:block;max-width:100%;max-height:52dvh;margin:0 auto;border-radius:8px}
+.photoResult .photoCaption:is(#_,*){justify-content:flex-start;display:flex;align-items:center;gap:9px;margin:14px 0;font-size:14px}
+.photoCaption input:is(#_,*){flex:none;margin:0}
+.photoActions{display:flex;flex-wrap:wrap;gap:8px}
+.photoResult button:is(#_,*){display:inline-flex;align-items:center;justify-content:center;gap:8px;height:40px;padding:0 14px;border:1px solid var(--line);border-radius:10px;background:var(--surface);color:var(--text);font-size:14px;font-weight:600}
+.photoResult button[hidden]:is(#_,*){display:none}
+.photoResult button:disabled{opacity:.5}
+.photoResult .photoMain:is(#_,*){border-color:var(--fill);background:var(--fill);color:#fff}
+.photoResult .photoShut:is(#_,*){width:40px;padding:0;border-radius:50%}
+.photoResult button svg{flex:none;width:17px;height:17px}
+.photoResult .photoLink{display:grid;gap:6px;margin:16px 0 0;font-size:13px}
+.photoLink input:is(#_,*){box-sizing:border-box;width:100%;min-width:0;height:36px;padding:0 10px;border:1px solid var(--line);border-radius:8px;background:var(--tint);color:var(--text);font-size:13px;text-overflow:ellipsis}
+.photoTold{min-height:1.4em;margin:8px 0 0;font-size:13px}
+@media(max-width:560px){.photoActions button:is(#_,*){flex:1 1 40%}}

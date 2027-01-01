@@ -11,6 +11,7 @@ import {holding} from './holding.js'
 import {gunSound} from './gunSound.js'
 import {hearLaunch} from './moon/launchSound.js'
 import {rocketNames} from './modelsData.js'
+import {photoStage} from './photoStage.js'
 import './moon.css'
 
 const t=(en,de)=>language==='de'?de:en,of=pair=>t(...pair)
@@ -267,6 +268,17 @@ export function createMoon(leave){
     }})
     scene.setData(data)
     scene.setShow(kept)
+    // The eye of a photo: what is shown, the second of the flight, and the numbers of the scene.
+    const ways=['moon','earth','journey','site','flight']
+    photoStage({canvas:scene.canvas,renderer:scene.renderer,draw:scene.picture,link:()=>current?'#moon?mission='+current.id:'#moon?view='+mode,
+      name:()=>current?[of(current.n),year(current)]:[mode==='earth'?t('The Earth','Die Erde'):mode==='journey'?t('Flights to the Moon','Flüge zum Mond'):t('The Moon','Der Mond')],
+      eye:()=>[ways.indexOf(mode),mode==='flight'?scene.playing?.t||0:-1,...scene.eye()],
+      async stand([way,at,...seen]){
+        const next=ways[way]
+        if(!next||!current&&/site|flight/.test(next))return
+        await(next==='flight'?fly(current,at,false):go(next,current,false))
+        scene.face(seen)
+      }})
     render()
   }).catch(e=>{console.warn(e);el.classList.add('flat');stage.replaceChildren(make('p','moonNothing',t('This device cannot draw the globes. The flights can still be read.','Dieses Gerät kann die Globen nicht zeichnen. Die Flüge lassen sich trotzdem lesen.')))})
   function padPage(id){

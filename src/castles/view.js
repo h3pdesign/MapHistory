@@ -17,10 +17,30 @@ export const noise=`
 float hash(vec2 p){vec3 q=fract(vec3(p.xyx)*.1031);q+=dot(q,q.yzx+33.33);return fract((q.x+q.y)*q.z);}
 float soft(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(hash(i),hash(i+vec2(1,0)),f.x),mix(hash(i+vec2(0,1)),hash(i+vec2(1,1)),f.x),f.y);}
 float cloud(vec2 p){return soft(p)*.5+soft(p*2.1+7.3)*.27+soft(p*4.3+1.7)*.15+soft(p*8.7+3.1)*.08;}
-float grain(vec3 p,vec3 n){vec3 w=abs(n);w/=w.x+w.y+w.z;return cloud(p.zy)*w.x+cloud(p.xz)*w.y+cloud(p.xy)*w.z;}`
+float grain(vec3 p,vec3 n){vec3 w=abs(n);w/=w.x+w.y+w.z;return cloud(p.zy)*w.x+cloud(p.xz)*w.y+cloud(p.xy)*w.z;}
+// Small paving stones in rows, p and size in metres: how far the nearest joint is, the tone of the stone, and that of its row.
+vec3 setts(vec2 p,vec2 size){
+  float row=floor(p.y/size.y),w=size.x*(.75+.5*hash(vec2(row,5.))),x=p.x/w+hash(vec2(row,9.))*7.;
+  vec2 f=vec2(fract(x)*w,fract(p.y/size.y)*size.y),e=min(f,vec2(w,size.y)-f);
+  return vec3(min(e.x,e.y),hash(vec2(floor(x),row)),hash(vec2(row,17.)));
+}
+// What paving shows from further up: fields between gutters, places laid anew, and ways worn by feet.
+float laidOut(vec2 p,float wide,float mid,float much,float drains){
+  p+=(vec2(soft(p*.11),soft(p*.11+9.))-.5)*1.3;
+  float lane=floor(p.y/5.4),long_=mix(6.,15.,hash(vec2(lane,4.))),x=p.x/long_+hash(vec2(lane,8.));
+  vec2 to=(.5-abs(vec2(fract(x),fract(p.y/5.4))-.5))*vec2(long_,5.4),spot=floor(p/vec2(2.3,1.7));
+  float gutter=1.-smoothstep(.16,.2+wide,min(to.x,to.y)),mend=step(.9,hash(spot+7.))*(1.-gutter);
+  return 1.+much*(.2*(hash(vec2(floor(x),lane)+2.)-.5)-.14*drains*gutter+.3*mend*(hash(spot)-.4)-.12*smoothstep(.5,.75,cloud(p*.19+3.)*.6+mid*.4));
+}
+// Loose stones, at most one in each square of the ground: how much of one covers the point, its tone, and where on it the point lies.
+vec4 strewn(vec2 p,float size,float share){
+  vec2 at=p/size,c=floor(at);float luck=hash(c+3.7),r=mix(.1,.26,hash(c*1.9+8.));
+  vec2 q=at-c-.3-.4*vec2(hash(c+11.),hash(c+23.));q=vec2(q.x*.8+q.y*.3,q.y*1.15-q.x*.3);
+  return vec4(step(luck,share)*(1.-smoothstep(r*.8,r,length(q))),hash(c+31.),q/r);
+}`
 // Light from the open sky: how much higher the castle stands around a point than the point itself.
 export const sky=`
-uniform sampler2D uHeights;uniform vec4 uField;uniform float uAir;
+uniform sampler2D uHeights;uniform vec4 uField;uniform float uAir;uniform vec2 uLay;
 // A shore is where the surrounding relief rises above this sheet of
 // water. The same field includes the edges of quays and retaining walls.
 float bankAt(vec3 p,float reach){
@@ -128,10 +148,12 @@ export const masonry=`
 vec3 ink=vInk.rgb*vInk.rgb;float kind=floor(vInk.a*255.+.5),wide=max(length(dFdx(vWall)),length(dFdy(vWall)))+1e-5,near=1.-smoothstep(.12,.5,wide/.42);
 float big=grain(vAt*.045,face),mid=grain(vAt*.42+big*3.,face);
 vec3 along=abs(face.y)>.8?vec3(1,0,0):normalize(vec3(face.z,0.,-face.x)+1e-5);
+// Floors and courts are laid along the walls.
+bool floor_=face.y>.9&&(kind==8.||kind==20.);vec2 lain=floor_?vec2(dot(vAt.xz,uLay),dot(vAt.xz,vec2(-uLay.y,uLay.x))):vWall;
 if(kind<2.5||kind==7.||kind==8.){
   float tall=kind==7.?.09:kind==2.?.27:kind==8.?.62:.43,long_=kind==7.?.28:kind==2.?.44:kind==8.?.78:.86,joint=kind==7.?.012:kind==2.?.03:.017;
-  float row=floor(vWall.y/tall),jump=hash(vec2(row,kind)),wise=long_*(.8+.5*hash(vec2(row,3.)));
-  float x=vWall.x/wise+jump*7.,col=floor(x);vec2 cell=vec2(fract(x)*wise,fract(vWall.y/tall)*tall);
+  float row=floor(lain.y/tall),jump=hash(vec2(row,kind)),wise=long_*(.8+.5*hash(vec2(row,3.)));
+  float x=lain.x/wise+jump*7.,col=floor(x);vec2 cell=vec2(fract(x)*wise,fract(lain.y/tall)*tall);
   vec2 edge=min(cell,vec2(wise,tall)-cell);float d=min(edge.x,edge.y);
   float line=1.-smoothstep(joint*.5,joint*.5+max(joint*.8,wide*1.2),d);line*=min(1.,joint*1.6/max(wide,joint*.6));
   float tone=hash(vec2(col+row*17.,row));
@@ -157,11 +179,17 @@ if(kind<2.5||kind==7.||kind==8.){
 }else if(kind==6.){ink*=.84+.3*mid;ink=mix(ink,ink*.72,smoothstep(.6,.85,cloud(vec2(vWall.x*1.3,vWall.y*.1))));}
 else if(kind==13.){ink=vec3(.012,.01,.008);air=0.;}
 else if(kind==9.){ink*=.9+.2*mid;}
+else if(kind==11.){
+  // Trodden earth, gravel and beds, or grass where the colour is green, by the place in space.
+  float fine_=1.-smoothstep(.1,.8,wide),close_=1.-smoothstep(.03,.16,wide),turf=smoothstep(1.02,1.16,ink.g/max(ink.r,1e-4)),tuft=grain(vAt*2.3,face),grit=close_>0.?soft(vAt.xz*13.+vAt.y*9.):.5;vec4 pebble=strewn(vAt.xz,.33,.45);
+  ink*=.86+.16*big+.14*mid+fine_*(tuft-.5)*mix(.3,.5,turf)+close_*(grit-.5)*.34;ink*=1.+close_*(1.-turf)*step(.5,face.y)*pebble.x*(pebble.y-.35)*.5;
+  ink=mix(ink,ink*mix(vec3(.84,.8,.74),vec3(1.12,1.,.8),turf),smoothstep(.55,.72,mid)*.5);bend+=(vec3(grit,.5,soft(vAt.zx*11.+5.))-.5)*.5*close_+(vec3(tuft,.5,soft(vAt.zx*2.1))-.5)*.3*fine_;
+}
 else if(kind==14.){float leaf=grain(vAt*2.6,face);ink*=.45+1.1*leaf;bend+=(vec3(leaf,soft(vAt.xz*3.),soft(vAt.zy*3.))-.5)*1.1;}
 else if(kind==15.){float f=min(fract(vWall.x/.17+vWall.y/.17),fract(vWall.x/.17-vWall.y/.17));ink=mix(ink*.45,ink*(.7+.9*hash(floor(vec2(vWall.x/.17+vWall.y/.17,vWall.x/.17-vWall.y/.17)))),smoothstep(.0,.16,f));}
 else if(kind>18.5&&kind<20.5){
   // Rubble of uneven stones (19) and cobbles (20): cells around scattered points, the mortar where two cells meet.
-  vec2 size=kind==19.?vec2(.46,.27):vec2(.2,.17),q=vWall/size,at=floor(q),f=q-at,first=vec2(9.),second=vec2(9.),own=at;float d1=9.,d2=9.;
+  vec2 size=kind==19.?vec2(.46,.27):vec2(.2,.17),q=lain/size,at=floor(q),f=q-at,first=vec2(9.),second=vec2(9.),own=at;float d1=9.,d2=9.;
   for(int j=-1;j<2;j++)for(int i=-1;i<2;i++){vec2 g=vec2(i,j),o=g+.12+.76*vec2(hash(at+g+kind),hash((at+g)*1.7+31.))-f;float d=dot(o,o);if(d<d1){d2=d1;second=first;d1=d;first=o;own=at+g;}else if(d<d2){d2=d;second=o;}}
   vec2 way=normalize(second-first+1e-5);float gap=dot(.5*(first+second),way),blur=wide/size.y,joint=1.-smoothstep(.03,.1+blur,gap),fine=1.-smoothstep(.25,.9,blur),tone=hash(own+3.),hue=hash(own*2.3+11.);
   ink*=1.+(tone-.5)*(kind==19.?.62:.36)*mix(.3,1.,fine);ink=mix(ink,ink*(hue>.78?vec3(1.16,.88,.7):hue<.3?vec3(.86,.92,.98):vec3(1.04,1.,.9)),.75*fine);
@@ -271,6 +299,7 @@ else if(kind==16.){
   float glance=1.-clamp(dot(eye/max(d,.01),normalize(face+bend*.35)),0.,1.);
   ink=glaze(ink,vec3(.44,.55,.61),(.075+.78*pow(glance,4.2))*(1.-bank*.22));
 }
+if(floor_)ink*=laidOut(lain,wide,mid,(1.-smoothstep(.15,.9,wide))*(kind==20.?1.:.85),kind==20.?1.:.8);
 `
 /**
  * Egyptian relief and script, kind 26, for a castle with `signs`, the drawing of egyptArt.js. u and v say what stands there, see egyptian() in
@@ -313,27 +342,80 @@ export const land=`
 float big=cloud(vAt.xz*.012),mid=cloud(vAt.xz*.11+big*5.),fine=cloud(vAt.xz*1.1),steep=1.-face.y;
 vec3 ink=mix(uGrass,uDry,smoothstep(.3,.68,mid*.55+big*.5));ink=mix(ink,uSoil,smoothstep(.5,.72,fine*.35+mid*.65)*.65);
 float rocks=smoothstep(.16,.42,steep+(fine-.5)*.25);ink=mix(ink,uRock*(.75+.5*cloud(vAt.xy*vec2(.7,2.4)+vAt.z*.7)),rocks);
+// What can be told apart from where the eye is: grass and sand, loose stones, beds and clefts of rock. Everything fades before it gets smaller than a pixel.
+vec2 at_=vec2(dot(vAt.xz,uLay),dot(vAt.xz,vec2(-uLay.y,uLay.x)));
+float pixel_=max(length(dFdx(vAt.xz)),length(dFdy(vAt.xz)))+1e-5,seen_=1.-smoothstep(.1,.8,pixel_),close_=1.-smoothstep(.03,.16,pixel_);
+float turf=smoothstep(.98,1.1,uGrass.g/max(uGrass.r,1e-4)),town=(1.-turf)*(1.-smoothstep(.2,.32,(uGrass.r-uGrass.b)/max(uGrass.r,1e-4)));
+vec3 dent=vec3(0.);
+if(seen_>0.){
+  float open_=1.-rocks,tuft=soft(vAt.xz*2.7+mid*3.),blade=close_>0.?soft(vAt.xz*vec2(17.,9.)+tuft*2.):.5;
+  // Grass: tussocks, darker where it stands high, worn thin in places.
+  float high=smoothstep(.5,.66,cloud(vAt.xz*.37+21.)),lawn=turf*open_;
+  ink*=1.+lawn*seen_*((tuft-.5)*(.42+.3*high)-.2*high)+lawn*close_*(blade-.5)*.5;
+  dent+=vec3(tuft-.5,0.,blade-.5)*lawn*seen_*.5;
+  // Sand: ripples across the wind, that part and join.
+  float sand=(1.-turf)*(1.-town)*open_,wave_=vAt.x*.8+vAt.z*.6+(mid-.5)*3.,ripple=sin(wave_*9.+soft(vAt.xz*1.3)*4.),dune=sin(wave_*1.1+big*9.);
+  ink*=1.+sand*(.07*dune*seen_+.1*ripple*close_*smoothstep(.35,.6,mid));dent+=vec3(.8,0.,.6)*sand*(.16*ripple*close_+.1*dune*seen_);
+  // Loose stones, more of them below rock and on bare earth.
+  float bare=clamp(rocks+(1.-turf)*.35+smoothstep(.5,.72,fine*.35+mid*.65)*.5,0.,1.)*(1.-town)*(1.-smoothstep(.3,.5,steep));
+  if(bare>.05){
+    vec4 one=strewn(vAt.xz,1.9,.34*bare),two=strewn(vAt.xz+40.,.62,.4*bare);float n=one.x*(1.-smoothstep(.12,.4,pixel_)),m=two.x*close_*(1.-n);
+    ink=mix(ink,uRock*(.62+.75*one.y)*(1.+.25*(one.w-one.z)),n*.85);ink=mix(ink,uRock*(.6+.7*two.y)*(1.+.25*(two.w-two.z)),m*.8);
+    dent+=vec3(one.z,0.,one.w)*n*.7+vec3(two.z,0.,two.w)*m*.6;
+  }
+  if(rocks>.02){
+    float bed=grain(vAt*vec3(.35,1.35,.35)+mid*2.,face),chip=soft(vAt.xz*3.1+vAt.y*2.3);
+    float cleft=1.-smoothstep(0.,.03+pixel_*.12,abs(grain(vAt*vec3(.24,.6,.24)+big*2.,face)-.5));
+    ink*=1.+rocks*seen_*(.55*(bed-.5)+.3*(chip-.5)*close_-.38*cleft);dent+=(vec3(bed,chip,soft(vAt.zy*2.9))-.5)*rocks*seen_*.9;
+  }
+}
 float d=length(vAt.xz);
 // Fields and groves on the gentle ground further away.
 vec2 plot=vAt.xz/vec2(92.,61.)+cloud(vAt.xz*.003)*4.;float tone=hash(floor(plot));vec2 e=min(fract(plot),1.-fract(plot));
-float field=smoothstep(330.,620.,d)*(1.-smoothstep(.05,.2,steep))*uFields;ink=mix(ink,mix(ink,mix(uGrass*.72,uDry*1.12,tone),.72),field);ink*=1.-field*.3*(1.-smoothstep(.0,.045,min(e.x,e.y)))*(1.-smoothstep(2000.,5000.,d));
+float field=smoothstep(330.,620.,d)*(1.-smoothstep(.05,.2,steep))*uFields;ink=mix(ink,mix(ink,mix(uGrass*.72,uDry*1.12,tone),.72),field);
+// Each field is ploughed its own way.
+if(field>0.){float way_=tone*19.,row_=dot(vAt.xz,vec2(cos(way_),sin(way_))),apart=mix(3.,7.,fract(tone*7.));ink*=1.+field*.16*sin(row_*6.2832/apart)*(1.-smoothstep(.16,.5,pixel_/apart));}
+ink*=1.-field*.3*(1.-smoothstep(.0,.045,min(e.x,e.y)))*(1.-smoothstep(2000.,5000.,d));
 float grove=smoothstep(.56,.7,cloud(vAt.xz*.006+9.)*.7+soft(vAt.xz*.05)*.3)*smoothstep(280.,520.,d);ink=mix(ink,uTree*(.6+.8*soft(vAt.xz*.17)),grove*.8);
 vec4 lies=max(abs(vAt.x),abs(vAt.z))<uAround*.5?texture2D(uPlan,vAt.xz/uAround*vec2(1.,-1.)+.5):vec4(0.);
 ink=mix(ink,uTree*(.55+.5*mid),lies.b*.85*(1.-rocks));
-ink=mix(ink,uPath*(.8+.3*fine)*(.88+.24*mid),smoothstep(.35,.65,lies.r+(fine-.5)*.2)*.92);
+// Courts between walls and the streets of a town are laid with small stones, in fields between gutters; open ways and squares are gravel,
+// with such stones only along the houses, where the water drips from the roofs.
+float trod=smoothstep(.35,.65,lies.r+(fine-.5)*.2),narrow=1.-smoothstep(.72,.76,air+(mid-.5)*.03),laid=max(town*(1.-trod),trod*max(town,narrow))*(1.-rocks);
+if(trod>0.){
+  vec3 way=uPath*(.84+.2*fine)*(.92+.16*mid);
+  if(seen_>0.){
+    // Gravel: grit, puddled hollows, and tracks that run on for some metres.
+    float grit=close_>0.?soft(at_*13.):.5,track=soft(vec2(at_.x*.07,at_.y*.9)+mid)*.6+soft(vec2(at_.x*.13,at_.y*3.1))*.4,hollow=smoothstep(.6,.74,cloud(vAt.xz*.21+13.));vec4 pebble=strewn(vAt.xz,.33,.5);
+    way*=1.+seen_*(.3*(track-.5)-.14*hollow)+close_*(.5*(grit-.5)+pebble.x*(pebble.y-.35)*.5);dent+=vec3(grit-.5,0.,soft(at_*11.+5.)-.5)*.5*close_*trod;
+  }
+  // Grass grows in from the edge.
+  ink=mix(ink,way,trod*.94);ink*=1.-.16*seen_*trod*(1.-trod)*4.*turf;
+}
+if(laid>.01){
+  vec3 stone_=mix(uPath,uGrass,town)*(.86+.16*mid);
+  stone_*=laidOut(at_,pixel_,mid,seen_,1.);
+  float fine_=1.-smoothstep(.07,.22,pixel_);
+  if(fine_>0.){
+    vec3 one=setts(at_,vec2(.34,.25));float joint=(1.-smoothstep(.012,.03+pixel_*.6,one.x))*min(1.,.05/max(pixel_,.05));
+    stone_*=1.+fine_*(.42*(one.y-.5)+.1*(one.z-.5));stone_=mix(stone_,mix(uSoil*.5,uTree*.9,smoothstep(.5,.7,mid)*turf),joint*fine_*.6);
+    dent+=vec3(one.y-.5,0.,one.z-.5)*.22*fine_*laid;
+  }
+  ink=mix(ink,stone_,laid*.95);
+}
 // Keep the surveyed bank in place. Vary only the damp soil at its margin.
 float footprint=max(.07,fwidth(lies.g)*.55),margin=lies.g+(fine-.5)*.12;
 float wet=smoothstep(.5-footprint,.5+footprint,margin)*(1.-smoothstep(.1,.25,steep));
 float bank=smoothstep(.03,.35,lies.g)*(1.-smoothstep(.56,.94,lies.g));
 ink=mix(ink,mix(uSoil*.62,uGrass*.76,smoothstep(.32,.68,mid)),bank*(1.-rocks)*.8);
-air=mix(1.,air,.6);ink*=.78+.44*fine;
+air=mix(1.,air,.6);ink*=mix(.78+.44*fine,.94+.12*fine,max(trod,laid));
 if(wet>0.){
   float glance=1.-clamp(normalize(cameraPosition-vAt).y,0.,1.);
   float contact=max(bank,bankAt(vAt,.75+mid));
   ink=mix(ink,uWater*(.8+.4*mid)*mix(vec3(1.),vec3(.66,.8,.68),contact),wet);
   ink=glaze(ink,vec3(.55,.66,.74),(.068+.77*pow(glance,4.))*wet*(1.-.3*contact));
 }
-bend+=(1.-wet*.8)*vec3(soft(vAt.xz*2.3)-.5,0.,soft(vAt.zx*2.1+4.)-.5)*.5*(1.-smoothstep(40.,260.,length(vAt-cameraPosition)));
+bend+=dent*(1.-wet)+(1.-wet*.8)*(1.-.75*max(trod,laid))*vec3(soft(vAt.xz*2.3)-.5,0.,soft(vAt.zx*2.1+4.)-.5)*.5*(1.-smoothstep(40.,260.,length(vAt-cameraPosition)));
 `
 /** The same out to the edge of the near land, before the mountains, and finer again around the places in focus. */
 function nearLines(reach,focus){
@@ -362,6 +444,18 @@ function poolOf(sheets,sea,around,ground,reach){
   }
   return [...levels.values()].sort((a,b)=>b.size-a.size).find(l=>l.size>200)||null
 }
+/** The way most walls of a castle run, for the rows of its paving: [cos, sin] of the bearing, the same for walls at right angles. */
+export function layOf(sheets){
+  const turns=new Float64Array(90)
+  for(const {part,loose,n,at,normal} of sheets)if(part==='solid'&&!loose)for(let i=0;i<n;i+=3){
+    const k=i*3,x=normal[i*4],y=normal[i*4+1],z=normal[i*4+2]
+    if(Math.abs(y)>Math.hypot(x,z)*.1)continue
+    const a=[at[k+3]-at[k],at[k+4]-at[k+1],at[k+5]-at[k+2]],b=[at[k+6]-at[k],at[k+7]-at[k+1],at[k+8]-at[k+2]]
+    turns[(Math.round(Math.atan2(z,x)/rad)+360)%90]+=Math.hypot(a[1]*b[2]-a[2]*b[1],a[2]*b[0]-a[0]*b[2],a[0]*b[1]-a[1]*b[0])
+  }
+  const near=i=>turns[(i+89)%90]+2*turns[i]+turns[(i+1)%90],best=turns.reduce((top,_,i)=>near(i)>near(top)?i:top,0)*rad
+  return [Math.cos(best),Math.sin(best)]
+}
 /** beyond: what beyond() of beyond.js gives, or nothing. */
 export function castleStage(host,castle,buffer,{small=false,onPick,onMove,beyond=null,folk,raised}={}){
   const others=(beyond?.others||[]).map(o=>({...o,...raise(o.castle,o.buffer,{forest:true})})),away=beyond&&{...beyond,others},alps=beyond?.land
@@ -384,7 +478,7 @@ export function castleStage(host,castle,buffer,{small=false,onPick,onMove,beyond
   scene.fog=new T.FogExp2('#dfe3dd',hazy)
   const heights=new T.WebGLRenderTarget(MAP,MAP,{type:T.HalfFloatType,format:T.RedFormat,minFilter:T.LinearMipmapLinearFilter,magFilter:T.LinearFilter,generateMipmaps:true})
   const field=[...castle.field||[0,0,reach*2,reach*2]],feet=heights.clone(),still=new T.WebGLRenderTarget(4,4,{type:T.HalfFloatType,samples:small?0:4}),way=new T.Vector3(),colours=Object.fromEntries(['uHigh','uLow','uGlow','uCloud','uCloudShade'].map(n=>[n,{value:new T.Color()}])),light={...colours,uSun:{value:way},uStars:{value:0}}
-  const uniforms={...light,uHaze:{value:new T.Vector3()},uLamps:{value:0},uFeet:{value:feet.texture},uMirror:{value:still.texture},uStill:{value:new T.Vector4()},uHeights:{value:heights.texture},uField:{value:new T.Vector4(...field)},uAir:{value:1},...Object.fromEntries(Object.entries({...soil,...castle.soil}).map(([n,c])=>[n,{value:new T.Color(c)}])),uFields:{value:castle.fields??1},uAround:{value:around?SIDE:0},uPlan:{value:null},...castle.fade&&{uFade:{value:new T.Vector2(...castle.fade)}}}
+  const uniforms={...light,uHaze:{value:new T.Vector3()},uLamps:{value:0},uFeet:{value:feet.texture},uMirror:{value:still.texture},uStill:{value:new T.Vector4()},uHeights:{value:heights.texture},uField:{value:new T.Vector4(...field)},uAir:{value:1},uLay:{value:new T.Vector2(...layOf(sheets))},...Object.fromEntries(Object.entries({...soil,...castle.soil}).map(([n,c])=>[n,{value:new T.Color(c)}])),uFields:{value:castle.fields??1},uAround:{value:around?SIDE:0},uPlan:{value:null},...castle.fade&&{uFade:{value:new T.Vector2(...castle.fade)}}}
   const keep=[],own=x=>{keep.push(x);return x}
   if(around){const t=own(new T.CanvasTexture(plan(around,small?1024:2048)));t.anisotropy=8;uniforms.uPlan.value=t}
   if(alps){
@@ -718,7 +812,7 @@ bend+=up-vec3(0.,1.,0.);`,after:wave}))
   }
   return {
     join,
-    canvas,castle,look,setYear,setCut,select,names,setSun,setTime:id=>{setTime(id);ask()},get time(){return time},ask,paint,get chosen(){return chosen},get triangles(){return renderer.info.render.triangles},
+    canvas,renderer,castle,look,get sun(){return given},setYear,setCut,select,names,setSun,setTime:id=>{setTime(id);ask()},get time(){return time},ask,paint,get chosen(){return chosen},get triangles(){return renderer.info.render.triangles},
     /** Where a place is on the picture, or null behind the eye. */
     place(p){spot.set(...p).project(camera);return spot.z>1?null:[(spot.x+1)/2*host.clientWidth,(1-spot.y)/2*host.clientHeight,camera.position.distanceTo(new T.Vector3(...p))]},
     zoom(by){const v=camera.position.clone().sub(controls.target);v.setLength(Math.max(controls.minDistance,Math.min(controls.maxDistance,v.length()*by)));camera.position.copy(controls.target).add(v);controls.update();ask()},

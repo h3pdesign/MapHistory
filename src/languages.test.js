@@ -1,18 +1,43 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
-import {files,keyOf,rows,translatable} from '../scripts/languages.mjs'
+import {existsSync,readFileSync} from 'node:fs'
+import {datedText} from './i18n.js'
+import {areas,files,keyOf,reached,rows,translatable,waiting} from '../scripts/languages.mjs'
 
 test('each line of src/languages has four texts with the same values, and no text stands twice',()=>{
-  const seen=new Map()
-  for(const file of files())for(const row of rows(file)){
-    const [en]=row
-    assert.equal(row.length,4,file+': '+en)
-    assert.ok(row.every(text=>text.trim()),file+': '+en)
-    assert.ok(!seen.has(en),`${en}: in ${seen.get(en)} and ${file}`)
-    seen.set(en,file)
-    const holes=text=>(text.match(/\{\d*\}/g)||[]).length
-    for(const text of row)assert.equal(holes(text),holes(en),file+': '+text)
+  const check=(file,seen)=>{
+    for(const row of rows(file)){
+      const [en]=row
+      assert.equal(row.length,4,file+': '+en)
+      assert.ok(row.every(text=>text.trim()),file+': '+en)
+      assert.ok(!seen.has(en),`${en}: in ${seen.get(en)} and ${file}`)
+      seen.set(en,file)
+      const holes=text=>(text.match(/\{\d*\}/g)||[]).length
+      for(const text of row)assert.equal(holes(text),holes(en),file+': '+text)
+    }
   }
+  const common=new Map()
+  for(const file of files())check(file,common)
+  // Two pages may have the same text, but what all pages share is not repeated in one of them.
+  for(const area of areas())check(`pages/${area}.txt`,new Map(common))
+})
+test('a page with long texts of its own waits for them',()=>{
+  const code={'a.js':"import './b.js'\nimport {x} from './c/d.js'",'c/d.js':"export * from '../e.js'"}
+  assert.deepEqual([...reached('a.js',file=>code[file])],['a.js','b.js','c/d.js','e.js'])
+  const areasOf=module=>module==='c/page.js'?['c']:[]
+  assert.equal(waiting("import('./page.js');import('./other.js')",'c/index.js',areasOf).split('\n')[0],`$with(["c"],import('./page.js'));import('./other.js')`)
+  assert.equal(waiting("import('./other.js')",'c/index.js',areasOf),null)
+  for(const area of areas())assert.ok(['.js','/'].some(end=>existsSync(new URL(area+end,import.meta.url))),area+' is no page in src')
+  // What main.js imports at once opens before any page could wait.
+  const first=[...reached('main.js',file=>existsSync(new URL(file,import.meta.url))?readFileSync(new URL(file,import.meta.url),'utf8'):'')]
+  for(const area of areas())assert.ok(!first.some(file=>file===area+'.js'||file.startsWith(area+'/')),area+' is open from the start')
+})
+test('dates need no line of their own',()=>{
+  const list=text=>['fr','es','da'].map(language=>datedText(text,language))
+  assert.deepEqual(list('31 May and 1 June 1916'),['31 mai et 1er juin 1916','31 de mayo y 1 de junio de 1916','31. maj og 1. juni 1916'])
+  assert.deepEqual(list('September 490 BC'),['septembre 490 av. J.-C.','septiembre de 490 a. C.','september 490 f.Kr.'])
+  assert.deepEqual(list('7–8 February 1807'),['7–8 février 1807','7–8 de febrero de 1807','7.–8. februar 1807'])
+  assert.deepEqual(list('March on Rome'),[undefined,undefined,undefined])
 })
 test('the build leads every choice between English and German through the other languages',()=>{
   const line=(code,known=new Set)=>translatable(code,known)?.split('\n')[0]??code

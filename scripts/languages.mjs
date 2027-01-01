@@ -1,7 +1,8 @@
 // French, Spanish and Danish. Every text of the site is written in English and German where it is used. The build lets
 // the English one pass through src/i18n.js, which looks it up in src/languages/*.txt: English|French|Spanish|Danish.
 // A text that is not there yet stays English, so new texts need nothing but the usual two languages. See docs/languages.md.
-import {readFileSync,readdirSync} from 'node:fs'
+import {existsSync,readFileSync,readdirSync} from 'node:fs'
+import {fileURLToPath} from 'node:url'
 import {parseAst} from 'vite'
 
 export const others=['fr','es','da']
@@ -9,8 +10,10 @@ const folder=new URL('../src/languages/',import.meta.url)
 export const files=()=>readdirSync(folder).filter(file=>file.endsWith('.txt')).sort()
 /** The texts of one file: [English, French, Spanish, Danish]. # begins a remark, \\n stands for a new line. */
 export const rows=file=>readFileSync(new URL(file,folder),'utf8').split('\n').filter(line=>line&&!line.startsWith('#')).map(line=>line.split('|').map(text=>text.replaceAll('\\n','\n')))
-/** All texts: English → [French, Spanish, Danish]. A template such as `${n} castles` has the key "{} castles". */
-export const texts=()=>Object.fromEntries(files().flatMap(file=>rows(file).map(([en,...list])=>[en,list])))
+/** The long texts of one page or museum wait in pages/ until it opens: pages/lessons.txt for src/lessons.js and src/lessons/. */
+export const areas=()=>existsSync(new URL('pages/',folder))?readdirSync(new URL('pages/',folder),{recursive:true}).filter(file=>file.endsWith('.txt')).map(file=>file.slice(0,-4).replaceAll('\\','/')).sort():[]
+/** All texts of the given files: English → [French, Spanish, Danish]. A template such as `${n} castles` has the key "{} castles". */
+export const texts=(list=files())=>Object.fromEntries(list.flatMap(file=>rows(file).map(([en,...list])=>[en,list])))
 
 /** The key of a template literal: its fixed parts with {} for each value. */
 export const keyOf=parts=>parts.join('{}')
@@ -95,24 +98,59 @@ export function translatable(code,known){
   return out+code.slice(at)+"\n;import {say as $say,phrase as $phrase,placeOf as $place,column as $column} from '/src/i18n.js'\n"
 }
 
+const sources=fileURLToPath(new URL('../src/',import.meta.url)).replaceAll('\\','/')
+const inside=path=>path.replaceAll('\\','/').split('?')[0].slice(sources.length)
+/** The module itself and all that it imports at once, as paths below src. */
+export function reached(module,read,seen=new Set()){
+  if(seen.has(module))return seen
+  seen.add(module)
+  for(const [,path] of (read(module)||'').matchAll(/(?:\bfrom|\bimport)\s*['"](\.{1,2}\/[^'"]+\.js)['"]/g))reached(new URL(path,'file:///'+module).pathname.slice(1),read,seen)
+  return seen
+}
+/** The code with every import() of a page that has long texts waiting for them too. areasOf: module → its areas. */
+export function waiting(code,module,areasOf){
+  let out='',at=0
+  for(const found of code.matchAll(/\bimport\(\s*(['"])(\.{1,2}\/[^'"]+\.js)\1\s*\)/g)){
+    const own=areasOf(new URL(found[2],'file:///'+module).pathname.slice(1))
+    if(!own.length)continue
+    out+=code.slice(at,found.index)+`$with(${JSON.stringify(own)},${found[0]})`
+    at=found.index+found[0].length
+  }
+  return at?out+code.slice(at)+"\n;import {withPages as $with} from '/src/i18n.js'\n":null
+}
+
 export function languages({collect=!!process.env.COLLECT_TEXTS}={}){
-  let all,known
-  const read=()=>{all=texts();known=new Set(Object.keys(all).filter(key=>key.includes('{')))}
+  let pages,known,found
+  const read=()=>{
+    pages=areas()
+    known=new Set(Object.keys(texts([...files(),...pages.map(area=>`pages/${area}.txt`)])).filter(key=>key.includes('{')))
+    found=new Map()
+  }
+  const readModule=module=>{try{return readFileSync(sources+module,'utf8')}catch{return ''}}
+  const areasOf=module=>{
+    if(!found.has(module)){
+      const all=[...reached(module,readModule)]
+      found.set(module,pages.filter(area=>all.some(path=>path===area+'.js'||path.startsWith(area+'/'))))
+    }
+    return found.get(module)
+  }
   return {
     name:'languages',
     buildStart:read,
-    resolveId:id=>id.startsWith('virtual:texts-')?'\0'+id:undefined,
+    resolveId:id=>id==='virtual:texts'||id.startsWith('virtual:texts-')?'\0'+id:undefined,
     load(id){
-      const at=others.indexOf(id.split('\0virtual:texts-')[1])
+      if(!pages)read()
+      // For each language: the texts of all pages under "", and those of single ones by their name.
+      if(id==='\0virtual:texts')return 'export default {'+others.map(tongue=>`${tongue}:{${['',...pages].map(area=>`${JSON.stringify(area)}:()=>import('virtual:texts-${tongue}${area&&'/'+area}')`)}}`)+'}'
+      const [,tongue,area]=id.match(/^\0virtual:texts-(\w\w)\/?(.*)$/)||[],at=others.indexOf(tongue)
       if(at<0)return
-      if(!all)read()
-      const own=Object.fromEntries(Object.entries(all).map(([en,list])=>[en,list[at]]).filter(([en,text])=>text&&text!==en))
+      const own=Object.fromEntries(Object.entries(texts(area?[`pages/${area}.txt`]:files())).map(([en,list])=>[en,list[at]]).filter(([en,text])=>text&&text!==en))
       return 'export default JSON.parse('+JSON.stringify(JSON.stringify(own))+')'
     },
     transform(code,id){
       if(!/\/src\/[^?]+\.js$/.test(id)||/\/src\/(tv\/|i18n\.js)|\.test\.js$/.test(id))return
-      if(!all)read()
-      const out=translatable(code,collect?null:known)
+      if(!pages)read()
+      const own=translatable(code,collect?null:known),out=waiting(own??code,inside(id),areasOf)??own
       return out&&{code:out,map:null}
     }
   }

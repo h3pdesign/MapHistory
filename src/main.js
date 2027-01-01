@@ -2,10 +2,13 @@ import {stored} from './collectionSync.js'
 import {FINISHED,VISITED} from './keep.js'
 import {current,visit,sections} from './visits.js'
 import {favouriteButton} from './favourite.js'
+import {photoButton,takePhoto} from './photoButton.js'
+import {expectEye,eyeOpened,partEye} from './photoStage.js'
 import {settings as appSettings} from './appSettings.js'
 import {countries} from './countries/index.js'
 import {regions,sheetFile,smallFile,terrainFile,todayFile} from './regions.js'
 import {language,t,onLanguage,languageButton,translateTemplate,setLanguage,withTexts} from './i18n.js'
+import texts from 'virtual:texts'
 import {name as siteName,subtitle} from './name.js'
 import {musicButton} from './musicSwitch.js'
 import {resumeMusic,setScene} from './music.js'
@@ -562,7 +565,10 @@ function adopt(el,bar){
     setLink(links[id])
   })
   if(native)return el
-  if(el.id!=='start')favouriteButton(el.querySelector(bar),here)
+  if(el.id!=='start'){
+    favouriteButton(el.querySelector(bar),here)
+    photoButton(el.querySelector(bar))
+  }
   el.classList.add('tabbed')
   // Opening a view would otherwise put the focus ring on its first tab.
   el.tabIndex=-1
@@ -614,7 +620,10 @@ async function go(id,link=links[id],then,back=false){
   if(!then&&!(id===section&&link===links[id]&&steady.includes(id)))trail.leaving(true)
   if(!back)remember()
   closeHall()
-  const turn=++request,previous=section
+  const turn=++request,previous=section,[place,eye]=partEye(link)
+  link=place
+  // The view that a photo was taken from, see src/photoStage.js.
+  expectEye(eye)
   if(!steered)teller?.wander(id==='start')
   enter(id)
   setLink(link)
@@ -623,7 +632,10 @@ async function go(id,link=links[id],then,back=false){
   document.documentElement.classList.toggle('toStart',id==='start')
   try{
     await openers[id]?.(link,back)
-    if(turn===request)await then?.()
+    if(turn===request){
+      eyeOpened()
+      await then?.()
+    }
   }
   catch(e){
     notice(e.message,7000)
@@ -793,7 +805,7 @@ async function openRegion(region,how){
 }
 // The Mac app loads the regional maps behind the start page, because its toolbar names the region.
 const reporting=sectionOf(location.hash)==='report',first=!reporting&&sectionOf(location.hash)||'start'
-withTexts({fr:()=>import('virtual:texts-fr'),es:()=>import('virtual:texts-es'),da:()=>import('virtual:texts-da')}).then(()=>go(first,!reporting&&location.hash||links[first],()=>{})).finally(()=>{
+withTexts(texts).then(()=>go(first,!reporting&&location.hash||links[first],()=>{})).finally(()=>{
   document.documentElement.classList.add('ready')
   if(reporting)openLink(links.report)
   if(!start)setTimeout(()=>loadStart().catch(()=>{}),300)
@@ -810,6 +822,10 @@ if(native){
   window.mapAction=id=>{
     if(id==='library')return import('./library.js').then(m=>m.openLibrary(null,here()))
     if(id==='settings')return appSettings().showModal()
+    if(id==='photo'){
+      if(!takePhoto())notice(language==='de'?'Öffnen Sie zuerst einen Ort in 3D.':'Open a place in 3D first.')
+      return
+    }
     document.querySelector('#appSettings[open]')?.close()
     if(id==='back')return goBack()
     const target={start:'start',historyWorld:'history',forster:'expeditions',waterloo:'battles',researchView:'research',questionsView:'questions',genealogyView:'genealogy',artView:'art'}[id]

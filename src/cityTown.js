@@ -64,7 +64,7 @@ export function unpackTown(buffer,[since,years,steps,fine]=[1400,2,8,8]){
 
 // Open fields in long strips, as they were ploughed: every part of the land has its own direction, every strip its crop.
 // The graphics card draws them, so they are sharp at every distance and need no picture.
-const fields=`
+export const fields=`
   float luck(vec2 p){vec3 q=fract(vec3(p.xyx)*.1031);q+=dot(q,q.yzx+33.33);return fract((q.x+q.y)*q.z);}
   vec3 screen(vec3 c){return pow(c,vec3(2.2));}
   vec3 fields(vec2 p,float garden){
