@@ -1,12 +1,13 @@
-import {createElement,ArrowLeft,Box,Castle,History,LocateFixed,Map as Chart,Navigation,Pickaxe,Search,Swords} from 'lucide'
+import {createElement,ArrowLeft,Box,Castle,History,LocateFixed,Map as Chart,Navigation,Pickaxe,Route,Search,Swords} from 'lucide'
 import {language,onLanguage,languageButton} from './i18n.js'
 import {musicButton} from './musicSwitch.js'
 import {app} from './app.js'
 import {mapPicture,openMap} from './appleMap.js'
-import {around,castlePlaces,eventPlaces,onMap,placesNamed,reachFor,reaches,sitePlaces} from './nearData.js'
+import {around,onMap,placesNamed,reachFor,reaches} from './nearData.js'
+import {loadPlaces} from './places.js'
+import {links,openLink} from './links.js'
+import {planFrom} from './routes/plan.js'
 import {onScheme,shade} from './scheme.js'
-import {records} from './records.js'
-import {read} from './vectorMap.js'
 import {canLocate,openSettings,whereabouts} from './whereabouts.js'
 import {locate} from './files.js'
 import './near.css'
@@ -24,10 +25,6 @@ const make=(tag,name='',...parts)=>{
   return el
 }
 const button=(name,action,...parts)=>Object.assign(make('button',name,...parts),{type:'button',onclick:action})
-let places
-const load=()=>places??=Promise.all([read('castles/map'),read('megaliths/map'),read('megaliths/sites'),records()])
-  .then(([castles,best,list,events])=>[...castlePlaces(castles),...sitePlaces(best,list),...eventPlaces(events)]).catch(error=>{places=null;throw error})
-
 export function createNear(leave){
   const el=make('dialog')
   // The globe has a button with the id near.
@@ -64,7 +61,7 @@ export function createNear(leave){
   }
   async function ready(){
     if(all.length)return
-    all=await load()
+    all=await loadPlaces()
   }
   async function here(){
     const now=++turn
@@ -201,7 +198,8 @@ export function createNear(leave){
     filters.setAttribute('aria-label',t('Kinds of places','Arten von Orten'))
     result.replaceChildren(make('div','nearSide',make('h3','',spot.label?t('Around ','Rund um ')+of(spot.label):t('Around you','Rund um Sie')),onStreet&&street?street.el:dial(list),
       openMap?button('nearChart',()=>enlarge(list),createElement(Chart),t('Open the map','Karte öffnen')):!app&&button('nearChart',toStreet,createElement(Chart),onStreet?t('Hide the map','Karte ausblenden'):t('Show on OpenStreetMap','Auf OpenStreetMap zeigen')),
-      !app&&!onStreet&&make('p','nearSource',streetFailed?t('The map could not be loaded. Try again.','Die Karte konnte nicht geladen werden. Versuchen Sie es noch einmal.'):t('The map comes from the servers of OpenStreetMap, which then learn your internet address and the area.','Die Karte kommt von den Servern von OpenStreetMap. Sie erfahren dabei Ihre Internetadresse und die Gegend.')),wide),
+      !app&&!onStreet&&make('p','nearSource',streetFailed?t('The map could not be loaded. Try again.','Die Karte konnte nicht geladen werden. Versuchen Sie es noch einmal.'):t('The map comes from the servers of OpenStreetMap, which then learn your internet address and the area.','Die Karte kommt von den Servern von OpenStreetMap. Sie erfahren dabei Ihre Internetadresse und die Gegend.')),wide,
+      button('nearChart',()=>{planFrom(spot);openLink(links.routes)},createElement(Route),t('Plan a route from here','Von hier eine Route planen'))),
       make('div','nearMain',filters,list.length?make('ul','nearList',list.slice(0,shown).map(row)):make('p','nearNone',t('Nothing in this circle yet. Choose a wider one or another kind.','In diesem Umkreis ist noch nichts verzeichnet. Wählen Sie einen größeren oder eine andere Art.')),
         list.length>shown&&button('nearMore',()=>{shown+=60;render()},t('Show more','Mehr anzeigen')),
         make('p','nearNote',t('Distances run in a straight line. Events often stand in the middle of their town. Megaliths: © OpenStreetMap contributors, Wikidata, National Monuments Service, Historic England.','Entfernungen gelten für die Luftlinie. Ereignisse stehen oft in der Mitte ihres Ortes. Megalithen: © OpenStreetMap-Mitwirkende, Wikidata, National Monuments Service, Historic England.'))))

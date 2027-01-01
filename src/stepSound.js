@@ -25,16 +25,18 @@ export function stepSound({floor='stone',echo=.4}={}){
     for(let c=0;c<2;c++){const d=answer.getChannelData(c);let low=0;for(let i=0;i<d.length;i++){const k=i/d.length;low+=(.55-.4*k)*(Math.random()*2-1-low);d[i]=low*(1-k)**3*Math.min(1,i/audio.sampleRate/.012)}}
     room.buffer=answer;wet.gain.value=.55;out.room=room;room.connect(wet).connect(out)
   }
+  // An iPhone lets a page sound only from within a touch or a key, and a foot falls later than that.
+  const wake=()=>{if(!effects.on)return;if(!audio)open();if(audio&&audio.state!=='running')audio.resume().catch(()=>{})},touches=['pointerup','touchend','keydown']
+  for(const name of touches)document.addEventListener(name,wake,{capture:true,passive:true})
   return {
     step(fast){
       if(!effects.on)return
-      if(!audio)open();if(!audio)return
-      if(audio.state!=='running')audio.resume().catch(()=>{})
+      wake();if(!audio)return
       const n=Math.floor(Math.random()*4);let b=made.get(n)
       if(!b){const d=footfall(floor,n);b=audio.createBuffer(1,d.length,rate);b.getChannelData(0).set(d);made.set(n,b)}
       const source=audio.createBufferSource(),gain=audio.createGain();source.buffer=b;source.playbackRate.value=.93+Math.random()*.14;gain.gain.value=fast?.5:.3
       source.connect(gain);gain.connect(out);gain.connect(out.room);source.start()
     },
-    dispose(){forget();audio?.close().catch(()=>{});audio=null}
+    dispose(){forget();for(const name of touches)document.removeEventListener(name,wake,{capture:true});audio?.close().catch(()=>{});audio=null}
   }
 }

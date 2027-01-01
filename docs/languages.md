@@ -1,0 +1,21 @@
+# Languages
+
+Orbiseum is written in English and German. French, Spanish and Danish are added on top, from `src/languages/*.txt`.
+
+## New texts
+
+Write them in English and German as always. Nothing else is needed: a text without a translation shows in English to French, Spanish and Danish visitors, and nothing breaks. If you change an English text that is translated already, its line in `src/languages` no longer fits and the new English text shows until someone translates it.
+
+## How it works
+
+Each line of `src/languages/*.txt` holds `English|French|Spanish|Danish`. The English text is the key. A template such as `` `${n} castles` `` has the key `{} castles`; a translation that needs another order numbers the values, `{2}` before `{1}`. A word with two meanings gets a second line with the German one behind it, `Mercury@Merkur`. `#` begins a remark, `\n` stands for a new line.
+
+`scripts/languages.mjs` is a plugin of the build. It finds each choice between the two languages in `src`, such as `language==='de'?de:en`, `names[german]` or `row[language]`, and leads the result through `say()` in `src/i18n.js`, which looks it up. So no page has to know the other languages. In English and German `say()` returns at once.
+
+The plugin recognises `language`, `lang`, `german` and constants made from them. A comparison with `'en'` would give other languages the German text, so always ask for `'de'`.
+
+The browser loads only the texts of the language that was chosen. Apple TV, workers and tests know English and German only. Stories and museums are still read aloud in English.
+
+## Finding what is missing
+
+Start the site with `COLLECT_TEXTS=1 npm run dev` and define `globalThis.collectText=(text,parts)=>{…;return text}` before the page loads. It is called with every text shown without a translation, and with the fixed parts of a template.

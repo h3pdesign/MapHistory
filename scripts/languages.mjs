@@ -1,0 +1,119 @@
+// French, Spanish and Danish. Every text of the site is written in English and German where it is used. The build lets
+// the English one pass through src/i18n.js, which looks it up in src/languages/*.txt: English|French|Spanish|Danish.
+// A text that is not there yet stays English, so new texts need nothing but the usual two languages. See docs/languages.md.
+import {readFileSync,readdirSync} from 'node:fs'
+import {parseAst} from 'vite'
+
+export const others=['fr','es','da']
+const folder=new URL('../src/languages/',import.meta.url)
+export const files=()=>readdirSync(folder).filter(file=>file.endsWith('.txt')).sort()
+/** The texts of one file: [English, French, Spanish, Danish]. # begins a remark, \\n stands for a new line. */
+export const rows=file=>readFileSync(new URL(file,folder),'utf8').split('\n').filter(line=>line&&!line.startsWith('#')).map(line=>line.split('|').map(text=>text.replaceAll('\\n','\n')))
+/** All texts: English → [French, Spanish, Danish]. A template such as `${n} castles` has the key "{} castles". */
+export const texts=()=>Object.fromEntries(files().flatMap(file=>rows(file).map(([en,...list])=>[en,list])))
+
+/** The key of a template literal: its fixed parts with {} for each value. */
+export const keyOf=parts=>parts.join('{}')
+
+const nodesOf=node=>Object.entries(node).flatMap(([key,value])=>key==='parent'?[]:Array.isArray(value)?value:[value]).filter(value=>typeof value?.type==='string')
+const named=(node,...names)=>node?.type==='Identifier'&&names.includes(node.name)
+const plain=node=>{while(node?.type==='ParenthesizedExpression')node=node.expression;return node}
+const isText=(node,...list)=>node?.type==='Literal'&&list.includes(node.value)
+
+/**
+ * The code with every choice between English and German led through say(), and templates known to the texts through phrase().
+ * known: keys of templates to lead through, or null for all that hold letters, when texts are being collected.
+ */
+export function translatable(code,known){
+  if(!/\b(language|lang|german)\b/.test(code)&&!code.includes('`'))return null
+  const program=parseAst(code),edits=[],parents=new Map(),scopes=[],cached=new Set()
+  const add=(at,text,order=0)=>edits.push({at,text,order,n:edits.length})
+  const scopeOf=node=>{while(node&&!/Function|Program/.test(node.type))node=parents.get(node);return node}
+  const inScope=node=>scopes.some(s=>s.name===node.name&&s.scope.start<=node.start&&node.end<=s.scope.end)
+  /** Whether an expression says that the language is German, as true or as the place 1 in [English, German]. */
+  const german=node=>{
+    node=plain(node)
+    if(!node)return false
+    if(node.type==='Identifier')return node.name==='german'||inScope(node)
+    if(node.type==='BinaryExpression'&&/^===?$/.test(node.operator)&&isText(node.right,'de')){
+      const left=plain(node.left)
+      return named(left,'language','lang')||left.type==='CallExpression'&&!left.arguments.length&&named(left.callee,'language','lang')
+    }
+    if(node.type==='CallExpression')return named(node.callee,'Number')&&german(node.arguments[0])||!node.arguments.length&&named(node.callee,'german')
+    if(node.type==='ConditionalExpression')return german(node.test)&&[node.consequent,node.alternate].every(n=>n.type==='Literal'&&typeof n.value==='number')
+    return false
+  }
+  const all=[]
+  const visit=(node,parent)=>{parents.set(node,parent);all.push(node);for(const child of nodesOf(node))visit(child,node)}
+  visit(program,null)
+  for(const node of all){
+    if(node.type==='VariableDeclarator'&&node.id.type==='Identifier'&&node.init&&german(node.init))scopes.push({name:node.id.name,scope:scopeOf(node)})
+    // A store with a place for each language, such as lands[language]??=…, keeps its own places.
+    if(node.type==='AssignmentExpression'&&node.left.type==='MemberExpression'&&node.left.object.type==='Identifier')cached.add(node.left.object.name)
+  }
+  const wrap=(node,name,more='')=>{add(node.start,name+'(',0);add(node.end,more+')',1)}
+  const written=(node,parent)=>parent&&(
+    parent.type==='AssignmentExpression'&&parent.left===node||parent.type==='UpdateExpression'||
+    parent.type==='UnaryExpression'&&parent.operator==='delete'||parent.type==='CallExpression'&&parent.callee===node||
+    parent.type==='TaggedTemplateExpression'&&parent.tag===node||/Pattern|RestElement/.test(parent.type)||
+    /^For(In|Of)Statement$/.test(parent.type)&&parent.left===node)
+  for(const node of all){
+    let parent=parents.get(node)
+    if(node.type==='TemplateLiteral'&&parent.type!=='TaggedTemplateExpression'&&node.expressions.length){
+      const key=keyOf(node.quasis.map(q=>q.value.cooked))
+      if(known?known.has(key):/\p{L}{2}/u.test(key.replace(/<[^>]*>?/g,'')))add(node.start,'$phrase',2)
+    }else if(node.type==='ConditionalExpression'&&german(node.test)&&!german(node)){
+      const [yes,no]=[node.consequent,node.alternate]
+      if(isText(yes,'de','de-DE')&&isText(no,'en','en-GB','en-US')){
+        // The language of numbers and dates. Elsewhere these are keys.
+        if(parent.type==='ArrayExpression')parent=parents.get(parent)
+        if(parent.type==='CallExpression'&&/^toLocale/.test(parent.callee.property?.name)||parent.type==='NewExpression'&&parent.callee.object?.name==='Intl')wrap(node,'$place')
+      }else wrap(node,'$say',yes.type==='Identifier'||isText(yes,yes.value)&&typeof yes.value==='string'&&yes.value.length<30?','+code.slice(yes.start,yes.end):'')
+    }else if(node.type==='CallExpression'&&node.arguments.length===2&&isText(node.arguments[0],'en')&&isText(node.arguments[1],'de')){
+      // t('en','de') is how some pages ask for the language of numbers.
+      wrap(node,'$place')
+    }else if(node.type==='LogicalExpression'&&node.operator!=='&&'){
+      const left=plain(node.left)
+      if(left.type==='LogicalExpression'&&left.operator==='&&'&&german(left.left))wrap(node,'$say')
+    }else if(node.type==='MemberExpression'&&node.computed){
+      const byName=named(node.property,'language')&&!cached.has(node.object.name)
+      if(!byName&&!german(node.property))continue
+      // a?.[i] is wrapped as a whole. In the middle of such a chain it has to stay as it is.
+      const whole=parent.type==='ChainExpression'?parent:node
+      if(written(whole,parents.get(whole)))continue
+      let up=parent,below=node
+      while(up&&(up.type==='MemberExpression'&&up.object===below||up.type==='CallExpression'&&up.callee===below)){below=up;up=parents.get(up)}
+      if(byName)wrap(node.property,'$column')
+      if(whole!==node||up?.type!=='ChainExpression')wrap(whole,'$say')
+    }
+  }
+  if(!edits.length)return null
+  // At the same place a bracket closes before the next one opens, and the outer one opens first.
+  edits.sort((a,b)=>a.at-b.at||(a.order===1?0:1)-(b.order===1?0:1)||a.n-b.n)
+  let out='',at=0
+  for(const edit of edits){out+=code.slice(at,edit.at)+edit.text;at=edit.at}
+  return out+code.slice(at)+"\n;import {say as $say,phrase as $phrase,placeOf as $place,column as $column} from '/src/i18n.js'\n"
+}
+
+export function languages({collect=!!process.env.COLLECT_TEXTS}={}){
+  let all,known
+  const read=()=>{all=texts();known=new Set(Object.keys(all).filter(key=>key.includes('{')))}
+  return {
+    name:'languages',
+    buildStart:read,
+    resolveId:id=>id.startsWith('virtual:texts-')?'\0'+id:undefined,
+    load(id){
+      const at=others.indexOf(id.split('\0virtual:texts-')[1])
+      if(at<0)return
+      if(!all)read()
+      const own=Object.fromEntries(Object.entries(all).map(([en,list])=>[en,list[at]]).filter(([en,text])=>text&&text!==en))
+      return 'export default JSON.parse('+JSON.stringify(JSON.stringify(own))+')'
+    },
+    transform(code,id){
+      if(!/\/src\/[^?]+\.js$/.test(id)||/\/src\/(tv\/|i18n\.js)|\.test\.js$/.test(id))return
+      if(!all)read()
+      const out=translatable(code,collect?null:known)
+      return out&&{code:out,map:null}
+    }
+  }
+}

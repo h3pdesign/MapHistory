@@ -1,0 +1,299 @@
+# French, Spanish and Danish for the globe, its journeys, the old maps and the family trees: English|French|Spanish|Danish.
+Back to terrain|Retour au relief|Volver al relieve|Tilbage til terrænet
+Voyage atlas|Atlas des voyages|Atlas de los viajes|Rejseatlas
+World map|Carte du monde|Mapa del mundo|Verdenskort
+3D globe|Globe en 3D|Globo en 3D|3D-globus
+Loading voyage atlas …|Chargement de l’atlas des voyages …|Cargando el atlas de los viajes …|Henter rejseatlas …
+Journey map. Move with arrow keys and zoom with plus or minus.|Carte du voyage. Déplacez-la avec les flèches, zoomez avec plus ou moins.|Mapa del viaje. Muévelo con las flechas y haz zum con más o menos.|Rejsekort. Flyt med piletasterne, og zoom med plus eller minus.
+Play journey|Lancer le voyage|Reproducir el viaje|Afspil rejsen
+Set north up|Nord en haut|Norte arriba|Nord opad
+Close entry|Fermer la fiche|Cerrar la ficha|Luk opslaget
+· Natural Earth · Approximate routes|· Natural Earth · Itinéraires approximatifs|· Natural Earth · Rutas aproximadas|· Natural Earth · Omtrentlige ruter
+Journey timeline|Chronologie du voyage|Cronología del viaje|Rejsens tidslinje
+Travelled|Parcouru|Recorrido|Tilbagelagt
+Route ahead|Reste du trajet|Ruta pendiente|Ruten forude
+Each leg takes the same time in the animation. Positions and distances follow the approximate route. Dates refer to the stops.|Chaque étape dure autant dans l’animation. Positions et distances suivent l’itinéraire approximatif. Les dates se rapportent aux escales.|Cada etapa dura lo mismo en la animación. Posiciones y distancias siguen la ruta aproximada. Las fechas se refieren a las escalas.|Hver etape varer lige længe i animationen. Positioner og afstande følger den omtrentlige rute. Datoerne gælder stoppestederne.
+Cook’s voyages|Voyages de Cook|Viajes de Cook|Cooks rejser
+All three|Les trois|Los tres|Alle tre
+Forster’s other journeys|Autres voyages de Forster|Otros viajes de Forster|Forsters andre rejser
+Stops|Étapes|Escalas|Stoppesteder
+Previous stop|Étape précédente|Escala anterior|Forrige stop
+Choose a stop|Choisir une étape|Elegir una escala|Vælg et stop
+Next stop|Étape suivante|Escala siguiente|Næste stop
+Sources and accuracy|Sources et précision|Fuentes y exactitud|Kilder og nøjagtighed
+Charts reflect their own period. Borders and coastlines vary between journeys.|Les cartes reflètent leur époque. Frontières et côtes varient d’un voyage à l’autre.|Las cartas reflejan su época. Fronteras y costas varían de un viaje a otro.|Kortene afspejler deres egen tid. Grænser og kyster skifter fra rejse til rejse.
+Modern elevations from|Altitudes actuelles d’après|Altitudes actuales según|Nutidens højder fra
+(Tozer et al., 2019). At 0× only the map texture is visible.|(Tozer et al., 2019). À 0×, seule l’image de la carte est visible.|(Tozer et al., 2019). Con 0× solo se ve la imagen del mapa.|(Tozer et al., 2019). Ved 0× ses kun kortbilledet.
+Georg Forster joined only the second voyage. The routes follow the lead ship. After Cook’s death on 14 February 1779, Charles Clerke and later John Gore led the third expedition.|Georg Forster n’a participé qu’au deuxième voyage. Les itinéraires suivent le navire de tête. Après la mort de Cook le 14 février 1779, Charles Clerke puis John Gore dirigèrent la troisième expédition.|Georg Forster solo participó en el segundo viaje. Las rutas siguen al barco principal. Tras la muerte de Cook el 14 de febrero de 1779, Charles Clerke y después John Gore dirigieron la tercera expedición.|Georg Forster var kun med på den anden rejse. Ruterne følger det førende skib. Efter Cooks død den 14. februar 1779 ledede Charles Clerke og siden John Gore den tredje ekspedition.
+The music is optional accompaniment. No connection to the ships is documented. The music button shows title and source.|La musique est un accompagnement facultatif. Aucun lien avec les navires n’est attesté. Le bouton de musique indique le titre et la source.|La música es un acompañamiento opcional. No hay relación documentada con los barcos. El botón de música muestra título y fuente.|Musikken er et frivilligt akkompagnement. Der er ingen kendt forbindelse til skibene. Musikknappen viser titel og kilde.
+Lines connect selected stops. The routes between them are estimates. Points also mark sightings and positions at sea. Historic coastlines can differ from modern ones.|Les lignes relient des étapes choisies. Les trajets entre elles sont estimés. Les points indiquent aussi des observations et des positions en mer. Les côtes d’autrefois peuvent différer de celles d’aujourd’hui.|Las líneas unen escalas elegidas. Las rutas entre ellas son estimaciones. Los puntos también marcan avistamientos y posiciones en el mar. Las costas de entonces pueden diferir de las actuales.|Linjerne forbinder udvalgte stop. Ruterne imellem er skøn. Punkterne viser også observationer og positioner til søs. Datidens kyster kan afvige fra nutidens.
+First voyage|Premier voyage|Primer viaje|Første rejse
+Second voyage|Deuxième voyage|Segundo viaje|Anden rejse
+Third voyage|Troisième voyage|Tercer viaje|Tredje rejse
+ship’s journal catalogue|catalogue des journaux de bord|catálogo de los diarios de a bordo|katalog over skibsjournaler
+· Relief and land at 1:50 million|· Relief et terres au 1:50 millions|· Relieve y tierras a 1:50 millones|· Relief og land i 1:50 mio.
+Export GeoJSON|Exporter en GeoJSON|Exportar GeoJSON|Eksportér GeoJSON
+Base map|Fond de carte|Mapa base|Baggrundskort
+Historical map|Carte ancienne|Mapa histórico|Historisk kort
+Source ↗︎|Source ↗︎|Fuente ↗︎|Kilde ↗︎
+Tilt|Inclinaison|Inclinación|Hældning
+Only the vector map is available.|Seule la carte vectorielle est disponible.|Solo está disponible el mapa vectorial.|Kun vektorkortet er tilgængeligt.
+Choose journey|Choisir un voyage|Elegir viaje|Vælg rejse
+Speed|Vitesse|Velocidad|Hastighed
+Follow position|Suivre la position|Seguir la posición|Følg positionen
+Return to atlas|Retour à l’atlas|Volver al atlas|Tilbage til atlasset
+Map colours|Couleurs de la carte|Colores del mapa|Kortets farver
+Original colours|Couleurs d’origine|Colores originales|Oprindelige farver
+Green|Vert|Verde|Grøn
+Blue|Bleu|Azul|Blå
+Grey|Gris|Gris|Grå
+Ice|Glace|Hielo|Is
+Sea ice and ice shelves of both poles|Banquise et plateformes de glace des deux pôles|Hielo marino y plataformas de hielo de ambos polos|Havis og ishylder ved begge poler
+Sea ice, summer|Banquise, été|Hielo marino, verano|Havis, sommer
+Sea ice, winter|Banquise, hiver|Hielo marino, invierno|Havis, vinter
+Ice shelf|Plateforme de glace|Plataforma de hielo|Ishylde
+Front to the sea|Front côté mer|Frente hacia el mar|Kant mod havet
+Lifts off the ground|Se détache du sol|Se separa del suelo|Slipper bunden
+Broken off|Détachée|Desprendida|Brækket af
+Size of ships and stops|Taille des navires et des étapes|Tamaño de barcos y escalas|Størrelse på skibe og stop
+Look of the ships|Aspect des navires|Aspecto de los barcos|Skibenes udseende
+Ships and ice|Navires et glace|Barcos y hielo|Skibe og is
+Region of stop|Région de l’étape|Región de la escala|Stoppets region
+Sea|Mer|Mar|Hav
+River|Fleuve|Río|Flod
+Land|Terre|Tierra|Land
+Polar|Polaire|Polar|Polar
+Air|Air|Aire|Luft
+Journey type|Type de voyage|Tipo de viaje|Rejsetype
+Show on map|Afficher sur la carte|Mostrar en el mapa|Vis på kortet
+Person, ship, place or year|Personne, navire, lieu ou année|Persona, barco, lugar o año|Person, skib, sted eller år
+Period of departure|Période de départ|Época de partida|Afrejseperiode
+Show all on map|Tout afficher sur la carte|Mostrar todo en el mapa|Vis alle på kortet
+Select results|Sélectionner les résultats|Seleccionar los resultados|Vælg resultaterne
+Clear selection|Effacer la sélection|Borrar la selección|Ryd valget
+By departure year. Regions match stops in approximate areas. Routes are schematic.|Selon l’année de départ. Les régions correspondent à des zones approximatives. Les itinéraires sont schématiques.|Por año de partida. Las regiones corresponden a zonas aproximadas. Las rutas son esquemáticas.|Efter afrejseår. Regionerne dækker omtrentlige områder. Ruterne er skematiske.
+Choose expeditions|Choisir des expéditions|Elegir expediciones|Vælg ekspeditioner
+Overview of the leaders|Aperçu des chefs d’expédition|Resumen de los jefes|Oversigt over lederne
+All maps of the visible years|Toutes les cartes des années visibles|Todos los mapas de los años visibles|Alle kort for de viste år
+6500 BCE to today · Malta|De 6500 av. J.-C. à nos jours · Malte|6500 a. C. hasta hoy · Malta|6500 f.Kr. til i dag · Malta
+8500 BCE–1613 · Technology of the civilisations|8500 av. J.-C.–1613 · Techniques des civilisations|8500 a. C.–1613 · Técnica de las civilizaciones|8500 f.Kr.–1613 · Civilisationernes teknik
+Ancient Egypt|Égypte ancienne|Antiguo Egipto|Oldtidens Egypten
+Megalithic sites worldwide|Sites mégalithiques du monde entier|Sitios megalíticos del mundo|Megalitanlæg i hele verden
+3000–1100 BCE · Minoan world|3000–1100 av. J.-C. · Monde minoen|3000–1100 a. C. · Mundo minoico|3000–1100 f.Kr. · Den minoiske verden
+1950–700 BCE · Hittite Empire|1950–700 av. J.-C. · Empire hittite|1950–700 a. C. · Imperio hitita|1950–700 f.Kr. · Hittitterriget
+1100–146 BCE · Phoenicians, Greeks and Carthage|1100–146 av. J.-C. · Phéniciens, Grecs et Carthage|1100–146 a. C. · Fenicios, griegos y Cartago|1100–146 f.Kr. · Fønikere, grækere og Karthago
+1100–30 BCE · Greek world|1100–30 av. J.-C. · Monde grec|1100–30 a. C. · Mundo griego|1100–30 f.Kr. · Den græske verden
+800 BCE–today · Africa|De 800 av. J.-C. à nos jours · Afrique|800 a. C.–hoy · África|800 f.Kr.–i dag · Afrika
+550–30 BCE · Persia, Alexander and his successors|550–30 av. J.-C. · La Perse, Alexandre et ses successeurs|550–30 a. C. · Persia, Alejandro y sus sucesores|550–30 f.Kr. · Persien, Alexander og hans efterfølgere
+700 BCE–1925 · Persian empires|700 av. J.-C.–1925 · Empires perses|700 a. C.–1925 · Imperios persas|700 f.Kr.–1925 · Persiske riger
+431–404 BCE · Peloponnesian War|431–404 av. J.-C. · Guerre du Péloponnèse|431–404 a. C. · Guerra del Peloponeso|431–404 f.Kr. · Den Peloponnesiske Krig
+550 BCE–565 CE · Greek and Roman historians|550 av. J.-C.–565 apr. J.-C. · Historiens grecs et romains|550 a. C.–565 d. C. · Historiadores griegos y romanos|550 f.Kr.–565 e.Kr. · Græske og romerske historieskrivere
+2600 BCE–1707 · India|2600 av. J.-C.–1707 · Inde|2600 a. C.–1707 · India|2600 f.Kr.–1707 · Indien
+312–63 BCE · Seleucid Empire|312–63 av. J.-C. · Empire séleucide|312–63 a. C. · Imperio seléucida|312–63 f.Kr. · Seleukideriget
+Ancient China · Han Empire|Chine ancienne · Empire Han|China antigua · Imperio Han|Oldtidens Kina · Hanriget
+656 BCE–1644 · Great Wall of China|656 av. J.-C.–1644 · Grande Muraille de Chine|656 a. C.–1644 · Gran Muralla china|656 f.Kr.–1644 · Den Kinesiske Mur
+200 · Roman Empire|200 · Empire romain|200 · Imperio romano|200 · Romerriget
+375–568 · Migrations|375–568 · Grandes migrations|375–568 · Grandes migraciones|375–568 · Folkevandringerne
+526–562 · Struggle for Rome|526–562 · Lutte pour Rome|526–562 · Lucha por Roma|526–562 · Kampen om Rom
+30–1054 · Establishing of Christianity|30–1054 · Naissance et essor du christianisme|30–1054 · Expansión del cristianismo|30–1054 · Kristendommens udbredelse
+330–1453 · Byzantine Empire|330–1453 · Empire byzantin|330–1453 · Imperio bizantino|330–1453 · Det Byzantinske Rige
+622–1258 · The Caliphates|622–1258 · Les califats|622–1258 · Los califatos|622–1258 · Kalifaterne
+843 to today · Germany and the Holy Roman Empire|De 843 à nos jours · L’Allemagne et le Saint-Empire|843 hasta hoy · Alemania y el Sacro Imperio|843 til i dag · Tyskland og Det Tysk-Romerske Rige
+Danish history · Denmark through the ages|Histoire danoise · Le Danemark à travers les âges|Historia danesa · Dinamarca a través de los siglos|Danmarkshistorie · Danmark gennem tiderne
+750–1100 · Viking Age|750–1100 · Âge des Vikings|750–1100 · Era vikinga|750–1100 · Vikingetiden
+French history · France through the ages|Histoire de France · La France à travers les âges|Historia francesa · Francia a través de los siglos|Fransk historie · Frankrig gennem tiderne
+870 to 1450 · Vikings settle Iceland and Greenland|870 à 1450 · Les Vikings s’installent en Islande et au Groenland|870 a 1450 · Los vikingos colonizan Islandia y Groenlandia|870 til 1450 · Vikinger bosætter sig på Island og Grønland
+Norse sagas · heroes, kings and Icelanders|Sagas nordiques · héros, rois et Islandais|Sagas nórdicas · héroes, reyes e islandeses|Norrøne sagaer · helte, konger og islændinge
+799–1204 · Normandy and the Norman Conquest|799–1204 · La Normandie et la conquête normande|799–1204 · Normandía y la conquista normanda|799–1204 · Normandiet og den normanniske erobring
+999–1250 · Normans in Sicily and southern Italy|999–1250 · Les Normands en Sicile et en Italie du Sud|999–1250 · Normandos en Sicilia y el sur de Italia|999–1250 · Normannerne på Sicilien og i Syditalien
+1095–1522 · Crusades|1095–1522 · Croisades|1095–1522 · Cruzadas|1095–1522 · Korstogene
+1119–1319 · Knights Templar|1119–1319 · Templiers|1119–1319 · Templarios|1119–1319 · Tempelridderne
+270 to today · Christian monastic orders|De 270 à nos jours · Ordres monastiques chrétiens|270 hasta hoy · Órdenes monásticas cristianas|270 til i dag · Kristne munkeordener
+1162–1758 · Mongols, Timur and the Silk Road|1162–1758 · Mongols, Tamerlan et route de la soie|1162–1758 · Mongoles, Tamerlán y la Ruta de la Seda|1162–1758 · Mongolerne, Timur og Silkevejen
+50–today · Khmer Empire and Thailand|De 50 à nos jours · Empire khmer et Thaïlande|50–hoy · Imperio jemer y Tailandia|50–i dag · Khmerriget og Thailand
+1135–1550 · Gothic cathedrals|1135–1550 · Cathédrales gothiques|1135–1550 · Catedrales góticas|1135–1550 · Gotiske katedraler
+British and Scottish history · Britain through the ages|Histoire britannique et écossaise · La Grande-Bretagne à travers les âges|Historia británica y escocesa · Gran Bretaña a través de los siglos|Britisk og skotsk historie · Storbritannien gennem tiderne
+1200 to today · Easter Island|De 1200 à nos jours · Île de Pâques|1200 hasta hoy · Isla de Pascua|1200 til i dag · Påskeøen
+1337–1453 · Hundred Years’ War|1337–1453 · Guerre de Cent Ans|1337–1453 · Guerra de los Cien Años|1337–1453 · Hundredårskrigen
+1143–1669 · Hanseatic League|1143–1669 · Ligue hanséatique|1143–1669 · Liga Hanseática|1143–1669 · Hansestæderne
+860 to today · Castles and palaces|De 860 à nos jours · Châteaux et palais|860 hasta hoy · Castillos y palacios|860 til i dag · Borge og slotte
+1400 · Medieval Europe|1400 · Europe médiévale|1400 · Europa medieval|1400 · Middelalderens Europa
+Korean history · Korea through the ages|Histoire coréenne · La Corée à travers les âges|Historia coreana · Corea a través de los siglos|Koreansk historie · Korea gennem tiderne
+1455–1487 · Wars of the Roses|1455–1487 · Guerre des Deux-Roses|1455–1487 · Guerra de las Dos Rosas|1455–1487 · Rosekrigene
+697–1797 · Republic of Venice|697–1797 · République de Venise|697–1797 · República de Venecia|697–1797 · Republikken Venedig
+1519 · Aztec Empire|1519 · Empire aztèque|1519 · Imperio azteca|1519 · Aztekerriget
+1530 · Inca Empire|1530 · Empire inca|1530 · Imperio inca|1530 · Inkariget
+Shoguns and samurai · 1185 to 1868|Shoguns et samouraïs · 1185 à 1868|Sogunes y samuráis · 1185 a 1868|Shoguner og samuraier · 1185 til 1868
+Japanese history · Japan through the ages|Histoire japonaise · Le Japon à travers les âges|Historia japonesa · Japón a través de los siglos|Japansk historie · Japan gennem tiderne
+1020–1918 · Habsburg Empire|1020–1918 · Empire des Habsbourg|1020–1918 · Imperio de los Habsburgo|1020–1918 · Habsburgerriget
+1415–today · European colonies|De 1415 à nos jours · Colonies européennes|1415–hoy · Colonias europeas|1415–i dag · Europæiske kolonier
+1299–1699 · Ottoman Empire|1299–1699 · Empire ottoman|1299–1699 · Imperio otomano|1299–1699 · Det Osmanniske Rige
+1415–1800 · Spanish, Portuguese and Dutch expansion|1415–1800 · Expansion espagnole, portugaise et néerlandaise|1415–1800 · Expansión española, portuguesa y neerlandesa|1415–1800 · Spansk, portugisisk og nederlandsk ekspansion
+1494 · Renaissance Europe|1494 · Europe de la Renaissance|1494 · Europa del Renacimiento|1494 · Renæssancens Europa
+1452–1519 · Leonardo da Vinci|1452–1519 · Léonard de Vinci|1452–1519 · Leonardo da Vinci|1452–1519 · Leonardo da Vinci
+History of Switzerland · Confederation to today|Histoire de la Suisse · De la Confédération à nos jours|Historia de Suiza · De la Confederación a hoy|Schweiz’ historie · Edsforbundet til i dag
+1524–1526 · Peasants’ War|1524–1526 · Guerre des Paysans|1524–1526 · Guerra de los campesinos|1524–1526 · Bondekrigen
+1462–1917 · Russian Empire|1462–1917 · Empire russe|1462–1917 · Imperio ruso|1462–1917 · Det Russiske Rige
+1517–1618 · Reformation|1517–1618 · Réforme|1517–1618 · Reforma|1517–1618 · Reformationen
+1600–1874 · East India Company|1600–1874 · Compagnie des Indes orientales|1600–1874 · Compañía de las Indias Orientales|1600–1874 · Det Ostindiske Kompagni
+1497–today · British expansion overseas|De 1497 à nos jours · Expansion britannique outre-mer|1497–hoy · Expansión británica de ultramar|1497–i dag · Britisk ekspansion oversøisk
+1618–1648 · Thirty Years’ War|1618–1648 · Guerre de Trente Ans|1618–1648 · Guerra de los Treinta Años|1618–1648 · Trediveårskrigen
+1637–1660 · British Civil Wars|1637–1660 · Guerres civiles britanniques|1637–1660 · Guerras civiles británicas|1637–1660 · De britiske borgerkrige
+1643–1715 · Louis XIV|1643–1715 · Louis XIV|1643–1715 · Luis XIV|1643–1715 · Ludvig 14.
+History of the Netherlands · Republic to today|Histoire des Pays-Bas · De la République à nos jours|Historia de los Países Bajos · De la República a hoy|Nederlandenes historie · Republikken til i dag
+1563–1679 · Danish–Swedish wars and Gøngehøvdingen|1563–1679 · Guerres dano-suédoises et Gøngehøvdingen|1563–1679 · Guerras entre Dinamarca y Suecia y Gøngehøvdingen|1563–1679 · Svenskekrigene og Gøngehøvdingen
+1700–1721 · Great Northern War|1700–1721 · Grande guerre du Nord|1700–1721 · Gran Guerra del Norte|1700–1721 · Store Nordiske Krig
+1523–1830 · Pirates of the Caribbean|1523–1830 · Pirates des Caraïbes|1523–1830 · Piratas del Caribe|1523–1830 · Caribiens pirater
+1226–1947 · Prussia|1226–1947 · Prusse|1226–1947 · Prusia|1226–1947 · Preussen
+Ice Age–today · Native peoples of North America|De l’âge glaciaire à nos jours · Peuples autochtones d’Amérique du Nord|Glaciación–hoy · Pueblos originarios de América del Norte|Istiden–i dag · Nordamerikas oprindelige folk
+1616 to today · Danish and Brandenburg colonies|De 1616 à nos jours · Colonies danoises et brandebourgeoises|1616 hasta hoy · Colonias danesas y brandeburguesas|1616 til i dag · Danske og brandenburgske kolonier
+1753–1763 · Seven Years’ War|1753–1763 · Guerre de Sept Ans|1753–1763 · Guerra de los Siete Años|1753–1763 · Syvårskrigen
+Finding the longitude · 150 BCE to today|À la recherche de la longitude · de 150 av. J.-C. à nos jours|En busca de la longitud · 150 a. C. hasta hoy|Jagten på længdegraden · 150 f.Kr. til i dag
+1764–today · States of South Asia|De 1764 à nos jours · États d’Asie du Sud|1764–hoy · Estados del sur de Asia|1764–i dag · Sydasiens stater
+1050 to today · Tahiti|De 1050 à nos jours · Tahiti|1050 hasta hoy · Tahití|1050 til i dag · Tahiti
+1775–1783 · American War of Independence|1775–1783 · Guerre d’indépendance américaine|1775–1783 · Guerra de Independencia de los Estados Unidos|1775–1783 · Den Amerikanske Uafhængighedskrig
+1687–1804 · The Enlightenment|1687–1804 · Les Lumières|1687–1804 · La Ilustración|1687–1804 · Oplysningstiden
+1789–1799 · French Revolution|1789–1799 · Révolution française|1789–1799 · Revolución francesa|1789–1799 · Den Franske Revolution
+1749–1832 · Goethe, Schiller and their circle|1749–1832 · Goethe, Schiller et leur cercle|1749–1832 · Goethe, Schiller y su círculo|1749–1832 · Goethe, Schiller og deres kreds
+1200 to today · Hawaii|De 1200 à nos jours · Hawaï|1200 hasta hoy · Hawái|1200 til i dag · Hawaii
+History of the USA · colonies to today|Histoire des États-Unis · des colonies à nos jours|Historia de los Estados Unidos · de las colonias a hoy|USA’s historie · kolonierne til i dag
+1776–1830 · South American independence|1776–1830 · Indépendances sud-américaines|1776–1830 · Independencia de América del Sur|1776–1830 · Sydamerikas uafhængighed
+1800–1815 · Napoleonic Europe|1800–1815 · Europe napoléonienne|1800–1815 · Europa napoleónica|1800–1815 · Napoleonstidens Europa
+1502 to today · St Helena and Napoleon’s exile|De 1502 à nos jours · Sainte-Hélène et l’exil de Napoléon|1502 hasta hoy · Santa Elena y el exilio de Napoleón|1502 til i dag · Sankt Helena og Napoleons eksil
+1861–1865 · American Civil War|1861–1865 · Guerre de Sécession|1861–1865 · Guerra de Secesión|1861–1865 · Den Amerikanske Borgerkrig
+World trade · 3000 BCE to today|Commerce mondial · de 3000 av. J.-C. à nos jours|Comercio mundial · 3000 a. C. hasta hoy|Verdenshandel · 3000 f.Kr. til i dag
+1000–today · Canada|De 1000 à nos jours · Canada|1000–hoy · Canadá|1000–i dag · Canada
+1800–1945 · German inventors|1800–1945 · Inventeurs allemands|1800–1945 · Inventores alemanes|1800–1945 · Tyske opfindere
+1550–today · The Arctic|De 1550 à nos jours · L’Arctique|1550–hoy · El Ártico|1550–i dag · Arktis
+History of Australia · Ice Age to today|Histoire de l’Australie · de l’âge glaciaire à nos jours|Historia de Australia · de la glaciación a hoy|Australiens historie · istiden til i dag
+1772–today · Antarctica|De 1772 à nos jours · Antarctique|1772–hoy · Antártida|1772–i dag · Antarktis
+Famous ocean liners · 1838 to today|Paquebots célèbres · de 1838 à nos jours|Transatlánticos famosos · 1838 hasta hoy|Berømte oceandampere · 1838 til i dag
+U-boats · in both World Wars|Sous-marins allemands · dans les deux guerres mondiales|Submarinos alemanes · en ambas guerras mundiales|Ubåde · i begge verdenskrige
+1914 · First World War|1914 · Première Guerre mondiale|1914 · Primera Guerra Mundial|1914 · Første Verdenskrig
+1918 to today · Modern Middle East|De 1918 à nos jours · Moyen-Orient moderne|1918 hasta hoy · Oriente Medio moderno|1918 til i dag · Det moderne Mellemøsten
+Zeppelins and airships · 1900 to 1940|Zeppelins et dirigeables · 1900 à 1940|Zepelines y dirigibles · 1900 a 1940|Zeppelinere og luftskibe · 1900 til 1940
+1839–today · Modern China|De 1839 à nos jours · Chine moderne|1839–hoy · China moderna|1839–i dag · Det moderne Kina
+Early aviation · first flights to 1939|Débuts de l’aviation · des premiers vols à 1939|Inicios de la aviación · de los primeros vuelos a 1939|Flyvningens begyndelse · første flyvninger til 1939
+1917–1991 · National Socialism and Communism|1917–1991 · National-socialisme et communisme|1917–1991 · Nacionalsocialismo y comunismo|1917–1991 · Nationalsocialisme og kommunisme
+1939 · Second World War|1939 · Seconde Guerre mondiale|1939 · Segunda Guerra Mundial|1939 · Anden Verdenskrig
+1940–1945 · Bombing of Germany|1940–1945 · Bombardements de l’Allemagne|1940–1945 · Bombardeo de Alemania|1940–1945 · Bombningen af Tyskland
+1945–1991 · Cold War|1945–1991 · Guerre froide|1945–1991 · Guerra Fría|1945–1991 · Den Kolde Krig
+1945–1975 · Vietnam War|1945–1975 · Guerre du Vietnam|1945–1975 · Guerra de Vietnam|1945–1975 · Vietnamkrigen
+1957–2026 · Launch sites and first space flights|1957–2026 · Bases de lancement et premiers vols spatiaux|1957–2026 · Centros de lanzamiento y primeros vuelos espaciales|1957–2026 · Opsendelsessteder og de første rumflyvninger
+Hide everything|Tout masquer|Ocultar todo|Skjul alt
+Hide timeline|Masquer la chronologie|Ocultar la cronología|Skjul tidslinjen
+━━ Sea   ┅┅ Land / ice   ··· Port / air   ┅· River|━━ Mer   ┅┅ Terre / glace   ··· Port / air   ┅· Fleuve|━━ Mar   ┅┅ Tierra / hielo   ··· Puerto / aire   ┅· Río|━━ Hav   ┅┅ Land / is   ··· Havn / luft   ┅· Flod
+Only|Seul|Solo|Kun
+1772–1775 · with Forster|1772–1775 · avec Forster|1772–1775 · con Forster|1772–1775 · med Forster
+With Humboldt|Avec Humboldt|Con Humboldt|Med Humboldt
+Russian journey|Voyage en Russie|Viaje por Rusia|Russisk rejse
+Life and work|Vie et œuvre|Vida y obra|Liv og værk
+First voyage · Endeavour|Premier voyage · Endeavour|Primer viaje · Endeavour|Første rejse · Endeavour
+Second voyage · Resolution|Deuxième voyage · Resolution|Segundo viaje · Resolution|Anden rejse · Resolution
+Third voyage · Resolution|Troisième voyage · Resolution|Tercer viaje · Resolution|Tredje rejse · Resolution
+Select a stop on the map or in the list. Scroll to zoom, Shift + scroll to rotate the globe, Shift + drag or two fingers to turn the map.|Choisissez une étape sur la carte ou dans la liste. Défilement pour zoomer, Maj + défilement pour tourner le globe, Maj + glisser ou deux doigts pour tourner la carte.|Elige una escala en el mapa o en la lista. Desplaza para hacer zum, Mayús + desplazar para girar el globo, Mayús + arrastrar o dos dedos para girar el mapa.|Vælg et stop på kortet eller i listen. Rul for at zoome, Shift + rul for at dreje globussen, Shift + træk eller to fingre for at dreje kortet.
+Nobody measured the sea ice before 1870. This is the estimate for the {}. In cold centuries it reached farther.|Personne n’a mesuré la banquise avant 1870. Voici l’estimation pour la période {}. Aux siècles froids, elle s’étendait plus loin.|Nadie midió el hielo marino antes de 1870. Esta es la estimación para el periodo {}. En los siglos fríos llegaba más lejos.|Ingen målte havisen før 1870. Dette er skønnet for perioden {}. I kolde århundreder nåede den længere.
+Ice shelves: outlines of the last decades. Those of Ellesmere Island are estimated from measured sizes. Red: broken off by the last visible year.|Plateformes de glace : contours des dernières décennies. Ceux de l’île d’Ellesmere sont estimés d’après des tailles mesurées. En rouge : détachées avant la dernière année visible.|Plataformas de hielo: contornos de las últimas décadas. Los de la isla de Ellesmere se estiman a partir de tamaños medidos. En rojo: desprendidas antes del último año visible.|Ishylder: omrids fra de seneste årtier. Dem ved Ellesmere Island er skønnet ud fra målte størrelser. Rødt: brækket af inden det sidste viste år.
+# Old maps, the county of Aarhus and the map of finds
+Borders|Frontières|Fronteras|Grænser
+estimated|estimé|estimado|skønnet
+How sure is this?|Est-ce certain ?|¿Qué seguridad hay?|Hvor sikkert er det?
+Loading|Chargement|Cargando|Henter
+m interval|m d’intervalle|m de intervalo|m ækvidistance
+Aarhus County|Comté d’Aarhus|Condado de Aarhus|Aarhus Amt
+maps|cartes|mapas|kort
+Line between the two maps|Ligne entre les deux cartes|Línea entre los dos mapas|Linje mellem de to kort
+Aarhus Vandværk · 1875 survey|Aarhus Vandværk · levé de 1875|Aarhus Vandværk · levantamiento de 1875|Aarhus Vandværk · opmåling fra 1875
+Number of nearby records|Nombre de sites proches|Número de registros cercanos|Antal fund i nærheden
+Click a number to see the records. Dark green groups combine categories. A white border means different periods.|Cliquez sur un nombre pour voir les sites. Les groupes vert foncé réunissent plusieurs catégories. Un bord blanc indique plusieurs périodes.|Haz clic en un número para ver los registros. Los grupos verde oscuro reúnen varias categorías. Un borde blanco indica varias épocas.|Klik på et tal for at se fundene. Mørkegrønne grupper samler flere kategorier. En hvid kant betyder flere perioder.
+Category · symbol and fill|Catégorie · symbole et couleur|Categoría · símbolo y relleno|Kategori · symbol og farve
+Period · outer ring|Période · anneau extérieur|Época · anillo exterior|Periode · yderste ring
+Burial|Sépulture|Enterramiento|Gravplads
+Settlement|Habitat|Poblado|Bebyggelse
+Defence|Défense|Defensa|Forsvar
+Megalith|Mégalithe|Megalito|Megalitgrav
+Civic|Civil|Civil|Borgerligt
+Transport|Transport|Transporte|Transport
+Religion|Religion|Religión|Religion
+Industry|Industrie|Industria|Industri
+Subsistence|Subsistance|Subsistencia|Ernæring
+Production|Production|Producción|Produktion
+Other finds|Autres découvertes|Otros hallazgos|Andre fund
+Other sites|Autres sites|Otros sitios|Andre anlæg
+None|Aucun|Ninguno|Ingen
+Early Stone Age|Mésolithique et avant|Edad de Piedra antigua|Ældre stenalder
+Neolithic|Néolithique|Neolítico|Yngre stenalder
+Bronze Age|Âge du bronze|Edad del Bronce|Bronzealder
+Early Iron Age|Premier âge du fer|Primera Edad del Hierro|Ældre jernalder
+Germanic Iron Age|Âge du fer germanique|Edad del Hierro germánica|Germansk jernalder
+Medieval|Médiéval|Medieval|Middelalder
+Early modern|Époque moderne|Edad Moderna|Tidlig moderne tid
+Modern|Contemporain|Contemporáneo|Moderne
+from 1661|depuis 1661|desde 1661|fra 1661
+Slavic period|Période slave|Época eslava|Slavisk tid
+Broad or multiple|Large ou multiple|Amplia o múltiple|Bred eller flere
+Undated|Non daté|Sin fechar|Udateret
+Fly to|Voler vers|Volar a|Flyv til
+Battles on printed plans, real terrain and the sea. Choose one to follow it phase by phase.|Des batailles sur plans imprimés, sur le terrain réel et en mer. Choisissez-en une pour la suivre phase par phase.|Batallas sobre planos impresos, terreno real y el mar. Elige una para seguirla fase a fase.|Slag på trykte planer, i virkeligt terræn og på havet. Vælg et, og følg det fase for fase.
+Museum of battles: every battle as a table model|Musée des batailles : chaque bataille en maquette|Museo de las batallas: cada batalla en maqueta|Slagmuseet: hvert slag som bordmodel
+3D view|Vue en 3D|Vista en 3D|3D-visning
+Naval battles of antiquity|Batailles navales de l’Antiquité|Batallas navales de la Antigüedad|Oldtidens søslag
+Ancient and medieval battles|Batailles antiques et médiévales|Batallas antiguas y medievales|Slag i oldtid og middelalder
+Galleys and galleons, 1500–1600|Galères et galions, 1500–1600|Galeras y galeones, 1500–1600|Galejer og galeoner, 1500–1600
+Danish naval battles, 1644–1849|Batailles navales danoises, 1644–1849|Batallas navales danesas, 1644–1849|Danske søslag, 1644–1849
+Naval battles, 1666–1781|Batailles navales, 1666–1781|Batallas navales, 1666–1781|Søslag, 1666–1781
+Napoleonic battles at sea|Batailles navales napoléoniennes|Batallas navales napoleónicas|Napoleonskrigenes søslag
+Other naval battles, 1799–1815|Autres batailles navales, 1799–1815|Otras batallas navales, 1799–1815|Andre søslag, 1799–1815
+Napoleonic battles on land|Batailles terrestres napoléoniennes|Batallas terrestres napoleónicas|Napoleonskrigenes slag på land
+Naval battles, 1827–1905|Batailles navales, 1827–1905|Batallas navales, 1827–1905|Søslag, 1827–1905
+Franco-Prussian War|Guerre franco-allemande de 1870|Guerra franco-prusiana|Den Fransk-Preussiske Krig
+# History near you
+Castles, battlefields, old stones and everything else that happened around the place where you stand.|Châteaux, champs de bataille, vieilles pierres et tout ce qui s’est passé autour de l’endroit où vous êtes.|Castillos, campos de batalla, piedras antiguas y todo lo que pasó alrededor de donde estás.|Borge, slagmarker, gamle sten og alt andet, der er sket omkring det sted, hvor du står.
+Use my location|Utiliser ma position|Usar mi ubicación|Brug min placering
+or type a place|ou saisissez un lieu|o escribe un lugar|eller skriv et sted
+Place|Lieu|Lugar|Sted
+Your location stays on this device.|Votre position reste sur cet appareil.|Tu ubicación no sale de este dispositivo.|Din placering bliver på denne enhed.
+Open the settings|Ouvrir les réglages|Abrir los ajustes|Åbn indstillingerne
+# Family trees
+Year|Année|Año|År
+Back to the History of the World|Retour à l’histoire du monde|Volver a la historia del mundo|Tilbage til verdenshistorien
+Rulers by year and search|Souverains par année et recherche|Gobernantes por año y búsqueda|Herskere efter år og søgning
+Whole tree|Arbre complet|Árbol completo|Hele træet
+Who ruled in the year|Qui régnait en|Quién gobernaba en el año|Hvem regerede i året
+Map|Carte|Mapa|Kort
+Show this year on the map|Afficher cette année sur la carte|Mostrar este año en el mapa|Vis dette år på kortet
+King, queen or relative|Roi, reine ou parent|Rey, reina o pariente|Konge, dronning eller slægtning
+Throne|Trône|Trono|Trone
+People and dates:|Personnes et dates :|Personas y fechas:|Personer og datoer:
+Early dates are often estimates.|Les dates anciennes sont souvent estimées.|Las fechas antiguas suelen ser estimaciones.|Tidlige datoer er ofte skøn.
+Sources and limits|Sources et limites|Fuentes y límites|Kilder og begrænsninger
+Centre {}|Centrer sur {}|Centrar {}|Centrér {}
+Show only {}|N’afficher que {}|Mostrar solo {}|Vis kun {}
+Maps of these years|Cartes de ces années|Mapas de estos años|Kort over disse år
+Voyage 2 · Cook & Forster|Voyage 2 · Cook et Forster|Viaje 2 · Cook y Forster|Rejse 2 · Cook og Forster
+Voyage 1 · Cook|Voyage 1 · Cook|Viaje 1 · Cook|Rejse 1 · Cook
+Voyage 3 · Cook|Voyage 3 · Cook|Viaje 3 · Cook|Rejse 3 · Cook
+Forster · Russia|Forster · Russie|Forster · Rusia|Forster · Rusland
+Birka · early shore ≈ 930|Birka · ancien rivage ≈ 930|Birka · antigua orilla ≈ 930|Birka · tidlig kyst ≈ 930
+Dresden · Elbe 1750|Dresde · Elbe 1750|Dresde · Elba 1750|Dresden · Elben 1750
+Hamburg · city growth|Hambourg · croissance de la ville|Hamburgo · crecimiento de la ciudad|Hamborg · byens vækst
+Selected events · approximate locations. Drag the timeline to move through the years. The lower strip chooses how many are visible.|Choix d’événements · lieux approximatifs. Glissez la chronologie pour parcourir les années. La bande du bas règle combien d’années sont visibles.|Selección de acontecimientos · lugares aproximados. Arrastra la cronología para recorrer los años. La franja inferior elige cuántos se ven.|Udvalgte begivenheder · omtrentlige steder. Træk tidslinjen for at gå gennem årene. Den nederste stribe vælger, hvor mange der vises.
+Show the railways as they were built|Montrer les chemins de fer au fil de leur construction|Mostrar los ferrocarriles según se construyeron|Vis jernbanerne, efterhånden som de blev bygget
+ events · | événements · | acontecimientos · | begivenheder · 
+ places| lieux| lugares| steder
+Choose a chapter|Choisir un chapitre|Elegir un capítulo|Vælg et kapitel
+Chapter|Chapitre|Capítulo|Kapitel
+Previous chapter|Chapitre précédent|Capítulo anterior|Forrige kapitel
+Next chapter|Chapitre suivant|Capítulo siguiente|Næste kapitel
+Hunters and first farmers|Chasseurs et premiers paysans|Cazadores y primeros agricultores|Jægere og de første bønder
+Cities and writing|Villes et écriture|Ciudades y escritura|Byer og skrift
+After the Bronze Age|Après l’âge du bronze|Tras la Edad del Bronce|Efter bronzealderen
+Empires from Rome to China|Des empires de Rome à la Chine|Imperios de Roma a China|Riger fra Rom til Kina
+New peoples and new faiths|Nouveaux peuples et nouvelles croyances|Nuevos pueblos y nuevas creencias|Nye folk og nye trosretninger
+Trade, crusades and Mongols|Commerce, croisades et Mongols|Comercio, cruzadas y mongoles|Handel, korstog og mongoler
+The oceans connect the world|Les océans relient le monde|Los océanos unen el mundo|Havene forbinder verden
+Revolutions, industry and colonies|Révolutions, industrie et colonies|Revoluciones, industria y colonias|Revolutioner, industri og kolonier
+Two world wars|Deux guerres mondiales|Dos guerras mundiales|To verdenskrige
+A divided and connected world|Un monde divisé et relié|Un mundo dividido y conectado|En delt og forbundet verden
+People have lived on every inhabited continent for thousands of years. This view shows all themes at once, from the first farmers to today. Move the timeline to see what happens in different parts of the world at the same time.|Depuis des millénaires, des humains vivent sur tous les continents habités. Cette vue montre tous les thèmes à la fois, des premiers paysans à nos jours. Déplacez la chronologie pour voir ce qui se passe au même moment dans différentes parties du monde.|Desde hace milenios viven personas en todos los continentes habitados. Esta vista muestra todos los temas a la vez, desde los primeros agricultores hasta hoy. Mueve la cronología para ver qué ocurre al mismo tiempo en distintas partes del mundo.|Mennesker har levet på alle beboede kontinenter i tusinder af år. Denne visning viser alle temaer på én gang, fra de første bønder til i dag. Flyt tidslinjen for at se, hvad der sker samtidig i forskellige dele af verden.
+Rome rules the lands around the Mediterranean, and the Han rule China. Parthians, Persians and Kushans lie between them. Silk, pepper and new religions travel over land and sea.|Rome domine les pays autour de la Méditerranée, les Han la Chine. Entre eux se trouvent Parthes, Perses et Kouchans. Soie, poivre et nouvelles religions voyagent par terre et par mer.|Roma domina las tierras del Mediterráneo y los Han, China. Entre ellos están partos, persas y kushán. Seda, pimienta y nuevas religiones viajan por tierra y por mar.|Rom hersker over landene omkring Middelhavet, og Han over Kina. Imellem dem ligger parthere, persere og kushaner. Silke, peber og nye religioner rejser over land og hav.
