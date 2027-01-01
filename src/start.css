@@ -222,6 +222,7 @@
 .cities3d.row ol{display:flex;gap:12px;overflow-x:auto;scrollbar-width:thin;scroll-padding:20px;scroll-snap-type:x proximity}
 .cities3d.row li{flex:0 0 212px;scroll-snap-align:start}
 .cities3d.row strong{margin-top:8px;font-size:14px}
+.news :is(strong,small){display:block}
 /* The battles as tables, in two rows that scroll sideways together. */
 .wide.battles ul:not([hidden]){grid-template:repeat(2,auto)/none;grid-auto-flow:column;grid-auto-columns:214px;justify-content:start;gap:14px 12px;padding:16px 20px 18px;overflow-x:auto;scrollbar-width:thin;scroll-padding:20px;scroll-snap-type:x proximity}
 .wide.battles li{scroll-snap-align:start}

@@ -16,6 +16,8 @@ import {counts} from '../scripts/counts.mjs'
 import {ordnance} from './land/ordnance.js'
 import {airships} from './airships.js'
 import {startCities} from './startCities.js'
+import {startNews} from './startNews.js'
+import {pages as walkPages,walks} from './walks/index.js'
 import {cityOf,sectionOf} from './links.js'
 import {startTexts} from '../scripts/start-texts.mjs'
 import {stories} from './stories/index.js'
@@ -141,6 +143,16 @@ test('every museum has a picture, both languages and links into the site',async(
     if(cover)await stat(new URL('../public/'+cover,import.meta.url))
   }
 })
+test('what is new stands newest first, in both languages, with a picture and a link into the site',async()=>{
+  const days=startNews.map(([day])=>day)
+  assert.deepEqual(days,[...days].sort().reverse())
+  for(const [day,to,image,name,text] of startNews){
+    assert.equal(new Date(day).toISOString().slice(0,10),day)
+    assert.ok(sectionOf(to),to)
+    for(const pair of [name,text])assert.ok(pair.length===2&&pair.every(Boolean),to)
+    await stat(new URL('../public/'+image,import.meta.url))
+  }
+})
 test('the map model on the start page has a height for every point of its grid',async()=>{
   const {size}=await stat(new URL('../public/start/map-model.dem',import.meta.url))
   assert.equal(size,grid.nx*grid.ny*2)
@@ -191,6 +203,7 @@ test('every card below a large picture has that picture, a small one and a sente
   }
   await there(battles.map(b=>`battles/tables/large/${b.id}.webp`),'scripts/battle_stills.mjs')
   await there(startCities.map(([,image])=>`start/${image}-large.avif`),'scripts/start-previews.mjs')
+  await there([...walks.flatMap(w=>[`walks/${w.id}.webp`,`walks/${w.id}-large.avif`]),...walkPages.map(w=>w.picture)],'scripts/start-previews.mjs')
   await there(stories.map(s=>s.large||s.image),'scripts/start-previews.mjs')
   for(const lineage of startLineages)for(const [key] of lineage.people){await there([startLarge(lineage,key)],'scripts/lineages.py');told(lineage.file+'/'+key)}
   for(const [key] of startHistorians)told('historian/'+key)
