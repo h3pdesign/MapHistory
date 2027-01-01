@@ -70,6 +70,7 @@ struct NearMapScreen: View {
     @State private var position: MapCameraPosition
     @State private var chosen: Int?
     @State private var satellite = false
+    @State private var flash = 0
     /// Places whose markers cover each other at the tapped spot, the nearest to it first.
     @State private var group: [Int] = []
     /// Degrees of latitude that the map shows.
@@ -172,8 +173,13 @@ struct NearMapScreen: View {
                 }
                 // Half a row at the end shows that there is more.
                 .frame(maxHeight: 154)
-                .scrollIndicatorsFlash(onAppear: true)
+                .scrollIndicatorsFlash(trigger: flash)
                 .id(place.id)
+                // On appearing the list has no height yet, and a flash then shows nothing.
+                .task(id: place.id) {
+                    try? await Task.sleep(for: .seconds(0.4))
+                    flash += 1
+                }
             }
             HStack(spacing: 10) {
                 if place.links.count == 1 {
