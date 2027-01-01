@@ -1,0 +1,13 @@
+# French, Spanish and Danish for src/inventions/leo-arch.js: English|French|Spanish|Danish.
+Rings of stone|Anneaux de pierre|Anillos de piedra|Stenringe
+Shores moved by|Rives écartées de|Orillas desplazadas|Bredderne flyttet
+Lay the stones|Poser les pierres|Colocar las piedras|Læg stenene
+Pull the shores apart|Écarter les rives|Separar las orillas|Træk bredderne fra hinanden
+Build again|Reconstruire|Construir de nuevo|Byg igen
+Take the timber away|Retirer le cintre|Quitar la cimbra|Fjern stilladset
+An arch stands only when its last stone is set. Lay them all before you take the timber away.|Une arche ne tient que lorsque sa dernière pierre est posée. Posez-les toutes avant de retirer le cintre.|Un arco solo se sostiene cuando se coloca su última piedra. Ponlas todas antes de quitar la cimbra.|En bue står først, når dens sidste sten er lagt. Læg dem alle, før du fjerner stilladset.
+The shores have moved, the crown has sunk a little, and still it stands. That is what a model of 126 blocks showed at MIT in 2019, too.|Les rives ont bougé, la clé a baissé un peu, et elle tient toujours. C’est aussi ce que montra un modèle de 126 blocs au MIT en 2019.|Las orillas se han movido, la clave ha bajado un poco, y aún se sostiene. Es lo que mostró también un modelo de 126 bloques en el MIT en 2019.|Bredderne har flyttet sig, toppen er sunket lidt, og den står stadig. Det viste en model af 126 blokke på MIT i 2019 også.
+No iron, no mortar: every stone is pressed against its neighbour, and ships sail through with their masts up.|Ni fer, ni mortier : chaque pierre est pressée contre sa voisine, et les navires passent mâts dressés.|Ni hierro ni mortero: cada piedra se aprieta contra su vecina, y los barcos pasan con los mástiles en alto.|Intet jern, ingen mørtel: Hver sten presses mod sin nabo, og skibe sejler igennem med rejste master.
+The last stone sits. Now take the timber away.|La dernière pierre est en place. Retirez maintenant le cintre.|La última piedra está puesta. Ahora quita la cimbra.|Den sidste sten sidder. Fjern nu stilladset.
+One single arch from Galata to Istanbul. Lay the stones from both shores towards the middle.|Une seule arche de Galata à Istanbul. Posez les pierres depuis les deux rives vers le milieu.|Un solo arco de Gálata a Estambul. Coloca las piedras desde ambas orillas hacia el centro.|Én eneste bue fra Galata til Istanbul. Læg stenene fra begge bredder ind mod midten.
+ of | sur | de | af 

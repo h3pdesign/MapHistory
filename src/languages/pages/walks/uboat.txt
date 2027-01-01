@@ -1,0 +1,2 @@
+# French, Spanish and Danish for src/walks/uboat.js: English|French|Spanish|Danish.
+Bow torpedo room|Poste des torpilles avant|Sala de torpedos de proa|Forreste torpedorum

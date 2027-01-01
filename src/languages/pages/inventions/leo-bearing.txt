@@ -1,0 +1,10 @@
+# French, Spanish and Danish for src/inventions/leo-bearing.js: English|French|Spanish|Danish.
+On balls|Sur billes|Sobre bolas|På kugler
+Wood on wood|Bois sur bois|Madera sobre madera|Træ mod træ
+Lift the plates|Soulever les plateaux|Levantar los platos|Løft pladerne
+Push both|Pousser les deux|Empujar los dos|Skub til begge
+ turns| tours| vueltas| omdrejninger
+The plate on bare wood has stopped. The one on balls runs on, for they roll and hardly rub.|Le plateau posé sur le bois s’est arrêté. Celui sur billes continue, car elles roulent et ne frottent presque pas.|El plato sobre madera se ha parado. El de las bolas sigue, porque ruedan y apenas rozan.|Pladen på det bare træ er standset. Den på kugler løber videre, for de ruller og gnider næsten ikke.
+Both got the same push.|Les deux ont reçu la même poussée.|Los dos recibieron el mismo empujón.|Begge fik det samme skub.
+Balls that touch each other rub, because their sides run against each other. So he put a spool with a hollow waist between each pair.|Des billes qui se touchent frottent, car leurs côtés tournent en sens contraire. Il plaça donc une bobine à taille creuse entre chaque paire.|Las bolas que se tocan rozan, porque sus lados corren en sentidos opuestos. Por eso puso entre cada par un carrete de talle hueco.|Kugler, der rører hinanden, gnider, fordi deres sider løber mod hinanden. Derfor satte han en spole med smal talje mellem hvert par.
+Two plates carry the same load of iron. The left one lies on eight balls, the right one on wood. Push both.|Deux plateaux portent la même charge de fer. Celui de gauche repose sur huit billes, celui de droite sur du bois. Poussez les deux.|Dos platos llevan la misma carga de hierro. El izquierdo descansa sobre ocho bolas, el derecho sobre madera. Empuja los dos.|To plader bærer den samme last af jern. Den venstre ligger på otte kugler, den højre på træ. Skub til begge.

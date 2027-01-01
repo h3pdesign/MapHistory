@@ -1,0 +1,15 @@
+# French, Spanish and Danish for src/inventions/camera.js: English|French|Spanish|Danish.
+Focus and expose|Mettre au point et exposer|Enfocar y exponer|Stil skarpt og belys
+On the ground glass|Sur le verre dépoli|En el vidrio esmerilado|På matskiven
+The finished plate|La plaque terminée|La placa terminada|Den færdige plade
+The plate is exposed|La plaque est exposée|La placa se está exponiendo|Pladen belyses
+Move the rear box|Déplacer la boîte arrière|Mover la caja trasera|Flyt den bageste kasse
+Exposure|Exposition|Exposición|Belysning
+Expose a plate|Exposer une plaque|Exponer una placa|Belys en plade
+The cover swings aside, and light falls on the silver, minute after minute.|Le volet s’écarte et la lumière tombe sur l’argent, minute après minute.|La tapa se aparta y la luz cae sobre la plata, minuto tras minuto.|Dækslet svinger til side, og lyset falder på sølvet, minut efter minut.
+The glass at the back shows the street mirrored. Slide the box until it is sharp, then expose.|Le verre du fond montre la rue inversée. Faites glisser la boîte jusqu’à ce que l’image soit nette, puis exposez.|El vidrio del fondo muestra la calle invertida. Desliza la caja hasta que se vea nítida y luego expón.|Glasset bagtil viser gaden spejlvendt. Skyd kassen, til billedet er skarpt, og belys så.
+The picture is not sharp. Move the box and try again.|L’image n’est pas nette. Déplacez la boîte et réessayez.|La imagen no está nítida. Mueve la caja e inténtalo de nuevo.|Billedet er ikke skarpt. Flyt kassen, og prøv igen.
+Too dark: the silver had too little light. Leave the cover open longer.|Trop sombre : l’argent a reçu trop peu de lumière. Laissez le volet ouvert plus longtemps.|Demasiado oscura: la plata recibió poca luz. Deja la tapa abierta más tiempo.|For mørkt: Sølvet fik for lidt lys. Lad dækslet være åbent længere.
+Too pale: the light has eaten the drawing away. Expose for a shorter time.|Trop pâle : la lumière a effacé le dessin. Exposez moins longtemps.|Demasiado pálida: la luz ha borrado el dibujo. Expón menos tiempo.|For blegt: Lyset har ædt tegningen op. Belys i kortere tid.
+A good plate, but where are the carriages? Whatever moves leaves no trace. Only the man who has his boots cleaned stood still long enough, as in Daguerre’s view of the Boulevard du Temple.|Une bonne plaque, mais où sont les voitures ? Ce qui bouge ne laisse aucune trace. Seul l’homme qui fait cirer ses bottes est resté immobile assez longtemps, comme dans la vue du boulevard du Temple par Daguerre.|Una buena placa, pero ¿dónde están los carruajes? Lo que se mueve no deja huella. Solo el hombre al que le limpian las botas estuvo quieto lo suficiente, como en la vista del Boulevard du Temple de Daguerre.|En god plade, men hvor er vognene? Det, der bevæger sig, sætter intet spor. Kun manden, der får pudset sine støvler, stod stille længe nok, som på Daguerres billede af Boulevard du Temple.
+high|haute|alta|høj

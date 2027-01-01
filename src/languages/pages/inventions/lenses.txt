@@ -1,0 +1,28 @@
+# French, Spanish and Danish for src/inventions/lenses.js: English|French|Spanish|Danish.
+Enlarges|Grossit|Aumenta|Forstørrer
+Field of view|Champ de vision|Campo de visión|Synsfelt
+Through the tube|Dans la lunette|A través del tubo|Gennem røret
+Mountains on the Moon: where light and shadow meet, single peaks already shine in the sun. The heavens were not as smooth as the scholars taught.|Des montagnes sur la Lune : là où se touchent lumière et ombre, des sommets isolés brillent déjà au soleil. Les cieux n’étaient pas aussi lisses que les savants l’enseignaient.|Montañas en la Luna: donde se tocan luz y sombra, algunos picos brillan ya al sol. Los cielos no eran tan lisos como enseñaban los sabios.|Bjerge på Månen: Hvor lys og skygge mødes, skinner enkelte tinder allerede i solen. Himlen var ikke så glat, som de lærde underviste i.
+Go through the nights: the small stars wander from side to side, because they circle Jupiter. In January 1610 Galileo saw that not everything turns around the Earth.|Parcourez les nuits : les petites étoiles vont d’un côté à l’autre, car elles tournent autour de Jupiter. En janvier 1610, Galilée vit que tout ne tourne pas autour de la Terre.|Recorre las noches: las estrellitas van de un lado a otro porque giran alrededor de Júpiter. En enero de 1610 Galileo vio que no todo gira en torno a la Tierra.|Gå gennem nætterne: De små stjerner vandrer fra side til side, fordi de kredser om Jupiter. I januar 1610 så Galilei, at ikke alt drejer sig om Jorden.
+Venus is a sickle like the Moon. She can only look so because she circles the Sun.|Vénus est un croissant comme la Lune. Elle ne peut paraître ainsi que parce qu’elle tourne autour du Soleil.|Venus es una hoz como la Luna. Solo puede verse así porque gira alrededor del Sol.|Venus er en segl ligesom Månen. Sådan kan den kun se ud, fordi den kredser om Solen.
+ times| fois| veces| gange
+Point it at|La pointer vers|Apuntar a|Ret den mod
+Turn the tube|Tourner le tube|Girar el tubo|Drej røret
+Focal length of the front lens|Distance focale de la lentille avant|Distancia focal de la lente delantera|Forlinsens brændvidde
+Night in January 1610|Nuit de janvier 1610|Noche de enero de 1610|Nat i januar 1610
+ January| janvier| de enero| januar
+Width of the picture|Largeur de l’image|Anchura de la imagen|Billedets bredde
+Picture|Image|Imagen|Billede
+A thin slice of cork. Hooke saw rows of small empty boxes, like a honeycomb, and called them cells. The word has stayed.|Une mince tranche de liège. Hooke vit des rangées de petites cases vides, comme un rayon de miel, et les appela cellules. Le mot est resté.|Una lámina fina de corcho. Hooke vio filas de cajitas vacías, como un panal, y las llamó celdas. La palabra ha quedado.|En tynd skive kork. Hooke så rækker af små tomme kasser, som en bikage, og kaldte dem celler. Ordet er blevet hængende.
+The flea was the largest plate of his book, almost half a metre wide. Readers had never seen an animal that small as a creature in armour.|La puce était la plus grande planche de son livre, large de près d’un demi-mètre. Les lecteurs n’avaient jamais vu un animal si petit comme une créature en armure.|La pulga era la lámina más grande de su libro, de casi medio metro de ancho. Los lectores nunca habían visto un animal tan pequeño como una criatura con armadura.|Loppen var den største tavle i hans bog, næsten en halv meter bred. Læserne havde aldrig set så lille et dyr som et væsen i rustning.
+The point of a needle, the first thing Hooke looked at. What feels sharp is blunt and full of scratches.|La pointe d’une aiguille, la première chose que Hooke regarda. Ce qui paraît aigu est émoussé et plein de rayures.|La punta de una aguja, lo primero que miró Hooke. Lo que parece afilado es romo y está lleno de arañazos.|Spidsen af en nål, det første, Hooke så på. Det, der føles skarpt, er stumpt og fuldt af ridser.
+Through the lens|À travers la lentille|A través de la lente|Gennem linsen
+blurred, turn the tube|flou, tournez le tube|borroso, gira el tubo|uskarpt, drej røret
+Under the lens|Sous la lentille|Bajo la lente|Under linsen
+Cork|Liège|Corcho|Kork
+A flea|Une puce|Una pulga|En loppe
+Point of a needle|Pointe d’une aiguille|Punta de una aguja|Spidsen af en nål
+Focus|Mise au point|Enfoque|Skarphed
+Enlargement|Grossissement|Aumento|Forstørrelse
+Oil lamp|Lampe à huile|Lámpara de aceite|Olielampe
+sharp|nette|nítida|skarpt

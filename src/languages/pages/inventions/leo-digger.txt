@@ -1,0 +1,7 @@
+# French, Spanish and Danish for src/inventions/leo-digger.js: English|French|Spanish|Danish.
+Boxes emptied|Caisses vidées|Cajas vaciadas|Tømte kasser
+Earth moved|Terre déplacée|Tierra movida|Flyttet jord
+Let the man walk in the wheel. It winds up one box while the other goes down.|Faites marcher l’homme dans la roue. Elle remonte une caisse pendant que l’autre descend.|Haz que el hombre camine en la rueda. Sube una caja mientras la otra baja.|Lad manden gå i hjulet. Det vinder den ene kasse op, mens den anden går ned.
+Walk in the wheel|Marcher dans la roue|Caminar en la rueda|Gå i hjulet
+at rest|à l’arrêt|en reposo|i hvile
+The two jibs stand at different heights and swing out to both banks. The whole frame moves forward on rails as the canal grows. The size of the box is estimated.|Les deux flèches sont à des hauteurs différentes et pivotent vers les deux rives. Tout le bâti avance sur des rails à mesure que le canal s’allonge. La taille de la caisse est estimée.|Los dos brazos están a distinta altura y giran hacia ambas orillas. Todo el armazón avanza sobre raíles a medida que crece el canal. El tamaño de la caja es una estimación.|De to udliggere sidder i forskellig højde og svinger ud til begge bredder. Hele stativet rykker frem på skinner, efterhånden som kanalen vokser. Kassens størrelse er anslået.

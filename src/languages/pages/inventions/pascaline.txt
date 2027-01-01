@@ -1,0 +1,9 @@
+# French, Spanish and Danish for src/inventions/pascaline.js: English|French|Spanish|Danish.
+Count and carry|Compter et retenir|Contar y llevar|Tæl og før i mente
+In the windows|Dans les fenêtres|En las ventanas|I vinduerne
+Carried over|Retenues|Llevadas|Mente
+Press a wheel to turn it by one tooth. When it passes its last figure, a falling weight pushes the next wheel on. Pascal built the machine for his father, who had to reckon taxes.|Appuyez sur une roue pour la tourner d’une dent. Quand elle dépasse son dernier chiffre, un poids tombe et pousse la roue suivante. Pascal construisit la machine pour son père, qui devait calculer des impôts.|Pulsa una rueda para girarla un diente. Cuando pasa su última cifra, un peso que cae empuja la rueda siguiente. Pascal construyó la máquina para su padre, que tenía que calcular impuestos.|Tryk på et hjul for at dreje det én tand. Når det passerer sit sidste ciffer, skubber et faldende lod det næste hjul. Pascal byggede maskinen til sin far, der skulle beregne skatter.
+All full, then one denier|Tout plein, puis un denier|Todo lleno, luego un denario|Alt fuldt, så én denier
+Every wheel stands at its last figure. One more denier has to move all eight, and each weight lifts the next.|Chaque roue est à son dernier chiffre. Un denier de plus doit faire avancer les huit, et chaque poids arme le suivant.|Cada rueda está en su última cifra. Un denario más tiene que mover las ocho, y cada peso levanta el siguiente.|Hvert hjul står på sit sidste ciffer. Én denier mere skal flytte alle otte, og hvert lod løfter det næste.
+Back to zero|Retour à zéro|Volver a cero|Tilbage til nul
+Add|Ajouter|Sumar|Læg til

@@ -1,0 +1,12 @@
+# French, Spanish and Danish for src/inventions/leo-cart.js: English|French|Spanish|Danish.
+Force left in the springs|Force restant dans les ressorts|Fuerza que queda en los muelles|Kraft tilbage i fjedrene
+Course|Trajet|Rumbo|Kurs
+Straight on|Tout droit|Todo recto|Ligeud
+Curve left|Virage à gauche|Curva a la izquierda|Sving til venstre
+Curve right|Virage à droite|Curva a la derecha|Sving til højre
+Pull the pin|Retirer la goupille|Sacar el pasador|Træk stiften ud
+Back and wind up|Revenir et remonter|Atrás y dar cuerda|Tilbage, og træk op
+Two springs in drums are wound up and held by a pin. Set the course, then pull the pin.|Deux ressorts dans des tambours sont remontés et retenus par une goupille. Réglez le trajet, puis retirez la goupille.|Dos muelles en tambores tienen cuerda y los sujeta un pasador. Elige el rumbo y saca el pasador.|To fjedre i tromler er trukket op og holdes af en stift. Vælg kursen, og træk så stiften ud.
+The wheels hold each other in step, and the bows of ash let the springs unwind evenly. Nobody drives.|Les roues se tiennent au même pas, et les arcs de frêne laissent les ressorts se détendre régulièrement. Personne ne conduit.|Las ruedas se mantienen al compás, y los arcos de fresno hacen que los muelles se suelten por igual. Nadie conduce.|Hjulene holder hinanden i takt, og buerne af ask lader fjedrene løbe jævnt ud. Ingen styrer.
+Enough for a stage. In 2004 a rebuilt cart was shown running in Florence, five centuries after the sheet was drawn.|Assez pour une scène. En 2004, un chariot reconstruit roula devant le public à Florence, cinq siècles après le dessin.|Suficiente para un escenario. En 2004 se vio rodar un carro reconstruido en Florencia, cinco siglos después de dibujarse la hoja.|Nok til en scene. I 2004 blev en genskabt vogn vist kørende i Firenze, fem århundreder efter at arket blev tegnet.
+Way|Chemin|Recorrido|Vej

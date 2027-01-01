@@ -1,0 +1,21 @@
+# French, Spanish and Danish for src/biology/touchList.js: English|French|Spanish|Danish.
+The heart at rest and at a run|Le cœur au repos et à la course|El corazón en reposo y corriendo|Hjertet i hvile og i løb
+Move the knob from rest to running.|Déplacez le bouton du repos à la course.|Mueve el mando del reposo a la carrera.|Flyt knappen fra hvile til løb.
+Draw a breath|Prendre une respiration|Tomar aire|Træk vejret
+Pull the diaphragm down and let it rise.|Tirez le diaphragme vers le bas et laissez-le remonter.|Tira del diafragma hacia abajo y deja que suba.|Træk mellemgulvet ned, og lad det stige.
+One muscle bends, one stretches|Un muscle plie, l’autre étend|Un músculo dobla, otro estira|Én muskel bøjer, én strækker
+Lift the hand with the weight.|Levez la main avec le poids.|Levanta la mano con el peso.|Løft hånden med vægten.
+How the eye gets a sharp picture|Comment l’œil obtient une image nette|Cómo el ojo logra una imagen nítida|Sådan får øjet et skarpt billede
+Move the candle nearer, and change the light.|Approchez la bougie et changez la lumière.|Acerca la vela y cambia la luz.|Flyt lyset nærmere, og skift lysstyrken.
+Where a tone is heard|Où l’on entend un son|Dónde se oye un tono|Hvor en tone høres
+Move the knob from low to high tones.|Déplacez le bouton des sons graves aux aigus.|Mueve el mando de los tonos graves a los agudos.|Flyt knappen fra dybe til høje toner.
+Tap the knee|Frapper le genou|Golpear la rodilla|Slå på knæet
+Tap the hammer.|Touchez le marteau.|Toca el martillo.|Tryk på hammeren.
+The way of a meal|Le chemin d’un repas|El camino de una comida|Et måltids vej
+Lead the bite down through the body.|Menez la bouchée à travers le corps.|Lleva el bocado por el cuerpo.|Før mundfulden ned gennem kroppen.
+How the kidney saves water|Comment le rein économise l’eau|Cómo el riñón ahorra agua|Sådan sparer nyren på vandet
+Drink more or less with the knob.|Buvez plus ou moins avec le bouton.|Bebe más o menos con el mando.|Drik mere eller mindre med knappen.
+A cycle of 28 days|Un cycle de 28 jours|Un ciclo de 28 días|En cyklus på 28 dage
+Move the knob through the days.|Déplacez le bouton à travers les jours.|Mueve el mando por los días.|Flyt knappen gennem dagene.
+The first ten days|Les dix premiers jours|Los diez primeros días|De første ti dage
+Move the knob from the meeting of the cells to the womb.|Déplacez le bouton de la rencontre des cellules jusqu’à l’utérus.|Mueve el mando del encuentro de las células hasta el útero.|Flyt knappen fra cellernes møde til livmoderen.

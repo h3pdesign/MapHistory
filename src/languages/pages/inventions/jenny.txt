@@ -1,0 +1,7 @@
+# French, Spanish and Danish for src/inventions/jenny.js: English|French|Spanish|Danish.
+Spin|Filer|Hilar|Spind
+Thread from the jenny|Fil de la jenny|Hilo de la jenny|Tråd fra jennyen
+From a spinning wheel|D’un rouet|De una rueca|Fra en spinderok
+One hand turns the wheel, the other pulls the clasp. Eight spindles twist eight threads at once, where a spinning wheel makes one. Spinners who feared for their bread broke into Hargreaves’s house and smashed his machines.|Une main tourne la roue, l’autre tire la pince. Huit broches tordent huit fils à la fois, là où un rouet n’en fait qu’un. Des fileurs qui craignaient pour leur pain forcèrent la maison de Hargreaves et brisèrent ses machines.|Una mano gira la rueda, la otra tira de la pinza. Ocho husos tuercen ocho hilos a la vez, donde una rueca hace uno. Hilanderos que temían por su pan entraron en casa de Hargreaves y destrozaron sus máquinas.|Den ene hånd drejer hjulet, den anden trækker klemmen. Otte spindler snor otte tråde på én gang, hvor en rok kun laver én. Spindere, der frygtede for deres brød, brød ind i Hargreaves’ hus og smadrede hans maskiner.
+Turn the wheel|Tourner la roue|Girar la rueda|Drej hjulet
+ a minute| par minute| por minuto| i minuttet

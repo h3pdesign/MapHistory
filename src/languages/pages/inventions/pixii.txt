@@ -1,0 +1,14 @@
+# French, Spanish and Danish for src/inventions/pixii.js: English|French|Spanish|Danish.
+Changes of direction a second|Changements de sens par seconde|Cambios de sentido por segundo|Retningsskift i sekundet
+Turn the crank. A magnet of steel goes round below two coils that stand still.|Tournez la manivelle. Un aimant d’acier tourne sous deux bobines immobiles.|Gira la manivela. Un imán de acero gira bajo dos bobinas quietas.|Drej håndsvinget. En magnet af stål løber rundt under to spoler, der står stille.
+Ampère’s switch changes the wires over whenever the current turns round. So it always flows the same way, as from a battery, but still in beats.|Le commutateur d’Ampère échange les fils chaque fois que le courant s’inverse. Il circule donc toujours dans le même sens, comme d’une pile, mais encore par à-coups.|El conmutador de Ampère cambia los hilos cada vez que la corriente se invierte. Así fluye siempre en el mismo sentido, como de una pila, pero aún a golpes.|Ampères omskifter bytter ledningerne om, hver gang strømmen vender. Så løber den altid samme vej, som fra et batteri, men stadig i stød.
+With each half turn north and south change places below the coils, and the current turns round: alternating current. In 1832 people thought it useless and wanted to be rid of it.|À chaque demi-tour, nord et sud changent de place sous les bobines, et le courant s’inverse : c’est le courant alternatif. En 1832, on le jugeait inutile et on voulait s’en débarrasser.|Con cada media vuelta norte y sur cambian de sitio bajo las bobinas, y la corriente se invierte: corriente alterna. En 1832 la creían inútil y querían librarse de ella.|Ved hver halve omdrejning bytter nord og syd plads under spolerne, og strømmen vender: vekselstrøm. I 1832 mente man, den var unyttig, og ville af med den.
+ V at most| V au plus| V como máximo| V højst
+Commutator|Commutateur|Conmutador|Strømvender
+Straight from the coils|Directement des bobines|Directo de las bobinas|Direkte fra spolerne
+With Ampère’s switch|Avec le commutateur d’Ampère|Con el conmutador de Ampère|Med Ampères omskifter
+Current|Courant|Corriente|Strøm
+Turn the crank|Tourner la manivelle|Girar la manivela|Drej håndsvinget
+Voltage|Tension|Tensión|Spænding
+Crank|Manivelle|Manivela|Håndsving
+ turns a minute| tours par minute| vueltas por minuto| omdrejninger i minuttet

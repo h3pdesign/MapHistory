@@ -1,0 +1,17 @@
+# French, Spanish and Danish for src/inventions/leo-lock.js: English|French|Spanish|Danish.
+Water in the chamber|Eau dans le sas|Agua en la cámara|Vand i kammeret
+Force on the lower gates|Force sur les portes aval|Fuerza sobre las puertas inferiores|Kraft på de nederste porte
+Force on the upper gates|Force sur les portes amont|Fuerza sobre las puertas superiores|Kraft på de øverste porte
+First close the other gates, or the water would run right through.|Fermez d’abord les autres portes, sinon l’eau traverserait tout droit.|Cierra antes las otras puertas, o el agua pasaría de largo.|Luk først de andre porte, ellers løber vandet lige igennem.
+The small doors in the gates are open. Water runs in and lifts the barge.|Les petites vannes des portes sont ouvertes. L’eau entre et soulève la barge.|Las pequeñas compuertas de las puertas están abiertas. El agua entra y levanta la barcaza.|De små luger i portene er åbne. Vandet løber ind og løfter prammen.
+The chamber runs empty through the small doors.|Le sas se vide par les petites vannes.|La cámara se vacía por las pequeñas compuertas.|Kammeret tømmes gennem de små luger.
+No man can open them now: the water presses the two leaves together. Level it first through the small doors.|Personne ne peut les ouvrir maintenant : l’eau presse les deux battants l’un contre l’autre. Égalisez d’abord le niveau par les petites vannes.|Nadie puede abrirlas ahora: el agua aprieta las dos hojas una contra otra. Iguala primero el nivel con las pequeñas compuertas.|Ingen kan åbne dem nu: Vandet presser de to fløje sammen. Udlign først gennem de små luger.
+The water stands equally high on both sides, and the gates swing open with ease.|L’eau est au même niveau des deux côtés, et les portes s’ouvrent sans peine.|El agua está a la misma altura en ambos lados, y las puertas se abren con facilidad.|Vandet står lige højt på begge sider, og portene svinger let op.
+Lower gates|Portes aval|Puertas inferiores|Nederste porte
+Lower wickets|Vannes aval|Compuertas inferiores|Nederste luger
+Upper wickets|Vannes amont|Compuertas superiores|Øverste luger
+Upper gates|Portes amont|Puertas superiores|Øverste porte
+Take the barge up: the lower gates are open.|Faites monter la barge : les portes aval sont ouvertes.|Sube la barcaza: las puertas inferiores están abiertas.|Før prammen op: De nederste porte er åbne.
+The barge lies in the chamber. Close the lower gates, then open the upper wickets.|La barge est dans le sas. Fermez les portes aval, puis ouvrez les vannes amont.|La barcaza está en la cámara. Cierra las puertas inferiores y abre después las compuertas superiores.|Prammen ligger i kammeret. Luk de nederste porte, og åbn så de øverste luger.
+The chamber is full. Open the upper gates.|Le sas est plein. Ouvrez les portes amont.|La cámara está llena. Abre las puertas superiores.|Kammeret er fuldt. Åbn de øverste porte.
+The barge is up. Take it down again: every part works the other way round too.|La barge est en haut. Faites-la redescendre : chaque pièce marche aussi dans l’autre sens.|La barcaza está arriba. Bájala de nuevo: cada pieza funciona también al revés.|Prammen er oppe. Før den ned igen: Hver del virker også den anden vej.

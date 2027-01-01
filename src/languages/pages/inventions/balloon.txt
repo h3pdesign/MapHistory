@@ -1,0 +1,12 @@
+# French, Spanish and Danish for src/inventions/balloon.js: English|French|Spanish|Danish.
+Light the fire|Allumer le feu|Encender el fuego|Tænd ilden
+Lift, share of the weight|Portance, part du poids|Sustentación, parte del peso|Opdrift, del af vægten
+Time in the air|Temps en l’air|Tiempo en el aire|Tid i luften
+Straw on the fire|Paille sur le feu|Paja al fuego|Halm på ilden
+Put straw on the fire below the opening.|Mettez de la paille sur le feu sous l’ouverture.|Echa paja al fuego bajo la abertura.|Læg halm på ilden under åbningen.
+Hot air is thinner than cold air. The balloon swells, but it still weighs more than the air it pushes aside.|L’air chaud est plus léger que l’air froid. Le ballon gonfle, mais il pèse encore plus que l’air qu’il déplace.|El aire caliente es más ligero que el frío. El globo se hincha, pero aún pesa más que el aire que aparta.|Varm luft er tyndere end kold. Ballonen svulmer, men vejer stadig mere end den luft, den fortrænger.
+Now it is lighter than the air around it.|Maintenant il est plus léger que l’air qui l’entoure.|Ahora es más ligero que el aire que lo rodea.|Nu er den lettere end luften omkring den.
+The air cools and the balloon sinks. More straw brings it up again.|L’air refroidit et le ballon descend. Un peu de paille le fait remonter.|El aire se enfría y el globo baja. Más paja lo hace subir de nuevo.|Luften køles af, og ballonen synker. Mere halm får den op igen.
+On 21 November 1783 Pilâtre de Rozier and the Marquis d’Arlandes flew over Paris for about 25 minutes, feeding the fire and putting out sparks in the cloth.|Le 21 novembre 1783, Pilâtre de Rozier et le marquis d’Arlandes survolèrent Paris pendant environ 25 minutes, nourrissant le feu et éteignant les étincelles dans la toile.|El 21 de noviembre de 1783 Pilâtre de Rozier y el marqués de Arlandes volaron sobre París unos 25 minutos, alimentando el fuego y apagando chispas en la tela.|Den 21. november 1783 fløj Pilâtre de Rozier og markien af Arlandes over Paris i omkring 25 minutter, mens de fodrede ilden og slukkede gnister i stoffet.
+Height|Hauteur|Altura|Højde
+none|aucun|ninguna|ingen

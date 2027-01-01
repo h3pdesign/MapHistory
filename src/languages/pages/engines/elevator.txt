@@ -1,0 +1,21 @@
+# French, Spanish and Danish for src/engines/elevator.js: English|French|Spanish|Danish.
+About the invention|À propos de l’invention|Sobre el invento|Om opfindelsen
+Real speed|Vitesse réelle|Velocidad real|Rigtig fart
+Move it by hand|La déplacer à la main|Moverla a mano|Flyt den med hånden
+People on the platform|Personnes sur la plateforme|Personas en la plataforma|Personer på platformen
+The rope is cut!|La corde est coupée !|¡La cuerda está cortada!|Rebet er skåret over!
+The teeth hold the platform|Les dents retiennent la plateforme|Los dientes sujetan la plataforma|Tænderne holder platformen
+A new rope bends the spring again|Une nouvelle corde courbe de nouveau le ressort|Una cuerda nueva vuelve a doblar el muelle|Et nyt reb bøjer fjederen igen
+Waiting at the floor|En attente à l’étage|Esperando en el piso|Venter ved etagen
+Going up|Montée|Subiendo|Kører op
+Going down|Descente|Bajando|Kører ned
+Height|Hauteur|Altura|Højde
+metres a minute|mètres par minute|metros por minuto|meter i minuttet
+Weight|Poids|Peso|Vægt
+Pull on the rope|Traction sur la corde|Tirón en la cuerda|Træk i rebet
+Drop after the cut|Chute après la coupe|Caída tras el corte|Fald efter snittet
+one trip|un trajet|un viaje|én tur
+Height of the platform on its way up and down.|Hauteur de la plateforme à la montée et à la descente.|Altura de la plataforma al subir y al bajar.|Platformens højde på vej op og ned.
+Elisha Graves Otis, Yonkers near New York, 1853. His brake made lifts safe.|Elisha Graves Otis, Yonkers près de New York, 1853. Son frein rendit les ascenseurs sûrs.|Elisha Graves Otis, Yonkers, cerca de Nueva York, 1853. Su freno hizo seguros los ascensores.|Elisha Graves Otis, Yonkers ved New York, 1853. Hans bremse gjorde elevatorer sikre.
+Drawn for Orbiseum. The wagon spring above the platform, the two iron teeth and the notched rails follow a history of the invention in American Heritage. The sources give 1853 or 1854 for the show in New York. The house, all sizes and weights and the pace of 12 metres a minute are assumed. The drop is calculated: a free fall for the six hundredths of a second that the spring is given here, then on to the next notch.|Dessiné pour Orbiseum. Le ressort de chariot au-dessus de la plateforme, les deux dents de fer et les rails crantés suivent une histoire de l’invention dans American Heritage. Les sources donnent 1853 ou 1854 pour la démonstration de New York. La maison, toutes les dimensions et tous les poids et l’allure de 12 mètres par minute sont supposés. La chute est calculée : chute libre pendant les six centièmes de seconde accordés ici au ressort, puis jusqu’au cran suivant.|Dibujado para Orbiseum. La ballesta de carro sobre la plataforma, los dos dientes de hierro y los raíles dentados siguen una historia del invento en American Heritage. Las fuentes dan 1853 o 1854 para la exhibición de Nueva York. La casa, todos los tamaños y pesos y el ritmo de 12 metros por minuto son supuestos. La caída está calculada: caída libre durante las seis centésimas de segundo que se dan aquí al muelle, y luego hasta la muesca siguiente.|Tegnet til Orbiseum. Vognfjederen over platformen, de to jerntænder og de hakkede skinner følger en historie om opfindelsen i American Heritage. Kilderne angiver 1853 eller 1854 for forevisningen i New York. Huset, alle mål og vægte og farten på 12 meter i minuttet er antaget. Faldet er beregnet: frit fald i de seks hundrededele sekund, fjederen får her, og så videre til næste hak.
+American Heritage: All safe, gentlemen|American Heritage : All safe, gentlemen|American Heritage: All safe, gentlemen|American Heritage: All safe, gentlemen

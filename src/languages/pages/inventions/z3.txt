@@ -1,0 +1,15 @@
+# French, Spanish and Danish for src/inventions/z3.js: English|French|Spanish|Danish.
+Calculate|Calculer|Calcular|Beregn
+In zeros and ones|En zéros et en uns|En ceros y unos|I nuller og ettaller
+Relays|Relais|Relés|Relæer
+Zuse’s machine reckoned in zeros and ones with about 2,000 telephone relays. An addition took 0.8 seconds, a multiplication 3. The lamps show both numbers, the result and its power of two.|La machine de Zuse calculait en zéros et en uns avec environ 2 000 relais téléphoniques. Une addition prenait 0,8 seconde, une multiplication 3. Les lampes montrent les deux nombres, le résultat et sa puissance de deux.|La máquina de Zuse calculaba en ceros y unos con unos 2 000 relés telefónicos. Una suma tardaba 0,8 segundos, una multiplicación 3. Las lámparas muestran los dos números, el resultado y su potencia de dos.|Zuses maskine regnede i nuller og ettaller med omkring 2.000 telefonrelæer. En addition tog 0,8 sekund, en multiplikation 3. Lamperne viser begge tal, resultatet og dets toerpotens.
+add the two|additionner les deux|sumar los dos|læg de to sammen
+square root|racine carrée|raíz cuadrada|kvadratrod
+Kind of sum|Type de calcul|Tipo de cálculo|Regneart
+Let the film run|Faire défiler le film|Hacer correr la película|Lad filmen løbe
+Order {} of 4 on the film: {}. The program works out the long side of a right-angled triangle. Zuse punched it into old cinema film, eight holes in a row.|Ordre {} sur 4 du film : {}. Le programme calcule le grand côté d’un triangle rectangle. Zuse le perforait dans de vieux films de cinéma, huit trous par rangée.|Orden {} de 4 en la película: {}. El programa calcula el lado largo de un triángulo rectángulo. Zuse lo perforaba en película de cine usada, ocho agujeros por fila.|Ordre {} af 4 på filmen: {}. Programmet beregner den lange side i en retvinklet trekant. Zuse stansede det i gammel biograffilm, otte huller i en række.
+ s left| s restantes| s restantes| s tilbage
+at rest|à l’arrêt|en reposo|i hvile
+Result|Résultat|Resultado|Resultat
+First number|Premier nombre|Primer número|Første tal
+Second number|Second nombre|Segundo número|Andet tal

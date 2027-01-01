@@ -1,0 +1,13 @@
+# French, Spanish and Danish for src/engines/page.js: English|French|Spanish|Danish.
+Play with it|Jouez avec elle|Juega con ella|Leg med den
+Stop it, change its speed, move the sliders, or tap a part. The tour explains it step by step.|Arrêtez-la, changez sa vitesse, bougez les curseurs ou touchez une pièce. La visite l’explique pas à pas.|Párala, cambia su velocidad, mueve los controles o toca una pieza. La visita la explica paso a paso.|Stands den, skift dens fart, flyt skyderne, eller tryk på en del. Rundvisningen forklarer den trin for trin.
+Pause tour|Mettre la visite en pause|Pausar la visita|Sæt rundvisningen på pause
+Play tour|Lancer la visite|Reproducir la visita|Afspil rundvisningen
+Take the tour|Suivre la visite|Hacer la visita|Tag rundvisningen
+End the tour|Terminer la visite|Terminar la visita|Afslut rundvisningen
+Stop|Arrêter|Parar|Stop
+Real speed|Vitesse réelle|Velocidad real|Rigtig fart
+Turn by hand|Tourner à la main|Girar a mano|Drej med hånden
+Diagram|Diagramme|Diagrama|Diagram
+Whole engine|Machine entière|Máquina entera|Hele maskinen
+All parts|Toutes les pièces|Todas las piezas|Alle dele

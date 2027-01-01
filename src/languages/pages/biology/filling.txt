@@ -1,0 +1,21 @@
+# French, Spanish and Danish for src/biology/filling.js: English|French|Spanish|Danish.
+Veins|Veines|Venas|Vener
+At rest|Au repos|En reposo|I hvile
+Filled with blood|Rempli de sang|Lleno de sangre|Fyldt med blod
+Slice of the spongy tissue, at rest and filled with blood|Tranche du tissu spongieux, au repos et rempli de sang|Corte del tejido esponjoso, en reposo y lleno de sangre|Skive af svampevævet, i hvile og fyldt med blod
+At rest: as much blood flows in as out.|Au repos : il entre autant de sang qu’il en sort.|En reposo: entra tanta sangre como sale.|I hvile: der løber lige så meget blod ind som ud.
+The artery widens. More blood flows in than out.|L’artère s’élargit. Il entre plus de sang qu’il n’en sort.|La arteria se ensancha. Entra más sangre de la que sale.|Arterien udvider sig. Der løber mere blod ind end ud.
+The full chambers begin to press on the veins.|Les cavités pleines commencent à presser les veines.|Las cavidades llenas empiezan a apretar las venas.|De fyldte hulrum begynder at trykke på venerne.
+The veins are flat. The blood stays, the pressure is high.|Les veines sont aplaties. Le sang reste, la pression est élevée.|Las venas están aplastadas. La sangre se queda, la presión es alta.|Venerne er klemt flade. Blodet bliver, trykket er højt.
+Blood in the spongy tissue|Sang dans le tissu spongieux|Sangre en el tejido esponjoso|Blod i svampevævet
+How an erection works|Comment fonctionne une érection|Cómo funciona una erección|Sådan virker en erektion
+Try it|Essayer|Pruébalo|Prøv det
+Filled|Rempli|Lleno|Fyldt
+A slice of one spongy body, enlarged and simplified. Source: |Une tranche d’un corps spongieux, agrandie et simplifiée. Source : |Un corte de un cuerpo esponjoso, ampliado y simplificado. Fuente: |En skive af ét svamplegeme, forstørret og forenklet. Kilde: 
+Artery|Artère|Arteria|Arterie
+Nerves release nitric oxide. The muscle in the wall of the artery relaxes, it widens, and more blood flows in.|Des nerfs libèrent du monoxyde d’azote. Le muscle de la paroi de l’artère se relâche, elle s’élargit, et plus de sang y entre.|Los nervios liberan óxido nítrico. El músculo de la pared de la arteria se relaja, esta se ensancha y entra más sangre.|Nerver frigiver kvælstofilte. Musklen i arteriens væg slappes, den udvider sig, og mere blod strømmer ind.
+Chambers|Cavités|Cavidades|Hulrum
+At rest they are narrow slits. Now they fill with blood and swell.|Au repos, ce sont des fentes étroites. Maintenant elles se remplissent de sang et gonflent.|En reposo son rendijas estrechas. Ahora se llenan de sangre y se hinchan.|I hvile er de smalle spalter. Nu fyldes de med blod og svulmer.
+The full chambers press the thin veins flat, so that hardly any blood flows out.|Les cavités pleines aplatissent les veines minces, si bien que le sang ne sort presque plus.|Las cavidades llenas aplastan las finas venas, de modo que apenas sale sangre.|De fyldte hulrum klemmer de tynde vener flade, så der næsten ikke løber blod ud.
+Casing|Enveloppe|Envoltura|Hylster
+The firm casing hardly gives way. So the pressure rises and the tissue becomes stiff. When the artery narrows again, the blood flows off.|L’enveloppe ferme ne cède guère. La pression monte donc et le tissu devient raide. Quand l’artère se resserre, le sang repart.|La firme envoltura apenas cede. Así sube la presión y el tejido se pone rígido. Cuando la arteria se estrecha de nuevo, la sangre sale.|Det faste hylster giver næsten ikke efter. Derfor stiger trykket, og vævet bliver stift. Når arterien snævrer sig ind igen, løber blodet væk.

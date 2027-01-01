@@ -1,0 +1,3 @@
+# French, Spanish and Danish for src/engines/diesel/texts.js: English|French|Spanish|Danish.
+Flywheel|Volant|Volante|Svinghjul
+pressure of the air|pression de l’air|presión del aire|luftens tryk

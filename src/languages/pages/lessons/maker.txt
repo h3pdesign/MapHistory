@@ -1,0 +1,56 @@
+# French, Spanish and Danish for src/lessons/maker.js: English|French|Spanish|Danish.
+For the teacher|Pour l’enseignant|Para el profesor|Til læreren
+true|vrai|verdadero|sandt
+Answers, for the teacher|Réponses, pour l’enseignant|Respuestas, para el profesor|Svar, til læreren
+Class|Classe|Clase|Klasse
+Date|Date|Fecha|Dato
+Fill the gaps|Compléter le texte|Rellenar los huecos|Udfyld hullerne
+True or false|Vrai ou faux|Verdadero o falso|Sandt eller falsk
+Look up facts|Chercher des faits|Buscar datos|Slå fakta op
+Put in order|Mettre dans l’ordre|Ordenar|Sæt i rækkefølge
+Match names and texts|Relier noms et textes|Unir nombres y textos|Par navne og tekster
+Describe the picture|Décrire l’image|Describir la imagen|Beskriv billedet
+Discover the page|Découvrir la page|Descubrir la página|Gå på opdagelse på siden
+Summarise|Résumer|Resumir|Opsummér
+Fill the gaps with the words below.|Complétez avec les mots ci-dessous.|Rellena los huecos con las palabras de abajo.|Udfyld hullerne med ordene nedenfor.
+True or false? Tick, and correct what is false.|Vrai ou faux ? Cochez, et corrigez ce qui est faux.|¿Verdadero o falso? Marca y corrige lo falso.|Sandt eller falsk? Sæt kryds, og ret det, der er falsk.
+Look it up in Orbiseum and complete the facts.|Cherchez dans Orbiseum et complétez les faits.|Búscalo en Orbiseum y completa los datos.|Slå det op i Orbiseum, og udfyld fakta.
+What came first? Number the lines in the right order.|Qu’est-ce qui vint d’abord ? Numérotez les lignes dans le bon ordre.|¿Qué fue primero? Numera las líneas en el orden correcto.|Hvad kom først? Nummerer linjerne i den rigtige rækkefølge.
+Which text belongs to which name? Write the right letter on the line.|Quel texte va avec quel nom ? Écrivez la bonne lettre sur la ligne.|¿Qué texto corresponde a qué nombre? Escribe la letra correcta en la línea.|Hvilken tekst hører til hvilket navn? Skriv det rigtige bogstav på linjen.
+Look at the picture closely. What does it show? What stands out?|Regardez bien l’image. Que montre-t-elle ? Qu’est-ce qui frappe ?|Mira bien la imagen. ¿Qué muestra? ¿Qué llama la atención?|Se nøje på billedet. Hvad viser det? Hvad falder i øjnene?
+Open the page in Orbiseum and look around. Note three things that the text above does not say.|Ouvrez la page dans Orbiseum et regardez autour de vous. Notez trois choses que le texte ci-dessus ne dit pas.|Abre la página en Orbiseum y echa un vistazo. Anota tres cosas que no dice el texto de arriba.|Åbn siden i Orbiseum, og se dig omkring. Notér tre ting, som teksten ovenfor ikke siger.
+Sum up the text in three sentences of your own.|Résumez le texte en trois phrases à vous.|Resume el texto en tres frases tuyas.|Sammenfat teksten i tre sætninger med dine egne ord.
+Code to scan for |Code à scanner pour |Código para escanear: |Kode at scanne til 
+gap|trou|hueco|hul
+A sheet holds {} pages.|Une fiche contient {} pages.|En una ficha caben {} páginas.|Et ark rummer {} sider.
+This page is on the sheet already.|Cette page est déjà sur la fiche.|Esta página ya está en la ficha.|Denne side er allerede på arket.
+The search could not be loaded.|La recherche n’a pas pu être chargée.|No se pudo cargar la búsqueda.|Søgningen kunne ikke indlæses.
+Castle, ship, event, person …|Château, navire, événement, personne …|Castillo, barco, suceso, persona …|Borg, skib, begivenhed, person …
+Search all of Orbiseum|Chercher dans tout Orbiseum|Buscar en todo Orbiseum|Søg i hele Orbiseum
+Type a question|Écrivez une question|Escribe una pregunta|Skriv et spørgsmål
+Question of your own|Votre propre question|Pregunta propia|Dit eget spørgsmål
+From my collections …|De mes collections …|De mis colecciones …|Fra mine samlinger …
+Add a collection|Ajouter une collection|Añadir una colección|Tilføj en samling
+Could not be read. Type a text on the sheet.|Lecture impossible. Écrivez un texte sur la fiche.|No se pudo leer. Escribe un texto en la ficha.|Kunne ikke læses. Skriv en tekst på arket.
+Reading the page …|Lecture de la page …|Leyendo la página …|Læser siden …
+Open |Ouvrir |Abrir |Åbn 
+Remove |Retirer |Quitar |Fjern 
+Choose pages of Orbiseum. Their texts and pictures become a sheet with tasks. Click a text on the sheet to change it.|Choisissez des pages d’Orbiseum. Leurs textes et images deviennent une fiche avec des exercices. Cliquez sur un texte de la fiche pour le modifier.|Elige páginas de Orbiseum. Sus textos e imágenes se convierten en una ficha con tareas. Haz clic en un texto de la ficha para cambiarlo.|Vælg sider i Orbiseum. Deres tekster og billeder bliver til et ark med opgaver. Klik på en tekst på arket for at ændre den.
+The texts are still in German.|Les textes sont encore dans une autre langue.|Los textos aún están en otro idioma.|Teksterne er stadig på et andet sprog.
+Read them in English|Les lire en français|Leerlos en español|Læs dem på dansk
+Pages|Pages|Páginas|Sider
+Tasks|Exercices|Tareas|Opgaver
+Draw other tasks|Tirer d’autres exercices|Sacar otras tareas|Træk andre opgaver
+Questions of your own|Vos propres questions|Preguntas propias|Dine egne spørgsmål
+Remove question|Retirer la question|Quitar la pregunta|Fjern spørgsmål
+Add question|Ajouter une question|Añadir una pregunta|Tilføj spørgsmål
+Start a new sheet|Commencer une nouvelle fiche|Empezar una ficha nueva|Begynd et nyt ark
+That is right.|C’est juste.|Es correcto.|Det er rigtigt.
+The right year is {}.|La bonne année est {}.|El año correcto es {}.|Det rigtige årstal er {}.
+Answers differ.|Les réponses varient.|Las respuestas varían.|Svarene er forskellige.
+The sheet is still empty. Search for a page, or open one anywhere in Orbiseum and choose “Worksheet from this page” in the menu More.|La fiche est encore vide. Cherchez une page, ou ouvrez-en une dans Orbiseum et choisissez « Fiche de travail de cette page » dans le menu Plus.|La ficha aún está vacía. Busca una página, o abre una en Orbiseum y elige «Ficha de esta página» en el menú Más.|Arket er stadig tomt. Søg efter en side, eller åbn en hvor som helst i Orbiseum, og vælg »Opgaveark af denne side« i menuen Mere.
+Title|Titre|Título|Titel
+Type a text here.|Écrivez un texte ici.|Escribe aquí un texto.|Skriv en tekst her.
+Look for yourself: scan the code.|Voyez vous-même : scannez le code.|Míralo tú: escanea el código.|Se selv: scan koden.
+Text and picture credits: |Sources des textes et images : |Créditos de textos e imágenes: |Kilder til tekst og billeder: 
+Scan a code to open its page. Texts and picture credits: |Scannez un code pour ouvrir sa page. Sources des textes et images : |Escanea un código para abrir su página. Créditos de textos e imágenes: |Scan en kode for at åbne dens side. Kilder til tekst og billeder: 

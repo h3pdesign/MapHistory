@@ -1,0 +1,3 @@
+# French, Spanish and Danish for src/engines/benz/drawing.js: English|French|Spanish|Danish.
+The engine in the car, from the US patent|Le moteur dans la voiture, d’après le brevet américain|El motor en el coche, de la patente estadounidense|Motoren i vognen, fra det amerikanske patent
+From above|Vu d’en haut|Desde arriba|Ovenfra

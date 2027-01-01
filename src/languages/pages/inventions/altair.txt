@@ -1,0 +1,21 @@
+# French, Spanish and Danish for src/inventions/altair.js: English|French|Spanish|Danish.
+Empty|Vide|Vacío|Tom
+Count|Compter|Contar|Tæl
+Run a program|Lancer un programme|Ejecutar un programa|Kør et program
+Address|Adresse|Dirección|Adresse
+What lies there|Ce qui s’y trouve|Lo que hay ahí|Hvad der ligger der
+Result|Résultat|Resultado|Resultat
+You have won!|Vous avez gagné !|¡Has ganado!|Du har vundet!
+Run|Lancer|Ejecutar|Kør
+Switch |Interrupteur |Interruptor |Kontakt 
+Switches|Interrupteurs|Interruptores|Kontakter
+“Kill the Bit” of 1975: a light runs along the upper lamps A15 to A8. Flip the switch right below it at the moment it passes, then flip it back. A miss adds another light.|« Kill the Bit », de 1975 : une lumière court le long des lampes du haut, de A15 à A8. Basculez l’interrupteur juste au-dessous au moment où elle passe, puis remettez-le. Un raté ajoute une lumière.|«Kill the Bit», de 1975: una luz corre por las lámparas de arriba, de A15 a A8. Mueve el interruptor que está justo debajo cuando pase y vuelve a ponerlo. Cada fallo añade otra luz.|»Kill the Bit« fra 1975: Et lys løber langs de øverste lamper A15 til A8. Vip kontakten lige under det, netop når det går forbi, og vip den så tilbage. En fejl giver et lys mere.
+The first program of the handbook adds the numbers at 128 and 129 and puts the sum at 130. Press RUN, then STOP, set the switches 7 and 1 and press EXAMINE: the lamps show the result in zeros and ones.|Le premier programme du manuel additionne les nombres en 128 et 129 et met la somme en 130. Appuyez sur RUN, puis STOP, mettez les interrupteurs 7 et 1 et appuyez sur EXAMINE : les lampes montrent le résultat en zéros et en uns.|El primer programa del manual suma los números de 128 y 129 y pone la suma en 130. Pulsa RUN, luego STOP, pon los interruptores 7 y 1 y pulsa EXAMINE: las lámparas muestran el resultado en ceros y unos.|Håndbogens første program lægger tallene på 128 og 129 sammen og sætter summen på 130. Tryk på RUN, så STOP, sæt kontakterne 7 og 1, og tryk på EXAMINE: Lamperne viser resultatet i nuller og ettaller.
+A loop counts upwards at address 64. Stop it and look with SINGLE STEP how the lamps walk through the orders.|Une boucle compte vers le haut à l’adresse 64. Arrêtez-la et regardez avec SINGLE STEP comment les lampes parcourent les ordres.|Un bucle cuenta hacia arriba en la dirección 64. Páralo y mira con SINGLE STEP cómo las lámparas recorren las órdenes.|En løkke tæller opad på adresse 64. Stands den, og se med SINGLE STEP, hvordan lamperne går gennem ordrerne.
+Empty memory, as after switching on. Set a number with the switches 0 to 7, DEPOSIT writes it, DEPOSIT NEXT goes on to the next place.|Mémoire vide, comme après l’allumage. Réglez un nombre avec les interrupteurs 0 à 7 : DEPOSIT l’écrit, DEPOSIT NEXT passe à la place suivante.|Memoria vacía, como al encender. Pon un número con los interruptores 0 a 7, DEPOSIT lo escribe, DEPOSIT NEXT pasa al lugar siguiente.|Tom hukommelse, som lige efter tænding. Sæt et tal med kontakterne 0 til 7, DEPOSIT skriver det, DEPOSIT NEXT går videre til næste plads.
+Program|Programme|Programa|Program
+Add two numbers|Additionner deux nombres|Sumar dos números|Læg to tal sammen
+First number|Premier nombre|Primer número|Første tal
+Second number|Second nombre|Segundo número|Andet tal
+game|jeu|juego|spil
+none|aucun|ninguna|ingen

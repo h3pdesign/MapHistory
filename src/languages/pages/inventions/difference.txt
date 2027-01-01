@@ -1,0 +1,11 @@
+# French, Spanish and Danish for src/inventions/difference.js: English|French|Spanish|Danish.
+Calculate square numbers|Calculer des carrés|Calcular números cuadrados|Beregn kvadrattal
+The table|Le tableau|La tabla|Tabellen
+Babbage liked to show this rule to his guests: for x from 0 to 39 every result is a prime number. The machine only adds, it never multiplies.|Babbage aimait montrer cette règle à ses invités : pour x de 0 à 39, chaque résultat est un nombre premier. La machine ne fait qu’additionner, elle ne multiplie jamais.|A Babbage le gustaba enseñar esta regla a sus invitados: para x de 0 a 39 cada resultado es un número primo. La máquina solo suma, nunca multiplica.|Babbage viste gerne sine gæster denne regel: For x fra 0 til 39 er hvert resultat et primtal. Maskinen lægger kun sammen, den ganger aldrig.
+The left column holds the result, the middle one the difference to the next, the right one the difference of the differences, which never changes. Adding twice gives the next number of the table, without a mistake.|La colonne de gauche contient le résultat, celle du milieu la différence avec le suivant, celle de droite la différence des différences, qui ne change jamais. Deux additions donnent le nombre suivant du tableau, sans faute.|La columna izquierda guarda el resultado, la del medio la diferencia con el siguiente, la derecha la diferencia de las diferencias, que nunca cambia. Sumar dos veces da el número siguiente de la tabla, sin error.|Den venstre søjle holder resultatet, den midterste forskellen til det næste, den højre forskellen mellem forskellene, som aldrig ændrer sig. To sammenlægninger giver tabellens næste tal uden fejl.
+Rule|Règle|Regla|Regel
+Turn the handle|Tourner la manivelle|Girar la manivela|Drej håndtaget
+One turn|Un tour|Una vuelta|Én omdrejning
+From the start|Depuis le début|Desde el principio|Fra begyndelsen
+Result|Résultat|Resultado|Resultat
+ turns a minute| tours par minute| vueltas por minuto| omdrejninger i minuttet

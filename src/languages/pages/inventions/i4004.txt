@@ -1,0 +1,16 @@
+# French, Spanish and Danish for src/inventions/i4004.js: English|French|Spanish|Danish.
+In the adder|Dans l’additionneur|En el sumador|I adderen
+On the real chip|Sur la vraie puce|En el chip real|På den rigtige chip
+The first processor on one chip was made for a Japanese desk calculator. It holds only four bits at a time, enough for one figure, so a number crosses the four legs D0 to D3 piece by piece. A red leg carries a one.|Le premier processeur sur une seule puce fut fait pour une calculatrice japonaise. Il ne traite que quatre bits à la fois, assez pour un chiffre : un nombre traverse donc les quatre pattes D0 à D3 morceau par morceau. Une patte rouge porte un un.|El primer procesador en un solo chip se hizo para una calculadora de mesa japonesa. Solo maneja cuatro bits a la vez, lo justo para una cifra, así que un número cruza las cuatro patas D0 a D3 trozo a trozo. Una pata roja lleva un uno.|Den første processor på én chip blev lavet til en japansk bordregner. Den holder kun fire bit ad gangen, nok til ét ciffer, så et tal går stykke for stykke gennem de fire ben D0 til D3. Et rødt ben bærer et ettal.
+Add again|Additionner encore|Sumar otra vez|Læg sammen igen
+Done with {} orders. The real chip did about 92,000 a second, with 2,300 transistors. DAA turns a sum above nine back into a figure and a carry.|Fait en {} ordres. La vraie puce en exécutait environ 92 000 par seconde, avec 2 300 transistors. DAA ramène une somme supérieure à neuf à un chiffre et une retenue.|Hecho con {} órdenes. El chip real hacía unas 92 000 por segundo, con 2 300 transistores. DAA convierte una suma mayor que nueve en una cifra y una llevada.|Klaret med {} ordrer. Den rigtige chip udførte omkring 92.000 i sekundet med 2.300 transistorer. DAA gør en sum over ni til et ciffer og en mente.
+Slow|Lent|Lento|Langsomt
+Faster|Plus vite|Más rápido|Hurtigere
+Fast|Rapide|Rápido|Hurtigt
+One beat|Un temps|Un pulso|Én takt
+Stop|Arrêter|Parar|Stop
+Add|Ajouter|Sumar|Læg til
+Result|Résultat|Resultado|Resultat
+First number|Premier nombre|Primer número|Første tal
+Second number|Second nombre|Segundo número|Andet tal
+done|terminé|hecho|færdig

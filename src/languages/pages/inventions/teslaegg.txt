@@ -1,0 +1,19 @@
+# French, Spanish and Danish for src/inventions/teslaegg.js: English|French|Spanish|Danish.
+Turn the field|Faire tourner le champ|Hacer girar el campo|Drej feltet
+Field turns|Le champ tourne|El campo gira|Feltet drejer
+Egg|Œuf|Huevo|Æg
+Field in the ring|Champ dans l’anneau|Campo en el anillo|Felt i ringen
+Raise the frequency. The egg is of solid copper, and no magnet sticks to it.|Augmentez la fréquence. L’œuf est en cuivre massif, et aucun aimant n’y colle.|Sube la frecuencia. El huevo es de cobre macizo, y ningún imán se pega a él.|Sæt frekvensen op. Ægget er af massivt kobber, og ingen magnet hænger fast på det.
+With one current the field only swings to and fro. The egg trembles, but it does not know which way to turn.|Avec un seul courant, le champ ne fait qu’osciller. L’œuf tremble, mais il ne sait pas dans quel sens tourner.|Con una sola corriente el campo solo oscila de un lado a otro. El huevo tiembla, pero no sabe hacia dónde girar.|Med én strøm svinger feltet kun frem og tilbage. Ægget dirrer, men ved ikke, hvilken vej det skal dreje.
+The field takes too weak a hold of the egg. Try 35 to 40 swings a second.|Le champ a trop peu de prise sur l’œuf. Essayez 35 à 40 oscillations par seconde.|El campo agarra el huevo con muy poca fuerza. Prueba con 35 a 40 oscilaciones por segundo.|Feltet har for dårligt tag i ægget. Prøv 35 til 40 svingninger i sekundet.
+The field goes round and drives currents in the copper, and these are dragged along with it. Spinning fast, the egg rises onto its tip like a top. Tesla’s motor turns in the same way.|Le champ tourne et fait naître des courants dans le cuivre, qui sont entraînés avec lui. En tournant vite, l’œuf se dresse sur sa pointe comme une toupie. Le moteur de Tesla tourne de la même manière.|El campo gira y crea corrientes en el cobre, que son arrastradas con él. Al girar deprisa, el huevo se alza sobre su punta como una peonza. El motor de Tesla gira del mismo modo.|Feltet løber rundt og driver strømme i kobberet, og de trækkes med. Når ægget spinner hurtigt, rejser det sig på spidsen som en snurretop. Teslas motor drejer på samme måde.
+ times a second| fois par seconde| veces por segundo| gange i sekundet
+not at all|pas du tout|nada en absoluto|slet ikke
+Frequency|Fréquence|Frecuencia|Frekvens
+Currents|Courants|Corrientes|Strømme
+Two currents|Deux courants|Dos corrientes|To strømme
+Only one|Un seul|Solo una|Kun én
+stands on its tip|se tient sur sa pointe|está de pie sobre la punta|står på spidsen
+spins|tourne|gira|snurrer
+trembles|tremble|tiembla|dirrer
+lies|est couché|está tumbado|ligger

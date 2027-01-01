@@ -1,0 +1,11 @@
+# French, Spanish and Danish for src/inventions/leo-wings.js: English|French|Spanish|Danish.
+Carried by the air|Porté par l’air|Sostenido por el aire|Båret af luften
+Beat the wings|Battre des ailes|Batir las alas|Slå med vingerne
+Driven by|Entraîné par|Movido por|Drevet af
+The pilot|Le pilote|El piloto|Piloten
+The pilot lies on the board and beats the wings with feet and hands. Move the slider.|Le pilote est couché sur la planche et bat des ailes avec les pieds et les mains. Déplacez le curseur.|El piloto va tumbado en la tabla y bate las alas con pies y manos. Mueve el control.|Piloten ligger på brættet og slår med vingerne ved hjælp af hænder og fødder. Flyt skyderen.
+With about 3 kilowatts it would rise, if the wood held. No man can give a tenth of that for long.|Avec environ 3 kilowatts, elle s’élèverait, si le bois tenait. Aucun homme ne peut en donner le dixième longtemps.|Con unos 3 kilovatios se elevaría, si la madera aguantara. Nadie puede dar la décima parte durante mucho tiempo.|Med omkring 3 kilowatt ville den stige, hvis træet holdt. Intet menneske kan yde en tiendedel af det i længere tid.
+A strong person gives some 400 watts for a short while. That carries about a quarter of machine and pilot, even without any loss.|Une personne vigoureuse donne quelque 400 watts pendant un court moment. Cela porte environ un quart de la machine et du pilote, même sans aucune perte.|Una persona fuerte da unos 400 vatios durante un rato corto. Eso sostiene cerca de una cuarta parte de la máquina y el piloto, aun sin ninguna pérdida.|Et stærkt menneske yder omkring 400 watt i en kort stund. Det bærer cirka en fjerdedel af maskine og pilot, selv uden noget tab.
+ of | sur | de | af 
+Power|Puissance|Potencia|Effekt
+An engine of today|Un moteur d’aujourd’hui|Un motor actual|En motor af i dag

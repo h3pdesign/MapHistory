@@ -1,0 +1,10 @@
+# French, Spanish and Danish for src/lessons/index.js: English|French|Spanish|Danish.
+Show the picture of the sheet and ask the question of the lesson. Collect guesses.|Montrez l’image de la fiche et posez la question de la leçon. Recueillez des hypothèses.|Muestra la imagen de la ficha y haz la pregunta de la lección. Reúne suposiciones.|Vis arkets billede, og stil lektionens spørgsmål. Saml gæt.
+Read|Lire|Leer|Læs
+Read the text together and clear up the words.|Lisez le texte ensemble et éclaircissez les mots.|Leed juntos el texto y aclarad las palabras.|Læs teksten sammen, og afklar ordene.
+Look|Regarder|Mirar|Se
+On the big screen or in groups: the stations in Orbiseum.|Au grand écran ou en groupes : les étapes dans Orbiseum.|En la pantalla grande o en grupos: las estaciones en Orbiseum.|På den store skærm eller i grupper: stationerne i Orbiseum.
+Work|Travailler|Trabajar|Arbejd
+The tasks of the sheet, alone or in pairs. What is left over is homework.|Les exercices de la fiche, seul ou à deux. Ce qui reste est à faire à la maison.|Las tareas de la ficha, solos o en parejas. Lo que quede es para casa.|Arkets opgaver, alene eller to og to. Det, der er tilbage, er lektier.
+Talk|Discuter|Conversar|Tal
+The last question, back to the guesses of the start.|La dernière question, retour aux hypothèses du début.|La última pregunta, de vuelta a las suposiciones del principio.|Det sidste spørgsmål, tilbage til gættene fra starten.

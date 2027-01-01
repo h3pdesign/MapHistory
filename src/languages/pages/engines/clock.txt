@@ -1,0 +1,22 @@
+# French, Spanish and Danish for src/engines/clock.js: English|French|Spanish|Danish.
+per minute|par minute|por minuto|i minuttet
+About the invention|À propos de l’invention|Sobre el invento|Om opfindelsen
+Swing by hand|Le faire osciller à la main|Moverlo a mano|Sving det med hånden
+Length of the pendulum|Longueur du pendule|Longitud del péndulo|Pendulets længde
+Tock|Tac|Tac|Tak
+Too short: the clock runs fast|Trop court : l’horloge avance|Demasiado corto: el reloj adelanta|For kort: Uret går for hurtigt
+Too long: the clock runs slow|Trop long : l’horloge retarde|Demasiado largo: el reloj atrasa|For langt: Uret går for langsomt
+One swing to and fro|Une oscillation aller-retour|Una oscilación de ida y vuelta|Ét sving frem og tilbage
+Error|Erreur|Error|Fejl
+minutes a day|minutes par jour|minutos al día|minutter om dagen
+Clock shows|L’horloge indique|El reloj marca|Uret viser
+minutes past the hour|minutes après l’heure|minutos después de la hora|minutter over hel
+Counted here|Compté ici|Contado aquí|Talt her
+start of swing|début de l’oscillation|inicio de la oscilación|svingets begyndelse
+to and fro|aller et retour|ida y vuelta|frem og tilbage
+Angle of the pendulum during one swing to and fro.|Angle du pendule pendant une oscillation aller-retour.|Ángulo del péndulo durante una oscilación de ida y vuelta.|Pendulets vinkel under ét sving frem og tilbage.
+Christiaan Huygens, The Hague, 1656. Salomon Coster built the clocks from 1657 on.|Christiaan Huygens, La Haye, 1656. Salomon Coster construisit les horloges à partir de 1657.|Christiaan Huygens, La Haya, 1656. Salomon Coster construyó los relojes desde 1657.|Christiaan Huygens, Haag, 1656. Salomon Coster byggede urene fra 1657.
+Drawn for Orbiseum after descriptions of the first pendulum clocks. The verge, the wide swing, the length of the pendulum, the cheeks and the weight follow them. The numbers of teeth and all sizes of the works are chosen so that the hands run right, and the wheels stand one above the other to be seen. The first clocks had other details, some a spring instead of a weight.|Dessiné pour Orbiseum d’après des descriptions des premières horloges à pendule. La verge, la large oscillation, la longueur du pendule, les joues et le poids les suivent. Les nombres de dents et toutes les dimensions du mouvement sont choisis pour que les aiguilles marchent juste, et les roues sont superposées pour être visibles. Les premières horloges avaient d’autres détails, certaines un ressort au lieu d’un poids.|Dibujado para Orbiseum según descripciones de los primeros relojes de péndulo. La paleta, la amplia oscilación, la longitud del péndulo, las mejillas y la pesa las siguen. El número de dientes y todos los tamaños de la maquinaria se eligieron para que las agujas marchen bien, y las ruedas están una sobre otra para que se vean. Los primeros relojes tenían otros detalles, algunos un muelle en vez de una pesa.|Tegnet til Orbiseum efter beskrivelser af de første pendulure. Spindelen, det brede sving, pendulets længde, kæberne og loddet følger dem. Antallet af tænder og alle værkets mål er valgt, så viserne går rigtigt, og hjulene står over hinanden for at kunne ses. De første ure havde andre detaljer, nogle en fjeder i stedet for et lod.
+University of Vermont: Huygens’s clocks|Université du Vermont : les horloges de Huygens|Universidad de Vermont: los relojes de Huygens|University of Vermont: Huygens’ ure
+Real speed|Vitesse réelle|Velocidad real|Rigtig fart
+Weight|Poids|Peso|Vægt

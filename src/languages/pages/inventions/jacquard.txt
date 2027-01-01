@@ -1,0 +1,10 @@
+# French, Spanish and Danish for src/inventions/jacquard.js: English|French|Spanish|Danish.
+Weave|Tisser|Tejer|Væv
+Your pattern, 16 by 16 points. Draw with the finger or the mouse.|Votre motif, 16 points sur 16. Dessinez avec le doigt ou la souris.|Tu dibujo, de 16 por 16 puntos. Dibuja con el dedo o el ratón.|Dit mønster, 16 gange 16 punkter. Tegn med fingeren eller musen.
+Pattern|Motif|Dibujo|Mønster
+Star|Étoile|Estrella|Stjerne
+Squares|Carrés|Cuadrados|Firkanter
+Empty|Vide|Vacío|Tom
+Stop|Arrêter|Parar|Stop
+Cards read|Cartes lues|Tarjetas leídas|Læste kort
+Each row of your pattern is one card. A hole lets a needle through, its hook lifts a thread, and gold shows on the cloth. Draw your own pattern on the points.|Chaque ligne de votre motif est une carte. Un trou laisse passer une aiguille, son crochet lève un fil et l’or apparaît sur l’étoffe. Dessinez votre propre motif sur les points.|Cada fila de tu dibujo es una tarjeta. Un agujero deja pasar una aguja, su gancho levanta un hilo y en la tela aparece el oro. Haz tu propio dibujo en los puntos.|Hver række i dit mønster er et kort. Et hul slipper en nål igennem, dens krog løfter en tråd, og guldet viser sig på stoffet. Tegn dit eget mønster på punkterne.

@@ -1,0 +1,10 @@
+# French, Spanish and Danish for src/inventions/leo-crossbow.js: English|French|Spanish|Danish.
+String drawn|Corde tendue|Cuerda tensada|Streng spændt
+From tip to tip|D’une pointe à l’autre|De punta a punta|Fra spids til spids
+Turn the screw|Tourner la vis|Girar el tornillo|Drej skruen
+Strike the pin|Frapper la goupille|Golpear el pasador|Slå på stiften
+Load again|Recharger|Cargar de nuevo|Lad igen
+Draw the string|Tendre la corde|Tensar la cuerda|Spænd strengen
+A blow with the hammer sets the string free. The sheet speaks of stones of a hundred pounds.|Un coup de marteau libère la corde. La feuille parle de pierres de cent livres.|Un martillazo suelta la cuerda. La hoja habla de piedras de cien libras.|Et hammerslag slipper strengen fri. Arket taler om sten på hundrede pund.
+The screw at the end draws the block with the string back. Six wheels lean outwards to give the frame a firm stand.|La vis à l’extrémité ramène le bloc avec la corde. Six roues s’inclinent vers l’extérieur pour donner au bâti une bonne assise.|El tornillo del extremo tira hacia atrás del bloque con la cuerda. Seis ruedas se inclinan hacia fuera para dar firmeza al armazón.|Skruen for enden trækker blokken med strengen tilbage. Seks hjul hælder udad for at give stativet fast stand.
+The bow is bent. It is glued from many layers of wood, so that it does not break. Strike the pin.|L’arc est bandé. Il est collé de nombreuses couches de bois pour ne pas se rompre. Frappez la goupille.|El arco está doblado. Está encolado con muchas capas de madera para que no se rompa. Golpea el pasador.|Buen er spændt. Den er limet af mange lag træ, så den ikke knækker. Slå på stiften.

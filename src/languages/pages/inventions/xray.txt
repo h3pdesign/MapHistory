@@ -1,0 +1,14 @@
+# French, Spanish and Danish for src/inventions/xray.js: English|French|Spanish|Danish.
+Switch on|Allumer|Encender|Tænd
+The bones hold the rays back, the flesh lets most of them through, and the gold ring stops them all. On 22 December 1895 Röntgen took the hand of his wife Anna Bertha.|Les os retiennent les rayons, la chair en laisse passer la plupart, et la bague d’or les arrête tous. Le 22 décembre 1895, Röntgen photographia ainsi la main de sa femme Anna Bertha.|Los huesos detienen los rayos, la carne deja pasar la mayoría y el anillo de oro los para todos. El 22 de diciembre de 1895 Röntgen tomó así la mano de su mujer, Anna Bertha.|Knoglerne holder strålerne tilbage, kødet slipper de fleste igennem, og guldringen standser dem alle. Den 22. december 1895 tog Röntgen et billede af sin kone Anna Berthas hånd.
+Leather is no obstacle. Coins and key show as if the purse were open.|Le cuir n’est pas un obstacle. Pièces et clé apparaissent comme si la bourse était ouverte.|El cuero no es obstáculo. Monedas y llave se ven como si el monedero estuviera abierto.|Læder er ingen hindring. Mønter og nøgle ses, som om pungen var åben.
+Röntgen also showed a closed wooden box with a set of weights inside.|Röntgen montra aussi une boîte de bois fermée contenant un jeu de poids.|Röntgen mostró también una caja de madera cerrada con un juego de pesas dentro.|Röntgen viste også en lukket trækasse med et sæt lodder indeni.
+Switch on the current. Nobody knew yet that these rays harm the body, and many who worked with them fell ill.|Allumez le courant. Personne ne savait encore que ces rayons nuisent au corps, et beaucoup de ceux qui s’en servaient tombèrent malades.|Enciende la corriente. Nadie sabía aún que estos rayos dañan el cuerpo, y muchos de los que trabajaron con ellos enfermaron.|Tænd for strømmen. Ingen vidste endnu, at disse stråler skader kroppen, og mange, der arbejdede med dem, blev syge.
+Switch off|Éteindre|Apagar|Sluk
+Before the screen|Devant l’écran|Ante la pantalla|Foran skærmen
+Purse|Bourse|Monedero|Pung
+Wooden box|Boîte de bois|Caja de madera|Trækasse
+Tension|Tension|Tensión|Spænding
+low|basse|baja|lav
+medium|moyenne|media|middel
+high|haute|alta|høj

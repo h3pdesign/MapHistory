@@ -1,0 +1,2 @@
+# French, Spanish and Danish for src/walks/chartres.js: English|French|Spanish|Danish.
+The way around the choir|Le déambulatoire|La girola|Vejen rundt om koret

@@ -1,0 +1,4 @@
+# French, Spanish and Danish for src/walks/halicarnassus.js: English|French|Spanish|Danish.
+Down to the tomb|Descente au tombeau|Bajada a la tumba|Ned til graven
+The burial chamber|La chambre funéraire|La cámara funeraria|Gravkammeret
+Mausoleum of Halicarnassus|Mausolée d’Halicarnasse|Mausoleo de Halicarnaso|Mausolæet i Halikarnassos

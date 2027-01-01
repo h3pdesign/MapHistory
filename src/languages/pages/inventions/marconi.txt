@@ -1,0 +1,11 @@
+# French, Spanish and Danish for src/inventions/marconi.js: English|French|Spanish|Danish.
+Press the key|Appuyer sur la clé|Pulsar la llave|Tryk på nøglen
+Send three dots|Envoyer trois points|Enviar tres puntos|Send tre prikker
+Reach, about|Portée, environ|Alcance, aprox.|Rækkevidde, omkring
+When you send|Quand vous émettez|Cuando envías|Når du sender
+the bell rings|la sonnette retentit|suena el timbre|ringer klokken
+Each spark sends out waves. They make the filings in the small tube stick together, current flows and the bell rings. Its hammer taps the tube loose again.|Chaque étincelle émet des ondes. Elles font coller la limaille dans le petit tube, le courant passe et la sonnette retentit. Son marteau frappe le tube et la détache.|Cada chispa emite ondas. Hacen que las limaduras del tubito se peguen, pasa la corriente y suena el timbre. Su martillo golpea el tubo y las suelta.|Hver gnist udsender bølger. De får spånerne i det lille rør til at hænge sammen, strømmen løber, og klokken ringer. Dens hammer banker røret løst igen.
+Too far. Raise the plates: Marconi found that twice the height reaches four times as far.|Trop loin. Relevez les plaques : Marconi constata que le double de hauteur porte quatre fois plus loin.|Demasiado lejos. Sube las placas: Marconi descubrió que con el doble de altura se llega cuatro veces más lejos.|For langt. Hæv pladerne: Marconi opdagede, at den dobbelte højde når fire gange så langt.
+Height of the plates|Hauteur des plaques|Altura de las placas|Pladernes højde
+Send the letter S|Envoyer la lettre S|Enviar la letra S|Send bogstavet S
+silence|silence|silencio|stilhed

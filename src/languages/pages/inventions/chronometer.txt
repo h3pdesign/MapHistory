@@ -1,0 +1,13 @@
+# French, Spanish and Danish for src/inventions/chronometer.js: English|French|Spanish|Danish.
+Let it run|Laisser marcher|Dejarlo andar|Lad det gå
+The clock is wrong by|La montre se trompe de|El reloj se equivoca en|Uret går forkert med
+The ship is wrong by|Le navire se trompe de|El barco se equivoca en|Skibet er forkert med
+Jamaica on the chart|La Jamaïque sur la carte|Jamaica en la carta|Jamaica på søkortet
+On the voyage of 1761 to Jamaica, 81 days at sea, Harrison’s watch was only about five seconds out. The other half of the art was in the captain’s hands: to compare it with the sun at noon.|Lors du voyage de 1761 vers la Jamaïque, 81 jours en mer, la montre de Harrison ne s’écarta que d’environ cinq secondes. L’autre moitié de l’art était entre les mains du capitaine : la comparer au soleil de midi.|En el viaje de 1761 a Jamaica, 81 días en el mar, el reloj de Harrison solo se desvió unos cinco segundos. La otra mitad del arte estaba en manos del capitán: compararlo con el sol del mediodía.|På rejsen til Jamaica i 1761, 81 dage til søs, gik Harrisons ur kun omkring fem sekunder forkert. Den anden halvdel af kunsten lå i kaptajnens hænder: at sammenligne det med solen ved middag.
+Good enough for the great prize: Parliament asked for half a degree, two minutes of time after such a voyage.|Assez bon pour le grand prix : le Parlement exigeait un demi-degré, soit deux minutes de temps après un tel voyage.|Bastante bueno para el gran premio: el Parlamento pedía medio grado, dos minutos de tiempo tras un viaje así.|Godt nok til den store præmie: Parlamentet krævede en halv grad, to minutter efter en sådan rejse.
+The red ship is where the captain believes to be. With such an error ships ran onto reefs at night.|Le navire rouge est là où le capitaine croit être. Avec une telle erreur, des navires s’échouaient la nuit sur des récifs.|El barco rojo está donde el capitán cree estar. Con un error así, los barcos chocaban de noche contra los arrecifes.|Det røde skib er dér, hvor kaptajnen tror, han er. Med en sådan fejl løb skibe på rev om natten.
+The clock gains or loses a day|La montre avance ou retarde par jour|El reloj adelanta o atrasa al día|Uret vinder eller taber om dagen
+as Harrison’s|comme celle de Harrison|como el de Harrison|som Harrisons
+Days at sea|Jours en mer|Días en el mar|Dage til søs
+Hear it tick|L’entendre battre|Oír su tictac|Hør det tikke
+Silence|Silence|Silencio|Stilhed

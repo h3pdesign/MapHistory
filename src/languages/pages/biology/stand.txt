@@ -1,0 +1,3 @@
+# French, Spanish and Danish for src/biology/stand.js: English|French|Spanish|Danish.
+Show in the model|Montrer sur le modèle|Mostrar en el modelo|Vis i modellen
+This exhibit could not be opened.|Cette pièce n’a pas pu être ouverte.|No se pudo abrir esta pieza.|Denne udstilling kunne ikke åbnes.

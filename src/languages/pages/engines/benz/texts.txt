@@ -1,0 +1,2 @@
+# French, Spanish and Danish for src/engines/benz/texts.js: English|French|Spanish|Danish.
+Flywheel|Volant|Volante|Svinghjul

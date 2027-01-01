@@ -1,0 +1,8 @@
+# French, Spanish and Danish for src/inventions/leo-hoist.js: English|French|Spanish|Danish.
+Load raised|Charge levée|Carga elevada|Løftet last
+Pull for 100 kg|Traction pour 100 kg|Fuerza para 100 kg|Træk for 100 kg
+Work the lever|Actionner le levier|Mover la palanca|Brug armen
+Take apart|Démonter|Desmontar|Skil ad
+Beside the assembled hoist Leonardo drew all its parts pulled apart in the right order, one of the first exploded views.|À côté du treuil assemblé, Léonard dessina toutes ses pièces écartées dans le bon ordre, l’une des premières vues éclatées.|Junto al torno montado Leonardo dibujó todas sus piezas separadas en el orden correcto, una de las primeras vistas despiezadas.|Ved siden af det samlede spil tegnede Leonardo alle dele trukket fra hinanden i rigtig rækkefølge, en af de første sprængtegninger.
+Forwards one ring is caught by its pawls, backwards the other. Both turn the pinion the same way, so the load never stops rising.|En avant, un anneau est pris par ses cliquets, en arrière l’autre. Tous deux tournent le pignon dans le même sens, et la charge ne cesse de monter.|Hacia delante un anillo es retenido por sus trinquetes, hacia atrás el otro. Ambos giran el piñón en el mismo sentido, y la carga no deja de subir.|Fremad gribes den ene ring af sine paler, bagud den anden. Begge drejer drevet samme vej, så lasten aldrig holder op med at stige.
+Move the lever to and fro. The load goes only up.|Bougez le levier d’avant en arrière. La charge ne fait que monter.|Mueve la palanca de un lado a otro. La carga solo sube.|Bevæg armen frem og tilbage. Lasten går kun op.

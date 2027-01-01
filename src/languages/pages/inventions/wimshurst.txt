@@ -1,0 +1,10 @@
+# French, Spanish and Danish for src/inventions/wimshurst.js: English|French|Spanish|Danish.
+Turn the crank|Tourner la manivelle|Girar la manivela|Drej håndsvinget
+Voltage|Tension|Tensión|Spænding
+Sparks|Étincelles|Chispas|Gnister
+Turn the crank. Both discs run against each other.|Tournez la manivelle. Les deux disques tournent en sens contraire.|Gira la manivela. Los dos discos giran en sentidos opuestos.|Drej håndsvinget. De to skiver løber mod hinanden.
+The gap is too wide. The charge leaks away into the air before a spark can leap.|L’écart est trop grand. La charge s’échappe dans l’air avant qu’une étincelle puisse jaillir.|La separación es demasiado grande. La carga se escapa al aire antes de que pueda saltar una chispa.|Afstanden er for stor. Ladningen siver ud i luften, før en gnist kan springe.
+Nothing rubs here. Each charged strip of foil drives charge to and fro in the strips that run past it, so a tiny charge grows by itself. The combs collect it in two Leyden jars. A wide gap gives rare, long sparks, a narrow one many short ones.|Ici, rien ne frotte. Chaque bande de feuille chargée déplace la charge dans les bandes qui passent devant elle, si bien qu’une charge minuscule grandit d’elle-même. Les peignes la recueillent dans deux bouteilles de Leyde. Un grand écart donne de rares et longues étincelles, un petit beaucoup de courtes.|Aquí nada roza. Cada tira de lámina cargada mueve la carga de un lado a otro en las tiras que pasan ante ella, y una carga diminuta crece sola. Los peines la recogen en dos botellas de Leiden. Una separación ancha da chispas escasas y largas, una estrecha muchas cortas.|Her gnider intet. Hver ladet foliestrimmel skubber ladning frem og tilbage i de strimler, der løber forbi, så en ganske lille ladning vokser af sig selv. Kammene samler den i to leydnerflasker. En stor afstand giver sjældne, lange gnister, en lille mange korte.
+Crank|Manivelle|Manivela|Håndsving
+ turns a minute| tours par minute| vueltas por minuto| omdrejninger i minuttet
+Gap between the balls|Écart entre les boules|Separación entre las bolas|Afstand mellem kuglerne

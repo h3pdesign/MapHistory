@@ -1,0 +1,2 @@
+# French, Spanish and Danish for src/lessons/read.js: English|French|Spanish|Danish.
+true|vrai|verdadero|sandt

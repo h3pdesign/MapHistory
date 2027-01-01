@@ -1,0 +1,18 @@
+# French, Spanish and Danish for src/inventions/jacobi.js: English|French|Spanish|Danish.
+Turns a minute|Tours par minute|Vueltas por minuto|Omdrejninger i minuttet
+Connect the battery|Brancher la pile|Conectar la batería|Tilslut batteriet
+Power at the brake|Puissance au frein|Potencia en el freno|Effekt ved bremsen
+Current, about|Courant, environ|Corriente, aprox.|Strøm, omkring
+Cells of the battery|Éléments de la pile|Celdas de la batería|Batteriets celler
+Load on the shaft|Charge sur l’arbre|Carga en el eje|Belastning på akslen
+Push the wheel|Pousser la roue|Empujar la rueda|Skub til hjulet
+Use the commutator|Utiliser le commutateur|Usar el conmutador|Brug strømvenderen
+Without the commutator|Sans le commutateur|Sin el conmutador|Uden strømvenderen
+Swap the battery wires|Inverser les fils de la pile|Cambiar los cables de la batería|Byt batteriets ledninger
+Dip the zinc plates into the acid. Then current flows through all eight horseshoes and makes them magnets.|Plongez les plaques de zinc dans l’acide. Le courant parcourt alors les huit fers à cheval et en fait des aimants.|Mete las placas de cinc en el ácido. Entonces la corriente pasa por las ocho herraduras y las convierte en imanes.|Dyp zinkpladerne i syren. Så løber der strøm gennem alle otte hestesko og gør dem til magneter.
+Without the commutator each red pole stops in front of a blue one and stays there. The motor runs down and gets no further.|Sans le commutateur, chaque pôle rouge s’arrête devant un bleu et y reste. Le moteur ralentit et n’avance plus.|Sin el conmutador cada polo rojo se para ante uno azul y ahí se queda. El motor se frena y no avanza más.|Uden strømvenderen standser hver rød pol foran en blå og bliver der. Motoren går i stå og kommer ikke videre.
+All poles changed, those that stand and those that turn. So the pull is the same, and the wheel keeps its direction.|Tous les pôles ont changé, les fixes et les tournants. L’attraction reste donc la même, et la roue garde son sens.|Todos los polos han cambiado, los quietos y los que giran. Por eso la atracción es la misma, y la rueda conserva su sentido.|Alle poler er skiftet, både de stående og de drejende. Derfor er trækket det samme, og hjulet beholder sin retning.
+The pull is too weak for this load, or the poles stand exactly opposite each other. Push the wheel, take off load or add cells.|L’attraction est trop faible pour cette charge, ou les pôles se font exactement face. Poussez la roue, retirez de la charge ou ajoutez des éléments.|La atracción es demasiado débil para esta carga, o los polos están justo enfrentados. Empuja la rueda, quita carga o añade celdas.|Trækket er for svagt til denne last, eller polerne står præcis over for hinanden. Skub til hjulet, tag last af, eller tilføj celler.
+Red pulls blue. Just as they meet, the commutator turns the current round, and pull becomes push. This happens eight times in each turn.|Le rouge attire le bleu. Juste quand ils se rencontrent, le commutateur inverse le courant, et l’attraction devient poussée. Cela arrive huit fois par tour.|El rojo atrae al azul. Justo cuando se encuentran, el conmutador invierte la corriente, y el tirón se vuelve empuje. Esto ocurre ocho veces en cada vuelta.|Rød trækker i blå. Netop som de mødes, vender strømvenderen strømmen, og træk bliver til skub. Det sker otte gange i hver omdrejning.
+Stop|Arrêter|Parar|Stop
+none|aucun|ninguna|ingen

@@ -1,0 +1,8 @@
+# French, Spanish and Danish for src/inventions/sphere.js: English|French|Spanish|Danish.
+Turns a minute|Tours par minute|Vueltas por minuto|Omdrejninger i minuttet
+Heat the water|Chauffer l’eau|Calentar el agua|Varm vandet
+Light the fire below the cauldron.|Allumez le feu sous le chaudron.|Enciende el fuego bajo el caldero.|Tænd ilden under kedlen.
+Steam rises through the two pipes into the ball and leaves it by two bent nozzles.|La vapeur monte par les deux tuyaux dans la boule et en sort par deux becs coudés.|El vapor sube por los dos tubos a la bola y sale por dos boquillas dobladas.|Dampen stiger gennem de to rør op i kuglen og forlader den gennem to bøjede dyser.
+The steam that rushes out pushes the ball the other way, as in a rocket. Hero built a marvel, not a machine for work.|La vapeur qui s’échappe pousse la boule dans l’autre sens, comme une fusée. Héron construisit une merveille, non une machine de travail.|El vapor que sale empuja la bola al revés, como en un cohete. Herón construyó una maravilla, no una máquina de trabajo.|Dampen, der farer ud, skubber kuglen den anden vej, som i en raket. Heron byggede et vidunder, ikke en arbejdsmaskine.
+Fire|Feu|Fuego|Ild
+out|éteint|apagado|slukket

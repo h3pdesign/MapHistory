@@ -1,0 +1,9 @@
+# French, Spanish and Danish for src/inventions/leo-weather.js: English|French|Spanish|Danish.
+Cotton|Coton|Algodón|Bomuld
+Dampness of the air|Humidité de l’air|Humedad del aire|Luftens fugtighed
+rain is near|la pluie approche|se acerca la lluvia|regnen er nær
+Cotton draws water from the air and grows heavier, wax does not. The beam sinks: "a way to see when the weather breaks", he wrote beside it.|Le coton absorbe l’eau de l’air et s’alourdit, pas la cire. Le fléau s’incline : « une manière de voir quand le temps se gâte », écrivit-il à côté.|El algodón toma agua del aire y pesa más, la cera no. El brazo baja: «una manera de ver cuándo cambia el tiempo», escribió al lado.|Bomuld suger vand fra luften og bliver tungere, det gør voks ikke. Armen synker: »en måde at se, hvornår vejret slår om«, skrev han ved siden af.
+In dry air the cotton gives its water back and the wax weighs more.|Dans l’air sec, le coton rend son eau et la cire pèse plus lourd.|En el aire seco el algodón devuelve el agua y la cera pesa más.|I tør luft afgiver bomulden sit vand, og vokset vejer mest.
+Cotton on the left and wax on the right weigh the same. Make the air damper.|Le coton à gauche et la cire à droite pèsent autant. Rendez l’air plus humide.|El algodón a la izquierda y la cera a la derecha pesan lo mismo. Haz el aire más húmedo.|Bomulden til venstre og vokset til højre vejer lige meget. Gør luften fugtigere.
+dry|sec|seco|tørt
+fair|beau temps|bueno|smukt vejr

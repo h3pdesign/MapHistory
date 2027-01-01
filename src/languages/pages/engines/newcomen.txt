@@ -1,0 +1,23 @@
+# French, Spanish and Danish for src/engines/newcomen.js: English|French|Spanish|Danish.
+per minute|par minute|por minuto|i minuttet
+About the invention|À propos de l’invention|Sobre el invento|Om opfindelsen
+pressure of the air|pression de l’air|presión del aire|luftens tryk
+piston at the top|piston en haut|pistón arriba|stemplet øverst
+at the bottom|en bas|abajo|nederst
+Power|Puissance|Potencia|Effekt
+Real speed|Vitesse réelle|Velocidad real|Rigtig fart
+Work it by hand|La faire marcher à la main|Moverla a mano|Betjen den med hånden
+Depth of the pit|Profondeur du puits|Profundidad del pozo|Skaktens dybde
+Cold water makes the steam collapse|L’eau froide fait s’effondrer la vapeur|El agua fría hace que el vapor se condense|Koldt vand får dampen til at falde sammen
+The air presses the piston down, the pump lifts|L’air pousse le piston vers le bas, la pompe monte|El aire empuja el pistón hacia abajo, la bomba sube|Luften presser stemplet ned, pumpen løfter
+Steam blows out water and air|La vapeur chasse l’eau et l’air|El vapor expulsa agua y aire|Dampen blæser vand og luft ud
+The pump rods pull the piston up|Les tiges de la pompe relèvent le piston|Las varillas de la bomba suben el pistón|Pumpestængerne trækker stemplet op
+Strokes|Courses|Carreras|Slag
+Pressure in the cylinder|Pression dans le cylindre|Presión en el cilindro|Tryk i cylinderen
+Pull on the chain|Traction sur la chaîne|Tirón en la cadena|Træk i kæden
+Water lifted|Eau élevée|Agua elevada|Løftet vand
+litres a minute|litres par minute|litros por minuto|liter i minuttet
+Pressure below the piston. The deeper it falls under the pressure of the air, the harder the air pushes.|Pression sous le piston. Plus elle descend au-dessous de celle de l’air, plus l’air pousse fort.|Presión bajo el pistón. Cuanto más baja por debajo de la del aire, con más fuerza empuja el aire.|Trykket under stemplet. Jo længere det falder under luftens, desto hårdere skubber luften.
+Thomas Newcomen, near Dudley Castle, 1712. The first steam engine that did steady work.|Thomas Newcomen, près du château de Dudley, 1712. La première machine à vapeur au travail régulier.|Thomas Newcomen, cerca del castillo de Dudley, 1712. La primera máquina de vapor que trabajó de forma constante.|Thomas Newcomen, nær Dudley Castle, 1712. Den første dampmaskine, der gjorde stadigt arbejde.
+Drawn for Orbiseum. Cylinder, twelve strokes a minute, ten gallons a stroke and 153 feet of depth are the figures handed down for the engine of 1712. Boiler, beam, pipes and the length of the stroke are estimated. The vacuum is calculated from the weight of the water.|Dessiné pour Orbiseum. Le cylindre, douze courses par minute, dix gallons par course et 153 pieds de profondeur sont les chiffres transmis pour la machine de 1712. Chaudière, balancier, tuyaux et longueur de la course sont estimés. Le vide est calculé d’après le poids de l’eau.|Dibujado para Orbiseum. El cilindro, doce carreras por minuto, diez galones por carrera y 153 pies de profundidad son las cifras transmitidas de la máquina de 1712. Caldera, balancín, tubos y longitud de la carrera son estimados. El vacío se calcula a partir del peso del agua.|Tegnet til Orbiseum. Cylinderen, tolv slag i minuttet, ti gallon pr. slag og 153 fods dybde er de overleverede tal for maskinen fra 1712. Kedel, vippearm, rør og slaglængde er anslået. Vakuummet er beregnet ud fra vandets vægt.
+The Hopkin Thomas Project: The Newcomen engine|The Hopkin Thomas Project : la machine de Newcomen|The Hopkin Thomas Project: la máquina de Newcomen|The Hopkin Thomas Project: Newcomens maskine

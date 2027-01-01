@@ -1,0 +1,2 @@
+# French, Spanish and Danish for src/walks/petersdom.js: English|French|Spanish|Danish.
+The chair of Peter|La chaire de Pierre|La cátedra de Pedro|Peters stol

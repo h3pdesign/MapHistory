@@ -1,0 +1,12 @@
+# French, Spanish and Danish for src/inventions/teslacoil.js: English|French|Spanish|Danish.
+Switch on|Allumer|Encender|Tænd
+Switch off|Éteindre|Apagar|Sluk
+Let it flash|Le faire étinceler|Hacer saltar rayos|Lad den lyne
+Voltage on top|Tension au sommet|Tensión arriba|Spænding på toppen
+Glass tube|Tube de verre|Tubo de vidrio|Glasrør
+glows without a wire|s’allume sans fil|brilla sin cable|lyser uden ledning
+Switch on. A spark in the gap closes the first circuit many times a second.|Allumez. Une étincelle dans l’éclateur ferme le premier circuit de nombreuses fois par seconde.|Enciende. Una chispa en el explosor cierra el primer circuito muchas veces por segundo.|Tænd. En gnist i gnistgabet slutter den første kreds mange gange i sekundet.
+Both circuits swing in step, and long flashes leap from the ring. In his lectures Tesla held glowing tubes in his hand.|Les deux circuits oscillent ensemble, et de longs éclairs jaillissent de l’anneau. Dans ses conférences, Tesla tenait à la main des tubes lumineux.|Los dos circuitos oscilan al compás, y largos rayos saltan del anillo. En sus conferencias Tesla sostenía en la mano tubos encendidos.|De to kredse svinger i takt, og lange lyn springer fra ringen. Ved sine foredrag holdt Tesla lysende rør i hånden.
+The first circuit swings {} thousand times a second, the second {} thousand times. Tune them to each other.|Le premier circuit oscille {} mille fois par seconde, le second {} mille fois. Accordez-les l’un à l’autre.|El primer circuito oscila {} mil veces por segundo, el segundo {} mil veces. Sintonízalos entre sí.|Den første kreds svinger {} tusind gange i sekundet, den anden {} tusind gange. Stem dem af efter hinanden.
+Tune the first circuit|Accorder le premier circuit|Sintonizar el primer circuito|Afstem den første kreds
+Move the glass tube|Déplacer le tube de verre|Mover el tubo de vidrio|Flyt glasrøret

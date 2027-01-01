@@ -1,0 +1,6 @@
+# French, Spanish and Danish for src/inventions/highwheel.js: English|French|Spanish|Danish.
+Ride|Rouler|Montar|Kør
+With one turn of the pedals|Avec un tour de pédales|Con una vuelta de pedales|Med én omdrejning af pedalerne
+The pedals sit on the wheel itself, so only a larger wheel goes further with each turn. The rider sat high above the ground, and a stone in the road could throw him over the handlebar.|Les pédales sont fixées à la roue même : seule une roue plus grande va plus loin à chaque tour. Le cycliste était assis très haut, et une pierre sur la route pouvait le projeter par-dessus le guidon.|Los pedales están en la propia rueda, así que solo una rueda mayor avanza más en cada vuelta. El ciclista iba sentado muy alto, y una piedra en el camino podía lanzarlo por encima del manillar.|Pedalerne sidder på selve hjulet, så kun et større hjul kommer længere ved hver omdrejning. Rytteren sad højt over jorden, og en sten på vejen kunne kaste ham ud over styret.
+Pedal|Pédaler|Pedalear|Træd
+ a minute| par minute| por minuto| i minuttet

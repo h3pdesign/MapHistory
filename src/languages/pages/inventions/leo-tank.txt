@@ -1,0 +1,13 @@
+# French, Spanish and Danish for src/inventions/leo-tank.js: English|French|Spanish|Danish.
+ a minute| par minute| por minuto| i minuttet
+Lift the roof|Soulever le toit|Levantar el techo|Løft taget
+Turn the cranks|Tourner les manivelles|Girar las manivelas|Drej håndsvingene
+Gears|Engrenages|Engranajes|Tandhjul
+As he drew them|Comme il les a dessinés|Como él los dibujó|Som han tegnede dem
+Set right|Corrigés|Corregidos|Sat rigtigt
+Fire all round|Tirer de tous côtés|Disparar en todas direcciones|Skyd hele vejen rundt
+Speed over the field|Vitesse sur le terrain|Velocidad en el campo|Hastighed over marken
+Crew at the cranks|Hommes aux manivelles|Hombres en las manivelas|Mænd ved håndsvingene
+Look at the wheels: front and rear turn against each other, and the car does not move. Was it a slip, or a trap for whoever copied the sheet? Nobody knows.|Regardez les roues : celles de devant et de derrière tournent en sens contraire, et le char n’avance pas. Une erreur, ou un piège pour qui copierait la feuille ? Personne ne le sait.|Mira las ruedas: las delanteras y las traseras giran al revés unas de otras, y el carro no se mueve. ¿Fue un descuido o una trampa para quien copiara la hoja? Nadie lo sabe.|Se på hjulene: For- og baghjul drejer mod hinanden, og vognen rører sig ikke. Var det en fejl eller en fælde for den, der kopierede arket? Det ved ingen.
+With one pair of gears set the other way it rolls, on hard and level ground. Eight men would still have had to push several tons.|Avec une paire d’engrenages inversée, il roule sur un sol dur et plat. Huit hommes auraient quand même dû pousser plusieurs tonnes.|Con un par de engranajes puesto al revés rueda, en suelo duro y llano. Aun así, ocho hombres habrían tenido que empujar varias toneladas.|Med ét par tandhjul vendt om ruller den, på hård og jævn grund. Otte mand skulle stadig have skubbet flere ton.
+closed|fermé|cerrado|lukket

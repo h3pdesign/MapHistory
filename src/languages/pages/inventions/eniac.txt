@@ -1,0 +1,14 @@
+# French, Spanish and Danish for src/inventions/eniac.js: English|French|Spanish|Danish.
+Calculate a trajectory|Calculer une trajectoire|Calcular una trayectoria|Beregn en bane
+Height|Hauteur|Altura|Højde
+Flight|Vol|Vuelo|Flyvning
+Path of the shell|Trajectoire de l’obus|Trayectoria del proyectil|Granatens bane
+Each step takes the drag of the air, the new speed and the new place from the step before. ENIAC needed about half a minute for a flight of a minute. A person with a desk calculator sat over it for more than a day’s work.|Chaque étape tire de la précédente la résistance de l’air, la nouvelle vitesse et la nouvelle position. L’ENIAC mettait environ une demi-minute pour un vol d’une minute. Une personne munie d’une calculatrice de bureau y passait plus d’une journée.|Cada paso toma del anterior la resistencia del aire, la nueva velocidad y el nuevo lugar. ENIAC necesitaba cerca de medio minuto para un vuelo de un minuto. Una persona con una calculadora de mesa tardaba más de un día de trabajo.|Hvert trin tager luftmodstanden, den nye fart og det nye sted fra trinnet før. ENIAC brugte omkring et halvt minut på en flyvning af et minut. En person med en bordregnemaskine sad over det i mere end en arbejdsdag.
+Angle of the gun|Angle du canon|Ángulo del cañón|Kanonens vinkel
+Speed at the muzzle|Vitesse à la bouche|Velocidad en la boca|Mundingshastighed
+Calculate the flight|Calculer le vol|Calcular el vuelo|Beregn flyvningen
+Move the flag|Déplacer le drapeau|Mover la bandera|Flyt flaget
+The flag stands {} metres away. Find the angle and speed that reach it. Such tables were the work for which the army paid the machine.|Le drapeau est à {} mètres. Trouvez l’angle et la vitesse qui l’atteignent. C’est pour de telles tables que l’armée payait la machine.|La bandera está a {} metros. Halla el ángulo y la velocidad que llegan a ella. Para tablas así pagó el ejército la máquina.|Flaget står {} meter væk. Find den vinkel og fart, der når det. Det var for sådanne tabeller, hæren betalte maskinen.
+Hit! {} metres from the flag, at {}° and {} metres a second.|Touché ! À {} mètres du drapeau, à {}° et {} mètres par seconde.|¡Blanco! A {} metros de la bandera, con {}° y {} metros por segundo.|Ramt! {} meter fra flaget, ved {}° og {} meter i sekundet.
+{} metres too short. Up to about 45° a steeper gun shoots farther, beyond that shorter again.|{} mètres trop court. Jusqu’à environ 45°, un canon plus relevé tire plus loin, au-delà de nouveau moins loin.|{} metros corto. Hasta unos 45° un cañón más alzado llega más lejos, por encima de eso otra vez menos.|{} meter for kort. Op til omkring 45° skyder en stejlere kanon længere, derover igen kortere.
+{} metres too far.|{} mètres trop loin.|{} metros largo.|{} meter for langt.

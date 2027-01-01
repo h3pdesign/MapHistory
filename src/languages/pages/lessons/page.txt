@@ -1,0 +1,20 @@
+# French, Spanish and Danish for src/lessons/page.js: English|French|Spanish|Danish.
+Put the events in the right order.|Mettez les événements dans le bon ordre.|Pon los sucesos en el orden correcto.|Sæt begivenhederne i den rigtige rækkefølge.
+For the teacher|Pour l’enseignant|Para el profesor|Til læreren
+45 minutes|45 minutes|45 minutos|45 minutter
+Goals|Objectifs|Objetivos|Mål
+Stations in Orbiseum|Étapes dans Orbiseum|Estaciones en Orbiseum|Stationer i Orbiseum
+Course|Déroulement|Desarrollo|Forløb
+To finish|Pour finir|Para terminar|Til slut
+Which explanation belongs to which word? Write the right letter on the line.|Quelle explication va avec quel mot ? Écrivez la bonne lettre sur la ligne.|¿Qué explicación corresponde a qué palabra? Escribe la letra correcta en la línea.|Hvilken forklaring hører til hvilket ord? Skriv det rigtige bogstav på linjen.
+True or false? Tick and give the reason.|Vrai ou faux ? Cochez et justifiez.|¿Verdadero o falso? Marca y explica por qué.|Sandt eller falsk? Sæt kryds, og begrund.
+true|vrai|verdadero|sandt
+Answers, for the teacher|Réponses, pour l’enseignant|Respuestas, para el profesor|Svar, til læreren
+Class|Classe|Clase|Klasse
+Date|Date|Fecha|Dato
+Look for yourself: scan the code or open|Voyez vous-même : scannez le code ou ouvrez|Míralo tú: escanea el código o abre|Se selv: scan koden, eller åbn
+Copy|Copier|Copiar|Kopiér
+To print, open orbiseum.com in a browser.|Pour imprimer, ouvrez orbiseum.com dans un navigateur.|Para imprimir, abre orbiseum.com en un navegador.|Åbn orbiseum.com i en browser for at printe.
+Print|Imprimer|Imprimir|Print
+Next lesson|Leçon suivante|Lección siguiente|Næste lektion
+The lesson could not be loaded.|La leçon n’a pas pu être chargée.|No se pudo cargar la lección.|Lektionen kunne ikke indlæses.

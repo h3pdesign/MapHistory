@@ -1,0 +1,10 @@
+# French, Spanish and Danish for src/inventions/leo-lion.js: English|French|Spanish|Danish.
+Let the lion walk|Faire marcher le lion|Hacer andar al león|Lad løven gå
+State|État|Estado|Tilstand
+breast open|poitrine ouverte|pecho abierto|brystet åbent
+wound up|remonté|con cuerda|trukket op
+Wind up again|Remonter encore|Dar cuerda otra vez|Træk op igen
+Lilies, the flowers of the kings of France, fill the breast. The lion stood for Florence, which wished for the friendship of the new king Francis I.|Des lis, fleurs des rois de France, emplissent la poitrine. Le lion représentait Florence, qui souhaitait l’amitié du nouveau roi François Ier.|Lirios, las flores de los reyes de Francia, llenan el pecho. El león representaba a Florencia, que deseaba la amistad del nuevo rey Francisco I.|Liljer, de franske kongers blomster, fylder brystet. Løven stod for Firenze, som ønskede den nye konge Frans 1.s venskab.
+It walked a few steps before the king, by the force of springs, as those who saw it told.|Il fit quelques pas devant le roi, par la force de ressorts, selon ceux qui le virent.|Dio unos pasos ante el rey, por la fuerza de muelles, según contaron quienes lo vieron.|Den gik nogle skridt foran kongen ved fjedres kraft, fortalte de, der så den.
+The lion greeted the king at a feast in Lyon in 1515. No drawing of it survives; its shape and its legs here are invented.|Le lion salua le roi lors d’une fête à Lyon en 1515. Aucun dessin n’en est conservé ; sa forme et ses pattes sont ici inventées.|El león saludó al rey en una fiesta en Lyon en 1515. No se conserva ningún dibujo; su forma y sus patas son aquí inventadas.|Løven hilste kongen ved en fest i Lyon i 1515. Ingen tegning af den er bevaret; dens form og ben er opdigtet her.
+walking|marche|andando|går
