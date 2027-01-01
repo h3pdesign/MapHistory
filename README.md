@@ -220,6 +220,7 @@ The app has no API keys. Imports and annotations live in the current tab until a
 | [Famous cars](docs/cars.md) | The cars of the register, how to add one, and how sure the models are |
 | [Tanks, guns and soldiers](docs/armies.md) | Models of land forces in the register, and the comparison of the armies, with sources and limits |
 | [Trains](docs/trains.md) | Models, facts and sound of famous trains, how to add one, sources and limits |
+| [Walking tours in 3D](docs/walks.md) | The places one can walk through, what is known of them, and how to add one |
 | [The Moon](docs/moon.md) | Flights, landing sites, pictures and heights, and how to add a mission |
 | [Zeppelins](docs/zeppelins.md) | Flyovers, airships, sources, and how to add a flight |
 | [Early aviation](docs/aviation.md) | Aircraft, airlines, places, sources and limits |
