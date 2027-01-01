@@ -82,6 +82,11 @@ const rooms={
     {image:'castles/tables/kaiserpfalz.webp',x:372,top:816,high:260},
     {image:'castles/tables/koelnerdom.webp',x:800,top:826,high:330},
     {image:'castles/tables/reichstag.webp',x:1235,top:816,high:260}]},
+  // The homes of a Roman tenant, a metal worker in Birmingham and a family of 1960.
+  everyday:{wall:['#a8703f','#2b1c12'],floor:['#5a3f2a','#1c130c'],plinth:'#6b4a30',light:'#ffe2b3',table:true,pieces:[
+    {image:'everyday/rome.webp',x:300,top:815,high:335},
+    {image:'everyday/birmingham.webp',x:800,top:835,high:570},
+    {image:'everyday/flat1960.webp',x:1305,top:815,high:300}]},
   // Three who were enslaved and told of it: Diallo, Equiano, Jacobs, with books of their own words.
   slavetrade:{wall:['#46525c','#12171c'],floor:['#4a4038','#181410'],plinth:'#6b5642',light:'#f3efe4',table:true,pieces:[
     {image:'slavetrade/diallo.webp',frame:true,x:352,top:215,high:265},

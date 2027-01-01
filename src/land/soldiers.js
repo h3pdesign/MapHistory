@@ -18,6 +18,9 @@ const poses={
   step:{legs:[[[0,.91,.074],[.02,.5,.1],[-.2,.1,.11]],[[0,.91,-.074],[.2,.53,-.1],[.24,.08,-.11]]]},
   charge:{lean:.16,legs:[[[.12,.86,.09],[.03,.46,.13],[-.34,.12,.14]],[[.13,.86,-.09],[.32,.55,-.12],[.38,.08,-.13]]]},
   kneel:{low:.4,legs:[[[0,.5,.075],[.08,.1,.13],[-.36,.07,.14]],[[0,.52,-.085],[.38,.5,-.12],[.36,.08,-.13]]]},
+  // For the people of src/everyday: on a stool or bench, and on the ground with folded legs
+  sit:{low:.44,legs:[[[0,.48,.085],[.4,.5,.1],[.4,.08,.11]],[[0,.48,-.085],[.42,.5,-.1],[.45,.08,-.11]]]},
+  ground:{low:.74,legs:[[[0,.17,.085],[.38,.12,.11],[-.05,.07,.1]],[[0,.17,-.085],[.38,.12,-.11],[-.05,.07,-.1]]]},
   ride:{legs:[[[0,.92,.14],[.27,.68,.3],[.12,.28,.33]],[[0,.92,-.14],[.27,.68,-.3],[.12,.28,-.33]]]}
 }
 
@@ -39,12 +42,15 @@ const holds={
       // Without arms: at ease, hands on the back, and with glasses at the eyes
       rest:{r:[[-.05,1.165,.262],[.05,.925,.235]],l:[[-.05,1.165,-.262],[.05,.925,-.235]],w:[[.05,.925,.235],[.05,.7,.235]]},
       back:{r:[[-.17,1.2,.25],[-.2,1.02,.03]],l:[[-.17,1.2,-.25],[-.215,1.0,-.03]],w:[[-.2,1.02,.03],[-.2,1.02,-.1]]},
+      // Both hands at work in front of the body, or the right one held out
+      work:{r:[[.04,1.14,.26],[.3,1.05,.1]],l:[[.04,1.14,-.26],[.3,1.05,-.1]],w:[[.3,1.05,.1],[.5,1.02,.1]]},
+      give:{r:[[.08,1.16,.26],[.36,1.17,.17]],l:[[-.03,1.165,-.262],[.1,.95,-.22]],w:[[.36,1.17,.17],[.6,1.17,.17]]},
       glasses:{r:[[.13,1.36,.27],[.2,1.6,.075]],l:[[.13,1.36,-.27],[.2,1.6,-.075]],w:[[.2,1.6,.075],[.32,1.6,.075]]},
       draw:{r:[[-.24,1.42,.24],[.03,1.43,.09]],l:[[.32,1.41,-.17],[.58,1.42,-.05]],w:[[.58,1.42,-.05],[.03,1.43,.02]]}
 }
 
 /** One figure. o: dress and arms, see src/land/unitForms.js. */
-function figure(k,o,pose=o.pose||'stand',seed=1){
+export function figure(k,o,pose=o.pose||'stand',seed=1){
   const {at,ball,box,tube,bar,loft,ring,turned}=k,P=poses[pose],roll=dice(seed*7919),low=P.low||0,lean=P.lean||0,flesh=o.skin?[o.skin,'skin']:skin
   const breeches=cloth(o.legs||'#e9e5da'),boots=o.boots||black,bare=o.legs==='bare',riding=pose==='ride',strapLook=c=>leather[c]||cloth(c)
   // Thin plates need no round edges.

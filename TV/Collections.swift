@@ -106,6 +106,7 @@ enum Destination: Hashable {
         case "#writers": return value("writer").map { .writer($0) } ?? .museum("writers")
         case "#napoleon": return value("piece").map { .napoleon($0) } ?? .museum("napoleon")
         case "#slavetrade": return value("piece").map { .slaveTrade($0) } ?? .museum("slavetrade")
+        case "#everyday": return value("home").map { .piece("everyday",$0) } ?? .museum("everyday")
         case "#battlefields": return value("battle").map { .battle($0) } ?? .museum("battles")
         case "#germany","#denmark","#antiquity","#egypt":
             let id=String(parts[0].dropFirst())
