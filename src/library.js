@@ -1,8 +1,8 @@
 import {fetch,locate} from './files.js'
 import {language} from './i18n.js'
-import {openLink,sectionOf} from './links.js'
+import {links,openLink,sectionOf} from './links.js'
 import {current,facts,forget,inform,label,publicRoute,recent,sections} from './visits.js'
-import {FAVOURITES,VISITED,favourite,nameOf,put,visitedCastles} from './keep.js'
+import {FAVOURITES,FINISHED,VISITED,favourite,nameOf,put,visitedCastles} from './keep.js'
 import {readRoutes,shareAddress,exhibits,subject} from './collectionData.js'
 import {canSpeak,say} from './voice.js'
 import './library.css'
@@ -87,7 +87,7 @@ export function openLibrary(shared,link=current,edit){
     function commit(rows){
       try{save(rows);render()}catch{message.textContent=t('Could not save. Check available storage.','Speichern fehlgeschlagen. Speicherplatz prüfen.')}
     }
-    const all=stored().filter(r=>!r.deleted),items=all.filter(r=>r.folder!==VISITED),been=all.filter(r=>r.folder===VISITED)
+    const all=stored().filter(r=>!r.deleted),items=all.filter(r=>![VISITED,FINISHED].includes(r.folder)),been=all.filter(r=>r.folder===VISITED)
     const target=edit?.link||link&&subject(link)
     if(shared||target){
       const form=node(dialog,'section')
@@ -225,6 +225,7 @@ async function journal(group,go){
   tiles.className='pageTiles'
   tiles.append(...mine.slice(0,12).map(c=>pageTile(c.link,()=>go(c.link),{link:c.link,name:c.name,picture:c.picture.replace('./','')})))
   button(group,t('Show them in the museum','Im Museum zeigen'),()=>go('#castles?visited'))
+  button(group,t('Open my passport','Meinen Pass öffnen'),()=>go(links.passport))
 }
 
 let endTour

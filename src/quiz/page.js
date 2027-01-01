@@ -9,7 +9,7 @@ import {button,make,of,t} from '../biology/parts.js'
 import {addDays,keyOf,readDay} from '../paper/edition.js'
 import {mapOf} from '../paper/map.js'
 import {isRight,kinds,makeQuiz} from './questions.js'
-import {bestOf,dayNumber,isDone,keepRun,mark,marksOf,opening,streak,validDay} from './store.js'
+import {bestOf,dayNumber,isDone,keepRun,mark,marksOf,onMark,opening,streak,validDay} from './store.js'
 import './quiz.css'
 
 // The quiz: a challenge of seven questions each day, the same for everyone, and practice by subject. questions.js makes the questions.
@@ -218,7 +218,7 @@ export function createQuiz(leave){
     }
     page.replaceChildren(make('div','qzWrap',make('div','qzStatus',button('qzLeave',()=>visit({}),icon(ArrowLeft),make('span','',t('All of the quiz','Zum Quiz'))),make('span','',longDay(state.day,{weekday:'long',year:'numeric'}))),
       make('section','qzResult',dots(state.day),title,make('p','',verdict(n)),now&&make('p','qzStreak',icon(Flame),make('b','',String(row)),make('span','',row===1?t('day in a row','Tag in Folge'):t('days in a row','Tage in Folge'))),
-        make('div','qzWays',share,button('qzGo',()=>visit({practice:true,kind:''}),icon(RotateCcw),t('Practise on','Weiter üben'))),said),
+        make('div','qzWays',share,button('qzGo',()=>visit({practice:true,kind:''}),icon(RotateCcw),t('Practise on','Weiter üben')),link('qzGo',links.passport,t('My passport','Mein Pass'))),said),
       make('ol','qzAnswers',state.list.map(line))))
   }
   function render(){
@@ -231,6 +231,7 @@ export function createQuiz(leave){
     else overview()
   }
   onLanguage(render)
+  onMark(()=>{if(state.day&&isDone(state.day))import('../passport/toast.js').then(m=>m.tellBadges())})
   el.addEventListener('keydown',e=>{
     const n=Number(e.key),q=question()
     if(!(n>0&&n<5)||!q||e.ctrlKey||e.metaKey||e.altKey||state.answer!==undefined)return

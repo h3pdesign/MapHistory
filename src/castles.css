@@ -116,7 +116,8 @@
 :is(.castleSights,.castleActions) svg{flex:none;width:15px;height:15px;color:var(--accent)}
 .castleStory{margin-top:18px}
 .castleActions{margin:18px 0}
-#castles .castleVisited{display:flex;align-items:center;gap:7px;width:fit-content;height:auto;min-height:34px;margin:0 0 14px;padding:5px 13px;border:1px solid var(--edge);border-radius:17px;font-size:13px;font-weight:570}
+#castles .castleVisited{display:flex;align-items:center;gap:7px;width:fit-content;height:auto;min-height:34px;margin:0;padding:5px 13px;border:1px solid var(--edge);border-radius:17px;font-size:13px;font-weight:570}
+.castleWas{display:flex;flex-wrap:wrap;align-items:center;gap:6px 14px;margin:0 0 14px;font-size:13px}
 #castles .castleVisited:hover{background:var(--tint)}
 .castleVisited svg{width:16px;height:16px;color:var(--accent)}
 #castles .castleVisited[aria-pressed=true]{border-color:var(--fill);background:var(--fill);color:#fff}
