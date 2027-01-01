@@ -16,13 +16,13 @@ export const halls={curia:{x:-175.4,y:DEEP,z:-106,turn:40.1},basilica:{x:78.6,y:
 
 /** around comes from romeCity.js: {solid: corners of the city's triangles, land: {x0,z0,step,nx,heights}, forum: outline of the square, road: line of the Sacred Way}. */
 export function build(around){
-  const k=kit({grid:.6}),next=luck(320),{forum,road,solid,near}=around,G=around.land
+  const k=kit({grid:.6}),next=luck(320),{forum,road,solid,near,houses=Infinity}=around,G=around.land
   const land=(x,z)=>{const u=max(0,min(G.nx-1.001,(x-G.x0)/G.step)),v=max(0,min(G.heights.length/G.nx-1.001,(z-G.z0)/G.step)),i=floor(u),j=floor(v),h=(a,b)=>G.heights[a+b*G.nx],p=u-i,q=v-j;return (h(i,j)*(1-p)+h(i+1,j)*p)*(1-q)+(h(i,j+1)*(1-p)+h(i+1,j+1)*p)*q}
   // The level faces near the ground: paving and steps of the city model, found by squares of 4 metres
   const cells=new Map();for(let i=0;i<solid.length;i+=9){const a=solid,y=max(a[i+1],a[i+4],a[i+7]);if(y-min(a[i+1],a[i+4],a[i+7])>.05||y>34)continue
     for(let u=floor(min(a[i],a[i+3],a[i+6])/4);u<=floor(max(a[i],a[i+3],a[i+6])/4);u++)for(let v=floor(min(a[i+2],a[i+5],a[i+8])/4);v<=floor(max(a[i+2],a[i+5],a[i+8])/4);v++){const key=u*4096+v;cells.has(key)?cells.get(key).push(i):cells.set(key,[i])}}
   const top=(x,z)=>{const base=land(x,z);let best=-1e9;for(const i of cells.get(floor(x/4)*4096+floor(z/4))||[]){const a=solid,y=a[i+1];if(y>base+1.6||y<best)continue;if(inside([[a[i],a[i+2]],[a[i+3],a[i+5]],[a[i+6],a[i+8]]],x,z))best=y}return best}
-  curia(k,next);basilica(k,next);street(k,next,{carved:near,land,forum:{ring:forum,y:top(-165,-25)},road,top})
+  curia(k,next);basilica(k,next);street(k,next,{carved:near,land,forum:{ring:forum,y:top(-165,-25)},road,top,wall:walls(solid),houses})
   // Through the doors one passes from the city into the halls.
   const out=(h,x,z,y)=>{const o=halls[h],a=o.turn*PI/180,p=o.x+x*cos(a)+z*sin(a),q=o.z-x*sin(a)+z*cos(a);return [p,y??max(land(p,q),top(p,q)),q]}
   k.link([out('curia',-14.6,0),out('curia',-11.4,0,DEEP)],{inside:true});k.link([[-109,max(land(-109,51.9),top(-109,51.9)),51.9],[-98,15.6,57]],{inside:true});k.link([out('basilica',0,34.2),out('basilica',0,27.6,DEEP)],{inside:true})
@@ -208,8 +208,24 @@ function carvings(k,near,road){
   })
 }
 
+/** Finds the upright wall of the city that a level ray meets: {d,x,z,turn,i}, turn to draw with z away from the wall. */
+function walls(a){
+  const cells=new Map(),S=8
+  for(let i=0;i<a.length;i+=9){const ux=a[i+3]-a[i],uy=a[i+4]-a[i+1],uz=a[i+5]-a[i+2],vx=a[i+6]-a[i],vy=a[i+7]-a[i+1],vz=a[i+8]-a[i+2],nx=uy*vz-uz*vy,ny=uz*vx-ux*vz,nz=ux*vy-uy*vx,l=hypot(nx,ny,nz);if(l<1e-6||abs(ny)>.04*l)continue
+    const x0=floor(min(a[i],a[i+3],a[i+6])/S),x1=floor(max(a[i],a[i+3],a[i+6])/S),z0=floor(min(a[i+2],a[i+5],a[i+8])/S),z1=floor(max(a[i+2],a[i+5],a[i+8])/S)
+    for(let u=x0;u<=x1;u++)for(let v=z0;v<=z1;v++){const key=u*4096+v;cells.has(key)?cells.get(key).push([i,nx/l,ny/l,nz/l]):cells.set(key,[[i,nx/l,ny/l,nz/l]])}}
+  return (x,y,z,dx,dz,far=12)=>{
+    let best=null;const seen=new Set(),tried=new Set()
+    for(let s=0;s<=far;s+=S/3){const key=floor((x+dx*s)/S)*4096+floor((z+dz*s)/S);if(seen.has(key))continue;seen.add(key)
+      for(const [i,nx,ny,nz] of cells.get(key)||[]){if(tried.has(i))continue;tried.add(i);const f=nx*dx+nz*dz;if(abs(f)<.2)continue;const d=(nx*(a[i]-x)+ny*(a[i+1]-y)+nz*(a[i+2]-z))/f;if(d<.05||d>far||best&&d>=best.d)continue
+        const p=[x+dx*d,y,z+dz*d];let q=0;for(let e=0;e<3;e++){const b=i+e*3,c=i+(e+1)%3*3,ex=a[c]-a[b],ey=a[c+1]-a[b+1],ez=a[c+2]-a[b+2],wx=p[0]-a[b],wy=p[1]-a[b+1],wz=p[2]-a[b+2],o=(ey*wz-ez*wy)*nx+(ez*wx-ex*wz)*ny+(ex*wy-ey*wx)*nz;q+=o>=-1e-4?1:0;if(o<=1e-4)q+=4}
+        if(q%4!==3&&q<12)continue
+        const g=f>0?-1:1;best={d,x:p[0],z:p[2],turn:Math.atan2(nx*g,nz*g)*180/PI,i}}}
+    return best}
+}
+
 // ---- Outside: what lies and stands on the ground of the city model. It takes its light from there.
-function street(k,next,{carved:taken,land,forum,road,top}){
+function street(k,next,{carved:taken,land,forum,road,top,wall,houses}){
   k.zone('street',{bare:true,sees:[]})
   if(taken)carvings(k,taken,road)
   // The paving of the square: slabs of travertine, laid along it
@@ -242,4 +258,47 @@ function street(k,next,{carved:taken,land,forum,road,top}){
   },a)
   // Bowls of fire on bronze feet before the temples
   for(const [x,z] of [[-122,-30],[-119.5,-25.5]])stand(x,z,()=>{k.use('copper','#8f6a3c',()=>{for(let i=0;i<3;i++){const a=i/3*2*PI;k.pipe([[.34*cos(a),0,.34*sin(a)],[.2*cos(a),.6,.2*sin(a)],[.3*cos(a),1.05,.3*sin(a)]],.025,6,{round:.2})}k.lathe(0,0,[[.05,.9],[.36,1.05],[.4,1.12],[.36,1.12],[0,1.0]],20)});k.ghost(()=>k.use('glow',[2.4,.9,.2],()=>{for(let i=0;i<9;i++)k.ball(.2*cos(i*2.4),1.13+.03*(i%3),.2*sin(i*2.4),.07,6)}))})
+  const ground=(x,z)=>max(land(x,z),top(x,z))
+  /** The wall met by a ray, if it is flat over the breadth w and the height h. */
+  const flatWall=(x,z,dx,dz,w,h,far)=>{const y=ground(x,z)+.03,m=wall(x,y+1.4,z,dx,dz,far);if(!m)return null
+    for(const u of [-w/2,0,w/2])for(const v of [.35,h*.55,h]){const q=wall(x-dz*u,y+v,z+dx*u,dx,dz,far+2);if(!q||abs(q.d-m.d)>.06*w+.05||abs(((q.turn-m.turn+540)%360)-180)>2)return null}
+    return {...m,y:ground(m.x-dx*.4,m.z-dz*.4)+.03}}
+  // The house of the Vestals: painted walls behind the columns, benches, roses in pots between the pools
+  {const c0=[-97.5,55.5],l=hypot(37.5,15.5),ex=37.5/l,ez=15.5/l
+  let count=0;for(const s of [-1,1]){const dx=-ez*s,dz=ex*s,hits=[];for(let u=-8;u<74;u+=.45){const x=c0[0]+ex*u,z=c0[1]+ez*u,m=wall(x,ground(c0[0],c0[1])+1.4,z,dx,dz,24);if(m)hits.push([u,m.d])}
+    // The wall lies behind columns and statues: the farthest that is met near by
+    const deepest=u=>max(...hits.filter(h=>abs(h[0]-u)<5).map(h=>h[1]));let last=-99;for(const [u,d] of hits){const deep=deepest(u);if(deep-d>.3||u-last<3.2)continue;const x=c0[0]+ex*u+dx*(deep-1.2),z=c0[1]+ez*u+dz*(deep-1.2),m=flatWall(x,z,dx,dz,2.7,3.1,3);if(!m)continue;last=u;const n=count++&3
+      k.at({x:m.x,y:m.y,z:m.z,turn:m.turn},()=>{k.use('marble',GREY,()=>k.box(-1.5,1.5,0,.16,0,.05));k.use('marble',VEINED,()=>k.box(-1.5,1.5,.16,.95,0,.03));k.use('marble',[GREEN,RED][n%2],()=>k.box(-1.25,1.25,.3,.82,.03,.045));k.use('marble',WHITE,()=>k.box(-1.5,1.5,.95,1.05,0,.07))
+        k.use('plaster',['#a63b28','#c8953f','#2f3a3a','#b4492f'][n],()=>k.box(-1.35,1.35,1.12,3.1,0,.02));k.use('plaster','#eee2c6',()=>{for(const [a,b,c,d] of [[-1.25,1.25,1.2,1.225],[-1.25,1.25,2.98,3.005],[-1.25,-1.225,1.2,3],[1.225,1.25,1.2,3],[-.55,.55,1.6,1.62],[-.55,.55,2.6,2.62],[-.55,-.53,1.6,2.62],[.53,.55,1.6,2.62]])k.box(a,b,c,d,.02,.026)})
+        // A garland between two small candlesticks
+        k.use('leaves',()=>k.pipe(Array.from({length:13},(_,i)=>[-.45+.9*i/12,2.45-.28*sin(i/12*PI),.035]),t=>.02+.028*sin(t*PI),6));k.use('plaster',['#e7c46a','#7c2b20'][n===1?1:0],()=>{for(let i=0;i<7;i++)k.ball(-.4+.8*i/6,2.44-.28*sin(i/6*PI),.06,.028,6);for(const q of [-.9,.9]){k.box(q-.015,q+.015,1.35,2.75,.02,.03);for(const h of [1.6,1.95,2.3])k.ball(q,h,.035,.045,7)}})
+        if(n===2)k.at({z:.42},()=>{k.use('marble',WHITE,()=>{k.soft(-.85,.85,.42,.5,-.22,.22,.02);for(const q of [-.6,.6])k.soft(q-.08,q+.08,0,.42,-.18,.18,.03)})})
+        if(n===0)k.at({z:.45},()=>{k.use('terra','#b0623d',()=>k.lathe(0,0,[[.16,0],[.24,.3],[.28,.42],[.25,.42],[0,.36]],16));k.use('leaves',()=>{for(let i=0;i<16;i++){const a=i*2.4,r=.24*sqrt(i/16);k.ball(r*cos(a),.5+.38*(1-r*2.4)+.1*(i%3),r*sin(a),.11,6)}});k.use('paint',['#b63a4a','#e9c9c4'][count%8>3?1:0],()=>{for(let i=0;i<9;i++){const a=i*2.4,r=.3*sqrt((i+1)/9);k.ball(r*cos(a),.72+.3*(1-r*2)+.06*(i%3),r*sin(a),.04,6)}})})
+      })}}}
+  // Along the Sacred Way the invented houses get shops: awnings, goods, a shrine for the gods of the crossing, writing on the wall
+  {let n=0;const used=[];for(let u=2;u<long.at(-1)-2;u+=1.6)for(const q of [-1,1]){const [x,z]=at(u,q*3.2),[x2,z2]=at(u+.5,q*3.2),l=hypot(x2-x,z2-z),dx=-(z2-z)/l*q,dz=(x2-x)/l*q;if(x<BOX[0]+3||x>BOX[1]-3)continue
+    const m=flatWall(x,z,dx,dz,3,2.6,14);if(!m||m.i<houses||used.some(o=>hypot(o[0]-m.x,o[1]-m.z)<4.6))continue;used.push([m.x,m.z]);const what=n++%4
+    k.at({x:m.x,y:m.y,z:m.z,turn:m.turn},()=>{
+      if(what<2){const ink=['#a8452f','#cdb98a'][what]
+        k.use('oak',[.7,.55,.42],()=>{for(const s of [-1,1]){k.pipe([[s*1.45,0,1.35],[s*1.45,2.25,1.35]],.035,6);k.pipe([[s*1.45,2.7,.05],[s*1.45,2.25,1.35]],.025,6)}});k.use('cloth',ink,()=>k.sheet(10,6,(u,v)=>[1.5-3*u,2.72-.47*v-.09*sin(v*PI)*(1-.4*cos(u*6*PI)),.03+1.4*v],{both:true}))
+        k.use('stone','#b9ab92',()=>{k.box(-1.3,.5,0,.86,.55,.95);k.box(-1.36,.56,.86,.94,.5,1)});if(what)k.use('terra','#a9633f',()=>{for(let j=0;j<4;j++)k.lathe(-1.05+.42*j,.74,[[.09,.94],[.15,1.02],[.16,1.1],[.13,1.17],[.14,1.2],[.1,1.19],[0,1.1]],14)});else for(let j=0;j<3;j++){k.use('rope',()=>k.lathe(-1+.55*j,.75,[[.16,.94],[.22,1.06],[.2,1.06],[.14,.98],[0,.97]],14));k.use('paint',fruit[j],()=>{for(let f=0;f<12;f++){const q=f*2.4,r=.14*sqrt(f/12);k.ball(-1+.55*j+r*cos(q),1.05+.04*(1-r*6),.75+r*sin(q),.045,7)}})}
+        k.use('terra','#b5683f',()=>{for(let j=0;j<5;j++)k.at({x:.85+.22*(j%3),z:.3+.26*(j>2),tip:j%2?5:-4},()=>k.lathe(0,0,[[.03,0],[.13,.26],[.15,.52],[.12,.74],[.05,.84],[.05,.95],[.07,.97]],11))})
+        k.at({x:-.3,z:.28,turn:-90},()=>passerBy(k,next,{dress:'tunic'}))
+      }else if(what===2){
+        k.use('plaster','#e6d9ba',()=>k.box(-1.2,1.2,.9,2.5,0,.03));k.use('plaster','#9c3526',()=>{for(const [a,b,c,d] of [[-1.2,1.2,.9,.96],[-1.2,1.2,2.44,2.5],[-1.2,-1.14,.9,2.5],[1.14,1.2,.9,2.5]])k.box(a,b,c,d,.03,.036)})
+        k.use('marble',WHITE,()=>{k.box(-.42,.42,.95,1.05,0,.3);for(const s of [-1,1])k.lathe(s*.34,.22,[[.05,1.05],[.035,1.1],[.035,1.72],[.055,1.8]],10);k.box(-.46,.46,1.8,1.88,0,.32);k.plate([[-.5,1.88],[.5,1.88],[0,2.14]],0,.34,'z')});k.at({y:1.05,z:.17,turn:-90,size:.36},()=>carved(k,'#c8a056','gold',{seed:2,arm:'speak'}));k.use('copper','#a07a44',()=>k.lathe(.7,.2,[[.09,0],[.03,.06],[.03,.9],[.14,1.0],[.12,1.0],[0,.96]],12));k.ghost(()=>k.use('glow',[2.4,.9,.2],()=>k.ball(.7,1.03,.2,.045,6,.07)))
+      }else{k.use('oak',[.62,.48,.36],()=>{k.soft(-1.1,1.1,.42,.5,.15,.55,.02);for(const s of [-1,1])k.box(s*.9-.06,s*.9+.06,0,.42,.2,.5)});k.at({x:-.5,z:.36,turn:-90,y:.05},()=>roman(k,{sit:true,dress:'tunic',ink:'#a98f62',seed:u,fine:.7}));k.use('rope',()=>k.lathe(.55,.35,[[.14,.5],[.2,.72],[.17,.72],[0,.55]],12))}
+    })}}
+  // Bases of the honorary columns: mouldings and a wreath of bronze. The columns are found by the gilded statues on them.
+  for(const o of taken?.statue||[])if(o.made==='gold'&&o.y-ground(o.x,o.z)>8)for(const [dx,dz] of [[c,s],[-c,-s],[-s,c],[s,-c]]){const m=wall(o.x+dx*9,ground(o.x+dx*9,o.z+dz*9)+1.3,o.z+dz*9,-dx,-dz,9);if(!m)continue
+    const half=q=>{let w=.3;while(w<3){const e=wall(o.x+dx*9-dz*w*q,ground(o.x,o.z)+1.3,o.z+dz*9+dx*w*q,-dx,-dz,9);if(!e||abs(e.d-m.d)>.06)break;w+=.1}return w-.1},w=min(half(1),half(-1));if(w<.8||w>2.8)continue
+    k.at({x:m.x,y:ground(m.x+dx*.3,m.z+dz*.3),z:m.z,turn:m.turn},()=>{k.use('marble',WHITE,()=>{k.box(-w-.14,w+.14,0,.3,0,.14);k.box(-w-.07,w+.07,.3,.42,0,.07);for(const [a,b,p,q] of [[-w+.15,w-.15,.62,.72],[-w+.15,w-.15,2.1,2.2],[-w+.15,-w+.25,.62,2.2],[w-.25,w-.15,.62,2.2]])k.box(a,b,p,q,0,.05)})
+      k.at({y:1.41,z:.05},()=>{k.use('copper','#7d6a3e',()=>{k.pipe(Array.from({length:25},(_,i)=>[.42*cos(i/24*2*PI),.42*sin(i/24*2*PI),0]),.03,6,{caps:false});for(let i=0;i<26;i++){const a=i/26*2*PI;for(const r of [.37,.47])k.at({x:r*cos(a),y:r*sin(a),z:.02,tip:a*180/PI+(r<.4?60:120)},()=>k.ball(0,0,0,.028,6,.075))}for(const q of [-1,1])k.pipe([[0,-.42,.02],[q*.16,-.55,.03],[q*.22,-.5,.02]],.014,5)})})})}
+  // More people on the square, a carrier's cart and a sedan chair waiting for its owner
+  for(const [x,z,n] of [[-216,-50,3],[-207,-38,2],[-190,-62,3],[-184,-36,2],[-178,-62,2],[-164,-48,3],[-158,-20,2],[-149,-36,2],[-133,-12,3],[-200,-30,2],[-215,-70,1],[-174,-12,2],[-146,-44,1],[-162,-10,1],[-222,-60,1],[-127,-22,2]])for(let i=0;i<n;i++){const a=next()*2*PI,r=n>1?.62+next()*.25:0,b=a+(i/n)*2*PI,px=x+r*cos(b),pz=z+r*sin(b);if(near(px,pz)||top(px,pz)>land(px,pz)+2)continue;stand(px,pz,()=>passerBy(k,next,{fine:.6,...i===0&&n>1?{arm:'speak'}:{}}),-(b+PI)*180/PI*-1*-1)}
+  const spokes=(r,n=8)=>{k.pipe(Array.from({length:25},(_,i)=>[r*cos(i/24*2*PI),r*sin(i/24*2*PI),0]),.045,6,{caps:false});for(let i=0;i<n;i++){const a=i/n*2*PI;k.pipe([[0,0,0],[r*cos(a),r*sin(a),0]],.025,5)}k.at({roll:90},()=>k.cyl(0,0,.09,-.1,.1,10))}
+  for(const [x,z,a] of [[-196.5,-56,25],[-60,20,-30]])stand(x,z,()=>{k.use('oak',[.72,.56,.42],()=>{for(const s of [-1,1])k.at({y:.55,z:s*.72},()=>spokes(.52));k.pipe([[0,.55,-.72],[0,.55,.72]],.04,6);k.box(-1,.9,.72,.79,-.55,.55);for(const s of [-1,1]){k.box(-1,.9,.79,1.1,s*.55-.02,s*.55+.02);k.pipe([[.8,.75,s*.35],[2.2,.62,s*.3]],.035,6)}k.box(-1.02,-.98,.79,1.1,-.55,.55);k.pipe([[1.6,0,0],[1.6,.66,0]],.03,6)})
+    k.use('terra','#b5683f',()=>{for(let i=0;i<8;i++)k.at({x:-.75+.42*(i%4),y:.79,z:i>3?.24:-.24,tip:(i%3-1)*5},()=>k.lathe(0,0,[[.05,0],[.14,.2],[.15,.5],[.12,.7],[.05,.8],[.05,.92],[.07,.94]],11))});k.use('cloth','#c9b98f',()=>k.soft(-.95,.85,.79,.9,-.5,.5,.05));k.at({x:2.5,z:.1,turn:180},()=>passerBy(k,next,{dress:'tunic'}))},a)
+  stand(-168.5,-57,()=>{k.use('oak',[.55,.36,.26],()=>{for(const s of [-1,1]){k.pipe([[-2.3,.62,s*.5],[2.3,.62,s*.5]],.035,7);for(const q of [-.95,.95])k.pipe([[q,0,s*.45],[q,1.75,s*.45]],.03,7)}k.box(-1,1,.45,.55,-.48,.48)});k.use('gold',()=>{for(const s of [-1,1])for(const q of [-.95,.95])k.ball(q,1.8,s*.45,.05,8)});k.use('leather','#7a2230',()=>{k.soft(-.95,.95,.55,.72,-.44,.44,.06,4);k.soft(-.92,-.6,.7,.98,-.4,.4,.08,4)})
+    k.use('cloth','#8a2b35',()=>{k.sheet(10,4,(u,v)=>[1.02-2.04*u,1.74+.1*sin(v*PI),-.5+v],{both:true});for(const s of [-1,1])for(const q of [-.78,.78])k.sheet(8,8,(u,v)=>[q-.17+.34*u,1.74-1.12*v,s*.47+.03*sin(u*14)],{both:true})});for(const [x,z] of [[1.7,.95],[-1.7,.95],[1.8,-.95],[-1.6,-.95]])k.at({x,z,turn:z>0?90:-90},()=>passerBy(k,next,{dress:'tunic',ink:'#8c5a3a'}))},-20)
 }

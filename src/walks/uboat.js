@@ -26,18 +26,31 @@ export function build(){
       k.sheet(nx,30,(u,v)=>{const x=x0+(x1-x0)*u,a=low(x),t=a+(PI-2*a)*(1-v);return [x,Y(x)+R(x)*sin(t),R(x)*cos(t)]})
       if(!bare)for(let x=Math.ceil((x0-7.8)/FRAME+.15)*FRAME+7.8;x<x1-.08;x+=FRAME){const a=low(x),r=R(x);k.pipe(Array.from({length:21},(_,i)=>{const t=a+(PI-2*a)*i/20;return [x,Y(x)+(r-.045)*sin(t),(r-.045)*cos(t)]}),.03,5,{caps:false})}
     })
+    // Stringers along the skin, and plates at the feet of the frames
+    if(!bare)k.use('steel',ink,()=>{for(const t of [28,52,128,152].map(v=>v*rad)){k.pipe(Array.from({length:max(3,Math.ceil((x1-x0)/1.2)+1)},(_,i,n=max(2,Math.ceil((x1-x0)/1.2)))=>{const x=x0+(x1-x0)*i/n;return [x,Y(x)+(R(x)-.02)*sin(t),(R(x)-.02)*cos(t)]}),.022,5,{caps:false})}})
     k.use(plates,plates==='tread'?[.72,.72,.72]:'#6c3a26',()=>{for(let x=x0;x<x1-.01;x+=.8){const e=min(x1,x+.8),w=min(half(x,floor),half(e,floor));k.box(x+.004,e-.004,floor-.03,floor,-w,w,{skip:'yzZ'})}})
     k.use('dark',()=>k.quad([x0,floor-.035,half(x0,floor)],[x1,floor-.035,half(x1,floor)],[x1,floor-.035,-half(x1,floor)],[x0,floor-.035,-half(x0,floor)]))
     power*=.62;for(const [x,z] of lamps)k.at({x,y:roof(x,z)-.06,z},()=>facing(k,0,0,0,'y',()=>cage(k,{power,ink:WARM,reach:5})))
   }
+  // Each side of a wall belongs to the room that it closes, for the light and for being seen.
+  const beside=[[11.27,'stern','motors'],[18.46,'motors','diesel'],[26.1,'diesel','galley'],[27.72,'galley','petty'],[42.42,'captain','officers'],[44.27,'officers','chiefs'],[46.9,'chiefs','bow']]
+  const sided=(x,s,draw)=>{const [,a,b]=beside.find(w=>w[0]===x);k.zone(s>0?b:a);draw();k.zone(a)}
   /** A flat wall across the boat with a door: middle of the door, its width and height. look: +1 when seen from the bow side. */
-  const wall=(x,y0,z,w,h,{ink=WHITE,sill=.0,surface='steel',thick=.05,rim=true}={})=>{
+  const wall=(x,y0,z,w,h,{ink=WHITE,sill=.0,surface='steel',thick=.05,rim=true,names}={})=>{
     const r=R(x)+.03,c=Y(x),arc=(z0,z1,n)=>Array.from({length:n+1},(_,i)=>{const q=z0+(z1-z0)*i/n;return [q,c+sqrt(max(0,r*r-q*q))]})
     const a=z-w/2,b=z+w/2,low=y0-.1,side=(from,to)=>{const top=arc(from,to,12),ring=[[from,low],[to,low],...top.reverse()];return ring}
     k.use(surface,ink,()=>{
       const edge=half(x,low)+.02,top=y0+h
-      for(const ring of [side(-edge,a),side(b,edge),[[a,top],[b,top],...arc(a,b,6).reverse()],...sill?[[[a,low],[b,low],[b,y0+sill],[a,y0+sill]]]:[]])k.plate(ring.map(([q,y])=>[-q,y]).reverse(),x-thick/2,x+thick/2,'x')
+      // The faces are cut into small pieces, each corner keeps its own light.
+      const face=(z0,z1,from,to)=>{for(const s of [-1,1])sided(x,s,()=>k.sheet(max(1,Math.ceil((z1-z0)/.2)),max(1,Math.ceil((c+r-from)/.25)),(u,v)=>{const q=s>0?z1+(z0-z1)*u:z0+(z1-z0)*u;return [x+s*thick/2,from+((to??c+sqrt(max(0,r*r-q*q)))-from)*v,q]}))}
+      face(-edge,a,low);face(b,edge,low);face(a,b,top);if(sill)face(a,b,low,y0+sill)
+      for(const ring of [side(-edge,a),side(b,edge),[[a,top],[b,top],...arc(a,b,6).reverse()],...sill?[[[a,low],[b,low],[b,y0+sill],[a,y0+sill]]]:[]])k.plate(ring.map(([q,y])=>[-q,y]).reverse(),x-thick/2,x+thick/2,'x',{caps:false})
     })
+    // Stiffeners welded to the steel, their rivets, the joints beside the door, a name over it
+    if(surface==='steel')for(const s of [-1,1])sided(x,s,()=>{const e=x+s*thick/2,head=q=>c+sqrt(max(0,r*r-q*q)),rib=(q,from,to)=>{if(to-from<.25)return;k.use('steel',ink,()=>{k.box(e,e+s*.035,from,to,q-.008,q+.008);k.box(e+s*.035,e+s*.043,from,to,q-.03,q+.03)});for(const d of [-.045,.045])rivets(k,[e,from+.08,q+d],[e,to-.08,q+d],max(2,Math.round((to-from)/.16)),s>0?'X':'x',.008)}
+      const edge=half(x,low)+.02;for(const q of [a,b])rib(q,y0+h+.04,head(q)-.02);for(let q=b+.3;q<edge-.1;q+=.36)rib(q,low,head(q)-.05);for(let q=a-.3;q>-edge+.1;q-=.36)rib(q,low,head(q)-.05)
+      k.use('steel',ink,()=>{for(const [p,q] of [[-edge,a-.05],[b+.05,edge]])k.box(e,e+s*.03,y0+1.02,y0+1.05,p,q,{skip:'zZ'})})
+      const name=names?.[s>0?1:0];if(name)k.at({x:e+s*.03,y:y0+h+.12,z,turn:s*90},()=>sign(k,name,.46,.07))})
     if(rim)k.use('iron',[.7,.7,.7],()=>{for(const s of [-1,1]){const e=x+s*(thick/2+.012);k.pipe([[e,y0+sill,a],[e,y0+h,a],[e,y0+h,b],[e,y0+sill,b],[e,y0+sill,a]],.016,6,{round:.1})}})
   }
   /** One of the two domed bulkheads of the control room with its round hatch. out: where the dome swells to. */
@@ -50,6 +63,11 @@ export function build(){
     })
     const at=bulge(Math.hypot(z,y-c))
     k.use('iron',[.75,.75,.72],()=>facing(k,at,y,z,'X',()=>k.lathe(0,0,[[r-.02,-.06],[r+.07,-.06],[r+.07,.06],[r-.02,.06],[r-.03,0],[r-.02,-.06]],32)))
+    // Bolts of the ring, a welded hoop, and pipes that pass through with their flanges
+    const inner=-Math.sign(out),skin=(py,pz)=>bulge(Math.hypot(pz,py-c)),side=inner>0?'X':'x'
+    k.use('iron',()=>{for(let i=0;i<20;i++){const a=i/20*2*PI;facing(k,at+.06*inner,y+(r+.02)*sin(a),z+(r+.02)*cos(a),side,()=>k.lathe(0,0,[[.014,0],[.012,.012],[0,.014]],6))}})
+    k.use('steel',WHITE,()=>k.pipe(Array.from({length:49},(_,i)=>{const a=i/48*2*PI,py=c+big*.8*sin(a),pz=big*.8*cos(a);return [skin(py,pz)+inner*.004,py,pz]}),.014,5,{caps:false}))
+    for(const [i,[py,pz]] of [[1.62,.1],[1.7,.42],[1.58,-.95],[1.35,-1.28],[1.72,-.3]].entries()){if(Math.hypot(pz-z,py-y)<r+.16)continue;const px=skin(py,pz);k.use('steel','#c9c7ba',()=>facing(k,px,py,pz,side,()=>flange(k,.075,6,{deep:.03})));k.use(i%2?'copper':'steel',i%2?undefined:[GREY,RED,GREEN][i>>1],()=>k.pipe([[px,py,pz],[px+inner*.16,py,pz],[px+inner*.2,min(py+.45,roof(px+inner*.2,pz)-.05),pz]],.026,8,{round:.07}))}
     return at
   }
   /** The open door of a round hatch: a dished lid with its wheel, hinged at the side. */
@@ -79,7 +97,7 @@ export function build(){
   }
 
   /* ---- Stern: after torpedo tube and motor room ---- */
-  room('stern',8.1,11.27,{lamps:[[9.9,.28]],power:1,sees:['motors'],plates:'tread'})
+  room('stern',8.1,11.27,{lamps:[[9.9,.28]],power:1,sees:['motors','diesel','galley'],plates:'tread'})
   k.use('steel',WHITE,()=>facing(k,8.1,.78,0,'X',()=>k.lathe(0,0,[[0,-.02],[.55,.0],[.84,.1]].reverse().map(([r,y])=>[r,y]).reverse(),28)))
   const tube=(x,y,z,out,number,long=.5)=>facing(k,x,y,z,out,()=>{
     k.use('steel','#c9c7ba',()=>k.lathe(0,0,[[.335,-long],[.335,-.12],[.385,-.12],[.385,-.03],[.335,-.03]],30));k.use('steel',WHITE,()=>k.lathe(0,0,[[.36,-.03],[.36,.03],[.3,.055],[.2,.085],[0,.1]],30))
@@ -93,7 +111,7 @@ export function build(){
   valve(10.4,.62,-.98,'Z',.12,RED);valve(10,.95,1.0,'z',.1,GREEN);dial(10.7,1.2,-.98,'Z',.07);dial(10.9,1.2,.98,'z',.07)
   wall(11.27,floors.stern,0,1.5,1.5,{rim:false,ink:GREY})
   k.link([[11.7,floors.motors,0],[11.3,floors.stern,.62],[10.9,floors.stern,.62]],{narrow:true})
-  room('motors',11.27,18.43,{lamps:[[12.6,0],[14.5,0],[16.3,0],[17.8,0]],power:1.25,sees:['stern','diesel']})
+  room('motors',11.27,18.43,{lamps:[[12.6,0],[14.5,0],[16.3,0],[17.8,0]],power:1.25,sees:['stern','diesel','galley','petty']})
   k.use('tread',()=>k.box(11.3,11.62,-.42,-.14,-.9,.9,{skip:'yx'}))
   for(const s of [-1,1]){
     const z=s*1
@@ -116,12 +134,12 @@ export function build(){
   }
   k.at({x:18.1,y:1.42,z:-.62},()=>facing(k,0,0,0,'x',()=>{k.use('brass',()=>k.lathe(0,0,[[.16,0],[.16,.07],[.145,.08]],26));k.at({y:.03},()=>gauge(k,.15,{needle:72,ticks:9}))}))
   pipes(11.4,18.4,[[-.3,.05,GREY,.08],[.3,.05,GREY,.08],[-.12,.014,DARK,.05],[-.06,.014,DARK,.05],[0,.014,DARK,.05],[.5,.02,RED,.07],[-.5,.02,GREEN,.07]])
-  wall(18.46,floors.motors,0,.62,1.66,{sill:.14})
+  wall(18.46,floors.motors,0,.62,1.66,{names:['DIESELRAUM','E-MASCHINENRAUM'],sill:.14})
   k.link([[18.15,floors.motors,0],[18.46,floors.motors+.14,0],[18.8,floors.motors,0]])
 
   for(const s of [-1,1]){hung(11.9,14.4,s,-8,68,{dense:1.2});hung(14.6,18.2,s,58,72,{dense:.8,boxes:false})}
   /* ---- Diesel room: two six-cylinder engines ---- */
-  room('diesel',18.5,26.07,{lamps:[[19.5,0],[21.4,0],[23.3,0],[25.2,0]],power:1.35,sees:['motors','galley'],ink:'#d6d4c6'})
+  room('diesel',18.5,26.07,{lamps:[[19.5,0],[21.4,0],[23.3,0],[25.2,0]],power:1.35,sees:['motors','galley','stern','petty'],ink:'#d6d4c6'})
   for(const s of [-1,1]){
     const z0=s*.42,z1=s*1.5,side=s>0?'z':'Z',ENGINE='#9aa39b',c=s*.92
     box(19.1,24.45,-.5,.18,z0,z1,ENGINE,'worn',.03);box(19.2,24.3,.18,.78,z0+s*.04,z1-s*.05,ENGINE,'worn',.03);box(19.25,24.25,.78,.9,z0+s*.08,z1-s*.2,'#8a938c','worn',.02)
@@ -149,12 +167,12 @@ export function build(){
     k.use('oak',()=>k.box(25.15,26,-.42,-.1,s*.95,s*1.5));k.use('iron',()=>{for(let i=0;i<5;i++)k.pipe([[25.2+i*.15,-.04,s*1],[25.2+i*.15,-.04,s*(1.18+i*.05)]],.012,6)})
   }
   k.use('steel',GREY,()=>k.pipe([[25.3,1.95,.35],[25.3,1.45,.35]],.15,14));pipes(18.6,26,[[-.34,.07,GREY,.1],[.34,.07,GREY,.1],[-.16,.016,RED,.06],[-.1,.014,DARK,.05],[-.04,.014,DARK,.05],[.02,.014,DARK,.05],[.1,.022,GREEN,.07],[-.24,.02,BLUE,.07]])
-  wall(26.1,floors.diesel,0,.62,1.72,{sill:.16})
+  wall(26.1,floors.diesel,0,.62,1.72,{names:['KOMBÜSE','DIESELRAUM'],sill:.16})
   k.link([[25.75,floors.diesel,0],[26.1,floors.diesel+.16,0],[26.5,floors.galley,0]])
 
   for(const s of [-1,1])hung(18.8,25.9,s,30,68,{dense:1.3})
   /* ---- Galley ---- */
-  room('galley',26.13,27.7,{lamps:[[26.95,.05]],power:2,sees:['diesel','petty'],plates:'lino'})
+  room('galley',26.13,27.7,{lamps:[[26.95,.05]],power:2,sees:['diesel','petty','motors','control'],plates:'lino'})
   box(26.2,26.9,-.06,.8,-1.22,-.5,'#55595b','dark',.02);k.use('dark','#1c1d1f',()=>{for(const [x,z,r] of [[26.38,-.7,.14],[26.38,-1.04,.14],[26.7,-.86,.1]])k.cyl(x,z,r,.8,.815,24)})
   k.use('iron',()=>{k.pipe([[26.2,.9,-.49],[26.9,.9,-.49]],.01,6);k.pipe([[26.25,.34,-.47],[26.85,.34,-.47]],.01,6);k.quad([26.25,.06,-.497],[26.85,.06,-.497],[26.85,.3,-.497],[26.25,.3,-.497]);k.quad([26.25,.4,-.497],[26.85,.4,-.497],[26.85,.72,-.497],[26.25,.72,-.497])})
   k.use('iron',[.9,.9,.9],()=>{k.lathe(26.38,-.7,[[0,.815],[.13,.815],[.14,.84],[.14,1.03],[.13,1.03],[.13,.84],[0,.84]],22);k.lathe(26.38,-1.04,[[0,.815],[.1,.815],[.11,.83],[.11,.95],[.02,.97],[.02,.99],[0,.99]],20);k.pipe([[26.38,.99,-.56],[26.38,1.0,-.4]],.01,6);k.pipe([[26.38,.9,-.95],[26.38,.92,-.72]],.01,6)})
@@ -167,7 +185,7 @@ export function build(){
   pipes(26.2,27.7,runs);wall(27.72,floors.petty,0,.66,1.78,{surface:'oak',ink:OAK,rim:false})
 
   /* ---- Petty officers: eight bunks along the way to the engines ---- */
-  room('petty',27.75,32.1,{lamps:[[28.6,-.05],[30.3,-.05],[31.8,-.3]],power:1.25,sees:['galley','control'],plates:'lino'})
+  room('petty',27.75,32.1,{lamps:[[28.6,-.05],[30.3,-.05],[31.8,-.3]],power:1.25,sees:['galley','control','diesel','motors'],plates:'lino'})
   const pair=(x0,long,z,s,ys,floor,o={})=>{const w=.58;for(const y of ys)k.at({x:x0,y,z:s>0?z:z-w},()=>berth(k,long,w,{rail:y>floor+.8?-s:0,seed:x0+y,head:o.head??(x0%2>1?1:-1)}));k.use('oak',OAK,()=>{k.box(x0,x0+long,floor,ys[0]-.17,s>0?z+.02:z-w,s>0?z+w:z-.02);for(const x of [x0,x0+long-.03])k.box(x,x+.03,floor,min(ys.at(-1)+.5,roof(x,z)-.05),z,z+s*.05)})}
   for(const x of [27.78,29.64])for(const s of [-1,1])pair(x,1.84,s>0?.46:-.66,s,[.42,1.14],floors.petty)
   for(const s of [-1,1]){k.use('oak',OAK,()=>{const z=s>0?1.06:-1.26;k.box(27.78,31.48,-.06,1.95,z,z+s*.02)});for(let x=27.82;x<31.3;x+=.62)cupboard(x,x+.6,1.52,min(1.86,roof(x,s*1)-.1),s>0?1.06:-1.26,s>0?.78:-.98)}
@@ -250,7 +268,7 @@ export function build(){
   ladder(k,[36.98,T0,0],[36.9,4.95,0],.32);k.link([[36.05,Fl,0],[36.3,1,0],[36.36,2.32,0],[36.75,T0+.01,.36]],{inside:true,narrow:true})
 
   /* ---- Captain, radio, listening room ---- */
-  room('captain',39.35,42.4,{lamps:[[40.1,.0],[41.7,-.05]],power:1.15,sees:['control','officers'],plates:'lino'})
+  room('captain',39.35,42.4,{lamps:[[40.1,.0],[41.7,-.05]],power:1.15,sees:['control','officers','chiefs'],plates:'lino'})
   // To starboard the wall of the two cabins with their sliding doors
   const cabin=(x0,x1,z,doors,top=1.95)=>k.use('oak',OAK,()=>{k.wall([x1,z],[x0,z],0,top,doors.map(([a,b,c=0,d=1.72])=>[x1-b,x1-a,c,d]),{deep:.035});for(let x=x0+.02;x<x1-.3;x+=.5)if(!doors.some(([a,b])=>x+.46>a&&x<b)){for(const [a,b] of [[.1,.95],[1.05,1.8]]){k.box(x,x+.46,a,a+.04,z-.012,z);k.box(x,x+.46,b-.04,b,z-.012,z);k.box(x,x+.04,a,b,z-.012,z);k.box(x+.42,x+.46,a,b,z-.012,z)}}})
   cabin(39.3,42.4,.32,[[39.9,40.55],[41.5,42.1]]);k.use('oak',OAK,()=>k.box(40.98,41.02,0,2.1,.35,2.2))
@@ -266,17 +284,17 @@ export function build(){
   pipes(39.5,42.4,runs);wall(42.42,0,-.02,.66,1.8,{surface:'oak',ink:OAK,rim:false,thick:.04})
 
   /* ---- Officers and chief petty officers ---- */
-  room('officers',42.45,44.25,{lamps:[[42.9,.1],[43.9,.1]],power:1.35,sees:['captain','chiefs'],plates:'lino'})
+  room('officers',42.45,44.25,{lamps:[[42.9,.1],[43.9,.1]],power:1.35,sees:['captain','chiefs','bow','control'],plates:'lino'})
   const mess=(x0,x1,tz)=>{const L=x1-x0;for(const s of [-1,1]){const z=s>0?.78:-1.06-.58+.58;pair(x0,L,s>0?.76:-1.04,s,[.44,1.2],0);k.use('oak',OAK,()=>{const q=s>0?1.36:-1.64;k.box(x0,x1,0,1.9,q,q+s*.02)});cupboard(x0,x1,1.55,1.84,s>0?1.36:-1.64,s>0?1.1:-1.36,{n:3})}
     k.use('oak',[1.2,1.12,1],()=>k.soft(x0+.3,x1-.35,.66,.69,-.98,-.42,.012));k.use('iron',()=>{for(const x of [x0+.5,x1-.55])k.cyl(x,-.7,.022,0,.66,10)})}
   mess(42.48,44.22);k.use('silver',()=>{k.lathe(43.1,-.72,[[0,.69],[.1,.69],[.12,.71],[.11,.71],[.09,.695],[0,.695]],20);k.lathe(43.5,-.8,[[0,.69],[.06,.69],[.075,.76],[.06,.84],[.03,.86],[0,.87]],18)});k.use('linen',()=>{k.lathe(43.32,-.56,[[0,.69],[.035,.69],[.042,.75],[.036,.75],[.03,.7],[0,.7]],14)})
   pipes(42.5,44.2,runs);wall(44.27,0,-.02,.66,1.8,{surface:'oak',ink:OAK,rim:false,thick:.04})
-  room('chiefs',44.3,46.87,{lamps:[[45.2,0],[46.5,0]],power:1.2,sees:['officers','bow'],plates:'lino'});mess(44.33,46.08)
+  room('chiefs',44.3,46.87,{lamps:[[45.2,0],[46.5,0]],power:1.2,sees:['officers','bow','captain'],plates:'lino'});mess(44.33,46.08)
   k.use('oak',OAK,()=>{for(const s of [-1,1]){k.box(46.1,46.13,0,1.9,s*.62,s*1.9);k.wall(s>0?[46.85,.62]:[46.13,-.62],s>0?[46.13,.62]:[46.85,-.62],0,1.9,[[.08,.64,0,1.68]],{deep:.03});k.box(46.22,46.76,.02,1.67,s*.63,s*.655)}});for(const s of [-1,1])k.use('brass',()=>facing(k,46.7,.9,s*.62,s>0?'z':'Z',()=>k.ball(0,.03,0,.022,10)));k.at({x:46.5,y:1.78,z:-.615},()=>sign(k,'WC',.12,.07));k.at({x:46.5,y:1.78,z:.615,turn:180},()=>sign(k,'PROVIANT',.26,.055))
-  pipes(44.3,46.8,runs);wall(46.9,0,-.02,.62,1.72,{sill:.14});k.link([[46.55,0,0],[46.9,.14,0],[47.3,floors.bow,0]])
+  pipes(44.3,46.8,runs);wall(46.9,0,-.02,.62,1.72,{names:['BUGRAUM','OBERFELDWEBELRAUM'],sill:.14});k.link([[46.55,0,0],[46.9,.14,0],[47.3,floors.bow,0]])
 
   /* ---- Bow torpedo room ---- */
-  room('bow',46.93,55.6,{lamps:[[47.6,0],[49.4,0],[51.3,0],[53,0],[54.3,0]],power:1.35,sees:['chiefs']})
+  room('bow',46.93,55.6,{lamps:[[47.6,0],[49.4,0],[51.3,0],[53,0],[54.3,0]],power:1.35,sees:['chiefs','officers','captain']})
   const B=floors.bow
   for(let i=0;i<3;i++)for(const s of [-1,1]){const x=47.92+i*1.8,z=s*.68;for(const y of [.36,1.02])k.at({x:x+.03,y,z:s>0?z:z-.56},()=>berth(k,1.72,.56,{rail:y>1?-s:0,frame:'steel',ink:GREY,seed:i*3+y,head:-1}));k.use('iron',()=>{for(const q of [x,x+1.8])k.pipe([[q,B,z],[q,min(1.62,roof(q,z)-.03),z]],.018,8)})}
   // A torpedo in its rail under the lowered planks, one on the trolley along the middle

@@ -8,3 +8,7 @@
 :is(#walks,#aboard) .seaSwitch button:hover{background:#ffffff24}
 :is(#walks,#aboard) .seaSwitch button[aria-pressed=true]{background:#fff;color:#14202a}
 @media(max-width:700px){:is(#walks,#aboard) .seaSwitch button{padding:0 9px;font-size:12.5px}}
+/* While the mouse turns the head: a point in the middle, and nothing before the picture that is not needed. */
+.walkAim{display:none;position:absolute;left:50%;top:50%;width:5px;height:5px;margin:-3px;border-radius:50%;background:#ffffffd9;box-shadow:0 0 0 1.5px #0006;pointer-events:none;z-index:1}
+.mouseWalk .walkAim{display:block}
+.mouseWalk .walkIdle{opacity:0;visibility:hidden;transition:opacity .3s,visibility 0s .3s}

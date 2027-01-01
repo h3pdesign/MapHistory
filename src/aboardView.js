@@ -7,6 +7,7 @@ import {closeButton} from './closeDetail.js'
 import {goBack} from './trail.js'
 import {sources} from './shipyard/bismarck/texts.js'
 import {stops} from './aboard/tour.js'
+import {mouseLook} from './walk.js'
 import {seaSwitch,seas} from './seaState.js'
 import './aboard.css'
 
@@ -54,7 +55,7 @@ export function createAboard(leave){
   // ---- The card below: what one sees at a stop, or how to walk
   function fill(){
     const w=walk();card.hidden=!w;if(!w)return
-    const {stop,playing,arrived}=w.state,now=stops[stop],key=[stop,playing,arrived,listed,language].join();if(key===told)return
+    const {stop,playing,arrived}=w.state;card.classList.toggle('walkIdle',stop<0);const now=stops[stop],key=[stop,playing,arrived,listed,language].join();if(key===told)return
     told=key
     const nav=make('div','abNav',
       labelled(button('',()=>{listed=!listed;fill()},icon(List)),t('All places','Alle Orte')),
@@ -65,7 +66,7 @@ export function createAboard(leave){
     const list=listed&&make('ol','abList',stops.map((s,i)=>{const b=button('',()=>{listed=false;w.go(i,false)},t(...s.name));if(i===stop)b.setAttribute('aria-current','step');return make('li','',b)}))
     if(now)card.replaceChildren(make('small','',`${stop+1} / ${stops.length}`+(arrived?'':' · '+t('on the way','unterwegs'))),make('h2','',t(...now.name)),make('p','abText',t(...now.text)),
       make('details','abFrom',make('summary','',t('Sources','Quellen')),make('ul','',now.from.map(id=>{const [en,de,url]=sources[id];return make('li','',Object.assign(make('a','',t(en,de)),{href:url,target:'_blank',rel:'noopener'}))})),sure()))
-    else card.replaceChildren(make('h2','',t('Walk as you like','Gehen Sie, wohin Sie möchten')),make('p','abText',matchMedia('(pointer:coarse)').matches?t('Drag to look around, walk with the stick or tap a place on the deck. Stairs and open doors lead up to the foretop.','Zum Umsehen ziehen, mit dem Stick gehen oder einen Ort auf dem Deck antippen. Treppen und offene Türen führen hinauf bis zum Vormars.'):t('Drag to look around. Walk with W, A, S, D or the arrow keys, faster with Shift, or click a place on the deck. Stairs and open doors lead up to the foretop.','Zum Umsehen ziehen. Gehen mit W, A, S, D oder den Pfeiltasten, schneller mit Umschalt, oder auf einen Ort klicken. Treppen und offene Türen führen hinauf bis zum Vormars.')),
+    else card.replaceChildren(make('h2','',t('Walk as you like','Gehen Sie, wohin Sie möchten')),make('p','abText',matchMedia('(pointer:coarse)').matches?t('Drag to look around, walk with the stick or tap a place on the deck. Stairs and open doors lead up to the foretop.','Zum Umsehen ziehen, mit dem Stick gehen oder einen Ort auf dem Deck antippen. Treppen und offene Türen führen hinauf bis zum Vormars.'):!mouseLook()?t('Drag to look around. Walk with W, A, S, D or the arrow keys, run with Shift, hop with Space, crouch with C, or click a place on the deck. Stairs and open doors lead up to the foretop.','Zum Umsehen ziehen. Gehen mit W, A, S, D oder den Pfeiltasten, rennen mit Umschalt, springen mit der Leertaste, ducken mit C, oder auf einen Ort klicken. Treppen und offene Türen führen hinauf bis zum Vormars.'):t('Click the picture to look around with the mouse, Escape frees it. Walk with W, A, S, D or the arrow keys, run with Shift, hop with Space, crouch with C. Stairs and open doors lead up to the foretop.','Ins Bild klicken, um sich mit der Maus umzusehen, Escape gibt sie frei. Gehen mit W, A, S, D oder den Pfeiltasten, rennen mit Umschalt, springen mit der Leertaste, ducken mit C. Treppen und offene Türen führen hinauf bis zum Vormars.')),
       make('div','abMore',sure(),make('a','',t('Plans, sections and sources','Pläne, Schnitte und Quellen'))));
     const more=card.querySelector('.abMore a');if(more)more.href='#ships?special=bismarck'
     if(list)card.replaceChildren(make('h2','',t('All places','Alle Orte')),list)

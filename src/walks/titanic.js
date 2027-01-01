@@ -208,6 +208,13 @@ export function build(){
     for(let x=178;x<200;x+=2.3)k.at({x,y:30.75,z:s*7.01,turn:s>0?0:180},()=>win());if(s<0)for(let x=152;x<164;x+=2.1)k.at({x,y:30.75,z:-8.71,turn:180},()=>win(.8,.8));for(const x of [169.3,171.2,173.1])k.at({x,y:30.75,z:s*8.71,turn:s>0?0:180},()=>win(.8,.9))
     for(const x of [182.5,192.6])k.at({x,y:BOAT(x),z:s*7.01,turn:s>0?0:180},()=>door(k,.8,1.9,{surface:'mahogany'}))
     for(const x of [156,164.4,168.4,177.4,186,194.5,200.4]){k.at({x,y:roof-.5,z:s*(house(x)+.02)},()=>facing(k,0,0,0,s>0?'Z':'z',()=>cage(k,{power:2.3,reach:10,ink:[1,.74,.45],body:'#e8e4d8'})))}
+      // Straps over the joints of the plates with their rivets, a moulding under the roof, pipes of the electric light
+    const clear=x=>![165.7,167.1,182.5,192.6,163].some(q=>abs(x-q)<.75)
+    for(const [x0,x1,step,w] of [[X0+.6,174.5,2.1,8.7],[176.85,201,2.3,7]])for(let x=x0;x<x1;x+=step)if(clear(x)){k.use('paint',WHITE,()=>k.box(x-.05,x+.05,BOAT(x)+.16,roof-.12,s*w,s*(w+.012)));for(const d of [-.03,.03])rivets(k,[x+d,BOAT(x)+.25,s*(w+.012)],[x+d,roof-.2,s*(w+.012)],12,s>0?'Z':'z',.009)}
+    k.use('paint',WHITE,()=>{for(const [a,b,w] of [[X0,175,8.7],[175,201.2,7]]){k.box(a,b,roof-.1,roof+.02,s*w,s*(w+.07));k.box(a,b,roof-.16,roof-.1,s*w,s*(w+.035))}})
+    k.use('iron',[.8,.78,.72],()=>{for(const [a,b,w] of [[X0+.2,174.8,8.7],[175.2,201,7]])k.pipe([[a,roof-.27,s*(w+.03)],[b,roof-.27,s*(w+.03)]],.014,6)})
+    for(const x of [161.3,179.15,189.5])k.at({x,y:BOAT(x)+1.05,z:s*(house(x)+.05),turn:s>0?0:180},()=>{const ring=(r,a=0,b=1,n=24)=>Array.from({length:n+1},(_,i)=>{const t=(a+(b-a)*i/n)*2*PI;return [r*cos(t),r*sin(t),0]})
+      k.use('paint','#f2efe6',()=>k.pipe(ring(.29),.06,9,{caps:false}));k.use('paint','#9a2b22',()=>{for(let i=0;i<4;i++)k.pipe(ring(.29,i/4-.03,i/4+.03,4),.064,9)});k.use('rope',()=>{for(let i=0;i<4;i++)k.pipe(ring(.38,i/4,i/4+.25,8).map(([x,y],j)=>{const f=1-.1*sin(j/8*PI);return [x*f,y*f,.03]}),.01,5)})})
     // Benches and ventilators
     for(const x of [160,172.5,185.3])k.at({x:x+(x<165?-2:0),y:BOAT(x),z:s*(house(x)+.36),turn:s>0?0:180},()=>{k.use('oak',OAK,()=>{for(let i=0;i<5;i++)k.box(-.9,.9,.42,.45,-.2+i*.095,-.13+i*.095);for(let i=0;i<3;i++)k.box(-.9,.9,.55+i*.13,.64+i*.13,-.27,-.24)});k.use('iron',()=>{for(const x of [-.75,0,.75]){k.pipe([[x,0,.24],[x,.41,.22],[x,.42,-.22],[x,.95,-.29]],.016,5,{round:.05});k.pipe([[x,0,-.26],[x,.42,-.2]],.016,5)}})})
     for(const [x,z] of [[176.2,8.2],[201.8,8.9]])k.at({x,y:BOAT(x),z:s*z},()=>{k.use('paint',WHITE,()=>{k.lathe(0,0,[[.3,0],[.27,.05],[.27,1.5]],14);k.pipe([[0,1.45,0],[0,1.9,0],[.3,2.15,0]],t=>.27+.16*t,14,{round:.25,caps:false})});k.use('paint','#8f2f22',()=>k.ball(.27,2.13,0,.33,12))})
@@ -242,6 +249,23 @@ export function build(){
   })
   k.use('clear',()=>{k.quad([206.35,by+1.1,2.4],[206.35,by+1.1,-2.4],[206.35,by+1.98,-2.4],[206.35,by+1.98,2.4])});k.use('mahogany',()=>{on(k,[201.29,-4.1],[201.29,4.1],by,l=>{for(let i=0;i<9;i++)frame(k,l*i/9+.05,l*(i+1)/9-.05,.15,1.95,.05,.015,.012);k.box(0,l,0,.12,0,.03);k.at({x:1.2,y:1,z:.01},()=>{k.soft(-.5,.5,-.1,0,0,.4,.02)})})})
   k.use('tread',[.5,.46,.42],()=>k.box(202.2,205.6,by-.02,by+.02,-1.6,1.6));k.use('tiles',()=>k.quad([201.3,by-.005,4.1],[206.3,by+.01,2.5],[206.3,by+.01,-2.5],[201.3,by-.005,-4.1]))
+  // Woodwork of the wheelhouse: frames and panes of the windows, panels below, a rail for the hand, battens and beams of the ceiling
+  {const ringW=[[201.3,4.2],[205,4.2],[206.4,2.5],[206.4,-2.5],[205,-4.2],[201.3,-4.2]],white=WHITE
+  for(let i=0;i<5;i++){const a=ringW[i],b=ringW[i+1],l=Math.hypot(a[0]-b[0],a[1]-b[1]),n=max(1,Math.round(l/.95)),gate=i===0||i===4
+    for(const face of [0,1])on(k,...face?[b,a]:[a,b],by,()=>{const z=face?.09:0
+      for(let j=0;j<n;j++){const open=gate&&j===(i?n-2:1),m=l*(j+.5)/n,c=face?m:l-m,w=l/n-.2;if(open){k.use('mahogany',()=>{for(const s of [-1,1])k.box(c+s*(w/2+.06),c+s*(w/2+.13),0,2.05,z,z+.03);k.box(c-w/2-.13,c+w/2+.13,2.05,2.13,z,z+.03)});continue}
+        k.use('mahogany',()=>{frame(k,c-w/2-.05,c+w/2+.05,1.05,2.03,.055,.03,z);if(!face)k.box(c-w/2-.07,c+w/2+.07,1.01,1.05,z,z+.07)});k.use('paint',white,()=>{frame(k,c-w/2-.03,c+w/2+.03,.2,.92,.05,.018,z);k.box(c-w/2+.1,c+w/2-.1,.33,.79,z,z+.01)})
+        if(!face)k.use('clear',()=>k.quad([c-w/2,1.1,-.05],[c+w/2,1.1,-.05],[c+w/2,1.98,-.05],[c-w/2,1.98,-.05]))
+      }
+      k.use('mahogany',()=>{for(const [p,q] of gate?(()=>{const m=l*((i?n-2:1)+.5)/n,c=face?m:l-m,w=l/n/2;return [[0,c-w],[c+w,l]]})():[[0,l]])if(q-p>.05)k.box(p,q,0,.13,z,z+.025)});k.use('paint',white,()=>{k.box(0,l,2.2,2.26,z,z+.03);k.box(0,l,2.36,2.48,z,z+.06)})
+    })}
+  const wide=x=>x<205?4.15:4.2-(x-205)*1.214
+  k.use('paint',white,()=>{for(let z=-4;z<4.1;z+=.2){const end=abs(z)<2.5?206.35:205+(4.2-abs(z))/1.214;k.box(201.3,end-.03,32.188,32.2,z-.006,z+.006)}for(const x of [202.2,203.1,204.3,205.3])k.box(x-.05,x+.05,32.06,32.2,-wide(x),wide(x))})
+  // Speaking tubes with their whistles at the front, a barometer, and the four telephones on the after wall
+  on(k,ringW[2],ringW[3],by,l=>{for(const c of [l/2-.95,l/2-.75,l/2+.75,l/2+.95])k.use('brass',()=>{k.pipe([[c,.0,.06],[c,.88,.06],[c,.97,.13]],.022,8,{round:.05});k.at({x:c,y:.97,z:.13,roll:50},()=>k.lathe(0,0,[[.022,0],[.05,.05],[.046,.055],[.02,.01]],14))})
+    k.use('oak',OAK,()=>k.soft(l/2-.14,l/2+.14,2.02,2.18,0,.04,.01))})
+  on(k,[201.29,-4.1],[201.29,4.1],by,()=>{for(let i=0;i<4;i++)k.at({x:2.05+i*.3,y:1.5,z:.02},()=>{k.use('mahogany',()=>k.soft(-.12,.12,-.2,.2,0,.09,.015));k.use('brass',()=>{facing(k,0,.08,.09,'Z',()=>k.lathe(0,0,[[.055,0],[.05,.03],[.03,.04],[.03,.06],[.055,.1],[.05,.1]],14));k.pipe([[.08,-.14,.12],[.08,.12,.12]],.016,7);facing(k,-.05,-.11,.09,'Z',()=>k.cyl(0,0,.018,0,.03,8))});k.use('dark',()=>k.pipe([[.08,-.14,.12],[.02,-.3,.1],[-.08,-.24,.06],[-.1,-.2,.04]],.006,5,{round:.05}))})
+    k.at({x:7.35,y:1.6,z:.02},()=>{facing(k,0,0,0,'Z',()=>gauge(k,.13,{needle:70,ticks:20}))})})}
   // The wheel, the compass and the clocks
   k.at({x:204.3,y:by},()=>{k.use('brass',()=>{k.lathe(0,0,[[.3,0],[.26,.08],[.2,.2],[.17,.9],[.24,1],[.24,1.15],[0,1.18]],18)});k.at({y:1.02,x:-.24,tip:90},()=>{k.use('mahogany',()=>{k.pipe(Array.from({length:33},(_,i)=>[.5*cos(i/32*2*PI),.1,.5*sin(i/32*2*PI)]),.032,8,{caps:false});for(let i=0;i<8;i++){const a=i/8*2*PI+.2;k.pipe([[.1*cos(a),.1,.1*sin(a)],[.5*cos(a),.1,.5*sin(a)],[.7*cos(a),.1,.7*sin(a)]],t=>.018+.012*sin(t*PI*2)**2,7)}});k.use('brass',()=>k.lathe(0,0,[[.13,.03],[.13,.14],[.05,.17],[0,.17]],14))})})
   const binnacle=()=>{k.use('mahogany',()=>k.lathe(0,0,[[.28,0],[.24,.1],[.2,.2],[.19,1.02],[.24,1.08]],12));k.use('brass',()=>{k.lathe(0,0,[[.24,1.08],[.25,1.16],[.2,1.32],[.1,1.42],[0,1.44]],18);k.ball(0,1.47,0,.04,8)});k.use('iron',[.35,.1,.08],()=>{for(const s of [-1,1])k.ball(0,1.13,s*.38,.11,12)})}
@@ -255,6 +279,13 @@ export function build(){
   {const front=[[207,14.15],[208.9,13.5],[210,10.2],[210.6,8],[211.4,3.2]],all=[...front,...front.map(([x,z])=>[x,-z]).reverse()],y=BOAT(208)-.3
   k.use('paint',WHITE,()=>{for(let i=0;i<all.length-1;i++){const a=all[i],b=all[i+1],l=Math.hypot(a[0]-b[0],a[1]-b[1]),n=max(1,Math.round(l/1.15));k.wall(a,b,y-2.5,y+2.85,Array.from({length:n},(_,j)=>[l*j/n+.12,l*(j+1)/n-.12,y+1.45,y+2.5]),{deep:.1})}
     for(const s of [-1,1]){k.box(206.6,206.7,y,y+2.8,s*12.9,s*14.1);k.ghost(()=>k.box(206.6,209.3,y+2.85,y+2.93,s*8.4,s*14.2));for(const x of [206.9,209.4])k.pipe([[x,y,s*8.2],[x,y+2.9,s*8.2]],.05,7)}});k.use('mahogany',()=>k.mould([[.02,1.35],[.12,1.37],[.12,1.42],[0,1.44]],all,y))}
+  // The open bridge: panels below the windows, frames, posts with knees, beams under the roof, gratings to stand on
+  {const front=[[207,14.15],[208.9,13.5],[210,10.2],[210.6,8],[211.4,3.2]],all=[...front,...front.map(([x,z])=>[x,-z]).reverse()],y=BOAT(208)-.3
+  for(let i=0;i<all.length-1;i++)on(k,all[i],all[i+1],y,l=>{const n=max(1,Math.round(l/1.15));for(let j=0;j<n;j++){const a=l*j/n+.12,b=l*(j+1)/n-.12
+    k.use('mahogany',()=>frame(k,a-.05,b+.05,1.45,2.55,.05,.03));k.use('paint',WHITE,()=>{frame(k,a-.04,b+.04,.48,1.27,.06,.02);k.box(l*j/n-.04,l*j/n+.04,.3,2.85,0,.05);k.plate([[l*j/n-.03,2.85],[l*j/n-.03,2.6],[l*j/n+.03,2.6],[l*j/n+.03,2.85]],0,.16,'z')})}
+    k.use('paint',WHITE,()=>k.box(0,l,2.72,2.85,0,.07))})
+  k.use('paint',WHITE,()=>{for(let z=-8.4;z<8.5;z+=.8)k.box(abs(z)<2.5?206.5:abs(z)<4.3?206.4:201.3,210.2,32.09,32.2,z-.035,z+.035);k.box(208.3,208.42,32.02,32.2,-8.6,8.6)})
+  k.use('oak',[.9,.8,.68],()=>{for(const z of [-5.6,-3.4,3.4,5.6])k.at({x:208.75,y:BOAT(208)+.015,z},()=>{for(let i=0;i<8;i++)k.box(-.42+i*.12,-.36+i*.12,0,.035,-.5,.5);for(const q of [-.45,0,.45])k.box(-.42,.48,0,.025,q-.025,q+.025)})})}
   k.lamp(208.6,32,6,[.55,.4,.26],{size:.2,reach:7});k.lamp(208.6,32,-6,[.55,.4,.26],{size:.2,reach:7})
 
   // ---- Gymnasium
@@ -265,6 +296,12 @@ export function build(){
   low([x0,z1],[x1,z1],[[162.6-x0,163.5-x0,-.2,2.1],...[0,1,2,3,4].map(i=>[151.6-x0+i*2.1,153-x0+i*2.1,.9,2.2])]);low([x1,z1],[x1,z0]);low([x1,z0],[x0,z0]);low([x0,z0],[x0,z1])
   k.use('paint',WHITE,()=>{for(let i=0;i<5;i++)k.at({x:152.3+i*2.1,y:30.7,z:8.58},()=>{for(const s of [-1,0,1])k.box(s*.7-.02,s*.7+.02,-.65,.65,-.03,.03);for(const h of [-.65,.25,.65])k.box(-.7,.7,h-.02,h+.02,-.03,.03)})});k.use('clear',()=>{for(let i=0;i<5;i++)k.quad([151.6+i*2.1,30.05,8.58],[153+i*2.1,30.05,8.58],[153+i*2.1,31.35,8.58],[151.6+i*2.1,31.35,8.58])})
   for(const x of [152.5,156.2,160,163.2])k.at({x,y:top,z:5.9},()=>bowl(k,.2,{power:1.5,reach:7,metal:'brass'}))
+  // Boarded walls above the oak, mouldings, beams and battens of the ceiling, bars to climb, weights on ropes
+  const boards=(a,b,taken=[])=>on(k,a,b,y,l=>k.use('paint','#eceadf',()=>{for(let x=.18;x<l;x+=.18)if(!taken.some(([p,q])=>x>p&&x<q))k.box(x-.004,x+.004,1.02,2.5,0,.006);for(let x=0;x<l-.1;x+=l/Math.round(l/1.9))if(!taken.some(([p,q])=>x>p-.05&&x<q+.05))k.box(x,x+.09,1,2.5,0,.02);k.box(0,l,2.5,2.65,0,.05);k.box(0,l,2.44,2.5,0,.025)}))
+  boards([x0,z1],[x1,z1],[...[162.6,...Array.from({length:5},(_,i)=>151.6+i*2.1)].map((p,i)=>[x1-p-(i?1.45:.95),x1-p+.05])]);boards([x1,z1],[x1,z0]);boards([x1,z0],[x0,z0],[[4,6.6],[11.6,12.5]]);boards([x0,z0],[x0,z1])
+  k.use('paint','#f0eee6',()=>{for(const x of [152.9,155.2,157.5,159.8,162.1])k.box(x-.07,x+.07,top-.16,top,z0,z1);for(let z=z0+.2;z<z1;z+=.2)k.box(x0,x1,top-.008,top,z-.004,z+.004)})
+  on(k,[x0,z0],[x0,z1],y,()=>{for(const c of [2.75,3.7]){k.use('oak',OAK,()=>{for(const s of [-1,1])k.box(c+s*.42-.03,c+s*.42+.03,0,2.42,.05,.17)});k.use('oak',[1.3,1.15,.95],()=>{for(let i=0;i<13;i++)k.pipe([[c-.42,.2+i*.175,.13],[c+.42,.2+i*.175,.13]],.018,7,{caps:false})})}})
+  on(k,[x1,z1],[x1,z0],y,()=>{for(const c of [2.7,3.7])k.at({x:c},()=>{k.use('oak',OAK,()=>{k.box(-.2,.2,.1,2.3,.05,.08);k.box(-.24,.24,2.3,2.38,.03,.16)});k.use('iron',()=>{for(const s of [-1,1]){k.pipe([[s*.13,.1,.12],[s*.13,2.3,.12]],.01,6);k.at({x:s*.13,y:2.2,z:.16},()=>facing(k,-.012,0,0,'X',()=>k.lathe(0,0,[[.05,0],[.04,.012],[.05,.024]],14)));for(let i=0;i<6;i++)k.soft(s*.13-.055,s*.13+.055,.45+i*.062,.505+i*.062,.09,.16,.008)}});k.use('rope',()=>{for(const s of [-1,1])k.pipe([[s*.13,.82,.13],[s*.13,2.2,.13],[s*.13,2.2,.2],[s*.13,1.3,.2]],.007,5)});k.use('oak',[1.3,1.1,.9],()=>{for(const s of [-1,1])k.pipe([[s*.13-.06,1.28,.2],[s*.13+.06,1.28,.2]],.014,7)})})})
   const post=(x,z,h,r=.03)=>k.use('iron',()=>k.pipe([[x,0,z],[x,h,z]],r,8))
   // The electric camel and two horses
   const saddle=(camel)=>{k.use('paint','#2b2d30',()=>{k.soft(-.5,.5,0,.14,-.3,.3,.03);k.lathe(0,0,[[.16,.14],[.12,.3],[.1,.7]],12);k.soft(-.24,.24,.3,.62,-.16,.16,.03)});k.use('brass',()=>{wheelRim(.22);k.pipe([[.42,.1,0],[.42,1.15,0]],.02,7);k.pipe([[.42,1.12,-.25],[.42,1.12,.25]],.018,7)});k.use('leather','#7a4a28',()=>{if(camel){k.soft(-.38,.3,.72,.95,-.2,.2,.1,4);k.soft(-.42,-.3,.85,1.14,-.17,.17,.05,4);k.soft(.16,.28,.85,1.1,-.14,.14,.05,4)}else{k.sheet(10,8,(u,v)=>{const a=(v-.5)*PI*1.15;return [-.36+.68*(1-u),.68+.2*cos(a)+.1*(2*u-1)**2,.2*sin(a)*(1-.35*(1-u))]},{both:true})}for(const s of [-1,1])k.pipe([[0,.8,s*.2],[.05,.42,s*.24]],.012,5)})},wheelRim=r=>k.at({z:.22,y:.46,roll:90},()=>k.pipe(Array.from({length:21},(_,i)=>[r*cos(i/20*2*PI),0,r*sin(i/20*2*PI)]),.018,6,{caps:false}))

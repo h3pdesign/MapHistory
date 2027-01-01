@@ -110,6 +110,8 @@ export function walkable(g,links=[]){
     }
     return best
   }
+  /** Free height above the floor where one stands. */
+  const room=(x,z,y)=>{const s=at(column(x,z),y);return s<0?0:g.head[s]}
   let columnOf
   const spot=s=>{
     if(!columnOf){columnOf=new Uint32Array(level.length);for(let i=0;i<nx*nz;i++)for(let k=start[i];k<start[i+1];k++)columnOf[k]=i}
@@ -173,7 +175,7 @@ export function walkable(g,links=[]){
     }
     return out
   }
-  return {height,nearest,way,straight,meet,links,gates:gates.map(q=>({...q,at:spot(q.from),end:spot(q.to)}))}
+  return {height,room,nearest,way,straight,meet,links,gates:gates.map(q=>({...q,at:spot(q.from),end:spot(q.to)}))}
 }
 
 /**
