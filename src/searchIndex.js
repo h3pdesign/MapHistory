@@ -11,13 +11,14 @@ import {castles3d,kindOfCastle} from './castles/index.js'
 import {regions} from './regions.js'
 import germanNames from './de.json' with {type:'json'}
 import {stories} from './stories/index.js'
+import {lessons} from './lessons/index.js'
 import {countries} from './countries/index.js'
 
 const pages=[
   ['My collections','Meine Sammlungen',links.start+'?library','favourites favorites favoriten merkliste saved gespeichert bookmarks lesezeichen visited castles besuchte burgen carry on weiter'],
   ['Museums','Museen',links.start+'?museums','museum hall saal art kunst science wissenschaft inventions erfindungen'],
   ['Fleets in motion','Flotten in Bewegung',links.fleets,'ships schiffe squadrons geschwader seven years war siebenjahriger krieg voyages fahrten navy marine'],
-  ['Guided stories','Geführte Geschichten',links.start+'?stories','tour'],['History near you','Geschichte in Ihrer Nähe',links.near,'near me around location nahe umgebung standort umkreis travel reise ausflug trip castles burgen'],['Museum newspaper','Museumszeitung',links.newspaper,'news nachrichten zeitung paper gazette today heute week woche day tag on this day an diesem tag'],['History quiz','Geschichtsquiz',links.quiz,'challenge of the day aufgabe des tages game spiel questions fragen practise uben raten guess test wissen knowledge puzzle ratsel'],['On this day','An diesem Tag',links.start+'?today','today heute jahrestag anniversary'],
+  ['Guided stories','Geführte Geschichten',links.start+'?stories','tour'],['Lessons for schools','Unterricht für Schulen',links.lessons,'school schule teacher lehrer worksheet arbeitsblatt arbeitsblatter tasks aufgaben print drucken history lesson geschichtsunterricht'],...app?[]:[['Make your own worksheet','Eigenes Arbeitsblatt erstellen',links.lessons+'?own','school schule teacher lehrer worksheet arbeitsblatt create print drucken tasks aufgaben']],['History near you','Geschichte in Ihrer Nähe',links.near,'near me around location nahe umgebung standort umkreis travel reise ausflug trip castles burgen'],['Museum newspaper','Museumszeitung',links.newspaper,'news nachrichten zeitung paper gazette today heute week woche day tag on this day an diesem tag'],['History quiz','Geschichtsquiz',links.quiz,'challenge of the day aufgabe des tages game spiel questions fragen practise uben raten guess test wissen knowledge puzzle ratsel'],['On this day','An diesem Tag',links.start+'?today','today heute jahrestag anniversary'],
   ['Maps in 3D','Karten in 3D',links.maps,'terrain relief gelande'],['Research','Forschung',links.research,'archaeology archaologie'],['Heat map of Danish sites','Dichtekarte dänischer Fundstellen',links.heritage,'archaeology archaologie heatmap denmark danemark fund og fortidsminder barrows grabhugel'],['Family trees of rulers','Stammbäume der Herrscher',links.genealogy,'genealogy genealogie kings konige emperors kaiser'],
   ['Artworks and painters','Kunstwerke und Maler',links.art,'art kunst painting gemalde'],['Step into paintings','In Gemälde hineingehen',links.art+'?show=depth','depth tiefe 3d perspective perspektive light licht art kunst painting gemalde'],['Composers and music','Komponisten und Musik',links.music,''],['Fly to the Moon','Zum Mond fliegen',links.moon,'moon landing mondlandung apollo space raumfahrt'],
   ['Zeppelin flyovers','Zeppelinflüge',links.zeppelins,'airships luftschiffe'],['Walk aboard the Bismarck','Rundgang auf der Bismarck',links.aboard,'battleship schlachtschiff tour rundgang 3d walk gehen deck bridge brucke foretop vormars warship kriegsschiff'],['Ships, vehicles and armies','Schiffe, Fahrzeuge und Armeen',links.ships,'museum register models modelle cars autos trains züge lokomotiven tanks panzer cannons kanonen soldiers soldaten'],
@@ -53,6 +54,7 @@ export const sources=[
   {id:'themes',name:['Themes','Themen'],load:async()=>[
     ...areas.filter(a=>a.id!=='A').map(a=>entry(a.name,['Theme with map and events','Thema mit Karte und Ereignissen'],'#history?area='+a.id,also[a.id])),
     ...stories.map(s=>entry(s.name,['Guided story','Geführte Geschichte'],links.story+'?id='+s.id,'story geschichte tour')),
+    ...lessons.map(l=>entry(l.name,['Lesson with worksheet','Unterrichtsstunde mit Arbeitsblatt'],links.lessons+'?id='+l.id,l.ask.join(' ')+' school schule')),
     ...regions.map(r=>entry([r.name,germanNames[r.name]||r.name],['Old maps in 3D','Alte Karten in 3D'],links.maps+'?region='+r.id,r.maps.map(m=>m.name+' '+m.maker).join(' '))),
     ...castles3d.map(c=>entry(c.name,kindOfCastle(c),c.link,c.place.join(' '))),
     ...pages.map(([en,de,to,more])=>entry([en,de],['Section','Bereich'],to,more))]},

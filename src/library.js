@@ -176,6 +176,7 @@ export function openLibrary(shared,link=current,edit){
         try{if(navigator.share)return await navigator.share({url});await navigator.clipboard.writeText(url);message.textContent=t('Links copied','Links kopiert')}
         catch(e){if(e.name!=='AbortError'){const field=node(group,'textarea');field.value=url;field.select()}}
       })
+      if(!app)button(group,t('Worksheet','Arbeitsblatt'),()=>{dialog.close();import('./lessons/read.js').then(m=>m.takeLinks(rows.map(r=>({link:r.link,name:nameOf(r,language==='de'?1:0)}))))})
       button(group,t('Offline notes','Notizen offline'),()=>offline(name(f),rows))
       const tiles=node(group,'div')
       tiles.className='pageTiles'
