@@ -17,7 +17,7 @@ async function shaders(file){
   // Pictures from above have north at the top. Rows run downwards in Metal, so that nothing is turned over there.
   const metal=s=>s.replace(/^uniform .*$/gm,'').replace(/textureLod\(uHeights,(.*?),float\(i\)\*\.9\)\.r/g,'heights.sample(smooth,$1,level(float(i)*.9)).r').replace(/textureLod\(uHeights,(spot[+-]d[xz]),0\.\)\.r/g,'heights.sample(smooth,$1,level(0.f)).r').replace(/texture2D\(uPlan,/g,'plan.sample(smooth,').replace(/texture2D\(uWide,/g,'wide.sample(smooth,')
     .replace(/vec2\(1\.,-1\.\)/g,'vec2(1.,1.)').replace(/\bvec([234])\b/g,'float$1').replace(/\bdFdx\(/g,'dfdx(').replace(/\bdFdy\(/g,'dfdy(').replace(/\bmod\(/g,'fmod(').replace(/\bcameraPosition\b/g,'light.eye')
-    .replace(/\bu(Field|Grass|Dry|Soil|Rock|Tree|Path|Water|Fields|Around|Frame|Middle)\b/g,(_,name)=>'light.'+name[0].toLowerCase()+name.slice(1))
+    .replace(/\buLay\b/g,'float2(.94,.342)').replace(/\bu(Field|Grass|Dry|Soil|Rock|Tree|Path|Water|Fields|Around|Frame|Middle)\b/g,(_,name)=>'light.'+name[0].toLowerCase()+name.slice(1))
   const parts={NOISE:noise,SKY:sky,MASONRY:masonry,LAND:shared(land).replace('max(rim_.x,rim_.y)','max(rim_.x,rim_.y)*light.rim')}
   let made=await readFile(new URL('TV/Castle.metal.in',root),'utf8')
   for(const [name,code] of Object.entries(parts)){

@@ -12,7 +12,7 @@ const RE=['Pauly-Wissowa','https://de.wikisource.org/wiki/RE:Athenai_1a'],known=
   arch:['Ancient History Sites','https://www.ancient-history-sites.com/sites/arch-of-hadrian/'],
   herodes:['Ancient History Sites','https://www.ancient-history-sites.com/sites/odeon-of-herodes-atticus/']
 }
-const wall=[9,known.walls,'plaster',52],wood='#b5b184',rock='#b9ad90',square='#d8caa6'
+const wall=[9,known.walls,'plaster',52],wood='#b5b184',rock='#b9a982',square='#d8caa6'
 export const athens3d={
   id:'athens',name:['Athens','Athen'],span:[-600,600],usual:-410,shapes:{...greek,...acropolis},form,
   // far: the grid of the country around, 24 cells over the fine ground and 100 more on every side.

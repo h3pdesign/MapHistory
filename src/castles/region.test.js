@@ -4,7 +4,7 @@ import {readFileSync} from 'node:fs'
 import {insets,landOf,layOut,members,REACH} from './region.js'
 import {inRegion,settle} from './regionView.js'
 import {natural,raise} from './raise.js'
-import {land} from './view.js'
+import {land,layOf} from './view.js'
 
 const dem=name=>{const b=readFileSync(new URL(`../../public/castles/${name}.dem`,import.meta.url));return b.buffer.slice(b.byteOffset,b.byteOffset+b.length)}
 const buffers=name=>Object.fromEntries([['region',dem(name+'.region')],['insets',Object.fromEntries((insets[name]||[]).map(id=>[id,dem(id+'.region')]))],...members[name].map(c=>[c.id,dem(c.id)])])
@@ -63,4 +63,10 @@ test('the palace of the Great Garden stands alone in its park, on land that meet
   assert.equal(laid.models.length,0);assert.deepEqual(laid.patches.map(p=>p.id),[castle.id]);assert.ok(Math.abs(ground(0,0))<.6)
   for(let a=-REACH;a<=REACH;a+=8.2)for(const [x,z,dx,dz] of [[a,REACH,0,1],[a,-REACH,0,-1],[REACH,a,1,0],[-REACH,a,-1,0]])assert.ok(Math.abs(ground(x-dx*.1,z-dz*.1)-ground(x+dx*.1,z+dz*.1))<.5)
   assert.ok(laid.trees.length>5000&&laid.trees.every(t=>Number.isFinite(t.y)&&castle.lawns.every(([x,z,r])=>Math.hypot(t.x-x,t.z-z)>=r)))
+})
+
+test('paving runs along the longest walls, whichever side they face',()=>{
+  const turn=.5,wall=(a,long)=>{const x=Math.cos(a),z=Math.sin(a);return {part:'solid',n:3,at:[0,0,0,long*-z,0,long*x,0,5,0],normal:[x*127,0,z*127,0]}}
+  const normal=w=>({...w,normal:[...w.normal,...w.normal,...w.normal]}),[c,s]=layOf([wall(turn,40),wall(turn+Math.PI/2,30),wall(1.2,8)].map(normal))
+  assert.ok(Math.abs(Math.atan2(s,c)-turn)<.02)
 })
