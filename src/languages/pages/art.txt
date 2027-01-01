@@ -1,0 +1,33 @@
+# French, Spanish and Danish for src/art: English|French|Spanish|Danish.
+Watch it being painted|Le voir peindre|Ver cómo se pinta|Se det blive malet
+Step into the picture|Entrer dans le tableau|Entrar en el cuadro|Træd ind i billedet
+Nothing found. Try another name or period.|Rien trouvé. Essayez un autre nom ou une autre époque.|No se ha encontrado nada. Prueba con otro nombre o época.|Intet fundet. Prøv et andet navn eller en anden periode.
+Search Google Arts & Culture|Chercher dans Google Arts & Culture|Buscar en Google Arts & Culture|Søg i Google Arts & Culture
+Height |Hauteur |Altura |Højde 
+In true proportion to a hand|En proportion réelle avec une main|En proporción real con una mano|I rigtigt forhold til en hånd
+In true proportion to a visitor 1.70 m tall|En proportion réelle avec un visiteur de 1,70 m|En proporción real con un visitante de 1,70 m|I rigtigt forhold til en gæst på 1,70 m
+Shown as a model. Photograph: |Présenté en maquette. Photographie : |Mostrado como modelo. Fotografía: |Vist som model. Fotografi: 
+Cut out of the photograph|Découpé dans la photographie|Recortado de la fotografía|Skåret ud af fotografiet
+Large view|Grande vue|Vista grande|Stor visning
+Page of the museum|Page du musée|Página del museo|Museets side
+Museum website|Site du musée|Sitio web del museo|Museets hjemmeside
+More by |Autres œuvres : |Más de |Mere af 
+More from this time|Autres œuvres de cette époque|Más de esta época|Mere fra denne tid
+Also in hall {}, |Aussi en salle {}, |También en la sala {}, |Også i sal {}, 
+This picture shows a work, not the person.|Cette image montre une œuvre, pas la personne.|Esta imagen muestra una obra, no a la persona.|Billedet viser et værk, ikke personen.
+No portrait in this collection.|Pas de portrait dans cette collection.|No hay retrato en esta colección.|Intet portræt i denne samling.
+Born|Naissance|Nacimiento|Født
+Died|Mort|Muerte|Død
+Learned from|A appris de|Aprendió de|Lærte af
+Taught|A enseigné à|Enseñó a|Underviste
+Stations|Étapes|Etapas|Stationer
+From the same time|De la même époque|De la misma época|Fra samme tid
+The pictures could not be loaded.|Les images n’ont pas pu être chargées.|No se han podido cargar las imágenes.|Billederne kunne ikke hentes.
+Public domain|Domaine public|Dominio público|Offentlig ejendom
+What research says: |Ce que dit la recherche : |Qué dice la investigación: |Hvad forskningen siger: 
+Drag to look around. Tap the ground to walk there, or use the arrow keys and W A S D. Tap a figure to learn who it is.|Faites glisser pour regarder autour. Touchez le sol pour y aller, ou utilisez les flèches et W A S D. Touchez une figure pour savoir qui elle est.|Arrastra para mirar alrededor. Toca el suelo para ir hasta allí, o usa las flechas y W A S D. Toca una figura para saber quién es.|Træk for at se dig omkring. Tryk på jorden for at gå derhen, eller brug piletasterne og W A S D. Tryk på en figur for at få at vide, hvem det er.
+Previous detail|Détail précédent|Detalle anterior|Forrige detalje
+All parts|Toutes les parties|Todas las partes|Alle dele
+Turn it with the mouse or a finger|Tournez-la avec la souris ou un doigt|Gíralo con el ratón o un dedo|Drej den med musen eller en finger
+How the model was made|Comment la maquette fut faite|Cómo se hizo el modelo|Sådan blev modellen lavet
+{}, a model that can be turned|{}, une maquette que l’on peut tourner|{}, un modelo que se puede girar|{}, en model, der kan drejes

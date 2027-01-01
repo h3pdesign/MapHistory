@@ -20,7 +20,6 @@ a year|par an|al año|om året
 none or hardly any|aucun ou presque|ninguna o casi ninguna|ingen eller næsten ingen
 number unknown|nombre inconnu|cifra desconocida|antal ukendt
 more than |plus de |más de |over 
-about |environ |unos |omkring 
  died| morts| murieron| døde
 not counted|non compté|sin contar|ikke talt
 Atlantic world|Monde atlantique|Mundo atlántico|Den atlantiske verden
@@ -109,7 +108,6 @@ Who may be enslaved?|Qui peut être réduit en esclavage ?|¿A quién se puede e
 Unbelievers taken in a just war, and children of the enslaved. No free Muslims, no Jews and Christians under protection.|Des infidèles pris dans une guerre juste, et les enfants des esclaves. Pas de musulmans libres, ni de juifs et de chrétiens protégés.|Infieles capturados en guerra justa e hijos de esclavizados. Ni musulmanes libres, ni judíos y cristianos bajo protección.|Vantro taget i en retfærdig krig og slavegjortes børn. Ingen frie muslimer, ingen jøder og kristne under beskyttelse.
 From the 17th century in practice only Africans and their descendants, at first also Native Americans.|À partir du XVIIe siècle, en pratique seulement des Africains et leurs descendants, au début aussi des Amérindiens.|Desde el siglo XVII, en la práctica solo africanos y sus descendientes; al principio también indígenas americanos.|Fra 1600-tallet i praksis kun afrikanere og deres efterkommere, i begyndelsen også indfødte amerikanere.
 Does conversion free?|La conversion libère-t-elle ?|¿Libera la conversión?|Gør omvendelse fri?
-No.|Non.|No.|Nej.
 No, Virginia said so by law in 1667.|Non, la Virginie le dit par une loi en 1667.|No, Virginia lo dijo por ley en 1667.|Nej, Virginia sagde det ved lov i 1667.
 Children|Enfants|Hijos|Børn
 Free if the father is the owner and acknowledges the child. The mother may no longer be sold and is free at his death.|Libre si le père est le propriétaire et reconnaît l’enfant. La mère ne peut plus être vendue et devient libre à sa mort.|Libre si el padre es el dueño y reconoce al hijo. A la madre ya no se la puede vender y queda libre a la muerte de él.|Frit, hvis faderen er ejeren og anerkender barnet. Moderen må ikke længere sælges og er fri ved hans død.

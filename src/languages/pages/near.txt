@@ -13,7 +13,6 @@ The nearest {} of {} places|Les {} plus proches sur {} lieux|Los {} más cercano
 Directions|Itinéraire|Cómo llegar|Rutevejledning
 Directions to |Itinéraire vers |Cómo llegar a |Rutevejledning til 
 Within |Dans un rayon de |En un radio de |Inden for 
-Distance|Distance|Distancia|Afstand
 Kinds of places|Types de lieux|Tipos de lugares|Slags steder
 Around |Autour de |Alrededor de |Omkring 
 Plan a route from here|Planifier un itinéraire d’ici|Planear una ruta desde aquí|Planlæg en rute herfra

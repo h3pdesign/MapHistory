@@ -1331,7 +1331,6 @@ platinum|platine|platino|platin
 iron|fer|hierro|jern
 palladium|palladium|paladio|palladium
 nickel|nickel|níquel|nikkel
-copper|cuivre|cobre|kobber
 Water becomes hydrogen and oxygen, always two parts to one. A little sulphuric acid lets the current through and is not used up.|L’eau devient hydrogène et oxygène, toujours deux parts pour une. Un peu d’acide sulfurique laisse passer le courant et ne s’use pas.|El agua se convierte en hidrógeno y oxígeno, siempre dos partes por una. Un poco de ácido sulfúrico deja pasar la corriente y no se gasta.|Vand bliver til brint og ilt, altid to dele til én. Lidt svovlsyre lader strømmen slippe igennem og bruges ikke op.
 Salt water|Eau salée|Agua salada|Saltvand
 Strong salt water gives as much chlorine as hydrogen, and caustic soda remains. This is how chlorine is made for plastics and drinking water. Some of it dissolves, which is left out here.|De l’eau très salée donne autant de chlore que d’hydrogène, et il reste de la soude caustique. On fait ainsi le chlore des plastiques et de l’eau potable. Une part s’y dissout, ce qui est laissé de côté ici.|El agua muy salada da tanto cloro como hidrógeno, y queda sosa cáustica. Así se hace el cloro para plásticos y agua potable. Una parte se disuelve, cosa que aquí se deja de lado.|Stærkt saltvand giver lige så meget klor som brint, og natronlud bliver tilbage. Sådan laves klor til plast og drikkevand. Noget af det opløses, hvilket er udeladt her.

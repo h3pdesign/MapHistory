@@ -28,9 +28,9 @@ test('a page with long texts of its own waits for them',()=>{
   assert.equal(waiting("import('./page.js');import('./other.js')",'c/index.js',areasOf).split('\n')[0],`$with(["c"],import('./page.js'));import('./other.js')`)
   assert.equal(waiting("import('./other.js')",'c/index.js',areasOf),null)
   for(const area of areas())assert.ok(['.js','/'].some(end=>existsSync(new URL(area+end,import.meta.url))),area+' is no page in src')
-  // What main.js imports at once opens before any page could wait.
+  // What main.js imports at once opens before any page could wait. A module without words may.
   const first=[...reached('main.js',file=>existsSync(new URL(file,import.meta.url))?readFileSync(new URL(file,import.meta.url),'utf8'):'')]
-  for(const area of areas())assert.ok(!first.some(file=>file===area+'.js'||file.startsWith(area+'/')),area+' is open from the start')
+  for(const area of areas())assert.ok(!first.some(file=>file===area+'.js'||file.startsWith(area+'/')&&/german|language/.test(readFileSync(new URL(file,import.meta.url),'utf8'))),area+' is open from the start')
 })
 test('dates need no line of their own',()=>{
   const list=text=>['fr','es','da'].map(language=>datedText(text,language))

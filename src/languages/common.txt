@@ -197,3 +197,15 @@ E@O|E|E|Ø
 {} events|{} événements|{} acontecimientos|{} begivenheder
 {} visited|{} visités|{} visitados|{} besøgt
 {} removed.|{} retiré.|{} quitado.|{} fjernet.
+Calm|Calme|En calma|Rolig
+Moderate|Modérée|Moderado|Moderat
+Rough|Forte|Agitado|Oprørt
+Storm|Tempête|Tormenta|Storm
+measured|d’après mesures|según medidas|målt
+reconstructed|reconstitution|reconstrucción|rekonstrueret
+not known|inconnu|desconocido|ukendt
+Taken from a survey, or measured on plans or photographs.|Tiré d’un relevé, ou mesuré sur des plans ou des photographies.|Tomado de un levantamiento, o medido en planos o fotografías.|Fra en opmåling, eller målt på planer eller fotografier.
+Put together later from finds, texts, old maps or related examples.|Recomposé plus tard d’après des trouvailles, des textes, d’anciennes cartes ou des exemples voisins.|Compuesto más tarde a partir de hallazgos, textos, mapas antiguos o ejemplos afines.|Sat sammen senere ud fra fund, tekster, gamle kort eller beslægtede eksempler.
+Size, shape or course is only roughly known, or simplified.|Taille, forme ou tracé ne sont connus qu’à peu près, ou sont simplifiés.|Tamaño, forma o trazado solo se conocen de modo aproximado, o están simplificados.|Størrelse, form eller forløb kendes kun omtrentligt eller er forenklet.
+How exact this is has not been established.|On n’a pas établi à quel point c’est exact.|No se ha determinado lo exacto que es.|Hvor nøjagtigt dette er, er ikke fastslået.
+Model|Maquette|Maqueta|Model
