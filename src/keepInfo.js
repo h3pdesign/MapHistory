@@ -10,6 +10,7 @@ import {museums} from './museums.js'
 import {stories} from './stories/index.js'
 import {startCities} from './startCities.js'
 import {faceOf} from './startJourneys.js'
+import {routes} from './routes/index.js'
 
 const dated=([from,to],german)=>from===to?year(from,german):from<0&&to<0?-from+'–'+year(to,german):year(from,german)+'–'+year(to,german)+(from<0&&to>0?german?' n. Chr.':' CE':'')
 const year=(y,german)=>y<0?-y+(german?' v. Chr.':' BCE'):String(y)
@@ -27,6 +28,7 @@ export function pictureOf(link){
   if(castle)return castle.picture.slice(2)
   if(story)return story.image
   if(battle)return `battles/${battle.id}-thumb.webp`
+  if(section==='routes')return routes.find(r=>r.id===asked.get('id'))?.picture||'start/castle-marksburg.webp'
   if(section==='expeditions'&&asked.get('route'))return faceOf(asked.get('route')).slice(2)
   if(section==='ships'&&asked.get('special'))return `ships/${asked.get('special')}/cover.webp`
   if(path===links.history&&themes.has(asked.get('area')))return `start/themes/${themes.get(asked.get('area'))}-s.avif`
@@ -37,6 +39,8 @@ export async function describe(link){
   const section=sectionOf(link),picture=pictureOf(link),asked=query(link)
   const city=startCities.find(([to])=>to===link.split('?')[0])
   if(city)return {name:city[3],picture}
+  const trip=section==='routes'&&routes.find(r=>r.id===asked.get('id'))
+  if(trip)return {name:trip.name,picture}
   const wanted=asked.has('event')?['events']:['themes',lists[section]]
   const entries=(await Promise.all(sources.filter(s=>wanted.includes(s.id)).map(s=>s.load()))).flat(),match=bestMatch(link,entries)
   if(!match)return {picture}
