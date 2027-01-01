@@ -1,6 +1,6 @@
 import {storeControls} from './appSettings.js'
 // The menu "More" of the header: the sections of the site in four groups. What stands in the header at every width (History, Expeditions, Battles, Models) is left out. src/sections.js loads it at the first tap.
-import {Footprints,Award,Unlink,Soup,Search,Anchor,BookOpen,Atom,Building2,Castle,Church,Cog,Columns3,Container,Crown,Feather,Flag,FlaskConical,Flower2,Globe,GraduationCap,Landmark,Lightbulb,LocateFixed,Map as MapIcon,MessageSquarePlus,Microscope,Moon,Mountain,Music,Network,Newspaper,Palette,PawPrint,Pickaxe,Plane,Pyramid,CircleQuestionMark,Ruler,Sailboat,Scale,Scroll,Shield,Ship,Signpost,Sun,Sunrise,Swords,createElement} from 'lucide'
+import {Footprints,Award,Unlink,Soup,Search,Anchor,BookOpen,Atom,Building2,Castle,Church,Cog,Columns3,Container,Crown,Feather,Flag,FlaskConical,Flower2,Globe,GraduationCap,Landmark,Lightbulb,LocateFixed,Map as MapIcon,MessageSquarePlus,Microscope,Moon,Mountain,Music,Network,Newspaper,Palette,PawPrint,Pickaxe,Plane,Pyramid,CircleQuestionMark,Route,Ruler,Sailboat,Scale,Scroll,Shield,Ship,Signpost,Sun,Sunrise,Swords,createElement} from 'lucide'
 import {MessageSquareWarning} from 'lucide'
 import {language,onLanguage} from './i18n.js'
 import {lookDots} from './looks.js'
@@ -14,7 +14,7 @@ export const groups=[
   [['Museums','Museen'],[
     [Landmark,links.start+'?museums',['All museums','Alle Museen']],...museums.map(({id,to,short})=>[{art:Palette,science:Microscope,cultures:Scroll,inventions:Lightbulb,ships:Ship,rulers:Crown,biology:PawPrint,napoleon:Award,slavetrade:Unlink,everyday:Soup,chemistry:Atom,battlefields:Swords,writers:BookOpen,enlightenment:Sunrise,castles:Castle,cities:Building2,sites:Pyramid,antiquity:Columns3,egypt:Sun,denmark:Sailboat,worldwars:Flower2,germany:Flag,maps:MapIcon}[id]||Landmark,to,short]),[FlaskConical,links.science+'?bench=light',['Open lab','Offenes Labor']],...app?[]:[[MessageSquarePlus,links.request,['Request an exhibit','Exponat wünschen']]]]],
   [['Maps and journeys','Karten und Reisen'],[
-    [LocateFixed,links.near,['History near you','In Ihrer Nähe']],[Ship,links.fleets,['Fleets in motion','Flotten in Bewegung']],[Container,links.trade,['World trade','Welthandel']],[Mountain,links.maps,['Regional maps in 3D','Regionale Karten in 3D']],[Pickaxe,links.research,['Research','Forschung']],
+    [LocateFixed,links.near,['History near you','In Ihrer Nähe']],[Route,links.routes,['Travel routes','Reiserouten']],[Ship,links.fleets,['Fleets in motion','Flotten in Bewegung']],[Container,links.trade,['World trade','Welthandel']],[Mountain,links.maps,['Regional maps in 3D','Regionale Karten in 3D']],[Pickaxe,links.research,['Research','Forschung']],
     [Moon,links.moon,['Fly to the Moon','Zum Mond fliegen']],[Globe,links.zeppelins,['Zeppelin flyovers','Zeppelinflüge']],[Anchor,links.aboard,['Aboard the Bismarck','An Bord der Bismarck']],
     [Signpost,links.start+'?stories',['Guided stories','Geführte Geschichten']],[GraduationCap,links.lessons,['Lessons for schools','Unterricht für Schulen']],[Newspaper,links.newspaper,['Museum newspaper','Museumszeitung']],[CircleQuestionMark,links.quiz,['Quiz of the day','Quiz des Tages']]]],
   [['Models in 3D','Modelle in 3D'],[

@@ -1,7 +1,7 @@
 import {createElement,Settings,X,ChevronRight} from 'lucide'
 import {app,macApp,touchApp} from './app.js'
 import {installInspector} from './exhibitInspector.js'
-import {language,onLanguage,setLanguage} from './i18n.js'
+import {language,onLanguage,setLanguage,tongues} from './i18n.js'
 import {lookCards} from './looks.js'
 import {music,onMusic,setMusic} from './music.js'
 import {mixControls} from './musicSwitch.js'
@@ -61,7 +61,7 @@ export function settings(){
   panel.setAttribute('aria-labelledby','settingsTitle')
   panel.innerHTML=`<div class="settingsTitle"><h2 id="settingsTitle"></h2><button autofocus>${createElement(X).outerHTML}</button></div>
     <button class="store"><strong>Orbiseum Pro</strong><small></small>${createElement(ChevronRight).outerHTML}</button>
-    <label><span></span><select><option value="en">English</option><option value="de">Deutsch</option></select></label>
+    <label><span></span><select>${Object.entries(tongues).map(([id,name])=>`<option value="${id}">${name}</option>`).join('')}</select></label>
     <label><span></span><input type="checkbox" role="switch"></label>
     <label><span></span><input type="checkbox" role="switch"></label>
     <label class="effectsSetting"><span></span><input type="checkbox" role="switch"></label>

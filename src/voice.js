@@ -1,5 +1,7 @@
 // The voice that reads stories and museums aloud. It is the voice of the device or browser, so nothing has to be loaded.
 import {language} from './i18n.js'
+// What is read aloud, the stories and museums, is written in two languages.
+const told=()=>language==='de'?'de':'en'
 import {channels} from './effects.js'
 import {duck} from './music.js'
 
@@ -43,9 +45,9 @@ export function voicesFor(all,lang){
   const worth=v=>(v.localService?8:0)-(odd.test(v.name)?20:0)+(/premium|natural|neural|siri/i.test(v.name+v.voiceURI)?4:/enhanced|erweitert/i.test(v.name+v.voiceURI)?3:0)+(v.default?2:0)+(/^(de[-_]DE|en[-_](GB|US))/i.test(v.lang)?1:0)
   return all.filter(v=>tongue(v)===lang).sort((a,b)=>worth(b)-worth(a))
 }
-export const voices=()=>canSpeak?voicesFor(speech.getVoices(),language):[]
-export const chosenVoice=()=>{const list=voices(),name=read('voice.'+language);return list.find(v=>v.voiceURI===name)||list[0]}
-export const chooseVoice=uri=>keep('voice.'+language,uri)
+export const voices=()=>canSpeak?voicesFor(speech.getVoices(),told()):[]
+export const chosenVoice=()=>{const list=voices(),name=read('voice.'+told());return list.find(v=>v.voiceURI===name)||list[0]}
+export const chooseVoice=uri=>keep('voice.'+told(),uri)
 /** Calls fn when the browser has found its voices, which Chrome does late. */
 export const onVoices=fn=>{if(canSpeak)speech.addEventListener?.('voiceschanged',fn)}
 if(canSpeak){
@@ -65,7 +67,7 @@ export function say(parts,{from=0,at,done,taken}={}){
   now=null
   old?.stop()
   old?.taken?.()
-  const lang=language,list=parts.flatMap((text,part)=>sentences(spoken(text,lang)).map(text=>({text,part})))
+  const lang=told(),list=parts.flatMap((text,part)=>sentences(spoken(text,lang)).map(text=>({text,part})))
   const me=now={taken,stop:()=>end()}
   let i=Math.min(from,Math.max(0,list.length-1)),watch,over=false
   function end(ok){
