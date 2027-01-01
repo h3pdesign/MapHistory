@@ -786,14 +786,18 @@ private struct StartHeader: View {
 private struct MuseumsRow: View {
     let section:Section
     let tr:Lang
+    private var cards:[(card:MuseumCard,page:Destination)] {MuseumCard.all.compactMap { card in card.page.map {(card,$0)} }}
     var body: some View {
         VStack(alignment:.leading,spacing:16) {
             Text(tr(section.title)).font(.story(42)).accessibilityAddTraits(.isHeader)
             Text(tr(section.text)).font(.copy).foregroundStyle(Color.quiet)
-            LazyVGrid(columns:Array(repeating:GridItem(.flexible(),spacing:26,alignment:.top),count:4),alignment:.leading,spacing:26) {
-                ForEach(MuseumCard.all) { card in
-                    if let page=card.page {
-                        NavigationLink(value:page) {MuseumTile(card:card,tr:tr)}.buttonStyle(CoverButton()).accessibilityLabel(tr(card.name)).accessibilityIdentifier("museum "+card.id)
+            // Not a lazy grid: its cards would not be there yet when the focus comes from a tall section above, and the focus would pass over all museums.
+            Grid(alignment:.topLeading,horizontalSpacing:26,verticalSpacing:26) {
+                ForEach(Array(stride(from:0,to:cards.count,by:4)),id:\.self) { row in
+                    GridRow {
+                        ForEach(cards[row..<min(row+4,cards.count)],id:\.card.id) { card,page in
+                            NavigationLink(value:page) {MuseumTile(card:card,tr:tr)}.buttonStyle(CoverButton()).accessibilityLabel(tr(card.name)).accessibilityIdentifier("museum "+card.id)
+                        }
                     }
                 }
             }.focusSection()
