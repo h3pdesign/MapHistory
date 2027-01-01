@@ -7,7 +7,6 @@ import {hasPro} from '../pro.js'
 import {leaving} from '../trail.js'
 import {closeButton} from '../closeDetail.js'
 import {links} from '../links.js'
-import {yearText} from '../battles/index.js'
 import {button,make,of,t} from '../biology/parts.js'
 import {mapOf} from '../paper/map.js'
 import {once} from '../paper/data.js'
@@ -19,13 +18,14 @@ import './lessons.css'
 // Lessons for schools: an overview by period, and for each lesson a plan for the teacher beside the sheet for the class.
 const link=(name,href,...parts)=>Object.assign(make('a',name,...parts),{href})
 const picture=(file,more)=>Object.assign(new Image(),{src:locate('./'+file),alt:'',decoding:'async',...more})
+const yearText=y=>Math.abs(y)+(y<0?t(' BCE',' v. Chr.'):'')
 const years=([from,to])=>{
-  const [a,b]=[from,to].map(y=>yearText(y,language==='de'))
+  const [a,b]=[from,to].map(yearText)
   return from<0&&to<0?-from+t(' to ',' bis ')+b:a+t(' to ',' bis ')+b
 }
 const ages=([from,to])=>t(`Ages ${from} to ${to}`,`${from} bis ${to} Jahre`)
 // A row of an order task is dated by the event that it names, by a year, or not at all.
-const dateOf=([,when,label])=>label?of(label):when===undefined?'':yearText(parseInt(when),language==='de')
+const dateOf=([,when,label])=>label?of(label):when===undefined?'':yearText(parseInt(when))
 
 export function createLessons(leave){
   const el=make('dialog')
