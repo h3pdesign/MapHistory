@@ -14,7 +14,7 @@ function cap(m,f,y,r,h,ink,{n=8,tall=h*.42}={}){
   for(let i=0;i<n;i++)column(p,x+r*Math.cos(i/n*tau),z+r*Math.sin(i/n*tau),r*.16,y+h*.05,y+tall,ink,6,false)
   spun(m,x,z,y,[[r*1.05,tall],[r*1.3,tall+h*.03],[r*1.3,tall+h*.06]],ink,n);vault(m,x,z,y+tall+h*.06,[[r*1.25,0],[r*1.15,h*.09],[r*.8,h*.17],[r*.42,h*.22],[r*.3,h*.3],[r*.12,h*.36]],PATINA,n);spun(m,x,z,y,[[r*.34,h*.86],[r*.4,h*.9,'gilt'],[r*.1,h*.94,'gilt'],[0,h,'gilt']],'gilt',8)
 }
-function tower(m,f,y,ink){
+function tower(m,f,y,ink,today){
   const p=m.posts||m,S=6.4,{x,z}=f
   box(m,f,-8.3,8.3,-8.3,8.3,y+ROOF,y+31,ink);box(m,f,-7.4,7.4,-7.4,7.4,y+31,y+33.4,ink)
   compass(f,4,q=>{
@@ -26,10 +26,13 @@ function tower(m,f,y,ink){
     gabled(m,{...g},8.4,y+47,2,1.5,1.5,ink,{relief:false});const c=look(q,7.6);for(const s of [-1,1])figure(m,c,s*7,-.6,y+47.2,3.3,ink)
   })
   const ring=[[-S,S],[S,S],[S,-S],[-S,-S],[-S,S]];mould(m,f,ring,y+44.8,scaled(CORNICE,1.05,1.25),ink);box(m,f,-S-.6,S+.6,-S-.6,S+.6,y+46.7,y+47.1,ink)
-  spun(m,x,z,y,[[5.9,47],[5.9,50],[6.3,50.2],[6.3,50.7]],ink,20);const rows=bulge(6.1,6.8,7,1);vault(m,x,z,y+50.7,rows,COPPER,20);compass(f,10,q=>rib(m,q,y+50.7,rows,.16,PATINA,.16));cap(m,f,y+57.2,1.45,10.4,PATINA)
+  spun(m,x,z,y,[[5.9,47],[5.9,50],[6.3,50.2],[6.3,50.7]],ink,20);const rows=bulge(6.1,6.8,7,1);vault(m,x,z,y+50.7,rows,COPPER,20);compass(f,10,q=>rib(m,q,y+50.7,rows,.16,PATINA,.16));today?knob(m,f,y+57.2,3.6):cap(m,f,y+57.2,1.45,10.4,PATINA)
 }
+/** A short gilded point on a small dome. */
+const knob=(m,{x,z},y,h)=>spun(m,x,z,y,[[h*.34,-.2],[h*.3,h*.12],[h*.12,h*.2,'gilt'],[h*.1,h*.5,'gilt'],[h*.2,h*.6,'gilt'],[h*.2,h*.74,'gilt'],[.03,h*.84,'gilt'],[.03,h,'gilt']],PATINA,10)
 // Slender turrets over the corners by the river.
-function turret(m,f,y,ink){
+function turret(m,f,y,ink,today){
+  if(today){const {x,z}=f;box(m,f,-4.6,4.6,-4.6,4.6,y+ROOF,y+31,ink);spun(m,x,z,y,[[4.2,31],[4.2,32.4],[4.5,32.6],[4.5,33]],ink,16);vault(m,x,z,y+33,bulge(4.3,3.6,6,.4),COPPER,16);return knob(m,f,y+36.4,2.2)}
   const {x,z}=f;box(m,f,-4.6,4.6,-4.6,4.6,y+ROOF,y+33,ink);compass(f,4,q=>{const g=look(q,3.9);storey(m,g,7.8,y+33,y+42,ink,{w:1.2,foot:y+34.6,head:y+40,arch:true,key:true});for(const s of [-1,1])pilaster(m,g,s*3.3,.45,y+33,y+42,ink)})
   mould(m,f,[[-3.9,3.9],[3.9,3.9],[3.9,-3.9],[-3.9,-3.9],[-3.9,3.9]],y+42,scaled(CORNICE,.8),ink);box(m,f,-3.9,3.9,-3.9,3.9,y+43.4,y+43.8,ink)
   vault(m,x,z,y+43.8,[[4.2,0],[4.3,1],[3.9,2.4],[2.9,3.9],[1.9,4.9],[1.6,5.6]],COPPER,12);cap(m,f,y+49.2,1.3,11,PATINA)
@@ -43,7 +46,8 @@ function side_(m,g,l,y,ink,{plain=false}={}){
   if(l>2.4)for(const s of [-1,1])pilaster(m,g,s*(l/2-.85),.68,y+LOW,y+BEAM,ink,.38)
   if(n>1)for(let i=1;i<n;i++)pilaster(m,g,-l/2+l*i/n,.68,y+LOW,y+BEAM,ink,.38)
 }
-export function cathedral(m,f0,y,h,ink){
+/** today: the church as it was repaired by 1993, with a lower dome, a short lantern, plain caps and no memorial church. */
+export function cathedral(m,f0,y,h,ink,{today=false}={}){
   const f=move(f0,.6,0),p=m.posts||m,at=(a,b)=>at2(f,a,b)
   const half=[[9,34.6],[9,36],[17,36],[17,31.4],[24.6,31.4],[24.6,34.8],[41.9,34.8],[41.9,17.4],[38.4,17.4],[38.4,4],[44,4],[44,-14],[38.8,-14],[38.8,-24],[33.8,-24],[33.8,-33],[24,-33],[24,-35.6],[18,-35.6],[18,-32.4],[11.6,-32.4]]
   const apse=arc(0,-26.4,13,-27.5,-152.5,5),ring=[...mirrored(half),...apse.slice(1,-1)],shut=[...ring,ring[0]]
@@ -76,15 +80,15 @@ export function cathedral(m,f0,y,h,ink){
   // The attic with Christ blessing, and the railing round the roofs.
   mould(m,g,[[-9,0],[9,0]],y+BEAM,scaled(CORNICE,2,1.75),ink);box(m,g,-9,9,-6,.2,y+BEAM,y+ROOF,ink);box(m,g,-9.6,9.6,-6,-.6,y+ROOF,y+32.6,ink);box(m,g,-10,10,-6.2,-.2,y+32.6,y+33.2,ink);box(m,g,-2,2,-4.4,-.6,y+33.2,y+35.4,ink);figure(m,g,0,-2.4,y+35.4,5.4,'bronze');for(const s of [-1,1]){figure(m,g,s*3.4,-1.6,y+33.2,3.4,'bronze');figure(m,g,s*8.6,-1.8,y+33.2,3.6,ink)}
   around(f,shut,(q,l,i)=>{if(l>3)railing(m,q,l,y+ROOF,ink,{gap:l>10?5.6:l})})
-  for(const s of [-1,1]){const t=move(f,s*20.6,28);box(m,t,-1.7,1.7,-1.7,1.7,y+ROOF,y+33.6,ink);cap(m,t,y+33.6,1.35,6.6,PATINA,{n:8});tower(m,move(f,s*33.25,26.1),y,ink);turret(m,move(f,s*28.4,-27.6),y,ink)}
+  for(const s of [-1,1]){const t=move(f,s*20.6,28);box(m,t,-1.7,1.7,-1.7,1.7,y+ROOF,y+33.6,ink);cap(m,t,y+33.6,1.35,6.6,PATINA,{n:8});tower(m,move(f,s*33.25,26.1),y,ink,today);turret(m,move(f,s*28.4,-27.6),y,ink,today)}
   // The arms of the church under copper, running to the dome.
   const d=move(f,0,DOME),{x,z}=d;compass(d,4,(q,i)=>gabled(m,look(q,i===1?26:30),21,y+ROOF,5.4,0,i===1?8:12,ink,{roof:COPPER,relief:false,over:.3}))
   // The drum: windows between columns, and houses with gables over the four piers.
   extrude(m,{ring:[[-21,-13],[-13,-21],[13,-21],[21,-13],[21,13],[13,21],[-13,21],[-21,13]].map(([a,b])=>at2(d,a,b)),holes:[]},y+ROOF-1,y+37,ink,'lead',31.1,1.5,.62);spun(m,x,z,y,[[19.6,37],[19.6,38.6],[18.2,38.8]],ink,48)
   const N=24,R=17.9,wide=2*R*Math.tan(Math.PI/N)
   compass(d,N,(q,i)=>{const e=look(q,R),pierAt=i%6===3;if(!pierAt)storey(m,e,wide,y+38.6,y+51.4,ink,{w:1.05,foot:y+41,head:y+48.6,arch:true,key:true,deep:.7});else storey(m,e,wide,y+38.6,y+51.4,ink);if(i%6!==3)for(const s of i%6===2?[-1]:i%6===4?[1]:[-1,1])post(m,e,s*(wide/2-.45),.55,.4,y+39,y+51.4,ink,8)
-    storey(m,look(q,R-.3),wide,y+54.4,y+58.4,ink,{w:.8,foot:y+55.4,head:y+57.3,sill:false})})
-  spun(m,x,z,y,[[18.2,51.4],[18.7,51.6],[18.7,52.6],[19.1,53],[19.7,53.6],[19.7,54.1],[17.6,54.4]],ink,48);spun(m,x,z,y,[[17.8,58.3],[18.5,58.6],[18.7,59],[18.7,59.4],[17.4,59.5]],ink,48)
+    if(!today)storey(m,look(q,R-.3),wide,y+54.4,y+58.4,ink,{w:.8,foot:y+55.4,head:y+57.3,sill:false})})
+  spun(m,x,z,y,[[18.2,51.4],[18.7,51.6],[18.7,52.6],[19.1,53],[19.7,53.6],[19.7,54.1],[17.6,54.4]],ink,48);if(!today)spun(m,x,z,y,[[17.8,58.3],[18.5,58.6],[18.7,59],[18.7,59.4],[17.4,59.5]],ink,48)
   compass(d,4,q=>{
     const g=look(q,22.4),S=4.7,at=flat(g,0),o=arched(0,1.8,y+41,y+48.4);box(m,g,-S-.8,S+.8,-5,1.2,y+36.6,y+39,ink)
     face(m,at,[[-S,y+39],[S,y+39],[S,y+51.4],[-S,y+51.4]],[o],ink);reveal(m,at,o,0,1.2,ink);m.quad(at(-1.8,y+41,1.2),at(1.8,y+41,1.2),at(1.8,y+48.4,1.2),at(-1.8,y+48.4,1.2),DARK)
@@ -92,8 +96,14 @@ export function cathedral(m,f0,y,h,ink){
     box(m,g,-S-.2,S+.2,-5,1.3,y+51.4,y+53,ink);mould(m,g,[[-S-.2,-4],[-S-.2,1.3],[S+.2,1.3],[S+.2,-4]],y+52,scaled(CORNICE,.8,.7),ink);gabled(m,g,S*2+.4,y+53.7,2.9,1.4,5,ink,{roof:COPPER});for(const s of [-1,1])figure(m,g,s*4.4,.6,y+54.4,3.6,'bronze');figure(m,g,0,.4,y+57.2,3.8,'bronze')
   },Math.PI/4)
   // The dome under copper, eight broad ribs between eight thin ones, round windows, and the great lantern.
-  const rows=bulge(17.6,19.6,11,4.2,.92),base=y+59.4;vault(m,x,z,base,rows,COPPER,48);compass(d,16,(q,i)=>rib(m,q,base,rows,i%2?.34:.62,PATINA,i%2?.24:.4),Math.PI/16)
+  const rows=bulge(17.6,19.6,11,4.2,.92),base=y+(today?54.5:59.4);vault(m,x,z,base,rows,COPPER,48);compass(d,16,(q,i)=>rib(m,q,base,rows,i%2?.34:.62,PATINA,i%2?.24:.4),Math.PI/16)
   compass(d,8,(q,i)=>{for(const [k,r] of [[2,1.15],[6,.75]]){const [a,v]=rows[k],e=look(q,a+.35);spunFace(m,e,base+v,r,ink)}},Math.PI/8*0)
+  if(today){
+    // The lantern of today: eight posts around a dark core, a tent of gilded ribs and the cross.
+    const T=base+19.4;spun(m,x,z,T,[[4.4,-.4],[5.2,0],[5.2,.8],[4.4,.9]],PATINA,24);compass(d,16,q=>box(p,look(q,5),-.09,.09,-.1,.1,T+.8,T+2,PATINA));spun(m,x,z,T,[[2.1,.8],[2.1,7.2,DARK]],DARK,12)
+    compass(d,8,q=>{const g=look(q,3);post(m,g,0,0,.34,T+.9,T+7,PATINA,8);box(m,g,-.3,.3,-1,.1,T+.9,T+1.8,PATINA)});spun(m,x,z,T,[[3.3,7],[3.7,7.4],[3.7,8],[3.1,8.2]],'gilt',16)
+    const tent=[[3.1,0],[2.5,1.2],[1.6,3],[1,5],[.6,7.4]];vault(m,x,z,T+8.2,tent,COPPER,16);compass(d,8,q=>rib(m,q,T+8.2,tent,.14,'gilt',.14));spun(m,x,z,T,[[.6,15.5],[.9,15.8],[.9,16.6],[.1,17]],'gilt',12);cross(m,{...f,x,z},T+16.8,y+h-T-16.8);return
+  }
   const T=base+19.4;spun(m,x,z,T,[[4.4,-.4],[5.4,0],[5.4,.8],[4.6,.9]],PATINA,24);compass(d,16,q=>box(p,look(q,5.2),-.09,.09,-.1,.1,T+.8,T+2,PATINA));spun(m,x,z,T,[[2.7,.8],[2.7,9.4,DARK]],DARK,12)
   compass(d,8,q=>{const g=look(q,3.9);post(m,g,0,0,.42,T+.9,T+9.2,PATINA,8);box(m,g,-.35,.35,-1.4,.1,T+.9,T+2,PATINA);figure(m,g,0,.3,T+10.8,2,'gilt')})
   spun(m,x,z,T,[[4.2,9.2],[4.7,9.6],[4.7,10.6],[4,10.8]],PATINA,16);const crown=[[3.9,0],[4,1],[3.4,2.6],[2.4,4],[1.6,5]];vault(m,x,z,T+10.8,crown,COPPER,16);compass(d,8,q=>rib(m,q,T+10.8,crown,.16,'gilt',.16))
