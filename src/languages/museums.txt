@@ -866,3 +866,10 @@ Nothing found. Try another word.|Rien trouvé. Essayez un autre mot.|No se ha en
 Palace of Versailles|Château de Versailles|Palacio de Versalles|Versailles-slottet
 public domain|domaine public|dominio público|offentlig ejendom
 Picture: |Image : |Imagen: |Billede: 
+Measured|Mesuré|Medido|Målt
+Model to turn|Modèle à tourner|Modelo para girar|Model til at dreje
+The experiment is being set up …|On prépare l’expérience …|Se prepara el experimento …|Forsøget stilles op …
+This experiment could not be opened. |Impossible d’ouvrir cette expérience. |No se pudo abrir este experimento. |Forsøget kunne ikke åbnes. 
+Time|Durée|Tiempo|Tid
+strong|fort|fuerte|stærk
+small|petit|pequeño|lille

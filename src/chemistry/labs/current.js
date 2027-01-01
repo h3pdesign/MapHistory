@@ -117,7 +117,7 @@ export function cell(b){
       c.beginPath();c.roundRect(rod-thick/2,130,thick,176,2);c.fill()
       if(k>0&&worn>.4){c.fillStyle=blend(metal,'#ffffff',.18);for(let i=0;i<Math.min(46,worn*7);i++){const a=i*2.4;disc(c,rod+Math.cos(a)*thick*.55,232+(i*37%70),2.6)}}
       beaker(c,at,352,138,150,{color:blend(water,'#dfeef0',pale),level:.8,opacity:.42})
-      sheet.words(name(s),at,370,{align:'center',color:ink.text,bold:true});sheet.words('in '+liquids[s][0],at,389,{align:'center'});if(k)sheet.words(k<0?'Anode −':say('Cathode +','Kathode +'),x+(side?1:-1)*(d+22),50,{align:'center',color:k<0?'#7cbcf2':'#ff8a7e',bold:true});sheet.words((metals[s][0]>0?'+':'')+num(metals[s][0],2).replace('-','−')+' V',at-(side?22:-22),334,{align:'center',big:.9})
+      sheet.words(name(s),at,370,{align:'center',color:ink.text,bold:true});sheet.words(say('in ','in ')+liquids[s][0],at,389,{align:'center'});if(k)sheet.words(k<0?'Anode −':say('Cathode +','Kathode +'),x+(side?1:-1)*(d+22),50,{align:'center',color:k<0?'#7cbcf2':'#ff8a7e',bold:true});sheet.words((metals[s][0]>0?'+':'')+num(metals[s][0],2).replace('-','−')+' V',at-(side?22:-22),334,{align:'center',big:.9})
     })
     // wires, meter and lamp
     c.lineWidth=3;c.strokeStyle='#b98a4a';const path=[[x-d-22,132],[x-d-22,64],[x+d+22,64],[x+d+22,132]];shape(c,path);c.stroke()

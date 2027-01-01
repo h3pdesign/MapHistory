@@ -40,7 +40,6 @@ The same nine questions to each|Les mêmes neuf questions à chacun|Las mismas n
 Atlantic|Atlantique|Atlántico|Atlanten
 Sahara, Red Sea, Indian Ocean|Sahara, mer Rouge, océan Indien|Sahara, mar Rojo, océano Índico|Sahara, Det Røde Hav, Det Indiske Ocean
 Mediterranean, Black Sea|Méditerranée, mer Noire|Mediterráneo, mar Negro|Middelhavet, Sortehavet
-Time|Durée|Tiempo|Tid
 about 1501 to 1866|environ 1501 à 1866|hacia 1501 a 1866|omkring 1501 til 1866
 about 650 to 1900, in places longer|environ 650 à 1900, par endroits plus longtemps|hacia 650 a 1900, en algunos lugares más|omkring 650 til 1900, nogle steder længere
 Antiquity to the 19th century|De l’Antiquité au XIXe siècle|De la Antigüedad al siglo XIX|Oldtiden til 1800-tallet
