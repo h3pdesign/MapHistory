@@ -24,7 +24,7 @@ export function mask(areas,cell){
   const wide=HALF*2/cell,cells=new Uint8Array(wide*wide),edges=areas.flat().flatMap(r=>r.map((p,i)=>[p,r[(i+1)%r.length]]))
   for(let j=0;j<wide;j++){
     const z=(j+.5)*cell-HALF,cross=edges.filter(([a,b])=>a[1]>z!==b[1]>z).map(([a,b])=>(b[0]-a[0])*(z-a[1])/(b[1]-a[1])+a[0]).sort((a,b)=>a-b)
-    for(let i=0;i<cross.length-1;i+=2)cells.fill(1,j*wide+Math.max(0,Math.ceil((cross[i]+HALF)/cell-.5)),j*wide+Math.min(wide,Math.ceil((cross[i+1]+HALF)/cell-.5)))
+    for(let i=0;i<cross.length-1;i+=2)cells.fill(1,j*wide+Math.max(0,Math.ceil((cross[i]+HALF)/cell-.5)),j*wide+Math.max(0,Math.min(wide,Math.ceil((cross[i+1]+HALF)/cell-.5))))
   }
   const at=v=>Math.floor((v+HALF)/cell)
   return {cells,inside:(x,z)=>Math.abs(x)<HALF&&Math.abs(z)<HALF&&cells[at(z)*wide+at(x)]===1}
