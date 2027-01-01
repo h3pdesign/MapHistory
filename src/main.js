@@ -1,5 +1,6 @@
 import './collectionSync.js'
-import {visit,sections} from './visits.js'
+import {current,visit,sections} from './visits.js'
+import {favouriteButton} from './favourite.js'
 import {settings as appSettings} from './appSettings.js'
 import {countries} from './countries/index.js'
 import {regions,sheetFile,smallFile,terrainFile,todayFile} from './regions.js'
@@ -137,6 +138,7 @@ const openers={
     start.showModal()
     const asked=query(link)
     if(asked.has('collection'))import('./library.js').then(m=>m.openLibrary(asked.get('collection')))
+    if(asked.has('library'))import('./library.js').then(m=>m.openLibrary())
     if(asked.has('search'))start.querySelector('[type=search]').select()
     // The menu leads to these sections, which have no view of their own.
     for(const id of ['today','stories','museums','author'])if(asked.has(id))start.querySelector(`.${id},[data-stage=${id}]`)?.scrollIntoView()
@@ -457,7 +459,8 @@ const pick=(id,value)=>{
   $(id).dispatchEvent(new Event('change',{bubbles:true}))
 }
 const setLink=(hash,remember=true)=>{
-  if(remember)visit(hash)
+  // The views that a story leads through belong to the story.
+  if(remember&&(!telling()||hash.startsWith(links.story+'?')))visit(hash)
   if(!native)history.replaceState(history.state,'',hash===links.start?location.pathname+location.search:hash)
 }
 let section
@@ -504,6 +507,7 @@ function adopt(el,bar){
     setLink(links[id])
   })
   if(native)return el
+  if(el.id!=='start')favouriteButton(el.querySelector(bar),here)
   el.classList.add('tabbed')
   // Opening a view would otherwise put the focus ring on its first tab.
   el.tabIndex=-1
@@ -526,6 +530,7 @@ function adopt(el,bar){
 }
 // A guided story leads through the views below its own bar, see src/storyPlayer.js. steered: the story itself opens the next view.
 let teller,steered=false
+const telling=()=>{const at=steered||teller?.place();return at&&!at.away}
 async function tell(link,fresh){
   const [{storyPlayer},{stories}]=await Promise.all([import('./storyPlayer.js'),import('./stories/index.js')])
   const story=stories.find(s=>s.id===query(link).get('id'))
@@ -550,6 +555,7 @@ async function go(id,link=links[id],then,back=false){
   if(id==='expeditions'&&link===links.expeditions&&!back&&overviewFirst())return go('leaders',links.leaders,then)
   if(id==='story')return tell(link,!then).catch(e=>notice(e.message,7000))
   if(!then&&!(id===section&&link===links[id]&&steady.includes(id)))trail.leaving(true)
+  if(!back)remember()
   closeHall()
   const turn=++request,previous=section
   if(!steered)teller?.wander(id==='start')
@@ -581,6 +587,18 @@ async function go(id,link=links[id],then,back=false){
     v.close()
   }
 }
+// The link to what is on the screen. The globe changes what it shows without an address of its own.
+const here=exact=>{
+  const told=teller?.place()
+  if(told&&!told.away)return `${links.story}?id=${told.story.id}&step=${told.at+1}`
+  return !alone&&['history','expeditions'].includes(section)&&atlas?.visible&&atlas.address(exact)||current
+}
+function remember(){
+  if(opening||!['history','expeditions'].includes(section))return
+  const link=here(true)
+  if(link!==current)visit(link)
+}
+document.addEventListener('visibilitychange',()=>{if(document.hidden)remember()})
 // What brings the present view back as it is: its own state and how far each part is scrolled.
 function capture(){
   if(!section)return
@@ -661,6 +679,7 @@ document.addEventListener('click',e=>{
 if(!native){
   document.body.classList.add('sectioned')
   document.querySelector('header').prepend(backButton())
+  favouriteButton(document.querySelector('header'),here)
   document.querySelector('header .brand').after(sectionTabs(go))
 }
 let mapsReady=false,wanted,options={},mapTimes
@@ -732,7 +751,7 @@ const {settings}=view
 if(native){
   document.body.classList.add('native')
   window.mapAction=id=>{
-    if(id==='library')return import('./library.js').then(m=>m.openLibrary())
+    if(id==='library')return import('./library.js').then(m=>m.openLibrary(null,here()))
     if(id==='settings')return appSettings().showModal()
     document.querySelector('#appSettings[open]')?.close()
     if(id==='back')return goBack()
@@ -1125,6 +1144,6 @@ if(native||section==='maps')startMaps()
 addEventListener('keydown',e=>{
   if((e.metaKey||e.ctrlKey)&&e.shiftKey&&e.code==='KeyL'){
     e.preventDefault()
-    import('./library.js').then(m=>m.openLibrary())
+    import('./library.js').then(m=>m.openLibrary(null,here()))
   }
 })

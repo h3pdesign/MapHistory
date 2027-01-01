@@ -14,6 +14,7 @@ import {stories} from './stories/index.js'
 import {countries} from './countries/index.js'
 
 const pages=[
+  ['My collections','Meine Sammlungen',links.start+'?library','favourites favorites favoriten merkliste saved gespeichert bookmarks lesezeichen visited castles besuchte burgen carry on weiter'],
   ['Museums','Museen',links.start+'?museums','museum hall saal art kunst science wissenschaft inventions erfindungen'],
   ['Fleets in motion','Flotten in Bewegung',links.fleets,'ships schiffe squadrons geschwader seven years war siebenjahriger krieg voyages fahrten navy marine'],
   ['Guided stories','Geführte Geschichten',links.start+'?stories','tour'],['Museum newspaper','Museumszeitung',links.newspaper,'news nachrichten zeitung paper gazette today heute week woche day tag on this day an diesem tag'],['On this day','An diesem Tag',links.start+'?today','today heute jahrestag anniversary'],
@@ -60,7 +61,7 @@ export const sources=[
   {id:'models',name:['Ships, vehicles and armies','Schiffe, Fahrzeuge und Armeen'],async load(){
     const [ships,air,land,rail,cars]=await Promise.all([json('ships/index'),import('./airRegister.js'),import('./land/register.js'),import('./trains/data.js'),import('./cars/data.js')])
     const own=new Set(ships)
-    return [...ships,...air.planeModels,...cars.carModels,...rail.trainModels,...land.landModels].map(s=>({...entry(s.n,span(s.y,s.z),links.ships+'?ship='+encodeURIComponent(s.id),s.k==='tank'?'tank panzer':s.k==='car'?'car auto':s.land?.rail?'train railway locomotive zug eisenbahn lokomotive':own.has(s)?prefixes[s.c]:''),weight:s.s?2:1}))
+    return [...ships,...air.planeModels,...cars.carModels,...rail.trainModels,...land.landModels].map(s=>({...entry(s.n,span(s.y,s.z),links.ships+'?ship='+encodeURIComponent(s.id),s.k==='tank'?'tank panzer':s.k==='car'?'car auto':s.land?.rail?'train railway locomotive zug eisenbahn lokomotive':own.has(s)?prefixes[s.c]:''),weight:s.s?2:1,picture:s.picture?s.picture.replace('./',''):s.land?land.landPicture(s.id).slice(2):s.p?`ships/models/${s.p}.webp`:''}))
   }},
   {id:'flights',name:['Space and zeppelins','Raumfahrt und Zeppeline'],async load(){
     const [moon,zeppelins]=await Promise.all([json('moon/missions'),json('zeppelins/zeppelins')])
@@ -74,7 +75,7 @@ export const sources=[
     const {people,works}=await json('art/art'),section=id=>people[id].kind==='musician'?links.music:links.art
     const role={artist:['Artist','Künstler'],musician:['Musician','Musiker']}
     return [...Object.entries(people).filter(([,p])=>p.b[0]).map(([id,p])=>({...entry(p.n,role[p.kind],section(id)+'?person='+id),weight:1})),
-      ...works.map(w=>entry(w.n,both(people[w.by].n,bce(w.y)),links.art+'?work='+w.id,people[w.by].n.join(' ')))]
+      ...works.map(w=>({...entry(w.n,both(people[w.by].n,bce(w.y)),links.art+'?work='+w.id,people[w.by].n.join(' ')),picture:`art/works/${w.id}-s.webp`}))]
   }},
   {id:'writers',name:['Writers and books','Schriftsteller und Bücher'],load:async()=>(await json('writers/writers')).writers.flatMap(w=>[
     {...entry(w.name,both(['Writer','Schriftsteller'],bce((w.born||w.died)[0])),links.writers+'?writer='+w.id,w.land.join(' ')+' poet dichter'),weight:1},

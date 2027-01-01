@@ -1,3 +1,4 @@
+import {visit} from './visits.js'
 import {createElement,ArrowLeft,Rotate3d} from 'lucide'
 import {t,language,onLanguage,languageButton} from './i18n.js'
 import {musicButton} from './musicSwitch.js'
@@ -17,7 +18,10 @@ export function createNapoleon(notice,adopt){
   document.body.append(el)
   const back=el.querySelector('[data-back]'),groups=el.querySelector('.groups')
   let current,request=0
-  const setHash=hash=>history.replaceState(history.state,'',location.pathname+location.search+hash)
+  const setHash=hash=>{
+    history.replaceState(history.state,'',location.pathname+location.search+hash)
+    if(hash)visit(hash)
+  }
 
   el.querySelector('.intro').append(tonePicker().label)
   musicButton(el.querySelector('.battleTop'))
