@@ -8,6 +8,7 @@ import {fullScreenButton} from './fullScreen.js'
 import {sureMark} from './certainty.js'
 import {button,make,of,t} from './biology/parts.js'
 import {pages,walks} from './walks/index.js'
+import {rolling,seaSwitch,seas} from './seaState.js'
 import './walks.css'
 
 // Places to walk through at eye level, freely or on a guided tour: the cards of all of them, and the one that is open. docs/walks.md
@@ -27,6 +28,8 @@ export function createWalks(leave){
   musicButton(header);languageButton(header)
   const full=fullScreenButton(page,()=>size());page.append(full)
 
+  let sea='moderate',swell=null
+  const choose=seaSwitch(now=>{sea=now;choose.show(sea);swell?.()});choose.el.hidden=true
   let id='',place=null,tour=[],walk=null,live=null,turn=0
   const tell=()=>el.dispatchEvent(new CustomEvent('walkchange',{detail:id?'place='+id:''}))
   const step=n=>{if(!walk)return;const now=walk.state.stop;walk.go(Math.max(0,Math.min(tour.length-1,now<0?0:now+n)),false)}
@@ -36,7 +39,7 @@ export function createWalks(leave){
     hall.hidden=!!id;page.hidden=!id;draw();tell()
     if(place)load(place,at).catch(e=>{wait.textContent=t('This place could not be opened. ','Dieser Ort ließ sich nicht öffnen. ')+e.message;wait.hidden=false})
   }
-  function close(){turn++;live?.();live=walk=null;list.hidden=true;shade.style.opacity=0}
+  function close(){turn++;live?.();live=walk=swell=null;choose.el.hidden=true;list.hidden=true;shade.style.opacity=0}
   function cards(){
     hall.replaceChildren(make('div','walkIntro',make('h2','',t('Walking tours in 3D','Rundgänge in 3D')),make('p','',t('Look around, go where you like, or follow the guided tour.','Sieh dich um, geh, wohin du willst, oder folge der Führung.'))),
       make('div','walkCards',...[...walks,...pages].map(w=>{
@@ -58,10 +61,10 @@ export function createWalks(leave){
     heading.textContent=place?of(place.name):t('Walking tours in 3D','Rundgänge in 3D');back.title=t('Back','Zurück');back.setAttribute('aria-label',back.title)
     if(!place)return cards()
     const more=place.more&&Object.assign(make('a','',of(place.more)),{href:place.more[2]})
-    mark.replaceChildren(sureMark('model',place.level,place.why),...more?[more]:[])
+    mark.replaceChildren(sureMark('model',place.level,place.why),...more?[more]:[],choose.el)
     hint.replaceChildren(createElement(Footprints),make('span','',small()?t('Drag to look around, tap the floor to go there, or use the stick.','Ziehen zum Umsehen, auf den Boden tippen zum Hingehen, oder den Stick benutzen.'):t('Drag to look around, click the floor to go there, or walk with the arrow keys or W A S D.','Ziehen zum Umsehen, auf den Boden klicken zum Hingehen, oder mit Pfeiltasten oder W A S D laufen.')))
     list.replaceChildren(...tour.map((s,i)=>make('li','',button('',()=>{list.hidden=true;walk?.go(i,false)},of(s.title)))))
-    label()
+    choose.show(sea);label()
   }
   let size=()=>{}
   async function load(w,at){
@@ -79,13 +82,17 @@ export function createWalks(leave){
     free();if(gone())return
     tour=route.stops
     const renderer=outer?.renderer||new T.WebGLRenderer({antialias:!fast||devicePixelRatio<2,powerPreference:'high-performance'}),canvas=outer?make('canvas'):renderer.domElement,scene=new T.Scene(),camera=new T.PerspectiveCamera(70,1,.04,9e4)
+    const upright=new T.Euler(),headed=new T.Euler(),turned=new T.Quaternion(),upright_=new T.Quaternion()
     let sharp=Math.min(devicePixelRatio,fast?1.6:2),frame=0,was=0,still=0,slow=0,seen=null
     const inner=()=>{renderer.toneMapping=T.ACESFilmicToneMapping;renderer.toneMappingExposure=about.exposure||1.15};inner()
     canvas.tabIndex=0;canvas.setAttribute('role','img');canvas.setAttribute('aria-label',of(w.name));outer?shade.before(canvas):view.prepend(canvas)
     const env=surroundings(renderer),dressed=dress(built,{fast}),sky=built.sky&&heavens(built.sky)
     scene.environment=env.texture;scene.background=new T.Color('#000');scene.add(dressed.group);if(sky)scene.add(sky.group)
     const street=outer&&dressed.rooms.get('street').group;if(street){outer.scene.add(street);street.traverse(o=>{if(o.material?.metalness===1){o.material.envMap=env.texture;o.material.envMapIntensity=.38}})}
-    let out=null,land=null
+    let out=null,land=null,time=0
+    // On a boat the sea can be chosen. Who walks there stays upright while she rolls; where less motion is asked for, only the sea moves.
+    const boat=sky&&built.sky.sea?.hull,still_=matchMedia('(prefers-reduced-motion:reduce)').matches,lie={roll:0,pitch:0,heave:0},state={...seas[sea]}
+    if(boat){choose.el.hidden=false;swell=()=>wake()}
     // Measured land outside the windows comes a little later than the rooms.
     if(about.land)import('./walks/land.js').then(m=>m.beyond(about.land,{...built.sky,fast})).then(l=>{if(gone())return l.dispose();land=l;scene.add(l.group);wake()},()=>{})
     size=()=>{const wide=view.clientWidth,high=view.clientHeight;if(!wide||!high)return;renderer.setPixelRatio(sharp);renderer.setSize(wide,high);camera.aspect=wide/high;camera.fov=wide<high?82:68;camera.updateProjectionMatrix();wake()}
@@ -93,18 +100,19 @@ export function createWalks(leave){
     function paint(now){
       frame=0;if(gone()||document.hidden)return
       const dt=was?(now-was)/1000:.016;was=now
-      const busy=walk.update(dt);seen=dressed.from(camera.position)
+      time+=dt;const busy=walk.update(dt);if(boat&&!still_){const to=seas[sea],k=1-Math.exp(-dt*.7);for(const n of ['roll','pitch','wave'])state[n]+=(to[n]-state[n])*k;Object.assign(lie,rolling(state,time));camera.quaternion.copy(upright_.setFromEuler(upright.set(-lie.roll*.8,0,-lie.pitch*.8))).multiply(turned.setFromEuler(headed.set(walk.tip,walk.yaw,0,'YXZ')));camera.updateMatrix()}
+      seen=dressed.from(camera.position)
       // Sea and clouds move only where one can see them.
-      const outside=sky&&(!seen||seen.open||built.zones.some(z=>z.open&&seen.sees?.includes(z.id)));if(land)land.group.visible=!!outside;if(sky){sky.group.visible=!!outside;if(outside)sky.update(now/1000,camera.position)}
+      const outside=sky&&(!seen||seen.open||built.zones.some(z=>z.open&&seen.sees?.includes(z.id)));if(land)land.group.visible=!!outside;if(sky){sky.group.visible=!!outside;if(boat)sky.water.visible=!!seen?.open;if(outside)sky.update(boat?time:now/1000,camera.position,boat&&seas[sea],lie)}
       if(outer&&outer.outside(camera.position)!==out){out=outer.outside(camera.position);camera.near=out?.1:.04;camera.far=out?2e4:9e4;camera.updateProjectionMatrix();if(out){renderer.toneMapping=T.NeutralToneMapping;renderer.toneMappingExposure=1}else inner();outer.fresh()}
       if(out){street.visible=true;outer.draw(camera)}else{scene.environmentIntensity=seen?.shine??1;renderer.render(scene,camera)}
       // A slow device gets a coarser picture.
       if(busy&&dt>.045&&dt<.5)slow++;else if(slow>0)slow-=.5
       if(slow>24&&sharp>.9){sharp=Math.max(.85,sharp*.78);slow=0;size()}
-      if(busy||outside||still++<3)frame||=requestAnimationFrame(paint);else was=0
+      if(busy||outside||boat&&!still_||still++<3)frame||=requestAnimationFrame(paint);else was=0
     }
     const floor=walkable(ground,built.links)
-    walk=walkControl(canvas,camera,{ground:floor,start:built.start,eye:about.eye,pace:about.pace,stops:tour},{changed(s){if(s.stop>=0||s.walking)hint.hidden=true;label();wake()},step:()=>{hint.hidden=true},fade:k=>{shade.style.opacity=k},wake})
+    walk=walkControl(canvas,camera,{ground:floor,start:built.start,eye:about.eye,pace:about.pace,stops:tour},{changed(s){if(s.stop>=0||s.walking)hint.hidden=true;label();wake()},step:()=>{hint.hidden=true},fade:k=>{shade.style.opacity=k},lean:way=>boat&&!still_?new T.Vector3(...way).applyQuaternion(upright_).toArray():way,wake})
     const go=walk.go,put=walk.play;walk.go=(...a)=>{go(...a);wake()};walk.play=()=>{put();wake()}
     const watch=new ResizeObserver(()=>{page.style.setProperty('--words',words.offsetHeight+'px');size()});watch.observe(view);watch.observe(words);document.addEventListener('visibilitychange',wake)
     renderer.domElement.addEventListener('webglcontextlost',e=>{e.preventDefault();if(!gone())enter(id,walk?.state.stop)},{once:true})
@@ -117,7 +125,7 @@ export function createWalks(leave){
   closeButton({name:'walks',view:el,watch:[page],open:()=>id,close:()=>enter('')})
   return Object.assign(el,{
     async start(link){
-      const asked=new URLSearchParams(link.split('?')[1]),next=asked.get('place')||'',at=Number(asked.get('stop')||0)-1
+      const asked=new URLSearchParams(link.split('?')[1]),next=asked.get('place')||'',at=Number(asked.get('stop')||0)-1;if(seas[asked.get('sea')])sea=asked.get('sea')
       if(!el.open)el.showModal()
       enter(next,at)
     },

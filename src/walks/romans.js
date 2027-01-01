@@ -3,11 +3,11 @@ const {sin,cos,PI,exp,hypot,round}=Math
 const line=(list,v)=>{let i=1;while(i<list.length-1&&list[i][0]<v)i++;const [a,...p]=list[i-1],[b,...q]=list[i],t=Math.max(0,Math.min(1,(v-a)/(b-a))),e=t*t*(3-2*t);return p.map((n,j)=>n+(q[j]-n)*e)}
 const bump=(a,b,w,h)=>exp(-((a/w)**2)-((b/h)**2))
 
-function head(k,y,{skin,hair,beard=false,veil,fine=1,x=0,bald=false,eyes='#20140f'}){
+function head(k,y,{skin,hair,beard=false,veil,fine=1,x=0,bald=false,eyes='#20140f',child=0}){
   const H=typeof hair==='string'?k.hex(hair):hair,S=k.hex(skin),from=(u,v)=>{const q=u*2-1,e=v*2-1;return [PI*(.42*q+.58*q**3),PI/2*(.72*e+.28*e**3)]}
   const locks=(a,e)=>bald?0:Math.min(1,Math.max(0,(e+Math.min(1.25,Math.abs(a))*.95-1)*7))*(e>-.75+.25*(Math.abs(a)<1.9)?1:0)
   const f=(u,v)=>{const [a,e]=from(u,v),c=cos(e)
-    let r=1+.25*bump(a,e+.1,.17,.3)+.05*bump(Math.abs(a)-.36,e-.36,.26,.12)-.085*bump(Math.abs(a)-.37,e-.13,.17,.13)+.05*bump(a,e+.46,.28,.08)+.09*bump(a,e+.86,.34,.2)+.03*bump(Math.abs(a)-.6,e+.2,.3,.25)+.09*bump(Math.abs(a)-1.5,e,.14,.24)
+    let r=1+.25*bump(a,e+.1,.17,.3)+.05*bump(Math.abs(a)-.36,e-.36,.26,.12)-.085*(1-.72*child)*bump(Math.abs(a)-.37,e-.13,.17,.13)+child*(.07*bump(Math.abs(a)-.5,e+.3,.3,.24)+.028*bump(Math.abs(a)-.37,e-.1,.1,.06)+.06*bump(a,e-.62,.7,.3))+.05*bump(a,e+.46,.28,.08)+.09*bump(a,e+.86,.34,.2)+.03*bump(Math.abs(a)-.6,e+.2,.3,.25)+.09*bump(Math.abs(a)-1.5,e,.14,.24)
     const l=locks(a,e);r+=l*(.1+.035*sin(a*13+e*9)+.03*sin(e*21+a*5));if(beard&&e<-.3&&Math.abs(a)<1.5&&!(Math.abs(a)<.3&&e>-.52))r+=.06+.02*sin(a*23+e*17)
     const jaw=e<0?1-.16*Math.min(1,-e*1.1):1
     return [x+.094*r*c*cos(a),y+.122*r*sin(e),-.078*r*jaw*c*sin(a)]}
@@ -84,7 +84,7 @@ export function putto(k,ink){
     k.sheet(26,5,(u,v)=>{const a=(u*1.75-.3)*PI,r=.122+.018*sin(a*7+v*3)+.02*v;return [r*cos(a)*.98,.47-.1*v+.035*sin(a+.5)-.03*u*v,-r*1.04*sin(a)]},{both:true});k.sheet(5,8,(u,v)=>[-.1-.05*v+.02*sin(v*6+u*5),.45-.3*v,-.1-.09*u-.05*v+.02*sin(u*9)],{both:true})
     // Wings of three rows of feathers
     for(const s of [-1,1])for(let r=0;r<3;r++)for(let f=0;f<7-r;f++){const t=f/(6-r),a=.5+1.25*t,l=(.3-.085*r)*(.62+.5*sin((1-t)*2.2));k.sheet(2,4,(u,v)=>{const w=(u-.5)*.06*(1-.55*v**3),q=l*v;return [-.085-.018*r*-1-.07*v-.004*f,.69+.035*(1-t)+q*cos(a)+w*sin(a),s*(.035+.018*(1-t)+q*sin(a)-w*cos(a))]},{both:true})}
-    k.at({y:-.68,size:.965},()=>head(k,1.6,{skin:ink,hair:ink,fine:1.3,eyes:null}))
+    k.at({y:-.68,size:.965},()=>head(k,1.6,{skin:ink,hair:ink,fine:1.3,eyes:null,child:1}))
     // The torch
     k.pipe([[.045,.9,.165],[.045,1.08,.165],[.045,1.13,.165],[.045,1.15,.165]],t=>sum([[0,.013],[.7,.02],[.85,.04],[1,.045]],t),10)
   });k.use=real;k.hex=inks

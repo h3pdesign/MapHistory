@@ -9,6 +9,7 @@ import {walkable} from '../walkGround.js'
 import {walkControl} from '../walk.js'
 import {castMaterial,fineTile,ropesOf,shipLight,shipMaterial} from './looks.js'
 import {openSea} from './sea.js'
+import {seas} from '../seaState.js'
 
 // The picture of the ship at sea: light, shadows, motion, smoke and guns. What one reads and presses is in src/aboardView.js.
 const clamp=(v,a=0,b=1)=>Math.max(a,Math.min(b,v))
@@ -21,7 +22,7 @@ export const hours={
   storm:{sky:[24,70,1,2.9,3],speed:9.3,wet:1,bright:1.1}
 }
 
-export function aboardStage(canvas,{hour='day',stops=[],start,tell={}}){
+export function aboardStage(canvas,{hour='day',sea:chosen='moderate',stops=[],start,tell={}}){
   const phone=matchMedia('(pointer:coarse)').matches||innerWidth<700,calm=matchMedia('(prefers-reduced-motion:reduce)').matches
   const renderer=new T.WebGLRenderer({canvas,antialias:true,powerPreference:'high-performance'});renderer.toneMapping=T.ACESFilmicToneMapping;renderer.autoClear=false;renderer.info.autoReset=false
   const scene=new T.Scene(),ship=new T.Group(),camera=new T.PerspectiveCamera(64,1,.06,60000),places=Object.entries(hours)
@@ -38,9 +39,12 @@ export function aboardStage(canvas,{hour='day',stops=[],start,tell={}}){
   const casters=[],men=[],sun=new T.Vector3(),eye=new T.Vector3(),nearAt=new T.Vector3(1e9,0,0),inverse=new T.Matrix4()
   let walk=null,lamps=[],now=hours[hour],frame=0,last=0,time=0,gone=false,shown=true,dirty=true,salvo=null,puffed=0,sprayed=0,scale=1,slow=0
   const roll={pitch:0,roll:0,heave:0}
+  let swell=1
+  /** The sea can be chosen for every time of day; moderate is the one that the time of day brings. */
+  function setSea(id,atOnce){chosen=id;swell=seas[id].swell??Math.min(1.05,now.sky[3]);if(atOnce)u.uSwell.value=swell;sea.uniforms.uGale.value=id==='storm'||hour==='storm'?1:0;own.uWet.value=Math.max(now.wet,{rough:.6,storm:1}[id]||0);wake()}
 
   function setHour(name){
-    hour=name;now=hours[name];light.at(Object.keys(hours).indexOf(name));own.uWet.value=now.wet;own.uNight.value=name==='night'?1:0;sea.uniforms.uGale.value=name==='storm'?1:0;renderer.toneMappingExposure=now.bright
+    hour=name;now=hours[name];light.at(Object.keys(hours).indexOf(name));own.uNight.value=name==='night'?1:0;setSea(chosen,true);renderer.toneMappingExposure=now.bright
     // A calm ship for who gets seasick, and a sun that stays with her: the shadows do not swim while she rolls.
     sun.copy(u.uSun.value);own.uSunB.value.copy(sun);dirty=true;nearAt.set(1e9,0,0)
     lamplight();puffed=sprayed=0;smoke.clear();smoke.flush()
@@ -152,15 +156,15 @@ export function aboardStage(canvas,{hour='day',stops=[],start,tell={}}){
     while(puffed<time){steam(puffed);puffed+=phone?.34:.19}
     // Where the bow cuts a wave, water flies up.
     const lift=sea.height(122,0)-roll.pitch*122-roll.heave
-    if(time>sprayed&&lift>(hour==='storm'?.55:.72)*u.uSwell.value**.5){
-      const strong=clamp(u.uSwell.value/2.9);sprayed=time+(hour==='storm'?1.6:4)
+    if(time>sprayed&&lift>(u.uSwell.value>1.5?.55:.72)*u.uSwell.value**.5){
+      const strong=clamp(u.uSwell.value/2.9);sprayed=time+(u.uSwell.value>1.5?1.6:4)
       for(let i=0;i<(phone?10:26);i++){const s=i%2?1:-1,x=119-Math.random()*14;smoke.puff(puff.splash,[x,.6,s*(1.2+(124-x)*.16)],[-now.speed*.55+Math.random()*3,(3+Math.random()*6)*(.35+strong),s*(2+Math.random()*4)],time+Math.random()*.4,1.1+Math.random()*1.3,.5,1.6+strong*3.4*Math.random()+.6)}
     }
     smoke.flush()
   }
   const flagSpot=new T.Vector3()
   function draw(dt){
-    const t=time;u.uTime.value=t;sea.move(dt,now.speed);motion(dt);gunnery()
+    const t=time;u.uTime.value=t;u.uSwell.value+=(swell-u.uSwell.value)*(1-Math.exp(-dt*.5));sea.move(dt,now.speed);motion(dt);gunnery()
     const busy=walk?.update(dt);camera.updateMatrixWorld();eye.setFromMatrixPosition(camera.matrixWorld);u.uEye.value.copy(eye);effects()
     const shine=guns.glow(t);u.uFlash.value=shine.level;if(shine.at)u.uFlashAt.value.set(shine.at[0],shine.at[2],30)
     flags.begin();flagSpot.fromArray(points.ensign).applyMatrix4(ship.matrixWorld);flags.add(flagSpot.toArray(),points.flag*.8,streaming(flagOf.german1938,-now.speed+u.uWind.value.x*6,u.uWind.value.y*6),1.3);flags.end()
@@ -192,7 +196,7 @@ export function aboardStage(canvas,{hour='day',stops=[],start,tell={}}){
   const lost=e=>{if(!gone)e.preventDefault()},back=()=>{if(gone)return;tell.failed?.()};canvas.addEventListener('webglcontextlost',lost);canvas.addEventListener('webglcontextrestored',back)
   size();smoke.clear();setHour(hour);wake()
   return {
-    get walk(){return walk},get hour(){return hour},setHour,fire,
+    get walk(){return walk},get hour(){return hour},setHour,setSea,fire,
     /** Seconds since the last salvo left the guns, for tests and sounds. */
     shotAge:()=>salvo?.done?time-salvo.at:-1,
     /** One picture at a place, for tests and previews: eyes and what they look at in the coordinates of the ship. */

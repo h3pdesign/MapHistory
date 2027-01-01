@@ -10,8 +10,9 @@
 .abView canvas:active{cursor:grabbing}
 .abFade{position:absolute;inset:0;background:#05080b;opacity:0;pointer-events:none}
 #aboard .abWait{position:absolute;inset:0;display:grid;place-items:center;margin:0;padding:24px;text-align:center;font-size:15px;background:#0c141c;color:#dfe7ee}
-.abTimes,.abTools{position:absolute;top:12px;display:flex;gap:4px;z-index:2}
-.abTimes{left:12px;padding:3px;border-radius:21px;background:var(--glass)}
+.abWeather,.abTools{position:absolute;top:12px;display:flex;z-index:2}
+.abWeather{left:12px;flex-direction:column;align-items:flex-start;gap:8px}
+.abTimes{display:flex;gap:4px;padding:3px;border-radius:21px;background:var(--glass)}
 .abTools{right:58px;gap:8px}
 #aboard .abStage button{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-width:0;height:34px;padding:0 12px;border:0;border-radius:17px;background:none;color:#fff;font-size:13px;font-weight:580;white-space:nowrap;cursor:pointer}
 #aboard .abStage button svg{width:16px;height:16px;flex:none}
@@ -22,7 +23,7 @@
 #aboard .abTools button:hover{background:#26343f}
 #aboard .abTools .abSound,#aboard .abTools .fullScreen{width:40px;padding:0}
 #aboard .wholeScreen .abTools{right:max(12px,env(safe-area-inset-right));top:calc(12px + env(safe-area-inset-top))}
-#aboard .wholeScreen .abTimes{top:calc(12px + env(safe-area-inset-top))}
+#aboard .wholeScreen .abWeather{top:calc(12px + env(safe-area-inset-top))}
 #aboard .abCard{position:absolute;right:16px;bottom:calc(16px + env(safe-area-inset-bottom));z-index:2;width:372px;max-height:calc(100% - 84px);overflow:auto;overscroll-behavior:contain;margin:0;padding:16px 18px 12px;border:0;border-radius:14px;background:var(--glass);color:#fff}
 .abCard small{font-size:12px;color:#b9c6d1;font-variant-numeric:tabular-nums}
 #aboard .abCard h2{margin:0 0 6px;height:auto;font-size:18px;line-height:1.25;font-weight:650;color:#fff}
