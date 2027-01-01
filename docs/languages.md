@@ -8,7 +8,7 @@ Write them in English and German as always. Nothing else is needed: a text witho
 
 ## How it works
 
-Each line of `src/languages/*.txt` holds `English|French|Spanish|Danish`. The English text is the key. A template such as `` `${n} castles` `` has the key `{} castles`; a translation that needs another order numbers the values, `{2}` before `{1}`. `#` begins a remark, `\n` stands for a new line.
+Each line of `src/languages/*.txt` holds `English|French|Spanish|Danish`. The English text is the key. A template such as `` `${n} castles` `` has the key `{} castles`; a translation that needs another order numbers the values, `{2}` before `{1}`. A word with two meanings gets a second line with the German one behind it, `Mercury@Merkur`. `#` begins a remark, `\n` stands for a new line.
 
 `scripts/languages.mjs` is a plugin of the build. It finds each choice between the two languages in `src`, such as `language==='de'?de:en`, `names[german]` or `row[language]`, and leads the result through `say()` in `src/i18n.js`, which looks it up. So no page has to know the other languages. In English and German `say()` returns at once.
 

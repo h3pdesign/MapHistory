@@ -51,7 +51,7 @@ export function translatable(code,known){
     // A store with a place for each language, such as lands[language]??=…, keeps its own places.
     if(node.type==='AssignmentExpression'&&node.left.type==='MemberExpression'&&node.left.object.type==='Identifier')cached.add(node.left.object.name)
   }
-  const wrap=(node,name)=>{add(node.start,name+'(',0);add(node.end,')',1)}
+  const wrap=(node,name,more='')=>{add(node.start,name+'(',0);add(node.end,more+')',1)}
   const written=(node,parent)=>parent&&(
     parent.type==='AssignmentExpression'&&parent.left===node||parent.type==='UpdateExpression'||
     parent.type==='UnaryExpression'&&parent.operator==='delete'||parent.type==='CallExpression'&&parent.callee===node||
@@ -68,7 +68,7 @@ export function translatable(code,known){
         // The language of numbers and dates. Elsewhere these are keys.
         if(parent.type==='ArrayExpression')parent=parents.get(parent)
         if(parent.type==='CallExpression'&&/^toLocale/.test(parent.callee.property?.name)||parent.type==='NewExpression'&&parent.callee.object?.name==='Intl')wrap(node,'$place')
-      }else wrap(node,'$say')
+      }else wrap(node,'$say',yes.type==='Identifier'||isText(yes,yes.value)&&typeof yes.value==='string'&&yes.value.length<30?','+code.slice(yes.start,yes.end):'')
     }else if(node.type==='CallExpression'&&node.arguments.length===2&&isText(node.arguments[0],'en')&&isText(node.arguments[1],'de')){
       // t('en','de') is how some pages ask for the language of numbers.
       wrap(node,'$place')
