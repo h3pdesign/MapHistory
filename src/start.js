@@ -279,7 +279,7 @@ export function createStart(go){
     const told=`<section class="wide" data-stage="stories" data-first><div class="head"><div>${title({name:t('Guided stories','Geführte Geschichten'),to:links.story+'?id='+stories[0].id})}
         <p>${t('Sit back and be led through maps, battles, ships and cities. Stop wherever you like, look around and go on.','Lehnen Sie sich zurück und lassen Sie sich durch Karten, Schlachten, Schiffe und Städte führen. Halten Sie an, wo Sie möchten, sehen Sie sich um und gehen Sie weiter.')}</p></div></div>
       ${stage()}
-      <ul class="shelf rows1 few">${cards(stories.map(({id,image,large=image,minutes,steps,name,text})=>[`${links.story}?id=${id}`,t(...name),t(`${minutes} minutes · ${steps} steps`,`${minutes} Minuten · ${steps} Schritte`),`./${image}`,shows('./'+large,{text:t(...text)})]))}</ul></section>`
+      <ul class="shelf rows1 few roomy">${cards(stories.map(({id,image,large=image,minutes,steps,name,text})=>[`${links.story}?id=${id}`,t(...name),t(`${minutes} minutes · ${steps} steps`,`${minutes} Minuten · ${steps} Schritte`),`./${image}`,shows('./'+large,{text:t(...text)})]))}</ul></section>`
     const houses=`<section class="museums"><div class="head"><h2>${t('The museums','Die Museen')}</h2>
         <p>${t('Walk through them, from hall to hall.','Gehen Sie hindurch, von Saal zu Saal.')}</p></div>
       <ul>${houseList()}</ul></section>`
