@@ -73,14 +73,11 @@ Nobody can see an atom with the eye. Yet Maxwell calculated how molecules fly, T
 1 experiment|1 expérience|1 experimento|1 forsøg
 From Hipparchus to Vera Rubin: 39 lives with portraits, maps of their places, their discoveries and their instruments to use.|D’Hipparque à Vera Rubin : 39 vies avec portraits, cartes de leurs lieux, leurs découvertes et leurs instruments à manier.|De Hiparco a Vera Rubin: 39 vidas con retratos, mapas de sus lugares, sus descubrimientos y sus instrumentos para usar.|Fra Hipparchos til Vera Rubin: 39 liv med portrætter, kort over deres steder, deres opdagelser og deres instrumenter til at bruge.
 Set up experiments of your own: take instruments and materials from the shelf, change one thing after another, write down readings and draw a graph. Famous experiments are there to start from.|Montez vos propres expériences : prenez instruments et matériaux sur l’étagère, changez une chose après l’autre, notez les mesures et tracez une courbe. Des expériences célèbres servent de point de départ.|Monta tus propios experimentos: toma instrumentos y materiales del estante, cambia una cosa tras otra, anota las medidas y dibuja una gráfica. Hay experimentos famosos para empezar.|Stil dine egne forsøg op: tag instrumenter og materialer fra hylden, ændr én ting ad gangen, skriv målingerne ned og tegn en graf. Berømte forsøg er der at begynde med.
-The experiment is being set up …|On prépare l’expérience …|Se prepara el experimento …|Forsøget stilles op …
-This experiment could not be opened. |Impossible d’ouvrir cette expérience. |No se pudo abrir este experimento. |Forsøget kunne ikke åbnes. 
 Open in 3D|Ouvrir en 3D|Abrir en 3D|Åbn i 3D
 Start the experiment|Lancer l’expérience|Empezar el experimento|Start forsøget
 This exhibit could not be opened.|Impossible d’ouvrir cet objet.|No se pudo abrir esta pieza.|Genstanden kunne ikke åbnes.
 {} exhibits in the halls can be used where they stand. Here are three of them.|{} objets des salles peuvent être utilisés sur place. En voici trois.|{} piezas de las salas se pueden usar allí mismo. Aquí hay tres.|{} genstande i salene kan bruges, hvor de står. Her er tre af dem.
 Then|Alors|Entonces|Dengang
-Measured|Mesuré|Medido|Målt
 How it was found out|Comment on l’a découvert|Cómo se averiguó|Hvordan man fandt ud af det
 Question|Question|Pregunta|Spørgsmål
 Experiment|Expérience|Experimento|Forsøg
