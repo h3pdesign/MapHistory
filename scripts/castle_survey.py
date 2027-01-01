@@ -258,7 +258,7 @@ def rhine(kind, start, x, y, reach, size=1):
 # https://gds.hessen.de/INTERSHOP/rest/WFS/HLBG-Geodaten-Site/-/downloadcenter?path=3D-Daten and further down its links.
 HESSE = {'Landkreis Kassel/Calden': (529, 5694), 'Kreisfreie Stadt Kassel/Kassel': (530, 5685), 'Landkreis Hersfeld-Rotenburg/Friedewald': (561, 5637),
          'Werra-Meißner-Kreis/Witzenhausen': (563, 5686), 'Kreisfreie Stadt Frankfurt am Main/Frankfurt_am_Main': (477, 5551),
-         'Landkreis Marburg-Biedenkopf/Marburg': (484, 5628), 'Lahn-Dill-Kreis/Braunfels': (457, 5596), 'Wetteraukreis/Münzenberg': (484, 5589)}
+         'Landkreis Marburg-Biedenkopf/Marburg': (484, 5628), 'Lahn-Dill-Kreis/Braunfels': (457, 5596), 'Wetteraukreis/Münzenberg': (484, 5589), 'Landkreis Waldeck-Frankenberg/Waldeck': (504, 5673)}
 
 
 def hesse(kind, end, x, y, reach):
