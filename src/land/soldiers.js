@@ -36,6 +36,10 @@ const holds={
       couch:{r:[[-.15,1.22,.3],[.09,1.14,.28]],l:[[.03,1.18,-.25],[.24,1.09,-.1]],w:[[.09,1.14,.28],[.6,1.13,.25]]},
       raise:{r:[[.03,1.55,.34],[.0,1.84,.28]],l:[[.03,1.18,-.25],[.24,1.09,-.1]],w:[[.0,1.84,.28],[.13,2.12,.27]]},
       carry:{r:[[-.06,1.17,.28],[.18,1.11,.25]],l:[[.03,1.18,-.25],[.24,1.09,-.1]],w:[[.18,1.11,.25],[.2,1.4,.24]]},
+      // Without arms: at ease, hands on the back, and with glasses at the eyes
+      rest:{r:[[-.05,1.165,.262],[.05,.925,.235]],l:[[-.05,1.165,-.262],[.05,.925,-.235]],w:[[.05,.925,.235],[.05,.7,.235]]},
+      back:{r:[[-.17,1.2,.25],[-.2,1.02,.03]],l:[[-.17,1.2,-.25],[-.215,1.0,-.03]],w:[[-.2,1.02,.03],[-.2,1.02,-.1]]},
+      glasses:{r:[[.13,1.36,.27],[.2,1.6,.075]],l:[[.13,1.36,-.27],[.2,1.6,-.075]],w:[[.2,1.6,.075],[.32,1.6,.075]]},
       draw:{r:[[-.24,1.42,.24],[.03,1.43,.09]],l:[[.32,1.41,-.17],[.58,1.42,-.05]],w:[[.58,1.42,-.05],[.03,1.43,.02]]}
 }
 
@@ -280,9 +284,9 @@ function figure(k,o,pose=o.pose||'stand',seed=1){
   })
 }
 
-/** Builds a unit of src/land/unitForms.js. */
-export function buildUnit(form){
-  const k=landKit(),scale=5
+/** Builds a unit of src/land/unitForms.js. fine: below 1 for figures of fewer points without the weave of cloth. */
+export function buildUnit(form,fine){
+  const k=landKit(fine),scale=5
   form.figures.forEach(([x,z,change={},turn=0],i)=>{
     const o={...form.dress,...change}
     k.at([x,o.up||0,z],[0,turn,0],()=>{
