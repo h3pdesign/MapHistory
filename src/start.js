@@ -41,6 +41,7 @@ import {ring} from './raidsScale.js'
 import {startSearch} from './startSearch.js'
 import {startFace,startLarge,startLineages} from './startLineages.js'
 import {startToday} from './startToday.js'
+import {startQuiz} from './startQuiz.js'
 import {fleetsPreview} from './fleetsPreview.js'
 import {seaWars} from './voyages.js'
 import './fleetsPreview.css'
@@ -171,7 +172,7 @@ export function createStart(go){
   let opener=nextMuseum()
   // Below it the others fill every row: four and three abreast, or three and two on a tablet. In twelfths of the width.
   const rest=museums.length-1,share=(k,many)=>12/(k>rest-(many-1)*((many-rest%many)%many)?many-1:many)
-  const painters=paintersAtWork(),today=startToday(discoveries())
+  const painters=paintersAtWork(),today=startToday(discoveries()),quiz=startQuiz()
   let archive,flight=0
   // The open tab of each section, which stays when the language changes.
   const opened={}
@@ -278,7 +279,7 @@ export function createStart(go){
     const told=`<section class="wide" data-stage="stories" data-first><div class="head"><div>${title({name:t('Guided stories','Geführte Geschichten'),to:links.story+'?id='+stories[0].id})}
         <p>${t('Sit back and be led through maps, battles, ships and cities. Stop wherever you like, look around and go on.','Lehnen Sie sich zurück und lassen Sie sich durch Karten, Schlachten, Schiffe und Städte führen. Halten Sie an, wo Sie möchten, sehen Sie sich um und gehen Sie weiter.')}</p></div></div>
       ${stage()}
-      <ul class="shelf rows1 few">${cards(stories.map(({id,image,large=image,minutes,steps,name,text})=>[`${links.story}?id=${id}`,t(...name),t(`${minutes} minutes · ${steps} steps`,`${minutes} Minuten · ${steps} Schritte`),`./${image}`,shows('./'+large,{text:t(...text)})]))}</ul></section>`
+      <ul class="shelf rows1 few roomy">${cards(stories.map(({id,image,large=image,minutes,steps,name,text})=>[`${links.story}?id=${id}`,t(...name),t(`${minutes} minutes · ${steps} steps`,`${minutes} Minuten · ${steps} Schritte`),`./${image}`,shows('./'+large,{text:t(...text)})]))}</ul></section>`
     const houses=`<section class="museums"><div class="head"><h2>${t('The museums','Die Museen')}</h2>
         <p>${t('Walk through them, from hall to hall.','Gehen Sie hindurch, von Saal zu Saal.')}</p></div>
       <ul>${houseList()}</ul></section>`
@@ -355,7 +356,7 @@ export function createStart(go){
         ${all.map(([,,section],i)=>`<div role="tabpanel" id="${id}Group${i}" aria-labelledby="${id}Tab${i}"${i===open?'':' hidden'}>${section}</div>`).join('')}</div>`
     }
     const [first,...others]=all.filter(s=>s.tabs).map(wide)
-    q('.sectionCards').innerHTML='<section class="today"></section>'+houses+'<section class="studio"></section>'+first+castles+fleets+told
+    q('.sectionCards').innerHTML='<section class="today"></section><section class="dayQuiz"></section>'+houses+'<section class="studio"></section>'+first+castles+fleets+told
       +tabbed('sights',t('Cities, machines and experiments','Städte, Maschinen und Experimente'),[[t('Cities','Städte'),'#a3402f',cities3d],[t('Machines at work','Maschinen in Bewegung'),'#1a6c80',engines],[t('Open lab','Offenes Labor'),'#64509c',openLab],[t('Early computers','Frühe Computer'),'#8f5b10',computers]])
       +others[0]+moon+models
       +tabbed('models',t('Famous ships and aircraft','Berühmte Schiffe und Flugzeuge'),[
@@ -368,6 +369,8 @@ export function createStart(go){
       .map(row=>`<div class="cards ${row[0].row}${row.length<3?' flat':row.length===4?' four':''}">${row.map(card).join('')}</div>`).join('')
     q('.today').replaceWith(today.el)
     today.render()
+    q('.dayQuiz').replaceWith(quiz.el)
+    quiz.render()
     q('.studio').replaceWith(painters.el)
     painters.render()
     q('.sailing').replaceWith(fleetsPreview(t,()=>language))

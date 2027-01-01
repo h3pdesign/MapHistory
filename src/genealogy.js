@@ -1,3 +1,4 @@
+import {visit} from './visits.js'
 import {enlargeable} from './enlarge.js'
 import {createElement,ArrowLeft,ChevronLeft,Crown,Globe,Heart,Landmark,List,MapPin,Maximize,Minus,Plus,Users,X} from 'lucide'
 import {language,onLanguage,languageButton} from './i18n.js'
@@ -252,7 +253,11 @@ export function createGenealogy(leave){
     describe()
     centre(!same,near)
     // An address that others can open.
-    if(el.open&&!macApp)history.replaceState(history.state,'',`#genealogy?${state.mode==='throne'?'throne='+state.throne.id+'&':''}person=${state.person}`)
+    if(el.open){
+      const address=`#genealogy?${state.mode==='throne'?'throne='+state.throne.id+'&':''}person=${state.person}`
+      if(!macApp)history.replaceState(history.state,'',address)
+      visit(address)
+    }
     q('[data-trail]').disabled=!trail.length
   }
   q('[data-trail]').onclick=goBack

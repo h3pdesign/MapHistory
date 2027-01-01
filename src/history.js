@@ -395,7 +395,11 @@ export function historyLayer(el,camera,draw,journeys,clear,routes){
     trail=null
   }
   // Without words in the search, the globe then shows everything again. keep leaves the event that was found in view.
+  // Tells the heart in the header that something else is shown, once the map has come to rest.
+  let telling
+  const moved=()=>{clearTimeout(telling);telling=setTimeout(()=>dispatchEvent(new Event('exhibit-move')),250)}
   function closeCard(keep){
+    moved()
     card.hidden=true
     selected=listed=routed=null
     if(sifted&&keep===true)return paintLanes(),draw()
@@ -464,6 +468,7 @@ export function historyLayer(el,camera,draw,journeys,clear,routes){
   }
   async function choose(row,near=null,centre=true){
     if(!row)return
+    moved()
     if(sifted&&!focus?.includes(row)){
       const [found,...near]=surroundings(every.filter(r=>r[2]!==ART),row)
       // The event itself comes first, so that a group around it goes by its name.
@@ -1030,6 +1035,7 @@ export function historyLayer(el,camera,draw,journeys,clear,routes){
     slice()
   }
   function slice(){
+    moved()
     const [lo,hi]=span()
     rows=range?scope.slice(firstFrom(scope,lo),firstFrom(scope,hi+1)):scope
     if(own?.area===area.value)rows=rows.filter(r=>own.events.has(r[0]+' '+r[9]))
@@ -1673,7 +1679,15 @@ export function historyLayer(el,camera,draw,journeys,clear,routes){
       await wall?.()
     }
   }
-  return {render,lens,compareBattles,bookmark,stop,sifting,foundRoute:()=>!!trail,wallPlace,closePages,find,openYears,openCastle,openCityPlan,openDays,openPart,openEvent,openGallery,openHistorians,offerDays,setMap,playDays:days.open,
+  // The link to what is shown, for favourites and the way back on another day: an event, a campaign, the plan of a city, or a theme and its years.
+  function address(){
+    const theme='#history?area='+entered,voyage=days.place()
+    if(selected)return '#history?event='+encodeURIComponent(selected[0]+' '+selected[9])+(entered==='A'?'':'&area='+entered)
+    if(voyage)return theme+'&days='+voyage.file+':'+voyage.id
+    if(stages.plan)return theme+'&plan='+stages.plan.id
+    return theme+'&years='+span().join('-')
+  }
+  return {render,lens,compareBattles,bookmark,address,stop,sifting,foundRoute:()=>!!trail,wallPlace,closePages,find,openYears,openCastle,openCityPlan,openDays,openPart,openEvent,openGallery,openHistorians,offerDays,setMap,playDays:days.open,
     // The buttons of another map follow, and what this one played ends.
     renewDays(){playable.clear();days.close()},offerStages,limitStages:stages.limit,home,years:span,showRoutes,showRoads,noRoutes:()=>!allRoutes.checked,noRoads:()=>!allRoads.checked,europeRoads:()=>europeRoads.checked,rails:()=>allRails.checked,ice:frost.years,moon,faiths:()=>({protestant:protestants.checked,catholic:catholics.checked}),noSmall:()=>!smallTowns.checked,noSagas,openRoutes,peek,townAt,aboutTown,route:()=>routed?.current?.about,
     setYears,only,closeCard,open(...event){visible=true;if(event[0])return openEvent(...event);if(scope.length){home();filter()}else enter()},close(){stop();halt();gallery?.close();closeOrders();visible=false;awaited=null;stages.close();days.close();offerStages(null);version++;closeCard()}}

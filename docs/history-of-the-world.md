@@ -40,6 +40,11 @@ A new story needs an entry in `src/stories/index.js` and a file with its steps (
 - `to`: the address of any view. `src/stories/stories.test.js` checks that the event, phase, moment, ship, work or city exists.
 - `flat`: the address instead of a 3D city for the apps without Pro. For a battle the 2D map opens by itself.
 - `stay`: the least time in milliseconds, for scenes that play.
+- `tv`: the address for the Apple TV app where its stories cannot show `to`, as with voyages, flights to the Moon and castles. `scripts/tv-stories.mjs` stops at an address it does not know.
+
+**Read aloud.** The loudspeaker in the bar has every step read by a voice of the device (`src/voice.js`), and the step stays until the voice has finished. New stories need nothing for it. The music grows quiet meanwhile. Write years and abbreviations as usual; `spoken()` turns “v. Chr.” or “1914–1918” into words.
+
+The museums have an audio guide (`src/audioGuide.js`), the button **Listen** beside Music. It reads the page of a piece from its beginning, or the halls from the one in view on, and follows the visitor into a piece. It takes the headings and paragraphs from the page itself, so a new museum needs nothing either. Buttons, labels, credits and hints are left out; `data-unspoken` keeps anything else silent.
 
 Addresses that were added for stories work everywhere:
 
@@ -52,6 +57,8 @@ Addresses that were added for stories work everywhere:
 | `#rome-3d?year=-44&at=12.4738,41.8957` | a city in 3D in one year, looking at one place |
 | `#bismarck-3d?phase=8&play` | a battle from one phase on, playing |
 | `#napoleon?piece=march&step=8` | the march on Moscow at its eighth step |
+| `#forster?route=columbus&stop=1&play` | a voyage of Discovering the World at one of its stops, counted from 0. With `play` the ship sails on to the next |
+| `#moon?mission=apollo11&fly=descent` | a flight from one of its parts on, named in [flight.js](../src/moon/flight.js). `&near=site` stands beside the craft on the Moon, `&near=earth` beside the rocket, `&spot=2` at a place of the landing site |
 
 ## Large pictures on the start page
 

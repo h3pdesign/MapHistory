@@ -126,6 +126,8 @@ Orbiseum is an interactive atlas and a set of museums for the browser and Apple 
 
 The [museum newspaper](https://orbiseum.com/#newspaper) prints the history of [this day](https://orbiseum.com/#newspaper) and [this week](https://orbiseum.com/#newspaper?week) in the look of the age most of its events come from ([how it is made](docs/event-database.md#museum-newspaper)).
 
+The [history quiz](https://orbiseum.com/#quiz) sets a challenge of seven questions each day, the same for everyone, from the castles, battles, paintings, ships and events of the museum ([how it is made](docs/event-database.md#history-quiz)).
+
 Visitors can [request an exhibit](https://orbiseum.com/#request) and see how many others want the same, see [requests](docs/requests.md). They can also [report an error](https://orbiseum.com/#report) from every page, see [error reports](docs/error-reports.md).
 
 ## On the phone

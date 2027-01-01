@@ -5,7 +5,7 @@ import {stories} from '../stories/index.js'
 
 const known={get:()=>7}
 test('The TV app has a view for every step of the guided stories',async()=>{
-  for(const {id,load} of stories)for(const {to,flat} of (await load()).default)for(const link of [to,flat].filter(Boolean)){
+  for(const {id,load} of stories)for(const {to,flat,tv} of (await load()).default)for(const link of [tv||to,flat].filter(Boolean)){
     const view=viewOf(link,known)
     assert.ok(['map','battle','city','march','piece','art','ship'].includes(view.kind),id+': '+link)
     if(view.kind==='map')assert.ok(view.area&&(view.event||view.at||view.days),link)

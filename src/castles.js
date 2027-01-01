@@ -1,11 +1,12 @@
 import {modelSound} from './modelSound.js'
-import {createElement,ArrowLeft,ArrowUpRight,Building2,Camera,Globe,Landmark,LayoutGrid,Map as MapIcon,Maximize,Minimize,Minus,Moon,Plus,Scissors,Sun,Sunrise,Sunset,Tag,X,Pause,Hammer,MapPin} from 'lucide'
+import {createElement,ArrowLeft,ArrowUpRight,Building2,Camera,Globe,Landmark,LayoutGrid,Map as MapIcon,Maximize,Minimize,Minus,Moon,Plus,Scissors,Sun,Sunrise,Sunset,Tag,X,Pause,Hammer,MapPin,BadgeCheck,CircleCheckBig} from 'lucide'
 import {language,onLanguage,languageButton} from './i18n.js'
 import {sureMark} from './certainty.js'
 import {musicButton} from './musicSwitch.js'
 import {openLink} from './links.js'
 import {leaving} from './trail.js'
 import {closeButton} from './closeDetail.js'
+import {setVisited,visited,visitedCastles} from './keep.js'
 import {fetch} from './files.js'
 import {fillScreen} from './fullScreen.js'
 import {alpine,beyond} from './castles/beyond.js'
@@ -30,7 +31,7 @@ const label=(b,text)=>{b.title=text;b.setAttribute('aria-label',text);return b}
 const icon=createElement
 const plain=s=>s.toLowerCase().normalize('NFD').replace(/\p{M}/gu,'').replaceAll('ß','ss').replaceAll('ø','o').replaceAll('æ','ae')
 const suns={morning:Sunrise,day:Sun,evening:Sunset,night:Moon}
-const orders={hall:['In halls','In Sälen'],place:['By country','Nach Land'],year:['By year','Nach Jahr'],name:['By name','Nach Namen']}
+const orders={hall:['In halls','In Sälen'],place:['By country','Nach Land'],year:['By year','Nach Jahr'],name:['By name','Nach Namen'],seen:['Visited by me','Von mir besucht']}
 
 // The four that stand at the entrance.
 const faces=['krak','neuschwanstein','alhambra','chambord']
@@ -57,7 +58,7 @@ export function createCastles(leave){
   const wallEl=q('.shipWall'),rooms=q('.castleHalls'),plan=hallPlan(wallEl,()=>t('Halls','Säle'))
   header.after(nav);q('.shipTools').after(plan.el)
   const search=q('[type=search]'),order=q('select'),chips=q('.shipPeriods'),lands=grouped(castles3d,c=>c.place[0]).sort((a,b)=>b[1].length-a[1].length).map(([,all])=>all[0].place)
-  const wall=tileWall({host:q('.shipTiles'),root:q('.shipWall'),more:q('.shipMore'),tile:c=>button('shipTile',()=>{leaving();show(c)},Object.assign(new Image(480,320),{src:c.picture,alt:'',decoding:'async',loading:'lazy'}),make('strong','',of(c.name)),make('small','',[of(c.place),spanText(c.years)].join(' · ')),make('small','',of(c.about)))})
+  const wall=tileWall({host:q('.shipTiles'),root:q('.shipWall'),more:q('.shipMore'),tile:c=>tick(button('shipTile',()=>{leaving();show(c)},Object.assign(new Image(480,320),{src:c.picture,alt:'',decoding:'async',loading:'lazy'}),make('strong','',of(c.name)),make('small','',[of(c.place),spanText(c.years)].join(' · ')),make('small','',of(c.about))),c)})
   let land=''
   let onMap,past=[],entry=null,castle=null,stage=null,year=0,cut=null,named=false,asked=0,labels=[],light='day'
 
@@ -73,10 +74,13 @@ export function createCastles(leave){
 
   /** A castle on its table. One whose table is not drawn yet hangs its view there instead. */
   const table=(c,loading='lazy')=>{const img=Object.assign(new Image(640,600),{alt:'',decoding:'async',loading});img.onerror=()=>{img.onerror=null;img.className+=' flat';img.src=c.picture};img.src=c.table;return img}
+  // Castles the person has been to carry a tick, wherever they stand.
+  let been=visitedCastles()
+  const tick=(el,c)=>{if(been.has(c.id))el.append(label(make('span','castleBeen',icon(BadgeCheck)),t('Visited','Besucht')));return el}
   /** The halls with the castles found. The entrance and the hall of the parts stand there only as long as nothing is searched. */
   function drawHalls(found,all){
     const shown=halls.map(own=>({own,items:own.castles.filter(c=>found.includes(c))})).filter(h=>h.items.length).map(({own,items})=>({id:own.id,number:own.number,title:of(own.title),wall:own.wall,
-      el:hall({number:own.number,title:of(own.title),dates:of(own.dates),text:of(own.text),wall:own.wall,standing:items.map(c=>exhibit({thing:table(c),label:[of(c.name),[of(c.place),spanText(c.years)].join(' · ')],open:()=>{leaving();show(c)}}))})}))
+      el:hall({number:own.number,title:of(own.title),dates:of(own.dates),text:of(own.text),wall:own.wall,standing:items.map(c=>tick(exhibit({thing:table(c),label:[of(c.name),[of(c.place),spanText(c.years)].join(' · ')],open:()=>{leaving();show(c)}}),c))})}))
     if(all){
       const title=t('The parts of a castle','Die Teile einer Burg'),wall='#75664b'
       shown.unshift({id:'parts',number:1,title,wall,el:hall({number:1,title,text:t('What each wall, tower and ditch was for. Choose a part to stand before it in the model of its castle.','Wozu jede Mauer, jeder Turm und jeder Graben diente. Wählen Sie ein Teil aus, um im Modell der Burg davor zu stehen.'),wall,
@@ -100,17 +104,18 @@ export function createCastles(leave){
   /** The museum: all castles in halls, or as tiles by country, year or name. */
   function filter(){
     // The halls stand in for the countries.
-    const inHalls=order.value==='hall'
-    chips.hidden=inHalls
-    if(inHalls)land=''
-    const terms=plain(search.value.trim()).split(/\s+/),found=castles3d.filter(c=>(!land||c.place[0]===land)&&terms.every(w=>plain([...c.name,...c.place,...c.about,...c.years].join(' ')).includes(w)))
+    const inHalls=order.value==='hall',mine=order.value==='seen'
+    been=visitedCastles()
+    chips.hidden=inHalls||mine
+    if(inHalls||mine)land=''
+    const terms=plain(search.value.trim()).split(/\s+/),found=castles3d.filter(c=>(order.value!=='seen'||been.has(c.id))&&(!land||c.place[0]===land)&&terms.every(w=>plain([...c.name,...c.place,...c.about,...c.years].join(' ')).includes(w)))
     wallEl.classList.toggle('inHalls',inHalls)
     plan.el.hidden=!inHalls
     if(inHalls){wall.list([]);drawHalls(found,!search.value.trim())}
-    else{rooms.replaceChildren();if(order.value==='place')wall.groups(grouped(found,c=>c.place[0],lands.map(l=>l[0])).map(([,items])=>({title:of(items[0].place),items})))
+    else{rooms.replaceChildren();if(order.value==='place'||mine)wall.groups(grouped(found,c=>c.place[0],lands.map(l=>l[0])).map(([,items])=>({title:of(items[0].place),items})))
     else wall.list(order.value==='name'?found.toSorted((a,b)=>of(a.name).localeCompare(of(b.name),language)):found.toSorted((a,b)=>a.years[0]-b.years[0]),order.value==='year'?c=>century(c.years[0]):null)}
-    if(!found.length)(inHalls?rooms:q('.shipTiles')).append(make('p','nothing',t('No castle matches. Try another word.','Keine Burg passt dazu. Versuchen Sie es mit einem anderen Wort.')))
-    q('[role=status]').textContent=found.length===1?t('1 castle','1 Burg'):t(`${found.length} castles`,`${found.length} Burgen`)
+    if(!found.length)(inHalls?rooms:q('.shipTiles')).append(make('p','nothing',mine&&!been.size?t('No castle marked yet. Open one and choose “I have been here”.','Noch keine Burg markiert. Öffnen Sie eine und wählen Sie „Hier war ich schon“.'):t('No castle matches. Try another word.','Keine Burg passt dazu. Versuchen Sie es mit einem anderen Wort.')))
+    q('[role=status]').textContent=mine?t(`${found.length} of ${castles3d.length} visited`,`${found.length} von ${castles3d.length} besucht`):found.length===1?t('1 castle','1 Burg'):t(`${found.length} castles`,`${found.length} Burgen`)
     for(const b of chips.children)b.setAttribute('aria-pressed',String(b.dataset.land===land))
   }
   function drawWall(){
@@ -217,6 +222,15 @@ export function createCastles(leave){
   }
 
   const outward=([text,href])=>Object.assign(make('a','',text,icon(ArrowUpRight)),{href,target:'_blank',rel:'noopener'})
+  /** Marks the castle as one the person has been to. */
+  function beenHere(){
+    const on=visited(entry.id),b=button('castleVisited',()=>{
+      try{setVisited(entry,!visited(entry.id))}catch{b.lastChild.textContent=t('Could not save. Check available storage.','Speichern fehlgeschlagen. Speicherplatz prüfen.');return}
+      const next=beenHere();b.replaceWith(next);next.focus({preventScroll:true})
+    },icon(CircleCheckBig),make('span','',on?t('Visited','Besucht'):t('I have been here','Hier war ich schon')))
+    b.setAttribute('aria-pressed',String(on))
+    return b
+  }
   function phase(){
     const [y,name,text,when]=stageNow()
     return make('div','castleNow',make('small','',when?of(when):dated(y)),make('strong','',of(name)),make('p','',of(text)))
@@ -233,7 +247,7 @@ export function createCastles(leave){
   }
   function story(){
     const room=hallOf(entry),here=room.castles.indexOf(entry),others=[...room.castles.slice(here+1),...room.castles.slice(0,here)].slice(0,4)
-    page.replaceChildren(...[make('p','castleKicker',of(entry.place)),make('h2','',of(entry.name)),castle&&make('p','',sureMark('model','reconstructed',castle.about)),make('p','castleLead',of(entry.about)),whereabouts(),castle&&phase(),
+    page.replaceChildren(...[make('p','castleKicker',of(entry.place)),make('h2','',of(entry.name)),castle&&make('p','',sureMark('model','reconstructed',castle.about)),make('p','castleLead',of(entry.about)),beenHere(),whereabouts(),castle&&phase(),
       castle&&make('h3','',t('Look around','Umsehen')),
       castle&&make('div','castleSights',button('',()=>visit(null),icon(Camera),t(...entry.list==='towers'?['Whole view','Ganze Ansicht']:planned[entry.list]?.whole||['Whole castle','Ganze Burg'])),onMap&&button('',toMap,icon(MapIcon),onMap.plan?t('Ground plan','Grundriss'):t('Show on the map','Auf der Karte zeigen')),...castle.sights.map(s=>button('',()=>visit(s),of(s[0])))),
       castle?.cuts.length&&make('h3','',t('Cut open','Aufgeschnitten')),
@@ -335,7 +349,10 @@ export function createCastles(leave){
     const part=parts.find(p=>p.id===query.get('part')),room=query.get('hall')
     if(one)await show(one,+query.get('year')||undefined)
     else if(part)await visitPart(part)
-    else gallery(halls.some(h=>h.id===room)||room==='parts'?room:'')
+    else{
+      if(query.has('visited'))order.value='seen'
+      gallery(halls.some(h=>h.id===room)||room==='parts'?room:'')
+    }
   }
   el.stage=()=>stage
   closeButton({name:'castles',view:el,watch:[page],area:()=>innerWidth>900?page:q('.castleStage'),open:()=>entry&&'castle',close:()=>gallery()})
