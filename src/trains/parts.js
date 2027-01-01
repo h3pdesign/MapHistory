@@ -8,7 +8,7 @@ export const black=['#1b1c1e','enamel'],soot=['#222120','paint'],steel=['#a7abb0
 const turned=(x,y,z,a)=>new T.Matrix4().makeRotationZ(a).setPosition(x,y,z)
 
 const round=[[.18,0],[0,.2],[0,.8],[.18,1],[.47,1],[.65,.8],[.65,.2],[.47,0],[.18,0]]
-const glyphs={O:[round],0:[round],U:[[[0,1],[0,.2],[.18,0],[.47,0],[.65,.2],[.65,1]]],N:[[[0,0],[0,1],[.65,0],[.65,1]]],I:[[[.1,0],[.1,1]]],P:[[[0,0],[0,1],[.5,1],[.65,.85],[.65,.6],[.5,.45],[0,.45]]],A:[[[0,0],[0,.75],[.32,1],[.65,.75],[.65,0]],[[0,.4],[.65,.4]]],C:[[[.65,.75],[.47,1],[.18,1],[0,.8],[0,.2],[.18,0],[.47,0],[.65,.25]]],F:[[[0,0],[0,1],[.65,1]],[[0,.52],[.5,.52]]],4:[[[.5,0],[.5,1],[0,.35],[.65,.35]]],
+const glyphs={'-':[[[.12,.5],[.5,.5]]],X:[[[0,0],[.65,1]],[[0,1],[.65,0]]],K:[[[0,0],[0,1]],[[.62,1],[0,.42]],[[.2,.6],[.65,0]]],W:[[[0,1],[.15,0],[.325,.6],[.5,0],[.65,1]]],Z:[[[0,1],[.65,1],[0,0],[.65,0]]],J:[[[.5,1],[.5,.2],[.35,0],[.12,0],[0,.18]]],Q:[round,[[.4,.25],[.68,-.05]]],V:[[[0,1],[.325,0],[.65,1]]],':':[[[.1,.62],[.1,.74]],[[.1,.2],[.1,.32]]],O:[round],0:[round],U:[[[0,1],[0,.2],[.18,0],[.47,0],[.65,.2],[.65,1]]],N:[[[0,0],[0,1],[.65,0],[.65,1]]],I:[[[.1,0],[.1,1]]],P:[[[0,0],[0,1],[.5,1],[.65,.85],[.65,.6],[.5,.45],[0,.45]]],A:[[[0,0],[0,.75],[.32,1],[.65,.75],[.65,0]],[[0,.4],[.65,.4]]],C:[[[.65,.75],[.47,1],[.18,1],[0,.8],[0,.2],[.18,0],[.47,0],[.65,.25]]],F:[[[0,0],[0,1],[.65,1]],[[0,.52],[.5,.52]]],4:[[[.5,0],[.5,1],[0,.35],[.65,.35]]],
   G:[[[.65,.8],[.47,1],[.18,1],[0,.8],[0,.2],[.18,0],[.47,0],[.65,.2],[.65,.48],[.36,.48]]],E:[[[.62,1],[0,1],[0,0],[.62,0]],[[0,.52],[.5,.52]]],R:[[[0,0],[0,1],[.5,1],[.65,.85],[.65,.6],[.5,.45],[0,.45]],[[.32,.45],[.65,0]]],L:[[[0,1],[0,0],[.6,0]]],D:[[[0,0],[0,1],[.42,1],[.65,.78],[.65,.22],[.42,0],[0,0]]],B:[[[0,0],[0,1],[.45,1],[.6,.86],[.6,.64],[.45,.52],[.65,.38],[.65,.14],[.5,0],[0,0]],[[0,.52],[.45,.52]]],
   H:[[[0,0],[0,1]],[[.65,0],[.65,1]],[[0,.52],[.65,.52]]],M:[[[0,0],[0,1],[.325,.45],[.65,1],[.65,0]]],Y:[[[0,1],[.325,.5],[.65,1]],[[.325,.5],[.325,0]]],T:[[[0,1],[.65,1]],[[.325,1],[.325,0]]],S:[[[.65,.82],[.47,1],[.18,1],[0,.82],[0,.66],[.16,.53],[.5,.47],[.65,.34],[.65,.18],[.47,0],[.18,0],[0,.18]]],1:[[[.12,.8],[.35,1],[.35,0]]],2:[[[0,.8],[.18,1],[.47,1],[.65,.8],[.65,.62],[0,0],[.65,0]]],5:[[[.62,1],[.05,1],[0,.55],[.45,.58],[.65,.42],[.65,.18],[.47,0],[.18,0],[0,.15]]],6:[[[.6,.85],[.45,1],[.18,1],[0,.8],[0,.2],[.18,0],[.47,0],[.65,.2],[.65,.38],[.47,.55],[0,.5]]],7:[[[0,1],[.65,1],[.22,0]]],3:[[[.05,1],[.62,1],[.3,.58],[.5,.55],[.65,.4],[.65,.18],[.47,0],[.18,0],[0,.15]]],8:[round,[[.03,.52],[.62,.52]]],9:[[[.05,.15],[.2,0],[.47,0],[.65,.2],[.65,.8],[.47,1],[.18,1],[0,.8],[0,.62],[.18,.45],[.65,.5]]]}
 
@@ -206,7 +206,9 @@ export function railKit(gauge=1.435,fine=1,k=landKit(fine)){
     if(axles.length>1)box([x+(a+b)/2,r+.18,0],[.5,.3,z*1.7],tone)
   }
   /** Rails, sleepers and ballast from x0 to x1. third: a conductor rail in the middle. */
-  function track(x0,x1,{sleeper=wood,gap=.65,third=false,long=gauge*1.75}={}){
+  function track(x0,x1,{sleeper=wood,gap=.65,third=false,long=gauge*1.75,beam=false}={}){
+    // A concrete beam for a train that floats: its table is 2.8 m wide, the magnets grip below its edges.
+    if(beam){const m=(x0+x1)/2,l=x1-x0,stone=['#aaa79d','stone'];box([m,.77,0],[l,.26,2.8],stone);box([m,.915,0],[l,.03,2.2],['#8d9193','iron']);for(const s of flip)box([m,.6,s*1.26],[l,.1,.26],['#3c3f42','iron']);loft([k.rect(x0,x1,.95,-.2),k.rect(x0,x1,.62,.3),k.rect(x0,x1,.95,.66)],stone);loft([k.rect(x0,x1,2.3,-.49),k.rect(x0,x1,1.9,-.2)],['#8b8478','fur']);return}
     const h=.15,top=-h,count=Math.max(3,Math.round((x1-x0)/gap)),step=(x1-x0)/count
     for(const s of flip){box([(x0+x1)/2,-.025,s*(gauge/2+.035)],[x1-x0,.05,.07],steel);box([(x0+x1)/2,-.08,s*(gauge/2+.035)],[x1-x0,.08,.02],['#5b4032','iron']);box([(x0+x1)/2,-.135,s*(gauge/2+.035)],[x1-x0,.025,.13],['#5b4032','iron'])}
     if(third)box([(x0+x1)/2,-.03,0],[x1-x0,.09,.05],copper)
@@ -236,7 +238,7 @@ export function railKit(gauge=1.435,fine=1,k=landKit(fine)){
     function piece(xa,xb,low,high,look,off=.012,over=false,n=5){
       let lines=within(xa,xb)
       // A slanting edge needs more places than a straight one.
-      if(lines.some(x=>low(x)!==low(xa)))lines=lines.flatMap((x,i)=>{const n=i?Math.ceil((x-lines[i-1])/.12):0;return i?Array.from({length:n},(_,j)=>lines[i-1]+(x-lines[i-1])*(j+1)/n):[x]})
+      if([...lines,(xa+xb)/2].some(x=>low(x)!==low(xa)))lines=lines.flatMap((x,i)=>{const n=i?Math.ceil((x-lines[i-1])/(Math.abs(xb-xa)<1.3?.05:.12)):0;return i?Array.from({length:n},(_,j)=>lines[i-1]+(x-lines[i-1])*(j+1)/n):[x]})
       for(const s of over?[1]:flip){
         const P=[],N=[],I=[],a0=low(lines[0]),b0=over?1:high(lines[0]),straight=lines.every(x=>low(x)===a0&&(over||high(x)===b0)),knots=straight?[a0,...vs.filter(v=>v>a0+.005&&v<b0-.005),b0]:null,half=knots?knots.length-1:over?n*2:n,m=over?half*2:half
         for(const x of lines){
@@ -268,7 +270,9 @@ export function railKit(gauge=1.435,fine=1,k=landKit(fine)){
       /** Between two values of v: .5 is where the roof begins, 1 the middle of the roof. */
       patch:(xa,xb,va,vb,look,off,over)=>piece(xa,xb,of(va),of(vb),look,off,over),
       /** Between two heights, on both sides. */
-      side:(xa,xb,ya,yb,look,off)=>piece(xa,xb,x=>level(x,of(ya)(x)),x=>level(x,of(yb)(x)),look,off,false,Math.abs(of(yb)(xa)-of(ya)(xa))>.5?4:2),
+      side:(xa,xb,ya,yb,look,off)=>piece(xa,xb,x=>level(x,of(ya)(x)),x=>level(x,of(yb)(x)),look,off,false,Math.abs(of(yb)(xa)-of(ya)(xa))>1.2?14:Math.abs(of(yb)(xa)-of(ya)(xa))>.5?4:2),
+      /** Windows with round corners: r as wide as half the window makes an oval. */
+      panes(list,wide,ya,yb,r=.1,look=glass,off=.014){const R=Math.min((yb-ya)/2,r*(yb-ya)/wide||r);for(const x of list){const cut=q=>{const d=Math.max(0,Math.abs(q-x)-(wide/2-r))/r;return (r>=wide/2?R:Math.min(r,R))*(1-Math.sqrt(Math.max(0,1-d*d)))};piece(x-wide/2,x+wide/2,q=>level(q,ya+cut(q)),q=>level(q,yb-cut(q)),look,off,false,3)}},
       windows(list,wide,ya,yb,look=glass,off=.014){for(const x of list)piece(x-wide/2,x+wide/2,q=>level(q,ya),q=>level(q,yb),look,off,false,2)}
     }
   }
@@ -294,14 +298,14 @@ export function railKit(gauge=1.435,fine=1,k=landKit(fine)){
   const steps=(x,z,ys,look=black)=>{for(const s of flip)for(const y of ys){box([x,y,s*z],[.42,.03,.24],look);for(const o of flip)bar([x+o*.2,y,s*z],[x+o*.2,y+.35,s*z],.014,look,.014,6)}}
   /** Letters or numbers on a small sign, as they are too small to be read they are only hinted at by its frame. */
   const sign=(x,y,z,long,high,look=['#1a1a1a','enamel'],edge=brass)=>{const s=Math.sign(z);box([x,y,z],[long,high,.015],edge);box([x,y,z+s*.006],[long-.03,high-.03,.015],look)}
-  /** Painted capitals and numbers, each a few flat strokes. x, y: the middle of the line, z: the wall that they lie on, high: their height. */
-  function letters(text,x,y,z,high,look=cream,bold=.17){
-    const s=z<0?-1:1,wide=c=>glyphs[c]?(c==='I'?.2:.65):.35,long=[...text].reduce((sum,c)=>sum+wide(c)+.3,-.3)
+  /** Painted capitals and numbers, each a few flat strokes. x, y: the middle of the line, z: the wall that they lie on, high: their height. front: 1 or -1 to write across the front or the back. */
+  function letters(text,x,y,z,high,look=cream,bold=.17,front=0){
+    const s=z<0&&!front?-1:1,wide=c=>glyphs[c]?(c==='I'||c===':'?.2:.65):.35,long=[...text].reduce((sum,c)=>sum+wide(c)+.3,-.3)
     let at=-long/2
     for(const c of text){
       for(const line of glyphs[c]||[])for(let i=1;i<line.length;i++){
         const [[a,b],[p,q]]=[line[i-1],line[i]],g=new T.PlaneGeometry((Math.hypot(p-a,q-b)+bold*.8)*high,bold*high)
-        g.rotateZ(Math.atan2(q-b,p-a));g.translate((at+(a+p)/2)*high,((b+q)/2-.5)*high,0);if(s<0)g.rotateY(Math.PI);g.translate(x,y,z);add(g,look)
+        g.rotateZ(Math.atan2(q-b,p-a));g.translate((at+(a+p)/2)*high,((b+q)/2-.5)*high,0);if(s<0)g.rotateY(Math.PI);if(front)g.rotateY(front*Math.PI/2);g.translate(x,y,z);add(g,look)
       }
       at+=wide(c)+.3
     }
