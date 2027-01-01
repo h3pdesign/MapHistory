@@ -249,6 +249,7 @@ const rows=[
   ['waldeck','castlesGermany','Waldeck Castle','Schloss Waldeck',1120,1920,9.0557,51.2038,120,9.0447,51.1969,9.0669,51.2107],
   ['oybin','castlesGermany','Oybin Castle and Monastery','Burg und Kloster Oybin',1311,1371,14.7414,50.844,99,14.7343,50.8395,14.7485,50.8485],
   ['hainewalde','castlesGermany','Hainewalde Palace','Schloss Hainewalde',1546,1900,14.7086,50.9151,87,14.7028,50.9115,14.7143,50.9187],
+  ['oberau','castlesGermany','Oberau Moated Castle','Wasserschloss Oberau',1274,1900,13.5544,51.1847,75,13.5504,51.1822,13.5584,51.1872],
   ['gutenberg','castlesRhine','Gutenberg Castle','Burg Gutenberg',1150,1965,9.50045,47.06562,113,9.4903,47.0587,9.5106,47.0725],
   ['vaduz','castlesRhine','Vaduz Castle','Schloss Vaduz',1250,1900,9.52435,47.13957,121,9.5142,47.1327,9.5345,47.1465],
   ['werdenberg','castlesRhine','Werdenberg Castle','Schloss Werdenberg',1228,1900,9.46166,47.16849,118,9.4515,47.1616,9.4718,47.1754],
