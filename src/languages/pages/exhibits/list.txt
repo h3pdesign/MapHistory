@@ -1,0 +1,63 @@
+# French, Spanish and Danish for src/exhibits/list.js: English|French|Spanish|Danish.
+A bee among flowers|Une abeille parmi les fleurs|Una abeja entre flores|En bi blandt blomster
+Fly the bee from flower to flower.|Faites voler l’abeille de fleur en fleur.|Vuela la abeja de flor en flor.|Flyv bien fra blomst til blomst.
+Print with sunlight|Imprimer avec le soleil|Imprimir con luz del sol|Tryk med sollys
+Lay the fern on the paper, wait, then wash it.|Posez la fougère sur le papier, attendez, puis lavez-le.|Pon el helecho en el papel, espera y luego lávalo.|Læg bregnen på papiret, vent, og vask det så.
+How a branch drinks|Comment boit une branche|Cómo bebe una rama|Hvordan en gren drikker
+Move the Sun and pick leaves.|Déplacez le Soleil et cueillez des feuilles.|Mueve el Sol y quita hojas.|Flyt Solen, og pluk blade.
+Hunt by ear|Chasser à l’oreille|Cazar de oído|Jagt efter gehør
+Steer the bat to the moth.|Dirigez la chauve-souris vers le papillon.|Dirige el murciélago hacia la polilla.|Styr flagermusen hen til natsværmeren.
+Go for a walk with goslings|Se promener avec des oisons|Pasear con gansitos|Gå tur med gæslinger
+Lead Konrad Lorenz over the meadow.|Menez Konrad Lorenz à travers le pré.|Lleva a Konrad Lorenz por el prado.|Før Konrad Lorenz over engen.
+Life in a drop|La vie dans une goutte|Vida en una gota|Liv i en dråbe
+Hold the lens over the drop.|Tenez la lentille au-dessus de la goutte.|Sostén la lente sobre la gota.|Hold linsen over dråben.
+Listen to a chest|Écouter une poitrine|Escuchar un pecho|Lyt til et bryst
+Set the tube on different places.|Posez le tube à différents endroits.|Pon el tubo en distintos lugares.|Sæt røret forskellige steder.
+Which blood is it?|Quel sang est-ce ?|¿Qué sangre es?|Hvilket blod er det?
+Pour a vial into the two serums.|Versez une fiole dans les deux sérums.|Vierte un frasco en los dos sueros.|Hæld et glas i de to serummer.
+Mould against germs|Moisissure contre microbes|Moho contra gérmenes|Skimmel mod bakterier
+Put the mould into the dish.|Mettez la moisissure dans la boîte.|Pon el moho en la placa.|Læg skimlen i skålen.
+Lead the Moon round|Faire tourner la Lune|Llevar la Luna alrededor|Før Månen rundt
+Move the Moon on its path.|Déplacez la Lune sur son chemin.|Mueve la Luna por su camino.|Flyt Månen på dens bane.
+Read a Roman sundial|Lire un cadran solaire romain|Leer un reloj de sol romano|Læs et romersk solur
+Move the Sun across the sky and higher or lower.|Déplacez le Soleil dans le ciel, plus haut ou plus bas.|Mueve el Sol por el cielo, más alto o más bajo.|Flyt Solen over himlen og højere eller lavere.
+Bend starlight|Courber la lumière des étoiles|Curvar la luz de las estrellas|Bøj stjernelys
+Move the dark mass before a galaxy.|Mettez la masse sombre devant une galaxie.|Pon la masa oscura delante de una galaxia.|Flyt den mørke masse foran en galakse.
+Hear a fraction|Entendre une fraction|Oír una fracción|Hør en brøk
+Move the bridge and pluck the string.|Déplacez le chevalet et pincez la corde.|Mueve el puente y pulsa la cuerda.|Flyt stolen, og slå strengen an.
+Count on the abacus|Compter au boulier|Contar con el ábaco|Regn på kuglerammen
+Push beads up and down on the rods.|Poussez les boules vers le haut et le bas des tiges.|Sube y baja las cuentas por las varillas.|Skub kuglerne op og ned på stængerne.
+Throw the dice|Lancer les dés|Tirar los dados|Kast terningerne
+Throw once, then 300 times.|Lancez une fois, puis 300 fois.|Tira una vez, luego 300 veces.|Kast én gang, så 300 gange.
+Light a lamp with a magnet|Allumer une lampe avec un aimant|Encender una bombilla con un imán|Tænd en lampe med en magnet
+Move the magnet through the coil, slowly and fast.|Passez l’aimant dans la bobine, lentement et vite.|Mueve el imán por la bobina, despacio y deprisa.|Før magneten gennem spolen, langsomt og hurtigt.
+Catch lightning|Attraper la foudre|Atrapar el rayo|Fang lynet
+Move the cloud, and take the rod off the roof.|Déplacez le nuage, et ôtez la tige du toit.|Mueve la nube y quita la barra del tejado.|Flyt skyen, og tag stangen af taget.
+See a tone|Voir un son|Ver un tono|Se en tone
+Stroke the plate at different places.|Frottez la plaque à différents endroits.|Frota la placa en distintos lugares.|Stryg pladen forskellige steder.
+Let a pendulum go|Lâcher un pendule|Soltar un péndulo|Slip et pendul
+Pull the bob aside, longer or shorter, and let go.|Écartez la boule, plus long ou plus court, et lâchez.|Aparta la bola, con hilo más largo o más corto, y suelta.|Træk loddet til side, længere eller kortere, og slip.
+A candle under glass|Une bougie sous verre|Una vela bajo vidrio|Et lys under glas
+Lower the jar, then let the new gas in.|Baissez la cloche, puis faites entrer le nouveau gaz.|Baja la campana y deja entrar el gas nuevo.|Sænk klokken, og luk så den nye gas ind.
+Take green apart|Démonter le vert|Separar el verde|Skil grønt ad
+Pour from the flask into the tube.|Versez du flacon dans le tube.|Vierte del matraz en el tubo.|Hæld fra kolben i røret.
+The cup of two colours|La coupe aux deux couleurs|La copa de dos colores|Bægeret med to farver
+Put the lamp into the cup.|Mettez la lampe dans la coupe.|Pon la lámpara en la copa.|Sæt lampen ind i bægeret.
+Eight dragons feel a quake|Huit dragons sentent un séisme|Ocho dragones sienten un temblor|Otte drager mærker et skælv
+Move the quake around the vessel.|Déplacez le séisme autour du vase.|Mueve el temblor alrededor de la vasija.|Flyt skælvet rundt om karret.
+Make the tide|Faire la marée|Hacer la marea|Lav tidevandet
+Lead the Moon round the Earth.|Menez la Lune autour de la Terre.|Lleva la Luna alrededor de la Tierra.|Før Månen rundt om Jorden.
+Push continents together|Rapprocher des continents|Juntar continentes|Skub kontinenter sammen
+Move South America to Africa.|Poussez l’Amérique du Sud vers l’Afrique.|Lleva América del Sur hacia África.|Flyt Sydamerika hen til Afrika.
+A coin for holy water|Une pièce pour de l’eau bénite|Una moneda por agua bendita|En mønt for vievand
+Drop the coin into the slot.|Laissez tomber la pièce dans la fente.|Deja caer la moneda en la ranura.|Lad mønten falde i sprækken.
+Grind with water|Moudre avec l’eau|Moler con agua|Mal med vand
+Pull the gate up.|Levez la vanne.|Sube la compuerta.|Træk porten op.
+Work the pump|Actionner la pompe|Mover la bomba|Betjen pumpen
+Move the lever up and down.|Levez et baissez le levier.|Mueve la palanca arriba y abajo.|Før armen op og ned.
+Rays in the dark drawer|Des rayons dans le tiroir obscur|Rayos en el cajón oscuro|Stråler i den mørke skuffe
+Move the salt and the cross, wait, then develop.|Déplacez le sel et la croix, attendez, puis développez.|Mueve la sal y la cruz, espera y revela.|Flyt saltet og korset, vent, og fremkald så.
+Look through a hand|Regarder à travers une main|Mirar a través de una mano|Se gennem en hånd
+Move the screen over the hand and the box.|Déplacez l’écran devant la main et la boîte.|Mueve la pantalla sobre la mano y la caja.|Flyt skærmen over hånden og æsken.
+Feel single atoms|Sentir des atomes un à un|Sentir átomos sueltos|Føl enkelte atomer
+Sweep the tip from edge to edge.|Passez la pointe d’un bord à l’autre.|Barre con la punta de borde a borde.|Før spidsen fra kant til kant.

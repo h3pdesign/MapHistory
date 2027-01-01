@@ -1,0 +1,41 @@
+# French, Spanish and Danish for src/labs/computing.js: English|French|Spanish|Danish.
+In the windows|Dans les fenêtres|En las ventanillas|I vinduerne
+On the wheels|Sur les roues|En las ruedas|På hjulene
+Tens carried|Retenues|Llevadas|Menter
+The wheels turn only one way, so Pascal takes away by adding. The upper row shows what is missing to 999,999. Whatever is added to the wheels disappears from the number in the windows.|Les roues ne tournent que dans un sens ; Pascal soustrait donc en ajoutant. La rangée du haut montre ce qui manque jusqu’à 999 999. Ce qu’on ajoute aux roues disparaît du nombre dans les fenêtres.|Las ruedas giran solo en un sentido, así que Pascal resta sumando. La fila de arriba muestra lo que falta hasta 999 999. Lo que se suma en las ruedas desaparece del número de las ventanillas.|Hjulene drejer kun den ene vej, så Pascal trækker fra ved at lægge til. Den øverste række viser, hvad der mangler op til 999.999. Det, der lægges til på hjulene, forsvinder fra tallet i vinduerne.
+Put a pin into the wheel at a figure and turn it to the stop. When a wheel passes nine, a falling weight pushes the next one on. That is why all wheels can move with a single turn. The real machine for money had other wheels at the right, for sous and deniers.|Mettez une pointe dans la roue à un chiffre et tournez-la jusqu’à la butée. Quand une roue dépasse neuf, un poids qui tombe pousse la suivante. C’est ainsi que toutes les roues peuvent bouger d’un seul tour. La vraie machine pour l’argent avait à droite d’autres roues, pour les sous et les deniers.|Mete un punzón en la rueda en una cifra y gírala hasta el tope. Cuando una rueda pasa de nueve, un peso que cae empuja la siguiente. Por eso todas pueden moverse con un solo giro. La máquina real para dinero tenía otras ruedas a la derecha, para sueldos y dineros.|Sæt en stift i hjulet ved et ciffer, og drej det til stoppet. Når et hjul passerer ni, skubber et faldende lod det næste videre. Derfor kan alle hjul bevæge sig med en enkelt drejning. Den rigtige maskine til penge havde andre hjul til højre, til sous og deniers.
+Bar|Réglette|Regleta|Skyder
+Add|Ajouter|Sumar|Læg til
+Take away|Retrancher|Restar|Træk fra
+Number|Nombre|Número|Tal
+All nines, then one|Que des neuf, puis un|Todo nueves, luego uno|Lutter nitaller, så én
+Back to zero|Remettre à zéro|Volver a cero|Tilbage til nul
+Cables|Câbles|Cables|Kabler
+Lamps|Lampes|Lámparas|Lamper
+Keys|Touches|Teclas|Taster
+Typed|Tapé|Tecleado|Tastet
+Enciphered|Chiffré|Cifrado|Krypteret
+Start of rotor |Départ du rotor |Inicio del rotor |Start for rotor 
+Plugboard|Tableau de connexions|Panel de conexiones|Koblingsbræt
+Six cables|Six câbles|Seis cables|Seks kabler
+No cables|Sans câbles|Sin cables|Ingen kabler
+Send WETTERBERICHT|Envoyer WETTERBERICHT|Enviar WETTERBERICHT|Send WETTERBERICHT
+Decipher it|Le déchiffrer|Descifrarlo|Dekryptér det
+The rotors stand at the start again, and the secret text is typed in. The same machine with the same setting gives the clear text back, because the current runs the same way in the other direction.|Les rotors sont revenus au départ, et le texte secret est tapé. La même machine avec le même réglage redonne le texte clair, car le courant passe de la même façon dans l’autre sens.|Los rotores están de nuevo en el inicio y se teclea el texto secreto. La misma máquina con el mismo ajuste devuelve el texto claro, porque la corriente corre igual en el otro sentido.|Rotorerne står igen på start, og den hemmelige tekst tastes ind. Samme maskine med samme indstilling giver klarteksten tilbage, fordi strømmen løber ens den anden vej.
+Rotors to the start|Rotors au départ|Rotores al inicio|Rotorer til start
+Press a key and follow the current: orange on its way in, blue on its way back to the lamp. The right rotor moves with every key, so the same letter becomes another one each time. No letter ever turns into itself, and this weakness helped to break the cipher.|Appuyez sur une touche et suivez le courant : orange à l’aller, bleu au retour vers la lampe. Le rotor de droite avance à chaque touche, si bien que la même lettre en devient chaque fois une autre. Aucune lettre ne devient jamais elle-même, et cette faiblesse aida à percer le chiffre.|Pulsa una tecla y sigue la corriente: naranja al entrar, azul al volver a la lámpara. El rotor derecho se mueve con cada tecla, así que la misma letra se vuelve otra cada vez. Ninguna letra se convierte en sí misma, y esa debilidad ayudó a romper la cifra.|Tryk på en tast, og følg strømmen: orange på vej ind, blå på vej tilbage til lampen. Den højre rotor flytter sig for hver tast, så samme bogstav bliver et nyt hver gang. Intet bogstav bliver nogensinde til sig selv, og den svaghed hjalp med at bryde koden.
+Relay |Relais |Relé |Relæ 
+Sum|Somme|Suma|Sum
+Carry|Retenue|Acarreo|Mente
+In zeros and ones|En zéros et uns|En ceros y unos|I nuller og ettaller
+Relays that have pulled|Relais attirés|Relés atraídos|Relæer, der har trukket
+Switch |Interrupteur |Interruptor |Kontakt 
+First number|Premier nombre|Primer número|Første tal
+Second number|Deuxième nombre|Segundo número|Andet tal
+In November 1937 George Stibitz screwed two telephone relays to a board on his kitchen table. The lamp 1 lights if one switch is on, the lamp 2 if both are. Two contacts that change over are all it takes to add in zeros and ones.|En novembre 1937, George Stibitz vissa deux relais téléphoniques sur une planche à sa table de cuisine. La lampe 1 s’allume si un interrupteur est fermé, la lampe 2 si les deux le sont. Deux contacts inverseurs suffisent pour additionner en zéros et uns.|En noviembre de 1937 George Stibitz atornilló dos relés de teléfono a una tabla en la mesa de su cocina. La lámpara 1 se enciende si un interruptor está cerrado, la 2 si lo están ambos. Dos contactos conmutados bastan para sumar en ceros y unos.|I november 1937 skruede George Stibitz to telefonrelæer på et bræt ved sit køkkenbord. Lampe 1 lyser, hvis én kontakt er sluttet, lampe 2, hvis begge er det. To skiftekontakter er alt, hvad der skal til for at lægge sammen i nuller og ettaller.
+Four places in a row add numbers up to 15. A third relay in each place takes the carry of its neighbour, which therefore walks from right to left. Here it is slowed down. Computers still add in this way, with transistors in place of relays.|Quatre places de suite additionnent des nombres jusqu’à 15. Un troisième relais à chaque place prend la retenue de sa voisine, qui marche donc de droite à gauche. Elle est ici ralentie. Les ordinateurs additionnent encore ainsi, avec des transistors au lieu de relais.|Cuatro posiciones seguidas suman números hasta 15. Un tercer relé en cada posición toma el acarreo de su vecina, que por eso camina de derecha a izquierda. Aquí va frenado. Los ordenadores siguen sumando así, con transistores en vez de relés.|Fire pladser på række lægger tal op til 15 sammen. Et tredje relæ på hver plads tager menten fra naboen, som derfor vandrer fra højre mod venstre. Her går det langsomt. Computere lægger stadig sammen sådan, med transistorer i stedet for relæer.
+One place|Une place|Una posición|Én plads
+Four places|Quatre places|Cuatro posiciones|Fire pladser
+ and {}| et {}| y {}| og {}
+none|aucune|ninguna|ingen
+middle|au milieu|en medio|midten

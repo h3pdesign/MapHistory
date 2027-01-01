@@ -1,0 +1,5 @@
+# French, Spanish and Danish for src/labs/observatory.js: English|French|Spanish|Danish.
+The rings of the sky|Les anneaux du ciel|Los anillos del cielo|Himlens ringe
+With a mirror of metal, 1668|À miroir de métal, 1668|Con un espejo de metal, 1668|Med et metalspejl, 1668
+Slough, 1789 · 12 metres long|Slough, 1789 · 12 mètres de long|Slough, 1789 · 12 metros de largo|Slough, 1789 · 12 meter lang
+Samarkand, about 1428 · radius 40 metres|Samarcande, vers 1428 · rayon 40 mètres|Samarcanda, hacia 1428 · radio 40 metros|Samarkand, omkring 1428 · radius 40 meter

@@ -1,0 +1,15 @@
+# French, Spanish and Danish for src/exhibits/atoms.js: English|French|Spanish|Danish.
+new plate|plaque neuve|placa nueva|ny plade
+develop|développer|revelar|fremkald
+days in the drawer|jours dans le tiroir|días en el cajón|dage i skuffen
+Uranium salt|Sel d’uranium|Sal de uranio|Uransalt
+Metal cross|Croix de métal|Cruz de metal|Metalkors
+Develop the plate, or take a new one|Développer la plaque ou en prendre une neuve|Revelar la placa o tomar una nueva|Fremkald pladen, eller tag en ny
+Hardly a trace. Give it more days.|À peine une trace. Donnez-lui plus de jours.|Apenas una huella. Dale más días.|Knap et spor. Giv den flere dage.
+The dark patch shows where the salt lay, and the cross left its shadow. No sunlight was needed: the rays come out of the uranium itself.|La tache sombre montre où était le sel, et la croix a laissé son ombre. Aucun soleil n’était nécessaire : les rayons viennent de l’uranium lui-même.|La mancha oscura muestra dónde estaba la sal, y la cruz dejó su sombra. No hizo falta sol: los rayos salen del propio uranio.|Den mørke plet viser, hvor saltet lå, og korset efterlod sin skygge. Sollys var ikke nødvendigt: Strålerne kommer ud af selve uranet.
+Glowing screen|Écran luminescent|Pantalla luminosa|Lysende skærm
+Bones stop the rays, flesh hardly does, and the ring stops them all. The first picture showed the hand of Anna Bertha Röntgen.|Les os arrêtent les rayons, la chair à peine, et la bague les arrête tous. La première image montrait la main d’Anna Bertha Röntgen.|Los huesos detienen los rayos, la carne apenas, y el anillo los detiene todos. La primera imagen mostró la mano de Anna Bertha Röntgen.|Knogler standser strålerne, kød næsten ikke, og ringen standser dem alle. Det første billede viste Anna Bertha Röntgens hånd.
+Closed, and yet the key and the coin inside can be seen.|Fermée, et pourtant on voit la clef et la pièce à l’intérieur.|Cerrada, y sin embargo se ven la llave y la moneda de dentro.|Lukket, og dog kan man se nøglen og mønten indeni.
+Tip of the microscope|Pointe du microscope|Punta del microscopio|Mikroskopets spids
+Here one atom is missing, and the picture shows the gap.|Ici il manque un atome, et l’image montre le trou.|Aquí falta un átomo, y la imagen muestra el hueco.|Her mangler ét atom, og billedet viser hullet.
+Electrons jump across the gap. The tip rises and sinks so that their number stays the same, and draws each atom. Sweep from edge to edge.|Des électrons sautent par-dessus l’intervalle. La pointe monte et descend pour que leur nombre reste égal, et dessine chaque atome. Passez d’un bord à l’autre.|Los electrones saltan el hueco. La punta sube y baja para que su número no cambie, y dibuja cada átomo. Barre de borde a borde.|Elektroner springer over mellemrummet. Spidsen stiger og synker, så deres antal er det samme, og tegner hvert atom. Før den fra kant til kant.

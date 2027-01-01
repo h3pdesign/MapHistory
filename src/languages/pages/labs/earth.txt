@@ -1,0 +1,26 @@
+# French, Spanish and Danish for src/labs/earth.js: English|French|Spanish|Danish.
+Sunlight|Lumière du Soleil|Luz del Sol|Sollys
+A small Sun nearby|Un petit Soleil proche|Un Sol pequeño y cercano|En lille, nær Sol
+Angle of the shadow α|Angle de l’ombre α|Ángulo de la sombra α|Skyggens vinkel α
+Circumference: 360° ÷ α × distance|Circonférence : 360° ÷ α × distance|Circunferencia: 360° ÷ α × distancia|Omkreds: 360° ÷ α × afstand
+His own figures|Ses propres chiffres|Sus propias cifras|Hans egne tal
+On a flat Earth the same shadow would mean a Sun only {} km away. Two places cannot decide between the two pictures. Eratosthenes already knew from eclipses and the stars that the Earth is round.|Sur une Terre plate, la même ombre voudrait dire un Soleil à seulement {} km. Deux lieux ne peuvent trancher entre les deux images. Ératosthène savait déjà par les éclipses et les étoiles que la Terre est ronde.|En una Tierra plana la misma sombra significaría un Sol a solo {} km. Dos lugares no pueden decidir entre las dos imágenes. Eratóstenes ya sabía por los eclipses y las estrellas que la Tierra es redonda.|På en flad Jord ville samme skygge betyde en Sol kun {} km borte. To steder kan ikke afgøre det mellem de to billeder. Eratosthenes vidste allerede fra formørkelser og stjerner, at Jorden er rund.
+At noon in midsummer the Sun shines straight down a well in Syene. In Alexandria a rod casts a shadow at the same moment. The angle is the same as at the centre of the Earth.|À midi au solstice d’été, le Soleil éclaire le fond d’un puits à Syène. À Alexandrie, au même moment, un bâton fait une ombre. L’angle est le même qu’au centre de la Terre.|Al mediodía del solsticio de verano el Sol ilumina el fondo de un pozo en Siena. En Alejandría una vara da sombra en ese mismo momento. El ángulo es igual que en el centro de la Tierra.|Ved middag midsommer skinner Solen lige ned i en brønd i Syene. I Alexandria kaster en stav skygge i samme øjeblik. Vinklen er den samme som i Jordens centrum.
+Distance between the places|Distance entre les lieux|Distancia entre los lugares|Afstand mellem stederne
+Shape of the Earth|Forme de la Terre|Forma de la Tierra|Jordens form
+Round Earth|Terre ronde|Tierra redonda|Rund Jord
+Flat Earth|Terre plate|Tierra plana|Flad Jord
+7.2°, 5,000 stadia, so 250,000 stadia|7,2°, 5 000 stades, donc 250 000 stades|7,2°, 5 000 estadios, así que 250 000 estadios|7,2°, 5.000 stadier, altså 250.000 stadier
+Ridge|Dorsale|Dorsal|Ryg
+Compass|Boussole|Brújula|Kompas
+Mantle|Manteau|Manto|Kappe
+Before today|Avant aujourd’hui|Antes de hoy|Før i dag
+New sea floor|Nouveau fond marin|Nuevo fondo marino|Ny havbund
+A compass points|Une boussole indique|Una brújula señala|Et kompas peger mod
+ million years| millions d’années| millones de años| millioner år
+north|le nord|norte|nord
+south|le sud|sur|syd
+Lava rises at the ridge, cools and keeps the direction of the Earth’s magnetic field. The field has turned over many times, so both sides carry the same stripes, like a mirror. The rate decides how wide they become.|La lave monte à la dorsale, refroidit et garde la direction du champ magnétique terrestre. Le champ s’est inversé bien des fois ; les deux côtés portent donc les mêmes bandes, comme en miroir. La vitesse décide de leur largeur.|La lava sube en la dorsal, se enfría y conserva la dirección del campo magnético terrestre. El campo se ha invertido muchas veces, así que ambos lados llevan las mismas franjas, como en un espejo. La velocidad decide su anchura.|Lava stiger op ved ryggen, køler af og beholder retningen på Jordens magnetfelt. Feltet har vendt mange gange, så begge sider bærer de samme striber som i et spejl. Farten afgør, hvor brede de bliver.
+Both plates move apart by|Les deux plaques s’écartent de|Ambas placas se separan|De to plader glider fra hinanden med
+ cm a year| cm par an| cm al año| cm om året
+ and {}| et {}| y {}| og {}

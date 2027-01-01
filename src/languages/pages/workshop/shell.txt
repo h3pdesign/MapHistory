@@ -1,0 +1,39 @@
+# French, Spanish and Danish for src/workshop/shell.js: English|French|Spanish|Danish.
+Table. Choose a part with the comma and full stop keys, move it with the arrows, turn it with R, remove it with Delete.|Table. Choisissez une pièce avec les touches virgule et point, déplacez-la avec les flèches, tournez-la avec R, retirez-la avec Suppr.|Mesa. Elige una pieza con las teclas coma y punto, muévela con las flechas, gírala con R, quítala con Supr.|Bord. Vælg en del med komma- og punktumtasten, flyt den med pilene, drej den med R, fjern den med Delete.
+Nothing chosen|Rien de choisi|Nada elegido|Intet valgt
+Chosen part|Pièce choisie|Pieza elegida|Valgt del
+Turn|Tourner|Girar|Drej
+Copy|Copier|Copiar|Kopiér
+Tap a part on the table to change it. Drag it to move it, and turn it by the round handle.|Touchez une pièce sur la table pour la modifier. Tirez-la pour la déplacer et tournez-la par la poignée ronde.|Toca una pieza en la mesa para cambiarla. Arrástrala para moverla y gírala por el tirador redondo.|Tryk på en del på bordet for at ændre den. Træk i den for at flytte den, og drej den med det runde håndtag.
+Surroundings|Environnement|Entorno|Omgivelser
+Course in time|Évolution dans le temps|Curso en el tiempo|Forløb over tid
+Time in s|Temps en s|Tiempo en s|Tid i s
+place across|position en largeur|posición horizontal|plads på tværs
+place down|position en hauteur|posición vertical|plads nedad
+angle|angle|ángulo|vinkel
+My measurements|Mes mesures|Mis medidas|Mine målinger
+Write down|Noter|Anotar|Notér
+Table as file|Tableau en fichier|Tabla como archivo|Tabel som fil
+Clear|Effacer|Borrar|Ryd
+Set something, write down the readings, change one setting and write them down again. From two rows on a graph shows how they depend on each other.|Réglez quelque chose, notez les mesures, changez un seul réglage et notez de nouveau. À partir de deux lignes, un graphique montre comment elles dépendent l’une de l’autre.|Ajusta algo, anota las lecturas, cambia un solo ajuste y anótalas de nuevo. Desde dos filas una gráfica muestra cómo dependen entre sí.|Indstil noget, notér aflæsningerne, ændr én indstilling, og notér igen. Fra to rækker viser en graf, hvordan de afhænger af hinanden.
+With small measuring errors, as in a real lab (about 1 %)|Avec de petites erreurs de mesure, comme dans un vrai laboratoire (environ 1 %)|Con pequeños errores de medida, como en un laboratorio real (un 1 %)|Med små målefejl som i et rigtigt laboratorium (omkring 1 %)
+Delete row |Supprimer la ligne |Borrar la fila |Slet række 
+With small measuring errors (about 1 %)|Avec de petites erreurs de mesure (environ 1 %)|Con pequeños errores de medida (un 1 %)|Med små målefejl (omkring 1 %)
+Across|Horizontal|Horizontal|Vandret
+Up|Vertical|Vertical|Lodret
+Curve through the points|Courbe à travers les points|Curva por los puntos|Kurve gennem punkterne
+Your own experiment|Votre propre expérience|Tu propio experimento|Dit eget forsøg
+Take instruments from the shelf, set them up and measure. A question you can test helps: what changes if I change only this one thing?|Prenez des instruments sur l’étagère, installez-les et mesurez. Une question vérifiable aide : que se passe-t-il si je ne change que cela ?|Toma instrumentos del estante, colócalos y mide. Ayuda una pregunta que puedas comprobar: ¿qué cambia si cambio solo esto?|Tag instrumenter fra hylden, stil dem op, og mål. Et spørgsmål, du kan prøve, hjælper: Hvad ændrer sig, hvis jeg kun ændrer denne ene ting?
+Run|Marche|Marcha|Kør
+Pace of time|Vitesse du temps|Ritmo del tiempo|Tidens tempo
+Saved here|Enregistré ici|Guardado aquí|Gemt her
+Not possible|Impossible|No es posible|Ikke muligt
+Copied|Copié|Copiado|Kopieret
+From the start|Depuis le début|Desde el principio|Fra begyndelsen
+Known experiments|Expériences connues|Experimentos conocidos|Kendte forsøg
+Start with an empty table|Commencer avec une table vide|Empezar con una mesa vacía|Begynd med et tomt bord
+My saved setup|Mon montage enregistré|Mi montaje guardado|Min gemte opstilling
+Instruments and materials|Instruments et matériaux|Instrumentos y materiales|Instrumenter og materialer
+Reference values|Valeurs de référence|Valores de referencia|Referenceværdier
+round|lisses|lisas|runde
+none|aucun|ninguna|ingen

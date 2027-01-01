@@ -1,0 +1,60 @@
+# French, Spanish and Danish for src/workshop/mechanics.js: English|French|Spanish|Danish.
+Mass|Masse|Masa|Masse
+Bounce|Rebond|Rebote|Tilbagespring
+Speed at the start|Vitesse au départ|Velocidad inicial|Startfart
+Ball|Balle|Bola|Kugle
+Feather|Plume|Pluma|Fjer
+Pendulum|Pendule|Péndulo|Pendul
+Length|Longueur|Longitud|Længde
+Angle at the start|Angle au départ|Ángulo inicial|Startvinkel
+Spring with a weight|Ressort avec un poids|Muelle con un peso|Fjeder med et lod
+Stiffness|Raideur|Rigidez|Stivhed
+Pulled down by|Tiré vers le bas de|Estirado hacia abajo|Trukket ned med
+Length without weight|Longueur sans poids|Longitud sin peso|Længde uden lod
+Slope or board|Pente ou planche|Rampa o tabla|Skråplan eller bræt
+Friction|Frottement|Rozamiento|Gnidning
+Coupling spring|Ressort de couplage|Muelle de acoplamiento|Koblingsfjeder
+Light gate with a clock|Barrière lumineuse avec chronomètre|Barrera de luz con reloj|Lysport med ur
+Height|Hauteur|Altura|Højde
+Nothing here can move yet. Take a ball or a pendulum from the shelf.|Rien ne peut encore bouger ici. Prenez une balle ou un pendule sur l’étagère.|Aquí nada puede moverse aún. Toma una bola o un péndulo del estante.|Intet her kan bevæge sig endnu. Tag en kugle eller et pendul fra hylden.
+Motion and height only change places: their energies always add up to the same.|Mouvement et hauteur ne font qu’échanger leurs places : la somme de leurs énergies reste toujours la même.|Movimiento y altura solo cambian de lugar: la suma de sus energías es siempre la misma.|Bevægelse og højde bytter kun plads: Summen af deres energier er altid den samme.
+{} per cent of the energy has gone into heat, by bouncing, friction or air.|{} pour cent de l’énergie sont passés en chaleur, par rebond, frottement ou air.|El {} por ciento de la energía se ha vuelto calor, por rebote, rozamiento o aire.|{} procent af energien er blevet til varme ved tilbagespring, gnidning eller luft.
+Gravity|Pesanteur|Gravedad|Tyngdekraft
+Like on Mars|Comme sur Mars|Como en Marte|Som på Mars
+Like on Earth|Comme sur Terre|Como en la Tierra|Som på Jorden
+Gravity in m/s²|Pesanteur en m/s²|Gravedad en m/s²|Tyngdekraft i m/s²
+Galileo|Galilée|Galileo|Galilei
+What a pendulum depends on|De quoi dépend un pendule|De qué depende un péndulo|Hvad et pendul afhænger af
+Galileo wrote that the time of a swing depends on the length and not on the weight. Huygens later found the full law.|Galilée écrivit que la durée d’une oscillation dépend de la longueur et non du poids. Huygens trouva plus tard la loi complète.|Galileo escribió que el tiempo de una oscilación depende de la longitud y no del peso. Huygens halló después la ley completa.|Galilei skrev, at et svings tid afhænger af længden og ikke af vægten. Huygens fandt senere hele loven.
+Write down the time of a swing for five lengths. Which curve fits?|Notez la durée d’une oscillation pour cinq longueurs. Quelle courbe convient ?|Anota el tiempo de una oscilación para cinco longitudes. ¿Qué curva encaja?|Notér svingningstiden for fem længder. Hvilken kurve passer?
+Now change only the mass, then only the angle. Is Galileo right about large angles?|Changez maintenant seulement la masse, puis seulement l’angle. Galilée a-t-il raison pour les grands angles ?|Ahora cambia solo la masa, luego solo el ángulo. ¿Tiene razón Galileo con ángulos grandes?|Ændr nu kun massen, så kun vinklen. Har Galilei ret om store vinkler?
+Take the pendulum to the Moon.|Emportez le pendule sur la Lune.|Lleva el péndulo a la Luna.|Tag pendulet med til Månen.
+Balls on a slope|Billes sur une pente|Bolas en una rampa|Kugler på et skråplan
+Falling is too fast for a water clock. On a slope it slows down, and Galileo could time it: in twice the time a ball gets four times as far.|La chute est trop rapide pour une horloge à eau. Sur une pente, elle ralentit, et Galilée put la mesurer : en deux fois plus de temps, une bille va quatre fois plus loin.|La caída es demasiado rápida para un reloj de agua. En una rampa se frena, y Galileo pudo medirla: en el doble de tiempo una bola llega cuatro veces más lejos.|Faldet er for hurtigt for et vandur. På et skråplan går det langsommere, og Galilei kunne måle det: På den dobbelte tid kommer en kugle fire gange så langt.
+The gates stand 40, 90, 160 and 250 centimetres down the slope. Compare their times.|Les barrières sont à 40, 90, 160 et 250 centimètres sur la pente. Comparez leurs temps.|Las barreras están a 40, 90, 160 y 250 centímetros en la rampa. Compara sus tiempos.|Portene står 40, 90, 160 og 250 centimeter nede ad planet. Sammenlign tiderne.
+Make the slope steeper. Does the rule still hold?|Rendez la pente plus raide. La règle tient-elle encore ?|Haz la rampa más empinada. ¿Sigue valiendo la regla?|Gør planet stejlere. Holder reglen stadig?
+Take away the friction: the ball slides instead of rolling. Which is faster?|Supprimez le frottement : la bille glisse au lieu de rouler. Laquelle est la plus rapide ?|Quita el rozamiento: la bola desliza en vez de rodar. ¿Cuál es más rápida?|Fjern gnidningen: Kuglen glider i stedet for at rulle. Hvad er hurtigst?
+The path of a cannonball|La trajectoire d’un boulet|La trayectoria de una bala de cañón|En kanonkugles bane
+A thrown ball flies on evenly and falls at the same time. Both together make a parabola, as Galileo proved.|Une balle lancée avance régulièrement et tombe en même temps. Les deux ensemble font une parabole, comme Galilée le prouva.|Una bola lanzada avanza de forma uniforme y cae a la vez. Ambas cosas juntas hacen una parábola, como demostró Galileo.|En kastet kugle flyver jævnt videre og falder samtidig. Begge dele giver tilsammen en parabel, som Galilei beviste.
+Turn the direction of the throw. At which angle does the ball fly farthest?|Changez la direction du lancer. À quel angle la balle va-t-elle le plus loin ?|Cambia la dirección del lanzamiento. ¿Con qué ángulo llega más lejos la bola?|Drej kastets retning. Ved hvilken vinkel flyver kuglen længst?
+Two angles always give the same distance. Find such a pair.|Deux angles donnent toujours la même distance. Trouvez un tel couple.|Dos ángulos dan siempre la misma distancia. Encuentra un par así.|To vinkler giver altid samme afstand. Find sådan et par.
+Add air and a very light ball. What happens to the parabola?|Ajoutez de l’air et une balle très légère. Que devient la parabole ?|Añade aire y una bola muy ligera. ¿Qué le pasa a la parábola?|Tilføj luft og en meget let kugle. Hvad sker der med parablen?
+Scott on the Moon|Scott sur la Lune|Scott en la Luna|Scott på Månen
+Hammer and feather|Marteau et plume|Martillo y pluma|Hammer og fjer
+On the Moon David Scott let a hammer and a falcon feather fall. Both landed together. Without air everything falls alike, as Galileo had claimed.|Sur la Lune, David Scott laissa tomber un marteau et une plume de faucon. Les deux touchèrent le sol ensemble. Sans air, tout tombe de la même façon, comme Galilée l’avait affirmé.|En la Luna David Scott dejó caer un martillo y una pluma de halcón. Ambos llegaron a la vez. Sin aire todo cae igual, como había afirmado Galileo.|På Månen lod David Scott en hammer og en falkefjer falde. Begge landede samtidig. Uden luft falder alt ens, som Galilei havde hævdet.
+Switch on the air of the Earth and start again.|Mettez l’air de la Terre et recommencez.|Pon el aire de la Tierra y empieza de nuevo.|Tænd for Jordens luft, og begynd igen.
+Make the feather as heavy as you can. When does it keep up with the ball?|Rendez la plume aussi lourde que possible. Quand suit-elle la balle ?|Haz la pluma lo más pesada posible. ¿Cuándo sigue el ritmo de la bola?|Gør fjeren så tung, du kan. Hvornår kan den følge kuglen?
+Balls that pass on a push|Des billes qui transmettent un choc|Bolas que pasan un empujón|Kugler, der sender et stød videre
+Edme Mariotte let hanging balls collide, and Newton used his trials. One ball in, one ball out: momentum and energy both have to be kept.|Edme Mariotte fit s’entrechoquer des billes suspendues, et Newton reprit ses essais. Une bille arrive, une bille part : quantité de mouvement et énergie doivent toutes deux se conserver.|Edme Mariotte hizo chocar bolas colgadas, y Newton usó sus ensayos. Entra una bola, sale una bola: deben conservarse a la vez la cantidad de movimiento y la energía.|Edme Mariotte lod ophængte kugler støde sammen, og Newton brugte hans forsøg. Én kugle ind, én kugle ud: Både bevægelsesmængde og energi skal bevares.
+Give the second ball the same angle as the first. How many fly off?|Donnez à la deuxième bille le même angle qu’à la première. Combien s’envolent ?|Da a la segunda bola el mismo ángulo que a la primera. ¿Cuántas salen?|Giv den anden kugle samme vinkel som den første. Hvor mange flyver ud?
+Make the first ball twice as heavy.|Rendez la première bille deux fois plus lourde.|Haz la primera bola el doble de pesada.|Gør den første kugle dobbelt så tung.
+Hooke’s spring|Le ressort de Hooke|El muelle de Hooke|Hookes fjeder
+“As the extension, so the force”: twice the weight stretches a spring twice as far. A weight on it swings, whatever way it hangs.|« Telle extension, telle force » : un poids double étire un ressort deux fois plus. Un poids suspendu oscille, qu’on le tire peu ou beaucoup.|«Como la extensión, así la fuerza»: el doble de peso estira un muelle el doble. Un peso colgado de él oscila, cuelgue como cuelgue.|»Som udvidelsen, så kraften«: Dobbelt vægt strækker en fjeder dobbelt så langt. Et lod på den svinger, hvordan den end hænger.
+Write down the time of a swing for different masses. Which curve fits?|Notez la durée d’une oscillation pour différentes masses. Quelle courbe convient ?|Anota el tiempo de una oscilación para distintas masas. ¿Qué curva encaja?|Notér svingningstiden for forskellige masser. Hvilken kurve passer?
+Does the time depend on how far you pull? Does it change on the Moon?|La durée dépend-elle de la force avec laquelle on tire ? Change-t-elle sur la Lune ?|¿Depende el tiempo de cuánto tiras? ¿Cambia en la Luna?|Afhænger tiden af, hvor langt du trækker? Ændrer den sig på Månen?
+Pendulums that talk to each other|Des pendules qui se parlent|Péndulos que se hablan|Penduler, der taler sammen
+Ill in bed, Huygens saw that two clocks on one beam fell into step. Pendulums that are joined pass their swing back and forth.|Malade et alité, Huygens vit que deux horloges sur une même poutre se mettaient au pas. Des pendules reliés se passent leur oscillation de l’un à l’autre.|Enfermo en cama, Huygens vio que dos relojes en una misma viga se acompasaban. Los péndulos unidos se pasan la oscilación de uno a otro.|Syg i sengen så Huygens, at to ure på samme bjælke faldt i takt. Forbundne penduler sender svinget frem og tilbage.
+Watch how the first comes to rest and the second takes over.|Regardez le premier s’arrêter et le deuxième prendre la relève.|Mira cómo el primero se detiene y el segundo toma el relevo.|Se, hvordan det første går i stå, og det andet tager over.
+Make one pendulum longer. Does the swing still pass over completely?|Allongez un pendule. L’oscillation passe-t-elle encore entièrement ?|Alarga un péndulo. ¿Pasa aún toda la oscilación?|Gør det ene pendul længere. Går svinget stadig helt over?
+Start both with the same angle, then with opposite ones.|Lancez les deux au même angle, puis à des angles opposés.|Suelta ambos con el mismo ángulo, luego con ángulos opuestos.|Start begge med samme vinkel, så med modsatte.
+none|aucun|ninguna|ingen

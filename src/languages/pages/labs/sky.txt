@@ -1,0 +1,11 @@
+# French, Spanish and Danish for src/labs/sky.js: English|French|Spanish|Danish.
+ and {}| et {}| y {}| og {}
+Halley’s Comet|Comète de Halley|Cometa Halley|Halleys Komet
+Sun in one focus|Le Soleil à un foyer|El Sol en un foco|Solen i det ene brændpunkt
+second focus, empty|deuxième foyer, vide|segundo foco, vacío|andet brændpunkt, tomt
+Distance from the Sun|Distance au Soleil|Distancia al Sol|Afstand fra Solen
+ of half the long axis| du demi-grand axe| del semieje mayor| af den halve storakse
+ of that on a circle| de celle sur un cercle| de la de un círculo| af farten på en cirkel
+Eccentricity e|Excentricité e|Excentricidad e|Excentricitet e
+Real orbits|Orbites réelles|Órbitas reales|Virkelige baner
+All coloured slices have the same area and take the same time. So the planet hurries near the Sun and lingers far away. The orbit of Mars is hardly out of round. Kepler found it only because Tycho had measured so exactly.|Toutes les tranches colorées ont la même aire et durent autant. La planète se hâte donc près du Soleil et s’attarde au loin. L’orbite de Mars est à peine ovale. Kepler ne le trouva que parce que Tycho avait mesuré si exactement.|Todos los sectores de color tienen la misma área y duran lo mismo. Así el planeta corre cerca del Sol y se demora lejos. La órbita de Marte apenas se aparta del círculo. Kepler lo halló solo porque Tycho había medido con tanta exactitud.|Alle farvede udsnit har samme areal og tager samme tid. Så planeten haster nær Solen og dvæler langt væk. Mars’ bane er næsten rund. Kepler fandt det kun, fordi Tycho havde målt så nøjagtigt.

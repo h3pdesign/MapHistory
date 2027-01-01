@@ -1,0 +1,19 @@
+# French, Spanish and Danish for src/exhibits/physics.js: English|French|Spanish|Danish.
+Fast! The quicker the magnet moves, the stronger the current.|Vite ! Plus l’aimant bouge rapidement, plus le courant est fort.|¡Deprisa! Cuanto más rápido se mueve el imán, más fuerte la corriente.|Hurtigt! Jo hurtigere magneten bevæger sig, jo stærkere strøm.
+The magnet rests inside the coil, and no current flows. Only change counts.|L’aimant repose dans la bobine, et aucun courant ne passe. Seul le changement compte.|El imán descansa dentro de la bobina, y no pasa corriente. Solo cuenta el cambio.|Magneten hviler i spolen, og ingen strøm løber. Kun ændring tæller.
+Bar magnet|Barreau aimanté|Imán de barra|Stangmagnet
+figure|figure|figura|figur
+Figure {}. The sand hops away from where the plate shakes and stays where it is still. A higher tone has more lines.|Figure {}. Le sable saute là où la plaque tremble et reste là où elle est immobile. Un son plus aigu a plus de lignes.|Figura {}. La arena salta de donde vibra la placa y se queda donde está quieta. Un tono más agudo tiene más líneas.|Figur {}. Sandet hopper væk, hvor pladen ryster, og bliver, hvor den er stille. En højere tone har flere linjer.
+Violin bow at the edge of the plate|Archet au bord de la plaque|Arco de violín en el borde de la placa|Violinbue ved pladens kant
+Struck, and nothing happens: the iron rod leads the current along the wire into the ground.|Frappé, et rien ne se passe : la tige de fer mène le courant par le fil jusque dans le sol.|Cae el rayo y no pasa nada: la barra de hierro lleva la corriente por el cable hasta la tierra.|Ramt, og intet sker: Jernstangen leder strømmen langs tråden ned i jorden.
+Without a rod the current goes through the wood of the house, and it burns.|Sans tige, le courant passe par le bois de la maison, et elle brûle.|Sin barra la corriente pasa por la madera de la casa, y arde.|Uden stang går strømmen gennem husets træ, og det brænder.
+The tree was the highest point nearby. Never shelter under one.|L’arbre était le point le plus haut des environs. Ne vous abritez jamais sous un arbre.|El árbol era el punto más alto cerca. Nunca te refugies bajo uno.|Træet var det højeste punkt i nærheden. Søg aldrig ly under et.
+Church towers were struck most of all, until they got rods too.|Les clochers étaient frappés plus que tout, jusqu’à ce qu’ils aient aussi des tiges.|Los campanarios eran los más castigados, hasta que también tuvieron barras.|Kirketårne blev ramt allermest, til de også fik stænger.
+Storm cloud|Nuage d’orage|Nube de tormenta|Tordensky
+Take the lightning rod off or put it up|Enlever ou remettre le paratonnerre|Quitar o poner el pararrayos|Tag lynaflederen af eller sæt den op
+The rod is up again.|La tige est remise.|La barra está puesta de nuevo.|Stangen er oppe igen.
+The rod is gone. Now wait for the cloud.|La tige n’est plus là. Attendez maintenant le nuage.|La barra ya no está. Ahora espera a la nube.|Stangen er væk. Vent nu på skyen.
+there and back|aller et retour|ida y vuelta|frem og tilbage
+Both bobs hang on strings of equal length. The wide swing and the narrow one stay almost in step, whatever the weight.|Les deux boules pendent à des fils de même longueur. La grande oscillation et la petite restent presque au pas, quel que soit le poids.|Ambas bolas cuelgan de hilos iguales. La oscilación amplia y la estrecha van casi al compás, sea cual sea el peso.|Begge lodder hænger i lige lange snore. Det store sving og det lille holder næsten takt, uanset vægten.
+Brass bob|Boule de laiton|Bola de latón|Messinglod
+Let go. A string of {} m swings there and back in about {} seconds.|Lâchez. Un fil de {} m va et vient en environ {} secondes.|Suelta. Un hilo de {} m va y vuelve en unos {} segundos.|Slip. En snor på {} m svinger frem og tilbage på omkring {} sekunder.

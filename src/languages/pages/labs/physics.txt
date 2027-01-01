@@ -1,0 +1,84 @@
+# French, Spanish and Danish for src/labs/physics.js: English|French|Spanish|Danish.
+ and {}| et {}| y {}| og {}
+Red turns by|Le rouge dévie de|El rojo se desvía|Rød drejes
+Violet turns by|Le violet dévie de|El violeta se desvía|Violet drejes
+Width of the fan|Largeur de l’éventail|Ancho del abanico|Viftens bredde
+stays inside|reste à l’intérieur|queda dentro|bliver inde
+At this angle the light no longer gets out on the other side: it is reflected inside.|À cet angle, la lumière ne sort plus de l’autre côté : elle est réfléchie à l’intérieur.|Con este ángulo la luz ya no sale por el otro lado: se refleja dentro.|Ved denne vinkel kommer lyset ikke længere ud på den anden side: Det kastes tilbage indeni.
+Every colour is bent by its own amount, violet most and red least. White light is a mixture, and the prism only sorts it. Newton sent one colour through a second prism, and it stayed as it was.|Chaque couleur est déviée à sa mesure, le violet le plus et le rouge le moins. La lumière blanche est un mélange, et le prisme ne fait que la trier. Newton fit passer une couleur par un second prisme, et elle resta ce qu’elle était.|Cada color se desvía en su propia medida, el violeta más y el rojo menos. La luz blanca es una mezcla, y el prisma solo la ordena. Newton pasó un color por un segundo prisma, y siguió siendo lo que era.|Hver farve brydes i sin egen grad, violet mest og rød mindst. Hvidt lys er en blanding, og prismet sorterer den kun. Newton sendte én farve gennem et andet prisme, og den forblev, hvad den var.
+Angle of the ray|Angle du rayon|Ángulo del rayo|Strålens vinkel
+Prism|Prisme|Prisma|Prisme
+Window glass|Verre à vitre|Vidrio de ventana|Vinduesglas
+Flint glass|Flint|Vidrio flint|Flintglas
+Screen|Écran|Pantalla|Skærm
+One slit|Une fente|Una rendija|Én spalte
+Two slits|Deux fentes|Dos rendijas|To spalter
+From one bright stripe to the next: λ · L ÷ d|D’une frange claire à la suivante : λ · L ÷ d|De una franja clara a la siguiente: λ · L ÷ d|Fra én lys stribe til den næste: λ · L ÷ d
+One slit alone gives one broad bright patch.|Une fente seule donne une large tache claire.|Una rendija sola da una mancha clara y ancha.|Én spalte alene giver én bred lys plet.
+Light plus light gives darkness in some places, because waves cancel each other there. Particles flying straight on could not do that. From the width of the stripes Young worked out how short the waves are.|Lumière plus lumière donne par endroits de l’obscurité, car les ondes s’y annulent. Des particules volant tout droit ne le pourraient pas. De la largeur des franges, Young tira combien les ondes sont courtes.|Luz más luz da oscuridad en algunos lugares, porque allí las ondas se anulan. Partículas que volaran rectas no podrían hacerlo. Del ancho de las franjas dedujo Young lo cortas que son las ondas.|Lys plus lys giver mørke nogle steder, fordi bølger ophæver hinanden dér. Partikler, der fløj lige ud, kunne ikke gøre det. Af stribernes bredde regnede Young ud, hvor korte bølgerne er.
+Wavelength λ|Longueur d’onde λ|Longitud de onda λ|Bølgelængde λ
+Distance of the slits d|Écart des fentes d|Distancia entre rendijas d|Spalternes afstand d
+Slits|Fentes|Rendijas|Spalter
+Nucleus of gold|Noyau d’or|Núcleo de oro|Guldkerne
+Alpha particles|Particules alpha|Partículas alfa|Alfapartikler
+This one is turned by|Celle-ci est déviée de|Esta se desvía|Denne drejes
+Closest point, head-on|Point le plus proche, de face|Punto más cercano, de frente|Nærmeste punkt, lige på
+hardly at all|presque pas|casi nada|næsten ikke
+Most fly past, a few are thrown back. Only a tiny, heavy centre with a strong charge can do that. If the atom were as wide as this screen, the nucleus would be far too small to see: the picture shows only its closest surroundings.|La plupart passent, quelques-unes sont renvoyées. Seul un centre minuscule et lourd, à forte charge, peut faire cela. Si l’atome était aussi large que cet écran, le noyau serait bien trop petit pour être vu : l’image ne montre que ses abords immédiats.|La mayoría pasa de largo, unas pocas son devueltas. Solo un centro diminuto y pesado, con gran carga, puede hacerlo. Si el átomo fuera tan ancho como esta pantalla, el núcleo sería demasiado pequeño para verse: la imagen muestra solo su entorno más cercano.|De fleste flyver forbi, nogle få kastes tilbage. Kun en lillebitte, tung midte med stærk ladning kan gøre det. Var atomet så bredt som denne skærm, ville kernen være alt for lille til at se: Billedet viser kun dens nærmeste omgivelser.
+In Thomson’s atom the charge is spread out. Nothing there is strong enough to throw a fast particle back. But some did come back, about one in 8,000.|Dans l’atome de Thomson, la charge est étalée. Rien n’y est assez fort pour renvoyer une particule rapide. Pourtant certaines revinrent, environ une sur 8 000.|En el átomo de Thomson la carga está repartida. Nada allí es lo bastante fuerte para devolver una partícula rápida. Pero algunas volvieron, más o menos una de cada 8 000.|I Thomsons atom er ladningen spredt ud. Intet dér er stærkt nok til at kaste en hurtig partikel tilbage. Men nogle kom tilbage, omkring én ud af 8.000.
+Aimed past the centre by|Visée à côté du centre de|Apuntada al lado del centro, a|Sigter forbi midten med
+Energy|Énergie|Energía|Energi
+Model of the atom|Modèle de l’atome|Modelo del átomo|Model af atomet
+Seen from above|Vu de dessus|Visto desde arriba|Set fra oven
+The swing turns by 15° · sin φ|L’oscillation tourne de 15° · sin φ|La oscilación gira 15° · sen φ|Svinget drejer 15° · sin φ
+Once round in|Un tour complet en|Una vuelta completa en|Hele vejen rundt på
+Time passed|Temps écoulé|Tiempo transcurrido|Tid gået
+° an hour|° par heure|° por hora|° i timen
+ hours| heures| horas| timer
+At the equator the swing keeps its direction.|À l’équateur, l’oscillation garde sa direction.|En el ecuador la oscilación mantiene su dirección.|Ved ækvator beholder svinget sin retning.
+South of the equator the swing turns the other way, against the clock.|Au sud de l’équateur, l’oscillation tourne dans l’autre sens, contre les aiguilles d’une montre.|Al sur del ecuador la oscilación gira al revés, contra las agujas del reloj.|Syd for ækvator drejer svinget den anden vej, mod uret.
+Nothing pushes the pendulum aside. It is the floor that turns under it, together with the Earth. In the Panthéon in Paris the wire was 67 metres long, and visitors could watch it happen. The swings are drawn much slower here.|Rien ne pousse le pendule de côté. C’est le sol qui tourne sous lui, avec la Terre. Au Panthéon de Paris, le fil mesurait 67 mètres, et les visiteurs pouvaient le voir. Les oscillations sont dessinées ici bien plus lentes.|Nada empuja el péndulo a un lado. Es el suelo el que gira bajo él, junto con la Tierra. En el Panteón de París el cable medía 67 metros, y los visitantes podían verlo. Las oscilaciones se dibujan aquí mucho más lentas.|Intet skubber pendulet til side. Det er gulvet, der drejer under det sammen med Jorden. I Panthéon i Paris var tråden 67 meter lang, og gæsterne kunne se det ske. Svingene er tegnet meget langsommere her.
+Latitude φ|Latitude φ|Latitud φ|Breddegrad φ
+North Pole|Pôle Nord|Polo Norte|Nordpolen
+Equator|Équateur|Ecuador|Ækvator
+Your ear|Votre oreille|Tu oído|Dit øre
+Pitch at your ear while it passes|Hauteur du son à votre oreille au passage|Tono en tu oído mientras pasa|Tonehøjde ved dit øre, mens den passerer
+Silence, then a bang|Silence, puis un bang|Silencio, luego un estampido|Stilhed, så et brag
+Before it|Devant|Delante|Foran den
+Behind it|Derrière|Detrás|Bag den
+The tone drops by|Le son baisse de|El tono baja|Tonen falder med
+nothing to hear|rien à entendre|nada que oír|intet at høre
+ semitones| demi-tons| semitonos| halvtoner
+Faster than its own sound. The rings no longer get ahead; they pile up into a cone, and whoever it sweeps over hears a bang.|Plus rapide que son propre son. Les anneaux n’avancent plus devant ; ils s’entassent en un cône, et celui qu’il balaie entend un bang.|Más rápido que su propio sonido. Los anillos ya no se adelantan; se amontonan en un cono, y quien queda bajo él oye un estampido.|Hurtigere end sin egen lyd. Ringene kommer ikke længere foran; de hober sig op i en kegle, og den, den stryger hen over, hører et brag.
+Each ring spreads from the place where it was made. Before the source the rings are crowded, and the ear counts more of them a second: a higher tone. Behind it they are spread out. Halfway past, the tone slides from one to the other.|Chaque anneau s’étend depuis l’endroit où il est né. Devant la source, les anneaux se serrent, et l’oreille en compte plus par seconde : un son plus haut. Derrière, ils s’écartent. Au passage, le son glisse de l’un à l’autre.|Cada anillo se extiende desde el lugar donde nació. Delante de la fuente los anillos se aprietan, y el oído cuenta más por segundo: un tono más alto. Detrás están separados. Al pasar, el tono se desliza de uno a otro.|Hver ring breder sig fra det sted, hvor den blev til. Foran kilden står ringene tæt, og øret tæller flere i sekundet: en højere tone. Bag den er de spredt. Midt i passagen glider tonen fra den ene til den anden.
+Known things|Choses connues|Cosas conocidas|Kendte ting
+Steam train|Train à vapeur|Tren de vapor|Damptog
+Racing car|Voiture de course|Coche de carreras|Racerbil
+Airliner|Avion de ligne|Avión de pasajeros|Passagerfly
+Fighter jet|Avion de chasse|Caza a reacción|Jetjager
+Hear it pass|L’entendre passer|Oírlo pasar|Hør den passere
+Ahead of the cone there is nothing to hear.|Devant le cône, il n’y a rien à entendre.|Delante del cono no hay nada que oír.|Foran keglen er der intet at høre.
+The air holds|L’air tient|El aire sujeta|Luften holder
+Horses, one side|Chevaux, un côté|Caballos, un lado|Heste, én side
+Air left inside|Air resté à l’intérieur|Aire que queda dentro|Luft tilbage indeni
+Force that holds|Force qui tient|Fuerza que sujeta|Kraft, der holder
+ kN, the weight of | kN, le poids de | kN, el peso de | kN, vægten af 
+Apart, with a bang. Put them together again.|Séparés, avec un bang. Remettez-les ensemble.|Separados, con un estampido. Júntalos de nuevo.|Skilt ad med et brag. Sæt dem sammen igen.
+With air inside, the halves fall apart by themselves: it presses outwards as hard as the air outside presses inwards. Pump it out.|Avec de l’air dedans, les moitiés se séparent d’elles-mêmes : il presse vers l’extérieur aussi fort que l’air du dehors vers l’intérieur. Pompez-le.|Con aire dentro las mitades se separan solas: empuja hacia fuera tanto como el aire de fuera hacia dentro. Sácalo con la bomba.|Med luft indeni falder halvdelene fra hinanden af sig selv: Den trykker lige så hårdt udad, som luften udenfor trykker indad. Pump den ud.
+Nothing sucks here. The air of the whole atmosphere presses on the globe, and nothing presses back. Each stroke takes the same share of what is left, never all.|Rien n’aspire ici. L’air de toute l’atmosphère presse sur le globe, et rien ne presse en retour. Chaque coup enlève la même part de ce qui reste, jamais tout.|Aquí nada succiona. El aire de toda la atmósfera presiona el globo, y nada presiona en contra. Cada golpe quita la misma parte de lo que queda, nunca todo.|Intet suger her. Hele atmosfærens luft trykker på kuglen, og intet trykker igen. Hvert slag tager samme andel af det, der er tilbage, aldrig det hele.
+One stroke of the pump|Un coup de pompe|Un golpe de bomba|Ét slag med pumpen
+Ten strokes|Dix coups|Diez golpes|Ti slag
+Let air in|Laisser entrer l’air|Dejar entrar aire|Luk luft ind
+Pull!|Tirez !|¡Tirad!|Træk!
+{} horses, and the globe holds. {}|{} chevaux, et le globe tient. {}|{} caballos, y el globo aguanta. {}|{} heste, og kuglen holder. {}
+Tie one side to a wall|Attacher un côté à un mur|Atar un lado a un muro|Bind den ene side til en mur
+Width of the globe|Largeur du globe|Ancho del globo|Kuglens bredde
+Horses on each side|Chevaux de chaque côté|Caballos a cada lado|Heste på hver side
+air in|entrée d’air|entra aire|luft ind
+Speed in the wide pipe|Vitesse dans le tuyau large|Velocidad en el tubo ancho|Fart i det brede rør
+In the narrow place|Dans l’étranglement|En el estrechamiento|På det smalle sted
+Pressure there lower by|La pression y est plus basse de|La presión allí es menor en|Trykket dér er lavere med
+Now the water in the narrow place presses less than the air outside, and air is drawn in. Spray bottles, carburettors and water jet pumps work like this.|L’eau dans l’étranglement presse maintenant moins que l’air du dehors, et de l’air est aspiré. Vaporisateurs, carburateurs et trompes à eau marchent ainsi.|Ahora el agua del estrechamiento presiona menos que el aire de fuera, y entra aire. Así funcionan los pulverizadores, los carburadores y las trompas de agua.|Nu trykker vandet på det smalle sted mindre end luften udenfor, og luft trækkes ind. Forstøvere, karburatorer og vandstrålepumper virker sådan.
+Where the pipe is narrow, the same water has to pass in the same time, so it hurries. What it gains in motion it loses in pressure, and the level in the tube sinks. Friction is left out, so the last tubes stand as high as the first.|Là où le tuyau est étroit, la même eau doit passer dans le même temps ; elle se hâte donc. Ce qu’elle gagne en mouvement, elle le perd en pression, et le niveau dans le tube baisse. Le frottement est omis ; les derniers tubes montent donc aussi haut que les premiers.|Donde el tubo es estrecho, la misma agua debe pasar en el mismo tiempo, así que se apresura. Lo que gana en movimiento lo pierde en presión, y el nivel del tubito baja. Se omite el rozamiento, así que los últimos tubos llegan tan alto como los primeros.|Hvor røret er smalt, skal det samme vand igennem på samme tid, så det skynder sig. Hvad det vinder i bevægelse, taber det i tryk, og højden i standrøret synker. Gnidning er udeladt, så de sidste rør står lige så højt som de første.
+ litres a second| litres par seconde| litros por segundo| liter i sekundet
+Width of the narrow place|Largeur de l’étranglement|Ancho del estrechamiento|Det smalle steds bredde

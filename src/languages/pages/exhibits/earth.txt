@@ -1,0 +1,17 @@
+# French, Spanish and Danish for src/exhibits/earth.js: English|French|Spanish|Danish.
+east|à l’est|este|øst
+south-east|au sud-est|sureste|sydøst
+south-west|au sud-ouest|suroeste|sydvest
+west|à l’ouest|oeste|vest
+north-west|au nord-ouest|noroeste|nordvest
+north-east|au nord-est|nordeste|nordøst
+The ball falls into the toad’s mouth: something shook in the {}. In 138 it is said to have told of an earthquake that nobody at court had felt.|La boule tombe dans la gueule du crapaud : la terre a tremblé {}. En 138, il aurait annoncé un séisme que personne à la cour n’avait senti.|La bola cae en la boca del sapo: algo tembló en el {}. Se cuenta que en 138 avisó de un terremoto que nadie en la corte había notado.|Kuglen falder i tudsens mund: Det rystede mod {}. I 138 skal det have meldt om et jordskælv, som ingen ved hoffet havde mærket.
+Place of the earthquake|Lieu du séisme|Lugar del terremoto|Jordskælvets sted
+High water: the Moon stands above the harbour.|Marée haute : la Lune est au-dessus du port.|Marea alta: la Luna está sobre el puerto.|Højvande: Månen står over havnen.
+High water again, though the Moon is on the far side. The Earth is pulled a little away from the water there.|Encore marée haute, bien que la Lune soit de l’autre côté. La Terre y est un peu tirée loin de l’eau.|Otra vez marea alta, aunque la Luna está al otro lado. Allí la Tierra es apartada un poco del agua.|Højvande igen, skønt Månen er på den anden side. Dér trækkes Jorden en smule væk fra vandet.
+Low water: the ship lies on the sand. The Moon stands at the side.|Marée basse : le bateau repose sur le sable. La Lune est sur le côté.|Marea baja: el barco descansa en la arena. La Luna está a un lado.|Lavvande: Skibet ligger på sandet. Månen står til siden.
+Mesosaurus, a small reptile of lakes|Mesosaurus, petit reptile des lacs|Mesosaurus, un pequeño reptil de lagos|Mesosaurus, et lille krybdyr i søer
+very old rock, over 2 billion years|roche très ancienne, plus de 2 milliards d’années|roca muy antigua, más de 2 mil millones de años|meget gammel klippe, over 2 milliarder år
+South America|Amérique du Sud|América del Sur|Sydamerika
+It fits, and the bands run on from one side to the other. Mesosaurus could not cross an ocean. So, said Wegener, there was none.|Ça s’emboîte, et les bandes continuent d’un côté à l’autre. Mesosaurus ne pouvait pas traverser un océan. C’est donc, dit Wegener, qu’il n’y en avait pas.|Encaja, y las bandas siguen de un lado al otro. Mesosaurus no podía cruzar un océano. Así que, dijo Wegener, no lo había.|Det passer, og båndene løber videre fra den ene side til den anden. Mesosaurus kunne ikke krydse et ocean. Altså, sagde Wegener, var der intet.
+Not yet. Push the bulge of Brazil into the bend of Africa.|Pas encore. Poussez la bosse du Brésil dans le creux de l’Afrique.|Aún no. Empuja el saliente de Brasil en la curva de África.|Ikke endnu. Skub Brasiliens bule ind i Afrikas bugt.

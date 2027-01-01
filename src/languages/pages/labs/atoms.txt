@@ -1,0 +1,154 @@
+# French, Spanish and Danish for src/labs/atoms.js: English|French|Spanish|Danish.
+ and {}| et {}| y {}| og {}
+Sodium|Sodium|Sodio|Natrium
+Screen|Écran|Pantalla|Skærm
+Slits|Fentes|Rendijas|Spalter
+Energy|Énergie|Energía|Energi
+Two magnets|Deux aimants|Dos imanes|To magneter
+Zinc|Zinc|Zinc|Zink
+none|aucune|ninguna|ingen
+Temperature|Température|Temperatura|Temperatur
+Electric field|Champ électrique|Campo eléctrico|Elektrisk felt
+Magnetic field|Champ magnétique|Campo magnético|Magnetisk felt
+Called|Nommée|Llamada|Kaldes
+Swings per second|Oscillations par seconde|Oscilaciones por segundo|Svingninger i sekundet
+From two numbers measured with wires and magnets Maxwell calculated how fast such a wave must be: as fast as light. So light is one of them, and others of any length had to exist.|À partir de deux nombres mesurés avec des fils et des aimants, Maxwell calcula la vitesse d’une telle onde : celle de la lumière. La lumière en est donc une, et d’autres de toute longueur devaient exister.|Con dos números medidos con cables e imanes Maxwell calculó lo rápida que debe ser una onda así: tan rápida como la luz. Así que la luz es una de ellas, y debía haber otras de cualquier longitud.|Ud fra to tal målt med ledninger og magneter beregnede Maxwell, hvor hurtig en sådan bølge må være: så hurtig som lyset. Altså er lys en af dem, og andre af enhver længde måtte findes.
+In matter the wave is slower and shorter, but it swings as often as before. That is why a lens can bend light. The number holds for visible light.|Dans la matière, l’onde est plus lente et plus courte, mais oscille aussi souvent qu’avant. C’est pourquoi une lentille peut dévier la lumière. Le nombre vaut pour la lumière visible.|En la materia la onda es más lenta y más corta, pero oscila igual de a menudo. Por eso una lente puede desviar la luz. El número vale para la luz visible.|I stof er bølgen langsommere og kortere, men svinger lige så ofte som før. Derfor kan en linse bryde lys. Tallet gælder for synligt lys.
+Length of one wave|Longueur d’une onde|Longitud de una onda|Længden af én bølge
+Runs through|Traverse|Atraviesa|Løber gennem
+Empty space|Espace vide|Espacio vacío|Tomt rum
+Glass|Verre|Vidrio|Glas
+Speed in metres a second|Vitesse en mètres par seconde|Velocidad en metros por segundo|Fart i meter i sekundet
+How many are how fast|Combien vont à quelle vitesse|Cuántas van a qué velocidad|Hvor mange er hvor hurtige
+Mean speed|Vitesse moyenne|Velocidad media|Middelfart
+Left half|Moitié gauche|Mitad izquierda|Venstre halvdel
+Right half|Moitié droite|Mitad derecha|Højre halvdel
+Maxwell’s demon of 1867 opens a door for fast molecules to one side and for slow ones to the other. One half grows hot, the other cold, without work. Why it cannot work: the demon must remember what it saw, and forgetting costs energy.|Le démon de Maxwell de 1867 ouvre une porte aux molécules rapides d’un côté et aux lentes de l’autre. Une moitié chauffe, l’autre refroidit, sans travail. Pourquoi c’est impossible : le démon doit se souvenir de ce qu’il a vu, et oublier coûte de l’énergie.|El demonio de Maxwell de 1867 abre una puerta a las moléculas rápidas hacia un lado y a las lentas hacia el otro. Una mitad se calienta, la otra se enfría, sin trabajo. Por qué no puede funcionar: el demonio debe recordar lo que vio, y olvidar cuesta energía.|Maxwells dæmon fra 1867 åbner en dør for hurtige molekyler til den ene side og for langsomme til den anden. Den ene halvdel bliver varm, den anden kold, uden arbejde. Hvorfor det ikke går: Dæmonen må huske, hvad den så, og at glemme koster energi.
+All start equally fast. After a few collisions the speeds spread out, and always in the same way: along the white curve that Maxwell calculated in 1859.|Toutes partent à la même vitesse. Après quelques chocs, les vitesses s’étalent, et toujours de la même façon : le long de la courbe blanche que Maxwell calcula en 1859.|Todas salen igual de rápidas. Tras unos choques las velocidades se reparten, y siempre igual: a lo largo de la curva blanca que Maxwell calculó en 1859.|Alle starter lige hurtigt. Efter nogle sammenstød spredes farterne, og altid på samme måde: langs den hvide kurve, som Maxwell beregnede i 1859.
+No molecule keeps its speed, but the shape stays. Heavy ones are slower, warm ones faster. The fastest helium escapes from the air into space.|Aucune molécule ne garde sa vitesse, mais la forme reste. Les lourdes sont plus lentes, les chaudes plus rapides. L’hélium le plus rapide s’échappe de l’air vers l’espace.|Ninguna molécula conserva su velocidad, pero la forma queda. Las pesadas son más lentas, las calientes más rápidas. El helio más rápido escapa del aire al espacio.|Intet molekyle beholder sin fart, men formen bliver. Tunge er langsommere, varme hurtigere. Den hurtigste helium slipper fra luften ud i rummet.
+helium|hélium|helio|helium
+Nitrogen|Azote|Nitrógeno|Kvælstof
+xenon|xénon|xenón|xenon
+Beginning|Début|Inicio|Begyndelse
+All equally fast|Toutes aussi rapides|Todas igual de rápidas|Alle lige hurtige
+Well mixed|Bien mélangées|Bien mezcladas|Godt blandet
+Maxwell’s demon|Démon de Maxwell|Demonio de Maxwell|Maxwells dæmon
+10 thousandths of a millimetre|10 millièmes de millimètre|10 milésimas de milímetro|10 tusindedele millimeter
+Watched for|Observé pendant|Observado durante|Iagttaget i
+Mean step in 30 s|Pas moyen en 30 s|Paso medio en 30 s|Gennemsnitligt skridt på 30 s
+Molecules in 1 mol, from these steps|Molécules dans 1 mol, d’après ces pas|Moléculas en 1 mol, según estos pasos|Molekyler i 1 mol efter disse skridt
+Every 30 seconds Perrin marked where a grain of resin lay and joined the dots. The grain goes nowhere in particular, but the longer it is watched, the farther it gets. Einstein had calculated how far. The steps give the number of molecules, today 6.022 · 10²³.|Toutes les 30 secondes, Perrin marquait où se trouvait un grain de résine et reliait les points. Le grain ne va nulle part en particulier, mais plus on l’observe, plus il s’éloigne. Einstein avait calculé de combien. Les pas donnent le nombre de molécules, aujourd’hui 6,022 · 10²³.|Cada 30 segundos Perrin marcaba dónde estaba un grano de resina y unía los puntos. El grano no va a ningún sitio concreto, pero cuanto más se observa, más lejos llega. Einstein había calculado cuánto. Los pasos dan el número de moléculas, hoy 6,022 · 10²³.|Hvert 30. sekund mærkede Perrin, hvor et harpikskorn lå, og forbandt punkterne. Kornet skal ingen bestemte steder hen, men jo længere man ser på, jo længere kommer det. Einstein havde beregnet hvor langt. Skridtene giver antallet af molekyler, i dag 6,022 · 10²³.
+Radius of the grains|Rayon des grains|Radio de los granos|Kornenes radius
+Another grain|Un autre grain|Otro grano|Et andet korn
+Cathode|Cathode|Cátodo|Katode
+Plates|Plaques|Placas|Plader
+Speed of the ray|Vitesse du rayon|Velocidad del rayo|Strålens fart
+Spot on the screen|Tache sur l’écran|Mancha en la pantalla|Plet på skærmen
+Charge ÷ mass|Charge ÷ masse|Carga ÷ masa|Ladning ÷ masse
+hits a plate|heurte une plaque|choca con una placa|rammer en plade
+first balance the ray|équilibrez d’abord le rayon|equilibra primero el rayo|bring først strålen i ligevægt
+Both forces are equal. Now the speed is known, and with it the ratio of charge to mass: about 1,800 times that of hydrogen, whatever metal or gas is in the tube. Every atom holds these light particles.|Les deux forces sont égales. On connaît maintenant la vitesse, et avec elle le rapport de la charge à la masse : environ 1 800 fois celui de l’hydrogène, quel que soit le métal ou le gaz dans le tube. Tout atome contient ces particules légères.|Ambas fuerzas son iguales. Ahora se conoce la velocidad, y con ella la relación de carga a masa: unas 1 800 veces la del hidrógeno, sea cual sea el metal o el gas del tubo. Todo átomo contiene estas partículas ligeras.|Begge kræfter er lige store. Nu er farten kendt og dermed forholdet mellem ladning og masse: omkring 1.800 gange brintens, uanset metal eller gas i røret. Hvert atom rummer disse lette partikler.
+The ray bends towards the positive plate, so it carries negative charge. Switch on the magnet and turn it up until the ray runs straight again.|Le rayon se courbe vers la plaque positive, il porte donc une charge négative. Mettez l’aimant et augmentez-le jusqu’à ce que le rayon aille de nouveau droit.|El rayo se dobla hacia la placa positiva, así que lleva carga negativa. Enciende el imán y súbelo hasta que el rayo vaya recto otra vez.|Strålen bøjer mod den positive plade, så den bærer negativ ladning. Tænd magneten, og skru op, til strålen igen løber lige.
+Voltage on the plates|Tension sur les plaques|Tensión en las placas|Spænding på pladerne
+Voltage that drives the ray|Tension qui pousse le rayon|Tensión que impulsa el rayo|Spænding, der driver strålen
+Balance both|Équilibrer les deux|Equilibrar ambas|Bring begge i ligevægt
+days|jours|días|dage
+Iodine-131|Iode 131|Yodo 131|Jod-131
+Carbon-14|Carbone 14|Carbono 14|Kulstof-14
+Uranium-238|Uranium 238|Uranio 238|Uran-238
+billion years|milliards d’années|mil millones de años|milliarder år
+Half-lives|Demi-vies|Periodos de semidesintegración|Halveringstider
+Left of 400 atoms|Restent de 400 atomes|Quedan de 400 átomos|Tilbage af 400 atomer
+By the law|Selon la loi|Según la ley|Efter loven
+Nobody can tell which atom breaks next, and nothing can hurry it. But of many atoms half are gone after a fixed time, then half of the rest. So radon tells of days, carbon of ancient camp fires and uranium of the age of the Earth.|Nul ne peut dire quel atome se brisera ensuite, et rien ne peut le hâter. Mais de beaucoup d’atomes, la moitié a disparu après un temps fixe, puis la moitié du reste. Le radon parle donc de jours, le carbone de feux de camp anciens et l’uranium de l’âge de la Terre.|Nadie puede decir qué átomo se rompe después, y nada puede acelerarlo. Pero de muchos átomos la mitad desaparece tras un tiempo fijo, luego la mitad del resto. Así el radón habla de días, el carbono de hogueras antiguas y el uranio de la edad de la Tierra.|Ingen kan sige, hvilket atom der går i stykker som det næste, og intet kan skynde på det. Men af mange atomer er halvdelen borte efter en fast tid, så halvdelen af resten. Derfor fortæller radon om dage, kulstof om gamle lejrbål og uran om Jordens alder.
+Substance|Substance|Sustancia|Stof
+Once more|Encore une fois|Otra vez|Én gang til
+Caesium|Césium|Cesio|Cæsium
+Energy of the fastest electrons|Énergie des électrons les plus rapides|Energía de los electrones más rápidos|De hurtigste elektroners energi
+Frequency of the light →|Fréquence de la lumière →|Frecuencia de la luz →|Lysets frekvens →
+One grain of light|Un grain de lumière|Un grano de luz|Ét lyskorn
+Fastest electron|Électron le plus rapide|Electrón más rápido|Hurtigste elektron
+Arriving|Arrivent|Llegan|Når frem
+No electron comes out, however bright the light is. A single grain is too weak, and two do not add up. A wave could not explain that.|Aucun électron ne sort, si vive que soit la lumière. Un seul grain est trop faible, et deux ne s’additionnent pas. Une onde ne pouvait pas l’expliquer.|No sale ningún electrón, por brillante que sea la luz. Un solo grano es demasiado débil, y dos no se suman. Una onda no podía explicarlo.|Ingen elektron kommer ud, hvor klart lyset end er. Et enkelt korn er for svagt, og to lægges ikke sammen. Det kunne en bølge ikke forklare.
+The voltage turns back even the fastest. This stopping voltage gives their energy. It grows in a straight line with the frequency, for every metal at the same slope: Planck’s number.|La tension renvoie même les plus rapides. Cette tension d’arrêt donne leur énergie. Elle croît en ligne droite avec la fréquence, pour tout métal avec la même pente : le nombre de Planck.|La tensión hace volver incluso a los más rápidos. Esta tensión de frenado da su energía. Crece en línea recta con la frecuencia, para todo metal con la misma pendiente: el número de Planck.|Spændingen vender selv de hurtigste om. Denne stopspænding giver deres energi. Den vokser i en ret linje med frekvensen, for hvert metal med samme hældning: Plancks tal.
+Brighter light frees more electrons, but not faster ones. Only a shorter wavelength makes them faster. Raise the stopping voltage until none arrives.|Une lumière plus vive libère plus d’électrons, mais pas de plus rapides. Seule une longueur d’onde plus courte les rend plus rapides. Augmentez la tension d’arrêt jusqu’à ce qu’aucun n’arrive.|Una luz más brillante libera más electrones, pero no más rápidos. Solo una longitud de onda más corta los hace más rápidos. Sube la tensión de frenado hasta que no llegue ninguno.|Klarere lys frigør flere elektroner, men ikke hurtigere. Kun en kortere bølgelængde gør dem hurtigere. Hæv stopspændingen, til ingen når frem.
+Wavelength of the light|Longueur d’onde de la lumière|Longitud de onda de la luz|Lysets bølgelængde
+Brightness|Clarté|Brillo|Lysstyrke
+Stopping voltage|Tension d’arrêt|Tensión de frenado|Stopspænding
+Metal|Métal|Metal|Metal
+ a second| par seconde| por segundo| i sekundet
+Weight|Poids|Peso|Vægt
+Charge|Charge|Carga|Ladning
+Charge in 10⁻¹⁹ coulombs|Charge en 10⁻¹⁹ coulomb|Carga en 10⁻¹⁹ culombios|Ladning i 10⁻¹⁹ coulomb
+It sinks with|Elle descend à|Cae a|Den synker med
+Last charge|Dernière charge|Última carga|Sidste ladning
+hangs still|reste suspendue|queda suspendida|hænger stille
+Without voltage the drop sinks, and its speed tells its size and weight. Raise the voltage until it hangs still: then the pull on its charge equals its weight. Write the charge down and take the next drop.|Sans tension, la goutte descend, et sa vitesse dit sa taille et son poids. Augmentez la tension jusqu’à ce qu’elle reste suspendue : la traction sur sa charge égale alors son poids. Notez la charge et prenez la goutte suivante.|Sin tensión la gota cae, y su velocidad dice su tamaño y su peso. Sube la tensión hasta que quede suspendida: entonces el tirón sobre su carga iguala su peso. Anota la carga y toma la siguiente gota.|Uden spænding synker dråben, og farten fortæller dens størrelse og vægt. Hæv spændingen, til den hænger stille: Så er trækket i dens ladning lig vægten. Skriv ladningen ned, og tag den næste dråbe.
+The charges are not spread evenly. They sit at one, two, three times the same amount, never between. Charge comes in grains, and the smallest is that of the electron.|Les charges ne sont pas réparties au hasard. Elles valent une, deux, trois fois la même quantité, jamais entre les deux. La charge vient en grains, et le plus petit est celui de l’électron.|Las cargas no se reparten por igual. Están en una, dos, tres veces la misma cantidad, nunca entre medias. La carga viene en granos, y el menor es el del electrón.|Ladningerne er ikke jævnt fordelt. De ligger på én, to, tre gange samme mængde, aldrig imellem. Ladning kommer i korn, og det mindste er elektronens.
+Make it hang|La faire rester suspendue|Hacer que quede suspendida|Få den til at hænge stille
+Write down, next drop|Noter, goutte suivante|Anotar, siguiente gota|Skriv ned, næste dråbe
+The drop still moves. Change the voltage until it hangs still.|La goutte bouge encore. Changez la tension jusqu’à ce qu’elle reste suspendue.|La gota aún se mueve. Cambia la tensión hasta que quede suspendida.|Dråben bevæger sig stadig. Ændr spændingen, til den hænger stille.
+20 more drops|20 gouttes de plus|20 gotas más|20 dråber til
+Bent into a circle of|Courbée en un cercle de|Doblada en un círculo de|Bøjet til en cirkel på
+To be seen|À voir|Se ven|At se
+ (beta)| (bêta)| (beta)| (beta)
+not bent|pas courbée|no doblada|ikke bøjet
+alpha short and thick, beta thin|alpha court et épais, bêta mince|alfa corta y gruesa, beta fina|alfa kort og tyk, beta tynd
+muons and electrons|muons et électrons|muones y electrones|myoner og elektroner
+one positron at a time|un positron à la fois|un positrón cada vez|én positron ad gangen
+Moist air cools suddenly, and droplets settle where a particle has passed. Heavy alpha particles make short, thick, straight tracks. Light beta electrons wander, and a magnet curls them up.|L’air humide se refroidit soudain, et des gouttelettes se posent là où une particule est passée. Les lourdes particules alpha font des traces courtes, épaisses et droites. Les légers électrons bêta errent, et un aimant les enroule.|El aire húmedo se enfría de golpe y se posan gotitas donde ha pasado una partícula. Las pesadas partículas alfa dejan trazas cortas, gruesas y rectas. Los ligeros electrones beta vagan, y un imán los enrosca.|Fugtig luft køles pludseligt, og små dråber sætter sig, hvor en partikel er passeret. Tunge alfapartikler laver korte, tykke, lige spor. Lette betaelektroner slingrer, og en magnet krøller dem sammen.
+Even without a source there are tracks. Most come from above: muons, made high in the air by rays from space. About one passes through your hand each second.|Même sans source, il y a des traces. La plupart viennent d’en haut : des muons, nés très haut dans l’air des rayons de l’espace. Environ un traverse votre main chaque seconde.|Incluso sin fuente hay trazas. La mayoría viene de arriba: muones, creados en lo alto del aire por rayos del espacio. Más o menos uno atraviesa tu mano cada segundo.|Selv uden kilde er der spor. De fleste kommer oppefra: myoner, dannet højt i luften af stråler fra rummet. Omkring én går gennem din hånd hvert sekund.
+In 1932 Carl Anderson photographed this: a track that is bent more tightly above the lead plate. So it lost speed there and came from below. An electron would bend the other way. It was the first antimatter.|En 1932, Carl Anderson photographia ceci : une trace plus courbée au-dessus de la plaque de plomb. Elle y a donc perdu de la vitesse et venait d’en bas. Un électron se courberait dans l’autre sens. C’était la première antimatière.|En 1932 Carl Anderson fotografió esto: una traza más curvada por encima de la placa de plomo. Así que allí perdió velocidad y venía de abajo. Un electrón se curvaría al otro lado. Fue la primera antimateria.|I 1932 fotograferede Carl Anderson dette: et spor, der er bøjet tættere over blypladen. Altså mistede det fart dér og kom nedefra. En elektron ville bøje den anden vej. Det var det første antistof.
+Grain of radium|Grain de radium|Grano de radio|Korn af radium
+Only the sky|Seulement le ciel|Solo el cielo|Kun himlen
+← ultraviolet, off the band|← ultraviolet, hors de la bande|← ultravioleta, fuera de la banda|← ultraviolet, uden for båndet
+infrared, off the band →|infrarouge, hors de la bande →|infrarrojo, fuera de la banda →|infrarødt, uden for båndet →
+Wavelength|Longueur d’onde|Longitud de onda|Bølgelængde
+Series|Série|Serie|Serie
+In 1885 the teacher Balmer found a formula for the four coloured lines, but no reason. Bohr gave one: only certain orbits are allowed, and a leap inwards sends out one grain of light. The orbits are no longer taken literally, the energies still hold.|En 1885, le professeur Balmer trouva une formule pour les quatre raies colorées, mais pas de raison. Bohr en donna une : seules certaines orbites sont permises, et un saut vers l’intérieur émet un grain de lumière. Les orbites ne sont plus prises au pied de la lettre, les énergies valent toujours.|En 1885 el profesor Balmer halló una fórmula para las cuatro líneas de color, pero ninguna razón. Bohr dio una: solo se permiten ciertas órbitas, y un salto hacia dentro emite un grano de luz. Las órbitas ya no se toman al pie de la letra, las energías siguen valiendo.|I 1885 fandt læreren Balmer en formel for de fire farvede linjer, men ingen grund. Bohr gav én: Kun visse baner er tilladt, og et spring indad udsender ét lyskorn. Banerne tages ikke længere bogstaveligt, energierne gælder stadig.
+Leap from orbit|Saut depuis l’orbite|Salto desde la órbita|Spring fra bane
+To orbit|Vers l’orbite|A la órbita|Til bane
+to 1|vers 1|a 1|til 1
+to 2|vers 2|a 2|til 2
+to 3|vers 3|a 3|til 3
+First|Premier|Primero|Første
+turned by |tourné de |girado |drejet 
+Oven with silver|Four avec argent|Horno con plata|Ovn med sølv
+Plate|Plaque|Placa|Plade
+Upper spot|Tache du haut|Mancha superior|Øvre plet
+Lower spot|Tache du bas|Mancha inferior|Nedre plet
+one broad smear|une large traînée|una mancha ancha|én bred udtværing
+Atoms of silver are small magnets. If they could point anywhere, some would be pulled up strongly, some weakly, some down, and the plate would show one smear.|Les atomes d’argent sont de petits aimants. S’ils pouvaient pointer n’importe où, certains seraient tirés fortement vers le haut, d’autres peu, d’autres vers le bas, et la plaque montrerait une seule traînée.|Los átomos de plata son pequeños imanes. Si pudieran apuntar a cualquier lado, unos serían atraídos mucho hacia arriba, otros poco, otros hacia abajo, y la placa mostraría una sola mancha.|Sølvatomer er små magneter. Kunne de pege hvorhen som helst, ville nogle trækkes stærkt op, nogle svagt, nogle ned, og pladen ville vise én udtværing.
+Two spots and nothing between them. Whatever direction is asked for, the answer is only up or down. In 1922 the gap was 0.2 millimetres. The reason, the spin of the electron, was understood only years later.|Deux taches et rien entre elles. Quelle que soit la direction demandée, la réponse est toujours en haut ou en bas. En 1922, l’écart était de 0,2 millimètre. La raison, le spin de l’électron, ne fut comprise que des années plus tard.|Dos manchas y nada entre ellas. Se pregunte por la dirección que se pregunte, la respuesta es solo arriba o abajo. En 1922 la separación era de 0,2 milímetros. La razón, el espín del electrón, se entendió solo años después.|To pletter og intet imellem. Hvilken retning man end spørger om, er svaret kun op eller ned. I 1922 var afstanden 0,2 millimeter. Grunden, elektronens spin, blev først forstået år senere.
+Only the atoms that went up enter a second magnet. At 0° all go up again. At 90° half do, by pure chance: the first answer says nothing about the second question.|Seuls les atomes montés entrent dans un second aimant. À 0°, tous montent de nouveau. À 90°, la moitié, par pur hasard : la première réponse ne dit rien de la seconde question.|Solo los átomos que subieron entran en un segundo imán. A 0° todos suben de nuevo. A 90° lo hace la mitad, por puro azar: la primera respuesta no dice nada sobre la segunda pregunta.|Kun de atomer, der gik op, kommer ind i en anden magnet. Ved 0° går alle op igen. Ved 90° gør halvdelen det, helt tilfældigt: Det første svar siger intet om det andet spørgsmål.
+How uneven the magnet is|Inégalité de l’aimant|Lo desigual que es el imán|Hvor uensartet magneten er
+Second magnet turned by|Second aimant tourné de|Segundo imán girado|Anden magnet drejet
+Experiment|Expérience|Experimento|Forsøg
+As expected|Comme attendu|Como se esperaba|Som ventet
+As measured|Comme mesuré|Como se midió|Som målt
+Source of electrons|Source d’électrons|Fuente de electrones|Elektronkilde
+Electrons so far|Électrons jusqu’ici|Electrones hasta ahora|Elektroner indtil nu
+Length of their wave|Longueur de leur onde|Longitud de su onda|Længden af deres bølge
+Distance of the stripes|Écart des franges|Distancia entre franjas|Stribernes afstand
+Each electron leaves one dot at a place that nobody can foretell. But thousands of dots draw stripes, as waves do that pass both slits. Yet each electron came alone.|Chaque électron laisse un point à un endroit que nul ne peut prédire. Mais des milliers de points dessinent des franges, comme le font des ondes passant par les deux fentes. Pourtant, chaque électron est venu seul.|Cada electrón deja un punto en un lugar que nadie puede predecir. Pero miles de puntos dibujan franjas, como las ondas que pasan por ambas rendijas. Y sin embargo cada electrón vino solo.|Hver elektron sætter én prik et sted, som ingen kan forudsige. Men tusinder af prikker tegner striber, som bølger gør, der går gennem begge spalter. Og dog kom hver elektron alene.
+With one slit open the stripes are gone, and electrons land on places that stayed dark before.|Avec une seule fente ouverte, les franges disparaissent, et des électrons arrivent à des endroits restés sombres auparavant.|Con una rendija abierta las franjas desaparecen, y llegan electrones a lugares que antes quedaban oscuros.|Med én spalte åben er striberne væk, og elektroner lander på steder, der før blev mørke.
+Watch at the slits which way each electron takes, and the stripes vanish. It is enough that the way could be known.|Observez aux fentes quel chemin prend chaque électron, et les franges s’évanouissent. Il suffit que le chemin puisse être connu.|Mira en las rendijas qué camino toma cada electrón, y las franjas desaparecen. Basta que el camino pueda saberse.|Hold øje ved spalterne med, hvilken vej hver elektron tager, og striberne forsvinder. Det er nok, at vejen kunne kendes.
+Voltage that drives them|Tension qui les pousse|Tensión que los impulsa|Spænding, der driver dem
+Electrons a second|Électrons par seconde|Electrones por segundo|Elektroner i sekundet
+Both open|Les deux ouvertes|Ambas abiertas|Begge åbne
+One open|Une ouverte|Una abierta|Én åben
+Both, but watched|Les deux, mais observées|Ambas, pero vigiladas|Begge, men under opsyn
+Neutrons on their way|Neutrons en route|Neutrones en camino|Neutroner på vej
+Time →|Temps →|Tiempo →|Tid →
+Nuclei split|Noyaux brisés|Núcleos partidos|Spaltede kerner
+Each neutron makes|Chaque neutron en fait|Cada neutrón produce|Hver neutron giver
+The chain|La chaîne|La cadena|Kæden
+ran away, stopped|s’est emballée, arrêtée|se desbocó, parada|løb løbsk, stoppet
+is out|est éteinte|se apagó|er gået ud
+grows|croît|crece|vokser
+dies away|s’éteint|se extingue|dør ud
+keeps going|se maintient|se mantiene|holder sig i gang
+Control rods pushed in|Barres de contrôle enfoncées|Barras de control metidas|Kontrolstænger skubbet ind
+Size of the pile|Taille de la pile|Tamaño de la pila|Reaktorens størrelse
+Send neutrons in|Envoyer des neutrons|Enviar neutrones|Send neutroner ind
+A slow neutron splits a nucleus of uranium, and two or three new ones fly off. If on average exactly one of them splits the next nucleus, the pile gives steady heat. In a small pile too many escape; the rods swallow more. A strongly simplified model.|Un neutron lent brise un noyau d’uranium, et deux ou trois nouveaux s’envolent. Si en moyenne exactement un d’eux brise le noyau suivant, la pile donne une chaleur constante. Dans une petite pile, trop s’échappent ; les barres en avalent davantage. Un modèle fortement simplifié.|Un neutrón lento parte un núcleo de uranio, y salen dos o tres nuevos. Si de media exactamente uno de ellos parte el siguiente núcleo, la pila da calor constante. En una pila pequeña escapan demasiados; las barras se tragan más. Un modelo muy simplificado.|En langsom neutron spalter en urankerne, og to eller tre nye flyver af sted. Hvis i gennemsnit præcis én af dem spalter den næste kerne, giver reaktoren jævn varme. I en lille reaktor slipper for mange ud; stængerne sluger flere. En stærkt forenklet model.

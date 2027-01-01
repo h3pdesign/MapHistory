@@ -1,0 +1,15 @@
+# French, Spanish and Danish for src/exhibits/medicine.js: English|French|Spanish|Danish.
+Lub-dub: the heart valves close, first the large ones, then the ones to the arteries.|Poum-tac : les valves du cœur se ferment, d’abord les grandes, puis celles vers les artères.|Lub-dub: se cierran las válvulas del corazón, primero las grandes, luego las de las arterias.|Lub-dub: Hjerteklapperne lukker, først de store, så dem til pulsårerne.
+A soft rustle while the patient breathes in. A sick lung crackles or stays silent.|Un doux bruissement quand le patient inspire. Un poumon malade crépite ou se tait.|Un suave susurro mientras el paciente inspira. Un pulmón enfermo crepita o calla.|En blød susen, når patienten trækker vejret ind. En syg lunge knitrer eller er tavs.
+Gurgling. Here only dinner is at work.|Gargouillis. Ici, seul le dîner travaille.|Gorgoteo. Aquí solo trabaja la cena.|Rumlen. Her er kun middagen i gang.
+Hardly a sound. Look for the heart, the lungs or the belly.|Presque aucun son. Cherchez le cœur, les poumons ou le ventre.|Casi ningún sonido. Busca el corazón, los pulmones o la barriga.|Næsten ingen lyd. Find hjertet, lungerne eller maven.
+Stethoscope|Stéthoscope|Estetoscopio|Stetoskop
+Group |Groupe |Grupo |Gruppe 
+No clumps in either serum: group 0. Its red cells carry neither mark.|Aucun grumeau dans les deux sérums : groupe 0. Ses globules rouges ne portent aucune des deux marques.|Sin grumos en ningún suero: grupo 0. Sus glóbulos rojos no llevan ninguna de las marcas.|Ingen klumper i nogen af serummerne: gruppe 0. De røde blodlegemer bærer ingen af mærkerne.
+Clumps in both: group AB, which was found a year later.|Des grumeaux dans les deux : groupe AB, trouvé un an plus tard.|Grumos en ambos: grupo AB, que se halló un año después.|Klumper i begge: gruppe AB, som blev fundet et år senere.
+Clumps only with anti-{}: group {}. In a vein such clumps would be deadly.|Des grumeaux seulement avec l’anti-{} : groupe {}. Dans une veine, de tels grumeaux seraient mortels.|Grumos solo con anti-{}: grupo {}. En una vena tales grumos serían mortales.|Klumper kun med anti-{}: gruppe {}. I en åre ville sådanne klumper være dødelige.
+Blood of group {}|Sang du groupe {}|Sangre del grupo {}|Blod af gruppe {}
+Mould|Moisissure|Moho|Skimmel
+Flake of mould|Flocon de moisissure|Copo de moho|Fnug af skimmel
+A clear ring opens around the mould. Something from it bursts the bacteria: Fleming called it penicillin.|Un anneau clair s’ouvre autour de la moisissure. Quelque chose qui en vient fait éclater les bactéries : Fleming l’appela pénicilline.|Se abre un anillo claro alrededor del moho. Algo que sale de él revienta las bacterias: Fleming lo llamó penicilina.|En klar ring åbner sig om skimlen. Noget fra den sprænger bakterierne: Fleming kaldte det penicillin.
+Without the mould the bacteria cover the whole dish.|Sans la moisissure, les bactéries couvrent toute la boîte.|Sin el moho las bacterias cubren toda la placa.|Uden skimlen dækker bakterierne hele skålen.

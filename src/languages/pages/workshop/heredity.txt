@@ -1,0 +1,73 @@
+# French, Spanish and Danish for src/workshop/heredity.js: English|French|Spanish|Danish.
+Simplified here|Simplifié ici|Simplificado aquí|Forenklet her
+Height|Hauteur|Altura|Højde
+round|lisses|lisas|runde
+wrinkled|ridées|rugosas|rynkede
+yellow|jaunes|amarillas|gule
+green|vertes|verdes|grønne
+violet|violettes|violetas|violette
+white|blanches|blancas|hvide
+tall|grandes|altas|høje
+short|courtes|bajas|lave
+purple|pourpres|púrpuras|purpur
+red|rouges|rojas|røde
+long pollen|pollen long|polen largo|langt pollen
+round pollen|pollen rond|polen redondo|rundt pollen
+pink|roses|rosas|lyserøde
+Garden pea|Petit pois|Guisante|Haveært
+Shape of the seeds|Forme des graines|Forma de las semillas|Frøenes form
+Colour of the seeds|Couleur des graines|Color de las semillas|Frøenes farve
+Flower|Fleur|Flor|Blomst
+Sweet pea|Pois de senteur|Guisante de olor|Ærteblomst
+Which letters lie together|Quelles lettres sont ensemble|Qué letras van juntas|Hvilke bogstaver ligger sammen
+FL and fl|FL et fl|FL y fl|FL og fl
+Fl and fL|Fl et fL|Fl y fL|Fl og fL
+Four o’clock flower|Belle-de-nuit|Dondiego de noche|Vidunderblomst
+Brush: cross two plants|Pinceau : croiser deux plantes|Pincel: cruzar dos plantas|Pensel: kryds to planter
+Seeds|Graines|Semillas|Frø
+Harvest number|Numéro de la récolte|Número de cosecha|Høstens nummer
+Count in peas|Compter sur les pois|Contar en los guisantes|Tæl hos ærterne
+Shape and colour of seeds|Forme et couleur des graines|Forma y color de las semillas|Frøenes form og farve
+Colour of flowers|Couleur des fleurs|Color de las flores|Blomsternes farve
+Shape, colour and flower|Forme, couleur et fleur|Forma, color y flor|Form, farve og blomst
+Ratio|Rapport|Proporción|Forhold
+Deviation χ²|Écart χ²|Desviación χ²|Afvigelse χ²
+Limit for chance (5 %)|Limite du hasard (5 %)|Límite del azar (5 %)|Grænse for tilfældet (5 %)
+Take the brush from the shelf to cross the plants.|Prenez le pinceau sur l’étagère pour croiser les plantes.|Toma el pincel del estante para cruzar las plantas.|Tag penslen fra hylden for at krydse planterne.
+The brush needs a plant.|Le pinceau a besoin d’une plante.|El pincel necesita una planta.|Penslen mangler en plante.
+All seeds show the same form.|Toutes les graines ont la même forme.|Todas las semillas muestran la misma forma.|Alle frø viser samme form.
+The plant pollinates itself. |La plante se féconde elle-même. |La planta se poliniza a sí misma. |Planten bestøver sig selv. 
+Expected ratio {}. |Rapport attendu {}. |Proporción esperada {}. |Forventet forhold {}. 
+Linked genes: no simple ratio. |Gènes liés : pas de rapport simple. |Genes ligados: ninguna proporción simple. |Koblede gener: intet enkelt forhold. 
+This harvest strays more than nineteen of twenty do.|Cette récolte s’écarte plus que dix-neuf sur vingt.|Esta cosecha se desvía más que diecinueve de cada veinte.|Denne høst afviger mere end nitten ud af tyve.
+The harvest agrees with it.|La récolte y correspond.|La cosecha concuerda con ella.|Høsten stemmer med det.
+Linked letters parted (sweet pea)|Lettres liées séparées (pois de senteur)|Letras ligadas separadas (guisante de olor)|Koblede bogstaver skilt (ærteblomst)
+What Mendel counted|Ce que Mendel compta|Lo que contó Mendel|Hvad Mendel talte
+Round, wrinkled|Lisses, ridés|Lisas, rugosas|Runde, rynkede
+Yellow, green|Jaunes, verts|Amarillas, verdes|Gule, grønne
+Violet flowers, white|Fleurs violettes, blanches|Flores violetas, blancas|Violette blomster, hvide
+Tall, short|Hautes, courtes|Altas, bajas|Høje, lave
+Round yellow, wrinkled yellow, round green, wrinkled green|Lisses jaunes, ridés jaunes, lisses verts, ridés verts|Lisas amarillas, rugosas amarillas, lisas verdes, rugosas verdes|Runde gule, rynkede gule, runde grønne, rynkede grønne
+Every seed sprouts, nothing mutates|Chaque graine germe, rien ne mute|Cada semilla brota, nada muta|Hvert frø spirer, intet muterer
+The red mark on a bar is the expected number|La marque rouge sur une barre est le nombre attendu|La marca roja en una barra es el número esperado|Det røde mærke på en søjle er det forventede antal
+Three to one|Trois pour un|Tres a uno|Tre til én
+Two round peas can have wrinkled offspring, because each hides the letter r. Gregor Mendel counted 7,324 seeds: 5,474 round and 1,850 wrinkled. He was the first to look for a law in such numbers.|Deux pois lisses peuvent avoir une descendance ridée, car chacun cache la lettre r. Gregor Mendel compta 7 324 graines : 5 474 lisses et 1 850 ridées. Il fut le premier à chercher une loi dans de tels nombres.|Dos guisantes lisos pueden tener descendencia rugosa, porque cada uno esconde la letra r. Gregor Mendel contó 7 324 semillas: 5 474 lisas y 1 850 rugosas. Fue el primero en buscar una ley en números así.|To runde ærter kan få rynket afkom, fordi hver skjuler bogstavet r. Gregor Mendel talte 7.324 frø: 5.474 runde og 1.850 rynkede. Han var den første, der søgte en lov i sådanne tal.
+Take 10, 100, 1,000 and 7,324 seeds and write down the ratio each time. When does it settle?|Prenez 10, 100, 1 000 et 7 324 graines et notez chaque fois le rapport. Quand se stabilise-t-il ?|Toma 10, 100, 1 000 y 7 324 semillas y anota cada vez la proporción. ¿Cuándo se estabiliza?|Tag 10, 100, 1.000 og 7.324 frø, og notér forholdet hver gang. Hvornår falder det til ro?
+Change the harvest number: same parents, other luck.|Changez le numéro de la récolte : mêmes parents, autre hasard.|Cambia el número de cosecha: mismos padres, otra suerte.|Skift høstens nummer: samme forældre, andet held.
+Which parents give half round and half wrinkled seeds?|Quels parents donnent moitié lisses, moitié ridées ?|¿Qué padres dan mitad lisas y mitad rugosas?|Hvilke forældre giver halvt runde og halvt rynkede frø?
+Two traits at once|Deux caractères à la fois|Dos rasgos a la vez|To træk på én gang
+Do shape and colour stay together? Mendel got 556 seeds from 15 plants: 315 round and yellow, 101 wrinkled and yellow, 108 round and green, 32 wrinkled and green. The letters are drawn apart from each other.|Forme et couleur restent-elles ensemble ? Mendel obtint 556 graines de 15 plantes : 315 lisses et jaunes, 101 ridées et jaunes, 108 lisses et vertes, 32 ridées et vertes. Les lettres sont tirées indépendamment.|¿Van juntos forma y color? Mendel obtuvo 556 semillas de 15 plantas: 315 lisas y amarillas, 101 rugosas y amarillas, 108 lisas y verdes, 32 rugosas y verdes. Las letras se sortean por separado.|Følges form og farve ad? Mendel fik 556 frø af 15 planter: 315 runde og gule, 101 rynkede og gule, 108 runde og grønne, 32 rynkede og grønne. Bogstaverne trækkes uafhængigt af hinanden.
+Work out χ² for Mendel’s own numbers and compare it with a few harvests here. Was he lucky?|Calculez χ² pour les nombres de Mendel et comparez avec quelques récoltes ici. A-t-il eu de la chance ?|Calcula χ² para los números de Mendel y compáralo con algunas cosechas de aquí. ¿Tuvo suerte?|Beregn χ² for Mendels egne tal, og sammenlign med nogle høster her. Var han heldig?
+Count the flowers as well. How many forms are there now?|Comptez aussi les fleurs. Combien y a-t-il alors de formes ?|Cuenta también las flores. ¿Cuántas formas hay ahora?|Tæl også blomsterne. Hvor mange former er der nu?
+A plant with round yellow seeds: with which partner do you find out what it hides?|Une plante à graines lisses et jaunes : avec quel partenaire découvre-t-on ce qu’elle cache ?|Una planta de semillas lisas y amarillas: ¿con qué pareja averiguas lo que esconde?|En plante med runde gule frø: Med hvilken partner finder du ud af, hvad den skjuler?
+Red and white make pink|Rouge et blanc font rose|Rojo y blanco dan rosa|Rød og hvid giver lyserød
+Carl Correns was one of three botanists who found Mendel’s laws again in 1900. Not every plant hides a letter as the pea does. In the four o’clock flower a red and a white parent have pink children, and among the grandchildren red and white come back.|Carl Correns fut l’un des trois botanistes qui retrouvèrent les lois de Mendel en 1900. Toute plante ne cache pas une lettre comme le pois. Chez la belle-de-nuit, un parent rouge et un blanc ont des enfants roses, et chez les petits-enfants rouge et blanc reviennent.|Carl Correns fue uno de los tres botánicos que redescubrieron las leyes de Mendel en 1900. No toda planta esconde una letra como el guisante. En el dondiego de noche un padre rojo y uno blanco tienen hijos rosas, y entre los nietos vuelven rojo y blanco.|Carl Correns var en af tre botanikere, der genfandt Mendels love i 1900. Ikke alle planter skjuler et bogstav som ærten. Hos vidunderblomsten får en rød og en hvid forælder lyserøde børn, og blandt børnebørnene kommer rød og hvid igen.
+Cross red with white first. Then pink with pink.|Croisez d’abord rouge et blanc. Puis rose et rose.|Cruza primero rojo con blanco. Luego rosa con rosa.|Kryds først rød med hvid. Så lyserød med lyserød.
+Can you breed a plant that has only pink offspring by itself?|Pouvez-vous obtenir une plante qui n’ait d’elle-même que des descendants roses ?|¿Puedes criar una planta que por sí sola tenga solo descendencia rosa?|Kan du avle en plante, der af sig selv kun får lyserødt afkom?
+Traits that stick together|Des caractères qui vont ensemble|Rasgos que van juntos|Træk, der hænger sammen
+In sweet peas purple flowers and long pollen came together far more often than Mendel’s law allows. Punnett reckoned with 7 : 1 : 1 : 7 kinds of pollen, so 12.5 % are parted. Thomas Hunt Morgan found the reason in flies: genes on one chromosome travel together, and the closer they lie, the more rarely they are parted.|Chez le pois de senteur, fleurs pourpres et pollen long allaient ensemble bien plus souvent que ne le permet la loi de Mendel. Punnett compta 7 : 1 : 1 : 7 sortes de pollen, soit 12,5 % de séparés. Thomas Hunt Morgan en trouva la raison chez les mouches : les gènes d’un même chromosome voyagent ensemble, et plus ils sont proches, plus rarement ils se séparent.|En el guisante de olor flores púrpuras y polen largo iban juntos mucho más a menudo de lo que permite la ley de Mendel. Punnett calculó 7 : 1 : 1 : 7 clases de polen, así que se separan el 12,5 %. Thomas Hunt Morgan halló la razón en las moscas: los genes de un cromosoma viajan juntos, y cuanto más cerca están, más raramente se separan.|Hos ærteblomster fulgtes purpur blomster og langt pollen meget oftere ad, end Mendels lov tillader. Punnett regnede med 7 : 1 : 1 : 7 slags pollen, altså 12,5 % skilt. Thomas Hunt Morgan fandt grunden hos fluer: Gener på ét kromosom rejser sammen, og jo tættere de ligger, jo sjældnere skilles de.
+Set the linkage to 50 %. Which old ratio returns?|Mettez la liaison à 50 %. Quel ancien rapport revient ?|Pon el ligamiento en 50 %. ¿Qué vieja proporción vuelve?|Sæt koblingen til 50 %. Hvilket gammelt forhold vender tilbage?
+Cross with a plant ff ll. The share of mixed forms is then the distance on the chromosome.|Croisez avec une plante ff ll. La part des formes mêlées est alors la distance sur le chromosome.|Cruza con una planta ff ll. La proporción de formas mezcladas es entonces la distancia en el cromosoma.|Kryds med en plante ff ll. Andelen af blandede former er så afstanden på kromosomet.
+Let F and l lie together in both parents. What changes?|Mettez F et l ensemble chez les deux parents. Qu’est-ce qui change ?|Deja que F y l vayan juntas en ambos padres. ¿Qué cambia?|Lad F og l ligge sammen hos begge forældre. Hvad ændrer sig?
+Shape of seeds|Forme des graines seule|Solo la forma de las semillas|Kun frøenes form
+Colour of seeds|Couleur des graines seule|Solo el color de las semillas|Kun frøenes farve

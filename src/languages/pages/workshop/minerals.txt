@@ -1,0 +1,89 @@
+# French, Spanish and Danish for src/workshop/minerals.js: English|French|Spanish|Danish.
+Simplified here|Simplifié ici|Simplificado aquí|Forenklet her
+round|lisses|lisas|runde
+white or none|blanc ou aucun|blanco o ninguno|hvid eller ingen
+Talc|Talc|Talco|Talk
+Gypsum|Gypse|Yeso|Gips
+Calcite|Calcite|Calcita|Calcit
+Fluorite|Fluorine|Fluorita|Flusspat
+Apatite|Apatite|Apatita|Apatit
+Orthoclase|Orthose|Ortosa|Ortoklas
+Quartz|Quartz|Cuarzo|Kvarts
+Corundum|Corindon|Corindón|Korund
+Rock salt|Sel gemme|Sal gema|Stensalt
+Galena|Galène|Galena|Blyglans
+lead grey|gris plomb|gris plomo|blygrå
+golden|doré|dorado|gylden
+Chalcopyrite|Chalcopyrite|Calcopirita|Kobberkis
+greenish black|noir verdâtre|negro verdoso|grønsort
+Pyrite|Pyrite|Pirita|Svovlkis
+Hematite|Hématite|Hematites|Hæmatit
+reddish brown|brun-rouge|marrón rojizo|rødbrun
+Magnetite|Magnétite|Magnetita|Magnetit
+black|noir|negro|sort
+Gold with 30 % silver|Or à 30 % d’argent|Oro con 30 % de plata|Guld med 30 % sølv
+Find A|Trouvaille A|Hallazgo A|Fund A
+Find B|Trouvaille B|Hallazgo B|Fund B
+Find C|Trouvaille C|Hallazgo C|Fund C
+Find D|Trouvaille D|Hallazgo D|Fund D
+Find E|Trouvaille E|Hallazgo E|Fund E
+Find F|Trouvaille F|Hallazgo F|Fund F
+Find G|Trouvaille G|Hallazgo G|Fund G
+The king’s crown|La couronne du roi|La corona del rey|Kongens krone
+Fingernail|Ongle|Uña|Fingernegl
+Copper wire|Fil de cuivre|Alambre de cobre|Kobbertråd
+Knife blade|Lame de couteau|Hoja de cuchillo|Knivsblad
+Next piece beside it|La pièce voisine|La pieza de al lado|Nabostykket
+Which|Lequel|Cuál|Hvilket
+Volume|Volume|Volumen|Rumfang
+Scratch test|Essai de rayure|Prueba de rayado|Ridseprøve
+Scratch with|Rayer avec|Rayar con|Rids med
+Streak plate|Plaque de trait|Placa de raya|Stregplade
+Scales with a glass of water|Balance avec un verre d’eau|Balanza con un vaso de agua|Vægt med et glas vand
+Drop of dilute acid|Goutte d’acide dilué|Gota de ácido diluido|Dråbe fortyndet syre
+equally hard|aussi dur|igual de duro|lige hårdt
+scratches it|le raie|lo raya|ridser det
+no scratch|aucune rayure|ningún rasguño|ingen ridse
+harder than the plate|plus dur que la plaque|más duro que la placa|hårdere end pladen
+air |air |aire |luft 
+water |eau |agua |vand 
+pulls strongly|attire fortement|atrae con fuerza|trækker stærkt
+no pull|n’attire pas|no atrae|intet træk
+it fizzes|ça mousse|burbujea|det bruser
+nothing happens|rien ne se passe|no pasa nada|intet sker
+Weight in air|Poids dans l’air|Peso en el aire|Vægt i luft
+Weight in water|Poids dans l’eau|Peso en el agua|Vægt i vand
+Lifted by the water|Porté par l’eau|Sostenido por el agua|Løftet af vandet
+Hardness after Mohs|Dureté selon Mohs|Dureza de Mohs|Hårdhed efter Mohs
+Take a mineral from the shelf and put a test beside it.|Prenez un minéral sur l’étagère et posez un essai à côté.|Toma un mineral del estante y pon una prueba al lado.|Tag et mineral fra hylden, og sæt en prøve ved siden af.
+Put a test beside a piece: scratch it, streak it, weigh it.|Posez un essai à côté d’une pièce : rayez-la, tracez-la, pesez-la.|Pon una prueba junto a una pieza: ráyala, saca su raya, pésala.|Sæt en prøve ved siden af et stykke: rids det, stryg det, vej det.
+Every test works on the nearest piece. Reveal the names when you are sure.|Chaque essai porte sur la pièce la plus proche. Révélez les noms quand vous êtes sûr.|Cada prueba actúa sobre la pieza más cercana. Revela los nombres cuando estés seguro.|Hver prøve virker på det nærmeste stykke. Afslør navnene, når du er sikker.
+Every test works on the nearest piece.|Chaque essai porte sur la pièce la plus proche.|Cada prueba actúa sobre la pieza más cercana.|Hver prøve virker på det nærmeste stykke.
+Names of unknown pieces|Noms des pièces inconnues|Nombres de las piezas desconocidas|De ukendte stykkers navne
+Hidden|Cachés|Ocultos|Skjult
+Revealed|Révélés|Revelados|Afsløret
+Hardness after Mohs, density in g/cm³, streak|Dureté selon Mohs, densité en g/cm³, trait|Dureza de Mohs, densidad en g/cm³, raya|Hårdhed efter Mohs, massefylde i g/cm³, streg
+none|aucun|ninguna|ingen
+To scratch with|Pour rayer|Para rayar|Til at ridse med
+Knife blade, window glass|Lame de couteau, verre à vitre|Hoja de cuchillo, vidrio de ventana|Knivsblad, vinduesglas
+Every piece is pure and has no cracks|Chaque pièce est pure et sans fissure|Cada pieza es pura y no tiene grietas|Hvert stykke er rent og uden revner
+Field work|Sur le terrain|Trabajo de campo|Feltarbejde
+Seven unknown finds|Sept trouvailles inconnues|Siete hallazgos desconocidos|Syv ukendte fund
+A geologist needs no big machine to name a mineral. Scratch it, draw a streak, weigh it in air and water, hold a magnet to it and let a drop of acid fall. Colour alone deceives.|Un géologue n’a pas besoin d’une grosse machine pour nommer un minéral. Rayez-le, tracez-le, pesez-le dans l’air et dans l’eau, approchez un aimant et laissez tomber une goutte d’acide. La couleur seule trompe.|Un geólogo no necesita una gran máquina para nombrar un mineral. Ráyalo, saca su raya, pésalo en aire y agua, acércale un imán y deja caer una gota de ácido. El color solo engaña.|En geolog behøver ingen stor maskine for at navngive et mineral. Rids det, træk en streg, vej det i luft og vand, hold en magnet til det, og lad en dråbe syre falde. Farven alene bedrager.
+Three finds shine like gold. Which one is it?|Trois trouvailles brillent comme l’or. Laquelle en est ?|Tres hallazgos brillan como oro. ¿Cuál lo es?|Tre fund skinner som guld. Hvilket er det?
+Move the tests from piece to piece and name all seven with the table of reference values.|Passez les essais de pièce en pièce et nommez les sept avec le tableau de référence.|Lleva las pruebas de pieza en pieza y nombra las siete con la tabla de valores de referencia.|Flyt prøverne fra stykke til stykke, og navngiv alle syv med tabellen over referenceværdier.
+Then reveal the names. Which test helped most?|Puis révélez les noms. Quel essai a le plus aidé ?|Después revela los nombres. ¿Qué prueba ayudó más?|Afslør så navnene. Hvilken prøve hjalp mest?
+Which one scratches which?|Lequel raie lequel ?|¿Cuál raya a cuál?|Hvad ridser hvad?
+Friedrich Mohs put ten common minerals in a row in which each scratches the one before it. The numbers only give the order: from 9 to 10, from corundum to diamond, the step is far larger than all others.|Friedrich Mohs rangea dix minéraux courants de sorte que chacun raie le précédent. Les numéros ne donnent que l’ordre : de 9 à 10, du corindon au diamant, le pas est bien plus grand que tous les autres.|Friedrich Mohs puso diez minerales comunes en una fila en la que cada uno raya al anterior. Los números solo dan el orden: de 9 a 10, del corindón al diamante, el salto es mucho mayor que los demás.|Friedrich Mohs stillede ti almindelige mineraler på en række, hvor hvert ridser det foregående. Tallene giver kun rækkefølgen: Fra 9 til 10, fra korund til diamant, er springet langt større end alle andre.
+Rub pairs against each other and put the four in order.|Frottez les pièces deux à deux et rangez les quatre.|Frota pares entre sí y pon los cuatro en orden.|Gnid dem parvis mod hinanden, og stil de fire i rækkefølge.
+Which of them can you scratch with a fingernail, which with a knife?|Lesquels pouvez-vous rayer avec l’ongle, lesquels avec un couteau ?|¿Cuáles puedes rayar con la uña, cuáles con un cuchillo?|Hvilke kan du ridse med en negl, hvilke med en kniv?
+Archimedes and the crown|Archimède et la couronne|Arquímedes y la corona|Archimedes og kronen
+King Hiero suspected that a goldsmith had mixed silver into his crown. Archimedes compared how much water it displaced with gold of the same weight. This way with a balance is the finer one that Galileo thought more likely. The weights here are made up.|Le roi Hiéron soupçonnait un orfèvre d’avoir mêlé de l’argent à sa couronne. Archimède compara l’eau qu’elle déplaçait avec celle d’un or de même poids. Cette méthode à la balance est la plus fine, que Galilée jugeait plus vraisemblable. Les poids sont ici inventés.|El rey Hierón sospechaba que un orfebre había mezclado plata en su corona. Arquímedes comparó el agua que desplazaba con la de oro del mismo peso. Este método con balanza es el más fino, que Galileo creía más probable. Los pesos son aquí inventados.|Kong Hieron mistænkte en guldsmed for at have blandet sølv i kronen. Archimedes sammenlignede, hvor meget vand den fortrængte, med guld af samme vægt. Denne måde med en vægt er den finere, som Galilei fandt mere sandsynlig. Vægtene er opdigtede her.
+Both weigh a kilogram in air. Compare them in water.|Les deux pèsent un kilogramme dans l’air. Comparez-les dans l’eau.|Ambas pesan un kilogramo en el aire. Compáralas en el agua.|Begge vejer et kilogram i luft. Sammenlign dem i vand.
+Work out the density of the crown and compare it with gold, 19.3, and silver, 10.5.|Calculez la densité de la couronne et comparez-la à l’or, 19,3, et à l’argent, 10,5.|Calcula la densidad de la corona y compárala con el oro, 19,3, y la plata, 10,5.|Beregn kronens massefylde, og sammenlign med guld, 19,3, og sølv, 10,5.
+today|aujourd’hui|hoy|i dag
+Your turn|À vous|Tu turno|Din tur
+Weight against volume|Poids et volume|Peso y volumen|Vægt mod rumfang
+A large piece is heavier than a small one, but the weight of a cubic centimetre stays the same. That makes density a sign by which to know a substance, whatever its shape.|Un gros morceau est plus lourd qu’un petit, mais le poids d’un centimètre cube reste le même. La densité est donc un signe auquel on reconnaît une substance, quelle que soit sa forme.|Un trozo grande pesa más que uno pequeño, pero el peso de un centímetro cúbico sigue igual. Por eso la densidad es una señal para reconocer una sustancia, tenga la forma que tenga.|Et stort stykke er tungere end et lille, men en kubikcentimeters vægt er den samme. Derfor er massefylden et tegn, man kan kende et stof på, uanset form.
+Change the volume, write down each weight and draw a straight line through the points. What does its slope mean?|Changez le volume, notez chaque poids et tracez une droite à travers les points. Que signifie sa pente ?|Cambia el volumen, anota cada peso y traza una recta por los puntos. ¿Qué significa su pendiente?|Ændr rumfanget, notér hver vægt, og tegn en ret linje gennem punkterne. Hvad betyder dens hældning?
+Do the same with quartz. The two lines part more and more.|Faites de même avec le quartz. Les deux droites s’écartent de plus en plus.|Haz lo mismo con cuarzo. Las dos rectas se separan cada vez más.|Gør det samme med kvarts. De to linjer skilles mere og mere.

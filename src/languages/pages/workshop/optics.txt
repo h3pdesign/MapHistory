@@ -1,0 +1,96 @@
+# French, Spanish and Danish for src/workshop/optics.js: English|French|Spanish|Danish.
+Length|Longueur|Longitud|Længde
+Height|Hauteur|Altura|Højde
+Galileo|Galilée|Galileo|Galilei
+Window glass|Verre à vitre|Vidrio de ventana|Vinduesglas
+Flint glass|Flint|Vidrio flint|Flintglas
+Diamond|Diamant|Diamante|Diamant
+Wavelength|Longueur d’onde|Longitud de onda|Bølgelængde
+White|Blanc|Blanco|Hvid
+One colour|Une couleur|Un color|Én farve
+Lamp with straight beam|Lampe à faisceau droit|Lámpara de haz recto|Lampe med lige stråler
+Rays|Rayons|Rayos|Stråler
+Width of the beam|Largeur du faisceau|Ancho del haz|Strålens bredde
+Point of light|Point lumineux|Punto de luz|Lyspunkt
+Opening angle|Angle d’ouverture|Ángulo de apertura|Åbningsvinkel
+Lens|Lentille|Lente|Linse
+Focal length|Distance focale|Distancia focal|Brændvidde
+Flat mirror|Miroir plan|Espejo plano|Plant spejl
+Fine screw|Vis micrométrique|Tornillo fino|Finskrue
+Curved mirror|Miroir courbe|Espejo curvo|Krumt spejl
+Radius of curvature|Rayon de courbure|Radio de curvatura|Krumningsradius
+Prism|Prisme|Prisma|Prisme
+Block of glass|Bloc de verre|Bloque de vidrio|Glasblok
+Ball or drop|Boule ou goutte|Esfera o gota|Kugle eller dråbe
+Half-silvered mirror|Miroir semi-argenté|Espejo semiplateado|Halvforsølvet spejl
+Two fine slits|Deux fentes fines|Dos rendijas finas|To fine spalter
+One slit|Une fente|Una rendija|Én spalte
+Two slits|Deux fentes|Dos rendijas|To spalter
+Distance of the slits|Écart des fentes|Distancia entre rendijas|Spalternes afstand
+Width of a slit, as a share of it|Largeur d’une fente, en part de celui-ci|Ancho de una rendija, como parte de ella|En spaltes bredde som del af den
+Grating|Réseau|Red de difracción|Gitter
+Lines in a millimetre|Traits par millimètre|Líneas por milímetro|Linjer pr. millimeter
+Colour filter|Filtre coloré|Filtro de color|Farvefilter
+Screen with a hole|Écran percé|Pantalla con agujero|Skærm med hul
+Hole|Trou|Agujero|Hul
+Measuring screen|Écran de mesure|Pantalla de medida|Måleskærm
+Screen|Écran|Pantalla|Skærm
+Angle of incidence α|Angle d’incidence α|Ángulo de incidencia α|Indfaldsvinkel α
+Angle in the glass β|Angle dans le verre β|Ángulo en el vidrio β|Vinkel i glasset β
+Light is turned by|La lumière est déviée de|La luz se desvía|Lyset drejes
+Fan from red to violet|Éventail du rouge au violet|Abanico del rojo al violeta|Vifte fra rød til violet
+Comes back at an angle of|Revient sous un angle de|Vuelve con un ángulo de|Kommer tilbage i en vinkel på
+Rays meet behind the lens at|Les rayons se croisent derrière la lentille à|Los rayos se juntan tras la lente a|Strålerne mødes bag linsen ved
+Magnification|Grossissement|Aumento|Forstørrelse
+It is dark. Put a lamp on the table.|Il fait noir. Posez une lampe sur la table.|Está oscuro. Pon una lámpara en la mesa.|Der er mørkt. Sæt en lampe på bordet.
+Inside the glass the light meets the surface so flatly that all of it is thrown back.|Dans le verre, la lumière touche la surface si à plat qu’elle est entièrement renvoyée.|Dentro del vidrio la luz llega tan rasante a la superficie que toda vuelve atrás.|Inde i glasset rammer lyset overfladen så fladt, at det hele kastes tilbage.
+The small circle marks where the rays meet: an image forms there.|Le petit cercle marque l’endroit où les rayons se croisent : une image s’y forme.|El círculo pequeño marca dónde se juntan los rayos: allí se forma una imagen.|Den lille cirkel viser, hvor strålerne mødes: Dér dannes et billede.
+Refractive index for yellow light (589 nm)|Indice de réfraction pour la lumière jaune (589 nm)|Índice de refracción para luz amarilla (589 nm)|Brydningsindeks for gult lys (589 nm)
+Wavelengths|Longueurs d’onde|Longitudes de onda|Bølgelængder
+Violet|Violet|Violeta|Violet
+Yellow|Jaune|Amarillo|Gul
+Red|Rouge|Rojo|Rød
+The law of the bent ray|La loi du rayon dévié|La ley del rayo desviado|Loven om den brudte stråle
+A ray changes its direction when it enters glass. Which rule does it follow?|Un rayon change de direction en entrant dans le verre. Quelle règle suit-il ?|Un rayo cambia de dirección al entrar en el vidrio. ¿Qué regla sigue?|En stråle ændrer retning, når den går ind i glas. Hvilken regel følger den?
+Turn the block by the round handle and write down the readings for five or six angles.|Tournez le bloc par la poignée ronde et notez les mesures pour cinq ou six angles.|Gira el bloque por el tirador redondo y anota las lecturas para cinco o seis ángulos.|Drej blokken med det runde håndtag, og notér aflæsningerne for fem eller seks vinkler.
+Draw sin α against sin β and lay a straight line through the points. Its slope is the refractive index.|Tracez sin α en fonction de sin β et posez une droite à travers les points. Sa pente est l’indice de réfraction.|Dibuja sen α frente a sen β y traza una recta por los puntos. Su pendiente es el índice de refracción.|Tegn sin α mod sin β, og læg en ret linje gennem punkterne. Dens hældning er brydningsindekset.
+Change the material. Which glass is it, going by the table of reference values?|Changez le matériau. De quel verre s’agit-il, d’après le tableau des valeurs de référence ?|Cambia el material. ¿Qué vidrio es, según la tabla de valores de referencia?|Skift materiale. Hvilket glas er det efter tabellen med referenceværdier?
+A rainbow in one drop|Un arc-en-ciel dans une goutte|Un arcoíris en una gota|En regnbue i én dråbe
+Al-Farisi let light fall on a glass ball filled with water, a drop large enough to look into. The light goes in, is thrown back at the far side and comes out in colours.|Al-Farisi fit tomber la lumière sur une boule de verre remplie d’eau, goutte assez grande pour y regarder. La lumière entre, est renvoyée au fond et ressort en couleurs.|Al-Farisi dejó caer la luz sobre una esfera de vidrio llena de agua, una gota lo bastante grande para mirar dentro. La luz entra, rebota en el fondo y sale en colores.|Al-Farisi lod lys falde på en glaskugle fyldt med vand, en dråbe stor nok til at se ind i. Lyset går ind, kastes tilbage på den fjerne side og kommer ud i farver.
+Move the lamp up and down. At which height is the returning light turned the farthest from the drop?|Déplacez la lampe vers le haut et le bas. À quelle hauteur la lumière renvoyée s’écarte-t-elle le plus ?|Mueve la lámpara arriba y abajo. ¿A qué altura se desvía más la luz que vuelve?|Flyt lampen op og ned. I hvilken højde er det tilbagevendende lys drejet mest væk fra dråben?
+The rainbow stands about 42 degrees around the point opposite the Sun. Compare that with the flattest way back here.|L’arc-en-ciel se tient à environ 42 degrés autour du point opposé au Soleil. Comparez avec le chemin de retour le plus plat ici.|El arcoíris está a unos 42 grados alrededor del punto opuesto al Sol. Compáralo con el camino de vuelta más plano de aquí.|Regnbuen står omkring 42 grader rundt om punktet modsat Solen. Sammenlign det med den fladeste vej tilbage her.
+Make the drop of diamond. How does the light behave now?|Faites la goutte en diamant. Comment la lumière se comporte-t-elle alors ?|Haz la gota de diamante. ¿Cómo se comporta ahora la luz?|Gør dråben til diamant. Hvordan opfører lyset sig nu?
+A long lens in front, a hollow one at the eye. Light from a star arrives as a parallel beam and leaves as one, but steeper. That is what makes things look larger.|Une lentille longue devant, une creuse à l’œil. La lumière d’une étoile arrive en faisceau parallèle et repart parallèle, mais plus inclinée. C’est ce qui fait paraître les choses plus grandes.|Una lente larga delante, una cóncava en el ojo. La luz de una estrella llega como haz paralelo y sale paralela, pero más inclinada. Eso hace que las cosas parezcan mayores.|En lang linse foran, en hul ved øjet. Lys fra en stjerne kommer som en parallel stråle og går ud som en, men stejlere. Det er det, der får ting til at se større ud.
+Read the magnification. Change the second lens to −10 cm and move it until the beam is parallel again.|Lisez le grossissement. Mettez la deuxième lentille à −10 cm et déplacez-la jusqu’à ce que le faisceau soit de nouveau parallèle.|Lee el aumento. Cambia la segunda lente a −10 cm y muévela hasta que el haz sea de nuevo paralelo.|Aflæs forstørrelsen. Sæt den anden linse til −10 cm, og flyt den, til strålen igen er parallel.
+The two lenses must stand as far apart as both focal lengths together, the hollow one counted as negative.|Les deux lentilles doivent être écartées de la somme des deux distances focales, la creuse comptée en négatif.|Las dos lentes deben estar separadas por la suma de ambas distancias focales, contando la cóncava como negativa.|De to linser skal stå så langt fra hinanden som begge brændvidder tilsammen, den hule regnet negativ.
+Kepler’s telescope|La lunette de Kepler|El telescopio de Kepler|Keplers kikkert
+Kepler proposed two bulging lenses. The image stands on its head, but the field of view is wider, and a cross of threads can be put where the rays meet.|Kepler proposa deux lentilles bombées. L’image est renversée, mais le champ est plus large, et l’on peut placer un réticule de fils là où les rayons se croisent.|Kepler propuso dos lentes convexas. La imagen sale invertida, pero el campo es más ancho, y se puede poner una cruz de hilos donde se juntan los rayos.|Kepler foreslog to buede linser. Billedet står på hovedet, men synsfeltet er bredere, og et trådkors kan sættes, hvor strålerne mødes.
+Compare the tilt of the beam before and behind. Why does the image stand on its head?|Comparez l’inclinaison du faisceau avant et après. Pourquoi l’image est-elle renversée ?|Compara la inclinación del haz antes y después. ¿Por qué sale la imagen invertida?|Sammenlign strålens hældning før og efter. Hvorfor står billedet på hovedet?
+Build a telescope that enlarges eight times.|Construisez une lunette qui grossit huit fois.|Construye un telescopio que aumente ocho veces.|Byg en kikkert, der forstørrer otte gange.
+Newton’s decisive experiment|L’expérience décisive de Newton|El experimento decisivo de Newton|Newtons afgørende forsøg
+Does the prism colour the light, or are the colours in it already? Newton let a single colour through a hole and sent it through a second prism.|Le prisme colore-t-il la lumière, ou les couleurs y sont-elles déjà ? Newton fit passer une seule couleur par un trou et l’envoya dans un second prisme.|¿Colorea el prisma la luz, o están ya en ella los colores? Newton dejó pasar un solo color por un agujero y lo envió por un segundo prisma.|Farver prismet lyset, eller er farverne allerede i det? Newton lod en enkelt farve gå gennem et hul og sendte den gennem et andet prisme.
+Move the screen with the hole up and down. The second prism bends each colour but never makes new ones.|Déplacez l’écran percé vers le haut et le bas. Le second prisme dévie chaque couleur mais n’en fait jamais de nouvelles.|Mueve la pantalla con agujero arriba y abajo. El segundo prisma desvía cada color pero nunca crea otros nuevos.|Flyt skærmen med hullet op og ned. Det andet prisme bryder hver farve, men laver aldrig nye.
+Take the screen with the hole away. The second prism makes all colours run side by side again.|Retirez l’écran percé. Le second prisme rend toutes les couleurs de nouveau parallèles.|Quita la pantalla con agujero. El segundo prisma hace que todos los colores vayan de nuevo paralelos.|Fjern skærmen med hullet. Det andet prisme får alle farver til at løbe side om side igen.
+Put a lens in their way and make white of them.|Mettez une lentille sur leur chemin et refaites-en du blanc.|Pon una lente en su camino y haz blanco con ellos.|Sæt en linse i vejen for dem, og lav hvidt af dem.
+A telescope with a mirror|Un télescope à miroir|Un telescopio con espejo|En kikkert med spejl
+Lenses make coloured edges, mirrors do not. Newton gathered the light with a hollow mirror and sent it out at the side with a small flat one.|Les lentilles font des bords colorés, pas les miroirs. Newton rassembla la lumière avec un miroir creux et la fit sortir sur le côté par un petit miroir plan.|Las lentes hacen bordes de color, los espejos no. Newton reunió la luz con un espejo cóncavo y la sacó por el lado con uno pequeño y plano.|Linser laver farvede kanter, spejle gør ikke. Newton samlede lyset med et hulspejl og sendte det ud til siden med et lille plant.
+Change the curvature of the large mirror. The rays meet at half its radius.|Changez la courbure du grand miroir. Les rayons se croisent à la moitié de son rayon.|Cambia la curvatura del espejo grande. Los rayos se juntan a la mitad de su radio.|Ændr det store spejls krumning. Strålerne mødes ved dets halve radius.
+Replace the mirror by a prism and a lens. What happens to white light?|Remplacez le miroir par un prisme et une lentille. Que devient la lumière blanche ?|Sustituye el espejo por un prisma y una lente. ¿Qué le pasa a la luz blanca?|Erstat spejlet med et prisme og en linse. Hvad sker der med hvidt lys?
+How a lens makes an image|Comment une lentille fait une image|Cómo forma una lente una imagen|Hvordan en linse laver et billede
+Rays from one point of an object meet in one point again. Where, depends on the lens and on the distance.|Les rayons d’un point d’un objet se retrouvent en un point. Où, cela dépend de la lentille et de la distance.|Los rayos de un punto de un objeto se juntan de nuevo en un punto. Dónde, depende de la lente y de la distancia.|Stråler fra ét punkt på en genstand mødes i ét punkt igen. Hvor, afhænger af linsen og afstanden.
+Move the point of light and write down five places. How does the image move?|Déplacez le point lumineux et notez cinq positions. Comment l’image se déplace-t-elle ?|Mueve el punto de luz y anota cinco lugares. ¿Cómo se mueve la imagen?|Flyt lyspunktet, og notér fem steder. Hvordan flytter billedet sig?
+Bring the light closer than the focal length. Why is there no image any more?|Approchez la lumière en deçà de la distance focale. Pourquoi n’y a-t-il plus d’image ?|Acerca la luz a menos de la distancia focal. ¿Por qué ya no hay imagen?|Bring lyset nærmere end brændvidden. Hvorfor er der ikke længere noget billede?
+Behind two fine slits light plus light makes stripes, bright and dark. Only waves can do that.|Derrière deux fentes fines, lumière plus lumière fait des franges, claires et sombres. Seules des ondes peuvent faire cela.|Tras dos rendijas finas, luz más luz da franjas claras y oscuras. Solo las ondas pueden hacerlo.|Bag to fine spalter giver lys plus lys striber, lyse og mørke. Det kan kun bølger.
+Measure the stripes for red and for violet light. Which wave is longer?|Mesurez les franges pour la lumière rouge et la violette. Quelle onde est la plus longue ?|Mide las franjas con luz roja y violeta. ¿Qué onda es más larga?|Mål striberne for rødt og violet lys. Hvilken bølge er længst?
+Close one slit. What is left?|Fermez une fente. Que reste-t-il ?|Cierra una rendija. ¿Qué queda?|Luk den ene spalte. Hvad er der tilbage?
+Light through a grating|La lumière à travers un réseau|Luz a través de una red|Lys gennem et gitter
+Fraunhofer wound fine wires and later scratched lines into glass. A grating spreads colours by their wavelength, so that it can be measured.|Fraunhofer enroula des fils fins, puis grava des traits dans le verre. Un réseau étale les couleurs selon leur longueur d’onde, qu’on peut ainsi mesurer.|Fraunhofer enrolló alambres finos y después rayó líneas en vidrio. Una red separa los colores por su longitud de onda, y así se puede medir.|Fraunhofer viklede fine tråde og ridsede senere linjer i glas. Et gitter spreder farverne efter bølgelængde, så den kan måles.
+Compare with a prism: which colour is turned most here?|Comparez avec un prisme : quelle couleur est ici la plus déviée ?|Compara con un prisma: ¿qué color se desvía más aquí?|Sammenlign med et prisme: Hvilken farve drejes mest her?
+Double the number of lines. What happens to the angles?|Doublez le nombre de traits. Que deviennent les angles ?|Duplica el número de líneas. ¿Qué pasa con los ángulos?|Fordobl antallet af linjer. Hvad sker der med vinklerne?
+Michelson and Morley|Michelson et Morley|Michelson y Morley|Michelson og Morley
+Michelson’s interferometer|L’interféromètre de Michelson|El interferómetro de Michelson|Michelsons interferometer
+A half-silvered mirror splits a ray. Both halves run to a mirror and back and meet again. If one way is longer by half a wave, they put each other out.|Un miroir semi-argenté partage un rayon. Les deux moitiés vont à un miroir et reviennent se rejoindre. Si un chemin est plus long d’une demi-onde, elles s’éteignent l’une l’autre.|Un espejo semiplateado divide un rayo. Ambas mitades van a un espejo, vuelven y se reúnen. Si un camino es media onda más largo, se apagan entre sí.|Et halvforsølvet spejl deler en stråle. Begge halvdele løber til et spejl og tilbage og mødes igen. Er den ene vej en halv bølge længere, slukker de hinanden.
+Turn the fine screw of the right mirror and watch the brightness. Write it down every 50 nanometres.|Tournez la vis micrométrique du miroir de droite et observez la clarté. Notez-la tous les 50 nanomètres.|Gira el tornillo fino del espejo derecho y observa el brillo. Anótalo cada 50 nanómetros.|Drej det højre spejls finskrue, og hold øje med lysstyrken. Notér den for hver 50 nanometer.
+From one maximum to the next the mirror moves by half a wavelength. Which light is it?|D’un maximum au suivant, le miroir avance d’une demi-longueur d’onde. De quelle lumière s’agit-il ?|De un máximo al siguiente el espejo se mueve media longitud de onda. ¿Qué luz es?|Fra ét maksimum til det næste flytter spejlet sig en halv bølgelængde. Hvilket lys er det?
+round|lisses|lisas|runde
+white|blanches|blancas|hvide

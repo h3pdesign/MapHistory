@@ -1,0 +1,4 @@
+# French, Spanish and Danish for src/sculptures/trajan.js: English|French|Spanish|Danish.
+The stair inside|L’escalier intérieur|La escalera interior|Trappen indeni
+Scene {} of 155|Scène {} sur 155|Escena {} de 155|Scene {} af 155
+In antiquity|Dans l’Antiquité|En la Antigüedad|I oldtiden

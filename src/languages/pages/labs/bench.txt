@@ -1,0 +1,3 @@
+# French, Spanish and Danish for src/labs/bench.js: English|French|Spanish|Danish.
+ and {}| et {}| y {}| og {}
+Run|Lancer|Poner en marcha|Kør

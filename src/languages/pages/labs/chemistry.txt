@@ -1,0 +1,26 @@
+# French, Spanish and Danish for src/labs/chemistry.js: English|French|Spanish|Danish.
+Known elements|Éléments connus|Elementos conocidos|Kendte grundstoffer
+Chosen|Choisi|Elegido|Valgt
+known since antiquity|connu depuis l’Antiquité|conocido desde la Antigüedad|kendt siden oldtiden
+Mendeleev foretold an atomic mass of {}|Mendeleïev prédit une masse atomique de {}|Mendeléyev predijo una masa atómica de {}|Mendelejev forudsagde en atommasse på {}
+ and a density of {}| et une densité de {}| y una densidad de {}| og en massefylde på {}
+Found in {}: {}|Trouvé en {} : {}|Hallado en {}: {}|Fundet i {}: {}
+ and {}| et {}| y {}| og {}
+Move the year and watch the table fill. In 1871 Mendeleev left gaps for elements that nobody had seen (the question marks) and foretold what they would be like. Choose one.|Changez l’année et regardez le tableau se remplir. En 1871, Mendeleïev laissa des cases pour des éléments que nul n’avait vus (les points d’interrogation) et prédit ce qu’ils seraient. Choisissez-en un.|Mueve el año y mira cómo se llena la tabla. En 1871 Mendeléyev dejó huecos para elementos que nadie había visto (los signos de interrogación) y predijo cómo serían. Elige uno.|Flyt året, og se tabellen blive fyldt. I 1871 lod Mendelejev huller stå til grundstoffer, ingen havde set (spørgsmålstegnene), og forudsagde, hvordan de ville være. Vælg ét.
+Glowing vapour in the flame or tube: |Vapeur brillante dans la flamme ou le tube : |Vapor brillante en la llama o el tubo: |Glødende damp i flammen eller røret: 
+Sunlight with Fraunhofer’s dark lines|Lumière du Soleil avec les raies sombres de Fraunhofer|Luz del Sol con las líneas oscuras de Fraunhofer|Sollys med Fraunhofers mørke linjer
+Lines in nanometres|Raies en nanomètres|Líneas en nanómetros|Linjer i nanometer
+Also dark in sunlight|Sombres aussi dans la lumière du Soleil|También oscuras en la luz del Sol|Også mørke i sollys
+The four lines of hydrogen follow one formula, found by the teacher Balmer in 1885. Bohr explained it in 1913.|Les quatre raies de l’hydrogène suivent une même formule, trouvée par le professeur Balmer en 1885. Bohr l’expliqua en 1913.|Las cuatro líneas del hidrógeno siguen una misma fórmula, hallada por el profesor Balmer en 1885. Bohr la explicó en 1913.|Brintens fire linjer følger én formel, som læreren Balmer fandt i 1885. Bohr forklarede den i 1913.
+Its yellow line was seen on the Sun in 1868, 27 years before anyone held helium in a vessel on Earth.|Sa raie jaune fut vue sur le Soleil en 1868, 27 ans avant que quelqu’un tienne de l’hélium dans un récipient sur Terre.|Su línea amarilla se vio en el Sol en 1868, 27 años antes de que alguien tuviera helio en un recipiente en la Tierra.|Dens gule linje blev set på Solen i 1868, 27 år før nogen havde helium i en beholder på Jorden.
+A grain of salt is enough for the yellow double line. The same line is dark in sunlight: sodium in the Sun swallows it.|Un grain de sel suffit pour la double raie jaune. La même raie est sombre dans la lumière du Soleil : le sodium du Soleil l’avale.|Basta un grano de sal para la doble línea amarilla. La misma línea es oscura en la luz del Sol: el sodio del Sol se la traga.|Et saltkorn er nok til den gule dobbeltlinje. Samme linje er mørk i sollys: Natrium i Solen sluger den.
+Bunsen and Kirchhoff found two unknown blue lines in mineral water from Dürkheim in 1860. They named the new element caesium, sky-blue.|Bunsen et Kirchhoff trouvèrent en 1860 deux raies bleues inconnues dans l’eau minérale de Dürkheim. Ils nommèrent le nouvel élément césium, bleu ciel.|Bunsen y Kirchhoff hallaron en 1860 dos líneas azules desconocidas en agua mineral de Dürkheim. Llamaron al nuevo elemento cesio, azul cielo.|Bunsen og Kirchhoff fandt i 1860 to ukendte blå linjer i mineralvand fra Dürkheim. De kaldte det nye grundstof cæsium, himmelblå.
+A red flame, and one strong red line.|Une flamme rouge, et une seule forte raie rouge.|Una llama roja y una sola línea roja fuerte.|En rød flamme og én stærk rød linje.
+Its strong lines lie at the far edge of red, hardly visible.|Ses raies fortes sont au bord extrême du rouge, à peine visibles.|Sus líneas fuertes están en el borde extremo del rojo, apenas visibles.|Dens stærke linjer ligger i rødts yderste kant, knap synlige.
+The lines of mercury lamps. They serve to check measuring devices.|Les raies des lampes à mercure. Elles servent à contrôler les appareils de mesure.|Las líneas de las lámparas de mercurio. Sirven para comprobar aparatos de medida.|Kviksølvlampers linjer. De bruges til at kontrollere måleapparater.
+Many lines in red and orange make the colour of neon signs.|De nombreuses raies dans le rouge et l’orange font la couleur des néons.|Muchas líneas en rojo y naranja hacen el color de los letreros de neón.|Mange linjer i rødt og orange giver neonskiltes farve.
+Hydrogen|Hydrogène|Hidrógeno|Brint
+Sodium|Sodium|Sodio|Natrium
+Potassium|Potassium|Potasio|Kalium
+middle|au milieu|en medio|midten
+Caesium|Césium|Cesio|Cæsium
