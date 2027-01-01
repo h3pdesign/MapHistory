@@ -1,0 +1,20 @@
+# French, Spanish and Danish for src/engines/diesel/index.js: English|French|Spanish|Danish.
+turns per minute|tours par minute|vueltas por minuto|omdrejninger i minuttet
+pressure of the air|pression de l’air|presión del aire|luftens tryk
+piston at the top|piston en haut|pistón arriba|stemplet øverst
+at the bottom|en bas|abajo|nederst
+1 · Intake: the piston draws in air|1 · Admission : le piston aspire l’air|1 · Admisión: el pistón aspira aire|1 · Indsugning: Stemplet suger luft ind
+2 · Compression: the piston presses the air together|2 · Compression : le piston comprime l’air|2 · Compresión: el pistón comprime el aire|2 · Kompression: Stemplet presser luften sammen
+3 · Power: the hot gas pushes the piston|3 · Détente : le gaz chaud pousse le piston|3 · Expansión: el gas caliente empuja el pistón|3 · Arbejde: Den varme gas skubber stemplet
+4 · Exhaust: the piston pushes the burnt gas out|4 · Échappement : le piston chasse le gaz brûlé|4 · Escape: el pistón expulsa el gas quemado|4 · Udstødning: Stemplet skubber den brændte gas ud
+Load|Charge|Carga|Belastning
+3 · Power: the oil burns in the hot air|3 · Détente : l’huile brûle dans l’air chaud|3 · Expansión: el aceite arde en el aire caliente|3 · Arbejde: Olien brænder i den varme luft
+Pressure|Pression|Presión|Tryk
+Heat of the gas|Chaleur du gaz|Calor del gas|Gassens varme
+Fuel per stroke|Combustible par course|Combustible por carrera|Brændstof pr. slag
+Power of the gas|Puissance du gaz|Potencia del gas|Gassens effekt
+Pressure in the cylinder over two turns. The lower line is the compression, the upper one the power stroke. The area between them is the work gained.|Pression dans le cylindre pendant deux tours. La ligne du bas est la compression, celle du haut la détente. La surface entre elles est le travail gagné.|Presión en el cilindro durante dos vueltas. La línea inferior es la compresión, la superior la expansión. El área entre ellas es el trabajo ganado.|Trykket i cylinderen over to omdrejninger. Den nederste linje er kompressionen, den øverste arbejdsslaget. Arealet imellem er det vundne arbejde.
+Maschinenfabrik Augsburg, 1897. The first reliable diesel engine gave 20 horsepower at 172 turns a minute. It stands today in the Deutsches Museum in Munich.|Maschinenfabrik Augsburg, 1897. Le premier moteur diesel fiable donnait 20 chevaux à 172 tours par minute. Il se trouve aujourd’hui au Deutsches Museum de Munich.|Maschinenfabrik Augsburg, 1897. El primer motor diésel fiable daba 20 caballos a 172 vueltas por minuto. Hoy está en el Deutsches Museum de Múnich.|Maschinenfabrik Augsburg, 1897. Den første pålidelige dieselmotor ydede 20 hestekræfter ved 172 omdrejninger i minuttet. Den står i dag i Deutsches Museum i München.
+Drawn for Orbiseum. Bore, stroke, flywheel, speed and power are those given by the Deutsches Museum. Other sizes are estimated, and some parts are moved side by side to be seen, among them bottle, tank and governor. Pressures, heat and power are calculated with a simple model, not measured.|Dessiné pour Orbiseum. Alésage, course, volant, vitesse et puissance sont ceux que donne le Deutsches Museum. D’autres dimensions sont estimées, et certaines pièces sont placées côte à côte pour être visibles, dont la bouteille, le réservoir et le régulateur. Pressions, chaleur et puissance sont calculées par un modèle simple, non mesurées.|Dibujado para Orbiseum. Diámetro, carrera, volante, velocidad y potencia son los que da el Deutsches Museum. Otros tamaños son estimados, y algunas piezas se han puesto una junto a otra para que se vean, entre ellas botella, depósito y regulador. Presiones, calor y potencia se calculan con un modelo sencillo, no están medidos.|Tegnet til Orbiseum. Boring, slaglængde, svinghjul, omdrejningstal og effekt er dem, Deutsches Museum angiver. Andre mål er anslået, og nogle dele er flyttet side om side for at kunne ses, blandt dem flaske, tank og regulator. Tryk, varme og effekt er beregnet med en enkel model, ikke målt.
+Engraving of this engine|Gravure de ce moteur|Grabado de este motor|Stik af denne motor
+Pressure in the cylinder|Pression dans le cylindre|Presión en el cilindro|Tryk i cylinderen

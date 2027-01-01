@@ -1,0 +1,2 @@
+# French, Spanish and Danish for src/inventions/collection.js: English|French|Spanish|Danish.
+Run the model|Lancer le modèle|Poner en marcha el modelo|Sæt modellen i gang

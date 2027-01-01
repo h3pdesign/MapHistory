@@ -1,0 +1,2 @@
+# French, Spanish and Danish for src/walks/pharos.js: English|French|Spanish|Danish.
+Pharos of Alexandria|Phare d’Alexandrie|Faro de Alejandría|Fyrtårnet i Alexandria

@@ -1,0 +1,2 @@
+# French, Spanish and Danish for src/walks/babylon.js: English|French|Spanish|Danish.
+The gallery below the trees|La galerie sous les arbres|La galería bajo los árboles|Galleriet under træerne

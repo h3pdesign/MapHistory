@@ -1,0 +1,11 @@
+# French, Spanish and Danish for src/inventions/leo-diver.js: English|French|Spanish|Danish.
+Depth of the breast|Profondeur de la poitrine|Profundidad del pecho|Brystets dybde
+Water on the breast|Eau sur la poitrine|Agua sobre el pecho|Vand på brystet
+Breathing|Respiration|Respiración|Vejrtrækning
+Go down|Descendre|Bajar|Gå ned
+He breathes through tubes of cane that a float holds above the water. Send him deeper.|Il respire par des tubes de roseau qu’un flotteur maintient au-dessus de l’eau. Envoyez-le plus profond.|Respira por tubos de caña que un flotador sostiene sobre el agua. Mándalo más abajo.|Han trækker vejret gennem rør, som en flyder holder over vandet. Send ham dybere.
+The water presses on the breast, but the air in the tube does not press back. Nobody breathes in against this for long.|L’eau appuie sur la poitrine, mais l’air du tube n’appuie pas en retour. Personne n’inspire longtemps contre cela.|El agua aprieta el pecho, pero el aire del tubo no aprieta de vuelta. Nadie aguanta mucho respirando así.|Vandet trykker på brystet, men luften i røret trykker ikke igen. Ingen kan trække vejret længe mod det.
+Below about a metre no muscle can fill the lungs through a tube to the surface. Air must come at the pressure of the water, as pumps gave it to divers centuries later. He also drew a bag of air to carry along.|Au-dessous d’un mètre environ, aucun muscle ne peut remplir les poumons par un tube venant de la surface. L’air doit arriver à la pression de l’eau, comme les pompes le donnèrent aux scaphandriers des siècles plus tard. Il dessina aussi une outre d’air à emporter.|Por debajo de un metro, más o menos, ningún músculo puede llenar los pulmones por un tubo hasta la superficie. El aire ha de llegar a la presión del agua, como lo dieron las bombas a los buzos siglos después. También dibujó un odre de aire para llevar consigo.|Under omkring en meters dybde kan ingen muskel fylde lungerne gennem et rør til overfladen. Luften må komme med vandets tryk, sådan som pumper gav den til dykkere århundreder senere. Han tegnede også en luftsæk til at tage med.
+possible|possible|posible|muligt
+hardly|à peine|apenas|næppe
+impossible|impossible|imposible|umuligt

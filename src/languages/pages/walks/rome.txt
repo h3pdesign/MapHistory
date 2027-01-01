@@ -1,0 +1,2 @@
+# French, Spanish and Danish for src/walks/rome.js: English|French|Spanish|Danish.
+Basilica of Maxentius|Basilique de Maxence|Basílica de Majencio|Maxentius’ basilika

@@ -1,0 +1,21 @@
+# French, Spanish and Danish for src/engines/dynamo.js: English|French|Spanish|Danish.
+About the invention|À propos de l’invention|Sobre el invento|Om opfindelsen
+turns a minute|tours par minute|vueltas por minuto|omdrejninger i minuttet
+One|Une|Una|Én
+Turns a minute|Tours par minute|Vueltas por minuto|Omdrejninger i minuttet
+The machine stands still|La machine est à l’arrêt|La máquina está parada|Maskinen står stille
+Only a trace of magnetism|À peine une trace de magnétisme|Solo un rastro de magnetismo|Kun et spor af magnetisme
+The half rings change brushes|Les demi-anneaux changent de balai|Los medios anillos cambian de escobilla|De halve ringe skifter børster
+Current and magnet build each other up|Courant et aimant se renforcent l’un l’autre|Corriente e imán se refuerzan mutuamente|Strøm og magnet bygger hinanden op
+The coil drives current through the circuit|La bobine pousse le courant dans le circuit|La bobina impulsa corriente por el circuito|Spolen driver strøm gennem kredsen
+Voltage|Tension|Tensión|Spænding
+Current|Courant|Corriente|Strøm
+Magnetism|Magnétisme|Magnetismo|Magnetisme
+% of full|% du maximum|% del máximo|% af fuldt
+Power given out|Puissance fournie|Potencia entregada|Afgivet effekt
+start of turn|début du tour|inicio de la vuelta|omdrejningens begyndelse
+one full turn|un tour complet|una vuelta completa|én hel omdrejning
+Voltage made in the coil during one turn, after the commutator. It comes in two pulses and never changes sign. The dashed line is the turn before.|Tension produite dans la bobine pendant un tour, après le commutateur. Elle vient en deux impulsions et ne change jamais de signe. La ligne pointillée est le tour précédent.|Tensión creada en la bobina durante una vuelta, después del conmutador. Llega en dos pulsos y nunca cambia de signo. La línea discontinua es la vuelta anterior.|Spændingen i spolen under én omdrejning, efter strømvenderen. Den kommer i to stød og skifter aldrig fortegn. Den stiplede linje er omdrejningen før.
+Werner Siemens, Berlin, 1866. The machine makes its own magnetism. It opened the way to electric power on a large scale.|Werner Siemens, Berlin, 1866. La machine produit son propre magnétisme. Elle ouvrit la voie à l’électricité à grande échelle.|Werner Siemens, Berlín, 1866. La máquina crea su propio magnetismo. Abrió el camino a la energía eléctrica a gran escala.|Werner Siemens, Berlin, 1866. Maskinen laver sin egen magnetisme. Den åbnede vejen for elektrisk kraft i stor skala.
+Drawn for Orbiseum after the dynamo of 1868 in the Deutsches Museum: armature, commutator, field magnets, 1,000 turns a minute, 20 volts and 8 amperes come from there. Sizes inside the machine, the number of wires and the time it takes to build up are estimated. Water cooling of the magnets is left out. Voltage and current are calculated from a simple magnetisation curve.|Dessiné pour Orbiseum d’après la dynamo de 1868 du Deutsches Museum : l’induit, le commutateur, les électroaimants, 1 000 tours par minute, 20 volts et 8 ampères en viennent. Les dimensions intérieures, le nombre de fils et le temps d’amorçage sont estimés. Le refroidissement des aimants par eau est omis. Tension et courant sont calculés d’après une courbe d’aimantation simple.|Dibujado para Orbiseum según la dinamo de 1868 del Deutsches Museum: inducido, conmutador, imanes de campo, 1 000 vueltas por minuto, 20 voltios y 8 amperios vienen de ahí. Los tamaños interiores, el número de hilos y el tiempo que tarda en excitarse son estimados. Se omite la refrigeración por agua de los imanes. Tensión y corriente se calculan con una curva sencilla de imantación.|Tegnet til Orbiseum efter dynamoen fra 1868 i Deutsches Museum: Anker, strømvender, feltmagneter, 1.000 omdrejninger i minuttet, 20 volt og 8 ampere kommer derfra. Indre mål, antal tråde og opbygningstiden er anslået. Magneternes vandkøling er udeladt. Spænding og strøm er beregnet ud fra en enkel magnetiseringskurve.
+Deutsches Museum: dynamo machine|Deutsches Museum : machine dynamo|Deutsches Museum: la dinamo|Deutsches Museum: dynamomaskinen

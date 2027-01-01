@@ -1,0 +1,18 @@
+# French, Spanish and Danish for src/engines/rocket.js: English|French|Spanish|Danish.
+turns per minute|tours par minute|vueltas por minuto|omdrejninger i minuttet
+Power of the steam|Puissance de la vapeur|Potencia del vapor|Dampens effekt
+pressure of the air|pression de l’air|presión del aire|luftens tryk
+bar above the air|bars au-dessus de l’air|bares sobre el aire|bar over luften
+Pull|Couple|Par|Trækkraft
+Weight of the train|Poids du train|Peso del tren|Togets vægt
+Steam pushes the piston away from the wheel|La vapeur éloigne le piston de la roue|El vapor aleja el pistón de la rueda|Dampen skubber stemplet væk fra hjulet
+Steam pushes the piston towards the wheel|La vapeur pousse le piston vers la roue|El vapor empuja el pistón hacia la rueda|Dampen skubber stemplet mod hjulet
+The slide valve changes over|Le tiroir s’inverse|La corredera cambia|Glideren skifter
+Driving wheel|Roue motrice|Rueda motriz|Drivhjul
+Steam at the valve|Vapeur au tiroir|Vapor en la corredera|Damp ved glideren
+piston near the wheel|piston près de la roue|pistón cerca de la rueda|stemplet nær hjulet
+far end|bout opposé|extremo opuesto|fjerneste ende
+Pressure on one side of the piston during one turn. The faster the engine runs, the less steam gets through the narrow pipes, and the loop grows flat.|Pression d’un côté du piston pendant un tour. Plus la machine va vite, moins il passe de vapeur par les tuyaux étroits, et la boucle s’aplatit.|Presión en un lado del pistón durante una vuelta. Cuanto más corre la máquina, menos vapor pasa por los tubos estrechos, y el lazo se aplana.|Trykket på den ene side af stemplet under én omdrejning. Jo hurtigere maskinen løber, desto mindre damp slipper gennem de snævre rør, og sløjfen bliver flad.
+Robert Stephenson and Company, Newcastle, 1829. The locomotive that showed how a steam railway could work.|Robert Stephenson and Company, Newcastle, 1829. La locomotive qui montra comment pouvait marcher un chemin de fer à vapeur.|Robert Stephenson and Company, Newcastle, 1829. La locomotora que mostró cómo podía funcionar un ferrocarril de vapor.|Robert Stephenson and Company, Newcastle, 1829. Lokomotivet, der viste, hvordan en dampjernbane kunne fungere.
+Drawn for Orbiseum after an engraving in R. H. Thurston, A History of the Growth of the Steam-Engine. Cylinders, wheels, tubes, pressure and weight are those given by the sources below. Other sizes are estimated. Slide valve and firebox are simplified, and one cylinder of two is seen. Pull, speed and power are calculated, not measured.|Dessiné pour Orbiseum d’après une gravure de R. H. Thurston, A History of the Growth of the Steam-Engine. Cylindres, roues, tubes, pression et poids sont ceux des sources ci-dessous. D’autres dimensions sont estimées. Tiroir et foyer sont simplifiés, et l’on voit un cylindre sur deux. Traction, vitesse et puissance sont calculées, non mesurées.|Dibujado para Orbiseum según un grabado de R. H. Thurston, A History of the Growth of the Steam-Engine. Cilindros, ruedas, tubos, presión y peso son los de las fuentes de abajo. Otros tamaños son estimados. Corredera y hogar están simplificados, y se ve un cilindro de los dos. Tracción, velocidad y potencia están calculadas, no medidas.|Tegnet til Orbiseum efter et stik i R. H. Thurston, A History of the Growth of the Steam-Engine. Cylindre, hjul, rør, tryk og vægt er dem, kilderne nedenfor angiver. Andre mål er anslået. Glider og fyrkasse er forenklet, og man ser én cylinder af to. Træk, fart og effekt er beregnet, ikke målt.
+Engraving of the Rocket|Gravure de la Rocket|Grabado de la Rocket|Stik af Rocket

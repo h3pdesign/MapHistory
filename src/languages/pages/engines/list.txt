@@ -1,0 +1,10 @@
+# French, Spanish and Danish for src/engines/list.js: English|French|Spanish|Danish.
+Singer’s sewing machine at work|La machine à coudre de Singer au travail|La máquina de coser de Singer en marcha|Singers symaskine i arbejde
+Otis’s safety elevator at work|L’ascenseur de sécurité d’Otis au travail|El ascensor de seguridad de Otis en marcha|Otis’ sikkerhedselevator i arbejde
+Bessemer’s converter at work|Le convertisseur de Bessemer au travail|El convertidor de Bessemer en marcha|Bessemers konverter i arbejde
+Siemens’s dynamo at work|La dynamo de Siemens au travail|La dinamo de Siemens en marcha|Siemens’ dynamo i arbejde
+Parsons’s turbine at work|La turbine de Parsons au travail|La turbina de Parsons en marcha|Parsons’ turbine i arbejde
+Benz’s engine at work|Le moteur de Benz au travail|El motor de Benz en marcha|Benz’ motor i arbejde
+Tesla’s motor at work|Le moteur de Tesla au travail|El motor de Tesla en marcha|Teslas motor i arbejde
+Diesel’s engine at work|Le moteur de Diesel au travail|El motor de Diesel en marcha|Diesels motor i arbejde
+Whittle’s jet engine at work|Le réacteur de Whittle au travail|El reactor de Whittle en marcha|Whittles jetmotor i arbejde

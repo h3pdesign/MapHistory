@@ -1,0 +1,35 @@
+# French, Spanish and Danish for src/biology/bodyWing.js: English|French|Spanish|Danish.
+penis|pénis|pene|penis
+The model could not be opened.|Le modèle n’a pas pu être ouvert.|No se pudo abrir el modelo.|Modellen kunne ikke åbnes.
+How people learned this|Comment on l’a appris|Cómo se llegó a saberlo|Sådan fandt man ud af det
+The body is being opened …|Le corps s’ouvre …|Abriendo el cuerpo …|Kroppen åbnes …
+Body|Corps|Cuerpo|Krop
+Front view|Vue de face|Vista frontal|Set forfra
+Slice position|Position de la coupe|Posición del corte|Snittets placering
+Sections, movement & colour|Coupes, mouvement et couleur|Cortes, movimiento y color|Snit, bevægelse og farve
+Colour|Couleur|Color|Farve
+Function|Fonction|Función|Funktion
+Elbow|Coude|Codo|Albue
+Knee|Genou|Rodilla|Knæ
+Motion and timing are schematic. Sections show the visible surfaces at the selected cut.|Mouvements et durées sont schématiques. Les coupes montrent les surfaces visibles à l’endroit choisi.|El movimiento y los tiempos son esquemáticos. Los cortes muestran las superficies visibles en el corte elegido.|Bevægelse og timing er skematiske. Snit viser de synlige flader ved det valgte sted.
+Look inside|Regarder à l’intérieur|Mirar dentro|Se indenfor
+Switch the layers on and off, turn the body, and tap a part to learn what it does. The heart beats and the lungs breathe.|Affichez ou masquez les couches, tournez le corps et touchez une partie pour savoir à quoi elle sert. Le cœur bat et les poumons respirent.|Muestra u oculta las capas, gira el cuerpo y toca una parte para saber qué hace. El corazón late y los pulmones respiran.|Slå lagene til og fra, drej kroppen, og tryk på en del for at se, hvad den gør. Hjertet slår, og lungerne ånder.
+Back to the first view|Revenir à la première vue|Volver a la primera vista|Tilbage til første visning
+Eight parts of the body at work. Take the golden knob, or watch.|Huit parties du corps au travail. Prenez le bouton doré, ou regardez.|Ocho partes del cuerpo en acción. Toma el mando dorado, o mira.|Otte dele af kroppen på arbejde. Tag den gyldne knap, eller se til.
+Skin, cut open|La peau, en coupe|La piel, abierta|Huden, skåret op
+What lies in a few millimetres of skin. Turn the block and tap a number.|Ce qu’il y a dans quelques millimètres de peau. Tournez le bloc et touchez un numéro.|Lo que hay en unos milímetros de piel. Gira el bloque y toca un número.|Hvad der ligger i nogle få millimeter hud. Drej blokken, og tryk på et tal.
+Shaped by hand. Source: |Modelé à la main. Source : |Modelado a mano. Fuente: |Formet i hånden. Kilde: 
+Model: |Modèle : |Modelo: |Model: 
+. The shapes were measured from scans of an adult man, then simplified and coloured here. The woman, her organs and the penis were shaped by hand after textbooks. Every body differs a little. This is no medical advice.|. Les formes ont été mesurées sur les images en coupe d’un homme adulte, puis simplifiées et colorées ici. La femme, ses organes et le pénis ont été modelés à la main d’après des manuels. Chaque corps diffère un peu. Ceci n’est pas un avis médical.|. Las formas se midieron en escáneres de un hombre adulto y aquí se simplificaron y colorearon. La mujer, sus órganos y el pene se modelaron a mano según libros de texto. Cada cuerpo es algo distinto. Esto no es un consejo médico.|. Formerne er målt ud fra scanninger af en voksen mand og derefter forenklet og farvelagt her. Kvinden, hendes organer og penis er formet i hånden efter lærebøger. Hver krop er lidt anderledes. Dette er ikke lægelig rådgivning.
+Model of the human body|Modèle du corps humain|Modelo del cuerpo humano|Model af menneskekroppen
+The model could not be opened. Please try again later.|Le modèle n’a pas pu être ouvert. Réessayez plus tard.|No se pudo abrir el modelo. Inténtalo más tarde.|Modellen kunne ikke åbnes. Prøv igen senere.
+rest|repos|reposo|hvile
+Alcmaeon finds thought in the brain|Alcméon situe la pensée dans le cerveau|Alcmeón sitúa el pensamiento en el cerebro|Alkmaion finder tanken i hjernen
+Erasistratus finds the valves of the heart|Érasistrate découvre les valves du cœur|Erasístrato halla las válvulas del corazón|Erasistratos finder hjertets klapper
+Ibn al-Nafis finds the path of blood through the lungs|Ibn al-Nafis découvre le passage du sang par les poumons|Ibn al-Nafis halla el camino de la sangre por los pulmones|Ibn al-Nafis finder blodets vej gennem lungerne
+Harvey describes blood circulation|Harvey décrit la circulation du sang|Harvey describe la circulación de la sangre|Harvey beskriver blodets kredsløb
+Malpighi sees the finest blood vessels|Malpighi voit les vaisseaux sanguins les plus fins|Malpighi ve los vasos sanguíneos más finos|Malpighi ser de fineste blodkar
+Cajal draws the cells of the brain|Cajal dessine les cellules du cerveau|Cajal dibuja las células del cerebro|Cajal tegner hjernens celler
+Röntgen discovers X-rays|Röntgen découvre les rayons X|Röntgen descubre los rayos X|Röntgen opdager røntgenstrålerne
+Blood groups|Les groupes sanguins|Los grupos sanguíneos|Blodtyperne
+A heart beats in another body|Un cœur bat dans un autre corps|Un corazón late en otro cuerpo|Et hjerte slår i en anden krop

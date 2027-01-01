@@ -1,0 +1,13 @@
+# French, Spanish and Danish for src/inventions/teslaboat.js: English|French|Spanish|Danish.
+Let it sail|Le laisser naviguer|Hacerlo navegar|Lad den sejle
+straight on|tout droit|recto|ligeud
+to the left|vers la gauche|a la izquierda|til venstre
+to the right|vers la droite|a la derecha|til højre
+Rudder|Gouvernail|Timón|Ror
+Signals sent|Signaux envoyés|Señales enviadas|Sendte signaler
+Every signal is the same. In the boat it lets a small switch move on by one step, and the step decides what the rudder does. In 1898 some onlookers believed that Tesla steered with his thoughts.|Tous les signaux sont pareils. Dans le bateau, chacun fait avancer un petit commutateur d’un cran, et le cran décide de ce que fait le gouvernail. En 1898, des spectateurs crurent que Tesla dirigeait par la pensée.|Todas las señales son iguales. En el barco cada una hace avanzar un paso un pequeño conmutador, y el paso decide qué hace el timón. En 1898 algunos espectadores creyeron que Tesla lo guiaba con el pensamiento.|Alle signaler er ens. I båden får hvert signal en lille omskifter til at rykke ét trin, og trinnet afgør, hvad roret gør. I 1898 troede nogle tilskuere, at Tesla styrede med sine tanker.
+Send a signal|Envoyer un signal|Enviar una señal|Send et signal
+Stop the propeller|Arrêter l’hélice|Parar la hélice|Stands skruen
+Start the propeller|Lancer l’hélice|Arrancar la hélice|Start skruen
+Lamps|Lampes|Lámparas|Lamper
+Start the propeller, then steer with signals and keep the boat off the rim.|Lancez l’hélice, puis dirigez par signaux et tenez le bateau loin du bord.|Arranca la hélice, luego guía con señales y mantén el barco lejos del borde.|Start skruen, styr så med signaler, og hold båden fri af kanten.

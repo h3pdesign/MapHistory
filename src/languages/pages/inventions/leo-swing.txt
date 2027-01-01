@@ -1,0 +1,8 @@
+# French, Spanish and Danish for src/inventions/leo-swing.js: English|French|Spanish|Danish.
+Turned|Tourné|Girado|Drejet
+Counterweight|Contrepoids|Contrapeso|Modvægt
+Turn the winches|Tourner les treuils|Girar los tornos|Drej spillene
+Too light at the back: the free end hangs down and the bridge jams. Put the stones back.|Trop léger à l’arrière : le bout libre pend et le pont se coince. Remettez les pierres.|Demasiado ligero por detrás: el extremo libre cuelga y el puente se atasca. Vuelve a poner las piedras.|For let bagtil: Den frie ende hænger ned, og broen sidder fast. Læg stenene tilbage.
+The river is free for ships. An enemy on the far bank finds no bridge.|La rivière est libre pour les navires. Un ennemi sur l’autre rive ne trouve pas de pont.|El río queda libre para los barcos. Un enemigo en la otra orilla no encuentra puente.|Floden er fri for skibe. En fjende på den anden bred finder ingen bro.
+One end rests on a pivot, the box of stones holds the other in balance. Two winches turn the whole bridge.|Un bout repose sur un pivot, la caisse de pierres tient l’autre en équilibre. Deux treuils font tourner tout le pont.|Un extremo descansa en un pivote, la caja de piedras mantiene el otro en equilibrio. Dos tornos giran el puente entero.|Den ene ende hviler på en tap, kassen med sten holder den anden i balance. To spil drejer hele broen.
+Stones in the box|Pierres dans la boîte|Piedras en la caja|Sten i kassen

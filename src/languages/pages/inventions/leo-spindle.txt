@@ -1,0 +1,10 @@
+# French, Spanish and Danish for src/inventions/leo-spindle.js: English|French|Spanish|Danish.
+Turn the wheel|Tourner la roue|Girar la rueda|Drej hjulet
+Flyer|Ailette|Volante|Vinge
+Bobbin|Bobine|Carrete|Spole
+Thread|Fil|Hilo|Tråd
+Turn the wheel. It twists the thread and winds it up in one go, with no stop between.|Tournez la roue. Elle tord le fil et l’enroule d’un même mouvement, sans arrêt entre les deux.|Gira la rueda. Tuerce el hilo y lo enrolla de una vez, sin parar en medio.|Drej hjulet. Det snor tråden og vinder den op i ét træk uden stop imellem.
+The flyer runs faster than the bobbin and so lays the thread around it. The bobbin slides to and fro and fills evenly. On ordinary spinning wheels one had to stop and move the thread by hand.|L’ailette tourne plus vite que la bobine et pose ainsi le fil autour d’elle. La bobine va et vient et se remplit régulièrement. Sur les rouets ordinaires, il fallait s’arrêter et déplacer le fil à la main.|El volante gira más deprisa que el carrete y así enrolla el hilo en él. El carrete va y viene y se llena por igual. En las ruecas corrientes había que parar y mover el hilo a mano.|Vingen løber hurtigere end spolen og lægger dermed tråden om den. Spolen glider frem og tilbage og fyldes jævnt. På almindelige rokke måtte man standse og flytte tråden med hånden.
+ a minute| par minute| por minuto| i minuttet
+at rest|à l’arrêt|en reposo|i hvile
+ turns a minute| tours par minute| vueltas por minuto| omdrejninger i minuttet

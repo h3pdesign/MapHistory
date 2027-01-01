@@ -1,0 +1,9 @@
+# French, Spanish and Danish for src/inventions/leo-paddles.js: English|French|Spanish|Danish.
+Boat|Bateau|Barco|Båd
+Paddles|Aubes|Paletas|Skovle
+One man drives the boat with his feet, and his hands stay free for the helm. Set the pace.|Un homme fait avancer le bateau avec les pieds, et ses mains restent libres pour la barre. Réglez la cadence.|Un hombre mueve el barco con los pies, y las manos le quedan libres para el timón. Marca el ritmo.|Én mand driver båden med fødderne, og hænderne er frie til roret. Bestem takten.
+Step on the treadles|Appuyer sur les pédales|Pisar los pedales|Træd på pedalerne
+ steps a minute| pas par minute| pasos por minuto| trin i minuttet
+The large toothed wheel turns the small one more than twice as fast. Paddles push without a stroke back through the air, as an oar needs it. Steamers used the same wheels 300 years later.|La grande roue dentée fait tourner la petite plus de deux fois plus vite. Les aubes poussent sans retour à vide dans l’air, contrairement à une rame. Les vapeurs employèrent les mêmes roues 300 ans plus tard.|La rueda dentada grande hace girar la pequeña más del doble de deprisa. Las paletas empujan sin volver por el aire, como tiene que hacer un remo. Los vapores usaron las mismas ruedas 300 años después.|Det store tandhjul drejer det lille mere end dobbelt så hurtigt. Skovle skubber uden et slag tilbage gennem luften, som en åre kræver det. Dampskibe brugte de samme hjul 300 år senere.
+ a minute| par minute| por minuto| i minuttet
+at rest|à l’arrêt|en reposo|i hvile

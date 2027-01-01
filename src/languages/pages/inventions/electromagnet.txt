@@ -1,0 +1,12 @@
+# French, Spanish and Danish for src/inventions/electromagnet.js: English|French|Spanish|Danish.
+Lift and let go|Soulever et lâcher|Levantar y soltar|Løft og slip
+It can hold|Il peut porter|Puede sostener|Den kan holde
+Hanging on it|Poids suspendu|Peso colgado|Hænger på den
+Without current the iron lets go at once. That is what a steel magnet cannot do, and it makes telegraphs, bells and cranes possible.|Sans courant, le fer lâche aussitôt. Un aimant d’acier ne sait pas le faire, et c’est ce qui rend possibles télégraphes, sonnettes et grues.|Sin corriente el hierro suelta al instante. Eso no lo puede hacer un imán de acero, y hace posibles telégrafos, timbres y grúas.|Uden strøm slipper jernet straks. Det kan en stålmagnet ikke, og det gør telegrafer, klokker og kraner mulige.
+Eighteen loose turns of bare wire round varnished iron are enough to carry about twenty times its own weight. In 1831 Joseph Henry wound insulated wire in many layers, and his magnet for Yale held 936 kilograms.|Dix-huit tours lâches de fil nu autour d’un fer verni suffisent à porter environ vingt fois son propre poids. En 1831, Joseph Henry enroula du fil isolé en plusieurs couches, et son aimant pour Yale porta 936 kilogrammes.|Dieciocho vueltas sueltas de hilo desnudo sobre hierro barnizado bastan para llevar unas veinte veces su propio peso. En 1831 Joseph Henry enrolló hilo aislado en muchas capas, y su imán para Yale sostuvo 936 kilos.|Atten løse vindinger af bar tråd om lakeret jern er nok til at bære omkring tyve gange dets egen vægt. I 1831 viklede Joseph Henry isoleret tråd i mange lag, og hans magnet til Yale bar 936 kilo.
+Too heavy for this current. Take a weight off or give more current, then lift the keeper again.|Trop lourd pour ce courant. Retirez un poids ou donnez plus de courant, puis remontez l’armature.|Demasiado peso para esta corriente. Quita una pesa o da más corriente, y vuelve a subir la armadura.|For tungt til denne strøm. Tag et lod af, eller giv mere strøm, og løft så ankeret igen.
+Break the current|Couper le courant|Cortar la corriente|Afbryd strømmen
+Close the circuit|Fermer le circuit|Cerrar el circuito|Slut kredsen
+Lift the keeper|Remonter l’armature|Subir la armadura|Løft ankeret
+Current|Courant|Corriente|Strøm
+Weights|Poids|Pesas|Lodder

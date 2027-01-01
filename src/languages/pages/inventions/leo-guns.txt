@@ -1,0 +1,11 @@
+# French, Spanish and Danish for src/inventions/leo-guns.js: English|French|Spanish|Danish.
+Fire|Feu|Fuego|Ild
+Load again|Recharger|Cargar de nuevo|Lad igen
+Barrels loaded|Tubes chargés|Tubos cargados|Ladte løb
+Fan|Éventail|Abanico|Vifte
+Raise the barrels|Relever les tubes|Levantar los tubos|Hæv løbene
+Together|Ensemble|Juntos|Samlet
+One by one|Un par un|Uno a uno|Ét ad gangen
+Ten light barrels lie side by side and spread like a fan. Set the height with the screw, then fire.|Dix tubes légers sont posés côte à côte et s’ouvrent en éventail. Réglez la hauteur avec la vis, puis tirez.|Diez tubos ligeros están uno junto a otro y se abren como un abanico. Ajusta la altura con el tornillo y dispara.|Ti lette løb ligger side om side og spreder sig som en vifte. Indstil højden med skruen, og skyd så.
+Instead of one heavy ball that has to hit, ten small ones cover a broad front. Loading all ten again takes long, so he also drew guns with three rows of barrels that turn.|Au lieu d’un lourd boulet qui doit toucher, dix petits couvrent un large front. Recharger les dix prend du temps, aussi dessina-t-il également des canons à trois rangées de tubes tournantes.|En lugar de una bala pesada que tiene que acertar, diez pequeñas cubren un frente ancho. Recargar las diez lleva tiempo, así que también dibujó cañones con tres filas de tubos que giran.|I stedet for én tung kugle, der skal ramme, dækker ti små en bred front. At lade alle ti igen tager tid, så han tegnede også kanoner med tre rækker løb, der drejer.
+ of | sur | de | af 

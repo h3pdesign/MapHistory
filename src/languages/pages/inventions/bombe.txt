@@ -1,0 +1,16 @@
+# French, Spanish and Danish for src/inventions/bombe.js: English|French|Spanish|Danish.
+Search for the setting|Chercher le réglage|Buscar el ajuste|Søg efter indstillingen
+Tried|Essayé|Probado|Prøvet
+Position|Position|Posición|Stilling
+What the guess tells|Ce que dit la supposition|Lo que dice la suposición|Hvad gættet fortæller
+Start the search|Lancer la recherche|Empezar la búsqueda|Start søgningen
+Heard on the radio: {}. One guesses that it begins with {}. Each pair of letters links two letters of the picture, and the machine looks for a position in which all links fit.|Entendu à la radio : {}. On suppose que le message commence par {}. Chaque paire de lettres relie deux lettres du schéma, et la machine cherche une position où tous les liens concordent.|Oído por radio: {}. Se supone que empieza por {}. Cada par de letras une dos letras del dibujo, y la máquina busca una posición en la que encajen todos los enlaces.|Hørt i radioen: {}. Man gætter på, at det begynder med {}. Hvert bogstavpar forbinder to bogstaver i billedet, og maskinen leder efter en stilling, hvor alle led passer.
+Next message|Message suivant|Mensaje siguiente|Næste besked
+Stop at {}! Typed into an Enigma with the {} cables found so far, the message reads: {}. The gaps show which cables are missing. With all ten: {}.|Arrêt à {} ! Tapé sur une Enigma avec les {} câbles trouvés jusqu’ici, le message donne : {}. Les lacunes montrent quels câbles manquent. Avec les dix : {}.|¡Parada en {}! Tecleado en una Enigma con los {} cables hallados hasta ahora, el mensaje dice: {}. Los huecos muestran qué cables faltan. Con los diez: {}.|Stop ved {}! Tastet ind i en Enigma med de {} kabler, der er fundet indtil nu, lyder beskeden: {}. Hullerne viser, hvilke kabler der mangler. Med alle ti: {}.
+Stop at {}, but the test gives only {}. A false alarm, the search goes on.|Arrêt à {}, mais l’essai ne donne que {}. Fausse alerte, la recherche continue.|Parada en {}, pero la prueba solo da {}. Falsa alarma, la búsqueda sigue.|Stop ved {}, men prøven giver kun {}. Falsk alarm, søgningen fortsætter.
+Guessed word|Mot supposé|Palabra supuesta|Gættet ord
+ positions a second| positions par seconde| posiciones por segundo| stillinger i sekundet
+Another message|Un autre message|Otro mensaje|En anden besked
+All positions tried without success. The guess was wrong.|Toutes les positions essayées sans succès. La supposition était fausse.|Todas las posiciones probadas sin éxito. La suposición era falsa.|Alle stillinger prøvet uden held. Gættet var forkert.
+Stop|Arrêter|Parar|Stop
+ of | sur | de | af 

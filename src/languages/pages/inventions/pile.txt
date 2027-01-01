@@ -1,0 +1,10 @@
+# French, Spanish and Danish for src/inventions/pile.js: English|French|Spanish|Danish.
+Tension, about|Tension, environ|Tensión, aprox.|Spænding, omkring
+Pairs of discs|Paires de disques|Pares de discos|Par af skiver
+The circuit is open. The tension is there, but nothing flows.|Le circuit est ouvert. La tension est là, mais rien ne circule.|El circuito está abierto. Hay tensión, pero no fluye nada.|Kredsen er åben. Spændingen er der, men intet løber.
+Too little to split water. A wet tongue at the wires would feel a prickle.|Trop peu pour décomposer l’eau. Une langue humide sur les fils sentirait un picotement.|Demasiado poco para descomponer el agua. Una lengua húmeda en los hilos notaría un cosquilleo.|For lidt til at spalte vand. En våd tunge ved ledningerne ville mærke en prikken.
+Bubbles rise: the current takes water apart into hydrogen and oxygen. Nicholson and Carlisle saw this a few weeks after Volta’s letter.|Des bulles montent : le courant décompose l’eau en hydrogène et oxygène. Nicholson et Carlisle le virent quelques semaines après la lettre de Volta.|Suben burbujas: la corriente separa el agua en hidrógeno y oxígeno. Nicholson y Carlisle lo vieron pocas semanas después de la carta de Volta.|Bobler stiger op: Strømmen spalter vand i brint og ilt. Nicholson og Carlisle så det få uger efter Voltas brev.
+With so many pairs Volta felt a blow in his fingers when he put a hand into each cup.|Avec autant de paires, Volta sentait une secousse dans les doigts quand il mettait une main dans chaque coupe.|Con tantos pares Volta sentía un golpe en los dedos cuando metía una mano en cada copa.|Med så mange par mærkede Volta et stød i fingrene, når han stak en hånd i hvert bæger.
+Lead the wire to pair|Amener le fil à la paire|Llevar el hilo al par|Før ledningen til par
+Lift the wire out|Sortir le fil|Sacar el hilo|Løft ledningen op
+Dip the wire in|Plonger le fil|Meter el hilo|Dyp ledningen

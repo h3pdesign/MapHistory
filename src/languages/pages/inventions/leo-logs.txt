@@ -1,0 +1,10 @@
+# French, Spanish and Danish for src/inventions/leo-logs.js: English|French|Spanish|Danish.
+Logs laid|Rondins posés|Troncos colocados|Lagte stammer
+Nails and ropes|Clous et cordes|Clavos y cuerdas|Søm og reb
+Lay the logs|Poser les rondins|Colocar los troncos|Læg stammerne
+Build the bridge|Construire le pont|Construir el puente|Byg broen
+Send soldiers across|Faire passer des soldats|Hacer cruzar soldados|Send soldater over
+Their weight presses the logs more firmly together. That is why it needs no nail, no rope and no peg.|Leur poids serre les rondins plus fort encore. C’est pourquoi il n’y a besoin ni de clou, ni de corde, ni de cheville.|Su peso aprieta aún más los troncos. Por eso no hace falta ni clavo, ni cuerda, ni clavija.|Deres vægt presser stammerne fastere sammen. Derfor behøver den hverken søm, reb eller pløk.
+Each long log lies on two cross logs and passes below the one between. All hold each other. Send soldiers across.|Chaque long rondin repose sur deux traverses et passe sous celle du milieu. Tous se tiennent entre eux. Faites passer des soldats.|Cada tronco largo descansa en dos travesaños y pasa por debajo del de en medio. Todos se sostienen entre sí. Haz cruzar soldados.|Hver lang stamme ligger på to tværstammer og går under den imellem. Alle holder hinanden. Send soldater over.
+Logs that two men can carry, cut in the nearest wood. Lay them one by one.|Des rondins que deux hommes peuvent porter, coupés dans le bois le plus proche. Posez-les un à un.|Troncos que dos hombres pueden llevar, cortados en el bosque más cercano. Colócalos uno a uno.|Stammer, som to mand kan bære, fældet i den nærmeste skov. Læg dem én efter én.
+ of | sur | de | af 

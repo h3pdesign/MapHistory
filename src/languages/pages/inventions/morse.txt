@@ -1,0 +1,12 @@
+# French, Spanish and Danish for src/inventions/morse.js: English|French|Spanish|Danish.
+Send a message|Envoyer un message|Enviar un mensaje|Send en besked
+On the tape|Sur la bande|En la cinta|På strimlen
+Received|Reçu|Recibido|Modtaget
+Short is a dot, long is a dash. Wait a moment after each letter: SOS is three short, three long, three short.|Court est un point, long est un trait. Attendez un instant après chaque lettre : SOS, c’est trois courts, trois longs, trois courts.|Corto es un punto, largo es una raya. Espera un momento tras cada letra: SOS son tres cortos, tres largos, tres cortos.|Kort er en prik, lang er en streg. Vent et øjeblik efter hvert bogstav: SOS er tre korte, tre lange, tre korte.
+Send|Envoyer|Enviar|Send
+Each press closes the circuit. In the receiver a magnet pulls down its arm, and the point marks the moving paper.|Chaque pression ferme le circuit. Dans le récepteur, un aimant attire son bras, et la pointe marque le papier qui défile.|Cada pulsación cierra el circuito. En el receptor un imán baja su brazo, y la punta marca el papel que avanza.|Hvert tryk slutter kredsen. I modtageren trækker en magnet sin arm ned, og spidsen mærker papiret, der løber forbi.
+Your message|Votre message|Tu mensaje|Din besked
+Press the key|Appuyer sur la clé|Pulsar la llave|Tryk på nøglen
+Send a message, or hold the key yourself.|Envoyez un message, ou maniez la clé vous-même.|Envía un mensaje o maneja tú la llave.|Send en besked, eller brug selv nøglen.
+Send again|Renvoyer|Enviar otra vez|Send igen
+Stop|Arrêter|Parar|Stop

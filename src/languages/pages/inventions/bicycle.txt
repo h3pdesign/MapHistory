@@ -1,0 +1,6 @@
+# French, Spanish and Danish for src/inventions/bicycle.js: English|French|Spanish|Danish.
+Ride|Rouler|Montar|Kør
+With one turn of the pedals|Avec un tour de pédales|Con una vuelta de pedales|Med én omdrejning af pedalerne
+Pedal|Pédaler|Pedalear|Træd
+ a minute| par minute| por minuto| i minuttet
+The chain turns the small wheel twice for each turn of the pedals. So the wheels can be low, and both feet reach the ground.|La chaîne fait tourner la petite roue deux fois à chaque tour de pédales. Les roues peuvent donc être basses, et les deux pieds touchent le sol.|La cadena hace girar la rueda pequeña dos veces por cada vuelta de pedales. Así las ruedas pueden ser bajas, y los dos pies llegan al suelo.|Kæden drejer det lille hjul to gange for hver omdrejning af pedalerne. Så kan hjulene være lave, og begge fødder når jorden.

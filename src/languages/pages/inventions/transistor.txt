@@ -1,0 +1,17 @@
+# French, Spanish and Danish for src/inventions/transistor.js: English|French|Spanish|Danish.
+Stronger|Plus fort|Más fuerte|Stærkere
+Charges that arrive|Charges qui arrivent|Cargas que llegan|Ladninger, der når frem
+In and out|Entrée et sortie|Entrada y salida|Ind og ud
+weaker than before|plus faible qu’avant|más débil que antes|svagere end før
+Without the battery at the right contact nothing is made stronger. The power comes from there, the weak current only steers it.|Sans la batterie au contact droit, rien n’est amplifié. C’est de là que vient la puissance, le faible courant ne fait que la commander.|Sin la batería en el contacto derecho nada se amplifica. La potencia viene de ahí, la corriente débil solo la gobierna.|Uden batteriet ved den højre kontakt bliver intet forstærket. Kraften kommer derfra, den svage strøm styrer den kun.
+Too far apart: the charges are lost in the crystal before they reach the other contact.|Trop éloignés : les charges se perdent dans le cristal avant d’atteindre l’autre contact.|Demasiado lejos: las cargas se pierden en el cristal antes de llegar al otro contacto.|For langt fra hinanden: Ladningerne går tabt i krystallen, før de når den anden kontakt.
+Too close: the foil touches, and both currents run together.|Trop près : les feuilles se touchent et les deux courants se confondent.|Demasiado cerca: las láminas se tocan y las dos corrientes se juntan.|For tæt: Folierne rører hinanden, og de to strømme løber sammen.
+On 23 December 1947 Brattain and Bardeen spoke into this crystal, and the voice came out about 18 times as strong. The trick was the narrow gap: Brattain slit the gold foil with a razor blade.|Le 23 décembre 1947, Brattain et Bardeen parlèrent dans ce cristal, et la voix en sortit environ 18 fois plus forte. L’astuce était l’étroit intervalle : Brattain avait fendu la feuille d’or avec une lame de rasoir.|El 23 de diciembre de 1947 Brattain y Bardeen hablaron a este cristal, y la voz salió unas 18 veces más fuerte. El truco era la estrecha separación: Brattain cortó la lámina de oro con una hoja de afeitar.|Den 23. december 1947 talte Brattain og Bardeen ind i denne krystal, og stemmen kom ud omkring 18 gange så stærk. Tricket var den smalle spalte: Brattain skar guldfoliet over med et barberblad.
+Tone at the left contact|Son au contact gauche|Tono en el contacto izquierdo|Tone ved den venstre kontakt
+Gap between the contacts|Écart entre les contacts|Separación entre los contactos|Afstand mellem kontakterne
+Listen before|Écouter avant|Escuchar antes|Lyt før
+Listen behind|Écouter après|Escuchar después|Lyt efter
+Send a tone|Envoyer un son|Enviar un tono|Send en tone
+Battery off|Batterie débranchée|Batería apagada|Batteri fra
+Battery on|Batterie branchée|Batería encendida|Batteri til
+out|éteint|apagado|slukket

@@ -1,0 +1,20 @@
+# French, Spanish and Danish for src/engines/motor.js: English|French|Spanish|Danish.
+About the invention|À propos de l’invention|Sobre el invento|Om opfindelsen
+turns a minute|tours par minute|vueltas por minuto|omdrejninger i minuttet
+Power|Puissance|Potencia|Effekt
+Turn the field by hand|Tourner le champ à la main|Girar el campo a mano|Drej feltet med hånden
+Load on the shaft|Charge sur l’arbre|Carga en el eje|Belastning på akslen
+Too much load: the rotor stands still|Trop de charge : le rotor est immobile|Demasiada carga: el rotor está parado|For stor last: Rotoren står stille
+The rotor picks up speed|Le rotor prend de la vitesse|El rotor gana velocidad|Rotoren får fart på
+Too much load: the rotor slows down|Trop de charge : le rotor ralentit|Demasiada carga: el rotor se frena|For stor last: Rotoren sagtner farten
+The field turns and pulls the rotor along|Le champ tourne et entraîne le rotor|El campo gira y arrastra el rotor|Feltet drejer og trækker rotoren med
+Field|Champ|Campo|Felt
+Slip|Glissement|Deslizamiento|Slip
+Pull|Couple|Par|Trækkraft
+% of normal|% du normal|% de lo normal|% af normalt
+one round|un tour|una vuelta|én omgang
+Strength of the first current during one round of the field. It flows to and fro.|Intensité du premier courant pendant un tour du champ. Il va et vient.|Intensidad de la primera corriente durante una vuelta del campo. Fluye de un lado a otro.|Den første strøms styrke under én omgang af feltet. Den løber frem og tilbage.
+Nikola Tesla, New York, patents of 1 May 1888. Westinghouse built the motors.|Nikola Tesla, New York, brevets du 1er mai 1888. Westinghouse construisit les moteurs.|Nikola Tesla, Nueva York, patentes del 1 de mayo de 1888. Westinghouse construyó los motores.|Nikola Tesla, New York, patenter af 1. maj 1888. Westinghouse byggede motorerne.
+Drawn for Orbiseum. The ring of thin sheets, four coils joined in pairs, two currents a quarter apart and the closed copper conductors on the rotor follow Tesla’s patents 381,968 and 382,279. The shape of the poles, twelve bars, 60 cycles a second and half a horsepower are assumed. Slip and pull are calculated with the usual formula for such motors, and the speed settles faster than it would. The arrows show only the direction of the field.|Dessiné pour Orbiseum. L’anneau de tôles minces, quatre bobines couplées par deux, deux courants décalés d’un quart et les conducteurs de cuivre fermés du rotor suivent les brevets 381 968 et 382 279 de Tesla. La forme des pôles, douze barres, 60 périodes par seconde et un demi-cheval sont supposés. Glissement et couple sont calculés par la formule habituelle de ces moteurs, et la vitesse se stabilise plus vite qu’en réalité. Les flèches ne montrent que la direction du champ.|Dibujado para Orbiseum. El anillo de chapas finas, cuatro bobinas unidas por pares, dos corrientes desfasadas un cuarto y los conductores cerrados de cobre del rotor siguen las patentes 381 968 y 382 279 de Tesla. La forma de los polos, doce barras, 60 ciclos por segundo y medio caballo son supuestos. Deslizamiento y par se calculan con la fórmula habitual de estos motores, y la velocidad se estabiliza más deprisa de lo real. Las flechas muestran solo la dirección del campo.|Tegnet til Orbiseum. Ringen af tynde plader, fire spoler forbundet parvis, to strømme en kvart forskudt og de lukkede kobberledere på rotoren følger Teslas patenter 381.968 og 382.279. Polernes form, tolv stænger, 60 perioder i sekundet og en halv hestekraft er antaget. Slip og trækkraft er beregnet med den sædvanlige formel for sådanne motorer, og farten falder hurtigere til ro, end den ville. Pilene viser kun feltets retning.
+US patent 381,968|Brevet américain 381 968|Patente de EE. UU. 381 968|Amerikansk patent 381.968
+US patent 382,279|Brevet américain 382 279|Patente de EE. UU. 382 279|Amerikansk patent 382.279

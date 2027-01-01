@@ -1,0 +1,16 @@
+# French, Spanish and Danish for src/inventions/baby.js: English|French|Spanish|Danish.
+Stop|Arrêter|Parar|Stop
+Run the program|Lancer le programme|Ejecutar el programa|Kør programmet
+Trying|Essaie|Probando|Prøver
+Orders done|Ordres exécutés|Órdenes ejecutadas|Udførte ordrer
+Time in 1948|Durée en 1948|Tiempo en 1948|Tid i 1948
+The memory|La mémoire|La memoria|Hukommelsen
+Each row is a word of 32 dots, a wide dot is a one. Above lies the program, below the numbers, and the bright row is at work. The first stored program of all looked for the highest factor of a number in this way.|Chaque ligne est un mot de 32 points, un point large est un un. En haut se trouve le programme, en bas les nombres, et la ligne claire est au travail. Le tout premier programme enregistré cherchait ainsi le plus grand diviseur d’un nombre.|Cada fila es una palabra de 32 puntos, un punto ancho es un uno. Arriba está el programa, abajo los números, y la fila brillante está trabajando. El primer programa almacenado de todos buscaba así el mayor divisor de un número.|Hver række er et ord på 32 punkter, et bredt punkt er et ettal. Øverst ligger programmet, nederst tallene, og den lyse række arbejder. Det allerførste lagrede program søgte på denne måde den største divisor i et tal.
+Number|Nombre|Número|Tal
+ orders a second| ordres par seconde| órdenes por segundo| ordrer i sekundet
+ (as in 1948)| (comme en 1948)| (como en 1948)| (som i 1948)
+One order|Un ordre|Una orden|Én ordre
+Run again|Relancer|Ejecutar otra vez|Kør igen
+Only 1 divides {}: it is a prime number.|Seul 1 divise {} : c’est un nombre premier.|Solo 1 divide a {}: es un número primo.|Kun 1 går op i {}: Det er et primtal.
+The highest factor of {} is {}, found with {} orders.|Le plus grand diviseur de {} est {}, trouvé en {} ordres.|El mayor divisor de {} es {}, hallado con {} órdenes.|Den største divisor i {} er {}, fundet med {} ordrer.
+ This was the great test of June 1948: it ran for 52 minutes and gave the right answer.| C’était le grand essai de juin 1948 : il dura 52 minutes et donna la bonne réponse.| Esta fue la gran prueba de junio de 1948: duró 52 minutos y dio la respuesta correcta.| Det var den store prøve i juni 1948: Den kørte i 52 minutter og gav det rigtige svar.

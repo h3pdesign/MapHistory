@@ -1,0 +1,13 @@
+# French, Spanish and Danish for src/inventions/baird.js: English|French|Spanish|Danish.
+Spin the disc|Faire tourner le disque|Girar el disco|Drej skiven
+What the receiver shows|Ce que montre le récepteur|Lo que muestra el receptor|Hvad modtageren viser
+Pictures a second|Images par seconde|Imágenes por segundo|Billeder i sekundet
+The disc stands still, and only one spot of light would reach the cell.|Le disque est immobile, et un seul point lumineux atteindrait la cellule.|El disco está quieto, y a la célula solo le llegaría un punto de luz.|Skiven står stille, og kun én lysplet ville nå cellen.
+You see the holes at work: each draws one line, one beside the other.|On voit les trous au travail : chacun trace une ligne, l’une à côté de l’autre.|Ves los agujeros trabajando: cada uno traza una línea, una junto a otra.|Du ser hullerne arbejde: Hvert tegner én linje, den ene ved siden af den anden.
+The lines begin to join, but the picture flickers badly.|Les lignes commencent à se rejoindre, mais l’image scintille beaucoup.|Las líneas empiezan a unirse, pero la imagen parpadea mucho.|Linjerne begynder at smelte sammen, men billedet flimrer slemt.
+Fast enough for the eye: thirty lines become a face. It still flickers, as it did for Baird’s guests.|Assez vite pour l’œil : trente lignes deviennent un visage. Il scintille encore, comme pour les invités de Baird.|Bastante rápido para el ojo: treinta líneas se vuelven una cara. Aún parpadea, como para los invitados de Baird.|Hurtigt nok for øjet: Tredive linjer bliver til et ansigt. Det flimrer stadig, som det gjorde for Bairds gæster.
+Before the lens|Devant l’objectif|Ante el objetivo|Foran linsen
+The doll|La poupée|El muñeco|Dukken
+Letters|Lettres|Letras|Bogstaver
+Turns of the disc a second|Tours du disque par seconde|Vueltas del disco por segundo|Skivens omdrejninger i sekundet
+Up to three letters|Trois lettres au plus|Hasta tres letras|Op til tre bogstaver

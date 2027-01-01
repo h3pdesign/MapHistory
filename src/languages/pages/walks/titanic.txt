@@ -1,0 +1,3 @@
+# French, Spanish and Danish for src/walks/titanic.js: English|French|Spanish|Danish.
+The Grand Staircase|Le Grand Escalier|La Gran Escalera|Den store trappe
+Private promenade|Promenade privée|Paseo privado|Privat promenade

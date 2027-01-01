@@ -1,0 +1,6 @@
+# French, Spanish and Danish for src/inventions/typewriter.js: English|French|Spanish|Danish.
+Type here|Tapez ici|Escribe aquí|Skriv her
+It has no key to take a letter back. What is typed is typed.|Elle n’a pas de touche pour reprendre une lettre. Ce qui est tapé est tapé.|No tiene tecla para borrar una letra. Lo escrito, escrito está.|Den har ingen tast til at tage et bogstav tilbage. Skrevet er skrevet.
+New line|Nouvelle ligne|Línea nueva|Ny linje
+New sheet|Nouvelle feuille|Hoja nueva|Nyt ark
+It writes capitals only, on keys in the order QWERTY that is still used. On the real machine the types struck from below, so that the typist saw a line only some lines later.|Elle n’écrit que des majuscules, avec des touches dans l’ordre QWERTY encore utilisé. Sur la vraie machine, les caractères frappaient par-dessous, si bien que la dactylo ne voyait une ligne que quelques lignes plus tard.|Solo escribe mayúsculas, con teclas en el orden QWERTY que aún se usa. En la máquina real los tipos golpeaban desde abajo, así que la mecanógrafa no veía una línea hasta unas líneas después.|Den skriver kun store bogstaver med taster i den rækkefølge, QWERTY, der stadig bruges. På den rigtige maskine slog typerne nedefra, så skriveren først så en linje nogle linjer senere.

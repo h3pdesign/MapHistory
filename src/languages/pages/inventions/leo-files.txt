@@ -1,0 +1,10 @@
+# French, Spanish and Danish for src/inventions/leo-files.js: English|French|Spanish|Danish.
+Stop|Arrêter|Parar|Stop
+Teeth cut|Dents taillées|Dientes tallados|Huggede tænder
+Let the weight go|Lâcher le poids|Soltar el peso|Slip loddet
+always the same|toujours la même|siempre igual|altid det samme
+ of | sur | de | af 
+New file, wind up|Nouvelle lime, remonter|Lima nueva, dar cuerda|Ny fil, træk op
+The weight has reached the ground, and the file is cut from end to end. Nobody touched it.|Le poids a touché le sol, et la lime est taillée d’un bout à l’autre. Personne n’y a touché.|El peso ha llegado al suelo, y la lima está tallada de punta a punta. Nadie la ha tocado.|Loddet har nået jorden, og filen er hugget fra ende til anden. Ingen har rørt den.
+The pegs lift the hammer and let it fall, and in the meantime the screw moves the bed on by one tooth.|Les chevilles soulèvent le marteau et le laissent tomber ; entre-temps, la vis avance la table d’une dent.|Las clavijas levantan el martillo y lo dejan caer, y entretanto el tornillo avanza la mesa un diente.|Tapperne løfter hammeren og lader den falde, og imens rykker skruen bordet én tand frem.
+A file needs hundreds of cuts, all as deep and as far apart as the last. Here a falling weight does the work.|Une lime demande des centaines de tailles, toutes aussi profondes et aussi espacées. Ici, un poids qui tombe fait le travail.|Una lima necesita cientos de cortes, todos igual de hondos y separados. Aquí el trabajo lo hace un peso que cae.|En fil kræver hundredvis af hug, alle lige dybe og med samme afstand. Her gør et faldende lod arbejdet.

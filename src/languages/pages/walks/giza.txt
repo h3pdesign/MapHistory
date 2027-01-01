@@ -1,0 +1,2 @@
+# French, Spanish and Danish for src/walks/giza.js: English|French|Spanish|Danish.
+The Grand Gallery|La Grande Galerie|La Gran Galería|Det store galleri

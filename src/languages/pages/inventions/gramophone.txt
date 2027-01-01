@@ -1,0 +1,14 @@
+# French, Spanish and Danish for src/inventions/gramophone.js: English|French|Spanish|Danish.
+Choir, 1916|Chœur, 1916|Coro, 1916|Kor, 1916
+Piano, before 1918|Piano, avant 1918|Piano, antes de 1918|Klaver, før 1918
+“Persian Lamb Rag” by Percy Wenrich, played by Vess L. Ossman in 1908. Library of Congress.|« Persian Lamb Rag » de Percy Wenrich, joué par Vess L. Ossman en 1908. Library of Congress.|«Persian Lamb Rag» de Percy Wenrich, tocado por Vess L. Ossman en 1908. Library of Congress.|»Persian Lamb Rag« af Percy Wenrich, spillet af Vess L. Ossman i 1908. Library of Congress.
+The Hallelujah chorus by Handel, sung by the Columbia Oratorio Chorus in 1916. Library of Congress.|Le chœur de l’Alléluia de Haendel, chanté par le Columbia Oratorio Chorus en 1916. Library of Congress.|El coro del Aleluya de Händel, cantado por el Columbia Oratorio Chorus en 1916. Library of Congress.|Hallelujakoret af Händel, sunget af Columbia Oratorio Chorus i 1916. Library of Congress.
+A polonaise by Chopin, played by Leopold Godowsky before 1918. Library of Congress.|Une polonaise de Chopin, jouée par Leopold Godowsky avant 1918. Library of Congress.|Una polonesa de Chopin, tocada por Leopold Godowsky antes de 1918. Library of Congress.|En polonæse af Chopin, spillet af Leopold Godowsky før 1918. Library of Congress.
+Turns a minute|Tours par minute|Vueltas por minuto|Omdrejninger i minuttet
+The record could not be loaded.|Le disque n’a pas pu être chargé.|No se pudo cargar el disco.|Pladen kunne ikke hentes.
+Record|Disque|Disco|Plade
+How fast you turn|Votre vitesse de rotation|A qué velocidad giras|Hvor hurtigt du drejer
+The first gramophones had no spring. Whoever turned too fast heard the singer far too high.|Les premiers gramophones n’avaient pas de ressort. Qui tournait trop vite entendait le chanteur bien trop aigu.|Los primeros gramófonos no tenían muelle. Quien giraba demasiado deprisa oía al cantante demasiado agudo.|De første grammofoner havde ingen fjeder. Den, der drejede for hurtigt, hørte sangeren alt for højt.
+Stop|Arrêter|Parar|Stop
+ a minute| par minute| por minuto| i minuttet
+Turn the crank|Tourner la manivelle|Girar la manivela|Drej håndsvinget

@@ -1,0 +1,17 @@
+# French, Spanish and Danish for src/inventions/colossus.js: English|French|Spanish|Danish.
+Run the tape|Faire défiler la bande|Hacer correr la cinta|Lad strimlen løbe
+Wheels tried|Roues essayées|Ruedas probadas|Prøvede hjul
+Highest count|Plus haut compte|Recuento más alto|Højeste tal
+Above chance|Au-dessus du hasard|Por encima del azar|Over tilfældet
+Time in 1944|Durée en 1944|Tiempo en 1944|Tid i 1944
+Counts for 41 × 31 starts|Comptes pour 41 × 31 départs|Recuentos para 41 × 31 inicios|Tal for 41 × 31 startstillinger
+The tape holds a message in the secret code of the German high command. For every start of two wheels the machine counts how often tape and wheels agree. Chance gives one half. Language leaves a trace: at the right start it is a little more.|La bande porte un message dans le code secret du haut commandement allemand. Pour chaque départ de deux roues, la machine compte combien de fois la bande et les roues concordent. Le hasard donne une moitié. La langue laisse une trace : au bon départ, c’est un peu plus.|La cinta lleva un mensaje en el código secreto del alto mando alemán. Para cada inicio de dos ruedas la máquina cuenta cuántas veces coinciden cinta y ruedas. El azar da la mitad. El idioma deja huella: en el inicio correcto es un poco más.|Strimlen bærer en besked i den tyske overkommandos hemmelige kode. For hver startstilling af to hjul tæller maskinen, hvor ofte strimmel og hjul stemmer overens. Tilfældet giver halvdelen. Sproget sætter et spor: Ved den rigtige start er det lidt mere.
+Length of the tape|Longueur de la bande|Longitud de la cinta|Strimlens længde
+ signs| signes| signos| tegn
+Another tape|Une autre bande|Otra cinta|En anden strimmel
+Next tape|Bande suivante|Cinta siguiente|Næste strimmel
+Found: wheel one starts at {}, wheel two at {}. The count lies {} times the usual spread above chance. The other wheels follow in the same way.|Trouvé : la première roue part de {}, la seconde de {}. Le compte dépasse le hasard de {} fois l’écart habituel. Les autres roues suivent de la même manière.|Hallado: la primera rueda empieza en {}, la segunda en {}. El recuento supera al azar en {} veces la dispersión habitual. Las otras ruedas siguen del mismo modo.|Fundet: Hjul et starter ved {}, hjul to ved {}. Tallet ligger {} gange den sædvanlige spredning over tilfældet. De andre hjul følger på samme måde.
+The highest count is the right one, but it hardly stands out. With so short a tape nobody could have trusted it.|Le plus haut compte est le bon, mais il se détache à peine. Avec une bande si courte, personne n’aurait pu s’y fier.|El recuento más alto es el correcto, pero apenas destaca. Con una cinta tan corta nadie habría podido fiarse.|Det højeste tal er det rigtige, men det skiller sig næppe ud. Med så kort en strimmel kunne ingen have stolet på det.
+The highest count is chance. The tape is too short: try a longer one.|Le plus haut compte est dû au hasard. La bande est trop courte : essayez-en une plus longue.|El recuento más alto es azar. La cinta es demasiado corta: prueba una más larga.|Det højeste tal er tilfældigt. Strimlen er for kort: Prøv en længere.
+Stop|Arrêter|Parar|Stop
+ of | sur | de | af 

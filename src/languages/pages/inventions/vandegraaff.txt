@@ -1,0 +1,10 @@
+# French, Spanish and Danish for src/inventions/vandegraaff.js: English|French|Spanish|Danish.
+Sparks|Étincelles|Chispas|Gnister
+Run the belt|Lancer la courroie|Poner en marcha la cinta|Lad båndet løbe
+Voltage of the ball|Tension de la boule|Tensión de la bola|Kuglens spænding
+Start the motor.|Démarrez le moteur.|Arranca el motor.|Start motoren.
+The other ball is too far away. The charge grows until as much leaks into the air as the belt brings. All of it sits on the outside of the ball, and the strips of paper push each other apart.|L’autre boule est trop loin. La charge croît jusqu’à ce qu’il s’en échappe dans l’air autant que la courroie en apporte. Elle se tient tout entière à l’extérieur de la boule, et les bandes de papier se repoussent.|La otra bola está demasiado lejos. La carga crece hasta que escapa al aire tanta como trae la cinta. Toda está en el exterior de la bola, y las tiras de papel se repelen.|Den anden kugle er for langt væk. Ladningen vokser, til der siver lige så meget ud i luften, som båndet bringer. Den sidder helt yderst på kuglen, og papirstrimlerne skubber hinanden fra sig.
+A comb sprays charge onto the silk, the belt carries it up into the hollow ball, and there it moves to the outside. So there is always room for more inside. When the air gives way, everything leaps over.|Un peigne dépose la charge sur la soie, la courroie la monte dans la boule creuse, et là elle passe à l’extérieur. Il reste donc toujours de la place à l’intérieur. Quand l’air cède, tout saute d’un coup.|Un peine echa la carga sobre la seda, la cinta la sube a la bola hueca y allí pasa al exterior. Así siempre queda sitio dentro. Cuando el aire cede, todo salta.|En kam sprøjter ladning på silken, båndet bærer den op i den hule kugle, og der flytter den ud på ydersiden. Så er der altid plads til mere indeni. Når luften giver efter, springer det hele over.
+Stop the motor|Arrêter le moteur|Parar el motor|Stands motoren
+Start the motor|Démarrer le moteur|Arrancar el motor|Start motoren
+Distance of the second ball|Distance de la seconde boule|Distancia de la segunda bola|Afstand til den anden kugle

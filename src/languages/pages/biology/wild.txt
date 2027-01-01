@@ -1,0 +1,24 @@
+# French, Spanish and Danish for src/biology/wild.js: English|French|Spanish|Danish.
+Skull|Crâne|Cráneo|Kranium
+Open the jaws|Ouvrir les mâchoires|Abrir las fauces|Åbn gabet
+Yawn|Bâiller|Bostezar|Gab
+Growl|Grogner|Gruñir|Knur
+Taste the air|Goûter l’air|Probar el aire|Smag på luften
+Pull in the neck|Rentrer le cou|Encoger el cuello|Træk halsen ind
+Lower the horns|Baisser les cornes|Bajar los cuernos|Sænk hornene
+Swing the tail|Balancer la queue|Agitar la cola|Sving halen
+Swing the club|Balancer la massue|Agitar la maza|Sving køllen
+Crack the tail|Faire claquer la queue|Restallar la cola|Smæld med halen
+Roar|Rugir|Rugir|Brøl
+Strike with the claw|Frapper de la griffe|Golpear con la garra|Slå med kloen
+Show the thumbs|Montrer les pouces|Mostrar los pulgares|Vis tommelfingrene
+Flap the wings|Battre des ailes|Batir las alas|Slå med vingerne
+Stretch down|S’étirer vers le bas|Estirarse hacia abajo|Stræk dig ned
+Raise the alarm|Donner l’alarme|Dar la alarma|Slå alarm
+Glide|Planer|Planear|Svæv
+Open the mouth|Ouvrir la gueule|Abrir la boca|Åbn munden
+Open the jaw|Ouvrir la mâchoire|Abrir la mandíbula|Åbn kæben
+Bite|Mordre|Morder|Bid
+Snap|Claquer des mâchoires|Dar un mordisco|Snap
+Make a sign|Faire un signe|Hacer un signo|Lav et tegn
+Pull the lever|Tirer le levier|Tirar de la palanca|Træk i håndtaget

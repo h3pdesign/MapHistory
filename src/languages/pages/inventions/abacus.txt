@@ -1,0 +1,12 @@
+# French, Spanish and Danish for src/inventions/abacus.js: English|French|Spanish|Danish.
+Number|Nombre|Número|Tal
+Count|Compter|Contar|Tæl
+On the abacus|Sur le boulier|En el ábaco|På kuglerammen
+A bead counts when it touches the bar: the lower ones count one, the upper ones five. Each rod to the left is worth ten times more.|Une boule compte quand elle touche la barre : celles du bas valent un, celles du haut cinq. Chaque tige vers la gauche vaut dix fois plus.|Una cuenta vale cuando toca la barra: las de abajo valen uno, las de arriba cinco. Cada varilla hacia la izquierda vale diez veces más.|En kugle tæller, når den rører bjælken: De nederste tæller én, de øverste fem. Hver stang til venstre er ti gange så meget værd.
+Add|Ajouter|Sumar|Læg til
+Take away|Retirer|Restar|Træk fra
+Clear|Effacer|Borrar|Nulstil
+{} added. The rod is full, so ten beads become one on the rod to the left.|{} ajouté. La tige est pleine : dix boules en deviennent une sur la tige de gauche.|{} sumado. La varilla está llena, así que diez cuentas se convierten en una en la varilla de la izquierda.|{} lagt til. Stangen er fuld, så ti kugler bliver til én på stangen til venstre.
+{} taken away. The rod has too few, so it borrows ten from its left neighbour.|{} retiré. La tige n’en a pas assez : elle emprunte dix à sa voisine de gauche.|{} restado. La varilla tiene pocas, así que toma diez prestadas de su vecina de la izquierda.|{} trukket fra. Stangen har for få, så den låner ti af naboen til venstre.
+{} added.|{} ajouté.|{} sumado.|{} lagt til.
+{} taken away.|{} retiré.|{} restado.|{} trukket fra.

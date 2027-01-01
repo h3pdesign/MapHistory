@@ -1,0 +1,3 @@
+# French, Spanish and Danish for src/walks/hagiasophia.js: English|French|Spanish|Danish.
+The silver screen|La clôture d’argent|La pantalla de plata|Sølvskranken
+The gallery of the empress|La tribune de l’impératrice|La galería de la emperatriz|Kejserindens galleri

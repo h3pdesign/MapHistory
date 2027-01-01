@@ -1,0 +1,14 @@
+# French, Spanish and Danish for src/inventions/leo-knight.js: English|French|Spanish|Danish.
+Sit up|S’asseoir|Incorporarse|Sæt dig op
+Lie back|Se recoucher|Tumbarse|Læg dig tilbage
+One cable runs over a pulley to the back and draws the knight upright.|Un câble passe par une poulie jusqu’au dos et redresse le chevalier.|Un cable pasa por una polea hasta la espalda y endereza al caballero.|Et kabel løber over en trisse til ryggen og trækker ridderen op.
+Move the arms|Bouger les bras|Mover los brazos|Bevæg armene
+Lower the arms|Baisser les bras|Bajar los brazos|Sænk armene
+Both arms rise and close at once, as if they embraced someone: one drum pulls all their cables.|Les deux bras se lèvent et se referment à la fois, comme pour embrasser quelqu’un : un seul tambour tire tous leurs câbles.|Los dos brazos suben y se cierran a la vez, como si abrazaran a alguien: un solo tambor tira de todos sus cables.|Begge arme løfter og lukker sig på én gang, som om de omfavnede nogen: Én tromle trækker i alle deres kabler.
+Open the visor|Ouvrir la visière|Abrir la visera|Åbn visiret
+Close the visor|Fermer la visière|Cerrar la visera|Luk visiret
+Behind the visor there was no face. The one of wood here is invented.|Derrière la visière, il n’y avait pas de visage. Celui de bois que l’on voit ici est inventé.|Tras la visera no había cara. La de madera que ves aquí es inventada.|Bag visiret var der intet ansigt. Det af træ her er opdigtet.
+Look inside|Regarder à l’intérieur|Mirar dentro|Se indeni
+Close the armour|Fermer l’armure|Cerrar la armadura|Luk rustningen
+Pulleys, cables and a gear are on the surviving sheets; how they fitted together is a reconstruction.|Poulies, câbles et un engrenage figurent sur les feuilles conservées ; leur assemblage est une reconstitution.|Poleas, cables y un engranaje aparecen en las hojas conservadas; cómo encajaban es una reconstrucción.|Trisser, kabler og et tandhjul findes på de bevarede ark; hvordan de hørte sammen, er en rekonstruktion.
+The knight lies back on his bench. Turn the drum with the cables: sit him up first.|Le chevalier est couché sur son banc. Tournez le tambour des câbles : commencez par l’asseoir.|El caballero está tumbado en su banco. Gira el tambor de los cables: primero, incorpóralo.|Ridderen ligger tilbage på sin bænk. Drej tromlen med kablerne: Få ham først op at sidde.

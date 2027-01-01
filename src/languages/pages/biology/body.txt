@@ -1,0 +1,2 @@
+# French, Spanish and Danish for src/biology/body.js: English|French|Spanish|Danish.
+rest|repos|reposo|hvile

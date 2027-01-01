@@ -1,0 +1,19 @@
+# French, Spanish and Danish for src/engines/hammer.js: English|French|Spanish|Danish.
+Lift it by hand|Le soulever à la main|Levantarlo a mano|Løft den med hånden
+Force of the blow|Force du coup|Fuerza del golpe|Slagets kraft
+Steam lifts the hammer|La vapeur soulève le marteau|El vapor levanta el martillo|Dampen løfter hammeren
+The hammer falls|Le marteau tombe|El martillo cae|Hammeren falder
+Blow!|Coup !|¡Golpe!|Slag!
+Blows|Coups|Golpes|Slag
+per minute|par minute|por minuto|i minuttet
+Fall|Chute|Caída|Fald
+Speed at the blow|Vitesse au choc|Velocidad al golpear|Fart ved slaget
+metres a second|mètres par seconde|metros por segundo|meter i sekundet
+Energy of the blow|Énergie du coup|Energía del golpe|Slagets energi
+Thickness of the iron|Épaisseur du fer|Grosor del hierro|Jernets tykkelse
+one blow|un coup|un golpe|ét slag
+Height of the hammer during one blow. It rises gently and falls freely.|Hauteur du marteau pendant un coup. Il monte doucement et tombe librement.|Altura del martillo durante un golpe. Sube con suavidad y cae libremente.|Hammerens højde under ét slag. Den stiger blidt og falder frit.
+James Nasmyth, sketched near Manchester in 1839, patented in 1842.|James Nasmyth, esquissé près de Manchester en 1839, breveté en 1842.|James Nasmyth, esbozado cerca de Mánchester en 1839, patentado en 1842.|James Nasmyth, skitseret nær Manchester i 1839, patenteret i 1842.
+Drawn for Orbiseum. The weight of two and a half tonnes, the cylinder above the frame, the slide valve and the self-acting gear of 1843 follow Nasmyth’s life story and a history of the invention. Other sizes, the height of the fall and the time to lift are estimated. Speed and energy are calculated for a free fall.|Dessiné pour Orbiseum. Le poids de deux tonnes et demie, le cylindre au-dessus du bâti, le tiroir et le mécanisme automatique de 1843 suivent l’autobiographie de Nasmyth et une histoire de l’invention. Les autres dimensions, la hauteur de chute et le temps de levée sont estimés. Vitesse et énergie sont calculées pour une chute libre.|Dibujado para Orbiseum. El peso de dos toneladas y media, el cilindro sobre el bastidor, la corredera y el mecanismo automático de 1843 siguen la autobiografía de Nasmyth y una historia del invento. Otros tamaños, la altura de caída y el tiempo de subida son estimados. Velocidad y energía se calculan para una caída libre.|Tegnet til Orbiseum. Vægten på to et halvt ton, cylinderen over stativet, glideren og den selvvirkende mekanisme fra 1843 følger Nasmyths levnedsbeskrivelse og en historie om opfindelsen. Andre mål, faldhøjden og løftetiden er anslået. Fart og energi er beregnet for et frit fald.
+About the invention|À propos de l’invention|Sobre el invento|Om opfindelsen
+Real speed|Vitesse réelle|Velocidad real|Rigtig fart

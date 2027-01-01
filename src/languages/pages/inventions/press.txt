@@ -1,0 +1,11 @@
+# French, Spanish and Danish for src/inventions/press.js: English|French|Spanish|Danish.
+Print a sheet|Imprimer une feuille|Imprimir una hoja|Tryk et ark
+Sheets printed|Feuilles imprimées|Hojas impresas|Trykte ark
+The type is inked with two leather balls, and a damp sheet lies on the frame.|Les caractères sont encrés avec deux balles de cuir, et une feuille humide est posée sur le cadre.|Los tipos se entintan con dos balas de cuero, y una hoja húmeda espera en el marco.|Typerne sværtes med to læderballer, og et fugtigt ark ligger på rammen.
+The bed with the type slides under the press.|Le marbre avec les caractères glisse sous la presse.|El carro con los tipos se desliza bajo la prensa.|Bordet med typerne glider ind under pressen.
+A pull at the bar turns the screw, and the plate presses the paper onto the type.|Un coup de barreau tourne la vis, et la platine presse le papier sur les caractères.|Un tirón de la barra gira el husillo, y la platina aprieta el papel contra los tipos.|Et træk i stangen drejer skruen, og pladen presser papiret mod typerne.
+The bed slides out again.|Le marbre ressort.|El carro vuelve a salir.|Bordet glider ud igen.
+The type stands mirrored, the print reads the right way round. The same page can be printed again and again.|Les caractères sont inversés, l’impression se lit à l’endroit. La même page peut être imprimée autant de fois qu’on veut.|Los tipos están invertidos, la impresión se lee al derecho. La misma página puede imprimirse una y otra vez.|Typerne står spejlvendt, trykket læses rigtigt. Den samme side kan trykkes igen og igen.
+Set your own line|Composez votre ligne|Compón tu propia línea|Sæt din egen linje
+Print|Imprimer|Imprimir|Tryk
+Type a line, then pull the bar.|Tapez une ligne, puis tirez le barreau.|Escribe una línea y tira de la barra.|Skriv en linje, og træk så i stangen.

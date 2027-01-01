@@ -1,0 +1,11 @@
+# French, Spanish and Danish for src/inventions/sextant.js: English|French|Spanish|Danish.
+Measure an angle|Mesurer un angle|Medir un ángulo|Mål en vinkel
+Havana|La Havane|La Habana|Havana
+Height of the sun|Hauteur du soleil|Altura del sol|Solens højde
+Latitude|Latitude|Latitud|Breddegrad
+Through the telescope|Dans la lunette|Por el telescopio|Gennem kikkerten
+The sun rests on the horizon. 90° less {}° gives {}° north: the latitude of {}.|Le soleil repose sur l’horizon. 90° moins {}° donnent {}° nord : la latitude de {}.|El sol descansa en el horizonte. 90° menos {}° da {}° norte: la latitud de {}.|Solen hviler på horisonten. 90° minus {}° giver {}° nord: breddegraden for {}.
+There is the sun. Go on in small steps until it stands on the horizon.|Voilà le soleil. Continuez par petits pas jusqu’à ce qu’il touche l’horizon.|Ahí está el sol. Sigue con pasos pequeños hasta que toque el horizonte.|Der er solen. Gå videre i små skridt, til den står på horisonten.
+It is noon on 21 March, somewhere at sea. Move the arm until the mirror brings the sun down to the horizon.|Il est midi, le 21 mars, quelque part en mer. Déplacez l’alidade jusqu’à ce que le miroir amène le soleil sur l’horizon.|Es mediodía del 21 de marzo, en algún lugar del mar. Mueve el brazo hasta que el espejo baje el sol al horizonte.|Det er middag den 21. marts et sted på havet. Flyt armen, til spejlet bringer solen ned til horisonten.
+Move the arm|Déplacer l’alidade|Mover el brazo|Flyt armen
+Another place|Un autre lieu|Otro lugar|Et andet sted

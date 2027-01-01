@@ -1,0 +1,63 @@
+# French, Spanish and Danish for src/biology/touch.js: English|French|Spanish|Danish.
+Teeth|Dents|Dientes|Tænder
+Biceps|Biceps|Bíceps|Biceps
+Triceps|Triceps|Tríceps|Triceps
+Diaphragm|Diaphragme|Diafragma|Mellemgulv
+Gullet|Œsophage|Esófago|Spiserør
+Stomach|Estomac|Estómago|Mave
+Small intestine|Intestin grêle|Intestino delgado|Tyndtarm
+Large intestine|Gros intestin|Intestino grueso|Tyktarm
+Rectum|Rectum|Recto|Endetarm
+Bite|Mordre|Morder|Bid
+Effort|Effort|Esfuerzo|Anstrengelse
+Faster and fuller beats: up to four times as much blood a minute.|Battements plus rapides et plus pleins : jusqu’à quatre fois plus de sang par minute.|Latidos más rápidos y más llenos: hasta cuatro veces más sangre por minuto.|Hurtigere og fyldigere slag: op til fire gange så meget blod i minuttet.
+At rest the heart moves all your blood, about 5 litres, once a minute.|Au repos, le cœur fait passer tout votre sang, environ 5 litres, une fois par minute.|En reposo el corazón mueve toda tu sangre, unos 5 litros, una vez por minuto.|I hvile flytter hjertet alt dit blod, omkring 5 liter, én gang i minuttet.
+run|course|carrera|løb
+rest|repos|reposo|hvile
+beats a minute|battements par minute|latidos por minuto|slag i minuttet
+litres a minute|litres par minute|litros por minuto|liter i minuttet
+air in the lungs|d’air dans les poumons|de aire en los pulmones|luft i lungerne
+A deep breath. The space grows, so air flows in by itself; the lungs have no muscle for it.|Une respiration profonde. L’espace grandit, et l’air entre de lui-même ; les poumons n’ont pas de muscle pour cela.|Una respiración profunda. El espacio crece y el aire entra solo; los pulmones no tienen músculo para ello.|Et dybt åndedrag. Rummet vokser, så luften strømmer ind af sig selv; lungerne har ingen muskel til det.
+Even after breathing out hard, more than a litre stays in the lungs.|Même après avoir soufflé à fond, plus d’un litre reste dans les poumons.|Incluso tras expulsar el aire con fuerza queda más de un litro en los pulmones.|Selv efter en kraftig udånding bliver over en liter i lungerne.
+A quiet breath moves only about half a litre.|Une respiration calme ne déplace qu’un demi-litre environ.|Una respiración tranquila solo mueve cerca de medio litro.|Et roligt åndedrag flytter kun omkring en halv liter.
+Hand with a weight|Main avec un poids|Mano con un peso|Hånd med en vægt
+The biceps is short and thick. It holds close to the joint, so it must pull several times the weight in the hand.|Le biceps est court et épais. Il est fixé près de l’articulation et doit donc tirer plusieurs fois le poids tenu dans la main.|El bíceps está corto y grueso. Se sujeta cerca de la articulación, así que debe tirar varias veces el peso de la mano.|Biceps er kort og tyk. Den sidder tæt på leddet og må derfor trække flere gange vægten i hånden.
+A muscle can only pull. To stretch the arm its partner at the back, the triceps, shortens.|Un muscle ne peut que tirer. Pour étendre le bras, son partenaire à l’arrière, le triceps, se raccourcit.|Un músculo solo puede tirar. Para estirar el brazo se acorta su compañero de atrás, el tríceps.|En muskel kan kun trække. For at strække armen forkorter dens makker på bagsiden sig, triceps.
+Bright light: a ring of muscle closes the pupil to about 2 millimetres.|Lumière vive : un anneau de muscle ferme la pupille à environ 2 millimètres.|Luz intensa: un anillo de músculo cierra la pupila hasta unos 2 millímetros.|Stærkt lys: en ring af muskel lukker pupillen til omkring 2 millimeter.
+In the dark the pupil opens to as much as 8 millimetres.|Dans le noir, la pupille s’ouvre jusqu’à 8 millimètres.|En la oscuridad la pupila se abre hasta 8 millímetros.|I mørke åbner pupillen sig til op mod 8 millimeter.
+To see what is near, a muscle lets the lens grow round. From about 45 on it is too stiff for that, and glasses help.|Pour voir de près, un muscle laisse le cristallin s’arrondir. Vers 45 ans, il devient trop raide, et des lunettes aident.|Para ver lo cercano, un músculo deja que el cristalino se redondee. Desde los 45 años está demasiado rígido, y ayudan las gafas.|For at se det nære lader en muskel linsen blive rund. Fra omkring 45 år er den for stiv til det, og briller hjælper.
+Far away the lens is flat. The picture in the eye stands upside down; the brain turns it.|De loin, le cristallin est plat. L’image dans l’œil est à l’envers ; le cerveau la retourne.|A lo lejos el cristalino está plano. La imagen en el ojo está al revés; el cerebro le da la vuelta.|På afstand er linsen flad. Billedet i øjet står på hovedet; hjernen vender det.
+bright|clair|claro|lyst
+Candle|Bougie|Vela|Stearinlys
+Pitch|Hauteur du son|Altura del tono|Tonehøjde
+Very high tones are felt right at the entrance. These cells wear out first, so older people no longer hear them.|Les sons très aigus sont perçus dès l’entrée. Ces cellules s’usent les premières ; les personnes âgées ne les entendent donc plus.|Los tonos muy agudos se sienten justo en la entrada. Esas células se desgastan primero, y por eso los mayores ya no los oyen.|Meget høje toner mærkes lige ved indgangen. Disse celler slides først, så ældre hører dem ikke længere.
+Deep tones travel to the tip of the snail, where the membrane is wide and loose.|Les sons graves vont jusqu’au bout du limaçon, où la membrane est large et souple.|Los tonos graves viajan hasta la punta del caracol, donde la membrana es ancha y floja.|Dybe toner løber helt til sneglens spids, hvor hinden er bred og løs.
+In the middle lie the tones of speech. Hair cells there turn the shaking into nerve signals.|Au milieu se trouvent les sons de la parole. Là, des cellules ciliées changent la vibration en signaux nerveux.|En el medio están los tonos del habla. Allí las células ciliadas convierten la vibración en señales nerviosas.|I midten ligger talens toner. Hårceller dér gør rystelsen til nervesignaler.
+low|grave|grave|dyb
+high|aigu|agudo|høj
+Drum|Tympan|Tímpano|Trommehinde
+Snail|Limaçon|Caracol|Sneglen
+Spinal cord|Moelle épinière|Médula espinal|Rygmarv
+to the brain|vers le cerveau|al cerebro|til hjernen
+100 times slower than real|100 fois plus lent qu’en vrai|100 veces más lento que en la realidad|100 gange langsommere end i virkeligheden
+The stretched muscle calls the spinal cord, and the answer comes back within a few hundredths of a second. The brain hears of it later.|Le muscle étiré appelle la moelle épinière, et la réponse revient en quelques centièmes de seconde. Le cerveau l’apprend plus tard.|El músculo estirado llama a la médula espinal, y la respuesta vuelve en unas centésimas de segundo. El cerebro se entera después.|Den strakte muskel kalder på rygmarven, og svaret kommer inden for få hundrededele sekund. Hjernen hører om det bagefter.
+Mouth|Bouche|Boca|Mund
+a minute|une minute|un minuto|et minut
+Teeth grind, and saliva begins to turn starch into sugar.|Les dents broient, et la salive commence à changer l’amidon en sucre.|Los dientes trituran, y la saliva empieza a convertir el almidón en azúcar.|Tænderne maler, og spyttet begynder at gøre stivelse til sukker.
+some seconds|quelques secondes|unos segundos|nogle sekunder
+A wave of muscle pushes the bite down, even when you stand on your head.|Une onde de muscle pousse la bouchée vers le bas, même quand on est la tête en bas.|Una onda de músculo empuja el bocado hacia abajo, incluso cabeza abajo.|En bølge af muskel skubber mundfulden ned, selv når man står på hovedet.
+some hours|quelques heures|unas horas|nogle timer
+Acid kills germs and unfolds protein. The stomach kneads all into a thin pulp.|L’acide tue les germes et déplie les protéines. L’estomac pétrit tout en une bouillie claire.|El ácido mata gérmenes y despliega las proteínas. El estómago lo amasa todo en una papilla fina.|Syre dræber bakterier og folder proteiner ud. Maven ælter alt til en tynd grød.
+3 to 6 hours|3 à 6 heures|De 3 a 6 horas|3 til 6 timer
+Nearly all food passes into the blood here, through millions of tiny folds.|Presque toute la nourriture passe ici dans le sang, par des millions de minuscules plis.|Casi todo el alimento pasa aquí a la sangre, por millones de pliegues diminutos.|Næsten al føden går over i blodet her gennem millioner af små folder.
+about a day|environ un jour|cerca de un día|omkring et døgn
+Water returns to the body. Countless bacteria live on what is left.|L’eau retourne au corps. D’innombrables bactéries vivent de ce qui reste.|El agua vuelve al cuerpo. Incontables bacterias viven de lo que queda.|Vandet vender tilbage til kroppen. Utallige bakterier lever af det, der er tilbage.
+one to three days in all|un à trois jours en tout|de uno a tres días en total|et til tre døgn i alt
+What nobody can use leaves the body.|Ce qui ne sert à personne quitte le corps.|Lo que a nadie le sirve sale del cuerpo.|Det, ingen kan bruge, forlader kroppen.
+Water drunk|Eau bue|Agua bebida|Drukket vand
+Much to drink: the last tube stays shut for water, and thin, pale urine runs off.|Beaucoup à boire : le dernier tube reste fermé à l’eau, et une urine claire et diluée s’écoule.|Mucha bebida: el último tubo queda cerrado al agua, y sale una orina clara y diluida.|Meget at drikke: det sidste rør forbliver lukket for vand, og tynd, lys urin løber ud.
+Thirst: a hormone opens the last tube, and almost every drop returns to the blood. The urine is dark.|Soif : une hormone ouvre le dernier tube, et presque chaque goutte retourne au sang. L’urine est foncée.|Sed: una hormona abre el último tubo, y casi cada gota vuelve a la sangre. La orina es oscura.|Tørst: et hormon åbner det sidste rør, og næsten hver dråbe vender tilbage til blodet. Urinen er mørk.
+much|beaucoup|mucha|meget
+thirst|soif|sed|tørst
+back to the blood|retour au sang|vuelve a la sangre|tilbage til blodet
+100 ml filtered, {} ml urine a minute|100 ml filtrés, {} ml d’urine par minute|100 ml filtrados, {} ml de orina por minuto|100 ml filtreret, {} ml urin i minuttet

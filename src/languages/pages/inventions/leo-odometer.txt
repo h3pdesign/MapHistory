@@ -1,0 +1,7 @@
+# French, Spanish and Danish for src/inventions/leo-odometer.js: English|French|Spanish|Danish.
+at rest|à l’arrêt|en reposo|i hvile
+Way|Chemin|Recorrido|Vej
+Stones in the box|Pierres dans la boîte|Piedras en la caja|Sten i kassen
+Push the barrow. Each turn of its wheel moves the upright wheel on by one notch.|Poussez la brouette. Chaque tour de sa roue fait avancer la roue verticale d’un cran.|Empuja la carretilla. Cada vuelta de su rueda avanza una muesca la rueda vertical.|Skub trillebøren. Hver omdrejning af dens hjul flytter det lodrette hjul ét hak.
+Push|Pousser|Empujar|Skub
+A stone has dropped. Count the stones at the end and you know how far you went. Here one stands for 45 metres; a real one had finer wheels.|Une pierre est tombée. Comptez les pierres à la fin et vous saurez quelle distance vous avez parcourue. Ici, une pierre vaut 45 mètres ; une vraie machine avait des roues plus fines.|Ha caído una piedra. Cuenta las piedras al final y sabrás cuánto has andado. Aquí una vale 45 metros; una de verdad tenía ruedas más finas.|En sten er faldet. Tæl stenene til sidst, så ved du, hvor langt du gik. Her står én for 45 meter; en rigtig havde finere hjul.

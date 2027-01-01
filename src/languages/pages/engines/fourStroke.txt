@@ -1,0 +1,3 @@
+# French, Spanish and Danish for src/engines/fourStroke.js: English|French|Spanish|Danish.
+turns per minute|tours par minute|vueltas por minuto|omdrejninger i minuttet
+piston at the top|piston en haut|pistón arriba|stemplet øverst

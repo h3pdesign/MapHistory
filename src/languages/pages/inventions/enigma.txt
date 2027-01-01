@@ -1,0 +1,13 @@
+# French, Spanish and Danish for src/inventions/enigma.js: English|French|Spanish|Danish.
+Your message|Votre message|Tu mensaje|Din besked
+Type a message|Taper un message|Escribe un mensaje|Skriv en besked
+Typed|Tapé|Escrito|Tastet
+Enciphered|Chiffré|Cifrado|Krypteret
+Hold a key and a lamp shows the secret letter. The rotors turn with every key, so the same letter becomes another one each time, but never itself.|Maintenez une touche et une lampe montre la lettre secrète. Les rotors tournent à chaque touche : la même lettre en devient une autre à chaque fois, mais jamais elle-même.|Mantén una tecla y una lámpara muestra la letra secreta. Los rotores giran con cada tecla, así que la misma letra se vuelve otra cada vez, pero nunca ella misma.|Hold en tast nede, og en lampe viser det hemmelige bogstav. Rotorerne drejer ved hver tast, så det samme bogstav bliver til et nyt hver gang, men aldrig til sig selv.
+Encipher|Chiffrer|Cifrar|Krypter
+Decipher it|Déchiffrer|Descifrarlo|Dekrypter det
+The rotors stand at the start again, and the secret text is typed in. The same machine with the same setting gives the clear text back.|Les rotors sont revenus au départ, et l’on tape le texte secret. La même machine avec le même réglage rend le texte clair.|Los rotores están otra vez al inicio y se teclea el texto secreto. La misma máquina con el mismo ajuste devuelve el texto claro.|Rotorerne står ved begyndelsen igen, og den hemmelige tekst tastes ind. Den samme maskine med samme indstilling giver klarteksten tilbage.
+Start of rotor |Départ du rotor |Inicio del rotor |Start for rotor 
+Plugboard|Tableau de connexions|Clavijero|Koblingstavle
+Six cables|Six câbles|Seis cables|Seks kabler
+No current through the cables|Aucun courant par les câbles|Sin corriente por los cables|Ingen strøm gennem kablerne

@@ -1,0 +1,7 @@
+# French, Spanish and Danish for src/inventions/gin.js: English|French|Spanish|Danish.
+Hours of work|Heures de travail|Horas de trabajo|Arbejdstimer
+With the gin|Avec l’égreneuse|Con la desmotadora|Med maskinen
+By hand|À la main|A mano|I hånden
+Wire teeth pull the fibres through bars so close that no seed can follow. The brushes sweep them off. It made cotton pay, and slavery in the American South grew with it.|Des dents de fil de fer tirent les fibres entre des barreaux si serrés qu’aucune graine ne peut suivre. Les brosses les détachent. La machine rendit le coton rentable, et l’esclavage grandit avec lui dans le Sud des États-Unis.|Dientes de alambre pasan las fibras entre barras tan juntas que ninguna semilla puede seguirlas. Los cepillos las recogen. Hizo rentable el algodón, y con él creció la esclavitud en el sur de Estados Unidos.|Tænder af tråd trækker fibrene gennem stænger så tætte, at intet frø kan følge med. Børsterne fejer dem af. Den gjorde bomuld lønsom, og slaveriet i de amerikanske sydstater voksede med den.
+ a minute| par minute| por minuto| i minuttet
+Turn the crank|Tourner la manivelle|Girar la manivela|Drej håndsvinget

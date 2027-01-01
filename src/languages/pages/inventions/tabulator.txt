@@ -1,0 +1,19 @@
+# French, Spanish and Danish for src/inventions/tabulator.js: English|French|Spanish|Danish.
+Count cards|Compter les cartes|Contar tarjetas|Tæl kort
+Cards|Cartes|Tarjetas|Kort
+Women|Femmes|Mujeres|Kvinder
+Born abroad|Nés à l’étranger|Nacidos en el extranjero|Født i udlandet
+Average age|Âge moyen|Edad media|Gennemsnitsalder
+The card|La carte|La tarjeta|Kortet
+Sex|Sexe|Sexo|Køn
+Man|Homme|Hombre|Mand
+Woman|Femme|Mujer|Kvinde
+Born|Naissance|Nacimiento|Født
+Born in the USA|Né aux États-Unis|Nacido en EE. UU.|Født i USA
+Age|Âge|Edad|Alder
+Press the card|Presser la carte|Prensar la tarjeta|Tryk kortet ned
+100 more people|100 personnes de plus|100 personas más|100 personer mere
+Clocks to zero|Compteurs à zéro|Contadores a cero|Tællerne på nul
+Make a card and press the lever down. Where a pin finds a hole, it dips into mercury below and closes a circuit: a clock moves on, a bell rings, and a lid of the box opens for the card.|Préparez une carte et abaissez le levier. Où une pointe trouve un trou, elle plonge dans le mercure et ferme un circuit : un compteur avance, une cloche sonne et un couvercle de la boîte s’ouvre pour la carte.|Haz una tarjeta y baja la palanca. Donde una aguja encuentra un agujero, se hunde en mercurio y cierra un circuito: un contador avanza, suena una campana y se abre una tapa de la caja para la tarjeta.|Lav et kort, og tryk håndtaget ned. Hvor en stift finder et hul, dypper den i kviksølv nedenunder og slutter en kreds: En tæller rykker, en klokke ringer, og et låg i kassen åbner sig for kortet.
+Of {} people {} percent were born abroad. The census of 1890 counted about 63 million cards in this way and needed far less time than the one before.|Sur {} personnes, {} pour cent sont nées à l’étranger. Le recensement de 1890 compta ainsi environ 63 millions de cartes et demanda bien moins de temps que le précédent.|De {} personas, el {} por ciento nació en el extranjero. El censo de 1890 contó así unos 63 millones de tarjetas y tardó mucho menos que el anterior.|Af {} personer er {} procent født i udlandet. Folketællingen i 1890 talte omkring 63 millioner kort på denne måde og tog langt kortere tid end den forrige.
+Stop|Arrêter|Parar|Stop

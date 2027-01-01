@@ -1,0 +1,29 @@
+# French, Spanish and Danish for src/stories/index.js: English|French|Spanish|Danish.
+A murder in the Senate, a boy of eighteen and the end of the Republic, from the Rubicon to the marble city.|Un meurtre au Sénat, un garçon de dix-huit ans et la fin de la République, du Rubicon à la ville de marbre.|Un asesinato en el Senado, un muchacho de dieciocho años y el fin de la República, del Rubicón a la ciudad de mármol.|Et mord i senatet, en dreng på atten og republikkens ende, fra Rubicon til marmorbyen.
+Rome’s emperors in busts|Les empereurs de Rome en bustes|Los emperadores de Roma en bustos|Roms kejsere i buster
+Actium in 3D|Actium en 3D|Accio en 3D|Actium i 3D
+Nine days in May: a whole fleet looks for one ship, on the map by the hour and in 3D in the gale.|Neuf jours en mai : toute une flotte cherche un seul navire, sur la carte heure par heure et en 3D dans la tempête.|Nueve días de mayo: toda una flota busca un solo barco, en el mapa hora a hora y en 3D en el temporal.|Ni dage i maj: en hel flåde leder efter ét skib, på kortet time for time og i 3D i stormen.
+Museum of ships|Musée des navires|Museo de los barcos|Skibsmuseet
+Battles at sea|Batailles navales|Batallas navales|Søslag
+From a house in Corsica to the crown in Notre-Dame, into the Russian snow and to an island in the Atlantic.|D’une maison de Corse à la couronne dans Notre-Dame, dans la neige de Russie et sur une île de l’Atlantique.|De una casa en Córcega a la corona en Notre-Dame, a la nieve rusa y a una isla en el Atlántico.|Fra et hus på Korsika til kronen i Notre-Dame, ind i den russiske sne og til en ø i Atlanten.
+His 26 marshals|Ses 26 maréchaux|Sus 26 mariscales|Hans 26 marskaller
+A fleet on the rocks, a prize of 20,000 pounds and a carpenter who builds a watch against the Moon.|Une flotte sur les rochers, un prix de 20 000 livres et un charpentier qui construit une montre contre la Lune.|Una flota en las rocas, un premio de 20 000 libras y un carpintero que construye un reloj contra la Luna.|En flåde på klipperne, en pris på 20.000 pund og en tømrer, der bygger et ur mod Månen.
+Longitude on the map|La longitude sur la carte|La longitud en el mapa|Længdegraden på kortet
+Great astronomers|Grands astronomes|Grandes astrónomos|Store astronomer
+A king of twenty leads his army to the end of the known world, and dies in Babylon at thirty-two.|Un roi de vingt ans mène son armée au bout du monde connu et meurt à Babylone à trente-deux ans.|Un rey de veinte años lleva a su ejército al fin del mundo conocido y muere en Babilonia a los treinta y dos.|En konge på tyve fører sin hær til den kendte verdens ende og dør i Babylon som toogtrediveårig.
+Persia and Alexander on the map|La Perse et Alexandre sur la carte|Persia y Alejandro en el mapa|Persien og Alexander på kortet
+The lighthouse of Alexandria|Le phare d’Alexandrie|El faro de Alejandría|Fyrtårnet i Alexandria
+Walls that held for a thousand years, a giant gun and a fleet dragged over a hill.|Des murs qui tinrent mille ans, un canon géant et une flotte tirée par-dessus une colline.|Murallas que aguantaron mil años, un cañón gigante y una flota arrastrada por una colina.|Mure, der holdt i tusind år, en kæmpekanon og en flåde trukket over en bakke.
+Byzantium on the map|Byzance sur la carte|Bizancio en el mapa|Byzans på kortet
+The Ottoman Empire on the map|L’Empire ottoman sur la carte|El Imperio otomano en el mapa|Det Osmanniske Rige på kortet
+Three ships look for Asia and find islands where people have long lived. They pay for it.|Trois navires cherchent l’Asie et trouvent des îles où des gens vivent depuis longtemps. Ils en paient le prix.|Tres barcos buscan Asia y encuentran islas donde vive gente desde hace mucho. Ella lo paga.|Tre skibe leder efter Asien og finder øer, hvor mennesker længe har boet. De betaler for det.
+His first voyage|Son premier voyage|Su primer viaje|Hans første rejse
+Spain and Portugal overseas|L’Espagne et le Portugal outre-mer|España y Portugal en ultramar|Spanien og Portugal oversøisk
+One night and one day in June 1944, from the first glider to the evening on the beaches, and on to Paris.|Une nuit et un jour de juin 1944, du premier planeur au soir sur les plages, et jusqu’à Paris.|Una noche y un día de junio de 1944, del primer planeador a la tarde en las playas, y hasta París.|En nat og en dag i juni 1944, fra det første svævefly til aftenen på strandene og videre til Paris.
+D-Day in 3D|Le débarquement en 3D|El Día D en 3D|D-dag i 3D
+From a beeping ball to footprints in the dust: twelve years, a fire and a computer that calls for help.|D’une boule qui fait bip à des empreintes dans la poussière : douze ans, un incendie et un ordinateur qui appelle à l’aide.|De una bola que pita a huellas en el polvo: doce años, un incendio y un ordenador que pide ayuda.|Fra en bippende kugle til fodspor i støvet: tolv år, en brand og en computer, der kalder på hjælp.
+All flights to the Moon|Tous les vols vers la Lune|Todos los vuelos a la Luna|Alle flyvninger til Månen
+Moon missions on the map|Les missions lunaires sur la carte|Las misiones lunares en el mapa|Måneflyvningerne på kortet
+Seven buildings that everybody should have seen. One still stands, five fell, and one may never have existed.|Sept ouvrages que chacun devrait avoir vus. L’un est encore debout, cinq sont tombés, et l’un n’a peut-être jamais existé.|Siete obras que todos deberían haber visto. Una sigue en pie, cinco cayeron y una quizá nunca existió.|Syv bygningsværker, som alle burde have set. Ét står endnu, fem faldt, og ét har måske aldrig eksisteret.
+All seven in the museum|Les sept au musée|Las siete en el museo|Alle syv i museet
+Antiquity on the map|L’Antiquité sur la carte|La Antigüedad en el mapa|Antikken på kortet

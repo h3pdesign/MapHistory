@@ -1,0 +1,5 @@
+# French, Spanish and Danish for src/biology/lifeViewer.js: English|French|Spanish|Danish.
+The model could not be opened.|Le modèle n’a pas pu être ouvert.|No se pudo abrir el modelo.|Modellen kunne ikke åbnes.
+The model could not be opened. Please try again later.|Le modèle n’a pas pu être ouvert. Réessayez plus tard.|No se pudo abrir el modelo. Inténtalo más tarde.|Modellen kunne ikke åbnes. Prøv igen senere.
+The model is being made …|Le modèle se construit …|Creando el modelo …|Modellen bygges …
+Model of organs and cells|Modèle d’organes et de cellules|Modelo de órganos y células|Model af organer og celler

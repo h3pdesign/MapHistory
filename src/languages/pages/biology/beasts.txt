@@ -1,0 +1,7 @@
+# French, Spanish and Danish for src/biology/beasts.js: English|French|Spanish|Danish.
+Long hair|Cheveux longs|Pelo largo|Langt hår
+Shoulder blade|Omoplate|Omóplato|Skulderblad
+Hip bone|Os de la hanche|Hueso de la cadera|Hofteben
+Raise the trunk|Lever la trompe|Levantar la trompa|Løft snablen
+Bark|Aboyer|Ladrar|Gø
+Bleat|Bêler|Balar|Bræg

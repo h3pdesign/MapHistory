@@ -1,0 +1,3 @@
+# French, Spanish and Danish for src/inventions/use.js: English|French|Spanish|Danish.
+done|terminé|hecho|færdig
+off|arrêté|apagado|fra

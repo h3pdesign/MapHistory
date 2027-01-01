@@ -1,0 +1,13 @@
+# French, Spanish and Danish for src/inventions/telephone.js: English|French|Spanish|Danish.
+Current in the wire|Courant dans le fil|Corriente en el hilo|Strøm i ledningen
+At the other end|À l’autre bout|En el otro extremo|I den anden ende
+The wire is cut. The skin still trembles, but nothing arrives.|Le fil est coupé. La membrane tremble encore, mais rien n’arrive.|El hilo está cortado. La membrana aún tiembla, pero no llega nada.|Ledningen er skåret over. Membranen dirrer stadig, men intet når frem.
+Not on and off as in the telegraph: the current swells and sinks just as the voice does. That is why speech gets through. On 10 March 1876 Bell called his assistant: “Mr. Watson, come here, I want to see you.”|Ce n’est pas marche-arrêt comme dans le télégraphe : le courant monte et baisse comme la voix. C’est pourquoi la parole passe. Le 10 mars 1876, Bell appela son assistant : « Monsieur Watson, venez ici, je veux vous voir. »|No es encender y apagar como en el telégrafo: la corriente sube y baja igual que la voz. Por eso pasa el habla. El 10 de marzo de 1876 Bell llamó a su ayudante: «Señor Watson, venga aquí, quiero verlo».|Ikke til og fra som i telegrafen: Strømmen stiger og falder ganske som stemmen. Derfor kommer talen igennem. Den 10. marts 1876 kaldte Bell på sin assistent: »Mr. Watson, kom herhen, jeg vil gerne se Dem.«
+Pitch of your voice|Hauteur de votre voix|Altura de tu voz|Din stemmes tonehøjde
+Loudness|Volume|Volumen|Lydstyrke
+Sing into it|Chanter dedans|Cantar en él|Syng i den
+Cut the wire|Couper le fil|Cortar el hilo|Klip ledningen over
+Join the wire|Relier le fil|Unir el hilo|Saml ledningen
+nothing arrives|rien n’arrive|no llega nada|intet når frem
+the tone, thin but clear|le son, grêle mais clair|el tono, fino pero claro|tonen, tynd, men klar
+silence|silence|silencio|stilhed

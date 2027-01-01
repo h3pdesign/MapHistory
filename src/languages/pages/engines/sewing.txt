@@ -1,0 +1,22 @@
+# French, Spanish and Danish for src/engines/sewing.js: English|French|Spanish|Danish.
+per minute|par minute|por minuto|i minuttet
+About the invention|À propos de l’invention|Sobre el invento|Om opfindelsen
+Length of a stitch, tenths of a millimetre|Longueur d’un point, dixièmes de millimètre|Longitud de una puntada, décimas de milímetro|Et stings længde, tiendedele millimeter
+The wheel pushes the cloth on|La roue fait avancer l’étoffe|La rueda avanza la tela|Hjulet skubber stoffet frem
+The needle takes the thread down|L’aiguille descend le fil|La aguja baja el hilo|Nålen fører tråden ned
+A loop opens|Une boucle s’ouvre|Se abre un lazo|En løkke åbner sig
+The shuttle slips through the loop|La navette glisse dans la boucle|La lanzadera pasa por el lazo|Skytten glider gennem løkken
+The stitch is pulled tight|Le point est serré|Se aprieta la puntada|Stinget trækkes stramt
+Stitches|Points|Puntadas|Sting
+Length of a stitch|Longueur d’un point|Longitud de una puntada|Et stings længde
+Seam|Couture|Costura|Søm
+centimetres a minute|centimètres par minute|centímetros por minuto|centimeter i minuttet
+Sewn here|Cousu ici|Cosido aquí|Syet her
+Stitches here|Points ici|Puntadas aquí|Sting her
+the cloth|l’étoffe|la tela|stoffet
+needle up|aiguille en haut|aguja arriba|nålen oppe
+one stitch|un point|una puntada|ét sting
+Height of the needle during one stitch.|Hauteur de l’aiguille pendant un point.|Altura de la aguja durante una puntada.|Nålens højde under ét sting.
+Isaac Merritt Singer, Boston and New York, 1851. Patent no. 8,294 of 12 August.|Isaac Merritt Singer, Boston et New York, 1851. Brevet no 8 294 du 12 août.|Isaac Merritt Singer, Boston y Nueva York, 1851. Patente n.º 8 294 del 12 de agosto.|Isaac Merritt Singer, Boston og New York, 1851. Patent nr. 8.294 af 12. august.
+Drawn for Orbiseum. The straight needle with its eye at the point, the shuttle on a straight way, the thread tension and the foot treadle follow the description of the model of 1851. Needle, cloth and shuttle are drawn much too large so that the stitch can be seen, and the shuttle is shown moving along the seam. All sizes, the timing and 300 stitches a minute are assumed.|Dessiné pour Orbiseum. L’aiguille droite au chas près de la pointe, la navette sur une course droite, la tension du fil et la pédale suivent la description du modèle de 1851. Aiguille, étoffe et navette sont dessinées beaucoup trop grandes pour que l’on voie le point, et la navette est montrée avançant le long de la couture. Toutes les dimensions, le rythme et 300 points par minute sont supposés.|Dibujado para Orbiseum. La aguja recta con el ojo en la punta, la lanzadera en una guía recta, la tensión del hilo y el pedal siguen la descripción del modelo de 1851. Aguja, tela y lanzadera están dibujadas demasiado grandes para que se vea la puntada, y la lanzadera se muestra moviéndose a lo largo de la costura. Todos los tamaños, los tiempos y 300 puntadas por minuto son supuestos.|Tegnet til Orbiseum. Den lige nål med øjet ved spidsen, skytten på en lige bane, trådspændingen og fodpedalen følger beskrivelsen af modellen fra 1851. Nål, stof og skytte er tegnet alt for store, så stinget kan ses, og skytten vises, som om den bevæger sig langs sømmen. Alle mål, takten og 300 sting i minuttet er antaget.
+Google Arts & Culture: Singer’s patent model|Google Arts & Culture : le modèle de brevet de Singer|Google Arts & Culture: el modelo de patente de Singer|Google Arts & Culture: Singers patentmodel

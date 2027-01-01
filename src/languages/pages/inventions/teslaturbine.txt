@@ -1,0 +1,12 @@
+# French, Spanish and Danish for src/inventions/teslaturbine.js: English|French|Spanish|Danish.
+Let in steam|Admettre la vapeur|Dar entrada al vapor|Luk damp ind
+Discs run at|Les disques tournent à|Los discos giran a|Skiverne løber med
+Work given to the pulley|Travail fourni à la poulie|Trabajo en la polea|Arbejde til remskiven
+Open the valve.|Ouvrez la vanne.|Abre la válvula.|Åbn ventilen.
+No blade is hit. The steam clings to the smooth discs, runs inwards in a spiral and drags them along until they are almost as fast as it is. But nobody uses the turning yet: press the brake down.|Aucune pale n’est frappée. La vapeur adhère aux disques lisses, court vers l’intérieur en spirale et les entraîne jusqu’à ce qu’ils soient presque aussi rapides qu’elle. Mais personne n’utilise encore la rotation : serrez le frein.|No golpea ninguna paleta. El vapor se pega a los discos lisos, corre hacia dentro en espiral y los arrastra hasta que van casi tan deprisa como él. Pero nadie usa aún el giro: aprieta el freno.|Ingen skovl bliver ramt. Dampen klæber til de glatte skiver, løber indad i en spiral og trækker dem med, til de er næsten lige så hurtige som den. Men ingen bruger omdrejningen endnu: Tryk bremsen ned.
+Held so tightly the discs stand almost still. Great pull, hardly any work.|Retenus si fort, les disques sont presque immobiles. Grande force, presque aucun travail.|Sujetos con tanta fuerza, los discos casi no se mueven. Mucha fuerza, apenas trabajo.|Holdt så fast står skiverne næsten stille. Stort træk, næsten intet arbejde.
+Here the turbine gives most: the discs run at half the speed of the steam. Tesla says so in his patent.|C’est ici que la turbine donne le plus : les disques tournent à la moitié de la vitesse de la vapeur. Tesla le dit dans son brevet.|Aquí es donde más da la turbina: los discos giran a la mitad de la velocidad del vapor. Lo dice Tesla en su patente.|Her yder turbinen mest: Skiverne løber med halvdelen af dampens fart. Det siger Tesla i sit patent.
+The pulley now does work. Look for the best speed.|La poulie fournit maintenant du travail. Cherchez la meilleure vitesse.|La polea ya hace trabajo. Busca la mejor velocidad.|Remskiven gør nu arbejde. Find den bedste fart.
+Steam|Vapeur|Vapor|Damp
+Brake|Frein|Freno|Bremse
+ % of the steam’s speed| % de la vitesse de la vapeur| % de la velocidad del vapor| % af dampens fart

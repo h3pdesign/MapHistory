@@ -1,0 +1,14 @@
+# French, Spanish and Danish for src/inventions/bulb.js: English|French|Spanish|Danish.
+Life of the thread|Durée de vie du filament|Vida del filamento|Trådens levetid
+The thread has burnt through. Edison’s people tried thousands of materials to find one that lasted.|Le filament a brûlé. L’équipe d’Edison essaya des milliers de matières pour en trouver une qui dure.|El filamento se ha quemado. La gente de Edison probó miles de materiales hasta hallar uno que durara.|Tråden er brændt over. Edisons folk prøvede tusindvis af materialer for at finde et, der holdt.
+Turn up the current until the charred thread glows.|Augmentez le courant jusqu’à ce que le filament carbonisé rougeoie.|Sube la corriente hasta que el filamento carbonizado brille.|Skru op for strømmen, til den forkullede tråd gløder.
+The thread is warm and glows dark red. Most of the current becomes heat.|Le filament est chaud et luit rouge sombre. L’essentiel du courant devient chaleur.|El filamento está caliente y brilla en rojo oscuro. Casi toda la corriente se vuelve calor.|Tråden er varm og gløder mørkerødt. Det meste af strømmen bliver til varme.
+It shines yellow. There is almost no air in the glass, or the carbon would burn at once.|Il brille jaune. Il n’y a presque pas d’air dans le verre, sinon le carbone brûlerait aussitôt.|Brilla en amarillo. Casi no hay aire en el vidrio, o el carbón ardería al instante.|Den skinner gult. Der er næsten ingen luft i glasset, ellers ville kullet straks brænde.
+Much brighter, but the carbon wears away fast. Watch the thread.|Bien plus clair, mais le carbone s’use vite. Regardez le filament.|Mucho más brillante, pero el carbón se gasta deprisa. Observa el filamento.|Meget lysere, men kullet slides hurtigt. Hold øje med tråden.
+New lamp|Nouvelle lampe|Lámpara nueva|Ny lampe
+as planned|comme prévu|según lo previsto|som planlagt
+only 1/|seulement 1/|solo 1/|kun 1/
+Current|Courant|Corriente|Strøm
+Switch on|Allumer|Encender|Tænd
+over|finie|agotada|slut
+longer|plus longue|más larga|længere

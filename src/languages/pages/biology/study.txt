@@ -1,0 +1,21 @@
+# French, Spanish and Danish for src/biology/study.js: English|French|Spanish|Danish.
+Larynx|Larynx|Laringe|Strubehoved
+Pancreas|Pancréas|Páncreas|Bugspytkirtel
+Thymus|Thymus|Timo|Brissel
+Vagina|Vagin|Vagina|Skede
+Clitoris|Clitoris|Clítoris|Klitoris
+Penis|Pénis|Pene|Penis
+Aorta|Aorte|Aorta|Aorta
+Corpus callosum|Corps calleux|Cuerpo calloso|Hjernebjælke
+Cerebellum|Cervelet|Cerebelo|Lillehjerne
+At rest|Au repos|En reposo|I hvile
+rest|repos|reposo|hvile
+No cut|Sans coupe|Sin corte|Intet snit
+Coronal|Frontale|Coronal|Frontalt
+Transverse|Transversale|Transversal|Tværsnit
+Natural|Naturel|Natural|Naturlig
+Clinical illustration|Illustration médicale|Ilustración clínica|Medicinsk tegning
+Teaching colours|Couleurs d’étude|Colores didácticos|Undervisningsfarver
+Circulation|Circulation|Circulación|Kredsløb
+Respiration|Respiration|Respiración|Åndedræt
+Digestion|Digestion|Digestión|Fordøjelse

@@ -1,0 +1,15 @@
+# French, Spanish and Danish for src/inventions/phonograph.js: English|French|Spanish|Danish.
+How fast you turn|Votre vitesse de rotation|A qué velocidad giras|Hvor hurtigt du drejer
+Foil|Feuille d’étain|Lámina|Folie
+fresh groove|sillon neuf|surco nuevo|frisk rille
+worn: |usé : |gastado: |slidt: 
+worn out|complètement usé|gastado del todo|slidt op
+The skin trembles with the tone, and its needle presses hills and valleys into the tinfoil.|La membrane tremble avec le son, et son aiguille imprime des bosses et des creux dans la feuille d’étain.|La membrana vibra con el tono, y su aguja marca montes y valles en la lámina de estaño.|Membranen dirrer med tonen, og dens nål presser bakker og dale i stanniolen.
+The needle runs through the same groove and moves the skin: the machine speaks. Each time the foil gets flatter and the noise louder.|L’aiguille suit le même sillon et fait bouger la membrane : la machine parle. Chaque fois, la feuille s’aplatit et le bruit augmente.|La aguja recorre el mismo surco y mueve la membrana: la máquina habla. Cada vez la lámina se aplana más y el ruido crece.|Nålen løber gennem den samme rille og bevæger membranen: Maskinen taler. Hver gang bliver foliet fladere og støjen højere.
+Little is left of the groove. Put on new foil.|Il ne reste presque rien du sillon. Mettez une nouvelle feuille.|Queda poco del surco. Pon una lámina nueva.|Der er ikke meget tilbage af rillen. Sæt nyt folie på.
+Record the tune|Enregistrer l’air|Grabar la melodía|Optag melodien
+Play it|L’écouter|Reproducirla|Afspil den
+New foil|Nouvelle feuille|Lámina nueva|Nyt folie
+Turn the crank and a tune goes into the tinfoil. Then play it back.|Tournez la manivelle et un air s’inscrit dans la feuille d’étain. Écoutez-le ensuite.|Gira la manivela y una melodía queda en la lámina de estaño. Luego reprodúcela.|Drej håndsvinget, og en melodi går ind i stanniolen. Afspil den så.
+Turn the crank|Tourner la manivelle|Girar la manivela|Drej håndsvinget
+smooth|lisse|lisa|glat
