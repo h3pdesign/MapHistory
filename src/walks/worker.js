@@ -2,7 +2,7 @@ import {columns,floors} from '../walkGround.js'
 import {light} from './light.js'
 
 // Builds a place, its light and the floors one can walk on beside the picture, for src/walks.js.
-const places={uboat:()=>import('./uboat.js')}
+const places={uboat:()=>import('./uboat.js'),titanic:()=>import('./titanic.js')}
 onmessage=async({data:{id,rays}})=>{
   try{
     const {build,about}=await places[id](),place=build(),{figure,cell=.12,box}=about.walk||{},parts=place.meshes.filter(m=>!m.ghost)

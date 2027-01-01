@@ -149,7 +149,7 @@ export function kit({grid=.5}={}){
       const normal=(a,b)=>{const l=hypot(b[0]-a[0],b[1]-a[1])||1;return [(b[1]-a[1])/l,-(b[0]-a[0])/l]}
       const mitre=i=>{const a=closed||i>0?normal(path[(i+n-1)%n],path[i]):null,b=closed||i<n-1?normal(path[i],path[(i+1)%n]):null;if(!a)return b;if(!b)return a;const s=[a[0]+b[0],a[1]+b[1]],q=s[0]*a[0]+s[1]*a[1];return q<.1?a:[s[0]/q,s[1]/q]}
       for(let i=0;i<ends;i++){const a=path[i],b=path[(i+1)%n],ma=mitre(i),mb=mitre((i+1)%n)
-        for(let j=0;j<profile.length-1;j++){const [o0,u0]=profile[j],[o1,u1]=profile[j+1],P=(p,mm,o,u)=>[p[0]+mm[0]*o,y+u,p[1]+mm[1]*o];k.quad(P(a,ma,o0,u0),P(b,mb,o0,u0),P(b,mb,o1,u1),P(a,ma,o1,u1))}}
+        for(let j=0;j<profile.length-1;j++){const [o0,u0]=profile[j],[o1,u1]=profile[j+1],P=(p,mm,o,u)=>[p[0]+mm[0]*o,y+u,p[1]+mm[1]*o];k.quad(P(b,mb,o0,u0),P(a,ma,o0,u0),P(a,ma,o1,u1),P(b,mb,o1,u1))}}
     },
     /** A flat outline [[a,b],...] against the clock, pushed from c0 to c1. axis says what it looks along: y from above, z from the front, x from the side. */
     plate(ring,c0,c1,axis='y',{caps=true}={}){
@@ -166,7 +166,7 @@ export function kit({grid=.5}={}){
       const us=[...new Set([0,l,...openings.flatMap(o=>[o[0],o[1]])])].filter(u=>u>=0&&u<=l).sort((a,b)=>a-b)
       for(let i=0;i<us.length-1;i++){
         const a=us[i],b=us[i+1],mid=(a+b)/2,holes=openings.filter(o=>o[0]<mid&&o[1]>mid).sort((p,q)=>p[2]-q[2]);let y=y0
-        const put=(p,q)=>{if(q-p<.001)return;k.quad(P(a,p),P(b,p),P(b,q),P(a,q));if(deep&&back)k.quad(P(b,p,deep),P(a,p,deep),P(a,q,deep),P(b,q,deep))}
+        const put=(p,q)=>{if(q-p<.001)return;k.quad(P(b,p),P(a,p),P(a,q),P(b,q));if(deep&&back)k.quad(P(a,p,deep),P(b,p,deep),P(b,q,deep),P(a,q,deep))}
         for(const o of holes){put(y,o[2]);y=o[3]}put(y,y1)
       }
       if(deep)for(const [a,b,c,d] of openings){k.quad(P(a,c),P(a,d),P(a,d,deep),P(a,c,deep));k.quad(P(b,c,deep),P(b,d,deep),P(b,d),P(b,c));if(d<y1)k.quad(P(a,d),P(b,d),P(b,d,deep),P(a,d,deep));if(c>y0)k.quad(P(a,c,deep),P(b,c,deep),P(b,c),P(a,c))}
