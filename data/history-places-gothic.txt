@@ -27,6 +27,8 @@ GoGloucester -2.2465 51.8673 Gloucester Cathedral~Kathedrale von Gloucester
 GoSiena 11.3287 43.3176 Siena Cathedral~Dom von Siena
 GoPrague 14.4006 50.0908 Saint Vitus, Prague~Veitsdom, Prag
 GoVienna 16.3733 48.2084 Saint Stephen’s, Vienna~Stephansdom, Wien
+GoMunichDom 11.5736 48.1386 Frauenkirche, Munich~Frauenkirche, München
+GoFrankfurtDom 8.6854 50.1107 Frankfurt Cathedral~Kaiserdom, Frankfurt am Main
 GoUlm 9.9925 48.3986 Ulm Minster~Ulmer Münster
 GoMilan 9.1906 45.4640 Milan Cathedral~Mailänder Dom
 GoSeville -5.9931 37.3857 Seville Cathedral~Kathedrale von Sevilla

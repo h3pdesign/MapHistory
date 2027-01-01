@@ -3,3 +3,5 @@ karlskirche 1716 Karlskirche in Vienna
 frauenkirche 1726 Frauenkirche begun in Dresden
 frauenkirche 2005 The Frauenkirche rises again
 church-vienna 1359 Duke Rudolf enlarges Saint Stephen’s
+church-munich 1468 Frauenkirche begun in Munich
+church-frankfurt 1867 Fire in Frankfurt Cathedral
