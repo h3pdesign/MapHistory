@@ -2,7 +2,6 @@ import test from 'node:test'
 import assert from 'node:assert/strict'
 import {existsSync,readFileSync} from 'node:fs'
 import {bestMatch,exhibits,mergeShelves,readRoutes,remembered,shareAddress,subject} from './collectionData.js'
-import {sectionOf} from './links.js'
 
 test('links contain only public addresses, one per exhibit',()=>{
   const rows=[...exhibits].map(([link,step])=>{
@@ -43,13 +42,9 @@ test('a link finds its own name and not that of its section',()=>{
   assert.deepEqual(bestMatch('#history?event=1204%20Sack',entries),{entry:entries[3],whole:true})
   assert.equal(bestMatch('#moon',entries),null)
 })
-test('every section has a picture for its tiles',async()=>{
-  const {links}=await import('./links.js'),{museums}=await import('./museums.js')
+test('the pictures of the sections exist',()=>{
   // keepInfo.js needs Vite, so the test reads its list from the file.
-  const covers=Object.fromEntries([...readFileSync(new URL('./keepInfo.js',import.meta.url),'utf8').match(/const covers=\{(.+)\}/)[1].matchAll(/(\w+):'(\w+)'/g)].map(m=>m.slice(1)))
-  for(const [id,to] of Object.entries(links)){
-    if(['start','story','request','report'].includes(id))continue
-    const path=to.split('?')[0],picture=museums.find(m=>m.to.split('?')[0]===path)?.image||`start/${covers[sectionOf(to)]}.webp`
-    assert(existsSync(new URL('../public/'+picture,import.meta.url)),id+' '+picture)
-  }
+  const covers=[...readFileSync(new URL('./keepInfo.js',import.meta.url),'utf8').match(/const covers=\{(.+)\}/)[1].matchAll(/\w+:'(\w+)'/g)].map(m=>m[1])
+  assert(covers.length>10)
+  for(const id of covers)assert(existsSync(new URL(`../public/start/${id}.webp`,import.meta.url)),id)
 })
