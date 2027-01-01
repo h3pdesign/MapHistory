@@ -126,6 +126,8 @@ Orbiseum is an interactive atlas and a set of museums for the browser and Apple 
 
 The [museum newspaper](https://orbiseum.com/#newspaper) prints the history of [this day](https://orbiseum.com/#newspaper) and [this week](https://orbiseum.com/#newspaper?week) in the look of the age most of its events come from ([how it is made](docs/event-database.md#museum-newspaper)).
 
+[Lessons for schools](https://orbiseum.com/#lessons) lead through history in 45 minutes each, with a plan for the teacher and a worksheet to print. A teacher can also [make a worksheet](https://orbiseum.com/#lessons?own) from any page ([how they are made](docs/lessons.md)).
+
 The [history quiz](https://orbiseum.com/#quiz) sets a challenge of seven questions each day, the same for everyone, from the castles, battles, paintings, ships and events of the museum ([how it is made](docs/event-database.md#history-quiz)).
 
 Visitors can [request an exhibit](https://orbiseum.com/#request) and see how many others want the same, see [requests](docs/requests.md). They can also [report an error](https://orbiseum.com/#report) from every page, see [error reports](docs/error-reports.md).
@@ -208,6 +210,7 @@ The app has no API keys. Imports and annotations live in the current tab until a
 | [Museum of the Enlightenment](docs/enlightenment-museum.md) | Halls, journeys and Schiller's room: where people, pictures and texts come from, and how to add one |
 | [Museum of writers](docs/writers.md) | Who is shown, sources, how to add a writer, Fontane's room |
 | [Museum of biology](docs/biology.md) | Famous animals, the human body and the beginning of life: sources, how the models are made, and how to add an animal |
+| [Lessons for schools](docs/lessons.md) | What a lesson consists of, its tasks, sources, and how to add one |
 | [Music](docs/music.md) | The background music of each period and theme, recordings and sources |
 | [Event database and maps](docs/event-database.md) | File formats, and how to add events, regions, maps and campaigns |
 | [Discovering the World](docs/expeditions.md) | The expedition archive, its charts, and the voyages of Cook and Forster |
