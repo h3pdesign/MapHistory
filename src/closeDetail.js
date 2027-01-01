@@ -28,7 +28,7 @@ export function onEscape(view,run){
   // A browser closes a dialog without asking when nothing was clicked since it opened. The key itself comes earlier.
   view.addEventListener('keydown',e=>{
     if(e.key!=='Escape'||e.target.closest('dialog')!==view||e.target.type==='search'&&e.target.value)return
-    if(!view.matches('.immersive')&&!view.querySelector('.wholeScreen,:popover-open'))act(e)
+    if(!view.matches('.immersive')&&!view.querySelector('.wholeScreen,:popover-open:not(.storyBar)'))act(e)
   })
 }
 /** The X in the upper right corner of area(), the part of the view that shows the page. The page goes into one of the parts in watch, or shows it. Called at the end of a view, so that its own use of Escape comes first. */

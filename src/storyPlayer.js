@@ -16,6 +16,7 @@ const german=()=>Number(language==='de')
 export function storyPlayer(show){
   const el=document.createElement('div')
   el.className='storyBar'
+  el.popover='manual'
   el.setAttribute('role','region')
   el.innerHTML='<div class="storyWay"><i></i></div><div class="storyHead"><small></small><button type="button" data-voice></button><button type="button" data-play></button><button type="button" data-prev></button><button type="button" data-next></button><button type="button" data-close></button></div><div class="storyText" aria-live="polite" tabindex="0"><h2></h2><p></p></div><nav class="storyOn"></nav><button type="button" class="storyBack"></button>'
   const q=s=>el.querySelector(s),play=q('[data-play]'),next=q('[data-next]'),aloud=q('[data-voice]'),text=q('.storyText'),way=q('.storyWay i')
@@ -29,11 +30,13 @@ export function storyPlayer(show){
   const address=()=>`${links.story}?id=${story.id}&step=${at+1}`
 
   // A view is a modal dialog, and only what is inside it can be used. So the bar moves into the one on top.
-  function settle(){
+  // As a popover it lies above all views: Safari cuts off what stands outside a view that scrolls, even if its place is fixed.
+  function settle(opened=[]){
     const host=[...document.querySelectorAll('dialog.view[open],.inventionGallery[open]')].at(-1)||document.body
-    if(!story||el.parentElement===host)return
+    if(!story||el.parentElement===host&&!opened.some(({target})=>target===host))return
     const held=el.contains(document.activeElement)&&document.activeElement
     host.append(el)
+    el.showPopover?.()
     if(held)held.focus({preventScroll:true})
   }
   const watch=new MutationObserver(settle)
