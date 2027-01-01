@@ -1560,11 +1560,21 @@ export function createAtlas(){
     return legend
   }
   // One expedition with all its stops, as in a link such as #forster?route=vinland.
-  async function openExpedition(id){
+  // stop: the traveller stands at this stop, counted from 0. play: and goes on to the next one.
+  async function openExpedition(id,stop,play){
     const row=await findExpedition(id)
     if(!row)return
     if(historical)await setMode(false)
     await showRoutes([row])
+    const record=comparison?.rows[0]===row&&comparison.records.get(id)
+    if(!record||!(stop>=0))return
+    queue=[row]
+    queueIndex=0
+    startTrip(id,null,row,record)
+    seek(stop)
+    if(!play||tour.time===stops.length-1)return
+    tour.until=tour.time+1
+    resumeTrip()
   }
   // All journeys, for the menu of the player and the one that opens at first.
   let archive,archiveLoading
@@ -1677,8 +1687,11 @@ export function createAtlas(){
   function tick(now){
     const dt=clamp(now-lastTick,0,80)
     lastTick=now
-    setTime(tour.time+dt*Number(get('tripSpeed').value)/tripReading(6500))
-    if(tour.time===stops.length-1){
+    setTime(Math.min(tour.until??Infinity,tour.time+dt*Number(get('tripSpeed').value)/tripReading(6500)))
+    if(tour.time===tour.until){
+      delete tour.until
+      pauseTrip()
+    }else if(tour.time===stops.length-1){
       pauseTrip()
       if(queueIndex+1<queue.length)advanceTimer=setTimeout(()=>playArchive(queue,queueIndex+1),tripReading(3500)/Number(get('tripSpeed').value))
     }
