@@ -1,4 +1,5 @@
 // Writing and pictures on walls and tables, painted on a small canvas.
+import {murals} from './murals.js'
 import {lit} from './surfaces.js'
 /** Painted views for frames: sky, far hills, water or land, trees, in the colours of old oils. */
 const view=(sky,far,near,more)=>(c,w,h)=>{
@@ -25,9 +26,10 @@ const pictures={
     c.beginPath();c.ellipse(w*.57,h*.33,w*.045,h*.12,.2,0,7);c.fill();c.stroke();c.strokeStyle='#2c3b55';c.lineWidth=2;c.beginPath();for(const [x,y] of [[.78,.7],[.62,.62],[.5,.5],[.38,.52],[.27,.38],[.2,.42],[.12,.3]])c.lineTo(x*w,y*h);c.stroke();c.font=`${h*.045}px system-ui`;c.fillStyle='#5b6a75';for(let i=0;i<8;i++)for(let j=0;j<5;j++)c.fillText(String.fromCharCode(65+(i+j)%6,65+(i*3+j)%9)+' '+(10+i*11+j),w*(.02+i/12),h*(.08+j/5.4))
   }
 }
+Object.assign(pictures,murals(view,trees))
 export function signPicture(sign,T){
-  const {text,w,h,ink='#22262a',ground='#e9e4d2',font='600 1px "Helvetica Neue","Inter Variable",system-ui,sans-serif',border=true,kind,clear=false}=sign
-  const scale=Math.min(1024/w,512/h,1400),canvas=document.createElement('canvas'),c=canvas.getContext('2d');canvas.width=Math.max(8,Math.round(w*scale));canvas.height=Math.max(8,Math.round(h*scale))
+  const {text,w,h,ink='#22262a',ground='#e9e4d2',font='600 1px "Helvetica Neue","Inter Variable",system-ui,sans-serif',border=true,kind,clear=false,sharp=1,glow=false}=sign
+  const scale=Math.min(1024*sharp/w,512*sharp/h,1400),canvas=document.createElement('canvas'),c=canvas.getContext('2d');canvas.width=Math.max(8,Math.round(w*scale));canvas.height=Math.max(8,Math.round(h*scale))
   const W=canvas.width,H=canvas.height
   if(pictures[kind]){if(!clear){c.fillStyle=ground;c.fillRect(0,0,W,H)}pictures[kind](c,W,H,sign)}
   else{
@@ -36,5 +38,6 @@ export function signPicture(sign,T){
     c.fillStyle=ink;c.textAlign='center';c.textBaseline='middle';rows.forEach((r,i)=>c.fillText(r,W/2,H/2+(i-(rows.length-1)/2)*size*1.2))
   }
   const map=new T.CanvasTexture(canvas);map.colorSpace=T.SRGBColorSpace;map.anisotropy=8
+  if(glow)return new T.MeshBasicMaterial({map,vertexColors:true})
   const m=new T.MeshStandardMaterial({map,vertexColors:true,roughness:.7,transparent:clear});return lit(m)
 }

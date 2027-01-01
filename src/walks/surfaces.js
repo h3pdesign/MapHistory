@@ -1,5 +1,6 @@
 // The surfaces of the rooms that one walks through: pictures painted here, with their relief, and the light that light.js has worked out.
 import * as T from 'three'
+import {patterns} from './murals.js'
 
 const W=512
 function luck(seed){return ()=>{seed=seed+0x6d2b79f5|0;let t=Math.imul(seed^seed>>>15,1|seed);t=t+Math.imul(t^t>>>7,61|t)^t;return ((t^t>>>14)>>>0)/4294967296}}
@@ -43,6 +44,9 @@ const painted=(colour,{dirt=.1,gloss=.5,bump=.1,seed=3}={})=>()=>{const n=noise(
 const plain=(colour,rough,{metal=0,grain=.06,seed=7,nx=40,ny=40}={})=>()=>{const f=noise(seed,nx,ny,3),c=rgb(colour);return field((x,y,i)=>[c.map(v=>v*(1-grain+grain*2*f[i])),f[i]*.2,rough+f[i]*.12])}
 const cloth=(colour,weave=.25,threads=96)=>()=>{const f=noise(11,10,10,4),c=rgb(colour);return field((x,y,i)=>{const a=Math.sin(x*threads*6.283),b=Math.sin(y*threads*6.283),h=(a*b)*.5+.5;return [c.map(v=>v*(1-weave*.5+weave*h*.5-f[i]*.14)),h*.35+f[i]*.5,.93]})}
 
+/** A pattern drawn on a canvas. Light colours stand a little higher. */
+const drawn=(draw,rough=.55)=>()=>{const e=Object.assign(document.createElement('canvas'),{width:W,height:W}),c=e.getContext('2d');draw(c,W);const d=c.getImageData(0,0,W,W).data,f=noise(171,60,60,2);return field((x,y,i)=>{const q=.9+.14*f[i],o=i*4;return [[d[o]*q,d[o+1]*q,d[o+2]*q],(d[o]+d[o+1])/900+f[i]*.1,rough+f[i]*.1]})}
+
 /** name: [paint, metres that the picture covers, relief, more for the material]. All are drawn only when a place uses them. */
 const kinds={
   paint:[painted('#ffffff',{dirt:.07,gloss:.42}),1.2,.6],
@@ -65,6 +69,9 @@ const kinds={
   coal:[()=>{const n=noise(151,22,22,4);return field((x,y,i)=>{const h=Math.abs(n[i]-.5)*2,v=16+h*46;return [[v,v,v*1.06],h,.32+n[i]*.5]})},1.1,4],
   rope:[()=>field((x,y)=>{const h=Math.sin((x*6+y*10)*6.283)*.5+.5;return [[170*(.6+h*.4),142*(.6+h*.4),98*(.6+h*.4)],h,.95]}),.1,2],
   leaves:[()=>{const n=noise(161,18,18,4);return field((x,y,i)=>[[40+n[i]*60,70+n[i]*86,30+n[i]*30],n[i],.8])},.6,3],
+  // Painted walls of the nineteenth century, and gold mosaic.
+  scrollred:[drawn(patterns.scrolls('#7c2a22','#c9a24e','#2c1a14','#4a6a8c')),.9,.4],scrollblue:[drawn(patterns.scrolls('#27466e','#d3ad58','#151f30','#b04a38')),.9,.4],scrollgreen:[drawn(patterns.scrolls('#3c5a42','#d0b064','#182418','#a8443a')),.9,.4],scrollgold:[drawn(patterns.scrolls('#c39a48','#8a5a24','#5a3412','#8c3226'),.42),1.1,.5,{metalness:.35}],
+  lozenge:[drawn(patterns.lozenges('#b98f48','#2f5378','#8a3328','#ead08a')),.8,.4],starry:[drawn(patterns.stars('#2b5a92','#f2cf74'),.7),2.4,.1],goldmosaic:[drawn(patterns.tesserae('#d8a443','#7a5420'),.34),.55,.8,{metalness:.55}],mosaic:[drawn(patterns.tesserae('#ffffff','#9a9488'),.4),.5,.5],
   skin:[plain('#ffffff',.62,{grain:.05}),.3,.3]
 }
 const pictures=new Map()

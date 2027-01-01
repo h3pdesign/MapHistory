@@ -24,6 +24,8 @@ export function light({zones,meshes},{cube=.1,rays=14,far=1.5}={}){
     }
     const dirs=spread(rays),lamps=zone.lamps,[ar,ag,ab]=zone.ambient,sky=zone.sky,{sun}=zone
     let end=0
+    /** A place inside a wall, where rays would leave the room on the wrong side. */
+    const buried=(x,y,z)=>{const e=cell(x,y,z);return e>=0&&grid[e]}
     /** How far a ray gets: 0 if nothing stops it, -1 if it leaves for the sky. end is the cube it met. */
     const cast=(x,y,z,dx,dy,dz,long)=>{const k=size*.9;for(let s=k*.5;s<long;s+=k){const e=cell(x+dx*s,y+dy*s,z+dz*s);if(e<0)return sky?-1:0;if(grid[e]){end=e;return s}}return 0}
     // What falls in straight from lamps and sun. Larger cubes keep the mean of it, for the light that walls throw back.
@@ -51,7 +53,7 @@ export function light({zones,meshes},{cube=.1,rays=14,far=1.5}={}){
         const edge=1-(d/l.reach)**2,dim=l.down?max(0,(dy/d)*.5+.5)**l.down:1,f=max(0,(face+.15)/1.15)*edge*edge*dim/(d*d+l.size*l.size+.05)
         r+=l.power[0]*f;g+=l.power[1]*f;b+=l.power[2]*f
       }
-      if(sun){const [sx,sy,sz]=sun.to,face=nx*sx+ny*sy+nz*sz;if(face>0&&cast(x,y,z,sx,sy,sz,60)<=0){r+=sun.power[0]*face;g+=sun.power[1]*face;b+=sun.power[2]*face}}
+      if(sun){const [sx,sy,sz]=sun.to,face=nx*sx+ny*sy+nz*sz;if(face>0&&!buried(x,y,z)&&cast(x,y,z,sx,sy,sz,60)<=0){r+=sun.power[0]*face;g+=sun.power[1]*face;b+=sun.power[2]*face}}
       out[i]=r;out[i+1]=g;out[i+2]=b
       const c=big(max(0,min(n[0]-1,floor((p[i]-o[0])/size))),max(0,min(n[1]-1,floor((p[i+1]-o[1])/size))),max(0,min(n[2]-1,floor((p[i+2]-o[2])/size)))),t=m.tint
       sum[c]+=min(3,r)*t[i];sum[c+1]+=min(3,g)*t[i+1];sum[c+2]+=min(3,b)*t[i+2];sum[c+3]++
@@ -61,10 +63,10 @@ export function light({zones,meshes},{cube=.1,rays=14,far=1.5}={}){
     each((m,out,i,old,x,y,z,nx,ny,nz)=>{
       const s=m.soft;if(old!==undefined){s[i]=s[old];s[i+1]=s[old+1];s[i+2]=s[old+2];return}
       let tx=ny,ty=-nx,tz=0;if(Math.abs(nz)>.9){tx=0;ty=nz;tz=-ny}const tl=hypot(tx,ty,tz)||1;tx/=tl;ty/=tl;tz/=tl
-      const bx=ny*tz-nz*ty,by=nz*tx-nx*tz,bz=nx*ty-ny*tx;let r=0,g=0,b=0
+      const bx=ny*tz-nz*ty,by=nz*tx-nx*tz,bz=nx*ty-ny*tx,shut=sky&&buried(x,y,z);let r=0,g=0,b=0
       for(const [u,v,c] of dirs){
         const dx=tx*u+bx*v+nx*c,dy=ty*u+by*v+ny*c,dz=tz*u+bz*v+nz*c,hit=cast(x,y,z,dx,dy,dz,sky?60:7)
-        if(hit===-1){if(dy>-.05){r+=sky[0];g+=sky[1];b+=sky[2]}r+=ar;g+=ag;b+=ab;continue}
+        if(hit===-1){if(dy>-.05&&!shut){r+=sky[0];g+=sky[1];b+=sky[2]}r+=ar;g+=ag;b+=ab;continue}
         const open=hit?min(1,hit/far)**1.2:1;r+=ar*open;g+=ag*open;b+=ab*open
         if(hit){const q=end,i0=q%n[0],j0=floor(q/n[0])%n[1],k0=floor(q/n[0]/n[1]),e=big(i0,j0,k0),w=sum[e+3];if(w){r+=sum[e]/w*back;g+=sum[e+1]/w*back;b+=sum[e+2]/w*back}}
       }

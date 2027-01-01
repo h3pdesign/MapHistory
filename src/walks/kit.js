@@ -100,13 +100,13 @@ export function kit({grid=.5}={}){
       }
     },
     /** A curved sheet: f(u,v) gives the place, u and v from 0 to 1. Its front is where u turns left into v. closed joins the ends of u. */
-    sheet(nu,nv,f,{uv,both=false,lie=false}={}){
+    sheet(nu,nv,f,{uv,both=false,lie=false,tint}={}){
       const e=1e-3,first=to.count,ps=[];let wide=0,high=0
       const mid=.5;for(let i=0;i<nu;i++)wide+=hypot(...sub(f((i+1)/nu,mid),f(i/nu,mid)));for(let j=0;j<nv;j++)high+=hypot(...sub(f(mid,(j+1)/nv),f(mid,j/nv)))
       const put=s=>{for(let j=0;j<=nv;j++)for(let i=0;i<=nu;i++){
         const u=i/nu,v=j/nv,p=f(u,v),a=sub(f(min(1,u+e),v),f(max(0,u-e),v));let b=sub(f(u,min(1,v+e)),f(u,max(0,v-e))),n=cross(a,b)
         if(hypot(...n)<1e-12){const q=abs(v-.5)>.49?v+(v>.5?-.02:.02):v,r=abs(u-.5)>.49?u+(u>.5?-.02:.02):u;n=cross(sub(f(min(1,r+e),q),f(max(0,r-e),q)),sub(f(r,min(1,q+e)),f(r,max(0,q-e))))}
-        corner(p,unit(n).map(c=>c*s),...lie?[p[0],p[2]]:uv?uv(u,v):[u*wide,v*high])
+        corner(p,unit(n).map(c=>c*s),...lie?[p[0],p[2]]:uv?uv(u,v):[u*wide,v*high],tint?tint(u,v,p):ink)
       }}
       put(1);for(let j=0;j<nv;j++)for(let i=0;i<nu;i++){const o=first+j*(nu+1)+i;tri(o,o+1,o+nu+2);tri(o,o+nu+2,o+nu+1)}
       if(both){const g=to.count;put(-1);for(let j=0;j<nv;j++)for(let i=0;i<nu;i++){const o=g+j*(nu+1)+i;tri(o,o+nu+2,o+1);tri(o,o+nu+1,o+nu+2)}}
