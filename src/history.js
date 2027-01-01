@@ -39,7 +39,7 @@ import {ink,onScheme,readable,shade} from './scheme.js'
 import {creditOf,loadArt} from './artData.js'
 import {engines} from './engines/list.js'
 
-const t=(a,b)=>language==='en'?a:b
+const t=(a,b)=>language==='de'?b:a
 // The mark of works of art and music. An event with this mark alone shows in other themes only when the switch is on.
 const ART='œ'
 // The theme of the Norse sagas. Their events and routes can be hidden in all others.

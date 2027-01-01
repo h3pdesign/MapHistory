@@ -1,0 +1,149 @@
+# French, Spanish and Danish for the controls that every page shares, the search, stories and collections: English|French|Spanish|Danish.
+Theme with map and events|Thème avec carte et événements|Tema con mapa y acontecimientos|Tema med kort og begivenheder
+Guided story|Récit guidé|Historia guiada|Guidet fortælling
+Lesson with worksheet|Leçon avec fiche de travail|Lección con ficha de trabajo|Forløb med arbejdsark
+Old maps in 3D|Cartes anciennes en 3D|Mapas antiguos en 3D|Gamle kort i 3D
+Section|Rubrique|Sección|Afsnit
+Events|Événements|Acontecimientos|Begivenheder
+Event|Événement|Acontecimiento|Begivenhed
+Battles in 2D and 3D|Batailles en 2D et 3D|Batallas en 2D y 3D|Slag i 2D og 3D
+Ships, vehicles and armies|Navires, véhicules et armées|Barcos, vehículos y ejércitos|Skibe, køretøjer og hære
+Space and zeppelins|Espace et zeppelins|Espacio y zepelines|Rumfart og zeppelinere
+Artist|Artiste|Artista|Kunstner
+Musician|Musicien|Músico|Musiker
+Writers and books|Écrivains et livres|Escritores y libros|Forfattere og bøger
+Writer|Écrivain|Escritor|Forfatter
+Astronomy|Astronomie|Astronomía|Astronomi
+{}, element {}|{}, élément {}|{}, elemento {}|{}, grundstof {}
+Archaeological and historic sites|Sites archéologiques et historiques|Yacimientos y lugares históricos|Arkæologiske og historiske steder
+Ground plan|Plan au sol|Planta|Grundplan
+Museums of a country’s history|Musées d’histoire d’un pays|Museos de historia de un país|Museer for et lands historie
+Person|Personne|Persona|Person
+Journey|Voyage|Viaje|Rejse
+Play by Schiller|Pièce de Schiller|Obra de teatro de Schiller|Skuespil af Schiller
+Poem by Schiller|Poème de Schiller|Poema de Schiller|Digt af Schiller
+Rulers|Souverains|Gobernantes|Herskere
+Battle|Bataille|Batalla|Slag
+City in 3D|Ville en 3D|Ciudad en 3D|By i 3D
+Machine at work|Machine en marche|Máquina en marcha|Maskine i arbejde
+Zeppelin flight|Vol en zeppelin|Vuelo en zepelín|Zeppelinflyvning
+Site map|Carte des sites|Mapa de yacimientos|Kort over fundsteder
+Questions|Questions|Preguntas|Spørgsmål
+PhD project · Social Spaces and Structures|Projet de thèse · Espaces et structures sociales|Proyecto de doctorado · Espacios y estructuras sociales|Ph.d.-projekt · Sociale rum og strukturer
+Research questions|Questions de recherche|Preguntas de investigación|Forskningsspørgsmål
+Heat map of Danish sites|Carte de densité des sites danois|Mapa de densidad de yacimientos daneses|Varmekort over danske fundsteder
+History quiz|Quiz d’histoire|Cuestionario de historia|Historiequiz
+Expeditions and their leaders|Les expéditions et leurs chefs|Las expediciones y sus jefes|Ekspeditioner og deres ledere
+# Search
+The search could not be loaded. Please try again.|La recherche n’a pas pu être chargée. Veuillez réessayer.|No se pudo cargar la búsqueda. Inténtalo de nuevo.|Søgningen kunne ikke indlæses. Prøv igen.
+Searching …|Recherche …|Buscando …|Søger …
+Show all on the map|Tout afficher sur la carte|Mostrar todo en el mapa|Vis alle på kortet
+Show all|Tout afficher|Mostrar todo|Vis alle
+A part of the search could not be loaded.|Une partie de la recherche n’a pas pu être chargée.|No se pudo cargar una parte de la búsqueda.|En del af søgningen kunne ikke indlæses.
+Nothing found for “{}”. Try a shorter or another word.|Aucun résultat pour « {} ». Essayez un mot plus court ou différent, en anglais si possible.|Nada encontrado para «{}». Prueba con otra palabra o una más corta, si puedes en inglés.|Intet fundet for »{}«. Prøv et kortere eller et andet ord, gerne på engelsk.
+# Settings and sound
+Store and purchases|Boutique et achats|Tienda y compras|Butik og køb
+One-handed tabs|Onglets à une main|Pestañas para una mano|Faner til én hånd
+Automatic|Automatique|Automático|Automatisk
+Left|À gauche|Izquierda|Venstre
+Right|À droite|Derecha|Højre
+Reduce transparency|Réduire la transparence|Reducir la transparencia|Mindre gennemsigtighed
+Auto|Auto|Auto|Auto
+Mute|Couper le son|Silenciar|Slå lyd fra
+Music unavailable. Please try again.|Musique indisponible. Veuillez réessayer.|Música no disponible. Inténtalo de nuevo.|Musikken er ikke tilgængelig. Prøv igen.
+Now playing|En cours de lecture|Suena ahora|Spiller nu
+Music is off|La musique est coupée|La música está desactivada|Musikken er slået fra
+Source|Source|Fuente|Kilde
+Turn off|Désactiver|Desactivar|Slå fra
+Turn on|Activer|Activar|Slå til
+Turn off music|Couper la musique|Desactivar la música|Slå musik fra
+Next piece|Morceau suivant|Pieza siguiente|Næste stykke
+Play|Lire|Reproducir|Afspil
+Pause|Pause|Pausa|Pause
+Stop sound|Arrêter le son|Detener el sonido|Stop lyden
+Play model sound|Écouter le son de la maquette|Reproducir el sonido de la maqueta|Afspil modellens lyd
+# Reading aloud. The voice reads English, because the stories are not translated yet.
+There is nothing to read aloud here.|Il n’y a rien à lire à voix haute ici.|Aquí no hay nada que leer en voz alta.|Her er intet at læse højt.
+Audio guide|Audioguide|Audioguía|Audioguide
+Read on|Continuer la lecture|Seguir leyendo|Læs videre
+Read aloud|Lire à voix haute|Leer en voz alta|Læs højt
+No English voice was found on this device.|Aucune voix anglaise n’a été trouvée sur cet appareil.|No se ha encontrado ninguna voz inglesa en este dispositivo.|Der blev ikke fundet en engelsk stemme på denne enhed.
+# Maps, pictures and voyages
+See it in 3D|Voir en 3D|Verlo en 3D|Se det i 3D
+Moments of the voyage|Moments du voyage|Momentos del viaje|Øjeblikke på rejsen
+Day and hour|Jour et heure|Día y hora|Dag og time
+War or voyage|Guerre ou voyage|Guerra o viaje|Krig eller rejse
+Whole picture|Image entière|Imagen completa|Hele billedet
+Enlarge|Agrandir|Ampliar|Forstør
+Enlarged picture|Image agrandie|Imagen ampliada|Forstørret billede
+Enlarge the picture|Agrandir l’image|Ampliar la imagen|Forstør billedet
+Let the ships sail|Faire naviguer les navires|Hacer navegar los barcos|Lad skibene sejle
+with the rover on the Moon|avec le rover sur la Lune|con el vehículo en la Luna|med roveren på Månen
+lift-off on 16 July 1969|décollage le 16 juillet 1969|despegue el 16 de julio de 1969|opsendelse 16. juli 1969
+Replace the current region?|Remplacer la région actuelle ?|¿Sustituir la región actual?|Erstat den aktuelle region?
+Regional surveys of Aarhus|Levés régionaux d’Aarhus|Mapas regionales de Aarhus|Opmålinger af Aarhusegnen
+# Collections
+Add a note|Ajouter une note|Añadir una nota|Tilføj en note
+Remove from favourites|Retirer des favoris|Quitar de favoritos|Fjern fra favoritter
+Removed from your favourites|Retiré de vos favoris|Quitado de tus favoritos|Fjernet fra dine favoritter
+Saved to your favourites|Enregistré dans vos favoris|Guardado en tus favoritos|Gemt i dine favoritter
+Could not save. Check available storage.|Enregistrement impossible. Vérifiez l’espace disponible.|No se pudo guardar. Comprueba el espacio disponible.|Kunne ikke gemme. Tjek den ledige plads.
+Favourites|Favoris|Favoritos|Favoritter
+Shared collection|Collection partagée|Colección compartida|Delt samling
+Invalid or empty link|Lien non valide ou vide|Enlace no válido o vacío|Ugyldigt eller tomt link
+Collection, note and sketch|Collection, note et croquis|Colección, nota y boceto|Samling, note og skitse
+Collection name · blank for favourites|Nom de la collection · vide pour les favoris|Nombre de la colección · vacío para favoritos|Samlingens navn · tomt for favoritter
+Private notes|Notes privées|Notas privadas|Private noter
+Sketch · Pencil or touch|Croquis · crayon ou doigt|Boceto · lápiz o dedo|Skitse · blyant eller finger
+Undo|Annuler la dernière action|Deshacer|Fortryd
+Save|Enregistrer|Guardar|Gem
+Cancel|Annuler|Cancelar|Annuller
+Tap the heart at the top of any page to keep it here. On the page of a castle, mark that you have been there.|Touchez le cœur en haut d’une page pour la garder ici. Sur la page d’un château, indiquez que vous y êtes allé.|Toca el corazón en la parte superior de cualquier página para guardarla aquí. En la página de un castillo, marca que has estado allí.|Tryk på hjertet øverst på en side for at gemme den her. På en borgs side kan du markere, at du har været der.
+Carry on|Reprendre|Continuar|Fortsæt
+Clear list|Vider la liste|Vaciar la lista|Ryd listen
+Present|Présenter|Presentar|Præsentér
+Share links|Partager les liens|Compartir enlaces|Del links
+Too many links to share|Trop de liens à partager|Demasiados enlaces para compartir|For mange links at dele
+Links copied|Liens copiés|Enlaces copiados|Links kopieret
+Worksheet|Fiche de travail|Ficha de trabajo|Arbejdsark
+Offline notes|Notes hors ligne|Notas sin conexión|Offline-noter
+Edit|Modifier|Editar|Redigér
+Remove|Supprimer|Quitar|Fjern
+Sync collections, notes and sketches with my iCloud|Synchroniser collections, notes et croquis avec mon iCloud|Sincronizar colecciones, notas y bocetos con mi iCloud|Synkronisér samlinger, noter og skitser med min iCloud
+Storage full. Sync paused.|Espace plein. Synchronisation en pause.|Almacenamiento lleno. Sincronización en pausa.|Lageret er fuldt. Synkronisering på pause.
+Check your iCloud account. Sync paused.|Vérifiez votre compte iCloud. Synchronisation en pause.|Comprueba tu cuenta de iCloud. Sincronización en pausa.|Tjek din iCloud-konto. Synkronisering på pause.
+Visited · {} of {} castles and palaces|Visités · {} châteaux et palais sur {}|Visitados · {} de {} castillos y palacios|Besøgt · {} af {} borge og slotte
+{} of {}|{} sur {}|{} de {}|{} af {}
+Show them in the museum|Les montrer au musée|Mostrarlos en el museo|Vis dem i museet
+Battles and cities in 3D, the development of cities, import and export. Everything else is free.|Batailles et villes en 3D, développement des villes, importation et exportation. Tout le reste est gratuit.|Batallas y ciudades en 3D, el desarrollo de las ciudades, importar y exportar. Todo lo demás es gratis.|Slag og byer i 3D, byernes udvikling, import og eksport. Alt andet er gratis.
+About Pro|À propos de Pro|Acerca de Pro|Om Pro
+# Stories and quiz
+Guided story · step|Récit guidé · étape|Historia guiada · paso|Guidet fortælling · trin
+End tour|Terminer la visite|Terminar la visita|Afslut turen
+Play on|Continuer|Continuar|Afspil videre
+Story:|Récit :|Historia:|Fortælling:
+Next story:|Récit suivant :|Siguiente historia:|Næste fortælling:
+Back to the story:|Retour au récit :|Volver a la historia:|Tilbage til fortællingen:
+Correct|Juste|Correcto|Rigtigt
+Try again|Réessayer|Inténtalo de nuevo|Prøv igen
+1 day in a row|1 jour de suite|1 día seguido|1 dag i træk
+{} days in a row|{} jours de suite|{} días seguidos|{} dage i træk
+You had {} of 7 right. The next challenge comes at midnight.|Vous avez eu {} bonnes réponses sur 7. Le prochain défi arrive à minuit.|Acertaste {} de 7. El próximo reto llega a medianoche.|Du havde {} ud af 7 rigtige. Den næste udfordring kommer ved midnat.
+{} of 7 questions answered, {} of them right.|{} questions sur 7 traitées, dont {} justes.|{} de 7 preguntas respondidas, {} de ellas bien.|{} af 7 spørgsmål besvaret, {} af dem rigtigt.
+See your result|Voir votre résultat|Ver tu resultado|Se dit resultat
+Go on|Continuer|Seguir|Fortsæt
+# Cities on the start page
+The city of Louis XIV and that of the Eiffel Tower, from 1610 to 1789 and from 1889 to today, seen from a bird’s eye.|La ville de Louis XIV et celle de la tour Eiffel, de 1610 à 1789 et de 1889 à aujourd’hui, à vol d’oiseau.|La ciudad de Luis XIV y la de la Torre Eiffel, de 1610 a 1789 y de 1889 a hoy, a vista de pájaro.|Ludvig 14.s by og Eiffeltårnets, fra 1610 til 1789 og fra 1889 til i dag, set i fugleperspektiv.
+Florence on the Elbe before its destruction, with the Frauenkirche, the Zwinger and the Semperoper.|La Florence de l’Elbe avant sa destruction, avec la Frauenkirche, le Zwinger et le Semperoper.|La Florencia del Elba antes de su destrucción, con la Frauenkirche, el Zwinger y la Semperoper.|Firenze ved Elben før ødelæggelsen, med Frauenkirche, Zwinger og Semperoper.
+From the fortress of the electors to the city of tenements, with the palace, Museum Island and Brandenburg Gate.|De la forteresse des princes-électeurs à la ville des immeubles de rapport, avec le château, l’île aux Musées et la porte de Brandebourg.|De la fortaleza de los príncipes electores a la ciudad de las casas de vecindad, con el palacio, la Isla de los Museos y la Puerta de Brandeburgo.|Fra kurfyrsternes fæstning til lejekasernernes by, med slottet, Museumsøen og Brandenburger Tor.
+The imperial city behind its bastions and on its Ringstrasse, with the Hofburg, St Stephen’s, the Belvedere and Schönbrunn.|La ville impériale derrière ses bastions et sur son Ring, avec la Hofburg, la cathédrale Saint-Étienne, le Belvédère et Schönbrunn.|La ciudad imperial tras sus baluartes y en su Ringstrasse, con el Hofburg, San Esteban, el Belvedere y Schönbrunn.|Kejserbyen bag sine bastioner og på sin Ringstrasse, med Hofburg, Stefansdomen, Belvedere og Schönbrunn.
+From the port of the voyages to the new city after the earthquake of 1755, with the Tower of Belém.|Du port des grands voyages à la ville nouvelle d’après le séisme de 1755, avec la tour de Belém.|Del puerto de los descubrimientos a la ciudad nueva tras el terremoto de 1755, con la Torre de Belém.|Fra opdagelsesrejsernes havn til den nye by efter jordskælvet i 1755, med Belémtårnet.
+From the walled city of the electors to the royal boulevards, between the Frauenkirche, the Residenz and the Isar.|De la ville fortifiée des princes-électeurs aux boulevards royaux, entre la Frauenkirche, la Résidence et l’Isar.|De la ciudad amurallada de los príncipes electores a los bulevares reales, entre la Frauenkirche, la Residenz y el Isar.|Fra kurfyrsternes befæstede by til de kongelige boulevarder, mellem Frauenkirche, Residenz og Isar.
+The lost city of timber-framed houses and palaces, joined by its long avenue to Wilhelmshöhe and the Hercules.|La ville disparue des maisons à colombages et des palais, reliée par sa longue avenue à Wilhelmshöhe et à l’Hercule.|La ciudad perdida de casas de entramado y palacios, unida por su larga avenida a Wilhelmshöhe y al Hércules.|Den forsvundne by med bindingsværkshuse og palæer, forbundet af sin lange allé med Wilhelmshöhe og Herkules.
+The port at the head of its fjord, from the Baltic trade through rum and sugar to the steamers, with the Nordertor and the yards of the merchants.|Le port au fond de son fjord, du commerce de la Baltique au rhum, au sucre et aux vapeurs, avec le Nordertor et les cours des marchands.|El puerto al fondo de su fiordo, del comercio báltico al ron, el azúcar y los vapores, con el Nordertor y los patios de los comerciantes.|Havnen inderst i fjorden, fra østersøhandel over rom og sukker til dampskibene, med Nørreport og købmandsgårdene.
+The Old Town of Goethe’s childhood around the Römer and the cathedral, before it burnt in 1944.|La vieille ville de l’enfance de Goethe autour du Römer et de la cathédrale, avant l’incendie de 1944.|El casco antiguo de la infancia de Goethe, en torno al Römer y la catedral, antes de arder en 1944.|Goethes barndoms gamle bydel omkring Römer og domkirken, før den brændte i 1944.
+The city of a hundred towers from the baroque age to today, with Charles Bridge, the castle and the lost lanes of the Jewish Town.|La ville aux cent tours, du baroque à aujourd’hui, avec le pont Charles, le château et les ruelles disparues du quartier juif.|La ciudad de las cien torres, del Barroco a hoy, con el Puente de Carlos, el castillo y las callejuelas perdidas del barrio judío.|Byen med de hundrede tårne fra barokken til i dag, med Karlsbroen, borgen og den jødiske bydels forsvundne gyder.
+The small town of Goethe and Schiller, with their houses, the palace and the park, and later the Bauhaus.|La petite ville de Goethe et de Schiller, avec leurs maisons, le château et le parc, puis le Bauhaus.|La pequeña ciudad de Goethe y Schiller, con sus casas, el palacio y el parque, y más tarde la Bauhaus.|Goethes og Schillers lille by, med deres huse, slottet og parken og senere Bauhaus.
+The university town in the valley of the Saale, from Schiller and the Romantics through the battle of 1806 to Zeiss, Schott and the round tower.|La ville universitaire de la vallée de la Saale, de Schiller et des romantiques à la bataille de 1806, à Zeiss, à Schott et à la tour ronde.|La ciudad universitaria del valle del Saale, de Schiller y los románticos a la batalla de 1806, Zeiss, Schott y la torre redonda.|Universitetsbyen i Saaledalen, fra Schiller og romantikerne over slaget i 1806 til Zeiss, Schott og det runde tårn.
+From the first huts to the city of the emperors, with the Colosseum, forums and baths.|Des premières cabanes à la ville des empereurs, avec le Colisée, les forums et les thermes.|De las primeras cabañas a la ciudad de los emperadores, con el Coliseo, los foros y las termas.|Fra de første hytter til kejsernes by, med Colosseum, fora og termer.
+The Acropolis, the Agora and the Long Walls down to the sea.|L’Acropole, l’Agora et les Longs Murs jusqu’à la mer.|La Acrópolis, el Ágora y los Muros Largos hasta el mar.|Akropolis, Agora og De Lange Mure ned til havet.

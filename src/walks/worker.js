@@ -19,12 +19,13 @@ globalThis.onmessage=async({data:{id,rays,around,share=0,of=1}})=>{
       light(place,{rays,only});const lit=place.meshes.map(m=>only.has(m.zone)?m.lit:null)
       return postMessage({lit},lit.filter(Boolean).map(a=>a.buffer))
     }
+    const bare=new Set(place.zones.filter(z=>z.bare).map(z=>z.id))
+    postMessage({surfaces:[...new Map(place.meshes.filter(m=>!m.surface.startsWith('sign:')).map(m=>[m.surface+bare.has(m.zone),[m.surface,bare.has(m.zone)]])).values()]})
     const {figure,cell=.12,box,low:deep,high:tall}=about.walk||{},parts=[...place.meshes.filter(m=>!m.ghost),...place.solid||[]]
     const low=[1e9,1e9,1e9],high=[-1e9,-1e9,-1e9]
     delete place.solid
     for(const {position} of parts)for(let i=0;i<position.length;i++){const c=i%3,v=position[i];if(v<low[c])low[c]=v;if(v>high[c])high[c]=v}
     const ground=floors(columns({parts,box:box||[low[0],high[0],low[2],high[2]],low:deep??low[1]-.1,high:tall??high[1]+.1,cell}),figure||{tall:1.66,step:.42,body:.2})
-    postMessage({stage:'light'})
     light(place,{rays,only})
     const out=place.meshes.flatMap(m=>[m.position,m.normal,m.uv,m.tint,m.lit,m.index]).filter(Boolean).map(a=>a.buffer)
     postMessage({place,about,ground},[...new Set([...out,ground.start.buffer,ground.level.buffer,ground.head.buffer,ground.ok.buffer])])
