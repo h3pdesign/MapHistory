@@ -2,6 +2,7 @@ import {createElement,Music,Pause,Play,SkipForward} from 'lucide'
 import {language,onLanguage} from './i18n.js'
 import {music,nextPiece,onMusic,setMusic,setVolume} from './music.js'
 import {channels,level,effects,onEffects,setEffectsVolume} from './effects.js'
+import {guideButton} from './audioGuide.js'
 import './music.css'
 
 const t=(en,de)=>language==='de'?de:en
@@ -76,6 +77,7 @@ export function musicButton(host){
   button.type='button'
   button.className='musicChoice'
   button.append(createElement(Music),name)
+  const dropGuide=guideButton(host)
   host.append(button)
   // A press closes an open panel before the click arrives.
   let wasOpen=false
@@ -98,5 +100,5 @@ export function musicButton(host){
     button.setAttribute('aria-label',button.title)
   }
   const stops=[onMusic(render),onLanguage(render)]
-  return ()=>{stops.forEach(stop=>stop());if(panel?.parentElement===host)panel.remove()}
+  return ()=>{dropGuide();stops.forEach(stop=>stop());if(panel?.parentElement===host)panel.remove()}
 }

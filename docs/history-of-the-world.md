@@ -41,6 +41,10 @@ A new story needs an entry in `src/stories/index.js` and a file with its steps (
 - `flat`: the address instead of a 3D city for the apps without Pro. For a battle the 2D map opens by itself.
 - `stay`: the least time in milliseconds, for scenes that play.
 
+**Read aloud.** The loudspeaker in the bar has every step read by a voice of the device (`src/voice.js`), and the step stays until the voice has finished. New stories need nothing for it. The music grows quiet meanwhile. Write years and abbreviations as usual; `spoken()` turns “v. Chr.” or “1914–1918” into words.
+
+The museums have an audio guide (`src/audioGuide.js`), the button **Listen** beside Music. It reads the page of a piece from its beginning, or the halls from the one in view on, and follows the visitor into a piece. It takes the headings and paragraphs from the page itself, so a new museum needs nothing either. Buttons, labels, credits and hints are left out; `data-unspoken` keeps anything else silent.
+
 Addresses that were added for stories work everywhere:
 
 | Address | Opens |

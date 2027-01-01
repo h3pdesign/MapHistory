@@ -10,10 +10,11 @@
 .storyWay{grid-column:1/-1;height:3px;margin:0 -24px;background:var(--line)}
 .storyWay i{display:block;height:100%;background:var(--accent);transform-origin:0 0}
 .loading .storyWay i{opacity:.5}
-.storyHead{grid-area:2/2;display:grid;grid-template-columns:repeat(4,44px);gap:4px 6px;align-content:center;order:2}
+.storyHead{grid-area:2/2;display:grid;grid-template-columns:repeat(5,44px);gap:4px 6px;align-content:center;order:2}
 .storyHead small{grid-column:1/-1;font-size:12px;color:var(--muted);text-align:right;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .storyBar .storyHead button{width:44px;height:44px;border:1px solid var(--edge);border-radius:9px;color:var(--accent)}
-.storyBar .storyHead [data-play],.storyBar .storyHead [data-close]{border-color:transparent}
+.storyBar .storyHead :is([data-play],[data-close],[data-voice]){border-color:transparent}
+.storyBar .storyHead [data-voice][aria-pressed=true]{background:var(--tint)}
 .storyBar .storyHead [data-next]:not(:disabled){background:var(--fill);border-color:var(--fill);color:#fff}
 .storyText{grid-area:2/1;min-height:0;overflow:auto;padding:14px 0 12px;overscroll-behavior:contain}
 .storyBar .storyText h2{margin:0 0 5px;font:22px/1.2 var(--serif);height:auto}
@@ -25,7 +26,7 @@
 .storyBar .storyOn button:first-child{background:var(--fill);border-color:var(--fill);color:#fff}
 .storyBar .storyBack{display:none}
 .storyBar.away{display:flex;align-items:center;gap:8px}
-.away :is(.storyOn,.storyWay,.storyText,.storyHead small,[data-play],[data-prev],[data-next]){display:none}
+.away :is(.storyOn,.storyWay,.storyText,.storyHead small,[data-voice],[data-play],[data-prev],[data-next]){display:none}
 .storyBar.away .storyBack{display:flex;flex:1;min-width:0;justify-content:flex-start;height:40px;padding:0 10px;color:var(--accent);white-space:nowrap;overflow:hidden}
 .away .storyHead{grid-template-columns:44px}
 /* The story tells what the texts of a battle or a hunt would say again. */
@@ -47,7 +48,7 @@
   :root.told{--tale:calc(284px + env(safe-area-inset-bottom))}
   .storyBar{grid-template:auto auto minmax(0,1fr) auto/minmax(0,1fr);padding:0 14px env(safe-area-inset-bottom)}
   .storyWay{margin:0 -14px}
-  .storyHead{grid-area:2/1;grid-template-columns:minmax(0,1fr) repeat(4,44px);align-items:center;padding-top:5px}
+  .storyHead{grid-area:2/1;grid-template-columns:minmax(0,1fr) repeat(5,44px);align-items:center;padding-top:5px}
   .storyHead small{grid-column:1;text-align:left}
   .storyText{grid-area:3/1;padding:6px 0 10px}
   .storyOn{grid-area:4/1;margin:0 -14px;padding:0 14px 10px}

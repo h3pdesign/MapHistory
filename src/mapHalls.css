@@ -4,7 +4,7 @@ dialog.oldMaps[open]{display:flex;flex-direction:column;height:92dvh;max-height:
 .oldMaps #contents{display:flex;flex-direction:column;flex:1;min-height:0;padding:0}
 .mapFilters{flex:none;display:flex;align-items:center;gap:10px;padding:10px 20px;font-size:13px;color:var(--muted)}
 .mapFilters select{width:auto;flex:0 1 220px;min-width:0}
-.mapFilters span{margin-left:auto;white-space:nowrap}
+.mapFilters>span{margin-left:auto;white-space:nowrap}
 .oldMaps .hallPlan{flex:none;border-top:1px solid var(--line)}
 .mapHalls{flex:1;min-height:0;overflow:auto;overscroll-behavior:contain;outline:none}
 .mapHalls .hallHead{padding-top:30px}
