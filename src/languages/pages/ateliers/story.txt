@@ -1,0 +1,29 @@
+# French, Spanish and Danish for src/ateliers/story.js: English|French|Spanish|Danish.
+The order of work is a reconstruction and the brush strokes are computed. Pigments not proven for this picture are those usual at the time.|L’ordre du travail est une reconstitution et les touches sont calculées. Les pigments non attestés pour ce tableau sont ceux en usage à l’époque.|El orden del trabajo es una reconstrucción y las pinceladas están calculadas. Los pigmentos no probados en este cuadro son los habituales en la época.|Arbejdets rækkefølge er en rekonstruktion, og penselstrøgene er beregnet. Pigmenter, der ikke er påvist for dette billede, er dem, man brugte dengang.
+White chalk|Craie blanche|Tiza blanca|Hvidt kridt
+Red chalk|Sanguine|Sanguina|Rødkridt
+Black chalk|Pierre noire|Lápiz negro|Sortkridt
+Blue paper|Papier bleu|Papel azul|Blåt papir
+Grey chalk|Craie grise|Tiza gris|Gråt kridt
+Brown chalk|Craie brune|Tiza marrón|Brunt kridt
+Green chalk|Craie verte|Tiza verde|Grønt kridt
+Chalk|Craie|Creta|Kridt
+Ochre chalk|Craie ocre|Tiza ocre|Okkerkridt
+Blue-grey chalk|Craie gris-bleu|Tiza gris azulada|Blågråt kridt
+Lead white|Blanc de plomb|Blanco de plomo|Blyhvidt
+Bone black|Noir d’os|Negro de hueso|Bensort
+Charcoal|Fusain|Carboncillo|Trækul
+Yellow ochre|Ocre jaune|Ocre amarillo|Gul okker
+Red ochre|Ocre rouge|Ocre rojo|Rød okker
+Umber|Terre d’ombre|Sombra|Umbra
+Earths|Terres|Tierras|Jordfarver
+Vermilion|Vermillon|Bermellón|Cinnober
+Red lake|Laque rouge|Laca roja|Rød lakfarve
+Lead-tin yellow|Jaune de plomb et d’étain|Amarillo de plomo y estaño|Blytingult
+Orpiment|Orpiment|Oropimente|Auripigment
+Ultramarine|Outremer|Ultramar|Ultramarin
+Azurite|Azurite|Azurita|Azurit
+Smalt|Smalt|Esmalte|Smalt
+Prussian blue|Bleu de Prusse|Azul de Prusia|Berlinerblåt
+Green earth|Terre verte|Tierra verde|Grøn jord
+Malachite|Malachite|Malaquita|Malakit
