@@ -47,7 +47,7 @@ export function cityShadow(reach,resolution,depth){
 /** The uniforms that sky, ground and walls share. */
 export function lights(){
   const v=value=>({value})
-  return {toSun:v(new T.Vector3(-.6,.66,.45)),sunInk:v(ink('#fff')),zenith:v(ink('#fff')),edge:v(ink('#fff')),glow:v(ink('#fff')),warm:v(0),dayAir:v(0),stars:v(0),lit:v(0),awake:v(0),moon:v(0),
+  return {toSun:v(new T.Vector3(-.6,.66,.45)),sunInk:v(ink('#fff')),zenith:v(ink('#fff')),edge:v(ink('#fff')),glow:v(ink('#fff')),warm:v(0),dayAir:v(0),stars:v(0),lit:v(0),awake:v(0),moon:v(0),nooks:v(null),nookAt:v(new T.Vector4(1,1,0,0)),
     below:v(null),belowAt:v(new T.Matrix4()),belowOn:v(0)}
 }
 /** Sets lamps, sky and uniforms to an hour. Returns the light. */
@@ -71,16 +71,31 @@ const sharedInk='uniform vec3 toSun;uniform vec3 sunInk;uniform vec3 zenith;unif
 export const water=`
 #include <shadowmask_pars_fragment>
 ${sharedInk}uniform sampler2D below;uniform mat4 belowAt;uniform float belowOn;
+  // Slope of the waves from noise of four sizes, so that no pattern repeats. What is too small for a pixel makes the water rougher.
+  float drop_(vec2 p){vec3 q=fract(vec3(p.xyx)*.1031);q+=dot(q,q.yzx+33.33);return fract((q.x+q.y)*q.z);}
+  vec3 swell_(vec2 p){
+    vec2 i=floor(p),f=fract(p),u=f*f*(3.-2.*f),d=6.*f*(1.-f);
+    float a=drop_(i),b=drop_(i+vec2(1.,0.)),c=drop_(i+vec2(0.,1.)),e=drop_(i+1.);
+    return vec3(d*(vec2(b-a,c-a)+(a-b-c+e)*u.yx),a+(b-a)*u.x+(c-a)*u.y+(a-b-c+e)*u.x*u.y);
+  }
+  vec3 waves_(vec2 p,float footprint){
+    vec2 sum=vec2(0.);float rough=0.,size=.055,high=.0095;mat2 turn=mat2(.8,.6,-.6,.8);vec2 q=p*mat2(.94,.34,-.34,.94);
+    // Gusts ruffle some parts and leave others smooth.
+    float gust=.45+.95*smoothstep(.25,.8,swell_(q*vec2(.0052,.013)).z*.65+swell_(q*vec2(.021,.047)+7.).z*.35);
+    mat2 back=mat2(1.);
+    for(int i=0;i<5;i++){
+      float seen=1.-smoothstep(.16,.62,footprint*size);
+      if(seen>0.)sum+=seen*high*(back*swell_(q*size*vec2(.62,1.25)+float(i)*13.).xy);
+      rough+=(1.-seen)*high;q=turn*q;back=back*transpose(turn);size*=2.35;high*=1.34;
+    }
+    return vec3(sum*gust*2.1,rough*gust);
+  }
   vec3 mirror(vec3 ink,vec2 p,vec3 at,vec3 eye,float wet){
     float footprint=max(fwidth(p.x),fwidth(p.y));
     if(wet<=0.)return ink;
-    float calm=1.-smoothstep(.65,3.,footprint);
-    vec2 w=p+vec2(sin(p.y*.043+p.x*.017)*9.,sin(p.x*.037-p.y*.021)*11.);
-    vec2 tilt=vec2(sin(w.x*.7+sin(w.y*.31)*1.7)+sin(w.y*1.1+w.x*.4),sin(w.y*.8+sin(w.x*.27)*1.9)+sin(w.x*1.3-w.y*.5))*(.55+.45*sin(p.x*.011+sin(p.y*.017)*2.)*sin(p.y*.013))*.026*calm;
-    // Keep broad swells at distance while filtering out fine ripples.
-    tilt+=vec2(sin(w.x*.095+w.y*.05),sin(w.y*.081-w.x*.047))*.014*(1.-smoothstep(4.,24.,footprint));
+    vec3 wave=waves_(p,footprint);vec2 tilt=wave.xy;
     vec3 side=normalize((viewMatrix*vec4(tilt.x,1.,tilt.y,0.)).xyz),sun=(viewMatrix*vec4(toSun,0.)).xyz;
-    float flat_=pow(1.-clamp(dot(side,eye),0.,1.),4.),glint=pow(max(dot(side,normalize(sun+eye)),0.),160.);
+    float flat_=pow(1.-clamp(dot(side,eye),0.,1.),4.),polish=mix(420.,46.,smoothstep(0.,.07,wave.z)),glint=pow(max(dot(side,normalize(sun+eye)),0.),polish)*mix(1.25,.3,smoothstep(0.,.07,wave.z));
     // Reflect the sky at the actual viewing angle. Sunlight stops in the
     // shadow of a quay or bridge, but the sky remains visible there.
     float elevation=clamp(dot(side,eye),0.,1.);
@@ -98,13 +113,17 @@ ${sharedInk}uniform sampler2D below;uniform mat4 belowAt;uniform float belowOn;
       float coverage=belowOn*smoothstep(0.,.04,min(margin.x,margin.y));
       up_=mix(up_,seen,coverage);share=mix(share,.16+.76*pow(1.-elevation,2.2),coverage);
     }
-    return mix(ink,mix(surface,up_,share)+pow(sunInk,vec3(2.2))*glint*(.5+.7*warm)*(.32+.68*calm),wet);
+    return mix(ink,mix(surface,up_,share)+pow(sunInk,vec3(2.2))*glint*(.5+.7*warm),wet);
   }
 `
 // Haze takes the warm colour of the sky where one looks towards a low sun.
+// Before it, the tones get the contrast of a photograph: deeper shade, clear lights, colours that hold.
 export const haze=`
   #ifdef USE_FOG
     {
+      vec3 tone_=clamp(gl_FragColor.rgb,0.,1.);float rich_=.16+.28*dayAir/.14;
+      tone_=mix(tone_,tone_*tone_*(3.-2.*tone_),rich_);
+      gl_FragColor.rgb=clamp(mix(vec3(dot(tone_,vec3(.3,.59,.11))),tone_,1.+.08*rich_),0.,1.);
       // Light aerial perspective separates successive rooflines before the distant fog.
       float far_=smoothstep(fogNear,fogFar,vFogDepth);
       far_+=(1.-far_)*dayAir*smoothstep(80.,3500.,vFogDepth);
@@ -149,7 +168,7 @@ export function lampsOf(uniforms){
     fragmentShader:'uniform float lit;uniform float strength;void main(){float d=length(gl_PointCoord-.5)*2.;float a=max(0.,1.-d);gl_FragColor=vec4(vec3(1.,.74,.4)*(a*a*.55+smoothstep(.75,1.,a))*lit*strength,1.);}'}))
   const plate=new T.InstancedBufferGeometry(),flat_=new T.PlaneGeometry(2,2).rotateX(-Math.PI/2);plate.index=flat_.index;plate.setAttribute('position',flat_.attributes.position)
   const pool=new T.Mesh(plate,new T.ShaderMaterial({uniforms:all,transparent:true,depthWrite:false,blending:T.AdditiveBlending,polygonOffset:true,polygonOffsetFactor:-4,polygonOffsetUnits:-4,
-    vertexShader:'attribute vec3 spot;varying vec2 at;void main(){at=position.xz;gl_Position=projectionMatrix*modelViewMatrix*vec4(spot+position*17.+vec3(0.,.5,0.),1.);}',
+    vertexShader:'attribute vec3 spot;varying vec2 at;void main(){at=position.xz;gl_Position=projectionMatrix*modelViewMatrix*vec4(spot+position*17.+vec3(0.,.9,0.),1.);}',
     fragmentShader:'varying vec2 at;uniform float lit;uniform float strength;void main(){float a=max(0.,1.-length(at));gl_FragColor=vec4(vec3(1.,.66,.32)*a*a*.6*lit*strength,1.);}'}))
   flame.frustumCulled=pool.frustumCulled=false;flame.renderOrder=pool.renderOrder=2
   const group=new T.Group();group.add(pool,flame);group.visible=false
@@ -160,6 +179,51 @@ export function lampsOf(uniforms){
     plate.setAttribute('spot',new T.InstancedBufferAttribute(list,3));plate.instanceCount=spots.length
     group.visible=spots.length>0&&power>0
   }}
+}
+
+// Streets and yards between houses see only a part of the sky. nooks holds for each place how closely it is built up, and how high
+// the eaves around it stand. So a lane is darkest at its paving, and roofs stay in the open light.
+export const nook=`uniform sampler2D nooks;uniform vec4 nookAt;
+  float nook(vec3 at){
+    vec2 uv=at.xz/nookAt.xy*.5+.5;
+    vec4 n=texture2D(nooks,uv);
+    float under=clamp((n.g/max(n.r,.01)-at.y)/8.5,0.,1.);
+    return 1.-nookAt.z*(.78*smoothstep(.04,.72,n.r)*under*(.45+.55*under)+.16*n.b*under);
+  }
+`
+export const inNook=at=>`#include <aomap_fragment>
+  {float open_=nook(${at});reflectedLight.indirectDiffuse*=open_;reflectedLight.directDiffuse*=.62+.38*open_;}`
+/** Works the nooks out of the buildings. x1 and z1 are half the sides of the ground, step the metres of a cell. set() takes {x, z, ux, uz, l, w, top}. */
+export function nooksOf(uniforms,{x1,z1,step=4}){
+  const nx=Math.ceil(2*x1/step),nz=Math.ceil(2*z1/step),data=new Uint16Array(nx*nz*4),texture=new T.DataTexture(data,nx,nz,T.RGBAFormat,T.HalfFloatType)
+  texture.minFilter=texture.magFilter=T.LinearFilter
+  // The mean over 2r+1 cells each way, by running sums.
+  const blur=(from,r)=>{
+    const mid=new Float32Array(from.length),to=new Float32Array(from.length),k=1/(2*r+1)
+    for(let j=0;j<nz;j++){let sum=0,o=j*nx;for(let i=-r;i<nx;i++){if(i+r<nx)sum+=from[o+i+r];if(i-r-1>=0)sum-=from[o+i-r-1];if(i>=0)mid[o+i]=sum*k}}
+    // Down the columns a whole row at a time, which is far quicker than one column after the other.
+    const sums=new Float32Array(nx)
+    for(let j=-r;j<nz;j++){
+      const add=(j+r)*nx,drop=(j-r-1)*nx,o=j*nx
+      if(j+r<nz)for(let i=0;i<nx;i++)sums[i]+=mid[add+i]
+      if(drop>=0)for(let i=0;i<nx;i++)sums[i]-=mid[drop+i]
+      if(j>=0)for(let i=0;i<nx;i++)to[o+i]=Math.max(0,sums[i]*k)
+    }
+    return to
+  }
+  return {set(bodies){
+    const full=new Float32Array(nx*nz),high=new Float32Array(nx*nz)
+    for(const {x,z,ux,uz,l,w,top} of bodies){
+      const a=(Math.abs(ux)*l+Math.abs(uz)*w)/2,b=(Math.abs(uz)*l+Math.abs(ux)*w)/2
+      for(let j=Math.max(0,Math.floor((z-b+z1)/step));j<=Math.min(nz-1,(z+b+z1)/step);j++)for(let i=Math.max(0,Math.floor((x-a+x1)/step));i<=Math.min(nx-1,(x+a+x1)/step);i++){
+        const u=(i+.5)*step-x1-x,v=(j+.5)*step-z1-z,p=Math.max(0,Math.min(1,(l/2-Math.abs(u*ux+v*uz))/step+.5))*Math.max(0,Math.min(1,(w/2-Math.abs(v*ux-u*uz))/step+.5)),n=j*nx+i
+        if(p>full[n]){full[n]=p;high[n]=p*top}
+      }
+    }
+    const near=blur(full,1),r=Math.max(1,Math.round(9/step)),wide=blur(blur(full,r),r),eaves=blur(blur(high,r),r),half=T.DataUtils.toHalfFloat
+    data.fill(0);for(let n=0;n<full.length;n++)if(wide[n]>.001){data[n*4]=half(wide[n]);data[n*4+1]=half(eaves[n]);data[n*4+2]=half(near[n])}
+    texture.needsUpdate=true;uniforms.nooks.value=texture;uniforms.nookAt.value.set(x1,z1,1,0)
+  },dispose(){texture.dispose()}}
 }
 
 /** Draws the city from below the water, for its mirror picture. level is the height of the river. */

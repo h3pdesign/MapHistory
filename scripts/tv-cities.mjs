@@ -110,7 +110,7 @@ function weave(m,from,to){
     for(let k=0;k<3;k++)out.writeFloatLE(m.at[i*3+k],o+k*4)
     for(let k=0;k<3;k++)out.writeInt8(m.normal[i*4+k],o+12+k)
     for(let k=0;k<3;k++)out[o+16+k]=m.colour[i*4+k]
-    // The kind of the pattern lies between 0 and 44 with a fraction, so 12 bits behind the point are enough.
+    // The kind of the pattern lies between 0 and 45 with a fraction, so 12 bits behind the point are enough.
     out[o+15]=Math.floor(m.pattern[i*3+2]+.001);out[o+19]=Math.round((m.pattern[i*3+2]+.001-out[o+15])*250)
     out.writeFloatLE(m.pattern[i*3],o+20);out.writeFloatLE(m.pattern[i*3+1],o+24)
   }

@@ -1,5 +1,7 @@
 import {frankfurt,footbridge,ironBridge,newBridge,oldBridge} from './frankfurtModels.js'
 import {frankfurtHouse} from './frankfurtHouses.js'
+import {elbeGround} from './elbe.js'
+import {harbourQuay} from './harbour.js'
 
 // Frankfurt from the years of Goethe's birth to the last year before the raids of March 1944. See src/rome3d.js, src/paris3d.js and
 // src/dresden3d.js for what each entry means. The outlines and years come from data/plans/frankfurt.txt and data/plans/frankfurt-town.txt.
@@ -13,12 +15,14 @@ const known={
   years:['Stadtgestaltung Frankfurt','https://stadtgestaltung-frankfurt.blogspot.com/']
 }
 const church=(turn,ridge,towers,more)=>({turn,ridge,towers,...more}),round=(turn,ridge,towers,more)=>({turn,ridge,towers,round:true,...more})
+// The quays: first year, where they begin and end, the height of their edge, and what src/harbour.js puts on them. Their heights are estimated.
+const quays=[[1750,[8.6768,50.1073],[8.6885,50.1087],95.6,{rail:1859,granite:1750,ships:.5,goods:.8,barge:true,flag:false}]]
 export const frankfurt3d={
-  id:'frankfurt',name:['Frankfurt','Frankfurt'],span:[1750,1943],usual:1930,shapes:frankfurt,town:true,timed:true,fields:true,labels:'light',
+  id:'frankfurt',name:['Frankfurt','Frankfurt'],span:[1750,1943],usual:1930,shapes:{...frankfurt,quay:harbourQuay},town:true,timed:true,fields:true,labels:'light',
   ground:{file:'plans/frankfurt.dem',west:8.656,south:50.0985,east:8.708,north:50.1285,nx:394,ny:355,far:{cells:24,reach:130}},
   river:91,water:'',waterName:['Main','Main'],waterAt:[8.6842,50.1082],beyond:'plans/frankfurt-river',heart:[8.6822,50.1114],country:'#a3a469',haze:'#d3d8ce',fog:[4500,26000],
   crossings:{'Old Bridge until 1914':oldBridge,'New Old Bridge':newBridge,'Iron Footbridge':footbridge,'Lower Main Bridge':ironBridge(5,8.5),'Upper Main Bridge':ironBridge(5,7),Wilhelmsbrücke:ironBridge(8,6)},
-  bridges:'^(Old Bridge until 1914|New Old Bridge|Iron Footbridge|Lower Main Bridge|Upper Main Bridge|Wilhelmsbrücke)$',gates:/^-$/,groves:/^-$/,houses:()=>({kind:'northern'}),house:frankfurtHouse,clear:[],
+  quays,form:o=>elbeGround(o,{level:91,quays}),bridges:'^(Old Bridge until 1914|New Old Bridge|Iron Footbridge|Lower Main Bridge|Upper Main Bridge|Wilhelmsbrücke)$',gates:/^-$/,groves:/^-$/,houses:()=>({kind:'northern'}),house:frankfurtHouse,clear:[],
   // The town file sets these elsewhere or in other years.
   moved:['Main|null','Börsenstraße 2–4|1913','Kaiserplatz|1872','Wall of the New Town|1343','Wall of Sachsenhausen|1390','Ramparts|1645','Römerberg|1150','Hauptwache|1730','Saalhof|1200','Römer (town hall)|1405','Old Opera|1880','Central Station|1888','Stock Exchange|1879','Old Bridge|1222','Eschenheimer Turm|1428','Carmelite monastery|1290','Städel Museum|1878','St. Paul\'s Church|1833','Frankfurt Cathedral|1239','Wholesale market hall, since 2014 European Central Bank|1928','Goethe House|1756','IG Farben Building|1930','St. Catherine\'s Church|1681','Historical Museum Frankfurt|1878','Westend-Synagoge|1910','Rothschild Palace (Jewish Museum)|1821','Old St. Nicholas church|1467','Hauptsynagoge|1860','Haus zur goldenen Waage|1619','Liebfrauen|1325','Eiserner Steg|1868','Börneplatzsynagoge|1882','Willy-Brandt-Platz|1810','Dominikanerkloster Frankfurt am Main|1233','Paulsplatz|1833','Comoedienhaus|1780','Französisch-reformierte Kirche|1792','Holzhausenschlösschen|1729','Synagoge Friedberger Anlage|1905','Hauptpostamt Frankfurt am Main|1895','Albert-Schumann-Theater|1905','Old City Library|1825'],
   cuts:['Braubachstraße','Domstraße','Bethmannstraße','Friedensstraße','Goethestraße','Battonnstraße','New Zeil','Kaiserstrasse, inner part','Opernplatz','Theaterplatz','Börsenplatz','Bahnhofsplatz','Paulsplatz','Kaiserplatz','Yard of the market hall'],
@@ -121,12 +125,12 @@ about:[`<h2>What is known, what is rebuilt</h2>
     <p><b>Outside the ring of gardens</b> the houses have their outline of today. Where the roof was measured it is shown so, elsewhere its height is estimated. The year of a house is a guess from the years in which its quarter was built.</p>
     <p><b>The great buildings</b> are drawn by hand from what old views and photographs are known to show; none was traced. Those that still stand have the length, place and height measured today, the others stand where the plan of about 1844 or old maps show them. They are simplified. Heights of vanished buildings, the three stations of the 1840s, the forms of the lost synagogues, the old churches of St Peter and the Magi and the place of the smaller town hall tower are estimated.</p>
     <p><b>Streets cut through later</b>, such as Braubachstraße, come in their year. Beyond the old city the streets are those of today.</p>
-    <p><b>Fields, people and most trees are invented.</b> The ground is today’s surface without buildings, the river has today’s banks.</p>`,
+    <p><b>Fields, people, most trees and the boats and goods on the quay are invented.</b> The ground is today’s surface without buildings, the river has today’s banks.</p>`,
     `<h2>Was bekannt ist, was ergänzt ist</h2>
     <p><b>Straßen und Blöcke der alten Stadt</b> folgen dem großen Plan von etwa 1844, der auf zehn Meter genau zur heutigen Vermessung passt. Fast die ganze Altstadt verbrannte im März 1944; die Teilung der Blöcke in Häuser und deren Höhe sind daher abgeleitet. Dass die meisten aus Fachwerk waren, oft hinter Putz oder Schiefer, ist bekannt, die Balken des einzelnen Hauses sind es nicht. Der Knopf „Welche Häuser sind belegt?“ färbt jedes Haus danach.</p>
     <p><b>Außerhalb der Wallanlagen</b> haben die Häuser ihren heutigen Umriss. Wo das Dach vermessen ist, wird es so gezeigt, sonst ist die Höhe geschätzt. Das Baujahr eines Hauses ist aus den Jahren geschätzt, in denen sein Viertel entstand.</p>
     <p><b>Die großen Bauten</b> sind von Hand gezeichnet, nach dem, was von alten Ansichten und Fotografien bekannt ist; keine wurde nachgezeichnet. Was noch steht, hat Länge, Ort und Höhe der heutigen Vermessung; das Übrige steht, wo der Plan von etwa 1844 oder alte Karten es zeigen. Alle sind vereinfacht. Geschätzt sind die Höhen verschwundener Bauten, die drei Bahnhöfe der 1840er Jahre, die Formen der verlorenen Synagogen, die alten Kirchen St. Peter und Dreikönig und der Ort des kleineren Rathausturms.</p>
     <p><b>Später durchgebrochene Straßen</b> wie die Braubachstraße kommen in ihrem Jahr. Außerhalb der alten Stadt verlaufen die Straßen wie heute.</p>
-    <p><b>Felder, Menschen und die meisten Bäume sind erfunden.</b> Das Gelände ist die heutige Oberfläche ohne Gebäude, der Fluss hat die heutigen Ufer.</p>`],
+    <p><b>Felder, Menschen, die meisten Bäume und die Kähne und Waren am Kai sind erfunden.</b> Das Gelände ist die heutige Oberfläche ohne Gebäude, der Fluss hat die heutigen Ufer.</p>`],
   sources:[['Bauerkeller’s plan of Frankfurt, about 1844, David Rumsey Map Collection','https://www.davidrumsey.com/'],['HVBG: LoD2, DGM1','https://gds.hessen.de/'],['Overture Maps','https://docs.overturemaps.org/attribution/'],known.cathedral,known.cut,known.hall,known.bridge,known.jewish,known.years]
 }

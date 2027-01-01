@@ -56,11 +56,13 @@ export function stages(page){
     for(const other of one.section.querySelectorAll('.now'))other.classList.remove('now')
     card.classList.add('now')
     if(follow)reveal(one,card)
-    view.href=card.getAttribute('href')
-    tell(one,card)
+    // Name, link and picture change together: until the new picture is there, all three stay those of the one before.
+    const named=()=>{view.href=card.getAttribute('href');tell(one,card)}
+    if(first)named()
     image.alt='';image.decoding='async';image.draggable=false;image.src=card.dataset.large
-    try{await image.decode()}catch{if(one.card===card)view.querySelectorAll('img').forEach(old=>old.remove());return}
+    try{await image.decode()}catch{if(one.card===card){view.querySelectorAll('img').forEach(old=>old.remove());named()}return}
     if(one.card!==card||!view.isConnected)return
+    if(!first)named()
     // Small portraits are enlarged a little only, so that they stay sharp.
     if(one.el.matches('.figures')&&!/\.svg$/.test(image.src))image.style.maxHeight=image.naturalHeight*1.5+'px'
     const before=[...view.querySelectorAll('img')]

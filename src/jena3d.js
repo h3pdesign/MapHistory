@@ -12,7 +12,7 @@ const known={
 }
 const pale=[.88,.85,.76],tile=[.6,.33,.25],slate=[.33,.37,.42]
 export const jena3d={
-  id:'jena',name:['Jena','Jena'],span:[1775,2026],usual:1799,shapes:jena,town:true,timed:true,fields:true,labels:'light',pack:[1530,2,8,8],
+  id:'jena',name:['Jena','Jena'],span:[1775,2026],usual:1799,shapes:jena,town:true,timed:true,fields:true,hedges:true,labels:'light',pack:[1530,2,8,8],
   ground:{file:'plans/jena.dem',west:11.545,south:50.905,east:11.630,north:50.955,nx:426,ny:397,far:{cells:48,reach:130}},
   river:139.6,water:'Saale',waterName:['Saale','Saale'],waterAt:[11.5934,50.9270],beyond:'plans/jena-river',heart:[11.5872,50.9286],country:'#9aa565',haze:'#d3dacd',fog:[6000,28000],
   bridges:'^(Camsdorf Bridge|Paradise Bridge)$',gates:/^-$/,groves:/^-$/,houses:()=>({kind:'northern'}),house:thuringianHouse,clear:[],

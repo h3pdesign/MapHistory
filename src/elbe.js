@@ -13,7 +13,7 @@ export function stretch(ring,a,b){
   return {way,side}
 }
 // Places along a line, one every `step` metres or a little more: x, z, and the direction there.
-function places(way,step){
+export function places(way,step){
   const long=way.slice(1).map((p,i)=>length(way[i],p)),all=long.reduce((a,b)=>a+b,0),n=Math.max(1,Math.floor(all/step)),out=[]
   let i=0,past=0
   for(let k=0;k<=n;k++){

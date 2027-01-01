@@ -15,7 +15,7 @@ const known={
 const gothic=(turn,ridge,towers,more)=>({turn,ridge,towers,...more}),round=(turn,ridge,towers,more)=>({turn,ridge,towers,round:true,...more})
 const spot=[9.405,51.315]
 export const kassel3d={
-  id:'kassel',name:['Kassel','Kassel'],span:[1770,1943],usual:1930,shapes:kassel,load:readPark,town:true,timed:true,fields:true,labels:'light',
+  id:'kassel',name:['Kassel','Kassel'],span:[1770,1943],usual:1930,shapes:kassel,load:readPark,town:true,timed:true,fields:true,hedges:true,labels:'light',
   ground:{file:'plans/kassel.dem',west:9.385,south:51.290,east:9.527,north:51.335,nx:618,ny:314,far:{cells:48,reach:130}},
   river:136.3,water:'Fulda',waterName:['Fulda','Fulda'],waterAt:[9.5030,51.3075],beyond:'plans/kassel-river',heart:[9.4985,51.3150],country:'#9ba366',haze:'#d2d9cc',fog:[6500,30000],
   crossings:{Drahtbrücke:wires},
@@ -100,12 +100,12 @@ about:[`<h2>What is known, what is rebuilt</h2>
     <p><b>The great buildings</b> are drawn by hand after old views and photographs, with their length and place from the plan of 1925. They are simplified, and backs, courts and most heights are estimated. The landgraves’ castle, the court theatre and the gate on Friedrichsplatz stand at their place, but their form is free drawing after its time.</p>
     <p><b>Wilhelmshöhe Palace, the park and the Hercules</b> are the models of the castle museum, made from today’s survey.</p>
     <p><b>Before 1925</b> the plan only says when the city reached a place; in which year a house came is a guess. The course of the streets is that of 1925 in all years.</p>
-    <p><b>Fields, people and most trees in the town are invented.</b> The woods of the park are those of today. The ground is today’s surface without buildings, the river has today’s banks.</p>`,
+    <p><b>Fields, gardens, hedges, people and most trees in the town are invented.</b> The woods of the park are those of today. The ground is today’s surface without buildings, the river has today’s banks.</p>`,
     `<h2>Was bekannt ist, was ergänzt ist</h2>
     <p><b>Straßen, Blöcke und einzelne Häuser</b> folgen dem Stadtplan von 1925. Häuser, die noch stehen, haben Umriss, Traufe und Dach der heutigen Vermessung. Der größte Teil der Innenstadt verbrannte in der Nacht des 22. Oktober 1943: Dort sind die Ränder der Blöcke bekannt; ihre Teilung in Häuser und deren Höhe sind abgeleitet. Der Knopf „Welche Häuser sind belegt?“ färbt jedes Haus danach. Dass die Häuser der Altstadt aus Fachwerk waren, ist bekannt, das Muster der Balken am einzelnen Haus nicht.</p>
     <p><b>Die großen Bauten</b> sind nach alten Ansichten und Fotografien von Hand gezeichnet, Länge und Ort stammen vom Plan von 1925. Sie sind vereinfacht; Rückseiten, Höfe und die meisten Höhen sind geschätzt. Landgrafenschloss, Hoftheater und das Tor am Friedrichsplatz stehen an ihrem Ort, ihre Form ist aber frei nach ihrer Zeit gezeichnet.</p>
     <p><b>Schloss Wilhelmshöhe, der Bergpark und der Herkules</b> sind die Modelle des Burgenmuseums nach der heutigen Vermessung.</p>
     <p><b>Vor 1925</b> sagt der Plan nur, wann die Stadt einen Ort erreichte; in welchem Jahr ein Haus entstand, ist geschätzt. Die Straßen verlaufen in allen Jahren wie 1925.</p>
-    <p><b>Felder, Menschen und die meisten Bäume der Stadt sind erfunden.</b> Die Wälder des Parks sind die von heute. Das Gelände ist die heutige Oberfläche ohne Gebäude, der Fluss hat die heutigen Ufer.</p>`],
+    <p><b>Felder, Gärten, Hecken, Menschen und die meisten Bäume der Stadt sind erfunden.</b> Die Wälder des Parks sind die von heute. Das Gelände ist die heutige Oberfläche ohne Gebäude, der Fluss hat die heutigen Ufer.</p>`],
   sources:[['Plan der Stadt Cassel, 1925, ORKA (Universitätsbibliothek Kassel)','https://orka.bibliothek.uni-kassel.de/'],['HVBG: LoD2, DGM1','https://gds.hessen.de/'],['Overture Maps','https://docs.overturemaps.org/attribution/'],known.city,known.castles,known.water]
 }
