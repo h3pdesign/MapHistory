@@ -131,6 +131,8 @@ The [museum newspaper](https://orbiseum.com/#newspaper) prints the history of [t
 
 The [history quiz](https://orbiseum.com/#quiz) sets a challenge of seven questions each day, the same for everyone, from the castles, battles, paintings, ships and events of the museum ([how it is made](docs/event-database.md#history-quiz)).
 
+The [museum passport](https://orbiseum.com/#passport) collects a stamp for each castle a visitor has been to, each guided story followed to its end and each challenge of the quiz, with badges to earn ([how it is made](docs/event-database.md#museum-passport)).
+
 Visitors can [request an exhibit](https://orbiseum.com/#request) and see how many others want the same, see [requests](docs/requests.md). They can also [report an error](https://orbiseum.com/#report) from every page, see [error reports](docs/error-reports.md).
 
 ## On the phone

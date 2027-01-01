@@ -1,5 +1,6 @@
 import {createElement,ChevronLeft,ChevronRight,Pause,Play,Undo2,Volume2,VolumeX,X} from 'lucide'
 import {language,onLanguage} from './i18n.js'
+import {finishStory} from './keep.js'
 import {links,openLink} from './links.js'
 import {hasPro} from './pro.js'
 import {stepTime,stories} from './stories/index.js'
@@ -103,7 +104,7 @@ export function storyPlayer(show){
     // After the last step: the next story, and where this one goes on.
     const following=stories[(stories.findIndex(s=>s.id===story.id)+1)%stories.length]
     q('.storyOn').setAttribute('aria-label',t('Go on','Weiter'))
-    q('.storyOn').replaceChildren(...!last?[]:[[t('Next story: ','Nächste Geschichte: ')+following.name[i],`${links.story}?id=${following.id}`],...story.more.map(([words,link])=>[words[i],link])].map(([textContent,link])=>
+    q('.storyOn').replaceChildren(...!last?[]:[[t('Next story: ','Nächste Geschichte: ')+following.name[i],`${links.story}?id=${following.id}`],...story.more.map(([words,link])=>[words[i],link]),[t('My passport','Mein Pass'),links.passport]].map(([textContent,link])=>
       Object.assign(document.createElement('button'),{type:'button',textContent,onclick:()=>openLink(link)})))
     q('.storyBack').replaceChildren(createElement(Undo2),t('Back to the story: ','Zurück zur Geschichte: ')+name[i])
     sign()
@@ -120,6 +121,7 @@ export function storyPlayer(show){
     quiet()
     sentence=0
     told=false
+    const from=at
     at=Math.max(0,Math.min(steps.length-1,index))
     away=false
     mark()
@@ -132,6 +134,7 @@ export function storyPlayer(show){
     if(mine!==turn)return
     el.classList.remove('loading')
     settle()
+    if(at===steps.length-1&&from===at-1)finish()
     began=performance.now()
     talk()
     run()
@@ -147,8 +150,13 @@ export function storyPlayer(show){
     watch.disconnect()
     el.remove()
   }
+  // For the passport. Without room to save, the story goes on all the same.
+  function finish(){
+    try{finishStory(story)}catch(error){console.warn(error)}
+  }
   function begin(which,list){
     story=which
+    at=0
     steps=list
     watch.observe(document.body,{subtree:true,attributes:true,attributeFilter:['open']})
   }

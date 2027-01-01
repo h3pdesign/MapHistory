@@ -52,6 +52,18 @@ async function whereabouts(out){
   }
 }
 
+// The statues of these two would keep an Apple TV busy for about a minute, so they are built here. TV/CastleBuilder.swift builds all others.
+const ready=['colossus','olympiazeus']
+async function build(out){
+  const castles=Function(await readFile(out+'/builder.js','utf8')+';return castles')()
+  for(const id of ready){
+    await castles.prepare(id)
+    const {data,words}=castles.build(id,Uint8Array.from(await readFile(`${out}/castles/${id}.hull`)).buffer)
+    await writeFile(`${out}/castles/${id}-made.json`,JSON.stringify({...JSON.parse(words),sizes:data.map(d=>d.byteLength)}))
+    await writeFile(`${out}/castles/${id}-made.hull`,Buffer.concat(data.map(d=>Buffer.from(d.buffer,d.byteOffset,d.byteLength))))
+  }
+}
+
 /** The words and views of all castles in castles.json, and the heights of their land. Their pictures come with the models, see scripts/tv-models.mjs. */
 export async function packCastles(out){
   await mkdir(out+'/castles',{recursive:true})
@@ -70,13 +82,14 @@ export async function packCastles(out){
         if(at===undefined&&cut===undefined)throw Error(`No place for ${id} in ${c.id}`)
         return {id,name,text,sight:at,cut}
       }),
-      story:castle.story||[],about:castle.about,measured:!!(castle.survey||castle.unit),sources:castle.sources.map(s=>s[0]),
+      story:castle.story||[],about:castle.about,measured:!!(castle.survey||castle.unit),sources:castle.sources.map(([source])=>Array.isArray(source)?source:[source,source]),
       reach:castle.reach||150,farthest:castle.farthest||1500,bright:castle.bright||.98,haze:castle.haze||.000115,air:castle.air||['#8fb4d6','#dfe3dd'],sun:castle.sun||[232,38],shade:castle.shade||undefined,field:castle.field||undefined,pan:castle.pan,
       soil:{...soil,...castle.soil},fields:castle.fields??1,side:SIDE,sea:castle.sea&&{y:castle.sea.y,ink:castle.sea.ink||'#3f6470',surf:surfOf(castle)},cutStone:castle.cutStone||undefined,cutEarth:castle.cutEarth||undefined,region:region||undefined,within:region?undefined:castle.region,whole:['towers','wonders'].includes(c.list)?['Whole view','Ganze Ansicht']:planned[c.list]?.whole,...await place(c)})
     await copyFile(new URL(`public/castles/${c.id}.dem`,root),`${out}/castles/${c.id}.hull`)
   }
   await writeFile(out+'/castles.json',JSON.stringify(list))
   await packBuilder(out)
+  await build(out)
   console.log(`Castles in 3D: ${list.length}`)
 }
 if(process.argv[1]===fileURLToPath(import.meta.url))await (process.argv[2]==='-'?shaders(process.argv[3]):packCastles(process.argv[2]))

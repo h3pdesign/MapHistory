@@ -28,3 +28,12 @@ The database uses [FTS5](https://sqlite.org/fts5.html) for text and [R*Tree](htt
 - **The same for everyone.** The date alone chooses the questions, without a server. Something new in the museum can change the questions of some days, also of the present one.
 - **Results** stay on the device (`maphistory.quiz` in its storage). Days in a row count only when the challenge was finished on its own day.
 - **Not there yet.** Apple TV has no quiz.
+
+## Museum passport
+
+[`#passport`](https://orbiseum.com/#passport) shows a stamp for each castle marked as visited, each guided story followed to its last step and each finished challenge of the quiz.
+
+- **Where the stamps come from.** Castles and stories are rows in My collections, on the shelves `VISITED` and `FINISHED` of `src/keep.js`, and follow through iCloud with them. Quiz days stay on the device. A stamp bears the day on which it was entered, not that of the visit.
+- **Badges** are the rules in `src/passport/badges.js`. They are worked out anew each time and never stored, so a mark taken back takes its badge along. A new one needs a line there and a picture in `src/passport/seal.js`. Choose a fixed number, not "all stories", or a badge is lost when a story is added.
+- **New castles and stories** get their stamps by themselves. The castle on a stamp is its small picture of the map, `public/castles/<id>.webp`, printed in one ink.
+- **Not there yet.** Apple TV has no passport.

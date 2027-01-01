@@ -1,0 +1,103 @@
+/* The passport. Its pages are paper in every look, a little dimmer in the dark. */
+#passport{--paper:light-dark(#f7f0de,#e3dac4);--print:#2c2a24;--faint:#665d49;--gold:#e6c987;inset:0;width:100vw;height:100dvh;max-width:none;max-height:none;margin:0;border-radius:0;background:var(--page)}
+#passport[open]{display:flex;flex-direction:column}
+#passport>header{flex:none}
+#passport h1{margin:0;font-size:16px;font-weight:650;letter-spacing:-.3px}
+#passport.tabbed>header h1{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+#passport :is(a,button):focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+#passport :is(section,h2,h3,p,ul,ol,dl,dd){height:auto;margin:0;padding:0;border:0}
+#passport :is(ul,ol){list-style:none}
+#passport h2{display:block;font:normal 27px/1.15 var(--serif);letter-spacing:-.4px}
+.psPage{flex:1;min-height:0;overflow:auto;overscroll-behavior:contain}
+.psPage:focus{outline:0}
+.psPaths{position:absolute;width:0;height:0}
+.psWrap{box-sizing:border-box;width:min(1120px,100%);margin:0 auto;padding:28px 24px 60px}
+
+#passport .psBook{display:grid;grid-template-columns:minmax(220px,300px) minmax(0,1fr);border-radius:14px;overflow:hidden;box-shadow:0 10px 30px #0003}
+.psCover{display:flex;flex-direction:column;align-items:center;justify-content:space-between;gap:18px;padding:30px 20px;background:var(--hero);color:var(--gold);text-align:center}
+.psCover>span{font:normal 21px/1.2 var(--serif)}
+.psCover svg{width:84px;height:84px;stroke-width:1}
+#passport .psCover h2{font-size:25px}
+.psData{display:flex;flex-direction:column;gap:20px;min-width:0;padding:28px 30px 18px;background:var(--paper);color:var(--print)}
+.psData>p:first-child{max-width:560px;font-size:15px;line-height:1.5}
+.psData dl{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px 20px}
+.psData dt{font-size:12.5px;color:var(--faint)}
+.psData dd{font:normal 30px/1.1 var(--serif);font-variant-numeric:tabular-nums}
+.psShare{display:flex;flex-wrap:wrap;align-items:center;gap:8px 14px;font-size:13.5px}
+#passport .psShare .primary{height:42px;padding:0 18px}
+.psShare svg{width:17px;height:17px}
+#passport .psCode{margin-top:auto;padding-top:12px;border-top:1px solid #2c2a2430;overflow:hidden;font:500 clamp(10px,1.55vw,16px)/1.5 ui-monospace,Menlo,Consolas,monospace;letter-spacing:.08em;white-space:nowrap;color:var(--faint)}
+
+#passport .psWrap>section+section{margin-top:40px}
+.psHead{display:flex;align-items:baseline;gap:12px;margin-bottom:14px}
+.psHead span{font-size:14px;color:var(--muted);font-variant-numeric:tabular-nums}
+.psNone,.psNote{max-width:640px;font-size:14.5px;line-height:1.5;color:var(--muted)}
+#passport .psNote{margin-top:40px;font-size:13px}
+.psOn{display:inline-flex;align-items:center;gap:6px;min-height:40px;margin-top:8px;font-size:14px;font-weight:570;color:var(--accent)}
+.psOn svg{width:16px;height:16px}
+
+.psBadges ul{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(300px,100%),1fr));gap:12px}
+.psBadges li a{display:flex;align-items:center;gap:14px;box-sizing:border-box;height:100%;padding:13px 16px 13px 13px;border:1px solid var(--line);border-radius:14px;background:var(--surface);color:var(--text);text-decoration:none}
+.psBadges li a:hover{border-color:var(--accent)}
+.psBadges li a>span:last-child{flex:1;display:grid;gap:3px;min-width:0;font-size:13.5px;line-height:1.35;color:var(--muted)}
+.psBadges strong{font-size:15px;font-weight:640;color:var(--text)}
+.psBadges em{margin-left:8px;padding:1px 8px;border-radius:10px;background:var(--fill);color:#fff;font-size:12px;font-style:normal;font-weight:600}
+.psBadges small{font-size:12.5px;font-variant-numeric:tabular-nums}
+.psBadges progress{width:100%;height:6px;accent-color:var(--fill)}
+.psBadges summary{padding:12px 2px;cursor:pointer;font-size:14px;font-weight:570;color:var(--accent)}
+.psBadges li:not(.done) .badgeSeal{--wax:var(--off);color:var(--muted)}
+.psBadges li:not(.done) .badgeSeal>svg:first-child circle{fill:var(--track);stroke:none}
+
+.psSheet{padding:18px 20px 24px;border-radius:12px;background:var(--paper);color:var(--print);content-visibility:auto;contain-intrinsic-size:auto 260px}
+.psSheets{display:flex;flex-wrap:wrap;gap:12px}
+.psSheets .psSheet{box-sizing:border-box;flex:1 1 min(100%,calc(var(--n)*172px + 26px))}
+#passport .psSheet h3{display:flex;align-items:baseline;gap:10px;margin-bottom:12px;font:normal 19px/1.2 var(--serif)}
+.psSheet h3 small{font:500 13px 'Inter Variable',sans-serif;color:var(--faint);font-variant-numeric:tabular-nums}
+.psStamps{display:flex;flex-wrap:wrap;gap:20px 12px}
+.psStamp{position:relative;display:grid;place-items:center;box-sizing:border-box;width:160px;height:160px;rotate:var(--turn);color:var(--ink);text-align:center;text-decoration:none}
+.psStamp:hover{rotate:0deg}
+.psStamp:is(.box,.cut){align-content:space-between;gap:3px;height:150px;padding:9px 10px;border:2.5px solid;border-radius:6px;outline:1px solid;outline-offset:-7px}
+.psStamp.cut{border-radius:26px}
+#passport .psStamp:is(.box,.cut):focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+.psStamp small{font-size:11.5px;font-weight:600}
+.psStamp strong{font-size:12.5px;font-weight:680;line-height:1.2;overflow-wrap:anywhere}
+.psStamp .day{font-size:11px;font-weight:550;font-variant-numeric:tabular-nums}
+.psStamp>svg{position:absolute;inset:0;width:100%;height:100%;fill:none;stroke:currentColor}
+.psStamp text{fill:currentColor;stroke:none;text-anchor:middle;font-family:'Inter Variable',sans-serif;font-weight:680}
+.psStamp text.day{font-size:10.5px;font-weight:550}
+/* The picture in one ink: its dark parts take the colour, its light parts stay paper. */
+.psPrint{position:relative;isolation:isolate;display:block;width:88px;height:56px;mix-blend-mode:multiply}
+.round .psPrint{margin-bottom:8px}
+.psPrint img{display:block;width:100%;height:100%;object-fit:contain;filter:grayscale(1) contrast(1.5) brightness(.88)}
+.psPrint:after{content:'';position:absolute;inset:0;background:var(--ink);mix-blend-mode:screen;-webkit-mask:var(--cut) center/contain no-repeat;mask:var(--cut) center/contain no-repeat}
+.photo .psPrint{overflow:hidden;border-radius:4px}
+.photo .psPrint img{object-fit:cover;object-position:50% 25%}
+.photo .psPrint:after{-webkit-mask:none;mask:none}
+.psPrint.none{visibility:hidden}
+
+.psDays{display:flex;flex-wrap:wrap;gap:10px}
+.psDays a{display:grid;justify-items:center;gap:1px;box-sizing:border-box;width:66px;padding:7px 4px 8px;border:2px solid #234a7c;border-radius:8px;background:var(--paper);color:#234a7c;text-decoration:none;font-variant-numeric:tabular-nums}
+.psDays a.full{border-color:#8a2b22;color:#8a2b22}
+.psDays small{font-size:11.5px;font-weight:550}
+.psDays strong{font:normal 25px/1 var(--serif)}
+.psDays span{font-size:12.5px;font-weight:650}
+
+@media(max-width:700px){
+  .psWrap{padding:14px 14px 40px}
+  #passport .psBook{grid-template-columns:minmax(0,1fr)}
+  .psCover{flex-direction:row;justify-content:flex-start;gap:14px;padding:16px 20px;text-align:left}
+  .psCover svg{order:-1;width:38px;height:38px;stroke-width:1.4}
+  .psCover>span{display:none}
+  .psData{padding:20px 20px 14px}
+  #passport .psCode{font-size:clamp(9px,2.9vw,14px)}
+  .psSheet{padding:16px 8px 20px}
+  #passport .psSheet h3{padding-left:8px}
+  .psStamps{justify-content:space-evenly;gap:16px 4px}
+  .psSheets .psSheet{flex-basis:min(100%,calc(var(--n)*150px + 16px))}
+  .psStamp{width:150px;height:150px}
+  .psBadges ul{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+  .psBadges li a{flex-direction:column;gap:8px;padding:14px 10px 12px;text-align:center}
+  .psBadges li a>span:last-child{width:100%;align-content:start}
+  .psBadges em{display:table;margin:3px auto 0}
+}
+@media(prefers-reduced-motion:no-preference){.psStamp{transition:rotate .2s}}

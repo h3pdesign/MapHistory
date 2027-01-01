@@ -1,4 +1,4 @@
-// Favourites and the castles a person has been to, on the shelves of src/collectionSync.js, so that both follow through iCloud.
+// Favourites, the castles a person has been to and the stories they have finished, on the shelves of src/collectionSync.js, so that both follow through iCloud.
 import {save,stored} from './collectionSync.js'
 import {subject} from './collectionData.js'
 import {facts,inform,label} from './visits.js'
@@ -6,6 +6,8 @@ import {facts,inform,label} from './visits.js'
 export const FAVOURITES='*'
 /** The shelf of the places a person has visited. It has its own place in My collections. */
 export const VISITED='✓'
+/** The shelf of the guided stories a person has followed to the end, for the passport. */
+export const FINISHED='✦'
 const rowId=(folder,link)=>folder+'\n'+link
 export const kept=(folder,link)=>stored().find(r=>r.id===rowId(folder,link)&&!r.deleted)
 /** Takes a link off a shelf. */
@@ -31,4 +33,9 @@ export function setVisited(c,on){
   const row=kept(VISITED,castle(c.id))
   if(on&&!row)put(VISITED,castle(c.id),{name:c.name,picture:c.picture.replace('./','')})
   else if(!on&&row)remove(row)
+}
+const story=id=>'#story?id='+id
+/** Remembers that a guided story was followed to its end. The first time counts. */
+export function finishStory({id,name,image}){
+  if(!kept(FINISHED,story(id)))put(FINISHED,story(id),{name,picture:image})
 }
