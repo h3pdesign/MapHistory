@@ -12,8 +12,10 @@ import {regions} from './regions.js'
 import germanNames from './de.json' with {type:'json'}
 import {stories} from './stories/index.js'
 import {countries} from './countries/index.js'
+import {walks} from './walks/index.js'
 
 const pages=[
+  ['Walking tours in 3D','Rundgänge in 3D',links.walks,'walk inside hineingehen begehbar tour fuhrung innen interior 3d'],...walks.map(w=>[w.name[0]+': walk inside',w.name[1]+': Rundgang',links.walks+'?place='+w.id,'walking tour rundgang inside innen interior begehen 3d '+(w.words||'')]),
   ['Museums','Museen',links.start+'?museums','museum hall saal art kunst science wissenschaft inventions erfindungen'],
   ['Fleets in motion','Flotten in Bewegung',links.fleets,'ships schiffe squadrons geschwader seven years war siebenjahriger krieg voyages fahrten navy marine'],
   ['Guided stories','Geführte Geschichten',links.start+'?stories','tour'],['Museum newspaper','Museumszeitung',links.newspaper,'news nachrichten zeitung paper gazette today heute week woche day tag on this day an diesem tag'],['On this day','An diesem Tag',links.start+'?today','today heute jahrestag anniversary'],

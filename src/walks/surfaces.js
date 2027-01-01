@@ -1,0 +1,112 @@
+// The surfaces of the rooms that one walks through: pictures painted here, with their relief, and the light that light.js has worked out.
+import * as T from 'three'
+
+const W=512
+function luck(seed){return ()=>{seed=seed+0x6d2b79f5|0;let t=Math.imul(seed^seed>>>15,1|seed);t=t+Math.imul(t^t>>>7,61|t)^t;return ((t^t>>>14)>>>0)/4294967296}}
+/** Noise that repeats at the edges, 0 to 1. */
+function noise(seed,nx,ny,octaves=4){
+  const out=new Float32Array(W*W);let sum=0
+  for(let o=0;o<octaves;o++){
+    const a=nx<<o,b=ny<<o,k=.5**o,r=luck(seed+o*97),g=Float32Array.from({length:a*b},r);sum+=k
+    for(let y=0;y<W;y++){const v=y/W*b,j=Math.floor(v),f=v-j,s=f*f*(3-2*f),j0=j%b*a,j1=(j+1)%b*a
+      for(let x=0;x<W;x++){const u=x/W*a,i=Math.floor(u),e=u-i,t=e*e*(3-2*e),i0=i%a,i1=(i+1)%a;out[y*W+x]+=k*((g[j0+i0]*(1-t)+g[j0+i1]*t)*(1-s)+(g[j1+i0]*(1-t)+g[j1+i1]*t)*s)}}
+  }
+  return out.map(v=>v/sum)
+}
+const mix=(a,b,t)=>a+(b-a)*t,rgb=v=>[1,3,5].map(i=>parseInt(v.slice(i,i+2),16))
+/** paint(x,y) from 0 to 1 gives [colour, height 0 to 1, roughness 0 to 1]. */
+function field(paint){
+  const colour=new Uint8ClampedArray(W*W*4),height=new Float32Array(W*W),rough=new Uint8ClampedArray(W*W*4)
+  for(let y=0;y<W;y++)for(let x=0;x<W;x++){const i=y*W+x,[c,h=0,r=.6]=paint(x/W,y/W,i);colour.set([c[0],c[1],c[2],255],i*4);height[i]=h;rough.set([0,r*255,0,255],i*4)}
+  return {colour,height,rough}
+}
+function relief(height,strong){
+  const out=new Uint8ClampedArray(W*W*4)
+  for(let y=0;y<W;y++)for(let x=0;x<W;x++){
+    const at=(a,b)=>height[((y+b+W)%W)*W+(x+a+W)%W],dx=(at(-1,0)-at(1,0))*strong,dy=(at(0,-1)-at(0,1))*strong,l=Math.hypot(dx,dy,1)
+    out.set([(dx/l*.5+.5)*255,(dy/l*.5+.5)*255,(1/l*.5+.5)*255,255],(y*W+x)*4)
+  }
+  return out
+}
+// Lines of a pattern: how near x is to a line of a grid with n lines, 1 on the line.
+const edge=(x,n,w)=>{const f=x*n-Math.floor(x*n),d=Math.min(f,1-f)/n;return d<w?1-d/w:0}
+
+const wood=(seed,light,dark,{boards=0,long=1,seam=.0025,grain=1,gloss=.42}={})=>()=>{
+  const fine=noise(seed,64,4,3),slow=noise(seed+5,8,2,3),r=luck(seed+9),tone=Array.from({length:64},()=>r()),shift=Array.from({length:64},()=>r()),a=rgb(light),b=rgb(dark)
+  return field((x,y,i)=>{
+    const n=boards||1,k=Math.floor(x*n),s=(y+shift[k])%1,piece=k*3+Math.floor(s*long),ring=Math.sin((slow[i]*9+x*n*2+tone[piece%64]*9)*3.1)*.5+.5
+    const g=Math.min(1,Math.max(0,fine[i]*.9*grain+ring*.28-.22)),t=Math.min(1,g+(boards?(tone[piece%64]-.5)*.35:0)),line=boards?Math.max(edge(x,n,seam),long>1||shift[k]?edge(s,long,seam*.8):0):0
+    return [[0,1,2].map(c=>mix(a[c],b[c],Math.max(0,t))*(1-line*.72)),.7-fine[i]*.16*grain-line*.7,gloss+fine[i]*.16+line*.3]
+  })
+}
+const painted=(colour,{dirt=.1,gloss=.5,bump=.1,seed=3}={})=>()=>{const n=noise(seed,6,6,5),f=noise(seed+4,80,80,2),c=rgb(colour);return field((x,y,i)=>[c.map(v=>v*(1-dirt*n[i]*1.2-dirt*.25*f[i])),f[i]*bump+n[i]*bump*1.5,gloss+n[i]*.14])}
+const plain=(colour,rough,{metal=0,grain=.06,seed=7,nx=40,ny=40}={})=>()=>{const f=noise(seed,nx,ny,3),c=rgb(colour);return field((x,y,i)=>[c.map(v=>v*(1-grain+grain*2*f[i])),f[i]*.2,rough+f[i]*.12])}
+const cloth=(colour,weave=.25,threads=96)=>()=>{const f=noise(11,10,10,4),c=rgb(colour);return field((x,y,i)=>{const a=Math.sin(x*threads*6.283),b=Math.sin(y*threads*6.283),h=(a*b)*.5+.5;return [c.map(v=>v*(1-weave*.5+weave*h*.5-f[i]*.14)),h*.35+f[i]*.5,.93]})}
+
+/** name: [paint, metres that the picture covers, relief, more for the material]. All are drawn only when a place uses them. */
+const kinds={
+  paint:[painted('#ffffff',{dirt:.07,gloss:.42}),1.2,.6],
+  steel:[painted('#ffffff',{dirt:.2,gloss:.4,bump:.16,seed:12}),1.6,.4],
+  worn:[()=>{const n=noise(21,7,7,5),f=noise(25,60,60,2),s=noise(27,30,3,4);return field((x,y,i)=>{const q=Math.max(0,n[i]*1.25+s[i]*.35-.92)*3,t=Math.min(1,q);return [[mix(255,118,t)*(1-.2*n[i]),mix(255,82,t)*(1-.2*n[i]),mix(255,58,t)*(1-.2*n[i])],(1-t*.5)*.5+f[i]*.2,.5+t*.35]})},1.5,1.4],
+  // Steel bars polished by hands and boots, bare iron, brass, copper, silver.
+  iron:[plain('#8b8e90',.34,{grain:.2,nx:30,ny:60}),.4,.5,{metalness:.85}],dark:[plain('#f4f4f4',.5,{grain:.12}),.5,.5,{metalness:.1}],brass:[plain('#d3a24a',.24,{grain:.12}),.4,.3,{metalness:1}],copper:[plain('#b56a42',.3,{grain:.18}),.4,.4,{metalness:1}],silver:[plain('#dcdcd8',.2,{grain:.06}),.4,.2,{metalness:1}],gold:[plain('#e2b455',.3,{grain:.1,nx:60,ny:60}),.5,.5,{metalness:1}],
+  tread:[()=>{const n=noise(31,8,8,4),f=noise(33,70,70,2);return field((x,y,i)=>{const u=x*16,v=y*16,k=(Math.floor(u)+Math.floor(v))%2,a=(u%1)-.5,b=(v%1)-.5,p=k?a+b:a-b,q=k?a-b:a+b,h=Math.max(0,1-Math.hypot(p*1.05,q*4.4)*1.55)>.18?1:0,c=92+h*46-n[i]*42+f[i]*12;return [[c,c*.99,c*.96],h*.8+f[i]*.1,.5-h*.14+n[i]*.2]})},.62,2.2,{metalness:.5}],
+  oak:[wood(41,'#a67a4c','#5e3d22',{grain:1.15,gloss:.34}),.9,.9],oakfloor:[wood(43,'#a87543','#6a4222',{boards:8,long:2,gloss:.38}),1.1,1.3],mahogany:[wood(45,'#86401f','#3c170a',{gloss:.24}),.9,.5],walnut:[wood(47,'#7a5232','#3a2413',{gloss:.32}),.9,.6],pine:[wood(49,'#d6b27c','#a67c48',{gloss:.6}),.9,.7],
+  deck:[()=>{const n=noise(51,60,4,3),s=noise(55,6,6,4),r=luck(57),tone=Array.from({length:40},()=>r()),off=Array.from({length:40},()=>r());return field((x,y,i)=>{const k=Math.floor(x*8),q=(y+off[k])%1,seam=edge(x,8,.0042),butt=edge(q,1,.002),t=n[i]*.5+tone[k]*.35+s[i]*.25,l=Math.max(seam,butt);return [[mix(205,140,t),mix(176,113,t),mix(132,80,t)].map(v=>l>.12?v*.16:v),.6-n[i]*.14-(l>.12?.25:0),.72-s[i]*.1]})},1.02,1.3],
+  parquet:[()=>{const a=noise(61,64,5,3),b=noise(63,5,64,3),r=luck(65),tone=Array.from({length:256},()=>r());return field((x,y,i)=>{const n=4,cx=Math.floor(x*n),cy=Math.floor(y*n),u=x*n-cx,v=y*n-cy,h=(cx+cy)%2,s=Math.floor((h?u:v)*5),g=h?a[i]:b[i],t=g*.55+tone[(cx*7+cy*29+s*3)%256]*.5,l=Math.max(edge(h?u:v,5,.012),edge(u,1,.01),edge(v,1,.01));return [[mix(176,96,t),mix(118,56,t),mix(66,26,t)].map(c=>c*(1-l*.6)),.6-g*.1-l*.5,.28+g*.14]})},1.6,.8],
+  lino:[painted('#ffffff',{dirt:.12,gloss:.3,bump:.05}),1.2,.3],
+  carpet:[()=>{const f=noise(71,120,120,2),n=noise(73,6,6,3);return field((x,y,i)=>[[255,255,255].map(v=>v*(.72+f[i]*.34-n[i]*.1)),f[i],.97])},.5,1.6],
+  cloth:[cloth('#ffffff'),.35,1.4],linen:[cloth('#f4f2ea',.12,140),.5,.8],leather:[()=>{const f=noise(81,46,46,3),n=noise(83,5,5,4);return field((x,y,i)=>[[255,255,255].map(v=>v*(.78+f[i]*.2-n[i]*.18)),f[i]*.6+n[i]*.4,.42+n[i]*.2])},.45,1.5],
+  check:[()=>{const f=noise(91,90,90,2);return field((x,y,i)=>{const a=Math.floor(x*16)%2,b=Math.floor(y*16)%2,t=(a+b)/2;return [[mix(232,58,t),mix(234,88,t),mix(236,138,t)].map(v=>v*(.9+f[i]*.14)),f[i]*.6,.95]})},.4,1],
+  marble:[()=>{const n=noise(101,4,4,6),m=noise(103,3,5,6);return field((x,y,i)=>{const v=Math.abs(Math.sin((x*2+y+n[i]*3.2)*6.283)),l=Math.max(0,1-v*7)*.55*m[i]+m[i]*.12;return [[246*(1-l),243*(1-l*.97),236*(1-l*.92)],.5,.16+m[i]*.1]})},2.2,.1],
+  plaster:[painted('#ffffff',{dirt:.08,gloss:.84,bump:.25,seed:111}),2,.8],stone:[()=>{const n=noise(121,8,8,5),f=noise(123,90,90,2);return field((x,y,i)=>{const row=Math.floor(y*4),u=(x+(row%2)*.25)%1,l=Math.max(edge(y,4,.006),edge(u,2,.005)),v=.78+n[i]*.22+f[i]*.1;return [[255*v,255*v,255*v].map(c=>c*(1-l*.45)),n[i]*.5+f[i]*.2-l*.6,.86]})},1.7,1.5],
+  brick:[()=>{const n=noise(131,10,10,4),r=luck(133),tone=Array.from({length:64},()=>r());return field((x,y,i)=>{const row=Math.floor(y*12),u=(x*4+(row%2)*.5)%4,k=Math.floor(u),l=Math.max(edge(y,12,.006),edge(u/4,4,.0055)),t=tone[(row*5+k)%64]*.35+n[i]*.5;return [l>.05?[150,142,130]:[mix(176,92,t),mix(92,42,t),mix(66,30,t)],l>.05?.1:.6+n[i]*.3,.9]})},1,1.8],
+  tiles:[()=>{const n=noise(141,6,6,4);return field((x,y,i)=>{const l=Math.max(edge(x,8,.005),edge(y,8,.005));return [[255,255,255].map(v=>v*(l>.1?.62:1-n[i]*.06)),l>.1?0:.6,l>.1?.9:.16]})},1.2,1],
+  coal:[()=>{const n=noise(151,22,22,4);return field((x,y,i)=>{const h=Math.abs(n[i]-.5)*2,v=16+h*46;return [[v,v,v*1.06],h,.32+n[i]*.5]})},1.1,4],
+  rope:[()=>field((x,y)=>{const h=Math.sin((x*6+y*10)*6.283)*.5+.5;return [[170*(.6+h*.4),142*(.6+h*.4),98*(.6+h*.4)],h,.95]}),.1,2],
+  leaves:[()=>{const n=noise(161,18,18,4);return field((x,y,i)=>[[40+n[i]*60,70+n[i]*86,30+n[i]*30],n[i],.8])},.6,3],
+  skin:[plain('#ffffff',.62,{grain:.05}),.3,.3]
+}
+const pictures=new Map()
+function texture(data,space){const t=new T.DataTexture(data,W,W);t.wrapS=t.wrapT=T.RepeatWrapping;t.magFilter=T.LinearFilter;t.minFilter=T.LinearMipmapLinearFilter;t.generateMipmaps=true;t.anisotropy=8;if(space)t.colorSpace=space;t.needsUpdate=true;return t}
+const LAMPS=6
+/** What all rooms share: the lamps nearest to the viewer, whose shine lies on varnish and metal. */
+export const shine={uLampAt:{value:Array.from({length:LAMPS},()=>new T.Vector3())},uLampInk:{value:Array.from({length:LAMPS},()=>new T.Color(0,0,0))}}
+export function lit(material){
+  material.onBeforeCompile=s=>{
+    Object.assign(s.uniforms,shine)
+    s.vertexShader=s.vertexShader.replace('#include <common>','#include <common>\nattribute vec3 lit;varying vec3 vLit;varying vec3 vPlace;').replace('#include <project_vertex>','#include <project_vertex>\nvLit=lit;vPlace=(modelMatrix*vec4(transformed,1.)).xyz;')
+    s.fragmentShader=s.fragmentShader.replace('#include <common>',`#include <common>\nvarying vec3 vLit;varying vec3 vPlace;uniform vec3 uLampAt[${LAMPS}];uniform vec3 uLampInk[${LAMPS}];`)
+      .replace('#include <lights_fragment_end>',`#include <lights_fragment_end>
+        float bright=dot(vLit,vec3(.3,.55,.15));
+        reflectedLight.indirectDiffuse=vLit*material.diffuseContribution;
+        reflectedLight.indirectSpecular*=min(1.6,bright*1.25);
+        // The relief takes its light mostly from the lamps near by, and they mirror themselves.
+        {vec3 N=normalize((vec4(normal,0.)*viewMatrix).xyz),V=normalize(cameraPosition-vPlace),G=normalize((vec4(nonPerturbedNormal,0.)*viewMatrix).xyz);
+          float a=max(.03,material.roughness*material.roughness),more=0.,base=0.;
+          for(int i=0;i<${LAMPS};i++){vec3 L=uLampAt[i]-vPlace;float d2=dot(L,L);L*=inversesqrt(d2);float e=dot(uLampInk[i],vec3(.33))/(d2+.3);
+            base+=e*max(0.,dot(G,L));more+=e*max(0.,dot(N,L));
+            vec3 H=normalize(L+V);float nh=max(0.,dot(N,H)),q=nh*nh*(a*a-1.)+1.,D=a*a/(3.14159*q*q);
+            float vis=min(1.,bright*2.2)*step(0.,dot(G,L));
+            reflectedLight.directSpecular+=material.specularColorBlended*uLampInk[i]/(d2+.35)*min(D,14.)*.25*max(0.,dot(N,L))*vis;}
+          reflectedLight.indirectDiffuse*=clamp(1.+(more-base)/(base+.12),.45,1.7);}`)
+  }
+  material.customProgramCacheKey=()=>'lit'
+  return material
+}
+/** The material of a surface. fast leaves out the relief, for small devices. */
+export function surface(name,{fast=false}={}){
+  const key=name+fast;if(pictures.has(key))return pictures.get(key)
+  let material
+  if(name==='glow')material=new T.MeshBasicMaterial({vertexColors:true,toneMapped:true})
+  else if(name==='glass'||name==='clear')material=new T.MeshStandardMaterial({vertexColors:true,transparent:true,opacity:name==='glass'?.34:.13,roughness:.06,metalness:0,depthWrite:false,side:T.DoubleSide,envMapIntensity:1.4})
+  else{
+    const [paint,size,strong,more={}]=kinds[name]||kinds.paint,f=paint(),map=texture(f.colour,T.SRGBColorSpace),roughnessMap=texture(f.rough)
+    const maps=[map,roughnessMap];for(const t of maps)t.repeat.setScalar(1/size)
+    material=new T.MeshStandardMaterial({map,roughnessMap,roughness:1,vertexColors:true,...more})
+    if(!fast&&strong){material.normalMap=texture(relief(f.height,strong*3));material.normalMap.repeat.setScalar(1/size);material.normalScale.set(1,1)}
+  }
+  if(name!=='glow')lit(material)
+  material.name=name;pictures.set(key,material);return material
+}
+export function dropSurfaces(){for(const m of pictures.values()){m.map?.dispose();m.normalMap?.dispose();m.roughnessMap?.dispose();m.dispose()}pictures.clear()}
