@@ -7,7 +7,7 @@ import {at,cross,four,lathe,move,pane} from './saxonModels.js'
 const tau=Math.PI*2
 const YELLOW=[.80,.66,.30],GREEN=[.33,.44,.30],BLACK=[.20,.18,.17],WHITE=[.86,.82,.70],RUST=[.55,.30,.20]
 /** Tiles in zigzag bands on one slope: from the eave (b0,y0) up to the ridge (0,y1), between a0 and a1. */
-function zigzag(m,f,a0,a1,b0,y0,y1,inks,{wide=2.6,bands=15,peak=1.6}={}){
+export function zigzag(m,f,a0,a1,b0,y0,y1,inks,{wide=2.6,bands=15,peak=1.6}={}){
   const n=Math.round((a1-a0)/wide),s=Math.sign(b0),p=(a,v)=>{const t=Math.max(0,Math.min(1,v));return put(f,a,b0*(1-t),y0+(y1-y0)*t)},d=1/bands
   for(let i=0;i<n;i++){
     const l=a0+(a1-a0)*i/n,r=a0+(a1-a0)*(i+1)/n,u=i%2?peak*d:0,v=i%2?0:peak*d
@@ -19,7 +19,7 @@ function zigzag(m,f,a0,a1,b0,y0,y1,inks,{wide=2.6,bands=15,peak=1.6}={}){
   }
 }
 // A lattice of lozenges, as on the choir.
-function lozenges(m,f,a0,a1,b0,y0,y1){
+export function lozenges(m,f,a0,a1,b0,y0,y1){
   const n=Math.round((a1-a0)/2.2),rows=12,s=Math.sign(b0),p=(a,t)=>put(f,a,b0*(1-t),y0+(y1-y0)*t)
   for(let i=0;i<n;i++)for(let k=0;k<rows;k++){
     const l=a0+(a1-a0)*i/n,r=a0+(a1-a0)*(i+1)/n,q=[p(l,k/rows),p(r,k/rows),p(r,(k+1)/rows),p(l,(k+1)/rows)],e=k<1||k>rows-2

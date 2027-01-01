@@ -44,7 +44,7 @@ const own={
     const f=facing(o,parts),ink=[.72,.66,.55],hall=(g,a0,a1,s,q)=>{box(m,g,a0,a1,-s,s,y-skirt,y+q,ink,null,null,5,5,y);for(let a=a0+2.4;a<a1;a+=5.2)both(e=>box(m,g,a-.7,a+.7,e*s-(e<0?.9:0),e*s+(e<0?0:.9),y+3,y+q-2,ink));cornice(m,g,a0,a1,-s,s,y+q-2,.8,2,ink);pediment(m,g,a0,a1+.4,-s-.6,s+.6,y+q,s*.42,'lead',ink);for(let i=0;i<6;i++)column(m,...at(g,a1+.7,-s+1.8+i*(2*s-3.6)/5),.9,y+4,y+q-2,ink,8)}
     both(s=>hall(back(move(f,6,s*44)),-50,60,14.5,21));box(m,f,28,60,-32,32,y-skirt,y+24,ink,'glass');cornice(m,f,28,60,-32,32,y+23,.8,1.4,ink);flat(m,f,30,58,-30,30,y+24.6,'glass');box(m,f,20,28,-29,29,y-skirt,y+9,ink)
   },
-  dom:(m,parts,h,y,o)=>cathedral(m,facing(o,parts),y,h,[.76,.70,.59]),
+  dom:(m,parts,h,y,o)=>cathedral(m,facing(o,parts),y,h,[.76,.70,.59],{today:o.year>1975}),
   // Boumann's cathedral of 1750. Schinkel gave it the portico with columns and two small domes in 1817 to 1822.
   olddom:(m,parts,h,y,o)=>{
     const f=facing(o,parts),g=side(f),ink=o.year<1822?'plaster':'sandstone';block(m,f,-44,44,-13,13,y,15.5,ink,{rows:2,bay:5,slope:4,roof:'copper'});portico(m,g,12,20,11,6,y+1.6,y+12.4,ink,{r:.7,rise:4.6});steps(m,g,13,24,11,y,1.6,5,GRANITE)

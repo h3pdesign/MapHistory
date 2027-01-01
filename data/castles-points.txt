@@ -71,3 +71,18 @@ artemision 27.3639 37.9496 ephesus
 olympiazeus 21.63031 37.637928 olympia
 mausoleum 27.4241 37.0379
 colossus 28.2280 36.4511
+karlskirche 16.37188 48.198274
+votivkirche 16.35913 48.215438
+peterwien 16.369994 48.209441
+frauenkirche 13.741584 51.051952
+hofkirche 13.73735 51.0535
+kreuzkirche 13.73919 51.04872
+berlinerdom 13.401059 52.51912
+hedwig 13.3946 52.5158
+theatinerkirche 11.576567 48.142093
+michaelmuenchen 11.570437 48.138963
+petermuenchen 11.576031 48.136472
+paulskirche 8.680748 50.111197
+teynkirche 14.4227 50.08772
+estrela -9.16054 38.71317
+sedelisboa -9.1328 38.709818
