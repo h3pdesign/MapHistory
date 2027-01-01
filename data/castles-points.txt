@@ -66,3 +66,8 @@ schwerinpaul 11.40819 53.63160
 schwerinschelf 11.41771 53.63242
 pharos 29.88510 31.21447 alexandria
 rothenburg 10.17941 49.37586
+babylongardens 44.4195 32.5434 babylon
+artemision 27.3639 37.9496 ephesus
+olympiazeus 21.63031 37.637928 olympia
+mausoleum 27.4241 37.0379
+colossus 28.2280 36.4511

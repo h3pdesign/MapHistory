@@ -13,7 +13,7 @@ import './siteMuseum.css'
 
 // The museum of archaeological and historic sites: models in 3D on plinths, ground plans and old excavation plans on the wall. docs/site-museum.md tells how.
 const kinds={'':['All','Alle'],model:['In 3D','In 3D'],plan:['Ground plans','Grundrisse'],old:['Old plans and views','Alte Pläne und Ansichten']}
-const models=halls.flatMap(h=>h.models),faces=['giza','tikal','haithabu','machupicchu','pharos','karnak','lindholm'].map(id=>models.find(c=>c.id===id)).filter(Boolean).slice(0,4)
+const models=halls.flatMap(h=>h.models),faces=['giza','colossus','olympiazeus','tikal','haithabu','machupicchu','pharos','karnak','lindholm'].map(id=>models.find(c=>c.id===id)).filter(Boolean).slice(0,4)
 const picture=(src,w,h,name='',loading='lazy')=>Object.assign(new Image(w,h),{src,alt:'',loading,decoding:'async',className:name})
 /** A model on its table. One without that picture hangs its view there instead. */
 const table=(c,loading)=>{const img=picture(c.table,640,600,'seTable',loading);img.onerror=()=>{img.onerror=null;img.className+=' flat';img.src=c.picture};return img}
