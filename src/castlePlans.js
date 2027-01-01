@@ -187,6 +187,7 @@ const rows=[
   ['dresdenschloss','castlesGermany','Dresden Castle','Residenzschloss Dresden',1548,1900,13.73695,51.05261,179,13.7307,51.0492,13.7423,51.0564],
   ['colditz','castlesGermany','Colditz Castle','Schloss Colditz',1158,1900,12.8075,51.13099,175,12.796,51.1241,12.818,51.1379],
   ['kriebstein','castlesGermany','Kriebstein Castle','Burg Kriebstein',1384,1900,13.0175,51.04245,130,13.002,51.0361,13.024,51.0499],
+  ['wildeck','castlesGermany','Wildeck Castle','Schloss Wildeck, Zschopau',1299,1900,13.06865,50.7459,100,13.0577,50.7389,13.0795,50.7527],
   ['augustusburg','castlesGermany','Augustusburg Hunting Lodge','Schloss Augustusburg, Erzgebirge',1568,1900,13.10042,50.81206,135,13.0901,50.8061,13.1119,50.8199],
   ['wuerzburgresidenz','castlesGermany','Würzburg Residence','Würzburger Residenz',1720,1900,9.93735,49.7921,210,9.9283,49.7859,9.9497,49.7997],
   ['marienberg','castlesGermany','Marienberg Fortress','Festung Marienberg',1201,1900,9.9215,49.7898,192,9.9108,49.7829,9.9322,49.7967],
