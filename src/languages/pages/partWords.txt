@@ -212,3 +212,115 @@ They give extra thrust in the first minutes and then drop off.|Ils donnent une p
 It takes over at great height and carries the load nearly to orbit.|Il prend le relais à grande altitude et porte la charge presque en orbite.|Toma el relevo a gran altura y lleva la carga casi hasta la órbita.|Det tager over i stor højde og bærer lasten næsten i kredsløb.
 It gives the last push into orbit or on the way to the Moon.|Il donne la dernière poussée vers l’orbite ou la Lune.|Da el último empuje hacia la órbita o hacia la Luna.|Det giver det sidste skub i kredsløb eller på vej mod Månen.
 The craft that the rocket carries, or the cover that shields it.|L’engin que porte la fusée, ou la coiffe qui le protège.|La nave que lleva el cohete, o la cubierta que la protege.|Fartøjet, som raketten bærer, eller kappen, der beskytter det.
+Cannon|Canon ancien|Cañón antiguo|Kanon
+Barrel|Tube|Tubo|Løb
+Breech|Culasse|Cierre|Bundstykke
+Turret|Tourelle|Torreta|Tårn
+Machine gun|Mitrailleuse|Ametralladora|Maskingevær
+Torpedo tubes|Tubes lance-torpilles|Tubos lanzatorpedos|Torpedorør
+Bomb|Bombe|Bomba|Bombe
+Missiles|Missiles|Misiles|Missiler
+Mines|Mines|Minas|Miner
+Depth charges|Grenades sous-marines|Cargas de profundidad|Dybdebomber
+Ram|Éperon|Espolón|Vædder
+Weapon|Arme|Arma|Våben
+Ammunition|Munitions|Munición|Ammunition
+Smoke dischargers|Lance-fumigènes|Lanzafumígenos|Røgkastere
+Gun shield|Bouclier du canon|Escudo del cañón|Kanonskjold
+Mantlet|Masque du canon|Mantelete|Kanonblænde
+Shields|Boucliers|Escudos|Skjolde
+Shield|Bouclier|Escudo|Skjold
+Headgear|Coiffure|Tocado|Hovedbeklædning
+Torpedo nets|Filets pare-torpilles|Redes antitorpedos|Torpedonet
+Funnel|Cheminée|Chimenea|Skorsten
+Paddle wheel|Roue à aubes|Rueda de paletas|Skovlhjul
+Propeller|Hélice|Hélice|Skrue
+Sail|Voile|Vela|Sejl
+Oars|Rames|Remos|Årer
+Engine|Moteur|Motor|Motor
+Engine car|Nacelle moteur|Góndola del motor|Motorgondol
+Exhaust|Échappement|Escape|Udstødning
+Track|Chenille|Oruga|Larvefod
+Road wheels|Galets de roulement|Ruedas de rodadura|Bærehjul
+Bogie|Bogie|Bogie|Bogie
+Cylinder|Cylindre|Cilindro|Cylinder
+Nuclear reactor|Réacteur nucléaire|Reactor nuclear|Atomreaktor
+Engine room|Salle des machines|Sala de máquinas|Maskinrum
+Air mast|Mât à air|Mástil de aire|Luftmast
+Boiler|Chaudière|Caldera|Kedel
+Steam pipes|Conduites de vapeur|Tuberías de vapor|Damprør
+Bell|Cloche|Campana|Klokke
+Handrail|Main courante|Pasamanos|Håndliste
+Dome|Dôme|Domo|Dom
+Chimney|Cheminée|Chimenea|Skorsten
+Fuel|Combustible|Combustible|Brændstof
+Current collector|Pantographe|Colector de corriente|Strømaftager
+Horse|Cheval|Caballo|Hest
+Diving planes|Barres de plongée|Timones de profundidad|Dybderor
+Searchlight|Projecteur|Reflector|Søgelys
+Periscope|Périscope|Periscopio|Periskop
+Towed sonar|Sonar remorqué|Sonar remolcado|Slæbesonar
+Sight|Viseur|Visor|Sigte
+Lantern|Lanterne|Farol|Lanterne
+Lamp|Lampe|Lámpara|Lampe
+Aerial|Antenne|Antena|Antenne
+Flag|Drapeau|Bandera|Flag
+Marking|Marquage|Distintivo|Mærke
+Number plate|Plaque d’immatriculation|Matrícula|Nummerplade
+Figurehead|Figure de proue|Mascarón de proa|Galionsfigur
+Deckhouse|Rouf|Caseta de cubierta|Dækshus
+Cockpit|Cockpit|Cabina de pilotaje|Cockpit
+Seat|Siège|Asiento|Sæde
+Hatch|Écoutille|Escotilla|Luge
+Windows|Fenêtres|Ventanas|Vinduer
+Skylight|Claire-voie|Lumbrera|Skylight
+Pool|Piscine|Piscina|Svømmebassin
+Mast|Mât|Mástil|Mast
+Bowsprit|Beaupré|Bauprés|Bovspryd
+Rigging|Gréement|Jarcia|Rigning
+Ropes|Cordages|Cabos|Tovværk
+Struts|Entretoises|Montantes|Stivere
+Anchor|Ancre|Ancla|Anker
+Bollards|Bittes|Bolardos|Pullerter
+Reel|Touret|Carrete|Tromle
+Breakwater|Brise-lames|Rompeolas|Bølgebryder
+Crane|Grue|Grúa|Kran
+Davits|Bossoirs|Pescantes|Davider
+Ship’s boat|Chaloupe|Bote|Skibsbåd
+Ladder|Échelle|Escala|Lejder
+Cargo|Cargaison|Carga|Last
+Tools|Outils|Herramientas|Værktøj
+Towing gear|Matériel de remorquage|Equipo de remolque|Slæbegrej
+Snorkel|Schnorchel|Esnórquel|Snorkel
+Aircraft catapult|Catapulte d’avion|Catapulta de aviones|Flykatapult
+Helicopter|Hélicoptère|Helicóptero|Helikopter
+Helicopter deck|Plate-forme pour hélicoptères|Cubierta de helicópteros|Helikopterdæk
+Helicopters land here.|Les hélicoptères se posent ici.|Aquí aterrizan los helicópteros.|Her lander helikoptere.
+Flight deck|Pont d’envol|Cubierta de vuelo|Flydæk
+Aircraft lift|Ascenseur d’avions|Ascensor de aviones|Flyelevator
+Deck vehicles|Véhicules de pont|Vehículos de cubierta|Dækskøretøjer
+Side platform|Plate-forme latérale|Plataforma lateral|Sideplatform
+Gangway|Passerelle|Pasarela|Gangbro
+Deck|Pont|Cubierta|Dæk
+Stern|Poupe|Popa|Agterende
+Hull|Coque|Casco|Skrog
+Carriage|Affût|Cureña|Lavet
+Trail|Flèche|Mástil de la cureña|Lavethale
+Fuselage|Fuselage|Fuselaje|Flykrop
+Undercarriage|Train d’atterrissage|Tren de aterrizaje|Understel
+Float|Flotteur|Flotador|Ponton
+Girders|Poutrelles|Vigas|Dragere
+Gas cells|Ballonnets de gaz|Celdas de gas|Gasceller
+Passenger decks|Ponts des passagers|Cubiertas de pasajeros|Passagerdæk
+Spacecraft|Vaisseau spatial|Nave espacial|Rumfartøj
+Command module|Module de commande|Módulo de mando|Kommandomodul
+Capsule|Capsule|Cápsula|Kapsel
+Service module|Module de service|Módulo de servicio|Servicemodul
+Cabin|Cabine|Cabina|Kabine
+Descent stage|Étage de descente|Etapa de descenso|Landingstrin
+Ascent stage|Étage de remontée|Etapa de ascenso|Opstigningstrin
+First stage|Premier étage|Primera etapa|Første trin
+Boosters|Propulseurs d’appoint|Propulsores auxiliares|Startraketter
+Second stage|Deuxième étage|Segunda etapa|Andet trin
+Third stage|Troisième étage|Tercera etapa|Tredje trin
+Payload|Charge utile|Carga útil|Nyttelast

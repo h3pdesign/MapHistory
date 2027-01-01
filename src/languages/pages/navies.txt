@@ -162,3 +162,254 @@ carriers|porte-avions|portaaviones|hangarskibe
 cruiser|croiseur|crucero|krydser
 cruisers|croiseurs|cruceros|krydsere
 and {} missing{}|et {} disparus{}|y {} desaparecidos{}|og {} savnede{}
+Aground at Odensholm, blown up|Échoué à Odensholm, détruit|Varado en Odensholm, volado|Strandet ved Odensholm, sprængt
+E 9 off Heligoland|E 9 devant Heligoland|E 9 frente a Heligoland|E 9 ud for Helgoland
+German minefield in the Jade|Champ de mines allemand dans la Jade|Campo de minas alemán en el Jade|Tysk minefelt i Jade
+Western Atlantic|Atlantique ouest|Atlántico occidental|Det vestlige Atlanterhav
+HMAS Sydney, Cocos Islands|HMAS Sydney, îles Cocos|HMAS Sydney, islas Cocos|HMAS Sydney, Cocosøerne
+Off Memel|Devant Memel|Frente a Memel|Ud for Memel
+Dogger Bank|Dogger Bank|Banco Dogger|Doggerbanke
+Juan Fernández Islands, scuttled under fire|Îles Juan Fernández, sabordé sous le feu|Islas Juan Fernández, hundido por su tripulación bajo el fuego|Juan Fernández-øerne, sænket af egen besætning under beskydning
+Rufiji Delta|Delta du Rufiji|Delta del Rufiji|Rufijis delta
+E 8 off Libau|E 8 devant Libau|E 8 frente a Libau|E 8 ud for Libau
+E 19, Baltic|E 19, Baltique|E 19, Báltico|E 19, Østersøen
+Eastern Baltic|Baltique orientale|Báltico oriental|Den østlige Østersø
+Jutland, rammed by the German Posen|Jutland, éperonné par l’allemand Posen|Jutlandia, embestido por el alemán Posen|Jylland, vædret af det tyske Posen
+Mine of the Berlin, north of Ireland|Mine du Berlin, au nord de l’Irlande|Mina del Berlin, al norte de Irlanda|Mine fra Berlin, nord for Irland
+U 24, English Channel|U 24, Manche|U 24, canal de la Mancha|U 24, Den Engelske Kanal
+Turkish mines, Dardanelles|Mines turques, Dardanelles|Minas turcas, Dardanelos|Tyrkiske miner, Dardanellerne
+Turkish destroyer, Dardanelles|Contre-torpilleur turc, Dardanelles|Destructor turco, Dardanelos|Tyrkisk destroyer, Dardanellerne
+U 21, Dardanelles|U 21, Dardanelles|U 21, Dardanelos|U 21, Dardanellerne
+Mine of the Möwe, off Cape Wrath|Mine du Möwe, devant le cap Wrath|Mina del Möwe, frente al cabo Wrath|Mine fra Möwe, ud for Cape Wrath
+Mine of U 73, off Malta|Mine de l’U 73, devant Malte|Mina del U 73, frente a Malta|Mine fra U 73, ud for Malta
+U 32, off Malta|U 32, devant Malte|U 32, frente a Malta|U 32, ud for Malta
+UB 50, off Cape Trafalgar|UB 50, devant le cap Trafalgar|UB 50, frente al cabo Trafalgar|UB 50, ud for Kap Trafalgar
+U 27, Strait of Dover|U 27, pas de Calais|U 27, paso de Calais|U 27, Doverstrædet
+Turkish guns, Kastellorizo|Canons turcs, Kastellórizo|Cañones turcos, Kastelórizo|Tyrkiske kanoner, Kastellorizo
+Collision, Firth of Forth|Collision, Firth of Forth|Colisión, Firth of Forth|Kollision, Firth of Forth
+Mine of the Königin Luise, North Sea|Mine du Königin Luise, mer du Nord|Mina del Königin Luise, mar del Norte|Mine fra Königin Luise, Nordsøen
+U 21, North Sea|U 21, mer du Nord|U 21, mar del Norte|U 21, Nordsøen
+Königsberg, Zanzibar|Königsberg, Zanzibar|Königsberg, Zanzíbar|Königsberg, Zanzibar
+U 9, North Sea|U 9, mer du Nord|U 9, mar del Norte|U 9, Nordsøen
+Wrecked, Scotland|Naufragé, Écosse|Naufragado, Escocia|Forlist, Skotland
+Off Felixstowe|Devant Felixstowe|Frente a Felixstowe|Ud for Felixstowe
+Mine of U 75, Orkney, with Lord Kitchener|Mine de l’U 75, Orcades, avec lord Kitchener|Mina del U 75, Orcadas, con lord Kitchener|Mine fra U 75, Orkney, med lord Kitchener
+U 52, North Sea|U 52, mer du Nord|U 52, mar del Norte|U 52, Nordsøen
+U 66 and U 63, North Sea|U 66 et U 63, mer du Nord|U 66 y U 63, mar del Norte|U 66 og U 63, Nordsøen
+UC 65, English Channel|UC 65, Manche|UC 65, canal de la Mancha|UC 65, Den Engelske Kanal
+U 79, North Channel|U 79, canal du Nord|U 79, canal del Norte|U 79, Nordkanalen
+Blockship, Zeebrugge|Navire de blocage, Zeebruges|Barco de bloqueo, Zeebrugge|Blokskib, Zeebrugge
+Blockship, Ostend|Navire de blocage, Ostende|Barco de bloqueo, Ostende|Blokskib, Oostende
+Turkish mine, Dardanelles|Mine turque, Dardanelles|Mina turca, Dardanelos|Tyrkisk mine, Dardanellerne
+U 52, off Lisbon|U 52, devant Lisbonne|U 52, frente a Lisboa|U 52, ud for Lissabon
+UB 47, Aegean|UB 47, mer Égée|UB 47, mar Egeo|UB 47, Det Ægæiske Hav
+U 64, off Sardinia|U 64, devant la Sardaigne|U 64, frente a Cerdeña|U 64, ud for Sardinien
+Austrian U 5, Ionian Sea|U 5 autrichien, mer Ionienne|U 5 austriaco, mar Jónico|Østrigsk U 5, Det Ioniske Hav
+U 21, off Beirut|U 21, devant Beyrouth|U 21, frente a Beirut|U 21, ud for Beirut
+Mine of UC 61, off Brest|Mine de l’UC 61, devant Brest|Mina del UC 61, frente a Brest|Mine fra UC 61, ud for Brest
+UC 38, Ionian Sea|UC 38, mer Ionienne|UC 38, mar Jónico|UC 38, Det Ioniske Hav
+U 62, Atlantic|U 62, Atlantique|U 62, Atlántico|U 62, Atlanterhavet
+Sevastopol|Sébastopol|Sebastopol|Sevastopol
+Mine of U 73, Port Said|Mine de l’U 73, Port-Saïd|Mina del U 73, Puerto Said|Mine fra U 73, Port Said
+Moon Sound|Détroit de Moon|Estrecho de Moon|Moonsund
+Scuttled at Novorossiysk|Sabordé à Novorossiïsk|Hundido por su tripulación en Novorosíisk|Sænket af egen besætning i Novorossijsk
+U 26, Gulf of Finland|U 26, golfe de Finlande|U 26, golfo de Finlandia|U 26, Den Finske Bugt
+Mine of U 156, off New York|Mine de l’U 156, devant New York|Mina del U 156, frente a Nueva York|Mine fra U 156, ud for New York
+Torpedo boat S 90, Tsingtao|Torpilleur S 90, Tsingtao|Torpedero S 90, Tsingtao|Torpedobåd S 90, Tsingtao
+Wrecked in the north of Japan|Naufragé dans le nord du Japon|Naufragado en el norte de Japón|Forlist i det nordlige Japan
+Wrecked on the coast of Japan|Naufragé sur la côte du Japon|Naufragado en la costa de Japón|Forlist på Japans kyst
+Tokuyama Bay|Baie de Tokuyama|Bahía de Tokuyama|Tokuyama-bugten
+Off Antivari|Devant Antivari|Frente a Antivari|Ud for Antivari
+Scuttled at Tsingtao|Sabordé à Tsingtao|Hundido por su tripulación en Tsingtao|Sænket af egen besætning i Tsingtao
+B 11, Dardanelles|B 11, Dardanelles|B 11, Dardanelos|B 11, Dardanellerne
+Off Odessa, raised by the Russians|Devant Odessa, renfloué par les Russes|Frente a Odesa, reflotado por los rusos|Ud for Odessa, hævet af russerne
+UB 14, Adriatic|UB 14, Adriatique|UB 14, Adriático|UB 14, Adriaterhavet
+Austrian U 4, Adriatic|U 4 autrichien, Adriatique|U 4 austriaco, Adriático|Østrigsk U 4, Adriaterhavet
+E 11, Dardanelles|E 11, Dardanelles|E 11, Dardanelos|E 11, Dardanellerne
+Mine of UC 14, off Valona|Mine de l’UC 14, devant Valona|Mina del UC 14, frente a Valona|Mine fra UC 14, ud for Valona
+Italian torpedo boat, Trieste|Torpilleur italien, Trieste|Torpedero italiano, Trieste|Italiensk torpedobåd, Trieste
+Off Imbros|Devant Imbros|Frente a Imbros|Ud for Imbros
+Italian torpedo boat, Adriatic|Torpilleur italien, Adriatique|Torpedero italiano, Adriático|Italiensk torpedobåd, Adriaterhavet
+Italian frogmen, Pola|Hommes-grenouilles italiens, Pola|Hombres rana italianos, Pola|Italienske frømænd, Pola
+River Plate, scuttled after the battle|Río de la Plata, sabordé après la bataille|Río de la Plata, hundido por su tripulación tras la batalla|Río de la Plata, sænket af egen besætning efter slaget
+Norwegian coast guns, Oslofjord|Canons côtiers norvégiens, fjord d’Oslo|Cañones costeros noruegos, fiordo de Oslo|Norske kystkanoner, Oslofjorden
+Truant, off Kristiansand|Truant, devant Kristiansand|Truant, frente a Kristiansand|Truant, ud for Kristiansand
+Adriatic|Adriatique|Adriático|Adriaterhavet
+Bombed at Kiel in 1942, blockship at Gotenhafen|Bombardé à Kiel en 1942, navire de blocage à Gotenhafen|Bombardeado en Kiel en 1942, barco de bloqueo en Gotenhafen|Bombet i Kiel i 1942, blokskib i Gotenhafen
+Bombed at Kiel, then blown up|Bombardé à Kiel, puis détruit|Bombardeado en Kiel y luego volado|Bombet i Kiel, så sprængt
+Off Swinemünde|Devant Swinemünde|Frente a Swinemünde|Ud for Swinemünde
+Bombed at Swinemünde, then blown up|Bombardé à Swinemünde, puis détruit|Bombardeado en Swinemünde y luego volado|Bombet i Swinemünde, så sprængt
+U 29, southwest of Ireland|U 29, sud-ouest de l’Irlande|U 29, al suroeste de Irlanda|U 29, sydvest for Irland
+Wrecked, Norway|Naufragé, Norvège|Naufragado, Noruega|Forlist, Norge
+Scharnhorst and Gneisenau, off Norway|Scharnhorst et Gneisenau, devant la Norvège|Scharnhorst y Gneisenau, frente a Noruega|Scharnhorst og Gneisenau, ud for Norge
+Italian Bagnolini, south of Crete|Bagnolini italien, au sud de la Crète|Bagnolini italiano, al sur de Creta|Italienske Bagnolini, syd for Kreta
+Central Mediterranean|Méditerranée centrale|Mediterráneo central|Det centrale Middelhav
+Italian explosive boats, Crete|Vedettes explosives italiennes, Crète|Lanchas explosivas italianas, Creta|Italienske sprængbåde, Kreta
+Italian Ambra, south of Crete|Ambra italien, au sud de la Crète|Ambra italiano, al sur de Creta|Italienske Ambra, syd for Kreta
+Bismarck, Denmark Strait|Bismarck, détroit de Danemark|Bismarck, estrecho de Dinamarca|Bismarck, Danmarksstrædet
+Off Egypt|Devant l’Égypte|Frente a Egipto|Ud for Egypten
+U 81, off Gibraltar|U 81, devant Gibraltar|U 81, frente a Gibraltar|U 81, ud for Gibraltar
+Raider Kormoran, off Western Australia|Corsaire Kormoran, devant l’Australie-Occidentale|Corsario Kormoran, frente a Australia Occidental|Hjælpekrydseren Kormoran, ud for Vestaustralien
+U 124, Atlantic|U 124, Atlantique|U 124, Atlántico|U 124, Atlanterhavet
+U 331, off Egypt|U 331, devant l’Égypte|U 331, frente a Egipto|U 331, ud for Egypten
+Off Malaya|Devant la Malaisie|Frente a Malaya|Ud for Malaya
+U 557, off Alexandria|U 557, devant Alexandrie|U 557, frente a Alejandría|U 557, ud for Alexandria
+Italian mines, off Tripoli|Mines italiennes, devant Tripoli|Minas italianas, frente a Trípoli|Italienske miner, ud for Tripoli
+U 751, Atlantic|U 751, Atlantique|U 751, Atlántico|U 751, Atlanterhavet
+Sunda Strait|Détroit de la Sonde|Estrecho de la Sonda|Sundastrædet
+U 565, off Egypt|U 565, devant l’Égypte|U 565, frente a Egipto|U 565, ud for Egypten
+Off Ceylon|Devant Ceylan|Frente a Ceilán|Ud for Ceylon
+U 456 and destroyers, Barents Sea|U 456 et destroyers, mer de Barents|U 456 y destructores, mar de Barents|U 456 og destroyere, Barentshavet
+Barents Sea|Mer de Barents|Mar de Barents|Barentshavet
+U 205, south of Crete|U 205, au sud de la Crète|U 205, al sur de Creta|U 205, syd for Kreta
+U 73, western Mediterranean|U 73, Méditerranée occidentale|U 73, Mediterráneo occidental|U 73, det vestlige Middelhav
+Italian Axum, off Tunisia|Axum italien, devant la Tunisie|Axum italiano, frente a Túnez|Italienske Axum, ud for Tunesien
+Italian motor torpedo boats, off Tunisia|Vedettes lance-torpilles italiennes, devant la Tunisie|Lanchas torpederas italianas, frente a Túnez|Italienske motortorpedobåde, ud for Tunesien
+Eastern Mediterranean|Méditerranée orientale|Mediterráneo oriental|Det østlige Middelhav
+Collision with the Queen Mary|Collision avec le Queen Mary|Colisión con el Queen Mary|Kollision med Queen Mary
+U 155, off Gibraltar|U 155, devant Gibraltar|U 155, frente a Gibraltar|U 155, ud for Gibraltar
+Firth of Clyde|Firth of Clyde|Fiordo de Clyde|Firth of Clyde
+Off Rhodes, never repaired|Devant Rhodes, jamais réparé|Frente a Rodas, nunca reparado|Ud for Rhodos, aldrig repareret
+Torpedo boats, English Channel|Torpilleurs, Manche|Torpederos, canal de la Mancha|Torpedobåde, Den Engelske Kanal
+U 410, off Anzio|U 410, devant Anzio|U 410, frente a Anzio|U 410, ud for Anzio
+Blockship, Normandy|Navire de blocage, Normandie|Barco de bloqueo, Normandía|Blokskib, Normandiet
+Manned torpedo, Normandy|Torpille humaine, Normandie|Torpedo tripulado, Normandía|Bemandet torpedo, Normandiet
+Seaplane carrier, Toulon|Transport d’hydravions, Toulon|Portahidroaviones, Tolón|Vandflytender, Toulon
+Near Saigon|Près de Saïgon|Cerca de Saigón|Nær Saigon
+Kronstadt, later a battery|Kronstadt, plus tard batterie|Kronstadt, después batería|Kronstadt, senere batteri
+Midway, aircraft and I 168|Midway, avions et I 168|Midway, aviones e I 168|Midway, fly og I 168
+I 19, Solomon Islands|I 19, îles Salomon|I 19, islas Salomón|I 19, Salomonøerne
+Santa Cruz Islands|Îles Santa Cruz|Islas Santa Cruz|Santa Cruz-øerne
+Rennell Island|Île Rennell|Isla Rennell|Rennell-øen
+Kula Gulf|Golfe de Kula|Golfo de Kula|Kulabugten
+I 175, Gilbert Islands|I 175, îles Gilbert|I 175, islas Gilbert|I 175, Gilbertøerne
+U 549, Atlantic|U 549, Atlantique|U 549, Atlántico|U 549, Atlanterhavet
+Leyte Gulf, off Samar|Golfe de Leyte, devant Samar|Golfo de Leyte, frente a Samar|Leytebugten, ud for Samar
+Leyte Gulf, kamikaze|Golfe de Leyte, kamikaze|Golfo de Leyte, kamikaze|Leytebugten, kamikaze
+Philippines, kamikaze|Philippines, kamikaze|Filipinas, kamikaze|Filippinerne, kamikaze
+I 58, Philippine Sea|I 58, mer des Philippines|I 58, mar de Filipinas|I 58, Det Filippinske Hav
+S-44, Bismarck Archipelago|S-44, archipel Bismarck|S-44, archipiélago Bismarck|S-44, Bismarckarkipelaget
+Eastern Solomons|Salomon orientales|Salomón Orientales|De østlige Salomonøer
+Cape Esperance|Cap Espérance|Cabo Esperanza|Kap Esperance
+Bismarck Sea|Mer de Bismarck|Mar de Bismarck|Bismarckhavet
+Empress Augusta Bay|Baie de l’Impératrice-Augusta|Bahía de la Emperatriz Augusta|Kejserinde Augusta-bugten
+Sailfish, off Japan|Sailfish, devant le Japon|Sailfish, frente a Japón|Sailfish, ud for Japan
+Tally-Ho, off Penang|Tally-Ho, devant Penang|Tally-Ho, frente a Penang|Tally-Ho, ud for Penang
+Off Truk|Devant Truk|Frente a Truk|Ud for Truk
+Off Japan|Devant le Japon|Frente a Japón|Ud for Japan
+Cavalla, Philippine Sea|Cavalla, mer des Philippines|Cavalla, mar de Filipinas|Cavalla, Det Filippinske Hav
+Albacore, Philippine Sea|Albacore, mer des Philippines|Albacore, mar de Filipinas|Albacore, Det Filippinske Hav
+Off Kyushu|Devant Kyushu|Frente a Kyushu|Ud for Kyushu
+Off Luzon|Devant Luçon|Frente a Luzón|Ud for Luzon
+East of Samar|À l’est de Samar|Al este de Samar|Øst for Samar
+Leyte Gulf, Palawan|Golfe de Leyte, Palawan|Golfo de Leyte, Palawan|Leytebugten, Palawan
+Leyte Gulf, Sibuyan Sea|Golfe de Leyte, mer de Sibuyan|Golfo de Leyte, mar de Sibuyán|Leytebugten, Sibuyanhavet
+Leyte Gulf, Surigao Strait|Golfe de Leyte, détroit de Surigao|Golfo de Leyte, estrecho de Surigao|Leytebugten, Surigaostrædet
+Leyte Gulf, Cape Engaño|Golfe de Leyte, cap Engaño|Golfo de Leyte, cabo Engaño|Leytebugten, Kap Engaño
+Manila Bay|Baie de Manille|Bahía de Manila|Manilabugten
+Yellow Sea|Mer Jaune|Mar Amarillo|Det Gule Hav
+Sealion, off Taiwan|Sealion, devant Taïwan|Sealion, frente a Taiwán|Sealion, ud for Taiwan
+Archerfish, off Japan|Archerfish, devant le Japon|Archerfish, frente a Japón|Archerfish, ud for Japan
+East China Sea|Mer de Chine orientale|Mar de China Oriental|Det Østkinesiske Hav
+Off Indochina|Devant l’Indochine|Frente a Indochina|Ud for Indokina
+On the way to Okinawa|En route pour Okinawa|De camino a Okinawa|På vej til Okinawa
+Off Sumbawa|Devant Sumbawa|Frente a Sumbawa|Ud for Sumbawa
+British destroyers, Strait of Malacca|Destroyers britanniques, détroit de Malacca|Destructores británicos, estrecho de Malaca|Britiske destroyere, Malaccastrædet
+Trenchant, Bangka Strait|Trenchant, détroit de Bangka|Trenchant, estrecho de Bangka|Trenchant, Bangkastrædet
+Beppu Bay|Baie de Beppu|Bahía de Beppu|Beppubugten
+Cape Spada, Crete|Cap Spada, Crète|Cabo Spada, Creta|Kap Spada, Kreta
+Taranto, raised but never back in service|Tarente, renfloué mais jamais remis en service|Tarento, reflotado pero nunca más en servicio|Taranto, hævet, men aldrig i tjeneste igen
+Bombed at Tobruk, then scuttled|Bombardé à Tobrouk, puis sabordé|Bombardeado en Tobruk y luego hundido por su tripulación|Bombet i Tobruk, så sænket af egen besætning
+Upright, off Tunisia|Upright, devant la Tunisie|Upright, frente a Túnez|Upright, ud for Tunesien
+Cape Bon|Cap Bon|Cabo Bon|Kap Bon
+Urge, off Stromboli|Urge, devant le Stromboli|Urge, frente a Estrómboli|Urge, ud for Stromboli
+Umbra, Ionian Sea|Umbra, mer Ionienne|Umbra, mar Jónico|Umbra, Det Ioniske Hav
+Off Sardinia, after the Italian armistice|Devant la Sardaigne, après l’armistice italien|Frente a Cerdeña, tras el armisticio italiano|Ud for Sardinien, efter den italienske våbenstilstand
+Aground at Halifax|Échoué à Halifax|Varado en Halifax|Strandet ved Halifax
+Off Martinique|Devant la Martinique|Frente a Martinica|Ud for Martinique
+West Indies|Antilles|Antillas|Vestindien
+Hurricane off Louisbourg|Ouragan devant Louisbourg|Huracán frente a Louisbourg|Orkan ud for Louisbourg
+Aground near St Helens, Isle of Wight|Échoué près de St Helens, île de Wight|Varado cerca de St Helens, isla de Wight|Strandet ved St Helens, Isle of Wight
+Burnt at sea on the way to Gibraltar, 485 dead|Brûlé en mer en route pour Gibraltar, 485 morts|Quemado en el mar rumbo a Gibraltar, 485 muertos|Brændt til søs på vej til Gibraltar, 485 døde
+Aground on the coast of Morocco, 130 dead|Échoué sur la côte du Maroc, 130 morts|Varado en la costa de Marruecos, 130 muertos|Strandet på Marokkos kyst, 130 døde
+Aground in Quiberon Bay during the battle|Échoué dans la baie de Quiberon pendant la bataille|Varado en la bahía de Quiberon durante la batalla|Strandet i Quiberonbugten under slaget
+Aground in Quiberon Bay after the battle|Échoué dans la baie de Quiberon après la bataille|Varado en la bahía de Quiberon tras la batalla|Strandet i Quiberonbugten efter slaget
+On the rocks at Bolt Head, Devon|Sur les rochers de Bolt Head, Devon|En las rocas de Bolt Head, Devon|På klipperne ved Bolt Head, Devon
+Aground on the Isle of Pines, Cuba|Échoué à l’île des Pins, Cuba|Varado en la isla de Pinos, Cuba|Strandet på Isla de Pinos, Cuba
+Aground at Plymouth|Échoué à Plymouth|Varado en Plymouth|Strandet ved Plymouth
+Near Goa|Près de Goa|Cerca de Goa|Nær Goa
+Hurricane off Pondicherry|Ouragan devant Pondichéry|Huracán frente a Pondicherry|Orkan ud for Pondicherry
+Hurricane off Pondicherry, most of the crew lost|Ouragan devant Pondichéry, presque tout l’équipage perdu|Huracán frente a Pondicherry, perdida casi toda la tripulación|Orkan ud for Pondicherry, det meste af besætningen omkom
+Aground at Martinique|Échoué à la Martinique|Varado en Martinica|Strandet ved Martinique
+On the way home from Havana|Sur le retour de La Havane|De regreso de La Habana|På hjemvejen fra Havana
+Aground in the Downs|Échoué dans les Downs|Varado en los Downs|Strandet i The Downs
+Off Newfoundland, before war was declared|Devant Terre-Neuve, avant la déclaration de guerre|Frente a Terranova, antes de declararse la guerra|Ud for Newfoundland, før krigserklæringen
+On the way home from Louisbourg|Sur le retour de Louisbourg|De regreso de Louisbourg|På hjemvejen fra Louisbourg
+Taken by Lichfield and Norwich|Pris par Lichfield et Norwich|Tomado por Lichfield y Norwich|Taget af Lichfield og Norwich
+Driven ashore by the Antelope|Jeté à la côte par l’Antelope|Empujado a la costa por el Antelope|Drevet på land af Antelope
+Taken by Eagle and Medway|Pris par Eagle et Medway|Tomado por Eagle y Medway|Taget af Eagle og Medway
+Sunk by Hussar and Dolphin|Coulé par Hussar et Dolphin|Hundido por Hussar y Dolphin|Sænket af Hussar og Dolphin
+Off Cartagena, by the Monmouth|Devant Carthagène, par le Monmouth|Frente a Cartagena, por el Monmouth|Ud for Cartagena, af Monmouth
+Off Cartagena, by Revenge and Berwick|Devant Carthagène, par Revenge et Berwick|Frente a Cartagena, por Revenge y Berwick|Ud for Cartagena, af Revenge og Berwick
+East Indies|Indes orientales|Indias Orientales|Ostindien
+Taken by Dorsetshire and Achilles|Pris par Dorsetshire et Achilles|Tomado por Dorsetshire y Achilles|Taget af Dorsetshire og Achilles
+Sunk by the French to close the harbour of Louisbourg|Coulé par les Français pour fermer le port de Louisbourg|Hundido por los franceses para cerrar el puerto de Louisbourg|Sænket af franskmændene for at spærre Louisbourgs havn
+Set alight by British shells at Louisbourg|Incendié par des obus britanniques à Louisbourg|Incendiado por granadas británicas en Louisbourg|Stukket i brand af britiske granater ved Louisbourg
+Louisbourg, by British boats at night|Louisbourg, par des canots britanniques, de nuit|Louisbourg, por botes británicos de noche|Louisbourg, af britiske både om natten
+Bristol Channel, by the Antelope|Canal de Bristol, par l’Antelope|Canal de Bristol, por el Antelope|Bristolkanalen, af Antelope
+Near Brest|Près de Brest|Cerca de Brest|Nær Brest
+Taken by the Windsor|Pris par le Windsor|Tomado por el Windsor|Taget af Windsor
+Quiberon Bay, aground and burnt|Baie de Quiberon, échoué et brûlé|Bahía de Quiberon, varado y quemado|Quiberonbugten, strandet og brændt
+Damaged in Quiberon Bay, wrecked off the Loire|Endommagé à Quiberon, naufragé devant la Loire|Dañado en la bahía de Quiberon, naufragado frente al Loira|Beskadiget i Quiberonbugten, forlist ud for Loire
+Damaged in Quiberon Bay, lost in the Vilaine|Endommagé à Quiberon, perdu dans la Vilaine|Dañado en la bahía de Quiberon, perdido en el Vilaine|Beskadiget i Quiberonbugten, tabt i Vilaine
+Burnt at Quebec|Brûlé à Québec|Quemado en Quebec|Brændt ved Québec
+Taken by the Minerva|Pris par le Minerva|Tomado por el Minerva|Taget af Minerva
+Taken by the Isis|Pris par l’Isis|Tomado por el Isis|Taget af Isis
+Taken by Hero and Venus|Pris par Hero et Venus|Tomado por Hero y Venus|Taget af Hero og Venus
+Off Haiti|Devant Haïti|Frente a Haití|Ud for Haiti
+Off Cádiz, by the Thunderer|Devant Cadix, par le Thunderer|Frente a Cádiz, por el Thunderer|Ud for Cádiz, af Thunderer
+Off Vigo, by the Bellona|Devant Vigo, par le Bellona|Frente a Vigo, por el Bellona|Ud for Vigo, af Bellona
+Strait of Belle Isle|Détroit de Belle-Isle|Estrecho de Belle Isle|Belle Isle-strædet
+Sunk by the Spaniards to close the harbour of Havana|Coulé par les Espagnols pour fermer le port de La Havane|Hundido por los españoles para cerrar el puerto de La Habana|Sænket af spanierne for at spærre Havanas havn
+Near Libau|Près de Libau|Cerca de Libau|Nær Libau
+Baltic Sea|Mer Baltique|Mar Báltico|Østersøen
+North Sea, all lost|Mer du Nord, tous perdus|Mar del Norte, todos perdidos|Nordsøen, alle omkom
+On a rock near Brest|Sur un rocher près de Brest|En una roca cerca de Brest|På en klippe nær Brest
+Off Texel|Devant Texel|Frente a Texel|Ud for Texel
+West of the Scilly Isles, by Allemand’s squadron|À l’ouest des Sorlingues, par l’escadre d’Allemand|Al oeste de las Sorlingas, por la escuadra de Allemand|Vest for Scillyøerne, af Allemands eskadre
+Near the Azores|Près des Açores|Cerca de las Azores|Nær Azorerne
+West of Sicily, about 400 dead|À l’ouest de la Sicile, environ 400 morts|Al oeste de Sicilia, unos 400 muertos|Vest for Sicilien, omkring 400 døde
+Indian Ocean, all lost|Océan Indien, tous perdus|Océano Índico, todos perdidos|Det Indiske Ocean, alle omkom
+Off Tenedos|Devant Ténédos|Frente a Ténedos|Ud for Tenedos
+Bay of Vigo|Baie de Vigo|Ría de Vigo|Vigobugten
+Off Texel, about 360 dead|Devant Texel, environ 360 morts|Frente a Texel, unos 360 muertos|Ud for Texel, omkring 360 døde
+West coast of Jutland, about 850 dead|Côte ouest du Jutland, environ 850 morts|Costa oeste de Jutlandia, unos 850 muertos|Jyllands vestkyst, omkring 850 døde
+West coast of Jutland, all but six dead|Côte ouest du Jutland, six survivants|Costa oeste de Jutlandia, solo seis supervivientes|Jyllands vestkyst, kun seks overlevede
+Haak Sands off Texel|Bancs de Haak devant Texel|Bancos de Haak, frente a Texel|Haaksgronden ud for Texel
+Anticosti, Gulf of Saint Lawrence|Anticosti, golfe du Saint-Laurent|Anticosti, golfo de San Lorenzo|Anticosti, Saint Lawrence-bugten
+Off Saint-Domingue|Devant Saint-Domingue|Frente a Saint-Domingue|Ud for Saint-Domingue
+Trafalgar, flagship of Villeneuve, wrecked after the battle|Trafalgar, navire amiral de Villeneuve, naufragé après la bataille|Trafalgar, buque insignia de Villeneuve, naufragado tras la batalla|Trafalgar, Villeneuves flagskib, forlist efter slaget
+Trafalgar, blew up|Trafalgar, a explosé|Trafalgar, estalló|Trafalgar, sprang i luften
+Off Rota, in the storm after Trafalgar|Devant Rota, dans la tempête après Trafalgar|Frente a Rota, en el temporal tras Trafalgar|Ud for Rota, i stormen efter Trafalgar
+Atlantic, on the way home from India|Atlantique, sur le retour de l’Inde|Atlántico, de regreso de la India|Atlanterhavet, på hjemvejen fra Indien
+Near Cape Henry, Virginia|Près du cap Henry, Virginie|Cerca del cabo Henry, Virginia|Nær Cape Henry, Virginia
+Cádiz, after the Spanish rising|Cadix, après le soulèvement espagnol|Cádiz, tras el levantamiento español|Cádiz, efter den spanske opstand
+Near Puerto Rico|Près de Porto Rico|Cerca de Puerto Rico|Nær Puerto Rico
+Near Frontignan, aground and burnt|Près de Frontignan, échoué et brûlé|Cerca de Frontignan, varado y quemado|Nær Frontignan, strandet og brændt
+Off Pirano, by the Victorious|Devant Pirano, par le Victorious|Frente a Pirano, por el Victorious|Ud for Pirano, af Victorious
+Gironde, burnt by the crew to escape capture|Gironde, brûlé par l’équipage pour éviter la capture|Gironda, quemado por la tripulación para evitar su captura|Gironde, brændt af besætningen for at undgå erobring
+Venice, by Austria|Venise, par l’Autriche|Venecia, por Austria|Venedig, af Østrig
+Trafalgar, sank in the storm after the battle|Trafalgar, coulé dans la tempête après la bataille|Trafalgar, hundido en el temporal tras la batalla|Trafalgar, sank i stormen efter slaget
+Trafalgar, given up after the battle|Trafalgar, abandonné après la bataille|Trafalgar, abandonado tras la batalla|Trafalgar, opgivet efter slaget
+Trafalgar, wrecked after the battle|Trafalgar, naufragé après la bataille|Trafalgar, naufragado tras la batalla|Trafalgar, forlist efter slaget
+Trafalgar, burnt after the battle|Trafalgar, brûlé après la bataille|Trafalgar, quemado tras la batalla|Trafalgar, brændt efter slaget
+Taken at Trafalgar, retaken and wrecked|Pris à Trafalgar, repris et naufragé|Tomado en Trafalgar, recuperado y naufragado|Taget ved Trafalgar, generobret og forlist
+Near Cádiz, in the storm after Trafalgar|Près de Cadix, dans la tempête après Trafalgar|Cerca de Cádiz, en el temporal tras Trafalgar|Nær Cádiz, i stormen efter Trafalgar
+Near Cádiz, taken after Trafalgar and wrecked|Près de Cadix, pris après Trafalgar et naufragé|Cerca de Cádiz, tomado tras Trafalgar y naufragado|Nær Cádiz, taget efter Trafalgar og forlist
+Cape of Good Hope, burnt by the Dutch when the British landed|Cap de Bonne-Espérance, brûlé par les Néerlandais au débarquement britannique|Cabo de Buena Esperanza, quemado por los holandeses al desembarcar los británicos|Kap Det Gode Håb, brændt af hollænderne, da briterne gik i land
+Copenhagen, stranded on Hven and burnt|Copenhague, échoué à Hven et brûlé|Copenhague, varado en Hven y quemado|København, strandet på Hven og brændt
+Copenhagen, destroyed as useless|Copenhague, détruit comme inutile|Copenhague, destruido por inservible|København, ødelagt som ubrugeligt
+Near Baltic Port, Estonia|Près de Baltischport, Estonie|Cerca de Puerto Báltico, Estonia|Nær Baltischport, Estland
+Lisbon, returned in 1813|Lisbonne, rendu en 1813|Lisboa, devuelto en 1813|Lissabon, givet tilbage i 1813
+Athos, burnt by the crew|Athos, brûlé par l’équipage|Athos, quemado por la tripulación|Athos, brændt af besætningen
+After Athos, burnt by the crew|Après Athos, brûlé par l’équipage|Tras Athos, quemado por la tripulación|Efter Athos, brændt af besætningen
