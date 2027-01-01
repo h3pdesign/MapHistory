@@ -1,5 +1,5 @@
 import {modelSound} from './modelSound.js'
-import {createElement,ArrowLeft,ArrowUpRight,Building2,Focus,Globe,Landmark,LayoutGrid,Map as MapIcon,Maximize,Minimize,Minus,Moon,Plus,Route,Scissors,Sun,Sunrise,Sunset,Tag,X,Pause,Hammer,MapPin,BadgeCheck,CircleCheckBig} from 'lucide'
+import {createElement,ArrowLeft,ArrowUpRight,Building2,Focus,Globe,Landmark,LayoutGrid,Map as MapIcon,Maximize,Minimize,Minus,Moon,Plus,Route,Scissors,Sun,Sunrise,Sunset,Tag,X,Pause,Hammer,MapPin,BadgeCheck,CircleCheckBig,Footprints} from 'lucide'
 import {language,onLanguage,languageButton} from './i18n.js'
 import {sureMark} from './certainty.js'
 import {musicButton} from './musicSwitch.js'
@@ -15,6 +15,7 @@ import {alpine,beyond} from './castles/beyond.js'
 import {castles3d,planned} from './castles/index.js'
 import {hallOf,halls,parts,placeOf} from './castles/halls.js'
 import {exhibit,hall,hallPlan,museumNav} from './museum.js'
+import {walks} from './walks/index.js'
 import {spanText} from './routeCard.js'
 import {century,grouped,tileWall} from './tileWall.js'
 import {times as hours} from './daylight.js'
@@ -248,10 +249,10 @@ export function createCastles(leave){
     return el
   }
   function story(){
-    const room=hallOf(entry),here=room.castles.indexOf(entry),others=[...room.castles.slice(here+1),...room.castles.slice(0,here)].slice(0,4)
+    const walk=walks.find(w=>w.more?.[2]==='#castles?castle='+entry.id),room=hallOf(entry),here=room.castles.indexOf(entry),others=[...room.castles.slice(here+1),...room.castles.slice(0,here)].slice(0,4)
     page.replaceChildren(...[make('p','castleKicker',of(entry.place)),make('h2','',of(entry.name)),castle&&make('p','',sureMark('model','reconstructed',castle.about)),make('p','castleLead',of(entry.about)),beenHere(),whereabouts(),castle&&phase(),
       castle&&make('h3','',t('Look around','Umsehen')),
-      castle&&make('div','castleSights',button('',()=>visit(null),icon(Focus),t(...['towers','wonders'].includes(entry.list)?['Whole view','Ganze Ansicht']:planned[entry.list]?.whole||['Whole castle','Ganze Burg'])),onMap&&button('',toMap,icon(MapIcon),onMap.plan?t('Ground plan','Grundriss'):t('Show on the map','Auf der Karte zeigen')),...castle.sights.map(s=>button('',()=>visit(s),of(s[0])))),
+      castle&&make('div','castleSights',button('',()=>visit(null),icon(Focus),t(...['towers','wonders'].includes(entry.list)?['Whole view','Ganze Ansicht']:planned[entry.list]?.whole||['Whole castle','Ganze Burg'])),onMap&&button('',toMap,icon(MapIcon),onMap.plan?t('Ground plan','Grundriss'):t('Show on the map','Auf der Karte zeigen')),walk&&button('',()=>openLink('#walks?place='+walk.id),icon(Footprints),t('Walk through it','Hindurchgehen')),...castle.sights.map(s=>button('',()=>visit(s),of(s[0])))),
       castle?.cuts.length&&make('h3','',t('Cut open','Aufgeschnitten')),
       castle?.cuts.length&&make('div','castleSights',...castle.cuts.map(c=>button('',()=>{shown();setCut(c)},icon(Scissors),of(c[0])))),
       castle?.story&&make('div','castleStory',...castle.story.map(p=>make('p','',of(p)))),

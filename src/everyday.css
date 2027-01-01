@@ -1,0 +1,129 @@
+/* The museum of everyday life. museum.css has the halls and plinths. Here stand the entrance, the page of a home (.edPage), the page of one subject (.edCompare) and the bars of a day's work (.edDay).
+   The bars lie on light paper in every colour look, so that their colours, checked with a validator for this paper, stay readable. */
+#everyday{inset:0;width:100vw;height:100dvh;max-width:none;max-height:none;margin:0;border-radius:0;background:var(--surface)}
+#everyday[open]{display:flex;flex-direction:column}
+#everyday [hidden]{display:none!important}
+#everyday>:is(header,nav,.edTools,.hallPlan){flex:none}
+#everyday h1{margin:0;font-size:16px;font-weight:650;letter-spacing:-.3px}
+#everyday.tabbed>header h1{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+#everyday section{padding:0;border:0}
+#everyday .hallHead h2{display:block}
+.edTools{display:flex;align-items:center;gap:10px;padding:10px 20px;border-bottom:1px solid var(--line)}
+.edTools input{flex:0 1 300px;min-width:0;height:36px;padding:0 11px;border:1px solid var(--edge);border-radius:8px;background:var(--surface);font-size:13px}
+.edTools [role=status]{font-size:12.5px;color:var(--muted)}
+.edWall{position:relative;flex:1;min-height:0;overflow:auto;overscroll-behavior:contain;background:light-dark(#d9d8d4,#121416)}
+.edNone{margin:0;padding:60px 20px;text-align:center;color:var(--muted)}
+#everyday .hallFloor{--row:440px;--floorTone:#7a6247}
+.edWall .hallFloor img.exhibitThing{width:auto;height:auto;max-width:min(calc(400px*var(--show)),calc(100vw - 40px));max-height:calc(var(--high) - var(--base));object-fit:contain;object-position:bottom}
+
+/* The entrance, like a lit window in the evening */
+.edDoor{color:#fbf1df;background:radial-gradient(ellipse 60% 90% at 50% 35%,#7a4f2c,#0000),#2b2019}
+.edDoor>div{max-width:860px;margin:auto;padding:54px 24px 48px;text-align:center}
+#everyday .edDoor h2{display:block;height:auto;margin:0 0 14px;font:normal 46px/1.08 var(--serif);letter-spacing:-.9px;color:inherit;text-wrap:balance}
+.edDoor p{max-width:700px;margin:auto;font-size:16px;line-height:1.6;text-wrap:pretty}
+.edSubjects{display:flex;flex-wrap:wrap;gap:8px}
+.edDoor .edSubjects{justify-content:center;margin-top:28px}
+#everyday .edSubjects button{display:inline-flex;align-items:center;gap:8px;height:40px;padding:0 15px;border:1px solid color-mix(in srgb,currentColor 38%,#0000);border-radius:20px;background:none;color:inherit;font-size:13.5px;font-weight:570}
+#everyday .edSubjects button:hover{background:color-mix(in srgb,currentColor 12%,#0000)}
+#everyday .edSubjects [aria-current]{background:var(--text);color:var(--surface);border-color:var(--text)}
+.edSubjects svg{width:17px;height:17px}
+
+/* A day's work in grain and bread */
+#everyday .edDay{padding:44px 24px 48px;background:var(--surface);color:var(--text)}
+.edDay>*{max-width:860px;margin-inline:auto}
+#everyday .edDay>h2{display:block;height:auto;margin-block:0 8px;font:normal 32px/1.15 var(--serif);letter-spacing:-.5px}
+.edDay>p{margin-block:0 20px;font-size:15.5px;line-height:1.6;text-wrap:pretty}
+.edPaper{box-sizing:border-box;padding:24px 28px 22px;border-radius:4px;background:#faf6ec;color:#22252a;box-shadow:0 2px 12px #0003}
+.ed-grain{--mark:#9a5b1f}.ed-bread{--mark:#1f69a8;margin-top:24px}
+#everyday .edBars h3{margin:0 0 8px;font-size:14px;font-weight:650;color:inherit}
+#everyday .edBar{display:grid;grid-template-columns:200px minmax(0,1fr);gap:1px 16px;align-items:center;width:100%;height:auto;padding:8px 6px;border:0;border-radius:6px;background:none;color:inherit;font-weight:450;text-align:left;white-space:normal}
+#everyday .edBar:hover{background:#efe7d4}
+.edWho{font-size:13px;line-height:1.35}
+.edTrack{display:flex;align-items:center;gap:9px;padding-right:96px;border-left:1px solid #b9b2a2}
+.edTrack i{flex:none;width:calc(100%*var(--part));height:18px;border-radius:0 4px 4px 0;background:var(--mark)}
+.edTrack strong{flex:none;font-size:13px;font-weight:650;white-space:nowrap;font-variant-numeric:tabular-nums}
+.edBar small{grid-column:2;font-size:12.5px;line-height:1.4;color:#5d5a52}
+.edRead{margin:14px 0 0;font-size:12.5px;line-height:1.55;color:#5d5a52}
+.edRead a{color:inherit}
+#everyday .edInline{display:inline;height:auto;min-height:0;padding:0;border:0;background:none;color:var(--accent);font:inherit;font-weight:570;text-align:left;text-decoration:underline;text-underline-offset:3px;white-space:normal}
+#everyday .edRead .edInline{color:#22252a}
+
+.edPage{display:grid;grid-template-columns:minmax(0,1fr) minmax(360px,460px);height:100%;background:var(--surface)}
+.edShow{position:relative;min-width:0;min-height:0;background:radial-gradient(ellipse 75% 65% at 50% 45%,color-mix(in oklab,var(--wall),#fff 34%),#0000),linear-gradient(color-mix(in oklab,var(--wall),#fff 8%),color-mix(in oklab,var(--wall),#000 34%))}
+.edStage{position:absolute;inset:0;overflow:hidden}
+.edStage:is(:fullscreen,.wholeScreen){background:radial-gradient(ellipse 75% 65% at 50% 45%,color-mix(in oklab,var(--wall),#fff 34%),#0000),var(--wall)}
+.edStage>img{position:absolute;inset:6%;width:88%;height:88%;object-fit:contain}
+.edStage.ready>img{display:none}
+.edStage canvas{display:block;width:100%;height:100%;cursor:grab;touch-action:pan-y}
+.edStage canvas:active{cursor:grabbing}
+.edStage canvas:focus-visible{outline:2px solid #fff;outline-offset:-4px}
+.edHint{position:absolute;left:0;right:0;bottom:12px;display:flex;align-items:center;justify-content:center;gap:7px;margin:0;padding:0 60px;font-size:12.5px;color:#fff;text-shadow:0 1px 4px #000a;pointer-events:none}
+.edHint svg{width:16px;height:16px;flex:none}
+.edTold{overflow:auto;padding:16px 26px 26px}
+.edWays{display:flex;align-items:center;gap:4px;margin:0 38px 16px -8px}
+#everyday .edHome{height:auto;min-height:34px;padding:4px 10px 4px 5px;gap:8px;font-size:12.5px;font-weight:570;text-align:left}
+.edHome i{display:grid;place-items:center;flex:none;min-width:24px;height:24px;border-radius:2px;background:var(--wall);color:#fff;font:normal 14px/1 var(--serif)}
+#everyday .edTold>h2{display:block;height:auto;margin:0;font:normal 33px/1.12 var(--serif);letter-spacing:-.6px;overflow-wrap:break-word;text-wrap:balance}
+.edTold p{margin:6px 0 0;font-size:15.5px;line-height:1.6;text-wrap:pretty}
+#everyday .edWhen{margin:8px 0 0;font-size:13.5px;line-height:1.5;color:var(--muted)}
+.edTold .edIntro{margin-top:14px;font:normal 19px/1.5 var(--serif)}
+#everyday .edSubject{margin-top:24px}
+#everyday .edSubject h3{display:flex;align-items:center;gap:9px;margin:0;font-size:16px;font-weight:650}
+.edSubject h3 svg{flex:none;width:19px;height:19px;color:var(--accent)}
+#everyday .edSubject .edInline{display:inline-block;margin-top:7px;font-size:12.5px}
+.edTold .edMade{display:flex;gap:11px;margin-top:28px;padding:13px 15px;border-radius:9px;background:var(--tint);font-size:13.5px;line-height:1.5}
+.edMade svg{flex:none;width:18px;height:18px;margin-top:1px}
+.edLinks{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}
+#everyday .edLink{display:inline-flex;align-items:center;gap:8px;min-height:38px;box-sizing:border-box;padding:6px 13px;border:1px solid var(--edge);border-radius:9px;color:var(--accent);font-size:13px;font-weight:570;line-height:1.25;text-decoration:none}
+#everyday .edLink:hover{border-color:var(--accent);background:var(--tint)}
+.edLink svg{flex:none;width:17px;height:17px}
+.edTold .edSource{margin-top:24px;font-size:12.5px;line-height:1.55;color:var(--muted)}
+.edSource a{color:inherit;overflow-wrap:anywhere}
+:is(.edSource,.edRead) svg{width:11px;height:11px;margin-left:3px}
+
+.edCompare{box-sizing:border-box;min-height:100%;padding:22px 24px 50px;background:var(--surface);color:var(--text)}
+.edCompare>*{max-width:1000px;margin-inline:auto}
+.edCompare>.edSubjects{padding-right:44px}
+#everyday .edCompare>h2{display:block;height:auto;margin-block:26px 6px;font:normal 38px/1.12 var(--serif);letter-spacing:-.7px}
+#everyday .edCompare .edDay{padding:18px 0 26px}
+.edCompare .edDay>*{max-width:none}
+#everyday .edRows section{display:grid;grid-template-columns:300px minmax(0,1fr);gap:28px;align-items:center;padding:20px 0;border-top:1px solid var(--line)}
+#everyday .edPicture{display:grid;place-items:center;width:100%;height:auto;padding:0;border:0;background:none}
+.edPicture img{display:block;max-width:100%;max-height:230px;filter:drop-shadow(0 5px 5px #0004)}
+#everyday .edRows h3{margin:0;font:normal 23px/1.2 var(--serif)}
+#everyday .edRows h3 .edInline{color:var(--text);font:inherit;text-decoration:none}
+#everyday .edRows h3 .edInline:hover{text-decoration:underline}
+.edRows p{margin:9px 0 0;font-size:15.5px;line-height:1.6;text-wrap:pretty}
+#everyday .edRows .edWhen{margin-top:3px}
+
+#everyday .edAbout{padding:44px 24px 56px;background:var(--surface);color:var(--text);border-top:1px solid var(--line)}
+.edAbout>*{max-width:860px;margin-inline:auto}
+#everyday .edAbout h2{display:block;height:auto;margin-block:0 10px;font:normal 26px/1.2 var(--serif)}
+.edAbout p{font-size:15px;line-height:1.6}
+.edAbout summary{cursor:pointer;font-weight:570;color:var(--accent)}
+.edAbout li{margin:7px 0;font-size:13px;line-height:1.45}
+.edAbout a{color:inherit}
+#everyday :is(a,summary,.edInline,.edPicture):focus-visible{outline:2px solid currentColor;outline-offset:2px}
+
+@media(max-width:800px){
+  .edTools{padding:8px 12px}
+  .edTools input{flex:1}
+  .edDoor>div{padding:34px 18px 32px}
+  #everyday .edDoor h2{font-size:33px}
+  .edDoor p{font-size:15px}
+  #everyday .hallFloor{--row:370px}
+  .edPage{display:block;height:auto}
+  .edShow{height:min(54dvh,420px)}
+  /* The X of the page stands in this corner. */
+  #everyday .edStage:not(.wholeScreen) .fullScreen{right:62px}
+  .edTold{padding:12px 18px 26px}
+  .edWays{margin-right:-8px}
+  #everyday .edTold>h2{font-size:28px}
+  #everyday .edDay{padding:34px 12px}
+  .edPaper{padding:18px 12px}
+  #everyday .edBar{grid-template-columns:minmax(0,1fr);gap:4px}
+  .edBar small{grid-column:1}
+  .edCompare{padding:14px 18px 40px}
+  #everyday .edCompare>h2{font-size:30px}
+  #everyday .edRows section{grid-template-columns:minmax(0,1fr);gap:12px}
+}

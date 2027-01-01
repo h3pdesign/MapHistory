@@ -1,7 +1,7 @@
 import * as T from 'three'
 import {OrbitControls} from 'three/addons/controls/OrbitControls.js'
 import {WATER,within} from './kit.js'
-import {raise} from './raise.js'
+import {gridLines,raise} from './raise.js'
 import {plan,SIDE} from './survey.js'
 import {forest,treePaint} from '../trees.js'
 import {alpinePaint,FAR as HORIZON,HALF,range,wider,woods as wild} from './beyond.js'
@@ -11,7 +11,7 @@ import {air as airs,daylight,dome as heavens,haze} from '../daylight.js'
 // too, so a cut through castle and hill counts the faces behind the plane in the stencil: what lies in stone or earth there
 // is filled, what lies in a room stays open.
 const rad=Math.PI/180,MAP=640
-export {natural,raise} from './raise.js'
+export {gridLines,natural,raise} from './raise.js'
 // scripts/tv-castles.mjs makes Metal code from these pieces for Apple TV.
 export const noise=`
 float hash(vec2 p){vec3 q=fract(vec3(p.xyx)*.1031);q+=dot(q,q.yzx+33.33);return fract((q.x+q.y)*q.z);}
@@ -335,14 +335,6 @@ if(wet>0.){
 }
 bend+=(1.-wet*.8)*vec3(soft(vAt.xz*2.3)-.5,0.,soft(vAt.zx*2.1+4.)-.5)*.5*(1.-smoothstep(40.,260.,length(vAt-cameraPosition)));
 `
-/** The lines of the grid of the land: close under the castle, wide far off; wide: the widest step within 1.4 km, for a valley with a town, or up to `till`; step: the closest one. */
-export function gridLines(reach,wide=1e4,{step=2.3,till=1400}={}){
-  const near=reach*1.02,out=[]
-  let x=0
-  while(x<12700){out.push(x);if(x>near)step*=1.17;if(x<till)step=Math.min(step,wide);x+=step}
-  out.push(12760)
-  return [...out.slice(1).reverse().map(v=>-v),...out]
-}
 /** The same out to the edge of the near land, before the mountains, and finer again around the places in focus. */
 function nearLines(reach,focus){
   const out=[],step=x=>Math.min(30,2.3+.17*Math.max(0,Math.abs(x)-reach),...focus.map(f=>5+.17*Math.max(0,Math.abs(x-f)-110)))
@@ -371,9 +363,11 @@ function poolOf(sheets,sea,around,ground,reach){
   return [...levels.values()].sort((a,b)=>b.size-a.size).find(l=>l.size>200)||null
 }
 /** beyond: what beyond() of beyond.js gives, or nothing. */
-export function castleStage(host,castle,buffer,{small=false,onPick,onMove,beyond=null}={}){
+export function castleStage(host,castle,buffer,{small=false,onPick,onMove,beyond=null,folk,raised}={}){
   const others=(beyond?.others||[]).map(o=>({...o,...raise(o.castle,o.buffer,{forest:true})})),away=beyond&&{...beyond,others},alps=beyond?.land
-  const {ground:near_,sheets,around,trees:grown}=raise(castle,buffer,{forest:true,widen:away&&(own=>wider(own,away))}),reach=castle.reach||150,hazy=(castle.haze||.000115)*(alps?.35:1)
+  const {ground:near_,sheets,around,trees:grown}=raise(castle,buffer,{forest:true,folk,widen:away&&(own=>wider(own,away))}),reach=castle.reach||150,hazy=(castle.haze||.000115)*(alps?.35:1)
+  // For a walk: the castle as numbers, before they go to the graphics card.
+  raised?.({ground:near_,sheets})
   // Where the castle shares its land with others, the land of all of them takes the place of its own, see regionView.js.
   let region=null
   const ground=(x,z,year)=>region?region.ground(x,z):near_(x,z,year)
@@ -736,6 +730,25 @@ bend+=up-vec3(0.,1.,0.);`,after:wave}))
       if(!loose)for(const m of meshes)if(m.userData.loose===true)m.visible=false
       stone.clippingPlanes=[new T.Plane(new T.Vector3(0,1,0),-foot)];stone.side=T.DoubleSide;stone.needsUpdate=true
       renderer.render(scene,camera)
+    },
+    /**
+     * For a walk through the castle, src/walks/wonderView.js: the stage no longer turns by itself. Gives what draws it from the eye of a visitor, with
+     * shadows around him up to `wide` metres away.
+     */
+    stroll(wide){
+      seen=false;cancelAnimationFrame(asked);watch.disconnect();controls.dispose()
+      let last=null
+      return eye=>{
+        camera.position.copy(eye.position);camera.quaternion.copy(eye.quaternion);Object.assign(camera,{fov:eye.fov,aspect:eye.aspect,zoom:eye.zoom,near:.12,far:30000});camera.updateProjectionMatrix();camera.updateMatrixWorld()
+        if(!last||last.distanceToSquared(eye.position)>(wide*.22)**2){
+          last=eye.position.clone();const {x,z}=last;Object.assign(c,[x,z,wide]);Object.assign(field,[x,z,wide*2.4,wide*2.4]);uniforms.uField.value.set(...field);sun.target.position.set(x,last.y,z);sun.position.copy(last).addScaledVector(way,900)
+          Object.assign(above,{left:-wide*1.2,right:wide*1.2,top:wide*1.2,bottom:-wide*1.2});above.position.set(x,500,z);above.updateProjectionMatrix()
+          Object.assign(sun.shadow.camera,{left:-wide,right:wide,top:wide,bottom:-wide,near:300,far:1500});sun.shadow.camera.updateProjectionMatrix();dirty=true
+        }
+        renderer.toneMapping=T.ACESFilmicToneMapping;renderer.toneMappingExposure=castle.bright||.98
+        if(dirty){survey();renderer.shadowMap.needsUpdate=true;dirty=false}
+        woods?.update(camera,canvas.height);shine();reflect_();renderer.render(scene,camera);for(const f of fires)f.visible=false
+      }
     },
     /** What scripts/castleTable/table.js needs to set the castle on a table, for its picture in the museum. */
     parts:()=>({scene,camera,renderer,ground,solid:[stone,inner,...new Set(soils.map(m=>m.material)),...woods?.materials||[],...field_.userData.sea?[field_.userData.sea.material]:[]],dome,water:castle.sea?.y??-1e9}),

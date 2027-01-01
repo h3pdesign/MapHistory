@@ -1377,14 +1377,14 @@ export function createAtlas(){
       }
       const btn=document.createElement('button')
       btn.append(createElement(Scan))
-      btn.title=language==='de'?name+' zentrieren':'Centre '+tr(name)
+      btn.title=language==='de'?name+' zentrieren':`Centre ${tr(name)}`
       btn.setAttribute('aria-label',btn.title)
       btn.onclick=()=>{check.checked=true;enabled.add(id);update();overview(id)}
       row.append(label)
       if(voyage){
         const only=document.createElement('button')
         only.textContent=tr('Nur')
-        only.title=language==='de'?'Nur '+name+' anzeigen':'Show only '+tr(name)
+        only.title=language==='de'?'Nur '+name+' anzeigen':`Show only ${tr(name)}`
         only.setAttribute('aria-label',only.title)
         only.onclick=()=>isolate([id])
         row.append(only)

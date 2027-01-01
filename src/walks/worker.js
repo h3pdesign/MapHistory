@@ -3,7 +3,7 @@ import {light} from './light.js'
 
 // Builds a place, its light and the floors one can walk on beside the picture, for src/walks.js. Several workers share the light: each builds the place and
 // lights some of its rooms; the first one also sends the place itself.
-const places={uboat:()=>import('./uboat.js'),titanic:()=>import('./titanic.js'),neuschwanstein:()=>import('./neuschwanstein.js'),rome:()=>import('./rome.js')}
+const places={uboat:()=>import('./uboat.js'),titanic:()=>import('./titanic.js'),neuschwanstein:()=>import('./neuschwanstein.js'),rome:()=>import('./rome.js'),giza:()=>import('./giza.js'),olympia:()=>import('./olympia.js'),pharos:()=>import('./pharos.js'),colossus:()=>import('./colossus.js'),ephesus:()=>import('./ephesus.js'),halicarnassus:()=>import('./halicarnassus.js'),babylon:()=>import('./babylon.js')}
 /** The rooms of each worker, so that all have about the same to do. The first begins with the work that the floors cost. */
 export function shares({zones,meshes},of,floors=0){
   const cost=new Map(zones.map(z=>[z.id,0]));for(const m of meshes)if(!zones.find(z=>z.id===m.zone).bare)cost.set(m.zone,cost.get(m.zone)+m.position.length)
