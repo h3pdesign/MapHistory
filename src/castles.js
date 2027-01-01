@@ -1,5 +1,5 @@
 import {modelSound} from './modelSound.js'
-import {createElement,ArrowLeft,ArrowUpRight,Building2,Camera,Globe,Landmark,LayoutGrid,Map as MapIcon,Maximize,Minimize,Minus,Moon,Plus,Route,Scissors,Sun,Sunrise,Sunset,Tag,X,Pause,Hammer,MapPin,BadgeCheck,CircleCheckBig,Footprints} from 'lucide'
+import {createElement,ArrowLeft,ArrowUpRight,Building2,Focus,Globe,Landmark,LayoutGrid,Map as MapIcon,Maximize,Minimize,Minus,Moon,Plus,Route,Scissors,Sun,Sunrise,Sunset,Tag,X,Pause,Hammer,MapPin,BadgeCheck,CircleCheckBig,Footprints} from 'lucide'
 import {language,onLanguage,languageButton} from './i18n.js'
 import {sureMark} from './certainty.js'
 import {musicButton} from './musicSwitch.js'
@@ -7,6 +7,7 @@ import {links,openLink} from './links.js'
 import {routesWith} from './routes/index.js'
 import {leaving} from './trail.js'
 import {closeButton} from './closeDetail.js'
+import {photoStage} from './photoStage.js'
 import {setVisited,visited,visitedCastles} from './keep.js'
 import {fetch} from './files.js'
 import {fillScreen} from './fullScreen.js'
@@ -251,7 +252,7 @@ export function createCastles(leave){
     const walk=walks.find(w=>w.more?.[2]==='#castles?castle='+entry.id),room=hallOf(entry),here=room.castles.indexOf(entry),others=[...room.castles.slice(here+1),...room.castles.slice(0,here)].slice(0,4)
     page.replaceChildren(...[make('p','castleKicker',of(entry.place)),make('h2','',of(entry.name)),castle&&make('p','',sureMark('model','reconstructed',castle.about)),make('p','castleLead',of(entry.about)),beenHere(),whereabouts(),castle&&phase(),
       castle&&make('h3','',t('Look around','Umsehen')),
-      castle&&make('div','castleSights',button('',()=>visit(null),icon(Camera),t(...['towers','wonders'].includes(entry.list)?['Whole view','Ganze Ansicht']:planned[entry.list]?.whole||['Whole castle','Ganze Burg'])),onMap&&button('',toMap,icon(MapIcon),onMap.plan?t('Ground plan','Grundriss'):t('Show on the map','Auf der Karte zeigen')),walk&&button('',()=>openLink('#walks?place='+walk.id),icon(Footprints),t('Walk through it','Hindurchgehen')),...castle.sights.map(s=>button('',()=>visit(s),of(s[0])))),
+      castle&&make('div','castleSights',button('',()=>visit(null),icon(Focus),t(...['towers','wonders'].includes(entry.list)?['Whole view','Ganze Ansicht']:planned[entry.list]?.whole||['Whole castle','Ganze Burg'])),onMap&&button('',toMap,icon(MapIcon),onMap.plan?t('Ground plan','Grundriss'):t('Show on the map','Auf der Karte zeigen')),walk&&button('',()=>openLink('#walks?place='+walk.id),icon(Footprints),t('Walk through it','Hindurchgehen')),...castle.sights.map(s=>button('',()=>visit(s),of(s[0])))),
       castle?.cuts.length&&make('h3','',t('Cut open','Aufgeschnitten')),
       castle?.cuts.length&&make('div','castleSights',...castle.cuts.map(c=>button('',()=>{shown();setCut(c)},icon(Scissors),of(c[0])))),
       castle?.story&&make('div','castleStory',...castle.story.map(p=>make('p','',of(p)))),
@@ -274,7 +275,22 @@ export function createCastles(leave){
     const there=castles3d.find(c=>c.id===sight?.[7])
     tellPart(there&&{name:there.name,text:there.about,castle:there.id})
   }
-  function clear(){halt();stage?.dispose();stage=null;labels=[];lights.hidden=true;names.replaceChildren();told.hidden=true}
+  /** Makes the castle known to the photo mode. Its eye: light, own sun of a sight, cut and its place, camera. */
+  let noPhoto
+  function forPhotos(){
+    const mine=stage,own=castle,lit=Object.keys(suns)
+    return photoStage({canvas:mine.canvas,renderer:mine.renderer,draw:mine.paint,
+      link:()=>`#castles?castle=${entry.id}${year!==own.usual?'&year='+year:''}`,
+      name:()=>[of(entry.name),[of(entry.place),own.stages.length>1&&dated(year)].filter(Boolean).join(' · ')],
+      eye:()=>[lit.indexOf(light),...mine.sun||[0,0],cut?own.cuts.findIndex(c=>c[0]===cut[0]):-1,cut?.[2]||0,...mine.state().flat()],
+      stand([hour,from,high,nth,at,...seen]){
+        setLight(lit[hour]||'day');mine.setSun(from||high?[from,high]:null)
+        const open=own.cuts[nth]
+        setCut(open?[...open.slice(0,2),at,...open.slice(3)]:null,false)
+        mine.restore([seen.slice(0,3),seen.slice(3)])
+      }})
+  }
+  function clear(){noPhoto?.();noPhoto=null;halt();stage?.dispose();stage=null;labels=[];lights.hidden=true;names.replaceChildren();told.hidden=true}
   /** Sets the castles that share their land with this one around it. Without them it stands alone, as others do. */
   async function withRegion(mine,buffer){
     try{
@@ -313,6 +329,7 @@ export function createCastles(leave){
         }
         wait.hidden=true;view.style.backgroundImage=''
         drawSwitches();drawLights();drawNames()
+        noPhoto=forPhotos()
       }catch(e){
         console.warn(e)
         wait.textContent=t('This device cannot draw the castle in 3D.','Dieses Gerät kann die Burg nicht in 3D zeichnen.')
@@ -324,7 +341,7 @@ export function createCastles(leave){
     el.setAttribute('aria-label',q('h1').textContent)
     const row=museumNav('castles');nav.replaceWith(row);nav=row
     label(q('[data-back]'),t('Back','Zurück'))
-    q('.castleZoom').replaceChildren(...[[Plus,.72,['Closer','Näher heran']],[Minus,1/.72,['Farther','Weiter weg']],[Camera,0,['Whole castle','Ganze Burg']]].map(([sign,by,name])=>label(button('icon',()=>by?stage?.zoom(by):castle&&stage?.look(cut?cut[3]:castle.home),icon(sign)),of(name))))
+    q('.castleZoom').replaceChildren(...[[Plus,.72,['Closer','Näher heran']],[Minus,1/.72,['Farther','Weiter weg']],[Focus,0,['Whole castle','Ganze Burg']]].map(([sign,by,name])=>label(button('icon',()=>by?stage?.zoom(by):castle&&stage?.look(cut?cut[3]:castle.home),icon(sign)),of(name))))
     q('.castleZoom').append(modelSound('castle',()=>entry?.id))
     if(!entry)return drawWall()
     story()

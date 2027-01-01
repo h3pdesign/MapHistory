@@ -151,7 +151,10 @@ export function walkControl(canvas,camera,{ground,start,eye=1.66,pace=1.9,stops=
     /** Ends the tour, and the visitor walks where he likes. */
     leave(){playing=false;stop=-1;arrived=false;goal=route=null;halt();changed()},
     walkTo(to){goal=null;stop=-1;arrived=false;playing=false;const ok=walkTo(to);changed();return ok},
-    put,reset(){control.leave();put(start.at,start.to)},
+    put,
+    /** Stands at a place on the floor and looks in a direction, as yaw and tip tell it. */
+    face(at,way,up){control.leave();put(at);yaw=way;tip=clamp(up,-1.45,1.45);free=3.5;wake()},
+    reset(){control.leave();put(start.at,start.to)},
     /** Seconds the tour still stays at this stop, for a voice that reads longer. */
     stay(seconds){rest=Math.max(rest,seconds)},
     get state(){return state()},get feet(){return feet},get yaw(){return yaw},get tip(){return tip},get moving(){return !!route||!!ride||held.size>0||pushed.some(Boolean)||!!(vx||vz)},

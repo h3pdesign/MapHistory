@@ -4,7 +4,7 @@ import {OrbitControls} from 'three/addons/controls/OrbitControls.js'
 import {createElement,X,Info,Play,Pause,Sunrise,Sun,Sunset,Moon} from 'lucide'
 import {language,onLanguage} from './i18n.js'
 import {stands,unpack} from './plans.js'
-import {openLink} from './links.js'
+import {cityLink,openLink} from './links.js'
 import {free,read,write} from './vectorMap.js'
 import {dragMoves,trackpad} from './trackpad.js'
 import {cityTrees} from './cityTrees.js'
@@ -16,6 +16,7 @@ import {Mesh,hex,aqueduct,area,areas,along,bridge,colours,frame,house,houses,ins
 import {sureMark} from './certainty.js'
 import {fronts} from './parisHouses.js'
 import './cityView.css'
+import {photoStage} from './photoStage.js'
 import {fetch} from './files.js'
 
 // An ancient city in 3D: its plan raised to buildings on the ground of its time. The city itself is described in a file
@@ -545,9 +546,10 @@ export const cityFile=async id=>(await ({rome:()=>import('./rome3d.js'),paris:()
 /**
  * Shows a city in 3D over the map in `host`. from is the place, scale and direction of the map, or null for the whole
  * city; setYear(year) moves the timeline, turned(degrees) reports how far the view is turned, ready() that it stands.
+ * photos: the city can be photographed here.
  * A city with `ages` has a town, models and sights for each of them, as in src/parisAges.js. The years between have no view.
  */
-export function openCity({host:map,id,city:whole,year,from,setYear,turned,ready}){
+export function openCity({host:map,id,city:whole,year,from,setYear,turned,ready,photos=false}){
   const {span,periods}=whole,ages=whole.ages||[whole],ageOf=y=>ages.findLast(a=>a.span[0]<=y)||ages[0]
   const el=document.createElement('section'),icon=i=>createElement(i).outerHTML
   el.id='city3d'
@@ -662,10 +664,16 @@ export function openCity({host:map,id,city:whole,year,from,setYear,turned,ready}
       if(!key.hidden)world.tell(kinds.map(k=>k[0]))
       shares()
       if(!stand)ready()
+      if(photos)noPhoto=forPhotos(world)
     }).catch(failed)
   }
+  /** Makes the city known to the photo mode. Its eye: hour and camera. */
+  let noPhoto
+  const forPhotos=mine=>photoStage({...mine.photo,link:()=>`${cityLink(id)}?year=${year}`,name:()=>[t(...city.name),dated(year)],
+    eye:()=>[mine.hour(),...mine.held().flat()],stand([hour,...seen]){daytime(hour);mine.stand([seen.slice(0,3),seen.slice(3)])}})
   let held
   function change(){
+    noPhoto?.()
     city=ageOf(year);kinds=city.known||[]
     held=world?.held()||held
     world?.dispose();world=null
@@ -717,6 +725,7 @@ export function openCity({host:map,id,city:whole,year,from,setYear,turned,ready}
     remove(fade){
       if(done)return
       done=true
+      noPhoto?.()
       pause();clearTimeout(later);clearTimeout(building);stopLabels()
       el.classList.remove('ready')
       setTimeout(()=>{world?.dispose();el.remove()},fade?300:0)
@@ -1581,6 +1590,8 @@ function scene({city,items,town,buffer,host,names,year,show,from,stand,turned}){
   const nearer=from?Math.min(.8,start()[2]/away):.8
   if(from&&!stand)look(from.lon,from.lat,away*nearer,-from.turned)
   return {build,look,zoom,redraw,houses:()=>homes,held:()=>[controls.target.toArray(),camera.position.toArray()],
+    stand([target,eye]){cancelAnimationFrame(flight);controls.target.fromArray(target);camera.position.fromArray(eye);controls.update();redraw()},
+    photo:{canvas,renderer,draw(){if(lost)return;camera.updateMatrixWorld();refine();woods.update(camera,canvas.height);reflect();renderer.render(world,camera)}},
     // The hour of the day, from 0 to 24.
     hour:()=>hour,shine(next){hour=next;daylight();shade(true);redraw()},
     tell(inks){told=inks&&inks.map(hex);build();dress(true);redraw()},home:()=>look(...start()),

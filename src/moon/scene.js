@@ -1113,7 +1113,15 @@ export async function createScene(host,{pick=()=>{},changed=()=>{},left=()=>{},l
       glide(2600)
     },
     place(){return {state:{...state},t:playing?.t,going:playing?.going}},
-    redraw:wake,
+    redraw:wake,renderer,
+    /** The view in numbers, and back to it. The first ones are what the person has turned. */
+    eye:()=>[hand.yaw,hand.pitch,hand.zoom,hand.x,hand.y,state.lon,state.lat,state.d,state.earthLon,state.earthLat,state.earthD,state.siteD||0,...state.look||[0,0]],
+    face([yaw,pitch,zoom,x,y,lon,lat,d,earthLon,earthLat,earthD,siteD,...look]){
+      Object.assign(hand,{yaw,pitch,zoom,x,y});Object.assign(state,{lon,lat,d,earthLon,earthLat,earthD,siteD:siteD||null,look:look.some(Boolean)?look:null})
+      from=null;wake()
+    },
+    /** Draws the present moment at once, for a photo. */
+    picture(){cancelAnimationFrame(frame);draw(performance.now())},
     /** Draws one picture at once, for tests and screenshots. */
     still(now=performance.now()){cancelAnimationFrame(frame);frame=0;from=null;const was=instant;instant=true;draw(now);instant=was;cancelAnimationFrame(frame);frame=0},
     sleep(){cancelAnimationFrame(frame);frame=0},

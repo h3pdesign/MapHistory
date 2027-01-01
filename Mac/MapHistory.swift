@@ -90,6 +90,9 @@ struct MapWindow: View {
                 ToolbarItem {
                     Button(session.language == "de" ? "Objektinformationen" : "Exhibit inspector", systemImage: "info.circle") { session.toggleInspector() }
                 }
+                ToolbarItem {
+                    Button(session.language == "de" ? "Foto aufnehmen" : "Take a photo", systemImage: "camera") { session.send("photo") }
+                }
                 ToolbarItemGroup {
                     Button("Import", systemImage: "square.and.arrow.down") { session.send("import") }
                         .help(store.hasPro ? "Import" : "Import (Pro)")
