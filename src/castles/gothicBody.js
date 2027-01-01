@@ -2,15 +2,13 @@ import * as W from './churchFronts.js'
 import {PORTAL,ROSE} from '../cityModel.js'
 
 // The body of a great Gothic church: bays with aisles, piers and half arches, an apse with its ring of chapels, doorways in steps, roses. The
-// frame looks to growing b, the west front; a runs across. Chartres and Reims are drawn with it; each draws its own front and transept.
+// frame looks to growing b, the west front; a runs across. Chartres, Reims and Westminster are drawn with it; each draws its own front and transept.
 const {put}=W
 export const plain=(m,g,a0,a1,y0,y1,ink)=>{if(y1>y0)m.quad(put(g,a0,0,y0),put(g,a1,0,y0),put(g,a1,0,y1),put(g,a0,0,y1),ink)}
 /** A frame at the angle deg (0 to growing a, 90 to growing b) around the point (a,b), whose first direction looks outwards. */
 export const radial=(f,a,b,deg)=>{const t=deg*Math.PI/180;return {...W.move(f,a,b),ux:f.ux*Math.cos(t)-f.uz*Math.sin(t),uz:f.uz*Math.cos(t)+f.ux*Math.sin(t)}}
 /** The line of a wall along b at the distance a, so that it looks outwards on the side s. */
 export const along=(s,a,b0,b1)=>s<0?[[-a,b0],[-a,b1]]:[[a,b1],[a,b0]]
-/** The same for a wall across, on the side e of b, from a0 to a1 away from the middle, on the side s of the church. */
-export const across=(s,e,b,a0,a1)=>s*e>0?[[s*(s>0?a0:a1),b],[s*(s>0?a1:a0),b]].sort((p,q)=>e*(p[0]-q[0])):[[s*a0,b],[s*a1,b]].sort((p,q)=>e*(p[0]-q[0]))
 /** A pointed line from the left foot to the right one: half its width, foot and tip. */
 export const pointed=(r,y0,y1,n=7)=>{const h=Math.min(r*1.75,(y1-y0)*.8),s=y1-h,L=[[-r,y0]];for(let i=0;i<=n;i++){const t=i/n*Math.PI/3;L.push([-r+2*r*(1-Math.cos(t)),s+h*Math.sin(t)/.866])}return [...L,...L.slice(0,-1).reverse().map(([a,y])=>[-a,y])]}
 /** A rose window in the middle of a wall from a0 to a1: the wheel, the wall around it and a thick ring. */

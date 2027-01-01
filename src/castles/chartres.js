@@ -3,7 +3,7 @@ import {carve} from './fromCity.js'
 import {PLAIN} from './kit.js'
 import {axis,inTown} from './inTown.js'
 import * as W from './churchFronts.js'
-import {across,body,plain,portal,radial,roseWall} from './gothicBody.js'
+import {body,plain,portal,radial,roseWall} from './gothicBody.js'
 
 // Chartres Cathedral, drawn after photographs; outline, towers and main heights come from OpenStreetMap. b runs to the west front, a to the south.
 const {f,D,back}=axis(133.4),INK=[.73,.69,.61],PALE=[.80,.77,.68],COPPER=[.43,.65,.57],LEAD=[.50,.52,.51],DARK=[.13,.13,.14],both=draw=>{draw(-1);draw(1)},{put}=W
