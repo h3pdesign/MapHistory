@@ -56,10 +56,10 @@ export async function packStories({out,save,copy,known}){
     await copy(image,'stories/'+story.id+'.webp')
     packed.push({...story,
       more:more.map(([name,link])=>{
-        if(!ways[link]&&!/-3d$|^#history\?area=/.test(link))throw Error('Unknown way on from a story: '+link)
+        if(!ways[link]&&!/-3d$|^#history\?area=|^#castles\?castle=|^#forster\?route=|^#worldwars\?war=|^#moon$/.test(link))throw Error('Unknown way on from a story: '+link)
         return {name,go:ways[link],link:ways[link]?undefined:link}
       }),
-      steps:steps.map(({name,when,text,stay,to,flat})=>({name,when,text,stay,view:viewOf(to,known),flat:flat?viewOf(flat,known):undefined}))})
+      steps:steps.map(({name,when,text,stay,to,flat,tv})=>({name,when,text,stay,view:viewOf(tv||to,known),flat:flat?viewOf(flat,known):undefined}))})
   }
   await save('stories/stories',packed)
   return packed

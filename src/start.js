@@ -260,6 +260,11 @@ export function createStart(go){
         <p>${t('The hunt for the Bismarck, from the Denmark Strait and the Swordfish in the gale to the last battle. Sail along in the greatest battles at sea since Salamis, with the thunder of the guns.','Die Jagd auf die Bismarck, von der Dänemarkstraße über die Swordfish im Sturm bis zum letzten Gefecht. Fahren Sie mit in den größten Seeschlachten seit Salamis, mit dem Donner der Geschütze.')}</p>
         <a class="all" href="#bismarck-3d">${t('Follow the hunt in 3D','Die Jagd in 3D verfolgen')}</a><nav aria-label="${t('More sea battles','Mehr Seeschlachten')}"><a href="${links.battles}">${t('All battles','Alle Schlachten')}</a><a href="${links.navies}">${t('The navies compared','Die Flotten im Vergleich')}</a></nav></div>
       <ul aria-label="${t('Sea battles','Seeschlachten')}">${startSeaBattles.map(id=>battles.find(b=>b.id===id)).map(b=>`<li><a href="#${b.id}-3d"><img src="${locate(`./battles/${b.id}-thumb.webp`)}" alt="" loading="lazy"><strong>${t(...b.name)}</strong><small>${yearText(b.year,language==='de')}</small></a></li>`).join('')}</ul></section>`
+    const onDeck=`<section class="feature aboard"><a class="cover" href="${links.aboard}"><img src="./start/aboard/cover.webp" alt="" loading="lazy"><span>${t('On the forecastle of the Bismarck, in front of turret Anton','Auf der Back der Bismarck, vor Turm Anton')}</span></a>
+      <div class="about">${title({name:t('Aboard the Bismarck','An Bord der Bismarck'),to:links.aboard})}
+        <p>${t('Walk the battleship at sea, from the anchors to the foretop 39 m above the keel. At dawn, by moonlight or in a storm, with a guided tour of 14 stops or wherever you like.','Gehen Sie auf See über das Schlachtschiff, von den Ankern bis zum Vormars 39 m über dem Kiel. Im Morgenlicht, bei Mondschein oder im Sturm, mit einem Rundgang zu 14 Orten oder wohin Sie möchten.')}</p>
+        <a class="all" href="${links.aboard}?tour">${t('Start the tour','Rundgang beginnen')}</a></div>
+      <ul aria-label="${t('Places aboard','Orte an Bord')}">${[['catapult','Catapult and aircraft','Katapult und Flugzeuge'],['bridge','The open bridge','Die offene Brücke'],['foretop','The foretop','Der Vormars'],['bow','At the bow','Am Bug']].map(([id,en,de])=>`<li><a href="${links.aboard}?stop=${id}"><img src="./start/aboard/${id}.webp" alt="" loading="lazy"><strong>${t(en,de)}</strong></a></li>`).join('')}</ul></section>`
     const drawn=id=>links.ships+'?special='+id
     const shipDetails=`<section class="feature shipDetails"><a class="cover" href="${drawn('arizona')}"><img src="./ships/arizona/feature.webp" alt="" loading="lazy"><span>${t('USS Arizona, half a year before Pearl Harbor, measured on her own plans','USS Arizona, ein halbes Jahr vor Pearl Harbor, gemessen an ihren eigenen Plänen')}</span></a>
       <div class="about">${title({name:t('Famous ships in full detail','Berühmte Schiffe in allen Einzelheiten'),to:links.ships})}
@@ -280,7 +285,7 @@ export function createStart(go){
     const told=`<section class="wide" data-stage="stories" data-first><div class="head"><div>${title({name:t('Guided stories','Geführte Geschichten'),to:links.story+'?id='+stories[0].id})}
         <p>${t('Sit back and be led through maps, battles, ships and cities. Stop wherever you like, look around and go on.','Lehnen Sie sich zurück und lassen Sie sich durch Karten, Schlachten, Schiffe und Städte führen. Halten Sie an, wo Sie möchten, sehen Sie sich um und gehen Sie weiter.')}</p></div></div>
       ${stage()}
-      <ul class="shelf rows1 few">${cards(stories.map(({id,image,large=image,minutes,steps,name,text})=>[`${links.story}?id=${id}`,t(...name),t(`${minutes} minutes · ${steps} steps`,`${minutes} Minuten · ${steps} Schritte`),`./${image}`,shows('./'+large,{text:t(...text)})]))}</ul></section>`
+      <ul class="shelf rows1 few roomy">${cards(stories.map(({id,image,large=image,minutes,steps,name,text})=>[`${links.story}?id=${id}`,t(...name),t(`${minutes} minutes · ${steps} steps`,`${minutes} Minuten · ${steps} Schritte`),`./${image}`,shows('./'+large,{text:t(...text)})]))}</ul></section>`
     const houses=`<section class="museums"><div class="head"><h2>${t('The museums','Die Museen')}</h2>
         <p>${t('Walk through them, from hall to hall.','Gehen Sie hindurch, von Saal zu Saal.')}</p></div>
       <ul>${houseList()}</ul></section>`
@@ -365,7 +370,7 @@ export function createStart(go){
         [t('Ocean liners','Ozeanliner'),'#2a6099',liners],[t('Early aviation','Frühe Luftfahrt'),'#8f5b10',aviation],['Zeppelin'+t('s','e'),'#64509c',flyovers]])
       +tabbed('people',t('Rulers, writers and civilisations','Herrscher, Autoren und Kulturen'),[
         [t('Emperors of Rome','Kaiser Roms'),'#9a3f78',ruled[0]],[t('Shōguns','Shōgune'),'#a3402f',ruled[1]],[t('Historians','Historiker'),'#8f5b10',historians],[t('Orders','Orden'),'#2a6099',monks],[t('Civilisations','Kulturen'),'#116654',civilisations]])
-      +tabbed('wars',t('Wars','Kriege'),[[t('Sea battles in 3D','Seeschlachten in 3D'),'#1a6c80',seaBattles],[t('World Wars','Weltkriege'),'#a3402f',worldwars],[t('Bombing war','Bombenkrieg'),'#5d6470',raids]])
+      +tabbed('wars',t('Wars','Kriege'),[[t('Sea battles in 3D','Seeschlachten in 3D'),'#1a6c80',seaBattles],[t('Aboard the Bismarck','An Bord der Bismarck'),'#2c5f8a',onDeck],[t('World Wars','Weltkriege'),'#a3402f',worldwars],[t('Bombing war','Bombenkrieg'),'#5d6470',raids]])
       +others.slice(1).join('')+cardRows.map(row=>all.filter(s=>s.row===row)).filter(row=>row.length)
       .map(row=>`<div class="cards ${row[0].row}${row.length<3?' flat':row.length===4?' four':''}">${row.map(card).join('')}</div>`).join('')
     q('.today').replaceWith(today.el)

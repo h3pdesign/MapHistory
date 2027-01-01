@@ -1,0 +1,15 @@
+/* The heart in the header of every view, beside the music. */
+button.favouriteChoice,#atlas button.favouriteChoice,#battle button.favouriteChoice,.battleTop button.favouriteChoice{display:inline-flex;align-items:center;justify-content:center;flex:none;width:32px;min-width:32px;height:32px;padding:0;border:1px solid var(--line);border-radius:8px;background:var(--surface);color:var(--accent)}
+button.favouriteChoice svg{width:17px;height:17px}
+button.favouriteChoice[aria-pressed=true] svg{fill:currentColor}
+button.favouriteChoice:disabled{opacity:.4}
+.favouriteTold{position:fixed;inset:auto;margin:0;box-sizing:border-box;width:min(260px,calc(100vw - 16px));padding:14px;border:1px solid var(--line);border-radius:12px;background:var(--surface);color:var(--text);box-shadow:0 12px 34px #16302a33;font-size:13px;line-height:1.45;text-align:left;white-space:normal}
+.favouriteTold p{margin:0 0 10px;font-weight:600}
+.favouriteTold:not(#_#_) button{display:flex;align-items:center;justify-content:flex-start;gap:8px;width:100%;height:auto;min-height:36px;padding:6px 8px;border:0;border-radius:8px;background:none;color:var(--accent);font-size:13px;font-weight:600}
+.favouriteTold:not(#_#_) button:hover{background:var(--tint)}
+.favouriteTold svg{width:16px;height:16px}
+/* The bar of a battle is full on a phone, so the heart lies on the map there. */
+@media(max-width:760px){#battle.tabbed .battleTop>button.favouriteChoice{position:fixed;z-index:3;top:calc(var(--head) + 8px);left:10px;width:36px;height:36px;border-radius:18px;box-shadow:0 1px 6px #0003}}
+/* Where the tabs leave the least room, the music goes by its sign alone. */
+@media(min-width:761px) and (max-width:960px),(min-width:1321px) and (max-width:1380px){.tabbed :is(header,.atlasBar,.battleTop)>button.musicChoice span{display:none}}
+@media(min-width:761px) and (max-width:960px){#research.tabbed header select:not(#_){width:80px;min-width:0}}

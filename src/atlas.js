@@ -1560,11 +1560,21 @@ export function createAtlas(){
     return legend
   }
   // One expedition with all its stops, as in a link such as #forster?route=vinland.
-  async function openExpedition(id){
+  // stop: the traveller stands at this stop, counted from 0. play: and goes on to the next one.
+  async function openExpedition(id,stop,play){
     const row=await findExpedition(id)
     if(!row)return
     if(historical)await setMode(false)
     await showRoutes([row])
+    const record=comparison?.rows[0]===row&&comparison.records.get(id)
+    if(!record||!(stop>=0))return
+    queue=[row]
+    queueIndex=0
+    startTrip(id,null,row,record)
+    seek(stop)
+    if(!play||tour.time===stops.length-1)return
+    tour.until=tour.time+1
+    resumeTrip()
   }
   // All journeys, for the menu of the player and the one that opens at first.
   let archive,archiveLoading
@@ -1677,8 +1687,11 @@ export function createAtlas(){
   function tick(now){
     const dt=clamp(now-lastTick,0,80)
     lastTick=now
-    setTime(tour.time+dt*Number(get('tripSpeed').value)/tripReading(6500))
-    if(tour.time===stops.length-1){
+    setTime(Math.min(tour.until??Infinity,tour.time+dt*Number(get('tripSpeed').value)/tripReading(6500)))
+    if(tour.time===tour.until){
+      delete tour.until
+      pauseTrip()
+    }else if(tour.time===stops.length-1){
       pauseTrip()
       if(queueIndex+1<queue.length)advanceTimer=setTimeout(()=>playArchive(queue,queueIndex+1),tripReading(3500)/Number(get('tripSpeed').value))
     }
@@ -2187,8 +2200,19 @@ export function createAtlas(){
     if(surprise)await offerJourney()
     if(!historical)journeyMusic()
   }
+  /** The link to what the map shows. exact: with the place on the map, to go on there another day. */
+  function address(exact){
+    if(!data||alone()||chronicle?.wallPlace())return
+    if(!historical){
+      const id=tour?.id??(comparison?.rows.length===1?comparison.rows[0].id:'')
+      return id?'#forster?route='+id:undefined
+    }
+    if(solid)return cityLink(solid.id)
+    const link=chronicle.address()
+    return exact&&link.includes('&years=')?link+'&at='+[lon.toFixed(2),lat.toFixed(2),zoom.toFixed(2)]:link
+  }
   return {
-    place,
+    place,address,
     get visible(){return el.open},
     close:()=>el.close(),
     openExpedition,openRelief,async openYears(...args){await chronicle.openYears(...args);return regionChart()},async openCastle(...args){await chronicle.openCastle(...args);return regionChart()},async openCityPlan(...args){await chronicle.openCityPlan(...args);return regionChart()},async openDays(...args){await chronicle.openDays(...args);return regionChart()},async openPart(...args){await chronicle.openPart(...args);return regionChart()},find:words=>chronicle.find(words),openGallery:(...args)=>chronicle.openGallery(...args),openHistorians:start=>chronicle.openHistorians(start),

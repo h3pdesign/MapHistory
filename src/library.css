@@ -13,3 +13,29 @@
 #studyLibrary input[type=checkbox]{display:inline;width:auto;margin-right:8px}
 #studyLibrary button,#journeyGuide button{border:1px solid var(--line);border-radius:12px;padding:8px 12px;background:var(--page);color:inherit}
 #studyLibrary button:hover,#journeyGuide button:hover{border-color:var(--accent);color:var(--accent)}
+
+#studyLibrary{width:min(820px,96vw);max-height:88dvh}
+#studyLibrary h3{margin:0 0 6px;font-size:15px}
+#studyLibrary button.primary{background:var(--fill);border-color:var(--fill);color:#fff}
+#studyLibrary summary{padding:8px 3px;cursor:pointer;font-size:13px;color:var(--accent)}
+#studyLibrary>section>.shelfHead{display:flex;align-items:center;justify-content:space-between}
+#studyLibrary output:empty{display:none}
+.pageTiles{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(168px,44%),1fr));gap:12px;margin-top:10px}
+#studyLibrary .pageTiles article{margin:0;padding:0;border:0;min-width:0}
+#studyLibrary .pageTiles article canvas{margin:6px 0}
+#studyLibrary .pageTiles article p{margin:6px 3px;font-size:13px}
+#studyLibrary .pageTiles article>button:not(.pageTile){min-height:30px;padding:4px 10px;font-size:12.5px}
+:is(#studyLibrary,#start) button.pageTile{display:flex;flex-direction:column;justify-content:flex-start;align-items:stretch;gap:2px;width:100%;margin:0;padding:0 0 9px;overflow:hidden;border:1px solid var(--line);border-radius:12px;background:var(--surface);color:var(--text);text-align:left}
+:is(#studyLibrary,#start) button.pageTile:hover{border-color:var(--accent)}
+.pageTile img{display:block;width:100%;aspect-ratio:3/2;object-fit:cover;margin-bottom:5px;background:var(--soft)}
+.pageTile :is(strong,small){padding:0 10px;line-height:1.3;overflow-wrap:anywhere}
+.pageTile strong{font-size:13.5px;font-weight:620}
+.pageTile strong:first-child{padding-top:9px}
+.pageTile small{font-size:12px;font-weight:450;color:var(--muted)}
+.landsBeen{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:6px 22px;margin:6px 3px;padding:0;list-style:none;font-size:13px}
+.landsBeen li{display:grid;grid-template-columns:7.5em minmax(0,1fr) auto;align-items:center;gap:8px}
+.landsBeen progress{width:100%;height:6px;accent-color:var(--fill)}
+.landsBeen small{color:var(--muted);font-variant-numeric:tabular-nums}
+#studyLibrary header button{flex:none;white-space:nowrap}
+#studyLibrary button:not(.pageTile){display:inline-flex;width:auto}
+#studyLibrary>section{padding-inline:0}
