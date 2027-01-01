@@ -16,7 +16,6 @@ Knowledge of the cultures|Le savoir des cultures|El saber de las culturas|Kultur
 Nothing fits these filters. |Rien ne correspond à ces filtres. |Nada encaja con estos filtros. |Intet passer til disse filtre. 
 Show everything|Tout afficher|Mostrar todo|Vis alt
 Path with {} steps|Parcours en {} étapes|Camino de {} pasos|Vej med {} trin
-Public domain|Domaine public|Dominio público|Offentligt eje
 Simplified drawing|Dessin simplifié|Dibujo simplificado|Forenklet tegning
 Earlier entry|Fiche précédente|Ficha anterior|Tidligere opslag
 Later entry|Fiche suivante|Ficha posterior|Senere opslag
@@ -53,9 +52,7 @@ Finds from Africa tell where humans come from. The entries also show animals and
 Korea, the Khmer, Japan, Australia and Vietnam have too few entries here for halls of their own, so they share this one. Beside them stands what many countries did together, from the end of smallpox to the first picture of a black hole.|La Corée, les Khmers, le Japon, l’Australie et le Vietnam ont ici trop peu de fiches pour leurs propres salles et partagent donc celle-ci. À côté figure ce que beaucoup de pays ont fait ensemble, de la fin de la variole à la première image d’un trou noir.|Corea, los jemeres, Japón, Australia y Vietnam tienen aquí muy pocas fichas para salas propias, así que comparten esta. Junto a ellas está lo que muchos países hicieron juntos, del fin de la viruela a la primera imagen de un agujero negro.|Korea, khmererne, Japan, Australien og Vietnam har for få opslag til egne sale, så de deles om denne. Ved siden af står det, mange lande gjorde sammen, fra koppernes udryddelse til det første billede af et sort hul.
 Before the Greeks|Avant les Grecs|Antes de los griegos|Før grækerne
 The oldest writings on wounds, triangles and the stars come from Egypt and Mesopotamia.|Les plus anciens écrits sur les blessures, les triangles et les étoiles viennent d’Égypte et de Mésopotamie.|Los escritos más antiguos sobre heridas, triángulos y estrellas vienen de Egipto y Mesopotamia.|De ældste skrifter om sår, trekanter og stjerner kommer fra Egypten og Mesopotamien.
-The Greek world|Le monde grec|El mundo griego|Den græske verden
 Philosophers seek causes, and Alexandria becomes the first centre of research.|Les philosophes cherchent des causes, et Alexandrie devient le premier centre de recherche.|Los filósofos buscan causas, y Alejandría se convierte en el primer centro de investigación.|Filosoffer søger årsager, og Alexandria bliver det første forskningscenter.
-The Roman Empire|L’Empire romain|El Imperio romano|Romerriget
 Greek science meets Roman building, and engineers and doctors write their knowledge down.|La science grecque rencontre l’art romain de bâtir, et ingénieurs et médecins couchent leur savoir par écrit.|La ciencia griega se une a la construcción romana, e ingenieros y médicos ponen su saber por escrito.|Græsk videnskab møder romersk byggekunst, og ingeniører og læger skriver deres viden ned.
 The Middle Ages|Le Moyen Âge|La Edad Media|Middelalderen
 Baghdad, Cairo, Samarkand, India and China lead. Europe learns from Arabic books.|Bagdad, Le Caire, Samarcande, l’Inde et la Chine sont en tête. L’Europe apprend dans les livres arabes.|Bagdad, El Cairo, Samarcanda, la India y China van por delante. Europa aprende de los libros árabes.|Bagdad, Kairo, Samarkand, Indien og Kina fører an. Europa lærer af arabiske bøger.

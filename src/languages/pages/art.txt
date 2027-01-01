@@ -23,7 +23,6 @@ Taught|A enseigné à|Enseñó a|Underviste
 Stations|Étapes|Etapas|Stationer
 From the same time|De la même époque|De la misma época|Fra samme tid
 The pictures could not be loaded.|Les images n’ont pas pu être chargées.|No se han podido cargar las imágenes.|Billederne kunne ikke hentes.
-Public domain|Domaine public|Dominio público|Offentlig ejendom
 What research says: |Ce que dit la recherche : |Qué dice la investigación: |Hvad forskningen siger: 
 Drag to look around. Tap the ground to walk there, or use the arrow keys and W A S D. Tap a figure to learn who it is.|Faites glisser pour regarder autour. Touchez le sol pour y aller, ou utilisez les flèches et W A S D. Touchez une figure pour savoir qui elle est.|Arrastra para mirar alrededor. Toca el suelo para ir hasta allí, o usa las flechas y W A S D. Toca una figura para saber quién es.|Træk for at se dig omkring. Tryk på jorden for at gå derhen, eller brug piletasterne og W A S D. Tryk på en figur for at få at vide, hvem det er.
 Previous detail|Détail précédent|Detalle anterior|Forrige detalje

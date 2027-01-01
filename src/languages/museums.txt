@@ -912,3 +912,23 @@ With answers|Avec les réponses|Con respuestas|Med svar
 Very capable|Très capable|Muy capaz|Meget dygtig
 dark|sombre|oscuro|mørkt
 copper|cuivre|cobre|kobber
+boats|canots|botes|både
+Model in 3D|Modèle en 3D|Modelo en 3D|Model i 3D
+{} BCE|{} av. J.-C.|{} a. C.|{} f.Kr.
+Borders in the year |Les frontières en l’an |Fronteras en el año |Grænser i året 
+Hall {}|Salle {}|Sala {}|Sal {}
+Year of the map|Année de la carte|Año del mapa|Kortets år
+The borders through the ages|Les frontières au fil du temps|Las fronteras a través de los siglos|Grænserne gennem tiderne
+Everything that happened then, on the map|Tout ce qui se passa alors, sur la carte|Todo lo que pasó entonces, en el mapa|Alt, hvad der skete dengang, på kortet
+Loading…|Chargement…|Cargando…|Indlæser…
+The events could not be loaded.|Les événements n’ont pas pu être chargés.|No se pudieron cargar los acontecimientos.|Begivenhederne kunne ikke hentes.
+Read the inscription|Lire l’inscription|Leer la inscripción|Læs indskriften
+What is uncertain: |Ce qui est incertain : |Lo que es incierto: |Hvad der er usikkert: 
+. Background removed.|. Arrière-plan supprimé.|. Fondo eliminado.|. Baggrund fjernet.
+model of this site|modèle de ce site|modelo de este sitio|model fra dette websted
+The Minoan world|Le monde minoen|El mundo minoico|Den minoiske verden
+Merer’s logbook|Le journal de Merer|El diario de Merer|Merers dagbog
+Public domain|Domaine public|Dominio público|Offentligt eje
+The Great Sphinx|Le grand Sphinx|La Gran Esfinge|Den store sfinks
+The Roman Empire|L’Empire romain|El Imperio romano|Romerriget
+The Greek world|Le monde grec|El mundo griego|Den græske verden
