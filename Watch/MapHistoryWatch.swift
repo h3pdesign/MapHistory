@@ -17,6 +17,8 @@ struct Event: Identifiable, Hashable {
     let topic: String
     let longitude, latitude: Double
     let title, place, text, source: String
+    /// The regions and kinds, a letter for each, as in the index of the website.
+    let marks: String
 
     var date: String {
         let number = abs(year).formatted(.number.grouping(.never))
@@ -43,7 +45,7 @@ func tr(_ english: String, _ german: String) -> String { isGerman ? german : eng
 /// The highlights of the event database of the website, in order of time.
 @MainActor
 enum Archive {
-    static let events = load()
+    static let events = read("highlight = 1")
 
     /// The same event all day, and another one tomorrow.
     static var today: Event? {
@@ -55,14 +57,15 @@ enum Archive {
     /// The first event of a year or after it.
     static func index(from year: Int) -> Int { events.firstIndex { $0.year >= year } ?? max(events.count - 1, 0) }
 
-    private static func load() -> [Event] {
+    /// The events that fulfil a condition in SQL, in order of time.
+    static func read(_ condition: String) -> [Event] {
         guard let file = Bundle.main.url(forResource: "events", withExtension: "sqlite") else { return [] }
         var database: OpaquePointer?, statement: OpaquePointer?
         defer { sqlite3_finalize(statement); sqlite3_close(database) }
         let language = isGerman ? "de" : "en"
         let query = """
-            SELECT id, year, approximate, category, longitude, latitude, title_\(language), place_\(language), description_\(language), source
-            FROM events WHERE highlight = 1 ORDER BY year, id
+            SELECT id, year, approximate, category, longitude, latitude, title_\(language), place_\(language), description_\(language), source, groups_text
+            FROM events WHERE \(condition) ORDER BY year, id
             """
         guard sqlite3_open_v2(file.path, &database, SQLITE_OPEN_READONLY, nil) == SQLITE_OK,
               sqlite3_prepare_v2(database, query, -1, &statement, nil) == SQLITE_OK else { return [] }
@@ -72,13 +75,13 @@ enum Archive {
             events.append(Event(id: Int(sqlite3_column_int64(statement, 0)), year: Int(sqlite3_column_int64(statement, 1)),
                                 isApproximate: sqlite3_column_int(statement, 2) == 1, topic: text(3),
                                 longitude: sqlite3_column_double(statement, 4), latitude: sqlite3_column_double(statement, 5),
-                                title: text(6), place: text(7), text: text(8), source: text(9)))
+                                title: text(6), place: text(7), text: text(8), source: text(9), marks: text(10)))
         }
         return events
     }
 }
 
-enum Page: Hashable { case timeline }
+enum Page: Hashable { case timeline, near }
 
 struct HomeView: View {
     @Environment(\.scenePhase) private var phase
@@ -94,15 +97,26 @@ struct HomeView: View {
                     }
                 }
                 Section {
+                    NavigationLink(value: Page.near) { Label(tr("Near me", "In der Nähe"), systemImage: "location.fill") }
                     NavigationLink(value: Page.timeline) { Label(tr("Timeline", "Zeitleiste"), systemImage: "clock.arrow.circlepath") }
                     Button { Archive.events.randomElement().map { path.append($0) } } label: { Label(tr("Surprise me", "Zufälliges Ereignis"), systemImage: "shuffle") }
                 }
             }
             .navigationTitle("Orbiseum")
             // Every page goes through the path, because events do not open from a page outside it.
-            .navigationDestination(for: Page.self) { _ in ChronicleView() }
+            .navigationDestination(for: Page.self) { page in
+                switch page {
+                case .timeline: ChronicleView()
+                case .near: NearView()
+                }
+            }
+            .navigationDestination(for: NearPlace.self) { NearPlaceView(place: $0) }
             .navigationDestination(for: Event.self) { EventView(event: $0) }
         }
+        #if DEBUG
+        // Screenshots open the page directly with -near YES.
+        .onAppear { if path.isEmpty, UserDefaults.standard.bool(forKey: "near") { path.append(Page.near) } }
+        #endif
         // A new day can begin while the app rests in the background.
         .onChange(of: phase) { if phase == .active { today = Archive.today } }
     }

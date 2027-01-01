@@ -253,6 +253,7 @@ final class MapSession: NSObject, WKURLSchemeHandler, WKScriptMessageHandler, WK
     var edgeToEdge = false
     var failure: String?
     private let collections = CollectionStore()
+    @ObservationIgnored private lazy var locator = Locator()
     weak var browser: WKWebView?
     /// The view that a widget asked for before the page existed.
     @ObservationIgnored var link: URL?
@@ -273,6 +274,16 @@ final class MapSession: NSObject, WKURLSchemeHandler, WKScriptMessageHandler, WK
     func tellPro() {
         browser?.callAsyncJavaScript("window.setMapPro?.(on) ?? (window.mapHistoryPro = on)", arguments: ["on": ProStore.shared.hasPro],
                                      in: nil, in: .page, completionHandler: nil)
+    }
+
+    /// Answers the page "History near you", see src/whereabouts.js.
+    private func tellLocation() {
+        locator.onAnswer = { [weak self] state in
+            var words: [String: Any] = ["lon": 0, "lat": 0, "reason": state == .denied ? "denied" : "missing"]
+            if case let .found(longitude, latitude) = state { words = ["lon": longitude, "lat": latitude, "reason": ""] }
+            self?.browser?.callAsyncJavaScript("window.mapLocation?.(lon, lat, reason)", arguments: words, in: nil, in: .page, completionHandler: nil)
+        }
+        locator.ask()
     }
 
     func updateTopInset() {
@@ -356,6 +367,8 @@ final class MapSession: NSObject, WKURLSchemeHandler, WKScriptMessageHandler, WK
             solid = data["solid"] == "yes"
         } else if let value = data["fullscreen"] {
             isImmersive = value == "on"
+        } else if let value = data["location"] {
+            if value == "ask" { tellLocation() } else if let url = URL(string: UIApplication.openSettingsURLString) { UIApplication.shared.open(url) }
         } else if data["ready"] != nil {
             isReady = true
         } else if data["pro"] == "show" {
