@@ -582,6 +582,10 @@ paulskirche 1 C1789 | St Paul’s, Frankfurt | Paulskirche Frankfurt | An oval c
 teynkirche 1 C1350 | Týn Church, Prague | Teynkirche in Prag | Two towers of 80 metres with a crown of small spires each look over the houses of the Old Town Square. Tycho Brahe lies inside. | Zwei Türme von 80 Metern mit je einer Krone aus kleinen Spitzen blicken über die Häuser des Altstädter Rings. Innen ruht Tycho Brahe.
 estrela 2 C1779 | Estrela Basilica, Lisbon | Basílica da Estrela in Lissabon | Maria I of Portugal promised a church if she bore a son. Its white dome stands on a hill in the west of Lisbon. | Maria I. von Portugal gelobte eine Kirche, falls sie einen Sohn bekäme. Ihre weiße Kuppel steht auf einem Hügel im Westen Lissabons.
 sedelisboa 1 C1147 | Lisbon Cathedral | Kathedrale von Lissabon | The Sé was begun in 1147, the year Lisbon was taken from the Moors, with two towers like a castle. | Die Sé wurde 1147 begonnen, im Jahr der Eroberung Lissabons von den Mauren, mit zwei Türmen wie bei einer Burg.
+petersdom 1 C1506 | St Peter’s Basilica, Rome | Petersdom in Rom | Begun in 1506 under Julius II and consecrated in 1626. Michelangelo designed its dome, Maderno the front, and Bernini the square with four rows of columns. | 1506 unter Julius II. begonnen und 1626 geweiht. Michelangelo entwarf die Kuppel, Maderno die Fassade und Bernini den Platz mit vier Reihen von Säulen.
+stpauls 1 C1675 | St Paul’s Cathedral, London | St Paul’s Cathedral in London | Christopher Wren’s church, built after the Great Fire from 1675 to 1710. For more than 250 years nothing in London was taller than its dome. | Christopher Wrens Kirche, nach dem Großen Brand von 1675 bis 1710 gebaut. Mehr als 250 Jahre lang überragte nichts in London ihre Kuppel.
+hagiasophia 1 C537 | Hagia Sophia, Istanbul | Hagia Sophia in Istanbul | Justinian’s church was built in less than six years and opened in 537. It became a mosque in 1453, a museum in 1934 and a mosque again in 2020. | Justinians Kirche entstand in weniger als sechs Jahren und wurde 537 eröffnet. 1453 wurde sie Moschee, 1934 Museum und 2020 wieder Moschee.
+basilius 1 C1555 | St Basil’s Cathedral, Moscow | Basilius-Kathedrale in Moskau | Ten churches in one, built from 1555 to 1561 for Ivan the Terrible’s victory over Kazan. Every dome has its own pattern and colours. | Zehn Kirchen in einer, von 1555 bis 1561 für den Sieg Iwans des Schrecklichen über Kasan gebaut. Jede Kuppel hat ihr eigenes Muster und ihre eigenen Farben.
 saintgermain 2 B1124~ S1539 | Château de Saint-Germain-en-Laye | Schloss Saint-Germain-en-Laye | Louis XIV was born here in 1638. The treaty with Austria of September 1919 was signed in the palace. | Ludwig XIV. wurde hier 1638 geboren. Im Schloss wurde im September 1919 der Vertrag mit Österreich unterzeichnet.
 pierrefonds 1 B1393 R1617 S1857 | Château de Pierrefonds | Schloss Pierrefonds | Louis of Orléans began it in 1393. It was slighted in 1617, and Viollet-le-Duc rebuilt it for Napoleon III from 1857. | Ludwig von Orléans begann es 1393. 1617 wurde es geschleift, ab 1857 baute es Viollet-le-Duc für Napoleon III. neu.
 coucy 1 B1225~ R1652 | Château de Coucy | Burg Coucy | Enguerrand III built it from about 1225 with the largest keep of its time, 54 metres high. German troops blew it up in March 1917. | Enguerrand III. baute sie ab etwa 1225 mit dem größten Wohnturm der Zeit, 54 Meter hoch. Deutsche Truppen sprengten ihn im März 1917.
@@ -807,6 +811,10 @@ cabana 0 F1763 | La Cabaña, Havana | La Cabaña, Havanna | After the British ha
 @ https://www.geschichtewiki.wien.gv.at/Karlskirche | karlskirche
 @ https://www.geschichtewiki.wien.gv.at/Votivkirche | votivkirche
 @ https://www.geschichtewiki.wien.gv.at/Peterskirche | peterwien
+@ https://opusdei.org/en/article/basilica-saint-peter-four-hundredth-anniversary | petersdom
+@ https://londonmuseum.org.uk/collections/london-stories/a-history-of-st-pauls-cathedral | stpauls
+@ https://www.metmuseum.org/essays/hagia-sophia-532-37 | hagiasophia
+@ https://en.shm.ru/museum/hvb/ | basilius
 @ https://www.stadtwikidd.de/wiki/Frauenkirche | frauenkirche
 @ https://www.stadtwikidd.de/wiki/Hofkirche | hofkirche
 @ https://www.dresden-und-sachsen.de/dresden/kreuzkirche.htm | kreuzkirche
