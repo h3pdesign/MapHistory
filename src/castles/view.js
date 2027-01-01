@@ -86,6 +86,13 @@ if(kind==15.||mirror.a>0.&&kind==17.){
   // Glass in the colour of fire is a flame: it shines by itself, by day too.
   if(kind==15.&&vInk.r>.95&&vInk.b<.4){mirror=vec4(0.);glowed=vInk.rgb*vInk.rgb*mix(.75,1.6,uLamps);}
 }
+if(kind==29.||kind==30.){
+  vec3 eye=normalize(vAt-cameraPosition),up=normalize(face+bend),back=reflect(eye,up),hue_=vInk.rgb/max(vInk.r,max(vInk.g,vInk.b));hue_*=hue_;
+  float sun_=max(dot(back,uSun),0.),edge_=pow(1.-max(-dot(eye,up),.18),5.);
+  vec3 env=mix(uLow*vec3(.42,.38,.31),heaven(vec3(back.x,abs(back.y),back.z),uHigh,uLow,uGlow,uSun),smoothstep(-.85,.45,back.y));
+  env=mix(env,vec3(dot(env,vec3(.3,.5,.2))),.45)*(.25+.75*air)*.95+vec3(1.,.9,.72)*(.34*pow(sun_,7.)+1.1*pow(sun_,60.))*(1.-uLamps)*getShadowMask();
+  mirror=vec4(env*mix(hue_,vec3(1.),edge_*.5),mirror.a*(1.+.4*edge_));
+}
 if(uLamps>.8&&kind!=15.&&kind!=16.&&kind!=13.){
   // Lamps on the ground throw their light up the walls of the castle.
   vec2 spot=(vAt.xz+face.xz*1.2-uField.xy)/uField.zw;vec2 rim=abs(spot)*2.;float up=vAt.y-textureLod(uFeet,spot*vec2(1.,-1.)+.5,0.).r;
@@ -240,6 +247,19 @@ else if(kind==22.){
   front=mix(front,vec3(.055,.09,.07)*(1.-.6*step(abs(c.x),.008)),gate);ink=mix(ink,front,shop*there*mix(step(abs(c.x),.44)*step(c.y,.84),1.-smoothstep(0.,a,arch),gate));
   ink*=1.+there*(.12*step(.955,c.y)-.26*step(.915,c.y)*step(c.y,.955))*(1.-roof_);ink*=1.-.25*upper*step(.87,c.y)*step(c.y,.915)*step(.5,fract(c.x*12.))*fine;
   ink=glaze(ink,ink,pane*there*(1.-bar*.75));ink*=1.-smoothstep(.3,.9,wide)*.2;
+}
+else if(kind==29.||kind==30.){
+  // Cast bronze and gold (29): the colour lies in what it mirrors, see glowing. A greenish ink is old bronze, dull and streaked by rain.
+  // Giant statues (30) show the courses they were cast in, with plates that differ a little and seams between them.
+  float old=smoothstep(1.24,1.06,vInk.r/max(vInk.g,.01)),run=cloud(vec2(vAt.x*1.3+vAt.z*1.1,vAt.y*.12));
+  if(kind==30.){
+    float row=floor(vWall.y/1.45),x=vWall.x/2.1+hash(vec2(row,5.)),col=floor(x);vec2 cell=vec2(fract(x)*2.1,fract(vWall.y/1.45)*1.45),edge=min(cell,vec2(2.1,1.45)-cell);
+    float tone=hash(vec2(col+row*13.,row)),far_=1.-smoothstep(.15,.6,wide),line=1.-smoothstep(.02,.03+wide*1.3,edge.y),post=1.-smoothstep(.015,.025+wide*1.3,edge.x);
+    ink*=1.+(tone-.5)*.2;ink*=1.-max(line*.42,post*.13)*far_;bend.y+=(cell.y<.7?-1.:1.)*(1.-smoothstep(0.,.07,edge.y))*.3*far_;
+  }
+  ink*=.8+.4*mid;ink=mix(ink,ink*vec3(.55,.5,.42),(1.-smoothstep(.35,.9,air))*.6);
+  ink=mix(ink,mix(ink*.5,vec3(.16,.27,.2),smoothstep(.45,.75,run)),old*smoothstep(.42,.7,run*.6+mid*.4)*.75);bend+=(vec3(soft(vAt.zy*3.1),soft(vAt.xz*2.7),soft(vAt.xy*3.3))-.5)*(.05+.16*old);
+  ink=glaze(ink,ink,mix(.62,.14,old));ink*=mix(.62,1.,old);
 }
 else if(kind==16.){
   // Slow swell, short waves and the sky at a low angle; far off the waves lie flat, so that nothing flickers.
@@ -459,6 +479,7 @@ void main(){gl_FragColor=vec4(firmament(normalize(v),uHigh,uLow,uGlow,uSun,uClou
     const mesh=new T.Mesh(sheet,material);mesh.renderOrder=order;mesh.frustumCulled=false;cutting.add(mesh);counted.push(mesh)
   }
   const pool=poolOf(sheets,castle.sea,around,ground,reach)
+  // castle.canopy: solid parts that last until this year stand on columns and do not darken what is below them.
   // loose:'airy' is a roof that lets the light into the hall below it.
   const meshes=sheets.map(s=>{
     const g=own(new T.BufferGeometry()),add=(name,list,width,normalized)=>g.setAttribute(name,new T.BufferAttribute(list.slice(0,s.n*width),width,normalized))
@@ -542,7 +563,7 @@ bend+=up-vec3(0.,1.,0.);`,after:wave}))
   const tallness=own(new T.ShaderMaterial({side:T.DoubleSide,vertexShader:'varying float h;void main(){h=(modelMatrix*vec4(position,1.)).y;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}',fragmentShader:'varying float h;void main(){gl_FragColor=vec4(h,0.,0.,1.);}'}))
   const above=new T.OrthographicCamera(-field[2]/2,field[2]/2,field[3]/2,-field[3]/2,1,1000);above.position.set(field[0],500,field[1]);above.up.set(0,0,-1);above.lookAt(field[0],0,field[1])
   function survey(){
-    const old=[scene.overrideMaterial,dome.visible,cutting.visible,renderer.toneMapping],hide=meshes.filter(m=>m.visible&&(m.userData.loose||m.userData.part!=='solid')),shadows=renderer.shadowMap.enabled
+    const old=[scene.overrideMaterial,dome.visible,cutting.visible,renderer.toneMapping],hide=meshes.filter(m=>m.visible&&(m.userData.loose||m.userData.part!=='solid'||m.userData.span[1]===castle.canopy)),shadows=renderer.shadowMap.enabled
     for(const m of hide)m.visible=false
     if(woods)woods.group.visible=false
     if(field_.userData.sea)field_.userData.sea.visible=false

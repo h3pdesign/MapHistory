@@ -57,7 +57,7 @@ static float seen(float3 at,float3 side,constant Light &light,depth2d<float> sha
     return sum/4;
 }
 /// Sun and sky on a surface, then the haze between it and the eye.
-static float4 finished(float3 ink,float air,float3 side,float3 flatly,float3 at,constant Light &light,depth2d<float> shade,float shine,texture2d<float> heights) {
+static float4 finished(float3 ink,float air,float3 side,float3 flatly,float3 at,constant Light &light,depth2d<float> shade,float shine,float3 metal,texture2d<float> heights) {
     float elevation=smoothstep(.08f,.72f,light.sun.y);
     float3 sky=float3(.451f,.597f,.823f),earth=float3(.352f,.262f,.15f);
     float3 warm=mix(float3(1,.748f,.468f),float3(1,.839f,.591f),elevation)*(3.02f+.58f*elevation);
@@ -83,7 +83,10 @@ static float4 finished(float3 ink,float air,float3 side,float3 flatly,float3 at,
             env=mix(env,light.rock*(.28f+.42f*air),cover*.84f);
             glint*=1-cover;
         }
-        colour=mix(colour,env*(.23f+.77f*air)+warm*glint*.52f,saturate(shine));
+        float3 seen_=env*(.23f+.77f*air)+warm*glint*.52f;
+        // Bronze and gold colour what they mirror, and the sun spreads on them.
+        if(metal.x<1.f || metal.y<1.f || metal.z<1.f)seen_=(mix(env,float3(dot(env,float3(.3f,.5f,.2f))),.45f)*(.23f+.77f*air)+warm*.3f*(.34f*pow(saturate(dot(back,light.sun)),7.f)+1.1f*pow(saturate(dot(back,light.sun)),60.f))*direct)*metal;
+        colour=mix(colour,seen_,saturate(shine));
     }
     float far=dot(at-light.eye,normalize(float3(light.view[0].w,light.view[1].w,light.view[2].w)))*light.haze;
     return float4(mix(toned(colour,light.bright),display(light.low),1-exp(-far*far)),1);
@@ -99,6 +102,8 @@ struct Painter {
     float2 vWall;
     float3 bend,colour;
     float air,shine;
+    /// What bronze and gold do to the light they mirror; white for water and glass.
+    float3 metal;
     float3 glaze(float3 ink,float3 tint,float weight) {
         shine=weight;
         return ink;
@@ -254,6 +259,19 @@ else if(kind==22.){
   ink*=1.+there*(.12*step(.955,c.y)-.26*step(.915,c.y)*step(c.y,.955))*(1.-roof_);ink*=1.-.25*upper*step(.87,c.y)*step(c.y,.915)*step(.5,fract(c.x*12.))*fine;
   ink=glaze(ink,ink,pane*there*(1.-bar*.75));ink*=1.-smoothstep(.3,.9,wide)*.2;
 }
+else if(kind==29.||kind==30.){
+  // Cast bronze and gold (29): the colour lies in what it mirrors, see glowing. A greenish ink is old bronze, dull and streaked by rain.
+  // Giant statues (30) show the courses they were cast in, with plates that differ a little and seams between them.
+  float old=smoothstep(1.24,1.06,vInk.r/max(vInk.g,.01)),run=cloud(float2(vAt.x*1.3+vAt.z*1.1,vAt.y*.12));
+  if(kind==30.){
+    float row=floor(vWall.y/1.45),x=vWall.x/2.1+hash(float2(row,5.)),col=floor(x);float2 cell=float2(fract(x)*2.1,fract(vWall.y/1.45)*1.45),edge=min(cell,float2(2.1,1.45)-cell);
+    float tone=hash(float2(col+row*13.,row)),far_=1.-smoothstep(.15,.6,wide),line=1.-smoothstep(.02,.03+wide*1.3,edge.y),post=1.-smoothstep(.015,.025+wide*1.3,edge.x);
+    ink*=1.+(tone-.5)*.2;ink*=1.-max(line*.42,post*.13)*far_;bend.y+=(cell.y<.7?-1.:1.)*(1.-smoothstep(0.,.07,edge.y))*.3*far_;
+  }
+  ink*=.8+.4*mid;ink=mix(ink,ink*float3(.55,.5,.42),(1.-smoothstep(.35,.9,air))*.6);
+  ink=mix(ink,mix(ink*.5,float3(.16,.27,.2),smoothstep(.45,.75,run)),old*smoothstep(.42,.7,run*.6+mid*.4)*.75);bend+=(float3(soft(vAt.zy*3.1),soft(vAt.xz*2.7),soft(vAt.xy*3.3))-.5)*(.05+.16*old);
+  ink=glaze(ink,ink,mix(.62,.14,old));ink*=mix(.62,1.,old);
+}
 else if(kind==16.){
   // Slow swell, short waves and the sky at a low angle; far off the waves lie flat, so that nothing flickers.
   float2 p=vAt.xz;float3 eye=light.eye-vAt;float d=length(eye),calm=1.-smoothstep(90.,700.,d),swell=soft(p*float2(.05,.09)+cloud(p*.013)*2.),chop=soft(p*float2(.34,.6)+swell*2.),w=cloud(p*1.3);
@@ -269,6 +287,12 @@ else if(kind==16.){
             float grazing=1.f-saturate(dot(normalize(light.eye-vAt),face));
             shine=(.16f+.75f*pow(grazing,4.f))*pane;
             if(kind==15. && vInk.r>.95f && vInk.b<.4f)shine=0;
+        }
+        if(kind==29. || kind==30.){
+            float3 hue=vInk.rgb/max(vInk.r,max(vInk.g,vInk.b));
+            float grazing=pow(1.f-saturate(dot(normalize(light.eye-vAt),normalize(face+bend))),5.f);
+            metal=mix(hue*hue,float3(1),grazing*.5f)*.999f;
+            shine*=1.f+.4f*grazing;
         }
         colour=ink;
     }
@@ -353,11 +377,11 @@ fragment void castleShadeCut(Bare in [[stage_in]],constant Light &light [[buffer
 fragment float castleHeight(Bare in [[stage_in]]) {return in.at.y;}
 
 static float4 stone(Stone in,bool front,bool room,constant Light &light,depth2d<float> shade,texture2d<float> heights) {
-    Painter p{light,heights,heights,heights,in.at,in.side,in.ink,in.wall,float3(0),float3(0),1,0};
+    Painter p{light,heights,heights,heights,in.at,in.side,in.ink,in.wall,float3(0),float3(0),1,0,float3(1)};
     p.stone(room);
     float3 side=normalize(in.side);
     if(!front) side=-side;
-    return finished(p.colour,p.air,normalize(side+p.bend),side,in.at,light,shade,p.shine,heights);
+    return finished(p.colour,p.air,normalize(side+p.bend),side,in.at,light,shade,p.shine,p.metal,heights);
 }
 fragment float4 castleStoneInk(Stone in [[stage_in]],constant Light &light [[buffer(0)]],depth2d<float> shade [[texture(0)]],texture2d<float> heights [[texture(1)]]) {return stone(in,true,false,light,shade,heights);}
 fragment float4 castleStoneCut(Stone in [[stage_in]],constant Light &light [[buffer(0)]],depth2d<float> shade [[texture(0)]],texture2d<float> heights [[texture(1)]]) {
@@ -374,10 +398,10 @@ vertex Ground castleGround(uint id [[vertex_id]],constant Light &light [[buffer(
     return {light.view*float4(float3(at[id]),1),at[id],side[id]};
 }
 static float4 ground(Ground in,constant Light &light,depth2d<float> shade,texture2d<float> heights,texture2d<float> plan,texture2d<float> wide) {
-    Painter p{light,heights,plan,wide,in.at,in.side,float4(0),float2(0),float3(0),float3(0),1,0};
+    Painter p{light,heights,plan,wide,in.at,in.side,float4(0),float2(0),float3(0),float3(0),1,0,float3(1)};
     p.ground();
     float3 side=normalize(in.side);
-    return finished(p.colour,p.air,normalize(side+p.bend),side,in.at,light,shade,p.shine,heights);
+    return finished(p.colour,p.air,normalize(side+p.bend),side,in.at,light,shade,p.shine,p.metal,heights);
 }
 fragment float4 castleGroundInk(Ground in [[stage_in]],constant Light &light [[buffer(0)]],depth2d<float> shade [[texture(0)]],texture2d<float> heights [[texture(1)]],texture2d<float> plan [[texture(2)]],texture2d<float> wide [[texture(3)]]) {return ground(in,light,shade,heights,plan,wide);}
 fragment float4 castleGroundCut(Ground in [[stage_in]],constant Light &light [[buffer(0)]],depth2d<float> shade [[texture(0)]],texture2d<float> heights [[texture(1)]],texture2d<float> plan [[texture(2)]],texture2d<float> wide [[texture(3)]]) {
@@ -387,9 +411,9 @@ fragment float4 castleGroundCut(Ground in [[stage_in]],constant Light &light [[b
 /// The sea around a castle.
 fragment float4 castleSea(Bare in [[stage_in]],constant Light &light [[buffer(0)]],constant float4 &ink [[buffer(1)]],depth2d<float> shade [[texture(0)]],texture2d<float> heights [[texture(1)]]) {
     if(gone(in.at,light)) discard_fragment();
-    Painter p{light,heights,heights,heights,in.at,float3(0,1,0),float4(0),float2(0),float3(0),float3(0),1,0};
+    Painter p{light,heights,heights,heights,in.at,float3(0,1,0),float4(0),float2(0),float3(0),float3(0),1,0,float3(1)};
     p.sea(ink.xyz,ink.w);
-    return finished(p.colour,p.air,normalize(float3(0,1,0)+p.bend),float3(0,1,0),in.at,light,shade,p.shine,heights);
+    return finished(p.colour,p.air,normalize(float3(0,1,0)+p.bend),float3(0,1,0),in.at,light,shade,p.shine,p.metal,heights);
 }
 
 /// The sky lies behind everything on one large triangle.

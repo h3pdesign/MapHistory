@@ -1,5 +1,6 @@
 import {ASHLAR,FIELD,PLAIN,ROCK} from './kit.js'
 import {carve,egg,limb,melt,slab,without} from './carve.js'
+import {youth} from './helios.js'
 import {box,FLOOR,NOW} from './gizaLand.js'
 import {TODAY,chance,story} from './gizaPyramids.js'
 
@@ -37,23 +38,41 @@ const head=(worn,beard)=>{
   const cut=(x,y,z)=>{let d=all(x,y,z);if(Math.abs(d)<.5){d+=lines(x,y,z)*(worn?.6:1);if(worn){d+=(x>55?.012:.05)*Math.sin(y*6.3+x)*Math.sin(z*2.1+y*1.7)+.012*Math.sin(x*9+z*7);const n=y<13.2?Math.min(1,(13.2-y)/1.6):0;d+=n*(.35-beds(x,y)*.4)}}return d}
   return (x,y,z)=>Math.max(cut(x,y,z),9.2-y+Math.max(0,x-55)*(beard?-2:0))
 }
+/* The head as new: a young king's face in the pleated headcloth with its band and cobra. */
+const nemes=(()=>{
+  const gap=slab([57.1,14.9,0],[3.5,3.25,2.2],.5),dome=without(egg([52.5,17.1,0],[4.25,3.3,2.95]),gap)
+  const wing=(x,y,z)=>{const t=(18.9-y)/5.6,w=2.35+2.05*Math.sin(Math.min(1,Math.max(0,t))*1.5),a=Math.abs(z)-w,b=Math.abs(x-52.1+t*.35)-1.5+.35*Math.max(0,t),c=Math.abs(y-15.7)-3.25;return (Math.hypot(Math.max(a+.5,0),Math.max(b+.5,0),Math.max(c+.3,0))+Math.min(Math.max(a+.5,b+.5,c+.3),0)-.5)*.85}
+  const lappet=both((x,y,z)=>slab([54.3+(12.5-y)*.16,11.6,2.15],[.62,2.7,.98],.35)(x,y,z)),tail=limb([49.2,14.6,0],[47.9,9.4,0],1.1,.7)
+  return melt(.35,dome,wing,lappet,tail)
+})()
+const fresh=beard=>{
+  const face_=youth([0,16.35,53.35],6.9),ears=both(melt(.16,egg([53.9,16.6,2.38],[.42,.95,.34]),egg([54,15.85,2.34],[.3,.42,.3]))),neck=limb([51.9,9.4,0],[52.6,14,0],2.6,2)
+  const band=(x,y,z)=>Math.max(Math.abs(nemes(x,y,z)-.04)-.13,Math.abs(y-18.22-(56-x)*.03)-.27,54-x),cobra=melt(.12,limb([56.35,18.1,0],[56.6,18.9,0],.26,.3),egg([56.62,19.05,0],[.24,.66,.52]),limb([56.6,19.6,0],[57.1,19.72,0],.26,.17),limb([56.1,19.3,0],[54.6,20.3,0],.2,.14))
+  const pleat=(x,y,z)=>{const d=nemes(x,y,z);if(d>.5||d<-.5)return d;const w=Math.sin((y*(1-.05*Math.max(0,Math.abs(z)-2.4))+(x>54.4&&y<14.4?0:(x-52)*.2))*10.5);return d-.055*Math.sign(w)*Math.abs(w)**.6}
+  const plaits=(x,y,z)=>limb([56,12.7,0],[56.9,7.1,0],.46,.72)(x,y,z)-.04*Math.sin(y*9+Math.abs(z)*4)
+  const all=[melt(.5,(x,y,z)=>face_(z,y,x),neck),ears,pleat,band,cobra,...beard?[plaits]:[]]
+  return (x,y,z)=>Math.max(Math.min(...all.map(f=>f(x,y,z))),9.2-y+Math.max(0,x-55)*(beard?-2:0))
+}
+/* Painted eyes as thin shells on the face: the black line around, the white, the pupil. */
+const eyes=(out,wide,tall,round)=>{const f=youth([0,16.35,53.35],6.9);return (x,y,z)=>{const w=Math.abs(z)-1.05,v=y-16.44;return Math.max(Math.abs(f(z,y,x)-out)-.035,round?Math.hypot(w,v)-round:(Math.abs(v)-tall*(1-(w/wide)**2))*.6,Math.abs(w)-wide,54-x)}}
 /** Sets a carved body into the hollow; ink(place, direction) paints each corner. */
 const put=(k,{at,normal,faces},ink)=>{
   const p=at.map(([x,y,z])=>[X0+x,FLOOR+y,Z0+z]),c=at.map((q,i)=>ink(q,normal[i]))
-  for(const [a,b,e,d] of faces)for(const t of [[a,b,e],[a,e,d]])k.tri(...t.map(i=>p[i]),t.map(i=>[Math.abs(normal[i][2])>.7?at[i][0]:at[i][2],at[i][1],c[i]]),t.map(i=>normal[i]))
+  for(const [a,b,e,d] of faces)for(const t of d===undefined?[[a,b,e]]:[[a,b,e],[a,e,d]])k.tri(...t.map(i=>p[i]),t.map(i=>[Math.abs(normal[i][2])>.7?at[i][0]:at[i][2],at[i][1],c[i]]),t.map(i=>normal[i]))
 }
 const LOW=[-1.6,-1.6,-11.2],HIGH=[74.2,14.6,11.2],TOP=[[47,8.6,-5.2],[59,21,5.2]]
 export function sphinx(k,ground,own){
   const during=(span,draw)=>k.using({span},draw),name=['The Great Sphinx','Der Große Sphinx'],since=-2519,{person}=own
-  const made=new Map(),of=(key,f,box_,step)=>{if(!made.has(key))made.set(key,carve(f(),...box_,step));return made.get(key)}
+  const made=new Map(),of=(key,f,box_,step,ease)=>{if(!made.has(key))made.set(key,carve(f(),...box_,step,ease));return made.get(key)}
   const facts=['72.5 metres long and 20 metres high, carved from the living rock for Khafre, as most scholars believe. Length, height and width are measured, the form is modelled by hand after them and after photographs.','72,5 Meter lang und 20 Meter hoch, aus dem gewachsenen Fels gehauen, nach Ansicht der meisten Forscher für Chephren. Länge, Höhe und Breite sind gemessen, die Form ist danach und nach Fotos von Hand modelliert.']
   const stripes=(y,x)=>Math.sin(y*11.5+(x-52)*2.4)>.1
   // As new, plain stone: whether it was painted from the start is not known.
-  during([since,-1401],()=>story(k,name,facts,()=>k.using({kind:PLAIN},()=>{put(k,of('b',()=>body(false),[LOW,HIGH],.62),()=>'#dcc697');put(k,of('h',()=>head(false,false),TOP,.21),()=>'#dfca9d')})))
+  during([since,-1401],()=>story(k,name,facts,()=>k.using({kind:PLAIN},()=>{put(k,of('b',()=>body(false),[LOW,HIGH],.62),()=>'#dcc697');put(k,of('h',()=>fresh(false),TOP,.17,.97),()=>'#dfca9d')})))
   // In the New Kingdom with a beard and with colour, of which traces are left.
   during([-1400,NOW],()=>story(k,name,['Traces of red on the face, of yellow and of blue tell that it was painted once, most likely in the New Kingdom, when it was worshipped as the god Horemakhet. How the colours were laid is a guess. The beard was added then; pieces of it are in Cairo and London.','Spuren von Rot im Gesicht, von Gelb und Blau verraten, dass er einmal bemalt war, am ehesten im Neuen Reich, als man ihn als Gott Harmachis verehrte. Wie die Farben verteilt waren, ist geraten. Damals kam auch der Bart hinzu, Stücke davon liegen in Kairo und London.'],()=>k.using({kind:PLAIN},()=>{
     put(k,of('b',()=>body(false),[LOW,HIGH],.62),()=>'#d9bb85')
-    put(k,of('n',()=>head(false,true),[[47,5.8,-5.2],[59,21,5.2]],.21),([x,y,z])=>{const w=Math.abs(z);if(x>55.9&&w<.95&&y<12.9)return '#8b9a9c';if(y>17.8&&y<18.35&&x>53.5)return '#d2b16a';const cloth=x<54.5&&(x<52.9||w>2.05||y>18.1)||y<12.6&&w>1.1;if(y<11&&w<1.2||y<9.4)return '#d2b27d';return cloth?stripes(y,x)?'#8b9a9c':'#d6bd85':x>55.1&&Math.abs(y-16.6)<.22&&Math.abs(w-1)<.5?Math.abs(w-1)<.2?'#2d2622':'#eee6d4':'#bf8a68'})
+    put(k,of('n',()=>fresh(true),[[46.5,5.8,-5.2],[59,21,5.2]],.17,.985),([x,y,z])=>{const w=Math.abs(z);if(x>55.3&&w<.95&&y<13.6&&y<13.1+(x-56)*.6)return '#4a6478';if(y>18.5&&w<.7&&nemes(x,y,z)>.09)return '#c9a04a';if(y>17.9&&y<18.55&&x>54)return '#c9a04a';const cloth=nemes(x,y,z)<.09;if(y<11&&w<1.2||y<9.4)return '#d2b27d';return cloth?stripes(y,x)?'#4f6f8c':'#d6bd85':'#b5775a'})
+    for(const [n,ink,...q] of [['e1','#2b2420',.02,.62,.3],['e2','#efe8d8',.05,.5,.2],['e3','#2b2420',.11,.5,.3,.15]])put(k,of(n,()=>eyes(...q),[[54.6,15.9,-1.8],[56.9,17,1.8]],.05,.93),()=>ink)
   })))
   during(TODAY,()=>story(k,name,['The soft layers of the body have crumbled, the hard rock of the head has kept its face. The nose was knocked off with chisels long before Napoleon: a writer of the 15th century blames a zealot of 1378. The flanks and paws carry casing stones from pharaonic times to 1998. The size is measured, the form follows photographs.','Die weichen Schichten des Körpers sind zerfallen, der harte Fels des Kopfes hat sein Gesicht bewahrt. Die Nase wurde lange vor Napoleon mit Meißeln abgeschlagen: Ein Autor des 15. Jahrhunderts nennt einen Eiferer im Jahr 1378. Flanken und Tatzen tragen Steine aus der Pharaonenzeit bis 1998. Die Größe ist gemessen, die Form folgt Fotos.'],()=>{
     k.using({kind:ROCK},()=>{put(k,of('bw',()=>body(true),[LOW,HIGH],.55),([x,y,z])=>y<4.4||x>60?'#cdb58a':beds(x,y)>.15?'#c9ab78':'#b7965f')
