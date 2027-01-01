@@ -43,6 +43,7 @@ export const moments={marathon:4,cannae:6,hastings:5,agincourt:4,salamis:4,ecnom
   jena:6,eylau:6,friedland:8,aspern:6,lissa:3,pirano:3,salamanca:4,guerriere:4,borodino:8,erie:5,vitoria:5,leipzig:8,buceo:5,plattsburgh:6,ligny:8,navarino:3,eckernforde:6,hamptonroads:13,shiloh:3,chancellorsville:5,gettysburg:11,chickamauga:7,
   lissa1866:3,gravelotte:9,falklands:4,jutland:10,riverplate:3,bismarck:10,midway:5,omaha:4}
 // Battles whose fleets sail on the map of ships in motion, with the moment there.
-export const voyages={quiberon:'#fleets?war=fleets&moment=17',bismarck:'#fleets?war=bismarck'}
+export const voyages={armada:'#fleets?war=armadafleet&moment=6',quiberon:'#fleets?war=fleets&moment=17',nile:'#fleets?war=nilefleet&moment=7',finisterre:'#fleets?war=trafalgarfleets&moment=5',trafalgar:'#fleets?war=trafalgarfleets&moment=8',
+  tsushima:'#fleets?war=tsushimafleets&moment=8',coronel:'#fleets?war=speefleets&moment=6',falklands:'#fleets?war=speefleets&moment=9',midway:'#fleets?war=carriers1941&moment=9',bismarck:'#fleets?war=bismarck'}
 // Memorials on the battlefield that stand in the museum of castles, by the id there.
 export const memorials={leipzig:['voelkerschlachtdenkmal',['The memorial in 3D','Das Völkerschlachtdenkmal in 3D']]}
