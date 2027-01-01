@@ -188,12 +188,13 @@ export const nook=`uniform sampler2D nooks;uniform vec4 nookAt;
     vec2 uv=at.xz/nookAt.xy*.5+.5;
     vec4 n=texture2D(nooks,uv);
     float under=clamp((n.g/max(n.r,.01)-at.y)/8.5,0.,1.);
-    return 1.-nookAt.z*(.78*smoothstep(.04,.72,n.r)*under*(.45+.55*under)+.16*n.b*under);
+    return 1.-nookAt.z*(.66*smoothstep(.12,.95,n.r)*under*(.45+.55*under)+.16*n.b*under);
   }
 `
 export const inNook=at=>`#include <aomap_fragment>
   {float open_=nook(${at});reflectedLight.indirectDiffuse*=open_;reflectedLight.directDiffuse*=.62+.38*open_;}`
-/** Works the nooks out of the buildings. x1 and z1 are half the sides of the ground, step the metres of a cell. set() takes {x, z, ux, uz, l, w, top}. */
+/** Works the nooks out of the buildings. x1 and z1 are half the sides of the ground, step the metres of a cell. set() takes {x, z, ux, uz, l, w, top} and share,
+    how much of this rectangle is built on. */
 export function nooksOf(uniforms,{x1,z1,step=4}){
   const nx=Math.ceil(2*x1/step),nz=Math.ceil(2*z1/step),data=new Uint16Array(nx*nz*4),texture=new T.DataTexture(data,nx,nz,T.RGBAFormat,T.HalfFloatType)
   texture.minFilter=texture.magFilter=T.LinearFilter
@@ -213,10 +214,10 @@ export function nooksOf(uniforms,{x1,z1,step=4}){
   }
   return {set(bodies){
     const full=new Float32Array(nx*nz),high=new Float32Array(nx*nz)
-    for(const {x,z,ux,uz,l,w,top} of bodies){
+    for(const {x,z,ux,uz,l,w,top,share=1} of bodies){
       const a=(Math.abs(ux)*l+Math.abs(uz)*w)/2,b=(Math.abs(uz)*l+Math.abs(ux)*w)/2
       for(let j=Math.max(0,Math.floor((z-b+z1)/step));j<=Math.min(nz-1,(z+b+z1)/step);j++)for(let i=Math.max(0,Math.floor((x-a+x1)/step));i<=Math.min(nx-1,(x+a+x1)/step);i++){
-        const u=(i+.5)*step-x1-x,v=(j+.5)*step-z1-z,p=Math.max(0,Math.min(1,(l/2-Math.abs(u*ux+v*uz))/step+.5))*Math.max(0,Math.min(1,(w/2-Math.abs(v*ux-u*uz))/step+.5)),n=j*nx+i
+        const u=(i+.5)*step-x1-x,v=(j+.5)*step-z1-z,p=Math.max(0,Math.min(1,(l/2-Math.abs(u*ux+v*uz))/step+.5))*Math.max(0,Math.min(1,(w/2-Math.abs(v*ux-u*uz))/step+.5))*share,n=j*nx+i
         if(p>full[n]){full[n]=p;high[n]=p*top}
       }
     }

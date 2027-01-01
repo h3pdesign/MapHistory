@@ -1249,7 +1249,7 @@ function scene({city,items,town,buffer,host,names,year,show,from,stand,turned}){
       return {...q,make,far:make(0)}
     })
     woods.set([...squares.values()].flatMap(q=>q.trees))
-    nooks.set([...list.map(h=>({...h,top:land.at(h.x,h.z)+h.h})),...built.filter(i=>i.model.height>4&&i.more.shade!==false).flatMap(i=>i.parts.map(p=>({...frame(p.ring),top:i.base+Math.min(14,i.model.height*.6)})))])
+    nooks.set([...list.map(h=>({...h,top:land.at(h.x,h.z)+h.h})),...built.filter(i=>i.model.height>4&&i.more.shade!==false).flatMap(i=>i.parts.map(p=>{const f=frame(p.ring),area=[p.ring,...p.holes||[]].reduce((sum,ring,n)=>sum+(n?-1:1)*Math.abs(ring.reduce((a,[x,z],k)=>{const [u,v]=ring[(k+1)%ring.length];return a+(x*v-u*z)/2},0)),0);return {...f,top:i.base+Math.min(14,i.model.height*.6),share:Math.max(0,Math.min(1,area/(f.l*f.w||1)))}}))])
     pave(mesh.apron)
     const position=shape.attributes.position
     for(let i=0;i<position.count;i++){
