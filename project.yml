@@ -166,6 +166,7 @@ targets:
         INFOPLIST_KEY_CFBundleDisplayName: Orbiseum
         INFOPLIST_KEY_ITSAppUsesNonExemptEncryption: NO
         INFOPLIST_KEY_LSApplicationCategoryType: public.app-category.education
+        INFOPLIST_KEY_NSLocationWhenInUseUsageDescription: Orbiseum shows castles, battlefields and old sites around you. Your location is not stored.
         MARKETING_VERSION: 1.0.1
         CURRENT_PROJECT_VERSION: 30
         SWIFT_VERSION: 6.0
@@ -226,6 +227,7 @@ targets:
         INFOPLIST_KEY_CFBundleDisplayName: Orbiseum
         INFOPLIST_KEY_ITSAppUsesNonExemptEncryption: NO
         INFOPLIST_KEY_LSApplicationCategoryType: public.app-category.education
+        INFOPLIST_KEY_NSLocationWhenInUseUsageDescription: Orbiseum shows castles, battlefields and old sites around you. Your location is not stored.
         MARKETING_VERSION: 1.0.1
         CURRENT_PROJECT_VERSION: 30
         SWIFT_VERSION: 6.0
@@ -237,8 +239,17 @@ targets:
     deploymentTarget: '11.0'
     sources:
       - Watch
+      - iOS/Location
       - path: public/history/events.sqlite
         buildPhase: resources
+    postBuildScripts:
+      - name: Bundle places near me
+        basedOnDependencyAnalysis: false
+        script: |
+          set -eu
+          export PATH="/opt/homebrew/bin:/usr/local/bin:$PATH"
+          cd "$SRCROOT"
+          node scripts/near.mjs "$TARGET_BUILD_DIR/$UNLOCALIZED_RESOURCES_FOLDER_PATH/Near"
     settings:
       base:
         PRODUCT_BUNDLE_IDENTIFIER: de.h3pdesign.MapHistory.watchkitapp
@@ -252,6 +263,7 @@ targets:
         INFOPLIST_KEY_CFBundleDisplayName: Orbiseum
         INFOPLIST_KEY_ITSAppUsesNonExemptEncryption: NO
         INFOPLIST_KEY_LSApplicationCategoryType: public.app-category.education
+        INFOPLIST_KEY_NSLocationWhenInUseUsageDescription: Orbiseum shows castles, battlefields and old sites around you. Your location is not stored.
         MARKETING_VERSION: 1.0.1
         CURRENT_PROJECT_VERSION: 30
         SWIFT_VERSION: 6.0

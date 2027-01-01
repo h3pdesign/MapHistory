@@ -1,6 +1,6 @@
 import {welcome} from './welcome.js'
 import {storeControls} from './appSettings.js'
-import {createElement,ArrowRight,MessageSquarePlus,MessageSquareWarning,Search} from 'lucide'
+import {createElement,ArrowRight,LocateFixed,MessageSquarePlus,MessageSquareWarning,Search} from 'lucide'
 import {language,onLanguage,languageButton} from './i18n.js'
 import {lookCards} from './looks.js'
 import {musicButton} from './musicSwitch.js'
@@ -229,6 +229,7 @@ export function createStart(go){
         <div class="about">${kicker?`<div class="kicker">${kicker}</div>`:''}${title(section)}${lead?`<p class="question">${lead}</p>`:''}<p>${text}</p>
         <ul>${rows.map(([text,to])=>`<li><a href="${address(id,to)}">${text}</a></li>`).join('')}</ul></div></section>`
     }
+    const nearby=`<a class="nearby" href="${links.near}">${createElement(LocateFixed).outerHTML}<span><strong>${t('History near you','Geschichte in Ihrer Nähe')}</strong> ${t('Castles, battlefields and old stones around the place where you stand','Burgen, Schlachtfelder und alte Steine rund um Ihren Standort')}</span>${createElement(ArrowRight).outerHTML}</a>`
     const moon=`<section class="feature moon"><a class="cover" href="${links.moon}">${picture(flights[flight][0])}<span></span></a>
       <div class="about">${title({name:t('Fly to the Moon','Zum Mond fliegen'),to:links.moon})}
         <p>${t('The places where people and machines landed on the Moon, and the flights there in 3D. With the first satellites and the Mercury programme.','Die Orte, an denen Menschen und Maschinen auf dem Mond landeten, und die Flüge dorthin in 3D. Mit den ersten Satelliten und dem Mercury-Programm.')}</p>
@@ -376,7 +377,7 @@ export function createStart(go){
         ${all.map(([,,section],i)=>`<div role="tabpanel" id="${id}Group${i}" aria-labelledby="${id}Tab${i}"${i===open?'':' hidden'}>${section}</div>`).join('')}</div>`
     }
     const [first,...others]=all.filter(s=>s.tabs).map(wide)
-    q('.sectionCards').innerHTML=news+'<section class="today"></section><section class="dayQuiz"></section>'+houses+'<section class="studio"></section>'+walking+first+castles+fleets
+    q('.sectionCards').innerHTML=news+'<section class="today"></section>'+nearby+'<section class="dayQuiz"></section>'+houses+'<section class="studio"></section>'+walking+first+castles+fleets
       +tabbed('learn',t('Stories and lessons','Geschichten und Unterricht'),[[t('Guided stories','Geführte Geschichten'),'#a3402f',told],[t('Lessons for schools','Unterricht für Schulen'),'#2a6099',taught]])
       +tabbed('sights',t('Cities, machines and experiments','Städte, Maschinen und Experimente'),[[t('Cities','Städte'),'#a3402f',cities3d],[t('Machines at work','Maschinen in Bewegung'),'#1a6c80',engines],[t('Open lab','Offenes Labor'),'#64509c',openLab],[t('Early computers','Frühe Computer'),'#8f5b10',computers]])
       +others[0]+moon+models

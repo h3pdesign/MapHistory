@@ -18,6 +18,7 @@
 		0F6DC0E0833ED2BAF89CA1DD /* CountryTV.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0417142A5706EC2DBD74DA88 /* CountryTV.swift */; };
 		0FE2E2B604741C6FAC211759 /* CityScene.swift in Sources */ = {isa = PBXBuildFile; fileRef = 01821A87ADE1FBBC685C3BBD /* CityScene.swift */; };
 		10E754FB7F29FE575F6FEDEF /* MapHistoryWatch.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8EDC55C7213DA4BECC3D8B05 /* MapHistoryWatch.swift */; };
+		1116781180971B4ACC39511A /* InfoPlist.strings in Resources */ = {isa = PBXBuildFile; fileRef = D65BC32FBDD2C5210E4FFAD7 /* InfoPlist.strings */; };
 		12CDB260567AA979E7A771A0 /* SpatialExhibits.swift in Sources */ = {isa = PBXBuildFile; fileRef = D785F1E10765CE55A4EA0C34 /* SpatialExhibits.swift */; };
 		135588598E4385DC7EF7B5BA /* AviationTV.swift in Sources */ = {isa = PBXBuildFile; fileRef = 162CA1D4D0527D40F33A2E43 /* AviationTV.swift */; };
 		14004980671780D63E8E03EA /* MapHistoryMobile.swift in Sources */ = {isa = PBXBuildFile; fileRef = 01A8FE8B4BB14298B8D0D94D /* MapHistoryMobile.swift */; };
@@ -86,6 +87,7 @@
 		8CC27D65EF151ECB81EC4423 /* ChemistryTV.swift in Sources */ = {isa = PBXBuildFile; fileRef = 63F5C8EBD188A7AB23DFE04B /* ChemistryTV.swift */; };
 		8D0DE14A33581A1B4CD13A0E /* CastleRegion.swift in Sources */ = {isa = PBXBuildFile; fileRef = CAB63D09EB74449B70A7E78B /* CastleRegion.swift */; };
 		8D98EA8B867D253451223566 /* Collections.swift in Sources */ = {isa = PBXBuildFile; fileRef = E110BFF204C35B8073C07433 /* Collections.swift */; };
+		8ECFE94866F9098EEF630013 /* InfoPlist.strings in Resources */ = {isa = PBXBuildFile; fileRef = D65BC32FBDD2C5210E4FFAD7 /* InfoPlist.strings */; };
 		8F0CD6385AECD9EC76D9D040 /* SVGPath.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4914EEB424B89BB65DE87F52 /* SVGPath.swift */; };
 		8F4A8013DDB5CE8326F3BAEF /* NapoleonTV.swift in Sources */ = {isa = PBXBuildFile; fileRef = 89EC62D3D8CF1A352C61B9C5 /* NapoleonTV.swift */; };
 		90562357E02B23CDA966F1F2 /* Moon.metal in Sources */ = {isa = PBXBuildFile; fileRef = 535FA54C0AD2E19AEC7D6434 /* Moon.metal */; };
@@ -115,12 +117,14 @@
 		AF88987DDF9FC85B285C83A8 /* ScienceTV.swift in Sources */ = {isa = PBXBuildFile; fileRef = F118D1914B4279BB0E65BA86 /* ScienceTV.swift */; };
 		B07D13E9ACF0A73BDD0F2855 /* HallsTV.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7658BCEFB4DA6189B6EC30CD /* HallsTV.swift */; };
 		B1242398A03F8642C73DFCDB /* ProMacTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 09DA511DC6816B59FC31B82A /* ProMacTests.swift */; };
+		B482958115342D3867932C37 /* InfoPlist.strings in Resources */ = {isa = PBXBuildFile; fileRef = D65BC32FBDD2C5210E4FFAD7 /* InfoPlist.strings */; };
 		B68F9D4C74A2617449B275CB /* EaselPicture.swift in Sources */ = {isa = PBXBuildFile; fileRef = EBE9B1C677A90FCF8CE54890 /* EaselPicture.swift */; };
 		B74609FB085AC3A81C3F7A9D /* DepthTV.swift in Sources */ = {isa = PBXBuildFile; fileRef = 34C91EAB459708A455C26C51 /* DepthTV.swift */; };
 		B7C9ED527AC454F92C171124 /* ProStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = 38F81FB07B51435F97CDCA17 /* ProStore.swift */; };
 		BDD3817541A7155E2E8C7D8C /* RemoteTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = D6497B378C4F94B49CE37917 /* RemoteTests.swift */; };
 		BE0D9F708D106B40A80AFEA9 /* MotorSound.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6182E296092B8C9DCBC85713 /* MotorSound.swift */; };
 		BFA527468A83382042E8D87D /* MapHistoryTV.swift in Sources */ = {isa = PBXBuildFile; fileRef = D943E6F203C95809FDCE04E8 /* MapHistoryTV.swift */; };
+		C09015BF6412649AD44DBDE3 /* NearMap.swift in Sources */ = {isa = PBXBuildFile; fileRef = B37B21BC5A2B4320366579F4 /* NearMap.swift */; };
 		C205F15E753C21A3AE935E8E /* ProTV.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0DEFF8EEDBD84D6BEBC217A7 /* ProTV.swift */; };
 		C6DD1AE33CB9923A0A7C3A79 /* WarsTV.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7D80EE17B05E1BCF22483966 /* WarsTV.swift */; };
 		C7311D2F79FC47ED76DAE259 /* sharpe1847.webp in Resources */ = {isa = PBXBuildFile; fileRef = 1FE52F5F06E1A92C361226F9 /* sharpe1847.webp */; };
@@ -130,6 +134,8 @@
 		CBA1A6BDC04DE9EEF33E67A8 /* Theme.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3A50D46587A230C19B58B10A /* Theme.swift */; };
 		CDEC66132FC630BC513077BC /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 2EB47FA2C4FEA055FA6991FF /* Assets.xcassets */; };
 		D31681194B7521FFF60F3543 /* CityPlan.swift in Sources */ = {isa = PBXBuildFile; fileRef = 663AF9AD212B663F3E561E45 /* CityPlan.swift */; };
+		D3C802799DE69686EEC89D46 /* Locator.swift in Sources */ = {isa = PBXBuildFile; fileRef = B5FB32B4A069465A9345373B /* Locator.swift */; };
+		D3D92115C4206E31AE3693B9 /* Locator.swift in Sources */ = {isa = PBXBuildFile; fileRef = B5FB32B4A069465A9345373B /* Locator.swift */; };
 		D43B9FB237D14804409C774A /* WorkbenchTV.swift in Sources */ = {isa = PBXBuildFile; fileRef = 452E51821870AF6E8DE6EFE4 /* WorkbenchTV.swift */; };
 		D63549278ED57D380AFDB942 /* FieldView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8A6A948171B02290FE562D2E /* FieldView.swift */; };
 		D6EBC2607E936D024654D8E5 /* expeditions.sqlite in Resources */ = {isa = PBXBuildFile; fileRef = A70C49BED8CD27D970DF718C /* expeditions.sqlite */; };
@@ -140,6 +146,8 @@
 		E2F2828FE376C50301AFFE59 /* ShipStand.swift in Sources */ = {isa = PBXBuildFile; fileRef = 75A7E2D47715B3D14965D929 /* ShipStand.swift */; };
 		E591A464D3B5225B9FAC79B4 /* MapHistory.swift in Sources */ = {isa = PBXBuildFile; fileRef = A272BEC276DCA570433A3A23 /* MapHistory.swift */; };
 		E592B472FC4C52DC08221454 /* WritersTV.swift in Sources */ = {isa = PBXBuildFile; fileRef = A894FE5E1F7B5EFA50151ED2 /* WritersTV.swift */; };
+		E64ED694E5CC881DFC511DDB /* NearMe.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7DCFA3B0A5BA3FC2A102858F /* NearMe.swift */; };
+		E82C341AB04279185CDC4B0A /* NearMap.swift in Sources */ = {isa = PBXBuildFile; fileRef = B37B21BC5A2B4320366579F4 /* NearMap.swift */; };
 		EB13B4BE85C83F1C2D7C3D45 /* PrivacyInfo.xcprivacy in Resources */ = {isa = PBXBuildFile; fileRef = 148F0E491421344BF3DF5DB4 /* PrivacyInfo.xcprivacy */; };
 		EB8B0F0BD22391F7AFEF1AD6 /* ShipDetailTV.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7A3A82E66AEC30EDA5CA6892 /* ShipDetailTV.swift */; };
 		ED5859D4246190E6F4410BBE /* TerrainModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = BC1E1E0718D7ED072DD24A09 /* TerrainModel.swift */; };
@@ -153,6 +161,7 @@
 		F9D942CBD9C6B379C57D9F27 /* SlaveTradeTV.swift in Sources */ = {isa = PBXBuildFile; fileRef = DBF3F7C47D23064D8B3EDD0D /* SlaveTradeTV.swift */; };
 		F9DE1573907AB5C8CB559C95 /* Sea.metal in Sources */ = {isa = PBXBuildFile; fileRef = 02375844435AA22A63775432 /* Sea.metal */; };
 		FA1D7874157153C143BD4D1B /* BattleTV.swift in Sources */ = {isa = PBXBuildFile; fileRef = E8DD84B3CF5DBB7C4ABAFE18 /* BattleTV.swift */; };
+		FA46105B132F78FB940F1954 /* Locator.swift in Sources */ = {isa = PBXBuildFile; fileRef = B5FB32B4A069465A9345373B /* Locator.swift */; };
 		FACBE7737FB9BE39C5B3A7F7 /* EngineRunner.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7BDD99F56A977EE77E45ACFD /* EngineRunner.swift */; };
 		FCAE3BC5D7776E8D1D49832F /* FamilyTV.swift in Sources */ = {isa = PBXBuildFile; fileRef = B9755489B6D482D71ECDE962 /* FamilyTV.swift */; };
 		FCC1338724ABD5175B49B7F6 /* AtlasTV.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8CB2B8F1F95BD1C831868D93 /* AtlasTV.swift */; };
@@ -221,6 +230,7 @@
 		01821A87ADE1FBBC685C3BBD /* CityScene.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CityScene.swift; sourceTree = "<group>"; };
 		01A8FE8B4BB14298B8D0D94D /* MapHistoryMobile.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MapHistoryMobile.swift; sourceTree = "<group>"; };
 		02375844435AA22A63775432 /* Sea.metal */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.metal; path = Sea.metal; sourceTree = "<group>"; };
+		0261F268398A74B5FAD8AFE2 /* en */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = en; path = en.lproj/InfoPlist.strings; sourceTree = "<group>"; };
 		032374E566C6058ADDAEBDC9 /* AtlasModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AtlasModel.swift; sourceTree = "<group>"; };
 		0417142A5706EC2DBD74DA88 /* CountryTV.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CountryTV.swift; sourceTree = "<group>"; };
 		046F9E1B0301E24C41C362B2 /* AstronomersTV.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AstronomersTV.swift; sourceTree = "<group>"; };
@@ -286,6 +296,7 @@
 		7BDD99F56A977EE77E45ACFD /* EngineRunner.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = EngineRunner.swift; sourceTree = "<group>"; };
 		7D80EE17B05E1BCF22483966 /* WarsTV.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WarsTV.swift; sourceTree = "<group>"; };
 		7DCB18398A2CF48A80ACC010 /* GlobeRelief.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GlobeRelief.swift; sourceTree = "<group>"; };
+		7DCFA3B0A5BA3FC2A102858F /* NearMe.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NearMe.swift; sourceTree = "<group>"; };
 		80631FB29E16128A028F46ED /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
 		81AFD4FFA30E7ED92AAA858A /* ProTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ProTests.swift; sourceTree = "<group>"; };
 		853713F3CCA1F200CD7580F1 /* HeritageTV.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HeritageTV.swift; sourceTree = "<group>"; };
@@ -306,6 +317,7 @@
 		9C3671237C1574AF6FF9AEC1 /* PrivacyInfo.xcprivacy */ = {isa = PBXFileReference; path = PrivacyInfo.xcprivacy; sourceTree = "<group>"; };
 		9C994C7E5F608736DA34AB94 /* LineageTV.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LineageTV.swift; sourceTree = "<group>"; };
 		9F1C5BAF5CC8F32D3B382C9F /* CityView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CityView.swift; sourceTree = "<group>"; };
+		9F62A76D78EA487282A96A3A /* de */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = de; path = de.lproj/InfoPlist.strings; sourceTree = "<group>"; };
 		9FDAAA8AA292E65E8C7AFD26 /* PrivacyInfo.xcprivacy */ = {isa = PBXFileReference; path = PrivacyInfo.xcprivacy; sourceTree = "<group>"; };
 		A272BEC276DCA570433A3A23 /* MapHistory.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MapHistory.swift; sourceTree = "<group>"; };
 		A52CA0A579A4D03DFDF3059F /* GunSound.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GunSound.swift; sourceTree = "<group>"; };
@@ -320,6 +332,8 @@
 		B20E4735952E32E2DCB7F7CB /* InventionsTV.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = InventionsTV.swift; sourceTree = "<group>"; };
 		B32B30C42DC5C2768BD861C3 /* FamilyTrees.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FamilyTrees.swift; sourceTree = "<group>"; };
 		B332C9E058E8BF495553EED6 /* Studio.metal */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.metal; path = Studio.metal; sourceTree = "<group>"; };
+		B37B21BC5A2B4320366579F4 /* NearMap.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NearMap.swift; sourceTree = "<group>"; };
+		B5FB32B4A069465A9345373B /* Locator.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Locator.swift; sourceTree = "<group>"; };
 		B65C50478F04C487B1B3C4A8 /* Castle.metal */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.metal; path = Castle.metal; sourceTree = "<group>"; };
 		B6AB79D0B9AE5ABFD22490E5 /* MapHistoryWatch.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = MapHistoryWatch.app; sourceTree = BUILT_PRODUCTS_DIR; };
 		B6F6229589B3B66A10D92024 /* MapHistoryVision.app */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = wrapper.application; path = MapHistoryVision.app; sourceTree = BUILT_PRODUCTS_DIR; };
@@ -396,10 +410,12 @@
 			children = (
 				2EB47FA2C4FEA055FA6991FF /* Assets.xcassets */,
 				01A8FE8B4BB14298B8D0D94D /* MapHistoryMobile.swift */,
+				B37B21BC5A2B4320366579F4 /* NearMap.swift */,
 				9C3671237C1574AF6FF9AEC1 /* PrivacyInfo.xcprivacy */,
 				0EBF3FB607A04F1F6C630C23 /* ProScreen.swift */,
 				D785F1E10765CE55A4EA0C34 /* SpatialExhibits.swift */,
 				269E86BE21297116C4284AB1 /* Vision.xcassets */,
+				CFE4D714A8CFB69273730B0F /* Location */,
 			);
 			path = iOS;
 			sourceTree = "<group>";
@@ -433,6 +449,7 @@
 			children = (
 				44A5AA7827FF572F9AA83618 /* Assets.xcassets */,
 				8EDC55C7213DA4BECC3D8B05 /* MapHistoryWatch.swift */,
+				7DCFA3B0A5BA3FC2A102858F /* NearMe.swift */,
 				9FDAAA8AA292E65E8C7AFD26 /* PrivacyInfo.xcprivacy */,
 			);
 			path = Watch;
@@ -612,6 +629,15 @@
 			path = iOS/Widget;
 			sourceTree = "<group>";
 		};
+		CFE4D714A8CFB69273730B0F /* Location */ = {
+			isa = PBXGroup;
+			children = (
+				B5FB32B4A069465A9345373B /* Locator.swift */,
+				D65BC32FBDD2C5210E4FFAD7 /* InfoPlist.strings */,
+			);
+			path = Location;
+			sourceTree = "<group>";
+		};
 /* End PBXGroup section */
 
 /* Begin PBXNativeTarget section */
@@ -677,6 +703,7 @@
 			buildPhases = (
 				6B9289986B23B8484492F721 /* Sources */,
 				A43570A9A14EC261ABEFB666 /* Resources */,
+				20882649F49C2ECC610B86E0 /* Bundle places near me */,
 			);
 			buildRules = (
 			);
@@ -815,6 +842,7 @@
 			hasScannedForEncodings = 0;
 			knownRegions = (
 				Base,
+				de,
 				en,
 			);
 			mainGroup = 01FDA070393249EAEB757799;
@@ -842,6 +870,7 @@
 			buildActionMask = 2147483647;
 			files = (
 				CDEC66132FC630BC513077BC /* Assets.xcassets in Resources */,
+				B482958115342D3867932C37 /* InfoPlist.strings in Resources */,
 				50265D76601C0D66F95A328E /* PrivacyInfo.xcprivacy in Resources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
@@ -870,6 +899,7 @@
 			buildActionMask = 2147483647;
 			files = (
 				4204CAD19039166A4A634466 /* Assets.xcassets in Resources */,
+				1116781180971B4ACC39511A /* InfoPlist.strings in Resources */,
 				340FBA6645361AD66BF3F04A /* PrivacyInfo.xcprivacy in Resources */,
 				93208397AC2B5F26B2660EEC /* Vision.xcassets in Resources */,
 			);
@@ -888,6 +918,7 @@
 			buildActionMask = 2147483647;
 			files = (
 				25788068445134C5888FE6CE /* Assets.xcassets in Resources */,
+				8ECFE94866F9098EEF630013 /* InfoPlist.strings in Resources */,
 				32C92CC2BB10F7BCA29A3261 /* PrivacyInfo.xcprivacy in Resources */,
 				0D76D39EC1FE779AC780987C /* events.sqlite in Resources */,
 			);
@@ -913,6 +944,25 @@
 /* End PBXResourcesBuildPhase section */
 
 /* Begin PBXShellScriptBuildPhase section */
+		20882649F49C2ECC610B86E0 /* Bundle places near me */ = {
+			isa = PBXShellScriptBuildPhase;
+			alwaysOutOfDate = 1;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			inputFileListPaths = (
+			);
+			inputPaths = (
+			);
+			name = "Bundle places near me";
+			outputFileListPaths = (
+			);
+			outputPaths = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+			shellPath = /bin/sh;
+			shellScript = "set -eu\nexport PATH=\"/opt/homebrew/bin:/usr/local/bin:$PATH\"\ncd \"$SRCROOT\"\nnode scripts/near.mjs \"$TARGET_BUILD_DIR/$UNLOCALIZED_RESOURCES_FOLDER_PATH/Near\"\n";
+		};
 		228B7843CCB4C643EE7468B5 /* Bundle MapHistory viewer */ = {
 			isa = PBXShellScriptBuildPhase;
 			alwaysOutOfDate = 1;
@@ -1020,7 +1070,9 @@
 			buildActionMask = 2147483647;
 			files = (
 				9E6B69D7FE1FE5C71285DA96 /* CollectionStore.swift in Sources */,
+				D3D92115C4206E31AE3693B9 /* Locator.swift in Sources */,
 				9F8AD9244DD161A9ACA3EAFA /* MapHistoryMobile.swift in Sources */,
+				E82C341AB04279185CDC4B0A /* NearMap.swift in Sources */,
 				F4EEA59CBD8B381F6B8DC1F2 /* ProScreen.swift in Sources */,
 				F0BEAF2A0F17A27003C8BC1B /* ProStore.swift in Sources */,
 				12CDB260567AA979E7A771A0 /* SpatialExhibits.swift in Sources */,
@@ -1043,7 +1095,9 @@
 			buildActionMask = 2147483647;
 			files = (
 				9EF7ED836A8B0172C2E18696 /* CollectionStore.swift in Sources */,
+				FA46105B132F78FB940F1954 /* Locator.swift in Sources */,
 				14004980671780D63E8E03EA /* MapHistoryMobile.swift in Sources */,
+				C09015BF6412649AD44DBDE3 /* NearMap.swift in Sources */,
 				466ED83E8BEA50AD9A81EA9A /* ProScreen.swift in Sources */,
 				F1E529CACA9118B25D4251D4 /* ProStore.swift in Sources */,
 				8206957BA706F1F237318A15 /* SpatialExhibits.swift in Sources */,
@@ -1182,7 +1236,9 @@
 			isa = PBXSourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				D3C802799DE69686EEC89D46 /* Locator.swift in Sources */,
 				10E754FB7F29FE575F6FEDEF /* MapHistoryWatch.swift in Sources */,
+				E64ED694E5CC881DFC511DDB /* NearMe.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -1227,6 +1283,18 @@
 		};
 /* End PBXTargetDependency section */
 
+/* Begin PBXVariantGroup section */
+		D65BC32FBDD2C5210E4FFAD7 /* InfoPlist.strings */ = {
+			isa = PBXVariantGroup;
+			children = (
+				9F62A76D78EA487282A96A3A /* de */,
+				0261F268398A74B5FAD8AFE2 /* en */,
+			);
+			name = InfoPlist.strings;
+			sourceTree = "<group>";
+		};
+/* End PBXVariantGroup section */
+
 /* Begin XCBuildConfiguration section */
 		121A0B478378CC9128A1B130 /* Release */ = {
 			isa = XCBuildConfiguration;
@@ -1243,6 +1311,7 @@
 				INFOPLIST_KEY_CFBundleDisplayName = Orbiseum;
 				INFOPLIST_KEY_ITSAppUsesNonExemptEncryption = NO;
 				INFOPLIST_KEY_LSApplicationCategoryType = "public.app-category.education";
+				INFOPLIST_KEY_NSLocationWhenInUseUsageDescription = "Orbiseum shows castles, battlefields and old sites around you. Your location is not stored.";
 				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
 				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
 				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPad = "UIInterfaceOrientationPortrait UIInterfaceOrientationPortraitUpsideDown UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
@@ -1275,6 +1344,7 @@
 				INFOPLIST_KEY_CFBundleDisplayName = Orbiseum;
 				INFOPLIST_KEY_ITSAppUsesNonExemptEncryption = NO;
 				INFOPLIST_KEY_LSApplicationCategoryType = "public.app-category.education";
+				INFOPLIST_KEY_NSLocationWhenInUseUsageDescription = "Orbiseum shows castles, battlefields and old sites around you. Your location is not stored.";
 				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
 				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
 				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPad = "UIInterfaceOrientationPortrait UIInterfaceOrientationPortraitUpsideDown UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
@@ -1349,6 +1419,7 @@
 				INFOPLIST_KEY_CFBundleDisplayName = Orbiseum;
 				INFOPLIST_KEY_ITSAppUsesNonExemptEncryption = NO;
 				INFOPLIST_KEY_LSApplicationCategoryType = "public.app-category.education";
+				INFOPLIST_KEY_NSLocationWhenInUseUsageDescription = "Orbiseum shows castles, battlefields and old sites around you. Your location is not stored.";
 				INFOPLIST_KEY_WKCompanionAppBundleIdentifier = de.h3pdesign.MapHistory;
 				INFOPLIST_KEY_WKRunsIndependentlyOfCompanionApp = YES;
 				MARKETING_VERSION = 1.0.1;
@@ -1548,6 +1619,7 @@
 				INFOPLIST_KEY_CFBundleDisplayName = Orbiseum;
 				INFOPLIST_KEY_ITSAppUsesNonExemptEncryption = NO;
 				INFOPLIST_KEY_LSApplicationCategoryType = "public.app-category.education";
+				INFOPLIST_KEY_NSLocationWhenInUseUsageDescription = "Orbiseum shows castles, battlefields and old sites around you. Your location is not stored.";
 				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
 				LD_RUNPATH_SEARCH_PATHS = (
 					"$(inherited)",
@@ -1576,6 +1648,7 @@
 				INFOPLIST_KEY_CFBundleDisplayName = Orbiseum;
 				INFOPLIST_KEY_ITSAppUsesNonExemptEncryption = NO;
 				INFOPLIST_KEY_LSApplicationCategoryType = "public.app-category.education";
+				INFOPLIST_KEY_NSLocationWhenInUseUsageDescription = "Orbiseum shows castles, battlefields and old sites around you. Your location is not stored.";
 				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
 				LD_RUNPATH_SEARCH_PATHS = (
 					"$(inherited)",
@@ -1746,6 +1819,7 @@
 				INFOPLIST_KEY_CFBundleDisplayName = Orbiseum;
 				INFOPLIST_KEY_ITSAppUsesNonExemptEncryption = NO;
 				INFOPLIST_KEY_LSApplicationCategoryType = "public.app-category.education";
+				INFOPLIST_KEY_NSLocationWhenInUseUsageDescription = "Orbiseum shows castles, battlefields and old sites around you. Your location is not stored.";
 				INFOPLIST_KEY_WKCompanionAppBundleIdentifier = de.h3pdesign.MapHistory;
 				INFOPLIST_KEY_WKRunsIndependentlyOfCompanionApp = YES;
 				MARKETING_VERSION = 1.0.1;

@@ -62,6 +62,9 @@ struct MapScreen: View {
                 }
             }
             #endif
+            .fullScreenCover(item: $session.nearMap) { map in
+                NearMapScreen(map: map, german: session.language == "de") { session.openPlace($0) }
+            }
             .sheet(isPresented: $session.showsPro) { ProScreen(german: session.language == "de") }
             .alert(session.language == "de" ? "Export nicht möglich" : "Export failed", isPresented: .constant(session.failure != nil)) {
                 Button("OK") { session.failure = nil }
@@ -252,7 +255,10 @@ final class MapSession: NSObject, WKURLSchemeHandler, WKScriptMessageHandler, WK
     var solid = false
     var edgeToEdge = false
     var failure: String?
+    /// The large map of "History near you" while it is open.
+    var nearMap: NearMap?
     private let collections = CollectionStore()
+    @ObservationIgnored private lazy var locator = Locator()
     weak var browser: WKWebView?
     /// The view that a widget asked for before the page existed.
     @ObservationIgnored var link: URL?
@@ -266,6 +272,7 @@ final class MapSession: NSObject, WKURLSchemeHandler, WKScriptMessageHandler, WK
     func open(_ url: URL) {
         guard url.scheme == "maphistory", url.host == "app", url.path == Self.home.path, url.fragment != nil else { return }
         showsPro = false
+        nearMap = nil
         if let browser { browser.load(URLRequest(url: url)) } else { link = url }
     }
 
@@ -273,6 +280,29 @@ final class MapSession: NSObject, WKURLSchemeHandler, WKScriptMessageHandler, WK
     func tellPro() {
         browser?.callAsyncJavaScript("window.setMapPro?.(on) ?? (window.mapHistoryPro = on)", arguments: ["on": ProStore.shared.hasPro],
                                      in: nil, in: .page, completionHandler: nil)
+    }
+
+    /// Answers the page "History near you", see src/whereabouts.js.
+    private func tellLocation() {
+        locator.onAnswer = { [weak self] state in
+            var words: [String: Any] = ["lon": 0, "lat": 0, "reason": state == .denied ? "denied" : "missing"]
+            if case let .found(longitude, latitude) = state { words = ["lon": longitude, "lat": latitude, "reason": ""] }
+            self?.browser?.callAsyncJavaScript("window.mapLocation?.(lon, lat, reason)", arguments: words, in: nil, in: .page, completionHandler: nil)
+        }
+        locator.ask()
+    }
+
+    /// Draws the map behind the places of that page, see src/appleMap.js. Without a connection the page keeps its plain circle.
+    private func tellMap(_ picture: NearPicture) {
+        Task {
+            let data = try? await picture.draw()
+            let address = data.map { "data:image/jpeg;base64," + $0.base64EncodedString() } ?? ""
+            browser?.callAsyncJavaScript("window.mapPicture?.(id, picture)", arguments: ["id": picture.id, "picture": address], in: nil, in: .page, completionHandler: nil)
+        }
+    }
+
+    func openPlace(_ link: String) {
+        browser?.callAsyncJavaScript("window.mapPlace?.(link)", arguments: ["link": link], in: nil, in: .page, completionHandler: nil)
     }
 
     func updateTopInset() {
@@ -356,6 +386,12 @@ final class MapSession: NSObject, WKURLSchemeHandler, WKScriptMessageHandler, WK
             solid = data["solid"] == "yes"
         } else if let value = data["fullscreen"] {
             isImmersive = value == "on"
+        } else if let value = data["location"] {
+            if value == "ask" { tellLocation() } else if let url = URL(string: UIApplication.openSettingsURLString) { UIApplication.shared.open(url) }
+        } else if let value = data["mapPicture"] {
+            if let picture = try? JSONDecoder().decode(NearPicture.self, from: Data(value.utf8)) { tellMap(picture) }
+        } else if let value = data["nearMap"] {
+            nearMap = try? JSONDecoder().decode(NearMap.self, from: Data(value.utf8))
         } else if data["ready"] != nil {
             isReady = true
         } else if data["pro"] == "show" {

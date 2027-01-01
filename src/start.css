@@ -57,6 +57,12 @@
 :is(#start,#art) h2 svg{margin-left:8px;vertical-align:-2px;width:17px;height:17px;color:var(--accent);transition:transform .15s}
 :is(#start,#art) h2 a:hover svg{transform:translateX(3px)}
 .sectionCards p{margin:6px 0 0;font-size:13.5px;line-height:1.5;color:var(--muted)}
+/* The way to the history around the person. */
+#start .nearby{grid-column:1/-1;display:flex;align-items:center;gap:13px;min-height:58px;box-sizing:border-box;padding:10px 20px;border:1px solid var(--line);border-radius:12px;background:var(--surface);color:var(--muted);font-size:13.5px;line-height:1.4;text-decoration:none}
+.nearby span{flex:1}
+.nearby strong{margin-right:6px;font-size:15px;font-weight:620;color:var(--text)}
+.nearby svg{flex:none;width:20px;height:20px;color:var(--accent)}
+.nearby:hover strong{color:var(--accent)}
 /* The front page of the day's newspaper beside a random discovery. */
 .today{display:grid;grid-template-columns:minmax(0,1fr) 270px}
 .today a{--shade:color-mix(in srgb,var(--tone),#fff var(--lift));color:var(--text);text-decoration:none}
