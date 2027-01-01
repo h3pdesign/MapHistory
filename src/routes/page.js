@@ -26,8 +26,8 @@ const named=(el,text)=>{el.title=text;el.setAttribute('aria-label',text);return 
 const kinds=[['castle',Castle,['Castles and palaces','Burgen und Schlösser']],['site',Pickaxe,['Historic sites','Historische Stätten']],['battle',Swords,['Battlefields','Schlachtfelder']],['event',History,['Towns with much history','Geschichtsreiche Städte']]]
 const mile=/-(US|GB)$/.test(globalThis.navigator?.language)
 const long=km=>Math.round(mile?km/1.609344:km).toLocaleString(language)+(mile?' mi':' km')
-const daysText=n=>n===1?t('1 day','1 Tag'):t(n+' days',n+' Tage')
-const stopsText=n=>n===1?t('1 stop','1 Ziel'):t(n+' stops',n+' Ziele')
+const daysText=n=>n===1?t('1 day','1 Tag'):t(`${n} days`,`${n} Tage`)
+const stopsText=n=>n===1?t('1 stop','1 Ziel'):t(`${n} stops`,`${n} Ziele`)
 const castle=new Map(castles3d.map(c=>[c.id,c]))
 const calm=()=>matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'
 const own=row=>row.folder===FAVOURITES&&!row.deleted&&row.link.startsWith(links.routes+'?stops=')
@@ -95,7 +95,7 @@ export function createRoutes(leave){
     field.oninput=async()=>{
       try{await ready()}catch{return failed()}
       const found=placesNamed(all,field.value)
-      picks.replaceChildren(...found.map(p=>make('li','',button('',()=>{picks.replaceChildren();field.value=of(p.name);chosen(p)},make('strong','',of(p.name)),make('small','',p.events?p.events.length===1?t('1 event','1 Ereignis'):t(p.events.length+' events',p.events.length+' Ereignisse'):of(p.note))))))
+      picks.replaceChildren(...found.map(p=>make('li','',button('',()=>{picks.replaceChildren();field.value=of(p.name);chosen(p)},make('strong','',of(p.name)),make('small','',p.events?p.events.length===1?t('1 event','1 Ereignis'):t(`${p.events.length} events`,`${p.events.length} Ereignisse`):of(p.note))))))
       if(!found.length&&field.value.trim().length>1)picks.append(make('li','none',t('No place of this name here. Try a larger town nearby.','Kein Ort dieses Namens. Versuchen Sie eine größere Stadt in der Nähe.')))
       if(!field.value.trim())chosen(null)
     }
@@ -161,7 +161,7 @@ export function createRoutes(leave){
     const been=visitedCastles(),saved=stored().filter(own).reverse()
     const card=r=>{
       const ids=r.days.flat(),mine=ids.filter(id=>been.has(id)).length,picture=Object.assign(new Image(),{src:locate('./'+r.picture),alt:'',loading:'lazy',decoding:'async'})
-      return make('li','',link('',links.routes+'?id='+r.id,picture,make('strong','',of(r.name)),make('small','',daysText(r.days.length)+' · '+stopsText(ids.length)+(mine?' · '+t(mine+' visited',mine+' besucht'):'')),make('span','',of(r.text))))
+      return make('li','',link('',links.routes+'?id='+r.id,picture,make('strong','',of(r.name)),make('small','',daysText(r.days.length)+' · '+stopsText(ids.length)+(mine?' · '+t(`${mine} visited`,`${mine} besucht`):'')),make('span','',of(r.text))))
     }
     const group=(title,list)=>make('section','',make('h3','',title),make('ul','roCards',list.map(card)))
     const hero=make('div','roHero',make('div','',make('h2','',t('Travel routes','Reiserouten')),make('p','',t('Journeys to castles and historic places, ready to follow or planned around the days you have.','Reisen zu Burgen und historischen Orten, fertig zum Nachfahren oder geplant für die Tage, die Sie haben.')),planner()))
@@ -195,7 +195,7 @@ export function createRoutes(leave){
     const face=p.picture?Object.assign(new Image(),{src:locate(p.picture),alt:'',loading:'lazy',decoding:'async'}):icon(shape)
     const row=make('li','',leg&&make('p','roLeg',t(`about ${long(lengthOf([leg]))}`,`etwa ${long(lengthOf([leg]))}`)),make('div','roStop',
       Object.assign(make('b','',number),{style:'background:'+colours[d]}),
-      link('roLine',to,make('span','face '+p.kind,face),make('span','what',make('strong','',name),make('small','',p.three&&icon(Box),p.events?t(p.events.length+' events',p.events.length+' Ereignisse'):of(p.note)),p.text&&make('span','roAbout',of(p.text))))))
+      link('roLine',to,make('span','face '+p.kind,face),make('span','what',make('strong','',name),make('small','',p.three&&icon(Box),p.events?t(`${p.events.length} events`,`${p.events.length} Ereignisse`):of(p.note)),p.text&&make('span','roAbout',of(p.text))))))
     const tools=make('div','roTools')
     if(three){
       const b=button('roBeen',()=>{
@@ -209,7 +209,7 @@ export function createRoutes(leave){
     tools.append(make('span','roMove',
       Object.assign(named(button('icon',()=>move(d,i,-1),icon(ArrowUp)),t('Earlier: ','Früher: ')+name),{disabled:first}),
       Object.assign(named(button('icon',()=>move(d,i,1),icon(ArrowDown)),t('Later: ','Später: ')+name),{disabled:last}),
-      named(button('icon',()=>{told=t(name+' removed.',name+' entfernt.');change(shown.days.map((day,n)=>n===d?day.filter(q=>q!==p):day))},icon(X)),t('Remove ','Entfernen: ')+name)))
+      named(button('icon',()=>{told=t(`${name} removed.`,`${name} entfernt.`);change(shown.days.map((day,n)=>n===d?day.filter(q=>q!==p):day))},icon(X)),t('Remove ','Entfernen: ')+name)))
     row.append(tools)
     row.dataset.word=word(p)
     return row
@@ -277,7 +277,7 @@ export function createRoutes(leave){
     status.setAttribute('role','status')
     let number=1
     page.replaceChildren(make('div','roHero small',make('div','',link('roBack',links.routes,icon(ArrowLeft),t('All routes','Alle Routen')),title,about&&make('p','',of(about.text)),
-        make('p','roFacts',daysText(days.length)+' · '+stopsText(stops.length)+' · '+t(`about ${long(lengthOf(legs.flat()))} by road`,`etwa ${long(lengthOf(legs.flat()))} Fahrt`)+(mine?' · '+t(mine+' visited',mine+' besucht'):'')),
+        make('p','roFacts',daysText(days.length)+' · '+stopsText(stops.length)+' · '+t(`about ${long(lengthOf(legs.flat()))} by road`,`etwa ${long(lengthOf(legs.flat()))} Fahrt`)+(mine?' · '+t(`${mine} visited`,`${mine} besucht`):'')),
         make('div','roActions',keeper,button('',share,icon(Share2),t('Share','Teilen')),button('',()=>import('../export.js').then(m=>m.download(gpx(of(nameOfRoute()),days,language==='de'?1:0),'Orbiseum-Route.gpx','application/gpx+xml')),icon(Download),t('GPX file','GPX-Datei'))),
         lost>0&&make('p','',t(`${stopsText(lost)} of this link could not be found.`,`${stopsText(lost)} aus diesem Link wurden nicht gefunden.`)),status)),
       make('div','roBody',make('div','roSide',map(),

@@ -1,0 +1,86 @@
+# French, Spanish and Danish for src/routes: English|French|Spanish|Danish.
+Castles of the Middle Rhine|Châteaux du Rhin moyen|Castillos del Rin Medio|Borge ved Mellemrhinen
+From Bingen down the left bank to Koblenz and back on the right bank. No bridge crosses the river between the two, so ferries join the banks.|De Bingen par la rive gauche jusqu’à Coblence et retour par la rive droite. Aucun pont ne franchit le fleuve entre les deux ; des bacs relient donc les rives.|De Bingen por la orilla izquierda hasta Coblenza y vuelta por la derecha. Ningún puente cruza el río entre ambas, así que los transbordadores unen las orillas.|Fra Bingen ned ad venstre bred til Koblenz og tilbage på højre bred. Ingen bro krydser floden mellem de to byer, så færger forbinder bredderne.
+Châteaux of the Loire|Châteaux de la Loire|Castillos del Loira|Slottene ved Loire
+Up the river from Saumur to Chambord: castles of the Plantagenets first, then the palaces in which the kings of France lived in the Renaissance.|En remontant le fleuve de Saumur à Chambord : d’abord des châteaux des Plantagenêts, puis les palais où vécurent les rois de France à la Renaissance.|Río arriba de Saumur a Chambord: primero castillos de los Plantagenet, luego los palacios en que vivieron los reyes de Francia en el Renacimiento.|Op ad floden fra Saumur til Chambord: først Plantagenet-slægtens borge, så de paladser, hvor Frankrigs konger boede i renæssancen.
+The castles of Ludwig II|Les châteaux de Louis II|Los castillos de Luis II|Ludvig 2.s slotte
+The life of the king of Bavaria in buildings: born at Nymphenburg, a child at Hohenschwangau, and the three palaces that he built himself.|La vie du roi de Bavière en bâtiments : né à Nymphenburg, enfant à Hohenschwangau, et les trois palais qu’il fit bâtir lui-même.|La vida del rey de Baviera en edificios: nacido en Nymphenburg, niño en Hohenschwangau, y los tres palacios que construyó él mismo.|Bayernkongens liv i bygninger: født på Nymphenburg, barn på Hohenschwangau og de tre slotte, han selv lod bygge.
+Royal castles of Denmark|Châteaux royaux du Danemark|Castillos reales de Dinamarca|Danske kongeslotte
+From Hamlet’s castle on the Sound over Copenhagen and Funen to the palaces on both sides of the Flensburg Fjord.|Du château d’Hamlet sur l’Øresund, par Copenhague et la Fionie, jusqu’aux palais des deux rives du fjord de Flensbourg.|Del castillo de Hamlet en el Øresund, por Copenhague y Fionia, a los palacios de ambos lados del fiordo de Flensburgo.|Fra Hamlets slot ved Øresund over København og Fyn til slottene på begge sider af Flensborg Fjord.
+The iron ring of Wales|L’anneau de fer du pays de Galles|El anillo de hierro de Gales|Jernringen i Wales
+With these four castles Edward I held the north of Wales after his conquest of 1283. Each stands by the sea, so that ships could supply it.|Avec ces quatre châteaux, Édouard Ier tint le nord du pays de Galles après sa conquête de 1283. Chacun est au bord de la mer, pour que des navires puissent le ravitailler.|Con estos cuatro castillos Eduardo I dominó el norte de Gales tras su conquista de 1283. Cada uno está junto al mar, para que los barcos pudieran abastecerlo.|Med disse fire borge holdt Edward 1. det nordlige Wales efter sin erobring i 1283. Hver ligger ved havet, så skibe kunne forsyne den.
+Castles of Scotland|Châteaux d’Écosse|Castillos de Escocia|Borge i Skotland
+From Edinburgh into the Highlands: the two royal castles of the Lowlands, Queen Victoria’s Balmoral, Loch Ness and the western coast.|D’Édimbourg aux Highlands : les deux châteaux royaux des Lowlands, le Balmoral de la reine Victoria, le loch Ness et la côte ouest.|De Edimburgo a las Tierras Altas: los dos castillos reales de las Tierras Bajas, el Balmoral de la reina Victoria, el lago Ness y la costa oeste.|Fra Edinburgh ind i Højlandet: de to kongeborge i Lavlandet, dronning Victorias Balmoral, Loch Ness og vestkysten.
+Saxony along the Elbe|La Saxe le long de l’Elbe|Sajonia a lo largo del Elba|Sachsen langs Elben
+From Meissen over the court of Augustus the Strong in Dresden to the fortress on its table of sandstone.|De Meissen, par la cour d’Auguste le Fort à Dresde, jusqu’à la forteresse sur sa table de grès.|De Meissen, por la corte de Augusto el Fuerte en Dresde, a la fortaleza sobre su mesa de arenisca.|Fra Meissen over August den Stærkes hof i Dresden til fæstningen på sit bord af sandsten.
+Around the Harz|Autour du Harz|Alrededor del Harz|Rundt om Harzen
+Palaces and castles on the edge of the mountains, from the hall of the emperors in Goslar to the ruin on the Kyffhäuser.|Palais et châteaux au bord des montagnes, de la salle des empereurs à Goslar à la ruine du Kyffhäuser.|Palacios y castillos al borde de las montañas, de la sala de los emperadores en Goslar a la ruina del Kyffhäuser.|Slotte og borge ved bjergenes rand, fra kejsernes sal i Goslar til ruinen på Kyffhäuser.
+Neckar and Swabian Alb|Neckar et Jura souabe|Neckar y Jura de Suabia|Neckar og Schwäbische Alb
+From the red ruin of Heidelberg to the edge of the Alb, where Lichtenstein and Hohenzollern stand on their crags.|De la ruine rouge de Heidelberg au bord du Jura souabe, où Lichtenstein et Hohenzollern se dressent sur leurs rochers.|De la ruina roja de Heidelberg al borde del Jura de Suabia, donde Lichtenstein y Hohenzollern se alzan en sus peñas.|Fra Heidelbergs røde ruin til kanten af Schwäbische Alb, hvor Lichtenstein og Hohenzollern står på deres klipper.
+Castles in the land of the Cathars|Châteaux du pays cathare|Castillos en la tierra de los cátaros|Borge i katharernes land
+Carcassonne and the eyries of the Pyrenees. Montségur, a refuge of the Cathars, surrendered in 1244. The walls on many of these peaks are later and guarded the border of France.|Carcassonne et les nids d’aigle des Pyrénées. Montségur, refuge des cathares, se rendit en 1244. Les murs de beaucoup de ces sommets sont plus récents et gardaient la frontière de la France.|Carcasona y los nidos de águila de los Pirineos. Montségur, refugio de los cátaros, se rindió en 1244. Los muros de muchas de estas cumbres son posteriores y guardaban la frontera de Francia.|Carcassonne og ørnerederne i Pyrenæerne. Montségur, katharernes tilflugtssted, overgav sig i 1244. Murene på mange af disse tinder er yngre og vogtede Frankrigs grænse.
+Vikings in Denmark|Les Vikings au Danemark|Vikingos en Dinamarca|Vikinger i Danmark
+From the trading town of Haithabu to the rune stones of Jelling, the graves of Lindholm Høje and the round fortresses of about 980.|De la ville marchande de Haithabu aux pierres runiques de Jelling, aux tombes de Lindholm Høje et aux forteresses circulaires d’environ 980.|De la ciudad comercial de Haithabu a las piedras rúnicas de Jelling, las tumbas de Lindholm Høje y las fortalezas circulares de hacia 980.|Fra handelsbyen Hedeby til Jellingstenene, gravene på Lindholm Høje og ringborgene fra omkring 980.
+The beaches of D-Day|Les plages du débarquement|Las playas del Día D|D-dagens strande
+The landing of 6 June 1944 from east to west, from the bridge that gliders took at night to Utah Beach.|Le débarquement du 6 juin 1944 d’est en ouest, du pont que des planeurs prirent la nuit jusqu’à Utah Beach.|El desembarco del 6 de junio de 1944 de este a oeste, del puente que unos planeadores tomaron de noche a Utah Beach.|Landgangen 6. juni 1944 fra øst til vest, fra broen, som svævefly tog om natten, til Utah Beach.
+Luther, Goethe and Schiller|Luther, Goethe et Schiller|Lutero, Goethe y Schiller|Luther, Goethe og Schiller
+Across Thuringia: the Wartburg, where Luther translated the New Testament, and the towns in which Goethe and Schiller worked. Buchenwald above Weimar belongs to the same road.|À travers la Thuringe : la Wartburg, où Luther traduisit le Nouveau Testament, et les villes où travaillèrent Goethe et Schiller. Buchenwald, au-dessus de Weimar, est sur la même route.|Por Turingia: el Wartburg, donde Lutero tradujo el Nuevo Testamento, y las ciudades en que trabajaron Goethe y Schiller. Buchenwald, sobre Weimar, está en el mismo camino.|Gennem Thüringen: Wartburg, hvor Luther oversatte Det Nye Testamente, og de byer, hvor Goethe og Schiller virkede. Buchenwald over Weimar hører til samme vej.
+Romans and popes on the Rhône|Romains et papes sur le Rhône|Romanos y papas junto al Ródano|Romere og paver ved Rhône
+The arenas of Nîmes and Arles, the castle of King René at Tarascon and the palace in which the popes lived in the 14th century.|Les arènes de Nîmes et d’Arles, le château du roi René à Tarascon et le palais où vécurent les papes au XIVe siècle.|Los anfiteatros de Nimes y Arlés, el castillo del rey Renato en Tarascón y el palacio en que vivieron los papas en el siglo XIV.|Arenaerne i Nîmes og Arles, kong Renés borg i Tarascon og paladset, hvor paverne boede i 1300-tallet.
+Ancient Greece|La Grèce antique|La antigua Grecia|Det antikke Grækenland
+Athens, the oracle at Delphi, the games of Olympia, and Sparta.|Athènes, l’oracle de Delphes, les jeux d’Olympie et Sparte.|Atenas, el oráculo de Delfos, los juegos de Olimpia y Esparta.|Athen, oraklet i Delfi, legene i Olympia og Sparta.
+Up the Nile|En remontant le Nil|Nilo arriba|Op ad Nilen
+From the pyramids to Abu Simbel. Between Cairo and Luxor most travellers take the plane or the night train.|Des pyramides à Abou Simbel. Entre Le Caire et Louxor, la plupart des voyageurs prennent l’avion ou le train de nuit.|De las pirámides a Abu Simbel. Entre El Cairo y Luxor la mayoría de los viajeros toma el avión o el tren nocturno.|Fra pyramiderne til Abu Simbel. Mellem Kairo og Luxor tager de fleste rejsende flyet eller nattoget.
+Historic sites|Sites historiques|Lugares históricos|Historiske steder
+Battlefields|Champs de bataille|Campos de batalla|Slagmarker
+Towns with much history|Villes riches en histoire|Ciudades con mucha historia|Byer med megen historie
+1 day|1 jour|1 día|1 dag
+1 stop|1 étape|1 parada|1 stop
+Your location|Votre position|Tu ubicación|Din placering
+Your location could not be found. Type a place instead.|Votre position est introuvable. Saisissez plutôt un lieu.|No se ha encontrado tu ubicación. Escribe un lugar.|Din placering kunne ikke findes. Skriv et sted i stedet.
+Choose where the route starts.|Choisissez où l’itinéraire commence.|Elige dónde empieza la ruta.|Vælg, hvor ruten begynder.
+Choose at least one kind of place.|Choisissez au moins un type de lieu.|Elige al menos un tipo de lugar.|Vælg mindst én slags steder.
+The drive alone takes about {} hours. Choose more days or a nearer place.|Le trajet seul prend environ {} heures. Choisissez plus de jours ou un lieu plus proche.|Solo el viaje dura unas {} horas. Elige más días o un lugar más cercano.|Alene køreturen tager omkring {} timer. Vælg flere dage eller et nærmere sted.
+Nothing suitable lies on this way. Choose more days or more kinds of places.|Rien ne convient sur ce trajet. Choisissez plus de jours ou plus de types de lieux.|No hay nada adecuado en este camino. Elige más días o más tipos de lugares.|Der ligger intet passende på vejen. Vælg flere dage eller flere slags steder.
+Plan your own route|Planifier votre itinéraire|Planea tu propia ruta|Planlæg din egen rute
+Start: type a place|Départ : saisissez un lieu|Salida: escribe un lugar|Start: skriv et sted
+Destination|Destination|Destino|Mål
+Destination, or empty for a round trip|Destination, ou vide pour un circuit|Destino, o vacío para un circuito|Mål, eller tomt for en rundtur
+Start at my location|Partir de ma position|Salir de mi ubicación|Start ved min placering
+Length|Durée|Duración|Længde
+What to see|À voir|Qué ver|Hvad vil du se
+Leave out castles I have visited|Laisser de côté les châteaux que j’ai visités|Dejar fuera los castillos que ya he visitado|Udelad borge, jeg har besøgt
+Find a route|Trouver un itinéraire|Buscar una ruta|Find en rute
+Journeys to castles and historic places, ready to follow or planned around the days you have.|Voyages vers des châteaux et des lieux historiques, prêts à suivre ou planifiés selon vos jours.|Viajes a castillos y lugares históricos, listos para seguir o planeados según los días que tengas.|Rejser til borge og historiske steder, klar til at følge eller planlagt efter de dage, du har.
+Your routes|Vos itinéraires|Tus rutas|Dine ruter
+Remove |Retirer |Quitar |Fjern 
+On the trail of history|Sur les traces de l’histoire|Tras las huellas de la historia|I historiens spor
+This place is on the route already.|Ce lieu est déjà sur l’itinéraire.|Este lugar ya está en la ruta.|Stedet er allerede på ruten.
+A route holds up to {} stops.|Un itinéraire compte au plus {} étapes.|Una ruta admite hasta {} paradas.|En rute kan have op til {} stop.
+{} added to day {}.|{} ajouté au jour {}.|{} añadido al día {}.|{} føjet til dag {}.
+about {}|environ {}|unos {}|cirka {}
+Been here|J’y suis allé|Ya he estado|Har været her
+Earlier: |Plus tôt : |Antes: |Tidligere: 
+Later: |Plus tard : |Después: |Senere: 
+Day |Jour |Día |Dag 
+about {} by road|environ {} par la route|unos {} por carretera|cirka {} ad vejen
+about {} to: |environ {} jusqu’à : |unos {} hasta: |cirka {} til: 
+Removed from your routes.|Retiré de vos itinéraires.|Quitada de tus rutas.|Fjernet fra dine ruter.
+Saved in My collections.|Enregistré dans Mes collections.|Guardado en Mis colecciones.|Gemt i Mine samlinger.
+Spread over|Répartir sur|Repartir en|Fordel over
+Saved|Enregistré|Guardado|Gemt
+All routes|Tous les itinéraires|Todas las rutas|Alle ruter
+GPX file|Fichier GPX|Archivo GPX|GPX-fil
+{} of this link could not be found.|{} de ce lien : introuvable.|{} de este enlace: sin encontrar.|{} fra dette link kunne ikke findes.
+Put in the shortest order.|Mis dans l’ordre le plus court.|Puesto en el orden más corto.|Sat i den korteste rækkefølge.
+Shortest order|Ordre le plus court|Orden más corto|Korteste rækkefølge
+Other way round|En sens inverse|Al revés|Den anden vej rundt
+Add a stop|Ajouter une étape|Añadir una parada|Tilføj et stop
+Add a place|Ajouter un lieu|Añadir un lugar|Tilføj et sted
+Close to your way|Près de votre trajet|Cerca de tu camino|Tæt på din vej
+on the way|sur le trajet|en el camino|på vejen
+detour about |détour d’environ |desvío de unos |omvej på cirka 
+Add |Ajouter |Añadir |Tilføj 
+Distances are estimated from the straight line, without rivers, ferries and mountains. The maps app finds the real way; it receives the stops of the day when you open it. Look up opening hours before you go: some castles are homes and can only be seen from outside.|Les distances sont estimées d’après la ligne droite, sans fleuves, bacs ni montagnes. L’app de cartes trouve le vrai chemin ; elle reçoit les étapes du jour quand vous l’ouvrez. Vérifiez les horaires avant de partir : certains châteaux sont habités et ne se voient que de l’extérieur.|Las distancias se estiman en línea recta, sin ríos, transbordadores ni montañas. La app de mapas halla el camino real; recibe las paradas del día cuando la abres. Consulta los horarios antes de ir: algunos castillos están habitados y solo se ven por fuera.|Afstandene er anslået ud fra den lige linje, uden floder, færger og bjerge. Kortappen finder den rigtige vej; den får dagens stop, når du åbner den. Tjek åbningstider, før du tager af sted: nogle borge er beboede og kan kun ses udefra.
+Loading the route …|Chargement de l’itinéraire …|Cargando la ruta …|Henter ruten …
+The route could not be loaded.|L’itinéraire n’a pas pu être chargé.|No se ha podido cargar la ruta.|Ruten kunne ikke hentes.
