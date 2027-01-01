@@ -5,7 +5,7 @@ import {favouriteButton} from './favourite.js'
 import {settings as appSettings} from './appSettings.js'
 import {countries} from './countries/index.js'
 import {regions,sheetFile,smallFile,terrainFile,todayFile} from './regions.js'
-import {language,t,onLanguage,languageButton,translateTemplate,setLanguage} from './i18n.js'
+import {language,t,onLanguage,languageButton,translateTemplate,setLanguage,withTexts} from './i18n.js'
 import {name as siteName,subtitle} from './name.js'
 import {musicButton} from './musicSwitch.js'
 import {resumeMusic,setScene} from './music.js'
@@ -779,7 +779,7 @@ async function openRegion(region,how){
 }
 // The Mac app loads the regional maps behind the start page, because its toolbar names the region.
 const reporting=sectionOf(location.hash)==='report',first=!reporting&&sectionOf(location.hash)||'start'
-go(first,!reporting&&location.hash||links[first],()=>{}).finally(()=>{
+withTexts({fr:()=>import('virtual:texts-fr'),es:()=>import('virtual:texts-es'),da:()=>import('virtual:texts-da')}).then(()=>go(first,!reporting&&location.hash||links[first],()=>{})).finally(()=>{
   document.documentElement.classList.add('ready')
   if(reporting)openLink(links.report)
   if(!start)setTimeout(()=>loadStart().catch(()=>{}),300)
