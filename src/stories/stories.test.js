@@ -7,6 +7,8 @@ import {cityOf,sectionOf} from '../links.js'
 import {planeModels} from '../airRegister.js'
 import {landModels} from '../land/register.js'
 import {exhibits} from '../exhibits.js'
+import {castles3d} from '../castles/index.js'
+import {flight} from '../moon/flight.js'
 import {halls,pieces} from '../napoleonMuseum/halls.js'
 
 const file=name=>new URL('../../public/'+name,import.meta.url)
@@ -28,8 +30,9 @@ test('every step of a story leads to something that exists',async()=>{
   const works=new Set((await json('art/art.json')).works.map(w=>w.id))
   const models=new Set([...await json('ships/index.json'),...planeModels,...landModels].map(m=>m.id))
   const folder=new URL('../maps/',import.meta.url),maps=(await Promise.all((await readdir(folder)).map(f=>readFile(new URL(f,folder),'utf8')))).join('')
+  const {missions,pads}=await json('moon/missions.json'),journeys=Object.assign({},...await Promise.all((await readdir(file('expeditions'))).filter(f=>/^routes-\d/.test(f)).map(f=>json('expeditions/'+f))))
   const rulers=await readFile(file('lineages/rome.json'),'utf8')
-  for(const story of stories)for(const {to,flat,name} of [...(await story.load()).default,...story.more.map(([name,to])=>({name,to}))])for(const link of [to,flat].filter(Boolean)){
+  for(const story of stories)for(const {to,flat,tv,name} of [...(await story.load()).default,...story.more.map(([name,to])=>({name,to}))])for(const link of [to,flat,tv].filter(Boolean)){
     const query=new URLSearchParams(link.split('?')[1]),at=name[0]+': '+link,section=sectionOf(link)
     assert.ok(section,at)
     if(query.has('area'))assert.ok(maps.includes(`area:{id:'${query.get('area')}'`),at)
@@ -42,6 +45,16 @@ test('every step of a story leads to something that exists',async()=>{
       const {phases}=(await import('../battles/'+link.slice(1).split('-')[0]+'.js')).default
       assert.ok(battles.some(b=>link.startsWith('#'+b.id+'-3d'))&&(!query.has('phase')||phases[+query.get('phase')]),at)
     }else if(section==='ships')assert.ok(models.has(query.get('ship')),at)
+    else if(section==='expeditions')assert.ok(journeys[query.get('route')]?.stops[query.get('stop')??0],at)
+    else if(section==='castles')assert.ok(castles3d.some(c=>c.id===query.get('castle')),at)
+    else if(section==='worldwars')assert.ok(['1','2'].includes(query.get('war')),at)
+    else if(section==='moon'){
+      const m=missions.find(m=>m.id===query.get('mission')),part=query.get('fly')
+      assert.ok(m||link==='#moon',at)
+      if(part)assert.ok(flight(m,pads).phases.some(p=>p.id===part),at)
+      if(query.has('spot'))assert.ok(m.s[query.get('spot')],at)
+      if(query.has('near'))assert.ok(['site','earth'].includes(query.get('near')),at)
+    }
     else if(section==='art')assert.ok(works.has(query.get('work')),at)
     else if(query.has('days')){
       const [data,id]=query.get('days').split(':')
