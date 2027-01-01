@@ -1,9 +1,10 @@
-import {createElement,Heart} from 'lucide'
+import {createElement,Heart,Stamp} from 'lucide'
 import {language} from './i18n.js'
 import {recent} from './visits.js'
 import {stored} from './collectionSync.js'
+import {FINISHED} from './keep.js'
 import {tours} from './collectionData.js'
-import {openLink} from './links.js'
+import {links as sections,openLink} from './links.js'
 import {showcase} from './startShowcase.js'
 
 export function welcome(el){
@@ -12,16 +13,20 @@ export function welcome(el){
   const t=(en,de)=>language==='de'?de:en
   // Where the person was before, each page with its picture, and the way to what they have saved.
   async function resume(){
-    const row=shelf.querySelector('.resume'),links=recent().slice(0,6),{pageTile,openLibrary}=await import('./library.js'),saved=stored().filter(r=>!r.deleted).length
+    const row=shelf.querySelector('.resume'),links=recent().slice(0,6),{pageTile,openLibrary}=await import('./library.js'),saved=stored().filter(r=>!r.deleted&&r.folder!==FINISHED).length
     if(!row?.isConnected)return
     const own=Object.assign(document.createElement('button'),{type:'button',className:'toLibrary',onclick:()=>openLibrary()})
     own.append(createElement(Heart),t('My collections','Meine Sammlungen')+(saved?' · '+saved:''))
-    row.replaceChildren(own)
+    const pass=Object.assign(document.createElement('button'),{type:'button',className:'toLibrary',onclick:()=>openLink(sections.passport)}),ways=document.createElement('div')
+    pass.append(createElement(Stamp),t('My passport','Mein Pass'))
+    ways.className='resumeWays'
+    ways.append(pass,own)
+    row.replaceChildren(ways)
     row.classList.toggle('been',!!links.length)
     if(!links.length)return
     const head=document.createElement('div'),tiles=document.createElement('div')
     head.className='resumeHead';tiles.className='resumeTiles'
-    head.append(Object.assign(document.createElement('h2'),{textContent:t('Carry on where you stopped','Weitermachen, wo Sie waren')}),own)
+    head.append(Object.assign(document.createElement('h2'),{textContent:t('Carry on where you stopped','Weitermachen, wo Sie waren')}),ways)
     tiles.append(...links.map(link=>pageTile(link,()=>openLink(link))))
     row.append(head,tiles)
   }

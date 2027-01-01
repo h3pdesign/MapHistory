@@ -1,0 +1,21 @@
+/* The seals of the badges, and the note that one was earned. */
+.badgeSeal{--wax:#8c5a14;position:relative;display:grid;place-items:center;flex:none;width:64px;height:64px;color:#fff8e8}
+.badgeSeal.stories{--wax:#2a5488}
+.badgeSeal.quiz{--wax:#2c6a46}
+.badgeSeal.all{--wax:#8d2b35}
+.badgeSeal>svg{grid-area:1/1;width:44%;height:44%;stroke-width:1.8}
+.badgeSeal>svg:first-child{width:100%;height:100%}
+.badgeSeal path{fill:none}
+.badgeSeal>svg:first-child path{fill:var(--wax)}
+.badgeSeal>svg:first-child circle{fill:color-mix(in srgb,var(--wax),#000 14%);stroke:#ffffff6b;stroke-width:1.3}
+.badgeTold{position:fixed;inset:auto 0 max(24px,calc(var(--tabs,0px) + 16px)) 0;box-sizing:border-box;width:max-content;max-width:calc(100vw - 24px);margin:0 auto;padding:10px 12px;border:1px solid var(--line);border-radius:16px;background:var(--surface);color:var(--text);box-shadow:var(--floating)}
+.badgeTold:popover-open{display:flex;align-items:center;gap:12px}
+.badgeTold .badgeSeal{width:48px;height:48px}
+.badgeTold p{display:grid;gap:1px;min-width:0;margin:0}
+.badgeTold small{font-size:12.5px;color:var(--muted)}
+.badgeTold strong{font-size:15px;font-weight:640;line-height:1.3}
+.badgeTold button:not(#_){flex:none;height:40px;padding:0 14px;border:0;border-radius:10px;background:var(--fill);color:#fff;font-size:13.5px}
+@media(prefers-reduced-motion:no-preference){
+  .badgeTold:popover-open{animation:badgeUp .35s cubic-bezier(.2,.9,.3,1.2)}
+  @keyframes badgeUp{from{opacity:0;transform:translateY(16px)}}
+}
