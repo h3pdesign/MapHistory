@@ -155,6 +155,16 @@ A cut may have a year as its fifth value. The view then goes to that year first,
 - Water (`WATER`, `sea`) mirrors the castle: the largest level surface of it is drawn a second time from below. Phones only mirror the sky.
 - Everything added to the paint after the light (`shine`, `glowing`) is not on Apple TV yet. There `glaze` mixes in a fixed colour.
 
+## Ground
+
+The paint of the ground is the same for every castle (`land` and the kinds `PAVING`, `COBBLE` and `EARTH` of `masonry` in `src/castles/view.js`), so a castle needs nothing for it. Everything fades before it gets smaller than a pixel.
+
+- Where `soil.uGrass` is green there is grass with tussocks. Where it is sand there are ripples and loose stones. Where it is grey (a town) the ground is laid with small stones.
+- Ways and courts of the survey are gravel. Close to walls and in narrow courts they are laid with small stones. Which of the two really lay there is not known; the paint only follows how much open sky a place has.
+- Paving runs along the walls: `layOf` finds the direction that most of them have. Apple TV uses one fixed direction.
+- `EARTH` is grass where its ink is green, else trodden earth or gravel. `COBBLE` and `PAVING` show fields, gutters and mended places from further up.
+- The cities have their own ground, `soil` in `src/cityView.js`. It goes by the painted colour: pale and grey is paved, brown is trodden earth with footpaths, and the colour `country` of an ancient city gets ploughed strips.
+
 ## Mountains and castles in the distance
 
 `src/castles/beyond.js` holds what lies beyond the land of a castle. It loads with the castles named there and with no other, about 0.5 MB each.
