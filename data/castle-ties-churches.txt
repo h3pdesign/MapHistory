@@ -1,0 +1,5 @@
+# Events of other files that happened at a church in the gallery of castles. Format: data/castle-ties.txt.
+karlskirche 1716 Karlskirche in Vienna
+frauenkirche 1726 Frauenkirche begun in Dresden
+frauenkirche 2005 The Frauenkirche rises again
+church-vienna 1359 Duke Rudolf enlarges Saint Stephen’s
