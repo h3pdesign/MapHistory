@@ -314,6 +314,25 @@ export function steelFittings(kit,c,{L,B,top,deckAt,half,point,X,paint,dark,late
   const [tip,end]=c.breakwater||[.118,.135]
   const free=(x,z,r)=>{const f=.5-x/L;return (small||f+r/L<tip-.004||f-r/L>end+.004)&&Math.abs(z)+r<half(f,top(f))-.5&&!taken.some(([a,b,w])=>f>a-r/L&&f<b+r/L&&Math.abs(z)<w+r)&&!spots.some(([u,v,q])=>Math.hypot(x-u,z-v)<q+r)&&!masts.some(u=>Math.abs(x-u)<1.6+r&&Math.abs(z)<1.6+r)&&!tubes.some(u=>Math.abs(x-u)<4+r)&&!(c.boats&&f>c.boats[0]-.01&&f<c.boats[1]+.01&&Math.abs(z)>B*.2)}
 
+  /** Anchors in their hawse pipes, the cables to the capstans, bollards and fairleads. */
+  function anchors(){
+    start('anchor')
+    for(const s of [1,-1]){
+      const f=small?.03:.034,p=point(f,top(f)-(small?1:2),s),q=point(f+.012,top(f)-(small?1:2),s),out=unit([-(q[2]-p[2])*s*Math.sign(p[0]-q[0])||.2,0,s]),k=small?.5:1
+      using({colour:dark},()=>{
+        spar([p[0],p[1]+.3*k,p[2]-s*.1],p.map((v,i)=>v+out[i]*.2),.55*k,.62*k,14)
+        const hang=(a,b,d)=>[p[0]+a*k,p[1]+b*k,p[2]+s*d*k];spar(hang(0,.3,.18),hang(-.1,-1.4,.34),.16*k,.2*k,6);spar(hang(-.95,-1.45,.34),hang(.75,-1.45,.34),.24*k,.24*k,6);for(const d of [-.85,.65])spar(hang(d,-1.5,.36),hang(d*1.12,-.2,.4),.22*k,.05*k,5)
+        // Links lie flat and upright in turn.
+        const a=[X(small?.05:.036),0,s*(small?.35:.8)],b=[X(small?.075:.083),0,s*(small?.5:1.5)],n=Math.round((a[0]-b[0])/(.42*k)),r=.05*k+.015
+        for(let i=0;i<n;i++){const m=lerp(a,b,(i+.5)/n),y=deckAt(.5-m[0]/L)+.1*k,way=unit(sub(a,b)),flat=i%2?[0,1,0]:[-way[2],0,way[0]];loop([m[0],y,m[2]],way,flat,.29*k,.13*k,r,7,4)}
+        spar([a[0],deckAt(.5-a[0]/L)-.1,a[2]],[a[0]+.2,deckAt(.5-a[0]/L)+.12,a[2]],.42*k,.42*k,12)
+      })
+      const x=X(small?.08:.086),z=s*(small?.5:1.5),y=deckAt(small?.08:.086);turned(x,y,z,[[.95*k,0],[.95*k,.12*k],[.62*k,.2*k],[.5*k,.62*k],[.72*k,1*k],[.8*k,1.02*k],[.8*k,1.25*k],[.6*k,1.36*k]],16)
+      using({colour:dark},()=>range(8,i=>{const w=i/8*2*Math.PI;box(x+Math.cos(w)*.81*k,y+1.06*k,z+Math.sin(w)*.81*k,.12*k,.14*k,.12*k)}))
+      for(const g of [.055,.13,.3,.62,.88,.955]){const w=half(g,top(g))-.75;if(w>1.2&&free(X(g),s*w-s*.8,.2)&&!c.flight)bollards(X(g),deckAt(g),s*w)}
+      using({colour:dark},()=>{for(const g of [.012,.05,.16,.93,.985]){const e=point(g,top(g),s);for(const d of [.28,-.28])turned(e[0]+d,e[1]+.02,e[2]-s*.3,[[.12,0],[.09,.2],[.15,.3]],8)}})
+    }
+  }
   /** Anchors, cables, capstans, rails, hatches, ventilators, lockers and crew on the open deck. */
   function deck(stations){
     let seed=41;const random=()=>(seed=seed*16807%2147483647)/2147483647
@@ -340,23 +359,7 @@ export function steelFittings(kit,c,{L,B,top,deckAt,half,point,X,paint,dark,late
       })
       using({kind:5,colour:c.crest},()=>face([at(-.22,.6,.13),at(.52,.6,.13),at(.45,-.22,.13),at(.15,-.52,.13),at(-.16,-.22,.13)],null,out))
     }
-    start('anchor')
-    // Anchors in their hawse pipes and the cables to the capstans
-    for(const s of [1,-1]){
-      const f=small?.03:.034,p=point(f,top(f)-(small?1:2),s),q=point(f+.012,top(f)-(small?1:2),s),out=unit([-(q[2]-p[2])*s*Math.sign(p[0]-q[0])||.2,0,s]),k=small?.5:1
-      using({colour:dark},()=>{
-        spar([p[0],p[1]+.3*k,p[2]-s*.1],p.map((v,i)=>v+out[i]*.2),.55*k,.62*k,14)
-        const hang=(a,b,d)=>[p[0]+a*k,p[1]+b*k,p[2]+s*d*k];spar(hang(0,.3,.18),hang(-.1,-1.4,.34),.16*k,.2*k,6);spar(hang(-.95,-1.45,.34),hang(.75,-1.45,.34),.24*k,.24*k,6);for(const d of [-.85,.65])spar(hang(d,-1.5,.36),hang(d*1.12,-.2,.4),.22*k,.05*k,5)
-        // Links lie flat and upright in turn.
-        const a=[X(small?.05:.036),0,s*(small?.35:.8)],b=[X(small?.075:.083),0,s*(small?.5:1.5)],n=Math.round((a[0]-b[0])/(.42*k)),r=.05*k+.015
-        for(let i=0;i<n;i++){const m=lerp(a,b,(i+.5)/n),y=deckAt(.5-m[0]/L)+.1*k,way=unit(sub(a,b)),flat=i%2?[0,1,0]:[-way[2],0,way[0]];loop([m[0],y,m[2]],way,flat,.29*k,.13*k,r,7,4)}
-        spar([a[0],deckAt(.5-a[0]/L)-.1,a[2]],[a[0]+.2,deckAt(.5-a[0]/L)+.12,a[2]],.42*k,.42*k,12)
-      })
-      const x=X(small?.08:.086),z=s*(small?.5:1.5),y=deckAt(small?.08:.086);turned(x,y,z,[[.95*k,0],[.95*k,.12*k],[.62*k,.2*k],[.5*k,.62*k],[.72*k,1*k],[.8*k,1.02*k],[.8*k,1.25*k],[.6*k,1.36*k]],16)
-      using({colour:dark},()=>range(8,i=>{const w=i/8*2*Math.PI;box(x+Math.cos(w)*.81*k,y+1.06*k,z+Math.sin(w)*.81*k,.12*k,.14*k,.12*k)}))
-      for(const g of [.055,.13,.3,.62,.88,.955]){const w=half(g,top(g))-.75;if(w>1.2&&free(X(g),s*w-s*.8,.2)&&!c.flight)bollards(X(g),deckAt(g),s*w)}
-      using({colour:dark},()=>{for(const g of [.012,.05,.16,.93,.985]){const e=point(g,top(g),s);for(const d of [.28,-.28])turned(e[0]+d,e[1]+.02,e[2]-s*.3,[[.12,0],[.09,.2],[.15,.3]],8)}})
-    }
+    anchors()
     if(c.flight)return
     start('deck')
     // Hatches, skylights, ventilators, reels and lockers wherever the deck is clear
@@ -394,5 +397,5 @@ export function steelFittings(kit,c,{L,B,top,deckAt,half,point,X,paint,dark,late
     let seed=7;const random=()=>(seed=seed*16807%2147483647)/2147483647,shirts=us?[[.5,.4,.03],[.05,.12,.4],[.45,.04,.04],[.4,.4,.38],[.1,.3,.08]]:[[.5,.49,.45],[.3,.26,.17]]
     for(let i=0;i<46;i++)man(mix(a-20,b+10,random()),high+.05,(random()*2-1)*w*.8,random()*6.3,shirts[i%shirts.length],shirts[i%shirts.length],[.06,.08,.13])
   }
-  return {stage,house,scuttle,door,sides,thin,bar,boat,davits,chocks,cowl,mushroom,hatch,reel,locker,raft,lamp,man,barrel,bag,turret,drum,shielded,breech,light,funnel,mast,masthead,bridge,deck,flightDeck,fence,stairs,rungs,skin,turned,drawn,loop}
+  return {stage,house,scuttle,door,sides,thin,bar,boat,davits,chocks,cowl,mushroom,hatch,reel,locker,raft,lifebuoy,lamp,man,barrel,bag,turret,drum,shielded,breech,light,funnel,mast,masthead,bridge,deck,anchors,flightDeck,fence,stairs,rungs,skin,turned,drawn,loop}
 }
