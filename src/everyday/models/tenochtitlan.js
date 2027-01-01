@@ -1,0 +1,34 @@
+import {PI,bread,clay,dark,home,iron,leaf,linen,pale,reed,stone,straw,turnTo,wicker,wood} from './parts.js'
+
+// A house on the edge of Tenochtitlan, about 1500: one room of adobe beside the yard, and in front of it a field in the lake, a chinampa, with a canoe.
+export default ()=>home([24,23,1],h=>{
+  const {box,bar,ball,at,wall,person,pad,tube,turned,loft,thatch,roll}=h,adobe=['#b08a5f','paint'],white=['#e0d6c0','paint'],W=8.2,z0=-3.1,water=['#2b4a4c','glass']
+  box([0,-.34,0],[W+.2,.3,6.6],['#5b6b5e','paint']);box([0,-.17,1.75],[W+.1,.06,3],water);box([0,-.09,-1.55],[W,.24,3.3],['#a98d63','paint']);for(let i=0;i<21;i++)ball([-W/2+.2+i*.39,-.05,.12],[.2,.12,.1],stone,{n:8})
+  // The room: stone footing, adobe, flat roof of beams shown over the back
+  const a=-3.7,b=.6;wall([a,z0+.15],[b,z0+.15],.35,.34,stone);wall([a,z0+.15],[b,z0+.15],2.1,.26,adobe,[],.35);wall([a,z0+.15],[a,-.1],.35,.34,stone);wall([a,z0+.15],[a,-.1],2.1,.26,adobe,[],.35);wall([b,z0+.15],[b,-.1],.35,.34,stone);wall([b,z0+.15],[b,-.1],1.0,.26,adobe,[[1.3,2.2,.35,1]],.35);wall([a,-.1],[b,-.1],.22,.3,stone,[[1.7,2.6,0,.22]]);box([(a+b)/2,1.2,z0+.285],[b-a,1.75,.012],white)
+  box([(a+b)/2,.04,-1.55],[b-a,.05,2.7],['#c9b48b','paint']);for(let i=0;i<8;i++)bar([a+.2+i*.56,2.15,z0-.1],[a+.2+i*.56,2.15,z0+1.25],.06,wood,.055,8);box([(a+b)/2,2.25,z0+.5],[b-a+.35,.06,1.25],reed);box([(a+b)/2,2.34,z0+.42],[b-a+.35,.12,1.08],adobe)
+  // Hearth of three stones with the griddle, grinding stone, vessels, mats
+  for(let i=0;i<3;i++)ball([-1.5+.24*Math.cos(i*2.1),.12,-1.35+.24*Math.sin(i*2.1)],[.1,.1,.1],stone,{n:10});h.fire([-1.5,.05,-1.35],.8);turned([[0,.34],[.02,.36],[.035,.36],[.02,.3],[.015,0]],clay,{centre:[-1.5,.22,-1.35],turn:[0,0,PI/2],n:28});for(let i=0;i<3;i++)turned([[0,.1],[.012,.1],[.013,0]],['#e6d19a','cloth'],{centre:[-1.62+i*.13,.255,-1.4+i%2*.15],turn:[0,0,PI/2],n:16})
+  const metate=(x,z)=>at([x,.05,z],[0,0,-.13],()=>{pad([0,.18,0],[.5,.05,.32],['#4e4c4a','paint'],[],.02);for(const [i,j] of [[-.18,-.1],[-.18,.1],[.18,0]])bar([i,.17,j],[i*1.1,-.03+i*.1,j],.035,['#4e4c4a','paint'],.03,7);bar([-.02,.235,-.2],[-.02,.235,.2],.03,['#3f3d3c','paint'],.03,9);box([.12,.215,0],[.16,.02,.2],['#ead9a8','leather'])});metate(-.45,-1.15)
+  h.basket([-.1,.05,-2.2],.22,.2,wicker,['#e3b53f','leather']);h.basket([.2,.05,-1.75],.16,.16,wicker,['#a33a28','leather']);h.jar([-2.1,.05,-2.45],1.1,clay);h.jar([-1.55,.05,-2.6],.9,clay);h.bowl([-2.2,.05,-.75],.13,clay,['#6b2f22','leather']);h.bowl([-1.85,.05,-.55],.11,clay,['#a8b04f','leather'])
+  h.rug([-3.05,.07,-1.5],[.95,1.8],reed,['#8a7444','cloth']);h.basket([-3.35,.07,-2.6],.22,.34,wicker)
+  // Small altar with a figure and incense, strings of chilli
+  box([-2.85,.3,z0+.5],[.5,.5,.35],white);at([-2.85,.55,z0+.5],[],()=>{pad([0,.12,0],[.14,.22,.12],stone,[],.04);ball([0,.28,0],[.08,.08,.07],stone,{n:10})});for(const x of [-1.1,-.7,.1])tube([[x,2,z0+.33],[x+.02,1.7,z0+.34],[x,1.45,z0+.33]],[.02,.045,.015],['#a82f20','leather'],{n:8,steps:5,relief:(u,w)=>.012*Math.sin(u*40+w*3)})
+  // Yard: back-strap loom tied to a post, turkey, granary of basketwork
+  bar([1.35,0,-2.55],[1.35,2.2,-2.55],.06,wood,.05,9);at([0,0,0],[],()=>{loft([[[1.45,1.15,-2.5],[1.95,1.15,-2.5],[1.95,1.17,-2.5],[1.45,1.17,-2.5]].map(p=>[p[0]-.2,p[1],p[2]]),[[1.45,.52,-1.5],[1.95,.52,-1.5],[1.95,.54,-1.5],[1.45,.54,-1.5]].map(p=>[p[0]-.2,p[1],p[2]])],['#e7dfcb','cloth']);for(const [y,z] of [[1.17,-2.5],[.97,-2.17],[.75,-1.83],[.53,-1.5]])bar([1.15,y,z],[1.85,y,z],.017,dark,.017,7);for(let i=0;i<2;i++)box([1.5,.62+i*.07,-1.64-i*.11],[.5,.012,.05],['#a33a28','cloth'],[.57,0,0])})
+  turned([[0,.5],[.05,.52],[.3,.6],[1.1,.55],[1.35,.35],[1.4,.33],[1.4,.0]],['#b08f5a','cloth'],{centre:[3.3,.05,-2.45],turn:[0,0,PI/2],n:28});for(let i=0;i<12;i++)h.ring([3.3,.15+i*.1,-2.45],.53+.07*Math.sin(Math.min(1,i/9)*3)-(i>9?(i-9)*.07:0),.016,wicker,[PI/2,0,0],26);turned([[1.35,.75],[1.6,.4],[1.95,.02]],straw,{centre:[3.3,.05,-2.45],turn:[0,0,PI/2],n:24})
+  const turkey=(x,z,t)=>at([x,.03,z],[0,t,0],()=>{const c=['#33291f','fur'];ball([0,.3,0],[.22,.17,.15],c,{n:15});tube([[.16,.35,0],[.24,.52,0],[.26,.58,0]],[.05,.026,.03],['#5b7f9a','skin'],{n:9});tube([[.28,.58,0],[.3,.52,0],[.29,.48,0]],[.008,.012,.004],['#b0392c','skin'],{n:6});tube([[-.14,.32,0],[-.34,.36,0],[-.42,.34,0]],[[.08,.05],[.12,.03],[.1,.01]],c,{n:10});for(const s of [-1,1])bar([0,.16,.05*s],[.02,0,.055*s],.011,['#a98a6a','leather'],.011,6)});turkey(2.35,-.75,.6);turkey(3.05,-.9,2.6)
+  // The field in the lake: black mud between stakes, maize, beans, squash, a willow
+  box([-.9,-.02,2.1],[5.9,.3,1.45],['#3d3226','paint']);for(let i=0;i<30;i++)for(const z of [1.34,2.86])bar([-3.8+i*.2,-.2,z],[-3.8+i*.2,.17,z],.025,wood,.022,6)
+  for(let i=0;i<10;i++)for(let j=0;j<2;j++){const x=-3.45+i*.45,z=1.72+j*.55,t=1.25+roll()*.4;bar([x,.1,z],[x+.03,.1+t,z],.016,leaf,.01,6);for(let l=0;l<6;l++){const a=l*2.6+i,y=.35+l*t/8,r=.3-.02*l;tube([[x,y,z],[x+r*.6*Math.cos(a),y+.17,z+r*.6*Math.sin(a)],[x+r*1.2*Math.cos(a),y+.02,z+r*1.2*Math.sin(a)]],[[.012,.004],[.028,.004],[.004,.002]],leaf,{n:6,steps:3})}if((i+j)%2)tube([[x+.03,.1+t*.55,z+.03],[x+.06,.1+t*.72,z+.05]],[.032,.018],['#c9b552','leather'],{n:8});tube([[x+.03,.1+t,z],[x+.03,.28+t,z]],[.02,.004],straw,{n:6})}
+  for(let i=0;i<9;i++){const x=1.25+(i%3)*.28,z=1.65+Math.floor(i/3)*.4;ball([x,.19,z],[.15,.06,.14],['#6f8b45','cloth'],{n:9});if(i%4===0)ball([x+.1,.2,z+.1],[.09,.07,.09],['#d28a35','leather'],{n:12})}
+  tube([[-3.85,-.1,2.3],[-3.85,1.5,2.3],[-3.8,2.3,2.3]],[.07,.05,.02],wood,{n:8});for(let i=0;i<9;i++)ball([-3.85+.12*Math.cos(i*2.4),1.15+i*.17,2.3+.12*Math.sin(i*2.4)],[.19,.24,.19],['#7e9a55','cloth'],{n:9})
+  // A dugout with maize and the man who poles it
+  at([2.55,-.1,1.0],[0,-.12,0],()=>{loft([[-1.35,.02,.14],[-1.2,.15,.03],[0,.27,-.02],[1.2,.15,.03],[1.35,.02,.14]].map(([x,w,y])=>[[x,y,-w*.6],[x,y+.24-(y>.1?.1:0),-w],[x,y+.24-(y>.1?.1:0),-w*.8],[x,y+.07,-w*.45],[x,y+.07,w*.45],[x,y+.24-(y>.1?.1:0),w*.8],[x,y+.24-(y>.1?.1:0),w],[x,y,w*.6]]),wood);h.basket([-.55,.07,0],.17,.2,wicker,['#c9b552','leather']);h.basket([-.95,.07,0],.14,.16,wicker,['#d28a35','leather'])})
+  const m={skin:'#a86f48',hair:'#14100e',fringe:true,sleeves:'bare'}
+  person([3.15,-.02,.92],PI*.97,{...m,coat:['#a86f48','skin'],skirtColour:['#e7dfcb','cloth'],skirt:.72,hold:'twohand',cloak:undefined,arms:'staff'})
+  person([-.85,.05,-1.15],turnTo.right,{...m,pose:'ground',hold:'work',coat:['#e7dfcb','cloth'],skirt:.3,sash:'#a33a28',bun:true})
+  person([1.5,0,-1.15],PI/2,{...m,pose:'ground',hold:'work',coat:['#d8b27a','cloth'],skirt:.3,half:true,loose:.3,sleeves:undefined})
+  person([-2.45,.05,-1.4],turnTo.front,{...m,coat:['#a86f48','skin'],skirtColour:['#e7dfcb','cloth'],skirt:.72,cloak:['#cfc3a3','cloth'],hold:'give'})
+  person([1.0,0,-.3],turnTo.front+.5,{...m,size:.62,coat:['#e7dfcb','cloth'],skirt:.55,hold:'give'})
+})
