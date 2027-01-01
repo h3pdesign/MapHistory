@@ -715,7 +715,6 @@ over 99|plus de 99|más de 99|over 99
 Only condoms also lower the risk of passing on infections such as HIV. Doctors, pharmacies and advice centres help to choose.|Seuls les préservatifs réduisent aussi le risque de transmettre des infections comme le VIH. Médecins, pharmacies et centres de conseil aident à choisir.|Solo los preservativos reducen además el riesgo de transmitir infecciones como el VIH. Médicos, farmacias y centros de orientación ayudan a elegir.|Kun kondomer mindsker også risikoen for at give infektioner som hiv videre. Læger, apoteker og rådgivninger hjælper med at vælge.
 How people learned this|Comment on l’a appris|Cómo se llegó a saberlo|Sådan fandt man ud af det
 . Models and drawings made for this museum. This is no medical advice.|. Modèles et dessins faits pour ce musée. Ceci n’est pas un avis médical.|. Modelos y dibujos hechos para este museo. Esto no es un consejo médico.|. Modeller og tegninger lavet til dette museum. Dette er ikke lægelig rådgivning.
-{} BCE|{} av. J.-C.|{} a. C.|{} f.Kr.
 The body is being opened …|Le corps s’ouvre …|Abriendo el cuerpo …|Kroppen åbnes …
 Body|Corps|Cuerpo|Krop
 Front view|Vue de face|Vista frontal|Set forfra
