@@ -1,4 +1,4 @@
-import {ASHLAR,DARK,PAVING,PLAIN,PLASTER,TILES,at,frame,rect} from './kit.js'
+import {ASHLAR,BRONZE as METAL,DARK,PAVING,PLAIN,PLASTER,TILES,at,frame,rect} from './kit.js'
 import {face,mason} from './facade.js'
 import {stand} from './leipzigfigures.js'
 import {spout} from './greekFigures.js'
@@ -26,7 +26,7 @@ export function greek(k,f=frame(0,0),{stone='#ece6d6',pale='#f1ecdf',shade='#d8c
     trim(ink,()=>{for(let i=0;i<3;i++)disc(x,z,top*1.04,top*1.06,y1-h-.1+i*.05,y1-h-.07+i*.05);disc(x,z,top*1.05,r*1.2,y1-h,y1-h*.45,20);k.box(frame(x,z,f.turn),r*2.55,r*2.55,y1-h*.45,y1)})
   }
   /** An Ionic column; look: bearing its volutes face, in degrees beyond the frame. drum: draws a carved lowest drum and gives its height. */
-  function ionic(a,b,{r=.55,y0,y1,look=0,ink=stone,flutes=16,drum,spiral=false,plain=false}){
+  function ionic(a,b,{r=.55,y0,y1,look=0,ink=stone,flutes=16,drum,spiral=false,plain=false,gilt}){
     const [x,z]=D(a,b),g=frame(x,z,f.turn+look),h=r*1.15,base=r*1.1
     trim(ink,()=>{k.box(frame(x,z,f.turn),r*2.9,r*2.9,y0,y0+base*.3);for(const [p,q,s,t] of plain?[[1.36,1.36,.3,.6],[1.36,1.1,.6,1]]:[[1.34,1.42,.3,.4],[1.24,1.24,.4,.45],[1.36,1.36,.45,.55],[1.2,1.2,.55,.6],[1.34,1.42,.6,.72],[1.42,1.28,.72,.88],[1.22,1.08,.88,1]])disc(x,z,r*p,r*q,y0+base*s,y0+base*t,plain?10:14)})
     const up=y0+base+(drum?drum(x,z,y0+base):0)
@@ -37,9 +37,9 @@ export function greek(k,f=frame(0,0),{stone='#ece6d6',pale='#f1ecdf',shade='#d8c
       // The rolls: a drum on each side, its spiral as rings that step back.
       for(const s of [-1,1]){
         const v=s*r*1.14,cy=y1-h*.72,p=(o,w,q)=>{const [c,d]=at(g,o,v+w);return [c,cy+q,d]},R=r*.56
-        k.sweep([-1.12,-.5,0,.5,1.12].map((o,i)=>Array.from({length:12},(_,j)=>{const t=j/12*6.283,q=R*[1,.78,.7,.78,1][i];return p(o*r,Math.sin(t)*q,Math.cos(t)*q)})))
+        k.sweep([-1.12,0,1.12].map((o,i)=>Array.from({length:12},(_,j)=>{const t=j/12*6.283,q=R*[1,.72,1][i];return p(o*r,Math.sin(t)*q,Math.cos(t)*q)})))
         for(const e of [-1,1])if(spiral)for(let j=0;j<15;j++){const c=i=>{const t=i/15,q=R*(.9-.72*t),w=t*2.1*6.283;return p(e*1.16*r,-s*Math.cos(w+1.57)*q,Math.sin(w+1.57)*q)};k.beam(c(j),c(j+1),.045*r/.5,.07*r/.5)}
-        else for(const [q,o] of [[.62,1.17],[.3,1.23]])k.sweep([e*1.1*r,e*o*r].map(o=>Array.from({length:10},(_,j)=>{const t=j/10*6.283;return p(o,Math.sin(t)*R*q,Math.cos(t)*R*q)})))
+        else for(const [q,o] of [[.62,1.17],[.3,1.23]])u(gilt&&q<.5?{ink:gilt,kind:METAL}:{},()=>k.sweep([e*1.1*r,e*o*r].map(o=>Array.from({length:10},(_,j)=>{const t=j/10*6.283;return p(o,Math.sin(t)*R*q,Math.cos(t)*R*q)}))))
       }
     })
   }
@@ -70,13 +70,15 @@ export function greek(k,f=frame(0,0),{stone='#ece6d6',pale='#f1ecdf',shade='#d8c
     h+=high+frieze;body(ink,()=>course(l,w,h+.1,h+.62,-o,o+out),PLAIN);trim(red,()=>course(l,w,h,h+.1,o-.1,o+.16));return h+.62
   }
   /** A gabled roof of marble tiles over l by w, which end at the cornice. holes: windows in the gables, rings of [across, up]. */
-  function gabled(l,w,y,rise,{ink=pale,tile=.85,deep=.7,every=3,kind='roof',holes=[]}={}){
+  function gabled(l,w,y,rise,{ink=pale,tile=.85,deep=.7,every=3,kind='roof',holes=[],ground}={}){
     const P=(a,b,h)=>{const [x,z]=D(a,b);return [x,h,z]},W=w/2
     u({ink:shade,kind:PLAIN,loose:kind},()=>k.roof(f,l,w,y,rise,{over:0}))
     // Cover tiles run down over the joints, with a leaf at each end.
     u({ink,kind:PLAIN,loose:kind},()=>{for(const s of [-1,1]){const n=Math.round(l/tile);for(let i=0;i<=n;i++){const a=-l/2+l*i/n;k.beam(P(a,s*W,y+.27),P(a,s*.1,y+rise*.995+.27),.2,.14)}for(let j=1;j<every;j++){const b=W*j/every,h=y+rise*(1-j/every);k.beam(P(-l/2,s*b,h+.25),P(l/2,s*b,h+.25),.1,.06)}}k.beam(P(-l/2,0,y+rise+.3),P(l/2,0,y+rise+.3),.42,.28)})
     trim(ink,()=>{for(const s of [-1,1]){const n=Math.round(l/tile);for(let i=0;i<=n;i++){const a=-l/2+l*i/n;k.beam(P(a,s*(W+.02),y+.15),P(a,s*(W+.02),y+.62),.26,.1)}for(const e of [-1,1]){k.beam(P(e*(l/2-.05),s*(W+.05),y+.12),P(e*(l/2-.05),0,y+rise+.18),.9,.42);k.beam(P(e*(l/2+.2),s*(W+.1),y+.4),P(e*(l/2+.2),0,y+rise+.5),.4,.3)}}})
     body(stone,()=>{for(const e of [-1,1]){const g=frame(...D(e*(l/2-deep-.35),0),f.turn+90);k.plate(g,[[-W+.5,y-.05],[W-.5,y-.05],[0,y+rise-.1]],holes,.5)}},PLAIN)
+    // The ground of a gable was painted, so that the figures stood out.
+    if(ground)trim(ground,()=>{for(const e of [-1,1])k.plate(frame(...D(e*(l/2-deep-.08),0),f.turn+90),[[-W+1.2,y],[W-1.2,y],[0,y+rise-.3]],holes,.02)})
   }
   /** Standing figures in a row before a face, in relief: list of [figure, mirror]. */
   const relief=(s,u0,u1,y,size,every,figures,{deep=.4,out=.02}={})=>{const n=Math.max(1,Math.round((u1-u0)/every));for(let i=0;i<n;i++){const c=u0+(i+.5)*(u1-u0)/n,[x,z]=s.at(c,out);stand(k,figures[(i*7+Math.floor(i/3))%figures.length],[x,y,z],s.n,{size,mirror:i%2===1,deep})}}
@@ -87,7 +89,7 @@ export function greek(k,f=frame(0,0),{stone='#ece6d6',pale='#f1ecdf',shade='#d8c
  * Houses of a Greek town in blocks between straight streets: white walls, tiled roofs around a yard. area [west, north, east, south]; free(x, z)
  * says where none stands. Plain forms, invented.
  */
-export function greekTown(k,ground,area,{turn=0,block=[36,30],street=5,free=()=>true,walls=['#e9e0cc','#e3d6bd','#efe8d8','#dccdb2'],tiles=['#b9734f','#a9664a','#c28460'],high=3.2,near=()=>0,far=()=>false}={}){
+export function greekTown(k,ground,area,{turn=0,block=[36,30],street=5,free=()=>true,walls=['#ddd2ba','#d2c4a6','#e4dbc8','#c9b695','#d8c7a8'],tiles=['#96604a','#87553f','#a26e52','#7d5544','#a8785a'],high=3.2,near=()=>0,far=()=>false}={}){
   const {roll}=k,f=frame((area[0]+area[2])/2,(area[1]+area[3])/2,turn),L=Math.hypot(area[2]-area[0],area[3]-area[1])/2,loose=(ink,kind,draw)=>k.using({ink,kind,loose:true},draw)
   const cube=(c,y0,y1)=>{c.forEach((p,i)=>{const q=c[(i+1)%4];k.quad([q[0],y0,q[1]],[p[0],y0,p[1]],[p[0],y1,p[1]],[q[0],y1,q[1]])});k.quad(...[...c].reverse().map(([x,z])=>[x,y1,z]))}
   for(let a=-L;a<L;a+=block[0]+street)for(let b=-L;b<L;b+=block[1]+street)for(let i=0;i<2;i++)for(let j=0;j<2;j++){
@@ -117,6 +119,26 @@ export function fallen(k,n,place,{ink='#ddd6c4',drums=.3,size=1}={}){
     k.beam([x-c*.65*s,y+.28*s-lean*.3,z-d*.65*s],[x+c*.65*s,y+.28*s+lean*.3,z+d*.65*s],.9*s,.62*s)
   }})
 }
+const LIMBS={flesh:'#c8a07e',pale:'#e4d6c0',gold:'#c79c46'},CLOTHS=['#a05c48','#c2a468','#7f8d68','#d8ccb6','#6f6a86']
+// Fighters in relief as strokes: [from, to, half width there and there, how high it stands out, colour]. 1 is the height of a man.
+const striker=c=>[[[0,.76],[-.3,.5],.06,.1,.05,c],[[0,.5],[.2,.28],.07,.05,.08,'flesh'],[[.2,.28],[.23,.03],.045,.03,.08,'flesh'],[[.23,.03],[.32,.02],.025,.02,.07,'flesh'],[[0,.5],[-.17,.27],.07,.05,.07,'flesh'],[[-.17,.27],[-.36,.04],.045,.03,.07,'flesh'],[[0,.55],[.01,.34],.1,.15,.1,c],[[.07,.78],[0,.52],.12,.09,.12,'flesh'],[[.02,.78],[-.14,.9],.04,.035,.13,'flesh'],[[-.14,.9],[-.03,1],.035,.03,.13,'flesh'],[[-.2,.99],[.38,1.03],.012,.01,.13,'gold'],[[.38,.5],[.38,.74],.1,.1,.15,'gold'],[[.12,.88],[.12,.95],.05,.05,.12,'flesh'],[[.1,.93],[.13,1],.055,.05,.13,'gold']]
+const amazon_=c=>[[[0,.74],[-.32,.62],.05,.1,.05,c],[[0,.5],[.17,.28],.07,.05,.08,'pale'],[[.17,.28],[.18,.03],.045,.03,.08,'pale'],[[0,.5],[-.2,.3],.07,.05,.07,'pale'],[[-.2,.3],[-.33,.05],.045,.03,.07,'pale'],[[.02,.66],[.01,.33],.1,.18,.11,c],[[.05,.78],[.01,.55],.1,.08,.12,c],[[.03,.79],[-.1,.97],.035,.03,.13,'pale'],[[.1,.79],[.06,.98],.035,.03,.13,'pale'],[[-.16,.94],[.2,1.03],.012,.012,.14,'gold'],[[.2,.95],[.2,1.08],.045,.045,.14,'gold'],[[.1,.87],[.1,.93],.05,.05,.12,'pale'],[[.05,.9],[.08,.97],.05,.055,.11,c]]
+const fallen_=c=>[[[-.05,.4],[-.36,.16],.06,.12,.05,c],[[-.05,.22],[.17,.28],.07,.05,.1,'flesh'],[[.17,.28],[.18,.03],.045,.03,.1,'flesh'],[[-.05,.2],[-.24,.05],.07,.045,.08,'flesh'],[[-.24,.05],[-.45,.03],.04,.025,.08,'flesh'],[[.03,.5],[-.05,.22],.11,.09,.12,'flesh'],[[.1,.5],[.26,.6],.04,.03,.12,'flesh'],[[.26,.6],[.22,.75],.03,.03,.12,'flesh'],[[-.05,.48],[-.22,.28],.04,.03,.1,'flesh'],[[-.22,.28],[-.28,.06],.03,.03,.1,'flesh'],[[.07,.6],[.07,.67],.05,.05,.12,'flesh']]
+const rider_=c=>[[[-.02,.84],[-.42,.78],.05,.1,.05,c],[[-.34,.48],[.24,.5],.13,.14,.1,'pale'],[[.2,.56],[.4,.8],.12,.06,.1,'pale'],[[.38,.84],[.55,.7],.055,.035,.1,'pale'],[[.22,.44],[.42,.36],.05,.035,.1,'pale'],[[.42,.36],[.36,.18],.03,.025,.1,'pale'],[[.16,.42],[.2,.04],.05,.025,.08,'pale'],[[-.38,.46],[-.5,.24],.08,.035,.1,'pale'],[[-.5,.24],[-.46,.03],.03,.025,.1,'pale'],[[-.3,.42],[-.28,.22],.07,.035,.08,'pale'],[[-.28,.22],[-.34,.03],.03,.025,.08,'pale'],[[-.46,.52],[-.6,.26],.03,.045,.06,'flesh'],[[0,.6],[.12,.42],.06,.04,.14,'flesh'],[[.12,.42],[.06,.26],.035,.025,.14,'flesh'],[[.02,.86],[0,.58],.09,.1,.13,c],[[.02,.84],[-.14,.93],.035,.03,.14,'flesh'],[[-.3,.98],[.36,.9],.012,.01,.14,'gold'],[[.05,.94],[.05,1],.05,.05,.13,'flesh']]
+/** A painted frieze of a battle before the face s, from u0 to u1, its figures h metres high: about 90 triangles for each. */
+export function battle(k,s,u0,u1,y,h,turn=0){
+  const poses=[striker,fallen_,amazon_,rider_,amazon_,striker,fallen_,striker,amazon_],n=Math.round((u1-u0)/(h*1.02))
+  for(let i=0;i<n;i++){const c=u0+(i+.5)*(u1-u0)/n,j=(i+turn*4)%9,m=(i+turn)%2?-1:1
+    strokes(k,s,c,y,h,m,poses[j](CLOTHS[(i*3+turn)%5]))}
+}
+/** A figure in relief from such strokes before the face s: its middle c along the face, its foot y, its height h, m -1 mirrors it. */
+export function strokes(k,s,c,y,h,m,list){
+  const P=(u,v,o)=>{const [x,z]=s.at(u,o);return [x,v,z]}
+  for(const [a,b,ra,rb,deep,ink] of list)k.using({ink:LIMBS[ink]||ink,kind:PLAIN,loose:'roof'},()=>{
+      const d=[b[0]-a[0],b[1]-a[1]],l=Math.hypot(...d)||1,e=[d[0]/l,d[1]/l],q=(p,r,f)=>[p[0]-e[1]*r,p[1]+e[0]*r,f],row=(p,r,t)=>[q([p[0]-e[0]*r*t,p[1]-e[1]*r*t],-r*(1-t*.5),0),q([p[0]-e[0]*r*t*.5,p[1]-e[1]*r*t*.5],-r*.5,deep),q([p[0]-e[0]*r*t*.5,p[1]-e[1]*r*t*.5],r*.5,deep),q([p[0]-e[0]*r*t,p[1]-e[1]*r*t],r*(1-t*.5),0)].map(([x,v,o])=>P(c+x*h*m,y+v*h,.02+o*h)),A=row(a,ra,.8),B=row(b,rb,-.8)
+      const quad=(...v)=>k.quad(...(m>0?v:v.reverse()));for(let w=0;w<3;w++)quad(A[w],B[w],B[w+1],A[w+1]);quad(A[0],A[1],A[2],A[3]);quad(B[3],B[2],B[1],B[0])})
+}
+
 /** A small temple seen from afar: steps, hall, columns around it and a gabled roof. About 900 triangles. */
 export function farTemple(k,ground,x,z,turn,l,w,h,{cols=[6,11],ink='#e8e2d2',tile='#c9b79a',y=ground(x,z)}={}){
   const f=frame(x,z,turn),b=(a,c,y0,y1)=>k.box(f,a,c,y0,y1),loose=(i,d)=>k.using({ink:i,kind:PLAIN,loose:true},d),base=y+1,top=base+h*.74

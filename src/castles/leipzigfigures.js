@@ -55,10 +55,10 @@ export const barbarossa=skin(join(
   folds(melt(.35,limb([0,2.75,.85],[0,.3,.8],.75,.7),limb([-.75,2.95,.4],[-.8,.3,.4],.6,.7),limb([.75,2.95,.4],[.8,.3,.4],.6,.7),...both(s=>[limb([s*1.35,5,-.2],[s*1.45,.4,-.1],.5,.6)])),(x,y)=>x+Math.sin(y*2)*.07,.42,.08),
   folds(melt(.3,egg([0,5.5,-.5],[1.6,1.4,1.35]),limb([-1.15,5.75,.45],[1.15,5.75,.45],.36)),x=>x,.42,.06),slab([0,2.6,-1.6],[1.5,2.6,1],.2)),[-2.1,-.3,-2.4],[2.1,7.1,2],.2)
 
-/** Sets a figure: its feet at (x, y, z), its look towards (dx, dz), size times as large. wide: how much broader than high. */
-export function stand(k,figure,[x,y,z],[dx,dz],{size=1,mirror=false,deep=1}={}){
+/** Sets a figure: its feet at (x, y, z), its look towards (dx, dz), size times as large. wide: how much broader than high. plates: sheets of a giant, see PLATES in view.js. */
+export function stand(k,figure,[x,y,z],[dx,dz],{size=1,mirror=false,deep=1,plates=false}={}){
   const turn=([u,v,w])=>[dz*u+dx*w,v,-dx*u+dz*w]
-  statue(k,figure(),([u,v,w])=>{const [a,b,c]=turn([u*size,v*size,w*size*deep]);return [x+a,y+b,z+c]},turn,mirror)
+  statue(k,figure(),([u,v,w])=>{const [a,b,c]=turn([u*size,v*size,w*size*deep]);return [x+a,y+b,z+c]},turn,mirror,plates&&size)
 }
 
 const near=(x,y,[ax,ay],[bx,by])=>{const u=bx-ax,v=by-ay,t=Math.max(0,Math.min(1,((x-ax)*u+(y-ay)*v)/(u*u+v*v||1)));return [Math.hypot(x-ax-u*t,y-ay-v*t),t]}
