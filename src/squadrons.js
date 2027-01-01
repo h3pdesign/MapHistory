@@ -4,7 +4,7 @@ import {drawSprite,drawWake,warship} from './shipSprites.js'
 import {free,tappable,write} from './vectorMap.js'
 
 // Ships of the campaigns that play by day, drawn as small pictures of the 3D models. A squadron is a route with a crew:
-//   crew   {count,ships:[[name,guns,id in the register]]}, count for the ships of the line where the sources name only some
+//   crew   {count,ships:[[name,guns or picture,id in the register]]}, count for the ships of the line where the sources name only some
 //   ship   her place on the screen, way her course there, sailing whether she is under way, sunk once she is lost
 const halo='#fbf5e4',serif='Georgia,"Times New Roman",serif'
 /** How many ships of a squadron show at so many pixels per degree. Close up it is all of them. */
@@ -30,8 +30,8 @@ export function restOf({keys}){
   return best
 }
 
-/** Draws the squadrons of a map with their names. british tells the navy of a side, redraw is called when a picture has loaded. */
-export function drawSquadrons(ctx,view,fleet,boxes,{size,british,redraw}){
+/** Draws the squadrons of a map with their names. navy tells the pictures of a side, redraw is called when a picture has loaded. */
+export function drawSquadrons(ctx,view,fleet,boxes,{size,navy,redraw}){
   const {w,h}=view,scale=view.projection.scale(),german=Number(language==='de'),full=(w<600?96:122)*shipSize(scale),signs=[]
   const inside=([x,y])=>x>-full*2&&x<w+full*2&&y>-full*2&&y<h+full*2
   // Every squadron first gets room for its flagship, the largest one first. Where two lie at the same place, the smaller one
@@ -40,7 +40,7 @@ export function drawSquadrons(ctx,view,fleet,boxes,{size,british,redraw}){
   const place=({r,x,y,list},n)=>{
     const [dx,dy]=r.way,long=Math.hypot(dx,dy)||1,ux=dx/long,uy=dy/long
     return formation(n).map(([ahead,side],i)=>{
-      const {key,size:large}=warship(list[i][1],british(r))
+      const {key,size:large}=warship(list[i][1],navy(r))
       return {x:x+(ux*ahead-uy*side)*full*.62,y:y+(uy*ahead+ux*side)*full*.42,wide:full*large,key,name:list[i][0]}
     })
   }

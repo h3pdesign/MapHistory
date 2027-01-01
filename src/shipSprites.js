@@ -11,6 +11,18 @@ export const sprites={
   f80:'french1750-80-yellow1-bourbon',f74:'french1750-74-yellow2-bourbon',f70:'french1750-70-yellow1-bourbon',f64:'french1750-64-yellow1-bourbon',f30:'frigate-yellow1-bourbon',
   bismarck:'bismarck41-german1938',prinzeugen:'eugen41-german1938',hood:'hood41-white',kinggeorge:'kgv41-white',suffolk:'suffolk41-white',norfolk:'norfolk41-white',victorious:'victorious41-white',
   rodney:'rodney41-white',arkroyal:'ark41-white',cossack:'cossack41-white',dorsetshire:'dorsetshire41-white',
+  // From 1793 on: Britain, France under the tricolour, Spain.
+  br100:'british1800-100-chequer-oldwhite',br98:'british1800-98-chequer-white',br80:'british1800-80-yellow2-white',br74:'british1800-74-yellow2-oldwhite',br64:'british1800-64-yellow2-white',br50:'british1800-50-yellow2-oldwhite',br36:'frigate-yellow1-white',
+  fr120:'french1800-120-yellow2-1-french',fr80:'french1800-80-yellow2-1-french',fr74:'french1800-74-yellow2-1-french',fr40:'frigate-yellow2-1-french',
+  sp136:'spanish1800-136-trinidad-2-spanish',sp112:'spanish1800-112-yellow2-2-spanish',sp80:'spanish1800-80-yellow2-2-spanish',sp74:'spanish1800-74-yellow1-2-spanish',sp64:'spanish1800-64-yellow1-2-spanish',
+  // Ships that a squadron names by their picture: the Armada, Tsushima, 1914 and the carriers of 1941 and 1942.
+  galleon:'galleon-armada-1-burgundy',nao:'nao-armada-1-burgundy',urca:'urca-merchant-1-burgundy',galleass:'galeaza-armada-1-burgundy',greatship:'greatship-tudorred-george',racebuilt:'racebuilt-tudor-george',merchant:'merchant-merchant-george',
+  borodino:'borodino-russian',oslyabya:'oslyabya-russian',sissoi:'sissoi-russian',navarin:'navarin-russian',nakhimov:'nakhimov-russian',aurora:'aurora-russian',oleg:'oleg-russian',izumrud:'izumrud-russian',svetlana:'svetlana-russian',
+  donskoi:'donskoi-russian',monomakh:'monomakh-russian',nikolai:'nikolai-russian',ushakov:'ushakov-russian',
+  mikasa:'mikasa-japan',shikishima:'shikishima-japan',fuji:'fuji-japan',kasuga:'kasuga-japan',asama:'asama-japan',izumo:'izumo-japan',yakumo:'yakumo-japan',azuma:'azuma-japan',
+  scharnhorst:'scharnhorst-germanwar',stettin:'stettin-germanwar',bremen:'bremen-germanwar',emden:'emden08-germanwar',goodhope:'goodhope-white',monmouth:'monmouth-white',glasgow:'glasgow-white',canopus:'canopus-white',
+  invincible:'invincible-white',carnarvon:'hampshire-white',sydney:'town-white',
+  akagi:'akagi-japan',kaga:'kaga-japan',soryu:'soryu-japan',hiryu:'hiryu-japan',shokaku:'shokaku-japan',yorktown:'yorktown-usa48',lexington:'lexington-usa48',
   titanic:'titanic',carpathia:'carpathia',lusitania:'liner-lusitania',u20:'u19-germanwar',andreadoria:'liner-andrea-doria',stockholm:'liner-stockholm-1948',iledefrance:'liner-ile-de-france',u47:'uviib-german1938'
 }
 // Ships of the campaigns that play by day and hour, by their English names, with their length in metres.
@@ -19,10 +31,20 @@ const single={Bismarck:['bismarck',251],'Prinz Eugen':['prinzeugen',212],Hood:['
   'U 20':['u20',64],'Andrea Doria':['andreadoria',213],Stockholm:['stockholm',160],'Île de France':['iledefrance',241],'U 47':['u47',67]}
 /** Picture and size of a ship with a name of her own, or null. 1 is a large ship. */
 export const singleShip=name=>Object.hasOwn(single,name)?{key:single[name][0],size:Math.max(.62,Math.sqrt(single[name][1]/250))}:null
-const classes={b:[100,90,74,70,64,60,50,30],f:[80,74,70,64,30]}
-/** Picture and size of a warship under sail by her guns, the closest class of her navy. The Spanish share the French pictures. */
-export function warship(guns,british){
-  const navy=british?'b':'f',near=classes[navy].reduce((a,b)=>Math.abs(b-guns)<Math.abs(a-guns)?b:a)
+const classes={b:[100,90,74,70,64,60,50,30],f:[80,74,70,64,30],br:[100,98,80,74,64,50,36],fr:[120,80,74,40],sp:[136,112,80,74,64]}
+// Sizes of the ships that name their picture. Those not listed here are 1, as large as a ship of 74 guns.
+const sizes={galleon:.9,nao:.85,urca:.8,racebuilt:.8,merchant:.72,izumrud:.72,svetlana:.75,donskoi:.8,monomakh:.8,nakhimov:.85,nikolai:.85,ushakov:.75,aurora:.85,oleg:.88,
+  scharnhorst:1.05,stettin:.85,bremen:.8,emden:.85,monmouth:.95,glasgow:.9,canopus:.95,invincible:1.15,carnarvon:.98,goodhope:1.05,
+  akagi:1.25,kaga:1.2,soryu:1.1,hiryu:1.1,shokaku:1.25,yorktown:1.2,lexington:1.3}
+/** The pictures of a side by its English name, in a war that begins in this year. Before 1793 the Spanish share the French pictures. */
+export function navyOf(side,year){
+  const navy=side.startsWith('Brit')?'b':side.startsWith('Spa')?'s':'f'
+  return year<1793?navy==='b'?'b':'f':{b:'br',f:'fr',s:'sp'}[navy]
+}
+/** Picture and size of a ship of a squadron: the closest class of her navy by her guns, or the picture she names. */
+export function warship(guns,navy){
+  if(typeof guns==='string')return {key:guns,size:sizes[guns]||1}
+  const near=classes[navy].reduce((a,b)=>Math.abs(b-guns)<Math.abs(a-guns)?b:a)
   return {key:navy+near,size:(guns/74)**.4}
 }
 

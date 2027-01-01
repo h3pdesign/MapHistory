@@ -3,7 +3,7 @@ import {language} from './i18n.js'
 import {writeAlong} from './routeLabels.js'
 import {reached,trackOf} from './voyages.js'
 import {shipSize,shipStyle} from './shipSize.js'
-import {drawSprite,drawWake,singleShip} from './shipSprites.js'
+import {drawSprite,drawWake,navyOf,singleShip} from './shipSprites.js'
 import {drawSquadrons,restOf} from './squadrons.js'
 import {SHIP,drawShip,keel,sailingIn} from './ships.js'
 import {begin,free,tappable,read,shape,slim,strength,vectors,write} from './vectorMap.js'
@@ -263,7 +263,7 @@ export function campaignMap(draw,file,most=Infinity,hidden=new Set(),lead=[],hom
       r.sunk=clock!==null&&r.lost&&clock>=r.track.keys.at(-1)[0]
       fleet.push(r)
     }
-    drawSquadrons(ctx,view,fleet,boxes,{size,british:r=>data.sides[r.side][1].startsWith('Britain'),redraw:draw})
+    drawSquadrons(ctx,view,fleet,boxes,{size,navy:r=>navyOf(data.sides[r.side][1],campaign.years[0]),redraw:draw})
   }
   // The ships of a campaign that plays, with their names. A cross marks one that is lost.
   // Each stands above its place on the course, unless another ship is already there. Then its place alone is marked.
@@ -329,7 +329,7 @@ export function campaignMap(draw,file,most=Infinity,hidden=new Set(),lead=[],hom
     const type=size<14?11:12.5
     // The main route of each campaign chooses its place first.
     const all=routes(campaigns,view)
-    const fleets=focus?focus.campaign.squadrons&&focus.campaign:!view.together&&!view.noRoutes&&!view.plan&&data.campaigns.find(c=>c.squadrons)
+    const fleets=focus?focus.campaign.squadrons&&focus.campaign:!view.together&&!view.noRoutes&&!view.plan&&data.campaigns.find(c=>c.squadrons===true)
     if(fleets)squadrons(ctx,view,boxes,fleets)
     else if(clock!==null)ships(ctx,all.filter(r=>r.ship),boxes,view)
     const shown=all.filter(r=>r.trace&&(clock===null||!r.track)).sort((a,b)=>(a.need||0)-(b.need||0))
@@ -381,7 +381,7 @@ export function campaignMap(draw,file,most=Infinity,hidden=new Set(),lead=[],hom
         draw()
         // Its times arrive a moment later. By then the person may have chosen something else.
         if(campaign?.days&&api.playDays)owner.voyage(campaign).then(entry=>{
-          if(owner.focused(campaign))api.playDays({name:campaign.name,days:campaign.days,squadrons:campaign.squadrons,...entry,show:owner.tick,leave:()=>owner.tick(null)})
+          if(owner.focused(campaign))api.playDays({name:campaign.name,days:campaign.days,squadrons:!!campaign.squadrons,...entry,show:owner.tick,leave:()=>owner.tick(null)})
         }).catch(error=>console.error(error))
       }
       return b
