@@ -37,8 +37,10 @@ export const labels=['#1f4632','#6b1b17','#33271f','#6b1b17','#1f4632','#33271f'
 const guest=writer=>writer.hall===10
 /** The title in the language of the page, and the title as written if that is another one. */
 export const titleOf=(work,writer)=>{
-  const [,written,other]=work,own=language===(guest(writer)?'en':'de')
-  return own||!other?[written,'']:[other,written]
+  const [,written,other]=work
+  if(!other)return [written,'']
+  const title=guest(writer)?t(written,other):t(other,written)
+  return [title,title===written?'':written]
 }
 const year=([value,about])=>yearName(value,!about,language==='de')
 export const lived=({born,died})=>born&&died?`${year(born)} – ${year(died)}`:born?t(`born ${year(born)}`,`geboren ${year(born)}`):t(`died ${year(died)}`,`gestorben ${year(died)}`)
@@ -90,9 +92,9 @@ export const sources=writer=>make('section','wrSources',make('h3','',t('Sources'
 function quote(writer){
   if(!writer.quote)return ''
   const [words,translation,where,wo,modern]=writer.quote,home=guest(writer)?'en':'de'
-  const second=language!==home?translation:modern
+  const second=home==='en'?t(words,translation):t(translation,modern)
   const said=Object.assign(make('blockquote','',words),{lang:home})
-  return make('figure','wrQuote',said,second&&make('p','',second),make('figcaption','',t(where,wo)))
+  return make('figure','wrQuote',said,second&&second!==words&&make('p','',second),make('figcaption','',t(where,wo)))
 }
 function page(host,{writers,licences},map,writer,{visit,home}){
   const at=writers.indexOf(writer),room=halls[writer.hall-1]

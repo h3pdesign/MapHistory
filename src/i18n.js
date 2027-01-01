@@ -3,13 +3,13 @@ import de from './de.json' with {type:'json'}
 /** The languages of the site, each by its own name. French, Spanish and Danish come from src/languages, see docs/languages.md. */
 export const tongues={en:'English',de:'Deutsch',fr:'Français',es:'Español',da:'Dansk'}
 const germanZones=new Set(['Europe/Berlin','Europe/Busingen','Europe/Vienna','Europe/Zurich','Europe/Vaduz'])
-// The language for a visitor who has not chosen one: German where German is
-// spoken, told by the device's time zone so that nothing is looked up or sent,
-// and for German browsers anywhere. French and Italian Swiss get English.
+// The language for a visitor who has not chosen one: that of a German, French,
+// Spanish or Danish browser anywhere, and else German where German is spoken,
+// told by the device's time zone so that nothing is looked up or sent. Italian Swiss get English.
 export function defaultLanguage(locale='',zone=''){
   const spoken=locale.toLowerCase().split('-')[0]
-  if(spoken==='de')return 'de'
-  if(zone==='Europe/Zurich'&&['fr','it','rm'].includes(spoken))return 'en'
+  if(spoken!=='en'&&Object.hasOwn(tongues,spoken))return spoken
+  if(zone==='Europe/Zurich'&&['it','rm'].includes(spoken))return 'en'
   return germanZones.has(zone)?'de':'en'
 }
 function preferred(){
