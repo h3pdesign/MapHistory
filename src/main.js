@@ -141,7 +141,7 @@ const openers={
     if(asked.has('library'))import('./library.js').then(m=>m.openLibrary())
     if(asked.has('search'))start.querySelector('[type=search]').select()
     // The menu leads to these sections, which have no view of their own.
-    for(const id of ['today','stories','museums','author'])if(asked.has(id)){
+    for(const id of ['news','today','stories','museums','author'])if(asked.has(id)){
       const part=start.querySelector(`.${id},[data-stage=${id}]`),closed=part?.closest('[role=tabpanel][hidden]')
       if(closed)start.querySelector('#'+closed.getAttribute('aria-labelledby')).click()
       part?.scrollIntoView()
