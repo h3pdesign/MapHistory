@@ -4,6 +4,8 @@ import {RoomEnvironment} from 'three/addons/environments/RoomEnvironment.js'
 import {surface,shine} from './surfaces.js'
 import {signPicture} from './signs.js'
 
+export {surface,dropSurfaces} from './surfaces.js'
+
 /** The meshes of a place as three.js objects. fast is for small devices. */
 export function dress(place,{fast=false}={}){
   const group=new T.Group(),rooms=new Map(place.zones.map(z=>[z.id,{...z,group:new T.Group(),box:new T.Box3()}])),own=[]

@@ -6,11 +6,12 @@ const W=512
 function luck(seed){return ()=>{seed=seed+0x6d2b79f5|0;let t=Math.imul(seed^seed>>>15,1|seed);t=t+Math.imul(t^t>>>7,61|t)^t;return ((t^t>>>14)>>>0)/4294967296}}
 /** Noise that repeats at the edges, 0 to 1. */
 function noise(seed,nx,ny,octaves=4){
-  const out=new Float32Array(W*W);let sum=0
+  const out=new Float32Array(W*W),across=new Float64Array(W),left=new Int32Array(W),right=new Int32Array(W);let sum=0
   for(let o=0;o<octaves;o++){
     const a=nx<<o,b=ny<<o,k=.5**o,r=luck(seed+o*97),g=Float32Array.from({length:a*b},r);sum+=k
+    for(let x=0;x<W;x++){const u=x/W*a,i=Math.floor(u),e=u-i;across[x]=e*e*(3-2*e);left[x]=i%a;right[x]=(i+1)%a}
     for(let y=0;y<W;y++){const v=y/W*b,j=Math.floor(v),f=v-j,s=f*f*(3-2*f),j0=j%b*a,j1=(j+1)%b*a
-      for(let x=0;x<W;x++){const u=x/W*a,i=Math.floor(u),e=u-i,t=e*e*(3-2*e),i0=i%a,i1=(i+1)%a;out[y*W+x]+=k*((g[j0+i0]*(1-t)+g[j0+i1]*t)*(1-s)+(g[j1+i0]*(1-t)+g[j1+i1]*t)*s)}}
+      for(let x=0;x<W;x++){const t=across[x],i0=left[x],i1=right[x];out[y*W+x]+=k*((g[j0+i0]*(1-t)+g[j0+i1]*t)*(1-s)+(g[j1+i0]*(1-t)+g[j1+i1]*t)*s)}}
   }
   return out.map(v=>v/sum)
 }
@@ -18,14 +19,14 @@ const mix=(a,b,t)=>a+(b-a)*t,rgb=v=>[1,3,5].map(i=>parseInt(v.slice(i,i+2),16))
 /** paint(x,y) from 0 to 1 gives [colour, height 0 to 1, roughness 0 to 1]. */
 function field(paint){
   const colour=new Uint8ClampedArray(W*W*4),height=new Float32Array(W*W),rough=new Uint8ClampedArray(W*W*4)
-  for(let y=0;y<W;y++)for(let x=0;x<W;x++){const i=y*W+x,[c,h=0,r=.6]=paint(x/W,y/W,i);colour.set([c[0],c[1],c[2],255],i*4);height[i]=h;rough.set([0,r*255,0,255],i*4)}
+  for(let y=0;y<W;y++)for(let x=0;x<W;x++){const i=y*W+x,o=i*4,[c,h=0,r=.6]=paint(x/W,y/W,i);colour[o]=c[0];colour[o+1]=c[1];colour[o+2]=c[2];height[i]=h;rough[o+1]=r*255;colour[o+3]=rough[o+3]=255}
   return {colour,height,rough}
 }
 function relief(height,strong){
   const out=new Uint8ClampedArray(W*W*4)
   for(let y=0;y<W;y++)for(let x=0;x<W;x++){
-    const at=(a,b)=>height[((y+b+W)%W)*W+(x+a+W)%W],dx=(at(-1,0)-at(1,0))*strong,dy=(at(0,-1)-at(0,1))*strong,l=Math.hypot(dx,dy,1)
-    out.set([(dx/l*.5+.5)*255,(dy/l*.5+.5)*255,(1/l*.5+.5)*255,255],(y*W+x)*4)
+    const o=(y*W+x)*4,dx=(height[y*W+(x+W-1)%W]-height[y*W+(x+1)%W])*strong,dy=(height[(y+W-1)%W*W+x]-height[(y+1)%W*W+x])*strong,l=Math.sqrt(dx*dx+dy*dy+1)
+    out[o]=(dx/l*.5+.5)*255;out[o+1]=(dy/l*.5+.5)*255;out[o+2]=(1/l*.5+.5)*255;out[o+3]=255
   }
   return out
 }
