@@ -17,8 +17,27 @@ function head(k,y,{skin,hair,beard=false,veil,fine=1,x=0,bald=false,eyes='#20140
     k.pipe([[x-.02,y-.19,0],[x-.005,y-.07,0]],.052,8,{caps:false})})
   if(veil)k.use('cloth',veil,()=>k.sheet(18,12,(u,v)=>{const a=.85+u*(2*PI-1.7),e=PI/2-v*2.5,w=v>.62?(v-.62)*.2:0,r=1.14+.04*sin(u*40)*v;return [x-.012+(.1+w*.4)*r*cos(a)*(e>0?cos(e):1),y+.015+.128*r*Math.max(-1.9,e>0?sin(e):e*1.1),-(.088+w)*r*sin(a)*(e>0?cos(e):1)]},{both:true}))
 }
+/** The head of the colossus of Constantine, after the one in the Capitoline Museums: wide eyes that look up, a hooked nose, a heavy chin, a fringe of locks. */
+export function constantine(k,y){
+  const from=(u,v)=>{const q=u*2-1,e=v*2-1;return [PI*(.36*q+.64*q**3),PI/2*(.8*e+.2*e**3)]},abs=Math.abs,max=Math.max,min=Math.min
+  const line_=a=>.66-.1*min(1,abs(a)/.6)+.02*cos(a*14),hair=(a,e)=>min(1,max(0,(e-(abs(a)<.95?line_(a):.56-(abs(a)-.95)*2.6))*14))*(e>-.8?1:0)
+  const eye=(a,e)=>{const x=(abs(a)-.39)/.2,y=(e-.09)/.115;return Math.sqrt(x*x+y*y)}
+  const f=(u,v)=>{const [a,e]=from(u,v),s=abs(a),c=cos(e);let r=1
+    r+=.055*bump(s-.37,e-.35+.5*(s-.37)**2,.3,.055)-.1*bump(s-.39,e-.11,.23,.15)
+    const q=eye(a,e);if(q<1)r+=.075*Math.sqrt(1-q*q);r+=.03*exp(-(((q-1.08)/.17)**2))
+    const iris=hypot((s-.39)/.085,(e-.125)/.062);r-=.012*exp(-(((iris-1)/.25)**2))+.02*exp(-((iris/.45)**2))
+    const t=(.34-e)/.56,w=.075+.075*max(0,t);if(t>0&&t<1.12)r+=(.07+.2*min(1,t)**.8+.035*bump(t-.42,0,.2,1))*exp(-((a/w)**4))*min(1,(1.12-t)*9)
+    r+=.06*bump(s-.14,e+.19,.06,.05)
+    r+=.05*bump(a,e+.4,.22,.045)+.055*bump(a,e+.515,.19,.05)-.035*bump(a,e+.457,.26,.018)-.03*bump(a,e+.64,.3,.05)
+    r+=.14*bump(a,e+.86,.34,.17)-.02*bump(a,e+.86,.045,.1)+.05*bump(s-.72,e+.05,.26,.25)+.03*bump(s-.95,e+.6,.35,.3)-.025*bump(s-.3,e+.3,.06,.2)
+    const l=hair(a,e);r+=l*(.1+.035*sin(a*15+e*5+1.4*sin(e*9))+.025*sin(e*26+a*6))
+    if(s>1.3&&s<1.85)r+=.1*bump(hypot((s-1.56)/.2,(e+.02)/.34)-.9,0,.3,1)-.03*bump(s-1.56,e+.02,.1,.18)
+    const jaw=e<0?1-.07*min(1,-e):1;return [.1*r*c*cos(a),y+.126*r*sin(e),-.083*r*jaw*c*sin(a)]}
+  k.sheet(120,96,f,{tint:(u,v)=>{const [a,e]=from(u,v),q=hypot((abs(a)-.39)/.085,(e-.125)/.062),d=1-.45*exp(-((q/.5)**2))-.16*exp(-(((eye(a,e)-1)/.14)**2))-.2*bump(a,e+.457,.26,.02)-.14*hair(a,e)*(.5+.5*sin(a*15+e*5+1.4*sin(e*9)+PI));return k.ink.map(c=>c*d)}})
+  k.pipe([[-.02,y-.2,0],[-.005,y-.07,0]],.064,16,{caps:false})
+}
 /** dress: toga, tunic or stola. ink: colour of the cloth, edge: of its border, under: of the tunic below. sit: on a seat .46 m high. arm: 'speak' lifts the right hand, 'torch' holds it high. child: with the large head of one. */
-export function roman(k,{dress='toga',ink='#e9e4d6',edge='#6a2545',under='#efe9db',skin='#b98362',hair='#2a1d16',beard,bald,veil,sit=false,arm,seed=1,fine=1,tall=1,eyes,child=false}={}){
+export function roman(k,{dress='toga',ink='#e9e4d6',edge='#6a2545',under='#efe9db',skin='#b98362',hair='#2a1d16',beard,bald,veil,sit=false,arm,seed=1,fine=1,tall=1,eyes,child=false,face}={}){
   k.at({size:tall},()=>{
   const E=k.hex(edge),I=k.hex(ink),n=round(26*fine),lift=sit?-.42:0,long=dress!=='tunic',hip=sit?.5:long?.05:.5
   const shape=y=>(long?0:.022*bump(y-.78,0,.16,1)-.022*bump(y-1,0,.05,1))+line([[.03,.235],[.45,.205],[.92,.196],[1.1,.178],[1.28,.2],[1.385,.17],[1.43,.085],[1.47,.055]],y)[0]
@@ -46,7 +65,7 @@ export function roman(k,{dress='toga',ink='#e9e4d6',edge='#6a2545',under='#efe9d
   const limb=(list,cloth)=>{const p=list.map(([x,y,z])=>[x,y+lift,z]);k.use('cloth',cloth,()=>{const q=t=>p[1].map((v,i)=>p[0][i]+(v-p[0][i])*t),top=q(-.12);top[2]*=.72;k.pipe([top,q(.06),q(.25),q(.5),q(.82)],t=>t<.1?.03:.056+.012*t,10,{caps:false})});k.use('skin',skin,()=>{k.pipe(p,t=>.043-.017*t,8);const [a,b]=p.slice(-2),l=hypot(...b.map((v,i)=>v-a[i])),d=b.map((v,i)=>(v-a[i])/l);k.pipe([b,b.map((v,i)=>v+d[i]*.05),b.map((v,i)=>v+d[i]*.15-(i===1?.015:0))],t=>.034-.016*t*t,7)})}
   limb(dress==='tunic'?[[0,1.34,-.2],[.02,1.08,-.27],[.1,.86,-.25]]:[[0,1.34,-.19],[.03,1.1,-.25],[.25,1.1,-.16]],under)
   limb(arm==='torch'?[[0,1.34,.2],[.05,1.56,.27],[.08,1.86,.25]]:arm==='speak'?[[0,1.34,.2],[.16,1.16,.3],[.36,1.34,.3]]:sit?[[0,1.34,.2],[.06,1.1,.27],[.28,1.02,.17]]:[[0,1.34,.2],[-.01,1.07,.25],[.1,.84,.22]],dress==='tunic'?ink:under)
-  k.at(child?{y:-.62,size:1.42}:{},()=>head(k,1.6+lift,{skin,hair,beard,bald,veil,fine,eyes}))
+  k.at(child?{y:-.62,size:1.42}:{},()=>face?face(1.6+lift):head(k,1.6+lift,{skin,hair,beard,bald,veil,fine,eyes}))
   })
 }
 /** A statue: a person of one stone or metal. */

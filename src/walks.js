@@ -84,7 +84,7 @@ export function createWalks(leave){
     canvas.tabIndex=0;canvas.setAttribute('role','img');canvas.setAttribute('aria-label',of(w.name));outer?shade.before(canvas):view.prepend(canvas)
     const env=surroundings(renderer),dressed=dress(built,{fast}),sky=built.sky&&heavens(built.sky)
     scene.environment=env.texture;scene.background=new T.Color('#000');scene.add(dressed.group);if(sky)scene.add(sky.group)
-    const street=outer&&dressed.rooms.get('street').group;if(street)outer.scene.add(street)
+    const street=outer&&dressed.rooms.get('street').group;if(street){outer.scene.add(street);street.traverse(o=>{if(o.material?.metalness===1){o.material.envMap=env.texture;o.material.envMapIntensity=.38}})}
     let out=null,land=null
     // Measured land outside the windows comes a little later than the rooms.
     if(about.land)import('./walks/land.js').then(m=>m.beyond(about.land,{...built.sky,fast})).then(l=>{if(gone())return l.dispose();land=l;scene.add(l.group);wake()},()=>{})
@@ -96,7 +96,7 @@ export function createWalks(leave){
       const busy=walk.update(dt);seen=dressed.from(camera.position)
       // Sea and clouds move only where one can see them.
       const outside=sky&&(!seen||seen.open||built.zones.some(z=>z.open&&seen.sees?.includes(z.id)));if(land)land.group.visible=!!outside;if(sky){sky.group.visible=!!outside;if(outside)sky.update(now/1000,camera.position)}
-      if(outer&&outer.outside(camera.position)!==out){out=outer.outside(camera.position);camera.near=out?.1:.04;camera.far=out?2e4:9e4;camera.updateProjectionMatrix();if(out)renderer.toneMapping=T.NoToneMapping;else inner();outer.fresh()}
+      if(outer&&outer.outside(camera.position)!==out){out=outer.outside(camera.position);camera.near=out?.1:.04;camera.far=out?2e4:9e4;camera.updateProjectionMatrix();if(out){renderer.toneMapping=T.NeutralToneMapping;renderer.toneMappingExposure=1}else inner();outer.fresh()}
       if(out){street.visible=true;outer.draw(camera)}else{scene.environmentIntensity=seen?.shine??1;renderer.render(scene,camera)}
       // A slow device gets a coarser picture.
       if(busy&&dt>.045&&dt<.5)slow++;else if(slow>0)slow-=.5

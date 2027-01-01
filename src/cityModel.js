@@ -199,7 +199,7 @@ export function column(m,x,z,r,y0,y1,ink='marble',n=8,fine=true){
   m=m.posts||m
   if(fine)drum(m,x,z,r*1.4,r*1.15,y0,y0+r*.7,ink,n)
   drum(m,x,z,r,r*.86,y0,y1-cap,ink,n,fine?FLUTES:PLAIN,n)
-  drum(m,x,z,r*.86,r*1.5,y1-cap,y1,ink,n,fine?FLUTES:PLAIN,n)
+  if(!fine||!close.take?.('capital',{x,y:y1-cap,z,r,h:cap,ink}))drum(m,x,z,r*.86,r*1.5,y1-cap,y1,ink,n,fine?FLUTES:PLAIN,n)
 }
 // Columns between two points, with the beam that they carry.
 export function colonnade(m,[ax,az],[bx,bz],y0,y1,gap=4.2,ink='marble',r=.42){
@@ -381,7 +381,10 @@ function honour(m,f,h,y,holes,posts,group){
 // A standing figure in a long robe: height, half its breadth and depth. The small ones of gables and roofs have fewer parts.
 const figure=[[0,.13,.11],[.05,.115,.1],[.3,.108,.092],[.47,.1,.085],[.6,.09,.075],[.73,.122,.085],[.81,.115,.068],[.845,.045,.045],[.87,.042,.045],[.905,.054,.062],[.955,.05,.058],[1,.012,.014]]
 const small=[[0,.13,.11],[.5,.098,.085],[.73,.125,.085],[.83,.085,.055],[.87,.045,.05],[.94,.056,.062],[1,.012,.014]]
+/** Who walks through the city sees statues, capitals, reliefs and doors from near by: src/walks/romeCity.js then sets take, which gets each of them, and answers true where it draws it itself. */
+export const close={take:null}
 export function statue(m,x,z,y,h,ink='bronze',{turn=0,fine=h>2.6}={}){
+  if(close.take?.('statue',{x,y,z,h,ink,turn}))return
   const rows=fine?figure:small,n=fine?9:6,first=m.count,c=Math.cos(turn),s=Math.sin(turn)
   const at=(u,q,v)=>[x+(u*c+v*s)*h,y+q*h,z+(v*c-u*s)*h],ring=([q,a,b],i)=>at(a*Math.cos(i/n*tau),q,-b*Math.sin(i/n*tau))
   for(let j=1;j<rows.length;j++)for(let i=0;i<n;i++)m.quad(ring(rows[j-1],i),ring(rows[j-1],i+1),ring(rows[j],i+1),ring(rows[j],i),ink,fine&&j<7?FLUTES:PLAIN,1,1,0,i)
@@ -426,6 +429,7 @@ export const models={
     box(m,f,-l/2,l/2,-w/2,w/2,y-skirt,top,'plaster',null,ASHLAR,2.4,.9,y);box(m,f,-l/2-.2,l/2+.2,-w/2-.2,w/2+.2,y-2,y+4.4,'marble',null,ASHLAR,2.4,1.1,y);cornice(m,f,-l/2,l/2,-w/2,w/2,top,.7,.8)
     pediment(m,f,-l/2-.8,l/2+.8,-w/2-.8,w/2+.8,top+.8,h*.22-.8,'tile','marble','plaster')
     for(const b of [-1,0,1])hole(b*w*.24,1.5,y+h*.46,y+h*.64,'shade')
+    {const [x,,z]=put(f,l/2,0,0);close.take?.('curia',{x,y,z,h,w,top,turn:Math.atan2(f.ux,f.uz)})}
     for(const s of [-1,1])for(const e of [-1,1])box(m,f,e*(l/2-1.4)-1.4,e*(l/2-1.4)+1.4,s>0?w/2:-w/2-1.1,s>0?w/2+1.1:-w/2,y-skirt,top,'plaster')
     // The porch and its columns.
     const e=l/2+4.4;box(m,f,l/2,e+.6,-w/2,w/2,y-skirt,y+.9,'marble');for(let i=0;i<8;i++){const [x,,z]=put(f,e-.4,-w/2+.8+(w-1.6)*i/7,0);column(m,x,z,.42,y+.9,y+h*.32,'marble',10)}

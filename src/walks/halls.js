@@ -7,11 +7,29 @@ const {sin,cos,PI,max,min,abs,round,sqrt}=Math
 export function picture(k,kind,w,h,{rim=.07,metal='gold',ink,...more}={}){if(rim)k.use(metal,ink,()=>frame(k,-w/2-rim,w/2+rim,-h/2-rim,h/2+rim,rim,.05));const i=k.signs.push({text:'',w,h,kind,border:false,...more})-1;k.ghost(()=>k.use('sign:'+i,()=>k.quad([-w/2,-h/2,.012],[w/2,-h/2,.012],[w/2,h/2,.012],[-w/2,h/2,.012],{uv:[0,0,1,1]})))}
 /** A picture on a curved sheet. */
 export function unrolled(k,kind,w,h,nu,nv,f,more={}){const i=k.signs.push({text:'',w,h,kind,border:false,...more})-1;k.use('sign:'+i,()=>k.sheet(nu,nv,f,{uv:(u,v)=>[u,v]}))}
-export function column(k,x,z,y0,y1,r=.14,{shaft='marble',ink='#7a3a3a',cap='gold',capInk,base='marble',n=14}={}){
-  const h=min(.45,r*2.6)
+export function column(k,x,z,y0,y1,r=.14,{shaft='marble',ink='#7a3a3a',cap='gold',capInk,base='marble',n=14,leaves=false}={}){
+  const h=leaves?r*2.3:min(.45,r*2.6)
   k.use(base,()=>{k.box(x-r*1.5,x+r*1.5,y0,y0+r*.5,z-r*1.5,z+r*1.5,{skip:'y'});k.lathe(x,z,[[r*1.45,y0+r*.5],[r*1.5,y0+r*.75],[r*1.15,y0+r],[r*1.25,y0+r*1.3],[r,y0+r*1.5]],n)})
   k.use(shaft,ink,()=>k.lathe(x,z,[[r,y0+r*1.5],[r*.93,y1-h]],n))
+  if(leaves)return k.use(cap,capInk,()=>k.at({x,y:y1-h,z},()=>corinthian(k,r*.94,h,r>.4?1:.5)))
   k.use(cap,capInk,()=>{k.lathe(x,z,[[r*.95,y1-h],[r*1.15,y1-h+.02],[r*.95,y1-h+.05],[r*1.05,y1-h*.6],[r*1.5,y1-h*.25]],n);k.box(x-r*1.55,x+r*1.55,y1-h*.25,y1,z-r*1.55,z+r*1.55,{skip:'Y'});for(let i=0;i<8;i++){const a=i/8*2*PI;k.pipe([[x+r*cos(a),y1-h+.05,z+r*sin(a)],[x+r*1.2*cos(a),y1-h*.5,z+r*1.2*sin(a)],[x+r*1.55*cos(a),y1-h*.34,z+r*1.55*sin(a)]],t=>r*(.2-.1*t),4)}})
+}
+/** A Corinthian capital from y0, h high, on a shaft of radius r: two rows of eight leaves, volutes under the corners of a hollowed slab. fine 0 to 1. */
+export function corinthian(k,r,h,fine=1){
+  const n=fine>.6?16:fine>.3?10:8,top=h*.86,bell=t=>r*(.92+.06*t+.34*max(0,t-.55)**2*4)
+  k.lathe(0,0,[[r*.96,0],[r*1.04,h*.02],[r*1.04,h*.05],[bell(0),h*.07],[bell(.5),h*.45],[bell(.8),h*.7],[bell(1),top]],n)
+  const leaf=(a,y0,high,wide,out)=>{const ca=cos(a),sa=sin(a);k.sheet(fine>.3?4:2,fine>.6?6:fine>.3?4:3,(u,v)=>{
+    const s=(u-.5)*2,lobe=1-.16*abs(sin(v*PI*3.2)),w=wide*(1-.25*v)*lobe*(v>.9?.72:1),bend=max(0,v-.55)/.45,q=bell((y0+high*v)/h*.9)+r*.05*(1-abs(s))+out*bend*bend-abs(s)*r*.03,y=y0+high*(v-.26*bend**3)+(1-abs(s))*.01,b=s*w
+    return [q*ca-b*sa,y,-(q*sa+b*ca)]})}
+  for(let i=0;i<8;i++){const a=i/8*2*PI;if(fine>.3)leaf(a+PI/8,h*.05,h*.36,r*.36,r*.3);leaf(a,h*.06,h*.62,r*.34,r*.36)}
+  const slab=r*1.42,side=r*.13
+  for(let i=0;i<4;i++){const a=(i+.5)*PI/2,ca=cos(a),sa=sin(a),R=slab*1.24
+    // The volute rolls in beneath the corner.
+    for(const s of fine>.6?[-1,1]:fine>.3?[0]:[]){const m=fine>.6?13:8,pts=Array.from({length:m},(_,j)=>{const t=j/(m-1),w=t<.45?0:(t-.45)/.55*2*PI*1.1,c=r*.17*(1-.55*max(0,(t-.45)/.55));return t<.45?[r*1.0+(R-r*1.17)*(t/.45),h*(.45+.38*(t/.45)**.7)]:[R-r*.17+c*sin(w),h*.83-r*.17+c*cos(w)]})
+      k.pipe(pts.map(([q,y])=>{const b=s*side*(1-.4*q/R);return [q*ca-b*sa,y,-(q*sa+b*ca)]}),t=>r*(.075-.03*t),5)}}
+  // The slab curves in between its corners and carries a flower on each side.
+  const m=fine>.6?6:3,ring=[];for(let i=0;i<4;i++){const a=(i+.5)*PI/2,p=[slab*1.24*cos(a),slab*1.24*sin(a)],q=[slab*1.24*cos(a+PI/2),slab*1.24*sin(a+PI/2)];for(let j=0;j<m;j++){const t=j/m,d=1-.2*(1-(2*t-1)**2);ring.push([(p[0]+(q[0]-p[0])*t)*d,(p[1]+(q[1]-p[1])*t)*d])}}
+  k.plate(ring,top,h);if(fine>.6)for(let i=0;i<4;i++){const a=i*PI/2;k.ball(slab*.74*cos(a),h*.9,-slab*.74*sin(a),r*.14,7)}
 }
 /** What is left of a wall above round arches: bays [[x0,x1],...] in the plane z 0, from the springing up to top, deep into the wall. */
 export function arches(k,bays,spring,top,deep,{back=false,soffit,soffitInk,rim=0,n=10}={}){
