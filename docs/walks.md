@@ -1,0 +1,30 @@
+# Walking tours in 3D
+
+Places that one can walk through at eye level, freely or on a guided tour: `#walks`, one of them `#walks?place=titanic`, one stop `&stop=3`, on the U-boat a sea `&sea=storm`.
+
+| Place | What is known | What is reconstructed |
+| --- | --- | --- |
+| U-boat type VII C | Hull, rooms, bunks and engines, measured on the general plan of U 570 | Pipes, paint and small fittings |
+| Titanic | Rooms, stairs, boats and boilers, from the deck plans of The Shipbuilder (June 1911) | Panelling, furniture and lamps, from photographs, most of them of the Olympic |
+| Neuschwanstein | Rooms, walls, doors and columns of the third and fourth floor, from the floor plan; rooms and dates from the [Bavarian Palace Administration](https://www.neuschwanstein.de) | Heights, ceilings, furniture; the wall paintings are drawn new and simpler |
+| Forum Romanum, around 320 | The city model (see [cities in 3D](history-of-the-world.md)); measures of the Basilica of Maxentius from [Ancient Rome Live](https://ancientromelive.org/basilica-constantini/) and [Platner & Ashby](https://penelope.uchicago.edu/Thayer/E/Gazetteer/Places/Europe/Italy/Lazio/Roma/Rome/_Texts/PLATOP*/Basilica_Constantini.html), of the Senate House from the [Parco archeologico del Colosseo](https://colosseo.it/en/monumenti/curia-iulia/) | Marble on the walls, statues and furniture of both halls; people, stalls and most houses are invented. The colossus is known from its head, hands and feet |
+
+Photographs were only looked at. None is part of the website.
+
+## How it works
+
+- `src/walks.js` is the page, `src/walks/index.js` the list of places. `src/walk.js` and `src/walkGround.js` move the visitor; the walk aboard the Bismarck uses the same.
+- `src/walks/kit.js` builds rooms from walls, mouldings, turned bodies and sheets, in metres. It needs no three.js, so it runs in a worker. `fittings.js`, `decor.js`, `halls.js` and `romans.js` hold furniture, painted halls and people; `signs.js` and `murals.js` draw signs and pictures; `surfaces.js` draws wood, steel, cloth and marble. Nothing has to be downloaded.
+- `src/walks/light.js` works out how much light of lamps, sky and sun reaches each corner. Up to four workers share the rooms. Only rooms in sight are drawn.
+- The Forum stands in the city model of `src/cityView.js`. `romeCity.js` opens it, `rome.js` adds paving, people and stalls. The two halls lie below the city; one enters them through their doors.
+- A finer Forum than the city draws from afar: while `close.take` of `src/cityModel.js` is set, statues, capitals, reliefs and doors near the walk are handed to `romeCity.js` instead of being drawn, and `rome.js` carves them anew.
+- The legends on the walls of Neuschwanstein are in `legends.js`, the measured Alps outside its windows in `land.js`. The world map in the gymnasium of the Titanic is drawn from the coasts of [Natural Earth](https://www.naturalearthdata.com) (public domain).
+- `src/seaState.js` holds the sea to choose, from calm to storm, for the U-boat and the Bismarck. A place offers it if its `sky.sea` has a `hull`, the part that no water may fill. The boat stays where it is; sea, sky and the head of the visitor lean. With reduced motion asked for, only the sea moves.
+
+## Adding a place
+
+1. `src/walks/ID.js` exports `about` (eye height, pace, cell and figure of the floor) and `build()`, which returns `kit().done()` with a `start`. Give each room a `zone` with its light, and name in `sees` which rooms can be seen from it.
+2. `src/walks/IDTour.js` exports `stops`, each with a place on the floor, a point to look at, a title and a text in both languages.
+3. Add a line to `src/walks/index.js`, with how sure the model is, and one to `src/walks/worker.js`.
+4. Add a picture of 960 × 600 pixels, `public/walks/ID.webp`.
+5. `node --test src/walks.test.js` checks the shapes, both languages, and that there is a way on foot from stop to stop.

@@ -1,3 +1,5 @@
+import {links,sectionOf} from './links.js'
+
 // The same addresses open from a tour, the library or an external link.
 export const tours=[
   {name:['Into the Arctic','In die Arktis'],steps:[
@@ -41,4 +43,33 @@ export function readRoutes(text,valid){
     if(!Array.isArray(routes)||routes.length>100)return []
     return [...new Set(routes.filter(x=>typeof x==='string'&&x.length<=512&&/^#[a-z0-9-]+(?:\?[^<>"'\x00-\x1f]*)?$/i.test(x)&&valid(x)))]
   }catch{return []}
+}
+
+const params=link=>new URLSearchParams(link.split('?')[1]||'')
+const without=(link,...names)=>{
+  const [path,query='']=link.split('?'),rest=query.split('&').filter(part=>part&&!names.includes(part.split('=')[0]))
+  return rest.length?path+'?'+rest.join('&'):path
+}
+/** What a favourite stands for: the story and not its step, the castle and not its year. */
+export const subject=link=>without(link,'step','moment','year','at')
+/**
+ * The pages opened last, the newest first. A page that changed only its step, years or place on the map takes its own place again.
+ * The front page of a section says nothing once something in it was opened.
+ */
+export function remembered(list,link,most=12){
+  // A battle is the same on its plan and in its landscape.
+  const key=v=>sectionOf(v)==='battles'?v.split('?')[0].replace(/-3d$/,''):without(subject(v),'years'),front=v=>links[sectionOf(v)]===without(v,'visited')
+  const rest=link?[link,...list.filter(v=>key(v)!==key(link))]:list
+  return rest.filter((v,i)=>!front(v)||!rest.some((w,k)=>k!==i&&sectionOf(w)===sectionOf(v))).slice(0,most)
+}
+/** The entry of a list that a link opens: the one that shares the most of its address. It fits whole when nothing is left over. */
+export function bestMatch(link,entries){
+  const path=v=>v.split('?')[0].replace(/-3d$/,''),own=params(subject(link))
+  let best=null,most=-1
+  for(const entry of entries){
+    if(path(entry.to)!==path(link))continue
+    const asked=[...params(entry.to)].filter(([k])=>k!=='found')
+    if(asked.length>most&&asked.every(([k,v])=>own.get(k)===v)){best=entry;most=asked.length}
+  }
+  return best&&{entry:best,whole:most===[...own.keys()].filter(k=>k!=='years').length}
 }

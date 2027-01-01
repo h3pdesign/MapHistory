@@ -36,6 +36,10 @@
 #atlas[open].historical:not(.immersive):is(.telling *):not(#_#_){grid-template:var(--head) minmax(0,1fr)/minmax(0,1fr)}
 .telling #atlas.historical:not(.immersive) .atlasMap{grid-column:1}
 .telling #atlas.historical:not(.immersive) :is(.historyDock,.atlasPanel){display:none}
+/* A journey needs neither its list nor its player. */
+#atlas[open].touring:not(.immersive):is(.telling *):not(#_#_){grid-template:var(--head) minmax(0,1fr)/minmax(0,1fr)}
+.telling #atlas.touring:not(.immersive) .atlasMap{grid-column:1}
+.telling #atlas.touring :is(.atlasPanel,.voyagePlayer,.archiveOpen){display:none}
 /* The card says what the marker is. Its text would cover the marker and tell the same again. */
 .telling #atlas .eventCard :is(.placePicker,.aboutTown,section>:not(small,h2)){display:none}
 @media(max-width:900px),(max-height:480px){

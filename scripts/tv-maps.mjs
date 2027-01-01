@@ -54,8 +54,8 @@ export async function packMaps(out){
         // The keys to other pages of the site would bring all of them along.
         if(/\/links\.js$/.test(id)&&from?.includes('/chemistry/'))return '\0links'
       },
-      // The map of the castles only names those in 3D. Their models have a file of their own, see packBuilder.
-      transform:(code,id)=>/\/castles\/lists\/\w+\.js$/.test(id)?code.replace(/\(\)=>import\([^)]*\)/g,'null'):null,
+      // The map of the castles only names those in 3D. Their models have a file of their own, see packBuilder. The walking tours are only on the website.
+      transform:(code,id)=>/\/(castles\/lists\/\w+|walks\/index)\.js$/.test(id)?code.replace(/\(\)=>import\([^)]*\)/g,'null'):null,
       // The drawings of a ship come without the page around them, see src/tv/sheet.js.
       load:id=>id==='\0stage'?'export const planeStage=()=>{}':id==='\0links'?'export const links={},openLink=()=>{}':id==='\0none'?'export const openCity=()=>{}':id==='\0ship'?'export const createDrawing=(host,ship)=>ship':id==='\0pages'?shipModule:null
     }],

@@ -1,5 +1,7 @@
+import {createElement,Heart} from 'lucide'
 import {language} from './i18n.js'
-import {recent,label} from './visits.js'
+import {recent} from './visits.js'
+import {stored} from './collectionSync.js'
 import {tours} from './collectionData.js'
 import {openLink} from './links.js'
 import {showcase} from './startShowcase.js'
@@ -7,22 +9,39 @@ import {showcase} from './startShowcase.js'
 export function welcome(el){
   const host=el.querySelector('.featured'),shelf=el.querySelector('.journeyShelf')
   const tell=showcase(el,host)
+  const t=(en,de)=>language==='de'?de:en
+  // Where the person was before, each page with its picture, and the way to what they have saved.
+  async function resume(){
+    const row=shelf.querySelector('.resume'),links=recent().slice(0,6),{pageTile,openLibrary}=await import('./library.js'),saved=stored().filter(r=>!r.deleted).length
+    if(!row?.isConnected)return
+    const own=Object.assign(document.createElement('button'),{type:'button',className:'toLibrary',onclick:()=>openLibrary()})
+    own.append(createElement(Heart),t('My collections','Meine Sammlungen')+(saved?' · '+saved:''))
+    row.replaceChildren(own)
+    row.classList.toggle('been',!!links.length)
+    if(!links.length)return
+    const head=document.createElement('div'),tiles=document.createElement('div')
+    head.className='resumeHead';tiles.className='resumeTiles'
+    head.append(Object.assign(document.createElement('h2'),{textContent:t('Carry on where you stopped','Weitermachen, wo Sie waren')}),own)
+    tiles.append(...links.map(link=>pageTile(link,()=>openLink(link))))
+    row.append(head,tiles)
+  }
+  let waiting
+  const again=()=>{clearTimeout(waiting);if(el.open||!shelf.children.length)waiting=setTimeout(resume,60)}
+  addEventListener('collection-change',again)
+  addEventListener('exhibit-visit',e=>{if(!e.detail)again()})
   return ()=>{
-    const i=language==='de'?1:0,t=(en,de)=>i?de:en
+    const i=language==='de'?1:0
     el.querySelector('.hero summary').textContent=t('Inside the archive','Das Archiv in Zahlen')
     tell()
     shelf.innerHTML='<div class="resume"></div><div class="journeys"></div>'
-    function add(row,name,action,image){
+    function add(name,action,image){
       const b=document.createElement('button')
       b.textContent=name;b.onclick=action
       if(image){const img=new Image();img.src='./'+image+'.webp';img.alt='';b.prepend(img)}
-      shelf.children[row].append(b)
+      shelf.children[1].append(b)
     }
-    add(0,t('My collections','Meine Sammlungen'),()=>import('./library.js').then(m=>m.openLibrary()))
-    const history=[...new Map(recent().map(link=>[label(link),link])).values()].slice(0,4)
-    if(history.length)shelf.firstChild.append(t('Continue','Weiter'))
-    for(const link of history)add(0,label(link),()=>openLink(link))
-    for(const tour of tours)add(1,tour.name[i],()=>import('./library.js').then(m=>m.present(tour)),tour.steps[0][3])
-    add(1,t('New · Compare French battleships','Neu · Schlachtschiffe vergleichen'),()=>openLink(tours[2].steps[2][0]),tours[2].steps[1][3])
+    resume()
+    for(const tour of tours)add(tour.name[i],()=>import('./library.js').then(m=>m.present(tour)),tour.steps[0][3])
+    add(t('New · Compare French battleships','Neu · Schlachtschiffe vergleichen'),()=>openLink(tours[2].steps[2][0]),tours[2].steps[1][3])
   }
 }

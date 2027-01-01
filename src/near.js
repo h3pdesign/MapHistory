@@ -1,6 +1,7 @@
 import {createElement,ArrowLeft,Box,Castle,History,LocateFixed,Map as Chart,Navigation,Pickaxe,Search,Swords} from 'lucide'
 import {language,onLanguage,languageButton} from './i18n.js'
 import {musicButton} from './musicSwitch.js'
+import {app} from './app.js'
 import {mapPicture,openMap} from './appleMap.js'
 import {around,castlePlaces,eventPlaces,onMap,placesNamed,reachFor,reaches,sitePlaces} from './nearData.js'
 import {onScheme,shade} from './scheme.js'
@@ -42,6 +43,8 @@ export function createNear(leave){
   let all=[],found=[],spot=null,reach=0,only='',shown=40,state='',turn=0
   // The picture of Apple Maps behind the dial, and for which circle it was drawn.
   let chart='',charted=''
+  // OpenStreetMap in place of the dial, on the website: the map once it is loaded, and whether it shows.
+  let street,onStreet=false,streetFailed=false
 
   const typed=Object.assign(make('input'),{type:'search',autocomplete:'off',enterKeyHint:'search'}),picks=make('ul','nearPicks'),say=make('p','nearSay'),result=make('div','nearResult')
   say.setAttribute('role','status')
@@ -103,7 +106,7 @@ export function createNear(leave){
     say.textContent={denied:t('Orbiseum may not see your location. Allow it in the settings, or type a place.','Orbiseum darf Ihren Standort nicht sehen. Erlauben Sie es in den Einstellungen oder geben Sie einen Ort ein.'),
       missing:t('Your location could not be found. Try again outdoors, or type a place.','Ihr Standort wurde nicht gefunden. Versuchen Sie es im Freien noch einmal oder geben Sie einen Ort ein.'),
       files:t('The places could not be loaded. Try again.','Die Orte konnten nicht geladen werden. Versuchen Sie es noch einmal.')}[state]
-      ||(mapPicture?t('Your location is not stored. Apple Maps draws the map of the area.','Ihr Standort wird nicht gespeichert. Apple Karten zeichnet die Karte der Gegend.'):canLocate?t('Your location stays on this device.','Ihr Standort bleibt auf diesem Gerät.'):'')
+      ||(mapPicture?t('Your location is not stored. Apple Maps draws the map of the area.','Ihr Standort wird nicht gespeichert. Apple Karten zeichnet die Karte der Gegend.'):onStreet&&spot&&!spot.label?t('Your location is not stored. OpenStreetMap learns the area of the map.','Ihr Standort wird nicht gespeichert. OpenStreetMap erfährt, welche Gegend die Karte zeigt.'):canLocate?t('Your location stays on this device.','Ihr Standort bleibt auf diesem Gerät.'):'')
     say.classList.toggle('wrong',!!state&&state!=='wait')
     settings.hidden=!openSettings||state!=='denied'
     settings.textContent=t('Open the settings','Einstellungen öffnen')
@@ -130,6 +133,16 @@ export function createNear(leave){
       places:list.slice(0,most).map((p,id)=>({id,kind:p.kind,name:of(p.name),note:noteOf(p),far:long(p.far)+' · '+of(winds[Math.round(p.turn/45)%8]),lon:p.at[0],lat:p.at[1],
         links:p.events?p.events.map(e=>({name:of(e.name),note:of(e.when),to:e.to})):[{name:of(p.name),note:'',to:p.to}]}))})
   }
+  async function toStreet(){
+    onStreet=!onStreet
+    streetFailed=false
+    if(onStreet&&!street)try{street=(await import('./streetMap.js')).createStreetMap()}catch(error){console.error(error);onStreet=false;streetFailed=true}
+    render()
+    result.querySelector('.nearChart')?.focus({preventScroll:true})
+  }
+  // The card of a place on the map.
+  const card=p=>make('div','nearCard',make('strong','',of(p.name)),make('small','',long(p.far)+' · '+noteOf(p)),
+    p.events&&p.events.length>1?make('ul','',p.events.map(e=>make('li','',Object.assign(make('a','',of(e.when)+' · '+of(e.name)),{href:e.to})))):Object.assign(make('a','',t('Open','Öffnen')),{href:p.to||p.events[0].to}))
   const noteOf=p=>p.events?p.events.length===1?of(p.events[0].when)+' · '+of(p.events[0].name):count(p.events.length):of(p.note)
   // North is above. Every place within the circle is a dot, and a tap leads to its line in the list.
   function dial(list){
@@ -186,10 +199,17 @@ export function createNear(leave){
     const filters=make('div','nearKinds',pick('',t('All','Alle'),inside.length),Object.entries(kinds).map(([id,[,label]])=>pick(id,of(label),inside.filter(p=>p.kind===id).length)))
     filters.setAttribute('role','group')
     filters.setAttribute('aria-label',t('Kinds of places','Arten von Orten'))
-    result.replaceChildren(make('div','nearSide',make('h3','',spot.label?t('Around ','Rund um ')+of(spot.label):t('Around you','Rund um Sie')),dial(list),openMap&&button('nearChart',()=>enlarge(list),createElement(Chart),t('Open the map','Karte öffnen')),wide),
+    result.replaceChildren(make('div','nearSide',make('h3','',spot.label?t('Around ','Rund um ')+of(spot.label):t('Around you','Rund um Sie')),onStreet&&street?street.el:dial(list),
+      openMap?button('nearChart',()=>enlarge(list),createElement(Chart),t('Open the map','Karte öffnen')):!app&&button('nearChart',toStreet,createElement(Chart),onStreet?t('Hide the map','Karte ausblenden'):t('Show on OpenStreetMap','Auf OpenStreetMap zeigen')),
+      !app&&!onStreet&&make('p','nearSource',streetFailed?t('The map could not be loaded. Try again.','Die Karte konnte nicht geladen werden. Versuchen Sie es noch einmal.'):t('The map comes from the servers of OpenStreetMap, which then learn your internet address and the area.','Die Karte kommt von den Servern von OpenStreetMap. Sie erfahren dabei Ihre Internetadresse und die Gegend.')),wide),
       make('div','nearMain',filters,list.length?make('ul','nearList',list.slice(0,shown).map(row)):make('p','nearNone',t('Nothing in this circle yet. Choose a wider one or another kind.','In diesem Umkreis ist noch nichts verzeichnet. Wählen Sie einen größeren oder eine andere Art.')),
         list.length>shown&&button('nearMore',()=>{shown+=60;render()},t('Show more','Mehr anzeigen')),
         make('p','nearNote',t('Distances run in a straight line. Events often stand in the middle of their town. Megaliths: © OpenStreetMap contributors, Wikidata, National Monuments Service, Historic England.','Entfernungen gelten für die Luftlinie. Ereignisse stehen oft in der Mitte ihres Ortes. Megalithen: © OpenStreetMap-Mitwirkende, Wikidata, National Monuments Service, Historic England.'))))
+    result.classList.toggle('street',!!(onStreet&&street))
+    if(onStreet&&street){
+      const style=getComputedStyle(el)
+      street.show(spot.at,reach,list,p=>style.getPropertyValue('--dot-'+p.kind),card)
+    }
   }
   onLanguage(render)
   if(mapPicture)onScheme(()=>spot&&el.open&&draw())

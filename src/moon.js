@@ -158,6 +158,7 @@ export function createMoon(leave){
     scene.state.look=s.slice(0,2);scene.state.siteD=m.id==='apollo17'?.0022:.0028
     scene.home()
   }
+  /** at: seconds from the start, or the name of a part such as descent. */
   async function fly(m,at=0,going=true){
     if(!scene)return
     // Within the press, or the browser stays silent.
@@ -168,7 +169,11 @@ export function createMoon(leave){
     controls(m)
     if(innerWidth<=900)q('.moonStage').scrollIntoView({block:'start'})
     const mine=++asked
-    try{await scene.play(m,at,going)}catch(e){console.warn(e);if(mine===asked)go(m.orbit?'earth':'moon',m,false)}
+    const part=typeof at==='string'&&at
+    try{
+      await scene.play(m,part?0:at,going)
+      if(part&&mine===asked)scene.seek(scene.playing.flight.phases.find(p=>p.id===part)?.from||0)
+    }catch(e){console.warn(e);if(mine===asked)go(m.orbit?'earth':'moon',m,false)}
   }
   function controls(m){
     const range=Object.assign(make('input'),{type:'range',min:0,max:1000,value:0}),play=button('moonPlay',()=>scene.pause()),name=make('strong'),when=make('small'),pace=button('moonPace',()=>{fast=fast===1?2:fast===2?.5:1;scene.pace(fast);pace.textContent=fast.toLocaleString(language)+'×'})
@@ -292,7 +297,15 @@ export function createMoon(leave){
     const query=new URLSearchParams(link.split('?')[1]),m=byId.get(query.get('mission')),view=query.get('view')
     await stand()
     if(!el.open)return
-    if(m){if(query.has('fly')){await show(m,false);return fly(m)}return show(m,false)}
+    if(m){
+      // &fly=descent begins with that part of the flight, &spot=1 looks at a place of the landing site, &near=site or earth stands beside craft or rocket.
+      const part=query.get('fly'),spot=m.s?.[query.get('spot')??-1]
+      if(mode==='flight')mode='moon'
+      await show(m,false)
+      if(part!==null)return fly(m,part||0)
+      if(spot)return lookAt(m,spot)
+      return query.has('near')?near(query.get('near'),m):undefined
+    }
     current=null
     if(Object.hasOwn(sets,query.get('list')||''))set=query.get('list')
     search.value=''

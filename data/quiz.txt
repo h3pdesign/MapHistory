@@ -1,0 +1,228 @@
+# Well-known events that the quiz asks about (#quiz), as "year title" of the archive. scripts/quiz.py reads them.
+# Left out on purpose: genocide, massacres and other crimes, which are no matter for a game, and titles that tell the year.
+-9500 Monumental enclosures at Göbekli Tepe
+-2650 Djoser’s Step Pyramid
+-2560 Khufu’s Great Pyramid
+-1754 Law code of Hammurabi of Babylon
+-1600 The Nebra sky disc
+-1479 Hatshepsut becomes regent
+-1259 Egyptian–Hittite peace treaty
+-776 First recorded Olympic victor
+-753 Legendary foundation of Rome
+-612 Fall of Nineveh
+-575 Ishtar Gate and Processional Way
+-539 Cyrus the Great takes Babylon
+-509 Traditional start of the Republic
+-490 Battle of Marathon
+-480 The pass at Thermopylae
+-447 Work begins on the Parthenon
+-431 Peloponnesian War begins
+-399 Trial and death of Socrates
+-356 Birth of Alexander the Great
+-333 Battle of Issus
+-331 Foundation of Alexandria
+-323 Death of Alexander
+-264 First Punic War begins
+-221 Qin unites China under the First Emperor
+-218 Hannibal sets out for Italy
+-216 Battle of Cannae
+-202 Battle of Zama
+-146 Destruction of Carthage
+-71 Spartacus is defeated
+-52 Siege of Alesia
+-49 Caesar crosses the Rubicon
+-44 Assassination of Caesar
+-31 Battle of Actium
+-27 Octavian becomes Augustus
+9 Varus loses three legions
+43 Rome invades Britain
+64 Great Fire of Rome
+70 Destruction of the Second Temple
+79 Eruption of Vesuvius
+80 Colosseum inaugurated
+98 Trajan becomes emperor
+208 Cao Cao is defeated at the Red Cliffs
+272 Aurelian defeats Zenobia
+312 Battle of the Milvian Bridge
+325 Council of Nicaea
+330 Dedication of Constantinople
+410 Sack of Rome
+451 Battle of the Catalaunian Plains
+476 Deposition of Romulus Augustulus
+537 Dedication of Hagia Sophia
+618 The Tang dynasty begins at Chang’an
+622 The Hijra
+711 Umayyad conquest of Iberia begins
+732 Battle of Tours
+762 Baghdad is founded
+793 Raid on Lindisfarne
+800 Charlemagne crowned emperor
+843 Treaty of Verdun
+885 The great siege of Paris
+911 Rollo receives Normandy
+955 Battle of Lechfeld
+969 Foundation of Cairo
+988 Christianisation of Kyivan Rus
+1066 Battle of Hastings
+1071 The Battle of Manzikert
+1085 Castile takes Toledo
+1095 The First Crusade is proclaimed
+1113 Suryavarman II builds Angkor Wat
+1142 The Hospitallers receive the Krak
+1163 Notre-Dame begins to rise
+1170 Murder of Thomas Becket
+1176 Barbarossa is beaten at Legnano
+1187 Battle of Hattin
+1215 Magna Carta
+1241 Mongols win at Liegnitz
+1248 Cologne Cathedral begun
+1258 Mongols sack Baghdad
+1260 Battle of Ayn Jalut
+1275 Marco Polo reaches Kublai Khan at Shangdu
+1307 The Templars are arrested
+1314 Battle of Bannockburn
+1346 Battle of Crécy
+1348 Charles University is founded
+1389 Battle of Kosovo
+1410 Battle of Tannenberg (Grunwald)
+1415 Battle of Agincourt
+1431 Execution of Joan of Arc
+1436 Brunelleschi’s dome consecrated
+1450 Gutenberg’s printing workshop
+1452 Birth of Leonardo da Vinci
+1453 Fall of Constantinople
+1473 Birth of Nicolaus Copernicus
+1475 Birth of Michelangelo
+1492 Granada surrenders
+1498 Vasco da Gama reaches Calicut
+1508 Sistine Chapel ceiling painted
+1517 Luther’s Ninety-five Theses
+1521 The fall of Tenochtitlan
+1526 Battle of Mohács
+1543 Copernicus places the Sun at the centre
+1555 Peace of Augsburg
+1558 Elizabeth I becomes queen
+1564 Birth of William Shakespeare
+1571 Battle of Lepanto
+1588 The Spanish Armada is repelled
+1605 Gunpowder Plot
+1605 Cervantes' Don Quixote, part one
+1607 Jamestown founded in Virginia
+1610 Galileo’s Starry Messenger
+1618 Defenestration of Prague
+1628 The Vasa sinks
+1632 Building of the Taj Mahal
+1633 Trial of Galileo
+1634 Murder of Wallenstein
+1648 Peace of Westphalia
+1649 Execution of Charles I
+1666 Great Fire of London
+1683 Relief of Vienna
+1685 Birth of Johann Sebastian Bach
+1687 Newton’s Principia
+1687 Parthenon shattered
+1703 Foundation of Saint Petersburg
+1748 Excavations begin at Pompeii
+1755 Lisbon earthquake
+1756 Birth of Mozart
+1769 Birth of Napoleon Bonaparte
+1770 Cook claims the east coast
+1773 Boston Tea Party
+1776 Declaration of Independence
+1778 Cook reaches Hawaii
+1781 Siege of Yorktown
+1783 First free flight of humans
+1789 Storming of the Bastille
+1793 Execution of Louis XVI
+1796 Jenner tests a smallpox vaccine
+1798 Battle of the Pyramids
+1803 Louisiana Purchase
+1804 Napoleon crowns himself emperor
+1805 Battle of Trafalgar
+1805 Battle of Austerlitz
+1806 Holy Roman Empire dissolved
+1807 Britain abolishes the slave trade
+1812 Napoleon's invasion of Russia
+1813 Battle of Leipzig
+1815 Battle of Waterloo
+1821 Napoleon dies at Longwood
+1824 Beethoven's Ninth Symphony premiered
+1825 Stockton and Darlington Railway opens
+1835 Darwin on the Galápagos Islands
+1836 Fall of the Alamo
+1844 Morse telegraph line
+1848 The Frankfurt National Assembly
+1851 The Great Exhibition
+1853 Perry’s black ships
+1859 On the Origin of Species
+1861 Kingdom of Italy proclaimed
+1861 Emancipation of Russian serfs
+1863 Battle of Gettysburg
+1865 Assassination of Abraham Lincoln
+1865 Mendel presents his pea experiments
+1867 Birth of Marie Skłodowska Curie
+1869 Suez Canal opens
+1869 Ludwig II begins Neuschwanstein
+1869 Mendeleev's periodic system
+1871 German Empire proclaimed
+1874 First Impressionist exhibition
+1876 Bell's telephone
+1879 Birth of Albert Einstein
+1882 The Gotthard railway opens
+1885 Pasteur's rabies vaccine
+1886 Benz presents a motor car
+1886 Statue of Liberty
+1889 The Eiffel Tower opens
+1891 Trans-Siberian Railway begun
+1895 Röntgen discovers X-rays
+1896 The first modern Olympic Games
+1900 First Zeppelin airship
+1903 Wright brothers' powered flight
+1905 Battle of Tsushima
+1906 San Francisco earthquake
+1909 Blériot flies across the Channel
+1911 The Mona Lisa is stolen
+1912 Sinking of the Titanic
+1914 Assassination in Sarajevo
+1914 The Panama Canal opens
+1916 Battle of Verdun
+1917 The October Revolution
+1918 Armistice at Compiègne
+1919 Treaty of Versailles
+1922 Discovery of KV62
+1927 Lindbergh flies to Paris
+1928 Fleming discovers penicillin
+1930 Gandhi's Salt March
+1930 Clyde Tombaugh finds Pluto
+1932 Amelia Earhart crosses the Atlantic alone
+1939 Germany invades Poland
+1941 Attack on Pearl Harbor
+1941 Zuse Z3
+1942 Battle of Midway
+1943 Battle of Stalingrad ends
+1944 The Normandy landings
+1945 The Yalta Conference
+1947 India becomes independent
+1948 The Berlin Airlift
+1948 State of Israel proclaimed
+1949 Mao proclaims the People’s Republic of China
+1957 Treaties of Rome
+1957 Sputnik circles the Earth
+1961 Yuri Gagarin, first human in space
+1961 The Berlin Wall is built
+1962 Cuban Missile Crisis
+1963 Assassination of John F. Kennedy
+1968 The Prague Spring is crushed
+1969 Apollo 11 lands on the Moon
+1975 Apollo and Soyuz dock in space
+1980 Solidarity is founded
+1989 World Wide Web
+1989 Opening of the Berlin Wall
+1990 German reunification
+1992 Maastricht Treaty
+1996 Dolly the sheep cloned
+1997 Hong Kong returns to China
+1998 Good Friday Agreement
+2002 Euro cash enters circulation
+2012 The Higgs boson is found
+2019 The first picture of a black hole
