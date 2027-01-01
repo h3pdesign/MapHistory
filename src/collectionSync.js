@@ -26,6 +26,7 @@ function valid(row){
 export function save(rows,remote){
   const data=JSON.stringify(mergeShelves(stored(),rows).filter(valid))
   localStorage.setItem(key,data)
+  dispatchEvent(new Event('collection-change'))
   if(status==='ready'&&data!==remote)app.postMessage({collections:data})
 }
 if(app){

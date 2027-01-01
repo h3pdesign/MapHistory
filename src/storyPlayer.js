@@ -1,8 +1,9 @@
-import {createElement,ChevronLeft,ChevronRight,Pause,Play,Undo2,X} from 'lucide'
+import {createElement,ChevronLeft,ChevronRight,Pause,Play,Undo2,Volume2,VolumeX,X} from 'lucide'
 import {language,onLanguage} from './i18n.js'
 import {links,openLink} from './links.js'
 import {hasPro} from './pro.js'
 import {stepTime,stories} from './stories/index.js'
+import {canSpeak,noVoice,say,setAlways,speakingTime,voice} from './voice.js'
 import './story.css'
 
 const t=(en,de)=>language==='de'?de:en
@@ -16,11 +17,14 @@ export function storyPlayer(show){
   const el=document.createElement('div')
   el.className='storyBar'
   el.setAttribute('role','region')
-  el.innerHTML='<div class="storyWay"><i></i></div><div class="storyHead"><small></small><button type="button" data-play></button><button type="button" data-prev></button><button type="button" data-next></button><button type="button" data-close></button></div><div class="storyText" aria-live="polite" tabindex="0"><h2></h2><p></p></div><nav class="storyOn"></nav><button type="button" class="storyBack"></button>'
-  const q=s=>el.querySelector(s),play=q('[data-play]'),next=q('[data-next]'),text=q('.storyText'),way=q('.storyWay i')
+  el.innerHTML='<div class="storyWay"><i></i></div><div class="storyHead"><small></small><button type="button" data-voice></button><button type="button" data-play></button><button type="button" data-prev></button><button type="button" data-next></button><button type="button" data-close></button></div><div class="storyText" aria-live="polite" tabindex="0"><h2></h2><p></p></div><nav class="storyOn"></nav><button type="button" class="storyBack"></button>'
+  const q=s=>el.querySelector(s),play=q('[data-play]'),next=q('[data-next]'),aloud=q('[data-voice]'),text=q('.storyText'),way=q('.storyWay i')
   for(const [name,icon] of [['prev',ChevronLeft],['next',ChevronRight],['close',X]])q(`[data-${name}]`).append(createElement(icon))
   // at: the step that is shown. going: the story moves on by itself. away: the person looks at something else.
   let story=null,steps=[],at=0,going=false,away=false,timer,turn=0
+  // hush: stops the voice while it reads. sentence: where it goes on. told: it has read the whole step. began: when the step was there.
+  let hush=null,sentence=0,told=false,began=0
+  aloud.hidden=!canSpeak
   const root=document.documentElement,still=()=>matchMedia('(prefers-reduced-motion: reduce)').matches
   const address=()=>`${links.story}?id=${story.id}&step=${at+1}`
 
@@ -42,9 +46,28 @@ export function storyPlayer(show){
   function run(){
     halt()
     if(!going||away||document.hidden)return
-    const time=stepTime(steps[at],german())
-    way.animate({transform:[`scaleX(${at/steps.length})`,`scaleX(${(at+1)/steps.length})`]},{duration:time})
+    const now=steps[at],i=german()
+    let time=stepTime(now,i)
+    // Read aloud, a step stays until the voice has come to its end, and a moment more to look around.
+    if(told)time=Math.max(2500,(now.stay||0)-(performance.now()-began))
+    else if(hush)time=speakingTime(now.name[i]+now.when[i]+now.text[i])+2500
+    if(!told)way.animate({transform:[`scaleX(${at/steps.length})`,`scaleX(${(at+1)/steps.length})`]},{duration:time})
+    if(hush)return
     timer=setTimeout(()=>at<steps.length-1?step(at+1):pause(),time)
+  }
+  function talk(){
+    if(!voice.always||away||hush||told||document.hidden)return
+    const {name,when,text:words}=steps[at],i=german()
+    hush=say([name[i]+'.',when[i]+'.',words[i]],{from:sentence,at:n=>{sentence=n},taken:()=>{hush=null;pause()},done:ok=>{
+      hush=null
+      told=ok
+      if(!ok)q('small').textContent=noVoice()
+      run()
+    }})
+  }
+  function quiet(){
+    hush?.()
+    hush=null
   }
   function pause(){
     going=false
@@ -55,6 +78,12 @@ export function storyPlayer(show){
     play.replaceChildren(createElement(going?Pause:Play))
     play.title=going?'Pause':t('Play on','Weiter abspielen')
     play.setAttribute('aria-label',play.title)
+    aloud.replaceChildren(createElement(voice.always?Volume2:VolumeX))
+    aloud.title=t('Read aloud','Vorlesen')
+    aloud.setAttribute('aria-label',aloud.title)
+    aloud.setAttribute('aria-pressed',String(voice.always))
+    // A screen reader would speak at the same time.
+    text.setAttribute('aria-live',voice.always?'off':'polite')
   }
   function label(){
     if(!story)return
@@ -88,6 +117,9 @@ export function storyPlayer(show){
   async function step(index){
     const mine=++turn
     halt()
+    quiet()
+    sentence=0
+    told=false
     at=Math.max(0,Math.min(steps.length-1,index))
     away=false
     mark()
@@ -100,6 +132,8 @@ export function storyPlayer(show){
     if(mine!==turn)return
     el.classList.remove('loading')
     settle()
+    began=performance.now()
+    talk()
     run()
   }
   function close(){
@@ -107,6 +141,7 @@ export function storyPlayer(show){
     turn++
     going=away=false
     halt()
+    quiet()
     story=null
     mark()
     watch.disconnect()
@@ -118,11 +153,20 @@ export function storyPlayer(show){
     watch.observe(document.body,{subtree:true,attributes:true,attributeFilter:['open']})
   }
   play.onclick=()=>{
-    if(going)return pause()
+    if(going){quiet();return pause()}
     going=true
     sign()
     if(at===steps.length-1)step(0)
-    else run()
+    else{talk();run()}
+  }
+  aloud.onclick=()=>{
+    setAlways(!voice.always)
+    quiet()
+    sentence=0
+    told=false
+    label()
+    talk()
+    run()
   }
   q('[data-prev]').onclick=()=>step(at-1)
   next.onclick=()=>step(at+1)
@@ -132,8 +176,20 @@ export function storyPlayer(show){
   for(const event of ['pointerdown','wheel','keydown'])document.addEventListener(event,e=>{
     if(story&&going&&e.isTrusted&&!el.contains(e.target))pause()
   },{capture:true,passive:true})
-  document.addEventListener('visibilitychange',()=>{if(story&&going)run()})
-  onLanguage(label)
+  document.addEventListener('visibilitychange',()=>{
+    if(!story)return
+    if(document.hidden)quiet()
+    else if(going)talk()
+    if(going)run()
+  })
+  onLanguage(()=>{
+    label()
+    if(!hush)return
+    quiet()
+    sentence=0
+    talk()
+    run()
+  })
   return {
     async open(which,number){
       const mine=++turn,list=(await which.load()).default
@@ -147,6 +203,7 @@ export function storyPlayer(show){
       if(!story)return
       if(home)return close()
       turn++
+      quiet()
       pause()
       away=true
       el.classList.remove('loading')
@@ -161,6 +218,9 @@ export function storyPlayer(show){
       ;({at,away}=was)
       going=false
       halt()
+      quiet()
+      sentence=0
+      told=false
       mark()
       label()
       settle()
