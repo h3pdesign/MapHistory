@@ -1,0 +1,5 @@
+# French, Spanish and Danish for src/atelier.js: English|French|Spanish|Danish.
+Good to know|Bon à savoir|Bueno saberlo|Værd at vide
+The painting|Le tableau|El cuadro|Maleriet
+The lines show where the material came from, not its route.|Les lignes montrent d’où venait la matière, non son trajet.|Las líneas muestran de dónde venía el material, no su ruta.|Linjerne viser, hvor materialet kom fra, ikke dets rute.
+Chapters|Chapitres|Capítulos|Kapitler
