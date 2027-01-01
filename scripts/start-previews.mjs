@@ -1,7 +1,7 @@
 // Takes the large pictures of the start page again: one of each theme for public/start/themes, named after its file in
 // src/maps, one of each journey in src/startJourneys.js for public/start/journeys, and the cities of src/startCities.js. They
 // measure 1600 x 720 pixels. The one named fleets is the sea on which the ships of src/fleetsPreview.js sail. Themes, and
-// journeys without a portrait, also get a small one for their card, NAME-s.avif.
+// journeys without a portrait, also get a small one for their card, NAME-s.avif. The places of src/walks/index.js go to public/walks/NAME-large.avif.
 //   npm install --no-save playwright && npx playwright install chromium
 //   node scripts/start-previews.mjs [name ...]
 // Without names it takes those that are missing. Python with Pillow writes the AVIF files.
@@ -14,6 +14,7 @@ import {promisify} from 'node:util'
 import {geoCentroid,geoOrthographic} from 'd3-geo'
 import {createServer} from 'vite'
 import {startCities} from '../src/startCities.js'
+import {walks} from '../src/walks/index.js'
 import {faceless} from '../src/startJourneys.js'
 import {VIEW} from '../src/fleetsPreview.js'
 
@@ -49,6 +50,16 @@ const open=async (browser,hash)=>{
   await page.goto(home+hash,{timeout:120000})
   await page.waitForFunction(()=>window.shotCamera&&document.querySelector('#atlas[open]:not([aria-busy])'),null,{timeout:120000})
   await page.addStyleTag({content:bare})
+  return page
+}
+// A place to walk through, seen from one stop of its tour, without words and buttons.
+const enter=async (browser,hash,stop)=>{
+  const page=await browser.newPage({viewport:size,deviceScaleFactor:1.6,locale:'en-GB',reducedMotion:'reduce'})
+  await page.goto(home+hash,{timeout:120000})
+  await page.waitForFunction(()=>document.querySelector('#walks')?.walking,null,{timeout:240000})
+  await page.addStyleTag({content:'.walkPage>:not(.walkView),#walks>header,#walks button,.walkStick{display:none!important}'})
+  await page.evaluate(i=>document.querySelector('#walks').walking.walk.jump(i),stop-1)
+  await page.waitForTimeout(3000)
   return page
 }
 // Until the camera rests and everything is drawn.
@@ -95,13 +106,16 @@ const sights={'city-paris':'Île de la Cité','city-rome':'Forum','city-athens':
 // Rome stands in the year with most of the columns on its Forum.
 const years={'city-rome':320}
 lists.cities=startCities.map(([hash,id])=>[id,years[id]?`${hash}?year=${years[id]}`:hash,sights[id]])
+// The stop of each tour that shows most of the place.
+const stops={uboat:3,titanic:1,neuschwanstein:2,rome:1}
+lists.walks=walks.map(({id})=>[id,'#walks?place='+id,stops[id]||1])
 lists.fleets=[['fleets','#history?area=7&years=1759-1759']]
 const wanted=process.argv.slice(2),jobs=[]
 for(const [folder,rows] of Object.entries(lists)){
-  const city=folder==='cities',fleets=folder==='fleets'
-  if(!city&&!fleets)await mkdir(new URL(`../public/start/${folder}/`,import.meta.url),{recursive:true})
+  const city=folder==='cities',fleets=folder==='fleets',walk=folder==='walks'
+  if(!city&&!fleets&&!walk)await mkdir(new URL(`../public/start/${folder}/`,import.meta.url),{recursive:true})
   for(const [id,hash,sheet] of rows){
-    const file=new URL(fleets?'../public/start/fleets.avif':city?`../public/start/${id}-large.avif`:`../public/start/${folder}/${id}.avif`,import.meta.url).pathname
+    const file=new URL(fleets?'../public/start/fleets.avif':walk?`../public/walks/${id}-large.avif`:city?`../public/start/${id}-large.avif`:`../public/start/${folder}/${id}.avif`,import.meta.url).pathname
     if(wanted.length?wanted.includes(id):!await stat(file).catch(()=>null))jobs.push({folder,id,hash,file,sheet})
   }
 }
@@ -113,7 +127,7 @@ p.save(sys.argv[2],quality=50,speed=4)
 if sys.argv[3]=='small':p.crop((420,75,1180,645)).resize((160,120),Image.LANCZOS).save(sys.argv[2][:-5]+'-s.avif',quality=55,speed=4)`
 const temporary=await mkdtemp(join(tmpdir(),'previews-'))
 async function take(page,{folder,id,file,sheet}){
-  await settle(page)
+  if(folder!=='walks')await settle(page)
   if(folder==='cities'){
     await page.waitForSelector('#city3d.ready',{timeout:120000})
     await page.waitForTimeout(8000)
@@ -141,7 +155,7 @@ async function take(page,{folder,id,file,sheet}){
     await settle(page)
     // A whole globe comes nearer, but for the Moon beside it.
     await page.evaluate(([larger,least])=>{const {lon,lat,zoom}=window.shotCamera();window.shotCamera({lon,lat,zoom:Math.max(zoom*larger,least)})},[sheet?1.75:id==='castles'?1.5:1.1,id==='moon'?0:1.5])
-  }else{
+  }else if(folder==='journeys'){
     const line=await page.evaluate(async id=>{
       const {findExpedition,loadExpedition,localRoute}=await import('/src/catalogue.js')
       // Cook's voyages have a file of their own.
@@ -154,7 +168,7 @@ async function take(page,{folder,id,file,sheet}){
     const {fit}=await page.evaluate(()=>window.shotCamera())
     await page.evaluate(view=>window.shotCamera(view),frame(line,fit))
   }
-  await settle(page)
+  if(folder!=='walks')await settle(page)
   const png=join(temporary,folder+id+'.png')
   await page.screenshot({path:png,timeout:120000})
   await run('python3',['-c',shrink,png,file,folder==='themes'||folder==='journeys'&&faceless.includes(id)?'small':''])
@@ -173,7 +187,7 @@ await Promise.all([1,2,3,4].map(async()=>{
         await page.waitForTimeout(1500)
       }else{
         await page?.close()
-        page=await open(browser,job.hash);kind=job.folder
+        page=await (job.folder==='walks'?enter(browser,job.hash,job.sheet):open(browser,job.hash));kind=job.folder
       }
       await take(page,job)
     }catch(e){
