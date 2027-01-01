@@ -2187,8 +2187,19 @@ export function createAtlas(){
     if(surprise)await offerJourney()
     if(!historical)journeyMusic()
   }
+  /** The link to what the map shows. exact: with the place on the map, to go on there another day. */
+  function address(exact){
+    if(!data||alone()||chronicle?.wallPlace())return
+    if(!historical){
+      const id=tour?.id??(comparison?.rows.length===1?comparison.rows[0].id:'')
+      return id?'#forster?route='+id:undefined
+    }
+    if(solid)return cityLink(solid.id)
+    const link=chronicle.address()
+    return exact&&link.includes('&years=')?link+'&at='+[lon.toFixed(2),lat.toFixed(2),zoom.toFixed(2)]:link
+  }
   return {
-    place,
+    place,address,
     get visible(){return el.open},
     close:()=>el.close(),
     openExpedition,openRelief,async openYears(...args){await chronicle.openYears(...args);return regionChart()},async openCastle(...args){await chronicle.openCastle(...args);return regionChart()},async openCityPlan(...args){await chronicle.openCityPlan(...args);return regionChart()},async openDays(...args){await chronicle.openDays(...args);return regionChart()},async openPart(...args){await chronicle.openPart(...args);return regionChart()},find:words=>chronicle.find(words),openGallery:(...args)=>chronicle.openGallery(...args),openHistorians:start=>chronicle.openHistorians(start),
