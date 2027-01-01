@@ -1,6 +1,6 @@
 import {classOf,fineSteel} from '../steelShip.js'
 import {steelFittings} from '../steelFittings.js'
-import {heavy,houses,light as flak,medium} from '../shipyard/bismarck/yard.js'
+import {heavy,houses,light as flak,medium,turretTop} from '../shipyard/bismarck/yard.js'
 
 // The Bismarck to walk on: the measured model of the ships register, and what one sees of her from two steps away. Metres: x ahead, y up, z to starboard.
 // Walls, decks, guns, masts and funnel stand where the plans of the yard have them. The places of the small gear on deck, of the ladders and of most
@@ -71,26 +71,36 @@ export function buildAboard(){
 }
 
 /** What shows from near by on the armour of a 38 cm turret: joints and bolts, rungs, hand rails, the door at the back. It turns with the turret. */
-function plated({using,box,spar},{bar,rungs,fence,loop,mushroom},{paint,dark},x,y,z){
+function plated({using,box,spar,prism,tube,face},{bar,rungs,fence,loop,mushroom},{paint,dark},x,y,z){
+  // The walls as they stand: the back leans outwards, the shoulders slope up to the roof
+  const back=h=>-8.3-.3*(h-.1)/2.26,shoulder=h=>4.3-1.2*(h-2.36)/1.08,base=turretTop.slice(0,4)
+  // The floor, and the collar that covers the gap to the drum
+  using({colour:paint.grey.map(v=>v*.7)},()=>{face([...base.map(([a,b])=>[x+a,y+.1,z+b]),...base.toReversed().map(([a,b])=>[x+a,y+.1,z-b])],null,[0,-1,0]);tube(x,z,4.47,4.47,y-.18,y+.1,{n:48,lid:false})
+    for(const s of both)face([[-.7,-.85],[.7,-.85],[1.05,-.5],[1.05,.5],[.7,.85],[-.7,.85],[-1.05,.5],[-1.05,-.5]].map(([a,b])=>[x-5.6+a,y+1.351,z+s*4.5+b]),null,[0,-1,0])}) // and below the hoods of the range-finder
   const pale=paint.grey.map(v=>v*.86),top=3.44,bolt=(a,b,n,out)=>{for(let i=0;i<n;i++){const p=a.map((v,k)=>mix(v,b[k],n>1?i/(n-1):.5));spar(p,p.map((v,k)=>v+out[k]*.035),.032,.026,6)}}
   for(const s of both){
-    const side=(u,h)=>[x+u,y+h,z+s*(4.3-.0*h)],out=[0,0,s]
+    const side=(u,h)=>[x+u,y+h,z+s*4.3],out=[0,0,s]
     using({colour:pale},()=>{for(const u of [-1.2,-4.3])box(x+u,y+.14,z+s*4.3,.16,2.18,.05);box(x-2.9,y+.16,z+s*4.3,8.2,.07,.07);bolt(side(.9,.42),side(-6.8,.42),20,out);bolt(side(.9,2.14),side(-6.8,2.14),20,out);for(const u of [-1.28,-1.12,-4.38,-4.22])bolt(side(u,.55),side(u,2),6,out)})
-    using({colour:wire},()=>{rungs(x-3,y+.15,y+2.45,z+s*4.38,[0,s],.45);bar([[x+1,y+1.25,z+s*4.42],[x-2.5,y+1.25,z+s*4.42]],.02,5);bar([[x-3.5,y+1.25,z+s*4.42],[x-6.9,y+1.25,z+s*4.42]],.02,5);for(const u of [1,-.7,-2.5,-3.5,-5.2,-6.9])spar([x+u,y+1.25,z+s*4.3],[x+u,y+1.25,z+s*4.42],.014,.014,4)
-      for(const [u,h,w] of [[-3,2.62,4.03],[-3,2.95,3.63],[-3,3.28,3.2]])bar([[x+u-.22,y+h,z+s*(w-.12)],[x+u-.22,y+h,z+s*w],[x+u+.22,y+h,z+s*w],[x+u+.22,y+h,z+s*(w-.12)]],.016,5)})
-    fence([[x+1.6,y+top,z+s*2.75],[x-2.3,y+top,z+s*2.75]],{high:.85,wires:2,every:1.9});fence([[x-3.7,y+top,z+s*2.75],[x-6.2,y+top,z+s*2.75]],{high:.85,wires:2,every:1.25})
+    using({colour:wire},()=>{rungs(x-3,y+.15,y+2.4,z+s*4.38,[0,s],.45);for(const u of [-3.225,-2.775])for(const h of [.3,1.25,2.2])spar([x+u,y+h,z+s*4.28],[x+u,y+h,z+s*4.38],.02,.02,5);bar([[x+1,y+1.25,z+s*4.42],[x-2.5,y+1.25,z+s*4.42]],.02,5);bar([[x-3.5,y+1.25,z+s*4.42],[x-6.9,y+1.25,z+s*4.42]],.02,5);for(const u of [1,-.7,-2.5,-3.5,-5.2,-6.9])spar([x+u,y+1.25,z+s*4.3],[x+u,y+1.25,z+s*4.42],.014,.014,4)
+      for(const h of [2.62,2.95,3.28]){const w=shoulder(h);bar([[x-3.22,y+h,z+s*(w-.06)],[x-3.22,y+h,z+s*(w+.13)],[x-2.78,y+h,z+s*(w+.13)],[x-2.78,y+h,z+s*(w-.06)]],.018,5)}})
+    fence([[x+1.6,y+top,z+s*2.75],[x-2.3,y+top,z+s*2.75]],{high:.85,wires:2,every:1.9});fence([[x-3.7,y+top,z+s*2.75],[x-5.8,y+top,z+s*2.75]],{high:.85,wires:2,every:1.25})
     // Bolts round the ports of the guns, and a hatch in the roof
     using({colour:pale},()=>{for(let i=0;i<14;i++){const a=i/14*2*Math.PI,h=1.77+1.0*Math.sin(a),front=5.2-.3*(h-.1)/2.26;if(h<.2||h>2.3)continue;spar([x+front-.02,y+h,z+s*1.85+1.0*Math.cos(a)],[x+front+.035,y+h,z+s*1.85+1.0*Math.cos(a)],.04,.03,6)}})
     using({colour:pale},()=>box(x-4.6,y+top,z+s*1.5,.9,.1,.75,.08));using({colour:dark},()=>{box(x-5.05,y+top+.02,z+s*1.5,.08,.12,.5);bar([[x-4.3,y+top+.1,z+s*1.35],[x-4.3,y+top+.18,z+s*1.35],[x-4.3,y+top+.18,z+s*1.65],[x-4.3,y+top+.1,z+s*1.65]],.015,5)})
   }
-  using({colour:pale},()=>{for(let i=0;i<12;i++)spar([x+2.3-i*.78,y+top,z],[x+2.3-i*.78,y+top+.02,z],.035,.03,6);box(x-8.53,y+.35,z,.1,1.5,.95)});for(const s of both)mushroom(x-1.3,y+top,z+s*2.1,.24)
-  using({colour:dark},()=>{for(const u of [1.6,-1.6,-4.6])box(x+u,y+top+.002,z,.06,.02,5.7);for(const h of [.6,1.55])box(x-8.6,y+h,z+.3,.06,.08,.4);loop([x-8.64,y+1.1,z-.22],[0,0,1],[0,1,0],.12,.12,.016,12,5)})
+  using({colour:pale},()=>{for(let i=0;i<12;i++)spar([x+2.3-i*.78,y+top,z],[x+2.3-i*.78,y+top+.02,z],.035,.03,6)
+    const door=h=>[[x+back(h)+.05,z-.475],[x+back(h)+.05,z+.475],[x+back(h)-.06,z+.475],[x+back(h)-.06,z-.475]];prism(door(.35),door(1.85),y+.35,y+1.85)});for(const s of both)mushroom(x-1.3,y+top,z+s*2.1,.24)
+  using({colour:dark},()=>{for(const u of [1.6,-1.6,-4.6])box(x+u,y+top+.002,z,.06,.02,5.7);for(const h of [.6,1.55])box(x+back(h)-.06,y+h,z+.3,.08,.08,.4);{const c=(h,q)=>[x+back(h)-.06,y+h,z+q];bar([c(.35,-.475),c(.35,.475),c(1.85,.475),c(1.85,-.475),c(.35,-.475)],.02,5)}wheel({bar,loop,spar},[x+back(1.1)-.14,y+1.1,z-.22],.12)})
+}
+/** The hand wheel of a door that looks aft: rim, spokes and spindle. */
+function wheel({bar,loop,spar},[x,y,z],r){
+  loop([x,y,z],[0,0,1],[0,1,0],r,r,.016,12,5);bar([[x,y-r,z],[x,y+r,z]],.011,4);bar([[x,y,z-r],[x,y,z+r]],.011,4);spar([x+.14,y,z],[x-.02,y,z],.022,.022,6)
 }
 /** Joints, bolts and a hose reel on the armoured drum below a turret. */
 function bolted({using,box,spar},{paint},x,z,r,y0,y1){
   const pale=paint.grey.map(v=>v*.88),p=(a,h,d=0)=>[x+(r+d)*Math.cos(a),h,z+(r+d)*Math.sin(a)]
-  using({colour:pale},()=>{for(let i=0;i<60;i++){const a=i/60*2*Math.PI;spar(p(a,y0+.26),p(a,y0+.26,.035),.032,.026,6);if(y1-y0>1.2)spar(p(a,y1-.3),p(a,y1-.3,.035),.032,.026,6)}
-    if(y1-y0>1.2)for(let i=0;i<8;i++){const a=(i+.5)/8*2*Math.PI;spar(p(a,y0+.16,.005),p(a,y1-.18,.005),.05,.05,4);for(let h=y0+.5;h<y1-.4;h+=.35)for(const d of [-.022,.022])spar(p(a+d,h),p(a+d,h,.03),.024,.02,5)}})
+  using({colour:pale},()=>{for(let i=0;i<60;i++){const a=i/60*2*Math.PI;spar(p(a,y0+.26,-.04),p(a,y0+.26,.035),.032,.026,6);if(y1-y0>1.2)spar(p(a,y1-.3,-.04),p(a,y1-.3,.035),.032,.026,6)}
+    if(y1-y0>1.2)for(let i=0;i<8;i++){const a=(i+.5)/8*2*Math.PI;spar(p(a,y0+.16,.005),p(a,y1-.18,.005),.05,.05,4);for(let h=y0+.5;h<y1-.4;h+=.35)for(const d of [-.022,.022])spar(p(a+d,h,-.04),p(a+d,h,.03),.024,.02,5)}})
 }
 
 const canvas=[.33,.32,.28],wire=[.2,.21,.22],brass=[.4,.29,.1],red=[.36,.03,.02],black=[.012,.012,.013],timber=[.24,.17,.1]
@@ -108,7 +118,7 @@ function outfit({kit,fit,ship,Y,ways,men,lamps}){
     const b=x-l/2-.05,d=w*.66
     using({colour:light},()=>{for(const s of both)box(b-.02,y+.46,z+s*(d/2+.03),.05,1.56,.06);box(b-.02,y+1.97,z,.05,.06,d+.12);box(b-.02,y+.42,z,.12,.06,d+.12)
       box(b-.02,y+.56,z,.03,1.34,d-.12)})
-    using({colour:dark},()=>{for(const h of [.75,1.65])box(b-.05,y+h,z+d*.36,.05,.07,.2);for(const h of [.7,1.2,1.7])box(b-.05,y+h,z-d*.4,.05,.05,.16);loop([b-.09,y+1.25,z-.05],[0,0,1],[0,1,0],.11,.11,.015,12,5);spar([b-.02,y+1.25,z-.05],[b-.1,y+1.25,z-.05],.02,.02,6);for(let i=0;i<4;i++)box(x-l*.1,y+.75+i*.13,z+w/2,.5,.05,.03)})
+    using({colour:dark},()=>{for(const h of [.75,1.65])box(b-.05,y+h,z+d*.36,.05,.07,.2);for(const h of [.7,1.2,1.7])box(b-.05,y+h,z-d*.4,.05,.05,.16);wheel({bar,loop,spar},[b-.12,y+1.25,z-.05],.11);for(let i=0;i<4;i++)box(x-l*.1,y+.75+i*.13,z+w/2,.5,.05,.03)})
     using({colour:wire},()=>{for(const s of both)bar([[x+l*.38,y+.5,z+s*(w/2+.02)],[x+l*.38,y+.78,z+s*(w/2+.09)],[x-l*.02,y+1.55,z+s*(w/2+.09)],[x-l*.02,y+1.5,z+s*(w/2+.0)]],.017,5)})
   }
   // ---- The edge of the upper deck: a strip of steel, a low bar that keeps water from the planks, and the rails

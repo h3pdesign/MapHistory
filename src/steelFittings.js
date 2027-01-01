@@ -131,24 +131,36 @@ export function steelFittings(kit,c,{L,B,top,deckAt,half,point,X,paint,dark,late
   }
   /** The cloth that keeps water out of the gun port. */
   const bag=(x,y,z,r,colour=[.05,.05,.052])=>using({colour},()=>{const o=[[0,2],[.25,2.15],[.42,1.75],[.62,1.9],[.8,1.55],[.98,1.62],[1.15,1.32]];drawn([x-.2,y,z],[x+1.2*r/.4,y+.05,z],o.map(([k,q])=>[k*r/.4,q*r]),14)})
-  /** Fittings on the roof and walls of a turret: outline at the roof ahead of the middle, half breadth. */
-  function turret(x,y,z,l,w,h,own){
-    const roof=y+h,back=x-l*.54,front=x+l*.3
+  /** Fittings on the roof and walls of a turret. layers: its outlines [ahead of the middle, half breadth] at rising heights, so that everything sits on them. */
+  function turret(x,y,z,l,w,h,own,layers){
+    const [up,edge]=layers.at(-1),roof=y+up,breadth=(list,u)=>{const i=list.findIndex(p=>p[0]<=u);return i<1?list[i<0?list.length-1:0][1]:mix(list[i][1],list[i-1][1],(u-list[i][0])/(list[i-1][0]-list[i][0]))}
+    const front=Math.min(l*.3,edge[0][0]-.2),back=Math.max(-l*.54,edge.at(-1)[0]),on=(u,wish,rim=.1)=>Math.min(wish,breadth(edge,u)-rim)
     using({colour:dark},()=>{
-      for(const k of [.3,.58,.82])box(mix(front,back,k),roof+.005,z,.07,.03,w*.84) // joints of the roof plates
-      for(const s of [1,-1])for(let i=0;i<9;i++)box(mix(front,back+.8,i/8),roof+.005,z+s*w*.41,.12,.05,.12)
+      for(const k of [.3,.58,.82]){const u=mix(front,back,k);box(x+u,roof-.005,z,.07,.04,on(u,w*.42)*2)} // joints of the roof plates
+      for(const s of [1,-1])for(let i=0;i<9;i++){const u=mix(front,back+.8,i/8);box(x+u,roof-.005,z+s*on(u,w*.41),.12,.06,.12)}
     })
-    if(!own)for(const s of [1,-1]){
-      const q=z+s*(w/2+.02);using({colour:wire},()=>rungs(x-l*.18,y+.1,roof+.2,q+s*.08,[0,s],.45))
-      using({colour:dark},()=>box(x-l*.36,y+.35,z+s*w*.47,1,.06,.16))
-      thin([x+l*.12,roof-.35,q+s*.12],[x-l*.3,roof-.35,q+s*.12],.03)
+    if(!own){
+      // The walls lean inwards: half breadth and back at a height
+      const [low,high]=layers,at=(i,q,t)=>mix(low[1][i][q],high[1][i][q],(t-low[0])/(high[0]-low[0])),wall=(u,t)=>breadth(low[1].map((_,i)=>[at(i,0,t),at(i,1,t)]),u),rear=t=>x+at(3,0,t)
+      for(const s of [1,-1]){
+        const p=(u,t,off)=>[x+u,y+t,z+s*(wall(u,t)+off)],u=-l*.18
+        using({colour:wire},()=>{
+          for(const d of [-.225,.225]){thin(p(u+d,.2,.08),p(u+d,h,.08),.025);for(const t of [.35,h*.5,h-.15])thin(p(u+d,t,-.03),p(u+d,t,.08),.02)}
+          for(let t=.5;t<h;t+=.4)thin(p(u-.225,t,.08),p(u+.225,t,.08),.022)
+        })
+        using({colour:dark},()=>{const [a,b,c]=p(-l*.36,.35,.05);box(a,b,c,1,.06,.2)})
+        thin(p(l*.12,h-.35,.1),p(-l*.3,h-.35,.1),.03);for(const k of [0,1/3,2/3,1])thin(p(mix(l*.12,-l*.3,k),h-.35,-.03),p(mix(l*.12,-l*.3,k),h-.35,.1),.02)
+        fence([-l*.02,-l*.4,back+.35].map((u,i)=>[x+u,roof,z+s*on(u,w*(i<2?.42:.24))]),{high:.85,wires:2,every:1.9})
+        spar([x-l*.54+1.6,roof+.25,z+s*w*.4],[x-l*.54+1.6,roof+.25,z+s*w*.48],.42,.42,12)
+      }
+      using({colour:dark},()=>{const door=t=>[[rear(t)+.05,z-.45],[rear(t)+.05,z+.45],[rear(t)-.07,z+.45],[rear(t)-.07,z-.45]],b=Math.min(1.9,h-.2);prism(door(.4),door(b),y+.4,y+b)})
+      if(late&&w>8)raft(x-l*.3,roof+.05,z,2.6,1.5)
     }
-    for(const s of [1,-1]){mushroom(x-l*.12,roof,z+s*w*.24,.24);if(!own)fence([[x-l*.02,roof,z+s*w*.42],[x-l*.4,roof,z+s*w*.42],[back+.35,roof,z+s*w*.24]],{high:.85,wires:2,every:1.9})}
-    if(!own){using({colour:dark},()=>box(back-.03,y+.4,z,.08,1.5,.9));for(const s of [1,-1])spar([back+1.6,roof+.25,z+s*w*.4],[back+1.6,roof+.25,z+s*w*.48],.42,.42,12);if(late&&w>8)raft(x-l*.3,roof+.05,z,2.6,1.5)}
+    for(const s of [1,-1])mushroom(x-l*.12,roof,z+s*on(-l*.12,w*.24,.3),.24)
   }
   /** The fixed armoured drum a turret stands on. */
   function drum(x,z,r,y0,y1){
-    using({colour:dark},()=>tube(x,z,r*1.012,r*1.012,y1-.16,y1-.02,{n:28,lid:false}));tube(x,z,r*1.05,r*1.05,y0-.02,y0+.14,{n:28})
+    using({colour:dark},()=>tube(x,z,r*1.012,r*1.012,y1-.16,y1+.15,{n:28}));tube(x,z,r*1.05,r*1.05,y0-.02,y0+.14,{n:28})
     if(y1-y0>1.2)for(const a of [2.2,-2.2]){const u=Math.cos(a),v=Math.sin(a);using({colour:wire},()=>rungs(x+u*(r+.1),y0,y1-.2,z+v*(r+.1),[u,v]))}
   }
   /** A lighter gun behind its open shield. Drawn as if looking ahead, like the turrets. */
