@@ -1,0 +1,19 @@
+# French, Spanish and Danish for src/exhibits/chemistry.js: English|French|Spanish|Danish.
+new gas|gaz nouveau|gas nuevo|ny gas
+oxygen|oxygène|oxígeno|ilt
+Out, though most of the air is left: only a fifth of it feeds a flame, and not even all of that is used.|Éteinte, bien qu’il reste presque tout l’air : un cinquième seulement nourrit une flamme, et même celui-ci n’est pas tout utilisé.|Apagada, aunque queda casi todo el aire: solo una quinta parte alimenta una llama, y ni siquiera esa se gasta entera.|Gået ud, skønt det meste af luften er tilbage: Kun en femtedel nærer en flamme, og ikke engang alt det bruges.
+Fresh air, and the candle can burn again.|De l’air frais, et la bougie peut brûler de nouveau.|Aire fresco, y la vela puede arder de nuevo.|Frisk luft, og lyset kan brænde igen.
+It blazes! Priestley had made this gas from red mercury powder with a burning glass. Lavoisier named it oxygen.|Elle flamboie ! Priestley avait tiré ce gaz d’une poudre rouge de mercure avec un verre ardent. Lavoisier le nomma oxygène.|¡Resplandece! Priestley había hecho este gas de polvo rojo de mercurio con una lente. Lavoisier lo llamó oxígeno.|Det blusser op! Priestley havde lavet gassen af rødt kviksølvpulver med et brændglas. Lavoisier kaldte den oxygen, ilt.
+Bell jar|Cloche de verre|Campana de vidrio|Glasklokke
+Closed. No fresh air comes in now.|Fermée. Plus d’air frais n’entre.|Cerrada. Ya no entra aire fresco.|Lukket. Nu kommer ingen frisk luft ind.
+Let the new gas in|Faire entrer le nouveau gaz|Dejar entrar el gas nuevo|Luk den nye gas ind
+The gas escapes. Close the jar first.|Le gaz s’échappe. Fermez d’abord la cloche.|El gas se escapa. Cierra primero la campana.|Gassen slipper ud. Luk først klokken.
+carotene|carotène|caroteno|karoten
+xanthophyll|xanthophylle|xantofila|xanthofyl
+chlorophyll a|chlorophylle a|clorofila a|klorofyl a
+chlorophyll b|chlorophylle b|clorofila b|klorofyl b
+Leaf green is no single colour. Chalk holds each substance back to a different degree, so they part into bands.|Le vert des feuilles n’est pas une seule couleur. La craie retient plus ou moins chaque substance, et elles se séparent en bandes.|El verde de las hojas no es un solo color. La tiza retiene cada sustancia en distinto grado, así que se separan en bandas.|Bladgrønt er ikke én farve. Kridt holder hvert stof tilbage i forskellig grad, så de skilles i bånd.
+Flask with solvent|Flacon de solvant|Matraz con disolvente|Kolbe med opløsningsmiddel
+Light from inside shines through the glass, and it glows red.|La lumière du dedans traverse le verre, et il luit en rouge.|La luz de dentro atraviesa el vidrio, y brilla rojo.|Lys indefra skinner gennem glasset, og det gløder rødt.
+Light from outside is thrown back, and the cup looks green. Grains of gold and silver a thousandth of a hair thick do it.|La lumière du dehors est renvoyée, et la coupe paraît verte. Des grains d’or et d’argent d’un millième de cheveu d’épaisseur en sont la cause.|La luz de fuera es devuelta, y la copa parece verde. Lo hacen granos de oro y plata de una milésima del grosor de un pelo.|Lys udefra kastes tilbage, og bægeret ser grønt ud. Korn af guld og sølv, en tusindedel af et hår tykke, gør det.
+Oil lamp|Lampe à huile|Lámpara de aceite|Olielampe

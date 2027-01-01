@@ -1,0 +1,20 @@
+# French, Spanish and Danish for src/exhibits/plants.js: English|French|Spanish|Danish.
+Sun|Soleil|Sol|Solen
+Pollen from another flower reached the stigma: the petals fall and a fruit grows. The bee only wanted nectar.|Du pollen d’une autre fleur a atteint le stigmate : les pétales tombent et un fruit grandit. L’abeille ne voulait que du nectar.|Polen de otra flor llegó al estigma: caen los pétalos y crece un fruto. La abeja solo quería néctar.|Pollen fra en anden blomst nåede støvfanget: Kronbladene falder, og en frugt vokser. Bien ville kun have nektar.
+Coloured lines lead the bee to the nectar. On the way it brushes off yellow pollen. Now fly to another flower.|Des lignes colorées mènent l’abeille au nectar. En chemin, elle emporte du pollen jaune. Volez maintenant vers une autre fleur.|Líneas de color llevan a la abeja al néctar. De camino se le pega polen amarillo. Ahora vuela a otra flor.|Farvede linjer fører bien til nektaren. Undervejs stryger den gult pollen af. Flyv nu til en anden blomst.
+Bee|Abeille|Abeja|Bi
+new paper|papier neuf|papel nuevo|nyt papir
+water|eau|agua|vand
+Exposed. Now wash the paper in the water.|Exposé. Lavez maintenant le papier dans l’eau.|Expuesto. Ahora lava el papel en el agua.|Belyst. Vask nu papiret i vandet.
+Fern|Fougère|Helecho|Bregne
+Wash the print, or take new paper|Laver l’épreuve ou prendre un papier neuf|Lavar la copia o tomar papel nuevo|Vask billedet, eller tag nyt papir
+A new sheet lies in the sun. Place the fern.|Une feuille neuve est au soleil. Posez la fougère.|Una hoja nueva está al sol. Pon el helecho.|Et nyt ark ligger i solen. Læg bregnen på.
+Too short in the sun: the blue stays pale.|Trop peu de soleil : le bleu reste pâle.|Poco tiempo al sol: el azul queda pálido.|For kort tid i solen: Det blå forbliver blegt.
+The water takes away the salts that saw no light. A white fern stays on Prussian blue.|L’eau emporte les sels qui n’ont pas vu de lumière. Une fougère blanche reste sur le bleu de Prusse.|El agua se lleva las sales que no vieron luz. Queda un helecho blanco sobre azul de Prusia.|Vandet fører de salte væk, der ikke så lys. En hvid bregne bliver tilbage på berlinerblåt.
+mercury|mercure|mercurio|kviksølv
+Pull of the leaves|Traction des feuilles|Tirón de las hojas|Bladenes træk
+In strong sun the leaves let much water go as vapour. They pull, and the mercury climbs.|En plein soleil, les feuilles laissent partir beaucoup d’eau en vapeur. Elles tirent, et le mercure monte.|A pleno sol las hojas sueltan mucha agua como vapor. Tiran, y el mercurio sube.|I stærk sol slipper bladene meget vand ud som damp. De trækker, og kviksølvet stiger.
+Little light, little pull: the mercury sinks.|Peu de lumière, peu de traction : le mercure descend.|Poca luz, poco tirón: el mercurio baja.|Lidt lys, lidt træk: Kviksølvet synker.
+Pick leaves|Cueillir des feuilles|Quitar hojas|Pluk blade
+Fewer leaves, less pull. That is how Hales found where the water goes.|Moins de feuilles, moins de traction. C’est ainsi que Hales trouva où va l’eau.|Menos hojas, menos tirón. Así halló Hales adónde va el agua.|Færre blade, mindre træk. Sådan fandt Hales ud af, hvor vandet bliver af.
+A bare branch hardly drinks at all.|Une branche nue ne boit presque plus.|Una rama desnuda apenas bebe.|En bar gren drikker næsten ikke.

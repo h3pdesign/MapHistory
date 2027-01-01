@@ -1,0 +1,68 @@
+# French, Spanish and Danish for src/workshop/circuits.js: English|French|Spanish|Danish.
+White|Blanc|Blanco|Hvid
+Violet|Violet|Violeta|Violet
+Yellow|Jaune|Amarillo|Gul
+Red|Rouge|Rojo|Rød
+Copper|Cuivre|Cobre|Kobber
+Closed|Fermé|Cerrado|Lukket
+Power|Puissance|Potencia|Effekt
+Silver|Argent|Plata|Sølv
+Battery|Pile|Pila|Batteri
+Voltage|Tension|Tensión|Spænding
+Inner resistance|Résistance interne|Resistencia interna|Indre modstand
+Wire|Fil|Cable|Ledning
+Resistor|Résistance|Resistencia|Modstand
+Lamp|Lampe|Bombilla|Lampe
+Switch|Interrupteur|Interruptor|Kontakt
+Ammeter|Ampèremètre|Amperímetro|Amperemeter
+Voltmeter|Voltmètre|Voltímetro|Voltmeter
+Capacitor|Condensateur|Condensador|Kondensator
+Capacity|Capacité|Capacidad|Kapacitet
+Coil|Bobine|Bobina|Spole
+Inductance|Inductance|Inductancia|Induktans
+Resistance of its wire|Résistance de son fil|Resistencia de su hilo|Trådens modstand
+Light diode|Diode lumineuse|Diodo luminoso|Lysdiode
+Compass|Boussole|Brújula|Kompas
+Short circuit|Court-circuit|Cortocircuito|Kortslutning
+Voltage on the chosen part|Tension sur la pièce choisie|Tensión en la pieza elegida|Spænding over den valgte del
+Current through it|Courant qui la traverse|Corriente que pasa por ella|Strøm gennem den
+So much current would heat a real wire until it glows, and ruin the battery.|Un tel courant porterait un vrai fil à l’incandescence et détruirait la pile.|Tanta corriente calentaría un cable real hasta ponerlo al rojo y arruinaría la pila.|Så megen strøm ville få en rigtig ledning til at gløde og ødelægge batteriet.
+No battery is on the board, so nothing drives the charges.|Aucune pile sur la planche, rien ne pousse donc les charges.|No hay pila en el tablero, así que nada mueve las cargas.|Der er intet batteri på brættet, så intet driver ladningerne.
+No current flows. The way from one end of the battery to the other has to be closed.|Aucun courant ne passe. Le chemin d’un bout de la pile à l’autre doit être fermé.|No pasa corriente. El camino de un extremo de la pila al otro debe estar cerrado.|Der løber ingen strøm. Vejen fra batteriets ene ende til den anden skal være lukket.
+Resistance of a wire of 1 m length and 1 mm² thickness|Résistance d’un fil de 1 m de long et 1 mm² de section|Resistencia de un hilo de 1 m de largo y 1 mm² de grosor|Modstand i en tråd på 1 m længde og 1 mm² tykkelse
+Constantan|Constantan|Constantán|Konstantan
+Colour rings of resistors|Anneaux de couleur des résistances|Anillos de color de las resistencias|Modstandes farveringe
+Black|Noir|Negro|Sort
+Brown|Brun|Marrón|Brun
+Volta’s pile|La pile de Volta|La pila de Volta|Voltas søjle
+Zinc, copper and wet cloth in layers: Volta’s pile was the first source of a lasting current. Each layer adds its voltage.|Zinc, cuivre et drap mouillé en couches : la pile de Volta fut la première source d’un courant durable. Chaque couche ajoute sa tension.|Zinc, cobre y paño húmedo en capas: la pila de Volta fue la primera fuente de una corriente duradera. Cada capa suma su tensión.|Zink, kobber og vådt klæde i lag: Voltas søjle var den første kilde til en varig strøm. Hvert lag lægger sin spænding til.
+Three cells of 0.8 volts lie in a row. Remove one and close the gap with a wire.|Trois éléments de 0,8 volt se suivent. Retirez-en un et fermez l’écart avec un fil.|Tres celdas de 0,8 voltios están en fila. Quita una y cierra el hueco con un cable.|Tre celler på 0,8 volt ligger på række. Fjern én, og luk hullet med en ledning.
+Wet cloth conducts badly. Raise the inner resistance and watch the voltage when the lamp is on.|Le drap mouillé conduit mal. Augmentez la résistance interne et regardez la tension quand la lampe est allumée.|El paño húmedo conduce mal. Sube la resistencia interna y observa la tensión con la bombilla encendida.|Vådt klæde leder dårligt. Øg den indre modstand, og hold øje med spændingen, når lampen er tændt.
+A current moves a compass|Un courant fait bouger une boussole|Una corriente mueve una brújula|En strøm bevæger et kompas
+During a lecture Ørsted saw a compass needle move when a current ran beside it. Electricity and magnetism belong together.|Pendant un cours, Ørsted vit une aiguille de boussole bouger quand un courant passait à côté. Électricité et magnétisme vont ensemble.|Durante una clase Ørsted vio moverse la aguja de una brújula cuando pasaba una corriente al lado. Electricidad y magnetismo van juntos.|Under en forelæsning så Ørsted en kompasnål bevæge sig, når en strøm løb ved siden af. Elektricitet og magnetisme hører sammen.
+Open and close the switch. Then turn the battery round.|Ouvrez et fermez l’interrupteur. Puis retournez la pile.|Abre y cierra el interruptor. Después da la vuelta a la pila.|Åbn og luk kontakten. Vend så batteriet.
+Write down current and angle. Does the needle ever reach 90 degrees?|Notez courant et angle. L’aiguille atteint-elle jamais 90 degrés ?|Anota corriente y ángulo. ¿Llega alguna vez la aguja a 90 grados?|Notér strøm og vinkel. Når nålen nogensinde 90 grader?
+Move the compass away from the wire.|Éloignez la boussole du fil.|Aleja la brújula del cable.|Flyt kompasset væk fra ledningen.
+Ohm’s law|La loi d’Ohm|La ley de Ohm|Ohms lov
+Georg Simon Ohm made his own wires and measured with great patience. Current grows in step with voltage, and resistance holds it back.|Georg Simon Ohm fabriquait ses propres fils et mesurait avec grande patience. Le courant croît avec la tension, et la résistance le retient.|Georg Simon Ohm hizo sus propios hilos y midió con gran paciencia. La corriente crece al paso de la tensión, y la resistencia la frena.|Georg Simon Ohm lavede sine egne tråde og målte med stor tålmodighed. Strømmen vokser i takt med spændingen, og modstanden holder den tilbage.
+Change the voltage of the battery and write down five pairs of voltage and current. What curve do they make?|Changez la tension de la pile et notez cinq couples de tension et courant. Quelle courbe font-ils ?|Cambia la tensión de la pila y anota cinco pares de tensión y corriente. ¿Qué curva hacen?|Ændr batteriets spænding, og notér fem par af spænding og strøm. Hvilken kurve giver de?
+Keep the voltage and change the resistance. Now try the curve 1 ÷ x.|Gardez la tension et changez la résistance. Essayez maintenant la courbe 1 ÷ x.|Mantén la tensión y cambia la resistencia. Ahora prueba la curva 1 ÷ x.|Behold spændingen, og ændr modstanden. Prøv nu kurven 1 ÷ x.
+Wheatstone’s bridge|Le pont de Wheatstone|El puente de Wheatstone|Wheatstones bro
+Four resistors and a meter between them. If it shows nothing, the ratios are equal, and an unknown resistance is known exactly, whatever the battery does.|Quatre résistances et un appareil entre elles. S’il ne montre rien, les rapports sont égaux, et une résistance inconnue est connue exactement, quoi que fasse la pile.|Cuatro resistencias y un medidor entre ellas. Si no marca nada, las proporciones son iguales, y una resistencia desconocida se conoce con exactitud, haga lo que haga la pila.|Fire modstande og et måleinstrument imellem. Viser det intet, er forholdene lige, og en ukendt modstand kendes nøjagtigt, hvad batteriet end gør.
+Change the resistor at the top right until the meter stands at zero.|Changez la résistance en haut à droite jusqu’à ce que l’appareil soit à zéro.|Cambia la resistencia de arriba a la derecha hasta que el medidor marque cero.|Ændr modstanden øverst til højre, til instrumentet står på nul.
+Change the voltage of the battery. Does the zero stay?|Changez la tension de la pile. Le zéro reste-t-il ?|Cambia la tensión de la pila. ¿Se mantiene el cero?|Ændr batteriets spænding. Bliver nullet stående?
+Kleist and Musschenbroek|Kleist et Musschenbroek|Kleist y Musschenbroek|Kleist og Musschenbroek
+Storing electricity|Stocker l’électricité|Almacenar electricidad|At gemme elektricitet
+The Leyden jar was the first store for charge. Today it is called a capacitor. It fills quickly at first and then ever more slowly.|La bouteille de Leyde fut le premier réservoir de charge. Aujourd’hui, on l’appelle condensateur. Il se remplit vite au début, puis toujours plus lentement.|La botella de Leyden fue el primer almacén de carga. Hoy se llama condensador. Se llena deprisa al principio y luego cada vez más despacio.|Leidnerflasken var det første lager for ladning. I dag hedder det en kondensator. Den fyldes hurtigt først og så stadig langsommere.
+Watch the voltage grow. After the time R · C it has reached 63 per cent.|Regardez monter la tension. Après le temps R · C, elle a atteint 63 pour cent.|Observa crecer la tensión. Tras el tiempo R · C ha llegado al 63 por ciento.|Se spændingen vokse. Efter tiden R · C har den nået 63 procent.
+Open the left switch, then close the right one: the lamp lives on the store.|Ouvrez l’interrupteur de gauche, puis fermez celui de droite : la lampe vit de la réserve.|Abre el interruptor izquierdo y cierra el derecho: la bombilla vive del almacén.|Åbn den venstre kontakt, og luk så den højre: Lampen lever af lageret.
+A current that swings|Un courant qui oscille|Una corriente que oscila|En strøm, der svinger
+A capacitor empties through a coil, and the coil drives the current on until the capacitor is full the other way round. William Thomson, later Lord Kelvin, worked it out; Hertz made radio waves with it.|Un condensateur se vide à travers une bobine, et la bobine pousse le courant jusqu’à ce que le condensateur soit plein en sens inverse. William Thomson, plus tard Lord Kelvin, le calcula ; Hertz en fit des ondes radio.|Un condensador se vacía por una bobina, y la bobina empuja la corriente hasta que el condensador queda lleno al revés. William Thomson, después Lord Kelvin, lo calculó; Hertz hizo con ello ondas de radio.|En kondensator tømmes gennem en spole, og spolen driver strømmen videre, til kondensatoren er fuld den modsatte vej. William Thomson, senere Lord Kelvin, regnede det ud; Hertz lavede radiobølger med det.
+When the capacitor is full, open the left switch and close the right one.|Quand le condensateur est plein, ouvrez l’interrupteur de gauche et fermez celui de droite.|Cuando el condensador esté lleno, abre el interruptor izquierdo y cierra el derecho.|Når kondensatoren er fuld, så åbn den venstre kontakt, og luk den højre.
+Read the time of one swing from the graph and compare it with the formula.|Lisez la durée d’une oscillation sur le graphique et comparez-la à la formule.|Lee el tiempo de una oscilación en la gráfica y compáralo con la fórmula.|Aflæs svingningstiden i grafen, og sammenlign med formlen.
+Make the coil’s wire resist more. What dies away faster?|Augmentez la résistance du fil de la bobine. Qu’est-ce qui s’éteint plus vite ?|Haz que el hilo de la bobina resista más. ¿Qué se apaga más deprisa?|Lad spolens tråd yde mere modstand. Hvad dør hurtigere ud?
+Edison and others|Edison et d’autres|Edison y otros|Edison og andre
+Lamps in a row or side by side|Des lampes en série ou en parallèle|Bombillas en serie o en paralelo|Lamper i serie eller parallelt
+Lamps in a row share the voltage, and if one fails all go out. Side by side each has the full voltage. So houses are wired side by side.|Des lampes en série se partagent la tension, et si l’une lâche, toutes s’éteignent. En parallèle, chacune a toute la tension. C’est pourquoi les maisons sont câblées en parallèle.|Las bombillas en serie se reparten la tensión, y si falla una se apagan todas. En paralelo cada una tiene toda la tensión. Por eso las casas se cablean en paralelo.|Lamper i serie deler spændingen, og svigter én, går alle ud. Parallelt har hver den fulde spænding. Derfor er huse ledningsført parallelt.
+Remove one lamp from the row above, then one from the pair below.|Retirez une lampe de la rangée du haut, puis une de la paire du bas.|Quita una bombilla de la fila de arriba, luego una del par de abajo.|Fjern en lampe fra rækken øverst, så en fra parret nederst.
+Which circuit takes more current? Read both meters.|Quel circuit prend le plus de courant ? Lisez les deux appareils.|¿Qué circuito toma más corriente? Lee ambos medidores.|Hvilket kredsløb tager mest strøm? Aflæs begge instrumenter.

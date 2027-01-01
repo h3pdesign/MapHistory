@@ -1,0 +1,37 @@
+# French, Spanish and Danish for src/labs/mathematics.js: English|French|Spanish|Danish.
+Sum|Somme|Suma|Sum
+north|le nord|norte|nord
+south|le sud|sur|syd
+ and {}| et {}| y {}| og {}
+Start again|Recommencer|Empezar de nuevo|Begynd igen
+Inner polygon|Polygone intérieur|Polígono interior|Indre polygon
+Outer polygon|Polygone extérieur|Polígono exterior|Ydre polygon
+Between them|Entre les deux|Entre ambos|Imellem dem
+Archimedes stopped here, at 96 sides: pi lies between 3 10/71 and 3 1/7. He had to draw every root by hand.|Archimède s’arrêta ici, à 96 côtés : pi est entre 3 10/71 et 3 1/7. Il devait extraire chaque racine à la main.|Arquímedes paró aquí, en 96 lados: pi está entre 3 10/71 y 3 1/7. Tuvo que sacar cada raíz a mano.|Archimedes standsede her, ved 96 sider: Pi ligger mellem 3 10/71 og 3 1/7. Han måtte uddrage hver rod i hånden.
+The circle is longer than the blue polygon and shorter than the orange one. The more sides, the closer both come.|Le cercle est plus long que le polygone bleu et plus court que l’orange. Plus il y a de côtés, plus les deux s’en approchent.|El círculo es más largo que el polígono azul y más corto que el naranja. Cuantos más lados, más se acercan ambos.|Cirklen er længere end den blå polygon og kortere end den orange. Jo flere sider, jo tættere kommer begge.
+Number of sides|Nombre de côtés|Número de lados|Antal sider
+Bridges crossed|Ponts franchis|Puentes cruzados|Broer passeret
+Places with an odd number of bridges|Lieux à nombre impair de ponts|Lugares con un número impar de puentes|Steder med et ulige antal broer
+Done! With two odd places the walk works, if it starts at one of them and ends at the other.|Réussi ! Avec deux lieux impairs, la promenade est possible si elle part de l’un et finit à l’autre.|¡Hecho! Con dos lugares impares el paseo sale, si empieza en uno y termina en el otro.|Klaret! Med to ulige steder går turen, hvis den begynder i det ene og slutter i det andet.
+Stuck: no bridge is left here. Whoever enters a place must leave it again, so only the start and the end may have an odd number of bridges. Königsberg has four such places.|Bloqué : il ne reste aucun pont ici. Qui entre en un lieu doit en ressortir ; seuls le départ et l’arrivée peuvent donc avoir un nombre impair de ponts. Königsberg a quatre lieux de ce genre.|Atascado: aquí no queda ningún puente. Quien entra en un lugar debe salir de él, así que solo el inicio y el final pueden tener un número impar de puentes. Königsberg tiene cuatro lugares así.|Kørt fast: Ingen bro er tilbage her. Den, der går ind på et sted, må forlade det igen, så kun start og slut må have et ulige antal broer. Königsberg har fire sådanne steder.
+Choose a place to start, then bridges that touch it. Can you cross each one exactly once?|Choisissez un lieu de départ, puis des ponts qui le touchent. Pouvez-vous franchir chacun exactement une fois ?|Elige un lugar para empezar, luego puentes que lo toquen. ¿Puedes cruzar cada uno exactamente una vez?|Vælg et sted at begynde, så broer, der rører det. Kan du krydse hver præcis én gang?
+Now choose the next bridge. The number at each place counts its bridges.|Choisissez maintenant le pont suivant. Le nombre en chaque lieu compte ses ponts.|Ahora elige el siguiente puente. El número de cada lugar cuenta sus puentes.|Vælg nu den næste bro. Tallet ved hvert sted tæller dets broer.
+middle|au milieu|en medio|midten
+, west|, ouest|, oeste|, vest
+, east|, est|, este|, øst
+Bridges|Ponts|Puentes|Broer
+Seven bridges|Sept ponts|Siete puentes|Syv broer
+Build an eighth|Construire un huitième|Construir un octavo|Byg en ottende
+The single waves|Les ondes simples|Las ondas simples|De enkelte bølger
+Waves used, by number of swings|Ondes utilisées, par nombre d’oscillations|Ondas usadas, por número de oscilaciones|Brugte bølger efter antal svingninger
+Number of waves|Nombre d’ondes|Número de ondas|Antal bølger
+Shape|Forme|Forma|Form
+Box|Carré|Cuadrada|Firkant
+Saw|Dent de scie|Sierra|Sav
+Tent|Triangle|Triángulo|Trekant
+Smooth waves add up to a shape with corners. At the jumps a small overshoot stays, however many waves you take. Sound, pictures and medical scans are still taken apart in this way.|Des ondes lisses s’additionnent en une forme à coins. Aux sauts reste un petit dépassement, quel que soit le nombre d’ondes. Sons, images et scanners médicaux sont encore décomposés ainsi.|Ondas suaves se suman en una forma con esquinas. En los saltos queda un pequeño exceso, por muchas ondas que tomes. Sonido, imágenes y escáneres médicos se siguen descomponiendo así.|Glatte bølger lægges sammen til en form med hjørner. Ved springene bliver et lille oversving, hvor mange bølger du end tager. Lyd, billeder og medicinske skanninger skilles stadig ad på den måde.
+x in the course of time|x au cours du temps|x en el curso del tiempo|x over tid
+Distance of the two now|Écart des deux maintenant|Distancia entre ambas ahora|De tos afstand nu
+Time in the model|Temps dans le modèle|Tiempo en el modelo|Tid i modellen
+Difference at the start|Différence au départ|Diferencia al inicio|Forskel ved starten
+Both lines follow the same three equations and start almost at the same point. For a while they run together, then they part for good. A start ten times more exact gains only a few moments. That is why weather can be forecast for days, not for months.|Les deux lignes suivent les mêmes trois équations et partent presque du même point. Un temps elles vont ensemble, puis se séparent pour de bon. Un départ dix fois plus exact ne gagne que quelques instants. C’est pourquoi le temps se prévoit pour des jours, pas pour des mois.|Ambas líneas siguen las mismas tres ecuaciones y salen casi del mismo punto. Un rato van juntas, luego se separan para siempre. Un inicio diez veces más exacto gana solo unos momentos. Por eso el tiempo se puede prever para días, no para meses.|Begge linjer følger de samme tre ligninger og begynder næsten i samme punkt. En tid løber de sammen, så skilles de for altid. En ti gange nøjagtigere start vinder kun nogle øjeblikke. Derfor kan vejret forudsiges i dage, ikke i måneder.

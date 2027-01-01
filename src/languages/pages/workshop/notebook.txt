@@ -1,0 +1,7 @@
+# French, Spanish and Danish for src/workshop/notebook.js: English|French|Spanish|Danish.
+No curve|Pas de courbe|Sin curva|Ingen kurve
+Straight line|Droite|Recta|Ret linje
+Square: y = a·x²|Carré : y = a·x²|Cuadrado: y = a·x²|Kvadrat: y = a·x²
+Root: y = a·√x|Racine : y = a·√x|Raíz: y = a·√x|Rod: y = a·√x
+Inverse: y = a ÷ x|Inverse : y = a ÷ x|Inversa: y = a ÷ x|Omvendt: y = a ÷ x
+none|aucun|ninguna|ingen

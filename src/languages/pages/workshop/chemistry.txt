@@ -1,0 +1,97 @@
+# French, Spanish and Danish for src/workshop/chemistry.js: English|French|Spanish|Danish.
+Mass|Masse|Masa|Masse
+Nothing|Rien|Nada|Intet
+Hydrochloric acid 1 mol/l|Acide chlorhydrique 1 mol/l|Ácido clorhídrico 1 mol/l|Saltsyre 1 mol/l
+Hydrochloric acid 0.1 mol/l|Acide chlorhydrique 0,1 mol/l|Ácido clorhídrico 0,1 mol/l|Saltsyre 0,1 mol/l
+Vinegar (acetic acid 0.8 mol/l)|Vinaigre (acide acétique 0,8 mol/l)|Vinagre (ácido acético 0,8 mol/l)|Eddike (eddikesyre 0,8 mol/l)
+Acetic acid 0.1 mol/l|Acide acétique 0,1 mol/l|Ácido acético 0,1 mol/l|Eddikesyre 0,1 mol/l
+Sodium hydroxide 1 mol/l|Soude caustique 1 mol/l|Hidróxido de sodio 1 mol/l|Natriumhydroxid 1 mol/l
+Sodium hydroxide 0.1 mol/l|Soude caustique 0,1 mol/l|Hidróxido de sodio 0,1 mol/l|Natriumhydroxid 0,1 mol/l
+Washing soda solution 0.5 mol/l|Solution de soude 0,5 mol/l|Disolución de sosa 0,5 mol/l|Sodaopløsning 0,5 mol/l
+Salt water 1 mol/l|Eau salée 1 mol/l|Agua salada 1 mol/l|Saltvand 1 mol/l
+Calcium chloride 0.5 mol/l|Chlorure de calcium 0,5 mol/l|Cloruro de calcio 0,5 mol/l|Calciumklorid 0,5 mol/l
+Copper sulphate 0.5 mol/l|Sulfate de cuivre 0,5 mol/l|Sulfato de cobre 0,5 mol/l|Kobbersulfat 0,5 mol/l
+Silver nitrate 0.1 mol/l|Nitrate d’argent 0,1 mol/l|Nitrato de plata 0,1 mol/l|Sølvnitrat 0,1 mol/l
+Zinc|Zinc|Zinc|Zink
+Copper|Cuivre|Cobre|Kobber
+Marble (calcium carbonate)|Marbre (carbonate de calcium)|Mármol (carbonato de calcio)|Marmor (calciumkarbonat)
+Baking soda|Bicarbonate de soude|Bicarbonato|Natron
+silver chloride|chlorure d’argent|cloruro de plata|sølvklorid
+copper hydroxide|hydroxyde de cuivre|hidróxido de cobre|kobberhydroxid
+chalk|craie|creta|kridt
+iron hydroxide|hydroxyde de fer|hidróxido de hierro|jernhydroxid
+zinc hydroxide|hydroxyde de zinc|hidróxido de zinc|zinkhydroxid
+magnesium hydroxide|hydroxyde de magnésium|hidróxido de magnesio|magnesiumhydroxid
+copper carbonate|carbonate de cuivre|carbonato de cobre|kobberkarbonat
+silver|argent|plata|sølv
+Litmus|Tournesol|Tornasol|Lakmus
+Red cabbage juice|Jus de chou rouge|Jugo de col lombarda|Rødkålssaft
+Universal indicator|Indicateur universel|Indicador universal|Universalindikator
+Amount|Quantité|Cantidad|Mængde
+First substance|Première substance|Primera sustancia|Første stof
+Second substance|Deuxième substance|Segunda sustancia|Andet stof
+Third substance|Troisième substance|Tercera sustancia|Tredje stof
+Indicator|Indicateur|Indicador|Indikator
+Beaker|Bécher|Vaso|Bægerglas
+Flask|Fiole|Matraz|Kolbe
+Stopper|Bouchon|Tapón|Prop
+Closed|Fermé|Cerrado|Lukket
+Burette|Burette|Bureta|Burette
+Filled with|Remplie de|Llena de|Fyldt med
+Let out|Écoulé|Vertido|Lukket ud
+Hot plate|Plaque chauffante|Placa calefactora|Varmeplade
+Power|Puissance|Potencia|Effekt
+It fizzes. The reaction runs faster here than in a real glass.|Ça mousse. La réaction va plus vite ici que dans un vrai verre.|Burbujea. La reacción va aquí más deprisa que en un vaso real.|Det bruser. Reaktionen løber hurtigere her end i et rigtigt glas.
+The reaction is over: the acid is used up.|La réaction est finie : l’acide est épuisé.|La reacción ha terminado: el ácido se ha agotado.|Reaktionen er slut: Syren er brugt op.
+The reaction is over: the solid is used up.|La réaction est finie : le solide est épuisé.|La reacción ha terminado: el sólido se ha agotado.|Reaktionen er slut: Det faste stof er brugt op.
+A new substance has formed that does not dissolve.|Une nouvelle substance insoluble s’est formée.|Se ha formado una sustancia nueva que no se disuelve.|Der er dannet et nyt stof, som ikke opløses.
+Order of the metals: the upper one drives out the lower|Ordre des métaux : celui du haut chasse celui du bas|Orden de los metales: el de arriba desplaza al de abajo|Metallernes rækkefølge: det øverste fortrænger det nederste
+Hydrogen|Hydrogène|Hidrógeno|Brint
+Silver|Argent|Plata|Sølv
+What does not dissolve|Ce qui ne se dissout pas|Lo que no se disuelve|Hvad der ikke opløses
+Silver and salt|Argent et sel|Plata y sal|Sølv og salt
+white silver chloride|chlorure d’argent blanc|cloruro de plata blanco|hvidt sølvklorid
+Copper and base|Cuivre et base|Cobre y base|Kobber og base
+blue copper hydroxide|hydroxyde de cuivre bleu|hidróxido de cobre azul|blåt kobberhydroxid
+Calcium and soda|Calcium et soude|Calcio y sosa|Calcium og soda
+white chalk|craie blanche|creta blanca|hvidt kridt
+Mass of one mole|Masse d’une mole|Masa de un mol|Massen af ét mol
+Marble CaCO₃|Marbre CaCO₃|Mármol CaCO₃|Marmor CaCO₃
+Carbon dioxide|Dioxyde de carbone|Dióxido de carbono|Kuldioxid
+Black’s fixed air|L’air fixe de Black|El aire fijo de Black|Blacks fikserede luft
+Marble fizzes in acid and gets lighter. Black weighed carefully and found that a gas had been bound in the stone: the first one known besides air.|Le marbre mousse dans l’acide et s’allège. Black pesa avec soin et trouva qu’un gaz était lié dans la pierre : le premier connu en dehors de l’air.|El mármol burbujea en ácido y pierde peso. Black pesó con cuidado y halló que en la piedra había un gas ligado: el primero conocido aparte del aire.|Marmor bruser i syre og bliver lettere. Black vejede omhyggeligt og fandt, at en gas havde været bundet i stenen: den første, man kendte ud over luft.
+Watch the scales under both flasks. Only one has a stopper.|Regardez la balance sous les deux fioles. Une seule a un bouchon.|Mira la balanza bajo ambos matraces. Solo uno tiene tapón.|Se på vægten under begge kolber. Kun den ene har en prop.
+How much gas does one gram of marble give? Write down three amounts.|Combien de gaz donne un gramme de marbre ? Notez trois quantités.|¿Cuánto gas da un gramo de mármol? Anota tres cantidades.|Hvor meget gas giver ét gram marmor? Notér tre mængder.
+Cavendish’s light gas|Le gaz léger de Cavendish|El gas ligero de Cavendish|Cavendishs lette gas
+Zinc, iron and tin give off a gas in acid that burns. Cavendish found that it is many times lighter than air. Later it was called hydrogen.|Zinc, fer et étain dégagent dans l’acide un gaz qui brûle. Cavendish trouva qu’il est bien des fois plus léger que l’air. Plus tard, on l’appela hydrogène.|Zinc, hierro y estaño desprenden en ácido un gas que arde. Cavendish halló que es muchas veces más ligero que el aire. Después se llamó hidrógeno.|Zink, jern og tin afgiver i syre en gas, der brænder. Cavendish fandt, at den er mange gange lettere end luft. Senere blev den kaldt brint.
+Compare the metals: which reacts fastest, which not at all?|Comparez les métaux : lequel réagit le plus vite, lequel pas du tout ?|Compara los metales: ¿cuál reacciona más deprisa, cuál nada?|Sammenlign metallerne: Hvilket reagerer hurtigst, hvilket slet ikke?
+Does it depend on the metal or on the acid how much gas comes? Change one, then the other.|La quantité de gaz dépend-elle du métal ou de l’acide ? Changez l’un, puis l’autre.|¿Depende del metal o del ácido cuánto gas sale? Cambia uno, luego el otro.|Afhænger mængden af gas af metallet eller af syren? Ændr det ene, så det andet.
+Nothing is lost|Rien ne se perd|Nada se pierde|Intet går tabt
+Lavoisier weighed everything before and after, the gases too. In a closed vessel the mass never changes, whatever happens inside.|Lavoisier pesait tout avant et après, les gaz aussi. Dans un vase fermé, la masse ne change jamais, quoi qu’il s’y passe.|Lavoisier pesaba todo antes y después, también los gases. En un recipiente cerrado la masa nunca cambia, pase lo que pase dentro.|Lavoisier vejede alt før og efter, også gasserne. I en lukket beholder ændrer massen sig aldrig, hvad der end sker derinde.
+Watch the mass while baking soda and vinegar react. Then take the stopper out and start again.|Observez la masse pendant que bicarbonate et vinaigre réagissent. Puis ôtez le bouchon et recommencez.|Observa la masa mientras reaccionan bicarbonato y vinagre. Luego quita el tapón y empieza de nuevo.|Hold øje med massen, mens natron og eddike reagerer. Tag så proppen af, og begynd igen.
+Work out the missing mass from the volume of the gas: a litre of carbon dioxide weighs 1.8 grams.|Calculez la masse manquante d’après le volume du gaz : un litre de dioxyde de carbone pèse 1,8 gramme.|Calcula la masa que falta a partir del volumen del gas: un litro de dióxido de carbono pesa 1,8 gramos.|Beregn den manglende masse ud fra gassens rumfang: En liter kuldioxid vejer 1,8 gram.
+Plant juices show acids|Les sucs de plantes révèlent les acides|Los jugos de plantas muestran los ácidos|Plantesafter viser syrer
+Boyle noticed that syrup of violets turns red with acids and green with bases. Red cabbage does it as well and shows a whole row of colours.|Boyle remarqua que le sirop de violettes rougit avec les acides et verdit avec les bases. Le chou rouge le fait aussi et montre toute une série de couleurs.|Boyle notó que el jarabe de violetas se pone rojo con ácidos y verde con bases. La col lombarda también lo hace y muestra toda una serie de colores.|Boyle bemærkede, at violsirup bliver rød med syrer og grøn med baser. Det gør rødkål også og viser en hel række farver.
+Put the glasses in order of their pH. Add a fourth one with baking soda.|Classez les verres selon leur pH. Ajoutez-en un quatrième avec du bicarbonate.|Ordena los vasos por su pH. Añade un cuarto con bicarbonato.|Stil glassene efter pH. Tilføj et fjerde med natron.
+Try the other indicators. Which one tells least?|Essayez les autres indicateurs. Lequel en dit le moins ?|Prueba los otros indicadores. ¿Cuál dice menos?|Prøv de andre indikatorer. Hvilken fortæller mindst?
+How sour is it? Titration|Quelle acidité ? Le titrage|¿Qué ácido es? Valoración|Hvor surt er det? Titrering
+Base drips into acid until the colour changes. From the amount used follows how much acid there was. Friedrich Mohr made this a method for every laboratory.|La base goutte dans l’acide jusqu’à ce que la couleur change. De la quantité utilisée découle combien d’acide il y avait. Friedrich Mohr en fit une méthode pour tous les laboratoires.|La base gotea en el ácido hasta que cambia el color. De la cantidad usada se deduce cuánto ácido había. Friedrich Mohr hizo de esto un método para todo laboratorio.|Base drypper i syre, til farven skifter. Af den brugte mængde følger, hvor meget syre der var. Friedrich Mohr gjorde det til en metode for ethvert laboratorium.
+Let out base in steps of 2 ml, close to the change in steps of half a millilitre, and write down each reading.|Versez la base par 2 ml, et près du virage par demi-millilitre, et notez chaque mesure.|Vierte la base de 2 en 2 ml, cerca del cambio de medio en medio mililitro, y anota cada lectura.|Luk base ud i trin på 2 ml, tæt på omslaget i trin på en halv milliliter, og notér hver aflæsning.
+Draw the pH against the volume. The steep part marks the point where acid and base are equal.|Tracez le pH en fonction du volume. La partie raide marque le point où acide et base s’égalent.|Dibuja el pH frente al volumen. La parte empinada marca el punto en que ácido y base se igualan.|Tegn pH mod rumfanget. Den stejle del viser punktet, hvor syre og base er lige store.
+Do the same with acetic acid. The curve starts higher and passes a flat stretch.|Faites de même avec l’acide acétique. La courbe commence plus haut et passe par un palier.|Haz lo mismo con ácido acético. La curva empieza más arriba y pasa por un tramo llano.|Gør det samme med eddikesyre. Kurven begynder højere og har et fladt stykke.
+Alchemists|Alchimistes|Alquimistas|Alkymister
+Iron turns to copper?|Le fer devient cuivre ?|¿El hierro se vuelve cobre?|Bliver jern til kobber?
+Iron in blue vitriol is covered with copper. Alchemists took it for a transformation. In truth the metals change places: iron dissolves, copper comes out.|Le fer plongé dans le vitriol bleu se couvre de cuivre. Les alchimistes y voyaient une transmutation. En vérité, les métaux échangent leurs places : le fer se dissout, le cuivre sort.|El hierro en vitriolo azul se cubre de cobre. Los alquimistas lo tomaron por una transmutación. En realidad los metales cambian de lugar: el hierro se disuelve, el cobre sale.|Jern i blåt vitriol dækkes af kobber. Alkymister tog det for en forvandling. I virkeligheden bytter metallerne plads: Jern opløses, kobber kommer ud.
+Watch the colour of the solution. Where does the blue go?|Observez la couleur de la solution. Où va le bleu ?|Observa el color de la disolución. ¿Adónde va el azul?|Hold øje med opløsningens farve. Hvor bliver det blå af?
+Try zinc, magnesium and silver nitrate with copper. Put the metals in order.|Essayez le zinc, le magnésium, et le nitrate d’argent avec du cuivre. Classez les métaux.|Prueba zinc, magnesio y nitrato de plata con cobre. Pon los metales en orden.|Prøv zink, magnesium og sølvnitrat med kobber. Stil metallerne i rækkefølge.
+Testing silver with salt|Essayer l’argent avec du sel|Ensayar la plata con sal|At prøve sølv med salt
+Salt water makes silver fall out as a white cloud. Gay-Lussac used this for the Paris mint: from the salt used up he knew how much silver a coin held.|L’eau salée fait tomber l’argent en nuage blanc. Gay-Lussac s’en servit pour la Monnaie de Paris : d’après le sel utilisé, il savait combien d’argent contenait une pièce.|El agua salada hace caer la plata como una nube blanca. Gay-Lussac lo usó para la ceca de París: por la sal gastada sabía cuánta plata tenía una moneda.|Saltvand får sølv til at falde ud som en hvid sky. Gay-Lussac brugte det for Paris’ møntværk: Af det brugte salt vidste han, hvor meget sølv en mønt indeholdt.
+Let salt water drip in and write down the new substance. From when on does it not grow any more?|Laissez goutter l’eau salée et notez la nouvelle substance. À partir de quand n’augmente-t-elle plus ?|Deja gotear agua salada y anota la sustancia nueva. ¿Desde cuándo ya no crece?|Lad saltvand dryppe i, og notér det nye stof. Hvornår holder det op med at vokse?
+Which other pairs make a cloud? Try copper sulphate with base, and calcium chloride with soda.|Quels autres couples font un nuage ? Essayez le sulfate de cuivre avec une base, et le chlorure de calcium avec la soude.|¿Qué otros pares hacen una nube? Prueba sulfato de cobre con base, y cloruro de calcio con sosa.|Hvilke andre par giver en sky? Prøv kobbersulfat med base og calciumklorid med soda.
+Heat of acid and base|Chaleur de l’acide et de la base|Calor de ácido y base|Varme fra syre og base
+Acid and base warm each other. Germain Hess measured such heats and found that the way does not matter, only beginning and end.|Acide et base s’échauffent l’un l’autre. Germain Hess mesura ces chaleurs et trouva que le chemin n’importe pas, seulement le début et la fin.|Ácido y base se calientan uno a otra. Germain Hess midió esos calores y halló que el camino no importa, solo el principio y el fin.|Syre og base varmer hinanden. Germain Hess målte den slags varme og fandt, at vejen er ligegyldig, kun begyndelse og slutning tæller.
+Mix 50 ml of each and write down the temperature at once. Then mix 30 with 70.|Mélangez 50 ml de chacun et notez aussitôt la température. Puis 30 avec 70.|Mezcla 50 ml de cada uno y anota enseguida la temperatura. Luego mezcla 30 con 70.|Bland 50 ml af hver, og notér temperaturen straks. Bland så 30 med 70.
+Every mole of water that forms gives 55.8 kilojoules. Do the sum: 4.18 joules warm a gram by one degree.|Chaque mole d’eau formée donne 55,8 kilojoules. Faites le calcul : 4,18 joules réchauffent un gramme d’un degré.|Cada mol de agua que se forma da 55,8 kilojulios. Haz la cuenta: 4,18 julios calientan un gramo un grado.|Hvert mol vand, der dannes, giver 55,8 kilojoule. Regn efter: 4,18 joule varmer ét gram én grad.
+none|aucun|ninguna|ingen
+Black|Noir|Negro|Sort
+old|ancien|antiguo|gammel

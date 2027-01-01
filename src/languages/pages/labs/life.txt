@@ -1,0 +1,51 @@
+# French, Spanish and Danish for src/labs/life.js: English|French|Spanish|Danish.
+ and {}| et {}| y {}| og {}
+Round and wrinkled|Lisses et ridés|Lisas y rugosas|Runde og rynkede
+Ratio|Rapport|Proporción|Forhold
+Mendel counted|Compté par Mendel|Contó Mendel|Mendel talte
+Both parents look round, but each hides the plan for wrinkled (r). Every pea draws one letter from each parent. With few peas chance rules, with thousands the ratio settles at 3 to 1.|Les deux parents semblent lisses, mais chacun cache le plan du ridé (r). Chaque pois tire une lettre de chaque parent. Avec peu de pois le hasard règne, avec des milliers le rapport se fixe à 3 pour 1.|Ambos padres parecen lisos, pero cada uno esconde el plan de rugoso (r). Cada guisante saca una letra de cada padre. Con pocos guisantes manda el azar, con miles la proporción queda en 3 a 1.|Begge forældre ser runde ud, men hver skjuler planen for rynket (r). Hver ært trækker ét bogstav fra hver forælder. Med få ærter råder tilfældet, med tusinder falder forholdet til ro ved 3 til 1.
+A test cross with a wrinkled pea brings the hidden letter to light: now half of the peas are wrinkled.|Un croisement test avec un pois ridé fait apparaître la lettre cachée : la moitié des pois sont alors ridés.|Un cruce de prueba con un guisante rugoso saca a la luz la letra escondida: ahora la mitad de los guisantes son rugosos.|En testkrydsning med en rynket ært bringer det skjulte bogstav frem: Nu er halvdelen af ærterne rynkede.
+Parents|Parents|Padres|Forældre
+Sow 1|Semer 1|Sembrar 1|Så 1
+Sow 100|Semer 100|Sembrar 100|Så 100
+Sow 7,324, like Mendel|Semer 7 324, comme Mendel|Sembrar 7 324, como Mendel|Så 7.324 som Mendel
+Oxygen|Oxygène|Oxígeno|Ilt
+The plant|La plante|La planta|Planten
+gives off oxygen|dégage de l’oxygène|desprende oxígeno|afgiver ilt
+uses up oxygen|consomme de l’oxygène|consume oxígeno|bruger ilt
+is in balance|est à l’équilibre|está en equilibrio|er i balance
+In the dark the bubbles stop. The plant now breathes like an animal and uses up oxygen.|Dans le noir, les bulles cessent. La plante respire alors comme un animal et consomme de l’oxygène.|A oscuras las burbujas cesan. La planta respira ahora como un animal y consume oxígeno.|I mørke holder boblerne op. Planten ånder nu som et dyr og bruger ilt.
+Ingenhousz put leaves under water, in the sun and in the dark. Only light makes the bubbles, not warmth. More light helps less and less. The curve shows the principle, not a measurement.|Ingenhousz mit des feuilles sous l’eau, au soleil et dans le noir. Seule la lumière fait les bulles, pas la chaleur. Plus de lumière aide de moins en moins. La courbe montre le principe, non une mesure.|Ingenhousz puso hojas bajo el agua, al sol y a oscuras. Solo la luz hace las burbujas, no el calor. Más luz ayuda cada vez menos. La curva muestra el principio, no una medición.|Ingenhousz lagde blade under vand, i sol og i mørke. Kun lys laver boblerne, ikke varme. Mere lys hjælper mindre og mindre. Kurven viser princippet, ikke en måling.
+up = towards the Sun|en haut = vers le Soleil|arriba = hacia el Sol|op = mod Solen
+Direction|Direction|Dirección|Retning
+Waggling lasts about|Le frétillement dure environ|El meneo dura unos|Vriklingen varer omkring
+towards the Sun|vers le Soleil|hacia el Sol|mod Solen
+right of the Sun|à droite du Soleil|a la derecha del Sol|til højre for Solen
+left of the Sun|à gauche du Soleil|a la izquierda del Sol|til venstre for Solen
+Flowers beside the Sun by|Fleurs à côté du Soleil, de|Flores junto al Sol, a|Blomster ved siden af Solen med
+In the dark hive the bee dances on the upright comb. The angle to the vertical is the angle between flowers and Sun, and the longer she waggles, the farther the way: roughly one second for a kilometre.|Dans la ruche obscure, l’abeille danse sur le rayon vertical. L’angle avec la verticale est celui entre les fleurs et le Soleil, et plus elle frétille longtemps, plus le chemin est long : environ une seconde pour un kilomètre.|En la colmena oscura la abeja baila sobre el panal vertical. El ángulo con la vertical es el que hay entre las flores y el Sol, y cuanto más se menea, más largo el camino: más o menos un segundo por kilómetro.|I den mørke bistade danser bien på den lodrette tavle. Vinklen til lodret er vinklen mellem blomster og Sol, og jo længere hun vrikker, jo længere er vejen: omtrent et sekund for en kilometer.
+Dashed: bark. Yellow: mean of the moths (up = dark)|Tirets : écorce. Jaune : moyenne des papillons (en haut = sombre)|De trazos: corteza. Amarillo: media de las polillas (arriba = oscuro)|Stiplet: bark. Gul: målernes gennemsnit (op = mørk)
+Moths, mean darkness|Papillons, teinte moyenne|Polillas, oscuridad media|Målere, gennemsnitlig mørkhed
+Darkness of the bark|Teinte de l’écorce|Oscuridad de la corteza|Barkens mørkhed
+How many the birds take|Combien les oiseaux en prennent|Cuántas se llevan los pájaros|Hvor mange fuglene tager
+Start again|Recommencer|Empezar de nuevo|Begynd igen
+No moth changes its colour. Birds find those that stand out, the others have young that resemble them, with small differences. After some generations the whole population fits the bark. Set the birds to 0, and only chance is left. A model with made-up numbers.|Aucun papillon ne change de couleur. Les oiseaux trouvent ceux qui se voient, les autres ont des petits qui leur ressemblent, à peu de chose près. Après quelques générations, toute la population va avec l’écorce. Mettez les oiseaux à 0 : il ne reste que le hasard. Un modèle aux nombres inventés.|Ninguna polilla cambia de color. Los pájaros encuentran las que destacan, las demás tienen crías parecidas, con pequeñas diferencias. Tras unas generaciones toda la población se ajusta a la corteza. Pon los pájaros en 0 y solo queda el azar. Un modelo con números inventados.|Ingen måler skifter farve. Fugle finder dem, der skiller sig ud, de andre får unger, der ligner dem, med små forskelle. Efter nogle generationer passer hele bestanden til barken. Sæt fuglene til 0, og kun tilfældet er tilbage. En model med opdigtede tal.
+Lungs|Poumons|Pulmones|Lunger
+Body|Corps|Cuerpo|Krop
+Pumped in one hour, each box a litre|Pompé en une heure, chaque case un litre|Bombeado en una hora, cada casilla un litro|Pumpet på en time, hver rude en liter
+Yellow: all the blood you have, about 5|Jaune : tout le sang que vous avez, environ 5|Amarillo: toda la sangre que tienes, unos 5|Gul: alt det blod, du har, omkring 5
+In a minute|En une minute|En un minuto|På et minut
+In an hour|En une heure|En una hora|På en time
+In a day|En un jour|En un día|På et døgn
+Blood per beat|Sang par battement|Sangre por latido|Blod pr. slag
+Pulse|Pouls|Pulso|Puls
+ a minute| par minute| por minuto| i minuttet
+Doctors taught that the liver makes new blood from food all the time. Harvey multiplied: even with very little blood per beat, the heart moves more in half an hour than the whole body holds. So the blood must run in a circle.|Les médecins enseignaient que le foie fait sans cesse du sang neuf à partir des aliments. Harvey multiplia : même avec très peu de sang par battement, le cœur en déplace plus en une demi-heure que le corps entier n’en contient. Le sang doit donc circuler en cercle.|Los médicos enseñaban que el hígado hace sangre nueva de la comida todo el tiempo. Harvey multiplicó: aun con muy poca sangre por latido, el corazón mueve en media hora más de la que contiene todo el cuerpo. Así que la sangre debe correr en círculo.|Læger lærte, at leveren hele tiden laver nyt blod af maden. Harvey gangede: Selv med meget lidt blod pr. slag flytter hjertet mere på en halv time, end hele kroppen rummer. Så blodet må løbe i en kreds.
+Threshold: 1 − 1 ÷ R|Seuil : 1 − 1 ÷ R|Umbral: 1 − 1 ÷ R|Tærskel: 1 − 1 ÷ R
+Fell ill|Tombés malades|Enfermaron|Blev syge
+Unvaccinated and spared|Non vaccinés et épargnés|No vacunados y librados|Uvaccinerede og skånet
+Vaccinated|Vaccinés|Vacunados|Vaccinerede
+One sick person infects (R)|Un malade contamine (R)|Un enfermo contagia a (R)|En syg smitter (R)
+New outbreak|Nouvelle épidémie|Nuevo brote|Nyt udbrud
+Blue: vaccinated. Red: ill. Brown: recovered or dead. Above the threshold the outbreak dies out by itself and spares even those without a vaccine. For smallpox R was about 5, for measles 12 to 18. A simple model.|Bleu : vaccinés. Rouge : malades. Brun : guéris ou morts. Au-dessus du seuil, l’épidémie s’éteint d’elle-même et épargne même ceux sans vaccin. Pour la variole, R était d’environ 5, pour la rougeole de 12 à 18. Un modèle simple.|Azul: vacunados. Rojo: enfermos. Marrón: curados o muertos. Por encima del umbral el brote se apaga solo y libra incluso a los no vacunados. Para la viruela R era de unos 5, para el sarampión de 12 a 18. Un modelo sencillo.|Blå: vaccinerede. Rød: syge. Brun: raske igen eller døde. Over tærsklen dør udbruddet ud af sig selv og skåner selv dem uden vaccine. For kopper var R omkring 5, for mæslinger 12 til 18. En enkel model.
+middle|au milieu|en medio|midten

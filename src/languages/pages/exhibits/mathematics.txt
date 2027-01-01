@@ -1,0 +1,17 @@
+# French, Spanish and Danish for src/exhibits/mathematics.js: English|French|Spanish|Danish.
+octave|octave|octava|oktav
+fifth|quinte|quinta|kvint
+fourth|quarte|cuarta|kvart
+major third|tierce majeure|tercera mayor|stor terts
+{}, a {}. Whole string and part sound well together.|{}, soit une {}. La corde entière et la partie sonnent bien ensemble.|{}, una {}. La cuerda entera y la parte suenan bien juntas.|{}, en {}. Hel streng og del klinger godt sammen.
+{} of the string: no simple fraction, and the two notes rub against each other.|{} de la corde : pas de fraction simple, et les deux notes se heurtent.|{} de la cuerda: ninguna fracción sencilla, y las dos notas chocan.|{} af strengen: ingen enkel brøk, og de to toner gnider mod hinanden.
+Bridge|Chevalet|Puente|Stol
+String|Corde|Cuerda|Streng
+{}. A bead below counts one, a bead above counts five, and each rod is worth ten times the rod to its right.|{}. Une boule du bas compte un, une du haut cinq, et chaque tige vaut dix fois celle à sa droite.|{}. Una cuenta de abajo vale uno, una de arriba cinco, y cada varilla vale diez veces la de su derecha.|{}. En kugle nede tæller én, en oppe fem, og hver stang er ti gange stangen til højre værd.
+Rod {}: up adds one, down takes one away|Tige {} : vers le haut ajoute un, vers le bas en retire un|Varilla {}: arriba suma uno, abajo quita uno|Stang {}: op lægger én til, ned trækker én fra
+throws|lancers|tiradas|kast
+{} + {} = {}. Six of the 36 cases give a seven, only one gives a twelve.|{} + {} = {}. Six des 36 cas donnent sept, un seul donne douze.|{} + {} = {}. Seis de los 36 casos dan siete, solo uno da doce.|{} + {} = {}. Seks af de 36 tilfælde giver syv, kun ét giver tolv.
+{} throws, and the bars come close to the dashed line that Pascal and Fermat could calculate.|{} lancers, et les barres s’approchent de la ligne en tirets que Pascal et Fermat savaient calculer.|{} tiradas, y las barras se acercan a la línea de trazos que Pascal y Fermat sabían calcular.|{} kast, og søjlerne nærmer sig den stiplede linje, som Pascal og Fermat kunne beregne.
+Throw two dice|Lancer deux dés|Tirar dos dados|Kast to terninger
+Throw once|Lancer une fois|Tirar una vez|Kast én gang
+Throw 300 times|Lancer 300 fois|Tirar 300 veces|Kast 300 gange

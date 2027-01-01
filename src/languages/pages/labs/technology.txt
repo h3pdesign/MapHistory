@@ -1,0 +1,17 @@
+# French, Spanish and Danish for src/labs/technology.js: English|French|Spanish|Danish.
+ and {}| et {}| y {}| og {}
+Rope pulled in: |Corde tirée : |Cuerda recogida: |Reb trukket ind: 
+Load raised: |Charge levée : |Carga elevada: |Last løftet: 
+Pull: load ÷ strands|Traction : charge ÷ brins|Tirón: carga ÷ ramales|Træk: last ÷ parter
+Men who pull with 50 kg each|Hommes tirant 50 kg chacun|Hombres que tiran 50 kg cada uno|Mænd, der hver trækker 50 kg
+Rope for one metre of height|Corde pour un mètre de hauteur|Cuerda por un metro de altura|Reb for én meters højde
+Strands that carry the load|Brins qui portent la charge|Ramales que llevan la carga|Parter, der bærer lasten
+Load|Charge|Carga|Last
+Nothing is given away: with three strands a third of the force is enough, but three times as much rope has to be pulled in. The Greek trispastos had three strands, the pentaspastos five. Friction is left out here.|Rien n’est donné : avec trois brins, un tiers de la force suffit, mais il faut tirer trois fois plus de corde. Le trispaste grec avait trois brins, le pentaspaste cinq. Le frottement est omis ici.|Nada es gratis: con tres ramales basta un tercio de la fuerza, pero hay que recoger tres veces más cuerda. El trispasto griego tenía tres ramales, el pentaspasto cinco. Aquí se omite el rozamiento.|Intet er gratis: Med tre parter er en tredjedel af kraften nok, men der skal trækkes tre gange så meget reb ind. Den græske trispastos havde tre parter, pentaspastos fem. Gnidning er udeladt her.
+Plain vessel|Vase simple|Recipiente simple|Enkel beholder
+With overflow|Avec trop-plein|Con rebosadero|Med overløb
+True time|Heure vraie|Hora verdadera|Sand tid
+The plain clock shows|L’horloge simple indique|El reloj simple marca|Det enkle ur viser
+The clock of Ctesibius shows|L’horloge de Ctésibios indique|El reloj de Ctesibio marca|Ktesibios’ ur viser
+Water runs faster while the vessel is full, so a plain water clock hurries at first and drags later. Ctesibius let water flow in all the time and the surplus run off. The level stays the same, and so does the pace.|L’eau coule plus vite tant que le vase est plein ; une clepsydre simple avance donc d’abord et traîne ensuite. Ctésibios fit couler de l’eau sans cesse et s’échapper le surplus. Le niveau reste le même, et donc l’allure aussi.|El agua corre más deprisa mientras el recipiente está lleno, así que un reloj de agua simple se adelanta primero y se atrasa después. Ctesibio dejó entrar agua todo el tiempo y salir la sobrante. El nivel es siempre igual, y el ritmo también.|Vand løber hurtigere, mens beholderen er fuld, så et enkelt vandur haster først og sakker siden. Ktesibios lod vand løbe til hele tiden og overskuddet løbe fra. Højden forbliver den samme, og det gør takten også.
+middle|au milieu|en medio|midten

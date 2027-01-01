@@ -1,0 +1,14 @@
+# French, Spanish and Danish for src/sculptures/pergamon.js: English|French|Spanish|Danish.
+The building|L’édifice|El edificio|Bygningen
+East side: the great gods|Côté est : les grands dieux|Lado este: los grandes dioses|Østsiden: de store guder
+North side: Aphrodite to Poseidon|Côté nord : d’Aphrodite à Poséidon|Lado norte: de Afrodita a Poseidón|Nordsiden: Afrodite til Poseidon
+North wing: gods of the sea|Aile nord : dieux de la mer|Ala norte: dioses del mar|Nordfløjen: havets guder
+South wing: Dionysus and his circle|Aile sud : Dionysos et son cercle|Ala sur: Dioniso y su círculo|Sydfløjen: Dionysos og hans kreds
+South side: lights of heaven|Côté sud : lumières du ciel|Lado sur: luces del cielo|Sydsiden: himlens lys
+The court: the story of Telephus|La cour : l’histoire de Télèphe|El patio: la historia de Télefo|Gården: fortællingen om Telefos
+Where it stood and stands|Où il était et où il est|Dónde estaba y dónde está|Hvor det stod og står
+The altar|L’autel|El altar|Alteret
+On the hill|Sur la colline|En la colina|På højen
+In Berlin|À Berlin|En Berlín|I Berlin
+Remains today|Vestiges aujourd’hui|Restos hoy|Rester i dag
+The hall in Berlin|La salle de Berlin|La sala de Berlín|Salen i Berlin

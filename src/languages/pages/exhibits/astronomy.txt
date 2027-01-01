@@ -1,0 +1,15 @@
+# French, Spanish and Danish for src/exhibits/astronomy.js: English|French|Spanish|Danish.
+seen from the Earth|vu de la Terre|vista desde la Tierra|set fra Jorden
+Eclipse of the Sun: the Moon stands exactly before it.|Éclipse de Soleil : la Lune est juste devant lui.|Eclipse de Sol: la Luna está justo delante.|Solformørkelse: Månen står præcis foran den.
+Eclipse of the Moon: it moves through the shadow of the Earth.|Éclipse de Lune : elle traverse l’ombre de la Terre.|Eclipse de Luna: atraviesa la sombra de la Tierra.|Måneformørkelse: Den bevæger sig gennem Jordens skygge.
+New moon: its lit side faces away.|Nouvelle lune : sa face éclairée est tournée de l’autre côté.|Luna nueva: su lado iluminado mira hacia otro lado.|Nymåne: Den oplyste side vender væk.
+Full moon: we look at the whole lit side.|Pleine lune : nous regardons toute la face éclairée.|Luna llena: vemos todo el lado iluminado.|Fuldmåne: Vi ser på hele den oplyste side.
+Half moon, waxing.|Premier quartier, croissante.|Media luna, creciente.|Halvmåne, tiltagende.
+Half moon, waning.|Dernier quartier, décroissante.|Media luna, menguante.|Halvmåne, aftagende.
+The Moon waxes.|La Lune croît.|La Luna crece.|Månen tager til.
+The Moon wanes.|La Lune décroît.|La Luna mengua.|Månen tager af.
+Sun|Soleil|Sol|Solen
+Hour {} of the day. Now the day lasts {} hours of ours, and a Roman hour {} minutes.|Heure {} du jour. Le jour dure maintenant {} de nos heures, et une heure romaine {} minutes.|Hora {} del día. Ahora el día dura {} de nuestras horas, y una hora romana {} minutos.|Dagens time {}. Nu varer dagen {} af vore timer og en romersk time {} minutter.
+Heavy, dark mass|Masse lourde et sombre|Masa pesada y oscura|Tung, mørk masse
+Exactly in front of the galaxy its light arrives from all sides: an Einstein ring.|Juste devant la galaxie, sa lumière arrive de tous côtés : un anneau d’Einstein.|Justo delante de la galaxia, su luz llega por todos lados: un anillo de Einstein.|Præcis foran galaksen når dens lys frem fra alle sider: en Einsteinring.
+Light from behind takes a bent way. Move the mass before a galaxy. In 1919 stars near the dark Sun were shifted by less than a thousandth of a degree.|La lumière de derrière prend un chemin courbe. Mettez la masse devant une galaxie. En 1919, des étoiles près du Soleil obscurci étaient décalées de moins d’un millième de degré.|La luz de detrás toma un camino curvo. Pon la masa delante de una galaxia. En 1919 las estrellas junto al Sol oscurecido se desplazaron menos de una milésima de grado.|Lys bagfra går en bøjet vej. Flyt massen foran en galakse. I 1919 var stjerner nær den mørke Sol forskudt mindre end en tusindedel grad.

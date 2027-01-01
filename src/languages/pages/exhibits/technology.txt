@@ -1,0 +1,9 @@
+# French, Spanish and Danish for src/exhibits/technology.js: English|French|Spanish|Danish.
+The coin slid off the pan, the beam swung back and closed the valve. One coin, one measure of holy water.|La pièce a glissé du plateau, le fléau est revenu et a fermé la soupape. Une pièce, une mesure d’eau bénite.|La moneda resbaló del platillo, el brazo volvió y cerró la válvula. Una moneda, una medida de agua bendita.|Mønten gled af skålen, armen svingede tilbage og lukkede ventilen. Én mønt, ét mål vievand.
+Coin of five drachmas|Pièce de cinq drachmes|Moneda de cinco dracmas|Mønt på fem drakmer
+Drop it into the slot on top.|Laissez-la tomber dans la fente du dessus.|Déjala caer en la ranura de arriba.|Lad den falde i sprækken øverst.
+The wheel makes {} turns a minute, the stone {}: a large gear drives a small one.|La roue fait {} tours par minute, la meule {} : un grand engrenage en entraîne un petit.|La rueda da {} vueltas por minuto, la muela {}: un engranaje grande mueve uno pequeño.|Hjulet går {} gange rundt i minuttet, stenen {}: Et stort tandhjul driver et lille.
+Sluice gate|Vanne|Compuerta|Sluseport
+Closed. The wheel runs down.|Fermée. La roue s’arrête peu à peu.|Cerrada. La rueda se va parando.|Lukket. Hjulet løber ud.
+While one piston presses, the other draws in water. Air in the vessel between them keeps the jet going at each turn.|Pendant qu’un piston refoule, l’autre aspire l’eau. L’air du réservoir entre eux entretient le jet à chaque inversion.|Mientras un pistón empuja, el otro aspira agua. El aire del depósito entre ambos mantiene el chorro en cada cambio.|Mens det ene stempel trykker, suger det andet vand ind. Luft i beholderen imellem holder strålen i gang ved hver vending.
+Lever of the pump|Levier de la pompe|Palanca de la bomba|Pumpens arm
