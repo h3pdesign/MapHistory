@@ -358,7 +358,7 @@ export async function createScene(host,{pick=()=>{},changed=()=>{},language=()=>
   const watch=new ResizeObserver(()=>{size();if(still)draw()});watch.observe(host);size()
   if(!still)ticking=requestAnimationFrame(loop)
   const api={
-    canvas,state,hand,setFlights,colours,
+    canvas,renderer,state,hand,setFlights,colours,
     setShow(s){show={...s};redraw()},
     /** Shows all ways or the whole way of one flight. */
     view(next,f=null){
@@ -380,7 +380,9 @@ export async function createScene(host,{pick=()=>{},changed=()=>{},language=()=>
     zoom,home:()=>move(600),redraw,
     get mode(){return mode},get playing(){return mode==='flight'?playing:null},get cameraName(){return view},
     place:()=>({state:{...state},t:playing?.t||0,camera:view,hand:{...hand}}),
-    /** Draws one picture at once, for scripts. */
+    /** Looks as the numbers of place() say, without a flight of the camera. */
+    face(lon,lat,turned){Object.assign(state,{lon,lat});Object.assign(hand,turned);from=null;spin=false;dirty=true},
+    /** Draws one picture at once, for scripts and photos. */
     still(){from=null;draw();return ground.busy},
     dispose(){disposed=true;cancelAnimationFrame(ticking);watch.disconnect();board('');for(const l of all.children.slice())drop(l);lay(null);ground.dispose();renderer.dispose();renderer.forceContextLoss();canvas.remove();paper.remove()}
   }

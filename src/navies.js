@@ -177,7 +177,7 @@ export function createNavies(leave){
     const list=wars[war].battles
     return section('navyBattles',t('Great battles','Große Schlachten'),t('A choice of the best known battles, with the side that won.','Eine Auswahl der bekanntesten Schlachten mit der siegreichen Seite.'),
             make('ol','navyBattles',list.map(([date,name,winner,losers,text,target,other])=>{
-        const side=id=>id==='ot'?of(other):id==='us'||id==='ru'&&war===1?t('the ','')+nameOf(id):nameOf(id)
+        const side=id=>id==='ot'?of(other):id==='us'||id==='ru'&&war===1?(language==='en'?'the ':'')+nameOf(id):nameOf(id)
         const against=losers.split(' ').map(side).join(', ')
         const item=make('li','',make('div','',make('time','',day(date)),make('strong','',of(name)),make('span','navyWinner',winner?t(`Won by ${side(winner)} against ${against}`,`Sieger: ${side(winner)}, Gegner: ${against}`):t('No clear winner','Kein klarer Sieger')),make('p','',of(text))))
         item.style.setProperty('--navy',`var(--${winner||'none'})`)
@@ -190,7 +190,7 @@ export function createNavies(leave){
   }
   function trade(){
     // The tonnage of merchant ships under sail is hardly known, so there the bars compare their number.
-    const {more,uboats}=wars[war],size=m=>sail()?m[2]:m[3],most=Math.max(...more.map(size)),million=n=>n>=1e6?t(`${(n/1e6).toLocaleString('en',{maximumFractionDigits:1})} million tons`,`${(n/1e6).toLocaleString('de',{maximumFractionDigits:1})} Mio. Tonnen`):t(number(n)+' tons',number(n)+' Tonnen')
+    const {more,uboats}=wars[war],size=m=>sail()?m[2]:m[3],most=Math.max(...more.map(size)),million=n=>n>=1e6?t(`${(n/1e6).toLocaleString(language,{maximumFractionDigits:1})} million tons`,`${(n/1e6).toLocaleString('de',{maximumFractionDigits:1})} Mio. Tonnen`):t(number(n)+' tons',number(n)+' Tonnen')
     const box=section('navyTrade',t('War on trade','Krieg gegen den Handel'),sail()?t('Privateers and frigates hunted merchant ships all through the war. The bars compare the number of ships.','Freibeuter und Fregatten jagten im ganzen Krieg Handelsschiffe. Die Balken vergleichen die Zahl der Schiffe.'):t('Most ships sunk were not warships. The bars compare the tonnage of merchant ships.','Die meisten versenkten Schiffe waren keine Kriegsschiffe. Die Balken vergleichen die Tonnage der Handelsschiffe.'),
       make('div','navyTrade',more.map(entry=>{
         const [navy,what,ships,tons,text,source]=entry

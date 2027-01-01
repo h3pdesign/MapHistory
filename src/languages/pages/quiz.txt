@@ -1,0 +1,34 @@
+# French, Spanish and Danish for src/quiz: English|French|Spanish|Danish.
+All seven. The museum bows to you.|Les sept. Le musée s’incline devant vous.|Las siete. El museo se inclina ante ti.|Alle syv. Museet bukker for dig.
+Well done, you know your way around.|Bravo, vous vous y connaissez.|Bien hecho, te orientas bien.|Godt klaret, du kender vejen.
+A solid start. Look up what was new to you.|Un bon début. Regardez ce qui était nouveau pour vous.|Un buen comienzo. Mira lo que era nuevo para ti.|En solid begyndelse. Slå op, hvad der var nyt for dig.
+A hard day. Every answer below leads to its place in the museum.|Une dure journée. Chaque réponse ci-dessous mène à sa place dans le musée.|Un día difícil. Cada respuesta de abajo lleva a su lugar en el museo.|En svær dag. Hvert svar nedenfor fører til sit sted i museet.
+The quiz could not be loaded.|Impossible de charger le quiz.|No se pudo cargar el concurso.|Quizzen kunne ikke hentes.
+You had {} of 7 right. The next one comes at midnight.|Vous aviez {} bonnes réponses sur 7. Le prochain arrive à minuit.|Acertaste {} de 7. El próximo llega a medianoche.|Du havde {} af 7 rigtige. Den næste kommer ved midnat.
+day in a row|jour de suite|día seguido|dag i træk
+{} of 7|{} sur 7|{} de 7|{} af 7
+Catch up|Rattraper|Recuperar|Indhent
+Best run: {}|Meilleure série : {}|Mejor racha: {}|Bedste række: {}
+The picture of the question|L’image de la question|La imagen de la pregunta|Spørgsmålets billede
+Point {}|Point {}|Punto {}|Punkt {}
+right answer|bonne réponse|respuesta correcta|rigtigt svar
+your answer, wrong|votre réponse, fausse|tu respuesta, incorrecta|dit svar, forkert
+Check the order|Vérifier l’ordre|Comprobar el orden|Tjek rækkefølgen
+Tap them one after the other, from the earliest to the latest. Tap again to take one back.|Touchez-les l’un après l’autre, du plus ancien au plus récent. Touchez de nouveau pour en retirer un.|Tócalos uno tras otro, del más antiguo al más reciente. Toca de nuevo para quitar uno.|Tryk på dem én efter én, fra den tidligste til den seneste. Tryk igen for at tage en tilbage.
+Not quite|Pas tout à fait|No del todo|Ikke helt
+To the result|Au résultat|Al resultado|Til resultatet
+Next question|Question suivante|Pregunta siguiente|Næste spørgsmål
+Challenge of the day|Défi du jour|Reto del día|Dagens udfordring
+Question {} of 7|Question {} sur 7|Pregunta {} de 7|Spørgsmål {} af 7
+Practice: |Entraînement : |Práctica: |Øvelse: 
+a mix|un mélange|una mezcla|en blanding
+{} of {} right|{} sur {} justes|{} de {} correctas|{} af {} rigtige
+{} in a row|{} de suite|{} seguidas|{} i træk
+, your best|, votre record|, tu récord|, din bedste
+All of the quiz|Tout le quiz|Todo el concurso|Hele quizzen
+{} of 7 right|{} sur 7 justes|{} de 7 correctas|{} af 7 rigtige
+Orbiseum, challenge of {}: {} of 7|Orbiseum, défi du {} : {} sur 7|Orbiseum, reto del {}: {} de 7|Orbiseum, udfordring {}: {} af 7
+Copied. Paste it wherever you like.|Copié. Collez-le où vous voulez.|Copiado. Pégalo donde quieras.|Kopieret. Sæt det ind, hvor du vil.
+That did not work here.|Cela n’a pas fonctionné ici.|Aquí no funcionó.|Det virkede ikke her.
+Share the result|Partager le résultat|Compartir el resultado|Del resultatet
+Practise on|Continuer à s’entraîner|Seguir practicando|Øv videre

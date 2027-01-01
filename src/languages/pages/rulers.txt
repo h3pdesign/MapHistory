@@ -1,0 +1,3 @@
+# French, Spanish and Danish for src/rulers: English|French|Spanish|Danish.
+Nobody found. Try another name or year.|Personne trouvé. Essayez un autre nom ou une autre année.|Nadie encontrado. Prueba con otro nombre o año.|Ingen fundet. Prøv et andet navn eller år.
+{} on show|{} exposés|{} expuestos|{} udstillet

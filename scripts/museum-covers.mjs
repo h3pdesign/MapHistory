@@ -1,4 +1,4 @@
-// The pictures of the museums on the start page, public/start/<name>.webp: a calm lit room with a few pieces on plinths, without words but for the titles on books.
+// The pictures of the museums on the start page, public/start/<name>.webp: a lit room full of the best pieces, large and one behind the other, without words but for the titles on books.
 //   npm install --no-save playwright && npx playwright install chromium
 //   node scripts/museum-covers.mjs             draws all, or only those named, such as science
 // The picture is 1600 x 1000. The large place on the start page cuts off 100 above and below, the phone 133 on each side,
@@ -14,58 +14,68 @@ const stone='#e9e3d7'
 // Each piece: what it is, where its middle stands, the height in the picture at which it stands, its own height, and the width of its plinth, whose
 // middle is foot where an arm reaches out to one side. In a room with a
 // table all pieces stand on that instead.
-// kind and id name a model, animal one of the museum of biology, element one of the museum of chemistry, body the layers of its human body (only: some parts of them, on a stand), view is the angle, height and nearness from which it is seen; image is a picture with a transparent ground.
+// kind and id name a model, start one of the header of the start page, animal one of the museum of biology, element one of the museum of chemistry, body the layers of its human body (only: some parts of them, on a stand), view is the angle, height and nearness from which it is seen; image is a picture with a transparent ground.
+// What comes later stands in front. hang: on wires from the ceiling, top is then its lower edge; on: on the plinth of a piece before it; glow: the light it throws on the wall.
+// painting fills the whole picture, at says which part is kept where it is too tall.
 const rooms={
   science:{wall:['#2f5a68','#12262f'],floor:['#3c4a4e','#141c20'],plinth:stone,light:'#ffe9c4',table:true,pieces:[
     {kind:'invention',id:'telescope',view:[-30,7,1],x:345,top:808,high:560},
     {prism:true,x:800,top:800,high:390},
     {kind:'invention',id:'microscope',view:[24,7,1],x:1250,top:812,high:430}]},
-  inventions:{wall:['#a9764a','#4b2d1b'],floor:['#7a5434','#2c1a0f'],plinth:stone,light:'#fff0cf',table:true,pieces:[
-    {kind:'invention',id:'press',view:[24,7,1],x:318,top:800,high:385},
-    {kind:'invention',id:'highwheel',view:[14,6,1],x:806,top:826,high:520},
-    {kind:'invention',id:'gramophone',view:[-22,8,1],x:1292,top:806,high:270}]},
-  register:{wall:['#6f8f86','#26403c'],floor:['#5d6a62','#1d2825'],plinth:stone,light:'#fff3d8',table:true,pieces:[
-    {kind:'train',id:'rail-adler',view:[24,8,1],x:310,top:800,high:205},
-    {kind:'ship',id:'constitution',year:1812,view:[20,7,1],x:812,top:828,high:500},
-    {kind:'plane',id:'fokkerd7',year:1918,view:[32,10,1],x:1300,top:806,high:275}]},
-  orders:{wall:['#c2a878','#6b5232'],floor:['#8f7750','#3a2a17'],plinth:stone,light:'#fff1cf',arches:true,table:true,pieces:[
-    {habit:{habit:'#3b3633',over:'#312d2a',hood:'#3b3633',hair:'#4b3020'},view:[62,5,1],x:345,top:806,high:590},
-    {habit:{habit:'#e6dfd0',over:'#2f2b29',veil:'#2f2b29',wimple:'#f3efe7',hair:'#8a6a50',seed:2},view:[90,5,1],x:800,top:824,high:620},
-    {habit:{habit:'#6e4c31',hood:'#6e4c31',girdle:'#e6dcc4',beard:true,hair:'#5a3d26',seed:3},view:[118,5,1],x:1255,top:806,high:590}]},
-  biology:{wall:['#4c7a45','#1b3420'],floor:['#5f5a3c','#201d11'],plinth:stone,light:'#fff3cf',table:true,pieces:[
-    {animal:'mammoth',view:[30,6,1],x:365,top:812,high:400},
-    {body:['muscles'],view:[24,3,1],x:838,top:830,high:690},
-    {body:['blood'],only:['heart','coronary','aorta','lungarteries','lungveins','cava'],view:[14,6,1],x:1245,top:812,high:440}]},
-  napoleon:{wall:['#2e6d4e','#0d2c1f'],floor:['#5b4a35','#1f170f'],plinth:stone,light:'#fff0c8',table:true,pieces:[
-    {kind:'napoleon',id:'eagle',view:[66,6,1],x:355,top:808,high:560},
-    {kind:'napoleon',id:'hat',view:[70,8,1],x:815,top:828,high:500},
-    {kind:'napoleon',id:'star',view:[8,3,1],x:1262,top:808,high:540}]},
-  chemistry:{wall:['#4a6472','#182328'],floor:['#5b5f60','#1b2022'],plinth:stone,light:'#f2f6ff',table:true,pieces:[
-    {element:'Ne',view:[24,8,1],x:330,top:806,high:600},
-    {element:'Bi',view:[30,16,1],x:812,top:828,high:430},
-    {element:'Br',view:[20,8,1],x:1275,top:806,high:470}]},
-  // Theodor Fontane between Goethe and Austen, before them their books.
+  // The penny-farthing between the balloon of 1783, loom, Enigma and gramophone.
+  inventions:{wall:['#a9764a','#3d2415'],floor:['#7a5434','#2c1a0f'],plinth:stone,light:'#fff0cf',pieces:[
+    {kind:'invention',id:'balloon',view:[20,4,1],x:430,top:560,high:470,wide:310},
+    {start:'jacquard',x:1165,top:560,high:430,wide:400},
+    {start:'enigma',x:310,top:800,high:270,wide:340},
+    {kind:'invention',id:'gramophone',view:[-28,10,1],x:1300,top:800,high:270,wide:380},
+    {kind:'invention',id:'highwheel',view:[18,6,1],x:805,top:815,high:570,wide:620}]},
+  // Two fighters of 1917 in the air, below them the Vasa between a locomotive and a racing car.
+  register:{wall:['#5f8a92','#16303a'],floor:['#5d6a62','#1d2825'],plinth:stone,light:'#fff3d8',pieces:[
+    {start:'air-camel',hang:true,x:400,top:310,high:215},
+    {start:'air-dreidecker',hang:true,x:1225,top:320,high:215},
+    {start:'rail-jupiter',x:405,top:600,high:230,wide:520},
+    {start:'car-bugatti35',x:1245,top:600,high:210,wide:440},
+    {kind:'ship',id:'vasa',year:1628,view:[20,7,1],x:810,top:815,high:600,wide:640}]},
+  // Mont-Saint-Michel in a cloister, between a friar and a nun.
+  orders:{wall:['#c2a878','#57411f'],floor:['#8f7750','#3a2a17'],plinth:stone,light:'#fff1cf',arches:[300,800,1300],pieces:[
+    {habit:{habit:'#6e4c31',hood:'#6e4c31',girdle:'#e6dcc4',beard:true,hair:'#5a3d26',seed:3},view:[62,5,1],x:310,top:800,high:600,wide:270},
+    {habit:{habit:'#e6dfd0',over:'#2f2b29',veil:'#2f2b29',wimple:'#f3efe7',hair:'#8a6a50',seed:2},view:[112,5,1],x:1290,top:800,high:600,wide:270},
+    {image:'castles/tables/montsaintmichel.webp',x:800,top:810,high:620,wide:700}]},
+  // Tyrannosaurus below the blue whale, with mammoth and human.
+  biology:{wall:['#4c7a45','#12271a'],floor:['#5f5a3c','#201d11'],plinth:stone,light:'#fff3cf',pieces:[
+    {animal:'bluewhale',view:[24,-4,1],hang:true,x:690,top:275,high:165},
+    {animal:'mammoth',view:[30,6,1],x:400,top:590,high:330,wide:440},
+    {body:['muscles'],view:[24,3,1],x:1320,top:800,high:570,wide:260},
+    {animal:'trex',view:[32,4,1],x:740,top:800,high:420,wide:640}]},
+  // His coronation, painted by David, behind eagle, hat and star.
+  napoleon:{wall:['#2e6d4e','#0d2c1f'],floor:['#5b4a35','#1f170f'],plinth:stone,light:'#fff0c8',pieces:[
+    {image:'napoleon/museum/large/coronation.avif',frame:true,x:800,top:105,high:500},
+    {kind:'napoleon',id:'eagle',view:[66,6,1],x:315,top:790,high:560,wide:270},
+    {kind:'napoleon',id:'star',view:[8,3,1],x:1290,top:790,high:500,wide:270},
+    {kind:'napoleon',id:'hat',view:[70,8,1],x:800,top:810,high:390,wide:460}]},
+  // Five gases that glow, before them gold, bismuth and sulphur.
+  chemistry:{wall:['#33505f','#0c1519'],floor:['#4b5256','#14191b'],plinth:stone,light:'#dfeaff',pieces:[
+    {element:'H',view:[24,8,1],glow:'#ff6ac0',x:800,top:570,high:430,wide:1180},
+    {element:'N',view:[24,8,1],glow:'#a884ff',on:true,x:325,top:570,high:430},
+    {element:'Ne',view:[24,8,1],glow:'#ff6a3a',on:true,x:560,top:570,high:430},
+    {element:'Xe',view:[24,8,1],glow:'#6ea8ff',on:true,x:1040,top:570,high:430},
+    {element:'Ar',view:[24,8,1],glow:'#b06aff',on:true,x:1275,top:570,high:430},
+    {element:'Au',view:[26,12,1],x:375,top:795,high:250,wide:390},
+    {element:'S',view:[26,12,1],x:1235,top:795,high:260,wide:410},
+    {element:'Bi',view:[30,16,1],x:800,top:810,high:390,wide:500}]},
+  // Goethe in the Campagna between Fontane and Austen, before them books of the museum.
   writers:{wall:['#3f5a4c','#14231d'],floor:['#5b4632','#20160e'],plinth:'#8a5f3c',light:'#ffedc8',table:true,pieces:[
-    {image:'writers/people/goethe.webp',frame:true,x:352,top:215,high:265},
-    {image:'writers/people/fontane.webp',frame:true,x:800,top:160,high:400},
-    {image:'writers/people/austen.webp',frame:true,x:1248,top:215,high:265},
-    {x:372,top:806,high:225,volumes:[
-      {w:56,h:222,colour:'#6e3a1e',label:'#5b1512',title:'Faust',author:'Goethe'},{w:46,h:204,colour:'#e0cfa6',title:'Reineke/Fuchs',author:'Goethe',kind:'vellum'},{w:52,h:216,colour:'#7c241c',label:'#17301f',title:'Wilhelm/Meister',author:'Goethe'},
-      {w:44,h:198,colour:'#22452f',label:'#57130f',title:'Werther',author:'Goethe'},{w:54,h:210,colour:'#5a3a1f',label:'#1d2a3d',title:'West-/östlicher/Divan',author:'Goethe'}]},
-    {x:800,top:810,high:150,lying:true,volumes:[{w:52,h:330,colour:'#5e2c18',label:'#3a0f0c',title:'Effi Briest'},{w:44,h:300,colour:'#1d3f58',title:'Der Stechlin',kind:'cloth',shift:8},{w:40,h:272,colour:'#23492f',label:'#5b1512',title:'Irrungen, Wirrungen',shift:-7}]},
-    {x:1228,top:806,high:225,volumes:[
-      {w:50,h:208,colour:'#24405e',title:'Emma',author:'Austen',kind:'cloth'},{w:54,h:220,colour:'#6a3319',label:'#5b1512',title:'Pride/and/Prejudice',author:'Austen'},{w:46,h:200,colour:'#245038',title:'Persuasion',author:'Austen',kind:'cloth'},
-      {w:52,h:214,colour:'#4b1f2d',label:'#1d1a18',title:'Mansfield/Park',author:'Austen'},{w:50,h:204,colour:'#8a5a2c',label:'#23442f',title:'Sense and/Sensibility',author:'Austen'}]}]},
-  // Schiller between Voltaire and Lessing, before them the books of the Encyclopédie.
-  aufklaerung:{wall:['#4f5a86','#1b2040'],floor:['#5e4a38','#20170f'],plinth:'#8a6a44',light:'#ffe7b4',table:true,pieces:[
-    {image:'art/people/voltaire.webp',frame:true,x:352,top:215,high:265},
-    {image:'aufklaerung/schiller-graff.webp',frame:true,x:800,top:160,high:400},
-    {image:'art/people/lessing.webp',frame:true,x:1248,top:215,high:265},
-    {x:384,top:806,high:222,volumes:['I','II','III','IV','V','VI'].map(tome=>({w:50,h:220,colour:'#6b3a22',label:'#5b1512',title:'Encyclo-/pédie',author:'Tome '+tome}))},
-    {x:812,top:810,high:150,lying:true,volumes:[{w:50,h:326,colour:'#6a2428',label:'#17301f',title:'Don Karlos'},{w:42,h:296,colour:'#243f58',label:'#5b1512',title:'Die Räuber',shift:7},{w:38,h:270,colour:'#7a6030',label:'#33271f',title:'Wallenstein',shift:-8}]},
-    {x:1226,top:806,high:222,volumes:[
-      {w:50,h:206,colour:'#24503a',label:'#5b1512',title:'Laokoon',author:'Lessing'},{w:54,h:220,colour:'#4b1f35',label:'#1d1a18',title:'Nathan/der Weise',author:'Lessing'},{w:46,h:200,colour:'#e0cfa6',title:'Emilia/Galotti',author:'Lessing',kind:'vellum'},
-      {w:52,h:214,colour:'#6b4a1f',label:'#1d2a3d',title:'Minna von/Barnhelm',author:'Lessing'},{w:46,h:202,colour:'#7c241c',label:'#17301f',title:'Miß Sara/Sampson',author:'Lessing'}]}]},
+    {image:'writers/people/fontane.webp',frame:true,x:288,top:170,high:300},
+    {image:'writers/people/austen.webp',frame:true,x:1312,top:170,high:300},
+    {image:'aufklaerung/large/campagna.avif',frame:true,x:800,top:95,high:490},
+    {x:330,top:812,high:262,volumes:[
+      {w:60,h:244,colour:'#5e2c18',label:'#3a0f0c',title:'Effi Briest',author:'Fontane'},{w:54,h:226,colour:'#1d3f58',title:'Der Stechlin',author:'Fontane',kind:'cloth'},{w:58,h:258,colour:'#23492f',label:'#5b1512',title:'Irrungen,/Wirrungen',author:'Fontane'},{w:52,h:232,colour:'#e0cfa6',title:'Reineke/Fuchs',author:'Goethe',kind:'vellum'},{w:62,h:250,colour:'#7c241c',label:'#17301f',title:'Wilhelm/Meister',author:'Goethe'}]},
+    {x:800,top:822,high:200,lying:true,volumes:[{w:58,h:420,colour:'#6e3a1e',label:'#5b1512',title:'Faust'},{w:52,h:376,colour:'#22452f',label:'#57130f',title:'Italienische Reise',shift:10},{w:46,h:340,colour:'#4b1f35',label:'#1d1a18',title:'Werther',shift:-8}]},
+    {x:1270,top:812,high:262,volumes:[
+      {w:58,h:242,colour:'#24405e',title:'Emma',author:'Austen',kind:'cloth'},{w:62,h:258,colour:'#6a3319',label:'#5b1512',title:'Pride/and/Prejudice',author:'Austen'},{w:54,h:230,colour:'#245038',title:'Persuasion',author:'Austen',kind:'cloth'},
+      {w:60,h:248,colour:'#4b1f2d',label:'#1d1a18',title:'Hamlet',author:'Shakespeare'},{w:58,h:236,colour:'#8a5a2c',label:'#23442f',title:'David/Copperfield',author:'Dickens'}]}]},
+  // Joseph Wright’s painting of a lecture on the orrery, filling the picture.
+  aufklaerung:{painting:'aufklaerung/large/orrery.avif',at:.15},
   // Photographs of both wars, and before them a soldier of 1916, the table model of the landing in Normandy and an aircraft of the first war in the air.
   'worldwars-museum':{wall:['#59656b','#171c1f'],floor:['#4a4a47','#171716'],plinth:stone,light:'#f4ead6',table:true,pieces:[
     {image:'worldwars/museum/chateauwood.webp',frame:true,x:355,top:190,high:270},
@@ -74,38 +84,42 @@ const rooms={
     {image:'army/models/poilu.webp',x:355,top:812,high:280},
     {image:'battles/tables/dday.webp',x:800,top:826,high:215},
     {image:'aviation/planes/camel.webp',x:1240,top:806,high:190}]},
-  // Otto III, the parliament of 1848 and the open Wall, and before them the palace of Goslar, Cologne Cathedral and the Reichstag.
-  germany:{wall:['#5d6b62','#1a211e'],floor:['#5f4c3a','#1e1610'],plinth:stone,light:'#fff0d2',table:true,pieces:[
-    {image:'countries/germany/ottoiii.webp',frame:true,x:352,top:200,high:290},
-    {image:'countries/germany/paulskirche.webp',frame:true,x:780,top:185,high:285},
-    {image:'countries/germany/wallopen.webp',frame:true,x:1260,top:200,high:270},
-    {image:'castles/tables/kaiserpfalz.webp',x:372,top:816,high:260},
-    {image:'castles/tables/koelnerdom.webp',x:800,top:826,high:330},
-    {image:'castles/tables/reichstag.webp',x:1235,top:816,high:260}]},
-  // The homes of a Roman tenant, a metal worker in Birmingham and a family of 1960.
-  everyday:{wall:['#a8703f','#2b1c12'],floor:['#5a3f2a','#1c130c'],plinth:'#6b4a30',light:'#ffe2b3',table:true,pieces:[
-    {image:'everyday/rome.webp',x:300,top:815,high:335},
-    {image:'everyday/birmingham.webp',x:800,top:835,high:570},
-    {image:'everyday/flat1960.webp',x:1305,top:815,high:300}]},
-  // Three who were enslaved and told of it: Diallo, Equiano, Jacobs, with books of their own words.
+  // The home of a metal worker in Birmingham between a Roman tenant and a family of 1960, behind them Tenochtitlan and Edo.
+  everyday:{wall:['#56788a','#14232c'],floor:['#5a4636','#1c140d'],plinth:stone,light:'#ffeecb',pieces:[
+    {image:'everyday/tenochtitlan.webp',x:400,top:545,high:330,wide:450},
+    {image:'everyday/edo.webp',x:1200,top:545,high:330,wide:450},
+    {image:'everyday/rome.webp',x:335,top:800,high:300,wide:420},
+    {image:'everyday/flat1960.webp',x:1270,top:800,high:275,wide:440},
+    {image:'everyday/birmingham.webp',x:800,top:822,high:620,wide:480}]},
+  // The crown of the Empire between the sky disc of Nebra, the head of Barbarossa, a book of Gutenberg and a Trabant.
+  germany:{wall:['#5b6a78','#141b22'],floor:['#5f4c3a','#1e1610'],plinth:stone,light:'#fff0d2',pieces:[
+    {image:'countries/germany/large/nebra.avif',x:475,top:560,high:350,wide:330},
+    {image:'countries/germany/large/barbarossa.avif',x:1130,top:560,high:430,wide:270},
+    {image:'countries/germany/large/gutenberg.avif',x:315,top:790,high:255,wide:390},
+    {image:'countries/germany/large/trabant.avif',x:1290,top:790,high:235,wide:400},
+    {image:'countries/germany/large/crown.avif',x:800,top:790,high:520,wide:440}]},
+  // Turner’s painting of the murder on the Zong between Diallo and Equiano, with books of their own words.
   slavetrade:{wall:['#46525c','#12171c'],floor:['#4a4038','#181410'],plinth:'#6b5642',light:'#f3efe4',table:true,pieces:[
-    {image:'slavetrade/diallo.webp',frame:true,x:352,top:215,high:265},
-    {image:'slavetrade/equiano.webp',frame:true,x:800,top:160,high:400},
-    {image:'slavetrade/jacobs.webp',frame:true,x:1248,top:215,high:265},
-    {x:372,top:806,high:225,volumes:[{w:56,h:222,colour:'#3b2a20',label:'#5b1512',title:'Omar/ibn Said',author:'1831'},{w:50,h:208,colour:'#24405e',title:'Baquaqua',author:'1854',kind:'cloth'}]},
-    {x:800,top:810,high:150,lying:true,volumes:[{w:52,h:330,colour:'#5e2c18',label:'#3a0f0c',title:'Olaudah Equiano'},{w:42,h:290,colour:'#22452f',title:'Mary Prince',kind:'cloth',shift:8}]},
-    {x:1240,top:806,high:225,volumes:[{w:54,h:216,colour:'#4b1f2d',label:'#1d1a18',title:'Frederick/Douglass',author:'1845'},{w:48,h:204,colour:'#6b4a1f',label:'#1d2a3d',title:'Harriet/Jacobs',author:'1861'}]}]},
-  // The flag from heaven between Christian IV and an evening at Skagen, before them Haithabu, Kronborg and the redoubts of Dybbøl.
-  // Augustus and Hegeso, and between them the altar that the guide to inscriptions explains.
-  antiquity:{wall:['#a4512f','#43180f'],floor:['#6b4a35','#22140d'],plinth:stone,light:'#ffeccb',pieces:[
-    {image:'art/cut/large/ancient-augustus-of-prima-porta.webp',x:360,top:735,high:570,wide:270},
-    {image:'countries/antiquity/large/mainz.avif',x:800,top:790,high:470,wide:390},
-    {image:'countries/antiquity/large/hegeso.avif',x:1245,top:735,high:490,wide:350}]},
-  // Djoser's precinct between the hippo of the Nile and a god of Thebes, before a wall of desert red.
-  egypt:{wall:['#b5783a','#46250f'],floor:['#7b6038','#2a1d0e'],plinth:stone,light:'#fff0c8',pieces:[
-    {image:'countries/egypt/large/hippo.avif',x:330,top:735,high:230,wide:300},
-    {image:'castles/tables/saqqara.webp',x:800,top:800,high:520,wide:640},
-    {image:'countries/egypt/large/amun.avif',x:1290,top:735,high:480,wide:230}]},
+    {image:'slavetrade/large/turner.avif',frame:true,x:800,top:110,high:440},
+    {image:'slavetrade/diallo.webp',frame:true,x:300,top:165,high:320},
+    {image:'slavetrade/equiano.webp',frame:true,x:1300,top:165,high:320},
+    {x:345,top:810,high:250,volumes:[{w:62,h:246,colour:'#3b2a20',label:'#5b1512',title:'Omar/ibn Said',author:'1831'},{w:56,h:230,colour:'#24405e',title:'Baquaqua',author:'1854',kind:'cloth'},{w:58,h:238,colour:'#22452f',title:'Mary/Prince',author:'1831',kind:'cloth'}]},
+    {x:800,top:815,high:165,lying:true,volumes:[{w:56,h:380,colour:'#5e2c18',label:'#3a0f0c',title:'Olaudah Equiano'},{w:48,h:336,colour:'#5b4a22',label:'#1d2a3d',title:'Ottobah Cugoano',shift:8}]},
+    {x:1255,top:810,high:250,volumes:[{w:60,h:242,colour:'#4b1f2d',label:'#1d1a18',title:'Frederick/Douglass',author:'1845'},{w:54,h:228,colour:'#6b4a1f',label:'#1d2a3d',title:'Harriet/Jacobs',author:'1861'}]}]},
+  // Laocoon between Victory, the krater of Euphronios, an altar from Mainz and the stone of Hegeso.
+  antiquity:{wall:['#a4512f','#3a140c'],floor:['#6b4a35','#22140d'],plinth:stone,light:'#ffeccb',pieces:[
+    {image:'art/cut/large/ancient-winged-victory-of-samothrace.webp',x:480,top:570,high:455,wide:330},
+    {image:'art/cut/large/euphronios-euphronios-krater.webp',x:1135,top:570,high:350,wide:330},
+    {image:'countries/antiquity/large/mainz.avif',x:290,top:795,high:370,wide:300},
+    {image:'countries/antiquity/large/hegeso.avif',x:1315,top:795,high:420,wide:300},
+    {image:'art/cut/large/ancient-laocoon-and-his-sons.webp',x:800,top:800,high:620,wide:500}]},
+  // Tutankhamun between Anubis, the gold Amun, the hippo of the Nile and the cat of Bastet.
+  egypt:{wall:['#2f5480','#0c1a30'],floor:['#7b6038','#2a1d0e'],plinth:stone,light:'#fff0c8',pieces:[
+    {image:'countries/egypt/large/anubis.avif',x:500,top:570,high:430,wide:220},
+    {image:'countries/egypt/large/amun.avif',x:1105,top:570,high:450,wide:200},
+    {image:'countries/egypt/large/hippo.avif',x:310,top:795,high:260,wide:380},
+    {image:'countries/egypt/large/cat.avif',x:1305,top:795,high:430,wide:290},
+    {image:'countries/egypt/large/tut.avif',x:800,top:790,high:540,wide:430}]},
   // Aristotle between a cup of Rome, the star architect of Egypt, a healer of India and a telescope of Europe.
   cultures:{wall:['#35637f','#101f33'],floor:['#6b5138','#20160e'],plinth:stone,light:'#ffeccb',pieces:[
     {image:'science/cut/large/charakas-book-of-the-healing-art.avif',x:480,top:560,high:330,wide:240},
@@ -113,13 +127,13 @@ const rooms={
     {image:'science/cut/large/a-ceiling-full-of-stars-for-senenmut.avif',x:290,top:790,high:400,wide:260},
     {image:'science/cut/large/aristotle-opens-the-lyceum.avif',x:800,top:770,high:560,wide:400},
     {image:'science/cut/large/a-cup-that-changes-its-colour.avif',x:1310,top:790,high:380,wide:260}]},
-  denmark:{wall:['#a23a3c','#3d1216'],floor:['#6b5038','#22160e'],plinth:stone,light:'#fff0d2',table:true,pieces:[
-    {image:'countries/denmark/christian4.webp',frame:true,x:330,top:170,high:300},
-    {image:'countries/denmark/dannebrog.webp',frame:true,x:760,top:150,high:340},
-    {image:'countries/denmark/skagen.webp',frame:true,x:1235,top:190,high:250},
-    {image:'castles/tables/haithabu.webp',x:360,top:812,high:250},
-    {image:'castles/tables/kronborg.webp',x:800,top:830,high:270},
-    {image:'castles/tables/dybbol.webp',x:1240,top:812,high:250}]},
+  // The Sun Chariot between the Egg chair and the crown of Christian IV, behind them Absalon and the cauldron of Gundestrup.
+  denmark:{wall:['#a23a3c','#3d1216'],floor:['#6b5038','#22160e'],plinth:stone,light:'#fff0d2',pieces:[
+    {image:'countries/denmark/large/absalon.avif',x:470,top:560,high:400,wide:380},
+    {image:'countries/denmark/large/gundestrup.avif',x:1130,top:560,high:270,wide:380},
+    {image:'countries/denmark/large/eggchair.avif',x:280,top:795,high:370,wide:300},
+    {image:'countries/denmark/large/crown4.avif',x:1310,top:795,high:330,wide:380},
+    {image:'countries/denmark/large/sunchariot.avif',x:790,top:800,high:400,wide:680}]},
   battlefields:{wall:['#7d5a45','#2a1d1b'],floor:['#6b4a35','#22150f'],plinth:stone,light:'#fff0d2',pieces:[
     {image:'battles/tables/trafalgar.webp',x:410,top:560,high:215,wide:500},
     {image:'battles/tables/gettysburg.webp',x:1190,top:560,high:225,wide:500},
@@ -128,19 +142,24 @@ const rooms={
     {image:'castles/tables/krak.webp',x:410,top:560,high:330,wide:440},
     {image:'castles/tables/chambord.webp',x:1190,top:560,high:330,wide:440},
     {image:'castles/tables/neuschwanstein.webp',x:800,top:800,high:560,wide:660}]},
+  // Ancient Rome before the Eiffel Tower, between Prague and Dresden.
   cities:{wall:['#5f6480','#1f2233'],floor:['#5a5348','#1c1915'],plinth:stone,light:'#fff1d6',pieces:[
-    {image:'cities/rome.webp',x:410,top:560,high:300,wide:500},
-    {image:'cities/vienna-1913.avif',x:1190,top:560,high:300,wide:500},
-    {image:'cities/paris-2026.avif',x:800,top:800,high:440,wide:720}]},
-  sites:{wall:['#b08a52','#4d3319'],floor:['#7b6038','#2a1d0e'],plinth:stone,light:'#fff2cc',pieces:[
-    {image:'castles/tables/tikal.webp',x:410,top:560,high:330,wide:440},
-    {image:'castles/tables/haithabu.webp',x:1190,top:560,high:330,wide:440},
-    {image:'castles/tables/giza.webp',x:800,top:800,high:560,wide:660}]},
-  rulers:{wall:['#a5493c','#4a1a17'],floor:['#7c6457','#2b1c18'],plinth:stone,light:'#ffeccc',pieces:[
-    {image:'lineages/shoguns/yoshimitsu.webp',scroll:true,x:1272,top:0,high:325,wide:0},
-    {image:'lineages/cut/rome/severus.webp',x:322,top:690,high:330,wide:372},
-    {image:'art/cut/large/ancient-augustus-of-prima-porta.webp',x:640,foot:682,top:820,high:680,wide:290},
-    {image:'lineages/cut/historians/herodotus.webp',x:968,top:690,high:370,wide:250}]}
+    {image:'castles/tables/eiffeltower.webp',x:800,top:560,high:540,wide:420},
+    {image:'cities/prague.webp',x:375,top:600,high:330,wide:500},
+    {image:'cities/dresden.webp',x:1225,top:600,high:330,wide:500},
+    {image:'cities/rome.webp',x:800,top:810,high:470,wide:740}]},
+  // The lighthouse of Alexandria between Abu Simbel and Tikal.
+  sites:{wall:['#b08a52','#3f2913'],floor:['#7b6038','#2a1d0e'],plinth:stone,light:'#fff2cc',pieces:[
+    {image:'castles/tables/abusimbel.webp',x:390,top:580,high:380,wide:440},
+    {image:'castles/tables/tikal.webp',x:1210,top:580,high:380,wide:440},
+    {image:'castles/tables/pharos.webp',x:800,top:810,high:680,wide:680}]},
+  // Augustus between Caesar, Septimius Severus, a shogun and Herodotus.
+  rulers:{wall:['#a5493c','#3c1411'],floor:['#7c6457','#2b1c18'],plinth:stone,light:'#ffeccc',pieces:[
+    {image:'lineages/cut/historians/caesar.webp',x:505,top:560,high:330,wide:240},
+    {image:'lineages/cut/shoguns/yoshihide.webp',x:1120,top:560,high:285,wide:400},
+    {image:'lineages/cut/rome/severus.webp',x:310,top:800,high:385,wide:390},
+    {image:'lineages/cut/historians/herodotus.webp',x:1300,top:800,high:410,wide:260},
+    {image:'art/cut/large/ancient-augustus-of-prima-porta.webp',x:775,foot:812,top:830,high:700,wide:320}]}
 }
 const named=process.argv.slice(2),{ships,classes}=JSON.parse(await readFile(new URL('../public/ships/details.json',import.meta.url),'utf8'))
 const server=await createServer({server:{port:5396},logLevel:'error',optimizeDeps:{include:['three']}});await server.listen()
@@ -152,8 +171,26 @@ async function open(){
   await page.goto(server.resolvedUrls.local[0]+'blank.html')
   return page
 }
+/** A model of the start page's header (src/startModelList.js) without its shadow. */
+async function drawStart(id){
+  const page=await open()
+  const url=await page.evaluate(async id=>{
+    const host=document.querySelector('#host'),{startStage}=await import('/src/startModels.js'),stage=startStage(host,{still:true})
+    await stage.show(id)
+    const {width:W,height:H}=stage.canvas,all=Object.assign(document.createElement('canvas'),{width:W,height:H}),c=all.getContext('2d',{willReadFrequently:true})
+    c.drawImage(stage.canvas,0,0);stage.dispose()
+    const image=c.getImageData(0,0,W,H),{data}=image;let x0=W,x1=0,y0=H,y1=0
+    for(let i=3,p=0;i<data.length;i+=4,p++)if(data[i]>200){const x=p%W,y=p/W|0;x0=Math.min(x0,x);x1=Math.max(x1,x);y0=Math.min(y0,y);y1=Math.max(y1,y)}else if(data[i-1]+data[i-2]+data[i-3]<90)data[i]=0
+    c.putImageData(image,0,0)
+    const cut=Object.assign(document.createElement('canvas'),{width:x1-x0+1,height:y1-y0+1});cut.getContext('2d').drawImage(all,-x0,-y0)
+    return cut.toDataURL()
+  },id)
+  await page.close()
+  return url
+}
 /** A model cut out along its edges, with its stand. */
 async function draw(piece){
+  if(piece.start)return drawStart(piece.start)
   const page=await open(),ship=piece.kind==='ship'&&ships[piece.id],spec=ship&&(ship.model||classes[ship.as].model)
   const url=await page.evaluate(async({piece:{kind,id,year,habit,animal,element,body,only,view},spec})=>{
     const host=document.querySelector('#host'),W=1800,H=1200,{shipStage}=await import('/src/shipStage.js'),{planeStage}=await import('/src/planeStage.js')
@@ -184,7 +221,7 @@ async function draw(piece){
 const paint=await open()
 for(const [name,room] of Object.entries(rooms)){
   if(named.length&&!named.includes(name))continue
-  const pieces=await Promise.all(room.pieces.map(async p=>({...p,url:p.image?'/'+p.image:p.prism||p.volumes?null:await draw(p)})))
+  const pieces=await Promise.all((room.pieces||[]).map(async p=>({...p,url:p.image?'/'+p.image:p.prism||p.volumes?null:await draw(p)})))
   const url=await paint.evaluate(async room=>(await import('/scripts/museumCovers/room.js')).paintRoom(room),{...room,pieces})
   await writeFile(new URL(`../public/start/${name}.webp`,import.meta.url),Buffer.from(url.split(',')[1],'base64'))
   console.log(name,Math.round(url.length*.75/1024)+' KB')

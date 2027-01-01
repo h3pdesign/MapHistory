@@ -488,6 +488,11 @@ export async function battleTerrain(host,image,refresh,battle,entry,play){
     controls.update()
     request()
   }
+  /** Where the camera looks, and where it stands. */
+  const eye=()=>[...controls.target,...camera.position]
+  function restore(at){goal=0;controls.target.fromArray(at);camera.position.fromArray(at,3);controls.update();request()}
+  /** Draws the present moment at once, for a photo. */
+  function picture(){cancelAnimationFrame(frame);asked=true;last=performance.now();tick(last)}
   function zoom(k){
     const far=goal||camera.position.distanceTo(controls.target)
     goal=clamp(far/k,controls.minDistance,controls.maxDistance)
@@ -549,7 +554,7 @@ export async function battleTerrain(host,image,refresh,battle,entry,play){
     renderer.dispose()
     renderer.forceContextLoss()
   }
-  return {project,resize,reset,zoom,zoomed,redraw:request,set,panMode,dispose,
+  return {project,canvas,renderer,picture,view:eye,restore,resize,reset,zoom,zoomed,redraw:request,set,panMode,dispose,
     /** How high a unit stands, for the sign above it. */
     tall:type=>!figures?0:type==='Artillery'?gunSize()*.55:manSize()*(type==='Cavalry'?1.9:type==='Ships'?2.4:1.3),gunPixels:()=>gunSize()/inPixels(),manPixels:()=>manSize()/inPixels()}
 }

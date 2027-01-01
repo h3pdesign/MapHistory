@@ -63,7 +63,7 @@ export function light({zones,meshes},{cube=.1,rays=14,far=1.5,only}={}){
     const size=max(zone.cube||cube,Math.cbrt((hi[0]-lo[0]+1)*(hi[1]-lo[1]+1)*(hi[2]-lo[2]+1)/6e6)),n=[0,1,2].map(c=>ceil((hi[c]-lo[c])/size)+3),[nx0,ny0,nz0]=n,grid=new Uint8Array(nx0*ny0*nz0)
     const o=lo.map(v=>v-size),[ox,oy,oz]=o,cell=(x,y,z)=>{const i=floor((x-ox)/size),j=floor((y-oy)/size),k=floor((z-oz)/size);return i<0||j<0||k<0||i>=nx0||j>=ny0||k>=nz0?-1:i+nx0*(j+ny0*k)}
     for(const m of meshes){
-      if(m.surface==='glow'||m.surface==='glass'||m.surface==='clear')continue
+      if(['glow','ray','glass','clear'].includes(m.surface))continue
       const {position:p,index}=m;if(m.zone!==zone.id&&!(zone.near||[]).includes(m.zone))continue
       for(let t=0;t<index.length;t+=3){
         const a=index[t]*3,b=index[t+1]*3,c=index[t+2]*3,ux=p[b]-p[a],uy=p[b+1]-p[a+1],uz=p[b+2]-p[a+2],vx=p[c]-p[a],vy=p[c+1]-p[a+1],vz=p[c+2]-p[a+2]
@@ -94,12 +94,12 @@ export function light({zones,meshes},{cube=.1,rays=14,far=1.5,only}={}){
     // What falls in straight from lamps and sun. Larger cubes keep the mean of it, for the light that walls throw back.
     const sum=new Float32Array(bn[0]*bn[1]*bn[2]*4),big=(i,j,k)=>(floor(i/wide)+bn[0]*(floor(j/wide)+bn[1]*floor(k/wide)))*4
     const each=work=>{for(const m of list){
-      const {normal:w,first,from}=m;if(m.surface==='glow')continue
+      const {normal:w,first,from}=m;if(m.surface==='glow'||m.surface==='ray')continue
       for(let i=0;i<w.length;i+=3)work(m,m.lit,i,first[i/3]*3,from[i],from[i+1],from[i+2],w[i],w[i+1],w[i+2])
     }}
     for(const m of list){
       const {position:p,normal:w}=m,{length}=p
-      m.lit=new Float32Array(length);m.soft=new Float32Array(length);m.lost=new Uint8Array(length/3);if(m.surface==='glow')continue
+      m.lit=new Float32Array(length);m.soft=new Float32Array(length);m.lost=new Uint8Array(length/3);if(m.surface==='glow'||m.surface==='ray')continue
       m.first=twins(m);m.from=new Float64Array(length)
       for(let i=0;i<length;i+=3){
         const old=m.first[i/3]*3;if(old!==i){m.lost[i/3]=m.lost[old/3];continue}
@@ -141,7 +141,7 @@ export function light({zones,meshes},{cube=.1,rays=14,far=1.5,only}={}){
       s[i]=r/rays;s[i+1]=g/rays;s[i+2]=b/rays
     })
     for(const m of list){
-      if(m.surface!=='glow')even(m)
+      if(m.surface!=='glow'&&m.surface!=='ray')even(m)
       for(let i=0;i<m.lit.length;i++)m.lit[i]+=m.soft[i];delete m.soft;delete m.lost;delete m.first;delete m.from
     }
   }

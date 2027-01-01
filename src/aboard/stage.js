@@ -196,7 +196,7 @@ export function aboardStage(canvas,{hour='day',sea:chosen='moderate',stops=[],st
   const lost=e=>{if(!gone)e.preventDefault()},back=()=>{if(gone)return;tell.failed?.()};canvas.addEventListener('webglcontextlost',lost);canvas.addEventListener('webglcontextrestored',back)
   size();smoke.clear();setHour(hour);wake()
   return {
-    get walk(){return walk},get hour(){return hour},setHour,setSea,fire,
+    get walk(){return walk},get hour(){return hour},setHour,setSea,fire,renderer,picture(){draw(0)},
     /** Seconds since the last salvo left the guns, for tests and sounds. */
     shotAge:()=>salvo?.done?time-salvo.at:-1,
     /** One picture at a place, for tests and previews: eyes and what they look at in the coordinates of the ship. */

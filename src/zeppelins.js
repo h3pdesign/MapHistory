@@ -1,5 +1,5 @@
 import {enlargeable} from './enlarge.js'
-import {createElement,ArrowLeft,ArrowUpRight,Camera,Cloud,Globe,Maximize,Minimize,Minus,Pause,Plane,Play,Plus,RotateCcw,Route,Search,Tag} from 'lucide'
+import {createElement,ArrowLeft,ArrowUpRight,Focus,Cloud,Globe,Maximize,Minimize,Minus,Pause,Plane,Play,Plus,RotateCcw,Route,Search,Tag} from 'lucide'
 import {language,onLanguage,languageButton} from './i18n.js'
 import {sureMark} from './certainty.js'
 import {musicButton} from './musicSwitch.js'
@@ -9,6 +9,7 @@ import {closeButton} from './closeDetail.js'
 import {fetch,locate} from './files.js'
 import {fillScreen} from './fullScreen.js'
 import {holding} from './holding.js'
+import {photoChanged,photoStage} from './photoStage.js'
 import './zeppelins.css'
 
 const t=(en,de)=>language==='de'?de:en,of=pair=>t(...pair)
@@ -104,6 +105,7 @@ export function createZeppelins(leave){
     note.hidden=!sky||going
     note.textContent=scene?.mode==='route'?t('Drag to turn, pinch or scroll to come closer.','Ziehen zum Drehen, zwei Finger oder Mausrad für nah und fern.'):t('Tap a line to read about the flight. Drag to turn the globe.','Eine Linie antippen, um mehr zu lesen. Ziehen dreht den Globus.')
     el.dataset.view=going?'flight':sky?'globe':stand.hidden?'wall':'stand'
+    photoChanged()
   }
   const fill=(...parts)=>page.replaceChildren(...parts.filter(Boolean))
   const outward=(text,href)=>Object.assign(make('a','',text,icon(ArrowUpRight)),{href,target:'_blank',rel:'noopener'})
@@ -290,7 +292,7 @@ export function createZeppelins(leave){
     switches.setAttribute('aria-label',t('Layers','Ebenen'))
     switches.replaceChildren(...[['clouds',Cloud,['Clouds','Wolken']],['line',Route,['Line','Linie']],['names',Tag,['Names','Namen']]].map(([id,sign,name])=>{const b=button('',()=>{kept[id]=!kept[id];scene?.setShow(kept);mark()},icon(sign),make('span','',of(name)));b.dataset.show=id;b.title=of(name);b.setAttribute('aria-label',of(name));return b}),button('zepFull',()=>fullscreen(!whole())))
     screenLabel()
-    q('.zepZoom').replaceChildren(...[[Plus,1.4,['Closer','Näher heran']],[Minus,1/1.4,['Farther','Weiter weg']],[Camera,0,['Usual view','Übliche Ansicht']]].map(([sign,by,name])=>{const b=button('icon',()=>by?scene?.zoom(by):scene?.home(),icon(sign));b.title=of(name);b.setAttribute('aria-label',of(name));return b}))
+    q('.zepZoom').replaceChildren(...[[Plus,1.4,['Closer','Näher heran']],[Minus,1/1.4,['Farther','Weiter weg']],[Focus,0,['Usual view','Übliche Ansicht']]].map(([sign,by,name])=>{const b=button('icon',()=>by?scene?.zoom(by):scene?.home(),icon(sign));b.title=of(name);b.setAttribute('aria-label',of(name));return b}))
     if(scene)scene.canvas.setAttribute('aria-label',t('Globe with the flights of the airships. Arrow keys turn it, plus and minus bring it closer.','Globus mit den Fahrten der Luftschiffe. Die Pfeiltasten drehen, Plus und Minus holen ihn näher heran.'))
     gallery()
     if(current)story(current)
@@ -313,6 +315,14 @@ export function createZeppelins(leave){
     scene=await createScene(stage,{language:()=>language,changed:p=>player.update?.(p),pick:f=>f!==current&&show(f)})
     scene.setFlights(data.flights,f=>shipOf(f).g)
     scene.setShow(kept)
+    // The eye of a photo: the second of the flight, the camera, what the person has turned, and the middle of the globe.
+    photoStage({canvas:scene.canvas,renderer:scene.renderer,draw:scene.still,shown:()=>wall.hidden&&stand.hidden,
+      link:()=>current?.way?'#zeppelins?flight='+current.id:'#zeppelins',name:()=>current?.way?[of(current.n),of(shipOf(current).n)]:[t('Flights of the Zeppelins','Fahrten der Zeppeline')],
+      eye:()=>{const {state,t,camera,hand}=scene.place();return [flying()?t:-1,cameras.findIndex(c=>c[0]===camera),hand.yaw,hand.pitch,hand.zoom,state.lon,state.lat]},
+      stand([at,camera,yaw,pitch,zoom,lon,lat]){
+        if(at>=0&&current?.way)fly(current,at,false,cameras[camera]?.[0])
+        scene.face(lon,lat,{yaw,pitch,zoom})
+      }})
     render(true)
   }).catch(e=>{console.warn(e);el.classList.add('flat');stage.replaceChildren(make('p','zepNothing',t('This device cannot draw the flyovers. The stories can still be read.','Dieses Gerät kann die Rundflüge nicht zeichnen. Die Geschichten lassen sich trotzdem lesen.')))})
   search.oninput=fillList

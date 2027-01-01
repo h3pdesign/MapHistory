@@ -229,6 +229,7 @@ The app has no API keys. Imports and annotations live in the current tab until a
 | [Early aviation](docs/aviation.md) | Aircraft, airlines, places, sources and limits |
 | [Regional maps](docs/regional-maps.md) | Working with the 3D terrain, archaeological records, import, export, and sheet sources |
 | [Research](docs/research.md) | Study regions, data, methods and research questions |
+| [Photo mode](docs/photo-mode.md) | Taking a picture of a place in 3D, its link, and how a new place gets it |
 | [Apps for Apple devices](docs/apps.md) | Building, features and controls |
 
 ## Sources and licences

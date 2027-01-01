@@ -1092,7 +1092,10 @@ export function seaView(host,{data,year,fleet,time,playing,changed,free,boom,eng
   }
   function screen([x,y,z]){v.set(x,y,z).project(camera);return v.z>1?null:[(v.x+1)*w/2,(1-v.y)*h/2]}
   return {
-    canvas,resize,zoom,look,request,
+    canvas,renderer,resize,zoom,look,request,
+    picture(){draw(0)},
+    view:()=>[...controls.target,...camera.position],
+    restore(at){mode={};tracked=null;goal=null;free?.();controls.target.fromArray(at);camera.position.fromArray(at,3);controls.update();moved=true;request()},
     reset:()=>look('follow'),
     /** Where a ship's name goes: x, y, the distance over the water and from the eye, in metres. */
     label(i){

@@ -335,7 +335,7 @@ export function createAtlas(){
     else if(outside)chronicle.setYears(...city.span)
     const from=at?{lon:at[0],lat:at[1],scale:.8,turned:0}:here===true?{lon,lat,scale:mapScale(),turned}:here||null
     solid=openCity({host,id,city,year:ground.yearOf(plan,chronicle.years())??plan.usual,from,
-      setYear:year=>chronicle.setYears(Math.max(city.span[0],year-25)||1,year),turned:showTurn,ready:draw})
+      setYear:year=>chronicle.setYears(Math.max(city.span[0],year-25)||1,year),turned:showTurn,ready:draw,photos:true})
     solid.plan=plan
     solid.span=city.span
     host.classList.add('solid')

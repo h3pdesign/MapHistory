@@ -4,6 +4,7 @@ import {musicButton} from './musicSwitch.js'
 import {sureMark} from './certainty.js'
 import {fullScreenButton,leaveFullScreen} from './fullScreen.js'
 import {closeButton} from './closeDetail.js'
+import {photoStage} from './photoStage.js'
 import {goBack} from './trail.js'
 import {sources} from './shipyard/bismarck/texts.js'
 import {stops} from './aboard/tour.js'
@@ -89,9 +90,13 @@ export function createAboard(leave){
       })
       if(own!==opened)return
       wait.hidden=true;setHour(hour);told='';fill();link?.();canvas.focus({preventScroll:true})
+      const w=walk()
+      noPhoto=photoStage({canvas,renderer:scene.renderer,draw:scene.picture,link:()=>`#aboard?time=${hour}&sea=${sea}`,name:()=>[t('Battleship Bismarck','Schlachtschiff Bismarck'),t('Denmark Strait, May 1941','Dänemarkstraße, Mai 1941')],
+        eye:()=>[...w.feet,w.yaw,w.tip],stand([x,y,z,yaw,tip]){w.face([x,y,z],yaw,tip)}})
     }catch(e){if(own===opened){console.error(e);wait.hidden=false;wait.textContent=e.message}}
   }
-  function shut(){scene?.dispose();scene=null;sound?.dispose();sound=null;card.hidden=true;shade.style.opacity=0}
+  let noPhoto
+  function shut(){noPhoto?.();scene?.dispose();scene=null;sound?.dispose();sound=null;card.hidden=true;shade.style.opacity=0}
   const jump=(asked_,walkThere)=>{const i=stops.findIndex(s=>s.id===asked_);if(i>=0){if(walkThere)walk().go(i,false);else walk().jump(i)}}
   onLanguage(()=>{label();told='';fill()})
   closeButton({name:'aboard',view:el,watch:[box],open:()=>'deck',close:goBack})

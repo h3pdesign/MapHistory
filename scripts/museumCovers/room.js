@@ -12,7 +12,7 @@ function wall(c,room){
   c.fillStyle=down(c,0,ground,[0,dark],[.42,light],[1,tone(light,-.28)]);c.fillRect(0,0,W,ground)
   if(room.arches){
     // A cloister: three round arches, a little lighter behind
-    for(const {x} of room.pieces){
+    for(const x of room.arches){
       const r=205,y=330
       c.beginPath();c.moveTo(x-r,ground);c.lineTo(x-r,y);c.arc(x,y,r,Math.PI,0);c.lineTo(x+r,ground);c.closePath()
       c.fillStyle=down(c,y-r,ground,[0,tone(light,-.52)],[.5,tone(light,-.3)],[1,tone(light,-.42)]);c.fill()
@@ -109,11 +109,19 @@ function rays(c,p){
   }
   c.restore()
 }
+/** A painting that fills the picture. */
+async function painting(c,{painting,at=.5}){
+  const i=new Image();i.src='/'+painting;await i.decode()
+  const k=Math.max(W/i.width,H/i.height);c.drawImage(i,(W-i.width*k)/2,(H-i.height*k)*at,i.width*k,i.height*k)
+}
+/** Wires from the ceiling to a piece that hangs. */
+function wires(c,x,y,w){c.strokeStyle='#e9e3d766';c.lineWidth=1.5;for(const s of [-.22,.22]){c.beginPath();c.moveTo(x+s*w*.8,0);c.lineTo(x+s*w,y);c.stroke()}}
 export async function paintRoom(room){
   const [canvas,c]=sheet(),[things,t]=sheet(),[shade,s]=sheet()
+  if(room.painting){await painting(c,room);return canvas.toDataURL('image/webp',.84)}
   wall(c,room);floor(c,room)
   const loaded=await Promise.all(room.pieces.map(async p=>{if(!p.url)return null;const i=new Image();i.src=p.url;await i.decode();return i}))
-  const foot=y=>Math.max(y+70,ground+66),stands=p=>!room.table&&!p.scroll,flat=p=>p.scroll||p.frame||p.volumes
+  const foot=y=>Math.max(y+70,ground+66),stands=p=>!room.table&&!flat(p)&&!p.hang&&!p.on,flat=p=>p.scroll||p.frame||p.volumes
   room.pieces.forEach((p,i)=>{
     const image=loaded[i]
     if(p.scroll)return scroll(c,image,p.x,p.high)
@@ -121,6 +129,7 @@ export async function paintRoom(room){
     if(p.volumes)return
     // Shadow of the piece and its plinth on the wall
     const w=image?p.high*image.width/image.height:0
+    if(p.glow)pool(c,p.x,p.top-p.high*.5,260,330,p.glow,.5)
     if(stands(p))s.fillRect((p.foot||p.x)-p.wide/2,p.top,p.wide,ground-p.top)
     if(image)s.drawImage(image,p.x-w/2,p.top-p.high-6,w,p.high)
   })
@@ -135,7 +144,8 @@ export async function paintRoom(room){
     if(stands(p))plinth(t,p.foot||p.x,p.top,p.wide,foot(p.top),room.plinth)
     const image=loaded[i]
     if(!image)return
-    const w=p.high*image.width/image.height,y=p.top-(stands(p)?8:0)
+    const w=p.high*image.width/image.height,y=p.top-(stands(p)||p.on?8:0)
+    if(p.hang){wires(t,p.x,y-p.high*.55,w);t.drawImage(image,p.x-w/2,y-p.high,w,p.high);return}
 // The shadow follows the lower edge of the piece.
     const [dark,d]=sheet(Math.ceil(w)+80,120);d.drawImage(image,0,image.height*(1-70/p.high),image.width,image.height*70/p.high,40,20,w,70);d.globalCompositeOperation='source-in';d.fillRect(0,0,dark.width,120)
     for(const [b,a,x0,y0] of [[11,.4,8,12],[3,.5,2,4]]){t.save();t.filter=`blur(${b}px)`;t.globalAlpha=a;t.drawImage(dark,p.x-w/2-40+x0,y-90+y0);t.restore()}
@@ -143,7 +153,7 @@ export async function paintRoom(room){
   })
   // The polished floor mirrors what stands on it.
   const [mirror,m]=sheet()
-  room.pieces.forEach((p,i)=>{if(flat(p)||p.prism)return;const f=stands(p)?foot(p.top):p.top-6,h=(stands(p)?H:front)-f,w=stands(p)?p.wide:p.high*loaded[i].width/loaded[i].height;m.save();m.beginPath();m.rect((p.foot||p.x)-w/2-40,f,w+80,h);m.clip();m.translate(0,2*f);m.scale(1,-1);m.drawImage(things,0,0);m.restore()})
+  room.pieces.forEach((p,i)=>{if(flat(p)||p.prism||p.hang||p.on)return;const f=stands(p)?foot(p.top):p.top-6,h=(stands(p)?H:front)-f,w=stands(p)?p.wide:p.high*loaded[i].width/loaded[i].height;m.save();m.beginPath();m.rect((p.foot||p.x)-w/2-40,f,w+80,h);m.clip();m.translate(0,2*f);m.scale(1,-1);m.drawImage(things,0,0);m.restore()})
   m.globalCompositeOperation='destination-in';m.fillStyle=down(m,room.table?770:ground+60,room.table?front:H,[0,'#000'],[1,'#0000']);m.fillRect(0,0,W,H)
   c.save();c.filter='blur(5px)';c.globalAlpha=.3;c.drawImage(mirror,0,0);c.restore()
   c.drawImage(things,0,0)

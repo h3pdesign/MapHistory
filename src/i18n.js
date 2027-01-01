@@ -40,10 +40,22 @@ export function say(text,german){
   if(own!==undefined)return own
   const plain=text.trim(),found=plain!==text&&table.get(plain)
   if(found)return text.replace(plain,()=>found)
-  return dates.test(text)?text.replace(/[a-zA-Z]+\.?/g,word=>table.get(word)??word):missed(text)
+  return dates.test(text)?text.replace(/[a-zA-Z]+\.?/g,word=>table.get(word)??word):datedText(text,language)??missed(text)
 }
 // "c. 64 BCE–24 CE" needs no line of its own.
 const dates=/^(?=.*[a-zA-Z])(?:[\d\s,.–-]|c\.|\bBCE?\b|\bCE\b|\bafter\b)+$/
+const english='January February March April May June July August September October November December'.split(' ')
+const day=`(?<![\\d])\\d{1,2}(?=(?:(?:–| and | to )\\d{1,2})* (?:${english.join('|')}))`
+const days=new RegExp(day,'g'),whole=new RegExp(`^(?:\\d{1,4}|${english.join('|')}|and|to|BC|[ –])+$`),names=new RegExp(`(\\d\\.? )?(${english.join('|')})( \\d{1,4})?`,'g')
+const joints={fr:{and:'et',to:'au',BC:'av. J.-C.'},es:{and:'y',to:'a',BC:'a. C.'},da:{and:'og',to:'til',BC:'f.Kr.'}}
+/** "14 October 1066" and "31 May and 1 June 1916" in a third language, or nothing if the text is no such date. */
+export function datedText(text,language){
+  if(!whole.test(text)||!english.some(month=>text.includes(month)))return
+  const month=name=>new Date(2000,english.indexOf(name),1).toLocaleString(language,{month:'long'}),de=language==='es'?'de ':''
+  return text.replace(days,n=>language==='da'?n+'.':language==='fr'&&n==='1'?'1er':n)
+    .replace(names,(_,before='',name,year='')=>before+(before&&de)+month(name)+(year&&' '+de+year.trim()))
+    .replace(/and|to|BC/g,(word,at,all)=>/\d/.test(all)&&/[a-zû]/.test(all[at-1]??' ')?word:joints[language][word])
+}
 /** The same for a template with values: `${n} castles` is looked up as "{} castles". A translation may number them, {2} before {1}. */
 export function phrase(parts,...values){
   const own=table?.get(parts.join('{}'))
@@ -66,14 +78,27 @@ export function onLanguage(fn){
   fn()
   return ()=>listeners.delete(fn)
 }
-// How the texts of each third language are fetched. Only the page itself has them, not Apple TV, workers and tests.
+// How the texts of each third language are fetched, those of all pages under '' and the long ones by page.
+// Only the page itself has them, not Apple TV, workers and tests.
 let loaders={}
+const pages=new Set([''])
+const fetchTexts=(language,names)=>Promise.all(names.map(name=>loaders[language][name]().then(m=>Object.entries(m.default),error=>{console.warn(error);return []}))).then(lists=>lists.flat())
+/** The module of a page, once its long texts are there as well. The build puts this around import(). */
+export function withPages(names,module){
+  const now=language
+  for(const name of names)pages.add(name)
+  if(!table)return module
+  // Asked for twice at the same time, both wait: the browser fetches each file only once.
+  return Promise.all([module,fetchTexts(now,names)]).then(([m,list])=>{
+    if(language===now)for(const [en,text] of list)table.set(en,text)
+    return m
+  })
+}
 export function setLanguage(next){
   if(!Object.hasOwn(tongues,next))return
   wanted=next
   if(!loaders[next])return change(next,null)
-  return loaders[next]().then(m=>new Map(Object.entries(m.default)),error=>{console.warn(error);return new Map()})
-    .then(texts=>{if(wanted===next)change(next,texts)})
+  return fetchTexts(next,[...pages]).then(list=>{if(wanted===next)change(next,new Map(list))})
 }
 function change(next,texts){
   table=texts
