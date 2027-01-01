@@ -15,7 +15,7 @@ export const groups=[
     [Landmark,links.start+'?museums',['All museums','Alle Museen']],...museums.map(({id,to,short})=>[{art:Palette,science:Microscope,cultures:Scroll,inventions:Lightbulb,ships:Ship,rulers:Crown,biology:PawPrint,napoleon:Award,slavetrade:Unlink,chemistry:Atom,battlefields:Swords,writers:BookOpen,enlightenment:Sunrise,castles:Castle,cities:Building2,sites:Pyramid,antiquity:Columns3,egypt:Sun,denmark:Sailboat,worldwars:Flower2,germany:Flag,maps:MapIcon}[id]||Landmark,to,short]),[FlaskConical,links.science+'?bench=light',['Open lab','Offenes Labor']],...app?[]:[[MessageSquarePlus,links.request,['Request an exhibit','Exponat wünschen']]]]],
   [['Maps and journeys','Karten und Reisen'],[
     [Ship,links.fleets,['Fleets in motion','Flotten in Bewegung']],[Container,links.trade,['World trade','Welthandel']],[Mountain,links.maps,['Regional maps in 3D','Regionale Karten in 3D']],[Pickaxe,links.research,['Research','Forschung']],
-    [Moon,links.moon,['Fly to the Moon','Zum Mond fliegen']],[Globe,links.zeppelins,['Zeppelin flyovers','Zeppelinflüge']],
+    [Moon,links.moon,['Fly to the Moon','Zum Mond fliegen']],[Globe,links.zeppelins,['Zeppelin flyovers','Zeppelinflüge']],[Anchor,links.aboard,['Aboard the Bismarck','An Bord der Bismarck']],
     [Signpost,links.start+'?stories',['Guided stories','Geführte Geschichten']],[Newspaper,links.newspaper,['Museum newspaper','Museumszeitung']],[CircleQuestionMark,links.quiz,['Quiz of the day','Quiz des Tages']]]],
   [['Models in 3D','Modelle in 3D'],[
     [Footprints,links.walks,['Walking tours','Rundgänge']],

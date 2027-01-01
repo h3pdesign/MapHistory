@@ -2,11 +2,12 @@ import {createElement,ArrowLeft,ArrowRight,Play,Pause,Footprints,ListOrdered} fr
 import {language,onLanguage,languageButton} from './i18n.js'
 import {musicButton} from './musicSwitch.js'
 import {leaving} from './trail.js'
+import {openLink} from './links.js'
 import {closeButton} from './closeDetail.js'
 import {fullScreenButton} from './fullScreen.js'
 import {sureMark} from './certainty.js'
 import {button,make,of,t} from './biology/parts.js'
-import {walks} from './walks/index.js'
+import {pages,walks} from './walks/index.js'
 import './walks.css'
 
 // Places to walk through at eye level, freely or on a guided tour: the cards of all of them, and the one that is open. docs/walks.md
@@ -38,8 +39,8 @@ export function createWalks(leave){
   function close(){turn++;live?.();live=walk=null;list.hidden=true;shade.style.opacity=0}
   function cards(){
     hall.replaceChildren(make('div','walkIntro',make('h2','',t('Walking tours in 3D','Rundgänge in 3D')),make('p','',t('Look around, go where you like, or follow the guided tour.','Sieh dich um, geh, wohin du willst, oder folge der Führung.'))),
-      make('div','walkCards',...walks.map(w=>{
-        const open=button('walkCard',()=>{leaving();enter(w.id)},Object.assign(new Image(960,600),{src:`walks/${w.id}.webp`,alt:'',decoding:'async',loading:'lazy'}),make('strong','',of(w.name)),make('small','',of(w.when)),make('span','',of(w.text)))
+      make('div','walkCards',...[...walks,...pages].map(w=>{
+        const open=button('walkCard',()=>{leaving();w.href?openLink(w.href):enter(w.id)},Object.assign(new Image(960,600),{src:w.picture||`walks/${w.id}.webp`,alt:'',decoding:'async',loading:'lazy'}),make('strong','',of(w.name)),make('small','',of(w.when)),make('span','',of(w.text)))
         return open
       })))
   }

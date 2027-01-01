@@ -284,6 +284,15 @@ A ship has a folder there with four files:
 - Not on the plans: radar, the two mounts with four 2 cm barrels, boats, paint. In the special the places of the boats are assumed. Windows, doors, furniture and machines are placed freely, and marked so.
 - [page.js](../src/shipyard/bismarck/page.js) sets `foot: 1`, so that [shipDrawing.js](../src/shipDrawing.js) gives metres only.
 
+### Aboard the Bismarck
+
+[The walk](https://orbiseum.com/#aboard) shows her at sea from eye level: 14 stops, free walking on all open decks up to the foretop, five times of day and weathers, and a salvo. `?stop=bridge`, `?time=night` and `?tour` open a place, a light or the tour.
+
+- [build.js](../src/aboard/build.js) takes the measured model of the register and adds what one sees from two steps away. Hull, superstructure, bridges and guns are measured. Ladders, doors, rails, hatches and lockers are usual for the time, their places are chosen so that one can walk from deck to deck. Crew, weather and sea are free. Rooms below deck are not shown.
+- [walkGround.js](../src/walkGround.js) finds where one can stand on any model, and ways between the decks. It also measures how much sky each place sees. [walk.js](../src/walk.js) is the walking itself: keys, drag, tap, touch stick, tour. Neither knows the Bismarck.
+- [stage.js](../src/aboard/stage.js) draws the picture with two shadow maps in the coordinates of the ship, [looks.js](../src/aboard/looks.js) steel, planks and wet decks, [sea.js](../src/aboard/sea.js) water, wake and sky. A slow graphics card gets fewer points.
+- Texts and places of the stops: [tour.js](../src/aboard/tour.js). [A test](../src/aboard.test.js) walks to each of them. Pictures for the start page: `node scripts/aboard-pictures.mjs http://localhost:5173`.
+
 ## Steel ships in detail
 
 Further large warships use one shared drawing, [src/shipyard/steel](../src/shipyard/steel/): [hull.js](../src/shipyard/steel/hull.js) builds the hull from measured half-breadths, [fit.js](../src/shipyard/steel/fit.js) and [parts.js](../src/shipyard/steel/parts.js) hold guns, planes, screws and the contents of rooms, [draw.js](../src/shipyard/steel/draw.js) makes the seven sheets, [words.js](../src/shipyard/steel/words.js) the words every ship shares. The view from above and the outlines of the cross-section take what stands above the deck from the model of the ship in the register.

@@ -17,3 +17,8 @@ export const walks=[
     level:'reconstructed',why:['Outlines and years of the monuments come from the plan of the city, their columns and roofs follow what was usual. The Curia and the Basilica of Maxentius keep the measures of the excavated buildings; their marble, statues and furniture are reconstructed. People, stalls and most houses are invented.','Umrisse und Jahre der Bauwerke kommen aus dem Stadtplan, Säulen und Dächer folgen dem, was üblich war. Die Kurie und die Maxentiusbasilika haben die Maße der ausgegrabenen Bauten; Marmor, Statuen und Möbel darin sind rekonstruiert. Menschen, Stände und die meisten Häuser sind erfunden.'],
     more:['The whole city in 3D','Die ganze Stadt in 3D','#cities?city=rome&year=320']}
 ]
+/** Walks with a page of their own. */
+export const pages=[
+  {href:'#aboard',picture:'start/aboard/cover.webp',name:['Battleship Bismarck','Schlachtschiff Bismarck'],when:['Denmark Strait, May 1941','Dänemarkstraße, Mai 1941'],
+    text:['Across the decks at sea, from the bow and the main guns to the bridge and the foretop.','Auf See über die Decks, vom Bug und den schweren Geschützen zur Brücke und in den Vormars.']}
+]
