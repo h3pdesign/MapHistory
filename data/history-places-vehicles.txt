@@ -90,3 +90,13 @@ VehFrankfurtAirport 8.57 50.053 Frankfurt Airport~Flughafen Frankfurt
 VehBrocken 10.617 51.799 Brocken
 VehDmitrov 37.52 56.3 Woods near Dmitrov~Wald bei Dmitrow
 VehSaaremaa 22.25 58.35 Kogula, Saaremaa
+VehStockholm 18.058 59.33 Stockholm
+VehNamba 135.501 34.664 Namba, Osaka
+VehLyonPartDieu 4.859 45.76 Lyon
+VehKasselWorks 9.494 51.327 Kassel
+VehBostonSouth -71.055 42.352 South Station, Boston
+VehShanghaiMaglev 121.556 31.204 Longyang Road, Shanghai~Longyang Road, Schanghai
+VehKinding 11.383 49.0 Kinding, between Nuremberg and Ingolstadt~Kinding, zwischen Nürnberg und Ingolstadt
+VehNapoliCentrale 14.272 40.853 Naples~Neapel
+VehAkita 140.13 39.717 Akita
+VehBerlinSuedkreuz 13.365 52.475 Berlin
