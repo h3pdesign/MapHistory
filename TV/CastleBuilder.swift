@@ -32,7 +32,7 @@ struct CastlePlan: Decodable, Sendable, Identifiable {
     let about:[String]
     /// Whether its walls come from an official survey.
     let measured:Bool
-    let sources:[String]
+    let sources:[[String]]
     let reach,farthest,bright,haze,fields,side:Double
     let air:[String]
     let sun:[Double]
@@ -143,13 +143,24 @@ enum CastleBuilder {
         let lines:[Double]
         let lands:[Land]
         let around:Around?
+        /// Only of a castle that was built beforehand: the length of each piece of its data.
+        let sizes:[Int]?
     }
     /// Its program and all it needed are gone from memory again afterwards.
     static func make(_ id:String) async->CastleModel? {
         await Task.detached(priority:.userInitiated) {
-            let raw=autoreleasepool { build(id) }
+            let raw=autoreleasepool { ready(id) ?? build(id) }
             return raw.flatMap { finish($0.0,$0.1) }
         }.value
+    }
+    /// A castle that was built beforehand, see build() in scripts/tv-castles.mjs.
+    private static func ready(_ id:String)->(Words,[Data])? {
+        guard let words:Words=CollectionFiles.read("castles/"+id+"-made"),let sizes=words.sizes,let all=CollectionFiles.data("castles/"+id+"-made.hull"),all.count==sizes.reduce(0,+) else {return nil}
+        var from=all.startIndex
+        return (words,sizes.map { size in
+            defer {from+=size}
+            return Data(all[from..<from+size])
+        })
     }
     private static func build(_ id:String)->(Words,[Data])? {
         guard let source=CollectionFiles.text("builder.js"),let land=CollectionFiles.data("castles/"+id+".hull"),let js=JSContext(),let ref=js.jsGlobalContextRef else {return nil}

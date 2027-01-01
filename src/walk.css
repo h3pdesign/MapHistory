@@ -1,4 +1,4 @@
-.walkStick{position:absolute;left:max(20px,env(safe-area-inset-left));bottom:calc(20px + var(--stick-up,0px) + env(safe-area-inset-bottom));width:112px;height:112px;border-radius:50%;background:#0b141c52;border:1px solid #ffffff3d;touch-action:none;display:none;z-index:2}
+.walkStick{position:absolute;left:max(20px,env(safe-area-inset-left));bottom:calc(20px + var(--stick-up,0px) + env(safe-area-inset-bottom));width:112px;height:112px;border-radius:50%;background:#0b141c52;border:1px solid #ffffff3d;touch-action:none;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;display:none;z-index:2}
 .walkStick i{position:absolute;inset:28%;border-radius:50%;background:#ffffff9e;pointer-events:none}
 @media(pointer:coarse){.walkStick{display:block}}
 /* The sea to choose, src/seaState.js */

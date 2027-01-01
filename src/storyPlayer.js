@@ -1,5 +1,6 @@
 import {createElement,ChevronLeft,ChevronRight,Pause,Play,Undo2,Volume2,VolumeX,X} from 'lucide'
 import {language,onLanguage} from './i18n.js'
+import {finishStory} from './keep.js'
 import {links,openLink} from './links.js'
 import {hasPro} from './pro.js'
 import {stepTime,stories} from './stories/index.js'
@@ -16,6 +17,7 @@ const german=()=>Number(language==='de')
 export function storyPlayer(show){
   const el=document.createElement('div')
   el.className='storyBar'
+  el.popover='manual'
   el.setAttribute('role','region')
   el.innerHTML='<div class="storyWay"><i></i></div><div class="storyHead"><small></small><button type="button" data-voice></button><button type="button" data-play></button><button type="button" data-prev></button><button type="button" data-next></button><button type="button" data-close></button></div><div class="storyText" aria-live="polite" tabindex="0"><h2></h2><p></p></div><nav class="storyOn"></nav><button type="button" class="storyBack"></button>'
   const q=s=>el.querySelector(s),play=q('[data-play]'),next=q('[data-next]'),aloud=q('[data-voice]'),text=q('.storyText'),way=q('.storyWay i')
@@ -29,11 +31,13 @@ export function storyPlayer(show){
   const address=()=>`${links.story}?id=${story.id}&step=${at+1}`
 
   // A view is a modal dialog, and only what is inside it can be used. So the bar moves into the one on top.
-  function settle(){
+  // As a popover it lies above all views: Safari cuts off what stands outside a view that scrolls, even if its place is fixed.
+  function settle(opened=[]){
     const host=[...document.querySelectorAll('dialog.view[open],.inventionGallery[open]')].at(-1)||document.body
-    if(!story||el.parentElement===host)return
+    if(!story||el.parentElement===host&&!opened.some(({target})=>target===host))return
     const held=el.contains(document.activeElement)&&document.activeElement
     host.append(el)
+    el.showPopover?.()
     if(held)held.focus({preventScroll:true})
   }
   const watch=new MutationObserver(settle)
@@ -103,7 +107,7 @@ export function storyPlayer(show){
     // After the last step: the next story, and where this one goes on.
     const following=stories[(stories.findIndex(s=>s.id===story.id)+1)%stories.length]
     q('.storyOn').setAttribute('aria-label',t('Go on','Weiter'))
-    q('.storyOn').replaceChildren(...!last?[]:[[t('Next story: ','Nächste Geschichte: ')+following.name[i],`${links.story}?id=${following.id}`],...story.more.map(([words,link])=>[words[i],link])].map(([textContent,link])=>
+    q('.storyOn').replaceChildren(...!last?[]:[[t('Next story: ','Nächste Geschichte: ')+following.name[i],`${links.story}?id=${following.id}`],...story.more.map(([words,link])=>[words[i],link]),[t('My passport','Mein Pass'),links.passport]].map(([textContent,link])=>
       Object.assign(document.createElement('button'),{type:'button',textContent,onclick:()=>openLink(link)})))
     q('.storyBack').replaceChildren(createElement(Undo2),t('Back to the story: ','Zurück zur Geschichte: ')+name[i])
     sign()
@@ -120,6 +124,7 @@ export function storyPlayer(show){
     quiet()
     sentence=0
     told=false
+    const from=at
     at=Math.max(0,Math.min(steps.length-1,index))
     away=false
     mark()
@@ -132,6 +137,7 @@ export function storyPlayer(show){
     if(mine!==turn)return
     el.classList.remove('loading')
     settle()
+    if(at===steps.length-1&&from===at-1)finish()
     began=performance.now()
     talk()
     run()
@@ -147,8 +153,13 @@ export function storyPlayer(show){
     watch.disconnect()
     el.remove()
   }
+  // For the passport. Without room to save, the story goes on all the same.
+  function finish(){
+    try{finishStory(story)}catch(error){console.warn(error)}
+  }
   function begin(which,list){
     story=which
+    at=0
     steps=list
     watch.observe(document.body,{subtree:true,attributes:true,attributeFilter:['open']})
   }

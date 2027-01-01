@@ -3,7 +3,7 @@ import {createElement,ArrowLeft,ArrowUpRight,Building2,Focus,Globe,Landmark,Layo
 import {language,onLanguage,languageButton} from './i18n.js'
 import {sureMark} from './certainty.js'
 import {musicButton} from './musicSwitch.js'
-import {openLink} from './links.js'
+import {links,openLink} from './links.js'
 import {leaving} from './trail.js'
 import {closeButton} from './closeDetail.js'
 import {photoStage} from './photoStage.js'
@@ -227,10 +227,10 @@ export function createCastles(leave){
   function beenHere(){
     const on=visited(entry.id),b=button('castleVisited',()=>{
       try{setVisited(entry,!visited(entry.id))}catch{b.lastChild.textContent=t('Could not save. Check available storage.','Speichern fehlgeschlagen. Speicherplatz prüfen.');return}
-      const next=beenHere();b.replaceWith(next);next.focus({preventScroll:true})
+      const next=beenHere();b.parentElement.replaceWith(next);next.firstChild.focus({preventScroll:true})
     },icon(CircleCheckBig),make('span','',on?t('Visited','Besucht'):t('I have been here','Hier war ich schon')))
     b.setAttribute('aria-pressed',String(on))
-    return b
+    return make('div','castleWas',b,on&&Object.assign(make('a','',t('Stamp in my passport','Stempel in meinem Pass')),{href:links.passport}))
   }
   function phase(){
     const [y,name,text,when]=stageNow()
