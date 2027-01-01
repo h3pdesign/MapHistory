@@ -286,7 +286,7 @@ A ship has a folder there with four files:
 
 ### Aboard the Bismarck
 
-[The walk](https://orbiseum.com/#aboard) shows her at sea from eye level: 14 stops, free walking on all open decks up to the foretop, five times of day and weathers, and a salvo. `?stop=bridge`, `?time=night` and `?tour` open a place, a light or the tour.
+[The walk](https://orbiseum.com/#aboard) shows her at sea from eye level: 14 stops, free walking on all open decks up to the foretop, five times of day and weathers, and a salvo. The sea can be chosen for each of them, from calm to storm ([seaState.js](../src/seaState.js)). `?stop=bridge`, `?time=night`, `?sea=rough` and `?tour` open a place, a light, a sea or the tour.
 
 - [build.js](../src/aboard/build.js) takes the measured model of the register and adds what one sees from two steps away. Hull, superstructure, bridges and guns are measured. Ladders, doors, rails, hatches and lockers are usual for the time, their places are chosen so that one can walk from deck to deck. Crew, weather and sea are free. Rooms below deck are not shown.
 - [walkGround.js](../src/walkGround.js) finds where one can stand on any model, and ways between the decks. It also measures how much sky each place sees. [walk.js](../src/walk.js) is the walking itself: keys, drag, tap, touch stick, tour. Neither knows the Bismarck.

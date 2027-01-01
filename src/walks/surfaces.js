@@ -72,9 +72,11 @@ const kinds={
   // Painted walls of the nineteenth century, and gold mosaic.
   scrollred:[drawn(patterns.scrolls('#7c2a22','#c9a24e','#2c1a14','#4a6a8c')),.9,.4],scrollblue:[drawn(patterns.scrolls('#27466e','#d3ad58','#151f30','#b04a38')),.9,.4],scrollgreen:[drawn(patterns.scrolls('#3c5a42','#d0b064','#182418','#a8443a')),.9,.4],scrollgold:[drawn(patterns.scrolls('#c39a48','#8a5a24','#5a3412','#8c3226'),.42),1.1,.5,{metalness:.35}],
   lozenge:[drawn(patterns.lozenges('#b98f48','#2f5378','#8a3328','#ead08a')),.8,.4],starry:[drawn(patterns.stars('#2b5a92','#f2cf74'),.7),2.4,.1],goldmosaic:[drawn(patterns.tesserae('#d8a443','#7a5420'),.34),.55,.8,{metalness:.55}],mosaic:[drawn(patterns.tesserae('#ffffff','#9a9488'),.4),.5,.5],
+  triumph:[drawn(patterns.triumph,.8),2,1.5],lions:[drawn(patterns.lions,.4),1.5,.8,{metalness:.5}],inlay:[drawn(patterns.inlay,.22),1.5,.1],scrollpale:[drawn(patterns.scrolls('#aebfca','#eef1ea','#5a7284','#a8584a')),.9,.5],roses:[drawn(patterns.scrolls('#cdb98c','#8c3a30','#6c6a3a','#c98f4c'),.95),1.15,.5],
   coffers:[drawn(patterns.coffers('#dccba8','#f4e8cc','#8d7a5a','#d8a848'),.7),5.3,.9],
   limestone:[()=>{const n=noise(181,7,5,5),h=noise(183,50,26,3);return field((x,y,i)=>{const pit=Math.max(0,h[i]-.7)*2,l=.93+.16*(n[i]-.5)-pit*.35;return [[255*l,252*l,244*l],.6-pit,.8]})},1.6,1.1],
   basalt:[()=>{const n=noise(191,9,9,5),f=noise(193,80,80,2);return field((x,y,i)=>{const l=.8+.3*(n[i]-.4)+.12*(f[i]-.5);return [[255*l,255*l,255*l],n[i]*.6+f[i]*.3,.5+.3*n[i]]})},1.1,1.6],
+  pebbles:[()=>{const r=luck(197),n=26,p=Array.from({length:n*n},()=>[r(),r(),r()]),f=noise(199,60,60,2);return field((x,y,i)=>{const u=x*n,v=y*n,a=Math.floor(u),b=Math.floor(v);let d=9,t=0;for(let j=-1;j<2;j++)for(let k=-1;k<2;k++){const q=p[((b+j+n)%n)*n+(a+k+n)%n],e=Math.hypot(u-a-k-.2-q[0]*.6,(v-b-j-.2-q[1]*.6)*1.15);if(e<d){d=e;t=q[2]}}const h=Math.max(0,1-d*1.5),l=(.3+.5*h+.28*t)*(.85+.3*f[i]);return [[255*l,250*l,238*l],h,.8]})},1,2.4],
   terra:[painted('#ffffff',{dirt:.22,gloss:.75,bump:.2,seed:195}),.8,.6],
   skin:[plain('#ffffff',.62,{grain:.05}),.3,.3]
 }

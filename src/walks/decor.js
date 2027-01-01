@@ -31,7 +31,10 @@ export function panels(k,a,b,y0,y1,{openings=[],surface='oak',ink,dado=.95,field
       if(frieze)band(top-.02,top+.02,.025)
       if(pilaster)for(const x of [...new Set(high.flatMap(([x0,x1],i)=>i%pilaster===0?[x0,...i===high.length-1?[x1]:[]]:i===high.length-1?[x1]:[]).map(v=>+v.toFixed(3)))]){if(holes.some(o=>x>o[0]+.02&&x<o[1]-.02))continue;const c=min(l-.09,max(.09,x));k.box(c-.09,c+.09,0,dado||.2,0,.06,{skip:'z'});k.box(c-.07,c+.07,dado||.2,top-.12,0,.045,{skip:'z'});for(let j=-1;j<2;j++)k.box(c+j*.035-.008,c+j*.035+.008,(dado||.2)+.1,top-.2,.045,.052,{skip:'z'})}
     })
-    if(pilaster)k.use(gilt?'gold':surface,gilt?undefined:ink,()=>{for(const x of new Set(high.flatMap(([x0,x1],i)=>i%pilaster===0?[x0]:i===high.length-1?[x1]:[]).map(v=>+v.toFixed(3)))){if(holes.some(o=>x>o[0]+.02&&x<o[1]-.02))continue;const c=min(l-.09,max(.09,x));k.box(c-.1,c+.1,top-.05,top-.02,0,.075,{skip:'z'});for(const s of [-1,1])facing(k,c+s*.065,top-.085,.05,'Z',()=>k.lathe(0,0,[[.034,-.03],[.034,.018],[.016,.026],[0,.026]],10));k.box(c-.06,c+.06,top-.12,top-.05,0,.06,{skip:'z'})}})
+    if(pilaster)(()=>{for(const x of new Set(high.flatMap(([x0,x1],i)=>i%pilaster===0?[x0]:i===high.length-1?[x1]:[]).map(v=>+v.toFixed(3)))){if(holes.some(o=>x>o[0]+.02&&x<o[1]-.02))continue;const c=min(l-.09,max(.09,x));k.use(surface,ink,()=>{k.box(c-.1,c+.1,top-.045,top-.02,0,.075,{skip:'z'});k.box(c-.072,c+.072,top-.17,top-.045,0,.046,{skip:'z'})})
+      // A carved capital: two scrolls, three leaves and a drop of husks.
+      k.use(gilt?'gold':surface,gilt?[.86,.8,.72]:ink,()=>{for(const s of [-1,1])k.pipe(Array.from({length:10},(_,i)=>{const a=i/9*2.1*PI,r=.026*(1-i/14);return [c+s*(.058+r*sin(a)),top-.073+r*cos(a),.056]}),t=>.0085-.003*t,4)
+        for(const o of [-1,0,1])k.sheet(2,3,(u,v)=>[c+o*.045+(u-.5)*.046*(1-v*v*.8),top-.168+.085*v-(v>.9?.008:0),.05+.022*v*v+.008*sin(u*PI)]);k.box(c-.072,c+.072,top-.178,top-.168,0,.054,{skip:'z'});if(gilt)for(let i=0;i<4;i++)k.ball(c,top-.2-i*.022,.05,.011-i*.0018,5)})}})()
   })
   if(cornice)k.use(gilt?'paint':surface,gilt?'#f3ead6':ink,()=>k.mould([[.0,-cornice],[.03,-cornice],[.04,-cornice*.6],[.1,-cornice*.2],[.13,0]],[a,b],y1))
 }

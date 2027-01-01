@@ -36,3 +36,9 @@ test('light reaches a lit floor and not the far side of a wall',async()=>{
   const place=k.done();light(place);const [m]=place.meshes,near=s=>{let best=0;for(let i=0;i<m.position.length;i+=3)if(m.normal[i+1]>.9&&Math.abs(m.position[i]-s*1.5)<.6&&Math.abs(m.position[i+2])<.6)best=Math.max(best,m.lit[i]);return best}
   assert.ok(near(1)>.2);assert.ok(near(-1)<near(1)/4)
 })
+test('the sea to choose grows from calm to storm, and a boat never leans further than it says',async()=>{
+  const {seas,rolling}=await import('./seaState.js'),list=Object.values(seas)
+  assert.deepEqual(Object.keys(seas),['calm','moderate','rough','storm'])
+  for(const s of list){assert.ok(s.name.length===2&&s.name[0]!==s.name[1]);for(let t=0;t<200;t+=.7){const l=rolling(s,t);assert.ok(Math.abs(l.roll)<=s.roll*Math.PI/180+1e-9&&Math.abs(l.pitch)<=s.pitch*Math.PI/180+1e-9)}}
+  for(const key of ['wave','roll','pitch'])for(let i=1;i<list.length;i++)assert.ok(list[i][key]>list[i-1][key],key)
+})

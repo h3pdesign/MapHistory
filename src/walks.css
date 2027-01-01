@@ -51,6 +51,7 @@
 .walkMark{position:absolute;left:16px;top:16px;display:grid;justify-items:start;gap:8px}
 #walks .walkMark :is(.sureMark,a){padding:5px 11px;border:1px solid #ffffff26;border-radius:15px;background:#0b1216e0;color:#f1f3f2;font-size:12.5px;text-decoration:none}
 #walks .walkMark a:hover{background:#1d282e}
+.walkPage .seaSwitch{border:1px solid #ffffff26;background:#0b1216e0}
 .walkStops{position:absolute;right:16px;bottom:calc(18px + env(safe-area-inset-bottom));z-index:3;max-height:calc(100% - 90px);overflow:auto;margin:0;padding:8px;list-style:none;counter-reset:s}
 .walkStops button{display:flex;gap:10px;width:100%;height:auto;min-height:36px;padding:7px 12px;border:0;border-radius:8px;background:none;color:inherit;font-size:13.5px;text-align:left;white-space:normal}
 .walkStops li{counter-increment:s}
@@ -60,7 +61,7 @@
 #walks .walkPage.wholeScreen .fullScreen{right:14px}
 #walks .walkPage.wholeScreen{background:#0b0f12;padding:0}
 @media(max-width:900px){.walkHall{padding:22px 16px 90px}#walks .walkIntro h2{font-size:32px}
-  .walkHint{top:62px;max-width:calc(100% - 32px)}.walkMark a{display:none}}
+  .walkHint{top:62px;max-width:calc(100% - 32px)}.walkMark a{display:none}.walkPage:has(.seaSwitch:not([hidden])) .walkHint{top:106px}}
 /* The stick stands above the words. */
 @media(pointer:coarse){#walks .walkStick{bottom:calc(var(--words,190px) + 34px)}}
 @media(pointer:coarse) and (max-height:500px){#walks .walkStick{bottom:20px}#walks .walkWords{left:150px;right:16px;width:auto;transform:none;padding:10px 14px}.walkWords p{font-size:13px;margin-bottom:6px;max-height:5.6em;overflow:auto}}
