@@ -51,7 +51,7 @@ const without=(link,...names)=>{
   return rest.length?path+'?'+rest.join('&'):path
 }
 /** What a favourite stands for: the story and not its step, the castle and not its year. */
-export const subject=link=>without(link,'step','moment','year','at')
+export const subject=link=>without(link,'step','moment','year','at','eye')
 /**
  * The pages opened last, the newest first. A page that changed only its step, years or place on the map takes its own place again.
  * The front page of a section says nothing once something in it was opened.

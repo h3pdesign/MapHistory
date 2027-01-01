@@ -4,6 +4,7 @@ import {musicButton} from './musicSwitch.js'
 import {leaving} from './trail.js'
 import {openLink} from './links.js'
 import {closeButton} from './closeDetail.js'
+import {photoStage} from './photoStage.js'
 import {fullScreenButton} from './fullScreen.js'
 import {sureMark} from './certainty.js'
 import {button,make,of,t} from './biology/parts.js'
@@ -119,8 +120,12 @@ export function createWalks(leave){
     const go=walk.go,put=walk.play;walk.go=(...a)=>{go(...a);wake()};walk.play=()=>{put();wake()}
     const watch=new ResizeObserver(()=>{page.style.setProperty('--words',words.offsetHeight+'px');size()});watch.observe(view);watch.observe(words);document.addEventListener('visibilitychange',wake)
     renderer.domElement.addEventListener('webglcontextlost',e=>{e.preventDefault();if(!gone())enter(id,walk?.state.stop)},{once:true})
-    end=()=>{cancelAnimationFrame(frame);watch.disconnect();document.removeEventListener('visibilitychange',wake);walk?.dispose();feet.dispose();dressed.dispose();sky?.dispose();land?.dispose();env.dispose();outer?outer.dispose():renderer.dispose();canvas.remove();size=()=>{}}
+    let noPhoto
+    end=()=>{noPhoto?.();cancelAnimationFrame(frame);watch.disconnect();document.removeEventListener('visibilitychange',wake);walk?.dispose();feet.dispose();dressed.dispose();sky?.dispose();land?.dispose();env.dispose();outer?outer.dispose():renderer.dispose();canvas.remove();size=()=>{}}
     size();renderer.compile(scene,camera);wait.hidden=true;draw();if(at>=0)walk.jump(at);canvas.focus({preventScroll:true});wake()
+    // The eye of a photo: where one stands, and the turn and tip of the head.
+    noPhoto=photoStage({canvas:renderer.domElement,renderer,draw(){cancelAnimationFrame(frame);slow=0;paint(performance.now())},
+      link:()=>`#walks?place=${w.id}${boat?'&sea='+sea:''}`,name:()=>[of(w.name),of(w.when)],eye:()=>[...walk.feet,walk.yaw,walk.tip],stand([x,y,z,yaw,tip]){walk.face([x,y,z],yaw,tip);wake()}})
     el.walking={walk,ground:floor,built,renderer,camera,scene,dressed,outer}
   }
   el.addEventListener('close',()=>{if(id&&!el.open)close()})

@@ -18,6 +18,7 @@ import {gunsOf} from './battles/guns.js'
 import {modelsOf} from './battles/unitModels.js'
 import {along} from './battles/path.js'
 import {locate} from './files.js'
+import {photoStage} from './photoStage.js'
 import './waterloo.css'
 
 // Play one battle. Data modules live in src/battles.
@@ -645,6 +646,7 @@ export function createBattle(data,battles,choose){
       if(active){
         relief.append(info,layer)
         terrain.resize()
+        noPhoto||=forPhotos()
       }else{
         field.append(info)
         scene.append(layer)
@@ -658,6 +660,23 @@ export function createBattle(data,battles,choose){
       mode.disabled=false
       mode.textContent=tr(relief.hidden?mode3D:'2D map')
     }
+  }
+  /** Makes the battle known to the photo mode. Its eye: time, on land also landscape or map and the relief, camera. */
+  let noPhoto
+  function forPhotos(){
+    const own=battles.find(b=>b.id===data.id),land=()=>sea?[]:[+(get('#battleLand').value==='land'),+get('#battleGain').value]
+    return photoStage({canvas:terrain.canvas,renderer:terrain.renderer,draw:terrain.picture,link:()=>`#${own.id}-3d`,name:()=>[tr(data.title),own.date[language==='de'?1:0]],
+      eye:()=>[t,...land(),...terrain.view()],
+      stand([time,...seen]){
+        seek(time)
+        if(!sea){
+          const [whole,gain]=seen.splice(0,2)
+          get('#battleLand').value=whole?'land':'map'
+          if([...get('#battleGain').options].some(o=>+o.value===gain))get('#battleGain').value=gain
+          setRelief()
+        }
+        terrain.restore(seen)
+      }})
   }
   async function openSea(){
     const {seaView}=await import('./seaView.js')
@@ -855,6 +874,7 @@ export function createBattle(data,battles,choose){
     stopDetail()
     tones.stop()
     stopTone()
+    noPhoto?.()
     terrain?.dispose()
     sound.stop()
     planSize.disconnect()
