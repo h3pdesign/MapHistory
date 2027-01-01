@@ -1,5 +1,6 @@
 import './mapHalls.css'
 import {language,t} from './i18n.js'
+import {guideButton} from './audioGuide.js'
 import {exhibit,hall,hallPlan,museumNav} from './museum.js'
 import {rooms,shapes} from './regionStories.js'
 import {ages,byAge,kinds,makerOf,regions,smallFile} from './regions.js'
@@ -11,6 +12,7 @@ let kind='',order='place'
 /** The halls of the old maps in host, sorted into rooms by landscape, age or maker. */
 export function mapHalls(host,{current,open}){
   host.innerHTML='<div class="mapFilters"><select></select><select></select><span role="status"></span></div><div class="mapHalls" tabindex="0"></div>'
+  host.closest('dialog')?.addEventListener('close',guideButton(host.querySelector('.mapFilters')),{once:true})
   const [byKind,byOrder]=host.querySelectorAll('select'),halls=host.querySelector('.mapHalls')
   byKind.setAttribute('aria-label',t('Landscapes'))
   byOrder.setAttribute('aria-label',t('Order'))

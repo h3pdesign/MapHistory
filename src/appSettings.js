@@ -6,6 +6,7 @@ import {lookCards} from './looks.js'
 import {music,onMusic,setMusic} from './music.js'
 import {mixControls} from './musicSwitch.js'
 import {effects,onEffects,setEffects} from './effects.js'
+import {voiceControls} from './audioGuide.js'
 import {pedestalToggle} from './museum.js'
 import './appSettings.css'
 
@@ -86,6 +87,7 @@ export function settings(){
   }
   const mix=mixControls()
   sound.closest('label').after(fx.closest('label'),mix)
+  mix.after(...voiceControls())
   panel.addEventListener('toggle',mix.refresh)
   fx.onchange=()=>setEffects(fx.checked)
   onEffects(()=>{fx.checked=effects.on})
