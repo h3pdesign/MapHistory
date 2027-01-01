@@ -72,7 +72,7 @@ export async function packCastles(out){
       }),
       story:castle.story||[],about:castle.about,measured:!!(castle.survey||castle.unit),sources:castle.sources.map(s=>s[0]),
       reach:castle.reach||150,farthest:castle.farthest||1500,bright:castle.bright||.98,haze:castle.haze||.000115,air:castle.air||['#8fb4d6','#dfe3dd'],sun:castle.sun||[232,38],shade:castle.shade||undefined,field:castle.field||undefined,pan:castle.pan,
-      soil:{...soil,...castle.soil},fields:castle.fields??1,side:SIDE,sea:castle.sea&&{y:castle.sea.y,ink:castle.sea.ink||'#3f6470',surf:surfOf(castle)},cutStone:castle.cutStone||undefined,cutEarth:castle.cutEarth||undefined,region:region||undefined,within:region?undefined:castle.region,whole:c.list==='towers'?['Whole view','Ganze Ansicht']:planned[c.list]?.whole,...await place(c)})
+      soil:{...soil,...castle.soil},fields:castle.fields??1,side:SIDE,sea:castle.sea&&{y:castle.sea.y,ink:castle.sea.ink||'#3f6470',surf:surfOf(castle)},cutStone:castle.cutStone||undefined,cutEarth:castle.cutEarth||undefined,region:region||undefined,within:region?undefined:castle.region,whole:['towers','wonders'].includes(c.list)?['Whole view','Ganze Ansicht']:planned[c.list]?.whole,...await place(c)})
     await copyFile(new URL(`public/castles/${c.id}.dem`,root),`${out}/castles/${c.id}.hull`)
   }
   await writeFile(out+'/castles.json',JSON.stringify(list))

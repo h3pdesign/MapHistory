@@ -8,6 +8,7 @@ import {planeModels} from '../airRegister.js'
 import {landModels} from '../land/register.js'
 import {exhibits} from '../exhibits.js'
 import {castles3d} from '../castles/index.js'
+import {halls as siteHalls} from '../siteMuseum/halls.js'
 import {flight} from '../moon/flight.js'
 import {halls,pieces} from '../napoleonMuseum/halls.js'
 
@@ -46,6 +47,7 @@ test('every step of a story leads to something that exists',async()=>{
       assert.ok(battles.some(b=>link.startsWith('#'+b.id+'-3d'))&&(!query.has('phase')||phases[+query.get('phase')]),at)
     }else if(section==='ships')assert.ok(models.has(query.get('ship')),at)
     else if(section==='expeditions')assert.ok(journeys[query.get('route')]?.stops[query.get('stop')??0],at)
+    else if(section==='sites')assert.ok(siteHalls.some(h=>h.id===query.get('hall')),at)
     else if(section==='castles')assert.ok(castles3d.some(c=>c.id===query.get('castle')),at)
     else if(section==='worldwars')assert.ok(['1','2'].includes(query.get('war')),at)
     else if(section==='moon'){
