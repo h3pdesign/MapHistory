@@ -20,6 +20,7 @@
 #walks :is(button,a,canvas):focus-visible{outline:2px solid var(--accent);outline-offset:2px}
 .walkPage{position:relative;flex:1;min-height:0;overflow:hidden;background:#0b0f12;color:#f1f3f2}
 .walkView,.walkShade{position:absolute;inset:0}
+.walkView{isolation:isolate}
 .walkView canvas{display:block;width:100%;height:100%;cursor:grab;touch-action:none}
 .walkView canvas:active{cursor:grabbing}
 #walks .walkView canvas:focus-visible{outline:none}
