@@ -112,7 +112,7 @@ export const sources=[
   }},
   {id:'everyday',name:['Museum of everyday life','Museum des Alltags'],async load(){
     const {homes}=await import('./everyday/homes.js')
-    return homes.map(h=>entry(h.name,both(h.when),links.everyday+'?home='+h.id,'everyday life alltag '+h.where.join(' ')+' '+h.who.join(' ')))
+    return homes.map(h=>entry(h.name,both(h.when,h.who),links.everyday+'?home='+h.id,'everyday life alltag '+h.where.join(' ')+' '+h.who.join(' ')))
   }},
   {id:'sites',name:['Archaeological and historic sites','Archäologische und historische Stätten'],async load(){
     const {sites}=await import('./siteMuseum/halls.js')
