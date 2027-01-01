@@ -14,6 +14,8 @@ Photographs were only looked at. None is part of the website.
 ## How it works
 
 - `src/walks.js` is the page, `src/walks/index.js` the list of places. `src/walk.js` and `src/walkGround.js` move the visitor; the walk aboard the Bismarck uses the same.
+- Walking feels like a game seen through one's own eyes: a click gives the mouse to the picture until Escape, one gathers speed and comes to rest softly, the head moves with the steps, Shift runs, Space hops, C crouches. The apps do not give the mouse away, so there, as on touch screens, one drags to look around and a click or tap goes to the floor. With reduced motion asked for, the head stays still.
+- `src/stepSound.js` makes the steps on steel, wood or stone with the echo of the place; `steps` in `src/walks/index.js` names both.
 - `src/walks/kit.js` builds rooms from walls, mouldings, turned bodies and sheets, in metres. It needs no three.js, so it runs in a worker. `fittings.js`, `decor.js`, `halls.js` and `romans.js` hold furniture, painted halls and people; `signs.js` and `murals.js` draw signs and pictures; `surfaces.js` draws wood, steel, cloth and marble. Nothing has to be downloaded.
 - `src/walks/light.js` works out how much light of lamps, sky and sun reaches each corner. Up to four workers share the rooms. Only rooms in sight are drawn.
 - The Forum stands in the city model of `src/cityView.js`. `romeCity.js` opens it, `rome.js` adds paving, people and stalls. The two halls lie below the city; one enters them through their doors.
