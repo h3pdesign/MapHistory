@@ -55,10 +55,10 @@ const saved=Number(read('volume')??.4)
 export const music={on:false,piece:null,failed:false,volume:saved>=0&&saved<=1?saved:.4,adjustable:true}
 const silence='data:audio/wav;base64,UklGRiQAAABXQVZFZm10IBAAAAABAAEAQB8AAEAfAAABAAgAZGF0YQAAAAA='
 let song,loaded,lead,scene={area:'A',years:[1919,2026]},timer,turn=0,address,waiting=false
-let mixer,gain,fade=1,finishFade,request,unlock
+let mixer,gain,soft=1,softer,fade=1,finishFade,request,unlock
 const tell=()=>{for(const fn of listeners)fn()}
 function applyVolume(){
-  const value=music.volume*fade*(loaded?.gain??1)
+  const value=music.volume*fade*soft*(loaded?.gain??1)
   if(gain)gain.gain.setTargetAtTime(value,mixer.currentTime,.012)
   else if(song&&music.adjustable)song.volume=value
 }
@@ -86,6 +86,18 @@ function audio(){
     if(document.hidden)song.pause()
     else if(!waiting&&loaded)play()
   })
+}
+/** Quiet while somebody reads aloud. Between two texts the music stays low for a moment. */
+export function duck(on){
+  clearInterval(softer)
+  const aim=on?.25:1
+  let wait=on?0:40
+  softer=setInterval(()=>{
+    if(wait-->0)return
+    soft=on?Math.max(aim,soft-.08):Math.min(aim,soft+.03)
+    applyVolume()
+    if(soft===aim)clearInterval(softer)
+  },40)
 }
 // Fade an independent envelope. A slider move never cancels a pending track change.
 function ramp(target,ms){

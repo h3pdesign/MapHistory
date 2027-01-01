@@ -3,7 +3,7 @@ import {language} from './i18n.js'
 import {openLink} from './links.js'
 import {current,label,publicRoute} from './visits.js'
 import {readRoutes,shareAddress,exhibits} from './collectionData.js'
-import {channels} from './effects.js'
+import {canSpeak,say} from './voice.js'
 import './library.css'
 
 const t=(en,de)=>language==='de'?de:en
@@ -168,7 +168,7 @@ export function present(tour){
   endTour?.()
   const bar=document.createElement('aside'),i=language==='de'?1:0
   bar.id='journeyGuide';bar.popover='manual'
-  let position=0,timer,playing=false,narrate=false,voice
+  let position=0,timer,playing=false,narrate=false,hush
   function mount(){
     const host=[...document.querySelectorAll('dialog.view[open],dialog.inventionGallery[open]')].at(-1)||document.body
     if(bar.parentElement!==host)host.append(bar)
@@ -178,7 +178,7 @@ export function present(tour){
   document.addEventListener('toggle',changed,true)
   function stop(){
     clearTimeout(timer)
-    if(voice)speechSynthesis.cancel()
+    hush?.()
   }
   endTour=()=>{stop();document.removeEventListener('toggle',changed,true);bar.remove();endTour=null}
   function show(n,navigate=true){
@@ -192,19 +192,16 @@ export function present(tour){
     if(n)button(bar,'←',()=>show(n-1))
     if(step){
       button(bar,playing?t('Pause','Pause'):t('Auto','Auto'),()=>{playing=!playing;show(n,false)})
-      if(step[4]&&globalThis.speechSynthesis)button(bar,narrate?t('Mute','Stumm'):t('Read aloud','Vorlesen'),()=>{narrate=!narrate;show(n,false)})
+      if(step[4]&&canSpeak)button(bar,narrate?t('Mute','Stumm'):t('Read aloud','Vorlesen'),()=>{narrate=!narrate;show(n,false)})
       button(bar,(n+1)+' / '+tour.steps.length+' →',()=>show(n+1))
-      if(playing)timer=setTimeout(()=>show(n+1),16000)
+      if(playing&&!narrate)timer=setTimeout(()=>show(n+1),16000)
     }else{
       const result=node(bar,'output')
       tour.answers.forEach((a,j)=>button(bar,a[i],()=>result.textContent=j===tour.correct?t('Correct','Richtig'):t('Try again','Noch einmal')))
     }
     button(bar,t('End tour','Rundgang beenden'),()=>endTour())
     mount()
-    if(narrate){
-      voice=new SpeechSynthesisUtterance(text);voice.lang=i?'de-DE':'en-US';voice.volume=channels.narration.volume
-      speechSynthesis.speak(voice)
-    }
+    if(narrate)hush=say([text],{done:ok=>{if(playing&&step)timer=setTimeout(()=>show(n+1),ok?2500:16000)}})
   }
   show(0)
 }
