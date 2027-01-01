@@ -4,7 +4,7 @@ import {Footprints,Award,Unlink,Search,Anchor,BookOpen,Atom,Building2,Castle,Chu
 import {MessageSquareWarning} from 'lucide'
 import {language,onLanguage} from './i18n.js'
 import {lookDots} from './looks.js'
-import {links} from './links.js'
+import {links,openLink} from './links.js'
 import {museums} from './museums.js'
 import {app,touchApp} from './app.js'
 
@@ -40,11 +40,14 @@ export function siteMenu(bar){
     const library=document.createElement('button')
     library.textContent=t('My collections','Meine Sammlungen')
     library.onclick=()=>{box.hidePopover();import('./library.js').then(m=>m.openLibrary())}
+    const pass=document.createElement('button')
+    pass.textContent=t('My passport','Mein Pass')
+    pass.onclick=()=>{box.hidePopover();openLink(links.passport)}
     const sheet=document.createElement('button')
     sheet.textContent=t('Worksheet from this page','Arbeitsblatt aus dieser Seite')
     sheet.onclick=()=>{box.hidePopover();import('./lessons/read.js').then(m=>m.takePage())}
     // The apps cannot print.
-    box.querySelector('.seek').after(library,...app?[]:[sheet],dots)
+    box.querySelector('.seek').after(library,pass,...app?[]:[sheet],dots)
     if(controls)box.prepend(controls)
   })
   box.addEventListener('click',e=>{if(e.target.closest('a'))box.hidePopover()})

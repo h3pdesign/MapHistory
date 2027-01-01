@@ -19,6 +19,8 @@ function load(){
 function save(){
   try{localStorage.setItem(name,JSON.stringify(kept))}catch{}
 }
+/** All days with an answer, for the passport. */
+export const allDays=()=>load().days
 const listeners=[]
 /** Calls fn after each answer to a challenge. */
 export const onMark=fn=>listeners.push(fn)
