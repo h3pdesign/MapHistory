@@ -1839,6 +1839,15 @@ final class RemoteTests: XCTestCase {
         sleep(2)
         snapshot("Krak in full screen")
     }
+    /// The Colossus was built beforehand and is there at once.
+    func testWonders() {
+        let app=launch("castles/colossus"),building=app.staticTexts["The castle is being built…"]
+        XCTAssertTrue(app.buttons["Story"].waitForExistence(timeout:30))
+        XCTAssertTrue(building.waitForNonExistence(timeout:20))
+        XCTAssertFalse(app.staticTexts["The castle could not be built."].exists)
+        sleep(3)
+        snapshot("The Colossus of Rhodes")
+    }
     /// A single palace stands among its neighbours, and its story leads to the ground plan on the map.
     func testCastlePlan() {
         let app=launch("castles/sanssouci",["-names","YES"])

@@ -219,7 +219,7 @@ private struct CastleStory: View {
                     Text(tr(plan.about))
                     Text(tr("The land further away follows the Copernicus elevation model. Its fields and trees are only indicated.","Das Gelände weiter draußen folgt dem Höhenmodell Copernicus. Felder und Bäume sind dort nur angedeutet."))
                 }
-                Reading {Text((plan.sources+["Copernicus GLO-30 · © DLR e.V. 2010–2014, © Airbus Defence and Space GmbH 2014–2018, provided under COPERNICUS by the European Union and ESA. All rights reserved."]).joined(separator:" · "))}
+                Reading {Text((plan.sources.map { tr($0) }+["Copernicus GLO-30 · © DLR e.V. 2010–2014, © Airbus Defence and Space GmbH 2014–2018, provided under COPERNICUS by the European Union and ESA. All rights reserved."]).joined(separator:" · "))}
                 let same=CastlePlan.all.filter { c in c.id != plan.id && (plan.region==true ? c.within==plan.id:plan.within != nil && (c.within==plan.within || c.id==plan.within)) }.sorted { $0.region==true && $1.region != true }
                 if !same.isEmpty {
                     Heading(text:tr("In the same landscape","In derselben Landschaft"))
