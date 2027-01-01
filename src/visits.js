@@ -66,8 +66,11 @@ export function forget(){
   try{localStorage.removeItem('orbiseum.recent')}catch{}
   dispatchEvent(new CustomEvent('exhibit-visit',{detail:current}))
 }
+// A worksheet reads pages in a frame, see src/lessons/read.js. That is no visit.
+const unseen=globalThis.name==='sheetReader'
 export function visit(link){
   current=publicRoute(link)?link:''
+  if(unseen)return
   // Some pages load for a while.
   if(current)for(const wait of [1500,5000,12000])setTimeout(learn,wait,current)
   if(current){

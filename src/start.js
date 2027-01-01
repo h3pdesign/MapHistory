@@ -24,6 +24,7 @@ import {benches} from './workshop/list.js'
 import {museums,nextMuseum} from './museums.js'
 import {mapFigure,mapModel} from './startMap.js'
 import {stories} from './stories/index.js'
+import {lessons} from './lessons/index.js'
 import {castles3d,kindOfCastle} from './castles/index.js'
 import {startOrders} from './startOrders.js'
 import {startBusts,startHistorians} from './startHistorians.js'
@@ -285,6 +286,10 @@ export function createStart(go){
         <p>${t('Sit back and be led through maps, battles, ships and cities. Stop wherever you like, look around and go on.','Lehnen Sie sich zurück und lassen Sie sich durch Karten, Schlachten, Schiffe und Städte führen. Halten Sie an, wo Sie möchten, sehen Sie sich um und gehen Sie weiter.')}</p></div></div>
       ${stage()}
       <ul class="shelf rows1 few roomy">${cards(stories.map(({id,image,large=image,minutes,steps,name,text})=>[`${links.story}?id=${id}`,t(...name),t(`${minutes} minutes · ${steps} steps`,`${minutes} Minuten · ${steps} Schritte`),`./${image}`,shows('./'+large,{text:t(...text)})]))}</ul></section>`
+    const taught=`<section class="wide" data-stage="lessons"><div class="head"><div>${title({name:t('Lessons for schools','Unterricht für Schulen'),to:links.lessons})}
+        <p>${t('Ready lessons from the Nile to the Berlin Wall, each with a plan, places to look at and a sheet with tasks to print.','Fertige Stunden vom Nil bis zur Berliner Mauer, jede mit Ablauf, Stationen und einem Arbeitsblatt zum Drucken.')}</p></div></div>
+      ${stage()}
+      <ul class="shelf rows1 few roomy">${cards(lessons.map(({id,image,years,name,ask})=>[`${links.lessons}?id=${id}`,t(...name),spanText(years),`./${image}`,shows('./'+image,{text:t(...ask)})]))}</ul></section>`
     const houses=`<section class="museums"><div class="head"><h2>${t('The museums','Die Museen')}</h2>
         <p>${t('Walk through them, from hall to hall.','Gehen Sie hindurch, von Saal zu Saal.')}</p></div>
       <ul>${houseList()}</ul></section>`
@@ -361,7 +366,8 @@ export function createStart(go){
         ${all.map(([,,section],i)=>`<div role="tabpanel" id="${id}Group${i}" aria-labelledby="${id}Tab${i}"${i===open?'':' hidden'}>${section}</div>`).join('')}</div>`
     }
     const [first,...others]=all.filter(s=>s.tabs).map(wide)
-    q('.sectionCards').innerHTML='<section class="today"></section><section class="dayQuiz"></section>'+houses+'<section class="studio"></section>'+first+castles+fleets+told
+    q('.sectionCards').innerHTML='<section class="today"></section><section class="dayQuiz"></section>'+houses+'<section class="studio"></section>'+first+castles+fleets
+      +tabbed('learn',t('Stories and lessons','Geschichten und Unterricht'),[[t('Guided stories','Geführte Geschichten'),'#a3402f',told],[t('Lessons for schools','Unterricht für Schulen'),'#2a6099',taught]])
       +tabbed('sights',t('Cities, machines and experiments','Städte, Maschinen und Experimente'),[[t('Cities','Städte'),'#a3402f',cities3d],[t('Machines at work','Maschinen in Bewegung'),'#1a6c80',engines],[t('Open lab','Offenes Labor'),'#64509c',openLab],[t('Early computers','Frühe Computer'),'#8f5b10',computers]])
       +others[0]+moon+models
       +tabbed('models',t('Famous ships and aircraft','Berühmte Schiffe und Flugzeuge'),[

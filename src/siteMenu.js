@@ -1,6 +1,6 @@
 import {storeControls} from './appSettings.js'
 // The menu "More" of the header: the sections of the site in four groups. What stands in the header at every width (History, Expeditions, Battles, Models) is left out. src/sections.js loads it at the first tap.
-import {Footprints,Award,Unlink,Search,Anchor,BookOpen,Atom,Building2,Castle,Church,Cog,Columns3,Container,Crown,Feather,Flag,FlaskConical,Flower2,Globe,Landmark,Lightbulb,Map as MapIcon,MessageSquarePlus,Microscope,Moon,Mountain,Music,Network,Newspaper,Palette,PawPrint,Pickaxe,Plane,Pyramid,CircleQuestionMark,Ruler,Sailboat,Scale,Scroll,Shield,Ship,Signpost,Sun,Sunrise,Swords,createElement} from 'lucide'
+import {Footprints,Award,Unlink,Search,Anchor,BookOpen,Atom,Building2,Castle,Church,Cog,Columns3,Container,Crown,Feather,Flag,FlaskConical,Flower2,Globe,GraduationCap,Landmark,Lightbulb,Map as MapIcon,MessageSquarePlus,Microscope,Moon,Mountain,Music,Network,Newspaper,Palette,PawPrint,Pickaxe,Plane,Pyramid,CircleQuestionMark,Ruler,Sailboat,Scale,Scroll,Shield,Ship,Signpost,Sun,Sunrise,Swords,createElement} from 'lucide'
 import {MessageSquareWarning} from 'lucide'
 import {language,onLanguage} from './i18n.js'
 import {lookDots} from './looks.js'
@@ -16,7 +16,7 @@ export const groups=[
   [['Maps and journeys','Karten und Reisen'],[
     [Ship,links.fleets,['Fleets in motion','Flotten in Bewegung']],[Container,links.trade,['World trade','Welthandel']],[Mountain,links.maps,['Regional maps in 3D','Regionale Karten in 3D']],[Pickaxe,links.research,['Research','Forschung']],
     [Moon,links.moon,['Fly to the Moon','Zum Mond fliegen']],[Globe,links.zeppelins,['Zeppelin flyovers','Zeppelinflüge']],[Anchor,links.aboard,['Aboard the Bismarck','An Bord der Bismarck']],
-    [Signpost,links.start+'?stories',['Guided stories','Geführte Geschichten']],[Newspaper,links.newspaper,['Museum newspaper','Museumszeitung']],[CircleQuestionMark,links.quiz,['Quiz of the day','Quiz des Tages']]]],
+    [Signpost,links.start+'?stories',['Guided stories','Geführte Geschichten']],[GraduationCap,links.lessons,['Lessons for schools','Unterricht für Schulen']],[Newspaper,links.newspaper,['Museum newspaper','Museumszeitung']],[CircleQuestionMark,links.quiz,['Quiz of the day','Quiz des Tages']]]],
   [['Models in 3D','Modelle in 3D'],[
     [Footprints,links.walks,['Walking tours','Rundgänge']],
     [Building2,'#rome-3d',['Ancient Rome','Das antike Rom']],[Columns3,'#athens-3d',['Ancient Athens','Das antike Athen']],[Church,'#paris-3d',['Paris, 1610 to today','Paris, 1610 bis heute']],[Landmark,'#dresden-city-3d',['Dresden before 1945','Dresden vor 1945']],[Crown,'#berlin-3d',['Berlin, 1690 to 1940','Berlin, 1690 bis 1940']],[Anchor,'#lisbon-3d',['Lisbon, 1520 to 1910','Lissabon, 1520 bis 1910']],[Castle,'#kassel-3d',['Kassel before 1943','Kassel vor 1943']],[Church,'#munich-3d',['Munich, 1700 to 1942','München, 1700 bis 1942']],[Ship,'#flensburg-3d',['Flensburg, 1600 to 1939','Flensburg, 1600 bis 1939']],[Landmark,'#frankfurt-3d',['Frankfurt before 1944','Frankfurt vor 1944']],[Music,'#vienna-3d',['Vienna, 1700 to 1938','Wien, 1700 bis 1938']],[Church,'#prague-3d',['Prague, 1760 to today','Prag, 1760 bis heute']],[Feather,'#weimar-3d',['Weimar, 1775 to today','Weimar, 1775 bis heute']],[Microscope,'#jena-city-3d',['Jena, 1775 to today','Jena, 1775 bis heute']],
@@ -40,7 +40,11 @@ export function siteMenu(bar){
     const library=document.createElement('button')
     library.textContent=t('My collections','Meine Sammlungen')
     library.onclick=()=>{box.hidePopover();import('./library.js').then(m=>m.openLibrary())}
-    box.querySelector('.seek').after(library,dots)
+    const sheet=document.createElement('button')
+    sheet.textContent=t('Worksheet from this page','Arbeitsblatt aus dieser Seite')
+    sheet.onclick=()=>{box.hidePopover();import('./lessons/read.js').then(m=>m.takePage())}
+    // The apps cannot print.
+    box.querySelector('.seek').after(library,...app?[]:[sheet],dots)
     if(controls)box.prepend(controls)
   })
   box.addEventListener('click',e=>{if(e.target.closest('a'))box.hidePopover()})

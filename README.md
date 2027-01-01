@@ -57,7 +57,7 @@ Orbiseum is an interactive atlas and a set of museums for the browser and Apple 
 <tr>
 <td width="50%" valign="top">
 <a href="https://orbiseum.com/#ships?special=victory-1795"><img src="docs/images/ship.webp" alt="HMS Victory cut open along the middle, with decks, guns and stores"></a>
-<p><strong>Ships, vehicles and armies.</strong> 177 aircraft, 46 airships, 28 <a href="https://orbiseum.com/#ships?part=cars">famous cars</a>, <a href="https://orbiseum.com/#ships?part=trains">73 famous trains</a>, 250 tanks and armoured cars from 1914 to today, 150 guns and engines of war since antiquity, 206 units of soldiers from ancient Egypt to the 1980s, 76 torpedoes, bombs and shells and more than 3,900 <a href="https://orbiseum.com/#ships">ships of the voyages and sea battles, and the famous ocean liners,</a> as coloured 3D models with facts and stories. Cook’s <a href="https://orbiseum.com/#ships?special=resolution">Resolution</a>, Nelson’s <a href="https://orbiseum.com/#ships?special=victory-1795">Victory</a> and the <a href="https://orbiseum.com/#ships?special=dannebrog">Dannebroge</a> are drawn in full detail after original plans.</p>
+<p><strong>Ships, vehicles and armies.</strong> 177 aircraft, 46 airships, 28 <a href="https://orbiseum.com/#ships?part=cars">famous cars</a>, <a href="https://orbiseum.com/#ships?part=trains">85 famous trains</a>, 250 tanks and armoured cars from 1914 to today, 150 guns and engines of war since antiquity, 206 units of soldiers from ancient Egypt to the 1980s, 76 torpedoes, bombs and shells and more than 3,900 <a href="https://orbiseum.com/#ships">ships of the voyages and sea battles, and the famous ocean liners,</a> as coloured 3D models with facts and stories. Cook’s <a href="https://orbiseum.com/#ships?special=resolution">Resolution</a>, Nelson’s <a href="https://orbiseum.com/#ships?special=victory-1795">Victory</a> and the <a href="https://orbiseum.com/#ships?special=dannebrog">Dannebroge</a> are drawn in full detail after original plans.</p>
 </td>
 <td width="50%" valign="top">
 <a href="https://orbiseum.com/#art?show=atelier"><img src="docs/images/artist.webp" alt="Vermeer’s Girl with a Pearl Earring while it is being painted, beside a map of Delft"></a>
@@ -125,6 +125,8 @@ Orbiseum is an interactive atlas and a set of museums for the browser and Apple 
 | [Old maps](https://orbiseum.com/#maps?all) | Old maps framed in halls, each to lay over the terrain in 3D |
 
 The [museum newspaper](https://orbiseum.com/#newspaper) prints the history of [this day](https://orbiseum.com/#newspaper) and [this week](https://orbiseum.com/#newspaper?week) in the look of the age most of its events come from ([how it is made](docs/event-database.md#museum-newspaper)).
+
+[Lessons for schools](https://orbiseum.com/#lessons) lead through history in 45 minutes each, with a plan for the teacher and a worksheet to print. A teacher can also [make a worksheet](https://orbiseum.com/#lessons?own) from any page ([how they are made](docs/lessons.md)).
 
 The [history quiz](https://orbiseum.com/#quiz) sets a challenge of seven questions each day, the same for everyone, from the castles, battles, paintings, ships and events of the museum ([how it is made](docs/event-database.md#history-quiz)).
 
@@ -208,6 +210,7 @@ The app has no API keys. Imports and annotations live in the current tab until a
 | [Museum of the Enlightenment](docs/enlightenment-museum.md) | Halls, journeys and Schiller's room: where people, pictures and texts come from, and how to add one |
 | [Museum of writers](docs/writers.md) | Who is shown, sources, how to add a writer, Fontane's room |
 | [Museum of biology](docs/biology.md) | Famous animals, the human body and the beginning of life: sources, how the models are made, and how to add an animal |
+| [Lessons for schools](docs/lessons.md) | What a lesson consists of, its tasks, sources, and how to add one |
 | [Music](docs/music.md) | The background music of each period and theme, recordings and sources |
 | [Event database and maps](docs/event-database.md) | File formats, and how to add events, regions, maps and campaigns |
 | [Discovering the World](docs/expeditions.md) | The expedition archive, its charts, and the voyages of Cook and Forster |
