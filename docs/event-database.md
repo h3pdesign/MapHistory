@@ -18,3 +18,13 @@ The database uses [FTS5](https://sqlite.org/fts5.html) for text and [R*Tree](htt
 - **Typefaces.** Files from the Fontsource packages in `src/paper/fonts`, all under the SIL Open Font License, texts in `public/paper/OFL.txt`.
 - **Start page.** `src/paper/front.js` prints the upper part of today’s front page there, with the same lead, look and picture. It loads after the page itself.
 - **Not there yet.** Apple TV has no newspaper.
+
+## History quiz
+
+[`#quiz`](https://orbiseum.com/#quiz) has a challenge of seven questions each day and practice by subject. `#quiz?today` opens the challenge, `#quiz?day=2027-01-01` that of an earlier day, `#quiz?practise=castle` the practice with one of the kinds in `src/quiz/questions.js`.
+
+- **Questions.** They come from what the site has anyway: castles, battles, 3D cities, machines, ships in detail, paintings and portraits. New ones join by themselves. A test goes through 400 days and looks for pictures that are missing and answers that occur twice.
+- **Events.** `data/quiz.txt` lists the well-known ones. After a change there, or when an event has been renamed, run `python3 scripts/quiz.py`. Genocide, massacres and similar crimes are left out on purpose.
+- **The same for everyone.** The date alone chooses the questions, without a server. Something new in the museum can change the questions of some days, also of the present one.
+- **Results** stay on the device (`maphistory.quiz` in its storage). Days in a row count only when the challenge was finished on its own day.
+- **Not there yet.** Apple TV has no quiz.
