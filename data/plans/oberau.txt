@@ -1,0 +1,13 @@
+# Oberau Moated Castle
+# kind | rank | first year | last year | certainty | English | German | shape   (see scripts/plans.py)
+g|9|1274||~|-||poly:13.554548,51.184675 13.554801,51.184684 13.554801,51.184630 13.554581,51.184616 13.554264,51.184608 13.553999,51.184558 13.553984,51.184603 13.554250,51.184644 13.554248,51.184657 13.554235,51.184672 13.554244,51.184781 13.554222,51.184896 13.554533,51.184896 13.554533,51.184781 13.554548,51.184780
+h|1||||Moat and pond|Wassergraben und Teich|waters:60
+q|3||||-||streams:40;13.5504,51.1822 13.5584,51.1822 13.5584,51.1872 13.5504,51.1872
+r|2|1850||~|-||every:segment;residential,living_street,unclassified,tertiary,secondary,primary,trunk;40;13.5504,51.1822 13.5584,51.1822 13.5584,51.1872 13.5504,51.1872
+r|3|1594||~|-||every:segment;footway,path,pedestrian,steps,service,track;15;13.555761,51.184747 13.555579,51.184320 13.555081,51.184008 13.554400,51.183893 13.553719,51.184008 13.553221,51.184320 13.553039,51.184747 13.553221,51.185174 13.553719,51.185487 13.554400,51.185601 13.555081,51.185487 13.555579,51.185174
+f|1|1274|1593|?|Tower in the water|Turm im Wasser|l:13.554343,51.184810|A tower in the water is recorded in 1274 and became a fortified house in 1286. Its plan is not drawn, only its place is known here.|Ein Turm im Wasser wird 1274 genannt und 1286 zum festen Haus ausgebaut. Sein Grundriss ist nicht gezeichnet, nur der Ort ist hier angegeben.
+b|0|1594||~|Oberau Moated Castle|Wasserschloss Oberau|poly:13.554532,51.184896 13.554224,51.184896 13.554244,51.184781 13.554250,51.184754 13.554264,51.184672 13.554416,51.184674 13.554414,51.184754 13.554386,51.184782 13.554532,51.184782|Ernst von Miltitz bought the estate in 1550; the rebuilding as a Renaissance castle was largely complete by 1594.|Ernst von Miltitz kaufte das Gut 1550; der Umbau zum Renaissanceschloss war 1594 weitgehend fertig.
+f|2|1865||~|Stair tower|Treppenturm|circle:13.554387,51.184787,8.2|From the 19th century; its exact year was not found.|Aus dem 19. Jahrhundert; das genaue Jahr ließ sich nicht finden.
+b|3|1865||~|-||poly:13.554408,51.184675 13.554337,51.184675 13.554337,51.184652 13.554408,51.184653
+x|3|1594||~|West bridge|Westbrücke|poly:13.553983,51.184595 13.553997,51.184565 13.554272,51.184613 13.554258,51.184644
+x|3|1850||~|-||every:building;*;20;13.5504,51.1822 13.5584,51.1822 13.5584,51.1872 13.5504,51.1872
