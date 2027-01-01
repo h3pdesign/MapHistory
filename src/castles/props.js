@@ -7,6 +7,7 @@ export function props(k,ground){
   const loose=(next,draw)=>k.using({loose:true,...next},draw),{roll}=k
   /** A person of about 1.75 m. look: colour of the clothes, of the cloak, what the person carries. */
   function person(x,z,turn=roll()*360,{y=ground(x,z),coat='#7a6a52',cloak,cross,spear,shield,bow,helmet,size=1,skin='#c39a78'}={}){
+    if(k.folk){k.folk.push({x,y,z,turn,coat,skin,span:k.span});return}
     const f=frame(x,z,turn),h=1.74*size,p=(a,b,q)=>{const [u,v]=at(f,a,b);return [u,y+q*h,v]}
     loose({ink:'#4a3b2c',kind:CLOTH},()=>{for(const s of [-.06,.06])k.beam(p(0,s*h,0),p(0,s*h,.46),.13*size,.15*size)})
     loose({ink:coat,kind:CLOTH},()=>{k.cone(...at(f,0,0),.24*size,.17*size,y+.28*h,y+.62*h,8);k.cone(...at(f,0,0),.17*size,.2*size,y+.62*h,y+.82*h,8);for(const s of [-1,1])k.beam(p(0,s*.2*size,.8),p(.14*size,s*.25*size,.5),.1*size)})
