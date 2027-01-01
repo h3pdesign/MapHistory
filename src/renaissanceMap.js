@@ -4,7 +4,7 @@ import {medievalMap} from './medievalMap.js'
 
 // Europe in 1494: the realms and towns of scripts/renaissance.py below the journeys of artists and
 // scholars and the campaigns of the Italian Wars.
-const t=(en,de)=>language==='en'?en:de
+const t=(en,de)=>language==='de'?de:en
 const kinds={a:['#a3302a','Centre of art','Kunstzentrum'],t:['#1f6f78','First press','Erste Druckerei'],u:['#5b3a7a','University','Universität'],b:['#8a6a1c','Trade and banking','Handel und Banken']}
 function about(notes){
   return notes.split(' ').map(n=>t(...kinds[n[0]].slice(1))+(n[1]?' '+n.slice(1):'')).join(' · ')
