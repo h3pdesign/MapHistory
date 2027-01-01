@@ -126,7 +126,7 @@ Orbiseum is an interactive atlas and a set of museums for the browser and Apple 
 
 The [museum newspaper](https://orbiseum.com/#newspaper) prints the history of [this day](https://orbiseum.com/#newspaper) and [this week](https://orbiseum.com/#newspaper?week) in the look of the age most of its events come from ([how it is made](docs/event-database.md#museum-newspaper)).
 
-[Lessons for schools](https://orbiseum.com/#lessons) lead through history in 45 minutes each, with a plan for the teacher and a worksheet to print ([how they are made](docs/lessons.md)).
+[Lessons for schools](https://orbiseum.com/#lessons) lead through history in 45 minutes each, with a plan for the teacher and a worksheet to print. A teacher can also [make a worksheet](https://orbiseum.com/#lessons?own) from any page ([how they are made](docs/lessons.md)).
 
 The [history quiz](https://orbiseum.com/#quiz) sets a challenge of seven questions each day, the same for everyone, from the castles, battles, paintings, ships and events of the museum ([how it is made](docs/event-database.md#history-quiz)).
 

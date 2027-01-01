@@ -7,6 +7,18 @@
 
 *Print* prints the worksheet alone. With the answers switched on it prints the plan as well. The apps show everything but cannot print. Apple TV has no lessons yet.
 
+## A worksheet from any page
+
+`#lessons?own` makes a sheet from up to six pages of Orbiseum, on the website only, because the apps cannot print. Pages come from
+
+- *More*, *Worksheet from this page*, in every view,
+- the search beside the sheet,
+- *Worksheet* at a collection in *My collections*.
+
+`read.js` takes the texts as the audio guide reads them, the table of facts, dated lines and a picture. A page that is not open is opened unseen in a frame, so a new section needs nothing. `own.js` draws the tasks from these words: gaps, statements with a right or wrong year, facts to look up, an order in time, names to match. The teacher can switch each off, draw others, change every text on the sheet and add questions. The sheet stays in the browser (`orbiseum.worksheet`). `qr.js` makes the codes, one for each page.
+
+The tasks know only the words of the page. Whoever prints a sheet should read it first.
+
 ## Files
 
 | File | Contents |
@@ -14,6 +26,7 @@
 | `src/lessons/index.js` | The list of lessons, the periods and the course of a lesson |
 | `src/lessons/ancient.js`, `middle.js`, `early.js`, `revolutions.js`, `modern.js` | The lessons of a period, loaded when one is opened |
 | `src/lessons/page.js`, `sheet.js`, `lessons.css` | The page, the sheet and how it is printed |
+| `src/lessons/maker.js`, `read.js`, `own.js`, `qr.js` | The sheet made from any page |
 | `src/lessons/codes.json` | The QR codes, made by `scripts/lesson-codes.py` |
 
 ## Adding a lesson

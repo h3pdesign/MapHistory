@@ -8,12 +8,14 @@ export function mixed(rows,word){
     const j=Math.floor(seed/2**32*(i+1))
     ;[list[i],list[j]]=[list[j],list[i]]
   }
+  if(list.length<2)return list
   // Never the solution itself.
   return list.every((row,i)=>row===rows[i])?[...list.slice(1),list[0]]:list
 }
 /** The path of a QR code from codes.json, see scripts/lesson-codes.py. */
-export function squares(side,code){
-  const bits=[...atob(code)].map(c=>c.charCodeAt(0).toString(2).padStart(8,'0')).join('')
+export const squares=(side,code)=>dots(side,[...atob(code)].map(c=>c.charCodeAt(0).toString(2).padStart(8,'0')).join(''))
+/** The path of a square of 0 and 1. */
+export function dots(side,bits){
   let path=''
   for(let y=0;y<side;y++)for(let x=0;x<side;x++)if(bits[y*side+x]==='1'){
     let wide=1

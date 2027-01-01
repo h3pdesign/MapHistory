@@ -154,3 +154,56 @@
   .lePlan{padding:0;break-after:page;font-size:10.6pt}
   .leNote{padding:0;background:none}
 }
+
+/* The sheet a teacher makes. */
+.leMake{display:inline-flex;align-items:center;gap:8px;min-height:42px;margin-top:18px;padding:0 17px;box-sizing:border-box;border-radius:10px;background:#f1ede4;color:#1d1d1b;font-size:14.5px;font-weight:620;text-decoration:none}
+.leMake:hover{background:#fff}
+.leMake svg{width:18px;height:18px}
+#lessons .leMaker :is(input[type=search],select,textarea){display:block;box-sizing:border-box;width:100%;min-height:42px;margin:8px 0 0;padding:9px 12px;border:1px solid var(--edge);border-radius:9px;background:var(--surface);color:var(--text);font:16px/1.4 'Inter Variable',sans-serif}
+.leMaker .leNote:not(#_){padding:11px 14px}
+#lessons .leMaker .leText{display:flex;align-items:center;gap:7px;width:auto;height:auto;min-height:36px;margin:8px 0 0;padding:0;border:0;background:none;color:var(--accent);font:600 14px 'Inter Variable',sans-serif;cursor:pointer}
+#lessons .leMaker .leText:hover{text-decoration:underline}
+.leMaker .leText svg{width:16px;height:16px}
+.leMaker .leClear:not(#_){margin-top:22px}
+.lePlan section>:is(.leItems,.leChoices,.leFound):not(#_){display:grid;gap:2px;padding:0;list-style:none}
+.leItems li{display:flex;align-items:center;gap:4px;min-height:42px;border-bottom:1px solid var(--line)}
+.leItems span{flex:1;min-width:0;overflow-wrap:anywhere}
+.leItems small{display:block;font-size:12.5px;color:var(--muted)}
+#lessons .leItems button{flex:none;width:34px;height:34px;padding:0;border:0;background:none;color:var(--muted)}
+#lessons .leItems button:hover{color:var(--accent)}
+.leItems svg{width:17px;height:17px}
+#lessons .leChoices label{display:flex;align-items:center;gap:10px;min-height:34px;margin:0;font-size:14px;cursor:pointer}
+#lessons .leChoices input{flex:none;margin:0}
+.leFound{max-height:340px;overflow:auto;margin-top:4px}
+#lessons .leFound button{display:flex;align-items:flex-start;justify-content:flex-start;gap:8px;width:100%;height:auto;min-height:42px;padding:7px 6px;border:0;border-radius:8px;background:none;color:var(--text);font:14px/1.35 'Inter Variable',sans-serif;text-align:left;white-space:normal;cursor:pointer}
+#lessons .leFound button:hover{background:var(--tint)}
+.leFound svg{flex:none;width:16px;height:16px;margin-top:2px;color:var(--accent)}
+.leFound :is(strong,small){display:block}
+.leFound small,.leHint{font-size:12.5px;color:var(--muted)}
+.leHint:empty{display:none}
+.leNone{max-width:440px;margin:60px auto;text-align:center;color:var(--faint)}
+.leOwn [contenteditable]{border-radius:3px;outline-offset:5px}
+.leOwn [contenteditable]:hover{background:#f6f2e8}
+.leOwn [contenteditable]:focus{outline:2px solid #b9b2a2;background:none}
+.leOwn .leStory{margin-top:14px}
+#lessons .leOwn .leStory h3{margin-bottom:4px;font:normal 21px/1.2 var(--serif)}
+.leOwn .leStory:has(h3) figure:not(.leTall){width:32%}
+.leOwn .leStory:has(h3) figure.leTall{width:20%}
+.leGaps{display:grid;gap:9px;line-height:1.75}
+.leBlank.leWide{width:auto;min-width:118px;padding:0 6px}
+.leBank{display:flex;flex-wrap:wrap;gap:4px 20px;margin-top:11px;padding:7px 12px;border:1px solid var(--hair);font-weight:600;hyphens:none}
+.leLookUp{display:grid;grid-template-columns:minmax(120px,max-content) 1fr;gap:0 16px;margin-block:0}
+.leLookUp :is(dt,dd){display:flex;align-items:flex-end;min-height:29px;margin:0;padding-bottom:2px;border-bottom:1px solid var(--hair)}
+.leLookUp dt{max-width:250px;border-color:transparent}
+.leOwn footer>div{display:flex;align-items:center;gap:14px}
+.leSheet footer.leMany{display:grid;grid-template-columns:repeat(3,1fr);gap:14px 18px}
+.leMany>div{align-items:flex-start;gap:10px}
+.leMany .leCode{flex:none}
+.leMany .leFrom{grid-column:1/-1}
+@media(max-width:600px){.leSheet footer.leMany{grid-template-columns:1fr}.leOwn .leStory figure:not(#_){width:100%}}
+@media print{
+  #lessons .leMade>.leMaker{display:none}
+  .leOwn .leStory:has(h3),.leOwn figure{break-inside:avoid}
+  .leOwn .leStory h3{break-after:avoid}
+  .leLookUp,.leGaps li,.leBank,.leMany>div{break-inside:avoid}
+}

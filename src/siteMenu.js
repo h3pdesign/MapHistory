@@ -39,7 +39,11 @@ export function siteMenu(bar){
     const library=document.createElement('button')
     library.textContent=t('My collections','Meine Sammlungen')
     library.onclick=()=>{box.hidePopover();import('./library.js').then(m=>m.openLibrary())}
-    box.querySelector('.seek').after(library,dots)
+    const sheet=document.createElement('button')
+    sheet.textContent=t('Worksheet from this page','Arbeitsblatt aus dieser Seite')
+    sheet.onclick=()=>{box.hidePopover();import('./lessons/read.js').then(m=>m.takePage())}
+    // The apps cannot print.
+    box.querySelector('.seek').after(library,...app?[]:[sheet],dots)
     if(controls)box.prepend(controls)
   })
   box.addEventListener('click',e=>{if(e.target.closest('a'))box.hidePopover()})

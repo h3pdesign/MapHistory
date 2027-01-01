@@ -1,4 +1,4 @@
-import {createElement,ArrowLeft,ArrowRight,Printer} from 'lucide'
+import {createElement,ArrowLeft,ArrowRight,FilePlus2,Printer} from 'lucide'
 import {language,onLanguage,languageButton} from '../i18n.js'
 import {musicButton} from '../musicSwitch.js'
 import {app} from '../app.js'
@@ -42,9 +42,9 @@ export function createLessons(leave){
   document.head.append(margins)
   addEventListener('beforeprint',()=>{margins.textContent=el.open?'@page{margin:13mm 15mm 12mm}':''})
 
-  // state: id of the lesson, empty for the overview, and whether its sheet shows the answers
-  let state={id:'',answers:false},turn=0,shown
-  const address=({id,answers})=>id?'id='+id+(answers?'&answers':''):''
+  // state: id of the lesson, empty for the overview, own for the sheet a teacher makes, and whether the sheet shows the answers
+  let state={id:'',answers:false},turn=0,shown,own
+  const address=({id,answers})=>id?(id==='own'?id:'id='+id)+(answers?'&answers':''):''
   function visit(next){
     leaving()
     enter(next).then(()=>page.scrollTo(0,0))
@@ -52,7 +52,8 @@ export function createLessons(leave){
 
   function overview(){
     const hero=make('div','leHero',make('div','',make('h2','',t('Lessons for schools','Unterricht für Schulen')),
-      make('p','',t('Ready lessons of 45 minutes: a question, a text, places to look at in Orbiseum and a sheet with tasks to print. Each has a plan and the answers for the teacher.','Fertige Stunden zu 45 Minuten: eine Leitfrage, ein Text, Stationen in Orbiseum und ein Arbeitsblatt zum Drucken. Zu jeder gehören ein Ablauf und die Lösungen für die Lehrkraft.'))))
+      make('p','',t('Ready lessons of 45 minutes: a question, a text, places to look at in Orbiseum and a sheet with tasks to print. Each has a plan and the answers for the teacher.','Fertige Stunden zu 45 Minuten: eine Leitfrage, ein Text, Stationen in Orbiseum und ein Arbeitsblatt zum Drucken. Zu jeder gehören ein Ablauf und die Lösungen für die Lehrkraft.')),
+      !app&&link('leMake','#lessons?own',createElement(FilePlus2),t('Make your own worksheet','Eigenes Arbeitsblatt erstellen'))))
     const card=l=>make('li','',link('','#lessons?id='+l.id,picture(l.image,{loading:'lazy'}),make('strong','',of(l.name)),make('span','',of(l.ask)),make('small','',years(l.years)+' · '+ages(l.ages))))
     page.replaceChildren(hero,make('div','leAll',periods.map(p=>make('section','',make('h3','',of(p.name)),make('ul','',lessons.filter(l=>l.period===p.id).map(card))))))
   }
@@ -76,6 +77,7 @@ export function createLessons(leave){
     order:['Put the events in the right order.','Bringe die Ereignisse in die richtige Reihenfolge.'],
     match:['Which explanation belongs to which word? Write the right letter on the line.','Welche Erklärung gehört zu welchem Wort? Schreibe den richtigen Buchstaben auf die Linie.'],
     truth:['True or false? Tick and give the reason.','Richtig oder falsch? Kreuze an und begründe.']}
+  const field=(name,wide)=>make('span',wide?'leWide':'',name)
   const kinds={
     order:({rows},{lesson})=>make('ul','leOrder',mixed(rows,lesson.id).map(row=>make('li','',blank(rows.indexOf(row)+1),make('span','',of(row[0]),state.answers&&dateOf(row)&&make('em','',' '+dateOf(row)))))),
     match:(task,{data,lesson})=>{
@@ -96,7 +98,6 @@ export function createLessons(leave){
     draw:({answer})=>state.answers?make('p','leAnswer',of(answer)):make('div','leDraw')}
   function sheet(all){
     const {lesson,data}=all,p=data.picture,credit=Array.isArray(p.credit)?of(p.credit):p.credit
-    const field=(name,wide)=>make('span',wide?'leWide':'',name)
     const code=make('div','leCode')
     code.innerHTML=`<svg viewBox="-1 -1 ${codes[lesson.id][0]+2} ${codes[lesson.id][0]+2}" aria-hidden="true"><path d="${squares(...codes[lesson.id])}"/></svg>`
     return make('article','leSheet',
@@ -125,41 +126,52 @@ export function createLessons(leave){
     back.setAttribute('aria-label',t('Back','Zurück'))
     el.dispatchEvent(new CustomEvent('lessonchange',{detail:address(state)}))
     if(!state.id)return overview()
+    if(state.id==='own'){
+      page.replaceChildren(make('div','leOne leMade',own.panel,make('div','leDesk',tools(),own.paper)))
+      return own.draw()
+    }
     if(!shown)return
     const at=lessons.indexOf(shown.lesson),next=lessons[at+1]
     page.replaceChildren(make('div','leOne',plan(shown),make('div','leDesk',tools(),sheet(shown),next&&link('leNext','#lessons?id='+next.id,make('small','',t('Next lesson','Nächste Stunde')),of(next.name),createElement(ArrowRight)))))
     page.firstChild.classList.toggle('leAnswers',state.answers)
   }
   async function enter(next){
-    const own=++turn,lesson=lessons.find(l=>l.id===next.id)
-    state={id:lesson?.id||'',answers:!!lesson&&!!next.answers}
-    if(!lesson)return print()
+    const mine=++turn,lesson=lessons.find(l=>l.id===next.id)
+    const made=next.id==='own'&&!app
+    state={id:made?'own':lesson?.id||'',answers:(made||!!lesson)&&!!next.answers}
+    if(!lesson&&!made)return print()
     page.setAttribute('aria-busy','true')
     try{
+      if(made){
+        own??=(await import('./maker.js')).maker({kinds,field,answers:()=>state.answers})
+        if(mine===turn){print();own.open()}
+        return
+      }
       const [data,rings]=await Promise.all([loadLesson(lesson),once('land')])
-      if(own!==turn)return
+      if(mine!==turn)return
       shown={lesson,data,rings}
       print()
     }catch(error){
-      if(own!==turn)return
+      if(mine!==turn)return
       console.error(error)
       page.replaceChildren(make('div','leFailed',make('p','',t('The lesson could not be loaded.','Die Stunde konnte nicht geladen werden.')),button('primary',()=>enter(state),t('Try again','Noch einmal versuchen'))))
-    }finally{if(own===turn)page.removeAttribute('aria-busy')}
+    }finally{if(mine===turn)page.removeAttribute('aria-busy')}
   }
   page.addEventListener('click',e=>{
     const a=e.target.closest('a[href^="#lessons"]')
     if(!a||e.metaKey||e.ctrlKey||e.shiftKey)return
     e.preventDefault()
-    visit({id:new URLSearchParams(a.hash.split('?')[1]).get('id')})
+    const asked=new URLSearchParams(a.hash.split('?')[1])
+    visit({id:asked.has('own')?'own':asked.get('id')})
   })
   closeButton({name:'lessons',view:el,watch:[page],open:()=>state.id&&'lesson',close:()=>visit({id:''})})
   onLanguage(()=>print())
   el.place=()=>{const was={...state};return ()=>enter(was)}
-  /** Opens #lessons, with ?id=rome a lesson and with &answers its answers. */
+  /** Opens #lessons, with ?id=rome a lesson and with &answers its answers. ?own is the sheet a teacher makes. */
   el.start=async link=>{
     const asked=new URLSearchParams(link.split('?')[1])
     if(!el.open)el.showModal()
-    await enter({id:asked.get('id'),answers:asked.has('answers')})
+    await enter({id:asked.has('own')?'own':asked.get('id'),answers:asked.has('answers')})
     page.scrollTo(0,0)
   }
   return el
