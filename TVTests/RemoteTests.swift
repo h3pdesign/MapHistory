@@ -2550,7 +2550,8 @@ final class RemoteTests: XCTestCase {
         XCTAssertTrue(entry.waitForExistence(timeout:5))
         snapshot("Themes of the Middle Ages")
         let journeys=app.buttons.matching(NSPredicate(format:"identifier == 'expeditions-tab'")).firstMatch
-        focus(journeys,.down,in:app)
+        // The stories and the museums lie between them.
+        focus(journeys,.down,in:app,steps:60)
         snapshot("Groups of expeditions")
         let journey=app.buttons.matching(NSPredicate(format:"identifier == 'expeditions-entry'")).element(boundBy:12)
         focus(journey,.down,in:app)
