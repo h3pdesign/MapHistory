@@ -129,8 +129,14 @@ struct NearChart: Hashable {
     let longitude, latitude: Double
     let places: [NearPlace]
 
-    var region: MKCoordinateRegion {
-        let wide = min(Surroundings.reach, max(2, places.last?.kilometres ?? 10)) * 2100
+    /// All of the places.
+    var region: MKCoordinateRegion { around(min(Surroundings.reach, max(2, places.last?.kilometres ?? 10))) }
+
+    /// The neighbourhood, and at least the nearest place: farther out the markers hide each other and the person.
+    var start: MKCoordinateRegion { around(max(15, places.first?.kilometres ?? 0)) }
+
+    private func around(_ kilometres: Double) -> MKCoordinateRegion {
+        let wide = kilometres * 2100
         return MKCoordinateRegion(center: CLLocationCoordinate2D(latitude: latitude, longitude: longitude), latitudinalMeters: wide, longitudinalMeters: wide)
     }
 }
@@ -142,7 +148,7 @@ struct NearChartView: View {
     private var place: NearPlace? { chart.places.first { $0.id == chosen } }
 
     var body: some View {
-        Map(initialPosition: .region(chart.region), selection: $chosen) {
+        Map(initialPosition: .region(chart.start), selection: $chosen) {
             UserAnnotation()
             ForEach(chart.places) { place in
                 Marker(place.name, systemImage: place.kind.symbol, coordinate: place.spot).tint(place.kind.tint).tag(place.id)
