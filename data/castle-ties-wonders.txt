@@ -1,0 +1,8 @@
+# As data/castle-ties.txt, for the Seven Wonders of the World.
+artemision -560 Columns that roll to the building site
+olympiazeus -456 Temple of Zeus is completed
+olympiazeus 173 Pausanias describes Olympia
+colossus -226 Earthquake topples the Colossus of Rhodes
+bodrum 1407 The Hospitallers begin the castle of Bodrum
+mausoleum 1407 The Hospitallers begin the castle of Bodrum
+babylongardens 1899 Koldewey excavates Babylon

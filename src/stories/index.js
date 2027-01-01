@@ -50,5 +50,10 @@ export const stories=[
     name:['The race to the Moon','Der Wettlauf zum Mond'],
     text:['From a beeping ball to footprints in the dust: twelve years, a fire and a computer that calls for help.','Von einer piepsenden Kugel zu Fußspuren im Staub: zwölf Jahre, ein Feuer und ein Computer, der um Hilfe ruft.'],
     more:[[['All flights to the Moon','Alle Flüge zum Mond'],'#moon'],[['Moon missions on the map','Mondflüge auf der Karte'],'#history?area=ŏ']],
-    load:()=>import('./moon.js')}
+    load:()=>import('./moon.js')},
+  {id:'wonders',years:[-2560,1899],steps:13,minutes:5,image:'start/castle-colossus.webp',
+    name:['The Seven Wonders of the World','Die Sieben Weltwunder'],
+    text:['Seven buildings that everybody should have seen. One still stands, five fell, and one may never have existed.','Sieben Bauten, die jeder gesehen haben sollte. Einer steht noch, fünf sind gefallen, und einen gab es vielleicht nie.'],
+    more:[[['All seven in the museum','Alle sieben im Museum'],'#sites?hall=wonders'],[['Antiquity on the map','Die Antike auf der Karte'],'#history?area=G']],
+    load:()=>import('./wonders.js')}
 ]

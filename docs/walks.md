@@ -26,5 +26,5 @@ Photographs were only looked at. None is part of the website.
 1. `src/walks/ID.js` exports `about` (eye height, pace, cell and figure of the floor) and `build()`, which returns `kit().done()` with a `start`. Give each room a `zone` with its light, and name in `sees` which rooms can be seen from it.
 2. `src/walks/IDTour.js` exports `stops`, each with a place on the floor, a point to look at, a title and a text in both languages.
 3. Add a line to `src/walks/index.js`, with how sure the model is, and one to `src/walks/worker.js`.
-4. Add a picture of 960 × 600 pixels, `public/walks/ID.webp`.
+4. Add a picture of 960 × 600 pixels, `public/walks/ID.webp`, and a large one for the start page with `node scripts/start-previews.mjs ID`.
 5. `node --test src/walks.test.js` checks the shapes, both languages, and that there is a way on foot from stop to stop.

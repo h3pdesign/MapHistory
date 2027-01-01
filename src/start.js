@@ -16,6 +16,8 @@ import {paintersAtWork,picture,turn} from './paintersAtWork.js'
 import {faceOf,journeyGroups} from './startJourneys.js'
 import {cards,shows,stage,stages} from './startStage.js'
 import {startCities} from './startCities.js'
+import {startNews} from './startNews.js'
+import {pages as walkPages,walks} from './walks/index.js'
 import {mixCastles} from './startCastles.js'
 import {startRegister} from './startRegister.js'
 import {startComputers} from './startComputers.js'
@@ -283,6 +285,14 @@ export function createStart(go){
         <nav aria-label="${t('More on the cities','Mehr zu den Städten')}"><a href="${links.cities}">${t('Museum of cities in 3D','Museum der Städte in 3D')}</a></nav></div>
       ${stage()}
       <ul class="shelf rows1 few">${cards(startCities.map(([to,image,years,name,text])=>[to,t(...name),spanText(years),`./start/${image}.webp`,shows(`./start/${image}-large.avif`,{text:t(...text)})]))}</ul></section>`
+    const day=new Intl.DateTimeFormat(language==='de'?'de':'en-GB',{day:'numeric',month:'long',timeZone:'UTC'})
+    const news=`<section class="wide cities3d row news"><div class="head"><div><h2>${t('What’s new','Neu auf Orbiseum')}</h2></div></div>
+      <ol>${startNews.map(([date,to,image,name,text])=>`<li><a href="${to}"><img src="${locate('./'+image)}" alt="" loading="lazy"><strong>${t(...name)}</strong><small><time datetime="${date}">${day.format(new Date(date))}</time></small><span>${t(...text)}</span></a></li>`).join('')}</ol></section>`
+    const walkCards=[...walks.map(w=>({...w,href:links.walks+'?place='+w.id,picture:`walks/${w.id}.webp`,large:`walks/${w.id}-large.avif`})),...walkPages]
+    const walking=`<section class="wide walking" data-stage="walks"><div class="head"><div>${title({name:t('Walking tours in 3D','Rundgänge in 3D'),to:links.walks})}
+        <p>${t('Step inside at eye level. Look around, go where you like, or follow the guided tour from stop to stop.','Treten Sie ein und sehen Sie alles auf Augenhöhe. Sehen Sie sich um, gehen Sie, wohin Sie möchten, oder folgen Sie der Führung von Station zu Station.')}</p></div></div>
+      ${stage()}
+      <ul class="shelf rows1 few roomy">${cards(walkCards.map(({href,picture,large=picture,name,when,text})=>[href,t(...name),t(...when),'./'+picture,shows(locate('./'+large),{text:t(...text)})]))}</ul></section>`
     const told=`<section class="wide" data-stage="stories" data-first><div class="head"><div>${title({name:t('Guided stories','Geführte Geschichten'),to:links.story+'?id='+stories[0].id})}
         <p>${t('Sit back and be led through maps, battles, ships and cities. Stop wherever you like, look around and go on.','Lehnen Sie sich zurück und lassen Sie sich durch Karten, Schlachten, Schiffe und Städte führen. Halten Sie an, wo Sie möchten, sehen Sie sich um und gehen Sie weiter.')}</p></div></div>
       ${stage()}
@@ -367,7 +377,7 @@ export function createStart(go){
         ${all.map(([,,section],i)=>`<div role="tabpanel" id="${id}Group${i}" aria-labelledby="${id}Tab${i}"${i===open?'':' hidden'}>${section}</div>`).join('')}</div>`
     }
     const [first,...others]=all.filter(s=>s.tabs).map(wide)
-    q('.sectionCards').innerHTML='<section class="today"></section>'+nearby+'<section class="dayQuiz"></section>'+houses+'<section class="studio"></section>'+first+castles+fleets
+    q('.sectionCards').innerHTML=news+'<section class="today"></section>'+nearby+'<section class="dayQuiz"></section>'+houses+'<section class="studio"></section>'+walking+first+castles+fleets
       +tabbed('learn',t('Stories and lessons','Geschichten und Unterricht'),[[t('Guided stories','Geführte Geschichten'),'#a3402f',told],[t('Lessons for schools','Unterricht für Schulen'),'#2a6099',taught]])
       +tabbed('sights',t('Cities, machines and experiments','Städte, Maschinen und Experimente'),[[t('Cities','Städte'),'#a3402f',cities3d],[t('Machines at work','Maschinen in Bewegung'),'#1a6c80',engines],[t('Open lab','Offenes Labor'),'#64509c',openLab],[t('Early computers','Frühe Computer'),'#8f5b10',computers]])
       +others[0]+moon+models
