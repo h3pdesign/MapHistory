@@ -16,6 +16,8 @@ The plugin recognises `language`, `lang`, `german` and constants made from them.
 
 The browser loads only the texts of the language that was chosen. Apple TV, workers and tests know English and German only. Stories and museums are still read aloud in English.
 
+Long texts that only one page shows go into `src/languages/pages/` under the name of its module or folder: `pages/science.txt` for `src/science.js`, `pages/lessons.txt` for `src/lessons/`. They are fetched when that page is opened. Dates such as “14 October 1066” need no line.
+
 ## Finding what is missing
 
 Start the site with `COLLECT_TEXTS=1 npm run dev` and define `globalThis.collectText=(text,parts)=>{…;return text}` before the page loads. It is called with every text shown without a translation, and with the fixed parts of a template.
