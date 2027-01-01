@@ -1,0 +1,15 @@
+# French, Spanish and Danish for src/cityView.js: English|French|Spanish|Danish.
+ · the 3D view ends here| · la vue en 3D s’arrête ici| · la vista 3D termina aquí| · 3D-visningen slutter her
+ · the 3D view begins here| · la vue en 3D commence ici| · la vista 3D empieza aquí| · 3D-visningen begynder her
+ · no 3D view for {}| · pas de vue en 3D pour {}| · sin vista 3D para {}| · ingen 3D-visning for {}
+around|vers|hacia|omkring
+About this view|À propos de cette vue|Sobre esta vista|Om denne visning
+Play the development|Dérouler le développement|Ver el desarrollo|Afspil udviklingen
+Hour|Heure|Hora|Time
+Which houses are known?|Quelles maisons sont connues ?|¿Qué casas se conocen?|Hvilke huse kendes?
+The ground plans come from the plan of the city. Most heights are estimated, and columns, windows and roofs follow what was usual, not a survey. The card of a building says where its height comes from.|Les plans viennent du plan de la ville. La plupart des hauteurs sont estimées, et colonnes, fenêtres et toits suivent l’usage, non un relevé. La fiche d’un édifice dit d’où vient sa hauteur.|Las plantas vienen del plano de la ciudad. Casi todas las alturas son estimadas, y columnas, ventanas y techos siguen lo habitual, no una medición. La ficha de un edificio dice de dónde viene su altura.|Grundplanerne kommer fra byplanen. De fleste højder er skønnet, og søjler, vinduer og tage følger det sædvanlige, ikke en opmåling. En bygnings kort siger, hvor højden kommer fra.
+Building the city…|Construction de la ville…|Construyendo la ciudad…|Byen bygges…
+The 3D view could not be opened. It needs WebGL 2.|La vue en 3D n’a pas pu s’ouvrir. Elle a besoin de WebGL 2.|No se pudo abrir la vista 3D. Necesita WebGL 2.|3D-visningen kunne ikke åbnes. Den kræver WebGL 2.
+About {} m high · |Environ {} m de haut · |Unos {} m de alto · |Omkring {} m høj · 
+About {} m high, estimated|Environ {} m de haut, estimation|Unos {} m de alto, estimado|Omkring {} m høj, skønnet
+See it with its park|Le voir avec son parc|Verlo con su parque|Se det med parken

@@ -1,0 +1,18 @@
+# French, Spanish and Danish for src/ordersMuseum.js: English|French|Spanish|Danish.
+As in {}|Comme en {}|Como en {}|Som i {}
+Also of this family|Aussi de cette famille|También de esta familia|Også i denne familie
+In this family|Dans cette famille|En esta familia|I denne familie
+Kind of monastery|Genre de monastère|Tipo de monasterio|Slags kloster
+{} ground plans|{} plans au sol|{} plantas|{} grundplaner
+How a monastery was built|Comment un monastère était bâti|Cómo se construía un monasterio|Hvordan et kloster var bygget
+Three patterns, drawn for this page. No house looked exactly like this. Tap a room to learn what it was for.|Trois modèles, dessinés pour cette page. Aucune maison n’était exactement ainsi. Touchez une pièce pour savoir à quoi elle servait.|Tres modelos, dibujados para esta página. Ninguna casa fue exactamente así. Toca una sala para saber para qué servía.|Tre mønstre, tegnet til denne side. Intet hus så præcis sådan ud. Tryk på et rum for at se, hvad det blev brugt til.
+Monasteries in 3D|Monastères en 3D|Monasterios en 3D|Klostre i 3D
+Rebuilt from surveys and photographs, with every wing, roof and tower. Walk around them in 3D.|Reconstitués d’après relevés et photographies, avec chaque aile, toit et tour. Faites-en le tour en 3D.|Reconstruidos con mediciones y fotografías, con cada ala, tejado y torre. Recórrelos en 3D.|Genopbygget efter opmålinger og fotos med hver fløj, hvert tag og tårn. Gå rundt om dem i 3D.
+Models on the table|Modèles sur la table|Modelos en la mesa|Modeller på bordet
+{} monasteries from above|{} monastères vus d’en haut|{} monasterios desde arriba|{} klostre set ovenfra
+Churches are red, other buildings brown, north is at the top. Each opens on the map, where it grows through the years.|Les églises sont rouges, les autres bâtiments bruns, le nord est en haut. Chacun s’ouvre sur la carte, où il grandit au fil des années.|Las iglesias son rojas, los demás edificios marrones, el norte está arriba. Cada uno se abre en el mapa, donde crece con los años.|Kirker er røde, andre bygninger brune, nord er øverst. Hver åbner på kortet, hvor den vokser gennem årene.
+Early monasteries of Ireland and Britain|Premiers monastères d’Irlande et de Grande-Bretagne|Primeros monasterios de Irlanda y Gran Bretaña|Tidlige klostre i Irland og Britannien
+A day in the monastery|Un jour au monastère|Un día en el monasterio|En dag i klosteret
+Move the clock and see what monks and nuns were doing. Bells divided the day, and hours were counted from sunrise, so all times are approximate and differed from house to house.|Avancez l’horloge et voyez ce que faisaient moines et moniales. Les cloches partageaient le jour, et on comptait les heures dès le lever du soleil : tous les horaires sont approximatifs et variaient d’une maison à l’autre.|Mueve el reloj y mira qué hacían monjes y monjas. Las campanas dividían el día y las horas se contaban desde la salida del sol, así que todas son aproximadas y variaban de una casa a otra.|Flyt uret, og se, hvad munke og nonner lavede. Klokker delte dagen, og timerne blev talt fra solopgang, så alle tider er omtrentlige og skiftede fra hus til hus.
+Who did what|Qui faisait quoi|Quién hacía qué|Hvem gjorde hvad
+After the Rule of Benedict, F. A. Gasquet, English Monastic Life (1904), and the Catholic Encyclopedia (1908).|D’après la Règle de saint Benoît, F. A. Gasquet, English Monastic Life (1904), et la Catholic Encyclopedia (1908).|Según la Regla de san Benito, F. A. Gasquet, English Monastic Life (1904), y la Catholic Encyclopedia (1908).|Efter Benedikts regel, F. A. Gasquet, English Monastic Life (1904), og Catholic Encyclopedia (1908).

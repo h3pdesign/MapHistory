@@ -1,0 +1,4 @@
+# French, Spanish and Danish for src/moonMap.js: English|French|Spanish|Danish.
+Vostok 1 and Mercury|Vostok 1 et Mercury|Vostok 1 y Mercury|Vostok 1 og Mercury
+Race to the Moon|Course à la Lune|Carrera a la Luna|Kapløbet til Månen
+Back to the Moon|Retour vers la Lune|De vuelta a la Luna|Tilbage til Månen

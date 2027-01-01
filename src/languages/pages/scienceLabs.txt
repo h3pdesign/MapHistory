@@ -1,0 +1,59 @@
+# French, Spanish and Danish for src/scienceLabs.js: English|French|Spanish|Danish.
+How many peas does it take until chance turns into a law?|Combien de pois faut-il pour que le hasard devienne une loi ?|¿Cuántos guisantes hacen falta para que el azar se vuelva ley?|Hvor mange ærter skal der til, før tilfældet bliver en lov?
+When does a plant make oxygen, and when does it use it up?|Quand une plante fait-elle de l’oxygène, et quand en use-t-elle ?|¿Cuándo hace oxígeno una planta y cuándo lo gasta?|Hvornår laver en plante ilt, og hvornår bruger den det?
+How does a population change if no animal changes?|Comment une population change-t-elle si aucun animal ne change ?|¿Cómo cambia una población si ningún animal cambia?|Hvordan ændrer en bestand sig, hvis intet dyr ændrer sig?
+How does a bee tell the way in the dark?|Comment une abeille indique-t-elle le chemin dans le noir ?|¿Cómo indica una abeja el camino a oscuras?|Hvordan viser en bi vej i mørket?
+How much blood does the heart move in an hour?|Combien de sang le cœur pompe-t-il en une heure ?|¿Cuánta sangre mueve el corazón en una hora?|Hvor meget blod flytter hjertet på en time?
+How many must be vaccinated so that an illness finds nobody?|Combien faut-il en vacciner pour qu’une maladie ne trouve personne ?|¿A cuántos hay que vacunar para que una enfermedad no halle a nadie?|Hvor mange skal vaccineres, for at en sygdom ingen finder?
+Why do planets run backwards now and then?|Pourquoi les planètes reculent-elles parfois ?|¿Por qué los planetas van a veces hacia atrás?|Hvorfor løber planeter baglæns af og til?
+Where does a planet hurry, and where does it linger?|Où une planète se hâte-t-elle, et où s’attarde-t-elle ?|¿Dónde corre un planeta y dónde se demora?|Hvor skynder en planet sig, og hvor dvæler den?
+How do wheels with teeth calculate the Moon?|Comment des roues dentées calculent-elles la Lune ?|¿Cómo calculan la Luna unas ruedas dentadas?|Hvordan beregner tandhjul Månen?
+How do two lenses bring the Moon closer?|Comment deux lentilles rapprochent-elles la Lune ?|¿Cómo acercan la Luna dos lentes?|Hvordan bringer to linser Månen nærmere?
+Why take a mirror instead of a lens?|Pourquoi un miroir au lieu d’une lentille ?|¿Por qué un espejo en vez de una lente?|Hvorfor tage et spejl i stedet for en linse?
+How do rings give every star its address?|Comment des anneaux donnent-ils une adresse à chaque étoile ?|¿Cómo dan unos anillos su dirección a cada estrella?|Hvordan giver ringe hver stjerne en adresse?
+Why build an instrument as large as a house?|Pourquoi bâtir un instrument grand comme une maison ?|¿Por qué construir un instrumento tan grande como una casa?|Hvorfor bygge et instrument så stort som et hus?
+How exactly can a naked eye measure?|Avec quelle précision l’œil nu peut-il mesurer ?|¿Con qué exactitud puede medir el ojo desnudo?|Hvor præcist kan det blotte øje måle?
+How do you steer twelve metres of iron to a star?|Comment pointe-t-on douze mètres de fer vers une étoile ?|¿Cómo se dirigen doce metros de hierro a una estrella?|Hvordan styrer man tolv meter jern mod en stjerne?
+How do you measure a curve with straight lines?|Comment mesurer une courbe avec des droites ?|¿Cómo se mide una curva con líneas rectas?|Hvordan måler man en kurve med rette linjer?
+Can you cross every bridge exactly once?|Peut-on passer chaque pont une seule fois ?|¿Se puede cruzar cada puente una sola vez?|Kan man gå over hver bro præcis én gang?
+How many smooth waves make a box?|Combien d’ondes douces font un créneau ?|¿Cuántas ondas suaves hacen una onda cuadrada?|Hvor mange bløde bølger giver en firkant?
+How long do they stay together?|Combien de temps restent-ils ensemble ?|¿Cuánto tiempo siguen juntos?|Hvor længe følges de ad?
+Where do the colours come from?|D’où viennent les couleurs ?|¿De dónde vienen los colores?|Hvor kommer farverne fra?
+When does light plus light make darkness?|Quand lumière plus lumière font-elles de l’ombre ?|¿Cuándo luz más luz hacen oscuridad?|Hvornår giver lys plus lys mørke?
+What throws a fast particle back?|Qu’est-ce qui renvoie une particule rapide ?|¿Qué devuelve una partícula rápida?|Hvad kaster en hurtig partikel tilbage?
+What does an atom look like, and why did the answer change?|À quoi ressemble un atome, et pourquoi la réponse a-t-elle changé ?|¿Cómo es un átomo y por qué cambió la respuesta?|Hvordan ser et atom ud, og hvorfor ændrede svaret sig?
+How can you see indoors that the Earth turns?|Comment voir, sans sortir, que la Terre tourne ?|¿Cómo se ve bajo techo que la Tierra gira?|Hvordan kan man se indendørs, at Jorden drejer?
+What does the space around a magnet look like?|À quoi ressemble l’espace autour d’un aimant ?|¿Cómo es el espacio alrededor de un imán?|Hvordan ser rummet om en magnet ud?
+How fast does the force between two charges fade?|À quelle vitesse faiblit la force entre deux charges ?|¿Con qué rapidez se debilita la fuerza entre dos cargas?|Hvor hurtigt aftager kraften mellem to ladninger?
+What do two currents do to each other?|Que se font deux courants ?|¿Qué se hacen dos corrientes?|Hvad gør to strømme ved hinanden?
+How does current get from one coil to another that it does not touch?|Comment le courant passe-t-il d’une bobine à une autre sans la toucher ?|¿Cómo pasa la corriente de una bobina a otra que no toca?|Hvordan kommer strøm fra én spole til en anden, den ikke rører?
+Why does it take so long to fall?|Pourquoi la chute dure-t-elle si longtemps ?|¿Por qué tarda tanto en caer?|Hvorfor tager det så lang tid at falde?
+How do you measure a wave that nobody can see?|Comment mesurer une onde que nul ne voit ?|¿Cómo se mide una onda que nadie ve?|Hvordan måler man en bølge, ingen kan se?
+How do 10,000 volts become 300,000?|Comment 10 000 volts en deviennent-ils 300 000 ?|¿Cómo se convierten 10 000 voltios en 300 000?|Hvordan bliver 10.000 volt til 300.000?
+What happens when resistance is gone?|Que se passe-t-il quand la résistance disparaît ?|¿Qué pasa cuando desaparece la resistencia?|Hvad sker der, når modstanden er væk?
+What is light made of?|De quoi la lumière est-elle faite ?|¿De qué está hecha la luz?|Hvad er lys lavet af?
+How fast are the molecules of the air?|À quelle vitesse vont les molécules de l’air ?|¿A qué velocidad van las moléculas del aire?|Hvor hurtige er luftens molekyler?
+When does an atom break apart?|Quand un atome se désintègre-t-il ?|¿Cuándo se desintegra un átomo?|Hvornår går et atom i stykker?
+What flies through an empty tube?|Qu’est-ce qui vole dans un tube vide ?|¿Qué vuela por un tubo vacío?|Hvad flyver gennem et tomt rør?
+Why does weak blue light do what bright red light cannot?|Pourquoi une faible lumière bleue fait-elle ce qu’une forte rouge ne peut pas ?|¿Por qué una débil luz azul hace lo que no puede una fuerte luz roja?|Hvorfor gør svagt blåt lys, hvad stærkt rødt lys ikke kan?
+How do you count what nobody can see?|Comment compter ce que nul ne voit ?|¿Cómo se cuenta lo que nadie ve?|Hvordan tæller man, hvad ingen kan se?
+Is there a smallest amount of electricity?|Y a-t-il une plus petite quantité d’électricité ?|¿Hay una cantidad mínima de electricidad?|Findes der en mindste mængde elektricitet?
+How do you make a single particle visible?|Comment rendre visible une seule particule ?|¿Cómo se hace visible una sola partícula?|Hvordan gør man en enkelt partikel synlig?
+Why does hydrogen shine only in certain colours?|Pourquoi l’hydrogène ne luit-il qu’en certaines couleurs ?|¿Por qué el hidrógeno brilla solo en ciertos colores?|Hvorfor lyser brint kun i bestemte farver?
+In which directions can an atom point?|Dans quelles directions un atome peut-il pointer ?|¿En qué direcciones puede apuntar un átomo?|I hvilke retninger kan et atom pege?
+Is an electron a particle or a wave?|L’électron est-il une particule ou une onde ?|¿Es el electrón una partícula o una onda?|Er en elektron en partikel eller en bølge?
+How do you keep a chain of splitting nuclei steady?|Comment garder stable une chaîne de noyaux qui se brisent ?|¿Cómo se mantiene estable una cadena de núcleos que se parten?|Hvordan holder man en kæde af kernespaltninger stabil?
+How strong is the air?|Quelle est la force de l’air ?|¿Cuánta fuerza tiene el aire?|Hvor stærk er luften?
+Where does flowing water press less?|Où l’eau qui coule presse-t-elle moins ?|¿Dónde presiona menos el agua que corre?|Hvor trykker strømmende vand mindre?
+Why does a siren drop when it has passed?|Pourquoi une sirène baisse-t-elle après son passage ?|¿Por qué baja el tono de una sirena cuando ha pasado?|Hvorfor falder en sirenes tone, når den er passeret?
+How does one know what the Sun is made of?|Comment sait-on de quoi est fait le Soleil ?|¿Cómo se sabe de qué está hecho el Sol?|Hvordan ved man, hvad Solen er lavet af?
+How does a molecule copy itself?|Comment une molécule se copie-t-elle ?|¿Cómo se copia una molécula?|Hvordan kopierer et molekyle sig selv?
+Why does the shape of a molecule matter?|Pourquoi la forme d’une molécule compte-t-elle ?|¿Por qué importa la forma de una molécula?|Hvorfor betyder et molekyles form noget?
+What does the noon shadow in two cities tell?|Que dit l’ombre de midi dans deux villes ?|¿Qué dice la sombra de mediodía en dos ciudades?|Hvad fortæller middagsskyggen i to byer?
+How does the sea floor keep a diary?|Comment le fond de la mer tient-il un journal ?|¿Cómo lleva un diario el fondo del mar?|Hvordan fører havbunden dagbog?
+How do four people lift a block of stone?|Comment quatre personnes lèvent-elles un bloc de pierre ?|¿Cómo levantan cuatro personas un bloque de piedra?|Hvordan løfter fire mennesker en stenblok?
+Why does a plain water clock go wrong?|Pourquoi une simple horloge à eau se trompe-t-elle ?|¿Por qué falla un reloj de agua sencillo?|Hvorfor går et enkelt vandur forkert?
+How does a machine carry the ten?|Comment une machine reporte-t-elle la dizaine ?|¿Cómo lleva una máquina la decena?|Hvordan overfører en maskine tieren?
+What way does the current take from the key to the lamp?|Quel chemin prend le courant de la touche à la lampe ?|¿Qué camino sigue la corriente de la tecla a la lámpara?|Hvilken vej tager strømmen fra tasten til lampen?
+How can switches calculate?|Comment des interrupteurs peuvent-ils calculer ?|¿Cómo pueden calcular unos interruptores?|Hvordan kan kontakter regne?
+With what did Hooke see the first cells?|Avec quoi Hooke vit-il les premières cellules ?|¿Con qué vio Hooke las primeras células?|Hvad så Hooke de første celler med?

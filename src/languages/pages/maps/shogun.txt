@@ -1,0 +1,2 @@
+# French, Spanish and Danish for src/maps/shogun.js: English|French|Spanish|Danish.
+All shoguns and their families|Tous les shoguns et leurs familles|Todos los sogunes y sus familias|Alle shoguner og deres slægter

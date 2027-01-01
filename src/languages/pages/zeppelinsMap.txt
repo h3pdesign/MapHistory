@@ -1,0 +1,7 @@
+# French, Spanish and Danish for src/zeppelinsMap.js: English|French|Spanish|Danish.
+Bases and sheds|Bases et hangars|Bases y hangares|Baser og haller
+Museums and traces|Musées et traces|Museos y huellas|Museer og spor
+Pioneers and the first airline|Pionniers et première compagnie|Pioneros y la primera aerolínea|Pionerer og det første selskab
+Airships at war|Dirigeables en guerre|Dirigibles en la guerra|Luftskibe i krig
+Ban and new start|Interdiction et nouveau départ|Prohibición y nuevo comienzo|Forbud og ny begyndelse
+The great journeys|Les grands voyages|Los grandes viajes|De store rejser

@@ -1,0 +1,35 @@
+# French, Spanish and Danish for src/historianProfile.js: English|French|Spanish|Danish.
+of history told|d’histoire racontée|de historia contada|fortalt historie
+all {}|tous les {}|los {}|alle {}
+none of {}|aucun des {}|ninguno de {}|ingen af {}
+books are left|livres conservés|libros conservados|bøger bevaret
+passage on the map|passage sur la carte|pasaje en el mapa|tekststed på kortet
+passages on the map|passages sur la carte|pasajes en el mapa|tekststeder på kortet
+{} from his lifetime|dont {} de son vivant|{} de su propia época|{} fra hans levetid
+later writer here used him|auteur postérieur d’ici s’est servi de lui|autor posterior de aquí lo usó|senere forfatter her brugte ham
+later writers here used him|auteurs postérieurs d’ici se sont servis de lui|autores posteriores de aquí lo usaron|senere forfattere her brugte ham
+Traveller|Voyageur|Viajero|Rejsende
+his journey is on the map|son voyage est sur la carte|su viaje está en el mapa|hans rejse er på kortet
+1 CE|1 apr. J.-C.|1 d. C.|1 e.Kr.
+All of it falls in his own lifetime.|Tout se passe de son vivant.|Todo ocurre durante su vida.|Det hele falder i hans egen levetid.
+All of it lies before his birth, the last of it {} years.|Tout est antérieur à sa naissance, le dernier fait de {} ans.|Todo es anterior a su nacimiento, lo último por {} años.|Det hele ligger før hans fødsel, det sidste {} år før.
+Less than one percent of these years falls in his own lifetime.|Moins d’un pour cent de ces années tombe de son vivant.|Menos del uno por ciento de estos años cae en su vida.|Mindre end en procent af disse år falder i hans levetid.
+About {} % of these years fall in his own lifetime.|Environ {} % de ces années tombent de son vivant.|Cerca del {} % de estos años cae en su vida.|Omkring {} % af disse år falder i hans levetid.
+The years he tells of|Les années qu’il raconte|Los años que cuenta|De år, han fortæller om
+Years told|Années racontées|Años contados|Fortalte år
+His life, often only roughly known|Sa vie, souvent connue à grands traits|Su vida, a menudo solo conocida a grandes rasgos|Hans liv, ofte kun kendt i grove træk
+Event with a passage|Événement avec un passage|Suceso con pasaje|Begivenhed med tekststed
+In his lifetime|De son vivant|Durante su vida|I hans levetid
+{} of {} books are left|{} livres sur {} sont conservés|Se conservan {} de {} libros|{} af {} bøger er bevaret
+Read in English|Lire en anglais|Leer en inglés|Læs på engelsk
+Each scroll is one book. The pale ones are lost, or only fragments and excerpts are left. The strong ones survive whole or in large part.|Chaque rouleau est un livre. Les pâles sont perdus, ou il n’en reste que fragments et extraits. Les foncés sont conservés en entier ou en grande partie.|Cada rollo es un libro. Los pálidos se perdieron, o solo quedan fragmentos y extractos. Los fuertes se conservan enteros o en gran parte.|Hver rulle er en bog. De blege er tabt, eller kun brudstykker og uddrag er bevaret. De stærke findes hele eller for en stor del.
+All journeys on one map|Tous les voyages sur une carte|Todos los viajes en un mapa|Alle rejser på ét kort
+Map of the journey|Carte du voyage|Mapa del viaje|Kort over rejsen
+How the knowledge was handed on|Comment le savoir fut transmis|Cómo se transmitió el saber|Hvordan viden blev givet videre
+He used or continued|Il utilisa ou continua|Usó o continuó a|Han brugte eller fortsatte
+Nobody of those shown here is known.|On ne connaît personne parmi ceux montrés ici.|No se conoce a nadie de los mostrados aquí.|Ingen af dem, der vises her, kendes.
+Used by|Utilisé par|Usado por|Brugt af
+From the life|De sa vie|De su vida|Fra hans liv
+Events with a passage ({})|Événements avec un passage ({})|Sucesos con pasaje ({})|Begivenheder med tekststed ({})
+Show fewer|En montrer moins|Mostrar menos|Vis færre
+This happened in his lifetime. It does not mean that he saw it himself.|Cela eut lieu de son vivant. Cela ne veut pas dire qu’il le vit lui-même.|Ocurrió durante su vida. Eso no significa que lo viera él mismo.|Det skete i hans levetid. Det betyder ikke, at han selv så det.

@@ -1,0 +1,35 @@
+# French, Spanish and Danish for src/castlePlans.js: English|French|Spanish|Danish.
+Castle of the Dukes of Brittany|Château des ducs de Bretagne|Castillo de los duques de Bretaña|Hertugerne af Bretagnes slot
+Schleissheim Palaces|Châteaux de Schleissheim|Palacios de Schleissheim|Schleissheims slotte
+Nuremberg Castle|Château de Nuremberg|Castillo de Núremberg|Borgen i Nürnberg
+Albrechtsburg, Meissen|Albrechtsburg, Meissen|Albrechtsburg, Meissen|Albrechtsburg i Meissen
+Weissenstein Palace, Pommersfelden|Château de Weissenstein, Pommersfelden|Palacio de Weissenstein, Pommersfelden|Weissenstein Slot, Pommersfelden
+Burg Castle on the Wupper|Château de Burg sur la Wupper|Castillo de Burg junto al Wupper|Schloss Burg ved Wupper
+Oybin Castle and Monastery|Château et monastère d’Oybin|Castillo y monasterio de Oybin|Borg og kloster på Oybin
+Stein of Rheinfelden|Stein de Rheinfelden|Stein de Rheinfelden|Stein i Rheinfelden
+Hochburg near Emmendingen|Hochburg près d’Emmendingen|Hochburg junto a Emmendingen|Hochburg ved Emmendingen
+Limburg near Sasbach|Limburg près de Sasbach|Limburg junto a Sasbach|Limburg ved Sasbach
+Electoral Palace, Mainz|Palais électoral de Mayence|Palacio Electoral de Maguncia|Kurfyrsteslottet i Mainz
+Eltville Castle|Château d’Eltville|Castillo de Eltville|Borgen i Eltville
+Mouse Tower|Tour aux Souris|Torre de los Ratones|Musetårnet
+Electoral Castle, Boppard|Château électoral de Boppard|Castillo Electoral de Boppard|Kurfyrsteborgen i Boppard
+Electoral Palace, Koblenz|Palais électoral de Coblence|Palacio Electoral de Coblenza|Kurfyrsteslottet i Koblenz
+Electoral Palace, Bonn|Palais électoral de Bonn|Palacio Electoral de Bonn|Kurfyrsteslottet i Bonn
+Palace of Fontainebleau|Château de Fontainebleau|Palacio de Fontainebleau|Fontainebleau Slot
+Palace of the Popes, Avignon|Palais des papes, Avignon|Palacio de los Papas, Aviñón|Pavepaladset i Avignon
+Palace of Compiègne|Château de Compiègne|Palacio de Compiègne|Compiègne Slot
+Castle of Coca|Château de Coca|Castillo de Coca|Borgen i Coca
+Royal Palace of Olite|Palais royal d’Olite|Palacio Real de Olite|Kongepaladset i Olite
+Royal Palace of Aranjuez|Palais royal d’Aranjuez|Palacio Real de Aranjuez|Kongepaladset i Aranjuez
+Castle of the Moors, Sintra|Château des Maures, Sintra|Castillo de los Moros, Sintra|Maurernes borg, Sintra
+Queluz Palace|Palais de Queluz|Palacio de Queluz|Queluz Slot
+Royal Palace of Caserta|Palais royal de Caserte|Palacio Real de Caserta|Kongepaladset i Caserta
+Palace of Venaria|Palais de Venaria|Palacio de Venaria|Paladset i Venaria
+Predjama Castle|Château de Predjama|Castillo de Predjama|Predjamaborgen
+Špilberk Castle, Brno|Château du Špilberk, Brno|Castillo de Špilberk, Brno|Špilberkborgen, Brno
+Lemberk Castle|Château de Lemberk|Castillo de Lemberk|Lemberk Slot
+Sidon Sea Castle|Château de la mer, Sidon|Castillo del Mar, Sidón|Søborgen i Sidon
+Bodrum Castle|Château de Bodrum|Castillo de Bodrum|Borgen i Bodrum
+Palace of the Grand Master, Rhodes|Palais du grand maître, Rhodes|Palacio del Gran Maestre, Rodas|Stormesterens palads, Rhodos
+Terraces of the vineyard|Terrasses du vignoble|Terrazas del viñedo|Vinbjergets terrasser
+Palace of Charles V|Palais de Charles Quint|Palacio de Carlos V|Karl 5.s palads

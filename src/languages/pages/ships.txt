@@ -1,0 +1,22 @@
+# French, Spanish and Danish for src/ships.js: English|French|Spanish|Danish.
+Egyptian seagoing ship|Navire de mer égyptien|Barco de mar egipcio|Egyptisk havskib
+Phoenician ship|Navire phénicien|Barco fenicio|Fønikisk skib
+Roman merchant ship|Navire marchand romain|Barco mercante romano|Romersk handelsskib
+Sewn ship of the Indian Ocean|Navire cousu de l’océan Indien|Barco cosido del océano Índico|Syet skib fra Det Indiske Ocean
+Japanese coastal trader|Caboteur japonais|Cabotero japonés|Japansk kystfarer
+Treasure ship of Zheng He|Navire-trésor de Zheng He|Barco del tesoro de Zheng He|Zheng Hes skatteskib
+River boat of the Rus|Bateau fluvial des Rus’|Barco fluvial de los rus|Rusernes flodbåd
+Mediterranean merchant ship|Navire marchand méditerranéen|Barco mercante mediterráneo|Handelsskib fra Middelhavet
+Portuguese caravel with square sails|Caravelle portugaise à voiles carrées|Carabela portuguesa de velas cuadras|Portugisisk karavel med råsejl
+English ship of the 16th century|Navire anglais du XVIe siècle|Barco inglés del siglo XVI|Engelsk skib fra det 16. århundrede
+Dutch sailing ship|Voilier néerlandais|Velero neerlandés|Hollandsk sejlskib
+Dutch East Indiaman|Navire de la Compagnie néerlandaise des Indes|Barco de la Compañía Neerlandesa de las Indias|Hollandsk ostindiefarer
+Holstein ship on the Volga|Navire holsteinois sur la Volga|Barco de Holstein en el Volga|Holstensk skib på Volga
+French expedition ship|Navire d’expédition français|Barco de expedición francés|Fransk ekspeditionsskib
+French corvette|Corvette française|Corbeta francesa|Fransk korvet
+Sailing ship of the 18th century|Voilier du XVIIIe siècle|Velero del siglo XVIII|Sejlskib fra det 18. århundrede
+Steamship with sails|Vapeur à voiles|Vapor con velas|Dampskib med sejl
+Birchbark canoe|Canoë d’écorce de bouleau|Canoa de corteza de abedul|Birkebarkskano
+Whaleboat with sail|Baleinière à voile|Ballenera con vela|Hvalbåd med sejl
+Launch of the Bounty|Chaloupe de la Bounty|Lancha de la Bounty|Bountys barkasse
+Destroyer|Contre-torpilleur|Destructor|Destroyer

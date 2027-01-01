@@ -1,0 +1,11 @@
+# French, Spanish and Danish for src/modelTools.js: English|French|Spanish|Danish.
+Sound|Son|Sonido|Lyd
+Gallop|Galop|Galope|Galop
+Drop|Larguer|Soltar|Kast
+Under way|En route|En marcha|Undervejs
+. Recording: |. Enregistrement : |. Grabación: |. Optagelse: 
+. Recordings: |. Enregistrements : |. Grabaciones: |. Optagelser: 
+Found in part|Trouvé en partie|Hallado en parte|Fundet delvis
+What was found|Ce qui fut trouvé|Lo que se halló|Hvad der blev fundet
+Shoot|Tirer|Disparar|Skyd
+Attack|Attaquer|Atacar|Angrib

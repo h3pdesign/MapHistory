@@ -1,0 +1,6 @@
+# French, Spanish and Danish for src/waterlooData.js: English|French|Spanish|Danish.
+Reconnaissance|Reconnaissance|Reconocimiento|Rekognoscering
+Pressure on two fronts|Pression sur deux fronts|Presión en dos frentes|Pres på to fronter
+Guards at Hougoumont|Gardes à Hougoumont|Guardias en Hougoumont|Garden ved Hougoumont
+Nassau at Papelotte|Nassau à Papelotte|Nassau en Papelotte|Nassau ved Papelotte
+Lobau’s VI Corps|VIe corps de Lobau|VI Cuerpo de Lobau|Lobaus VI. korps

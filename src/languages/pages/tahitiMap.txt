@@ -1,0 +1,16 @@
+# French, Spanish and Danish for src/tahitiMap.js: English|French|Spanish|Danish.
+Early finds and settlements|Premières traces et premiers établissements|Hallazgos y asentamientos tempranos|Tidlige fund og bosættelser
+Kingdom, missions and churches|Royaume, missions et églises|Reino, misiones e iglesias|Kongerige, missioner og kirker
+Plantations and colony|Plantations et colonie|Plantaciones y colonia|Plantager og koloni
+Painters and writers|Peintres et écrivains|Pintores y escritores|Malere og forfattere
+World wars and bomb tests|Guerres mondiales et essais nucléaires|Guerras mundiales y pruebas nucleares|Verdenskrige og bombeprøver
+Museums and today|Musées et présent|Museos y hoy|Museer og i dag
+Settlers and marae|Premiers habitants et marae|Pobladores y marae|Bosættere og marae
+Missionaries and the Pōmare|Missionnaires et Pōmare|Misioneros y los Pōmare|Missionærer og Pōmare
+War and French rule|Guerre et domination française|Guerra y dominio francés|Krig og fransk styre
+Colony and world wars|Colonie et guerres mondiales|Colonia y guerras mundiales|Koloni og verdenskrige
+Bomb tests and autonomy|Essais nucléaires et autonomie|Pruebas nucleares y autonomía|Bombeprøver og selvstyre
+Matavai Bay|Baie de Matavai|Bahía de Matavai|Matavaibugten
+Tautira and Taiarapu|Tautira et Taiarapu|Tautira y Taiarapu|Tautira og Taiarapu
+Raiatea and Tahaʻa|Raiatea et Tahaʻa|Raiatea y Tahaʻa|Raiatea og Tahaʻa
+{} sites. More appear as you zoom in. Pale sites were no longer in use in the years shown. Churches without a known year show from 1850 on. The position of several marae that were taken down is approximate.|{} sites. D’autres apparaissent en zoomant. Les sites pâles n’étaient plus en usage dans les années montrées. Les églises sans année connue apparaissent dès 1850. La place de plusieurs marae démontés est approximative.|{} lugares. Aparecen más al acercar. Los pálidos ya no estaban en uso en los años mostrados. Las iglesias sin año conocido aparecen desde 1850. La posición de varios marae desmontados es aproximada.|{} steder. Flere dukker op, når du zoomer ind. Blege steder var ikke længere i brug i de viste år. Kirker uden kendt år vises fra 1850. Placeringen af flere nedrevne marae er omtrentlig.

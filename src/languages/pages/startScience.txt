@@ -1,0 +1,6 @@
+# French, Spanish and Danish for src/startScience.js: English|French|Spanish|Danish.
+Archimedes in the bath|Archimède au bain|Arquímedes en el baño|Archimedes i badet
+Plants of Botany Bay|Plantes de Botany Bay|Plantas de Botany Bay|Planter fra Botany Bay
+The arrow stork|La cigogne à la flèche|La cigüeña de la flecha|Pilestorken
+X-rays|Rayons X|Rayos X|Røntgenstråler
+A black hole|Un trou noir|Un agujero negro|Et sort hul

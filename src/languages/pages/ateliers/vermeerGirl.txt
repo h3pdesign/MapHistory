@@ -56,3 +56,4 @@ Weld|Gaude|Gualda|Vau
 Indigo|Indigo|Índigo|Indigo
 Cochineal red|Rouge de cochenille|Rojo de cochinilla|Cochenillerødt
 Black|Noir|Negro|Sort
+The Hague 1881|La Haye 1881|La Haya 1881|Haag 1881

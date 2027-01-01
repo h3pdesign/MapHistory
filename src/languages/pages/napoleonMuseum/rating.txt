@@ -1,0 +1,2 @@
+# French, Spanish and Danish for src/napoleonMuseum/rating.js: English|French|Spanish|Danish.
+outnumbered|en infériorité numérique|en inferioridad numérica|i undertal

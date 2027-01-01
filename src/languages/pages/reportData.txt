@@ -1,0 +1,10 @@
+# French, Spanish and Danish for src/reportData.js: English|French|Spanish|Danish.
+The date, name or number that is wrong|La date, le nom ou le nombre faux|La fecha, el nombre o el número equivocado|Den dato, det navn eller tal, der er forkert
+The border, place or route, and the year shown on the map|La frontière, le lieu ou le trajet, et l’année montrée sur la carte|La frontera, el lugar o la ruta, y el año mostrado en el mapa|Grænsen, stedet eller ruten og det år, kortet viser
+Picture or model|Image ou modèle|Imagen o modelo|Billede eller model
+What the picture or model shows wrongly|Ce que l’image ou le modèle montre de faux|Qué muestra mal la imagen o el modelo|Hvad billedet eller modellen viser forkert
+Text or translation|Texte ou traduction|Texto o traducción|Tekst eller oversættelse
+The words that are wrong|Les mots qui sont faux|Las palabras equivocadas|De ord, der er forkerte
+Does not work|Ne marche pas|No funciona|Virker ikke
+What you did and what happened then|Ce que vous avez fait et ce qui s’est passé ensuite|Qué hiciste y qué pasó entonces|Hvad du gjorde, og hvad der så skete
+What you noticed|Ce que vous avez remarqué|Qué has notado|Hvad du lagde mærke til

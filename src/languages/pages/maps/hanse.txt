@@ -1,0 +1,6 @@
+# French, Spanish and Danish for src/maps/hanse.js: English|French|Spanish|Danish.
+Holy Roman Empire|Saint-Empire romain germanique|Sacro Imperio Romano|Det Tysk-romerske Rige
+Kingdoms of Scandinavia|Royaumes de Scandinavie|Reinos de Escandinavia|Skandinaviens kongeriger
+Teutonic Order and Livonia|Ordre teutonique et Livonie|Orden Teutónica y Livonia|Den Tyske Orden og Livland
+Novgorod and Moscow|Novgorod et Moscou|Nóvgorod y Moscú|Novgorod og Moskva
+Poland and Lithuania|Pologne et Lituanie|Polonia y Lituania|Polen og Litauen

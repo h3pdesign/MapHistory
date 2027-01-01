@@ -932,3 +932,5 @@ Public domain|Domaine public|Dominio público|Offentligt eje
 The Great Sphinx|Le grand Sphinx|La Gran Esfinge|Den store sfinks
 The Roman Empire|L’Empire romain|El Imperio romano|Romerriget
 The Greek world|Le monde grec|El mundo griego|Den græske verden
+Compare with other civilisations|Comparer avec d’autres civilisations|Comparar con otras civilizaciones|Sammenlign med andre civilisationer
+Overview of the World Wars|Aperçu des guerres mondiales|Resumen de las guerras mundiales|Overblik over verdenskrigene

@@ -1,0 +1,14 @@
+# French, Spanish and Danish for src/aviationMap.js: English|French|Spanish|Danish.
+Airports|Aéroports|Aeropuertos|Lufthavne
+Harbours of flying boats|Ports d’hydravions|Puertos de hidroaviones|Flyvebådenes havne
+Balloons, kites and gliders|Ballons, cerfs-volants et planeurs|Globos, cometas y planeadores|Balloner, drager og svævefly
+Twelve seconds and what followed|Douze secondes et la suite|Doce segundos y lo que siguió|Tolv sekunder og hvad der fulgte
+Races, crowds and the first ticket|Courses, foules et premier billet|Carreras, multitudes y el primer billete|Væddeløb, folkemængder og den første billet
+Bombers become airliners|Des bombardiers deviennent avions de ligne|Bombarderos convertidos en aviones de línea|Bombefly bliver rutefly
+Lines over deserts and mountains|Lignes au-dessus des déserts et des montagnes|Líneas sobre desiertos y montañas|Ruter over ørkener og bjerge
+Smooth metal and flying boats|Métal lisse et hydravions|Metal liso e hidroaviones|Glat metal og flyvebåde
+Way to India|Route des Indes|Camino a la India|Vejen til Indien
+South-east Asia and Australia|Asie du Sud-Est et Australie|Sudeste Asiático y Australia|Sydøstasien og Australien
+Aircraft as models|Avions en modèles|Aviones como modelos|Fly som modeller
+Pioneers and records|Pionniers et records|Pioneros y récords|Pionerer og rekorder
+{} places. The card of a place leads to its aircraft, makers and airlines. Lines join their stops. The course in between is approximate, and stops changed from year to year.|{} lieux. La fiche d’un lieu mène à ses avions, constructeurs et compagnies. Les lignes relient leurs escales. Le tracé entre elles est approximatif, et les escales changeaient d’année en année.|{} lugares. La ficha de un lugar lleva a sus aviones, fabricantes y aerolíneas. Las líneas unen sus escalas. El trayecto entre ellas es aproximado, y las escalas cambiaban cada año.|{} steder. Et steds kort fører til dets fly, producenter og selskaber. Ruterne forbinder deres stop. Forløbet imellem er omtrentligt, og stoppene skiftede fra år til år.

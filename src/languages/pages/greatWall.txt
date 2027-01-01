@@ -1,0 +1,12 @@
+# French, Spanish and Danish for src/greatWall.js: English|French|Spanish|Danish.
+Northern dynasties and Sui|Dynasties du Nord et Sui|Dinastías del Norte y Sui|De nordlige dynastier og Sui
+Song, Western Xia and Jin|Song, Xia occidentaux et Jin|Song, Xia Occidental y Jin|Song, Vestlige Xia og Jin
+Gap between remains, course assumed|Lacune entre vestiges, tracé supposé|Hueco entre restos, trazado supuesto|Hul mellem rester, forløb antaget
+Course known only roughly, drawn from place names|Tracé connu à grands traits, dessiné d’après des noms de lieux|Trazado conocido solo a grandes rasgos, dibujado por nombres de lugares|Forløb kun groft kendt, tegnet efter stednavne
+Fort or enclosure at the wall|Fort ou enceinte contre le mur|Fuerte o recinto junto al muro|Fort eller indhegning ved muren
+Beacon with smoke by day and fire by night|Tour à signaux, fumée le jour et feu la nuit|Torre de señales, humo de día y fuego de noche|Signaltårn med røg om dagen og ild om natten
+Post for guards, weapons and stores on the wall|Poste pour gardes, armes et réserves sur le mur|Puesto para guardias, armas y víveres en el muro|Post for vagter, våben og forråd på muren
+Older wall, in ruins|Mur plus ancien, en ruine|Muro más antiguo, en ruinas|Ældre mur, i ruiner
+Gap between remains|Lacune entre vestiges|Hueco entre restos|Hul mellem rester
+Course only roughly known|Tracé connu à grands traits|Trazado conocido a grandes rasgos|Forløb kun groft kendt
+Pass or fort|Passe ou fort|Paso o fuerte|Pas eller fort

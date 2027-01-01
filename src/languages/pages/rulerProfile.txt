@@ -1,0 +1,51 @@
+# French, Spanish and Danish for src/rulerProfile.js: English|French|Spanish|Danish.
+about 1 year|environ 1 an|cerca de 1 año|omkring 1 år
+ months| mois| meses| måneder
+under a year|moins d’un an|menos de un año|under et år
+{} of them as shogun|dont {} comme shogun|{} de ellos como sogún|{} af dem som shogun
+{}{} longest of {}|{1}e sur {3} par la durée|{1}.º de {3} por duración|nr. {1} af {3} efter varighed
+years old at the start|ans au début|años al empezar|år ved begyndelsen
+ m km²| M km²| M km²| mio. km²
+Empire at the end|Empire à la fin|Imperio al final|Riget til sidst
+ % since the start| % depuis le début| % desde el inicio| % siden begyndelsen
+as large as at the start|aussi grand qu’au début|tan grande como al inicio|lige så stort som ved begyndelsen
+how it ended|comment cela finit|cómo terminó|sådan sluttede det
+like {} of {}|comme {} sur {}|como {} de {}|som {} af {}
+Divine|Divinisé|Divinizado|Guddommelig
+Condemned|Condamné|Condenado|Fordømt
+Contested|Contesté|Discutido|Omstridt
+memory after death|mémoire après la mort|memoria tras la muerte|eftermæle
+divine and condemned|divinisé et condamné|divinizado y condenado|guddommelig og fordømt
+of|sur|de|af
+The mean of the marks, weighted as chosen: {} of 100.|Moyenne des notes, pondérées comme choisi : {} sur 100.|Media de las notas, ponderada como se eligió: {} de 100.|Gennemsnit af karaktererne, vægtet som valgt: {} af 100.
+points|points|puntos|point
+After {} years {} % of the distance to the middle (50) counts.|Après {} ans, {} % de la distance au milieu (50) comptent.|Después de {} años cuenta el {} % de la distancia al centro (50).|Efter {} år tæller {} % af afstanden til midten (50).
+Result {}, give or take {}, because the sources are {}.|Résultat {}, à {} près, car les sources sont {}.|Resultado {}, con un margen de {}, porque las fuentes son {}.|Resultat {}, plus eller minus {}, fordi kilderne er {}.
+The marks are our own judgement after ancient writers and modern reference works, no measurement. Ancient writers were mostly senators and often took sides.|Les notes sont notre propre jugement d’après auteurs antiques et ouvrages modernes, non une mesure. Les auteurs antiques étaient surtout des sénateurs et prenaient souvent parti.|Las notas son nuestro propio juicio según autores antiguos y obras modernas, no una medición. Los autores antiguos eran en su mayoría senadores y a menudo tomaban partido.|Karaktererne er vores egen vurdering efter antikke forfattere og moderne opslagsværker, ingen måling. De antikke forfattere var mest senatorer og tog ofte parti.
+The marks are our own judgement after works of reference, no measurement.|Les notes sont notre propre jugement d’après des ouvrages de référence, non une mesure.|Las notas son nuestro propio juicio según obras de consulta, no una medición.|Karaktererne er vores egen vurdering efter opslagsværker, ingen måling.
+To read on: |Pour en lire plus : |Para leer más: |Læs videre: 
+Place {} of|Place {} sur|Puesto {} de|Plads {} af
+Marks from 0 to 10, our own judgement and no measurement. |Notes de 0 à 10, notre propre jugement et non une mesure. |Notas de 0 a 10, nuestro propio juicio y no una medición. |Karakterer fra 0 til 10, vores egen vurdering og ingen måling. 
+How popular?|Quelle popularité ?|¿Cuán popular?|Hvor populær?
+Our own judgement from general knowledge, no survey or measurement.|Notre propre jugement d’après la culture générale, ni enquête ni mesure.|Nuestro propio juicio por conocimiento general, ni encuesta ni medición.|Vores egen vurdering ud fra almen viden, ingen undersøgelse eller måling.
+Battles and campaigns|Batailles et campagnes|Batallas y campañas|Slag og felttog
+in person|en personne|en persona|personligt
+through others|par d’autres|por medio de otros|gennem andre
+The best known ones, not all. Those with a pin name their source on the map. The choice, the other results and who commanded are our own judgement.|Les plus connues, non toutes. Celles avec une épingle nomment leur source sur la carte. Le choix, les autres résultats et qui commanda sont notre propre jugement.|Las más conocidas, no todas. Las que llevan alfiler nombran su fuente en el mapa. La selección, los demás resultados y quién mandó son nuestro propio juicio.|De bedst kendte, ikke alle. De med en nål nævner kilden på kortet. Udvalget, de andre resultater og hvem der havde kommandoen, er vores egen vurdering.
+comes to power|arrive au pouvoir|llega al poder|kommer til magten
+loses power|perd le pouvoir|pierde el poder|mister magten
+died|mort|murió|død
+Life and office|Vie et charge|Vida y cargo|Liv og embede
+Life and rule|Vie et règne|Vida y reinado|Liv og regering
+The bars are the years as consul.|Les barres sont les années comme consul.|Las barras son los años como cónsul.|Bjælkerne er årene som konsul.
+{} % of this life was spent in power.|{} % de cette vie se passa au pouvoir.|El {} % de esta vida transcurrió en el poder.|{} % af dette liv gik med at have magten.
+Less than one percent of this life was spent in power.|Moins d’un pour cent de cette vie se passa au pouvoir.|Menos del uno por ciento de esta vida transcurrió en el poder.|Mindre end en procent af dette liv gik med at have magten.
+The light line marks the years as shogun.|La ligne claire marque les années comme shogun.|La línea clara marca los años como sogún.|Den lyse linje viser årene som shogun.
+The dots are battles.|Les points sont des batailles.|Los puntos son batallas.|Prikkerne er slag.
+Battles won (of those listed)|Batailles gagnées (parmi celles listées)|Batallas ganadas (de las listadas)|Vundne slag (af de nævnte)
+Nobody|Personne|Nadie|Ingen
+his |lien : |parentesco: |hans 
+in between|entre les deux|en medio|imellem
+Shogun {} in the line|Shogun n° {}|Sogún n.º {}|Shogun nr. {}
+After|Après|Después|Efter
+No rating. The marks stand for the best known {} consuls only, because too little is known of most others.|Pas de note. Les notes existent pour les {} consuls les plus connus seulement, car on sait trop peu de la plupart des autres.|Sin nota. Solo hay notas de los {} cónsules más conocidos, porque de casi todos los demás se sabe muy poco.|Ingen vurdering. Karakterer gives kun til de {} bedst kendte konsuler, for om de fleste andre vides for lidt.

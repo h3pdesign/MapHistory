@@ -1,0 +1,9 @@
+# French, Spanish and Danish for src/maps/seleucids.js: English|French|Spanish|Danish.
+Ptolemies|Ptolémées|Ptolomeos|Ptolemæerne
+Rome and its provinces|Rome et ses provinces|Roma y sus provincias|Rom og dets provinser
+Antiochus I and II|Antiochos Ier et II|Antíoco I y II|Antiochos 1. og 2.
+Seleucus II and III|Séleucos II et III|Seleuco II y III|Seleukos 2. og 3.
+Antiochus III, the Great|Antiochos III le Grand|Antíoco III el Grande|Antiochos 3. den Store
+Demetrius I to Antiochus VII|De Démétrios Ier à Antiochos VII|De Demetrio I a Antíoco VII|Demetrios 1. til Antiochos 7.
+Rival kings|Rois rivaux|Reyes rivales|Rivaliserende konger
+Tigranes and Pompey|Tigrane et Pompée|Tigranes y Pompeyo|Tigranes og Pompejus

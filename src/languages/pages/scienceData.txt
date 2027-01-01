@@ -1,0 +1,13 @@
+# French, Spanish and Danish for src/scienceData.js: English|French|Spanish|Danish.
+Journeys of the explorers|Voyages des explorateurs|Viajes de los exploradores|Opdagernes rejser
+German inventors and doctors|Inventeurs et médecins allemands|Inventores y médicos alemanes|Tyske opfindere og læger
+Map of Greece|Carte de la Grèce|Mapa de Grecia|Kort over Grækenland
+Map of the Roman Empire|Carte de l’Empire romain|Mapa del Imperio romano|Kort over Romerriget
+Map of Egypt|Carte de l’Égypte|Mapa de Egipto|Kort over Egypten
+Map of Mesopotamia|Carte de la Mésopotamie|Mapa de Mesopotamia|Kort over Mesopotamien
+Map of Persia|Carte de la Perse|Mapa de Persia|Kort over Persien
+Map of India|Carte de l’Inde|Mapa de la India|Kort over Indien
+Map of ancient China|Carte de la Chine ancienne|Mapa de la antigua China|Kort over det gamle Kina
+Map of modern China|Carte de la Chine moderne|Mapa de la China moderna|Kort over det moderne Kina
+Map of the caliphates|Carte des califats|Mapa de los califatos|Kort over kalifaterne
+Map of the Maya|Carte des Mayas|Mapa de los mayas|Kort over mayaerne

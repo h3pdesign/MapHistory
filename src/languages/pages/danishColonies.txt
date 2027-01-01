@@ -1,0 +1,19 @@
+# French, Spanish and Danish for src/danishColonies.js: English|French|Spanish|Danish.
+Danish forts|Forts danois|Fuertes daneses|Danske forter
+Towns and public buildings|Villes et bâtiments publics|Ciudades y edificios públicos|Byer og offentlige bygninger
+Plantations and mills|Plantations et moulins|Plantaciones y molinos|Plantager og møller
+Slavery, revolts and freedom|Esclavage, révoltes et liberté|Esclavitud, revueltas y libertad|Slaveri, oprør og frihed
+Missions and churches|Missions et églises|Misiones e iglesias|Missioner og kirker
+Trading posts and harbours|Comptoirs et ports|Factorías y puertos|Handelsstationer og havne
+Colonies in Greenland, nature|Colonies du Groenland, nature|Colonias de Groenlandia, naturaleza|Kolonier i Grønland, natur
+Wars and wrecks|Guerres et épaves|Guerras y naufragios|Krige og vrag
+Names of the estates|Noms des domaines|Nombres de las haciendas|Plantagernes navne
+East India Company and Tranquebar|Compagnie des Indes orientales et Tranquebar|Compañía de las Indias Orientales y Tranquebar|Ostindisk Kompagni og Trankebar
+Greenland, St John, St Croix|Groenland, Saint-Jean, Sainte-Croix|Groenlandia, Saint John, Saint Croix|Grønland, Sankt Jan, Sankt Croix
+Sugar, tea and the slave trade|Sucre, thé et traite négrière|Azúcar, té y trata de esclavos|Sukker, te og slavehandel
+Freedom and the sale of forts|Liberté et vente des forts|Libertad y venta de los fuertes|Frihed og salget af forterne
+The last years in the Caribbean|Les dernières années aux Caraïbes|Los últimos años en el Caribe|De sidste år i Caribien
+Greenland and what remains|Le Groenland et ce qui reste|Groenlandia y lo que queda|Grønland og hvad der er tilbage
+Forts of the Gold Coast|Forts de la Côte de l’Or|Fuertes de la Costa de Oro|Guldkystens forter
+Towns of Greenland|Villes du Groenland|Ciudades de Groenlandia|Grønlands byer
+{} sites. More appear as you zoom in. Pale sites were no longer in use in the years shown. Shores, heights, roads and houses are those of today, pale in years before {}.|{} sites. D’autres apparaissent en zoomant. Les sites pâles n’étaient plus en usage dans les années montrées. Rivages, hauteurs, routes et maisons sont les actuels, pâles avant {}.|{} lugares. Aparecen más al acercar. Los pálidos ya no estaban en uso en los años mostrados. Costas, alturas, caminos y casas son los de hoy, pálidos antes de {}.|{} steder. Flere dukker op, når du zoomer ind. Blege steder var ikke længere i brug i de viste år. Kyster, højder, veje og huse er nutidens, blege i årene før {}.

@@ -1,0 +1,6 @@
+# French, Spanish and Danish for src/modelList.js: English|French|Spanish|Danish.
+Airship of the first airline|Dirigeable de la première compagnie aérienne|Dirigible de la primera aerolínea|Luftskib fra det første flyselskab
+Airship of the First World War|Dirigeable de la Première Guerre mondiale|Dirigible de la Primera Guerra Mundial|Luftskib fra Første Verdenskrig
+Airship across the oceans|Dirigeable au-dessus des océans|Dirigible sobre los océanos|Luftskib over havene
+Airship of another builder|Dirigeable d’un autre constructeur|Dirigible de otro constructor|En anden bygmesters luftskib
+Airship of today|Dirigeable d’aujourd’hui|Dirigible de hoy|Nutidens luftskib

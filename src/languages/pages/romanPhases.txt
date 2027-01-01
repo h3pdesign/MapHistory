@@ -1,0 +1,7 @@
+# French, Spanish and Danish for src/romanPhases.js: English|French|Spanish|Danish.
+Phases|Phases|Fases|Faser
+Territory in |Territoire en |Territorio en |Område i 
+Gained in these years|Gagné dans ces années|Ganado en estos años|Vundet i disse år
+Pale: allied or client states.|Pâle : États alliés ou clients.|Pálido: estados aliados o clientes.|Bleg: allierede eller klientstater.
+Colours: dioceses, the groups of provinces.|Couleurs : diocèses, groupes de provinces.|Colores: diócesis, grupos de provincias.|Farver: diøceser, grupper af provinser.
+Dashed: held only for a time.|Tirets : tenu un temps seulement.|Discontinua: en su poder solo un tiempo.|Stiplet: kun holdt en tid.

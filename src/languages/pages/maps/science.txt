@@ -1,0 +1,3 @@
+# French, Spanish and Danish for src/maps/science.js: English|French|Spanish|Danish.
+1800 BCE–today · Science and discoveries|1800 av. J.-C.–aujourd’hui · Sciences et découvertes|1800 a. C.–hoy · Ciencia y descubrimientos|1800 f.Kr.–i dag · Videnskab og opdagelser
+Discoveries at a glance|Les découvertes en bref|Los descubrimientos de un vistazo|Opdagelser i overblik

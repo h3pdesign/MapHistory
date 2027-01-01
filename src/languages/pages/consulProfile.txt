@@ -1,0 +1,21 @@
+# French, Spanish and Danish for src/consulProfile.js: English|French|Spanish|Danish.
+Consul for the {}{} time|Consul pour la {1}e fois|Cónsul por {1}.ª vez|Konsul for {1}. gang
+, with |, avec |, con |, sammen med 
+Career|Carrière|Carrera|Karriere
+The filled points are the years as consul. Lines with a pin name their source on the map.|Les points pleins sont les années comme consul. Les lignes avec une épingle nomment leur source sur la carte.|Los puntos llenos son los años como cónsul. Las líneas con alfiler nombran su fuente en el mapa.|De fyldte prikker er årene som konsul. Linjer med en nål nævner kilden på kortet.
+Where it happened|Où cela s’est passé|Dónde ocurrió|Hvor det skete
+{} consuls with the family name of the {} are listed here, the first in {}, the last in {}. Not all of them were related.|{} consuls du nom de famille des {} figurent ici, le premier en {}, le dernier en {}. Tous n’étaient pas parents.|Aquí figuran {} cónsules con el apellido de los {}, el primero en {}, el último en {}. No todos eran parientes.|Her står {} konsuler med slægtsnavnet {}, den første i {}, den sidste i {}. Ikke alle var i slægt.
+Relatives who were consuls|Parents qui furent consuls|Parientes que fueron cónsules|Slægtninge, der var konsuler
+The family|La famille|La familia|Slægten
+No consuls|Aucun consul|Sin cónsules|Ingen konsuler
+From year to year|D’année en année|De año en año|Fra år til år
+What happened in these years|Ce qui se passa ces années-là|Qué pasó en estos años|Hvad der skete i disse år
+What happened in that year|Ce qui se passa cette année-là|Qué pasó en ese año|Hvad der skete det år
+Events of the Roman world on the map. A hollow point is an event of the nearest years, where the year itself has none. They need not have to do with this consul.|Événements du monde romain sur la carte. Un point creux est un événement des années les plus proches, quand l’année même n’en a pas. Ils n’ont pas forcément de lien avec ce consul.|Sucesos del mundo romano en el mapa. Un punto hueco es un suceso de los años más cercanos, cuando el año mismo no tiene ninguno. No tienen por qué ver con este cónsul.|Begivenheder i den romerske verden på kortet. En hul prik er en begivenhed fra de nærmeste år, hvor året selv ingen har. De behøver ikke have med denne konsul at gøre.
+years old as consul|ans au premier consulat|años al ser cónsul|år som konsul
+the first time|la première fois|la primera vez|første gang
+over {} years|sur {} ans|en {} años|over {} år
+Year |An |Año |År 
+since the founding of Rome|depuis la fondation de Rome|desde la fundación de Roma|siden Roms grundlæggelse
+as the Romans counted|comme comptaient les Romains|como contaban los romanos|som romerne talte
+consuls of the {}|consuls des {}|cónsules de los {}|konsuler af slægten {}

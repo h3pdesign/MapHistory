@@ -1,0 +1,5 @@
+# French, Spanish and Danish for src/maps/leonardo.js: English|French|Spanish|Danish.
+Milan under the Sforza|Milan sous les Sforza|Milán bajo los Sforza|Milano under Sforza
+Aragon, from 1516 Spain|Aragon, dès 1516 Espagne|Aragón, desde 1516 España|Aragonien, fra 1516 Spanien
+Places: ● Leonardo lived or worked here at this time|Lieux : ● Léonard y vivait ou travaillait alors|Lugares: ● Leonardo vivía o trabajaba aquí entonces|Steder: ● Leonardo boede eller arbejdede her på denne tid
+His machines to try, in the museum of inventions|Ses machines à essayer, au musée des inventions|Sus máquinas para probar, en el museo de inventos|Hans maskiner til at prøve i opfindelsernes museum

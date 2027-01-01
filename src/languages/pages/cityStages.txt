@@ -1,0 +1,7 @@
+# French, Spanish and Danish for src/cityStages.js: English|French|Spanish|Danish.
+and {} more|et {} de plus|y {} más|og {} flere
+The city is now called |La ville s’appelle désormais |La ciudad se llama ahora |Byen hedder nu 
+In the first year|La première année|En el primer año|I det første år
+The first settlement. The plan names none of its parts yet.|Le premier établissement. Le plan n’en nomme encore aucune partie.|El primer asentamiento. El plano aún no nombra ninguna parte.|Den første bebyggelse. Planen nævner endnu ingen af dens dele.
+The built-up area changes.|La zone bâtie change.|Cambia la zona edificada.|Det bebyggede område ændrer sig.
+Changes to parts without a name.|Changements de parties sans nom.|Cambios en partes sin nombre.|Ændringer i dele uden navn.

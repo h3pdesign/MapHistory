@@ -1,0 +1,20 @@
+# French, Spanish and Danish for src/report.js: English|French|Spanish|Danish.
+optional|facultatif|opcional|valgfrit
+What is it about?|De quoi s’agit-il ?|¿De qué se trata?|Hvad drejer det sig om?
+Event, place, ship, picture …|Événement, lieu, navire, image …|Suceso, lugar, barco, imagen …|Begivenhed, sted, skib, billede …
+What is wrong?|Qu’est-ce qui est faux ?|¿Qué está mal?|Hvad er forkert?
+What would be right?|Qu’est-ce qui serait juste ?|¿Qué sería lo correcto?|Hvad ville være rigtigt?
+Where can it be checked?|Où peut-on le vérifier ?|¿Dónde se puede comprobar?|Hvor kan det kontrolleres?
+Link or title of a book|Lien ou titre d’un livre|Enlace o título de un libro|Link eller bogtitel
+Kind of error|Genre d’erreur|Tipo de error|Slags fejl
+The name of your browser and the size of its window are added.|Le nom de votre navigateur et la taille de sa fenêtre sont ajoutés.|Se añaden el nombre de tu navegador y el tamaño de su ventana.|Navnet på din browser og vinduets størrelse tilføjes.
+Page: |Page : |Página: |Side: 
+Continue on GitHub|Continuer sur GitHub|Seguir en GitHub|Fortsæt på GitHub
+GitHub opens with your text filled in. You send it there with a free account. Reports are public, so leave out personal details.|GitHub s’ouvre avec votre texte déjà saisi. Vous l’y envoyez avec un compte gratuit. Les signalements sont publics : n’indiquez pas de données personnelles.|GitHub se abre con tu texto ya escrito. Lo envías allí con una cuenta gratuita. Los avisos son públicos, así que no pongas datos personales.|GitHub åbner med din tekst udfyldt. Du sender den der med en gratis konto. Fejlmeldinger er offentlige, så udelad personlige oplysninger.
+Please fill in this field.|Veuillez remplir ce champ.|Rellena este campo.|Udfyld dette felt.
+Thank you for your report|Merci pour votre signalement|Gracias por tu aviso|Tak for din fejlmelding
+It is complete once you have sent it on the GitHub page that has just opened. |Il est complet une fois envoyé sur la page GitHub qui vient de s’ouvrir. |Estará completo cuando lo envíes en la página de GitHub que se acaba de abrir. |Den er færdig, når du har sendt den på GitHub-siden, der lige er åbnet. 
+Open that page again|Rouvrir cette page|Volver a abrir esa página|Åbn siden igen
+Reports are read once a month and checked against sources with the help of Claude, an AI. GitHub sends you a message when the error is confirmed and when it is corrected.|Les signalements sont lus une fois par mois et vérifiés d’après des sources avec l’aide de Claude, une IA. GitHub vous écrit quand l’erreur est confirmée et quand elle est corrigée.|Los avisos se leen una vez al mes y se comprueban con fuentes con la ayuda de Claude, una IA. GitHub te avisa cuando se confirma el error y cuando se corrige.|Fejlmeldinger læses en gang om måneden og kontrolleres mod kilder med hjælp fra Claude, en AI. GitHub sender dig besked, når fejlen er bekræftet, og når den er rettet.
+See all reports|Voir tous les signalements|Ver todos los avisos|Se alle fejlmeldinger
+A wrong date, a border in the wrong place, a picture that shows something else, or a page that does not work: tell us what you found.|Une date fausse, une frontière mal placée, une image qui montre autre chose, ou une page qui ne marche pas : dites-nous ce que vous avez trouvé.|Una fecha equivocada, una frontera en mal lugar, una imagen que muestra otra cosa o una página que no funciona: cuéntanos qué has encontrado.|En forkert dato, en grænse det forkerte sted, et billede, der viser noget andet, eller en side, der ikke virker: Fortæl os, hvad du har fundet.

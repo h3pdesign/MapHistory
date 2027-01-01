@@ -1,0 +1,15 @@
+# French, Spanish and Danish for src/polarMap.js: English|French|Spanish|Danish.
+Greenland and the Inuit|Le Groenland et les Inuits|Groenlandia y los inuit|Grønland og inuit
+Towards the North Pole|Vers le pôle Nord|Hacia el polo norte|Mod Nordpolen
+Aircraft and drifting ice|Avions et glace à la dérive|Aviones y hielo a la deriva|Fly og drivende is
+Around the ice|Autour de la glace|Alrededor del hielo|Rundt om isen
+First winters|Premiers hivernages|Primeros inviernos|Første vintre
+Towards the South Pole|Vers le pôle Sud|Hacia el polo sur|Mod Sydpolen
+Aircraft and crossings|Avions et traversées|Aviones y travesías|Fly og overfarter
+Magnetic pole |Pôle magnétique |Polo magnético |Magnetisk pol 
+Research station|Station de recherche|Estación de investigación|Forskningsstation
+Whaling, hut|Chasse à la baleine, cabane|Caza de ballenas, cabaña|Hvalfangst, hytte
+Magnetic pole|Pôle magnétique|Polo magnético|Magnetisk pol
+Territorial claim|Revendication territoriale|Reclamación territorial|Territorialkrav
+Sea ice: median edge 1981–2010, dashed in March, solid in September. Earlier ice reached farther.|Glace de mer : bord médian 1981–2010, tirets en mars, plein en septembre. La glace allait jadis plus loin.|Hielo marino: borde mediano 1981–2010, discontinuo en marzo, continuo en septiembre. Antes el hielo llegaba más lejos.|Havis: mediankant 1981–2010, stiplet i marts, fuld linje i september. Tidligere nåede isen længere ud.
+Sea ice: median edge 1981–2010, dashed in September, solid in March. The claims are frozen by the Antarctic Treaty.|Glace de mer : bord médian 1981–2010, tirets en septembre, plein en mars. Le traité sur l’Antarctique gèle les revendications.|Hielo marino: borde mediano 1981–2010, discontinuo en septiembre, continuo en marzo. El Tratado Antártico congela las reclamaciones.|Havis: mediankant 1981–2010, stiplet i september, fuld linje i marts. Kravene er fastfrosset af Antarktistraktaten.

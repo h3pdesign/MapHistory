@@ -1,0 +1,51 @@
+# French, Spanish and Danish for src/motors.js: English|French|Spanish|Danish.
+Paraffin motor|Moteur à pétrole lampant|Motor de queroseno|Petroleumsmotor
+Steam engine with paddle wheels|Machine à vapeur à roues à aubes|Máquina de vapor con ruedas de paletas|Dampmaskine med skovlhjul
+Steam engine and screw|Machine à vapeur et hélice|Máquina de vapor y hélice|Dampmaskine og skrue
+Steam engines with pistons|Machines à vapeur à pistons|Máquinas de vapor de pistones|Dampmaskiner med stempler
+Steam engines and a turbine|Machines à vapeur et une turbine|Máquinas de vapor y una turbina|Dampmaskiner og en turbine
+Steam turbines|Turbines à vapeur|Turbinas de vapor|Dampturbiner
+Steam turbines with electric drive|Turbines à vapeur à transmission électrique|Turbinas de vapor con transmisión eléctrica|Dampturbiner med elektrisk drift
+Reactor and steam turbines|Réacteur et turbines à vapeur|Reactor y turbinas de vapor|Reaktor og dampturbiner
+Kind of engine not known, heard as a steam engine|Genre de machine inconnu, entendu comme une machine à vapeur|Tipo de motor desconocido, suena como máquina de vapor|Motortype ukendt, høres som dampmaskine
+507th and 508th Parachute Infantry|507e et 508e régiments d’infanterie parachutiste|507.º y 508.º de infantería paracaidista|507. og 508. faldskærmsinfanteri
+five blocks|en cinq blocs|en cinco bloques|i fem blokke
+in triangles|en triangle|en triángulo|i trekant
+{} cylinder{}{}|{} cylindre{}{}|{} cilindro{}{}|{1} cyl.{3}
+diesel|diesel|diésel|diesel
+electric drive|transmission électrique|transmisión eléctrica|elektrisk drift
+gas turbine|turbine à gaz|turbina de gas|gasturbine
+rocket engine|moteur-fusée|motor cohete|raketmotor
+pulse jet|pulsoréacteur|pulsorreactor|pulsjet
+ramjets|statoréacteurs|estatorreactores|ramjetmotorer
+ramjet|statoréacteur|estatorreactor|ramjetmotor
+jet engines|réacteurs|motores a reacción|jetmotorer
+jet engine|réacteur|motor a reacción|jetmotor
+Steam, {}{} beats to a turn of the wheels|Vapeur, {}{} coups par tour de roue|Vapor, {}{} golpes por vuelta de rueda|Damp, {}{} slag pr. hjulomdrejning
+Running step|Pas de course|Paso ligero|Løb
+Marching|Marche|Marcha|March
+about {} steps a minute|environ {} pas par minute|unos {} pasos por minuto|omkring {} skridt i minuttet
+drum|tambour|tambor|tromme
+pipe|fifre|pífano|fløjte
+Horses at a gallop, with iron shoes|Chevaux au galop, ferrés|Caballos al galope, con herraduras|Heste i galop, med hestesko
+Horses at a gallop, without shoes|Chevaux au galop, non ferrés|Caballos al galope, sin herraduras|Heste i galop, uden hestesko
+Electric motor under water|Moteur électrique sous l’eau|Motor eléctrico bajo el agua|Elmotor under vandet
+Engine driven by compressed air, under water|Moteur à air comprimé, sous l’eau|Motor de aire comprimido, bajo el agua|Trykluftmotor, under vandet
+Engine driven by heated gas, under water|Moteur à gaz chauffé, sous l’eau|Motor de gas calentado, bajo el agua|Motor med opvarmet gas, under vandet
+Heard from about 260 m aside|Entendu à environ 260 m de côté|Se oye a unos 260 m de lado|Hørt fra omkring 260 m til siden
+Heard from afar|Entendu de loin|Se oye de lejos|Hørt langt fra
+Heard close by|Entendu de près|Se oye de cerca|Hørt tæt på
+Heard near the goal|Entendu près du but|Se oye cerca del blanco|Hørt nær målet
+Heard near the start|Entendu près du départ|Se oye cerca de la salida|Hørt nær starten
+The engine falls silent before the dive|Le moteur se tait avant le piqué|El motor calla antes de la caída|Motoren tier før styrtet
+Faster than sound: it strikes before it is heard|Plus rapide que le son : il frappe avant qu’on l’entende|Más rápido que el sonido: golpea antes de oírse|Hurtigere end lyden: Den rammer, før den høres
+Oars|Rames|Remos|Årer
+, a piper gives the beat|, un joueur de flûte donne la cadence|, un flautista marca el ritmo|, en fløjtespiller slår takten
+, a whistle gives the beat|, un sifflet donne la cadence|, un silbato marca el ritmo|, en fløjte giver takten
+, a drum gives the beat|, un tambour donne la cadence|, un tambor marca el ritmo|, en tromme giver takten
+Wind in sails and ropes|Vent dans les voiles et les cordages|Viento en velas y cabos|Vind i sejl og tovværk
+Wind on cloth, no engine|Vent sur la toile, sans moteur|Viento en la tela, sin motor|Vind på dugen, ingen motor
+Screw turned by hand, water along the hull|Hélice tournée à la main, eau le long de la coque|Hélice girada a mano, agua a lo largo del casco|Skrue drejet med hånden, vand langs skroget
+Electric motors under water|Moteurs électriques sous l’eau|Motores eléctricos bajo el agua|Elmotorer under vandet
+Water along the hull|Eau le long de la coque|Agua a lo largo del casco|Vand langs skroget
+two engines with |deux mécanismes à |dos mecanismos con |to maskiner med 

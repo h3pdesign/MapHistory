@@ -1,0 +1,3 @@
+# French, Spanish and Danish for src/slaveTradeMuseum/charts.js: English|French|Spanish|Danish.
+about|environ|cerca de|omkring
+estimate|estimation|estimación|skøn

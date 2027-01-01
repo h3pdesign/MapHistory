@@ -1,0 +1,13 @@
+# French, Spanish and Danish for src/observatory/quadrant.js: English|French|Spanish|Danish.
+Betelgeuse|Bételgeuse|Betelgeuse|Betelgeuse
+Arcturus|Arcturus|Arturo|Arcturus
+Vega|Véga|Vega|Vega
+Height on the arc|Hauteur sur l’arc|Altura en el arco|Højde på buen
+Declination of the star|Déclinaison de l’étoile|Declinación de la estrella|Stjernens deklination
+Through the sight|À travers la pinnule|Por la mira|Gennem sigtet
+{} will cross the wall. Slide the sight until the star runs between the two lines, and catch it on the upright one.|{} va passer le mur. Glissez la pinnule pour que l’étoile coure entre les deux lignes, et saisissez-la sur la verticale.|{} cruzará el muro. Desliza la mira hasta que la estrella corra entre las dos líneas y atrápala en la vertical.|{} vil krydse muren. Skyd sigtet, til stjernen løber mellem de to linjer, og fang den på den lodrette.
+Slide the sight|Glisser la pinnule|Deslizar la mira|Skyd sigtet
+Another star|Une autre étoile|Otra estrella|En anden stjerne
+Now! {} at {}. One man watched the star, one called out the time, one wrote. Tycho’s numbers were right to about one minute of arc, the best before the telescope.|Maintenant ! {} à {}. Un homme suivait l’étoile, un criait l’heure, un écrivait. Les nombres de Tycho étaient justes à une minute d’arc près, les meilleurs avant la lunette.|¡Ahora! {} a {}. Uno miraba la estrella, otro cantaba la hora, otro escribía. Los números de Tycho acertaban con cerca de un minuto de arco, los mejores antes del telescopio.|Nu! {} ved {}. Én mand så stjernen, én råbte tiden, én skrev. Tychos tal passede på omkring ét bueminut, de bedste før kikkerten.
+Too low by {}. A star that stands higher needs the sight farther down on the arc. It will come again.|Trop bas de {}. Une étoile plus haute veut la pinnule plus bas sur l’arc. Elle reviendra.|Demasiado bajo por {}. Una estrella más alta necesita la mira más abajo en el arco. Volverá.|For lavt med {}. En stjerne, der står højere, kræver sigtet længere nede på buen. Den kommer igen.
+Too high by {}. It will come again.|Trop haut de {}. Elle reviendra.|Demasiado alto por {}. Volverá.|For højt med {}. Den kommer igen.

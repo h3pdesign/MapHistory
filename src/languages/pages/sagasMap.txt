@@ -1,0 +1,21 @@
+# French, Spanish and Danish for src/sagasMap.js: English|French|Spanish|Danish.
+Heroes and dragons|Héros et dragons|Héroes y dragones|Helte og drager
+Ragnar and his sons|Ragnar et ses fils|Ragnar y sus hijos|Regnar og hans sønner
+Kings and Jomsvikings|Rois et Jomsvikings|Reyes y jomsvikingos|Konger og jomsvikinger
+Sagas of Icelanders|Sagas des Islandais|Sagas de los islandeses|Islændingesagaer
+Greenland and Vinland|Groenland et Vinland|Groenlandia y Vinlandia|Grønland og Vinland
+Orkney and the Faroes|Orcades et Féroé|Orcadas y Feroe|Orkney og Færøerne
+Sigurd in pictures|Sigurd en images|Sigurd en imágenes|Sigurd i billeder
+Writers and manuscripts|Auteurs et manuscrits|Autores y manuscritos|Forfattere og håndskrifter
+Völsungs, Goths and Huns|Völsungar, Goths et Huns|Volsungos, godos y hunos|Vølsunger, gotere og hunnere
+Kings of Uppsala and Lejre|Rois d’Uppsala et de Lejre|Reyes de Upsala y Lejre|Konger i Uppsala og Lejre
+Egil and the first Icelanders|Egil et les premiers Islandais|Egil y los primeros islandeses|Egil og de første islændinge
+Jomsvikings and Olaf Tryggvason|Jomsvikings et Olaf Tryggvason|Jomsvikingos y Olaf Tryggvason|Jomsvikinger og Olav Tryggvason
+Njál, Grettir and Vinland|Njáll, Grettir et Vinland|Njál, Grettir y Vinlandia|Njal, Grette og Vinland
+Earls of Orkney|Jarls des Orcades|Jarls de las Orcadas|Orkneys jarler
+How the sagas came to us|Comment les sagas nous sont parvenues|Cómo nos llegaron las sagas|Hvordan sagaerne nåede os
+Snæfellsnes and Laxdæla|Snæfellsnes et Laxdæla|Snæfellsnes y Laxdæla|Snæfellsnes og Laxdæla
+Rhine and Burgundians|Rhin et Burgondes|Rin y burgundios|Rhinen og burgunderne
+Denmark and Uppsala|Danemark et Uppsala|Dinamarca y Upsala|Danmark og Uppsala
+Faroes|Féroé|Islas Feroe|Færøerne
+{} places. The sagas were written in the 13th and 14th centuries, long after the events. Farms and lands are mostly real, dates and dragons are not. Places of the heroic sagas are guesses, as each card says. Routes run freely between the places that a saga names.|{} lieux. Les sagas furent écrites aux XIIIe et XIVe siècles, longtemps après les faits. Fermes et pays sont le plus souvent réels, dates et dragons non. Les lieux des sagas héroïques sont des suppositions, comme le dit chaque fiche. Les trajets courent librement entre les lieux que nomme une saga.|{} lugares. Las sagas se escribieron en los siglos XIII y XIV, mucho después de los hechos. Granjas y tierras suelen ser reales, fechas y dragones no. Los lugares de las sagas heroicas son suposiciones, como dice cada ficha. Las rutas van libremente entre los lugares que nombra una saga.|{} steder. Sagaerne blev skrevet i det 13. og 14. århundrede, længe efter begivenhederne. Gårde og lande er mest virkelige, årstal og drager er ikke. Heltesagaernes steder er gæt, som hvert kort siger. Ruterne løber frit mellem de steder, en saga nævner.

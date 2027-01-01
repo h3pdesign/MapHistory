@@ -1,0 +1,6 @@
+# French, Spanish and Danish for src/franceMap.js: English|French|Spanish|Danish.
+Occupied by France|Occupé par la France|Ocupado por Francia|Besat af Frankrig
+Borders in |Frontières en |Fronteras en |Grænser i 
+Borders in|Frontières en|Fronteras en|Grænser i
+Great Fear 1789|Grande Peur 1789|Gran Miedo 1789|Den Store Frygt 1789
+Great Fear, shown in 1789:|Grande Peur, montrée en 1789 :|Gran Miedo, mostrado en 1789:|Den Store Frygt, vist i 1789:

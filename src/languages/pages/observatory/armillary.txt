@@ -1,0 +1,16 @@
+# French, Spanish and Danish for src/observatory/armillary.js: English|French|Spanish|Danish.
+Vega|Véga|Vega|Vega
+Altair|Altaïr|Altair|Altair
+Arcturus|Arcturus|Arturo|Arcturus
+Pole Star|Étoile polaire|Estrella Polar|Nordstjernen
+Declination, from the equator of the sky|Déclinaison, depuis l’équateur du ciel|Declinación, desde el ecuador del cielo|Deklination, fra himlens ækvator
+Hour angle, from the south|Angle horaire, depuis le sud|Ángulo horario, desde el sur|Timevinkel, fra syd
+Through the sights|À travers les pinnules|Por las miras|Gennem sigtet
+{} is below the horizon here. Choose another star or a place farther south.|{} est sous l’horizon ici. Choisissez une autre étoile ou un lieu plus au sud.|{} está aquí bajo el horizonte. Elige otra estrella o un lugar más al sur.|{} er under horisonten her. Vælg en anden stjerne eller et sted længere mod syd.
+{} stands in the sights: declination {}. This number stays the same all night and in every town. That is how a catalogue of stars is made.|{} est dans la visée : déclinaison {}. Ce nombre reste le même toute la nuit et dans toute ville. Ainsi fait-on un catalogue d’étoiles.|{} está en la mira: declinación {}. Este número es el mismo toda la noche y en toda ciudad. Así se hace un catálogo de estrellas.|{} står i sigtet: deklination {}. Tallet er det samme hele natten og i enhver by. Sådan laver man et stjernekatalog.
+Look for {}: {}, {}.|Cherchez {} : {}, {}.|Busca {}: {}, {}.|Led efter {}: {}, {}.
+Beijing 40°|Pékin 40°|Pekín 40°|Beijing 40°
+Turn the rings|Tourner les anneaux|Girar los anillos|Drej ringene
+Raise the sights|Lever la visée|Subir la mira|Løft sigtet
+Another star|Une autre étoile|Otra estrella|En anden stjerne
+Show me|Montrez-moi|Muéstramelo|Vis mig det

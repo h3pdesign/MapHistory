@@ -1,0 +1,4 @@
+# French, Spanish and Danish for src/renaissanceMap.js: English|French|Spanish|Danish.
+Centre of art|Centre d’art|Centro de arte|Kunstcentrum
+University|Université|Universidad|Universitet
+Trade and banking|Commerce et banque|Comercio y banca|Handel og bank

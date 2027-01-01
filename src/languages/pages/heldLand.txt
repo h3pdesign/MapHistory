@@ -1,0 +1,3 @@
+# French, Spanish and Danish for src/heldLand.js: English|French|Spanish|Danish.
+Who held the land|Qui tenait le pays|Quién tenía el territorio|Hvem der holdt landet
+Paler: occupied land. Dark lines: fronts.|Plus pâle : pays occupé. Lignes sombres : fronts.|Más pálido: tierra ocupada. Líneas oscuras: frentes.|Blegere: besat land. Mørke linjer: fronter.

@@ -1,0 +1,6 @@
+# French, Spanish and Danish for src/peasantsMap.js: English|French|Spanish|Danish.
+Joined or began the rising|Rejoignit ou lança le soulèvement|Se unió o empezó el levantamiento|Sluttede sig til eller begyndte oprøret
+Castle or monastery taken or sacked|Château ou monastère pris ou pillé|Castillo o monasterio tomado o saqueado|Borg eller kloster indtaget eller plyndret
+Battle or massacre|Bataille ou massacre|Batalla o matanza|Slag eller massakre
+Assembly or treaty|Assemblée ou traité|Asamblea o tratado|Forsamling eller traktat
+Areas of the rising, approximate|Régions du soulèvement, approximatives|Zonas del levantamiento, aproximadas|Oprørets områder, omtrentlige

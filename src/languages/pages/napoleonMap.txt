@@ -1,0 +1,2 @@
+# French, Spanish and Danish for src/napoleonMap.js: English|French|Spanish|Danish.
+CONFEDERATION OF THE RHINE|CONFÉDÉRATION DU RHIN|CONFEDERACIÓN DEL RIN|RHINFORBUNDET

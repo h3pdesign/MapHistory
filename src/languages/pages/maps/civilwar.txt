@@ -1,0 +1,4 @@
+# French, Spanish and Danish for src/maps/civilwar.js: English|French|Spanish|Danish.
+Union states|États de l’Union|Estados de la Unión|Unionens stater
+Slave states in the Union|États esclavagistes de l’Union|Estados esclavistas de la Unión|Slavestater i Unionen
+Confederate states|États confédérés|Estados Confederados|Konfødererede stater

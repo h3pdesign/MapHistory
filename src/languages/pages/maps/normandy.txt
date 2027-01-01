@@ -1,0 +1,6 @@
+# French, Spanish and Danish for src/maps/normandy.js: English|French|Spanish|Danish.
+Other lands of its dukes|Autres terres de ses ducs|Otras tierras de sus duques|Hertugernes andre lande
+Lands of the house of Anjou|Terres de la maison d’Anjou|Tierras de la casa de Anjou|Huset Anjous lande
+Franks and crown of France|Francs et couronne de France|Francos y corona de Francia|Frankere og Frankrigs krone
+Anglo-Saxon England|Angleterre anglo-saxonne|Inglaterra anglosajona|Angelsaksisk England
+Places: red ● seat of the dukes · ■ castle · ✚ abbey · dark red ● Viking camp · ○ town or battlefield|Lieux : rouge ● siège des ducs · ■ château · ✚ abbaye · rouge foncé ● camp viking · ○ ville ou champ de bataille|Lugares: rojo ● sede de los duques · ■ castillo · ✚ abadía · rojo oscuro ● campamento vikingo · ○ ciudad o campo de batalla|Steder: rød ● hertugernes sæde · ■ borg · ✚ abbedi · mørkerød ● vikingelejr · ○ by eller slagmark

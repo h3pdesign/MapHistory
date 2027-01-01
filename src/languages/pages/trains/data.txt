@@ -1,0 +1,2 @@
+# French, Spanish and Danish for src/trains/data.js: English|French|Spanish|Danish.
+hp|ch|CV|hk

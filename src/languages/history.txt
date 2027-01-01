@@ -297,3 +297,39 @@ Two world wars|Deux guerres mondiales|Dos guerras mundiales|To verdenskrige
 A divided and connected world|Un monde divisé et relié|Un mundo dividido y conectado|En delt og forbundet verden
 People have lived on every inhabited continent for thousands of years. This view shows all themes at once, from the first farmers to today. Move the timeline to see what happens in different parts of the world at the same time.|Depuis des millénaires, des humains vivent sur tous les continents habités. Cette vue montre tous les thèmes à la fois, des premiers paysans à nos jours. Déplacez la chronologie pour voir ce qui se passe au même moment dans différentes parties du monde.|Desde hace milenios viven personas en todos los continentes habitados. Esta vista muestra todos los temas a la vez, desde los primeros agricultores hasta hoy. Mueve la cronología para ver qué ocurre al mismo tiempo en distintas partes del mundo.|Mennesker har levet på alle beboede kontinenter i tusinder af år. Denne visning viser alle temaer på én gang, fra de første bønder til i dag. Flyt tidslinjen for at se, hvad der sker samtidig i forskellige dele af verden.
 Rome rules the lands around the Mediterranean, and the Han rule China. Parthians, Persians and Kushans lie between them. Silk, pepper and new religions travel over land and sea.|Rome domine les pays autour de la Méditerranée, les Han la Chine. Entre eux se trouvent Parthes, Perses et Kouchans. Soie, poivre et nouvelles religions voyagent par terre et par mer.|Roma domina las tierras del Mediterráneo y los Han, China. Entre ellos están partos, persas y kushán. Seda, pimienta y nuevas religiones viajan por tierra y por mar.|Rom hersker over landene omkring Middelhavet, og Han over Kina. Imellem dem ligger parthere, persere og kushaner. Silke, peber og nye religioner rejser over land og hav.
+# Maps and the timeline
+End the audio guide|Terminer l’audioguide|Terminar la audioguía|Afslut audioguiden
+This is how I read the stories and museums aloud.|Voici comment je lis à voix haute les récits et les musées.|Así leo en voz alta los relatos y los museos.|Sådan læser jeg historierne og museerne højt.
+Follow the curve of the hull. The rounded sides helped the ice lift the ship.|Suivez la courbe de la coque. Ses flancs ronds aidaient la glace à soulever le navire.|Sigue la curva del casco. Sus costados redondos ayudaban al hielo a levantar el barco.|Følg skrogets kurve. De runde sider hjalp isen med at løfte skibet.
+The polar drift|La dérive polaire|La deriva polar|Isdriften
+Trace the drift of Fram from 1893 to 1896.|Suivez la dérive du Fram de 1893 à 1896.|Sigue la deriva del Fram de 1893 a 1896.|Følg Frams drift fra 1893 til 1896.
+Compare the shape of another Norwegian polar vessel.|Comparez la forme d’un autre navire polaire norvégien.|Compara la forma de otro barco polar noruego.|Sammenlign formen på et andet norsk polarskib.
+What did the curved sides of Fram help her do?|À quoi servaient les flancs courbes du Fram ?|¿Para qué servían los costados curvos del Fram?|Hvad hjalp Frams runde sider med?
+Rise under ice pressure|À s’élever sous la pression de la glace|Subir bajo la presión del hielo|At stige under isens tryk
+Dive below the ice|À plonger sous la glace|Sumergirse bajo el hielo|At dykke under isen
+Carry a larger sail|À porter une plus grande voile|Llevar una vela mayor|At føre et større sejl
+Watch how escaping steam turns the sphere.|Voyez la vapeur qui s’échappe faire tourner la sphère.|Mira cómo el vapor que escapa gira la esfera.|Se, hvordan den udstrømmende damp drejer kuglen.
+Look for the bellows and compare the engine with its drawing.|Cherchez le soufflet et comparez la machine à son dessin.|Busca el fuelle y compara la máquina con su dibujo.|Find blæsebælgen, og sammenlign maskinen med tegningen.
+Inspect the cylinder and the flywheel.|Examinez le cylindre et le volant.|Mira el cilindro y el volante.|Se på cylinderen og svinghjulet.
+Which machine used jets of steam to turn a sphere?|Quelle machine faisait tourner une sphère par des jets de vapeur ?|¿Qué máquina giraba una esfera con chorros de vapor?|Hvilken maskine brugte dampstråler til at dreje en kugle?
+Find the two forward turrets, then the staggered aircraft catapults at the stern.|Trouvez les deux tourelles avant, puis les catapultes d’avions décalées à la poupe.|Busca las dos torres de proa y luego las catapultas de aviones escalonadas en la popa.|Find de to forreste tårne og så de forskudte flykatapulter agter.
+Examine the radar and the anti-aircraft mounts of the completed ship.|Examinez le radar et les affûts antiaériens du navire achevé.|Examina el radar y los montajes antiaéreos del barco terminado.|Se på radaren og luftværnet på det færdige skib.
+Compare the batteries|Comparez les batteries|Compara las baterías|Sammenlign batterierne
+Select the 380 mm guns. Compare their position and number.|Choisissez les canons de 380 mm. Comparez leur place et leur nombre.|Elige los cañones de 380 mm. Compara su posición y número.|Vælg 380 mm-kanonerne. Sammenlign placering og antal.
+Where are the main batteries on both ships?|Où sont les batteries principales des deux navires ?|¿Dónde están las baterías principales de ambos barcos?|Hvor sidder hovedbatterierne på de to skibe?
+At the stern|À la poupe|En la popa|Agter
+Forward of the bridge|En avant de la passerelle|Delante del puente|Foran broen
+Aligned RGB image for GIS · white outside map|Image RVB calée pour SIG · blanc hors de la carte|Imagen RGB alineada para SIG · blanco fuera del mapa|Tilpasset RGB-billede til GIS · hvidt uden for kortet
+Region boundary, pins and completed measurement|Limite de la région, épingles et mesure terminée|Límite de la región, alfileres y medición terminada|Regionens grænse, nåle og færdig måling
+Import the boundary, pins and measurement into My Maps|Importer limite, épingles et mesure dans My Maps|Importar límite, alfileres y medición a My Maps|Importér grænse, nåle og måling til My Maps
+Historic image draped on Google Earth terrain|Image ancienne drapée sur le relief de Google Earth|Imagen histórica sobre el relieve de Google Earth|Historisk billede lagt over Google Earths terræn
+Music · |Musique · |Música · |Musik · 
+See the fleets on that day|Voir les flottes ce jour-là|Ver las flotas en ese día|Se flåderne den dag
+American War of Independence, 1778–83|Guerre d’indépendance américaine, 1778–1783|Guerra de Independencia de EE. UU., 1778–1783|Den amerikanske uafhængighedskrig, 1778–83
+To the Nile, 1798|Vers le Nil, 1798|Al Nilo, 1798|Til Nilen, 1798
+To Tsushima, 1904–05|Vers Tsushima, 1904–1905|A Tsushima, 1904–1905|Til Tsushima, 1904–05
+Spee’s squadron and the Emden, 1914|L’escadre de Spee et l’Emden, 1914|La escuadra de Spee y el Emden, 1914|Spees eskadre og Emden, 1914
+Carriers in the Pacific, 1941–42|Porte-avions dans le Pacifique, 1941–1942|Portaaviones en el Pacífico, 1941–1942|Hangarskibe i Stillehavet, 1941–42
+Follow the hunt|Suivre la chasse|Seguir la caza|Følg jagten
+Follow the night|Suivre la nuit|Seguir la noche|Følg natten
+Follow the march|Suivre la marche|Seguir la marcha|Følg marchen

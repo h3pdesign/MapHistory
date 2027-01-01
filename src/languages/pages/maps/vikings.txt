@@ -1,0 +1,5 @@
+# French, Spanish and Danish for src/maps/vikings.js: English|French|Spanish|Danish.
+Danes|Danois|Daneses|Danere
+Svear and Götar, Sweden|Svear et Götar, Suède|Svear y götar, Suecia|Svear og götar, Sverige
+Norse lands overseas|Terres nordiques d’outre-mer|Tierras nórdicas de ultramar|Nordboernes lande oversøs
+Places: ● trading town · ring: ring fort · ship: ship grave · stone: rune stone · mound: assembly (thing) · house: farm or hall · ■ fort or camp · ◆ hoard · ✚ monastery or church|Lieux : ● ville marchande · anneau : fort circulaire · navire : tombe à navire · pierre : pierre runique · tertre : assemblée (thing) · maison : ferme ou halle · ■ fort ou camp · ◆ trésor · ✚ monastère ou église|Lugares: ● ciudad comercial · anillo: fuerte circular · barco: tumba con barco · piedra: piedra rúnica · túmulo: asamblea (thing) · casa: granja o sala · ■ fuerte o campamento · ◆ tesoro · ✚ monasterio o iglesia|Steder: ● handelsby · ring: ringborg · skib: skibsgrav · sten: runesten · høj: ting · hus: gård eller hal · ■ borg eller lejr · ◆ skattefund · ✚ kloster eller kirke

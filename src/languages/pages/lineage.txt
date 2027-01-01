@@ -1,0 +1,16 @@
+# French, Spanish and Danish for src/lineage.js: English|French|Spanish|Danish.
+Search a name|Chercher un nom|Buscar un nombre|Søg et navn
+Office|Charge|Cargo|Embede
+All offices|Toutes les charges|Todos los cargos|Alle embeder
+Nobody found.|Personne n’a été trouvé.|No se encontró a nadie.|Ingen fundet.
+adopted|adopté|adoptado|adopteret
+ of them ruled| d’entre eux régnèrent| de ellos gobernaron| af dem regerede
+Without a known relative among them|Sans parent connu parmi eux|Sin pariente conocido entre ellos|Uden kendt slægtning blandt dem
+Father|Père|Padre|Far
+Mother|Mère|Madre|Mor
+Adopted by|Adopté par|Adoptado por|Adopteret af
+Partners|Conjoints|Parejas|Partnere
+Partner|Conjoint|Pareja|Partner
+Adopted|Adoptés|Adoptados|Adopterede
+No portrait of this person has been found that is certain and free to use.|Aucun portrait sûr et libre de cette personne n’a été trouvé.|No se ha encontrado un retrato seguro y libre de esta persona.|Der er ikke fundet et portræt af denne person, som er sikkert og frit at bruge.
+Events on the map|Événements sur la carte|Sucesos en el mapa|Begivenheder på kortet

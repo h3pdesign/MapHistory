@@ -1,0 +1,22 @@
+# French, Spanish and Danish for src/rapanuiMap.js: English|French|Spanish|Danish.
+Moai that stand again|Moaï de nouveau debout|Moáis de nuevo en pie|Moai, der står igen
+Quarries|Carrières|Canteras|Stenbrud
+Cult of the birdman|Culte de l’homme-oiseau|Culto del hombre pájaro|Fuglemandskulten
+Villages and houses|Villages et maisons|Aldeas y casas|Landsbyer og huse
+Caves and rock carvings|Grottes et gravures rupestres|Cuevas y grabados rupestres|Huler og helleristninger
+Fresh water|Eau douce|Agua dulce|Ferskvand
+Volcanoes and islets|Volcans et îlots|Volcanes e islotes|Vulkaner og småøer
+Possible rock gardens|Possibles jardins de pierres|Posibles jardines de piedra|Mulige stenhaver
+Roads of the statues|Chemins des statues|Caminos de las estatuas|Statuernes veje
+Roads and houses of today|Routes et maisons actuelles|Caminos y casas de hoy|Nutidens veje og huse
+First settlers|Premiers habitants|Primeros pobladores|De første bosættere
+Age of the moai|Temps des moaï|Era de los moáis|Moaiernes tid
+Time of the birdman|Temps de l’homme-oiseau|Tiempo del hombre pájaro|Fuglemandens tid
+European ships|Navires européens|Barcos europeos|Europæiske skibe
+Raids and missionaries|Rafles et missionnaires|Incursiones y misioneros|Togter og missionærer
+Chile and the sheep ranch|Le Chili et l’élevage de moutons|Chile y la hacienda ovejera|Chile og fårefarmen
+Hanga Roa and Tahai|Hanga Roa et Tahai|Hanga Roa y Tahai|Hanga Roa og Tahai
+Orongo and Rano Kau|Orongo et Rano Kau|Orongo y Rano Kau|Orongo og Rano Kau
+North coast|Côte nord|Costa norte|Nordkysten
+South coast|Côte sud|Costa sur|Sydkysten
+{} sites, among them more than 650 single moai. More appear as you zoom in. The course of the statue roads between the fallen moai is approximate. The gardens come from satellite pictures and probably cover too much: a newer count by the same researchers finds only 0.76 square kilometres.|{} sites, dont plus de 650 moaï isolés. D’autres apparaissent en zoomant. Le tracé des chemins des statues entre les moaï tombés est approximatif. Les jardins viennent d’images satellites et couvrent sans doute trop : un compte plus récent des mêmes chercheurs ne trouve que 0,76 kilomètre carré.|{} lugares, entre ellos más de 650 moáis sueltos. Aparecen más al acercar. El trazado de los caminos entre los moáis caídos es aproximado. Los jardines vienen de imágenes de satélite y quizá abarcan demasiado: un recuento más nuevo de los mismos investigadores halla solo 0,76 kilómetros cuadrados.|{} steder, blandt dem over 650 enkelte moai. Flere dukker op, når du zoomer ind. Statuevejenes forløb mellem de faldne moai er omtrentligt. Haverne kommer fra satellitbilleder og dækker nok for meget: En nyere optælling af de samme forskere finder kun 0,76 kvadratkilometer.

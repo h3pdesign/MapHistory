@@ -1,0 +1,29 @@
+# French, Spanish and Danish for src/tradeMap.js: English|French|Spanish|Danish.
+Ports and markets|Ports et marchés|Puertos y mercados|Havne og markeder
+Canals and straits|Canaux et détroits|Canales y estrechos|Kanaler og stræder
+Where goods came from|D’où venaient les marchandises|De dónde venían las mercancías|Hvor varerne kom fra
+Memory of the slave trade|Mémoire de la traite négrière|Memoria de la trata de esclavos|Minde om slavehandelen
+Ships found with their cargo|Navires trouvés avec leur cargaison|Barcos hallados con su carga|Skibe fundet med deres last
+Incense, silk and pepper|Encens, soie et poivre|Incienso, seda y pimienta|Røgelse, silke og peber
+Dhows, junks and cogs|Boutres, jonques et cogues|Dhows, juncos y cocas|Dhower, junker og kogger
+The oceans are joined|Les océans se rejoignent|Los océanos se unen|Havene forbindes
+Companies, sugar and slavery|Compagnies, sucre et esclavage|Compañías, azúcar y esclavitud|Kompagnier, sukker og slaveri
+Clippers and cotton|Clippers et coton|Clíperes y algodón|Klippere og bomuld
+Steam and canals|Vapeur et canaux|Vapor y canales|Damp og kanaler
+Tankers and the first containers|Pétroliers et premiers conteneurs|Petroleros y los primeros contenedores|Tankskibe og de første containere
+The world in a box|Le monde en boîte|El mundo en una caja|Verden i en kasse
+Silk Roads|Routes de la soie|Rutas de la Seda|Silkevejene
+North Sea and Baltic|Mer du Nord et Baltique|Mar del Norte y Báltico|Nordsøen og Østersøen
+Caribbean and Panama|Caraïbes et Panama|Caribe y Panamá|Caribien og Panama
+Gulf of Guinea|Golfe de Guinée|Golfo de Guinea|Guineabugten
+Red Sea and Gulf|Mer Rouge et Golfe|Mar Rojo y el Golfo|Det Røde Hav og Golfen
+Malacca and China|Malacca et Chine|Malaca y China|Malakka og Kina
+Wreck of Giens|Épave de Giens|Pecio de Giens|Vraget ved Giens
+Average Roman ship|Navire romain moyen|Barco romano medio|Gennemsnitligt romersk skib
+Cog of Elbing|Cogue d’Elbing|Coca de Elbing|Koggen fra Elbing
+Ariel, tea alone|Ariel, thé seulement|Ariel, solo té|Ariel, kun te
+Largest of 1972|Le plus grand de 1972|El mayor de 1972|Den største i 1972
+{} places. Colours of routes tell what was carried. Courses at sea join the ports by the usual winds and are approximate, except where a card names a ship.|{} lieux. Les couleurs des routes disent ce qu’on transportait. Les trajets en mer relient les ports selon les vents habituels et sont approximatifs, sauf là où une fiche nomme un navire.|{} lugares. Los colores de las rutas dicen qué se llevaba. Los trayectos por mar unen los puertos según los vientos habituales y son aproximados, salvo donde una ficha nombra un barco.|{} steder. Ruternes farver viser, hvad der blev fragtet. Sejlruterne forbinder havnene efter de sædvanlige vinde og er omtrentlige, undtagen hvor et kort nævner et skib.
+Merchant ships as models|Navires marchands en modèles|Barcos mercantes como modelos|Handelsskibe som modeller
+What one ship carries|Ce que porte un navire|Lo que lleva un barco|Hvad ét skib bærer
+Tonnes, then standard containers (TEU). The bars grow by powers of ten, otherwise the early ships could not be seen.|Tonnes, puis conteneurs standard (EVP). Les barres croissent par puissances de dix, sinon on ne verrait pas les premiers navires.|Toneladas, luego contenedores estándar (TEU). Las barras crecen en potencias de diez; si no, no se verían los primeros barcos.|Ton, derefter standardcontainere (TEU). Bjælkerne vokser med potenser af ti, ellers kunne man ikke se de tidlige skibe.

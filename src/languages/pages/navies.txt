@@ -161,3 +161,4 @@ carrier|porte-avions|portaaviones|hangarskib
 carriers|porte-avions|portaaviones|hangarskibe
 cruiser|croiseur|crucero|krydser
 cruisers|croiseurs|cruceros|krydsere
+and {} missing{}|et {} disparus{}|y {} desaparecidos{}|og {} savnede{}

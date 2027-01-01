@@ -1,0 +1,76 @@
+# French, Spanish and Danish for src/townCard.js: English|French|Spanish|Danish.
+Prehistoric site|Site préhistorique|Sitio prehistórico|Forhistorisk sted
+Archaeological site|Site archéologique|Yacimiento arqueológico|Arkæologisk sted
+Broch, a round tower of the Iron Age|Broch, tour ronde de l’âge du fer|Broch, torre redonda de la Edad del Hierro|Broch, et rundt tårn fra jernalderen
+Castle or palace|Château ou palais|Castillo o palacio|Borg eller slot
+Church or abbey|Église ou abbaye|Iglesia o abadía|Kirke eller abbedi
+Cathedral or great church|Cathédrale ou grande église|Catedral o gran iglesia|Domkirke eller stor kirke
+Roman fort or town|Fort ou ville romaine|Fuerte o ciudad romana|Romersk fort eller by
+Mine, works or engineering|Mine, usine ou ouvrage d’art|Mina, fábrica u obra de ingeniería|Mine, værk eller ingeniørbygning
+Royal or Pictish site|Site royal ou picte|Sitio real o picto|Kongeligt eller piktisk sted
+Early centre of power or trade|Ancien centre de pouvoir ou de commerce|Antiguo centro de poder o comercio|Tidligt magt- eller handelscentrum
+Viking ring fortress|Forteresse circulaire viking|Fortaleza circular vikinga|Vikingetidens ringborg
+Temple or sacred building|Temple ou édifice sacré|Templo o edificio sagrado|Tempel eller hellig bygning
+Tomb or cemetery|Tombe ou cimetière|Tumba o cementerio|Grav eller gravplads
+Palace or residence|Palais ou résidence|Palacio o residencia|Palads eller residens
+Quarry or mine|Carrière ou mine|Cantera o mina|Stenbrud eller mine
+Edict of Ashoka|Édit d’Ashoka|Edicto de Ashoka|Ashokas edikt
+Whaling or hunting station, or hut|Station baleinière ou de chasse, ou cabane|Estación ballenera o de caza, o cabaña|Hvalfanger- eller jagtstation eller hytte
+Site of the Cold War|Site de la guerre froide|Lugar de la Guerra Fría|Sted fra den kolde krig
+Trading post overseas|Comptoir d’outre-mer|Factoría de ultramar|Oversøisk handelsstation
+Confucian academy or shrine|Académie ou temple confucéen|Academia o santuario confuciano|Konfuciansk akademi eller helligdom
+the time |l’époque |la época |tiden 
+from about |à partir d’environ |desde cerca de |fra omkring 
+Founded|Fondée|Fundada|Grundlagt
+First recorded|Première mention|Primera mención|Først nævnt
+Dates from|Date de|Data de|Stammer fra
+Founded or first recorded|Fondée ou mentionnée|Fundada o mencionada|Grundlagt eller først nævnt
+Heyday|Apogée|Apogeo|Storhedstid
+Last late works|Derniers travaux tardifs|Últimas obras tardías|Sidste sene arbejder
+Given up or destroyed|Abandonnée ou détruite|Abandonada o destruida|Forladt eller ødelagt
+Roman colony since|Colonie romaine depuis|Colonia romana desde|Romersk koloni siden
+Usual time of this kind|Époque habituelle de ce genre|Época habitual de este tipo|Sædvanlig tid for denne slags
+Existed by|Existait au plus tard|Existía a más tardar|Fandtes senest
+Castle from|Château de|Castillo de|Borg fra
+Palace from|Palais de|Palacio de|Palads fra
+Fortress from|Forteresse de|Fortaleza de|Fæstning fra
+Castle of crusaders or orders from|Château des croisés ou des ordres de|Castillo de cruzados u órdenes de|Korsfarernes eller ordenernes borg fra
+Ruin from|Ruine depuis|Ruina desde|Ruin fra
+Gone from|Disparue depuis|Desaparecida desde|Væk fra
+Roman imperial times|époque impériale romaine|época imperial romana|romersk kejsertid
+Roman Britain|Bretagne romaine|Britania romana|det romerske Britannien
+late antiquity|Antiquité tardive|Antigüedad tardía|senantikken
+the Persian Empire|l’Empire perse|el Imperio persa|Perserriget
+the empires of Assyria and Babylon|les empires d’Assyrie et de Babylone|los imperios de Asiria y Babilonia|Assyriens og Babylons riger
+the early Iron Age|le début de l’âge du fer|la Edad del Hierro temprana|den tidlige jernalder
+the Middle Bronze Age|l’âge du bronze moyen|la Edad del Bronce media|den mellemste bronzealder
+the Early Bronze Age|le début de l’âge du bronze|la Edad del Bronce temprana|den tidlige bronzealder
+the Neolithic|le Néolithique|el Neolítico|yngre stenalder
+the Old Kingdom of Egypt|l’Ancien Empire égyptien|el Imperio Antiguo de Egipto|Egyptens Gamle Rige
+the Middle Kingdom of Egypt|le Moyen Empire égyptien|el Imperio Medio de Egipto|Egyptens Mellemste Rige
+the New Kingdom of Egypt|le Nouvel Empire égyptien|el Imperio Nuevo de Egipto|Egyptens Nye Rige
+the empires of Akkad and Ur|les empires d’Akkad et d’Ur|los imperios de Acad y Ur|rigerne Akkad og Ur
+the later Roman Republic|la fin de la République romaine|la República romana tardía|den sene romerske republik
+The site is called |Le lieu s’appelle aujourd’hui |El lugar se llama hoy |Stedet hedder i dag 
+Near |Près de |Cerca de |Nær 
+No longer exists. |N’existe plus. |Ya no existe. |Findes ikke længere. 
+Ruins at or near |Ruines à ou près de |Ruinas en o cerca de |Ruiner ved eller nær 
+Ruins in |Ruines en |Ruinas en |Ruiner i 
+founding date not known|date de fondation inconnue|fecha de fundación desconocida|grundlæggelsesår ukendt
+Radiocarbon databank for Chinese archaeology|Banque de données radiocarbone de l’archéologie chinoise|Banco de datos de radiocarbono de la arqueología china|Kulstof 14-database for kinesisk arkæologi
+Usual dates of megaliths|Dates habituelles des mégalithes|Fechas habituales de los megalitos|Sædvanlige dateringer af megalitter
+Phoenicians, Greek colonies and Carthage|Phéniciens, colonies grecques et Carthage|Fenicios, colonias griegas y Cartago|Fønikere, græske kolonier og Karthago
+Arctic and Antarctica|Arctique et Antarctique|Ártico y Antártida|Arktis og Antarktis
+Road book of Villuga, 1546|Livre des routes de Villuga, 1546|Libro de caminos de Villuga, 1546|Villugas vejbog, 1546
+List of medieval towns, about 1300|Liste des villes médiévales, vers 1300|Lista de ciudades medievales, hacia 1300|Liste over middelalderbyer, omkring 1300
+Show the city in 3D|Voir la ville en 3D|Ver la ciudad en 3D|Vis byen i 3D
+Show its development|Voir son développement|Ver su desarrollo|Vis udviklingen
+Show the ground plan|Voir le plan|Ver la planta|Vis grundplanen
+In the register:|Dans le registre :|En el registro:|I registret:
+Show the ship as a model|Voir le navire en modèle|Ver el barco como modelo|Vis skibet som model
+Show what stood here|Voir ce qui se dressait ici|Ver lo que hubo aquí|Vis, hvad der stod her
+What it is|Ce que c’est|Qué es|Hvad det er
+Belongs to|Fait partie de|Pertenece a|Hører til
+Not known|Inconnu|Desconocido|Ukendt
+{}{} millennium|{1}e millénaire|{1}.º milenio|{1}. årtusinde
+{}{} century|{1}e siècle|siglo {1}|{1}. århundrede

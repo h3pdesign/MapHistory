@@ -1,0 +1,16 @@
+# French, Spanish and Danish for src/fontaneRoom.js: English|French|Spanish|Danish.
+The County of Ruppin|Le comté de Ruppin|El condado de Ruppin|Grevskabet Ruppin
+The Oder Country|Le pays de l’Oder|La tierra del Óder|Oderlandet
+The Spree Country|Le pays de la Sprée|La tierra del Spree|Spreelandet
+Five Castles|Cinq châteaux|Cinco palacios|Fem slotte
+Seventeen novels, begun at 58|Dix-sept romans, commencés à 58 ans|Diecisiete novelas, empezadas a los 58|Sytten romaner, begyndt som 58-årig
+Three ballads|Trois ballades|Tres baladas|Tre ballader
+Map of Brandenburg|Carte du Brandebourg|Mapa de Brandeburgo|Kort over Brandenburg
+Place before|Lieu précédent|Lugar anterior|Forrige sted
+Five books on villages, castles and churchyards, written over thirty years. {} of their places, the colour tells the book.|Cinq livres sur villages, châteaux et cimetières, écrits en trente ans. {} de leurs lieux, la couleur dit le livre.|Cinco libros sobre pueblos, palacios y cementerios, escritos en treinta años. {} de sus lugares; el color dice el libro.|Fem bøger om landsbyer, slotte og kirkegårde, skrevet over tredive år. {} af stederne, farven viser bogen.
+Pins that would cover each other stand a little apart. Relief and waters of today.|Les épingles qui se couvriraient sont un peu écartées. Relief et eaux d’aujourd’hui.|Los alfileres que se taparían están algo separados. Relieve y aguas de hoy.|Nåle, der ville dække hinanden, står lidt adskilt. Relief og vande som i dag.
+Novels|Romans|Novelas|Romaner
+Ballads|Ballades|Baladas|Ballader
+Walks|Promenades|Paseos|Vandringer
+A life in stations|Une vie en étapes|Una vida en etapas|Et liv i stationer
+The real Effi Briest|La vraie Effi Briest|La verdadera Effi Briest|Den virkelige Effi Briest

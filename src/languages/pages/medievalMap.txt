@@ -1,0 +1,6 @@
+# French, Spanish and Danish for src/medievalMap.js: English|French|Spanish|Danish.
+Hanseatic town|Ville hanséatique|Ciudad hanseática|Hansestad
+Kontor of the Hanse|Comptoir de la Hanse|Kontor de la Hansa|Hansekontor
+Archbishopric|Archevêché|Arzobispado|Ærkebispedømme
+Trade fair|Foire|Feria|Handelsmesse
+University |Université |Universidad |Universitet 

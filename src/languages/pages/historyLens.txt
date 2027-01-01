@@ -1,0 +1,4 @@
+# French, Spanish and Danish for src/historyLens.js: English|French|Spanish|Danish.
+Data unavailable|Données indisponibles|Datos no disponibles|Data ikke tilgængelige
+National data only for 1961–2023.|Données nationales pour 1961–2023 seulement.|Datos nacionales solo para 1961–2023.|Nationale data kun for 1961–2023.
+Symbols mark routes, not exact positions.|Les symboles marquent des trajets, non des positions exactes.|Los símbolos marcan rutas, no posiciones exactas.|Symbolerne viser ruter, ikke præcise positioner.

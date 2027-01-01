@@ -1,0 +1,47 @@
+# French, Spanish and Danish for src/genealogy.js: English|French|Spanish|Danish.
+The family trees could not be loaded.|Les arbres généalogiques n’ont pas pu être chargés.|No se pudieron cargar los árboles genealógicos.|Stamtræerne kunne ikke indlæses.
+since |depuis |desde |siden 
+born |né en |nacido en |født 
+died |mort en |muerto en |død 
+married|mariés|casados|gift
+outside marriage|hors mariage|fuera del matrimonio|uden for ægteskab
+no children known|aucun enfant connu|sin hijos conocidos|ingen kendte børn
+in marriage|dans le mariage|en el matrimonio|i ægteskabet
+with the other parent or a marriage unknown|autre parent ou mariage inconnu|con el otro progenitor o el matrimonio desconocidos|med den anden forælder eller et ægteskab ukendt
+Children: |Enfants : |Hijos: |Børn: 
+father unknown|père inconnu|padre desconocido|far ukendt
+mother unknown|mère inconnue|madre desconocida|mor ukendt
+before marriage|avant le mariage|antes del matrimonio|før ægteskabet
+No restrictions|Aucune restriction|Sin restricciones|Ingen begrænsninger
+Portrait: |Portrait : |Retrato: |Portræt: 
+Arms given to this house by later heralds|Armes attribuées à cette maison par des hérauts postérieurs|Armas atribuidas a esta casa por heraldos posteriores|Våben, som senere heralder gav dette hus
+Nobody found|Personne n’a été trouvé|No se encontró a nadie|Ingen fundet
+ people| personnes| personas| personer
+, the first 80 shown|, les 80 premières montrées|, se muestran las primeras 80|, de første 80 vist
+Rulers of |Souverains : |Soberanos: |Herskere: 
+Family of |Famille : |Familia de |Familien til 
+ rulers| souverains| soberanos| herskere
+Ancestors above, partners and children below|Ancêtres en haut, conjoints et enfants en bas|Antepasados arriba, parejas e hijos abajo|Forfædre øverst, partnere og børn nederst
+child|enfant|hijo o hija|barn
+through the mother|par la mère|por la madre|gennem moderen
+no known marriage|aucun mariage connu|sin matrimonio conocido|intet kendt ægteskab
+Children:|Enfants :|Hijos:|Børn:
+outside it|hors de celui-ci|fuera de él|uden for det
+disputed|contesté|discutido|omstridt
+Parents, partners, children|Parents, conjoints, enfants|Padres, parejas, hijos|Forældre, partnere, børn
+In the tree of |Dans l’arbre : |En el árbol: |I stamtræet: 
+In the museum of rulers|Au musée des souverains|En el museo de los soberanos|I herskermuseet
+What is uncertain|Ce qui est incertain|Lo que es incierto|Hvad der er usikkert
+Reigns|Règnes|Reinados|Regeringstider
+Show these years on the map|Voir ces années sur la carte|Ver estos años en el mapa|Vis disse år på kortet
+Number of children|Nombre d’enfants|Número de hijos|Antal børn
+other parent or marriage unknown|autre parent ou mariage inconnu|otro progenitor o matrimonio desconocidos|anden forælder eller ægteskab ukendt
+{} of them {} no box here, mostly because they died young.|Sans case ici : {1}, le plus souvent parce que morts jeunes.|Sin casilla aquí: {1}, casi siempre por morir jóvenes.|Uden felt her: {1}, for det meste fordi de døde unge.
+Children, other parent unknown|Enfants, autre parent inconnu|Hijos, otro progenitor desconocido|Børn, anden forælder ukendt
+Outside marriage|Hors mariage|Fuera del matrimonio|Uden for ægteskab
+Partner and children|Conjoint et enfants|Pareja e hijos|Partner og børn
+Brothers and sisters|Frères et sœurs|Hermanos y hermanas|Søskende
+On the maps of these years|Sur les cartes de ces années|En los mapas de estos años|På kortene over disse år
+Entry in Wikidata|Entrée dans Wikidata|Entrada en Wikidata|Post i Wikidata
+Arms: |Armes : |Armas: |Våben: 
+Choose a throne|Choisissez un trône|Elige un trono|Vælg en trone

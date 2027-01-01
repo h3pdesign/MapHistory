@@ -1,0 +1,6 @@
+# French, Spanish and Danish for src/raidsScale.js: English|French|Spanish|Danish.
+80 % or more|80 % ou plus|80 % o más|80 % eller mere
+under 20 %|moins de 20 %|menos del 20 %|under 20 %
+ people killed| morts| muertos| dræbte
+ tonnes of bombs| tonnes de bombes| toneladas de bombas| ton bomber
+ aircraft| avions| aviones| fly

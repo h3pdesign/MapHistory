@@ -79,7 +79,8 @@ export function townRecord(place){
   return cells.get(id).then(records=>match(records,[lon,lat],pair(place)))
 }
 
-const order=n=>t(n+(n%100>10&&n%100<14?'th':['th','st','nd','rd'][n%10]||'th'),n+'.')
+const nth=n=>n%100>10&&n%100<14?'th':['th','st','nd','rd'][n%10]||'th'
+const millennium=n=>t(`${n}${nth(n)} millennium`,`${n}. Jahrtausend`),century=n=>t(`${n}${nth(n)} century`,`${n}. Jahrhundert`)
 const era=y=>y<0?t(' BCE',' v. Chr.'):''
 function when([kind,year,precision,about],lon){
   // A decade before our era reads better as a round year.
@@ -92,7 +93,7 @@ function when([kind,year,precision,about],lon){
   // The usual time of a kind of monument, with an open end where there is none.
   if(kind==='u')return precision?y+(year<0&&precision>0?era(year):'')+t(' to ',' bis ')+Math.abs(precision)+(precision<0?era(precision):year<0?t(' CE',' n. Chr.'):''):t('from about ','ab etwa ')+y+era(year)
   if(kind&&'itko'.includes(kind)&&year!==precision)return (about?t('about ','etwa '):'')+(year<0&&precision>0?y+era(year)+t(' to ',' bis ')+precision+t(' CE',' n. Chr.'):y+'–'+Math.abs(precision)+era(precision))
-  const text=precision===year?String(y):precision===6?order(Math.ceil(y/1000))+t(' millennium',' Jahrtausend'):precision===7?order(Math.ceil(y/100))+t(' century',' Jahrhundert'):precision===8?Math.floor(y/10)*10+t('s','er Jahre'):String(y)
+  const text=precision===year?String(y):precision===6?millennium(Math.ceil(y/1000)):precision===7?century(Math.ceil(y/100)):precision===8?Math.floor(y/10)*10+t('s','er Jahre'):String(y)
   return (about?t('about ','etwa '):'')+text+era(year)
 }
 const kinds={

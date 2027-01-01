@@ -1,0 +1,2 @@
+# French, Spanish and Danish for src/slaveTradeMuseum/figures.js: English|French|Spanish|Danish.
+Great Britain|Grande-Bretagne|Gran Bretaña|Storbritannien

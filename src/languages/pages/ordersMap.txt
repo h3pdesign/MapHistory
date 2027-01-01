@@ -1,0 +1,29 @@
+# French, Spanish and Danish for src/ordersMap.js: English|French|Spanish|Danish.
+Cistercians and Trappists|Cisterciens et trappistes|Cistercienses y trapenses|Cisterciensere og trappister
+Hermits: Carthusians, Camaldolese and others|Ermites : chartreux, camaldules et autres|Ermitaños: cartujos, camaldulenses y otros|Eremitter: karteusere, kamaldulensere og andre
+Canons: Augustinians, Premonstratensians and others|Chanoines : augustins, prémontrés et autres|Canónigos: agustinos, premonstratenses y otros|Kanniker: augustinere, præmonstratensere og andre
+Franciscans, Capuchins and Poor Clares|Franciscains, capucins et clarisses|Franciscanos, capuchinos y clarisas|Franciskanere, kapucinere og clarisser
+Other friars: Augustinian friars, Servites, Minims and more|Autres frères : ermites de saint Augustin, servites, minimes et autres|Otros frailes: agustinos, servitas, mínimos y más|Andre tiggermunke: augustinereremitter, servitter, minimer og flere
+Orders of knights and hospitals|Ordres de chevaliers et d’hôpitaux|Órdenes de caballeros y hospitales|Ridder- og hospitalsordener
+Jesuits and other clerks regular|Jésuites et autres clercs réguliers|Jesuitas y otros clérigos regulares|Jesuitter og andre regelbundne klerke
+Later congregations and teaching orders|Congrégations plus tardives et ordres enseignants|Congregaciones posteriores y órdenes de enseñanza|Senere kongregationer og skoleordener
+Orthodox monasteries|Monastères orthodoxes|Monasterios ortodoxos|Ortodokse klostre
+Eastern churches: Copts, Armenians, Syrians, Ethiopians|Églises d’Orient : coptes, arméniens, syriens, éthiopiens|Iglesias orientales: coptos, armenios, sirios, etíopes|Østlige kirker: koptere, armeniere, syrere, etiopiere
+No order, or not recorded|Aucun ordre, ou non noté|Sin orden, o no registrada|Ingen orden, eller ikke angivet
+The desert and the first rules|Le désert et les premières règles|El desierto y las primeras reglas|Ørkenen og de første regler
+Emperors, Cluny and Athos|Empereurs, Cluny et Athos|Emperadores, Cluny y Athos|Kejsere, Cluny og Athos
+The age of Cîteaux|Le temps de Cîteaux|La era del Císter|Cîteaux’ tid
+Friars in the towns|Frères dans les villes|Frailes en las ciudades|Tiggermunke i byerne
+Jesuits and world mission|Jésuites et mission mondiale|Jesuitas y misión mundial|Jesuitter og verdensmission
+The great closures|Les grandes fermetures|Los grandes cierres|De store lukninger
+Around the world today|Dans le monde aujourd’hui|En el mundo hoy|Verden rundt i dag
+Assisi and Umbria|Assise et l’Ombrie|Asís y Umbría|Assisi og Umbrien
+Rhine and Moselle|Rhin et Moselle|Rin y Mosela|Rhinen og Mosel
+Moscow and the north|Moscou et le nord|Moscú y el norte|Moskva og nord
+More on this order|Plus sur cet ordre|Más sobre esta orden|Mere om denne orden
+Show all orders|Montrer tous les ordres|Mostrar todas las órdenes|Vis alle ordener
+Overview not available|Vue d’ensemble indisponible|Resumen no disponible|Overblik ikke tilgængeligt
+{} orders of this family|{} ordres de cette famille|{} órdenes de esta familia|{} ordener i denne familie
+Orders and their colours|Les ordres et leurs couleurs|Las órdenes y sus colores|Ordener og deres farver
+Each order has a colour of its own, each family a sign. {} houses. More appear as you zoom in. For {} the year of foundation is known. The others have a pale sign and show once their order exists.|Chaque ordre a sa couleur, chaque famille un signe. {} maisons. D’autres apparaissent en zoomant. Pour {}, l’année de fondation est connue. Les autres ont un signe pâle et apparaissent dès que leur ordre existe.|Cada orden tiene su color, cada familia un signo. {} casas. Aparecen más al acercar. De {} se conoce el año de fundación. Las demás tienen un signo pálido y aparecen desde que existe su orden.|Hver orden har sin egen farve, hver familie et tegn. {} huse. Flere dukker op, når du zoomer ind. For {} kendes grundlæggelsesåret. De andre har et blegt tegn og vises, når deres orden findes.
+Areas|Régions|Zonas|Områder

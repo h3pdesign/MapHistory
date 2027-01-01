@@ -1,0 +1,19 @@
+# French, Spanish and Danish for src/sthelenaMap.js: English|French|Spanish|Danish.
+Napoleon in exile|Napoléon en exil|Napoleón en el exilio|Napoleon i eksil
+Jamestown and houses|Jamestown et maisons|Jamestown y casas|Jamestown og huse
+Africans freed from slave ships|Africains libérés de navires négriers|Africanos liberados de barcos negreros|Afrikanere befriet fra slaveskibe
+Prisoners and exiles|Prisonniers et exilés|Prisioneros y exiliados|Fanger og forviste
+Signals and science|Signaux et science|Señales y ciencia|Signaler og videnskab
+Work and traffic|Travail et trafic|Trabajo y tráfico|Arbejde og trafik
+Wrecks, wars, disasters|Épaves, guerres, désastres|Naufragios, guerras, desastres|Vrag, krige, katastrofer
+Peaks, rocks and nature|Sommets, rochers et nature|Cumbres, rocas y naturaleza|Tinder, klipper og natur
+Discovery and first ships|Découverte et premiers navires|Descubrimiento y primeros barcos|Opdagelse og første skibe
+Freed Africans, Darwin, the last journey|Africains libérés, Darwin, le dernier voyage|Africanos liberados, Darwin, el último viaje|Befriede afrikanere, Darwin, den sidste rejse
+Zulu and Boer prisoners|Prisonniers zoulous et boers|Prisioneros zulúes y bóeres|Zulu- og boerfanger
+World wars and flax|Guerres mondiales et lin|Guerras mundiales y lino|Verdenskrige og hør
+Airport and today|Aéroport et présent|Aeropuerto y hoy|Lufthavn og i dag
+Rupert’s Valley and Banks’|Rupert’s Valley et Banks’|Rupert’s Valley y Banks’|Rupert’s Valley og Banks’
+Plantation House and High Knoll|Plantation House et High Knoll|Plantation House y High Knoll|Plantation House og High Knoll
+High Peak and the west|High Peak et l’ouest|High Peak y el oeste|High Peak og vest
+Prosperous Bay and airport|Prosperous Bay et l’aéroport|Prosperous Bay y el aeropuerto|Prosperous Bay og lufthavnen
+{} sites. More appear as you zoom in. Pale sites were no longer in use in the years shown. Heights, valleys and roads are those of today, and so are the houses, pale in years before {}. On land the routes follow today’s roads.|{} sites. D’autres apparaissent en zoomant. Les sites pâles n’étaient plus en usage dans les années montrées. Hauteurs, vallées et routes sont les actuelles, comme les maisons, pâles avant {}. À terre, les trajets suivent les routes actuelles.|{} lugares. Aparecen más al acercar. Los pálidos ya no estaban en uso en los años mostrados. Alturas, valles y caminos son los de hoy, igual que las casas, pálidas antes de {}. En tierra las rutas siguen los caminos de hoy.|{} steder. Flere dukker op, når du zoomer ind. Blege steder var ikke længere i brug i de viste år. Højder, dale og veje er nutidens, og det er husene også, blege i årene før {}. På land følger ruterne nutidens veje.

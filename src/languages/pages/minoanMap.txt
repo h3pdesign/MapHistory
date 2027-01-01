@@ -1,0 +1,9 @@
+# French, Spanish and Danish for src/minoanMap.js: English|French|Spanish|Danish.
+Minoan Crete and its settlements|La Crète minoenne et ses établissements|La Creta minoica y sus asentamientos|Det minoiske Kreta og dets bosættelser
+Early mainland Greece|La Grèce continentale ancienne|La Grecia continental temprana|Det tidlige græske fastland
+Tombs|Tombes|Tumbas|Grave
+Mycenaean citadel or palace|Citadelle ou palais mycénien|Ciudadela o palacio micénico|Mykensk borg eller palads
+Before the palaces|Avant les palais|Antes de los palacios|Før paladserne
+First palaces|Premiers palais|Primeros palacios|De første paladser
+New palaces|Nouveaux palais|Nuevos palacios|De nye paladser
+from c. |dès env. |desde c. |fra ca. 

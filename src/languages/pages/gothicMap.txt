@@ -1,0 +1,19 @@
+# French, Spanish and Danish for src/gothicMap.js: English|French|Spanish|Danish.
+Early Gothic|Premier gothique|Gótico temprano|Tidlig gotik
+Late Gothic|Gothique tardif|Gótico tardío|Sengotik
+Gothic of the South|Gothique du Sud|Gótico del sur|Sydens gotik
+Beginnings around Paris|Débuts autour de Paris|Comienzos en torno a París|Begyndelsen omkring Paris
+The great French cathedrals|Les grandes cathédrales françaises|Las grandes catedrales francesas|De store franske katedraler
+Gothic spreads across Europe|Le gothique gagne l’Europe|El gótico se extiende por Europa|Gotikken breder sig over Europa
+The Parlers and high towers|Les Parler et les hautes tours|Los Parler y las torres altas|Familien Parler og høje tårne
+Late splendour|Splendeur tardive|Esplendor tardío|Sen pragt
+Completed, destroyed, restored|Achevées, détruites, restaurées|Terminadas, destruidas, restauradas|Fuldført, ødelagt, restaureret
+Paris and the north|Paris et le nord|París y el norte|Paris og nord
+Southern France|Sud de la France|Sur de Francia|Sydfrankrig
+Scotland and Ireland|Écosse et Irlande|Escocia e Irlanda|Skotland og Irland
+Low Countries|Pays-Bas et Belgique|Países Bajos y Bélgica|Nederlandene
+Bavaria and Swabia|Bavière et Souabe|Baviera y Suabia|Bayern og Schwaben
+Baltic brick|Brique de la Baltique|Ladrillo del Báltico|Østersøens tegl
+Bohemia and Austria|Bohême et Autriche|Bohemia y Austria|Bøhmen og Østrig
+Styles|Styles|Estilos|Stilarter
+{} churches. Up to the chosen year a sign fills with colour from the first stone to completion. It gets its spires with the last late works. More appear as you zoom in.|{} églises. Jusqu’à l’année choisie, un signe se remplit de couleur de la première pierre à l’achèvement. Il reçoit ses flèches avec les derniers travaux tardifs. D’autres apparaissent en zoomant.|{} iglesias. Hasta el año elegido un signo se llena de color de la primera piedra a la terminación. Recibe sus agujas con las últimas obras. Aparecen más al acercar.|{} kirker. Indtil det valgte år fyldes et tegn med farve fra første sten til fuldførelsen. Det får sine spir med de sidste sene arbejder. Flere dukker op, når du zoomer ind.

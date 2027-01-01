@@ -176,3 +176,4 @@ no wage known|aucun salaire connu|ningún salario conocido|ingen kendt løn
 no wages in coin|pas de salaire en monnaie|sin salario en moneda|ingen løn i mønt
 a day’s wage paid the family’s rice for about five and a half days|le salaire d’un jour payait le riz de la famille pour environ cinq jours et demi|el salario de un día pagaba el arroz de la familia para unos cinco días y medio|en dagløn betalte familiens ris i omkring fem en halv dag
 about 5.70 marks a day, while the family ate bread for 30 to 40 pfennigs|environ 5,70 marks par jour, tandis que la famille mangeait du pain pour 30 à 40 pfennigs|unos 5,70 marcos al día, mientras la familia comía pan por 30 a 40 pfennigs|cirka 5,70 mark om dagen, mens familien spiste brød for 30 til 40 pfennig
+litres|litres|litros|liter

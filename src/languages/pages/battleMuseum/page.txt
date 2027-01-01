@@ -1,0 +1,28 @@
+# French, Spanish and Danish for src/battleMuseum/page.js: English|French|Spanish|Danish.
+The battle in 3D|La bataille en 3D|La batalla en 3D|Slaget i 3D
+The battlefield in 3D|Le champ de bataille en 3D|El campo de batalla en 3D|Slagmarken i 3D
+Plan, phase by phase|Plan, phase par phase|Plano, fase a fase|Plan, fase for fase
+On the world map|Sur la carte du monde|En el mapa del mundo|På verdenskortet
+The fleets on the map, day by day|Les flottes sur la carte, jour par jour|Las flotas en el mapa, día a día|Flåderne på kortet, dag for dag
+Losses|Pertes|Bajas|Tab
+The turning point|Le tournant|El punto de inflexión|Vendepunktet
+Course of the battle|Déroulement de la bataille|Curso de la batalla|Slagets forløb
+Choose a moment, and the table shows it.|Choisissez un moment, et la table le montre.|Elige un momento y la mesa lo muestra.|Vælg et øjeblik, så viser bordet det.
+Both sides|Les deux camps|Ambos bandos|Begge sider
+Commanders: |Commandants : |Comandantes: |Befalingsmænd: 
+The ships stand closer together than they did, or they would be too small to see.|Les navires sont plus serrés qu’en réalité, sinon ils seraient trop petits.|Los barcos están más juntos de lo que estuvieron, o serían demasiado pequeños para verse.|Skibene står tættere, end de gjorde, ellers ville de være for små til at se.
+Heights are measured and raised to be seen on a table. A few tin figures stand for each formation.|Les hauteurs sont mesurées et exagérées pour se voir sur une table. Quelques figurines d’étain représentent chaque formation.|Las alturas están medidas y exageradas para verse en una mesa. Unas pocas figuras de estaño representan cada formación.|Højderne er målt og overdrevet, så de ses på et bord. Nogle få tinfigurer står for hver formation.
+Positions follow the accounts below and are partly reconstructed.|Les positions suivent les récits ci-dessous et sont en partie reconstituées.|Las posiciones siguen los relatos de abajo y están en parte reconstruidas.|Positionerne følger beretningerne nedenfor og er delvis rekonstrueret.
+All ships of this battle|Tous les navires de cette bataille|Todos los barcos de esta batalla|Alle skibe i dette slag
+All weapons and soldiers|Toutes les armes et tous les soldats|Todas las armas y soldados|Alle våben og soldater
+Ships that fought here|Navires qui combattirent ici|Barcos que lucharon aquí|Skibe, der kæmpede her
+Weapons and soldiers|Armes et soldats|Armas y soldados|Våben og soldater
+Unit miniatures|Miniatures des unités|Miniaturas de las unidades|Enhedsfigurer
+Battle table · {} units|Table de bataille · {} unités|Mesa de batalla · {} unidades|Slagbord · {} enheder
+Battle table|Table de bataille|Mesa de batalla|Slagbord
+{} more ships fought outside this table.|{} autres navires combattirent hors de cette table.|{} barcos más lucharon fuera de esta mesa.|{} skibe mere kæmpede uden for dette bord.
+Table model to turn|Table à tourner|Mesa para girar|Bordmodel, der kan drejes
+Earlier|Plus tôt|Antes|Tidligere
+Later|Plus tard|Después|Senere
+Old map|Carte ancienne|Mapa antiguo|Gammelt kort
+The table model could not be opened.|La table n’a pas pu être ouverte.|No se pudo abrir la mesa.|Bordmodellen kunne ikke åbnes.

@@ -1,0 +1,14 @@
+# French, Spanish and Danish for src/consuls.js: English|French|Spanish|Danish.
+Family|Famille|Familia|Slægt
+All families|Toutes les familles|Todas las familias|Alle slægter
+{}{} century BCE|{1}e siècle av. J.-C.|siglo {1} a. C.|{1}. århundrede f.Kr.
+{}{} century CE|{1}e siècle apr. J.-C.|siglo {1} d. C.|{1}. århundrede e.Kr.
+then: |puis : |luego: |derefter: 
+Nothing found.|Rien trouvé.|No se encontró nada.|Intet fundet.
+Lines lead from a father to his child. Where nothing is known of a father, the consul stands only in the list below.|Des lignes mènent d’un père à son enfant. Là où l’on ne sait rien du père, le consul n’est que dans la liste ci-dessous.|Las líneas van de un padre a su hijo. Donde no se sabe nada del padre, el cónsul solo está en la lista de abajo.|Linjer fører fra en far til hans barn. Hvor intet vides om faren, står konsulen kun i listen nedenfor.
+Two consuls led Rome each year and gave the year its name. Under the emperors others took over after some months; of these the list has only those whose year is known. For the first two centuries of the Republic the ancient lists themselves are uncertain.|Deux consuls dirigeaient Rome chaque année et lui donnaient son nom. Sous les empereurs, d’autres prirent la relève après quelques mois ; la liste n’a que ceux dont l’année est connue. Pour les deux premiers siècles de la République, les listes antiques sont elles-mêmes incertaines.|Dos cónsules dirigían Roma cada año y le daban su nombre. Bajo los emperadores otros los relevaban a los pocos meses; la lista solo tiene a los de año conocido. Para los dos primeros siglos de la República las propias listas antiguas son inciertas.|To konsuler ledede Rom hvert år og gav året navn. Under kejserne tog andre over efter nogle måneder; af dem har listen kun dem, hvis år kendes. For republikkens første to århundreder er de antikke lister selv usikre.
+From the {} family.|De la famille des {}.|De la familia de los {}.|Af slægten {}.
+Consul {} times.|Consul {} fois.|Cónsul {} veces.|Konsul {} gange.
+Consul twice.|Deux fois consul.|Dos veces cónsul.|Konsul to gange.
+Consul.|Consul.|Cónsul.|Konsul.
+The lists of consuls tell no more about this person.|Les listes des consuls ne disent rien de plus de cette personne.|Las listas de cónsules no cuentan más de esta persona.|Konsullisterne fortæller ikke mere om denne person.

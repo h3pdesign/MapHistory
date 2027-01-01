@@ -1,0 +1,7 @@
+# French, Spanish and Danish for src/campaignMap.js: English|French|Spanish|Danish.
+Campaigns|Campagnes|Campañas|Felttog
+╍▶ Retreat|╍▶ Retraite|╍▶ Retirada|╍▶ Tilbagetog
+━▶ Journey or trade|━▶ Voyage ou commerce|━▶ Viaje o comercio|━▶ Rejse eller handel
+┈▶ By sea|┈▶ Par mer|┈▶ Por mar|┈▶ Til vands
+━ ━▶ By air|━ ━▶ Par air|━ ━▶ Por aire|━ ━▶ Gennem luften
+Zoom in to see more routes.|Zoomez pour voir plus de trajets.|Acerca para ver más rutas.|Zoom ind for at se flere ruter.

@@ -1,0 +1,81 @@
+# French, Spanish and Danish for src/plans.js: English|French|Spanish|Danish.
+Castles of the crusades|Châteaux des croisades|Castillos de las cruzadas|Korstogenes borge
+course of the city wall partly approximate|tracé de l’enceinte en partie approximatif|trazado de la muralla en parte aproximado|bymurens forløb delvis omtrentligt
+early temples and palace placed roughly|premiers temples et palais placés à grands traits|templos tempranos y palacio puestos a grandes rasgos|tidlige templer og palads placeret groft
+positions to within some tens of metres|positions à quelques dizaines de mètres près|posiciones con error de algunas decenas de metros|placeret med nogle få tiere meters nøjagtighed
+Palace of Adad-nadin-ahhe (around 200 BCE)|Palais d’Adad-nadin-ahhe (vers 200 av. J.-C.)|Palacio de Adad-nadin-ahhe (hacia 200 a. C.)|Adad-nadin-ahhes palads (omkring 200 f.Kr.)
+positions to within about 20 metres|positions à 20 mètres près environ|posiciones con unos 20 metros de error|placeret med omkring 20 meters nøjagtighed
+Offices of about 2800 BCE|Bureaux de 2800 av. J.-C. environ|Oficinas de hacia 2800 a. C.|Kontorer fra omkring 2800 f.Kr.
+rebuilt from its measurements, houses alike|rebâti d’après ses mesures, maisons semblables|reconstruido por sus medidas, casas iguales|genopbygget efter målene, husene ens
+rebuilt from its measurements after the excavated rows|rebâti d’après ses mesures selon les rangées fouillées|reconstruido por sus medidas según las filas excavadas|genopbygget efter målene fra de udgravede rækker
+number of posts and pits estimated|nombre de poteaux et de fosses estimé|número de postes y fosas estimado|antal stolper og gruber skønnet
+buildings inside placed roughly|bâtiments intérieurs placés à grands traits|edificios interiores puestos a grandes rasgos|bygninger indeni placeret groft
+Akapana and Pumapunku simplified|Akapana et Pumapunku simplifiés|Akapana y Pumapunku simplificados|Akapana og Pumapunku forenklet
+Great Zimbabwe|Grand Zimbabwe|Gran Zimbabue|Great Zimbabwe
+hill walls only in part, houses as examples|murs de la colline en partie seulement, maisons à titre d’exemple|muros de la colina solo en parte, casas como ejemplo|bakkens mure kun delvis, huse som eksempler
+Prambanan and Sewu|Prambanan et Sewu|Prambanan y Sewu|Prambanan og Sewu
+streets only in part|rues en partie seulement|calles solo en parte|gader kun delvis
+most houses missing|la plupart des maisons manquent|faltan casi todas las casas|de fleste huse mangler
+most terraces missing|la plupart des terrasses manquent|faltan casi todas las terrazas|de fleste terrasser mangler
+streets and houses not surveyed|rues et maisons non relevées|calles y casas no medidas|gader og huse ikke opmålt
+streets simplified, houses missing|rues simplifiées, maisons absentes|calles simplificadas, faltan las casas|gader forenklet, huse mangler
+houses as rebuilt|maisons telles que reconstruites|casas como fueron reconstruidas|huse som genopbygget
+mounds and temples to within about 40 metres|tertres et temples à 40 mètres près environ|montículos y templos con unos 40 metros de error|høje og templer med omkring 40 meters nøjagtighed
+walls and temple to within about 60 metres|murs et temple à 60 mètres près environ|murallas y templo con unos 60 metros de error|mure og tempel med omkring 60 meters nøjagtighed
+walls to within about 20 metres, palaces without outline|murs à 20 mètres près environ, palais sans contour|murallas con unos 20 metros de error, palacios sin contorno|mure med omkring 20 meters nøjagtighed, paladser uden omrids
+Palace of Eshnunna|Palais d’Eshnunna|Palacio de Eshnunna|Paladset i Eshnunna
+Temple of Abu|Temple d’Abu|Templo de Abu|Abutemplet
+Temple Oval of Khafajah|Temple ovale de Khafajah|Templo Oval de Jafayah|Det ovale tempel i Khafajah
+Temple of Sin and houses|Temple de Sîn et maisons|Templo de Sin y casas|Sintemplet og huse
+Ilion (early Troy VIII)|Ilion (début de Troie VIII)|Ilión (inicios de Troya VIII)|Ilion (tidlig Troja VIII)
+Trojan War: link to Homer debated|guerre de Troie : lien avec Homère discuté|guerra de Troya: se discute el vínculo con Homero|trojanske krig: forbindelsen til Homer omstridt
+town and outer houses placed roughly|ville et maisons extérieures placées à grands traits|ciudad y casas exteriores puestas a grandes rasgos|by og ydre huse placeret groft
+palace only partly surveyed|palais relevé en partie seulement|palacio medido solo en parte|palads kun delvis opmålt
+houses placed roughly from a description|maisons placées à grands traits d’après une description|casas puestas a grandes rasgos según una descripción|huse placeret groft efter en beskrivelse
+place of the medieval church inferred|place de l’église médiévale déduite|lugar de la iglesia medieval deducido|middelalderkirkens plads udledt
+church and cloister drawn after their size|église et cloître dessinés d’après leur taille|iglesia y claustro dibujados por su tamaño|kirke og kloster tegnet efter størrelsen
+Great Lavra|Grande Laure|Gran Laura|Den Store Lavra
+Great Meteoron and Varlaam|Grand Météore et Varlaam|Gran Meteoro y Varlaam|Store Meteoron og Varlaam
+Holy Cave|Sainte-Grotte|Santa Cueva|Den Hellige Grotte
+Trinity Lavra of Saint Sergius|Laure de la Trinité-Saint-Serge|Laura de la Trinidad y San Sergio|Treenigheds-Sergius-klostret
+Londinium and Lundenwic|Londinium et Lundenwic|Londinium y Lundenwic|Londinium og Lundenwic
+villages before 1800 and suburbs after 1893 approximate|villages avant 1800 et faubourgs après 1893 approximatifs|pueblos antes de 1800 y arrabales después de 1893 aproximados|landsbyer før 1800 og forstæder efter 1893 omtrentlige
+Berlin and Cölln|Berlin et Cölln|Berlín y Cölln|Berlin og Cölln
+Buda and Pest|Buda et Pest|Buda y Pest|Buda og Pest
+settings read off the model in the museum, houses assumed|emplacements lus sur la maquette du musée, maisons supposées|lugares leídos en la maqueta del museo, casas supuestas|placeringer aflæst på museets model, huse antaget
+houses of the outer ward and graves are a sketch|maisons de la basse-cour et tombes en esquisse|casas del recinto exterior y tumbas en esbozo|forborgens huse og grave er en skitse
+houses of the older village are a sketch|maisons du village ancien en esquisse|casas de la aldea más antigua en esbozo|den ældre landsbys huse er en skitse
+ship of stones after its known length, houses estimated|navire de pierres selon sa longueur connue, maisons estimées|nave de piedras según su longitud conocida, casas estimadas|skibssætning efter kendt længde, huse skønnet
+houses, jetties and single mounds are a sketch, old shore approximate|maisons, pontons et tertres isolés en esquisse, ancienne rive approximative|casas, muelles y túmulos sueltos en esbozo, orilla antigua aproximada|huse, anløbsbroer og enkelte høje er en skitse, gammel bred omtrentlig
+Kugelbake and Döse|Kugelbake et Döse|Kugelbake y Döse|Kugelbake og Döse
+Treptow on the Rega|Treptow-sur-Rega|Treptow del Rega|Treptow ved Rega
+growth between 1897 and 1947 partly estimated|croissance entre 1897 et 1947 en partie estimée|crecimiento entre 1897 y 1947 en parte estimado|vækst mellem 1897 og 1947 delvis skønnet
+Babylon and Fustat|Babylone et Fostat|Babilonia y Fustat|Babylon og Fustat
+Nanjing of the Liao|Nankin des Liao|Nankín de los Liao|Liaos Nanjing
+moved to the island of Agilkia by 1980|déplacé sur l’île d’Agilkia jusqu’en 1980|trasladado a la isla de Agilkia hasta 1980|flyttet til øen Agilkia frem til 1980
+moved up from the river 1964–1968|déplacé au-dessus du fleuve 1964–1968|trasladado más arriba del río 1964–1968|flyttet op fra floden 1964–1968
+Memphis to the Faiyum|De Memphis au Fayoum|De Menfis a El Fayum|Memfis til Faiyum
+Middle Egypt|Moyenne-Égypte|Egipto Medio|Mellemægypten
+Upper Egypt|Haute-Égypte|Alto Egipto|Øvre Egypten
+Oases and deserts|Oasis et déserts|Oasis y desiertos|Oaser og ørkener
+pale: position or shape uncertain|pâle : place ou forme incertaine|pálido: posición o forma inciertas|bleg: sted eller form usikker
+pale: still being built · piers and vaults schematic|pâle : encore en construction · piliers et voûtes schématiques|pálido: aún en construcción · pilares y bóvedas esquemáticos|bleg: stadig under opførelse · piller og hvælvinger skematiske
+Position or shape uncertain|Place ou forme incertaine|Posición o forma inciertas|Sted eller form usikker
+Cloister or court|Cloître ou cour|Claustro o patio|Klostergård eller gård
+Destroyed quarter|Quartier détruit|Barrio destruido|Ødelagt kvarter
+Land in antiquity|Terre dans l’Antiquité|Tierra en la Antigüedad|Land i oldtiden
+Aqueduct or canal|Aqueduc ou canal|Acueducto o canal|Akvædukt eller kanal
+Street|Rue|Calle|Gade
+Temple or church|Temple ou église|Templo o iglesia|Tempel eller kirke
+Theatre, arena or ball court|Théâtre, arène ou jeu de balle|Teatro, arena o juego de pelota|Teater, arena eller boldbane
+Palace or house|Palais ou maison|Palacio o casa|Palads eller hus
+Bank of earth|Levée de terre|Terraplén|Jordvold
+Pits or post holes|Fosses ou trous de poteau|Fosas u hoyos de poste|Gruber eller stolpehuller
+until |jusqu’à |hasta |indtil 
+Inside partly estimated|Intérieur en partie estimé|Interior en parte estimado|Indre delvis skønnet
+ · woods, fields and roads around as today| · bois, champs et routes autour comme aujourd’hui| · bosques, campos y caminos de alrededor como hoy| · skove, marker og veje omkring som i dag
+ · outskirts as today| · faubourgs comme aujourd’hui| · afueras como hoy| · udkanten som i dag
+remains of all periods|restes de toutes les époques|restos de todas las épocas|rester fra alle perioder
+{} around {}{}{} · {}{}|{} vers {}{}{} · {}{}|{} hacia {}{}{} · {}{}|{} omkring {}{}{} · {}{}
+No plan of this theme has this name.|Aucun plan de ce thème ne porte ce nom.|Ningún plano de este tema tiene este nombre.|Ingen plan i dette tema har dette navn.
+The first {} of {}|Les {} premiers sur {}|Los primeros {} de {}|De første {} af {}

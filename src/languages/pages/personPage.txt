@@ -1,0 +1,2 @@
+# French, Spanish and Danish for src/personPage.js: English|French|Spanish|Danish.
+Main works|Œuvres principales|Obras principales|Hovedværker

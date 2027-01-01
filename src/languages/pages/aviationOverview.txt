@@ -1,0 +1,28 @@
+# French, Spanish and Danish for src/aviationOverview.js: English|French|Spanish|Danish.
+Pioneers and experiments|Pionniers et essais|Pioneros y experimentos|Pionerer og forsøg
+Record flights|Vols records|Vuelos récord|Rekordflyvninger
+Airliners on wheels|Avions de ligne à roues|Aviones de línea con ruedas|Rutefly på hjul
+{} aircraft|{} avions|{} aviones|{} fly
+From the glider on which Otto Lilienthal learned to fly to the clippers that crossed the oceans in 1939. Choose one to turn its model.|Du planeur sur lequel Otto Lilienthal apprit à voler aux clippers qui franchirent les océans en 1939. Choisissez-en un pour tourner son modèle.|Del planeador con que Otto Lilienthal aprendió a volar a los clippers que cruzaron los océanos en 1939. Elige uno para girar su modelo.|Fra svæveflyet, som Otto Lilienthal lærte at flyve på, til de clippere, der krydsede havene i 1939. Vælg et for at dreje modellen.
+The shapes are simplified. Length and span follow the sources, other measures were read from drawings and photographs by eye. Paint and letters show a typical aircraft. The swastikas that German aircraft carried from 1935 are left out.|Les formes sont simplifiées. Longueur et envergure suivent les sources, les autres mesures furent lues à l’œil sur dessins et photographies. Peinture et lettres montrent un avion typique. Les croix gammées que les avions allemands portèrent dès 1935 sont omises.|Las formas están simplificadas. Longitud y envergadura siguen las fuentes, otras medidas se leyeron a ojo en dibujos y fotografías. Pintura y letras muestran un avión típico. Se omiten las esvásticas que llevaron los aviones alemanes desde 1935.|Formerne er forenklet. Længde og spændvidde følger kilderne, andre mål er aflæst på øjemål fra tegninger og fotos. Maling og bogstaver viser et typisk fly. Hagekorsene, som tyske fly bar fra 1935, er udeladt.
+{} airlines|{} compagnies aériennes|{} aerolíneas|{} flyselskaber
+{} makers|{} constructeurs|{} fabricantes|{} producenter
+Who sold the first tickets, in the order of their founding. Below each are its aircraft.|Qui vendit les premiers billets, dans l’ordre de leur fondation. Sous chacune, ses avions.|Quién vendió los primeros billetes, por orden de fundación. Debajo de cada una están sus aviones.|Hvem der solgte de første billetter, i den rækkefølge, de blev grundlagt. Under hvert ses dets fly.
+Bicycle makers, professors and a timber merchant: who built the first working aircraft.|Fabricants de bicyclettes, professeurs et un marchand de bois : qui construisit les premiers avions capables de voler.|Fabricantes de bicicletas, profesores y un comerciante de madera: quién construyó los primeros aviones que funcionaron.|Cykelmagere, professorer og en tømmerhandler: hvem der byggede de første brugbare fly.
+{} pages|{} pages|{} páginas|{} sider
+Men and women who dared to be the first, in the order of their great flights. Several paid with their lives.|Hommes et femmes qui osèrent être les premiers, dans l’ordre de leurs grands vols. Plusieurs le payèrent de leur vie.|Hombres y mujeres que se atrevieron a ser los primeros, por orden de sus grandes vuelos. Varios lo pagaron con la vida.|Mænd og kvinder, der turde være de første, i rækkefølge efter deres store flyvninger. Flere betalte med livet.
+All pioneers|Tous les pionniers|Todos los pioneros|Alle pionerer
+All airlines|Toutes les compagnies|Todas las aerolíneas|Alle flyselskaber
+All makers|Tous les constructeurs|Todos los fabricantes|Alle producenter
+The moment in history|Le moment dans l’histoire|El momento en la historia|Øjeblikket i historien
+Model of the {}|Modèle : {}|Modelo: {}|Model af {}
+Drag to turn, scroll or pinch to come closer. Close up, two fingers or the right mouse button move it.|Glissez pour tourner, faites défiler ou pincez pour approcher. De près, deux doigts ou le bouton droit le déplacent.|Arrastra para girar, desplaza o pellizca para acercar. De cerca, dos dedos o el botón derecho lo mueven.|Træk for at dreje, rul eller knib for at komme nærmere. Tæt på flytter to fingre eller højre museknap den.
+Flown by|Pilotée par|Pilotado por|Fløjet af
+Makers and airlines|Constructeurs et compagnies|Fabricantes y aerolíneas|Producenter og flyselskaber
+Maker|Constructeur|Fabricante|Producent
+Airline|Compagnie aérienne|Aerolínea|Flyselskab
+Model of the {}. Turn it with the arrow keys, plus and minus bring it closer, Shift and the arrow keys move it.|Modèle : {}. Tournez-le avec les flèches, plus et moins le rapprochent, Maj et les flèches le déplacent.|Modelo: {}. Gíralo con las flechas; más y menos lo acercan, Mayús y las flechas lo mueven.|Model af {}. Drej den med piletasterne, plus og minus bringer den nærmere, Skift og piletasterne flytter den.
+Kind|Genre|Tipo|Slags
+Aircraft maker|Constructeur d’avions|Fabricante de aviones|Flyproducent
+Its aircraft|Ses avions|Sus aviones|Dets fly
+Aircraft it flew|Avions qu’elle exploita|Aviones que voló|Fly, det fløj med

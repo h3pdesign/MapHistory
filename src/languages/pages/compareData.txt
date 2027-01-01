@@ -1,0 +1,13 @@
+# French, Spanish and Danish for src/compareData.js: English|French|Spanish|Danish.
+Sphere 0.58 m across|Sphère de 0,58 m de diamètre|Esfera de 0,58 m de diámetro|Kugle, 0,58 m i diameter
+Sphere 15.2 cm across|Sphère de 15,2 cm de diamètre|Esfera de 15,2 cm de diámetro|Kugle, 15,2 cm i diameter
+4.6 m across the solar panels, 3.1 m high|4,6 m avec les panneaux solaires, 3,1 m de haut|4,6 m con los paneles solares, 3,1 m de alto|4,6 m over solpanelerne, 3,1 m høj
+9 m across the solar panels|9 m avec les panneaux solaires|9 m con los paneles solares|9 m over solpanelerne
+Capsule 2.3 m across|Capsule de 2,3 m de diamètre|Cápsula de 2,3 m de diámetro|Kapsel, 2,3 m i diameter
+6.99 m high, 9.45 m across the legs|6,99 m de haut, 9,45 m entre les pieds|6,99 m de alto, 9,45 m entre las patas|6,99 m høj, 9,45 m over benene
+Heat shield 5.03 m across. The solar wings are shown too short, they span 18.9 m|Bouclier thermique de 5,03 m. Les ailes solaires sont montrées trop courtes, elles mesurent 18,9 m|Escudo térmico de 5,03 m. Las alas solares se muestran cortas, abarcan 18,9 m|Varmeskjold på 5,03 m. Solvingerne er vist for korte, de spænder over 18,9 m
+About 2.7 m high with its rocket stage|Environ 2,7 m de haut avec l’étage-fusée|Unos 2,7 m de alto con su etapa cohete|Omkring 2,7 m høj med rakettrinnet
+3 m high, 4.3 m across the legs|3 m de haut, 4,3 m entre les pieds|3 m de alto, 4,3 m entre las patas|3 m høj, 4,3 m over benene
+2.4 by 1.7 by 2.7 m|2,4 sur 1,7 sur 2,7 m|2,4 por 1,7 por 2,7 m|2,4 gange 1,7 gange 2,7 m
+About 3.5 m wide and 2 m high|Environ 3,5 m de large et 2 m de haut|Unos 3,5 m de ancho y 2 m de alto|Omkring 3,5 m bred og 2 m høj
+Apollo lunar module|Module lunaire Apollo|Módulo lunar Apolo|Apollos månelandingsfartøj

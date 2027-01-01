@@ -1,0 +1,2 @@
+# French, Spanish and Danish for src/countries/egypt/works.js: English|French|Spanish|Danish.
+Open it in 3D, on its old site|L’ouvrir en 3D, à son ancien emplacement|Abrirlo en 3D, en su antiguo lugar|Åbn det i 3D på dets gamle sted

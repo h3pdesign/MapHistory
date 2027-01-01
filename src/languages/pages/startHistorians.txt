@@ -1,0 +1,4 @@
+# French, Spanish and Danish for src/startHistorians.js: English|French|Spanish|Danish.
+c. 46–after 119|env. 46–après 119|c. 46–después de 119|ca. 46–efter 119
+c. 70–after 122|env. 70–après 122|c. 70–después de 122|ca. 70–efter 122
+c. 164–after 229|env. 164–après 229|c. 164–después de 229|ca. 164–efter 229

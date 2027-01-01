@@ -1,0 +1,3 @@
+# French, Spanish and Danish for src/cityOutlines.js: English|French|Spanish|Danish.
+Built-up area|Zone bâtie|Zona edificada|Bebygget område
+Extent of the city, from its plan|Étendue de la ville, d’après son plan|Extensión de la ciudad, según su plano|Byens udstrækning efter planen

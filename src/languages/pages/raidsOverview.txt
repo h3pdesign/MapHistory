@@ -1,0 +1,59 @@
+# French, Spanish and Danish for src/raidsOverview.js: English|French|Spanish|Danish.
+{} tonnes|{} tonnes|{} toneladas|{} tons
+British|britanniques|británicos|britiske
+American|américaines|estadounidenses|amerikanske
+most in {} with {}|maximum en {} avec {}|máximo en {} con {}|mest i {} med {}
+Highest bar: {} in a month|Barre la plus haute : {} en un mois|Barra más alta: {} en un mes|Højeste søjle: {} på en måned
+no comparable figure|pas de chiffre comparable|sin cifra comparable|intet sammenligneligt tal
+of dwellings destroyed|des logements détruits|de las viviendas destruidas|af boligerne ødelagt
+in the inner city|au centre-ville|en el centro|i den indre by
+More on this city|En savoir plus sur cette ville|Más sobre esta ciudad|Mere om denne by
+Most destroyed|Les plus détruites|Más destruidas|Mest ødelagt
+Largest|Les plus grandes|Más grandes|Største
+Over 100,000 people|Plus de 100 000 habitants|Más de 100 000 habitantes|Over 100.000 indbyggere
+Over 20,000 people|Plus de 20 000 habitants|Más de 20 000 habitantes|Over 20.000 indbyggere
+All towns|Toutes les villes|Todas las ciudades|Alle byer
+Inner city |Centre-ville |Centro |Indre by 
+ of bombs| de bombes| de bombas| bomber
+{} of {} towns|{} villes sur {}|{} de {} ciudades|{} af {} byer
+The ring shows how many of a city’s dwellings were destroyed by the end of the war. In most cities the old centre suffered far more than the outskirts.|L’anneau montre la part des logements d’une ville détruits à la fin de la guerre. Dans la plupart, le vieux centre souffrit bien plus que les faubourgs.|El anillo muestra cuántas viviendas de una ciudad estaban destruidas al acabar la guerra. En la mayoría el centro antiguo sufrió mucho más que las afueras.|Ringen viser, hvor mange af en bys boliger der var ødelagt ved krigens slutning. I de fleste byer led den gamle midte langt mere end udkanten.
+Figures without a range are exact. The others are known only within ten percent. On the Rhine and in the east part of the damage comes from fighting on the ground.|Les chiffres sans intervalle sont exacts. Les autres ne sont connus qu’à dix pour cent près. Sur le Rhin et à l’est, une part des dégâts vient des combats au sol.|Las cifras sin intervalo son exactas. Las demás solo se conocen con un margen del diez por ciento. En el Rin y en el este parte del daño viene de combates en tierra.|Tal uden interval er præcise. De andre kendes kun inden for ti procent. Ved Rhinen og i øst kommer en del af skaderne fra kampe på jorden.
+In the first years few bombs reached their targets. Most fell when Germany had already lost the war: the last ten months brought more than all the years before.|Les premières années, peu de bombes touchaient leur but. La plupart tombèrent quand l’Allemagne avait déjà perdu la guerre : les dix derniers mois en apportèrent plus que toutes les années d’avant.|En los primeros años pocas bombas acertaban. La mayoría cayó cuando Alemania ya había perdido la guerra: los últimos diez meses trajeron más que todos los años anteriores.|I de første år ramte få bomber deres mål. De fleste faldt, da Tyskland allerede havde tabt krigen: De sidste ti måneder bragte flere end alle årene før.
+civilians killed or even more, by different counts|civils tués, ou même plus, selon les décomptes|civiles muertos o incluso más, según los recuentos|civile dræbt eller endnu flere efter forskellige opgørelser
+300,000 to 400,000|300 000 à 400 000|300 000 a 400 000|300.000 til 400.000
+of bombs on Germany in the lists of missions|de bombes sur l’Allemagne selon les listes de missions|de bombas sobre Alemania en las listas de misiones|bomber over Tyskland i togtlisterne
+of them from July 1944 on|dont celles lancées dès juillet 1944|de ellas desde julio de 1944|af dem fra juli 1944 og frem
+people without a home|personnes sans abri|personas sin hogar|mennesker uden hjem
+13 million|13 millions|13 millones|13 millioner
+of rubble|de décombres|de escombros|murbrokker
+400 million m³|400 millions de m³|400 millones de m³|400 millioner m³
+Bombs on Germany in each month|Bombes sur l’Allemagne par mois|Bombas sobre Alemania en cada mes|Bomber over Tyskland hver måned
+Each circle is a great raid. The more bombs fell, the larger it is. Violet ones were flown by both air forces. Choose one to read about it.|Chaque cercle est un grand raid. Plus il tomba de bombes, plus il est grand. Les violets furent menés par les deux aviations. Choisissez-en un pour le lire.|Cada círculo es un gran ataque. Cuantas más bombas cayeron, mayor es. Los violetas los hicieron ambas fuerzas aéreas. Elige uno para leer sobre él.|Hver cirkel er et stort angreb. Jo flere bomber, jo større er den. Violette blev fløjet af begge luftvåben. Vælg en for at læse om den.
+Play the air war on the map|Jouer la guerre aérienne sur la carte|Ver la guerra aérea en el mapa|Afspil luftkrigen på kortet
+Germany had bombed cities before: Warsaw in 1939, Rotterdam, London and Coventry in 1940. Over 43,500 civilians died in the raids on Britain by May 1941.|L’Allemagne avait bombardé des villes auparavant : Varsovie en 1939, Rotterdam, Londres et Coventry en 1940. Plus de 43 500 civils étaient morts dans les raids sur la Grande-Bretagne en mai 1941.|Alemania había bombardeado ciudades antes: Varsovia en 1939, Róterdam, Londres y Coventry en 1940. Más de 43 500 civiles murieron en los ataques a Gran Bretaña hasta mayo de 1941.|Tyskland havde bombet byer før: Warszawa i 1939, Rotterdam, London og Coventry i 1940. Over 43.500 civile døde i angrebene på Storbritannien frem til maj 1941.
+Method and data|Méthode et données|Método y datos|Metode og data
+people killed|personnes tuées|personas muertas|mennesker dræbt
+No count of the dead in our sources|Aucun décompte des morts dans nos sources|Sin recuento de muertos en nuestras fuentes|Ingen opgørelse af de døde i vores kilder
+Number of dead: |Nombre de morts : |Número de muertos: |Antal døde: 
+Raids that destroyed a city or changed the course of the air war. The bar shows the weight of the bombs, its colour who came. The numbers of dead are those of the sources named, and most are estimates.|Raids qui détruisirent une ville ou changèrent le cours de la guerre aérienne. La barre montre le poids des bombes, sa couleur qui vint. Les nombres de morts sont ceux des sources citées, pour la plupart des estimations.|Ataques que destruyeron una ciudad o cambiaron el curso de la guerra aérea. La barra muestra el peso de las bombas, su color quién vino. Los números de muertos son los de las fuentes citadas, y casi todos son estimaciones.|Angreb, der ødelagde en by eller ændrede luftkrigens gang. Søjlen viser bombernes vægt, farven, hvem der kom. Dødstallene er de nævnte kilders, og de fleste er skøn.
+ of bombs on Germany| de bombes sur l’Allemagne| de bombas sobre Alemania| bomber over Tyskland
+The bombers that came, the fighters that escorted them and those that met them. Choose one to turn its model.|Les bombardiers qui vinrent, les chasseurs qui les escortaient et ceux qui les affrontaient. Choisissez-en un pour tourner son modèle.|Los bombarderos que vinieron, los cazas que los escoltaban y los que les salían al paso. Elige uno para girar su modelo.|Bombeflyene, der kom, jagerne, der eskorterede dem, og dem, der mødte dem. Vælg et for at dreje modellen.
+American bombers and escorts|Bombardiers et escorteurs américains|Bombarderos y escoltas estadounidenses|Amerikanske bombefly og eskorte
+German fighters and a bomber of the first years|Chasseurs allemands et un bombardier des premières années|Cazas alemanes y un bombardero de los primeros años|Tyske jagere og et bombefly fra de første år
+The shapes are simplified and follow the measures of each type. Paint and letters show a typical aircraft. The swastikas on German tails are left out.|Les formes sont simplifiées et suivent les mesures de chaque type. Peinture et lettres montrent un avion typique. Les croix gammées des dérives allemandes sont omises.|Las formas están simplificadas y siguen las medidas de cada tipo. Pintura y letras muestran un avión típico. Se omiten las esvásticas de las colas alemanas.|Formerne er forenklet og følger hver types mål. Maling og bogstaver viser et typisk fly. Hagekorsene på de tyske haler er udeladt.
+{} span|{} d’envergure|{} de envergadura|{} vingefang
+Model of the {}|Modèle du {}|Modelo del {}|Model af {}
+Drag to turn, scroll or pinch to come closer. Close up, two fingers or the right mouse button move it.|Faites glisser pour tourner, défiler ou pincer pour approcher. De près, deux doigts ou le bouton droit le déplacent.|Arrastra para girar, desplaza o pellizca para acercarte. De cerca, dos dedos o el botón derecho lo mueven.|Træk for at dreje, rul eller knib for at komme nærmere. Tæt på flytter to fingre eller højre museknap den.
+ · in service from | · en service dès | · en servicio desde | · i tjeneste fra 
+Great raids of its time|Grands raids de son temps|Grandes ataques de su tiempo|Store angreb i dets tid
+The lists of missions do not tell the British types apart. This shows the raids of the months in which it flew with the heavy bombers.|Les listes de missions ne distinguent pas les types britanniques. On voit ici les raids des mois où il vola avec les bombardiers lourds.|Las listas de misiones no distinguen los tipos británicos. Aquí están los ataques de los meses en que voló con los bombarderos pesados.|Togtlisterne skelner ikke de britiske typer. Her vises angrebene i de måneder, hvor det fløj med de tunge bombefly.
+Model of the {}. Turn it with the arrow keys, plus and minus bring it closer, Shift and the arrow keys move it.|Modèle du {}. Tournez-le avec les flèches, plus et moins l’approchent, Maj et les flèches le déplacent.|Modelo del {}. Gíralo con las flechas, más y menos lo acercan, Mayús y las flechas lo mueven.|Model af {}. Drej den med piletasterne, plus og minus bringer den nærmere, Shift og piletasterne flytter den.
+Dwellings destroyed by the end of the war. Outer ring: the whole city. Inner ring: the inner city.|Logements détruits à la fin de la guerre. Anneau extérieur : toute la ville. Anneau intérieur : le centre.|Viviendas destruidas al acabar la guerra. Anillo exterior: toda la ciudad. Anillo interior: el centro.|Boliger ødelagt ved krigens slutning. Yderste ring: hele byen. Inderste ring: den indre by.
+Dwellings destroyed by the end of the war|Logements détruits à la fin de la guerre|Viviendas destruidas al acabar la guerra|Boliger ødelagt ved krigens slutning
+No figure that can be compared with other cities.|Aucun chiffre comparable à d’autres villes.|Ninguna cifra comparable con otras ciudades.|Intet tal, der kan sammenlignes med andre byer.
+Whole city|Toute la ville|Toda la ciudad|Hele byen
+Inner city|Centre-ville|Centro|Indre by
+People in 1939|Habitants en 1939|Habitantes en 1939|Indbyggere i 1939
+Days with raids|Jours avec raids|Días con ataques|Dage med angreb
+ with 20 tonnes or more| de 20 tonnes ou plus| de 20 toneladas o más| med 20 tons eller mere
+Bombs in each month|Bombes par mois|Bombas en cada mes|Bomber hver måned

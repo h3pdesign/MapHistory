@@ -1,0 +1,2 @@
+# French, Spanish and Danish for src/resolution/draw.js: English|French|Spanish|Danish.
+Passage to|Passage vers|Paso a|Gang til

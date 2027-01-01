@@ -1,0 +1,14 @@
+# French, Spanish and Danish for src/inventorsMap.js: English|French|Spanish|Danish.
+Pioneers and first machine works|Pionniers et premiers ateliers de machines|Pioneros y primeros talleres de máquinas|Pionerer og første maskinfabrikker
+Telegraph, railway and cast steel|Télégraphe, chemin de fer et acier fondu|Telégrafo, ferrocarril y acero fundido|Telegraf, jernbane og støbestål
+Dynamo, engine and motor car|Dynamo, moteur et automobile|Dinamo, motor y automóvil|Dynamo, motor og bil
+Electricity, chemistry and flight|Électricité, chimie et aviation|Electricidad, química y aviación|Elektricitet, kemi og flyvning
+War, rockets and radio|Guerre, fusées et radio|Guerra, cohetes y radio|Krig, raketter og radio
+Inventors under National Socialism|Inventeurs sous le national-socialisme|Inventores bajo el nacionalsocialismo|Opfindere under nationalsocialismen
+Stuttgart and Mannheim|Stuttgart et Mannheim|Stuttgart y Mannheim|Stuttgart og Mannheim
+Rhine and Main|Rhin et Main|Rin y Meno|Rhinen og Main
+Saxony and Thuringia|Saxe et Thuringe|Sajonia y Turingia|Sachsen og Thüringen
+Kassel and Hanover|Cassel et Hanovre|Kassel y Hannover|Kassel og Hannover
+Links and inventions|Liens et inventions|Vínculos e inventos|Forbindelser og opfindelser
+Fields|Domaines|Campos|Fagområder
+{} works, workshops and laboratories. More appear as you zoom in.|{} usines, ateliers et laboratoires. D’autres apparaissent en zoomant.|{} fábricas, talleres y laboratorios. Aparecen más al acercar.|{} fabrikker, værksteder og laboratorier. Flere dukker op, når du zoomer ind.

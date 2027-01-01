@@ -1,0 +1,11 @@
+# French, Spanish and Danish for src/shipDrawing.js: English|French|Spanish|Danish.
+Tap a part|Touchez une partie|Toca una parte|Tryk på en del
+Every part of the drawing is explained. The mark tells how sure it is.|Chaque partie du dessin est expliquée. La marque dit à quel point elle est sûre.|Cada parte del dibujo está explicada. La marca dice lo segura que es.|Hver del af tegningen er forklaret. Mærket viser, hvor sikker den er.
+Also on|Aussi sur|También en|Også på
+Black and white line drawing|Dessin au trait noir et blanc|Dibujo de líneas en blanco y negro|Sort-hvid stregtegning
+Measured on this page’s drawing|Mesuré sur le dessin de cette page|Medido en el dibujo de esta página|Målt på denne sides tegning
+All parts on this sheet|Toutes les parties de cette planche|Todas las partes de esta lámina|Alle dele på dette ark
+Checked against the original|Vérifié d’après l’original|Comprobado con el original|Kontrolleret mod originalen
+The life of the ship|La vie du navire|La vida del barco|Skibets liv
+Drawing. Arrow keys move, plus and minus zoom.|Dessin. Les flèches déplacent, plus et moins zooment.|Dibujo. Las flechas mueven; más y menos acercan.|Tegning. Piletasterne flytter, plus og minus zoomer.
+Show the whole sheet again|Montrer de nouveau toute la planche|Mostrar de nuevo toda la lámina|Vis hele arket igen

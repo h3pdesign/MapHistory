@@ -1,0 +1,20 @@
+# French, Spanish and Danish for src/scienceWings.js: English|French|Spanish|Danish.
+Sanctuaries and colonies|Sanctuaires et colonies|Santuarios y colonias|Helligdomme og kolonier
+Life in Roman towns|La vie dans les villes romaines|Vida en las ciudades romanas|Livet i romerske byer
+The emperors|Les empereurs|Los emperadores|Kejserne
+Cities of the Empire|Villes de l’Empire|Ciudades del Imperio|Rigets byer
+From the mastaba to the pyramid|Du mastaba à la pyramide|De la mastaba a la pirámide|Fra mastaba til pyramide
+Art of the Egyptians|L’art des Égyptiens|Arte de los egipcios|Egypternes kunst
+The human body|Le corps humain|El cuerpo humano|Menneskekroppen
+Cities between the rivers|Villes entre les fleuves|Ciudades entre los ríos|Byer mellem floderne
+Persepolis and its neighbours|Persépolis et ses voisins|Persépolis y sus vecinos|Persepolis og dens naboer
+Hall of mathematics|Salle des mathématiques|Sala de matemáticas|Matematiksalen
+Sites of southern Asia|Sites d’Asie du Sud|Sitios del sur de Asia|Steder i Sydasien
+Hall of astronomy|Salle de l’astronomie|Sala de astronomía|Astronomisalen
+The shoguns next door|Les shoguns à côté|Los sogunes, al lado|Shogunerne ved siden af
+The Alhambra|L’Alhambra|La Alhambra|Alhambra
+Inventions with models|Inventions avec modèles|Inventos con modelos|Opfindelser med modeller
+Animals and the human body|Animaux et corps humain|Animales y el cuerpo humano|Dyr og menneskekroppen
+Dinosaurs as models|Dinosaures en modèles|Dinosaurios como modelos|Dinosaurer som modeller
+Zimbabwe’s stone walls|Les murs de pierre du Zimbabwe|Los muros de piedra de Zimbabue|Zimbabwes stenmure
+Halls of the nine fields|Salles des neuf domaines|Salas de los nueve campos|De ni fagområders sale

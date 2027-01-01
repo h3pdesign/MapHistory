@@ -1,0 +1,6 @@
+# French, Spanish and Danish for src/maps/templars.js: English|French|Spanish|Danish.
+Aragon and Catalonia|Aragon et Catalogne|Aragón y Cataluña|Aragonien og Katalonien
+Castile and León|Castille et León|Castilla y León|Kastilien og León
+England and its king's lands|L’Angleterre et les terres de son roi|Inglaterra y las tierras de su rey|England og kongens lande
+Holy Roman Empire|Saint-Empire romain germanique|Sacro Imperio Romano|Det Tysk-romerske Rige
+Places: ■ castle · ✚ house · ● seat of the order or main house|Lieux : ■ château · ✚ maison · ● siège de l’ordre ou maison principale|Lugares: ■ castillo · ✚ casa · ● sede de la orden o casa principal|Steder: ■ borg · ✚ hus · ● ordenens sæde eller hovedhus

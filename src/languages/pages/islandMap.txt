@@ -1,0 +1,2 @@
+# French, Spanish and Danish for src/islandMap.js: English|French|Spanish|Danish.
+Kinds|Genres|Tipos|Slags

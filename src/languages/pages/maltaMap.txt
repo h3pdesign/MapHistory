@@ -1,0 +1,24 @@
+# French, Spanish and Danish for src/maltaMap.js: English|French|Spanish|Danish.
+Tombs and catacombs|Tombes et catacombes|Tumbas y catacumbas|Grave og katakomber
+Dolmens and standing stones|Dolmens et pierres dressées|Dólmenes y piedras hincadas|Dysser og bautasten
+Caves and prehistoric villages|Grottes et villages préhistoriques|Cuevas y aldeas prehistóricas|Huler og forhistoriske landsbyer
+Phoenician, Punic and Roman|Phénicien, punique et romain|Fenicio, púnico y romano|Fønikisk, punisk og romersk
+Towns and the Middle Ages|Villes et Moyen Âge|Ciudades y Edad Media|Byer og middelalder
+Forts and towers of the Knights|Forts et tours des Chevaliers|Fuertes y torres de los Caballeros|Riddernes forter og tårne
+Palaces and public buildings|Palais et bâtiments publics|Palacios y edificios públicos|Paladser og offentlige bygninger
+Churches and chapels|Églises et chapelles|Iglesias y capillas|Kirker og kapeller
+Windmills, water and stores|Moulins à vent, eau et réserves|Molinos de viento, agua y almacenes|Vindmøller, vand og lagre
+Blockade of 1798 and British period|Blocus de 1798 et époque britannique|Bloqueo de 1798 y época británica|Blokaden i 1798 og britisk tid
+First people and farmers|Premiers habitants et paysans|Primeros habitantes y agricultores|De første mennesker og bønder
+Age of the temples|Temps des temples|Era de los templos|Templernes tid
+Phoenicians, Carthage, Rome|Phéniciens, Carthage, Rome|Fenicios, Cartago, Roma|Fønikere, Karthago, Rom
+The Knights|Les Chevaliers|Los Caballeros|Ridderne
+French and British|Français et Britanniques|Franceses y británicos|Franskmænd og briter
+Valletta and Grand Harbour|La Valette et le Grand Port|La Valeta y el Gran Puerto|Valletta og Grand Harbour
+Mdina and Rabat|Mdina et Rabat|Mdina y Rabat|Mdina og Rabat
+Ħaġar Qim and Mnajdra|Ħaġar Qim et Mnajdra|Ħaġar Qim y Mnajdra|Ħaġar Qim og Mnajdra
+Tarxien and Ħal Saflieni|Tarxien et Ħal Saflieni|Tarxien y Ħal Saflieni|Tarxien og Ħal Saflieni
+Marsaxlokk Bay|Baie de Marsaxlokk|Bahía de Marsaxlokk|Marsaxlokkbugten
+Mellieħa and St Paul’s Bay|Mellieħa et baie de Saint-Paul|Mellieħa y bahía de San Pablo|Mellieħa og Sankt Pauls Bugt
+Citadel of Gozo|Citadelle de Gozo|Ciudadela de Gozo|Gozos citadel
+{} sites. More appear as you zoom in. Pale sites were no longer in use in the years shown. Churches without a known year show from 1500 on.|{} sites. D’autres apparaissent en zoomant. Les sites pâles n’étaient plus en usage dans les années montrées. Les églises sans année connue apparaissent dès 1500.|{} lugares. Aparecen más al acercar. Los pálidos ya no estaban en uso en los años mostrados. Las iglesias sin año conocido aparecen desde 1500.|{} steder. Flere dukker op, når du zoomer ind. Blege steder var ikke længere i brug i de viste år. Kirker uden kendt år vises fra 1500.

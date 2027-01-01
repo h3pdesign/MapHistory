@@ -1,0 +1,24 @@
+# French, Spanish and Danish for src/hadriansWall.js: English|French|Spanish|Danish.
+Crags and gaps|Escarpements et brèches|Riscos y pasos|Klipper og kløfter
+122 to about 410|122 à 410 environ|122 a cerca de 410|122 til omkring 410
+73 miles long, up to 4.6 m high and 2.4 to 3 m wide · A milecastle every Roman mile with two turrets between them|117 km de long, jusqu’à 4,6 m de haut et 2,4 à 3 m de large · Un fortin tous les milles romains, avec deux tourelles entre eux|117 km de largo, hasta 4,6 m de alto y 2,4 a 3 m de ancho · Un fortín cada milla romana con dos torretas en medio|117 km lang, op til 4,6 m høj og 2,4 til 3 m bred · Et milekastel for hver romersk mil med to tårne imellem
+122 to about 160|122 à 160 environ|122 a cerca de 160|122 til omkring 160
+West of the Irthing the Wall was first built of turf, 6 m wide · Replaced in stone, beside Birdoswald in the 130s and further west later in the century|À l’ouest de l’Irthing, le mur fut d’abord bâti en mottes, large de 6 m · Remplacé en pierre, près de Birdoswald dans les années 130, plus à l’ouest plus tard dans le siècle|Al oeste del Irthing el muro se hizo primero de césped, de 6 m de ancho · Se sustituyó por piedra, junto a Birdoswald en los años 130 y más al oeste después en el mismo siglo|Vest for Irthing blev muren først bygget af græstørv, 6 m bred · Erstattet af sten, ved Birdoswald i 130’erne og længere mod vest senere i århundredet
+Ditch of the Wall|Fossé du mur|Foso del muro|Murens grav
+About 8 to 12 m wide and up to 3 m deep on the north side · Left out where the crags protect the Wall|Large d’environ 8 à 12 m et profond jusqu’à 3 m, au nord · Absent là où les escarpements protègent le mur|De unos 8 a 12 m de ancho y hasta 3 m de hondo al norte · Falta donde los riscos protegen el muro|Omkring 8 til 12 m bred og op til 3 m dyb på nordsiden · Udeladt, hvor klipperne beskytter muren
+from about 124|à partir de 124 environ|desde cerca de 124|fra omkring 124
+Ditch between two mounds, about 35 m wide in all · Closed off the military zone south of the Wall, with crossings at the forts|Fossé entre deux levées, environ 35 m de large en tout · Fermait la zone militaire au sud du mur, avec des passages près des forts|Foso entre dos terraplenes, unos 35 m de ancho en total · Cerraba la zona militar al sur del muro, con pasos junto a los fuertes|Grav mellem to volde, omkring 35 m bred i alt · Lukkede den militære zone syd for muren med overgange ved forterne
+Aqueduct of Great Chesters|Aqueduc de Great Chesters|Acueducto de Great Chesters|Akvædukten ved Great Chesters
+from about 128|à partir de 128 environ|desde cerca de 128|fra omkring 128
+Open channel that wound along the slopes north of the Wall to the fort|Canal à ciel ouvert qui serpentait le long des pentes au nord du mur jusqu’au fort|Canal abierto que serpenteaba por las laderas al norte del muro hasta el fuerte|Åben kanal, der snoede sig langs skråningerne nord for muren til fortet
+Remains on display|Vestiges visibles|Restos a la vista|Synlige rester
+Known from an excavation|Connu par une fouille|Conocido por una excavación|Kendt fra en udgravning
+Position assumed from the spacing, not confirmed|Place supposée d’après l’espacement, non confirmée|Posición supuesta por la separación, no confirmada|Placering antaget efter afstanden, ikke bekræftet
+{}{} to about {}|{2} à {3} environ|{2} a cerca de {3}|{2} til omkring {3}
+On the Turf Wall|Sur le mur de mottes|En el muro de césped|På tørvemuren
+from {}{}|à partir de {2}|desde {2}|fra {2}
+Part of the chain that continued the Wall down the Cumbrian coast|Partie de la chaîne qui prolongeait le mur le long de la côte de Cumbria|Parte de la cadena que continuaba el muro por la costa de Cumbria|Del af kæden, der fortsatte muren ned langs Cumbrias kyst
+Roman, year unknown|Romain, année inconnue|Romano, año desconocido|Romersk, år ukendt
+Ditch and bank of a temporary or practice camp|Fossé et talus d’un camp temporaire ou d’exercice|Foso y terraplén de un campamento temporal o de prácticas|Grav og vold omkring en midlertidig lejr eller øvelseslejr
+from about {}|à partir de {} environ|desde cerca de {}|fra omkring {}
+Roman camp, close up|Camp romain, vu de près|Campamento romano, de cerca|Romersk lejr, tæt på

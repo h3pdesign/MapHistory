@@ -1,0 +1,12 @@
+# French, Spanish and Danish for src/routeCard.js: English|French|Spanish|Danish.
+Retreat|Retraite|Retirada|Tilbagetog
+Journey or trade|Voyage ou commerce|Viaje o comercio|Rejse eller handel
+By air|Par air|Por aire|Gennem luften
+Transport of enslaved people|Transport de personnes réduites en esclavage|Transporte de personas esclavizadas|Transport af slavegjorte mennesker
+Road|Route|Camino|Vej
+ and {} more whose names this map does not know| et {} de plus dont cette carte ne connaît pas le nom| y {} más cuyos nombres este mapa no conoce| og {} flere, hvis navne dette kort ikke kender
+1 ship, with her guns|1 navire, avec ses canons|1 barco, con sus cañones|1 skib, med sine kanoner
+1 ship|1 navire|1 barco|1 skib
+ km along the drawn line| km le long de la ligne dessinée| km por la línea dibujada| km langs den tegnede linje
+Open this theme|Ouvrir ce thème|Abrir este tema|Åbn dette tema
+Events of that time along the route|Événements de ce temps le long du trajet|Sucesos de esa época a lo largo de la ruta|Datidens begivenheder langs ruten

@@ -1,0 +1,4 @@
+# French, Spanish and Danish for src/persiaMap.js: English|French|Spanish|Danish.
+Borders about |Frontières vers |Fronteras hacia |Grænser omkring 
+ · dashed: Royal Road| · tirets : Voie royale| · discontinua: Camino Real| · stiplet: Kongevejen
+Phases|Phases|Fases|Faser
