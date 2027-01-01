@@ -57,6 +57,13 @@ function mounts(c){
   }
   return list
 }
+/** How far ahead of its middle the face of a turret of its own form stands at a height. */
+const faceAt=(layers,h)=>{const i=Math.max(1,layers.findIndex(l=>l[0]>=h)),[a,p]=layers[i-1],[b,q]=layers[i];return mix(p[0][0],q[0][0],(h-a)/(b-a))}
+/** Foot and roof of a turret that has no form of its own, like turretForms: sloping face and roof on German turrets, upright walls and a flat roof on British ones. */
+export function plainTurret(l,w,h,german){
+  const front=l*.46,back=-l*.54,cut=w*.24,low=[[front,w*.36],[front-cut,w/2],[back+cut,w/2],[back,w*.3]],lean=german?[.62,.08,.08,-.12]:[.3,0,0,0]
+  return [[.15,low],[h,low.map(([a,b],i)=>[a-h*lean[i],b*(german?.88:.97)])]]
+}
 // Shared by the rendered turret and its inspection test.
 const drumFoot=(y,top,deck)=>Math.min(y-1,top-.6,deck-.6)
 const drumRadius=width=>width*.52
@@ -501,10 +508,7 @@ function build(c,detail,fittings,name){
         if(hood&&detail)for(const s of [1,-1])box(x+hood[0],y+hood[3],z+s*hood[1],hood[2],hood[4],hood[5],.35)
         if(detail>1){const [up,edge]=layers.at(-1);for(const s of [1,-1])box(x+mix(edge[0][0],edge.at(-1)[0],.35),y+up,z+s*edge[0][1]*.55,1,.35,1,.2)}
       }else if(l>=5){
-        const front=l*.46,back=-l*.54,cut=w*.24
-        const low=[[x+front,z-w*.36],[x+front,z+w*.36],[x+front-cut,z+w/2],[x+back+cut,z+w/2],[x+back,z+w*.3],[x+back,z-w*.3],[x+back+cut,z-w/2],[x+front-cut,z-w/2]]
-        // Sloping face and roof on German turrets, upright walls and a flat roof on British ones
-        const high=c.german?low.map(([u,v],i)=>[i<2?u-h*.62:u-(i===4||i===5?-h*.12:h*.08),z+(v-z)*.88]):low.map(([u,v],i)=>[i<2?u-h*.3:u,z+(v-z)*.97])
+        const back=-l*.54,[low,high]=plainTurret(l,w,h,c.german).map(([,edge])=>[...edge.map(([a,b])=>[x+a,z+b]),...edge.toReversed().map(([a,b])=>[x+a,z-b])])
         prism(low,high,y+.15,y+h)
         if(detail&&big){
           for(const s of c.german?[0]:[-1,0,1])box(x-l*.05+(s?0:l*.12),y+h,z+s*w*.33,1.5,.55,1.2,.3) // sighting hoods
@@ -516,15 +520,16 @@ function build(c,detail,fittings,name){
         const s=w/2;prism([[x+l*.45,z-s*.7],[x+l*.45,z+s*.7],[x-l*.35,z+s],[x-l*.35,z-s]],[[x+l*.32,z-s*.6],[x+l*.32,z+s*.6],[x-l*.35,z+s*.95],[x-l*.35,z-s*.95]],y+.5,y+h)
         using({colour:dark},()=>tube(x,z,.5,.5,y,y+1,{n:8}))
       }
-      if(fit&&(own||l>=5))fit.turret(x,y,z,l,w,h,own)
+      if(fit&&(own||l>=5))fit.turret(x,y,z,l,w,h,own,(own?own[0]:plainTurret(l,w,h,c.german)))
       if(fit&&l<5&&!cased&&!(l>1.5&&barrels<3&&r>.1))return
-      const from=l*.42,gy=y+h*.52,rise=reach*.07
+      // The guns come out of the face of the turret, also where a plan sets it farther back. The muzzles stay where they are.
+      const from=l<5?l*.42:Math.min(l*.42,faceAt(own?own[0]:plainTurret(l,w,h,c.german),h*.52)+.1),long=reach+l*.42-from,gy=y+h*.52,rise=reach*.07
       using({kick},()=>{for(const lateral of axes(m.type,barrels,w)){
         const gz=z+lateral
-        if(fit){if(big)fit.bag(x+from-.2,gy,gz,r);else if(l<5&&!cased)fit.breech(x+from-.4,gy,gz,l,r);fit.barrel(x+from-(l<5?.4:.1),gy,gz,reach+(l<5?.4:.1),rise,r,big);continue}
+        if(fit){if(big)fit.bag(x+from-.2,gy,gz,r);else if(l<5&&!cased)fit.breech(x+from-.4,gy,gz,l,r);fit.barrel(x+from-(l<5?.4:.1),gy,gz,long+(l<5?.4:.1),rise,r,big);continue}
         using({colour:big?[.05,.05,.052]:paint.grey},()=>spar([x+from-.6,gy,gz],[x+from+.9,gy+.06,gz],r*1.7,r*1.5))
-        spar([x+from,gy,gz],[x+from+reach*.5,gy+rise*.5,gz],r*1.15,r*.9);spar([x+from+reach*.5,gy+rise*.5,gz],[x+from+reach,gy+rise,gz],r*.85,r*.62)
-        if(detail>1&&big)using({colour:dark},()=>spar([x+from+reach-.1,gy+rise,gz],[x+from+reach+.03,gy+rise,gz],r*.42,r*.42))
+        spar([x+from,gy,gz],[x+from+long*.5,gy+rise*.5,gz],r*1.15,r*.9);spar([x+from+long*.5,gy+rise*.5,gz],[x+from+long,gy+rise,gz],r*.85,r*.62)
+        if(detail>1&&big)using({colour:dark},()=>spar([x+from+long-.1,gy+rise,gz],[x+from+long+.03,gy+rise,gz],r*.42,r*.42))
       }})
     })
   }
