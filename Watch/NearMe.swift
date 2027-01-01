@@ -144,6 +144,10 @@ struct NearChart: Hashable {
 struct NearChartView: View {
     let chart: NearChart
     @State private var chosen: String?
+    /// Places whose markers cover each other at the tapped spot, the nearest to it first.
+    @State private var group: [String] = []
+    /// Degrees of latitude that the map shows.
+    @State private var span = 0.3
 
     private var place: NearPlace? { chart.places.first { $0.id == chosen } }
 
@@ -155,19 +159,39 @@ struct NearChartView: View {
             }
         }
         .mapStyle(.standard(pointsOfInterest: .excludingAll))
-        .safeAreaInset(edge: .bottom) {
+        .onMapCameraChange { span = $0.region.span.latitudeDelta }
+        .onChange(of: chosen) {
+            if let place, !group.contains(place.id) { group = covered(by: place) } else if chosen == nil { group = [] }
+        }
+        // Not an inset of the safe area, which would fit the map anew with each tap.
+        .overlay(alignment: .bottom) {
             if let place {
-                Group {
+                HStack(spacing: 4) {
                     if place.events.count == 1 {
                         NavigationLink(value: place.events[0]) { label(place) }
                     } else {
                         NavigationLink(value: place) { label(place) }
+                    }
+                    if group.count > 1 {
+                        Button(tr("Next place here", "Nächster Ort hier"), systemImage: "chevron.right", action: leaf).labelStyle(.iconOnly).fixedSize()
                     }
                 }
                 .buttonStyle(.borderedProminent)
             }
         }
         .navigationTitle(tr("Map", "Karte"))
+    }
+
+    private func covered(by place: NearPlace) -> [String] {
+        func far(_ other: NearPlace) -> Double { hypot((other.longitude - place.longitude) * cos(place.latitude * .pi / 180), other.latitude - place.latitude) }
+        // The markers are larger beside the small screen than on a phone.
+        return chart.places.filter { far($0) < span * 0.12 }.sorted { ($0.id == place.id ? -1 : far($0)) < ($1.id == place.id ? -1 : far($1)) }.map(\.id)
+    }
+
+    /// The next of the markers that cover each other. The chosen one comes to the front.
+    private func leaf() {
+        guard let at = group.firstIndex(where: { $0 == chosen }) else { return }
+        chosen = group[(at + 1) % group.count]
     }
 
     private func label(_ place: NearPlace) -> some View {
