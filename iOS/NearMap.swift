@@ -70,12 +70,18 @@ struct NearMapScreen: View {
     @State private var position: MapCameraPosition
     @State private var chosen: Int?
     @State private var satellite = false
+    @State private var flash = 0
+    /// Places whose markers cover each other at the tapped spot, the nearest to it first.
+    @State private var group: [Int] = []
+    /// Degrees of latitude that the map shows.
+    @State private var span: Double
 
     init(map: NearMap, german: Bool, open: @escaping (String) -> Void) {
         self.map = map
         self.german = german
         self.open = open
         let wide = map.kilometres * 2100
+        _span = State(initialValue: wide / 111_000)
         _position = State(initialValue: .region(MKCoordinateRegion(center: CLLocationCoordinate2D(latitude: map.lat, longitude: map.lon),
                                                                    latitudinalMeters: wide, longitudinalMeters: wide)))
     }
@@ -94,6 +100,10 @@ struct NearMapScreen: View {
             .mapControls {
                 MapCompass()
                 MapScaleView()
+            }
+            .onMapCameraChange { span = $0.region.span.latitudeDelta }
+            .onChange(of: chosen) {
+                if let place, !group.contains(place.id) { group = covered(by: place) } else if chosen == nil { group = [] }
             }
             .safeAreaInset(edge: .bottom) {
                 if let place {
@@ -115,8 +125,30 @@ struct NearMapScreen: View {
         }
     }
 
+    private func covered(by place: NearMap.Place) -> [Int] {
+        func far(_ other: NearMap.Place) -> Double { hypot((other.lon - place.lon) * cos(place.lat * .pi / 180), other.lat - place.lat) }
+        return map.places.filter { far($0) < span * 0.05 }.sorted { ($0.id == place.id ? -1 : far($0)) < ($1.id == place.id ? -1 : far($1)) }.map(\.id)
+    }
+
+    /// Leafs through the markers that cover each other. The chosen one comes to the front.
+    private func leaf(_ step: Int) {
+        guard let at = group.firstIndex(where: { $0 == chosen }) else { return }
+        chosen = group[(at + step + group.count) % group.count]
+    }
+
     private func card(_ place: NearMap.Place) -> some View {
         VStack(alignment: .leading, spacing: 10) {
+            if group.count > 1, let at = group.firstIndex(of: place.id) {
+                HStack {
+                    Button(german ? "Voriger Ort" : "Previous place", systemImage: "chevron.left") { leaf(-1) }
+                    Spacer()
+                    Text(german ? "\(at + 1) von \(group.count) Orten hier" : "\(at + 1) of \(group.count) places here").font(.footnote).monospacedDigit()
+                    Spacer()
+                    Button(german ? "Nächster Ort" : "Next place", systemImage: "chevron.right") { leaf(1) }
+                }
+                .labelStyle(.iconOnly)
+                .buttonStyle(.bordered)
+            }
             VStack(alignment: .leading, spacing: 3) {
                 Label(place.far, systemImage: place.symbol).font(.footnote.weight(.semibold)).foregroundStyle(.secondary)
                 Text(place.name).font(.system(.title3, design: .serif))
@@ -139,7 +171,15 @@ struct NearMapScreen: View {
                         }
                     }
                 }
-                .frame(maxHeight: 170)
+                // Half a row at the end shows that there is more.
+                .frame(maxHeight: 154)
+                .scrollIndicatorsFlash(trigger: flash)
+                .id(place.id)
+                // On appearing the list has no height yet, and a flash then shows nothing.
+                .task(id: place.id) {
+                    try? await Task.sleep(for: .seconds(0.4))
+                    flash += 1
+                }
             }
             HStack(spacing: 10) {
                 if place.links.count == 1 {
