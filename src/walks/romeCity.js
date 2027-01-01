@@ -61,12 +61,13 @@ export async function surround({view,fast}){
   sun.intensity*=1.12;scene.traverse(o=>{if(o.isHemisphereLight)o.intensity*=.8})
   const list=[],put=(...p)=>{for(const v of p)list.push(...v)}
   for(const {array:a} of solid)for(let i=0;i<a.length;i+=9){if(Math.max(a[i],a[i+3],a[i+6])<x0||Math.min(a[i],a[i+3],a[i+6])>x1||Math.max(a[i+2],a[i+5],a[i+8])<z0||Math.min(a[i+2],a[i+5],a[i+8])>z1)continue;for(let k=0;k<9;k++)list.push(a[i+k])}
+  const houses=list.length
   for(const h of homes){if(h.x<x0-30||h.x>x1+30||h.z<z0-30||h.z>z1+30)continue
     const c=[[-1,-1],[1,-1],[1,1],[-1,1]].map(([p,q])=>[h.x+p*h.l/2*h.ux-q*h.w/2*h.uz,h.z+p*h.l/2*h.uz+q*h.w/2*h.ux]),y=ground(h.x,h.z)
     c.forEach((a,i)=>{const b=c[(i+1)%4],P=(p,v)=>[p[0],v,p[1]];put(P(a,y-6),P(b,y-6),P(b,y+h.h),P(a,y-6),P(b,y+h.h),P(a,y+h.h))})}
   const nx=Math.ceil((x1-x0)/STEP)+1,nz=Math.ceil((z1-z0)/STEP)+1,heights=new Float32Array(nx*nz);for(let j=0;j<nz;j++)for(let i=0;i<nx;i++)heights[i+j*nx]=ground(x0+i*STEP,z0+j*STEP)
   const named=n=>standing.find(i=>i.name[0]===n),road=named('Via Sacra').ways.toSorted((a,b)=>b.length-a.length)[0]
-  const around={near,solid:new Float32Array(list),land:{x0,z0,step:STEP,nx,heights},forum:named('Forum Romanum').parts[0].ring,road}
+  const around={near,houses,solid:new Float32Array(list),land:{x0,z0,step:STEP,nx,heights},forum:named('Forum Romanum').parts[0].ring,road}
   sun.shadow.mapSize.setScalar(fast?1024:2048);sun.shadow.map?.dispose();sun.shadow.map=null
   Object.assign(sun.shadow.camera,{left:-NEAR,right:NEAR,top:NEAR,bottom:-NEAR,near:100,far:900});sun.shadow.camera.updateProjectionMatrix();sun.shadow.bias=-.0006;sun.shadow.normalBias=.06
   let last=null
