@@ -1,0 +1,3 @@
+# French, Spanish and Danish for src/napoleonMuseum/marshals.js: English|French|Spanish|Danish.
+Capable|Capable|Capaz|Dygtig
+Middling|Moyen|Mediano|Middel

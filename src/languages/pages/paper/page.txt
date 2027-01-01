@@ -1,0 +1,35 @@
+# French, Spanish and Danish for src/paper/page.js: English|French|Spanish|Danish.
+Edition|Édition|Edición|Udgave
+Day of the edition|Jour de l’édition|Día de la edición|Udgavens dag
+Week before|Semaine précédente|Semana anterior|Ugen før
+Day before|Jour précédent|Día anterior|Dagen før
+Next week|Semaine suivante|Semana siguiente|Næste uge
+Next day|Jour suivant|Día siguiente|Næste dag
+This week|Cette semaine|Esta semana|Denne uge
+{} {} ago|Il y a {1} an(s)|Hace {1} año(s)|For {1} år siden
+(Julian)|(julien)|(juliano)|(juliansk)
+Date in the Julian calendar, which was in use then|Date du calendrier julien, alors en usage|Fecha del calendario juliano, entonces en uso|Dato i den julianske kalender, som var i brug dengang
+Print the edition in the manner of this age|Imprimer l’édition à la manière de cet âge|Imprimir la edición al estilo de esta época|Tryk udgaven i denne tids stil
+The ages in this edition|Les âges de cette édition|Las épocas de esta edición|Tidsaldrene i denne udgave
+Several ages are level, so the weightier reports decide how the paper looks.|Plusieurs âges sont à égalité : les nouvelles les plus importantes décident donc de l’aspect du journal.|Varias épocas empatan, así que las noticias de más peso deciden el aspecto del periódico.|Flere tidsaldre står lige, så de vægtigste meldinger bestemmer avisens udseende.
+The age with the most reports decides how the paper looks.|L’âge qui a le plus de nouvelles décide de l’aspect du journal.|La época con más noticias decide el aspecto del periódico.|Tidsalderen med flest meldinger bestemmer avisens udseende.
+ Choose another one to see it in that manner.| Choisissez-en un autre pour la voir à sa manière.| Elige otra para verlo a su estilo.| Vælg en anden for at se den i dens stil.
+Chosen by you. By its reports this edition belongs to: {}.|Choisi par vous. Par ses nouvelles, cette édition appartient à : {}.|Elegida por ti. Por sus noticias, esta edición pertenece a: {}.|Valgt af dig. Efter meldingerne hører denne udgave til: {}.
+Where it happened|Où cela s’est passé|Dónde ocurrió|Hvor det skete
+Births and deaths|Naissances et décès|Nacimientos y muertes|Født og død
+From the museum|Du musée|Del museo|Fra museet
+Open daily, day and night|Ouvert tous les jours, jour et nuit|Abierto a diario, día y noche|Åbent hver dag, dag og nat
+Also this week|Aussi cette semaine|También esta semana|Også denne uge
+Week {}|Semaine {}|Semana {}|Uge {}
+No. {}|N° {}|N.º {}|Nr. {}
+Weekly edition|Édition hebdomadaire|Edición semanal|Ugeudgave
+Daily edition|Édition quotidienne|Edición diaria|Dagsudgave
+1 report|1 nouvelle|1 noticia|1 melding
+{} reports from {} {}|{1} nouvelles, siècles : {2}|{1} noticias, siglos: {2}|{1} meldinger, århundreder: {2}
+News of the past|Nouvelles du passé|Noticias del pasado|Nyheder fra fortiden
+All reports of the day, {} more|Toutes les nouvelles du jour, {} de plus|Todas las noticias del día, {} más|Alle dagens meldinger, {} flere
+The paper of this day|Le journal de ce jour|El periódico de este día|Denne dags avis
+More reports of the day|Autres nouvelles du jour|Más noticias del día|Flere af dagens meldinger
+The days are those of the calendar in use at the time. Every report leads to its place on the globe. The look is an imitation, no newspaper of that age.|Les jours sont ceux du calendrier alors en usage. Chaque nouvelle mène à son lieu sur le globe. L’aspect est une imitation, non un journal de cet âge.|Los días son los del calendario usado entonces. Cada noticia lleva a su lugar en el globo. El aspecto es una imitación, no un periódico de esa época.|Dagene er dem i den kalender, der var i brug dengang. Hver melding fører til sit sted på kloden. Udseendet er en efterligning, ingen avis fra den tid.
+Typefaces|Caractères|Tipos de letra|Skrifter
+The paper could not be loaded.|Le journal n’a pas pu être chargé.|No se pudo cargar el periódico.|Avisen kunne ikke indlæses.

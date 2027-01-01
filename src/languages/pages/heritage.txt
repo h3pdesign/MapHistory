@@ -1,0 +1,30 @@
+# French, Spanish and Danish for src/heritage.js: English|French|Spanish|Danish.
+Unspecified|Non précisé|Sin precisar|Ikke angivet
+undated|sans date|sin fecha|udateret
+prehistoric, no closer date|préhistorique, sans date plus précise|prehistórico, sin fecha más precisa|forhistorisk, ingen nærmere datering
+Site without details|Site sans détails|Sitio sin detalles|Fundsted uden detaljer
+Known sites in Denmark|Sites connus au Danemark|Sitios conocidos en Dinamarca|Kendte fortidsminder i Danmark
+Every dot is an entry in the national register of finds and monuments, from the Ice Age to modern times. Zoom in and tap one for its record.|Chaque point est une entrée du registre national des découvertes et monuments, de l’ère glaciaire aux temps modernes. Zoomez et touchez-en un pour sa fiche.|Cada punto es una entrada del registro nacional de hallazgos y monumentos, de la glaciación a los tiempos modernos. Acerca y toca uno para ver su ficha.|Hver prik er en post i registret Fund og Fortidsminder, fra istiden til nyere tid. Zoom ind, og tryk på en for at se posten.
+Kind of site|Genre de site|Tipo de sitio|Slags fundsted
+All kinds|Tous les genres|Todos los tipos|Alle slags
+records at|entrées à|registros en|poster på
+locations|endroits|lugares|steder
+Single sites|Sites isolés|Sitios sueltos|Enkelte fundsteder
+How to read it|Comment la lire|Cómo leerlo|Sådan læses kortet
+The colour counts different locations within 10 km of each point. The scale follows the chosen period and kind.|La couleur compte les différents endroits à moins de 10 km de chaque point. L’échelle suit la période et le genre choisis.|El color cuenta los distintos lugares a menos de 10 km de cada punto. La escala sigue el periodo y tipo elegidos.|Farven tæller forskellige steder inden for 10 km fra hvert punkt. Skalaen følger den valgte periode og slags.
+Dense areas are not simply where most people lived. They also show where museums searched, where roads and houses were built, and where ploughing spared the monuments.|Les zones denses ne sont pas simplement celles où vivaient le plus de gens. Elles montrent aussi où les musées ont cherché, où l’on a bâti routes et maisons, et où la charrue a épargné les monuments.|Las zonas densas no son solo donde vivió más gente. También muestran dónde buscaron los museos, dónde se construyeron carreteras y casas y dónde el arado respetó los monumentos.|Tætte områder er ikke blot dem, hvor flest boede. De viser også, hvor museer har ledt, hvor veje og huse er bygget, og hvor ploven har skånet fortidsminderne.
+Many sites have only a broad date. They appear under “Broad or multiple”. Positions are those of the register and can be approximate. Sites on the sea bed are dots without colour.|Beaucoup de sites n’ont qu’une date large. Ils figurent sous « Large ou multiple ». Les positions sont celles du registre et peuvent être approximatives. Les sites du fond marin sont des points sans couleur.|Muchos sitios solo tienen una fecha amplia. Aparecen en «Amplio o múltiple». Las posiciones son las del registro y pueden ser aproximadas. Los sitios del fondo marino son puntos sin color.|Mange fundsteder har kun en bred datering. De står under »Bred eller flere«. Placeringerne er registrets og kan være omtrentlige. Fundsteder på havbunden er prikker uden farve.
+Protected monuments may be visited with care. Digging and searching with a detector there are forbidden.|Les monuments protégés peuvent être visités avec soin. Creuser et chercher au détecteur y est interdit.|Los monumentos protegidos pueden visitarse con cuidado. Está prohibido excavar y buscar con detector.|Fredede fortidsminder må besøges med omtanke. Det er forbudt at grave og søge med detektor der.
+Coast and towns as on the map of Danish history.|Côte et villes comme sur la carte de l’histoire danoise.|Costa y ciudades como en el mapa de la historia danesa.|Kyst og byer som på kortet over Danmarks historie.
+Different locations within 10 km|Différents endroits à moins de 10 km|Distintos lugares a menos de 10 km|Forskellige steder inden for 10 km
+more in the record|de plus dans la fiche|más en el registro|flere i posten
+Site no.|Site n°|Sitio n.º|Sted nr.
+Protected monument|Monument protégé|Monumento protegido|Fredet fortidsminde
+Record (Danish)|Fiche (en danois)|Ficha (en danés)|Post (på dansk)
+Also at this point|Aussi à cet endroit|También en este punto|Også på dette punkt
+within about 10 km of this point, with the chosen period and kind.|à moins de 10 km environ de ce point, pour la période et le genre choisis.|a menos de unos 10 km de este punto, con el periodo y tipo elegidos.|inden for omkring 10 km fra dette punkt med den valgte periode og slags.
+Show the single sites|Montrer les sites isolés|Mostrar los sitios sueltos|Vis de enkelte fundsteder
+Map. Drag to move, scroll to zoom, Enter opens what lies in the middle.|Carte. Glissez pour déplacer, faites défiler pour zoomer, Entrée ouvre ce qui est au milieu.|Mapa. Arrastra para mover, desplaza para acercar, Intro abre lo que está en el centro.|Kort. Træk for at flytte, rul for at zoome, Enter åbner det, der ligger i midten.
+Back to Orbiseum|Retour à Orbiseum|Volver a Orbiseum|Tilbage til Orbiseum
+All of Denmark|Tout le Danemark|Toda Dinamarca|Hele Danmark
+The sites could not be loaded. Check the connection and try again.|Les sites n’ont pas pu être chargés. Vérifiez la connexion et réessayez.|No se pudieron cargar los sitios. Comprueba la conexión e inténtalo de nuevo.|Fundstederne kunne ikke indlæses. Tjek forbindelsen, og prøv igen.

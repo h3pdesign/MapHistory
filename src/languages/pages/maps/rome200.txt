@@ -1,0 +1,2 @@
+# French, Spanish and Danish for src/maps/rome200.js: English|French|Spanish|Danish.
+Consuls and emperors|Consuls et empereurs|Cónsules y emperadores|Konsuler og kejsere

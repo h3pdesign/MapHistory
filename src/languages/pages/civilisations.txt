@@ -1,0 +1,4 @@
+# French, Spanish and Danish for src/civilisations.js: English|French|Spanish|Danish.
+When this civilisation began, people in the region had long known it. See {}.|Quand cette civilisation commença, les gens de la région le connaissaient depuis longtemps. Voir {}.|Cuando empezó esta civilización, la gente de la región lo conocía desde hacía mucho. Ver {}.|Da denne civilisation begyndte, havde folk i området længe kendt det. Se {}.
+{} around the world|{} dans le monde|{} en el mundo|{} verden rundt
+Could not load the comparison|La comparaison n’a pas pu être chargée|No se pudo cargar la comparación|Sammenligningen kunne ikke indlæses

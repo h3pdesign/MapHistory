@@ -1,0 +1,16 @@
+# French, Spanish and Danish for src/eastIndiaMap.js: English|French|Spanish|Danish.
+First ships for pepper|Premiers navires pour le poivre|Primeros barcos por pimienta|Første skibe efter peber
+Calcutta, cotton and tea|Calcutta, coton et thé|Calcuta, algodón y té|Calcutta, bomuld og te
+War with France, Plassey|Guerre avec la France, Plassey|Guerra con Francia, Plassey|Krig med Frankrig, Plassey
+Lords of Bengal, war with Mysore|Maîtres du Bengale, guerre contre Mysore|Señores de Bengala, guerra con Mysore|Herrer over Bengalen, krig med Mysore
+Conquest of India|Conquête de l’Inde|Conquista de la India|Erobringen af Indien
+Opium and China|Opium et Chine|Opio y China|Opium og Kina
+Greatest extent|Plus grande étendue|Máxima extensión|Største udstrækning
+The rising and the end|Le soulèvement et la fin|La rebelión y el fin|Oprøret og enden
+Madras and Mysore|Madras et Mysore|Madrás y Mysore|Madras og Mysore
+Bombay and Surat|Bombay et Surate|Bombay y Surat|Bombay og Surat
+Canton and Macau|Canton et Macao|Cantón y Macao|Kanton og Macao
+Arabia and Persia|Arabie et Perse|Arabia y Persia|Arabien og Persien
+Cape and St Helena|Le Cap et Sainte-Hélène|El Cabo y Santa Elena|Kap og Sankt Helena
+Company, and princes under it|Compagnie, et princes sous elle|Compañía, y príncipes bajo ella|Kompagniet og fyrster under det
+Independent states, each in its own colour|États indépendants, chacun de sa couleur|Estados independientes, cada uno de su color|Uafhængige stater, hver i sin farve

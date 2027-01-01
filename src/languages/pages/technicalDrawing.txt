@@ -1,0 +1,5 @@
+# French, Spanish and Danish for src/technicalDrawing.js: English|French|Spanish|Danish.
+Enlarge the drawing: |Agrandir le dessin : |Ampliar el dibujo: |Forstør tegningen: 
+Original drawing|Dessin original|Dibujo original|Originaltegning
+Later engraving|Gravure postérieure|Grabado posterior|Senere kobberstik
+Redrawn|Redessiné|Redibujado|Gentegnet

@@ -1,0 +1,26 @@
+# French, Spanish and Danish for src/raidsMap.js: English|French|Spanish|Danish.
+British, mostly by night|Britannique, surtout de nuit|Británico, casi siempre de noche|Britisk, mest om natten
+American, by day|Américain, de jour|Estadounidense, de día|Amerikansk, om dagen
+British and American|Britannique et américain|Británico y estadounidense|Britisk og amerikansk
+Whole cities as targets|Des villes entières pour cible|Ciudades enteras como objetivo|Hele byer som mål
+Ruhr, Hamburg and Kassel|Ruhr, Hambourg et Cassel|Ruhr, Hamburgo y Kassel|Ruhr, Hamborg og Kassel
+Fuel, railways and old towns|Carburant, chemins de fer et vieilles villes|Combustible, ferrocarriles y cascos antiguos|Brændstof, jernbaner og gamle byer
+The last four months|Les quatre derniers mois|Los últimos cuatro meses|De sidste fire måneder
+All of Germany|Toute l’Allemagne|Toda Alemania|Hele Tyskland
+Ruhr and Rhine|Ruhr et Rhin|Ruhr y Rin|Ruhr og Rhinen
+Berlin and the east|Berlin et l’est|Berlín y el este|Berlin og øst
+South-west|Sud-ouest|Suroeste|Sydvest
+The lists of missions name {} {} with larger raids and about {} tonnes of bombs.|Les listes de missions nomment {1} jour(s) de grands raids et environ {3} tonnes de bombes.|Las listas de misiones nombran {1} día(s) con ataques grandes y unas {3} toneladas de bombas.|Missionslisterne nævner {1} dag(e) med større angreb og omkring {3} ton bomber.
+The lists of missions name only small raids.|Les listes de missions ne nomment que de petits raids.|Las listas de misiones solo nombran ataques pequeños.|Missionslisterne nævner kun små angreb.
+Bombed city, {} of dwellings destroyed|Ville bombardée, {} des logements détruits|Ciudad bombardeada, {} de las viviendas destruidas|Bombet by, {} af boligerne ødelagt
+The fill of each town is estimated from the bombs dropped so far.|Le remplissage de chaque ville est estimé d’après les bombes larguées jusque-là.|El relleno de cada ciudad se estima por las bombas lanzadas hasta entonces.|Hver bys fyldning er skønnet ud fra de bomber, der var kastet indtil da.
+All cities and their destruction|Toutes les villes et leur destruction|Todas las ciudades y su destrucción|Alle byer og deres ødelæggelse
+Overview not available|Vue d’ensemble indisponible|Resumen no disponible|Overblik ikke tilgængeligt
+The aircraft as models|Les avions en modèles|Los aviones como modelos|Flyene som modeller
+Models not available|Modèles indisponibles|Modelos no disponibles|Modeller ikke tilgængelige
+▶ Play the air war|▶ Dérouler la guerre aérienne|▶ Ver la guerra aérea|▶ Afspil luftkrigen
+Cities as discs|Villes en disques|Ciudades como discos|Byer som skiver
+Zones of destruction|Zones de destruction|Zonas de destrucción|Ødelæggelseszoner
+Dwellings destroyed, in percent|Logements détruits, en pour cent|Viviendas destruidas, en porcentaje|Ødelagte boliger i procent
+Each disc is a town, as large as its people of 1939. The part of its dwellings destroyed by the end of the war fills it. The zones around it grow and darken with the destruction, and their core stands for the inner city. They are no exact outlines. The broader the line of a raid, the more bombs fell. Before 1945 the fill is estimated from the bombs dropped so far. More towns appear as you zoom in. The aircraft on the lines are the types of that time. The timeline and the tab Events tell what happened.|Chaque disque est une ville, grand comme sa population de 1939. La part de ses logements détruits à la fin de la guerre le remplit. Les zones autour grandissent et foncent avec la destruction, leur cœur représente le centre. Ce ne sont pas des contours exacts. Plus la ligne d’un raid est large, plus il tomba de bombes. Avant 1945, le remplissage est estimé d’après les bombes larguées jusque-là. D’autres villes apparaissent en zoomant. Les avions sur les lignes sont les types de ce temps. La frise et l’onglet Événements racontent ce qui se passa.|Cada disco es una ciudad, tan grande como su población de 1939. Lo llena la parte de sus viviendas destruida al final de la guerra. Las zonas de alrededor crecen y se oscurecen con la destrucción, y su núcleo representa el centro. No son contornos exactos. Cuanto más ancha la línea de un ataque, más bombas cayeron. Antes de 1945 el relleno se estima por las bombas lanzadas hasta entonces. Aparecen más ciudades al acercar. Los aviones de las líneas son los tipos de esa época. La línea de tiempo y la pestaña Sucesos cuentan lo que pasó.|Hver skive er en by, så stor som dens indbyggertal i 1939. Den del af boligerne, der var ødelagt ved krigens slutning, fylder den. Zonerne omkring vokser og bliver mørkere med ødelæggelsen, og kernen står for den indre by. De er ingen præcise omrids. Jo bredere et angrebs linje er, desto flere bomber faldt der. Før 1945 er fyldningen skønnet ud fra de bomber, der var kastet indtil da. Flere byer dukker op, når du zoomer ind. Flyene på linjerne er datidens typer. Tidslinjen og fanen Begivenheder fortæller, hvad der skete.
+Areas|Régions|Zonas|Områder

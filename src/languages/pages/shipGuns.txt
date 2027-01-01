@@ -1,0 +1,22 @@
+# French, Spanish and Danish for src/shipGuns.js: English|French|Spanish|Danish.
+30 pounds or more|30 livres ou plus|30 libras o más|30 pund eller mere
+8 or 9 pounds|8 ou 9 livres|8 o 9 libras|8 eller 9 pund
+6 pounds or less|6 livres ou moins|6 libras o menos|6 pund eller mindre
+in casemates in the ship’s side|en casemates dans le flanc|en casamatas en el costado|i kasematter i skibssiden
+on single mounts|sur affûts simples|en montajes simples|i enkeltopstillinger
+on the lower gun deck|dans la première batterie|en la batería baja|på nederste batteridæk
+on the fourth gun deck|dans la quatrième batterie|en la cuarta batería|på fjerde batteridæk
+on the middle gun deck|dans la deuxième batterie|en la batería media|på mellemste batteridæk
+on the upper gun deck|dans la batterie haute|en la batería alta|på øverste batteridæk
+on the gun deck|dans la batterie|en la batería|på batteridækket
+on quarterdeck and forecastle|sur les gaillards|en alcázar y castillo|på skanse og bak
+mines|mines|minas|miner
+aircraft|avions|aviones|fly
+ram|éperon|espolón|vædderstævn
+under water at the bow|sous l’eau à l’avant|bajo el agua en proa|under vandet i stævnen
+torpedo tube|tube lance-torpilles|tubo lanzatorpedos|torpedorør
+gun|canon|cañón|kanon
+{}-pounder|canon de {} livres|cañón de {} libras|{}-pundig
+{}-pounder, French weight|canon de {} livres, poids français|cañón de {} libras, peso francés|{}-pundig, fransk vægt
+{}-inch {} ({} cm)|{3} cm ({1} pouces) {2}|{3} cm ({1} pulgadas) {2}|{3} cm ({1} tommer) {2}
+, number not known|, nombre inconnu|, número desconocido|, antal ukendt

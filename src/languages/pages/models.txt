@@ -1,0 +1,2 @@
+# French, Spanish and Danish for src/models.js: English|French|Spanish|Danish.
+Flies in the battle: {}|Vole dans la bataille : {}|Vuela en la batalla: {}|Flyver i slaget: {}

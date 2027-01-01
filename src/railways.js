@@ -46,7 +46,7 @@ export function describe({names,opened,closed,note,source,age}){
   const own=names&&(Array.isArray(names)?names:[names,names]),wikidata=typeof source==='string',dated=note&8?['about ','um ']:['','']
   return {
     names:own||['Railway','Eisenbahn'],colour:ages[age][1],
-    dates:[`opened ${dated[0]}${opened}${closed?`, closed ${closed}`:''}`,`eröffnet ${dated[1]}${opened}${closed?`, stillgelegt ${closed}`:''}`],
+    dates:closed?[`opened ${dated[0]}${opened}, closed ${closed}`,`eröffnet ${dated[1]}${opened}, stillgelegt ${closed}`]:[`opened ${dated[0]}${opened}`,`eröffnet ${dated[1]}${opened}`],
     text:[1,2].map(i=>notes.filter(([bit])=>note&bit).map(n=>n[i]).join(' · ')),
     theme:wikidata?{credit:'Wikidata',source:'https://www.wikidata.org/wiki/'+source}:source?{credit:credit.credit,source:'https://www.openhistoricalmap.org/way/'+source}:credit
   }
@@ -158,7 +158,7 @@ export function railways(draw){
     for(let i=found.length;i--;){
       const [stop,x,y]=found[i],r=Math.max(1.8,wide*[.95,.8,.6][stop.rank])
       ctx.beginPath();ctx.arc(x,y,r,0,7);ctx.fillStyle=halo;ctx.fill();ctx.strokeStyle=ink;ctx.stroke()
-      const about=stop.about??={names:stop.names,colour:ink,kind:'b',dates:[`Station, from ${stop.first}${stop.last<Infinity?' to '+stop.last:''}`,`Bahnhof, ab ${stop.first}${stop.last<Infinity?' bis '+stop.last:''}`],text:['',''],theme:{credit:'Wikidata',source:'https://www.wikidata.org'}}
+      const about=stop.about??={names:stop.names,colour:ink,kind:'b',dates:stop.last<Infinity?[`Station, from ${stop.first} to ${stop.last}`,`Bahnhof, ab ${stop.first} bis ${stop.last}`]:[`Station, from ${stop.first}`,`Bahnhof, ab ${stop.first}`],text:['',''],theme:{credit:'Wikidata',source:'https://www.wikidata.org'}}
       tappable({marks:view.marks,theme:about.theme},about,{box:[x-r-3,y-r-3,x+r+3,y+r+3]})
     }
     ctx.textBaseline='middle';ctx.textAlign='left';ctx.lineJoin='round'

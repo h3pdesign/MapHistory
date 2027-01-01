@@ -1,0 +1,5 @@
+# French, Spanish and Danish for src/searchIndex.js: English|French|Spanish|Danish.
+Family trees of rulers|Arbres généalogiques des souverains|Árboles genealógicos de soberanos|Herskernes stamtræer
+Composers and music|Compositeurs et musique|Compositores y música|Komponister og musik
+The French Revolution: promise and deed|La Révolution française : promesse et acte|La Revolución Francesa: promesa y hecho|Den Franske Revolution: løfte og handling
+Compare the sizes of models|Comparer la taille des modèles|Comparar el tamaño de los modelos|Sammenlign modellernes størrelse

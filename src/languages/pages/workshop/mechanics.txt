@@ -58,3 +58,9 @@ Watch how the first comes to rest and the second takes over.|Regardez le premier
 Make one pendulum longer. Does the swing still pass over completely?|Allongez un pendule. L’oscillation passe-t-elle encore entièrement ?|Alarga un péndulo. ¿Pasa aún toda la oscilación?|Gør det ene pendul længere. Går svinget stadig helt over?
 Start both with the same angle, then with opposite ones.|Lancez les deux au même angle, puis à des angles opposés.|Suelta ambos con el mismo ángulo, luego con ángulos opuestos.|Start begge med samme vinkel, så med modsatte.
 none|aucun|ninguna|ingen
+Time of a swing T|Durée d’une oscillation T|Tiempo de una oscilación T|Svingningstid T
+From the place of rest|Depuis la position de repos|Desde la posición de reposo|Fra hvilestillingen
+Height above the floor|Hauteur au-dessus du sol|Altura sobre el suelo|Højde over gulvet
+Reached the floor after|Sol atteint après|Llegó al suelo tras|Nåede gulvet efter
+Highest point above the start|Point le plus haut au-dessus du départ|Punto más alto sobre la salida|Højeste punkt over starten
+Energy of motion|Énergie cinétique|Energía del movimiento|Bevægelsesenergi

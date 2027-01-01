@@ -1,0 +1,4 @@
+# French, Spanish and Danish for src/ice.js: English|French|Spanish|Danish.
+Sea ice of the {}: mean edge in March and September.|Glace de mer des {} : bord moyen en mars et septembre.|Hielo marino de los {}: borde medio en marzo y septiembre.|Havis i {}: gennemsnitlig kant i marts og september.
+It is an estimate for both poles.|C’est une estimation pour les deux pôles.|Es una estimación para ambos polos.|Det er et skøn for begge poler.
+In the south it is an estimate, in the north it rests on ship reports.|Au sud c’est une estimation, au nord elle repose sur des rapports de navires.|En el sur es una estimación, en el norte se basa en informes de barcos.|I syd er det et skøn, i nord bygger det på skibsrapporter.

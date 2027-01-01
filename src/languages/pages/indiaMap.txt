@@ -1,0 +1,5 @@
+# French, Spanish and Danish for src/indiaMap.js: English|French|Spanish|Danish.
+Borders around {}, simplified|Frontières vers {}, simplifiées|Fronteras hacia {}, simplificadas|Grænser omkring {}, forenklet
+Seat of rule|Siège du pouvoir|Sede de gobierno|Magtens sæde
+▲ Holy site or temple|▲ Lieu saint ou temple|▲ Lugar sagrado o templo|▲ Helligt sted eller tempel
+■ Edict of Ashoka|■ Édit d’Ashoka|■ Edicto de Ashoka|■ Ashokas edikt

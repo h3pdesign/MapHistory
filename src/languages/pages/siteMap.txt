@@ -1,0 +1,9 @@
+# French, Spanish and Danish for src/siteMap.js: English|French|Spanish|Danish.
+Calculated over the terrain between known places, not surveyed|Calculé sur le terrain entre lieux connus, non relevé|Calculado sobre el terreno entre lugares conocidos, no medido|Beregnet over terrænet mellem kendte steder, ikke opmålt
+Main road of Mesopotamia|Grande route de Mésopotamie|Camino principal de Mesopotamia|Mesopotamiens hovedvej
+Main road of the Qin and Han empires|Grande route des empires Qin et Han|Camino principal de los imperios Qin y Han|Hovedvej i rigerne Qin og Han
+Qhapaq Ñan, the Inca road|Qhapaq Ñan, la route des Incas|Qhapaq Ñan, el camino inca|Qhapaq Ñan, inkavejen
+The drawn course is a model, the easiest way on foot between known places. It is not surveyed.|Le tracé dessiné est un modèle, le chemin le plus facile à pied entre lieux connus. Il n’est pas relevé.|El trazado es un modelo, el camino más fácil a pie entre lugares conocidos. No está medido.|Det tegnede forløb er en model, den letteste vej til fods mellem kendte steder. Det er ikke opmålt.
+The drawn course is approximate.|Le tracé dessiné est approximatif.|El trazado dibujado es aproximado.|Det tegnede forløb er omtrentligt.
+The course follows the path mapped in OpenStreetMap.|Le tracé suit le sentier cartographié dans OpenStreetMap.|El trazado sigue la senda cartografiada en OpenStreetMap.|Forløbet følger stien, der er kortlagt i OpenStreetMap.
+About {} km along the drawn line.|Environ {} km le long de la ligne dessinée.|Unos {} km por la línea dibujada.|Omkring {} km langs den tegnede linje.

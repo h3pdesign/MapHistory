@@ -1,0 +1,20 @@
+# French, Spanish and Danish for src/historians.js: English|French|Spanish|Danish.
+All historians|Tous les historiens|Todos los historiadores|Alle historikere
+{} historians|{} historiens|{} historiadores|{} historikere
+journey|voyage|viaje|rejse
+Tells of|Raconte|Cuenta|Fortæller om
+1 CE|1 apr. J.-C.|1 d. C.|1 e.Kr.
+Life of the historian, often only roughly known. |Vie de l’historien, souvent connue à grands traits. |Vida del historiador, a menudo solo conocida a grandes rasgos. |Historikerens liv, ofte kun kendt i grove træk. 
+Years of which the works tell. Some begin long before 800 BCE.|Années que racontent les œuvres. Certaines commencent bien avant 800 av. J.-C.|Años que cuentan las obras. Algunas empiezan mucho antes de 800 a. C.|År, som værkerne fortæller om. Nogle begynder længe før 800 f.Kr.
+Map of the journeys|Carte des voyages|Mapa de los viajes|Kort over rejserne
+On this map|Sur cette carte|En este mapa|På dette kort
+Life and works|Vie et œuvres|Vida y obras|Liv og værker
+Sixteen of them saw much of what they describe. The routes link the places that they name themselves or that are recorded. The way between is mostly inferred.|Seize d’entre eux virent une bonne part de ce qu’ils décrivent. Les trajets relient les lieux qu’ils nomment eux-mêmes ou qui sont attestés. Le chemin entre eux est le plus souvent déduit.|Dieciséis vieron gran parte de lo que describen. Las rutas unen los lugares que ellos mismos nombran o que están documentados. El camino entre ellos es casi siempre deducido.|Seksten af dem så meget af det, de beskriver. Ruterne forbinder de steder, som de selv nævner, eller som er overleveret. Vejen imellem er mest udledt.
+Event or word|Événement ou mot|Suceso o palabra|Begivenhed eller ord
+Historian|Historien|Historiador|Historiker
+Every historian|Chaque historien|Todos los historiadores|Hver historiker
+No passage fits.|Aucun passage ne correspond.|Ningún pasaje coincide.|Intet tekststed passer.
+{} passages on {} events|{} passages sur {} événements|{} pasajes sobre {} sucesos|{} tekststeder om {} begivenheder
+What the ancient historians say about events on the map, in short, with the place in the book. The link opens an English translation where one is free.|Ce que les historiens antiques disent d’événements de la carte, en bref, avec l’endroit du livre. Le lien ouvre une traduction anglaise quand il en existe une libre.|Lo que dicen los historiadores antiguos de sucesos del mapa, en breve, con el lugar del libro. El enlace abre una traducción inglesa cuando hay una libre.|Hvad oldtidens historikere siger om begivenheder på kortet, kort fortalt, med stedet i bogen. Linket åbner en engelsk oversættelse, hvor en er fri.
+cut out|détouré|recortado|fritlagt
+No portrait of him is known.|On ne connaît aucun portrait de lui.|No se conoce ningún retrato suyo.|Intet portræt af ham kendes.

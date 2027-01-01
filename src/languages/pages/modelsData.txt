@@ -1,0 +1,22 @@
+# French, Spanish and Danish for src/modelsData.js: English|French|Spanish|Danish.
+Capsule with crew|Capsule avec équipage|Cápsula con tripulación|Kapsel med besætning
+Lander that brings back samples|Atterrisseur qui rapporte des échantillons|Módulo que trae muestras|Landingsfartøj, der henter prøver hjem
+Apollo command and service module|Module de commande et de service d’Apollo|Módulo de mando y servicio Apolo|Apollos kommando- og servicemodul
+Apollo with lunar module|Apollo avec module lunaire|Apolo con módulo lunar|Apollo med månelandingsfartøj
+Luna 17 and 21|Luna 17 et 21|Luna 17 y 21|Luna 17 og 21
+Lander that carries a rover|Atterrisseur qui porte un rover|Módulo que lleva un vehículo|Landingsfartøj med en månebil
+Chang’e 3 and 4|Chang’e 3 et 4|Chang’e 3 y 4|Chang’e 3 og 4
+One model for Beresheet, Hakuto-R and Luna 25|Un seul modèle pour Beresheet, Hakuto-R et Luna 25|Un solo modelo para Beresheet, Hakuto-R y Luna 25|Én model for Beresheet, Hakuto-R og Luna 25
+Chang’e 5 and 6|Chang’e 5 et 6|Chang’e 5 y 6|Chang’e 5 og 6
+Lunar Roving Vehicle|Véhicule lunaire d’Apollo|Vehículo lunar del Apolo|Apollos månebil
+Catapult scout|Éclaireur sur catapulte|Explorador de catapulta|Katapultrekognosceringsfly
+Twin-float reconnaissance aircraft|Avion de reconnaissance à deux flotteurs|Avión de reconocimiento de dos flotadores|Rekognosceringsfly med to pontoner
+Carrier trials trainer|Avion-école d’essais sur porte-avions|Entrenador de pruebas en portaaviones|Skolefly til hangarskibsforsøg
+Seaplane of a cruiser|Hydravion d’un croiseur|Hidroavión de un crucero|Vandfly fra en krydser
+Seaplane of battleships and cruisers|Hydravion de cuirassés et de croiseurs|Hidroavión de acorazados y cruceros|Vandfly fra slagskibe og krydsere
+Munich from 1700 to 1942, building by building|Munich de 1700 à 1942, maison par maison|Múnich de 1700 a 1942, casa por casa|München fra 1700 til 1942, hus for hus
+Kassel from 1770 to 1943, building by building, with palace and Hercules|Cassel de 1770 à 1943, maison par maison, avec château et Hercule|Kassel de 1770 a 1943, casa por casa, con palacio y Hércules|Kassel fra 1770 til 1943, hus for hus, med slot og Herkules
+Flensburg and its harbour from 1600 to 1939, building by building|Flensbourg et son port de 1600 à 1939, maison par maison|Flensburgo y su puerto de 1600 a 1939, casa por casa|Flensborg og havnen fra 1600 til 1939, hus for hus
+Frankfurt from 1750 to 1943, building by building|Francfort de 1750 à 1943, maison par maison|Fráncfort de 1750 a 1943, casa por casa|Frankfurt fra 1750 til 1943, hus for hus
+Weimar from 1775 to today, building by building, with the houses of Goethe and Schiller|Weimar de 1775 à aujourd’hui, maison par maison, avec celles de Goethe et de Schiller|Weimar de 1775 a hoy, casa por casa, con las de Goethe y Schiller|Weimar fra 1775 til i dag, hus for hus, med Goethes og Schillers huse
+Jena and the valley of the Saale from 1775 to today, building by building|Iéna et la vallée de la Saale de 1775 à aujourd’hui, maison par maison|Jena y el valle del Saale de 1775 a hoy, casa por casa|Jena og Saaledalen fra 1775 til i dag, hus for hus

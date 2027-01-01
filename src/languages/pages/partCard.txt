@@ -1,0 +1,4 @@
+# French, Spanish and Danish for src/partCard.js: English|French|Spanish|Danish.
+No figures for it here yet.|Pas encore de chiffres ici.|Aún no hay cifras aquí.|Endnu ingen tal her.
+Nothing like it on this model.|Rien de tel sur ce modèle.|Nada parecido en este modelo.|Intet lignende på denne model.
+Tap a part of the model, or choose one:|Touchez une partie du modèle, ou choisissez-en une :|Toca una parte del modelo o elige una:|Tryk på en del af modellen, eller vælg en:

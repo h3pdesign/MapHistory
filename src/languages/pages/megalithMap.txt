@@ -1,0 +1,19 @@
+# French, Spanish and Danish for src/megalithMap.js: English|French|Spanish|Danish.
+Passage graves and chambered cairns|Tombes à couloir et cairns à chambres|Tumbas de corredor y túmulos con cámaras|Jættestuer og kammerrøser
+Gallery, court, wedge and giants’ tombs, cists|Allées couvertes, tombes à cour, en coin et de géants, cistes|Tumbas de galería, de patio, en cuña y de gigantes, cistas|Hellekister, gård-, kile- og kæmpegrave, stenkister
+Megalithic tombs, kind not recorded|Tombes mégalithiques, genre non noté|Tumbas megalíticas, tipo no registrado|Storstensgrave, art ikke angivet
+Long barrows|Longs tumulus|Túmulos alargados|Langhøje
+Stone circles and henges|Cercles de pierres et henges|Círculos de piedra y henges|Stenkredse og henges
+Nuraghi, talayots and navetas|Nuraghes, talayots et navetas|Nuragas, talayots y navetas|Nuragher, talayoter og navetaer
+Temples, sanctuaries and platforms|Temples, sanctuaires et plateformes|Templos, santuarios y plataformas|Templer, helligdomme og platforme
+Statues and carved stones|Statues et pierres sculptées|Estatuas y piedras talladas|Statuer og udhuggede sten
+Megaliths, kind not recorded|Mégalithes, genre non noté|Megalitos, tipo no registrado|Megalitter, art ikke angivet
+The first monuments|Les premiers monuments|Los primeros monumentos|De første monumenter
+Age of the tombs|Temps des tombes|Era de las tumbas|Gravenes tid
+Circles and temples|Cercles et temples|Círculos y templos|Kredse og templer
+Towers of the islands|Tours des îles|Torres de las islas|Øernes tårne
+Asia and Africa|Asie et Afrique|Asia y África|Asien og Afrika
+Late megaliths|Mégalithes tardifs|Megalitos tardíos|Sene megalitter
+Stonehenge and Avebury|Stonehenge et Avebury|Stonehenge y Avebury|Stonehenge og Avebury
+Kinds|Genres|Tipos|Slags
+{} sites. More appear as you zoom in. A site shows once its time has begun. For most only the usual time of their kind is known.|{} sites. D’autres apparaissent en zoomant. Un site apparaît quand son temps a commencé. Pour la plupart, on ne connaît que l’époque habituelle de leur genre.|{} lugares. Aparecen más al acercar. Un lugar aparece cuando ha empezado su época. De la mayoría solo se conoce la época habitual de su tipo.|{} steder. Flere dukker op, når du zoomer ind. Et sted vises, når dets tid er begyndt. For de fleste kendes kun den sædvanlige tid for deres slags.

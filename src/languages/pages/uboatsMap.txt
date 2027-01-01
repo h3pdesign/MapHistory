@@ -1,0 +1,45 @@
+# French, Spanish and Danish for src/uboatsMap.js: English|French|Spanish|Danish.
+Bases|Bases|Bases|Baser
+Sunk by U-boats|Coulés par des U-Boote|Hundidos por submarinos|Sænket af ubåde
+Hunting the boats|La chasse aux sous-marins|La caza de los submarinos|Jagten på ubådene
+Museums and memorials|Musées et mémoriaux|Museos y memoriales|Museer og mindesmærker
+Lost to ships|Perdus face à des navires|Perdidos ante barcos|Tabt til skibe
+Lost to aircraft|Perdus face à des avions|Perdidos ante aviones|Tabt til fly
+Lost to ships and aircraft|Perdus face à navires et avions|Perdidos ante barcos y aviones|Tabt til skibe og fly
+Lost to mines|Perdus sur des mines|Perdidos por minas|Tabt til miner
+Lost to submarines|Perdus face à des sous-marins|Perdidos ante submarinos|Tabt til undervandsbåde
+Accident, scuttled or unknown|Accident, sabordé ou inconnu|Accidente, echado a pique o desconocido|Ulykke, selv sænket eller ukendt
+First World War: trial and protest|Première Guerre mondiale : essai et protestation|Primera Guerra Mundial: prueba y protesta|Første Verdenskrig: forsøg og protest
+Unrestricted war and convoys|Guerre à outrance et convois|Guerra sin restricciones y convoyes|Uindskrænket krig og konvojer
+From the North Sea to France|De la mer du Nord à la France|Del mar del Norte a Francia|Fra Nordsøen til Frankrig
+Wolf packs in the Atlantic|Meutes dans l’Atlantique|Manadas de lobos en el Atlántico|Ulvekobler i Atlanten
+America and the southern seas|Amérique et mers du Sud|América y los mares del sur|Amerika og de sydlige have
+The turn in the Atlantic|Le tournant dans l’Atlantique|El giro en el Atlántico|Vendepunktet i Atlanten
+Retreat and end|Retraite et fin|Retirada y fin|Tilbagetog og slutning
+Kiel and the Baltic|Kiel et la Baltique|Kiel y el Báltico|Kiel og Østersøen
+French bases|Bases françaises|Bases francesas|Franske baser
+Bay of Biscay|Golfe de Gascogne|Golfo de Vizcaya|Biscayabugten
+American coast|Côte américaine|Costa americana|Amerikas kyst
+Feb.|févr.|feb.|feb.
+sunk by ships|coulé par des navires|hundido por barcos|sænket af skibe
+rammed by a ship|éperonné par un navire|embestido por un barco|vædret af et skib
+sunk by gunfire|coulé au canon|hundido a cañonazos|sænket med kanoner
+lost in a net|perdu dans un filet|perdido en una red|tabt i et net
+sunk by aircraft|coulé par des avions|hundido por aviones|sænket af fly
+sunk by ships and aircraft|coulé par navires et avions|hundido por barcos y aviones|sænket af skibe og fly
+lost on a mine|perdu sur une mine|perdido por una mina|tabt på en mine
+lost on its own mines|perdu sur ses propres mines|perdido por sus propias minas|tabt på egne miner
+torpedoed by a submarine|torpillé par un sous-marin|torpedeado por un submarino|torpederet af en undervandsbåd
+lost by accident|perdu par accident|perdido por accidente|tabt ved en ulykke
+scuttled by its crew|sabordé par son équipage|hundido por su tripulación|sænket af sin besætning
+lost, cause unknown|perdu, cause inconnue|perdido, causa desconocida|tabt, årsag ukendt
+RCAF, Canada|RCAF, Canada|RCAF, Canadá|RCAF, Canada
+RAAF, Australia|RAAF, Australie|RAAF, Australia|RAAF, Australien
+SAAF, South Africa|SAAF, Afrique du Sud|SAAF, Sudáfrica|SAAF, Sydafrika
+Free French|Français libres|Franceses libres|De Frie Franske
+No. {} Squadron {}|Escadron n° {} {}|Escuadrón n.º {} {}|Eskadrille nr. {} {}
+ The place is only roughly known.| Le lieu n’est connu qu’à grands traits.| El lugar solo se conoce a grandes rasgos.| Stedet er kun groft kendt.
+{} places and 951 lost boats, 172 of the First and 779 of the Second World War. Boats that surrendered or were scuttled at the end are not shown. Positions follow the navies’ lists and later research. Many are only estimates, as their cards say.|{} lieux et 951 sous-marins perdus, 172 de la Première et 779 de la Seconde Guerre mondiale. Ceux qui se rendirent ou furent sabordés à la fin ne sont pas montrés. Les positions suivent les listes des marines et des recherches ultérieures. Beaucoup ne sont que des estimations, comme le disent leurs fiches.|{} lugares y 951 submarinos perdidos, 172 de la Primera y 779 de la Segunda Guerra Mundial. No se muestran los que se rindieron o se hundieron al final. Las posiciones siguen las listas de las marinas e investigaciones posteriores. Muchas son solo estimaciones, como dicen sus fichas.|{} steder og 951 tabte ubåde, 172 fra Første og 779 fra Anden Verdenskrig. Både, der overgav sig eller blev sænket af egen besætning til sidst, vises ikke. Positionerne følger flådernes lister og senere forskning. Mange er kun skøn, som kortene siger.
+ships hit|navires touchés|barcos alcanzados|ramte skibe
+U-boats lost|sous-marins perdus|submarinos perdidos|tabte ubåde
+Ships hit after uboat.net, boats lost after this map.|Navires touchés d’après uboat.net, sous-marins perdus d’après cette carte.|Barcos alcanzados según uboat.net, submarinos perdidos según este mapa.|Ramte skibe efter uboat.net, tabte både efter dette kort.

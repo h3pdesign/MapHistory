@@ -1,0 +1,12 @@
+# French, Spanish and Danish for src/paper/edition.js: English|French|Spanish|Danish.
+Cut in capitals like a Roman inscription|Gravée en capitales comme une inscription romaine|Grabada en mayúsculas como una inscripción romana|Hugget i versaler som en romersk indskrift
+Written out like a chronicle on parchment|Écrite comme une chronique sur parchemin|Escrita como una crónica en pergamino|Skrevet som en krønike på pergament
+Early print|Première imprimerie|Primera imprenta|Tidligt tryk
+Printed like the news sheets of early presses|Imprimée comme les feuilles de nouvelles des premières presses|Impresa como las hojas de noticias de las primeras imprentas|Trykt som de tidlige pressers nyhedsblade
+Baroque and Enlightenment|Baroque et Lumières|Barroco e Ilustración|Barok og oplysningstid
+Set like a gazette of the coffee houses|Composée comme une gazette des cafés|Compuesta como una gaceta de café|Sat som kaffehusenes gazetter
+Revolution and Napoleon|Révolution et Napoléon|Revolución y Napoleón|Revolution og Napoleon
+Set in the sharp letters of 1800|Composée dans les caractères nets de 1800|Compuesta con las letras nítidas de 1800|Sat med de skarpe bogstaver fra 1800
+Set like a daily from the steam press|Composée comme un quotidien de la presse à vapeur|Compuesta como un diario de la prensa de vapor|Sat som et dagblad fra damppressen
+Set like the dailies of 1914 to 1945|Composée comme les quotidiens de 1914 à 1945|Compuesta como los diarios de 1914 a 1945|Sat som dagbladene fra 1914 til 1945
+Set like a daily of our time|Composée comme un quotidien d’aujourd’hui|Compuesta como un diario de hoy|Sat som et dagblad fra vor tid

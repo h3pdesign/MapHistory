@@ -1,0 +1,7 @@
+# French, Spanish and Danish for src/shipMuseum.js: English|French|Spanish|Danish.
+1 model|1 modèle|1 modelo|1 model
+Show more, {} left|En voir plus, encore {}|Ver más, quedan {}|Vis flere, {} tilbage
+Choose a wing above or walk through the lobby. Every model can be turned in 3D. In a hall the longer models are larger, but not to scale; “Compare size” on the page of a model shows the true sizes.|Choisissez une aile ci-dessus ou traversez le hall. Chaque modèle se tourne en 3D. Dans une salle, les plus longs sont plus grands, mais pas à l’échelle ; « Comparer la taille » sur la page d’un modèle montre les vraies tailles.|Elige un ala arriba o pasea por el vestíbulo. Cada modelo se gira en 3D. En una sala los más largos son mayores, pero no a escala; «Comparar tamaño» en la página de un modelo muestra los tamaños reales.|Vælg en fløj ovenfor, eller gå gennem forhallen. Hver model kan drejes i 3D. I en sal er de længere modeller større, men ikke i målestok; »Sammenlign størrelse« på en models side viser de rigtige størrelser.
+Other nations|Autres pays|Otras naciones|Andre nationer
+Ships cut open|Navires en coupe|Barcos en corte|Skibe i snit
+Drawings of single ships with their decks, rooms and engines.|Dessins de navires avec ponts, salles et machines.|Dibujos de barcos con sus cubiertas, salas y máquinas.|Tegninger af enkelte skibe med dæk, rum og maskiner.

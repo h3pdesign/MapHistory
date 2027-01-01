@@ -1,0 +1,24 @@
+# French, Spanish and Danish for src/routeLabels.js: English|French|Spanish|Danish.
+Slave trade goods|Marchandises de la traite|Mercancías de la trata|Slavehandelens varer
+West Indies sugar|Sucre des Antilles|Azúcar de las Antillas|Vestindisk sukker
+Opium to China|Opium vers la Chine|Opio a China|Opium til Kina
+Hudson Bay furs|Fourrures de la baie d’Hudson|Pieles de la bahía de Hudson|Pelse fra Hudsonbugten
+Suez to India|Suez vers l’Inde|Suez a la India|Suez til Indien
+Suez to Australia|Suez vers l’Australie|Suez a Australia|Suez til Australien
+Hong Kong steamers|Vapeurs de Hong Kong|Vapores de Hong Kong|Hongkongs dampere
+Cape Town mail|Courrier du Cap|Correo de Ciudad del Cabo|Kapstadsposten
+Return from India|Retour de l’Inde|Regreso de la India|Hjem fra Indien
+Goa to Macau|Goa vers Macao|Goa a Macao|Goa til Macao
+Treasure fleet outward|Flotte du trésor, aller|Flota del tesoro, ida|Sølvflåden udad
+New Spain fleet|Flotte de Nouvelle-Espagne|Flota de Nueva España|Ny Spaniens flåde
+Coromandel cloth|Étoffes du Coromandel|Telas de Coromandel|Stoffer fra Koromandel
+Gold Coast–Suriname|Côte de l’Or–Suriname|Costa de Oro–Surinam|Guldkysten–Surinam
+New Netherland trade|Commerce de Nouvelle-Néerlande|Comercio de Nueva Holanda|Ny Nederlands handel
+Maghreb road|Route du Maghreb|Camino del Magreb|Maghrebvejen
+Bulghar fur road|Route des fourrures bulgares|Camino de pieles búlgaro|Bulgarernes pelsvej
+To China|Vers la Chine|A China|Til Kina
+To East Africa|Vers l’Afrique de l’Est|A África Oriental|Til Østafrika
+Nile road|Route du Nil|Camino del Nilo|Nilvejen
+Red Sea route|Route de la mer Rouge|Ruta del mar Rojo|Rødehavsruten
+Mediterranean sea route|Route de la Méditerranée|Ruta del Mediterráneo|Middelhavsruten
+To Sind|Vers le Sind|A Sind|Til Sind

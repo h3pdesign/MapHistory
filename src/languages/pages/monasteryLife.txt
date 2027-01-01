@@ -1,0 +1,134 @@
+# French, Spanish and Danish for src/monasteryLife: English|French|Spanish|Danish.
+An abbey|Une abbaye|Una abadía|Et abbedi
+The common pattern of Benedictines and Cistercians, for monks and nuns alike. All rooms lie around the cloister, so that one could go dry-shod from bed to church and from church to table.|Le plan courant des bénédictins et des cisterciens, pour moines comme pour moniales. Toutes les pièces entourent le cloître, pour aller à pied sec du lit à l’église et de l’église à la table.|El plan común de benedictinos y cistercienses, para monjes y monjas. Todas las salas rodean el claustro, para ir con los pies secos de la cama a la iglesia y de la iglesia a la mesa.|Benediktinernes og cisterciensernes almindelige plan, for munke og nonner. Alle rum ligger om korsgangen, så man tørskoet kunne gå fra seng til kirke og fra kirke til bord.
+Cemetery|Cimetière|Cementerio|Kirkegård
+Monks and nuns were buried beside the choir of their church.|Moines et moniales étaient enterrés près du chœur de leur église.|Monjes y monjas se enterraban junto al coro de su iglesia.|Munke og nonner blev begravet ved deres kirkes kor.
+Gardens|Jardins|Huertos|Haver
+Herbs for the sick grew beside the infirmary, vegetables and fruit near the kitchen.|Les herbes pour les malades poussaient près de l’infirmerie, légumes et fruits près de la cuisine.|Las hierbas para los enfermos crecían junto a la enfermería, verduras y fruta cerca de la cocina.|Urter til de syge voksede ved sygehuset, grønsager og frugt nær køkkenet.
+Cloister|Cloître|Claustro|Korsgang
+The centre of daily life. The oldest sat and worked in the walk beside the church, which had the sun. Novices were taught in the east walk.|Le centre de la vie quotidienne. Les plus âgés se tenaient et travaillaient dans la galerie près de l’église, au soleil. Les novices recevaient leurs leçons dans la galerie est.|El centro de la vida diaria. Los más viejos se sentaban y trabajaban en la galería junto a la iglesia, que tenía sol. A los novicios se les enseñaba en la galería este.|Dagliglivets midte. De ældste sad og arbejdede i gangen ved kirken, hvor solen var. Novicer blev undervist i østgangen.
+Church|Église|Iglesia|Kirke
+The heart of the house, where all met seven times a day and once at night. In the north it stood on the north side, as a shelter from the wind. Behind a grille or a screen, the nuns sang apart from the people.|Le cœur de la maison, où tous se retrouvaient sept fois par jour et une fois la nuit. Au nord, elle était du côté nord, pour abriter du vent. Derrière une grille ou une clôture, les moniales chantaient à part des fidèles.|El corazón de la casa, donde todos se reunían siete veces al día y una de noche. En el norte estaba en el lado norte, como abrigo del viento. Tras una reja o una pantalla las monjas cantaban aparte del pueblo.|Husets hjerte, hvor alle mødtes syv gange om dagen og én gang om natten. I nord stod den på nordsiden som læ mod vinden. Bag et gitter eller en skærm sang nonnerne adskilt fra folket.
+Chapter house|Salle capitulaire|Sala capitular|Kapitelsal
+Here a chapter of the rule was read each morning. The house settled its business, and faults were named and punished.|Ici, on lisait chaque matin un chapitre de la règle. La maison réglait ses affaires, et les fautes étaient dites et punies.|Aquí se leía cada mañana un capítulo de la regla. La casa resolvía sus asuntos, y las faltas se nombraban y castigaban.|Her blev et kapitel af reglen læst hver morgen. Huset ordnede sine sager, og fejl blev nævnt og straffet.
+Dormitory|Dortoir|Dormitorio|Sovesal
+On the upper floor, with stairs into the church for the night service. All slept in their clothes, in one room at first, and a candle burned until morning.|À l’étage, avec un escalier vers l’église pour l’office de nuit. Tous dormaient habillés, d’abord dans une seule salle, et une chandelle brûlait jusqu’au matin.|En el piso alto, con escalera a la iglesia para el oficio nocturno. Todos dormían vestidos, al principio en una sola sala, y una vela ardía hasta la mañana.|På øverste etage med trappe til kirken til nattens gudstjeneste. Alle sov i tøjet, først i ét rum, og et lys brændte til morgen.
+Warming room|Chauffoir|Calefactorio|Varmestue
+The one common fire. In England it burned from 1 November until Easter.|Le seul feu commun. En Angleterre, il brûlait du 1er novembre à Pâques.|El único fuego común. En Inglaterra ardía del 1 de noviembre a Pascua.|Den eneste fælles ild. I England brændte den fra 1. november til påske.
+Refectory|Réfectoire|Refectorio|Refektorium
+The dining hall, as far from the church as possible because of noise and smells. All ate in silence while one read aloud. Cistercians built it at a right angle to the cloister, others along it.|La salle à manger, le plus loin possible de l’église à cause du bruit et des odeurs. Tous mangeaient en silence pendant qu’un lisait à voix haute. Les cisterciens la bâtissaient à angle droit du cloître, les autres le long.|El comedor, lo más lejos posible de la iglesia por el ruido y los olores. Todos comían en silencio mientras uno leía en voz alta. Los cistercienses lo construían en ángulo recto con el claustro, los demás a lo largo.|Spisesalen, så langt fra kirken som muligt på grund af larm og lugte. Alle spiste i tavshed, mens én læste højt. Cistercienserne byggede den vinkelret på korsgangen, andre langs med.
+Kitchen|Cuisine|Cocina|Køkken
+The brothers cooked in weekly turns. Beans, vegetables and soup were the base of the meal.|Les frères cuisinaient chacun leur semaine. Fèves, légumes et soupe étaient la base du repas.|Los hermanos cocinaban por turnos semanales. Habas, verduras y sopa eran la base de la comida.|Brødrene lavede mad på skift en uge ad gangen. Bønner, grønsager og suppe var måltidets grundlag.
+Cellar and lay brothers|Cellier et frères convers|Bodega y hermanos legos|Kælder og lægbrødre
+Stores below. In Cistercian houses the lay brothers, who worked the fields, lived above and in the west, apart from the monks.|Les réserves en bas. Chez les cisterciens, les convers, qui travaillaient aux champs, logeaient au-dessus et à l’ouest, à part des moines.|Abajo las provisiones. En las casas cistercienses los legos, que trabajaban los campos, vivían arriba y al oeste, aparte de los monjes.|Forråd nederst. I cistercienserhuse boede lægbrødrene, som dyrkede markerne, ovenover og mod vest, adskilt fra munkene.
+Infirmary|Infirmerie|Enfermería|Sygehus
+For the sick and the old, often with a chapel and a kitchen of its own. The Rule of Benedict puts their care above all else.|Pour malades et vieillards, souvent avec chapelle et cuisine propres. La règle de Benoît met leur soin au-dessus de tout.|Para enfermos y ancianos, a menudo con capilla y cocina propias. La regla de Benito pone su cuidado por encima de todo.|Til syge og gamle, ofte med eget kapel og køkken. Benedikts regel sætter omsorgen for dem over alt andet.
+Guest house|Hôtellerie|Hospedería|Gæstehus
+Travellers, pilgrims and relatives stayed here, away from the cloister.|Voyageurs, pèlerins et parents logeaient ici, loin du cloître.|Viajeros, peregrinos y parientes se alojaban aquí, lejos del claustro.|Rejsende, pilgrimme og slægtninge boede her, væk fra korsgangen.
+Gatehouse and almonry|Porterie et aumônerie|Portería y limosnería|Porthus og almissehus
+A wise old porter answered every knock. The poor received food and clothes here, and boys were sometimes taught.|Un vieux portier sage répondait à chaque coup. Les pauvres recevaient ici nourriture et habits, et l’on y instruisait parfois des garçons.|Un viejo portero sabio respondía a cada llamada. Los pobres recibían aquí comida y ropa, y a veces se enseñaba a niños.|En klog gammel portner svarede på hver banken. De fattige fik mad og tøj her, og drenge blev til tider undervist.
+Mill and workshops|Moulin et ateliers|Molino y talleres|Mølle og værksteder
+Benedict wanted water, mill, garden and workshops within the walls, so that nobody had to leave.|Benoît voulait eau, moulin, jardin et ateliers dans les murs, pour que nul n’ait à sortir.|Benito quería agua, molino, huerto y talleres dentro de los muros, para que nadie tuviera que salir.|Benedikt ville have vand, mølle, have og værksteder inden for murene, så ingen behøvede at gå ud.
+A charterhouse|Une chartreuse|Una cartuja|Et kartheuserkloster
+Carthusians live as hermits side by side. Each has a small house with a garden. They meet in church, and only on Sundays and feasts at table.|Les chartreux vivent en ermites côte à côte. Chacun a une petite maison avec un jardin. Ils se retrouvent à l’église, et à table seulement le dimanche et les fêtes.|Los cartujos viven como ermitaños lado a lado. Cada uno tiene una casita con huerto. Se reúnen en la iglesia, y en la mesa solo domingos y fiestas.|Kartheusere lever som eneboere side om side. Hver har et lille hus med have. De mødes i kirken og kun på søndage og helligdage ved bordet.
+Great cloister|Grand cloître|Claustro grande|Store korsgang
+A long walk joins the cells. The graves often lie in the middle of the green.|Une longue galerie relie les cellules. Les tombes sont souvent au milieu du pré.|Una larga galería une las celdas. Las tumbas suelen estar en medio del prado.|En lang gang forbinder cellerne. Gravene ligger ofte midt på græsset.
+The monks are buried within sight of the cells.|Les moines sont enterrés en vue des cellules.|Los monjes se entierran a la vista de las celdas.|Munkene er begravet i sigte af cellerne.
+A cell|Une cellule|Una celda|En celle
+A house for one: store room and workshop below, above them a small library and the room with bed, table, stove and a place to pray. A brother puts the food through a hatch beside the door.|Une maison pour un seul : réserve et atelier en bas, au-dessus une petite bibliothèque et la pièce avec lit, table, poêle et un lieu de prière. Un frère passe le repas par un guichet près de la porte.|Una casa para uno: despensa y taller abajo, arriba una pequeña biblioteca y el cuarto con cama, mesa, estufa y un lugar para rezar. Un hermano pasa la comida por un torno junto a la puerta.|Et hus til én: forrådsrum og værksted nederst, over dem et lille bibliotek og rummet med seng, bord, ovn og et sted at bede. En broder stiller maden ind gennem en luge ved døren.
+Garden of a cell|Jardin d’une cellule|Huerto de una celda|En celles have
+Every monk digs his own.|Chaque moine bêche le sien.|Cada monje cava el suyo.|Hver munk graver sin egen.
+Small and plain. The monks sing the night service here for two and a half to three hours.|Petite et simple. Les moines y chantent l’office de nuit durant deux heures et demie à trois heures.|Pequeña y sencilla. Los monjes cantan aquí el oficio nocturno de dos horas y media a tres.|Lille og enkel. Munkene synger nattens gudstjeneste her i to en halv til tre timer.
+Small cloister|Petit cloître|Claustro pequeño|Lille korsgang
+The rooms that all share lie around it.|Les pièces communes à tous l’entourent.|Las salas que todos comparten lo rodean.|De rum, alle deler, ligger om den.
+For the meetings of the community.|Pour les réunions de la communauté.|Para las reuniones de la comunidad.|Til fællesskabets møder.
+Used on Sundays and feasts. On other days each eats alone.|Utilisé le dimanche et les fêtes. Les autres jours, chacun mange seul.|Se usa domingos y fiestas. Los demás días cada uno come solo.|Brugt på søndage og helligdage. Andre dage spiser hver alene.
+Library and prior|Bibliothèque et prieur|Biblioteca y prior|Bibliotek og prior
+The prior has a cell like the others, near the entrance.|Le prieur a une cellule comme les autres, près de l’entrée.|El prior tiene una celda como las otras, cerca de la entrada.|Prioren har en celle som de andre, nær indgangen.
+Court of the lay brothers|Cour des frères|Patio de los hermanos legos|Lægbrødrenes gård
+Brothers cook, bake, build and farm, so that the monks can keep their silence.|Des frères cuisinent, font le pain, bâtissent et cultivent, pour que les moines gardent leur silence.|Los hermanos cocinan, hornean, construyen y cultivan, para que los monjes guarden su silencio.|Brødre laver mad, bager, bygger og dyrker jord, så munkene kan bevare deres stilhed.
+Guests|Hôtes|Huéspedes|Gæster
+Outside the silence of the great cloister.|Hors du silence du grand cloître.|Fuera del silencio del claustro grande.|Uden for den store korsgangs stilhed.
+Gate|Porte|Puerta|Port
+The only way in.|La seule entrée.|La única entrada.|Den eneste vej ind.
+A monastery of the East|Un monastère d’Orient|Un monasterio de Oriente|Et kloster i Østen
+On Mount Athos, in the Balkans, in Russia and in the deserts the church stands free in the middle of the court. Cells and stores lean against a wall like that of a fortress. No two are alike.|Au mont Athos, dans les Balkans, en Russie et dans les déserts, l’église est isolée au milieu de la cour. Cellules et réserves s’adossent à un mur de forteresse. Aucun ne ressemble à l’autre.|En el monte Athos, en los Balcanes, en Rusia y en los desiertos la iglesia está exenta en medio del patio. Celdas y almacenes se apoyan en un muro como el de una fortaleza. No hay dos iguales.|På Athos, på Balkan, i Rusland og i ørkenerne står kirken frit midt i gården. Celler og forrådsrum læner sig op ad en mur som en fæstnings. Ikke to er ens.
+Wall and cells|Mur et cellules|Muro y celdas|Mur og celler
+Monks or nuns live in the ranges along the wall, several floors high. Raids of pirates and nomads made the wall necessary.|Moines ou moniales vivent dans les ailes le long du mur, hautes de plusieurs étages. Les raids de pirates et de nomades rendirent le mur nécessaire.|Monjes o monjas viven en las alas junto al muro, de varios pisos. Las incursiones de piratas y nómadas hicieron necesario el muro.|Munke eller nonner bor i længerne langs muren, flere etager høje. Overfald fra pirater og nomader gjorde muren nødvendig.
+Main church|Église principale|Iglesia principal|Hovedkirke
+The katholikon. On Mount Athos it has round bays to the north and south for two choirs that answer each other.|Le katholikon. Au mont Athos, il a au nord et au sud des absides rondes pour deux chœurs qui se répondent.|El katholikón. En el monte Athos tiene ábsides redondos al norte y al sur para dos coros que se responden.|Katholikon. På Athos har den runde udbygninger mod nord og syd til to kor, der svarer hinanden.
+The trapeza, often opposite the door of the church, for the way from service to table is short. Its walls are painted like those of the church.|La trapeza, souvent en face de la porte de l’église, car le chemin de l’office à la table est court. Ses murs sont peints comme ceux de l’église.|La trápeza, a menudo frente a la puerta de la iglesia, pues el camino del oficio a la mesa es corto. Sus muros están pintados como los de la iglesia.|Trapeza, ofte over for kirkens dør, for vejen fra gudstjeneste til bord er kort. Væggene er malet som kirkens.
+Fountain|Fontaine|Fuente|Brønd
+The phiale, a basin under a small dome, where the water is blessed.|La phiale, un bassin sous une petite coupole, où l’on bénit l’eau.|La fiale, una pila bajo una pequeña cúpula, donde se bendice el agua.|Phiale, et bassin under en lille kuppel, hvor vandet velsignes.
+Tower|Tour|Torre|Tårn
+The last refuge, and a safe place for books and treasures.|Le dernier refuge, et un lieu sûr pour livres et trésors.|El último refugio, y un lugar seguro para libros y tesoros.|Det sidste tilflugtssted og et sikkert sted til bøger og skatte.
+Chapels|Chapelles|Capillas|Kapeller
+Large houses have a dozen or more, also between the cells.|Les grandes maisons en ont une douzaine ou plus, aussi entre les cellules.|Las casas grandes tienen una docena o más, también entre las celdas.|Store huse har et dusin eller flere, også mellem cellerne.
+Stores, bakery, guests|Réserves, four, hôtes|Almacenes, panadería, huéspedes|Forråd, bageri, gæster
+Oil, wine and grain, an oven, and rooms for pilgrims.|Huile, vin et grain, un four et des chambres pour les pèlerins.|Aceite, vino y grano, un horno y cuartos para peregrinos.|Olie, vin og korn, en ovn og rum til pilgrimme.
+The only entrance, closed at sunset. In the desert some houses had none and pulled visitors up in a basket.|La seule entrée, fermée au coucher du soleil. Dans le désert, certaines maisons n’en avaient pas et hissaient les visiteurs dans un panier.|La única entrada, cerrada al ponerse el sol. En el desierto algunas casas no tenían ninguna y subían a los visitantes en un cesto.|Den eneste indgang, lukket ved solnedgang. I ørkenen havde nogle huse ingen og trak gæster op i en kurv.
+Gardens and fields|Jardins et champs|Huertos y campos|Haver og marker
+Vines, olives and vegetables lie outside the wall.|Vignes, oliviers et légumes sont hors du mur.|Viñas, olivos y verduras están fuera del muro.|Vin, oliven og grønsager ligger uden for muren.
+An abbey in winter|Une abbaye en hiver|Una abadía en invierno|Et abbedi om vinteren
+English monks of the late Middle Ages|Moines anglais de la fin du Moyen Âge|Monjes ingleses de fines de la Edad Media|Engelske munke i senmiddelalderen
+A nunnery in summer|Un couvent de femmes en été|Un convento de monjas en verano|Et nonnekloster om sommeren
+Nuns kept the same hours. In summer all goes an hour later, with a rest at noon|Les moniales gardaient les mêmes heures. En été, tout se décale d’une heure, avec un repos à midi|Las monjas guardaban las mismas horas. En verano todo va una hora más tarde, con descanso a mediodía|Nonner holdt de samme timer. Om sommeren ligger alt en time senere med hvile ved middag
+The hermits’ day as told in 1908. Almost all of it is spent alone|Le jour des ermites, tel que raconté en 1908. Il se passe presque tout entier seul|El día de los ermitaños según se contó en 1908. Casi todo se pasa a solas|Eneboernes dag, som fortalt i 1908. Næsten hele den tilbringes alene
+Monk|Moine|Monje|Munk
+Friar|Frère mendiant|Fraile|Tiggermunk
+Canon|Chanoine|Canónigo|Kannik
+Brother|Frère|Hermano|Broder
+Priest|Prêtre|Sacerdote|Præst
+Knight|Chevalier|Caballero|Ridder
+Nun|Moniale|Monja|Nonne
+Canoness|Chanoinesse|Canonesa|Stiftsdame
+Sister|Sœur|Hermana|Søster
+Reading and study|Lecture et étude|Lectura y estudio|Læsning og studier
+Council and talk|Conseil et entretien|Consejo y charla|Råd og samtale
+Rest and sleep|Repos et sommeil|Descanso y sueño|Hvile og søvn
+Matins and Lauds in the dark church|Matines et laudes dans l’église sombre|Maitines y laudes en la iglesia oscura|Matutin og laudes i den mørke kirke
+Back to bed for the second sleep|Retour au lit pour le second sommeil|De vuelta a la cama para el segundo sueño|Tilbage i seng til den anden søvn
+Prime at daybreak|Prime au point du jour|Prima al amanecer|Prim ved daggry
+Washing in the cloister, then a little bread with ale or wine, taken standing|Toilette au cloître, puis un peu de pain avec de la bière ou du vin, debout|Aseo en el claustro, luego un poco de pan con cerveza o vino, de pie|Vask i klostergangen, så lidt brød med øl eller vin, stående
+Chapter: a piece of the rule, business and faults|Chapitre : un passage de la règle, affaires et fautes|Capítulo: un trozo de la regla, asuntos y faltas|Kapitel: et stykke af reglen, sager og fejl
+Talk in the cloister, now it is allowed|On parle au cloître, c’est maintenant permis|Charla en el claustro, ahora está permitida|Samtale i klostergangen, nu er det tilladt
+Dinner in silence, one reads aloud|Repas en silence, l’un lit à voix haute|Comida en silencio, uno lee en voz alta|Middag i tavshed, én læser højt
+Work: writing, teaching, kitchen, accounts, garden|Travail : écrire, enseigner, cuisine, comptes, jardin|Trabajo: escribir, enseñar, cocina, cuentas, jardín|Arbejde: skrive, undervise, køkken, regnskab, have
+Supper on great feasts, on other days only a drink|Souper aux grandes fêtes, les autres jours seulement une boisson|Cena en las grandes fiestas, otros días solo una bebida|Aftensmad på store fester, andre dage kun noget at drikke
+One reads to all in the chapter house|Quelqu’un lit à tous dans la salle du chapitre|Uno lee a todos en la sala capitular|Én læser for alle i kapitelsalen
+Asleep by half past seven|Endormis à sept heures et demie|Dormidos a las siete y media|Sover klokken halv otte
+An hour of rest in the heat|Une heure de repos à la chaleur|Una hora de descanso en el calor|En times hvile i varmen
+Work: needlework, books, teaching girls, accounts, garden|Travail : couture, livres, instruire des filles, comptes, jardin|Trabajo: costura, libros, enseñar a niñas, cuentas, jardín|Arbejde: håndarbejde, bøger, undervise piger, regnskab, have
+Supper: one good dish, with cheese or fruit|Souper : un bon plat, avec fromage ou fruits|Cena: un buen plato, con queso o fruta|Aftensmad: én god ret, med ost eller frugt
+Asleep by half past eight|Endormis à huit heures et demie|Dormidos a las ocho y media|Sover klokken halv ni
+Matins and Lauds, sung in church for up to three hours|Matines et laudes, chantées à l’église jusqu’à trois heures durant|Maitines y laudes, cantados en la iglesia hasta tres horas|Matutin og laudes, sunget i kirken i op til tre timer
+The bell wakes him. Prime in the cell|La cloche le réveille. Prime dans la cellule|La campana lo despierta. Prima en la celda|Klokken vækker ham. Prim i cellen
+Mass in church|Messe à l’église|Misa en la iglesia|Messe i kirken
+Prayer, reading and work in the cell|Prière, lecture et travail dans la cellule|Oración, lectura y trabajo en la celda|Bøn, læsning og arbejde i cellen
+Dinner from the hatch, alone|Repas par le guichet, seul|Comida por la ventanilla, solo|Middag gennem lugen, alene
+Free time in his garden or cell|Temps libre au jardin ou en cellule|Tiempo libre en su jardín o celda|Fritid i haven eller cellen
+None, then reading, study and handiwork|None, puis lecture, étude et travail manuel|Nona, luego lectura, estudio y labor manual|Non, så læsning, studier og håndarbejde
+Vespers in church|Vêpres à l’église|Vísperas en la iglesia|Vesper i kirken
+A light supper, then study|Un souper léger, puis étude|Una cena ligera, luego estudio|Let aftensmad, så studier
+Compline in the cell|Complies dans la cellule|Completas en la celda|Kompletorium i cellen
+He rises to pray in the cell|Il se lève pour prier en cellule|Se levanta a rezar en la celda|Han står op for at bede i cellen
+To church for Matins|À l’église pour matines|A la iglesia para maitines|Til kirken til matutin
+Abbot and abbess|Abbé et abbesse|Abad y abadesa|Abbed og abbedisse
+Rule the house for life and answer for every soul. Euphemia of Wherwell doubled her nuns from 40 to 80 and built them an infirmary, a mill and gardens before 1257.|Dirigent la maison à vie et répondent de chaque âme. Euphémie de Wherwell fit passer ses moniales de 40 à 80 et leur bâtit infirmerie, moulin et jardins avant 1257.|Gobiernan la casa de por vida y responden por cada alma. Eufemia de Wherwell duplicó sus monjas de 40 a 80 y les construyó enfermería, molino y jardines antes de 1257.|Leder huset på livstid og svarer for hver sjæl. Eufemia af Wherwell øgede sine nonner fra 40 til 80 og byggede dem en sygestue, en mølle og haver før 1257.
+Prior and prioress|Prieur et prieure|Prior y priora|Prior og priorinde
+Second in rank. Keep order in the cloister and make the round with a lantern at night.|Seconds en rang. Gardent l’ordre au cloître et font la ronde de nuit avec une lanterne.|Segundos en rango. Guardan el orden en el claustro y hacen la ronda nocturna con un farol.|Næsthøjest i rang. Holder orden i klosteret og går runden med lygte om natten.
+Cantor|Chantre|Cantor|Kantor
+Leads the singing and keeps the books and the archive.|Mène le chant et garde les livres et les archives.|Dirige el canto y guarda los libros y el archivo.|Leder sangen og passer bøger og arkiv.
+Sacristan|Sacristain|Sacristán|Sakristan
+Cares for church, candles, vestments and bells.|Soigne église, cierges, vêtements liturgiques et cloches.|Cuida la iglesia, velas, ornamentos y campanas.|Passer kirke, lys, messeklæder og klokker.
+Cellarer|Cellérier|Cillerero|Cellerarius
+Buys and stores all food, and hires the servants. Often away at farms and markets.|Achète et garde toute la nourriture et engage les serviteurs. Souvent absent, aux fermes et aux marchés.|Compra y guarda toda la comida y contrata a los criados. A menudo fuera, en granjas y mercados.|Køber og opbevarer al mad og ansætter tjenestefolkene. Ofte ude på gårde og markeder.
+Infirmarian|Infirmier|Enfermero|Sygepasser
+Looks after the sick and the old, and must be gentle and good-tempered.|S’occupe des malades et des vieux, et doit être doux et de bonne humeur.|Cuida de enfermos y ancianos, y debe ser amable y de buen carácter.|Tager sig af syge og gamle og skal være blid og venlig.
+Gives food and clothes to the poor and visits the old and the blind.|Donne vivres et habits aux pauvres et visite les vieux et les aveugles.|Da comida y ropa a los pobres y visita a ancianos y ciegos.|Giver mad og tøj til de fattige og besøger gamle og blinde.
+Guest master|Hôtelier|Hospedero|Gæstemester
+Receives travellers. The good name of the house depends on this office.|Reçoit les voyageurs. Le bon renom de la maison dépend de cette charge.|Recibe a los viajeros. El buen nombre de la casa depende de este cargo.|Modtager rejsende. Husets gode navn afhænger af dette embede.
+Chamberlain|Chambrier|Camarero|Kammermester
+Looks after clothes, shoes and bedding and gives the old ones to the poor.|S’occupe des habits, souliers et literie et donne les vieux aux pauvres.|Cuida de ropa, zapatos y camas y da lo viejo a los pobres.|Passer tøj, sko og sengetøj og giver det gamle til de fattige.
+Novice master|Maître des novices|Maestro de novicios|Novicemester
+Teaches the newcomers for a year and tests whether they should stay.|Instruit les nouveaux pendant un an et éprouve s’ils doivent rester.|Enseña a los recién llegados un año y prueba si deben quedarse.|Underviser de nye i et år og prøver, om de skal blive.

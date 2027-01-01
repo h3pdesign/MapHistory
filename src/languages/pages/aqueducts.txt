@@ -1,0 +1,14 @@
+# French, Spanish and Danish for src/aqueducts.js: English|French|Spanish|Danish.
+Archaic or Classical Greek|Grec archaïque ou classique|Griego arcaico o clásico|Arkaisk eller klassisk græsk
+Hellenistic or Roman|Hellénistique ou romain|Helenístico o romano|Hellenistisk eller romersk
+Late Roman|Romain tardif|Romano tardío|Senromersk
+Unnamed Roman aqueduct|Aqueduc romain sans nom|Acueducto romano sin nombre|Unavngiven romersk akvædukt
+Aqueduct of |Aqueduc : |Acueducto de |Akvædukt: 
+Roman aqueduct near |Aqueduc romain près de |Acueducto romano cerca de |Romersk akvædukt nær 
+Marked at one known point, course not shown|Marqué en un point connu, tracé non montré|Marcado en un punto conocido, sin trazado|Markeret ved et kendt punkt, forløbet ikke vist
+Marked at the town, course not shown|Marqué à la ville, tracé non montré|Marcado en la ciudad, sin trazado|Markeret ved byen, forløbet ikke vist
+Tunnel of: |Tunnel de : |Túnel de: |Tunnel på: 
+Bridge of: |Pont de : |Puente de: |Bro på: 
+Approximate line|Ligne approximative|Línea aproximada|Omtrentlig linje
+At the town, course unknown|À la ville, tracé inconnu|En la ciudad, trazado desconocido|Ved byen, forløb ukendt
+Aqueducts|Aqueducs|Acueductos|Akvædukter

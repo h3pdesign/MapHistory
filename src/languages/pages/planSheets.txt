@@ -1,0 +1,32 @@
+# French, Spanish and Danish for src/planSheets.js: English|French|Spanish|Danish.
+Engraved map of the mounds and farms|Carte gravée des tertres et des fermes|Mapa grabado de los túmulos y las granjas|Stukket kort over høje og gårde
+Church, mounds and rune stones|Église, tertres et pierres runiques|Iglesia, túmulos y piedras rúnicas|Kirke, høje og runesten
+The rampart on a map by Johannes Mejer|Le rempart sur une carte de Johannes Mejer|La muralla en un mapa de Johannes Mejer|Volden på et kort af Johannes Mejer
+The hill fort, by Zacharias Wolff|Le fort de hauteur, par Zacharias Wolff|El castro, por Zacharias Wolff|Bakkeborgen, af Zacharias Wolff
+The Great Enclosure, plan by R. M. W. Swan|La Grande Enceinte, plan de R. M. W. Swan|El Gran Recinto, plano de R. M. W. Swan|Den Store Indhegning, plan af R. M. W. Swan
+The ruins on the hill|Les ruines sur la colline|Las ruinas de la colina|Ruinerne på bakken
+Hill and valley|Colline et vallée|Colina y valle|Bakke og dal
+Plan of part of the ruins, north to the left|Plan d’une partie des ruines, nord à gauche|Plano de parte de las ruinas, norte a la izquierda|Plan over en del af ruinerne, nord til venstre
+Plan of the temple|Plan du temple|Plano del templo|Plan over templet
+Plan of the Thousand Temples, Sewu|Plan des Mille Temples, Sewu|Plano de los Mil Templos, Sewu|Plan over De Tusind Templer, Sewu
+The large temple at Brambanan, overgrown|Le grand temple de Brambanan, envahi par la végétation|El gran templo de Brambanan, cubierto de vegetación|Det store tempel ved Brambanan, tilgroet
+Pyramids and tombs, after Lepsius. A strip is lost in the fold.|Pyramides et tombes, d’après Lepsius. Une bande est perdue dans le pli.|Pirámides y tumbas, según Lepsius. Una franja se pierde en el pliegue.|Pyramider og grave efter Lepsius. En stribe er tabt i folden.
+Pyramids and tombs of Saqqara, after Lepsius|Pyramides et tombes de Saqqarah, d’après Lepsius|Pirámides y tumbas de Saqqara, según Lepsius|Pyramider og grave i Saqqara efter Lepsius
+The ruins of Memphis, after Lepsius|Les ruines de Memphis, d’après Lepsius|Las ruinas de Menfis, según Lepsius|Memfis’ ruiner efter Lepsius
+The city from 100 BCE to 100 CE, as it was imagined then|La ville de 100 av. à 100 apr. J.-C., telle qu’on l’imaginait alors|La ciudad de 100 a. C. a 100 d. C., como se imaginaba entonces|Byen fra 100 f.Kr. til 100 e.Kr., som man forestillede sig den dengang
+The city in the 3rd to 5th centuries|La ville du IIIe au Ve siècle|La ciudad en los siglos III a V|Byen i det 3. til 5. århundrede
+The temples and tombs, after Mariette|Les temples et tombes, d’après Mariette|Los templos y tumbas, según Mariette|Templer og grave efter Mariette
+Temple of Seti I|Temple de Séthi Ier|Templo de Seti I|Seti 1.s tempel
+The temples of Karnak|Les temples de Karnak|Los templos de Karnak|Templerne i Karnak
+Luxor, with houses still close to the temple|Louxor, avec des maisons encore contre le temple|Lúxor, con casas aún junto al templo|Luxor, med huse endnu tæt op ad templet
+Temple of Horus|Temple d’Horus|Templo de Horus|Horustemplet
+The island before it was flooded for good|L’île avant d’être inondée pour de bon|La isla antes de quedar inundada para siempre|Øen, før den blev oversvømmet for altid
+The German excavation|La fouille allemande|La excavación alemana|Den tyske udgravning
+The streets dug out by then|Les rues dégagées alors|Las calles excavadas hasta entonces|Gaderne, der var gravet frem dengang
+Girgenti and its temples|Girgenti et ses temples|Girgenti y sus templos|Girgenti og dens templer
+Schliemann’s excavation on Hissarlik, by Émile Burnouf|La fouille de Schliemann à Hissarlik, par Émile Burnouf|La excavación de Schliemann en Hissarlik, por Émile Burnouf|Schliemanns udgravning på Hissarlik, af Émile Burnouf
+The Greek and Roman town of Ilium|La ville grecque et romaine d’Ilion|La ciudad griega y romana de Ilión|Den græske og romerske by Ilion
+Lay over the plan|Poser sur le plan|Poner sobre el plano|Læg over planen
+Known points lie up to about {} m off|Les points connus s’écartent jusqu’à {} m environ|Los puntos conocidos se desvían hasta unos {} m|Kendte punkter ligger op til omkring {} m forskudt
+Strength of the old map|Intensité de l’ancienne carte|Intensidad del mapa antiguo|Det gamle korts styrke
+Old maps and pictures|Cartes et images anciennes|Mapas e imágenes antiguos|Gamle kort og billeder

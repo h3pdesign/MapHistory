@@ -1,0 +1,50 @@
+# French, Spanish and Danish for src/heritageTypes.js: English|French|Spanish|Danish.
+Barrow|Tumulus|Túmulo|Rundhøj
+Long barrow|Long tumulus|Túmulo alargado|Langhøj
+Coin find|Trouvaille de monnaies|Hallazgo de monedas|Møntfund
+Various features and objects|Structures et objets divers|Estructuras y objetos varios|Diverse anlæg og genstande
+Cult and tradition|Culte et tradition|Culto y tradición|Kult og tradition
+Main building|Bâtiment principal|Edificio principal|Hovedbygning
+Group of cooking pits|Groupe de fosses-foyers|Grupo de hoyos de cocción|Kogegrubefelt
+Oven or kiln|Four|Horno|Ovn
+Soil mark|Trace dans le sol|Mancha en el suelo|Jordfarvning
+Drainage ditch|Fossé de drainage|Zanja de drenaje|Drængrøft
+Inhumation grave|Tombe à inhumation|Tumba de inhumación|Jordfæstegrav
+Urn grave with stone packing|Tombe à urne entourée de pierres|Tumba de urna con relleno de piedras|Urnegrav med stenpakning
+Cremation patch|Lit de crémation|Mancha de cremación|Brandplet
+Urn cremation pit|Fosse à urne cinéraire|Fosa de urna de cremación|Urnebrandgrube
+Low mound grave|Tombe sous un petit tertre|Tumba de túmulo bajo|Tuegrav
+Heap of cremated bone|Amas d’os brûlés|Montón de huesos quemados|Knoglehob
+Burial cairn|Cairn funéraire|Túmulo de piedras|Gravrøse
+Row of stones|Rangée de pierres|Hilera de piedras|Stenrække
+Stone-built grave|Tombe construite en pierres|Tumba de piedra|Stenbygget grav
+Gallery grave|Allée couverte|Tumba de corredor|Hellekiste
+Megalithic tomb|Tombe mégalithique|Tumba megalítica|Storstensgrav
+Burial ground|Cimetière|Cementerio|Gravplads
+Lost church|Église disparue|Iglesia desaparecida|Forsvunden kirke
+Cup marks|Cupules|Cazoletas|Skåltegn
+Rock carving or picture stone|Gravure rupestre ou pierre figurée|Grabado rupestre o piedra con figuras|Helleristning eller billedsten
+Legend of a mound|Légende d’un tertre|Leyenda de un túmulo|Sagnhøj
+Stone of legend|Pierre légendaire|Piedra de leyenda|Sagnsten
+Quay|Quai|Muelle|Kaj
+Part of a wreck|Partie d’épave|Parte de un pecio|Vragdel
+Part of a wagon|Partie de chariot|Parte de un carro|Vogndel
+Castle or castle mound|Château ou motte castrale|Castillo o mota|Borg eller voldsted
+Trench|Tranchée|Trinchera|Skyttegrav
+Beacon mound|Tertre de signal|Montículo de señales|Bavnehøj
+Traces of ploughing|Traces de labour|Huellas de arado|Pløjespor
+Watermill|Moulin à eau|Molino de agua|Vandmølle
+Windmill|Moulin à vent|Molino de viento|Vindmølle
+Mill dam|Barrage de moulin|Presa de molino|Mølledæmning
+Charcoal burning|Charbonnage de bois|Carboneo|Kulsvidning
+Pottery making|Poterie|Alfarería|Pottemageri
+Marker of the royal hunt|Borne de la chasse royale|Hito de la caza real|Vildtbanesten
+Reunification stone of 1920|Pierre de la réunification de 1920|Piedra de la reunificación de 1920|Genforeningssten fra 1920
+Place of execution|Lieu d’exécution|Lugar de ejecución|Rettersted
+Military|Militaire|Militar|Militært
+Manor or palace|Manoir ou château|Casa señorial o palacio|Herregård eller slot
+Farm building|Bâtiment de ferme|Edificio de granja|Landbrugsbygning
+Man-made structure|Construction humaine|Construcción humana|Menneskeskabt anlæg
+Row of posts|Rangée de poteaux|Hilera de postes|Pælerække
+Cremation in a wooden coffin|Crémation en cercueil de bois|Cremación en ataúd de madera|Brandgrav i trækiste
+Mill pond|Étang de moulin|Estanque de molino|Mølledam

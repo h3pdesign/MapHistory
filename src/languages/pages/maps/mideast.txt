@@ -1,0 +1,13 @@
+# French, Spanish and Danish for src/maps/mideast.js: English|French|Spanish|Danish.
+Independent state|État indépendant|Estado independiente|Uafhængig stat
+French mandate|Mandat français|Mandato francés|Fransk mandat
+Occupied, annexed or disputed|Occupé, annexé ou contesté|Ocupado, anexionado o disputado|Besat, annekteret eller omstridt
+Self-governing or held by armed groups|Autonome ou tenu par des groupes armés|Autónomo o en manos de grupos armados|Selvstyrende eller holdt af væbnede grupper
+Buffer zone of the United Nations|Zone tampon des Nations unies|Zona de separación de las Naciones Unidas|FN’s stødpudezone
+Mandates and kingdoms|Mandats et royaumes|Mandatos y reinos|Mandater og kongeriger
+War and independence|Guerre et indépendance|Guerra e independencia|Krig og uafhængighed
+Israel, Nasser and Suez|Israël, Nasser et Suez|Israel, Nasser y Suez|Israel, Nasser og Suez
+Six-Day War to Camp David|De la guerre des Six Jours à Camp David|De la guerra de los Seis Días a Camp David|Seksdageskrigen til Camp David
+Iran, Iraq and Lebanon|Iran, Irak et Liban|Irán, Irak y Líbano|Iran, Irak og Libanon
+Gulf War and Oslo|Guerre du Golfe et Oslo|Guerra del Golfo y Oslo|Golfkrigen og Oslo
+Arab Spring and civil wars|Printemps arabe et guerres civiles|Primavera Árabe y guerras civiles|Det arabiske forår og borgerkrige

@@ -1,0 +1,42 @@
+# French, Spanish and Danish for src/request.js: English|French|Spanish|Danish.
+request|demande|petición|ønske
+requests|demandes|peticiones|ønsker
+I want this too|Je le veux aussi|Yo también lo quiero|Det vil jeg også have
+optional|facultatif|opcional|valgfrit
+What is it?|Qu’est-ce que c’est ?|¿Qué es?|Hvad er det?
+Where|Où|Dónde|Hvor
+Country, town or sea|Pays, ville ou mer|País, ciudad o mar|Land, by eller hav
+When|Quand|Cuándo|Hvornår
+Year or period|Année ou période|Año o periodo|År eller periode
+What should it show?|Que doit-on voir ?|¿Qué debería mostrar?|Hvad skal det vise?
+A certain year, a version, a detail, or why it matters|Une année, une version, un détail, ou pourquoi c’est important|Un año concreto, una versión, un detalle o por qué importa|Et bestemt år, en udgave, en detalje, eller hvorfor det er vigtigt
+Sources, plans or pictures|Sources, plans ou images|Fuentes, planos o imágenes|Kilder, tegninger eller billeder
+Links or titles of books|Liens ou titres de livres|Enlaces o títulos de libros|Links eller bogtitler
+Not sure|Je ne sais pas|No lo sé|Ikke sikker
+For example |Par exemple |Por ejemplo |For eksempel 
+Already requested|Déjà demandé|Ya pedido|Allerede ønsket
+On the site already|Déjà sur le site|Ya está en el sitio|Findes allerede på siden
+Something missing there? Say below what you would like to see.|Il y manque quelque chose ? Dites ci-dessous ce que vous aimeriez voir.|¿Falta algo ahí? Di abajo qué te gustaría ver.|Mangler der noget der? Skriv nedenfor, hvad du gerne vil se.
+Continue on GitHub|Continuer sur GitHub|Seguir en GitHub|Fortsæt på GitHub
+Your request|Votre demande|Tu petición|Dit ønske
+GitHub opens with your text filled in. You send it there with a free account. Requests are public, so leave out personal details.|GitHub s’ouvre avec votre texte déjà saisi. Vous l’y envoyez avec un compte gratuit. Les demandes sont publiques : n’indiquez pas de données personnelles.|GitHub se abre con tu texto ya escrito. Lo envías allí con una cuenta gratuita. Las peticiones son públicas, así que no pongas datos personales.|GitHub åbner med din tekst udfyldt. Du sender den der med en gratis konto. Ønsker er offentlige, så udelad personlige oplysninger.
+Thank you for your request|Merci pour votre demande|Gracias por tu petición|Tak for dit ønske
+Write another request|Écrire une autre demande|Escribir otra petición|Skriv et ønske mere
+It is complete once you have sent it on the GitHub page that has just opened. |Elle est complète une fois envoyée sur la page GitHub qui vient de s’ouvrir. |Estará completa cuando la envíes en la página de GitHub que se acaba de abrir. |Det er færdigt, når du har sendt det på GitHub-siden, der lige er åbnet. 
+Open that page again|Rouvrir cette page|Volver a abrir esa página|Åbn siden igen
+What happens now|Ce qui se passe maintenant|Qué pasa ahora|Hvad sker der nu
+Requests are read once a month. After that you see the status of yours on this page, and GitHub sends you a message at every step. What is chosen gets built with the help of Claude, an AI.|Les demandes sont lues une fois par mois. Vous voyez ensuite l’état de la vôtre sur cette page, et GitHub vous écrit à chaque étape. Ce qui est choisi est construit avec l’aide de Claude, une IA.|Las peticiones se leen una vez al mes. Después ves el estado de la tuya en esta página y GitHub te avisa en cada paso. Lo elegido se construye con la ayuda de Claude, una IA.|Ønsker læses en gang om måneden. Derefter kan du se status for dit på denne side, og GitHub sender dig besked ved hvert trin. Det, der vælges, bygges med hjælp fra Claude, en AI.
+The site is free and has no ads. Building a new exhibit takes research, drawing and checking. A donation helps with that. It is voluntary, and your request counts just the same without one.|Le site est gratuit et sans publicité. Construire une nouvelle pièce demande recherche, dessin et vérification. Un don y aide. Il est volontaire, et votre demande compte tout autant sans don.|El sitio es gratis y no tiene publicidad. Crear una pieza nueva exige investigar, dibujar y comprobar. Una donación ayuda. Es voluntaria, y tu petición cuenta lo mismo sin ella.|Siden er gratis og uden reklamer. En ny genstand kræver research, tegning og kontrol. En donation hjælper. Den er frivillig, og dit ønske tæller lige så meget uden.
+What others ask for|Ce que demandent les autres|Lo que piden otros|Hvad andre ønsker
+Requested|Demandé|Pedido|Ønsket
+The requests could not be loaded. |Les demandes n’ont pas pu être chargées. |No se pudieron cargar las peticiones. |Ønskerne kunne ikke indlæses. 
+See them on GitHub|Les voir sur GitHub|Verlas en GitHub|Se dem på GitHub
+Loading requests …|Chargement des demandes …|Cargando peticiones …|Ønsker indlæses …
+A request and each thumbs-up on GitHub count as one. |Une demande et chaque pouce levé sur GitHub comptent pour un. |Una petición y cada pulgar arriba en GitHub cuentan como uno. |Et ønske og hver tommel op på GitHub tæller som én. 
+No request is listed yet. Yours can be the first. |Aucune demande n’est encore listée. La vôtre peut être la première. |Aún no hay peticiones. La tuya puede ser la primera. |Der er endnu ingen ønsker. Dit kan blive det første. 
+One new request is waiting to be read.|Une nouvelle demande attend d’être lue.|Una petición nueva espera ser leída.|Et nyt ønske venter på at blive læst.
+{} new requests are waiting to be read.|{} nouvelles demandes attendent d’être lues.|{} peticiones nuevas esperan ser leídas.|{} nye ønsker venter på at blive læst.
+The way of a request|Le chemin d’une demande|El camino de una petición|Et ønskes vej
+New requests are read once a month, and GitHub tells you when the status of yours changes. What many ask for, and what has good plans and sources, has the best chance.|Les nouvelles demandes sont lues une fois par mois, et GitHub vous prévient quand l’état de la vôtre change. Ce que beaucoup demandent et ce qui a de bons plans et sources a les meilleures chances.|Las peticiones nuevas se leen una vez al mes, y GitHub te avisa cuando cambia el estado de la tuya. Lo que muchos piden y lo que tiene buenos planos y fuentes tiene más posibilidades.|Nye ønsker læses en gang om måneden, og GitHub giver dig besked, når status for dit ændres. Det, mange ønsker, og det, der har gode tegninger og kilder, har de bedste chancer.
+What should the museums show next?|Que doivent montrer ensuite les musées ?|¿Qué deberían mostrar después los museos?|Hvad skal museerne vise næste gang?
+Ask for a vehicle, a city, a castle, a historic site, an object or anything else that is missing, or join a request of others.|Demandez un véhicule, une ville, un château, un site historique, un objet ou autre chose qui manque, ou joignez-vous à une demande.|Pide un vehículo, una ciudad, un castillo, un lugar histórico, un objeto u otra cosa que falte, o súmate a una petición de otros.|Ønsk et køretøj, en by, en borg, et historisk sted, en genstand eller andet, der mangler, eller slut dig til andres ønske.

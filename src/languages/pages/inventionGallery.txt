@@ -1,0 +1,25 @@
+# French, Spanish and Danish for src/inventionGallery.js: English|French|Spanish|Danish.
+inventors and industrialists|inventeurs et industriels|inventores e industriales|opfindere og industrifolk
+3D model|Modèle 3D|Modelo 3D|3D-model
+{} inventions in {} halls, from 8500 BCE to today|{} inventions en {} salles, de 8500 av. J.-C. à aujourd’hui|{} inventos en {} salas, de 8500 a. C. a hoy|{} opfindelser i {} sale, fra 8500 f.Kr. til i dag
+Walk through the halls or jump to one with the plan above. Models on plinths can be turned, machines with a play sign run, and the drawers hold everything else, sorted by time.|Parcourez les salles ou sautez à l’une d’elles avec le plan ci-dessus. Les modèles sur socle se tournent, les machines à signe de lecture marchent, et les tiroirs gardent le reste, trié par époque.|Recorre las salas o salta a una con el plano de arriba. Los modelos en pedestales se giran, las máquinas con signo de reproducción funcionan, y los cajones guardan lo demás, por época.|Gå gennem salene, eller spring til en med planen ovenfor. Modeller på sokler kan drejes, maskiner med et afspil-tegn kører, og skufferne gemmer resten, ordnet efter tid.
+Nothing found. Try another word or period.|Rien trouvé. Essayez un autre mot ou une autre période.|No se encontró nada. Prueba otra palabra o periodo.|Intet fundet. Prøv et andet ord eller en anden periode.
+Wings of the museum|Ailes du musée|Alas del museo|Museets fløje
+Invention, person or place|Invention, personne ou lieu|Invento, persona o lugar|Opfindelse, person eller sted
+No portrait with a clear licence was found.|Aucun portrait à licence claire n’a été trouvé.|No se encontró un retrato con licencia clara.|Der blev ikke fundet et portræt med klar licens.
+Inventions and events|Inventions et événements|Inventos y sucesos|Opfindelser og begivenheder
+Original drawings|Dessins originaux|Dibujos originales|Originaltegninger
+Workshops, works and laboratories|Ateliers, usines et laboratoires|Talleres, fábricas y laboratorios|Værksteder, fabrikker og laboratorier
+Linked with|Lié à|Relacionado con|Forbundet med
+Working drawing|Dessin technique animé|Dibujo de trabajo|Arbejdstegning
+2D drawing|Dessin en 2D|Dibujo 2D|2D-tegning
+Archive image|Image d’archives|Imagen de archivo|Arkivbillede
+Technical drawing|Dessin technique|Dibujo técnico|Teknisk tegning
+Try it: |À essayer : |Pruébalo: |Prøv: 
+Illustrative 3D reconstruction. Depth, finishes and hidden parts are estimated from the drawing.|Reconstitution illustrative en 3D. Profondeur, finitions et parties cachées sont estimées d’après le dessin.|Reconstrucción ilustrativa en 3D. Profundidad, acabados y partes ocultas son estimados por el dibujo.|Illustrativ 3D-rekonstruktion. Dybde, overflader og skjulte dele er skønnet efter tegningen.
+More about this model|Plus sur ce modèle|Más sobre este modelo|Mere om denne model
+What for|À quoi cela sert|Para qué|Hvad det er til
+Would it work?|Cela marcherait-il ?|¿Funcionaría?|Ville det virke?
+Leonardo and his time|Léonard et son temps|Leonardo y su época|Leonardo og hans tid
+Back to 3D model|Retour au modèle 3D|Volver al modelo 3D|Tilbage til 3D-modellen
+Explore the working drawing|Explorer le dessin technique|Explorar el dibujo de trabajo|Udforsk arbejdstegningen

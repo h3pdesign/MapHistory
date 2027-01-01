@@ -1,0 +1,34 @@
+# French, Spanish and Danish for src/roads.js: English|French|Spanish|Danish.
+Roman road|Voie romaine|Calzada romana|Romersk vej
+Medieval or early modern road|Route médiévale ou de l’époque moderne|Camino medieval o de la Edad Moderna|Vej fra middelalder eller tidlig nyere tid
+Post road or highway|Route de poste ou chaussée|Camino de postas o carretera|Postvej eller landevej
+Roman|Romaines|Romanas|Romerske
+Medieval and later|Médiévales et plus tard|Medievales y posteriores|Middelalder og senere
+Post roads, highways|Routes de poste, chaussées|Caminos de postas, carreteras|Postveje, landeveje
+Course roughly known|Tracé connu à grands traits|Trazado conocido a grandes rasgos|Forløb groft kendt
+Course only presumed|Tracé seulement supposé|Trazado solo supuesto|Forløb kun formodet
+Ferry|Bac|Transbordador|Færge
+State today not recorded in the source|État actuel non noté dans la source|Estado actual no anotado en la fuente|Tilstand i dag ikke angivet i kilden
+Still visible as an earthwork or structure when it was recorded|Encore visible en relief ou en maçonnerie lors du relevé|Aún visible como terraplén u obra al registrarse|Stadig synlig som vold eller anlæg, da den blev registreret
+Levelled, seen only as traces in crops or soil|Nivelée, visible seulement en traces dans les cultures ou le sol|Allanada, visible solo como huellas en cultivos o suelo|Udjævnet, kun synlig som spor i afgrøder eller jord
+Not damaged when it was recorded|Intacte lors du relevé|Sin daños al registrarse|Ubeskadiget, da den blev registreret
+Slightly damaged|Légèrement abîmée|Levemente dañada|Let beskadiget
+Damaged|Abîmée|Dañada|Beskadiget
+Severely damaged|Gravement abîmée|Gravemente dañada|Stærkt beskadiget
+Destroyed|Détruite|Destruida|Ødelagt
+State not recorded|État non noté|Estado no anotado|Tilstand ikke angivet
+from {} BCE|dès {} av. J.-C.|desde {} a. C.|fra {} f.Kr.
+from {} CE|dès {} apr. J.-C.|desde {} d. C.|fra {} e.Kr.
+Later use not proven|Usage ultérieur non prouvé|Uso posterior no probado|Senere brug ikke bevist
+Dashed: straight lines between known places, not the real course|Tirets : lignes droites entre lieux connus, non le vrai tracé|Discontinua: líneas rectas entre lugares conocidos, no el trazado real|Stiplet: lige linjer mellem kendte steder, ikke det virkelige forløb
+No roads on record here for |Aucune route répertoriée ici pour |No hay caminos registrados aquí para |Ingen veje registreret her for 
+Choose a shorter span of years to see roads.|Choisissez une durée plus courte pour voir les routes.|Elige un periodo más corto para ver caminos.|Vælg et kortere tidsrum for at se veje.
+No roads on record after 1950.|Aucune route répertoriée après 1950.|No hay caminos registrados después de 1950.|Ingen veje registreret efter 1950.
+Dark brown: the last network on record, up to 1850 or 1860. Later use not proven.|Brun foncé : le dernier réseau répertorié, jusqu’en 1850 ou 1860. Usage ultérieur non prouvé.|Marrón oscuro: la última red registrada, hasta 1850 o 1860. Uso posterior no probado.|Mørkebrun: det sidst registrerede vejnet, til 1850 eller 1860. Senere brug ikke bevist.
+Zoom in to see roads.|Zoomez pour voir les routes.|Acerca para ver caminos.|Zoom ind for at se veje.
+Recorded only for earlier years|Répertoriée pour des années antérieures seulement|Registrado solo para años anteriores|Kun registreret for tidligere år
+Course presumed or straight line|Tracé supposé ou ligne droite|Trazado supuesto o línea recta|Formodet forløb eller lige linje
+Remains visible or on record|Vestiges visibles ou répertoriés|Restos visibles o registrados|Rester synlige eller registreret
+Remains levelled or destroyed|Vestiges nivelés ou détruits|Restos allanados o destruidos|Rester udjævnet eller ødelagt
+Recorded monument or short stretch|Monument répertorié ou court tronçon|Monumento registrado o tramo corto|Registreret fortidsminde eller kort stykke
+Roads|Routes|Caminos|Veje

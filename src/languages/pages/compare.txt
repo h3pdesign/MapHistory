@@ -1,0 +1,38 @@
+# French, Spanish and Danish for src/compare.js: English|French|Spanish|Danish.
++ Add a model|+ Ajouter un modèle|+ Añadir un modelo|+ Tilføj en model
+Model |Modèle |Modelo |Model 
+Change|Changer|Cambiar|Skift
+{} models match. Type more of the name to find the others.|{} modèles correspondent. Tapez plus du nom pour trouver les autres.|{} modelos coinciden. Escribe más del nombre para encontrar los demás.|{} modeller passer. Skriv mere af navnet for at finde de andre.
+No model matches. Try another word.|Aucun modèle ne correspond. Essayez un autre mot.|Ningún modelo coincide. Prueba otra palabra.|Ingen model passer. Prøv et andet ord.
+All models share one scale.|Tous les modèles ont la même échelle.|Todos los modelos tienen la misma escala.|Alle modeller har samme målestok.
+{} is {} {}. That is {} times the height of a person of 1.75 m.|{} : {} de {}. C’est {} fois la taille d’une personne de 1,75 m.|{}: {} de {}. Es {} veces la estatura de una persona de 1,75 m.|{}: {} i {}. Det er {} gange højden af et menneske på 1,75 m.
+{} and {} are about equally {}.|{} et {} ont à peu près la même {}.|{} y {} tienen casi la misma {}.|{} og {} har omtrent samme {}.
+{} is {} times as {} as {}.|La {3} de {1} est {2} fois celle de {4}.|La {3} de {1} es {2} veces la de {4}.|{1} har {2} gange så stor {3} som {4}.
+{} is {} {}, {} {} {}|{} : {} de {} ; {} : {} de {}|{}: {} de {}; {}: {} de {}|{}: {} i {}, {}: {} i {}
+. That is {} to 1.|. C’est un rapport de {} à 1.|. Es una relación de {} a 1.|. Det er {} til 1.
+Width or span|Largeur ou envergure|Anchura o envergadura|Bredde eller spændvidde
+between the perpendiculars|entre perpendiculaires|entre perpendiculares|mellem perpendikulærerne
+estimated, from the model|estimée d’après le modèle|estimada por el modelo|skønnet efter modellen
+model: {}|modèle : {}|modelo: {}|model: {}
+Heights of ships are measured from the water to the top of the masts. The orange figure is a person of 1.75 m. The picture has no perspective, so near and far things keep the same scale.|La hauteur des navires est mesurée de l’eau au sommet des mâts. La figure orange est une personne de 1,75 m. L’image n’a pas de perspective : le proche et le lointain gardent la même échelle.|La altura de los barcos se mide del agua al tope de los mástiles. La figura naranja es una persona de 1,75 m. La imagen no tiene perspectiva, así que lo cercano y lo lejano tienen la misma escala.|Skibes højde måles fra vandet til mastetoppen. Den orange figur er et menneske på 1,75 m. Billedet har intet perspektiv, så nært og fjernt har samme målestok.
+The height of soldiers counts everything they carry, such as spears, flags and plumes, and their horses.|La hauteur des soldats compte tout ce qu’ils portent, comme lances, drapeaux et plumets, et leurs chevaux.|La altura de los soldados cuenta todo lo que llevan, como lanzas, banderas y penachos, y sus caballos.|Soldaternes højde tæller alt med, de bærer, som spyd, faner og fjerbuske, og deres heste.
+The height of torpedoes, bombs and shells counts the wooden chocks they lie on.|La hauteur des torpilles, bombes et obus compte les cales de bois sur lesquelles ils reposent.|La altura de torpedos, bombas y proyectiles cuenta los calzos de madera en que descansan.|Højden på torpedoer, bomber og granater tæller træklodserne med, som de ligger på.
+The published length of some tanks leaves out the gun. The model then shows it with the gun, and with its aerials.|La longueur publiée de certains chars ne compte pas le canon. Le modèle les montre alors avec le canon et les antennes.|La longitud publicada de algunos tanques no cuenta el cañón. El modelo los muestra entonces con cañón y antenas.|Nogle kampvognes udgivne længde tæller ikke kanonen med. Modellen viser dem så med kanon og antenner.
+{}: no source for the size has been added yet, so its scale is estimated.|{} : aucune source pour la taille n’a encore été ajoutée, son échelle est donc estimée.|{}: aún no se ha añadido ninguna fuente del tamaño, así que su escala es estimada.|{}: Der er endnu ikke tilføjet nogen kilde til størrelsen, så målestokken er skønnet.
+Tap a part of a model, or choose one:|Touchez une partie d’un modèle, ou choisissez-en une :|Toca una parte de un modelo o elige una:|Tryk på en del af en model, eller vælg en:
+The models could not be shown here.|Les modèles n’ont pas pu être montrés ici.|Aquí no se pudieron mostrar los modelos.|Modellerne kunne ikke vises her.
+Building the models|Construction des modèles|Construyendo los modelos|Modellerne bygges
+{} at the same scale. Turn them with the arrow keys, plus and minus bring them closer.|{} à la même échelle. Tournez-les avec les flèches, plus et moins les rapprochent.|{} a la misma escala. Gíralos con las flechas; más y menos los acercan.|{} i samme målestok. Drej dem med piletasterne, plus og minus bringer dem nærmere.
+Come close to {}|S’approcher de {}|Acercarse a {}|Gå tæt på {}
+More pairs|D’autres paires|Más parejas|Flere par
+Swap the two|Échanger les deux|Intercambiar los dos|Byt om på de to
+Ship, aircraft, tank, soldier, rocket|Navire, avion, char, soldat, fusée|Barco, avión, tanque, soldado, cohete|Skib, fly, kampvogn, soldat, raket
+Come closer|S’approcher|Acercarse|Kom nærmere
+Resize the model view|Changer la taille de la vue|Cambiar el tamaño de la vista|Ændr visningens størrelse
+Slide to compare|Glisser pour comparer|Desliza para comparar|Træk for at sammenligne
+Farther away|Plus loin|Más lejos|Længere væk
+{} and {}|{} et {}|{} y {}|{} og {}
+The models could not be loaded.|Les modèles n’ont pas pu être chargés.|No se pudieron cargar los modelos.|Modellerne kunne ikke indlæses.
+long@lang|longueur|longitud|længde
+wide@breit|largeur|anchura|bredde
+high@hoch|hauteur|altura|højde

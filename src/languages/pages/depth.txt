@@ -1,0 +1,23 @@
+# French, Spanish and Danish for src/depth.js: English|French|Spanish|Danish.
+Distance of the painter’s eye|Distance de l’œil du peintre|Distancia del ojo del pintor|Afstand til malerens øje
+Sun, height|Hauteur du Soleil|Altura del Sol|Solens højde
+Way of the hunters|Chemin des chasseurs|Camino de los cazadores|Jægernes vej
+on the hill|sur la colline|en la colina|på bakken
+on the ice|sur la glace|en el hielo|på isen
+Candle, height|Hauteur de la bougie|Altura de la vela|Lysets højde
+in front|devant|delante|foran
+at the edge|au bord|en el borde|ved kanten
+Colours for distance|Couleurs selon la distance|Colores por distancia|Farver efter afstand
+Even wall|Mur uni|Pared lisa|Glat væg
+Keep their size|Garder leur taille|Mantener su tamaño|Behold størrelsen
+Painter’s eye|Œil du peintre|Ojo del pintor|Malerens øje
+Your word|Votre mot|Tu palabra|Dit ord
+Drag to walk past the picture|Glissez pour passer devant le tableau|Arrastra para pasar ante el cuadro|Træk for at gå forbi billedet
+Drag the flame, or the picture to look round|Glissez la flamme, ou le tableau pour regarder autour|Arrastra la llama, o el cuadro para mirar alrededor|Træk i flammen, eller i billedet for at se dig om
+Drag to look round. The depth is our reconstruction.|Glissez pour regarder autour. La profondeur est notre reconstitution.|Arrastra para mirar alrededor. La profundidad es nuestra reconstrucción.|Træk for at se dig om. Dybden er vores rekonstruktion.
+Back to the front|Retour devant|Volver al frente|Tilbage til forsiden
+Back to the painter’s eye|Retour à l’œil du peintre|Volver al ojo del pintor|Tilbage til malerens øje
+Steps|Pas|Pasos|Skridt
+Arrow keys look round.|Les flèches font regarder autour.|Las flechas miran alrededor.|Piletasterne ser omkring.
+Save picture|Enregistrer l’image|Guardar imagen|Gem billede
+The picture could not be opened in 3D. It needs WebGL 2.|Le tableau n’a pas pu s’ouvrir en 3D. Il a besoin de WebGL 2.|No se pudo abrir el cuadro en 3D. Necesita WebGL 2.|Billedet kunne ikke åbnes i 3D. Det kræver WebGL 2.

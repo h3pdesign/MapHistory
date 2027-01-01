@@ -1,0 +1,26 @@
+# French, Spanish and Danish for src/hawaiiMap.js: English|French|Spanish|Danish.
+Heiau and sacred places|Heiau et lieux sacrés|Heiau y lugares sagrados|Heiau og hellige steder
+Villages, fields and fishponds|Villages, champs et viviers|Aldeas, campos y estanques de peces|Landsbyer, marker og fiskedamme
+Petroglyphs and quarries|Pétroglyphes et carrières|Petroglifos y canteras|Helleristninger og stenbrud
+Battles and risings|Batailles et soulèvements|Batallas y levantamientos|Slag og opstande
+Kings and queens|Rois et reines|Reyes y reinas|Konger og dronninger
+Churches, missions and shrines|Églises, missions et sanctuaires|Iglesias, misiones y santuarios|Kirker, missioner og helligdomme
+Landing places and forts|Débarcadères et forts|Desembarcaderos y fuertes|Landingssteder og forter
+Sugar, ports and lighthouses|Sucre, ports et phares|Azúcar, puertos y faros|Sukker, havne og fyr
+Volcanoes and tsunamis|Volcans et tsunamis|Volcanes y tsunamis|Vulkaner og tsunamier
+Armed forces and world war|Forces armées et guerre mondiale|Fuerzas armadas y guerra mundial|Militær og verdenskrig
+Towns, museums and today|Villes, musées et présent|Ciudades, museos y hoy|Byer, museer og i dag
+Lava flows of recent centuries|Coulées de lave des derniers siècles|Coladas de lava de los últimos siglos|De seneste århundreders lavastrømme
+Walls and water of the fishponds|Murs et eau des viviers|Muros y agua de los estanques|Fiskedammenes mure og vand
+First people and chiefs|Premiers habitants et chefs|Primeros habitantes y jefes|De første mennesker og høvdinge
+Cook and Kamehameha|Cook et Kamehameha|Cook y Kamehameha|Cook og Kamehameha
+Kingdom of Hawaii|Royaume d’Hawaï|Reino de Hawái|Kongeriget Hawaii
+Overthrow, sugar and the USA|Renversement, sucre et États-Unis|Derrocamiento, azúcar y EE. UU.|Omvæltning, sukker og USA
+State and new voices|État et nouvelles voix|Estado y nuevas voces|Delstat og nye stemmer
+Hawaiʻi, the Big Island|Hawaiʻi, la grande île|Hawaiʻi, la Isla Grande|Hawaiʻi, den store ø
+Kona coast|Côte de Kona|Costa de Kona|Konakysten
+Hilo and Puna|Hilo et Puna|Hilo y Puna|Hilo og Puna
+Lāhainā and ʻĪao|Lāhainā et ʻĪao|Lāhainā y ʻĪao|Lāhainā og ʻĪao
+Lānaʻi and Kahoʻolawe|Lānaʻi et Kahoʻolawe|Lānaʻi y Kahoʻolawe|Lānaʻi og Kahoʻolawe
+Kauaʻi and Niʻihau|Kauaʻi et Niʻihau|Kauaʻi y Niʻihau|Kauaʻi og Niʻihau
+{} sites. More appear as you zoom in. Pale sites were no longer in use in the years shown. Temples and fishponds without a known year show from 1500 and 1400 on, churches from 1830 and other places from the time in which most of their kind were built. Lava flows of known year show from that year on, others always.|{} sites. D’autres apparaissent en zoomant. Les sites pâles n’étaient plus en usage dans les années montrées. Temples et viviers sans année connue apparaissent dès 1500 et 1400, les églises dès 1830, les autres lieux dès l’époque où la plupart de leur genre furent bâtis. Les coulées datées apparaissent dès leur année, les autres toujours.|{} lugares. Aparecen más al acercar. Los pálidos ya no estaban en uso en los años mostrados. Templos y estanques sin año conocido aparecen desde 1500 y 1400, las iglesias desde 1830 y los demás desde la época en que se construyó la mayoría de su tipo. Las coladas de año conocido aparecen desde ese año, las demás siempre.|{} steder. Flere dukker op, når du zoomer ind. Blege steder var ikke længere i brug i de viste år. Templer og fiskedamme uden kendt år vises fra 1500 og 1400, kirker fra 1830 og andre steder fra den tid, hvor de fleste af deres slags blev bygget. Lavastrømme med kendt år vises fra det år, andre altid.

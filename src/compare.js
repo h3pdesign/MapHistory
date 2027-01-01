@@ -140,6 +140,7 @@ export function createCompare(leave){
   }
   // The largest measure tells how big a thing is: a ship by its length, a rocket or a man by the height.
   const words={l:['long','lang'],w:['wide','breit'],h:['high','hoch']}
+  const word=k=>t(...words[k])
   function sentence(){
     const all=pair.map((_,i)=>measures(i))
     if(all.some(m=>!m))return ''
@@ -149,10 +150,10 @@ export function createCompare(leave){
     const n=pair.findIndex(e=>e.group!=='units')
     if(n>=0&&pair[1-n].group==='units'){
       const [k,m]=big[n],men=figure(m/1.75,m<17?1:0)
-      return t(`${name(pair[n])} is ${metres(m)} ${words[k][0]}. That is ${men} times the height of a person of 1.75 m.`,`${name(pair[n])} ist ${metres(m)} ${words[k][1]}. Das ist ${men}-mal die Größe eines Menschen von 1,75 m.`)
+      return t(`${name(pair[n])} is ${metres(m)} ${word(k)}. That is ${men} times the height of a person of 1.75 m.`,`${name(pair[n])} ist ${metres(m)} ${word(k)}. Das ist ${men}-mal die Größe eines Menschen von 1,75 m.`)
     }
-    if(a[0]===b[0])return k<1.05?t(`${x} and ${y} are about equally ${words[a[0]][0]}.`,`${x} und ${y} sind etwa gleich ${words[a[0]][1]}.`):t(`${x} is ${times} times as ${words[a[0]][0]} as ${y}.`,`${x} ist ${times}-mal so ${words[a[0]][1]} wie ${y}.`)
-    return t(`${x} is ${metres(a[1])} ${words[a[0]][0]}, ${y} ${metres(b[1])} ${words[b[0]][0]}`,`${x} ist ${metres(a[1])} ${words[a[0]][1]}, ${y} ${metres(b[1])} ${words[b[0]][1]}`)+(k<1.05?'.':t(`. That is ${times} to 1.`,`. Das ist ${times} zu 1.`))
+    if(a[0]===b[0])return k<1.05?t(`${x} and ${y} are about equally ${word(a[0])}.`,`${x} und ${y} sind etwa gleich ${word(a[0])}.`):t(`${x} is ${times} times as ${word(a[0])} as ${y}.`,`${x} ist ${times}-mal so ${word(a[0])} wie ${y}.`)
+    return t(`${x} is ${metres(a[1])} ${word(a[0])}, ${y} ${metres(b[1])} ${word(b[0])}`,`${x} ist ${metres(a[1])} ${word(a[0])}, ${y} ${metres(b[1])} ${word(b[0])}`)+(k<1.05?'.':t(`. That is ${times} to 1.`,`. Das ist ${times} zu 1.`))
   }
   function drawText(){
     q('.compareSay').textContent=sentence()

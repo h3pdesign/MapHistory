@@ -1,0 +1,11 @@
+# French, Spanish and Danish for src/mongolMap.js: English|French|Spanish|Danish.
+Mongols of the steppe|Mongols de la steppe|Mongoles de la estepa|Steppens mongoler
+Dzungars and Qing|Dzoungars et Qing|Zúngaros y Qing|Dzungarer og Qing
+Joins the routes of many centuries, not only of Mongol times|Réunit les routes de bien des siècles, non du seul temps des Mongols|Une las rutas de muchos siglos, no solo de la época mongola|Samler mange århundreders ruter, ikke kun mongolertidens
+Silk Road, main route|Route de la soie, voie principale|Ruta de la Seda, vía principal|Silkevejen, hovedrute
+Silk Road, side route|Route de la soie, voie secondaire|Ruta de la Seda, vía secundaria|Silkevejen, siderute
+Borders around {}. Choose a shorter period and they follow its last year.|Frontières vers {}. Choisissez une période plus courte et elles suivent sa dernière année.|Fronteras hacia {}. Elige un periodo más corto y seguirán su último año.|Grænser omkring {}. Vælg en kortere periode, så følger de dens sidste år.
+Ages|Époques|Épocas|Tidsaldre
+Silk Road|Route de la soie|Ruta de la Seda|Silkevejen
+Sea trade|Commerce maritime|Comercio marítimo|Søhandel
+Plague towns 1347–1353|Villes de la peste 1347–1353|Ciudades de la peste 1347–1353|Pestbyer 1347–1353

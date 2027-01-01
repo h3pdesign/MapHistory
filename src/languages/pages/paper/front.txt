@@ -1,0 +1,2 @@
+# French, Spanish and Danish for src/paper/front.js: English|French|Spanish|Danish.
+1 report|1 nouvelle|1 noticia|1 melding

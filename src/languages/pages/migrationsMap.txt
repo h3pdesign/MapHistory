@@ -1,0 +1,4 @@
+# French, Spanish and Danish for src/migrationsMap.js: English|French|Spanish|Danish.
+Thuringians|Thuringiens|Turingios|Thüringere
+Jutes|Jutes|Jutos|Jyder
+Kingdoms around {}|Royaumes vers {}|Reinos hacia {}|Kongeriger omkring {}

@@ -60,3 +60,5 @@ Two bodies have simple orbits, three hardly ever. Christopher Moore found with a
 Move one of the suns by a tiny bit. How long does the dance last?|Déplacez un des soleils d’un rien. Combien de temps dure la danse ?|Mueve uno de los soles un poquito. ¿Cuánto dura la danza?|Flyt en af solene en lille smule. Hvor længe varer dansen?
 Give one sun a little more mass.|Donnez à un soleil un peu plus de masse.|Da a un sol un poco más de masa.|Giv én sol lidt mere masse.
 Build your own system of three bodies. Who gets thrown out?|Construisez votre propre système de trois corps. Qui est éjecté ?|Construye tu propio sistema de tres cuerpos. ¿Quién sale despedido?|Byg dit eget system af tre legemer. Hvem bliver slynget ud?
+Time of a round T, measured|Durée d’une révolution T, mesurée|Tiempo de una vuelta T, medido|Omløbstid T, målt
+After the Planetary Fact Sheets of NASA|D’après les fiches planétaires de la NASA|Según las fichas planetarias de la NASA|Efter NASA’s planetariske faktaark

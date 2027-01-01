@@ -1,0 +1,2 @@
+# French, Spanish and Danish for src/waterloo.js: English|French|Spanish|Danish.
+About the ship|Sur le navire|Sobre el barco|Om skibet

@@ -1,0 +1,2 @@
+# French, Spanish and Danish for src/greekMap.js: English|French|Spanish|Danish.
+Phases|Phases|Fases|Faser

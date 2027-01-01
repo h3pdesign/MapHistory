@@ -1,0 +1,7 @@
+# French, Spanish and Danish for src/maps/reformation.js: English|French|Spanish|Danish.
+Church of England|Église d’Angleterre|Iglesia de Inglaterra|Den engelske kirke
+Several churches side by side|Plusieurs Églises côte à côte|Varias Iglesias una junto a otra|Flere kirker side om side
+The colour shows the public church of a land, not what everyone there believed.\nPlaces: ● centre of the Reformation · ○ town that joined it · ■ Catholic reform|La couleur montre l’Église publique d’un pays, non ce que tous y croyaient.\nLieux : ● centre de la Réforme · ○ ville qui s’y joignit · ■ réforme catholique|El color muestra la Iglesia pública de un país, no lo que creían todos allí.\nLugares: ● centro de la Reforma · ○ ciudad que se unió · ■ reforma católica|Farven viser landets offentlige kirke, ikke hvad alle der troede.\nSteder: ● centrum for reformationen · ○ by, der sluttede sig til · ■ katolsk reform
+Beginnings|Débuts|Comienzos|Begyndelsen
+War and peace|Guerre et paix|Guerra y paz|Krig og fred
+Geneva and Trent|Genève et Trente|Ginebra y Trento|Genève og Trient

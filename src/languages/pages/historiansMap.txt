@@ -1,0 +1,13 @@
+# French, Spanish and Danish for src/historiansMap.js: English|French|Spanish|Danish.
+From Hecataeus to Thucydides|D’Hécatée à Thucydide|De Hecateo a Tucídides|Fra Hekataios til Thukydid
+Xenophon and the fourth century|Xénophon et le IVe siècle|Jenofonte y el siglo IV|Xenofon og det fjerde århundrede
+Rome conquers the Mediterranean|Rome conquiert la Méditerranée|Roma conquista el Mediterráneo|Rom erobrer Middelhavet
+Civil wars and Augustus|Guerres civiles et Auguste|Guerras civiles y Augusto|Borgerkrige og Augustus
+Ammianus and the Christians|Ammien et les chrétiens|Amiano y los cristianos|Ammianus og de kristne
+Priscus and Procopius|Priscus et Procope|Prisco y Procopio|Priskos og Prokopios
+Home of historians|Patrie d’historiens|Patria de historiadores|Historikeres hjemsted
+Passages by event|Passages par événement|Pasajes por suceso|Tekststeder efter begivenhed
+Together with|Avec|Junto con|Sammen med
+Show all {} events told in the passages|Montrer les {} événements racontés dans les passages|Mostrar los {} sucesos contados en los pasajes|Vis alle {} begivenheder fortalt i tekststederne
+Works, passages and journeys|Œuvres, passages et voyages|Obras, pasajes y viajes|Værker, tekststeder og rejser
+Times|Époques|Épocas|Tider

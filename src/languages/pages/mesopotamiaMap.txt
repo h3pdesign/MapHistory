@@ -1,0 +1,3 @@
+# French, Spanish and Danish for src/mesopotamiaMap.js: English|French|Spanish|Danish.
+Traced on satellite pictures or mapped on the ground. Most cannot be dated closely.|Tracé sur images satellites ou relevé au sol. La plupart ne se datent pas de près.|Trazado en imágenes de satélite o cartografiado en el suelo. La mayoría no se puede fechar con precisión.|Aftegnet på satellitbilleder eller kortlagt på jorden. De fleste kan ikke dateres nøje.
+Drawn from city to city after ancient texts. It is not surveyed.|Dessiné de ville en ville d’après des textes antiques. Non relevé.|Dibujado de ciudad en ciudad según textos antiguos. No está medido.|Tegnet fra by til by efter antikke tekster. Det er ikke opmålt.

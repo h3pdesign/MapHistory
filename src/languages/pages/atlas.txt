@@ -1,0 +1,5 @@
+# French, Spanish and Danish for src/atlas.js: English|French|Spanish|Danish.
+View of the city|Vue de la ville|Vista de la ciudad|Udsigt over byen
+City plan from above|Plan de la ville vu d’en haut|Plano de la ciudad desde arriba|Byplan ovenfra
+To Cook and Forster|Vers Cook et Forster|A Cook y Forster|Til Cook og Forster
+About the ship|Sur le navire|Sobre el barco|Om skibet

@@ -1,0 +1,20 @@
+# French, Spanish and Danish for src/observatory/fakhri.js: English|French|Spanish|Danish.
+January|janvier|enero|januar
+February|février|febrero|februar
+March|mars|marzo|marts
+May|avril|abril|april
+June|mai|mayo|maj
+July|juin|junio|juni
+October|juillet|julio|juli
+December|octobre|octubre|oktober
+Height of the Sun at noon|Hauteur du Soleil à midi|Altura del Sol a mediodía|Solens højde ved middag
+Place on the arc|Place sur l’arc|Lugar en el arco|Sted på buen
+Tilt of the Earth|Inclinaison de la Terre|Inclinación de la Tierra|Jordens hældning
+Noon through the year|Midi au fil de l’année|El mediodía a lo largo del año|Middag gennem året
+Half the difference between the longest and the shortest day is the tilt of the Earth’s axis. Ulugh Beg found 23° 30′ 17″, less than a minute of arc off. The middle of the two gives the latitude of Samarkand.|La moitié de l’écart entre le jour le plus long et le plus court est l’inclinaison de l’axe de la Terre. Ulugh Beg trouva 23° 30′ 17″, à moins d’une minute d’arc près. Le milieu des deux donne la latitude de Samarcande.|La mitad de la diferencia entre el día más largo y el más corto es la inclinación del eje de la Tierra. Ulugh Beg halló 23° 30′ 17″, con menos de un minuto de arco de error. El medio de ambos da la latitud de Samarcanda.|Halvdelen af forskellen mellem den længste og den korteste dag er jordaksens hældning. Ulugh Beg fandt 23° 30′ 17″, under ét bueminut forkert. Midten af de to giver Samarkands bredde.
+The Sun cannot stand higher. Now measure on the shortest day, in December.|Le Soleil ne peut monter plus haut. Mesurez maintenant le jour le plus court, en décembre.|El Sol no puede estar más alto. Mide ahora el día más corto, en diciembre.|Solen kan ikke stå højere. Mål nu på den korteste dag i december.
+The Sun cannot stand lower. Now measure on the longest day, in June.|Le Soleil ne peut descendre plus bas. Mesurez maintenant le jour le plus long, en juin.|El Sol no puede estar más bajo. Mide ahora el día más largo, en junio.|Solen kan ikke stå lavere. Mål nu på den længste dag i juni.
+At noon a beam of light falls through the opening on the arc. One degree is 70 centimetres long here, so that even a minute of arc can be seen. Go through the year.|À midi, un rayon tombe par l’ouverture sur l’arc. Un degré y mesure 70 centimètres, et même une minute d’arc se voit. Parcourez l’année.|A mediodía un rayo de luz cae por la abertura sobre el arco. Un grado mide aquí 70 centímetros, así que se ve hasta un minuto de arco. Recorre el año.|Ved middag falder en lysstråle gennem åbningen på buen. Én grad er 70 centimeter lang her, så selv et bueminut kan ses. Gå gennem året.
+Day of the year|Jour de l’année|Día del año|Dag i året
+Longest day|Jour le plus long|Día más largo|Længste dag
+Shortest day|Jour le plus court|Día más corto|Korteste dag

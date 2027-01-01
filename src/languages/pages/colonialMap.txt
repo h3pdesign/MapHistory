@@ -1,0 +1,4 @@
+# French, Spanish and Danish for src/colonialMap.js: English|French|Spanish|Danish.
+Possessions and posts as they stood in {}. Move the timeline to follow them.|Possessions et comptoirs tels qu’en {}. Déplacez la frise pour les suivre.|Posesiones y puestos como estaban en {}. Mueve la línea de tiempo para seguirlos.|Besiddelser og stationer, som de var i {}. Flyt tidslinjen for at følge dem.
+Empires|Empires|Imperios|Riger
+● Port   ■ Fort   ◆ Mine   ▲ Mission   ╌╌ Trade   ── Journey   ····· Enslaved people|● Port   ■ Fort   ◆ Mine   ▲ Mission   ╌╌ Commerce   ── Voyage   ····· Personnes réduites en esclavage|● Puerto   ■ Fuerte   ◆ Mina   ▲ Misión   ╌╌ Comercio   ── Viaje   ····· Personas esclavizadas|● Havn   ■ Fort   ◆ Mine   ▲ Mission   ╌╌ Handel   ── Rejse   ····· Slavegjorte mennesker

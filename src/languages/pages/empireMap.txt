@@ -1,0 +1,5 @@
+# French, Spanish and Danish for src/empireMap.js: English|French|Spanish|Danish.
+Churches in |Églises en |Iglesias en |Kirker i 
+Borders around |Frontières vers |Fronteras hacia |Grænser omkring 
+Ages|Époques|Épocas|Tidsaldre
+Borders around|Frontières vers|Fronteras hacia|Grænser omkring

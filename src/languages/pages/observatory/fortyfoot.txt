@@ -1,0 +1,20 @@
+# French, Spanish and Danish for src/observatory/fortyfoot.js: English|French|Spanish|Danish.
+Saturn. In 1789 Herschel saw its moon Enceladus with this telescope, and soon after Mimas, close to the ring.|Saturne. En 1789, Herschel vit avec ce télescope sa lune Encelade, et peu après Mimas, près de l’anneau.|Saturno. En 1789 Herschel vio con este telescopio su luna Encélado, y poco después Mimas, cerca del anillo.|Saturn. I 1789 så Herschel dens måne Enceladus med dette teleskop og kort efter Mimas tæt ved ringen.
+the nebula in Orion|la nébuleuse d’Orion|la nebulosa de Orión|Oriontågen
+The nebula in Orion. Herschel looked at it in 1787 while the tube was still being built: he crept inside and searched for the focus with the eyepiece in his hand.|La nébuleuse d’Orion. Herschel la regarda en 1787, le tube étant encore en construction : il se glissa dedans et chercha le foyer, l’oculaire à la main.|La nebulosa de Orión. Herschel la miró en 1787 cuando el tubo aún se construía: se metió dentro y buscó el foco con el ocular en la mano.|Oriontågen. Herschel så på den i 1787, mens røret endnu blev bygget: Han krøb ind og søgte brændpunktet med okularet i hånden.
+the nebula in Andromeda|la nébuleuse d’Andromède|la nebulosa de Andrómeda|Andromedatågen
+The nebula in Andromeda. Herschel guessed that it is a system of stars like the Milky Way, but thought it far too near.|La nébuleuse d’Andromède. Herschel devina que c’est un système d’étoiles comme la Voie lactée, mais la croyait bien trop proche.|La nebulosa de Andrómeda. Herschel supuso que es un sistema de estrellas como la Vía Láctea, pero la creyó demasiado cerca.|Andromedatågen. Herschel gættede på, at den er et stjernesystem som Mælkevejen, men troede den alt for nær.
+a cluster of stars in Hercules|un amas d’étoiles dans Hercule|un cúmulo de estrellas en Hércules|en stjernehob i Herkules
+The cluster in Hercules, number 13 of Messier’s list. Where Messier saw a round spot without stars, Herschel saw thousands of them.|L’amas d’Hercule, numéro 13 de la liste de Messier. Où Messier voyait une tache ronde sans étoiles, Herschel en vit des milliers.|El cúmulo de Hércules, número 13 de la lista de Messier. Donde Messier vio una mancha redonda sin estrellas, Herschel vio miles.|Hoben i Herkules, nummer 13 på Messiers liste. Hvor Messier så en rund plet uden stjerner, så Herschel tusinder.
+What Herschel sees|Ce que voit Herschel|Lo que ve Herschel|Hvad Herschel ser
+left|à gauche|izquierda|venstre
+right|à droite|derecha|højre
+Two workmen turn and raise the tube, Caroline writes in the hut below. Look for {}: |Deux ouvriers tournent et lèvent le tube, Caroline écrit dans la cabane en bas. Cherchez {} : |Dos obreros giran y suben el tubo, Caroline escribe en la caseta de abajo. Busca {}: |To arbejdere drejer og løfter røret, Caroline skriver i hytten nedenfor. Led efter {}: 
+turn right|tourner à droite|gira a la derecha|drej til højre
+turn left|tourner à gauche|gira a la izquierda|drej til venstre
+raise it|le lever|súbelo|løft det
+lower it|le baisser|bájalo|sænk det
+Turn the platform|Tourner la plate-forme|Girar la plataforma|Drej platformen
+Raise the tube|Lever le tube|Subir el tubo|Løft røret
+Another goal|Un autre but|Otro objetivo|Et andet mål
+Let the workmen do it|Laisser faire les ouvriers|Que lo hagan los obreros|Lad arbejderne gøre det

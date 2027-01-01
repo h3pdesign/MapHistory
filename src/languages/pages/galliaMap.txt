@@ -1,0 +1,3 @@
+# French, Spanish and Danish for src/galliaMap.js: English|French|Spanish|Danish.
+Frankish and French rulers|Souverains francs et français|Soberanos francos y franceses|Frankiske og franske herskere
+Vassals and part kingdoms|Vassaux et royaumes partiels|Vasallos y reinos parciales|Vasaller og delriger

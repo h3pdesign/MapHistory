@@ -1,0 +1,2 @@
+# French, Spanish and Danish for src/iceShelves.js: English|French|Spanish|Danish.
+Ice that broke off|Glace détachée|Hielo desprendido|Is, der brød af

@@ -1,0 +1,2 @@
+# French, Spanish and Danish for src/realmsMap.js: English|French|Spanish|Danish.
+For the whole time: as of {}|Pour tout le temps : état de {}|Para todo el tiempo: situación de {}|For hele tiden: som i {}

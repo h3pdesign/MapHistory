@@ -1,0 +1,2 @@
+# French, Spanish and Danish for src/maps/hundred.js: English|French|Spanish|Danish.
+England and its lands in France|L’Angleterre et ses terres en France|Inglaterra y sus tierras en Francia|England og dets lande i Frankrig

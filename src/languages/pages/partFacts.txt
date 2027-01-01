@@ -1,0 +1,15 @@
+# French, Spanish and Danish for src/partFacts.js: English|French|Spanish|Danish.
+All guns of the ship:|Tous les canons du navire :|Todos los cañones del barco:|Alle skibets kanoner:
+Model mount|Affût du modèle|Montaje del modelo|Modellens opstilling
+Mounts shown on model|Affûts montrés sur le modèle|Montajes mostrados en el modelo|Opstillinger vist på modellen
+Barrels per mount|Tubes par affût|Tubos por montaje|Løb pr. opstilling
+Along the deck|Le long du pont|A lo largo de la cubierta|Langs dækket
+Forward|Avant|A proa|For
+Aft|Arrière|A popa|Agter
+Amidships|Milieu|En el centro|Midtskibs
+starboard|tribord|estribor|styrbord
+port|bâbord|babor|bagbord
+Mount location|Place de l’affût|Lugar del montaje|Opstillingens plads
+On the model|Sur le modèle|En el modelo|På modellen
+One mount (L × W × H)|Un affût (L × l × H)|Un montaje (L × A × H)|Én opstilling (L × B × H)
+Highlighted area (L × W × H)|Zone surlignée (L × l × H)|Zona resaltada (L × A × H)|Fremhævet område (L × B × H)

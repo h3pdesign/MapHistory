@@ -1,0 +1,6 @@
+# French, Spanish and Danish for src/maps/crusades.js: English|French|Spanish|Danish.
+Kingdom of Jerusalem|Royaume de Jérusalem|Reino de Jerusalén|Kongeriget Jerusalem
+County of Tripoli|Comté de Tripoli|Condado de Trípoli|Grevskabet Tripoli
+Principality of Antioch|Principauté d’Antioche|Principado de Antioquía|Fyrstendømmet Antiokia
+County of Edessa|Comté d’Édesse|Condado de Edesa|Grevskabet Edessa
+Kingdom of Cyprus|Royaume de Chypre|Reino de Chipre|Kongeriget Cypern

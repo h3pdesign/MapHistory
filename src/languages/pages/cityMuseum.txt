@@ -1,0 +1,6 @@
+# French, Spanish and Danish for src/cityMuseum.js: English|French|Spanish|Danish.
+Table model of {} around {}|Maquette de {} vers {}|Maqueta de {} hacia {}|Bordmodel af {} omkring {}
+A piece of the city, {} metres wide|Un morceau de la ville, large de {} mètres|Un trozo de la ciudad, de {} metros de ancho|Et stykke af byen, {} meter bredt
+Stand before it in 3D|Se tenir devant en 3D|Ponerse delante en 3D|Stå foran den i 3D
+Fly through it in 3D|La survoler en 3D|Sobrevolarla en 3D|Flyv gennem den i 3D
+In the same hall|Dans la même salle|En la misma sala|I samme sal

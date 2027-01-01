@@ -1,0 +1,34 @@
+# French, Spanish and Danish for src/museumInspection.js: English|French|Spanish|Danish.
+Pick two points · projected distance|Choisissez deux points · distance projetée|Elige dos puntos · distancia proyectada|Vælg to punkter · projiceret afstand
+Done|Terminé|Listo|Færdig
+Inspect|Examiner|Examinar|Undersøg
+Illustrative|Illustratif|Ilustrativo|Illustrativ
+Documented dimensions|Dimensions attestées|Dimensiones documentadas|Dokumenterede mål
+Measured reference|Référence mesurée|Referencia medida|Målt reference
+Length · Width · Height|Longueur · Largeur · Hauteur|Longitud · Anchura · Altura|Længde · Bredde · Højde
+Bore|Calibre|Calibre|Kaliber
+position|position|posición|placering
+dimensions|dimensions|dimensiones|mål
+overlap|recouvrement|solapamiento|overlapning
+support|appui|apoyo|støtte
+armament|armement|armamento|bevæbning
+Check|Vérifier|Comprobar|Kontrollér
+Display|Affichage|Presentación|Visning
+Exhibit|Exposition|Exposición|Udstilling
+Isolated|Isolé|Aislado|Isoleret
+Daylight|Lumière du jour|Luz del día|Dagslys
+Technical|Technique|Técnico|Teknisk
+Surviving material → restored|Matière conservée → restaurée|Material conservado → restaurado|Bevaret materiale → restaureret
+Longitudinal|Longitudinal|Longitudinal|På langs
+Cut plane|Plan de coupe|Plano de corte|Snitplan
+Drawing unavailable|Dessin indisponible|Dibujo no disponible|Tegning ikke tilgængelig
+Plan overlay|Plan superposé|Plano superpuesto|Plan ovenpå
+Profile|Profil|Perfil|Profil
+Cutaway|Écorché|Corte|Gennemskåret
+Explode|Éclater|Separar piezas|Skil ad
+Interior|Intérieur|Interior|Indre
+Magazines|Soutes à munitions|Pañoles de munición|Ammunitionsmagasiner
+Armour|Blindage|Blindaje|Panser
+Schematic|Schématique|Esquemático|Skematisk
+Separation|Écartement|Separación|Afstand
+Redrawn plans may show another refit. Room widths and armour positions are schematic.|Les plans redessinés peuvent montrer une autre refonte. Largeurs des salles et places du blindage sont schématiques.|Los planos redibujados pueden mostrar otra reforma. Anchos de salas y posiciones del blindaje son esquemáticos.|Gentegnede planer kan vise en anden ombygning. Rumbredder og panserets placering er skematiske.

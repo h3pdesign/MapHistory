@@ -1,0 +1,10 @@
+# French, Spanish and Danish for src/maps/iran.js: English|French|Spanish|Danish.
+Other rulers of Iran|Autres souverains d’Iran|Otros soberanos de Irán|Andre herskere i Iran
+Dependent kingdom|Royaume dépendant|Reino dependiente|Afhængigt kongerige
+Medes and Elam|Mèdes et Élam|Medos y Elam|Medere og Elam
+Achaemenids|Achéménides|Aqueménidas|Achaimeniderne
+Alexander and Seleucids|Alexandre et Séleucides|Alejandro y seléucidas|Alexander og seleukiderne
+Saffarids to Buyids|Des Saffarides aux Bouyides|De los safaríes a los búyidas|Saffarider til buyider
+Seljuks and Khwarazm|Seldjoukides et Khwarezm|Selyúcidas y Corasmia|Seldsjukker og Khwarezm
+Timurids and Turkmens|Timourides et Turkmènes|Timúridas y turcomanos|Timurider og turkmenere
+Afghans and Nader Shah|Afghans et Nader Chah|Afganos y Nader Sah|Afghanere og Nader Shah

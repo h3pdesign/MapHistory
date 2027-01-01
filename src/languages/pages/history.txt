@@ -1,0 +1,24 @@
+# French, Spanish and Danish for src/history.js: English|French|Spanish|Danish.
+Development of |Développement : |Desarrollo de |Udviklingen af 
+Nothing found for “{}”.|Rien trouvé pour « {} ».|No se encontró nada para «{}».|Intet fundet for »{}«.
+No events with these filters.|Aucun événement avec ces filtres.|Ningún suceso con estos filtros.|Ingen begivenheder med disse filtre.
+Search all regions and events|Chercher dans toutes les régions et tous les événements|Buscar en todas las regiones y sucesos|Søg i alle regioner og begivenheder
+Show all events|Montrer tous les événements|Mostrar todos los sucesos|Vis alle begivenheder
+About |À propos : |Sobre |Om 
+Drawing: |Dessin : |Dibujo: |Tegning: 
+Patent drawing, US |Dessin de brevet, US |Dibujo de patente, US |Patenttegning, US 
+In Art and music|Dans Art et musique|En Arte y música|I Kunst og musik
+Told by|Raconté par|Contado por|Fortalt af
+Ships in the register|Navires du registre|Barcos del registro|Skibe i registret
+At the same place|Au même endroit|En el mismo lugar|Samme sted
+Elsewhere that year|Ailleurs cette année-là|En otros lugares ese año|Andre steder det år
+See the place in 3D|Voir le lieu en 3D|Ver el lugar en 3D|Se stedet i 3D
+A saga tells this. It is not proven to have happened.|Une saga le raconte. Il n’est pas prouvé que cela ait eu lieu.|Lo cuenta una saga. No está probado que ocurriera.|Det fortæller en saga. Det er ikke bevist, at det skete.
+View the battle|Voir la bataille|Ver la batalla|Se slaget
+How it works|Comment cela marche|Cómo funciona|Sådan virker det
+In the science section|Dans la partie sciences|En la sección de ciencia|I videnskabsafdelingen
+Entry unavailable|Entrée indisponible|Entrada no disponible|Posten er ikke tilgængelig
+Could not load timeline|La frise n’a pas pu être chargée|No se pudo cargar la línea de tiempo|Tidslinjen kunne ikke indlæses
+Hide the railways|Cacher les chemins de fer|Ocultar los ferrocarriles|Skjul jernbanerne
+Could not load inventions|Les inventions n’ont pas pu être chargées|No se pudieron cargar los inventos|Opfindelserne kunne ikke indlæses
+Download failed|Échec du téléchargement|La descarga falló|Download mislykkedes

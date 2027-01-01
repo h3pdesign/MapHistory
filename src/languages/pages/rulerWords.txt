@@ -1,0 +1,29 @@
+# French, Spanish and Danish for src/rulerWords.js: English|French|Spanish|Danish.
+Administration and law|Administration et droit|Administración y derecho|Forvaltning og ret
+Buildings and culture|Bâtiments et culture|Edificios y cultura|Bygninger og kultur
+What came after|Ce qui suivit|Lo que vino después|Hvad der fulgte
+Natural death|Mort naturelle|Muerte natural|Naturlig død
+Put to death|Mis à mort|Ejecutado|Henrettet
+Fell in battle|Tombé au combat|Caído en combate|Faldet i slag
+Took their own life|Suicide|Suicidio|Tog sit eget liv
+Raised to the gods after death|Divinisé après la mort|Divinizado tras la muerte|Ophøjet til gud efter døden
+Memory condemned after death|Mémoire condamnée après la mort|Memoria condenada tras la muerte|Mindet fordømt efter døden
+Raised to the gods and also condemned|Divinisé et aussi condamné|Divinizado y también condenado|Ophøjet til gud og også fordømt
+No rating: a child or youth in whose name others governed.|Pas de note : enfant ou adolescent au nom duquel d’autres gouvernaient.|Sin nota: un niño o joven en cuyo nombre gobernaron otros.|Ingen vurdering: et barn eller en ung, i hvis navn andre regerede.
+No rating: only a junior emperor, who never ruled alone.|Pas de note : coempereur seulement, qui ne régna jamais seul.|Sin nota: solo coemperador, que nunca gobernó solo.|Ingen vurdering: kun medkejser, der aldrig regerede alene.
+No rating: the rule was too short for a fair judgement.|Pas de note : règne trop court pour un jugement juste.|Sin nota: el reinado fue demasiado corto para un juicio justo.|Ingen vurdering: Regeringstiden var for kort til en retfærdig dom.
+No rating: too little is known about this rule.|Pas de note : on sait trop peu de ce règne.|Sin nota: se sabe muy poco de este reinado.|Ingen vurdering: Der vides for lidt om denne regeringstid.
+in public life|dans la vie publique|en la vida pública|i det offentlige liv
+Years in public life|Années dans la vie publique|Años en la vida pública|År i det offentlige liv
+A short career proves little.|Une courte carrière prouve peu.|Una carrera corta prueba poco.|En kort karriere beviser kun lidt.
+The times were|Les temps étaient|Los tiempos eran|Tiderne var
+The line marks the mean of all rated consuls.|La ligne marque la moyenne de tous les consuls notés.|La línea marca la media de todos los cónsules valorados.|Linjen viser gennemsnittet af alle vurderede konsuler.
+No great battle under this command is known.|On ne connaît aucune grande bataille sous ce commandement.|No se conoce ninguna gran batalla bajo este mando.|Intet stort slag under denne kommando kendes.
+Every rated consul by result, with Sulla and Caesar. A tap on a face opens the page.|Chaque consul noté par résultat, avec Sylla et César. Toucher un visage ouvre la page.|Cada cónsul valorado por resultado, con Sila y César. Al tocar un rostro se abre la página.|Hver vurderet konsul efter resultat, med Sulla og Cæsar. Et tryk på et ansigt åbner siden.
+in power|au pouvoir|en el poder|ved magten
+Years in power|Années au pouvoir|Años en el poder|År ved magten
+A short rule proves little.|Un règne court prouve peu.|Un reinado corto prueba poco.|En kort regeringstid beviser kun lidt.
+Conditions at the start were|Les conditions au début étaient|Las condiciones al inicio eran|Forholdene i begyndelsen var
+The line marks the mean of all rated rulers.|La ligne marque la moyenne de tous les souverains notés.|La línea marca la media de todos los soberanos valorados.|Linjen viser gennemsnittet af alle vurderede herskere.
+No great battle is known from this rule.|On ne connaît aucune grande bataille de ce règne.|No se conoce ninguna gran batalla de este reinado.|Intet stort slag fra denne regeringstid kendes.
+Every rated ruler by result. A tap on a face opens the page.|Chaque souverain noté par résultat. Toucher un visage ouvre la page.|Cada soberano valorado por resultado. Al tocar un rostro se abre la página.|Hver vurderet hersker efter resultat. Et tryk på et ansigt åbner siden.

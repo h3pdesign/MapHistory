@@ -1,0 +1,8 @@
+# French, Spanish and Danish for src/caliphateMap.js: English|French|Spanish|Danish.
+in use by {}|en usage en {}|en uso hacia {}|i brug senest {}
+Conquests to 750|Conquêtes jusqu’en 750|Conquistas hasta 750|Erobringer til 750
+to 633|jusqu’en 633|hasta 633|til 633
+to 655|jusqu’en 655|hasta 655|til 655
+to 740|jusqu’en 740|hasta 740|til 740
+Colours of the conquests. Borders in deserts are only approximate.|Couleurs des conquêtes. Les frontières dans les déserts ne sont qu’approximatives.|Colores de las conquistas. Las fronteras en desiertos son solo aproximadas.|Erobringernes farver. Grænser i ørkener er kun omtrentlige.
+━━ By land   ╍╍ By sea. The course between the stations is approximate.|━━ Par terre   ╍╍ Par mer. Le tracé entre les étapes est approximatif.|━━ Por tierra   ╍╍ Por mar. El trayecto entre las estaciones es aproximado.|━━ Til lands   ╍╍ Til vands. Forløbet mellem stationerne er omtrentligt.

@@ -1,0 +1,3 @@
+# French, Spanish and Danish for src/skyMoon.js: English|French|Spanish|Danish.
+Open the section on the Moon|Ouvrir la partie sur la Lune|Abrir la sección sobre la Luna|Åbn afdelingen om Månen
+Drag to turn, tap a point to open a flight|Glissez pour tourner, touchez un point pour ouvrir un vol|Arrastra para girar, toca un punto para abrir un vuelo|Træk for at dreje, tryk på et punkt for at åbne en flyvning

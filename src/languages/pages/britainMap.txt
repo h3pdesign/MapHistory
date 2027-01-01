@@ -1,0 +1,10 @@
+# French, Spanish and Danish for src/britainMap.js: English|French|Spanish|Danish.
+Towns|Villes|Ciudades|Byer
+Churches and abbeys|Églises et abbayes|Iglesias y abadías|Kirker og abbedier
+Roman forts|Forts romains|Fuertes romanos|Romerske forter
+Royal and Pictish sites|Sites royaux et pictes|Sitios reales y pictos|Kongelige og piktiske steder
+Mines and works|Mines et usines|Minas y fábricas|Miner og værker
+Military road|Route militaire|Camino militar|Militærvej
+Roman wall|Mur romain|Muro romano|Romersk mur
+Military roads|Routes militaires|Caminos militares|Militærveje
+Zoom in for roads, castles, abbeys, hillforts and battlefields. Early borders are only approximate.|Zoomez pour routes, châteaux, abbayes, forts de hauteur et champs de bataille. Les anciennes frontières ne sont qu’approximatives.|Acerca para ver caminos, castillos, abadías, castros y campos de batalla. Las fronteras antiguas son solo aproximadas.|Zoom ind for veje, borge, abbedier, bakkeborge og slagmarker. Tidlige grænser er kun omtrentlige.

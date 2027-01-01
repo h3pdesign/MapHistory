@@ -1,0 +1,5 @@
+# French, Spanish and Danish for src/maps/sicily.js: English|French|Spanish|Danish.
+Normans, Kingdom of Sicily|Normands, royaume de Sicile|Normandos, Reino de Sicilia|Normannere, Kongeriget Sicilien
+Lombard principalities|Principautés lombardes|Principados lombardos|Langobardiske fyrstendømmer
+Holy Roman Empire|Saint-Empire romain germanique|Sacro Imperio Romano|Det Tysk-romerske Rige
+Places: ■ castle · ✚ church or abbey · ● seat of a ruler · ○ town|Lieux : ■ château · ✚ église ou abbaye · ● siège d’un souverain · ○ ville|Lugares: ■ castillo · ✚ iglesia o abadía · ● sede de un soberano · ○ ciudad|Steder: ■ borg · ✚ kirke eller abbedi · ● en herskers sæde · ○ by

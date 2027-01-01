@@ -1,0 +1,7 @@
+# French, Spanish and Danish for src/maps/christianity.js: English|French|Spanish|Danish.
+Christian rulers, church of the empire|Souverains chrétiens, Église de l’Empire|Soberanos cristianos, Iglesia del Imperio|Kristne herskere, rigets kirke
+Arian kings|Rois ariens|Reyes arrianos|Arianske konger
+Christian rulers, churches of their own|Souverains chrétiens, Églises propres|Soberanos cristianos, Iglesias propias|Kristne herskere, egne kirker
+Christians tolerated or unnoticed|Chrétiens tolérés ou ignorés|Cristianos tolerados o inadvertidos|Kristne tålt eller ubemærkede
+Christianity forbidden or persecuted|Christianisme interdit ou persécuté|Cristianismo prohibido o perseguido|Kristendom forbudt eller forfulgt
+Places: ● patriarch or main see · ✚ church or community · ■ monastery|Lieux : ● patriarche ou grand siège · ✚ église ou communauté · ■ monastère|Lugares: ● patriarca o sede principal · ✚ iglesia o comunidad · ■ monasterio|Steder: ● patriark eller hovedsæde · ✚ kirke eller menighed · ■ kloster

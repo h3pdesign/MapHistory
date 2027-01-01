@@ -271,3 +271,5 @@ of cable for data and power|de câble pour données et courant|de cable para dat
 ice cores|carottes de glace|testigos de hielo|iskerner
 kilometres of drift|kilomètres de dérive|kilómetros de deriva|kilometers drift
 polar bears seen from the ship|ours polaires vus du navire|osos polares vistos desde el barco|isbjørne set fra skibet
+when|quand|cuándo|hvornår
+stops|étapes|etapas|stop

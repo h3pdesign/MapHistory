@@ -1,0 +1,2 @@
+# French, Spanish and Danish for src/introduction.js: English|French|Spanish|Danish.
+Introduction|Introduction|Introducción|Introduktion

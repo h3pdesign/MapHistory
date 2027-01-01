@@ -1,0 +1,18 @@
+# French, Spanish and Danish for src/weimarMap.js: English|French|Spanish|Danish.
+Storm and Stress|Tempête et passion|Sturm und Drang|Sturm und Drang
+Weimar under Anna Amalia and Carl August|Weimar sous Anna Amalia et Carl August|Weimar bajo Ana Amalia y Carlos Augusto|Weimar under Anna Amalia og Carl August
+Heidelberg and Marburg|Heidelberg et Marbourg|Heidelberg y Marburgo|Heidelberg og Marburg
+Berlin: university and salons|Berlin : université et salons|Berlín: universidad y salones|Berlin: universitet og saloner
+Goethe’s late years|Les dernières années de Goethe|Los últimos años de Goethe|Goethes sene år
+Home of poets and thinkers|Patrie de poètes et de penseurs|Patria de poetas y pensadores|Digteres og tænkeres hjemsted
+Halle and Leipzig: Thomasius and Wolff|Halle et Leipzig : Thomasius et Wolff|Halle y Leipzig: Thomasius y Wolff|Halle og Leipzig: Thomasius og Wolff
+England and France: Newton’s heirs|Angleterre et France : héritiers de Newton|Inglaterra y Francia: herederos de Newton|England og Frankrig: Newtons arvinger
+Berlin and Potsdam under Frederick II|Berlin et Potsdam sous Frédéric II|Berlín y Potsdam bajo Federico II|Berlin og Potsdam under Frederik 2.
+Paris: Encyclopédie and salons|Paris : Encyclopédie et salons|París: Enciclopedia y salones|Paris: Encyklopædien og saloner
+Voltaire and Rousseau by the lakes|Voltaire et Rousseau au bord des lacs|Voltaire y Rousseau junto a los lagos|Voltaire og Rousseau ved søerne
+Italy: against torture|Italie : contre la torture|Italia: contra la tortura|Italien: mod tortur
+Scotland and the Midlands|Écosse et Midlands|Escocia y las Midlands|Skotland og Midlands
+The North and Russia|Le Nord et la Russie|El Norte y Rusia|Norden og Rusland
+What is Enlightenment? Berlin and Königsberg|Qu’est-ce que les Lumières ? Berlin et Königsberg|¿Qué es la Ilustración? Berlín y Königsberg|Hvad er oplysning? Berlin og Königsberg
+Home of thinkers of the Enlightenment|Patrie de penseurs des Lumières|Patria de pensadores de la Ilustración|Hjemsted for oplysningstidens tænkere
+Times and places|Époques et lieux|Épocas y lugares|Tider og steder

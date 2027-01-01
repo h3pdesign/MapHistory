@@ -1,0 +1,15 @@
+# French, Spanish and Danish for src/observatory/reflector.js: English|French|Spanish|Danish.
+Colours|Couleurs|Colores|Farver
+about 38 times|environ 38 fois|unas 38 veces|omkring 38 gange
+At the eyepiece|À l’oculaire|En el ocular|Ved okularet
+meet in one place|se rejoignent en un point|se juntan en un punto|mødes ét sted
+each has its own focus|chacune a son foyer|cada uno tiene su foco|hver har sit eget brændpunkt
+A lens bends blue light more than red. Whatever you do, one colour is always out of focus and leaves a fringe. Newton thought it could not be cured and took a mirror.|Une lentille dévie plus le bleu que le rouge. Quoi qu’on fasse, une couleur est toujours floue et laisse une frange. Newton crut ce défaut sans remède et prit un miroir.|Una lente desvía más la luz azul que la roja. Hagas lo que hagas, un color queda siempre borroso y deja un borde. Newton creyó que no tenía remedio y tomó un espejo.|En linse bøjer blåt lys mere end rødt. Hvad du end gør, er én farve altid uskarp og giver en kant. Newton troede, det ikke kunne kureres, og tog et spejl.
+Sharp, and without coloured edges. The telescope was only some 15 centimetres long. Newton wrote that it showed more than a tube with lenses of six feet.|Net, et sans bords colorés. Le télescope ne mesurait que 15 centimètres environ. Newton écrivit qu’il montrait plus qu’une lunette de six pieds.|Nítido y sin bordes de color. El telescopio medía solo unos 15 centímetros. Newton escribió que mostraba más que un tubo de lentes de seis pies.|Skarpt og uden farvede kanter. Teleskopet var kun omkring 15 centimeter langt. Newton skrev, at det viste mere end en linsekikkert på seks fod.
+Turn the screw behind the mirror until the picture is sharp.|Tournez la vis derrière le miroir jusqu’à ce que l’image soit nette.|Gira el tornillo tras el espejo hasta que la imagen sea nítida.|Drej skruen bag spejlet, til billedet er skarpt.
+Telescope|Télescope|Telescopio|Teleskop
+With a mirror|À miroir|Con espejo|Med spejl
+With a lens|À lentille|Con lente|Med linse
+Cut the tube open|Ouvrir le tube|Abrir el tubo|Skær røret op
+Close the tube|Fermer le tube|Cerrar el tubo|Luk røret
+Star or Jupiter|Étoile ou Jupiter|Estrella o Júpiter|Stjerne eller Jupiter

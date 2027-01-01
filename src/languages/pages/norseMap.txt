@@ -1,0 +1,22 @@
+# French, Spanish and Danish for src/norseMap.js: English|French|Spanish|Danish.
+Assemblies|Assemblées|Asambleas|Tingsteder
+Churches and bishops|Églises et évêques|Iglesias y obispos|Kirker og biskopper
+Viking Age graves|Tombes de l’âge viking|Tumbas de la era vikinga|Grave fra vikingetiden
+Trade and landmarks|Commerce et repères|Comercio y puntos de referencia|Handel og landemærker
+Farms in the sagas|Fermes des sagas|Granjas de las sagas|Gårde i sagaerne
+Norse farms in Greenland|Fermes nordiques du Groenland|Granjas nórdicas de Groenlandia|Nordbogårde i Grønland
+Hunting and voyages|Chasse et voyages|Caza y viajes|Jagt og rejser
+Summer farms (shielings)|Fermes d’été (estives)|Granjas de verano|Sætre
+Settlement of Iceland|Peuplement de l’Islande|Colonización de Islandia|Islands bebyggelse
+Free state and Althing|État libre et Althing|Estado Libre y Althing|Fristaten og Altinget
+Greenland and Vinland|Groenland et Vinland|Groenlandia y Vinlandia|Grønland og Vinland
+Bishops, monks and sagas|Évêques, moines et sagas|Obispos, monjes y sagas|Biskopper, munke og sagaer
+Feuds of the great families|Querelles des grandes familles|Disputas de las grandes familias|De store slægters fejder
+Under the king of Norway|Sous le roi de Norvège|Bajo el rey de Noruega|Under Norges konge
+The end in Greenland|La fin au Groenland|El final en Groenlandia|Enden i Grønland
+Iceland and Greenland|Islande et Groenland|Islandia y Groenlandia|Island og Grønland
+Þingvellir and the south-west|Þingvellir et le sud-ouest|Þingvellir y el suroeste|Þingvellir og sydvest
+Skagafjörður and Hólar|Skagafjörður et Hólar|Skagafjörður y Hólar|Skagafjörður og Hólar
+South and Hekla|Le sud et l’Hekla|El sur y el Hekla|Syden og Hekla
+Norðursetur, the hunting grounds|Norðursetur, les terrains de chasse|Norðursetur, los cazaderos|Norðursetur, fangstmarkerne
+{} sites. More appear as you zoom in, the surveyed farms last. Those farms have no dates of their own and come only from districts with a published survey, so empty land does not mean that nobody lived there. In Greenland only the main farms are shown. Courses of voyages and rides are schematic.|{} sites. D’autres apparaissent en zoomant, les fermes relevées en dernier. Ces fermes n’ont pas de dates propres et viennent seulement de districts au relevé publié : une terre vide ne veut pas dire que personne n’y vivait. Au Groenland, seules les fermes principales sont montrées. Les trajets des voyages et chevauchées sont schématiques.|{} lugares. Aparecen más al acercar, las granjas medidas al final. Esas granjas no tienen fechas propias y vienen solo de distritos con una medición publicada, así que la tierra vacía no significa que nadie viviera allí. En Groenlandia solo se muestran las granjas principales. Los trayectos de viajes y cabalgatas son esquemáticos.|{} steder. Flere dukker op, når du zoomer ind, de opmålte gårde til sidst. De gårde har ingen egne dateringer og kommer kun fra egne med en udgivet opmåling, så tomt land betyder ikke, at ingen boede der. I Grønland vises kun hovedgårdene. Rejsernes og ridtenes forløb er skematiske.

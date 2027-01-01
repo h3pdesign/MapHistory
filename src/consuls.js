@@ -85,7 +85,7 @@ export async function add(data){
     id:'consuls',name:['Consuls','Konsuln'],rulers:['Emperors','Kaiser'],order,years,notes,held,families,view,
     about(p,{t}){
       const ys=held.get(p.key),n=ys.length,gens=p.gens?.[0]
-      return t(`${gens?`From the ${gens} family. `:''}Consul${n>1?` ${n===2?'twice':n+' times'}`:''}. The lists of consuls tell no more about this person.`,`${gens?`Aus der Familie der ${gens}. `:''}${n>1?`${n===2?'Zweimal':n+'-mal'} Konsul`:'Konsul'}. Mehr berichten die Listen der Konsuln über diese Person nicht.`)
+      return [gens&&t(`From the ${gens} family.`,`Aus der Familie der ${gens}.`),n>2?t(`Consul ${n} times.`,`${n}-mal Konsul.`):n>1?t('Consul twice.','Zweimal Konsul.'):t('Consul.','Konsul.'),t('The lists of consuls tell no more about this person.','Mehr berichten die Listen der Konsuln über diese Person nicht.')].filter(Boolean).join(' ')
     },
     facts(p,{t,make,chip,date}){
       return held.get(p.key).map(year=>{const keys=beside(p,year);return keys.length&&[t('With ','Mit ')+date(String(year)),make('div','orderChips',...keys.slice(0,8).map(key=>chip(all.get(key))))]}).filter(Boolean)

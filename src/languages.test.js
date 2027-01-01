@@ -12,8 +12,12 @@ test('each line of src/languages has four texts with the same values, and no tex
       assert.ok(row.every(text=>text.trim()),file+': '+en)
       assert.ok(!seen.has(en),`${en}: in ${seen.get(en)} and ${file}`)
       seen.set(en,file)
-      const holes=text=>(text.match(/\{\d*\}/g)||[]).length
-      for(const text of row)assert.equal(holes(text),holes(en),file+': '+text)
+      // Numbered values may be left out, such as the English ending of "4th", but have to exist.
+      const holes=text=>text.match(/\{\d*\}/g)||[],many=holes(en).length
+      for(const text of row){
+        const own=holes(text)
+        assert.ok(own.length&&own.every(hole=>hole!=='{}')?own.every(hole=>+hole.slice(1,-1)<=many):own.length===many,file+': '+text)
+      }
     }
   }
   const common=new Map()

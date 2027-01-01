@@ -63,3 +63,6 @@ Write down distance and speed for all four galaxies and draw a straight line thr
 Give near galaxies a motion of their own. Why is it hard to find the law with them?|Donnez aux galaxies proches un mouvement propre. Pourquoi est-il difficile de trouver la loi avec elles ?|Da a las galaxias cercanas un movimiento propio. ¿Por qué es difícil hallar la ley con ellas?|Giv nære galakser en egenbevægelse. Hvorfor er det svært at finde loven med dem?
 Watch the lines in the spectrum while you pull a galaxy to 500 million parsecs.|Observez les raies du spectre en tirant une galaxie jusqu’à 500 millions de parsecs.|Observa las líneas del espectro mientras llevas una galaxia a 500 millones de pársecs.|Hold øje med spektrets linjer, mens du trækker en galakse ud til 500 millioner parsec.
 round|lisses|lisas|runde
+Moves away with|S’éloigne à|Se aleja a|Fjerner sig med
+Hα line at|Raie Hα à|Línea Hα en|Hα-linje ved
+Brightest at|Plus brillant à|Más brillante en|Klarest ved

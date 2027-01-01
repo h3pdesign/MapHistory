@@ -1,0 +1,13 @@
+# French, Spanish and Danish for src/quiz/questions.js: English|French|Spanish|Danish.
+Show it on the globe|Le montrer sur le globe|Mostrarlo en el globo|Vis det på kloden
+Follow the battle|Suivre la bataille|Seguir la batalla|Følg slaget
+Life and music|Vie et musique|Vida y música|Liv og musik
+Life and books|Vie et livres|Vida y libros|Liv og bøger
+Which ship is this?|Quel est ce navire ?|¿Qué barco es este?|Hvilket skib er det?
+Which machine is this?|Quelle est cette machine ?|¿Qué máquina es esta?|Hvilken maskine er det?
+Which city is this?|Quelle est cette ville ?|¿Qué ciudad es esta?|Hvilken by er det?
+Fly over it in 3D|La survoler en 3D|Sobrevolarla en 3D|Flyv over den i 3D
+Which place is this?|Quel est ce lieu ?|¿Qué lugar es este?|Hvilket sted er det?
+See it in the museum|Le voir au musée|Verlo en el museo|Se det i museet
+Who is this, from the world of {}?|Qui est-ce, du monde suivant : {} ?|¿Quién es, del mundo de {}?|Hvem er det, fra denne verden: {}?
+Put them in order, the earliest first|Mettez-les en ordre, le plus ancien d’abord|Ponlos en orden, el más antiguo primero|Sæt dem i rækkefølge, den ældste først

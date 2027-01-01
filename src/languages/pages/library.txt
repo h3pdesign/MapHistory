@@ -1,0 +1,3 @@
+# French, Spanish and Danish for src/library.js: English|French|Spanish|Danish.
+Guided story · step |Récit guidé · étape |Relato guiado · paso |Guidet fortælling · trin 
+Open my passport|Ouvrir mon passeport|Abrir mi pasaporte|Åbn mit pas

@@ -1,0 +1,2 @@
+# French, Spanish and Danish for src/maps/technology.js: English|French|Spanish|Danish.
+Compare the civilisations|Comparer les civilisations|Comparar las civilizaciones|Sammenlign civilisationerne

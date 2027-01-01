@@ -1,0 +1,66 @@
+# French, Spanish and Danish for src/ordersOverview.js: English|French|Spanish|Danish.
+One monastery for life, with prayer, work and reading|Un seul monastère pour la vie, avec prière, travail et lecture|Un monasterio para toda la vida, con oración, trabajo y lectura|Ét kloster for livet med bøn, arbejde og læsning
+Common life without property, short and open to many tasks|Vie commune sans propriété, règle courte et ouverte à bien des tâches|Vida común sin propiedad, breve y abierta a muchas tareas|Fælles liv uden ejendom, kort og åben for mange opgaver
+Francis and Clare|François et Claire|Francisco y Clara|Frans og Clara
+Poverty, for friars together with preaching|Pauvreté, pour les frères avec la prédication|Pobreza, para los frailes junto con la predicación|Fattigdom, for brødrene sammen med prædiken
+Silence and prayer, written for the hermits on Mount Carmel|Silence et prière, écrite pour les ermites du mont Carmel|Silencio y oración, escrita para los ermitaños del monte Carmelo|Tavshed og bøn, skrevet for eneboerne på Karmelbjerget
+Basil and the desert fathers|Basile et les pères du désert|Basilio y los padres del desierto|Basilius og ørkenfædrene
+Advice and custom of the Eastern monks|Conseils et usages des moines d’Orient|Consejos y costumbres de los monjes orientales|Østlige munkes råd og skikke
+A rule of its own|Une règle propre|Una regla propia|Sin egen regel
+Rules or constitutions written for this order|Règle ou constitutions écrites pour cet ordre|Regla o constituciones escritas para esta orden|Regel eller forfatning skrevet for denne orden
+Prayer in the cloister|Prière au cloître|Oración en el claustro|Bøn i klostret
+Preaching and parishes|Prédication et paroisses|Predicación y parroquias|Prædiken og sogne
+Nursing and care|Soins aux malades|Cuidado de enfermos|Sygepleje og omsorg
+Schools and learning|Écoles et savoir|Escuelas y saber|Skoler og lærdom
+Freeing captives|Rachat des captifs|Rescate de cautivos|Frikøb af fanger
+Men|Hommes|Hombres|Mænd
+The oldest houses of all. Monks lived alone or together in the desert, on cliffs and on islands, each church by its own customs.|Les plus anciennes maisons. Des moines vivaient seuls ou ensemble au désert, sur des falaises et des îles, chaque Église selon ses usages.|Las casas más antiguas de todas. Los monjes vivían solos o juntos en el desierto, en acantilados e islas, cada Iglesia con sus costumbres.|De ældste huse af alle. Munke levede alene eller sammen i ørkenen, på klipper og øer, hver kirke efter sine skikke.
+No separate orders. Each monastery has its own customs, and most follow the advice of Basil the Great.|Pas d’ordres séparés. Chaque monastère a ses usages, et la plupart suivent les conseils de Basile le Grand.|No hay órdenes separadas. Cada monasterio tiene sus costumbres, y casi todos siguen el consejo de Basilio el Grande.|Ingen særskilte ordener. Hvert kloster har sine skikke, og de fleste følger Basilius den Stores råd.
+Monks who stay in one monastery for life and share the day between prayer, work and reading. Later branches wanted the same rule kept more strictly.|Moines qui restent toute leur vie dans un monastère et partagent le jour entre prière, travail et lecture. Des branches ultérieures voulurent la même règle plus stricte.|Monjes que se quedan en un monasterio toda la vida y reparten el día entre oración, trabajo y lectura. Ramas posteriores quisieron la misma regla más estricta.|Munke, der bliver i ét kloster hele livet og deler dagen mellem bøn, arbejde og læsning. Senere grene ville have samme regel holdt strengere.
+Life in silence. Each lives in a cell or hut of their own and meets the others mostly in church.|Vie dans le silence. Chacun vit dans sa cellule ou sa cabane et ne rencontre guère les autres qu’à l’église.|Vida en silencio. Cada uno vive en su celda o choza y se encuentra con los demás casi solo en la iglesia.|Liv i tavshed. Hver bor i sin egen celle eller hytte og møder mest de andre i kirken.
+Benedictines who went back to a plain life: remote valleys, bare churches, work with their own hands.|Bénédictins revenus à une vie simple : vallées reculées, églises nues, travail de leurs mains.|Benedictinos que volvieron a una vida sencilla: valles remotos, iglesias desnudas, trabajo con sus manos.|Benediktinere, der vendte tilbage til et enkelt liv: afsides dale, nøgne kirker, arbejde med egne hænder.
+Priests who live together like monks but also serve parishes, schools and hospitals.|Prêtres qui vivent ensemble comme des moines, mais servent aussi paroisses, écoles et hôpitaux.|Sacerdotes que viven juntos como monjes pero sirven también en parroquias, escuelas y hospitales.|Præster, der lever sammen som munke, men også tjener sogne, skoler og hospitaler.
+Learned preachers in the towns, at home at the universities.|Prédicateurs savants des villes, chez eux dans les universités.|Predicadores cultos en las ciudades, en casa en las universidades.|Lærde prædikanter i byerne, hjemme på universiteterne.
+Brothers and sisters who nursed the sick, some of whom also took up arms to protect pilgrims.|Frères et sœurs qui soignaient les malades ; certains prirent aussi les armes pour protéger les pèlerins.|Hermanos y hermanas que cuidaban enfermos; algunos tomaron también las armas para proteger peregrinos.|Brødre og søstre, der plejede syge; nogle greb også til våben for at beskytte pilgrimme.
+Friars like the Franciscans, bound to an order and not to one house. Some freed captives.|Frères comme les franciscains, liés à un ordre et non à une maison. Certains rachetaient des captifs.|Frailes como los franciscanos, ligados a una orden y no a una casa. Algunos liberaban cautivos.|Brødre som franciskanerne, bundet til en orden og ikke til ét hus. Nogle frikøbte fanger.
+Once hermits on Mount Carmel, then friars in Europe. Known for silence and inner prayer.|Jadis ermites au mont Carmel, puis frères en Europe. Connus pour le silence et la prière intérieure.|Antes ermitaños en el monte Carmelo, luego frailes en Europa. Conocidos por el silencio y la oración interior.|Engang eneboere på Karmelbjerget, så brødre i Europa. Kendt for tavshed og indre bøn.
+Brothers and sisters of the poor in the middle of the towns. Their branches argued over how strict poverty must be.|Frères et sœurs des pauvres au cœur des villes. Leurs branches se disputaient sur la rigueur de la pauvreté.|Hermanos y hermanas de los pobres en medio de las ciudades. Sus ramas discutían cuán estricta debía ser la pobreza.|De fattiges brødre og søstre midt i byerne. Grenene stredes om, hvor streng fattigdommen skal være.
+Priests with vows but without cloister and mostly without a habit, sent wherever they are needed.|Prêtres à vœux, mais sans cloître et le plus souvent sans habit, envoyés où l’on a besoin d’eux.|Sacerdotes con votos pero sin claustro y casi siempre sin hábito, enviados adonde hacen falta.|Præster med løfter, men uden kloster og mest uden dragt, sendt hvor der er brug for dem.
+Founded for one task: schools, care for the poor, mission. Many of them are women who work outside the cloister.|Fondés pour une tâche : écoles, soin des pauvres, mission. Beaucoup sont des femmes qui travaillent hors du cloître.|Fundadas para una tarea: escuelas, cuidado de pobres, misión. Muchas son mujeres que trabajan fuera del claustro.|Grundlagt til én opgave: skoler, fattigomsorg, mission. Mange er kvinder, der arbejder uden for klostret.
+Common life without lifelong vows, or in the churches of the Reformation.|Vie commune sans vœux perpétuels, ou dans les Églises de la Réforme.|Vida común sin votos perpetuos, o en las iglesias de la Reforma.|Fælles liv uden livslange løfter eller i reformationens kirker.
+{}th century|{}e siècle|siglo {}|{}. århundrede
+{} to today|{} à aujourd’hui|{} hasta hoy|{} til i dag
+from {}|dès {}|desde {}|fra {}
+All orders|Tous les ordres|Todas las órdenes|Alle ordener
+{} orders, {} houses on the map|{} ordres, {} maisons sur la carte|{} órdenes, {} casas en el mapa|{} ordener, {} huse på kortet
+No order fits all choices.|Aucun ordre ne répond à tous les choix.|Ninguna orden cumple todas las opciones.|Ingen orden passer til alle valg.
+Every rule|Toutes les règles|Todas las reglas|Alle regler
+Way of life|Mode de vie|Modo de vida|Levevis
+Every way of life|Tous les modes de vie|Todos los modos de vida|Alle levevis
+Still exist|Existent encore|Aún existen|Findes endnu
+{} houses on the map|{} maisons sur la carte|{} casas en el mapa|{} huse på kortet
+{} of {} orders|{} ordres sur {}|{} de {} órdenes|{} af {} ordener
+{} houses|{} maisons|{} casas|{} huse
+Each bar runs from the foundation of an order to its end. The more houses on the map, the thicker it is. A line leads down from an older order to one that grew from it, a dotted line to one that took it as a model.|Chaque barre va de la fondation d’un ordre à sa fin. Plus il a de maisons sur la carte, plus elle est épaisse. Une ligne descend d’un ordre ancien vers celui qui en est issu, une ligne pointillée vers celui qui le prit pour modèle.|Cada barra va de la fundación de una orden a su fin. Cuantas más casas en el mapa, más gruesa es. Una línea baja de una orden antigua a la que surgió de ella, una punteada a la que la tomó por modelo.|Hver bjælke går fra en ordens grundlæggelse til dens slutning. Jo flere huse på kortet, jo tykkere er den. En linje fører ned fra en ældre orden til en, der voksede af den, en prikket linje til en, der tog den som forbillede.
+Habit|Habit|Hábito|Dragt
+At its height|À son apogée|En su apogeo|På sit højeste
+Rule and main task|Règle et tâche principale|Regla y tarea principal|Regel og hovedopgave
+Every order stands once, by the rule it follows and the task that comes first. Tap a sign for its name and history.|Chaque ordre figure une fois, selon sa règle et sa première tâche. Touchez un signe pour son nom et son histoire.|Cada orden aparece una vez, por la regla que sigue y su primera tarea. Toca un signo para ver su nombre e historia.|Hver orden står én gang efter den regel, den følger, og den opgave, der kommer først. Tryk på et tegn for navn og historie.
+The best known orders compared|Les ordres les plus connus comparés|Las órdenes más conocidas comparadas|De bedst kendte ordener sammenlignet
+Drawn for this page after the descriptions, not from real people. What the hands hold stands for the way of life.|Dessinés pour cette page d’après les descriptions, non d’après des personnes réelles. Ce que tiennent les mains évoque le mode de vie.|Dibujados para esta página según las descripciones, no de personas reales. Lo que llevan en las manos representa el modo de vida.|Tegnet til denne side efter beskrivelserne, ikke efter virkelige personer. Det, hænderne holder, står for levevisen.
+The sources used here do not describe a habit.|Les sources utilisées ne décrivent pas d’habit.|Las fuentes usadas no describen un hábito.|De anvendte kilder beskriver ingen dragt.
+Founder|Fondateur|Fundador|Grundlægger
+Members|Membres|Miembros|Medlemmer
+First centre|Premier centre|Primer centro|Første centrum
+Lost its old form. The sources used here give no year.|A perdu sa forme ancienne. Les sources utilisées ne donnent pas d’année.|Perdió su forma antigua. Las fuentes usadas no dan año.|Mistede sin gamle form. De anvendte kilder angiver intet år.
+Grew from|Issu de|Surgió de|Voksede ud af
+Modelled on|Pris pour modèle|Tomó como modelo|Efter forbillede af
+Grew into|A donné|Dio origen a|Blev til
+Model for|Modèle pour|Modelo para|Forbillede for
+century {}: {}|siècle {} : {}|siglo {}: {}|århundrede {}: {}
+Houses founded in each century|Maisons fondées par siècle|Casas fundadas en cada siglo|Huse grundlagt i hvert århundrede
+{} of {} houses on the map have a known year.|{} maisons sur {} de la carte ont une année connue.|{} de {} casas del mapa tienen año conocido.|{} af {} huse på kortet har et kendt år.
+ Some are older than the order and joined it later.| Certaines sont plus anciennes que l’ordre et le rejoignirent plus tard.| Algunas son más antiguas que la orden y se unieron después.| Nogle er ældre end ordenen og sluttede sig til senere.
+Where its houses stand on the map|Où sont ses maisons sur la carte|Dónde están sus casas en el mapa|Hvor dens huse står på kortet
+Best known houses|Maisons les plus connues|Casas más conocidas|Bedst kendte huse
+Source of the history|Source de l’histoire|Fuente de la historia|Kilde til historien

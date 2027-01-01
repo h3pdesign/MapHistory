@@ -1,0 +1,25 @@
+# French, Spanish and Danish for src/longitudeMap.js: English|French|Spanish|Danish.
+Observatories and the sky|Observatoires et ciel|Observatorios y el cielo|Observatorier og himlen
+Clocks and their makers|Horloges et horlogers|Relojes y sus creadores|Ure og deres mestre
+The same eclipse|La même éclipse|El mismo eclipse|Den samme formørkelse
+Prizes and hopes|Prix et espoirs|Premios y esperanzas|Priser og håb
+Jupiter and the pendulum|Jupiter et le pendule|Júpiter y el péndulo|Jupiter og pendulet
+The great prize|Le grand prix|El gran premio|Den store pris
+A chronometer for every ship|Un chronomètre pour chaque navire|Un cronómetro para cada barco|Et kronometer til hvert skib
+By telegraph|Par télégraphe|Por telégrafo|Via telegraf
+One line for the world|Une ligne pour le monde|Una línea para el mundo|Én linje for verden
+Greenwich and Paris|Greenwich et Paris|Greenwich y París|Greenwich og Paris
+South Pacific|Pacifique Sud|Pacífico Sur|Sydlige Stillehav
+Great Eastern, which laid the cable|Le Great Eastern, qui posa le câble|El Great Eastern, que tendió el cable|Great Eastern, som lagde kablet
+Distance of the Moon|Distance de la Lune|Distancia de la Luna|Månens afstand
+H4 to Jamaica|H4 vers la Jamaïque|H4 a Jamaica|H4 til Jamaica
+H4 to Barbados|H4 vers la Barbade|H4 a Barbados|H4 til Barbados
+{} places. Red lines are the zero meridians in use in the chosen years. Voyages are approximate between the ports that the sources name.|{} lieux. Les lignes rouges sont les méridiens zéro en usage dans les années choisies. Les voyages sont approximatifs entre les ports que nomment les sources.|{} lugares. Las líneas rojas son los meridianos cero en uso en los años elegidos. Los viajes son aproximados entre los puertos que nombran las fuentes.|{} steder. Røde linjer er de nulmeridianer, der var i brug i de valgte år. Rejserne er omtrentlige mellem de havne, kilderne nævner.
+{} seconds a day make {} minutes after six weeks, and {} km at the equator. {}|{} secondes par jour font {} minutes en six semaines, et {} km à l’équateur. {}|{} segundos al día son {} minutos en seis semanas, y {} km en el ecuador. {}|{} sekunder om dagen giver {} minutter efter seks uger og {} km ved ækvator. {}
+Error of the clock in seconds a day|Erreur de l’horloge en secondes par jour|Error del reloj en segundos al día|Urets fejl i sekunder om dagen
+Your clock is wrong by|Votre horloge se trompe de|Tu reloj se equivoca en|Dit ur går forkert med
+A clock and the prize of 1714|Une horloge et le prix de 1714|Un reloj y el premio de 1714|Et ur og prisen fra 1714
+How far off|De combien on se trompait|Cuánto se desviaban|Hvor langt ved siden af
+Each value comes from one voyage or observation. The bars grow by powers of ten.|Chaque valeur vient d’un voyage ou d’une observation. Les barres croissent par puissances de dix.|Cada valor viene de un viaje u observación. Las barras crecen en potencias de diez.|Hver værdi kommer fra én rejse eller iagttagelse. Bjælkerne vokser med potenser af ti.
+Which zero ships used in 1884|Quel zéro suivaient les navires en 1884|Qué cero usaban los barcos en 1884|Hvilket nul skibene brugte i 1884
+Share of the tonnage, as read out at the conference in Washington.|Part du tonnage, telle que lue à la conférence de Washington.|Parte del tonelaje, como se leyó en la conferencia de Washington.|Andel af tonnagen, som læst op på konferencen i Washington.

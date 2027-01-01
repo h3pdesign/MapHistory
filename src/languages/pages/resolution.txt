@@ -288,3 +288,5 @@ Greatest breadth|Plus grande largeur|Manga máxima|Største bredde
 Depth in hold|Creux|Puntal|Lastrummets dybde
 Tonnage by the old rule|Jauge selon l’ancienne règle|Arqueo según la regla antigua|Drægtighed efter den gamle regel
 The four plans are in Royal Museums Greenwich. The links show the originals. No picture of them is copied here.|Les quatre plans sont aux Royal Museums Greenwich. Les liens montrent les originaux. Aucune image n’en est copiée ici.|Los cuatro planos están en los Royal Museums Greenwich. Los enlaces muestran los originales. Aquí no se copia ninguna imagen de ellos.|De fire planer er i Royal Museums Greenwich. Linkene viser originalerne. Intet billede af dem er kopieret her.
+Pumps and main mast|Pompes et grand mât|Bombas y palo mayor|Pumper og stormast
+Magazine and fore mast|Soute aux poudres et mât de misaine|Santabárbara y trinquete|Krudtkammer og fokkemast

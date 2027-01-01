@@ -1,0 +1,12 @@
+# French, Spanish and Danish for src/railways.js: English|French|Spanish|Danish.
+Industrial or military line|Ligne industrielle ou militaire|Línea industrial o militar|Industri- eller militærbane
+Straight line between stations, not the real course|Ligne droite entre gares, non le vrai tracé|Línea recta entre estaciones, no el trazado real|Lige linje mellem stationer, ikke det virkelige forløb
+Year estimated from the stations nearby or the opening of the whole line|Année estimée d’après les gares voisines ou l’ouverture de toute la ligne|Año estimado por las estaciones cercanas o la apertura de toda la línea|År skønnet ud fra stationerne i nærheden eller åbningen af hele banen
+Play |Dérouler |Reproducir |Afspil 
+to |à |a |til 
+Tracks in use in the last visible year, coloured by the year they opened. Yellow: new in its last three years. Broad: main lines. Dashed: straight between stations, course not known. Zoom in for smaller lines and stations.|Voies en service la dernière année visible, colorées selon leur année d’ouverture. Jaune : ouvertes dans ses trois dernières années. Large : grandes lignes. Tirets : droites entre gares, tracé inconnu. Zoomez pour les petites lignes et les gares.|Vías en uso en el último año visible, con color según su año de apertura. Amarillo: nuevas en sus últimos tres años. Ancho: líneas principales. Discontinua: recta entre estaciones, trazado desconocido. Acerca para ver líneas menores y estaciones.|Spor i brug i det sidste synlige år, farvet efter åbningsåret. Gul: nye i de sidste tre år. Bred: hovedbaner. Stiplet: lige mellem stationer, forløb ukendt. Zoom ind for mindre baner og stationer.
+The visible years end before the first railways. Choose a year.|Les années visibles finissent avant les premiers chemins de fer. Choisissez une année.|Los años visibles terminan antes de los primeros ferrocarriles. Elige un año.|De synlige år slutter før de første jernbaner. Vælg et år.
+opened {}{}|ouverte en {2}|abierta en {2}|åbnet {2}
+opened {}{}, closed {}|ouverte en {2}, fermée en {3}|abierta en {2}, cerrada en {3}|åbnet {2}, nedlagt {3}
+Station, from {}|Gare, dès {}|Estación, desde {}|Station, fra {}
+Station, from {} to {}|Gare, de {} à {}|Estación, de {} a {}|Station, fra {} til {}

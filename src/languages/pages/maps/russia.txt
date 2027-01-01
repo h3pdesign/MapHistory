@@ -1,0 +1,2 @@
+# French, Spanish and Danish for src/maps/russia.js: English|French|Spanish|Danish.
+Autonomous or protected|Autonome ou protégé|Autónomo o protegido|Selvstyrende eller beskyttet

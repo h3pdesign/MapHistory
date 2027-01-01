@@ -1,0 +1,20 @@
+# French, Spanish and Danish for src/nativesMap.js: English|French|Spanish|Danish.
+Northwest Coast|Côte nord-ouest|Costa Noroeste|Nordvestkysten
+Great Basin|Grand Bassin|Gran Cuenca|Det Store Bassin
+Southwest|Sud-Ouest|Suroeste|Sydvest
+Southeast|Sud-Est|Sureste|Sydøst
+Earthworks or mounds|Terrassements ou tertres|Terraplenes o montículos|Jordværker eller høje
+Pueblo or stone building|Pueblo ou bâtiment de pierre|Pueblo o edificio de piedra|Pueblo eller stenbygning
+Village or town|Village ou ville|Aldea o ciudad|Landsby eller by
+Capital or council place|Capitale ou lieu de conseil|Capital o lugar de consejo|Hovedstad eller rådsplads
+Early camp, quarry or hunting place|Ancien camp, carrière ou lieu de chasse|Campamento antiguo, cantera o lugar de caza|Tidlig lejrplads, stenbrud eller jagtplads
+Sacred place or rock art|Lieu sacré ou art rupestre|Lugar sagrado o arte rupestre|Helligt sted eller klippekunst
+Seat of a nation of today|Siège d’une nation actuelle|Sede de una nación de hoy|Sæde for en nation i dag
+On the map here from about {}|Sur la carte ici dès {} environ|En el mapa aquí desde cerca de {}|På kortet her fra omkring {}
+On the map since {}.|Sur la carte depuis {}.|En el mapa desde {}.|På kortet siden {}.
+Reservation, reserve or village of today|Réserve ou village actuel|Reserva o aldea de hoy|Reservat eller landsby i dag
+Homelands of this time are not known. The map shows cultures and places.|On ne connaît pas les territoires de ce temps. La carte montre cultures et lieux.|No se conocen los territorios de esta época. El mapa muestra culturas y lugares.|Hjemlandene på denne tid kendes ikke. Kortet viser kulturer og steder.
+Colours: land not yet ceded or taken in {}, in pale colours where a claim stayed open or a modern treaty followed. Homelands are approximate; they overlapped and moved.|Couleurs : terres ni cédées ni prises en {}, en tons pâles où une revendication resta ouverte ou où un traité moderne suivit. Les territoires sont approximatifs ; ils se recouvraient et se déplaçaient.|Colores: tierra aún no cedida ni tomada en {}, en tonos pálidos donde quedó abierta una reclamación o siguió un tratado moderno. Los territorios son aproximados; se solapaban y se movían.|Farver: land, der endnu ikke var afstået eller taget i {}, i blege farver, hvor et krav forblev åbent, eller en moderne traktat fulgte. Hjemlandene er omtrentlige; de overlappede og flyttede sig.
+Culture areas|Aires culturelles|Áreas culturales|Kulturområder
+■ Reservations and reserves with the borders of today, from 1870|■ Réserves avec leurs limites actuelles, dès 1870|■ Reservas con los límites de hoy, desde 1870|■ Reservater med nutidens grænser, fra 1870
+⌓ Mounds   ■ Pueblo   ● Village   ▲ Early camp   ◆ Sacred place|⌓ Tertres   ■ Pueblo   ● Village   ▲ Ancien camp   ◆ Lieu sacré|⌓ Montículos   ■ Pueblo   ● Aldea   ▲ Campamento antiguo   ◆ Lugar sagrado|⌓ Høje   ■ Pueblo   ● Landsby   ▲ Tidlig lejrplads   ◆ Helligt sted

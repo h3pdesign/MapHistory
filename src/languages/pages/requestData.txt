@@ -1,0 +1,13 @@
+# French, Spanish and Danish for src/requestData.js: English|French|Spanish|Danish.
+City or town|Ville|Ciudad o pueblo|By
+Bruges around 1500|Bruges vers 1500|Brujas hacia 1500|Brugge omkring 1500
+Historic site|Site historique|Lugar histórico|Historisk sted
+Object or invention|Objet ou invention|Objeto o invento|Genstand eller opfindelse
+Work of art|Œuvre d’art|Obra de arte|Kunstværk
+Battle or event|Bataille ou événement|Batalla o suceso|Slag eller begivenhed
+Battle of Hastings|Bataille d’Hastings|Batalla de Hastings|Slaget ved Hastings
+Read and listed here. Others can join.|Lue et listée ici. D’autres peuvent s’y joindre.|Leída y listada aquí. Otros pueden sumarse.|Læst og sat på listen. Andre kan slutte sig til.
+Chosen for one of the next months.|Choisie pour l’un des prochains mois.|Elegida para uno de los próximos meses.|Valgt til en af de næste måneder.
+Sources are checked and the exhibit is drawn, with the help of Claude.|Les sources sont vérifiées et la pièce est dessinée, avec l’aide de Claude.|Se comprueban las fuentes y se dibuja la pieza, con la ayuda de Claude.|Kilder kontrolleres, og genstanden tegnes med hjælp fra Claude.
+On the site|Sur le site|En el sitio|På siden
+Finished and open to visit.|Terminée et ouverte à la visite.|Terminada y abierta a la visita.|Færdig og åben for besøg.

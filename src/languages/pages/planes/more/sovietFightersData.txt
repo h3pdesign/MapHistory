@@ -1,0 +1,2 @@
+# French, Spanish and Danish for src/planes/more/sovietFightersData.js: English|French|Spanish|Danish.
+Yakovlev Yak-1, 3, 7 and 9|Yakovlev Yak-1, 3, 7 et 9|Yakovlev Yak-1, 3, 7 y 9|Jakovlev Jak-1, 3, 7 og 9

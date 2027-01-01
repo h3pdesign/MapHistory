@@ -1,0 +1,5 @@
+# French, Spanish and Danish for src/kingdomMap.js: English|French|Spanish|Danish.
+Territory in |Territoire en |Territorio en |Område i 
+Dashed: lost in these years.|Tirets : perdu dans ces années.|Discontinua: perdido en estos años.|Stiplet: tabt i disse år.
+Borders from {} on.|Frontières dès {}.|Fronteras desde {}.|Grænser fra {} og frem.
+Zoom in for roads, rivers, monasteries, castles and monuments.|Zoomez pour routes, rivières, monastères, châteaux et monuments.|Acerca para ver caminos, ríos, monasterios, castillos y monumentos.|Zoom ind for veje, floder, klostre, borge og monumenter.

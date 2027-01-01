@@ -1,0 +1,2 @@
+# French, Spanish and Danish for src/maps/venice.js: English|French|Spanish|Danish.
+Red dots: seat of the doge and towns · squares: fortresses · crosses: quarters of merchants abroad|Points rouges : siège du doge et villes · carrés : forteresses · croix : quartiers des marchands à l’étranger|Puntos rojos: sede del dux y ciudades · cuadrados: fortalezas · cruces: barrios de mercaderes en el extranjero|Røde prikker: dogens sæde og byer · firkanter: fæstninger · kryds: købmændenes kvarterer i udlandet
