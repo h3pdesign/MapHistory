@@ -71,8 +71,8 @@ export function roman(k,{dress='toga',ink='#e9e4d6',edge='#6a2545',under='#efe9d
 /** A statue: a person of one stone or metal. */
 export const carved=(k,ink,surface,more)=>{const real=k.use;k.use=(s,i,d)=>{const draw=typeof i==='function'?i:d;return draw?real(surface,ink,draw):real(surface,ink)};const inks=k.hex;k.hex=()=>inks(ink);roman(k,{eyes:null,...more});k.use=real;k.hex=inks}
 /** A winged child of bronze, one unit high, that lifts a torch in its right hand. */
-export function putto(k,ink){
-  const real=k.use;k.use=(s,i,d)=>{const draw=typeof i==='function'?i:d;return draw?real('brass',ink,draw):real('brass',ink)};const inks=k.hex;k.hex=()=>inks(ink)
+export function putto(k,ink,surface='brass'){
+  const real=k.use;k.use=(s,i,d)=>{const draw=typeof i==='function'?i:d;return draw?real(surface,ink,draw):real(surface,ink)};const inks=k.hex;k.hex=()=>inks(ink)
   const sum=(list,v)=>line(list,v)[0]
   k.use('',()=>{
     // Round belly and chest, the weight on one leg

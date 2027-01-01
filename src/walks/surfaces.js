@@ -78,6 +78,14 @@ const kinds={
   basalt:[()=>{const n=noise(191,9,9,5),f=noise(193,80,80,2);return field((x,y,i)=>{const l=.8+.3*(n[i]-.4)+.12*(f[i]-.5);return [[255*l,255*l,255*l],n[i]*.6+f[i]*.3,.5+.3*n[i]]})},1.1,1.6],
   pebbles:[()=>{const r=luck(197),n=26,p=Array.from({length:n*n},()=>[r(),r(),r()]),f=noise(199,60,60,2);return field((x,y,i)=>{const u=x*n,v=y*n,a=Math.floor(u),b=Math.floor(v);let d=9,t=0;for(let j=-1;j<2;j++)for(let k=-1;k<2;k++){const q=p[((b+j+n)%n)*n+(a+k+n)%n],e=Math.hypot(u-a-k-.2-q[0]*.6,(v-b-j-.2-q[1]*.6)*1.15);if(e<d){d=e;t=q[2]}}const h=Math.max(0,1-d*1.5),l=(.3+.5*h+.28*t)*(.85+.3*f[i]);return [[255*l,250*l,238*l],h,.8]})},1,2.4],
   terra:[painted('#ffffff',{dirt:.22,gloss:.75,bump:.2,seed:195}),.8,.6],
+  // Marble of Byzantium: slabs cut in two and opened like a book, green stone in broken pieces, the veined floor. And limestone with painted joints.
+  revet:[()=>{const n=noise(201,3,2,5),m=noise(203,11,5,5),f=noise(205,50,18,3);return field((x,y,i)=>{const a=i%W,j=a<W/2?i:i-a+W-1-a,u=Math.min(x,1-x)*2,v=Math.sin((u*1.2+Math.abs(y-.5)*3.2+n[j]*2.6)*6.283)*.5+.5,l=.05+.22*v**3*(.4+m[j])+.3*Math.max(0,m[j]-.5)+.06*f[j],s=Math.max(edge(x,2,.003),edge(y,1,.003));return [[252*(1-l),251*(1-l*.94),246*(1-l*.84)].map(c=>c*(1-s*.5)),.5-s*.3,.15+m[j]*.1]})},3.4,.15],
+  breccia:[()=>{const n=noise(207,7,7,5),m=noise(209,20,20,3);return field((x,y,i)=>{const q=Math.max(0,Math.min(1,(m[i]*.6+n[i]*.5-.6)*6)),d=Math.max(0,Math.min(1,(.47-n[i])*5)),l=1+.55*q-.42*d+.25*(m[i]-.5);return [[150*l,154*l,149*l],.5,.14+m[i]*.1]})},1.5,.1],
+  flow:[()=>{const n=noise(213,3,2,5),m=noise(215,6,40,4);return field((x,y,i)=>{const v=Math.sin((y*5+n[i]*2.6)*6.283)*.5+.5,l=.1+.34*v*v*m[i]+.12*m[i],s=Math.max(edge(y,2,.0022),edge(x+(y>.5?.5:0),1,.0022));return [[236*(1-l),238*(1-l*.95),238*(1-l*.88)].map(c=>c*(1-s*.5)),.5-s*.4,.13+l*.25]})},3.4,.25],
+  caissons:[drawn((c,W)=>{c.fillStyle='#f3ead4';c.fillRect(0,0,W,W);const n=2,s=W/n;for(let i=0;i<n;i++)for(let j=0;j<n;j++){const x=(i+.5)*s,y=(j+.5)*s;for(const [q,ink] of [[.86,'#d8a84c'],[.8,'#fff8e6'],[.7,'#c9b88e'],[.62,'#e0b45a'],[.57,'#b39f74']]){c.fillStyle=ink;c.fillRect(x-s*q/2,y-s*q/2,s*q,s*q)}for(const [l,w,ink,o] of [[.25,.1,'#8a6424',0],[.23,.075,'#eec66c',0],[.15,.06,'#fff0c0',.5]]){c.fillStyle=ink;for(let p=0;p<8;p++){const a=(p+o)*Math.PI/4;c.beginPath();c.ellipse(x+Math.cos(a)*s*l*.55,y+Math.sin(a)*s*l*.55,s*l*.5,s*w*.6,a,0,7);c.fill()}}c.fillStyle='#d8a84c';c.beginPath();c.arc(x,y,s*.05,0,7);c.fill()}},.5),3.4,1],
+  // White marble worked smooth, with clouds in place of veins: statues and the walls of Saint Peter's.
+  statuary:[()=>{const n=noise(225,3,4,5),f=noise(227,60,60,2);return field((x,y,i)=>{const l=.13*Math.max(0,n[i]-.35)+.025*f[i];return [[250*(1-l),248*(1-l),243*(1-l*1.1)],.5,.34+.12*n[i]]})},2.6,0],
+  ashlar:[()=>{const n=noise(221,7,7,5),f=noise(223,70,70,2);return field((x,y,i)=>{const row=Math.floor(y*8),u=x+(row%2)*.25+.07*Math.sin(row*2.4),j=Math.max(edge(y,8,.0042),edge(u,2,.0036)),l=.86+.22*n[i]+.07*f[i],t=Math.min(1,j*2.4);return [[mix(214*l,250,t),mix(186*l,244,t),mix(134*l,226,t)],.5+t*.12+f[i]*.1,.85]})},2.9,.5],
   skin:[plain('#ffffff',.62,{grain:.05}),.3,.3]
 }
 const pictures=new Map()
@@ -112,6 +120,8 @@ export function surface(name,{fast=false,bare=false}={}){
   const key=name+fast+bare;if(pictures.has(key))return pictures.get(key)
   let material
   if(name==='glow')material=new T.MeshBasicMaterial({vertexColors:true,toneMapped:true})
+  // Light that one sees in the dust of a large room.
+  else if(name==='ray')material=new T.MeshBasicMaterial({vertexColors:true,transparent:true,blending:T.AdditiveBlending,depthWrite:false,side:T.DoubleSide})
   else if(name==='glass'||name==='clear')material=new T.MeshStandardMaterial({vertexColors:true,transparent:true,opacity:name==='glass'?.34:.13,roughness:.06,metalness:0,depthWrite:false,side:T.DoubleSide,envMapIntensity:1.4})
   else{
     const [paint,size,strong,more={}]=kinds[name]||kinds.paint,f=paint(),map=texture(f.colour,T.SRGBColorSpace),roughnessMap=texture(f.rough)
@@ -119,7 +129,7 @@ export function surface(name,{fast=false,bare=false}={}){
     material=new T.MeshStandardMaterial({map,roughnessMap,roughness:1,vertexColors:true,...more})
     if(!fast&&strong){material.normalMap=texture(relief(f.height,strong*3));material.normalMap.repeat.setScalar(1/size);material.normalScale.set(1,1)}
   }
-  if(name!=='glow'&&!bare)lit(material)
+  if(name!=='glow'&&name!=='ray'&&!bare)lit(material)
   material.name=name;pictures.set(key,material);return material
 }
 export function dropSurfaces(){for(const m of pictures.values()){m.map?.dispose();m.normalMap?.dispose();m.roughnessMap?.dispose();m.dispose()}pictures.clear()}

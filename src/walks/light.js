@@ -27,7 +27,7 @@ export function light({zones,meshes},{cube=.1,rays=14,far=1.5,only}={}){
     const size=max(zone.cube||cube,Math.cbrt((hi[0]-lo[0]+1)*(hi[1]-lo[1]+1)*(hi[2]-lo[2]+1)/6e6)),n=[0,1,2].map(c=>ceil((hi[c]-lo[c])/size)+3),grid=new Uint8Array(n[0]*n[1]*n[2])
     const o=lo.map(v=>v-size),cell=(x,y,z)=>{const i=floor((x-o[0])/size),j=floor((y-o[1])/size),k=floor((z-o[2])/size);return i<0||j<0||k<0||i>=n[0]||j>=n[1]||k>=n[2]?-1:i+n[0]*(j+n[1]*k)}
     for(const m of meshes){
-      if(m.surface==='glow'||m.surface==='glass'||m.surface==='clear')continue
+      if(['glow','ray','glass','clear'].includes(m.surface))continue
       const {position:p,index}=m;if(m.zone!==zone.id&&!(zone.near||[]).includes(m.zone))continue
       for(let t=0;t<index.length;t+=3){
         const a=index[t]*3,b=index[t+1]*3,c=index[t+2]*3,ux=p[b]-p[a],uy=p[b+1]-p[a+1],uz=p[b+2]-p[a+2],vx=p[c]-p[a],vy=p[c+1]-p[a+1],vz=p[c+2]-p[a+2]
@@ -44,7 +44,7 @@ export function light({zones,meshes},{cube=.1,rays=14,far=1.5,only}={}){
     // What falls in straight from lamps and sun. Larger cubes keep the mean of it, for the light that walls throw back.
     const wide=4,bn=n.map(v=>ceil(v/wide)),sum=new Float32Array(bn[0]*bn[1]*bn[2]*4),big=(i,j,k)=>(floor(i/wide)+bn[0]*(floor(j/wide)+bn[1]*floor(k/wide)))*4
     const each=work=>{for(const m of list){
-      const {position:p,normal:w}=m,out=m.lit;if(m.surface==='glow')continue
+      const {position:p,normal:w}=m,out=m.lit;if(m.surface==='glow'||m.surface==='ray')continue
       const known=new Map()
       for(let i=0;i<p.length;i+=3){
         const key=`${floor(p[i]*40)},${floor(p[i+1]*40)},${floor(p[i+2]*40)},${Math.round(w[i]*4)},${Math.round(w[i+1]*4)},${Math.round(w[i+2]*4)}`,old=known.get(key)
@@ -89,7 +89,7 @@ export function light({zones,meshes},{cube=.1,rays=14,far=1.5,only}={}){
       s[i]=r/rays;s[i+1]=g/rays;s[i+2]=b/rays
     })
     for(const m of list){
-      if(m.surface!=='glow')even(m)
+      if(m.surface!=='glow'&&m.surface!=='ray')even(m)
       for(let i=0;i<m.lit.length;i++)m.lit[i]+=m.soft[i];delete m.soft;delete m.lost
     }
   }
