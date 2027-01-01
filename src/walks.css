@@ -23,6 +23,10 @@
 .walkView canvas{display:block;width:100%;height:100%;cursor:grab;touch-action:none}
 .walkView canvas:active{cursor:grabbing}
 #walks .walkView canvas:focus-visible{outline:none}
+.walkView .walkCity{position:absolute;inset:0;pointer-events:none}
+.walkCity #city3d{position:absolute;inset:0}
+.walkCity #city3d>:not(.cityScene),.walkCity .cityScene>:not(canvas),.walkCity .cityNames{display:none!important}
+.walkCity~canvas{position:absolute;inset:0}
 .walkShade{background:#000;opacity:0;pointer-events:none}
 .walkWait{position:absolute;inset:0;display:grid;place-items:center;margin:0;padding:30px;text-align:center;font-size:16px;background:#0b0f12}
 /* On dark panes, so that the words can be read before the sea as well as in a dark room. */

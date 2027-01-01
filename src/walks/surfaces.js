@@ -72,6 +72,10 @@ const kinds={
   // Painted walls of the nineteenth century, and gold mosaic.
   scrollred:[drawn(patterns.scrolls('#7c2a22','#c9a24e','#2c1a14','#4a6a8c')),.9,.4],scrollblue:[drawn(patterns.scrolls('#27466e','#d3ad58','#151f30','#b04a38')),.9,.4],scrollgreen:[drawn(patterns.scrolls('#3c5a42','#d0b064','#182418','#a8443a')),.9,.4],scrollgold:[drawn(patterns.scrolls('#c39a48','#8a5a24','#5a3412','#8c3226'),.42),1.1,.5,{metalness:.35}],
   lozenge:[drawn(patterns.lozenges('#b98f48','#2f5378','#8a3328','#ead08a')),.8,.4],starry:[drawn(patterns.stars('#2b5a92','#f2cf74'),.7),2.4,.1],goldmosaic:[drawn(patterns.tesserae('#d8a443','#7a5420'),.34),.55,.8,{metalness:.55}],mosaic:[drawn(patterns.tesserae('#ffffff','#9a9488'),.4),.5,.5],
+  coffers:[drawn(patterns.coffers('#dccba8','#f4e8cc','#8d7a5a','#d8a848'),.7),5.3,.9],
+  limestone:[()=>{const n=noise(181,7,5,5),h=noise(183,50,26,3);return field((x,y,i)=>{const pit=Math.max(0,h[i]-.7)*2,l=.93+.16*(n[i]-.5)-pit*.35;return [[255*l,252*l,244*l],.6-pit,.8]})},1.6,1.1],
+  basalt:[()=>{const n=noise(191,9,9,5),f=noise(193,80,80,2);return field((x,y,i)=>{const l=.8+.3*(n[i]-.4)+.12*(f[i]-.5);return [[255*l,255*l,255*l],n[i]*.6+f[i]*.3,.5+.3*n[i]]})},1.1,1.6],
+  terra:[painted('#ffffff',{dirt:.22,gloss:.75,bump:.2,seed:195}),.8,.6],
   skin:[plain('#ffffff',.62,{grain:.05}),.3,.3]
 }
 const pictures=new Map()
@@ -101,9 +105,9 @@ export function lit(material){
   material.customProgramCacheKey=()=>'lit'
   return material
 }
-/** The material of a surface. fast leaves out the relief, for small devices. */
-export function surface(name,{fast=false}={}){
-  const key=name+fast;if(pictures.has(key))return pictures.get(key)
+/** The material of a surface. fast leaves out the relief, for small devices. bare takes the light of the scene, not that of light.js. */
+export function surface(name,{fast=false,bare=false}={}){
+  const key=name+fast+bare;if(pictures.has(key))return pictures.get(key)
   let material
   if(name==='glow')material=new T.MeshBasicMaterial({vertexColors:true,toneMapped:true})
   else if(name==='glass'||name==='clear')material=new T.MeshStandardMaterial({vertexColors:true,transparent:true,opacity:name==='glass'?.34:.13,roughness:.06,metalness:0,depthWrite:false,side:T.DoubleSide,envMapIntensity:1.4})
@@ -113,7 +117,7 @@ export function surface(name,{fast=false}={}){
     material=new T.MeshStandardMaterial({map,roughnessMap,roughness:1,vertexColors:true,...more})
     if(!fast&&strong){material.normalMap=texture(relief(f.height,strong*3));material.normalMap.repeat.setScalar(1/size);material.normalScale.set(1,1)}
   }
-  if(name!=='glow')lit(material)
+  if(name!=='glow'&&!bare)lit(material)
   material.name=name;pictures.set(key,material);return material
 }
 export function dropSurfaces(){for(const m of pictures.values()){m.map?.dispose();m.normalMap?.dispose();m.roughnessMap?.dispose();m.dispose()}pictures.clear()}

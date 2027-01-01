@@ -5,9 +5,10 @@ const {max,min,floor,ceil,hypot,sqrt,PI}=Math
 /** Directions spread evenly over the half sphere around z. */
 const spread=n=>Array.from({length:n},(_,i)=>{const z=sqrt(1-(i+.5)/n),r=sqrt(1-z*z),a=i*2.399963;return [r*Math.cos(a),r*Math.sin(a),z]})
 
-export function light({zones,meshes},{cube=.1,rays=14,far=1.5}={}){
+export function light({zones,meshes},{cube=.1,rays=14,far=1.5,only}={}){
   for(const zone of zones){
-    const list=meshes.filter(m=>m.zone===zone.id);if(!list.length)continue
+    if(only&&!only.has(zone.id))continue
+    const list=meshes.filter(m=>m.zone===zone.id);if(!list.length||zone.bare)continue
     // What stands in the way: also things of other rooms that reach in.
     const lo=[1e9,1e9,1e9],hi=[-1e9,-1e9,-1e9]
     for(const {position:p} of list)for(let i=0;i<p.length;i+=3)for(let c=0;c<3;c++){lo[c]=min(lo[c],p[i+c]);hi[c]=max(hi[c],p[i+c])}

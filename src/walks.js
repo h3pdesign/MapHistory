@@ -66,19 +66,25 @@ export function createWalks(leave){
   async function load(w,at){
     const mine=turn,gone=()=>mine!==turn||!el.open
     tour=[];hint.hidden=false;draw();wait.hidden=false;wait.textContent=t('Building the rooms …','Die Räume werden gebaut …')
-    const worker=new Worker(new URL('./walks/worker.js',import.meta.url),{type:'module'}),fast=small()
-    let end=()=>worker.terminate();live=()=>end()
-    const made=new Promise((done,fail)=>{worker.onerror=e=>fail(new Error(e.message||''));worker.onmessage=({data})=>{if(data.error)fail(new Error(data.error));else if(data.place)done(data);else if(!gone())wait.textContent=t('Lighting the lamps …','Die Lampen gehen an …')}})
-    worker.postMessage({id:w.id,rays:fast?10:16})
+    const fast=small(),crew=Array.from({length:Math.max(1,Math.min(fast?2:4,(navigator.hardwareConcurrency||2)-1))},()=>new Worker(new URL('./walks/worker.js',import.meta.url),{type:'module'})),free=()=>{for(const w of crew)w.terminate()}
+    let outer=null,end=()=>{free();outer?.dispose()};live=()=>end()
+    // A place may stand in a model that is there already, as the Forum in the city of Rome.
+    if(w.around){outer=await (await w.around()).surround({view,fast});if(gone())return outer.dispose()}
+    const made=Promise.all(crew.map((worker,share)=>new Promise((done,fail)=>{
+      worker.onerror=e=>fail(new Error(e.message||''));worker.onmessage=({data})=>{if(data.error)fail(new Error(data.error));else if(data.place||data.lit)done(data);else if(!gone())wait.textContent=t('Lighting the lamps …','Die Lampen gehen an …')}
+      worker.postMessage({id:w.id,rays:fast?10:16,around:outer?.around,share,of:crew.length})
+    }))).then(([first,...rest])=>{for(const {lit} of rest)lit.forEach((l,i)=>{if(l)first.place.meshes[i].lit=l});return first})
     const [T,{dress,surroundings},{heavens},{walkControl},{walkable},route,{place:built,about,ground}]=await Promise.all([import('three'),import('./walks/stage.js'),import('./walks/sky.js'),import('./walk.js'),import('./walkGround.js'),w.tour(),made])
-    worker.terminate();if(gone())return
+    free();if(gone())return
     tour=route.stops
-    const renderer=new T.WebGLRenderer({antialias:!fast||devicePixelRatio<2,powerPreference:'high-performance'}),canvas=renderer.domElement,scene=new T.Scene(),camera=new T.PerspectiveCamera(70,1,.04,5000)
+    const renderer=outer?.renderer||new T.WebGLRenderer({antialias:!fast||devicePixelRatio<2,powerPreference:'high-performance'}),canvas=outer?make('canvas'):renderer.domElement,scene=new T.Scene(),camera=new T.PerspectiveCamera(70,1,.04,5000)
     let sharp=Math.min(devicePixelRatio,fast?1.6:2),frame=0,was=0,still=0,slow=0,seen=null
-    renderer.toneMapping=T.ACESFilmicToneMapping;renderer.toneMappingExposure=about.exposure||1.15
-    canvas.tabIndex=0;canvas.setAttribute('role','img');canvas.setAttribute('aria-label',of(w.name));view.prepend(canvas)
+    const inner=()=>{renderer.toneMapping=T.ACESFilmicToneMapping;renderer.toneMappingExposure=about.exposure||1.15};inner()
+    canvas.tabIndex=0;canvas.setAttribute('role','img');canvas.setAttribute('aria-label',of(w.name));outer?shade.before(canvas):view.prepend(canvas)
     const env=surroundings(renderer),dressed=dress(built,{fast}),sky=built.sky&&heavens(built.sky)
     scene.environment=env.texture;scene.background=new T.Color('#000');scene.add(dressed.group);if(sky)scene.add(sky.group)
+    const street=outer&&dressed.rooms.get('street').group;if(street)outer.scene.add(street)
+    let out=null
     size=()=>{const wide=view.clientWidth,high=view.clientHeight;if(!wide||!high)return;renderer.setPixelRatio(sharp);renderer.setSize(wide,high);camera.aspect=wide/high;camera.fov=wide<high?82:68;camera.updateProjectionMatrix();wake()}
     const wake=()=>{still=0;frame||=requestAnimationFrame(paint)}
     function paint(now){
@@ -87,19 +93,21 @@ export function createWalks(leave){
       const busy=walk.update(dt);seen=dressed.from(camera.position)
       // Sea and clouds move only where one can see them.
       const outside=sky&&(!seen||seen.open||built.zones.some(z=>z.open&&seen.sees?.includes(z.id)));if(sky){sky.group.visible=!!outside;if(outside)sky.update(now/1000,camera.position)}
-      renderer.render(scene,camera)
+      if(outer&&outer.outside(camera.position)!==out){out=outer.outside(camera.position);camera.near=out?.1:.04;camera.far=out?2e4:5000;camera.updateProjectionMatrix();if(out)renderer.toneMapping=T.NoToneMapping;else inner();outer.fresh()}
+      if(out){street.visible=true;outer.draw(camera)}else{scene.environmentIntensity=seen?.shine??1;renderer.render(scene,camera)}
       // A slow device gets a coarser picture.
       if(busy&&dt>.045&&dt<.5)slow++;else if(slow>0)slow-=.5
       if(slow>24&&sharp>.9){sharp=Math.max(.85,sharp*.78);slow=0;size()}
       if(busy||outside||still++<3)frame||=requestAnimationFrame(paint);else was=0
     }
-    walk=walkControl(canvas,camera,{ground:walkable(ground,built.links),start:built.start,eye:about.eye,pace:about.pace,stops:tour},{changed(s){if(s.stop>=0||s.walking)hint.hidden=true;label();wake()},step:()=>{hint.hidden=true},fade:k=>{shade.style.opacity=k},wake})
+    const floor=walkable(ground,built.links)
+    walk=walkControl(canvas,camera,{ground:floor,start:built.start,eye:about.eye,pace:about.pace,stops:tour},{changed(s){if(s.stop>=0||s.walking)hint.hidden=true;label();wake()},step:()=>{hint.hidden=true},fade:k=>{shade.style.opacity=k},wake})
     const go=walk.go,put=walk.play;walk.go=(...a)=>{go(...a);wake()};walk.play=()=>{put();wake()}
     const watch=new ResizeObserver(()=>{page.style.setProperty('--words',words.offsetHeight+'px');size()});watch.observe(view);watch.observe(words);document.addEventListener('visibilitychange',wake)
-    canvas.addEventListener('webglcontextlost',e=>{e.preventDefault();if(!gone())enter(id,walk?.state.stop)},{once:true})
-    end=()=>{cancelAnimationFrame(frame);watch.disconnect();document.removeEventListener('visibilitychange',wake);walk?.dispose();dressed.dispose();sky?.dispose();env.dispose();renderer.dispose();canvas.remove();size=()=>{}}
+    renderer.domElement.addEventListener('webglcontextlost',e=>{e.preventDefault();if(!gone())enter(id,walk?.state.stop)},{once:true})
+    end=()=>{cancelAnimationFrame(frame);watch.disconnect();document.removeEventListener('visibilitychange',wake);walk?.dispose();dressed.dispose();sky?.dispose();env.dispose();outer?outer.dispose():renderer.dispose();canvas.remove();size=()=>{}}
     size();renderer.compile(scene,camera);wait.hidden=true;draw();if(at>=0)walk.jump(at);canvas.focus({preventScroll:true});wake()
-    el.walking={walk,built,renderer,camera}
+    el.walking={walk,ground:floor,built,renderer,camera,scene,dressed,outer}
   }
   el.addEventListener('close',()=>{if(id&&!el.open)close()})
   onLanguage(draw)

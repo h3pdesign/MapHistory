@@ -2,6 +2,7 @@
 // x in metres from the stern, heights from the keel, z to starboard. Woodwork, furniture and lamps follow the photographs of her sister Olympic.
 import {along,kit,luck} from './kit.js'
 import {cage,facing,gauge,ladder,rivets,sign,wheel} from './fittings.js'
+import {carved} from './romans.js'
 import {bed,bowl,chair,crown,curtains,door,easy,fireplace,frame,on,palm,panels,rug,table,wicker} from './decor.js'
 
 const {sin,cos,PI,max,min,abs,sqrt}=Math
@@ -64,7 +65,7 @@ export function build(){
     for(const s of [-1,1]){rail([wa,y,s*iz],[turnX,mid,s*iz],{posts:[1,1]});rail([turnX,mid,s*iz],[wa,up,s*iz],{posts:[0,0]});newel(wa,up,s*iz)}
     for(const s of [-1,1])k.at({x:turnX+.5,y:mid+(up-y)*.9,z:s*(wz-.08)},()=>{k.use('gold',()=>k.pipe([[0,-.3,0],[0,-.15,-s*.12],[0,0,-s*.12]],.014,6));k.ghost(()=>k.use('glow',[2.4,1.7,1.05],()=>k.ball(0,.06,-s*.12,.07,10)));k.lamp(0,.06,-s*.24,NIGHT.map(v=>v*.55),{size:.1,reach:5})})
     // The cherub with the torch at the foot of the stairs on deck A
-    if(y===A){k.at({x:wa-.25,y:A},()=>{k.use('oak',OAK,()=>{k.box(-.17,.17,0,.95,-.17,.17);k.soft(-.21,.21,.95,1.02,-.21,.21,.02)});k.use('copper',[.55,.45,.35],()=>{k.pipe([[.02,1.03,.05],[0,1.24,.05],[0,1.38,.04]],t=>.038+.015*t,7);k.pipe([[-.05,1.05,-.05],[-.04,1.26,-.05],[0,1.38,-.03]],t=>.034+.015*t,7);k.lathe(0,0,[[.03,1.33],[.085,1.42],[.08,1.52],[.09,1.6],[.04,1.66]],10);k.ball(0,1.74,0,.075,10);k.pipe([[0,1.6,.07],[-.05,1.72,.13],[-.03,1.9,.12]],.022,6);k.pipe([[0,1.6,-.07],[.05,1.5,-.13],[.1,1.42,-.1]],.022,6);k.pipe([[-.03,1.88,.12],[-.03,2.05,.12]],.014,6);for(const s of [-1,1])k.sheet(5,4,(u,v)=>[.07+.12*v,1.5+.24*u-.08*v*v,s*(.03+.17*u*(1-.4*v))],{both:true})});k.ghost(()=>k.use('glow',[3,2.1,1.2],()=>k.ball(-.03,2.13,.12,.075,10,.1)));k.lamp(-.03,2.13,.12,NIGHT.map(v=>v*1.1),{size:.1,reach:6})})}
+    if(y===A){k.at({x:wa-.25,y:A},()=>{k.use('oak',OAK,()=>{k.box(-.17,.17,0,.95,-.17,.17);k.soft(-.21,.21,.95,1.02,-.21,.21,.02)});k.at({y:1.02,turn:180,size:.6},()=>{carved(k,'#a08c70','brass',{dress:'tunic',arm:'torch',child:true,fine:1.2,seed:2});k.use('brass',[.36,.27,.17],()=>{k.pipe([[.1,1.8,.25],[.1,2.16,.25]],t=>.018+.02*t,8);for(const s of [-1,1])k.sheet(7,7,(u,v)=>[-.16-.3*v,1.1+.42*u+.16*v,s*(.05+.34*u*(1-.4*v)+.03*Math.sin(u*18))],{both:true})})});k.ghost(()=>k.use('glow',[3,2.1,1.2],()=>k.ball(-.06,2.38,-.15,.06,12,.09)));k.lamp(-.06,2.38,-.15,NIGHT.map(v=>v*1.1),{size:.1,reach:6})})}
   })
   // Walls of the well, from landing to landing
   {const mids=levels.slice(0,-1).map((y,i)=>(y+levels[i+1])/2)

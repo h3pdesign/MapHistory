@@ -673,7 +673,7 @@ export function openCity({host:map,id,city:whole,year,from,setYear,turned,ready}
     has:(lon,lat)=>{const {west,south,east,north}=city.ground;return lon>west&&lon<east&&lat>south&&lat<north},
     look:(lon,lat)=>world?.look(lon,lat,650),
     home:()=>world?.home(),zoom:k=>world?.zoom(k),north:()=>world?.north(),
-    parts:()=>world?.parts(),
+    parts:()=>world?.parts(),walk:(...a)=>world?.walk(...a),
     // Centre, scale and direction of the map that shows the same.
     eye:()=>world?.eye(),
     // Turns back to a map seen from above. then() gets its centre, pixels per metre and direction.
@@ -1118,8 +1118,8 @@ function scene({city,items,town,buffer,host,names,year,show,from,stand,turned}){
     }
     for(const h of list)if(luck()<.3){const b=(h.w/2+1.2+luck()*2)*(luck()<.5?1:-1),a=(luck()-.5)*h.l;walk(h.x+a*h.ux-b*h.uz,h.z+a*h.uz+b*h.ux)}
     const swap=(object,made)=>{object.geometry.dispose();object.geometry=made}
-    swap(monuments,geometry(mesh,true));touch=[[monuments,mesh.parts],[fresh,late.parts]];swap(posts,geometry(mesh.posts))
-    swap(fresh,geometry(late,true));swap(freshPosts,geometry(late.posts));fresh.visible=late.count>0
+    swap(monuments,geometry(mesh,true));touch=[[monuments,mesh.parts],[fresh,late.parts]];swap(posts,geometry(mesh.posts,city.walked))
+    swap(fresh,geometry(late,true));swap(freshPosts,geometry(late.posts,city.walked));fresh.visible=late.count>0
     cancelAnimationFrame(climb);climb=0;clock.now.value=1e9
     // Houses rise only where none stood before.
     const grown=flows&&built_>before?newHouses(list,homes):new Map()
@@ -1559,6 +1559,13 @@ function scene({city,items,town,buffer,host,names,year,show,from,stand,turned}){
     },
     // For the table of the museum of cities, see scripts/cityTable.js.
     parts:()=>({scene:world,camera,renderer,place,ground:land.at,water:city.river??-1e9,solid:[earth,stone,plaster,rising,...woods.materials],dome:sky,aside:[beyond,wide_,lamps.group].filter(Boolean),woods,aim,shade}),
+    // For walking through the streets at eye level, see src/walks/romeCity.js: draws the houses around a place in detail and leaves the picture to the caller.
+    walk(x,z,reach){
+      lost=true;cancelAnimationFrame(pending);cancelAnimationFrame(climb);clearTimeout(settle)
+      for(const b of blocks)if(!b.near&&Math.hypot(b.x-x,b.z-z)<reach){b.near=b.make(phone?1:2);b.far.visible=false}
+      dress(true);posts.visible=freshPosts.visible=true
+      return {sun,crowd,homes,standing,solid:[monuments,fresh,posts,freshPosts].map(m=>m.geometry.attributes.position).filter(a=>a?.count)}
+    },
     dispose(){
       observer.disconnect();cancelAnimationFrame(pending);cancelAnimationFrame(flight);cancelAnimationFrame(climb);clearTimeout(settle);lost=true
       controls.dispose();edges.geometry.dispose();crowd.geometry.dispose();texture.dispose();closeTexture.dispose();shape.dispose();for(const tile of tiles)tile.dispose();monuments.geometry.dispose();posts.geometry.dispose();beyond.geometry.dispose();fresh.geometry.dispose();freshPosts.geometry.dispose();wide_?.geometry.dispose();wide_?.material.dispose()

@@ -37,7 +37,7 @@ export function kit({grid=.5}={}){
   const flat=([x,y,z],[a,b,c])=>abs(b)>.7?[x,z]:abs(a)>abs(c)?[z*(a>0?-1:1),y]:[x*(c>0?1:-1),y]
 
   const k={
-    rad,links,signs,zones,
+    rad,hex,links,signs,zones,
     get ink(){return ink},
     zone(id,about={}){zone=id;if(!zones.has(id))zones.set(id,{id,lamps:[],ambient:[.1,.1,.1],...about});else Object.assign(zones.get(id),about);pick();return k},
     use(next,colour,draw){
