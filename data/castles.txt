@@ -166,6 +166,7 @@
 @ https://www.historisches-sachsen.net/karlsfried.htm | karlsfried
 @ https://creuzburg-online.de/portfolio/burg/ | creuzburg
 @ https://www.schloss-hainewalde.de/schlossgeschichten/geschichte-11/ | hainewalde
+@ https://www.ancient-history-sites.com/sites/schloss-oberau/ | oberau
 @ https://www.zamek-frydlant.cz/ | frydlant
 @ https://www.hrad-grabstejn.cz/ | grabstejn
 @ https://www.zamek-lemberk.cz/cs/o-zamku | lemberk
@@ -473,6 +474,7 @@ lichtenstein 1 B1100~ X1802 S1840 | Lichtenstein Castle | Schloss Lichtenstein |
 oybin 1 B1311 R1577 | Oybin Castle and Monastery | Burg und Kloster Oybin | Heinrich of Leipa enlarged the castle from 1311. Charles IV added his Kaiserhaus from 1364 and in 1369 a monastery of the Celestines. It burned down in 1577. | Heinrich von Leipa baute die Burg ab 1311 aus. Karl IV. fügte ab 1364 sein Kaiserhaus und 1369 ein Kloster der Cölestiner hinzu. 1577 brannte alles aus.
 karlsfried 2 B1357 R1442 | Karlsfried Castle | Burg Karlsfried | Toll castle of Charles IV on the road from Bohemia to Zittau. Hussites burned it in 1424, the towns razed it in 1442. | Zollburg Karls IV. an der Straße von Böhmen nach Zittau. Hussiten brannten sie 1424 aus, die Städte schleiften sie 1442.
 hainewalde 2 B1546 S1755 | Hainewalde Palace | Schloss Hainewalde | Samuel Friedrich von Kanitz built it from 1749 to 1755 above garden terraces. Of the moated castle begun in 1546 the gate house remains. | Samuel Friedrich von Kanitz baute es 1749 bis 1755 über Gartenterrassen. Vom 1546 begonnenen Wasserschloss blieb das Torhaus.
+oberau 2 B1274 S1594~ | Oberau Moated Castle | Wasserschloss Oberau | A tower in the water, recorded in 1274. Ernst von Miltitz bought it in 1550 and had it turned into a Renaissance castle with scrolled gables. Charles XII of Sweden stayed here in 1706 and 1707. | Ein Turm im Wasser, 1274 genannt. Ernst von Miltitz kaufte ihn 1550 und ließ ihn zum Renaissanceschloss mit Volutengiebeln umbauen. 1706 und 1707 wohnte hier Karl XII. von Schweden.
 = Rhine | Rhein
 gutenberg 1 B1150~ R1750~ B1905 | Gutenberg Castle | Burg Gutenberg | On a rock above Balzers in Liechtenstein. Habsburg held it from 1314 as an outpost on the Alpine Rhine. The sculptor Egon Rheinberger rebuilt the ruin from 1905 to 1910. | Auf einem Felsen über Balzers in Liechtenstein. Ab 1314 war sie ein Vorposten Habsburgs am Alpenrhein. Der Bildhauer Egon Rheinberger baute die Ruine von 1905 bis 1910 wieder auf.
 vaduz 0 B1250~ | Vaduz Castle | Schloss Vaduz | The Confederates burnt it in 1499 in the Swabian War, and it was restored with two round bastions. It has belonged to the princes of Liechtenstein since 1712 and has been their home since 1938. | Die Eidgenossen brannten es 1499 im Schwabenkrieg nieder, danach wurde es mit zwei Rondellen erneuert. Seit 1712 gehört es den Fürsten von Liechtenstein, seit 1938 wohnen sie hier.
