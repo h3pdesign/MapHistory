@@ -2,7 +2,7 @@ import assert from 'node:assert/strict'
 import {readFileSync} from 'node:fs'
 import test from 'node:test'
 import {squares} from '../scripts/near.mjs'
-import {around,bearing,castlePlaces,eventPlaces,kilometres,placesNamed,reachFor,sitePlaces} from './nearData.js'
+import {around,bearing,castlePlaces,eventPlaces,kilometres,onMap,placesNamed,reachFor,sitePlaces} from './nearData.js'
 
 const read=name=>JSON.parse(readFileSync(new URL('../public/'+name+'.json',import.meta.url)))
 const events=read('history/manifest').pages.flatMap((_,i)=>read('history/index-'+i))
@@ -13,6 +13,12 @@ test('distances and directions on the Earth',()=>{
   assert.ok(kilometres([179.9,0],[-179.9,0])<23)
   assert.equal(Math.round(bearing([0,0],[1,0])),90)
   assert.equal(Math.round(bearing([0,10],[0,0])),180)
+})
+test('places lie on the map where Mercator puts them',()=>{
+  const here=[9.49,51.31],[x,y]=onMap(here,[9.69,51.41])
+  assert.ok(Math.abs(Math.hypot(x,y)-kilometres(here,[9.69,51.41]))<.1)
+  assert.ok(x>0&&y<0)
+  assert.ok(onMap([179.9,0],[-179.9,0])[0]<23)
 })
 test('every place has a position, both names and a way to it',()=>{
   for(const p of all){

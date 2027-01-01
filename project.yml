@@ -166,7 +166,7 @@ targets:
         INFOPLIST_KEY_CFBundleDisplayName: Orbiseum
         INFOPLIST_KEY_ITSAppUsesNonExemptEncryption: NO
         INFOPLIST_KEY_LSApplicationCategoryType: public.app-category.education
-        INFOPLIST_KEY_NSLocationWhenInUseUsageDescription: Orbiseum shows castles, battlefields and old sites around you. Your location stays on this device.
+        INFOPLIST_KEY_NSLocationWhenInUseUsageDescription: Orbiseum shows castles, battlefields and old sites around you. Your location is not stored.
         MARKETING_VERSION: 1.0.1
         CURRENT_PROJECT_VERSION: 30
         SWIFT_VERSION: 6.0
@@ -227,7 +227,7 @@ targets:
         INFOPLIST_KEY_CFBundleDisplayName: Orbiseum
         INFOPLIST_KEY_ITSAppUsesNonExemptEncryption: NO
         INFOPLIST_KEY_LSApplicationCategoryType: public.app-category.education
-        INFOPLIST_KEY_NSLocationWhenInUseUsageDescription: Orbiseum shows castles, battlefields and old sites around you. Your location stays on this device.
+        INFOPLIST_KEY_NSLocationWhenInUseUsageDescription: Orbiseum shows castles, battlefields and old sites around you. Your location is not stored.
         MARKETING_VERSION: 1.0.1
         CURRENT_PROJECT_VERSION: 30
         SWIFT_VERSION: 6.0
@@ -263,7 +263,7 @@ targets:
         INFOPLIST_KEY_CFBundleDisplayName: Orbiseum
         INFOPLIST_KEY_ITSAppUsesNonExemptEncryption: NO
         INFOPLIST_KEY_LSApplicationCategoryType: public.app-category.education
-        INFOPLIST_KEY_NSLocationWhenInUseUsageDescription: Orbiseum shows castles, battlefields and old sites around you. Your location stays on this device.
+        INFOPLIST_KEY_NSLocationWhenInUseUsageDescription: Orbiseum shows castles, battlefields and old sites around you. Your location is not stored.
         MARKETING_VERSION: 1.0.1
         CURRENT_PROJECT_VERSION: 30
         SWIFT_VERSION: 6.0

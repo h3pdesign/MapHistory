@@ -110,6 +110,7 @@ struct HomeView: View {
                 case .near: NearView()
                 }
             }
+            .navigationDestination(for: NearChart.self) { NearChartView(chart: $0) }
             .navigationDestination(for: NearPlace.self) { NearPlaceView(place: $0) }
             .navigationDestination(for: Event.self) { EventView(event: $0) }
         }

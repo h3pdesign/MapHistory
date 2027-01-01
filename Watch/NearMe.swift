@@ -13,6 +13,14 @@ struct NearPlace: Identifiable, Hashable {
             case .event: tr("Other events", "Weitere Ereignisse")
             }
         }
+        var tint: Color {
+            switch self {
+            case .castle: .brown
+            case .battle: .red
+            case .site: .green
+            case .event: .blue
+            }
+        }
         var symbol: String {
             switch self {
             case .castle: "building.columns.fill"
@@ -116,10 +124,60 @@ struct Surroundings {
     }
 }
 
+/// The nearest places on a map.
+struct NearChart: Hashable {
+    let longitude, latitude: Double
+    let places: [NearPlace]
+
+    var region: MKCoordinateRegion {
+        let wide = min(Surroundings.reach, max(2, places.last?.kilometres ?? 10)) * 2100
+        return MKCoordinateRegion(center: CLLocationCoordinate2D(latitude: latitude, longitude: longitude), latitudinalMeters: wide, longitudinalMeters: wide)
+    }
+}
+
+struct NearChartView: View {
+    let chart: NearChart
+    @State private var chosen: String?
+
+    private var place: NearPlace? { chart.places.first { $0.id == chosen } }
+
+    var body: some View {
+        Map(initialPosition: .region(chart.region), selection: $chosen) {
+            UserAnnotation()
+            ForEach(chart.places) { place in
+                Marker(place.name, systemImage: place.kind.symbol, coordinate: place.spot).tint(place.kind.tint).tag(place.id)
+            }
+        }
+        .mapStyle(.standard(pointsOfInterest: .excludingAll))
+        .safeAreaInset(edge: .bottom) {
+            if let place {
+                Group {
+                    if place.events.count == 1 {
+                        NavigationLink(value: place.events[0]) { label(place) }
+                    } else {
+                        NavigationLink(value: place) { label(place) }
+                    }
+                }
+                .buttonStyle(.borderedProminent)
+            }
+        }
+        .navigationTitle(tr("Map", "Karte"))
+    }
+
+    private func label(_ place: NearPlace) -> some View {
+        VStack(spacing: 0) {
+            Text(place.name).font(.footnote.weight(.semibold)).lineLimit(1)
+            Text(place.way).font(.caption2)
+        }
+        .accessibilityElement(children: .combine)
+    }
+}
+
 struct NearView: View {
     @State private var locator = Locator()
     @State private var places: [NearPlace]?
     @State private var kind: NearPlace.Kind?
+    @State private var middle = CLLocationCoordinate2D()
 
     private var shown: [NearPlace] { Array((places ?? []).filter { kind == nil || $0.kind == kind }.prefix(60)) }
 
@@ -144,12 +202,30 @@ struct NearView: View {
             // Where thousands of old stones stand, reading them takes a moment.
             let still = await Task.detached { here.places() }.value
             guard !Task.isCancelled else { return }
+            middle = CLLocationCoordinate2D(latitude: latitude, longitude: longitude)
             places = (still + here.events()).sorted { ($0.kilometres, $0.id) < ($1.kilometres, $1.id) }
         }
     }
 
     private var list: some View {
         List {
+            if !shown.isEmpty {
+                let chart = NearChart(longitude: middle.longitude, latitude: middle.latitude, places: shown)
+                NavigationLink(value: chart) {
+                    Map(position: .constant(.region(chart.region)), interactionModes: []) {
+                        UserAnnotation()
+                        ForEach(chart.places) { place in
+                            Annotation("", coordinate: place.spot) { Circle().fill(place.kind.tint).stroke(.white, lineWidth: 1).frame(width: 8, height: 8) }
+                        }
+                    }
+                    .mapStyle(.standard(pointsOfInterest: .excludingAll))
+                    .allowsHitTesting(false)
+                    .frame(height: 110)
+                }
+                .clipShape(.rect(cornerRadius: 12))
+                .listRowInsets(EdgeInsets())
+                .accessibilityLabel(tr("Map", "Karte"))
+            }
             Picker(tr("Show", "Zeigen"), selection: $kind) {
                 Text(tr("Everything", "Alles")).tag(NearPlace.Kind?.none)
                 ForEach(NearPlace.Kind.allCases, id: \.self) { Text($0.name).tag(NearPlace.Kind?.some($0)) }

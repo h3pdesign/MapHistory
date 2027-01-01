@@ -92,6 +92,11 @@ export function around(places,here,reach){
   const tall=reach/111.1+.01
   return places.filter(p=>Math.abs(p.at[1]-here[1])<tall).map(p=>({...p,far:kilometres(here,p.at),turn:bearing(here,p.at)})).filter(p=>p.far<=reach).sort((a,b)=>a.far-b.far)
 }
+/** Kilometres to the east and south of a place on a map in Mercator's projection, as Apple Maps draws it (NearPicture in iOS/NearMap.swift). */
+export function onMap([a,b],[c,d]){
+  const scale=6371*Math.cos(b*rad),tall=lat=>Math.asinh(Math.tan(lat*rad))
+  return [(((c-a)%360+540)%360-180)*rad*scale,(tall(b)-tall(d))*scale]
+}
 export const reaches=[5,10,25,50,100]
 /** The smallest circle with enough to see, or the widest. */
 export const reachFor=(found,circles=reaches)=>circles.find(r=>found.filter(p=>p.far<=r).length>=12)||circles.at(-1)
