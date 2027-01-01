@@ -1,4 +1,5 @@
 import {CLOTH,PAVING,PLAIN,PLASTER,ROCK,WOOD,arc,area,frame,rect,within} from './kit.js'
+import {ancientShips} from './ancientShips.js'
 import {chance} from './ruin.js'
 import {southern} from './southern.js'
 
