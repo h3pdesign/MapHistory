@@ -1,0 +1,99 @@
+import town from './towns/aachen.js'
+import {carve} from './fromCity.js'
+import {PLAIN} from './kit.js'
+import {axis,inTown} from './inTown.js'
+import * as W from './churchFronts.js'
+import {plain,radial} from './gothicBody.js'
+
+// Aachen Cathedral, drawn after photographs; outline, domes, tower and main heights come from OpenStreetMap. The middle of Charlemagne's
+// octagon is the zero point. b runs to the west tower, a to the south.
+const {f,D,back}=axis(179.8),RUBBLE=[.62,.55,.45],INK=[.66,.61,.52],PALE=[.77,.72,.63],DARK=[.15,.15,.16],LEAD=[.42,.46,.50],SLATE=[.37,.40,.44],both=draw=>{draw(-1);draw(1)},{put}=W
+const PI=Math.PI,ball=(m,g,a,o,y,h,ink)=>W.spun(m.posts||m,...W.at2(g,a,o),y,[[h*.16,0],[h*.1,h*.35],[h*.3,h*.65],[h*.02,h]],ink,8)
+/** A round-headed window with its frame of pale stone. */
+const arch=(m,g,a,w,y0,y1,t=.2)=>{const c=y1-w,n=8,q=(r,i,o)=>put(g,a-r*Math.cos(i/n*PI),o,c+r*Math.sin(i/n*PI));m.quad(put(g,a-w,.05,y0),put(g,a+w,.05,y0),put(g,a+w,.05,c),put(g,a-w,.05,c),DARK);for(let i=0;i<n;i++){m.tri(put(g,a,.05,c),q(w,i+1,.05),q(w,i,.05),DARK);W.limb(m,q(w+t/2,i,.1),q(w+t/2,i+1,.1),t,t,PALE,5)}for(const s of [-1,1])W.box(m,g,a+s*(w+t/2)-t,a+s*(w+t/2)+t,0,.2,y0,c,PALE);W.box(m,g,a-w-t*2,a+w+t*2,0,.3,y0-.3,y0,PALE);const p=m.posts||m;W.box(p,g,a-.05,a+.05,.05,.12,y0,y1,PALE);for(let y=y0+1;y<y1-.4;y+=1)W.box(p,g,a-w,a+w,.05,.1,y,y+.06,PALE)}
+/** Eight or more walls around a point: draw(g,length,i) for each; r: how far off the walls stand. */
+const ring=(c,n,r,draw,from=0)=>{const l=2*r*Math.tan(PI/n);W.compass(c,n,(u,i)=>draw(W.look(u,r),l,i),from)}
+/** Rough stones of another shade, strewn over an old wall. */
+const stones=(m,g,l,y0,y1,n)=>{for(let i=0;i<n;i++){const a=((i*.618)%1-.5)*(l-1.6),y=y0+((i*.377+.1)%1)*(y1-y0),w=.35+.3*((i*.71)%1),k=.86+.26*((i*.43)%1);W.box(m.posts||m,g,a-w,a+w,-.1,.05,y,y+.42,RUBBLE.map(v=>v*k))}}
+/** The palace chapel: sixteen walls outside, the octagon in the middle with gables of the 13th century and the folded dome of the 17th. */
+function chapel(m){
+  ring(f,16,15.4,(g,l)=>{W.root(m,g,l,0,RUBBLE);plain(m,g,-l/2,l/2,0,15.6,RUBBLE);stones(m,g,l,.6,15,26);arch(m,g,0,.95,2.6,6);arch(m,g,0,1.05,9,13.2);W.mould(m,g,[[-l/2,0],[l/2,0]],7.6,W.scaled(W.STRING,.8),PALE);W.mould(m,g,[[-l/2,0],[l/2,0]],14.6,W.scaled(W.CORNICE,.8),PALE)},PI/16)
+  W.spun(m,f.x,f.z,15.6,[[16,0],[8.6,5]],LEAD,16)
+  const R=8.3;ring(f,8,R,(g,l)=>{plain(m,g,-l/2,l/2,15,24.6,RUBBLE);stones(m,g,l,19.6,24,12);arch(m,g,0,1.05,20.4,24);plain(m,g,-l/2,l/2,24.6,28.6,INK);W.mould(m,g,[[-l/2,0],[l/2,0]],24.5,W.scaled(W.CORNICE,.7),PALE);const n=7,c=l/n;for(let k=0;k<=n;k++)W.column(m,...W.at2(g,-l/2+c*k,.18),.11,25.5,27.4,PALE,6);for(let k=0;k<n;k++){const a=-l/2+c*(k+.5);for(let j=0;j<5;j++){const r=c*.42,t=j/5*PI,v=(j+1)/5*PI;W.limb(m.posts||m,put(g,a-r*Math.cos(t),.18,27.4+r*Math.sin(t)),put(g,a-r*Math.cos(v),.18,27.4+r*Math.sin(v)),.1,.1,PALE,4)}}W.mould(m,g,[[-l/2,0],[l/2,0]],28.1,W.scaled(W.CORNICE,.5),PALE)
+    // The gable over each side with its niches.
+    const t=[put(g,-l/2+.05,.1,28.6),put(g,l/2-.05,.1,28.6),put(g,0,.1,34)];m.tri(...t,INK);for(const e of [0,1])W.limb(m,t[e],t[2],.2,.2,PALE,5);arch(m,W.move(g,0,.1),0,.4,29.8,32.2,.12);for(const s of [-1,1])arch(m,W.move(g,0,.1),s*1.2,.3,29.2,30.4,.12);ball(m,g,0,.1,34,.9,PALE)
+    const k=put(g,0,-3.4,35);m.tri(t[0],t[2],k,LEAD);m.tri(t[2],t[1],k,LEAD)})
+  // Each of the eight sides of the dome swells in a fold of its own.
+  const rows=[[7.5,28.6],[7.9,31],[7.9,33.2],[7.4,35.6],[6.5,37.7],[4.9,39.6],[3,41],[1.9,41.6]];W.compass(f,8,u=>{const P=(r,y,t)=>{const c=r*(1+.045*Math.cos(t*PI)),x=t*PI/8;return put(u,c*Math.cos(x),c*Math.sin(x),y)};for(let i=1;i<rows.length;i++)for(let j=-3;j<3;j++){const a=j/3,b=(j+1)/3,[r0,y0]=rows[i-1],[r1,y1]=rows[i];m.quad(P(r0,y0,b),P(r0,y0,a),P(r1,y1,a),P(r1,y1,b),LEAD)}for(let i=1;i<rows.length;i++)W.limb(m,P(rows[i-1][0],rows[i-1][1],1),P(rows[i][0],rows[i][1],1),.16,.14,SLATE,5)})
+  W.cover(m,f,Array.from({length:17},(_,i)=>[8.7*Math.cos(i*PI/8),8.7*Math.sin(i*PI/8)]),28.6,LEAD);W.lantern(m,f,41.4,1.5,3.4,PALE,LEAD,{n:8,scrolls:false});W.cross(m,f,46.6,2.6)
+}
+/** The Gothic choir of 1414: walls of glass between slender piers, higher than all else. */
+function choir(m){
+  const h=6.75,C=-33,r=8.05,P=(a,b,y)=>put(f,a,b,y),I=[[h,-13.4],[h,-20],[h,-26.6],...W.arc(0,C,r,28,-208,7),[-h,-26.6],[-h,-20],[-h,-13.4]]
+  W.around(f,I,(g,l)=>{W.root(m,g,l,0,INK);plain(m,g,-l/2,l/2,0,4.6,INK);const w=l/2-.55;both(s=>plain(m,g,s<0?-l/2:w,s<0?-w:l/2,4.6,30.4,INK));W.lancets(m,g,-w,w,4.6,30.4,1,INK);for(const y of [12.6,20.6])W.box(m,g,-w,w,-.1,.25,y,y+.5,PALE);for(let k=1;k<4;k++)W.box(m.posts||m,g,-w+2*w*k/4-.07,-w+2*w*k/4+.07,0,.14,4.6,26,PALE);plain(m,g,-l/2,l/2,30.4,32,INK);W.mould(m,g,[[-l/2,0],[l/2,0]],4.1,W.scaled(W.STRING,.7),PALE);W.mould(m,g,[[-l/2,0],[l/2,0]],31,W.scaled(W.CORNICE,.7),PALE);W.railing(m,g,l,32,PALE,{gap:2.6,high:1.7})})
+  I.forEach(([a,b],i)=>{if(!i||i===I.length-1)return;const u=i<3?0:i>I.length-4?180:Math.atan2(b-C,a)*180/PI,g=W.look(radial(f,a,b,u),0);W.support(m,g,0,1.25,[[4.2,2.5],[12.6,2.2],[21,1.9],[29.6,1.5]],-5,INK);for(const y of [14.6,23])W.figure(m,g,0,2.1,y,2.3,PALE);for(const y of [13.9,22.3])W.box(m,g,-.5,.5,1.6,2.5,y,y+.6,PALE);for(const y of [17.4,25.8])W.wimperg(m,g,0,.5,y,y+2,PALE,{o:2,rose:false,bud:.1});W.pinnacle(m,g,0,.5,.62,29.6,34.6,40.2,PALE);W.figure(m,g,0,.5,40.2,1.5,PALE)})
+  both(s=>W.slope(m,s>0?[P(7.1,-29,32.4),P(7.1,-13.2,32.4),P(0,-13.2,39.4),P(0,-32,39.4)]:[P(-7.1,-13.2,32.4),P(-7.1,-29,32.4),P(0,-32,39.4),P(0,-13.2,39.4)],SLATE,27));const E=W.arc(0,C,8.4,28,-208,7);E.unshift([7.1,-29]);E.push([-7.1,-29]);for(let i=1;i<E.length;i++)W.slope(m,[P(...E[i-1],32.4),P(...E[i],32.4),P(0,-32,39.4)],SLATE,27)
+  W.gableWall(m,W.move(f,0,-13.4),[[-h,32],[h,32],[0,39.2]],INK,.6,.3,PALE);plain(m,W.move(f,0,-13.2),-h,h,15,32,INK);for(let b=-31;b<-13.6;b+=1.1)W.spun(m.posts||m,...W.at2(f,0,b),39.4,[[.05,0],[.05,.4],[.24,.65],[.04,1.1]],LEAD,5);W.cross(m,W.move(f,0,-32),39.6,4);W.eagle(m,W.move(f,0,-14),40,1.8,LEAD)
+}
+/** The west building with its great niche, the tower of 1884 and the two round stairs. */
+function west(m){
+  const T=W.move(f,0,19.3),r=6.2;for(const u of W.four(T)){const g=W.look(u,r),front=u.ux*-f.uz+u.uz*f.ux>.9
+    W.root(m,g,2*r,0,RUBBLE);if(front){
+      // The niche: a high round arch, deep in the wall, with a Gothic window in its back.
+      const n=3.7,c=20.4,N=12,q=(R,i,o)=>put(g,-R*Math.cos(i/N*PI),o,c+R*Math.sin(i/N*PI));plain(m,g,-r,-n,0,28,RUBBLE);plain(m,g,n,r,0,28,RUBBLE);for(let i=0;i<N;i++){const A=q(n,i,0),B=q(n,i+1,0);m.quad(A,B,[B[0],28,B[2]],[A[0],28,A[2]],RUBBLE);m.quad(q(n,i,-1.6),q(n,i+1,-1.6),B,A,INK);W.limb(m,q(n+.25,i,.05),q(n+.25,i+1,.05),.3,.3,PALE,5)}both(s=>{const t=[put(g,s*n,-1.6,0),put(g,s*n,0,0),put(g,s*n,0,c),put(g,s*n,-1.6,c)];m.quad(...(s>0?t.reverse():t),INK)});const k=W.move(g,0,-1.6);plain(m,k,-n,-2.1,0,24.2,RUBBLE);plain(m,k,2.1,n,0,24.2,RUBBLE);plain(m,k,-2.1,2.1,0,11,RUBBLE);W.lancets(m,k,-2.1,2.1,11,20.4,1,INK);plain(m,k,-2.1,2.1,20.4,24.2,RUBBLE)
+      // The low baroque porch with the bronze door.
+      const V=W.move(g,0,0);W.box(m,V,-5.4,5.4,0,2.6,-4,8,INK);const d=W.move(V,0,2.6);for(const a of [-4.7,-2.7,2.7,4.7])W.box(m,d,a-.35,a+.35,0,.3,0,7,PALE);W.box(m,d,-5.7,5.7,-2.6,.6,7.2,8,PALE);arch(m,d,0,1.9,5.2,7.1,.2);m.quad(put(d,-1.6,.07,0),put(d,1.6,.07,0),put(d,1.6,.07,4.6),put(d,-1.6,.07,4.6),[.30,.33,.27]);W.box(m.posts||m,d,-.06,.06,.07,.16,0,4.6,DARK);both(s=>arch(m,d,s*3.7,.5,2,5,.12));for(let i=0;i<3;i++)W.box(m,d,-3-i*.4,3+i*.4,0,1.4+(2-i)*.4,-.05+i*.15-.15,i*.15,PALE)
+    }else plain(m,g,-r,r,0,28,RUBBLE)
+    stones(m,g,2*r,front?25:8,27.6,front?10:40);both(s=>{for(let y=.4;y<27;y+=1.3)W.box(m,g,s*r-(s>0?.9:0),s*r+(s>0?0:.9),0,.1,y,y+.62,PALE)});plain(m,g,-r,r,28,34.6,INK);W.mould(m,g,[[-r,0],[r,0]],27.6,W.scaled(W.CORNICE,1),PALE);W.mould(m,g,[[-r,0],[r,0]],33.6,W.scaled(W.CORNICE,1.1),PALE);both(s=>arch(m,g,s*2.6,1.1,29,33));arch(m,g,0,.9,29.4,32.6)
+    // The open gallery around the tower, then the belfry.
+    W.box(m,g,-r-.9,r+.9,-.3,.95,34.4,35,PALE);const p=m.posts||m,G=W.move(g,0,.7);for(let k=0;k<=8;k++)W.column(m,...W.at2(G,-r-.6+(2*r+1.2)*k/8,0),.15,35,37.9,PALE,6);W.box(p,G,-r-.8,r+.8,-.15,.15,36,36.15,PALE);W.box(m,G,-r-.9,r+.9,-.3,.25,37.9,38.3,PALE);const e=[put(G,-r-1,.3,38.3),put(G,r+1,.3,38.3),put(G,4.6,-2.3,39.7),put(G,-4.6,-2.3,39.7)];W.slope(m,e,SLATE,27)
+    const b=W.look(u,4.7);plain(m,b,-4.7,4.7,34.6,40.4,INK);both(s=>plain(m,b,s<0?-4.7:3.1,s<0?-3.1:4.7,40.4,49.4,INK));W.lancets(m,b,-3.1,3.1,40.4,49.4,3,INK,true);plain(m,b,-4.7,4.7,49.4,52,INK);both(s=>{W.support(m,b,s*4.05,1.3,[[44,.9],[50,.6]],34,INK);W.box(m.posts||m,b,s*1.03-.12,s*1.03+.12,0,.3,40.4,49.4,PALE)});W.mould(m,b,[[-4.7,0],[4.7,0]],51.2,W.scaled(W.CORNICE,.8),PALE);W.railing(m,b,9.4,52,PALE,{gap:3.1,high:1.3})}
+  W.cover(m,T,W.block(-4.7,4.7,-4.7,4.7).concat([[-4.7,-4.7]]),52,LEAD);W.spun(m,T.x,T.z,52,[[4.3,0],[3.9,1.6],[2,11],[.12,24]],SLATE,8);W.compass(T,4,u=>{const g=W.look(u,3.6),q=(a,o,y)=>put(g,a,o,y);m.tri(q(-1.1,.1,53.5),q(1.1,.1,53.5),q(0,.1,57.4),INK);W.slope(m,[q(1.1,.1,53.5),q(1.1,-.6,53.5),q(0,-1.5,57.4),q(0,.1,57.4)],SLATE,0);W.slope(m,[q(-1.1,-.6,53.5),q(-1.1,.1,53.5),q(0,.1,57.4),q(0,-1.5,57.4)],SLATE,0);arch(m,W.move(g,0,.1),0,.4,54,55.9,.1)});W.cross(m,T,75.6,3)
+  both(i=>both(j=>{const c=W.move(T,i*4.5,j*4.5);W.spun(m,c.x,c.z,49,[[1.25,0],[1.25,5.4],[1.5,5.7],[1.5,6.1],[.08,13.4]],INK,8);W.spun(m,c.x,c.z,55,[[1.55,0],[.09,7.6]],SLATE,8);W.compass(c,4,u=>arch(m,W.look(u,1.17),0,.28,51.6,53.8,.08))}))
+  both(s=>{const c=W.move(f,s*7.1,17);W.spun(m,c.x,c.z,-4,[[3.7,0],[3.7,31.6],[3.95,32],[3.95,32.6]],RUBBLE,18);W.compass(c,9,u=>{const g=W.look(u,3.68);stones(m,g,1.4,2,27,16);for(const y of [9,18])arch(m,W.move(g,0,.03),0,.16,y,y+1.5,.1);arch(m,W.move(g,0,.03),0,.45,23.6,26.4,.12)});W.spun(m,c.x,c.z,28.6,[[4.1,0],[3.1,2],[2.7,2.1],[2.7,4.4],[3,4.7],[.1,8.4]],SLATE,16)})
+  // The bridge to the octagon, over the old roofs.
+  both(s=>{const g=s<0?[[-1.9,7.8],[-1.9,13.4]]:[[1.9,13.4],[1.9,7.8]];W.around(f,g,(q,l)=>{for(let i=0;i<5;i++)W.column(m,...W.at2(q,-l/2+l*(i+.5)/5,-.1),.13,25.6,28,PALE,6);W.box(m,q,-l/2,l/2,-.3,.15,24.8,25.6,PALE);W.box(m,q,-l/2,l/2,-.3,.15,28,28.4,PALE)})});W.ridged(m,f,2.1,7.6,13.4,28.4,29.6,SLATE,{kind:0,over:.1});W.box(m,f,-1.9,1.9,7.8,13.4,24.6,24.9,INK)
+}
+/** The Gothic and baroque chapels that lean on Charlemagne's church. */
+function chapels(m){
+  const gothic=(c,n,r,y,top,up=0,walls=null,from=PI/n)=>{ring(c,n,r,(g,l,i)=>{if(walls&&!walls.includes(i))return;W.root(m,g,l,0,INK);const w=l/2-.5;plain(m,g,-l/2,l/2,0,2.4,INK);both(s=>plain(m,g,s<0?-l/2:w,s<0?-w:l/2,2.4,y-2,INK));if(up){W.lancets(m,g,-w,w,2.4,up-.9,1,INK);plain(m,g,-w,w,up-.9,up+.9,INK);W.lancets(m,g,-w,w,up+.9,y-2,1,INK);W.mould(m,g,[[-l/2,0],[l/2,0]],up-.2,W.scaled(W.STRING,.8),PALE)}else W.lancets(m,g,-w,w,2.4,y-2,1,INK);plain(m,g,-l/2,l/2,y-2,y,INK);W.mould(m,g,[[-l/2,0],[l/2,0]],y-.9,W.scaled(W.CORNICE,.6),PALE);W.railing(m,g,l,y,PALE,{gap:2.4,high:1.1});W.wimperg(m,g,0,w*.9,y-3.6,y+1.6,PALE,{o:.35,rose:false})},from);W.compass(c,n,u=>{const g=W.look(u,r/Math.cos(PI/n)-.1);W.support(m,g,0,.8,[[y*.45,1.2],[y-2,.8]],-5,INK);W.figure(m,g,0,1,y*.5,1.6,PALE);W.pinnacle(m,g,0,.2,.38,y-2,y+1.6,y+5,PALE)},from+PI/n);W.spun(m,c.x,c.z,y,[[r+.5,0],[.12,top-y]],SLATE,n)}
+  gothic(W.move(f,17.6,-6.6),6,3.9,16,20.4,8);      // Saint Anne
+  gothic(W.move(f,12.6,-16.2),6,3.9,16.5,21);       // Saint Matthias
+  gothic(W.move(f,-18.6,-5.9),6,4.7,16,20.6,7.6);   // Charles and Hubert
+  // The Hungarian chapel: a domed room of the 18th century.
+  const H=W.move(f,15.2,15.2);H.ux=f.ux*Math.SQRT1_2-f.uz*Math.SQRT1_2;H.uz=f.uz*Math.SQRT1_2+f.ux*Math.SQRT1_2;for(const u of W.four(H)){const g=W.look(u,5.1);W.root(m,g,10.2,0,PALE);plain(m,g,-5.1,5.1,0,13.4,PALE);for(const a of [-4.5,-2.5,2.5,4.5]){W.box(m,g,a-.42,a+.42,0,.3,1.6,11.4,PALE);W.box(m,g,a-.58,a+.58,0,.45,11.2,12,PALE)}W.box(m,g,-5.2,5.2,0,.45,0,1.6,INK);arch(m,g,0,1.25,4.4,9.6);W.mould(m,g,[[-5.1,0],[5.1,0]],12,W.scaled(W.CORNICE,1.3),PALE);W.box(m,g,-5.1,5.1,-.5,.1,13.4,14.6,PALE);ball(m,g,-4.8,-.2,14.6,1.4,PALE)}W.cover(m,H,W.block(-5.1,5.1,-5.1,5.1).concat([[-5.1,-5.1]]),14.6,LEAD);W.spun(m,H.x,H.z,14.6,[[4.8,0],[4.8,1.6],[4.9,2],[4.5,4],[3.5,5.8],[2,7],[.9,7.5],[.8,8.2],[.1,9]],LEAD,20)
+  // Saint Nicholas: a long Gothic room in the north-west, with its round end to the east.
+  const N=[[-9,10.4],[-9,24.2],[-24.8,24.2],[-24.8,13.4],[-20.8,10.4]].reverse(),y=13;W.around(f,N,(g,l)=>{W.root(m,g,l,0,INK);const n=Math.max(1,Math.round(l/5)),c=l/n;for(let k=0;k<n;k++){const a=-l/2+c*(k+.5),w=c*.32;plain(m,g,a-c/2,a-w,0,y,INK);plain(m,g,a+w,a+c/2,0,y,INK);plain(m,g,a-w,a+w,0,3,INK);W.lancets(m,g,a-w,a+w,3,11,1,INK);plain(m,g,a-w,a+w,11,y,INK)}for(let k=0;k<=n;k++){W.support(m,g,-l/2+c*k,.9,[[6,1.3],[11,.9]],-5,INK);W.pinnacle(m,g,-l/2+c*k,.2,.36,11,14.6,18,PALE)}W.mould(m,g,[[-l/2,0],[l/2,0]],y-.9,W.scaled(W.CORNICE,.6),PALE);W.railing(m,g,l,y,PALE,{gap:2.5,high:1.1})});W.cover(m,f,[[-24.8,13.4],[-20.8,10.4],[-9,10.4],[-9,24.2],[-24.8,24.2],[-24.8,13.4]],y,LEAD);W.ridged(m,{...W.move(f,0,17.3),ux:f.uz,uz:-f.ux},6.6,-24.4,-9,y+.1,20.6,SLATE,{kind:27,wall:INK,over:.1})
+}
+export function church(k){
+  carve(k,m=>{chapel(m);choir(m);west(m);chapels(m)},{frame:back,wall:PLAIN,parts:[
+    [(a,b,y)=>b>13&&y>34.2,['West tower','Westturm'],['Finished in 1884 on top of Charlemagne’s west building. A bridge leads over the roofs to the octagon.','1884 auf dem Westbau Karls des Großen vollendet. Eine Brücke führt über die Dächer zum Oktogon.']],
+    [(a,b,y)=>Math.hypot(a,b)<9.3&&y>24.4,['Dome','Kuppel'],['The crown of gables goes back to 1224. The folded roof followed after the town fire of 1656.','Der Kranz von Giebeln geht auf 1224 zurück. Das gefaltete Dach folgte nach dem Stadtbrand von 1656.']],
+    [(a,b)=>Math.abs(a)<11.6&&b<-13.2&&(Math.abs(a)<9.5||b<-22),['Choir hall','Chorhalle'],['Consecrated in 1414, six hundred years after the death of Charlemagne. Its windows are more than 25 metres high. Inside stands his golden shrine.','1414 geweiht, sechshundert Jahre nach dem Tod Karls des Großen. Ihre Fenster sind über 25 Meter hoch. Innen steht sein goldener Schrein.']],
+    [(a,b)=>a>8&&b>9&&Math.hypot(a-7.1,b-17)>4.2,['Hungarian Chapel','Ungarnkapelle'],['Founded for Hungarian pilgrims in the 14th century and built anew in the 18th.','Im 14. Jahrhundert für Pilger aus Ungarn gestiftet und im 18. neu gebaut.']],
+    [(a,b)=>a>12&&b<-1&&b>-12,['Saint Anne’s Chapel','Annakapelle'],['A chapel of the 15th century on two storeys.','Eine Kapelle des 15. Jahrhunderts mit zwei Geschossen.']],
+    [(a,b)=>a>9&&b<-11.9,['Saint Matthias’ Chapel','Matthiaskapelle'],['Built together with the choir and finished before 1414.','Zusammen mit dem Chor gebaut und vor 1414 fertig.']],
+    [(a,b)=>a<-13.5&&b<1,['Chapel of Saints Charles and Hubert','Karls- und Hubertuskapelle'],['Two chapels, one above the other, from the 15th century.','Zwei Kapellen übereinander, aus dem 15. Jahrhundert.']],
+    [(a,b)=>a<-8.9&&b>9&&Math.hypot(a+7.1,b-17)>4.2,['Saint Nicholas’ Chapel','Nikolauskapelle'],['A Gothic chapel of the late 15th century. Its altar of Saint Michael was consecrated in 1513.','Eine gotische Kapelle des späten 15. Jahrhunderts. Ihr Michaelsaltar wurde 1513 geweiht.']],
+    [(a,b)=>b>13,['West building','Westbau'],['Behind the great niche the imperial throne stands on the upper floor. The low porch before it is baroque.','Hinter der großen Nische steht im Obergeschoss der Kaiserthron. Die niedrige Vorhalle ist barock.']],
+    [()=>true,['Charlemagne’s chapel','Karls Pfalzkapelle'],['Sixteen outer walls around an octagon, built around 800 after models in Italy and Byzantium.','Sechzehn Außenwände um ein Achteck, um 800 nach Vorbildern aus Italien und Byzanz gebaut.']]]})
+}
+const ground=pts=>pts.map(([a,b])=>D(a,b).map(v=>Math.round(v*10)/10)),KEEP=[[[-27,27],[-8,27],[-7,30],[7,30],[8,24],[16,24],[24,15],[24,-3],[23,-12],[18,-22],[13,-42],[0,-45],[-13,-42],[-17,-14],[-24,-12],[-24,8]]].map(ground),PLACE=ground([[-8,26],[-9,44],[8,44],[12,26],[26,22],[30,0],[30,-24],[20,-46],[0,-50],[-16,-46],[-22,-16],[-27,-10],[-28,26]]),[FX,FZ]=D(0,37)
+export const castle=inTown({
+  id:'aachen',name:['Aachen Cathedral','Aachener Dom'],place:['Aachen, North Rhine-Westphalia','Aachen, Nordrhein-Westfalen'],spot:[6.083884,50.774735],zero:0,town,church,keep:KEEP,paved:[[PLACE,'#aba497']],folk:[[FX,FZ,10,10]],reach:110,sun:[215,38],
+  stages:[[2026,['Today','Heute'],['Charlemagne’s octagon in the middle, with the Gothic choir, the chapels and the tower of later centuries.','Karls Oktogon in der Mitte, mit dem gotischen Chor, den Kapellen und dem Turm späterer Jahrhunderte.']]],
+  home:[[0,22,0],158,20,165],mini:{view:[[0,28,0],158,18,170]},
+  sights:[
+    [['Octagon and dome','Oktogon und Kuppel'],[0,28,0],175,22,72],
+    [['Choir hall','Chorhalle'],[D(0,-28)[0],19,D(0,-28)[1]],125,9,80],
+    [['West building','Westbau'],[D(0,20)[0],26,D(0,20)[1]],262,10,80],
+    [['Chapels on the south side','Kapellen der Südseite'],[D(14,0)[0],13,D(14,0)[1]],165,18,62],
+    [['In the city','In der Stadt'],[0,18,0],150,34,260]],
+  story:[
+    ['Charlemagne built his palace at the warm springs of Aachen, and with it this chapel, around the year 800. It was the first great vaulted building north of the Alps since antiquity. He was buried here in 814.','Karl der Große baute an den warmen Quellen von Aachen seine Pfalz und dazu um 800 diese Kapelle. Sie war der erste große Gewölbebau nördlich der Alpen seit der Antike. 814 wurde er hier begraben.'],
+    ['From 936 to 1531 thirty German kings were crowned in Aachen and took their seat on the plain throne of marble. Pilgrims still come every seven years to see the four great relics.','Von 936 bis 1531 wurden in Aachen dreißig deutsche Könige gekrönt und nahmen auf dem schlichten Thron aus Marmor Platz. Noch heute kommen alle sieben Jahre Pilger, um die vier großen Reliquien zu sehen.'],
+    ['Each age added a part: the glass choir of 1414, chapels from many lands, a dome after the fire of 1656. In 1978 the cathedral was among the first places on the world heritage list.','Jede Zeit fügte etwas hinzu: den gläsernen Chor von 1414, Kapellen aus vielen Ländern, eine Kuppel nach dem Brand von 1656. 1978 gehörte der Dom zu den ersten Stätten auf der Liste des Welterbes.']],
+  themes:[['ï',['Gothic cathedrals','Gotische Kathedralen']]],
+  sources:[['Overture Maps and OpenStreetMap: outlines, ODbL','https://docs.overturemaps.org/attribution/'],['Copernicus DEM: landscape','https://registry.opendata.aws/copernicus-dem/'],['Aachen Cathedral: architecture and history','https://www.aachenerdom.de/en/a-place-of-history/architecture-and-history-of-the-building/'],['Aachen Cathedral: the imperial throne','https://www.aachenerdom.de/en/a-place-of-history/imperial-throne/'],['Dehio: Aachen, Dom St. Marien','https://de.dehio.org/bauwerk/aachen-kath-dom-st-marien'],['UNESCO World Heritage: Aachen Cathedral','https://whc.unesco.org/en/list/3']],
+  about:['The cathedral is drawn by hand after photographs. Outline, domes, tower and main heights follow OpenStreetMap; heights in between come by scale from photographs. The chapels are simplified and the cloister is not drawn by hand. Streets and houses around it are those of today, with estimated roofs and windows; the ground is drawn level.','Der Dom ist von Hand nach Fotografien gezeichnet. Umriss, Kuppeln, Turm und Haupthöhen folgen OpenStreetMap; Höhen dazwischen sind nach Fotografien im Maßstab bestimmt. Die Kapellen sind vereinfacht, der Kreuzgang ist nicht von Hand gezeichnet. Straßen und Häuser ringsum sind die von heute, mit geschätzten Dächern und Fenstern; der Boden ist eben gezeichnet.']
+})

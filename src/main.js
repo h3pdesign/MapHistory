@@ -5,7 +5,7 @@ import {favouriteButton} from './favourite.js'
 import {settings as appSettings} from './appSettings.js'
 import {countries} from './countries/index.js'
 import {regions,sheetFile,smallFile,terrainFile,todayFile} from './regions.js'
-import {language,t,onLanguage,languageButton,translateTemplate,setLanguage} from './i18n.js'
+import {language,t,onLanguage,languageButton,translateTemplate,setLanguage,withTexts} from './i18n.js'
 import {name as siteName,subtitle} from './name.js'
 import {musicButton} from './musicSwitch.js'
 import {resumeMusic,setScene} from './music.js'
@@ -121,7 +121,7 @@ function editPin(p) {
     view.pins.splice(view.pins.indexOf(p),1)
   })
 }
-let start,atlas,battle,research,questions,heritage,genealogy,art,ships,models,moon,zeppelins,aboard,worldwars,navies,armies,civilisations,science,castles,cities,compare,walks,rulers,writers,biology,chemistry,battlefields,napoleon,aufklaerung,slavetrade,siteMuseum,wishes,leaders,paper,near,lessons,quiz,passport
+let start,atlas,battle,research,questions,heritage,genealogy,art,ships,models,moon,zeppelins,aboard,worldwars,navies,armies,civilisations,science,castles,cities,compare,walks,rulers,writers,biology,chemistry,battlefields,napoleon,aufklaerung,slavetrade,siteMuseum,wishes,leaders,paper,near,lessons,quiz,routes,passport
 // The museums of a country's history, and what holds for each of them.
 const lands={},each=of=>Object.fromEntries(Object.entries(countries).map(([id,c])=>[id,of(c,id)]))
 const query=link=>new URLSearchParams(link.split('?')[1])
@@ -393,6 +393,13 @@ const openers={
     near??=adopt((await import('./near.js')).createNear(()=>go('start')),'header')
     near.start()
   },
+  async routes(link){
+    if(!routes){
+      routes=adopt((await import('./routes/page.js')).createRoutes(()=>go('start')),'header')
+      routes.addEventListener('routechange',({detail})=>{if(routes.open&&section==='routes')setLink(links.routes+(detail&&'?'+detail))})
+    }
+    await routes.start(link)
+  },
   async passport(){
     passport??=adopt((await import('./passport/page.js')).createPassport(()=>go('start')),'header')
     passport.start()
@@ -506,11 +513,11 @@ const setLink=(hash,remember=true)=>{
 }
 let section
 // History, expeditions and each battle choose their music themselves.
-const scenes={start:['A',1919,2026],maps:['A',1919,2026],battles:['w',1800,1815],research:['m',-4000,-1700],questions:['m',-4000,-1700],heritage:['m',-4000,-1700],genealogy:['D',1100,1500],art:['5',1480,1600],music:['A',1700,1800],ships:['P',1700,1800],models:['P',1700,1800],moon:['A',1919,2026],zeppelins:['A',1900,1940],aboard:['2',1939,1945],worldwars:['1',1914,1918],navies:['1',1914,1918],armies:['1',1914,1918],civilisations:['m',-4000,-1700],science:['A',1700,1800],cities:['5',1700,1800],castles:['D',1100,1500],compare:['P',1700,1800],walks:['A',1919,2026],rulers:['R',-100,300],biology:['A',1700,1800],napoleon:['N',1800,1815],chemistry:['A',1700,1800],battlefields:['w',1800,1815],writers:['A',1800,1900],aufklaerung:['A',1750,1800],slavetrade:['A',1700,1800],sites:['E',-1500,-1200],leaders:['A',1700,1800],request:['A',1919,2026],newspaper:['A',1700,1900],lessons:['A',1700,1900],near:['D',1100,1500],quiz:['A',1700,1800],passport:['D',1100,1500],...each(c=>c.scene)}
+const scenes={start:['A',1919,2026],maps:['A',1919,2026],battles:['w',1800,1815],research:['m',-4000,-1700],questions:['m',-4000,-1700],heritage:['m',-4000,-1700],genealogy:['D',1100,1500],art:['5',1480,1600],music:['A',1700,1800],ships:['P',1700,1800],models:['P',1700,1800],moon:['A',1919,2026],zeppelins:['A',1900,1940],aboard:['2',1939,1945],worldwars:['1',1914,1918],navies:['1',1914,1918],armies:['1',1914,1918],civilisations:['m',-4000,-1700],science:['A',1700,1800],cities:['5',1700,1800],castles:['D',1100,1500],compare:['P',1700,1800],walks:['A',1919,2026],rulers:['R',-100,300],biology:['A',1700,1800],napoleon:['N',1800,1815],chemistry:['A',1700,1800],battlefields:['w',1800,1815],writers:['A',1800,1900],aufklaerung:['A',1750,1800],slavetrade:['A',1700,1800],sites:['E',-1500,-1200],leaders:['A',1700,1800],request:['A',1919,2026],newspaper:['A',1700,1900],lessons:['A',1700,1900],near:['D',1100,1500],routes:['D',1100,1500],quiz:['A',1700,1800],passport:['D',1100,1500],...each(c=>c.scene)}
 // What the browser tab and its history say for each section.
 const titles={history:['History of the World','Weltgeschichte'],expeditions:['Expeditions','Expeditionen'],leaders:['Expeditions and their leaders','Expeditionen und ihre Leiter'],battles:['Battles','Schlachten'],maps:['Regional maps in 3D','Regionale Karten in 3D'],research:['Research','Forschung'],questions:['Research questions','Forschungsfragen'],heritage:['Heat map of Danish sites','Dichtekarte dänischer Fundstellen'],
   genealogy:['Rulers and family trees','Herrscher und Stammbäume'],art:['Art','Kunst'],music:['Music','Musik'],ships:['Ships, vehicles and armies','Schiffe, Fahrzeuge und Armeen'],models:['All models','Alle Modelle'],moon:['Fly to the Moon','Zum Mond fliegen'],zeppelins:['Zeppelin flyovers','Zeppelinflüge'],aboard:['Aboard the Bismarck','An Bord der Bismarck'],
-  worldwars:['Museum of the World Wars','Museum der Weltkriege'],navies:['Navies compared','Flotten im Vergleich'],armies:['Armies compared','Armeen im Vergleich'],civilisations:['Civilisations and their technology','Kulturen und ihre Technik'],science:['Science and discoveries','Wissenschaft und Entdeckungen'],cities:['Museum of cities in 3D','Museum der Städte in 3D'],castles:['Museum of castles and palaces','Museum der Burgen und Schlösser'],compare:['Compare sizes','Größen vergleichen'],walks:['Walking tours in 3D','Rundgänge in 3D'],rulers:['Rulers and historians','Herrscher und Historiker'],biology:['Museum of biology','Museum der Biologie'],napoleon:['Napoleon museum','Napoleon-Museum'],chemistry:['Museum of chemistry','Museum der Chemie'],battlefields:['Museum of battles','Museum der Schlachten'],writers:['Museum of writers','Museum der Schriftsteller'],aufklaerung:['Museum of the Enlightenment','Museum der Aufklärung'],slavetrade:['Museum of the slave trade','Museum des Sklavenhandels'],sites:['Museum of archaeological and historic sites','Museum der archäologischen und historischen Stätten'],request:['Request an exhibit','Exponat wünschen'],newspaper:['Museum newspaper','Museumszeitung'],lessons:['Lessons for schools','Unterricht für Schulen'],near:['History near you','Geschichte in Ihrer Nähe'],quiz:['History quiz','Geschichtsquiz'],passport:['Museum passport','Museumspass'],...each(c=>c.title)}
+  worldwars:['Museum of the World Wars','Museum der Weltkriege'],navies:['Navies compared','Flotten im Vergleich'],armies:['Armies compared','Armeen im Vergleich'],civilisations:['Civilisations and their technology','Kulturen und ihre Technik'],science:['Science and discoveries','Wissenschaft und Entdeckungen'],cities:['Museum of cities in 3D','Museum der Städte in 3D'],castles:['Museum of castles and palaces','Museum der Burgen und Schlösser'],compare:['Compare sizes','Größen vergleichen'],walks:['Walking tours in 3D','Rundgänge in 3D'],rulers:['Rulers and historians','Herrscher und Historiker'],biology:['Museum of biology','Museum der Biologie'],napoleon:['Napoleon museum','Napoleon-Museum'],chemistry:['Museum of chemistry','Museum der Chemie'],battlefields:['Museum of battles','Museum der Schlachten'],writers:['Museum of writers','Museum der Schriftsteller'],aufklaerung:['Museum of the Enlightenment','Museum der Aufklärung'],slavetrade:['Museum of the slave trade','Museum des Sklavenhandels'],sites:['Museum of archaeological and historic sites','Museum der archäologischen und historischen Stätten'],request:['Request an exhibit','Exponat wünschen'],newspaper:['Museum newspaper','Museumszeitung'],lessons:['Lessons for schools','Unterricht für Schulen'],near:['History near you','Geschichte in Ihrer Nähe'],routes:['Travel routes','Reiserouten'],quiz:['History quiz','Geschichtsquiz'],passport:['Museum passport','Museumspass'],...each(c=>c.title)}
 Object.assign(sections,titles)
 const nameTab=()=>{const name=pageTitles[alone]||titles[section];document.title=name?name[language==='de'?1:0]+' · '+siteName:siteName+' · '+subtitle[language==='de'?1:0]}
 resumeMusic()
@@ -589,7 +596,7 @@ async function tell(link,fresh){
   await teller.open(story,Number(query(link).get('step'))||1)
 }
 let request=0,opening=0
-const dialogs={start:['start'],history:['atlas'],expeditions:['atlas'],battles:['battles','battle'],research:['research'],questions:['questions'],heritage:['heritage'],genealogy:['genealogy'],art:['art'],music:['art'],ships:['ships'],models:['models'],moon:['moon'],zeppelins:['zeppelins'],aboard:['aboard'],worldwars:['worldwars'],navies:['navies'],armies:['armies'],civilisations:['civilisations'],science:['science'],cities:['cities'],castles:['castles'],compare:['compare'],walks:['walks'],rulers:['rulers'],biology:['biology'],napoleon:['napoleon'],chemistry:['chemistry'],battlefields:['battlefields'],writers:['writers'],aufklaerung:['aufklaerung'],slavetrade:['slavetrade'],sites:['siteMuseum'],leaders:['leaders'],request:['request'],newspaper:['newspaper'],lessons:['lessons'],near:['nearYou'],quiz:['quiz'],passport:['passport'],...each((c,id)=>[id]),maps:[]}
+const dialogs={start:['start'],history:['atlas'],expeditions:['atlas'],battles:['battles','battle'],research:['research'],questions:['questions'],heritage:['heritage'],genealogy:['genealogy'],art:['art'],music:['art'],ships:['ships'],models:['models'],moon:['moon'],zeppelins:['zeppelins'],aboard:['aboard'],worldwars:['worldwars'],navies:['navies'],armies:['armies'],civilisations:['civilisations'],science:['science'],cities:['cities'],castles:['castles'],compare:['compare'],walks:['walks'],rulers:['rulers'],biology:['biology'],napoleon:['napoleon'],chemistry:['chemistry'],battlefields:['battlefields'],writers:['writers'],aufklaerung:['aufklaerung'],slavetrade:['slavetrade'],sites:['siteMuseum'],leaders:['leaders'],request:['request'],newspaper:['newspaper'],lessons:['lessons'],near:['nearYou'],routes:['routes'],quiz:['quiz'],passport:['passport'],...each((c,id)=>[id]),maps:[]}
 // Views where the tab that is open already changes nothing.
 const steady=['start','history','expeditions','maps','research','questions','heritage','genealogy']
 // then() completes a view on the way back, which is no new step. back: it brings an earlier state of the view.
@@ -647,7 +654,7 @@ function capture(){
   if(!section)return
   const id=section,page=alone,{region,sheet}=coming||{region:d?.id,sheet:d?.id&&{map:map?.id,compare:mapTimes?.place()}}
   const top=hallShown&&mapTimes?.hallTop()
-  const back={art:()=>art?.place(),music:()=>art?.place(),ships:()=>ships?.place(),models:()=>models?.place(),moon:()=>moon?.place(),zeppelins:()=>zeppelins?.place(),aboard:()=>aboard?.place(),worldwars:()=>worldwars?.place(),navies:()=>navies?.place(),armies:()=>armies?.place(),civilisations:()=>civilisations?.place(),science:()=>science?.place(),cities:()=>cities?.place(),castles:()=>castles?.place(),compare:()=>compare?.place(),walks:()=>walks?.place(),rulers:()=>rulers?.place(),biology:()=>biology?.place(),napoleon:()=>napoleon?.place(),chemistry:()=>chemistry?.place(),battlefields:()=>battlefields?.place(),writers:()=>writers?.place(),aufklaerung:()=>aufklaerung?.place(),slavetrade:()=>slavetrade?.place(),sites:()=>siteMuseum?.place(),leaders:()=>leaders?.place(),request:()=>wishes?.place(),newspaper:()=>paper?.place(),near:()=>near?.place(),lessons:()=>lessons?.place(),quiz:()=>quiz?.place(),passport:()=>passport?.place(),...each((c,id)=>()=>lands[id]?.place()),genealogy:()=>genealogy?.place(),research:()=>research?.place(),heritage:()=>heritage?.place(),
+  const back={art:()=>art?.place(),music:()=>art?.place(),ships:()=>ships?.place(),models:()=>models?.place(),moon:()=>moon?.place(),zeppelins:()=>zeppelins?.place(),aboard:()=>aboard?.place(),worldwars:()=>worldwars?.place(),navies:()=>navies?.place(),armies:()=>armies?.place(),civilisations:()=>civilisations?.place(),science:()=>science?.place(),cities:()=>cities?.place(),castles:()=>castles?.place(),compare:()=>compare?.place(),walks:()=>walks?.place(),rulers:()=>rulers?.place(),biology:()=>biology?.place(),napoleon:()=>napoleon?.place(),chemistry:()=>chemistry?.place(),battlefields:()=>battlefields?.place(),writers:()=>writers?.place(),aufklaerung:()=>aufklaerung?.place(),slavetrade:()=>slavetrade?.place(),sites:()=>siteMuseum?.place(),leaders:()=>leaders?.place(),request:()=>wishes?.place(),newspaper:()=>paper?.place(),near:()=>near?.place(),routes:()=>routes?.place(),lessons:()=>lessons?.place(),quiz:()=>quiz?.place(),passport:()=>passport?.place(),...each((c,id)=>()=>lands[id]?.place()),genealogy:()=>genealogy?.place(),research:()=>research?.place(),heritage:()=>heritage?.place(),
     battles:()=>battle?.place(),history:()=>atlas?.place(),expeditions:()=>atlas?.place(),maps:()=>hallShown?()=>showHall(top):()=>startMaps(region,sheet)}[id]?.()
   const scrolled=views().filter(v=>v.open).flatMap(v=>[v,...v.querySelectorAll('*')]).filter(e=>e.scrollTop||e.scrollLeft).map(e=>[e,e.scrollLeft,e.scrollTop])
   return {id,detail:detailOpen(),page:back?.page,story:teller?.place(),async restore(){
@@ -779,7 +786,7 @@ async function openRegion(region,how){
 }
 // The Mac app loads the regional maps behind the start page, because its toolbar names the region.
 const reporting=sectionOf(location.hash)==='report',first=!reporting&&sectionOf(location.hash)||'start'
-go(first,!reporting&&location.hash||links[first],()=>{}).finally(()=>{
+withTexts({fr:()=>import('virtual:texts-fr'),es:()=>import('virtual:texts-es'),da:()=>import('virtual:texts-da')}).then(()=>go(first,!reporting&&location.hash||links[first],()=>{})).finally(()=>{
   document.documentElement.classList.add('ready')
   if(reporting)openLink(links.report)
   if(!start)setTimeout(()=>loadStart().catch(()=>{}),300)

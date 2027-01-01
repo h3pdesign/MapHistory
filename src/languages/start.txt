@@ -1,0 +1,1090 @@
+# French, Spanish and Danish for the menus and the start page: English|French|Spanish|Danish. See docs/languages.md.
+# Header, menus and settings
+Listen|Écouter|Escuchar|Lyt
+Audio guide: read this page aloud|Audioguide : lire cette page à voix haute|Audioguía: leer esta página en voz alta|Audioguide: læs denne side højt
+Music|Musique|Música|Musik
+Turn on music|Activer la musique|Activar la música|Slå musik til
+Choose a language|Choisir une langue|Elegir idioma|Vælg sprog
+Back|Retour|Atrás|Tilbage
+Add to favourites|Ajouter aux favoris|Añadir a favoritos|Føj til favoritter
+Sections|Rubriques|Secciones|Afsnit
+More|Plus|Más|Mere
+All sections|Toutes les rubriques|Todas las secciones|Alle afsnit
+Start|Accueil|Inicio|Start
+Start page|Page d’accueil|Página de inicio|Startside
+History|Histoire|Historia|Historie
+History of the World|Histoire du monde|Historia del mundo|Verdenshistorie
+Expeditions|Expéditions|Expediciones|Ekspeditioner
+Discovering the World|À la découverte du monde|El descubrimiento del mundo|Opdagelsen af verden
+Battles|Batailles|Batallas|Slag
+Battles, phase by phase|Les batailles, phase par phase|Las batallas, fase a fase|Slag, fase for fase
+Models|Maquettes|Maquetas|Modeller
+Ships, aircraft, armies, castles and cities in 3D|Navires, avions, armées, châteaux et villes en 3D|Barcos, aviones, ejércitos, castillos y ciudades en 3D|Skibe, fly, hære, borge og byer i 3D
+Maps|Cartes|Mapas|Kort
+Regional maps in 3D|Cartes régionales en 3D|Mapas regionales en 3D|Regionale kort i 3D
+Research|Recherche|Investigación|Forskning
+Site map and research questions|Carte des sites et questions de recherche|Mapa de yacimientos y preguntas de investigación|Kort over fundsteder og forskningsspørgsmål
+Genealogy|Généalogie|Genealogía|Genealogi
+Rulers and family trees|Souverains et arbres généalogiques|Gobernantes y árboles genealógicos|Herskere og stamtræer
+Art|Art|Arte|Kunst
+Art and music|Art et musique|Arte y música|Kunst og musik
+Settings|Réglages|Ajustes|Indstillinger
+Close|Fermer|Cerrar|Luk
+Search everything|Chercher partout|Buscar en todo|Søg i alt
+Report an error on this page|Signaler une erreur sur cette page|Avisar de un error en esta página|Meld en fejl på denne side
+Museums|Musées|Museos|Museer
+All museums|Tous les musées|Todos los museos|Alle museer
+Science by culture|La science par culture|La ciencia por culturas|Videnskab efter kultur
+Ships and vehicles|Navires et véhicules|Barcos y vehículos|Skibe og køretøjer
+Monks and nuns|Moines et religieuses|Monjes y monjas|Munke og nonner
+Writers|Écrivains|Escritores|Forfattere
+Enlightenment|Lumières|Ilustración|Oplysningstiden
+Biology|Biologie|Biología|Biologi
+Chemistry|Chimie|Química|Kemi
+Rulers and historians|Souverains et historiens|Gobernantes e historiadores|Herskere og historikere
+Greece and Rome|Grèce et Rome|Grecia y Roma|Grækenland og Rom
+Danish history|Histoire du Danemark|Historia de Dinamarca|Danmarks historie
+German history|Histoire de l’Allemagne|Historia de Alemania|Tysklands historie
+Slave trade|Traite des esclaves|Trata de esclavos|Slavehandel
+Old maps|Cartes anciennes|Mapas antiguos|Gamle kort
+Maps and journeys|Cartes et voyages|Mapas y viajes|Kort og rejser
+Museum newspaper|Journal du musée|Periódico del museo|Museumsavisen
+Quiz of the day|Quiz du jour|Cuestionario del día|Dagens quiz
+Models in 3D|Maquettes en 3D|Maquetas en 3D|Modeller i 3D
+Walking tours|Visites à pied|Paseos|Gåture
+Ancient Rome|Rome antique|La antigua Roma|Det antikke Rom
+Ancient Athens|Athènes antique|La antigua Atenas|Det antikke Athen
+Paris, 1610 to today|Paris, de 1610 à aujourd’hui|París, de 1610 a hoy|Paris, 1610 til i dag
+Dresden before 1945|Dresde avant 1945|Dresde antes de 1945|Dresden før 1945
+Berlin, 1690 to 1940|Berlin, de 1690 à 1940|Berlín, de 1690 a 1940|Berlin, 1690 til 1940
+Lisbon, 1520 to 1910|Lisbonne, de 1520 à 1910|Lisboa, de 1520 a 1910|Lissabon, 1520 til 1910
+Kassel before 1943|Cassel avant 1943|Kassel antes de 1943|Kassel før 1943
+Munich, 1700 to 1942|Munich, de 1700 à 1942|Múnich, de 1700 a 1942|München, 1700 til 1942
+Flensburg, 1600 to 1939|Flensbourg, de 1600 à 1939|Flensburgo, de 1600 a 1939|Flensborg, 1600 til 1939
+Frankfurt before 1944|Francfort avant 1944|Fráncfort antes de 1944|Frankfurt før 1944
+Vienna, 1700 to 1938|Vienne, de 1700 à 1938|Viena, de 1700 a 1938|Wien, 1700 til 1938
+Prague, 1760 to today|Prague, de 1760 à aujourd’hui|Praga, de 1760 a hoy|Prag, 1760 til i dag
+Weimar, 1775 to today|Weimar, de 1775 à aujourd’hui|Weimar, de 1775 a hoy|Weimar, 1775 til i dag
+Jena, 1775 to today|Iéna, de 1775 à aujourd’hui|Jena, de 1775 a hoy|Jena, 1775 til i dag
+Peoples and powers|Peuples et puissances|Pueblos y potencias|Folk og magter
+Navies compared|Les marines comparées|Comparación de marinas|Flåder sammenlignet
+Armies compared|Les armées comparées|Comparación de ejércitos|Hære sammenlignet
+Civilisations compared|Les civilisations comparées|Comparación de civilizaciones|Civilisationer sammenlignet
+Worksheet from this page|Fiche de travail sur cette page|Ficha de trabajo de esta página|Arbejdsark fra denne side
+Effects|Effets|Efectos|Effekter
+Machinery|Machines|Máquinas|Maskiner
+Ambience|Ambiance|Ambiente|Stemning
+Narration|Lecture|Narración|Oplæsning
+Reading voice|Voix de lecture|Voz de lectura|Oplæserstemme
+Reading speed|Vitesse de lecture|Velocidad de lectura|Læsehastighed
+White museum pedestals|Socles de musée blancs|Pedestales de museo blancos|Hvide museumssokler
+Language|Langue|Idioma|Sprog
+Background music|Musique de fond|Música de fondo|Baggrundsmusik
+Sound effects|Effets sonores|Efectos de sonido|Lydeffekter
+Colour themes|Thèmes de couleurs|Temas de color|Farvetemaer
+Eclipse|Éclipse|Eclipse|Formørkelse
+Admiralty|Amirauté|Almirantazgo|Admiralitet
+Attic vase|Vase attique|Vaso ático|Attisk vase
+Celadon|Céladon|Celadón|Celadon
+Orbiseum green|Vert Orbiseum|Verde Orbiseum|Orbiseum-grøn
+Terracotta|Terre cuite|Terracota|Terrakotta
+Parchment|Parchemin|Pergamino|Pergament
+Aegean blue|Bleu égéen|Azul egeo|Ægæisk blå
+Porphyry|Porphyre|Pórfido|Porfyr
+Graphite|Graphite|Grafito|Grafit
+Lapis lazuli|Lapis-lazuli|Lapislázuli|Lapis lazuli
+Baltic amber|Ambre de la Baltique|Ámbar báltico|Østersørav
+Olive grove|Oliveraie|Olivar|Olivenlund
+Aurora|Aurore boréale|Aurora boreal|Nordlys
+Florence|Florence|Florencia|Firenze
+Nordic Archive|Archives nordiques|Archivo nórdico|Nordisk arkiv
+Obsidian|Obsidienne|Obsidiana|Obsidian
+Vienna|Vienne|Viena|Wien
+Blueprint|Plan bleu|Plano azul|Blåtryk
+With pictures of their own|Avec leurs propres images|Con imágenes propias|Med egne billeder
+Vermilion and ink, with Hokusai’s Great Wave|Vermillon et encre, avec la Grande Vague de Hokusai|Bermellón y tinta, con la Gran Ola de Hokusai|Cinnober og tusch, med Hokusais Store Bølge
+Brass on violet, with a star chart of 1705|Laiton sur violet, avec une carte du ciel de 1705|Latón sobre violeta, con una carta celeste de 1705|Messing på violet, med et stjernekort fra 1705
+Navy and brass, with a portolan chart|Bleu marine et laiton, avec un portulan|Azul marino y latón, con un portulano|Marineblå og messing, med et portolankort
+Black glaze and fired clay, with an amphora by Exekias|Vernis noir et argile cuite, avec une amphore d’Exékias|Barniz negro y arcilla cocida, con un ánfora de Exequias|Sort glasur og brændt ler, med en amfora af Exekias
+Pale jade glaze, with a Chinese coastal chart of 1787|Glaçure jade pâle, avec une carte côtière chinoise de 1787|Esmalte de jade pálido, con una carta costera china de 1787|Bleg jadeglasur, med et kinesisk kystkort fra 1787
+Each theme follows your device’s light or dark setting. Map colours stay the same.|Chaque thème suit le mode clair ou sombre de votre appareil. Les couleurs des cartes ne changent pas.|Cada tema sigue el modo claro u oscuro de tu dispositivo. Los colores de los mapas no cambian.|Hvert tema følger enhedens lyse eller mørke indstilling. Kortenes farver ændres ikke.
+# Terrain view
+Interactive terrain|Terrain interactif|Terreno interactivo|Interaktivt terræn
+Change region|Changer de région|Cambiar de región|Skift region
+Aarhus Region|Région d’Aarhus|Región de Aarhus|Aarhusegnen
+Mac and Apple TV beta on TestFlight|Bêta pour Mac et Apple TV sur TestFlight|Beta para Mac y Apple TV en TestFlight|Beta til Mac og Apple TV på TestFlight
+TestFlight beta|Bêta TestFlight|Beta de TestFlight|TestFlight-beta
+Import|Importer|Importar|Importér
+Export|Exporter|Exportar|Eksportér
+Guide to the maps|Guide des cartes|Guía de los mapas|Vejledning til kortene
+Map tools|Outils de carte|Herramientas del mapa|Kortværktøjer
+Orbit|Pivoter|Girar|Drej
+Pan|Déplacer|Desplazar|Flyt
+Measure|Mesurer|Medir|Mål
+Measure distance|Mesurer une distance|Medir distancia|Mål afstand
+Add pin|Ajouter un repère|Añadir marcador|Sæt en nål
+Pin|Repère|Marcador|Nål
+Site legend|Légende des sites|Leyenda de yacimientos|Signaturforklaring
+Site symbols and periods|Symboles et périodes des sites|Símbolos y épocas de los yacimientos|Fundsteders symboler og perioder
+Face north|Orienter au nord|Orientar al norte|Vend mod nord
+Switch between 2D and 3D|Passer de la 2D à la 3D|Cambiar entre 2D y 3D|Skift mellem 2D og 3D
+Zoom in|Zoom avant|Acercar|Zoom ind
+Zoom out|Zoom arrière|Alejar|Zoom ud
+Reset view|Réinitialiser la vue|Restablecer la vista|Nulstil visningen
+Full screen|Plein écran|Pantalla completa|Fuld skærm
+Show layers|Afficher les couches|Mostrar las capas|Vis lag
+Layers|Couches|Capas|Lag
+Hide layers|Masquer les couches|Ocultar las capas|Skjul lag
+Maps of this landscape|Cartes de ce paysage|Mapas de este paisaje|Kort over dette landskab
+Inspect current map|Examiner la carte actuelle|Examinar el mapa actual|Se nærmere på kortet
+Toggle historic map|Afficher ou masquer la carte ancienne|Mostrar u ocultar el mapa antiguo|Vis eller skjul det gamle kort
+More with old maps|Plus avec les cartes anciennes|Más con mapas antiguos|Mere med gamle kort
+Compare|Comparer|Comparar|Sammenlign
+Through the years|Au fil des ans|A través de los años|Gennem årene
+Compare with|Comparer avec|Comparar con|Sammenlign med
+Opacity|Opacité|Opacidad|Dækkraft
+Modern map|Carte actuelle|Mapa actual|Nutidigt kort
+Modern opacity|Opacité de la carte actuelle|Opacidad del mapa actual|Det nutidige korts dækkraft
+Archaeology|Archéologie|Arqueología|Arkæologi
+Show archaeological sites|Afficher les sites archéologiques|Mostrar los yacimientos|Vis arkæologiske fundsteder
+Terrain|Terrain|Terreno|Terræn
+Terrain information|Informations sur le terrain|Información del terreno|Om terrænet
+Vertical exaggeration|Exagération du relief|Exageración del relieve|Overhøjning
+Hillshading|Ombrage du relief|Sombreado del relieve|Reliefskygger
+Contour lines|Courbes de niveau|Curvas de nivel|Højdekurver
+3D models|Maquettes 3D|Maquetas 3D|3D-modeller
+Add model|Ajouter une maquette|Añadir maqueta|Tilføj model
+Data sources|Sources des données|Fuentes de los datos|Datakilder
+OpenStreetMap contributors|contributeurs d’OpenStreetMap|colaboradores de OpenStreetMap|bidragydere til OpenStreetMap
+Contains modified Copernicus Sentinel data 2023–2025|Contient des données Copernicus Sentinel modifiées 2023–2025|Contiene datos modificados de Copernicus Sentinel 2023–2025|Indeholder ændrede Copernicus Sentinel-data 2023–2025
+# Hero, search and shelves
+World history in maps and museums|L’histoire du monde en cartes et en musées|La historia del mundo en mapas y museos|Verdenshistorien på kort og i museer
+Follow events, expeditions and battles across globes, historical maps and real terrain.|Suivez événements, expéditions et batailles sur des globes, des cartes anciennes et le relief réel.|Sigue acontecimientos, expediciones y batallas en globos, mapas históricos y el relieve real.|Følg begivenheder, ekspeditioner og slag på glober, historiske kort og i virkeligt terræn.
+Event, person or place|Événement, personne ou lieu|Acontecimiento, persona o lugar|Begivenhed, person eller sted
+Search the history of the world|Chercher dans l’histoire du monde|Buscar en la historia del mundo|Søg i verdenshistorien
+Search|Chercher|Buscar|Søg
+Search results|Résultats|Resultados|Søgeresultater
+Inside the archive|L’archive en chiffres|El archivo en cifras|Arkivet i tal
+Explore in 3D|Explorer en 3D|Explorar en 3D|Udforsk i 3D
+Previous model|Maquette précédente|Maqueta anterior|Forrige model
+Next model|Maquette suivante|Maqueta siguiente|Næste model
+Babbage’s difference engine|La machine à différences de Babbage|La máquina diferencial de Babbage|Babbages differensmaskine
+Into the Arctic|Vers l’Arctique|Hacia el Ártico|Ind i Arktis
+From steam to combustion|De la vapeur à la combustion|Del vapor a la combustión|Fra damp til forbrænding
+Two French battleships|Deux cuirassés français|Dos acorazados franceses|To franske slagskibe
+New · Compare French battleships|Nouveau · Comparer les cuirassés français|Nuevo · Comparar acorazados franceses|Nyt · Sammenlign franske slagskibe
+My collections|Mes collections|Mis colecciones|Mine samlinger
+Carry on where you stopped|Reprendre où vous en étiez|Sigue donde lo dejaste|Fortsæt, hvor du slap
+events and journeys|événements et voyages|acontecimientos y viajes|begivenheder og rejser
+animated battles|batailles animées|batallas animadas|animerede slag
+ships, vehicles and armies|navires, véhicules et armées|barcos, vehículos y ejércitos|skibe, køretøjer og hære
+museums|musées|museos|museer
+castles and palaces in 3D|châteaux et palais en 3D|castillos y palacios en 3D|borge og slotte i 3D
+plans of cities and buildings|plans de villes et d’édifices|planos de ciudades y edificios|planer over byer og bygninger
+people in family trees|personnes dans les arbres généalogiques|personas en árboles genealógicos|personer i stamtræer
+on one timeline|sur une même frise|en una sola línea del tiempo|på én tidslinje
+BCE|av. J.-C.|a. C.|f.Kr.
+BC|av. J.-C.|a. C.|f.Kr.
+CE|apr. J.-C.|d. C.|e.Kr.
+c.|vers|c.|ca.
+after|après|después de|efter
+to today|à aujourd’hui|hasta hoy|til i dag
+# Themes of the history globe
+Battles, politics, nature, inventions, people and culture on a globe with a timeline.|Batailles, politique, nature, inventions, personnes et culture sur un globe avec une frise chronologique.|Batallas, política, naturaleza, inventos, personas y cultura en un globo con línea del tiempo.|Slag, politik, natur, opfindelser, mennesker og kultur på en globus med tidslinje.
+All regions|Toutes les régions|Todas las regiones|Alle regioner
+Europe|Europe|Europa|Europa
+Mediterranean|Méditerranée|Mediterráneo|Middelhavet
+Antiquity|Antiquité|Antigüedad|Oldtiden
+Mesopotamia|Mésopotamie|Mesopotamia|Mesopotamien
+Egypt|Égypte|Egipto|Egypten
+Minoan world|Monde minoen|Mundo minoico|Den minoiske verden
+Hittite Empire|Empire hittite|Imperio hitita|Hittitterriget
+Phoenicians, Greeks, Carthage|Phéniciens, Grecs, Carthage|Fenicios, griegos, Cartago|Fønikere, grækere, Karthago
+Greek world|Monde grec|Mundo griego|Den græske verden
+Persia and Alexander|La Perse et Alexandre|Persia y Alejandro|Persien og Alexander
+Peloponnesian War|Guerre du Péloponnèse|Guerra del Peloponeso|Den Peloponnesiske Krig
+Seleucid Empire|Empire séleucide|Imperio seléucida|Seleukideriget
+China|Chine|China|Kina
+Great Wall of China|Grande Muraille de Chine|Gran Muralla china|Den Kinesiske Mur
+Roman world|Monde romain|Mundo romano|Den romerske verden
+Maya|Mayas|Mayas|Mayaer
+Migration period|Grandes Invasions|Época de las invasiones bárbaras|Folkevandringstiden
+Struggle for Rome · Gothic War|La lutte pour Rome · Guerre des Goths|La lucha por Roma · Guerra gótica|Kampen om Rom · Goterkrigen
+Middle Ages|Moyen Âge|Edad Media|Middelalderen
+Byzantine Empire|Empire byzantin|Imperio bizantino|Det Byzantinske Rige
+Islam and the Caliphates|L’islam et les califats|El islam y los califatos|Islam og kalifaterne
+Viking Age|Âge des Vikings|Era vikinga|Vikingetiden
+Normandy|Normandie|Normandía|Normandiet
+Norman Sicily|Sicile normande|Sicilia normanda|Det normanniske Sicilien
+Crusades|Croisades|Cruzadas|Korstogene
+Knights Templar|Templiers|Templarios|Tempelridderne
+Mongols, Timur & Silk Road|Mongols, Tamerlan et route de la soie|Mongoles, Tamerlán y Ruta de la Seda|Mongolerne, Timur og Silkevejen
+Hundred Years’ War|Guerre de Cent Ans|Guerra de los Cien Años|Hundredårskrigen
+Hanseatic League|Ligue hanséatique|Liga Hanseática|Hansestæderne
+Medieval Europe|Europe médiévale|Europa medieval|Middelalderens Europa
+Wars of the Roses|Guerre des Deux-Roses|Guerra de las Dos Rosas|Rosekrigene
+Republic of Venice|République de Venise|República de Venecia|Republikken Venedig
+Aztecs|Aztèques|Aztecas|Aztekerne
+Inca|Incas|Incas|Inkaerne
+Shoguns of Japan|Shoguns du Japon|Sogunes de Japón|Japans shoguner
+1500 to 1789|1500 à 1789|1500 a 1789|1500 til 1789
+Habsburg Empire|Empire des Habsbourg|Imperio de los Habsburgo|Habsburgerriget
+European colonies|Colonies européennes|Colonias europeas|Europæiske kolonier
+Ottoman Empire|Empire ottoman|Imperio otomano|Det Osmanniske Rige
+Spanish, Portuguese and Dutch expansion|Expansion espagnole, portugaise et néerlandaise|Expansión española, portuguesa y neerlandesa|Spansk, portugisisk og nederlandsk ekspansion
+Peasants’ War|Guerre des Paysans|Guerra de los campesinos|Bondekrigen
+East India Company|Compagnie des Indes orientales|Compañía de las Indias Orientales|Det Ostindiske Kompagni
+British expansion overseas|Expansion britannique outre-mer|Expansión británica en ultramar|Britisk ekspansion oversøisk
+Thirty Years’ War|Guerre de Trente Ans|Guerra de los Treinta Años|Trediveårskrigen
+British Civil Wars|Guerres civiles britanniques|Guerras civiles británicas|De britiske borgerkrige
+France under Louis XIV|La France sous Louis XIV|Francia bajo Luis XIV|Frankrig under Ludvig 14.
+Danish–Swedish wars, Gøngehøvdingen|Guerres dano-suédoises, Gøngehøvdingen|Guerras dano-suecas, Gøngehøvdingen|Svenskekrigene, Gøngehøvdingen
+Great Northern War|Grande guerre du Nord|Gran Guerra del Norte|Store Nordiske Krig
+Pirates of the Caribbean|Pirates des Caraïbes|Piratas del Caribe|Caribiens pirater
+Prussia|Prusse|Prusia|Preussen
+Seven Years’ War|Guerre de Sept Ans|Guerra de los Siete Años|Syvårskrigen
+American War of Independence|Guerre d’indépendance américaine|Guerra de Independencia de Estados Unidos|Den Amerikanske Uafhængighedskrig
+Since 1789|Depuis 1789|Desde 1789|Siden 1789
+French Revolution|Révolution française|Revolución francesa|Den Franske Revolution
+South American independence|Indépendances sud-américaines|Independencia de Sudamérica|Sydamerikas uafhængighed
+Napoleonic Europe|Europe napoléonienne|Europa napoleónica|Napoleonstidens Europa
+American Civil War|Guerre de Sécession|Guerra de Secesión|Den Amerikanske Borgerkrig
+U-boats 1914–1945|Sous-marins allemands 1914–1945|Submarinos alemanes 1914–1945|Tyske ubåde 1914–1945
+First World War|Première Guerre mondiale|Primera Guerra Mundial|Første Verdenskrig
+Modern Middle East|Moyen-Orient moderne|Oriente Próximo moderno|Det moderne Mellemøsten
+Great Depression, 1929|Grande Dépression, 1929|Gran Depresión, 1929|Den Store Depression, 1929
+National Socialism and Communism|National-socialisme et communisme|Nacionalsocialismo y comunismo|Nationalsocialisme og kommunisme
+Second World War|Seconde Guerre mondiale|Segunda Guerra Mundial|Anden Verdenskrig
+Bombing of Germany|Bombardement de l’Allemagne|Bombardeo de Alemania|Bombningen af Tyskland
+Cold War|Guerre froide|Guerra Fría|Den Kolde Krig
+Vietnam War|Guerre du Viêt Nam|Guerra de Vietnam|Vietnamkrigen
+Countries and peoples|Pays et peuples|Países y pueblos|Lande og folk
+Malta|Malte|Malta|Malta
+Africa|Afrique|África|Afrika
+Persian empires|Empires perses|Imperios persas|De persiske riger
+India|Inde|India|Indien
+Germany and the Holy Roman Empire|L’Allemagne et le Saint-Empire|Alemania y el Sacro Imperio|Tyskland og Det Tysk-Romerske Rige
+Denmark|Danemark|Dinamarca|Danmark
+French history|Histoire de France|Historia de Francia|Frankrigs historie
+Norse Iceland and Greenland|Islande et Groenland scandinaves|Islandia y Groenlandia nórdicas|Nordboernes Island og Grønland
+Khmer Empire and Thailand|Empire khmer et Thaïlande|Imperio jemer y Tailandia|Khmerriget og Thailand
+Britain and Scotland|Grande-Bretagne et Écosse|Gran Bretaña y Escocia|Storbritannien og Skotland
+Easter Island (Rapa Nui)|Île de Pâques (Rapa Nui)|Isla de Pascua (Rapa Nui)|Påskeøen (Rapa Nui)
+Korea|Corée|Corea|Korea
+Switzerland|Suisse|Suiza|Schweiz
+Russian Empire|Empire russe|Imperio ruso|Det Russiske Kejserrige
+Japan|Japon|Japón|Japan
+Netherlands|Pays-Bas|Países Bajos|Nederlandene
+Native peoples of North America|Peuples autochtones d’Amérique du Nord|Pueblos indígenas de Norteamérica|Nordamerikas oprindelige folk
+Danish and Brandenburg colonies|Colonies danoises et brandebourgeoises|Colonias danesas y brandeburguesas|Danske og brandenburgske kolonier
+Tahiti and the Society Islands|Tahiti et les îles de la Société|Tahití y las islas de la Sociedad|Tahiti og Selskabsøerne
+Hawaii|Hawaï|Hawái|Hawaii
+History of the USA|Histoire des États-Unis|Historia de Estados Unidos|USA’s historie
+St Helena|Sainte-Hélène|Santa Elena|Sankt Helena
+Canada|Canada|Canadá|Canada
+Arctic|Arctique|Ártico|Arktis
+History of Australia|Histoire de l’Australie|Historia de Australia|Australiens historie
+Antarctica|Antarctique|Antártida|Antarktis
+Modern China|Chine moderne|China moderna|Det moderne Kina
+Culture and faith|Culture et foi|Cultura y fe|Kultur og tro
+Megalithic sites|Sites mégalithiques|Sitios megalíticos|Megalitanlæg
+Archaeological sites|Sites archéologiques|Yacimientos arqueológicos|Arkæologiske fundsteder
+Greek and Roman historians|Historiens grecs et romains|Historiadores griegos y romanos|Græske og romerske historikere
+Establishing of Christianity|L’essor du christianisme|La expansión del cristianismo|Kristendommens udbredelse
+Norse sagas|Sagas nordiques|Sagas nórdicas|Nordiske sagaer
+Christian monastic orders|Ordres monastiques chrétiens|Órdenes monásticas cristianas|Kristne klosterordener
+Gothic cathedrals|Cathédrales gothiques|Catedrales góticas|Gotiske katedraler
+Castles and palaces|Châteaux et palais|Castillos y palacios|Borge og slotte
+Renaissance|Renaissance|Renacimiento|Renæssancen
+Leonardo da Vinci and his time|Léonard de Vinci et son temps|Leonardo da Vinci y su época|Leonardo da Vinci og hans tid
+Reformation|Réforme|Reforma|Reformationen
+Culture and art|Culture et art|Cultura y arte|Kultur og kunst
+The Enlightenment|Les Lumières|La Ilustración|Oplysningstiden
+Goethe, Schiller and their circle|Goethe, Schiller et leur cercle|Goethe, Schiller y su círculo|Goethe, Schiller og deres kreds
+Science and technology|Science et technique|Ciencia y técnica|Videnskab og teknik
+Technology of the civilisations|Les techniques des civilisations|La técnica de las civilizaciones|Civilisationernes teknik
+Inventions|Inventions|Inventos|Opfindelser
+Science and discoveries|Science et découvertes|Ciencia y descubrimientos|Videnskab og opdagelser
+Steam engine|Machine à vapeur|Máquina de vapor|Dampmaskinen
+German inventors|Inventeurs allemands|Inventores alemanes|Tyske opfindere
+World’s fairs|Expositions universelles|Exposiciones universales|Verdensudstillinger
+Diesel engine|Moteur Diesel|Motor diésel|Dieselmotoren
+Zeppelins and airships|Zeppelins et dirigeables|Zepelines y dirigibles|Zeppelinere og luftskibe
+Early aviation|Débuts de l’aviation|Los inicios de la aviación|Flyvningens begyndelse
+Rockets and space flight|Fusées et vols spatiaux|Cohetes y vuelos espaciales|Raketter og rumfart
+Moon missions and first satellites|Missions lunaires et premiers satellites|Misiones lunares y primeros satélites|Månemissioner og de første satellitter
+Seafaring|Navigation|Navegación|Søfart
+Ancient shipwrecks|Épaves antiques|Pecios antiguos|Antikke skibsvrag
+Naval battles|Batailles navales|Batallas navales|Søslag
+Finding the longitude|La quête de la longitude|En busca de la longitud|Jagten på længdegraden
+World trade|Commerce mondial|Comercio mundial|Verdenshandel
+Famous ocean liners|Paquebots célèbres|Transatlánticos famosos|Berømte oceandampere
+Europe on old maps|L’Europe sur les cartes anciennes|Europa en mapas antiguos|Europa på gamle kort
+# Expeditions
+Voyages by sea, river, land, ice and air. Follow a journey stop by stop or compare several.|Voyages par mer, fleuve, terre, glace et air. Suivez un voyage étape par étape ou comparez-en plusieurs.|Viajes por mar, río, tierra, hielo y aire. Sigue un viaje etapa a etapa o compara varios.|Rejser til havs, ad floder, over land, is og gennem luften. Følg en rejse stop for stop, eller sammenlign flere.
+All expeditions|Toutes les expéditions|Todas las expediciones|Alle ekspeditioner
+Antiquity to 1433|De l’Antiquité à 1433|De la Antigüedad a 1433|Oldtiden til 1433
+Harkhuf|Hirkhouf|Herjuf|Harkhuf
+Voyage to Punt|Voyage au pays de Pount|Viaje al país de Punt|Rejsen til Punt
+Phoenicians around Africa|Les Phéniciens autour de l’Afrique|Los fenicios alrededor de África|Fønikere rundt om Afrika
+Scylax|Scylax|Escílax|Skylax
+Hanno|Hannon|Hannón|Hanno
+Pytheas|Pythéas|Piteas|Pytheas
+Nearchus|Néarque|Nearco|Nearchos
+Ibn Fadlan|Ibn Fadlân|Ibn Fadlán|Ibn Fadlan
+William of Rubruck|Guillaume de Rubrouck|Guillermo de Rubruck|Vilhelm af Rubruk
+John of Marignolli|Jean de Marignolli|Juan de Marignolli|Johannes de Marignolli
+Ibn Battuta to China|Ibn Battûta vers la Chine|Ibn Battuta hacia China|Ibn Battuta til Kina
+Ibn Battuta|Ibn Battûta|Ibn Battuta|Ibn Battuta
+Romans|Romains|Romanos|Romerne
+Polybius|Polybe|Polibio|Polybios
+Caesar to Britain|César en Bretagne|César en Britania|Cæsar til Britannien
+Aelius Gallus to Arabia|Aelius Gallus en Arabie|Elio Galo en Arabia|Aelius Gallus til Arabien
+Balbus in the Sahara|Balbus au Sahara|Balbo en el Sahara|Balbus i Sahara
+To the Canary Islands|Vers les îles Canaries|A las islas Canarias|Til De Kanariske Øer
+To the land of the Cimbri|Au pays des Cimbres|Al país de los cimbros|Til kimbrernes land
+Suetonius Paulinus|Suetonius Paulinus|Suetonio Paulino|Suetonius Paulinus
+To the pepper coast|Vers la côte du poivre|A la costa de la pimienta|Til peberkysten
+The amber road|La route de l’ambre|La ruta del ámbar|Ravvejen
+Nero’s men on the Nile|Les hommes de Néron sur le Nil|Los hombres de Nerón en el Nilo|Neros mænd på Nilen
+Around Britain|Autour de la Bretagne|Alrededor de Britania|Rundt om Britannien
+To the land of silk|Au pays de la soie|Al país de la seda|Til silkens land
+Vikings|Vikings|Vikingos|Vikinger
+To Iceland|Vers l’Islande|A Islandia|Til Island
+The Volga route|La route de la Volga|La ruta del Volga|Volgavejen
+Up the Seine to Paris|Par la Seine jusqu’à Paris|Por el Sena hasta París|Op ad Seinen til Paris
+Into the Mediterranean|En Méditerranée|Hacia el Mediterráneo|Ind i Middelhavet
+The Great Army|La Grande Armée viking|El Gran Ejército vikingo|Den Store Hær
+To Constantinople|Vers Constantinople|A Constantinopla|Til Konstantinopel
+Erik the Red|Erik le Rouge|Erik el Rojo|Erik den Røde
+Leif Erikson|Leif Erikson|Leif Erikson|Leif den Lykkelige
+Settling Vinland|La colonisation du Vinland|La colonización de Vinlandia|Bosættelsen i Vinland
+Cnut the Great|Knut le Grand|Canuto el Grande|Knud den Store
+Ingvar the Far-Travelled|Ingvar le Voyageur|Ingvar el Viajero|Ingvar den Vidfarne
+Harald Hardrada|Harald Hardrada|Harald Hardrada|Harald Hårderåde
+Age of Discovery|Grandes Découvertes|Era de los descubrimientos|Opdagelsernes tid
+Bartolomeu Dias|Bartolomeu Dias|Bartolomé Díaz|Bartolomeu Dias
+Christopher Columbus|Christophe Colomb|Cristóbal Colón|Christoffer Columbus
+John Cabot|Jean Cabot|Juan Caboto|John Cabot
+Vasco da Gama|Vasco de Gama|Vasco da Gama|Vasco da Gama
+Amerigo Vespucci|Amerigo Vespucci|Américo Vespucio|Amerigo Vespucci
+Ferdinand Magellan|Fernand de Magellan|Fernando de Magallanes|Ferdinand Magellan
+Francisco Pizarro|François Pizarre|Francisco Pizarro|Francisco Pizarro
+Francis Xavier|François Xavier|Francisco Javier|Frans Xavier
+Yermak|Iermak|Yermak|Jermak
+Tenshō embassy|Ambassade Tenshō|Embajada Tenshō|Tenshō-gesandtskabet
+Vitus Bering|Vitus Béring|Vitus Bering|Vitus Bering
+Science|Sciences|Ciencia|Videnskab
+Carl Linnaeus|Carl von Linné|Carlos Linneo|Carl von Linné
+Cook’s first voyage|Premier voyage de Cook|Primer viaje de Cook|Cooks første rejse
+Cook and the Forsters|Cook et les Forster|Cook y los Forster|Cook og Forster
+Cook’s third voyage|Troisième voyage de Cook|Tercer viaje de Cook|Cooks tredje rejse
+Mutiny on the Bounty|Les révoltés du Bounty|El motín de la Bounty|Mytteriet på Bounty
+Humboldt in Russia|Humboldt en Russie|Humboldt en Rusia|Humboldt i Rusland
+Across continents|À travers les continents|A través de los continentes|Tværs over kontinenter
+Sacagawea, Lewis and Clark|Sacagawea, Lewis et Clark|Sacagawea, Lewis y Clark|Sacagawea, Lewis og Clark
+Stephens and Catherwood|Stephens et Catherwood|Stephens y Catherwood|Stephens og Catherwood
+Burke and Wills|Burke et Wills|Burke y Wills|Burke og Wills
+Stanley finds Livingstone|Stanley retrouve Livingstone|Stanley encuentra a Livingstone|Stanley finder Livingstone
+Marchand to Fashoda|Marchand à Fachoda|Marchand a Fachoda|Marchand til Fashoda
+Mount Everest|Mont Everest|Monte Everest|Mount Everest
+Arctic and Antarctic|Arctique et Antarctique|Ártico y Antártida|Arktis og Antarktis
+Nansen across Greenland|Nansen à travers le Groenland|Nansen a través de Groenlandia|Nansen over Grønland
+Nansen’s Fram|Le Fram de Nansen|El Fram de Nansen|Nansens Fram
+Amundsen’s Northwest Passage|Amundsen et le passage du Nord-Ouest|Amundsen y el paso del Noroeste|Amundsens Nordvestpassage
+Amundsen at the South Pole|Amundsen au pôle Sud|Amundsen en el polo sur|Amundsen på Sydpolen
+Airship Norge|Le dirigeable Norge|El dirigible Norge|Luftskibet Norge
+Transglobe Expedition|Expédition Transglobe|Expedición Transglobe|Transglobe-ekspeditionen
+By air, sail and wheel|Par air, à la voile et à roues|Por aire, a vela y sobre ruedas|Med fly, sejl og hjul
+By bicycle|À bicyclette|En bicicleta|På cykel
+Alcock and Brown|Alcock et Brown|Alcock y Brown|Alcock og Brown
+Yuri Gagarin|Youri Gagarine|Yuri Gagarin|Jurij Gagarin
+By balloon|En ballon|En globo|I ballon
+By Zeppelin|En zeppelin|En zepelín|Med zeppeliner
+L 59 to Africa|Le L 59 vers l’Afrique|El L 59 a África|L 59 til Afrika
+LZ 126 to America|Le LZ 126 vers l’Amérique|El LZ 126 a América|LZ 126 til Amerika
+First guests to New York|Premiers passagers pour New York|Primeros pasajeros a Nueva York|De første gæster til New York
+To the Orient|Vers l’Orient|A Oriente|Til Orienten
+To the Arctic|Vers l’Arctique|Al Ártico|Til Arktis
+# Cards of the start page
+{} battles as table models, each animated phase by phase on old plans, real terrain and the open sea.|{} batailles en maquettes sur table, chacune animée phase par phase sur des plans anciens, le relief réel et en pleine mer.|{} batallas como maquetas de mesa, cada una animada fase a fase sobre planos antiguos, el relieve real y mar abierto.|{} slag som bordmodeller, hvert animeret fase for fase på gamle planer, i virkeligt terræn og på åbent hav.
+Museum of battles|Musée des batailles|Museo de las batallas|Museet for slag
+All battles|Toutes les batailles|Todas las batallas|Alle slag
+Before 1500|Avant 1500|Antes de 1500|Før 1500
+Napoleon on land|Napoléon sur terre|Napoleón en tierra|Napoleon til lands
+At sea 1790–1815|En mer 1790–1815|En el mar 1790–1815|Til havs 1790–1815
+World Wars|Guerres mondiales|Guerras mundiales|Verdenskrigene
+Who ruled Europe from 324 to today, with parents, marriages and children.|Qui a régné sur l’Europe de 324 à aujourd’hui, avec parents, mariages et enfants.|Quién gobernó Europa desde 324 hasta hoy, con padres, matrimonios e hijos.|Hvem der regerede Europa fra 324 til i dag, med forældre, ægteskaber og børn.
+England|Angleterre|Inglaterra|England
+France|France|Francia|Frankrig
+Empire and Germany|Empire et Allemagne|Imperio y Alemania|Riget og Tyskland
+Russia|Russie|Rusia|Rusland
+Kant, Lessing, Voltaire and 76 others: where they lived, met and quarrelled.|Kant, Lessing, Voltaire et 76 autres : où ils vécurent, se rencontrèrent et se querellèrent.|Kant, Lessing, Voltaire y otros 76: dónde vivieron, se encontraron y discutieron.|Kant, Lessing, Voltaire og 76 andre: hvor de boede, mødtes og skændtes.
+Museum: eleven halls and 48 journeys|Musée : onze salles et 48 voyages|Museo: once salas y 48 viajes|Museum: elleve sale og 48 rejser
+Voltaire and the king|Voltaire et le roi|Voltaire y el rey|Voltaire og kongen
+Encyclopédie and salons|Encyclopédie et salons|La Enciclopedia y los salones|Encyklopædi og saloner
+Reform and revolt|Réforme et révolte|Reforma y revuelta|Reform og oprør
+What is Enlightenment?|Qu’est-ce que les Lumières ?|¿Qué es la Ilustración?|Hvad er oplysning?
+Composers and musicians with portraits, main works and music to hear.|Compositeurs et musiciens avec portraits, œuvres majeures et musique à écouter.|Compositores y músicos con retratos, obras principales y música para escuchar.|Komponister og musikere med portrætter, hovedværker og musik at lytte til.
+All musicians|Tous les musiciens|Todos los músicos|Alle musikere
+Who met whom, where and when: poets, thinkers and scholars, with their stories.|Qui a rencontré qui, où et quand : poètes, penseurs et savants, avec leurs histoires.|Quién conoció a quién, dónde y cuándo: poetas, pensadores y eruditos, con sus historias.|Hvem mødte hvem, hvor og hvornår: digtere, tænkere og lærde med deres historier.
+Schiller’s room in the museum|La chambre de Schiller au musée|La sala de Schiller en el museo|Schillers stue i museet
+The circle year by year|Le cercle année par année|El círculo año a año|Kredsen år for år
+The court of the Muses|La cour des Muses|La corte de las Musas|Musernes hof
+Goethe finds Schiller|Goethe trouve Schiller|Goethe encuentra a Schiller|Goethe finder Schiller
+Romantics in Jena|Les romantiques à Iéna|Los románticos en Jena|Romantikerne i Jena
+Visitors for old Goethe|Des visiteurs chez le vieux Goethe|Visitas al viejo Goethe|Gæster hos den gamle Goethe
+Social Spaces and Structures|Espaces et structures sociales|Espacios y estructuras sociales|Sociale rum og strukturer
+Research · PhD project|Recherche · Projet de thèse|Investigación · Proyecto de doctorado|Forskning · Ph.d.-projekt
+How did social hierarchy become established in the Neolithic?|Comment la hiérarchie sociale s’est-elle établie au Néolithique ?|¿Cómo se estableció la jerarquía social en el Neolítico?|Hvordan blev det sociale hierarki etableret i yngre stenalder?
+The dissertation follows social differences between 4000 and 1701 BCE. Dated sites and test questions examine it with open data.|La thèse suit les différences sociales entre 4000 et 1701 av. J.-C. Des sites datés et des questions de vérification les examinent à l’aide de données ouvertes.|La tesis sigue las diferencias sociales entre 4000 y 1701 a. C. Yacimientos datados y preguntas de contraste las examinan con datos abiertos.|Afhandlingen følger sociale forskelle mellem 4000 og 1701 f.Kr. Daterede fundsteder og testspørgsmål undersøger dem med åbne data.
+Questions and findings|Questions et résultats|Preguntas y resultados|Spørgsmål og resultater
+Map of dated sites|Carte des sites datés|Mapa de yacimientos datados|Kort over daterede fundsteder
+Heat map of all known sites in Denmark|Carte de densité de tous les sites connus au Danemark|Mapa de densidad de todos los yacimientos conocidos de Dinamarca|Varmekort over alle kendte fundsteder i Danmark
+Zealand|Seeland|Selandia|Sjælland
+History near you|L’histoire près de chez vous|La historia cerca de ti|Historien nær dig
+Castles, battlefields and old stones around the place where you stand|Châteaux, champs de bataille et vieilles pierres autour de l’endroit où vous êtes|Castillos, campos de batalla y piedras antiguas alrededor de donde estás|Borge, slagmarker og gamle sten omkring det sted, hvor du står
+Castles, battlefields and old stones around the place where you stand, on a map and in a list.|Châteaux, champs de bataille et vieilles pierres autour de l’endroit où vous êtes, sur une carte et dans une liste.|Castillos, campos de batalla y piedras antiguas alrededor de donde estás, en un mapa y en una lista.|Borge, slagmarker og gamle sten omkring det sted, hvor du står, på et kort og i en liste.
+Fly to the Moon|Vers la Lune|Volar a la Luna|Flyv til Månen
+The places where people and machines landed on the Moon, and the flights there in 3D. With the first satellites and the Mercury programme.|Les lieux où des hommes et des machines se sont posés sur la Lune, et les vols en 3D. Avec les premiers satellites et le programme Mercury.|Los lugares donde personas y máquinas se posaron en la Luna, y los vuelos en 3D. Con los primeros satélites y el programa Mercury.|Stederne, hvor mennesker og maskiner landede på Månen, og flyvningerne dertil i 3D. Med de første satellitter og Mercury-programmet.
+Open the Moon|Ouvrir la Lune|Abrir la Luna|Åbn Månen
+More on the Moon|Plus sur la Lune|Más sobre la Luna|Mere om Månen
+All journeys|Tous les voyages|Todos los viajes|Alle rejser
+First satellites and Mercury|Premiers satellites et Mercury|Primeros satélites y Mercury|De første satellitter og Mercury
+Flights|Vols|Vuelos|Flyvninger
+The Graf Zeppelin over the Dead Sea, 1929|Le Graf Zeppelin au-dessus de la mer Morte, 1929|El Graf Zeppelin sobre el mar Muerto, 1929|Graf Zeppelin over Det Døde Hav, 1929
+Zeppelin flyovers|Survols en zeppelin|Vuelos en zepelín|Zeppelinflyvninger
+Fly along on {} great journeys over mountains, seas and cities, by day and night. With {} airships as models to turn and to look into and the lives of the people behind them.|Embarquez pour {} grands voyages au-dessus des montagnes, des mers et des villes, de jour et de nuit. Avec {} dirigeables en maquettes à tourner et à ouvrir, et la vie des hommes et des femmes qui les firent voler.|Acompaña {} grandes viajes sobre montañas, mares y ciudades, de día y de noche. Con {} dirigibles como maquetas para girar y ver por dentro, y las vidas de quienes los hicieron volar.|Flyv med på {} store rejser over bjerge, have og byer, dag og nat. Med {} luftskibe som modeller, du kan dreje og se ind i, og historien om menneskene bag dem.
+All flights|Tous les vols|Todos los vuelos|Alle flyvninger
+More on the Zeppelins|Plus sur les zeppelins|Más sobre los zepelines|Mere om zeppelinerne
+Airships|Dirigeables|Dirigibles|Luftskibe
+People|Personnes|Personas|Personer
+Map and events|Carte et événements|Mapa y acontecimientos|Kort og begivenheder
+Around the world|Autour du monde|Alrededor del mundo|Jorden rundt
+Over the Dead Sea|Au-dessus de la mer Morte|Sobre el mar Muerto|Over Det Døde Hav
+Last of the Hindenburg|La fin du Hindenburg|El final del Hindenburg|Hindenburgs endeligt
+The first ascent|La première ascension|El primer ascenso|Den første opstigning
+A night over London|Une nuit au-dessus de Londres|Una noche sobre Londres|En nat over London
+First guests to America|Premiers passagers pour l’Amérique|Primeros pasajeros a América|De første gæster til Amerika
+To Brazil|Vers le Brésil|A Brasil|Til Brasilien
+Along the Rhine|Le long du Rhin|A lo largo del Rin|Langs Rhinen
+To Vienna|Vers Vienne|A Viena|Til Wien
+First raid on Britain|Premier raid sur la Grande-Bretagne|Primer ataque a Gran Bretaña|Det første angreb på Storbritannien
+First over London|Premier au-dessus de Londres|El primero sobre Londres|Den første over London
+The last raid|Le dernier raid|El último ataque|Det sidste angreb
+First to America|Première traversée vers l’Amérique|El primero en llegar a América|Den første til Amerika
+Over the North Pole|Au-dessus du pôle Nord|Sobre el polo norte|Over Nordpolen
+Daily to Berlin|Chaque jour à Berlin|A Berlín cada día|Dagligt til Berlin
+LZ 126 to New York|Le LZ 126 vers New York|El LZ 126 a Nueva York|LZ 126 til New York
+To Chicago|Vers Chicago|A Chicago|Til Chicago
+Listening for radar|À l’écoute des radars|A la escucha del radar|På lyt efter radar
+To one scale, from 1838 to 2004|À la même échelle, de 1838 à 2004|A la misma escala, de 1838 a 2004|I samme målestok, fra 1838 til 2004
+From the first steamers of 1838 to the Queen Mary 2: their lines, ports and wrecks on the map, and {} ships as models to turn.|Des premiers vapeurs de 1838 au Queen Mary 2 : leurs lignes, leurs ports et leurs épaves sur la carte, et {} navires en maquettes à tourner.|De los primeros vapores de 1838 al Queen Mary 2: sus líneas, puertos y pecios en el mapa, y {} barcos como maquetas para girar.|Fra de første dampere i 1838 til Queen Mary 2: deres ruter, havne og vrag på kortet og {} skibe som modeller, du kan dreje.
+Open the map|Ouvrir la carte|Abrir el mapa|Åbn kortet
+More on the liners|Plus sur les paquebots|Más sobre los transatlánticos|Mere om oceandamperne
+All models|Toutes les maquettes|Todas las maquetas|Alle modeller
+Liners|Paquebots|Transatlánticos|Oceandampere
+To one scale, from Lilienthal’s glider to the clippers|À la même échelle, du planeur de Lilienthal aux clippers|A la misma escala, del planeador de Lilienthal a los clippers|I samme målestok, fra Lilienthals svæveplan til clipperne
+From the first gliding flights to armchairs over the ocean in 1939: 36 aircraft as models to turn, pioneers such as Lindbergh and Amelia Earhart, 35 makers and airlines, and their flights on the map.|Des premiers vols planés aux fauteuils au-dessus de l’océan en 1939 : 36 avions en maquettes à tourner, des pionniers comme Lindbergh et Amelia Earhart, 35 constructeurs et compagnies, et leurs vols sur la carte.|De los primeros vuelos en planeador a los sillones sobre el océano en 1939: 36 aviones como maquetas para girar, pioneros como Lindbergh y Amelia Earhart, 35 fabricantes y aerolíneas, y sus vuelos en el mapa.|Fra de første svæveflyvninger til lænestole over oceanet i 1939: 36 fly som modeller, du kan dreje, pionerer som Lindbergh og Amelia Earhart, 35 producenter og flyselskaber og deres flyvninger på kortet.
+More on early aviation|Plus sur les débuts de l’aviation|Más sobre los inicios de la aviación|Mere om flyvningens begyndelse
+All aircraft|Tous les avions|Todos los aviones|Alle fly
+Pioneers|Pionniers|Pioneros|Pionerer
+Airlines|Compagnies aériennes|Aerolíneas|Flyselskaber
+Makers|Constructeurs|Fabricantes|Producenter
+The first airline|La première compagnie aérienne|La primera aerolínea|Det første flyselskab
+Aircraft|Avions|Aviones|Fly
+Lilienthal glider|Planeur de Lilienthal|Planeador de Lilienthal|Lilienthals svæveplan
+A broadside of the Victory|Une bordée du Victory|Una andanada del Victory|En bredside fra Victory
+Fire the guns|Feu !|¡Fuego!|Affyr kanonerne
+Turn a model and press Fire: a broadside rolls from bow to stern, turrets swing round, barrels run back and rockets leave their rails, with flash, smoke and thunder.|Tournez une maquette et appuyez sur Feu : une bordée roule de la proue à la poupe, les tourelles pivotent, les canons reculent et les roquettes quittent leurs rails, avec éclairs, fumée et tonnerre.|Gira una maqueta y pulsa Fuego: una andanada recorre el barco de proa a popa, las torres giran, los cañones retroceden y los cohetes dejan sus raíles, con fogonazos, humo y estruendo.|Drej en model, og tryk på Fyr: en bredside ruller fra for til agter, tårne svinger rundt, kanonrør løber tilbage, og raketter forlader deres skinner med glimt, røg og torden.
+Fire a broadside|Tirer une bordée|Disparar una andanada|Affyr en bredside
+More guns|Autres canons|Más cañones|Flere kanoner
+All cannons|Tous les canons|Todos los cañones|Alle kanoner
+All tanks|Tous les chars|Todos los tanques|Alle kampvogne
+Compare sizes|Comparer les tailles|Comparar tamaños|Sammenlign størrelser
+Models that fire|Maquettes qui tirent|Maquetas que disparan|Modeller, der skyder
+BM-13 “Katyusha”|BM-13 « Katioucha »|BM-13 «Katiusha»|BM-13 »Katjusja«
+Tiger I|Tigre I|Tiger I|Tiger I
+12-pounder Napoleon|Canon Napoléon de 12 livres|Cañón Napoleón de 12 libras|12-punds Napoleon
+Big Bertha|Grosse Bertha|Gran Berta|Tykke Bertha
+32-pounder ship gun|Canon de marine de 32 livres|Cañón naval de 32 libras|32-punds skibskanon
+The Bismarck fires at the Hood, 24 May 1941|Le Bismarck tire sur le Hood, 24 mai 1941|El Bismarck dispara contra el Hood, 24 de mayo de 1941|Bismarck skyder på Hood, 24. maj 1941
+Sea battles in 3D|Batailles navales en 3D|Batallas navales en 3D|Søslag i 3D
+The hunt for the Bismarck, from the Denmark Strait and the Swordfish in the gale to the last battle. Sail along in the greatest battles at sea since Salamis, with the thunder of the guns.|La traque du Bismarck, du détroit de Danemark et des Swordfish dans la tempête au dernier combat. Prenez la mer dans les plus grandes batailles navales depuis Salamine, avec le tonnerre des canons.|La caza del Bismarck, desde el estrecho de Dinamarca y los Swordfish en el temporal hasta el último combate. Navega en las mayores batallas navales desde Salamina, con el estruendo de los cañones.|Jagten på Bismarck, fra Danmarksstrædet og Swordfish-flyene i stormen til det sidste slag. Sejl med i de største søslag siden Salamis, med kanonernes torden.
+Follow the hunt in 3D|Suivre la traque en 3D|Seguir la caza en 3D|Følg jagten i 3D
+More sea battles|Autres batailles navales|Más batallas navales|Flere søslag
+The navies compared|Les marines comparées|Las marinas comparadas|Flåderne sammenlignet
+Sea battles|Batailles navales|Batallas navales|Søslag
+Hunt for the Bismarck|La traque du Bismarck|La caza del Bismarck|Jagten på Bismarck
+Salamis|Salamine|Salamina|Salamis
+Lepanto|Lépante|Lepanto|Lepanto
+The Spanish Armada|L’Invincible Armada|La Armada Invencible|Den Spanske Armada
+Hampton Roads (Monitor and Virginia)|Hampton Roads (Monitor et Virginia)|Hampton Roads (Monitor y Virginia)|Hampton Roads (Monitor og Virginia)
+Jutland (Skagerrak)|Jutland (Skagerrak)|Jutlandia (Skagerrak)|Jyllandsslaget (Skagerrak)
+Jutland|Jutland|Jutlandia|Jyllandsslaget
+Leyte Gulf|Golfe de Leyte|Golfo de Leyte|Leytebugten
+On the forecastle of the Bismarck, in front of turret Anton|Sur la plage avant du Bismarck, devant la tourelle Anton|En el castillo de proa del Bismarck, ante la torre Anton|På Bismarcks fordæk, foran tårn Anton
+Aboard the Bismarck|À bord du Bismarck|A bordo del Bismarck|Om bord på Bismarck
+Walk the battleship at sea, from the anchors to the foretop 39 m above the keel. At dawn, by moonlight or in a storm, with a guided tour of 14 stops or wherever you like.|Parcourez le cuirassé en mer, des ancres à la hune avant, 39 m au-dessus de la quille. À l’aube, au clair de lune ou dans la tempête, avec une visite guidée en 14 étapes ou à votre guise.|Recorre el acorazado en el mar, de las anclas a la cofa de proa, 39 m sobre la quilla. Al alba, a la luz de la luna o en plena tormenta, con una visita guiada de 14 paradas o por donde quieras.|Gå rundt på slagskibet til søs, fra ankrene til formærset 39 m over kølen. Ved daggry, i måneskin eller i storm, med en guidet tur på 14 stop eller hvorhen du vil.
+Start the tour|Commencer la visite|Empezar la visita|Start rundturen
+Places aboard|Lieux à bord|Lugares a bordo|Steder om bord
+Catapult and aircraft|Catapulte et hydravions|Catapulta y aviones|Katapult og fly
+The open bridge|La passerelle découverte|El puente abierto|Den åbne bro
+The foretop|La hune avant|La cofa de proa|Formærset
+At the bow|À la proue|En la proa|I stævnen
+USS Arizona, half a year before Pearl Harbor, measured on her own plans|L’USS Arizona, six mois avant Pearl Harbor, d’après ses propres plans|El USS Arizona, medio año antes de Pearl Harbor, medido sobre sus propios planos|USS Arizona, et halvt år før Pearl Harbor, målt på skibets egne tegninger
+Famous ships in full detail|Navires célèbres dans tous leurs détails|Barcos famosos con todo detalle|Berømte skibe i alle detaljer
+{} ships cut open, from the Vasa to the Yorktown: rigging, every deck, cabins and guns, redrawn from original plans. Tap a part to learn what it was for and how sure it is.|{} navires en coupe, du Vasa au Yorktown : gréement, ponts, cabines et canons, redessinés d’après les plans d’origine. Touchez un élément pour savoir à quoi il servait et à quel point c’est établi.|{} barcos en corte, del Vasa al Yorktown: aparejo, todas las cubiertas, camarotes y cañones, redibujados a partir de los planos originales. Toca una parte para saber para qué servía y qué certeza hay.|{} skibe skåret op, fra Vasa til Yorktown: rigning, alle dæk, kahytter og kanoner, tegnet efter de originale planer. Tryk på en del for at se, hvad den blev brugt til, og hvor sikkert det er.
+Open the Arizona|Ouvrir l’Arizona|Abrir el Arizona|Åbn Arizona
+Ships|Navires|Barcos|Skibe
+Monks, nuns and knights|Moines, religieuses et chevaliers|Monjes, monjas y caballeros|Munke, nonner og riddere
+99 Christian orders with their habits, rules and ways of life, each in its own colour and with its houses on the map.|99 ordres chrétiens avec leurs habits, leurs règles et leurs modes de vie, chacun avec sa couleur et ses maisons sur la carte.|99 órdenes cristianas con sus hábitos, reglas y formas de vida, cada una con su color y sus casas en el mapa.|99 kristne ordener med deres dragter, regler og levevis, hver i sin egen farve og med sine huse på kortet.
+Orders|Ordres|Órdenes|Ordener
+Family tree|Arbre généalogique|Árbol genealógico|Stamtræ
+Differences|Différences|Diferencias|Forskelle
+On the map|Sur la carte|En el mapa|På kortet
+Previous picture|Image précédente|Imagen anterior|Forrige billede
+Next picture|Image suivante|Imagen siguiente|Næste billede
+Coptic monks|Moines coptes|Monjes coptos|Koptiske munke
+Orthodox monks|Moines orthodoxes|Monjes ortodoxos|Ortodokse munke
+Benedictines|Bénédictins|Benedictinos|Benediktinere
+Carthusians|Chartreux|Cartujos|Kartheusere
+Cistercians|Cisterciens|Cistercienses|Cisterciensere
+Hospitallers|Hospitaliers|Hospitalarios|Johannitter
+Templars|Templiers|Templarios|Tempelriddere
+Premonstratensians|Prémontrés|Premonstratenses|Præmonstratensere
+Teutonic Order|Ordre Teutonique|Orden Teutónica|Den Tyske Orden
+Franciscans|Franciscains|Franciscanos|Franciskanere
+Carmelites|Carmes|Carmelitas|Karmelitter
+Poor Clares|Clarisses|Clarisas|Clarisser
+Dominicans|Dominicains|Dominicos|Dominikanere
+Jesuits|Jésuites|Jesuitas|Jesuitter
+Daughters of Charity|Filles de la Charité|Hijas de la Caridad|Barmhjertighedens Døtre
+Missionaries of Charity|Missionnaires de la Charité|Misioneras de la Caridad|Missionaries of Charity
+Cities in 3D|Villes en 3D|Ciudades en 3D|Byer i 3D
+Fly over great cities as they once stood, down to the single house, and watch them grow through the years.|Survolez de grandes villes telles qu’elles étaient, jusqu’à la moindre maison, et voyez-les grandir au fil des ans.|Sobrevuela grandes ciudades tal como fueron, hasta la última casa, y mira cómo crecen con los años.|Flyv over store byer, som de engang så ud, ned til det enkelte hus, og se dem vokse gennem årene.
+More on the cities|Plus sur les villes|Más sobre las ciudades|Mere om byerne
+Museum of cities in 3D|Musée des villes en 3D|Museo de ciudades en 3D|Museet for byer i 3D
+Paris|Paris|París|Paris
+Dresden|Dresde|Dresde|Dresden
+Berlin|Berlin|Berlín|Berlin
+Lisbon|Lisbonne|Lisboa|Lissabon
+Munich|Munich|Múnich|München
+Kassel|Cassel|Kassel|Kassel
+Flensburg|Flensbourg|Flensburgo|Flensborg
+Frankfurt|Francfort|Fráncfort|Frankfurt
+Prague|Prague|Praga|Prag
+Jena|Iéna|Jena|Jena
+Rome|Rome|Roma|Rom
+Athens|Athènes|Atenas|Athen
+What’s new|Nouveautés|Novedades|Nyheder
+Walking tours in 3D|Visites à pied en 3D|Paseos en 3D|Gåture i 3D
+Walk through the Titanic, a U-boat, Neuschwanstein and the Forum of Rome, or across the decks of the Bismarck.|Parcourez le Titanic, un sous-marin, Neuschwanstein et le Forum romain, ou les ponts du Bismarck.|Recorre el Titanic, un submarino, Neuschwanstein y el Foro romano, o las cubiertas del Bismarck.|Gå gennem Titanic, en ubåd, Neuschwanstein og Forum Romanum eller hen over Bismarcks dæk.
+The Seven Wonders|Les Sept Merveilles|Las Siete Maravillas|De syv vidundere
+All seven rebuilt in 3D, from the pyramids to the Colossus of Rhodes.|Toutes les sept reconstruites en 3D, des pyramides au Colosse de Rhodes.|Las siete reconstruidas en 3D, de las pirámides al Coloso de Rodas.|Alle syv genskabt i 3D, fra pyramiderne til Kolossen på Rhodos.
+Great churches|Grandes églises|Grandes iglesias|Store kirker
+St Peter’s, Hagia Sophia, Chartres, St Basil’s and many more as models to turn.|Saint-Pierre, Sainte-Sophie, Chartres, Saint-Basile et bien d’autres en maquettes à tourner.|San Pedro, Santa Sofía, Chartres, San Basilio y muchas más como maquetas para girar.|Peterskirken, Hagia Sophia, Chartres, Vasilijkatedralen og mange flere som modeller, du kan dreje.
+Lessons for schools|Leçons pour les écoles|Lecciones para escuelas|Undervisning til skoler
+Ready lessons with worksheets to print, or make your own.|Des leçons prêtes avec fiches à imprimer, ou créez les vôtres.|Lecciones listas con fichas para imprimir, o crea las tuyas.|Færdige forløb med arbejdsark til print, eller lav dine egne.
+New guided stories|Nouveaux récits guidés|Nuevas historias guiadas|Nye guidede fortællinger
+Alexander, Constantinople, Columbus, D-Day and the Moon, now also read aloud.|Alexandre, Constantinople, Colomb, le Débarquement et la Lune, désormais aussi lus à voix haute (en anglais).|Alejandro, Constantinopla, Colón, el Día D y la Luna, ahora también leídos en voz alta (en inglés).|Alexander, Konstantinopel, Columbus, D-dag og Månen, nu også læst højt (på engelsk).
+More trains|Plus de trains|Más trenes|Flere tog
+High-speed trains from Japan to France, built to their published measures.|Des trains à grande vitesse, du Japon à la France, d’après leurs cotes publiées.|Trenes de alta velocidad de Japón a Francia, según sus medidas publicadas.|Højhastighedstog fra Japan til Frankrig, bygget efter deres offentliggjorte mål.
+New castles and palaces|Nouveaux châteaux et palais|Nuevos castillos y palacios|Nye borge og slotte
+From the Wartburg to Schwetzingen and the Berlin Palace, with their events on the timeline.|De la Wartbourg à Schwetzingen et au château de Berlin, avec leurs événements sur la frise.|Del Wartburg a Schwetzingen y el Palacio de Berlín, con sus acontecimientos en la línea del tiempo.|Fra Wartburg til Schwetzingen og Berlins slot, med deres begivenheder på tidslinjen.
+Step inside at eye level. Look around, go where you like, or follow the guided tour from stop to stop.|Entrez à hauteur d’homme. Regardez autour de vous, allez où vous voulez ou suivez la visite guidée d’étape en étape.|Entra a la altura de los ojos. Mira a tu alrededor, ve adonde quieras o sigue la visita guiada de parada en parada.|Træd ind i øjenhøjde. Se dig omkring, gå hvorhen du vil, eller følg den guidede tur fra stop til stop.
+U-boat type VII C|Sous-marin type VII C|Submarino tipo VII C|Ubåd type VII C
+Atlantic, 1941|Atlantique, 1941|Atlántico, 1941|Atlanterhavet, 1941
+North Atlantic, night of 14 April 1912|Atlantique Nord, nuit du 14 avril 1912|Atlántico Norte, noche del 14 de abril de 1912|Nordatlanten, natten til 15. april 1912
+Bavaria, summer of 1886|Bavière, été 1886|Baviera, verano de 1886|Bayern, sommeren 1886
+Forum Romanum|Forum romain|Foro romano|Forum Romanum
+Rome, around 320|Rome, vers 320|Roma, hacia 320|Rom, omkring 320
+Battleship Bismarck|Cuirassé Bismarck|Acorazado Bismarck|Slagskibet Bismarck
+Denmark Strait, May 1941|Détroit de Danemark, mai 1941|Estrecho de Dinamarca, mayo de 1941|Danmarksstrædet, maj 1941
+Guided stories|Récits guidés|Historias guiadas|Guidede fortællinger
+Sit back and be led through maps, battles, ships and cities. Stop wherever you like, look around and go on.|Installez-vous et laissez-vous guider à travers cartes, batailles, navires et villes. Arrêtez-vous où vous voulez, regardez, puis continuez.|Ponte cómodo y déjate llevar por mapas, batallas, barcos y ciudades. Detente donde quieras, mira a tu alrededor y sigue.|Læn dig tilbage, og lad dig føre gennem kort, slag, skibe og byer. Stop, hvor du vil, se dig omkring, og gå videre.
+From Caesar to Augustus|De César à Auguste|De César a Augusto|Fra Cæsar til Augustus
+{} minutes · {} steps|{} minutes · {} étapes|{} minutos · {} pasos|{} minutter · {} trin
+The hunt for the Bismarck|La traque du Bismarck|La caza del Bismarck|Jagten på Bismarck
+Napoleon’s rise and fall|Ascension et chute de Napoléon|Ascenso y caída de Napoleón|Napoleons opstigning og fald
+Lost at sea: the longitude|Perdus en mer : la longitude|Perdidos en el mar: la longitud|Faret vild på havet: længdegraden
+Alexander the Great|Alexandre le Grand|Alejandro Magno|Alexander den Store
+The fall of Constantinople|La chute de Constantinople|La caída de Constantinopla|Konstantinopels fald
+The voyages of Columbus|Les voyages de Colomb|Los viajes de Colón|Columbus’ rejser
+D-Day|Le Débarquement|El Día D|D-dag
+The race to the Moon|La course à la Lune|La carrera a la Luna|Kapløbet til Månen
+The Seven Wonders of the World|Les Sept Merveilles du monde|Las Siete Maravillas del mundo|Verdens syv vidundere
+Ready lessons from the Nile to the Berlin Wall, each with a plan, places to look at and a sheet with tasks to print.|Des leçons prêtes, du Nil au mur de Berlin, chacune avec un plan, des lieux à regarder et une fiche d’exercices à imprimer.|Lecciones listas del Nilo al Muro de Berlín, cada una con un plan, lugares que mirar y una ficha de tareas para imprimir.|Færdige forløb fra Nilen til Berlinmuren, hvert med en plan, steder at se på og et opgaveark til print.
+Life on the Nile|La vie sur le Nil|La vida en el Nilo|Livet ved Nilen
+Democracy in Athens|La démocratie à Athènes|La democracia en Atenas|Demokratiet i Athen
+From republic to empire|De la République à l’Empire|De la República al Imperio|Fra republik til kejserrige
+The castle|Le château fort|El castillo|Borgen
+The Black Death|La Peste noire|La Peste Negra|Den Sorte Død
+1492 and its consequences|1492 et ses conséquences|1492 y sus consecuencias|1492 og følgerne
+Luther and the Reformation|Luther et la Réforme|Lutero y la Reforma|Luther og Reformationen
+The Thirty Years’ War|La guerre de Trente Ans|La guerra de los Treinta Años|Trediveårskrigen
+The French Revolution|La Révolution française|La Revolución francesa|Den Franske Revolution
+The Atlantic slave trade|La traite atlantique|La trata atlántica de esclavos|Den transatlantiske slavehandel
+Steam, factories, workers|Vapeur, usines, ouvriers|Vapor, fábricas, obreros|Damp, fabrikker, arbejdere
+The First World War|La Première Guerre mondiale|La Primera Guerra Mundial|Første Verdenskrig
+The end of a democracy|La fin d’une démocratie|El fin de una democracia|Et demokratis undergang
+Divided Berlin|Berlin divisé|El Berlín dividido|Det delte Berlin
+# Museums
+The museums|Les musées|Los museos|Museerne
+Walk through them, from hall to hall.|Parcourez-les de salle en salle.|Recórrelos de sala en sala.|Gå igennem dem fra sal til sal.
+Museum of inventions|Musée des inventions|Museo de los inventos|Museet for opfindelser
+From the plough to the computer, with models to turn, inventors and world’s fairs.|De la charrue à l’ordinateur, avec des maquettes à tourner, des inventeurs et les expositions universelles.|Del arado al ordenador, con maquetas para girar, inventores y exposiciones universales.|Fra ploven til computeren, med modeller, du kan dreje, opfindere og verdensudstillinger.
+Inventors|Inventeurs|Inventores|Opfindere
+Museum of art|Musée d’art|Museo de arte|Kunstmuseet
+Paintings and statues in halls from Greece to modern times, and painters to watch at the easel.|Peintures et statues en salles, de la Grèce aux temps modernes, et des peintres à observer au chevalet.|Pinturas y estatuas en salas, de Grecia a la época moderna, y pintores a los que ver ante el caballete.|Malerier og statuer i sale fra Grækenland til nyere tid og malere, du kan følge ved staffeliet.
+Artists|Artistes|Artistas|Kunstnere
+Step into paintings|Entrer dans les tableaux|Entrar en los cuadros|Træd ind i malerierne
+Works on the map|Les œuvres sur la carte|Las obras en el mapa|Værkerne på kortet
+Museum of science|Musée des sciences|Museo de la ciencia|Videnskabsmuseet
+Ten halls with experiments to try, from pendulum to atom, and how things were found out.|Dix salles d’expériences à essayer, du pendule à l’atome, et comment on a découvert tout cela.|Diez salas con experimentos para probar, del péndulo al átomo, y cómo se descubrió todo.|Ti sale med forsøg, du kan prøve, fra pendul til atom, og hvordan man fandt ud af det.
+Open lab|Laboratoire ouvert|Laboratorio abierto|Åbent laboratorium
+Astronomers|Astronomes|Astrónomos|Astronomer
+Halls of the cultures|Salles des cultures|Salas de las culturas|Kulturernes sale
+Museum of the cultures of science|Musée des cultures de la science|Museo de las culturas de la ciencia|Museet for videnskabens kulturer
+Who found what, in thirteen halls in the colours of their cultures: from the clay tablets of Babylon and the busts of Greece to the zero of India and the bones of Africa.|Qui a découvert quoi, en treize salles aux couleurs de leurs cultures : des tablettes d’argile de Babylone et des bustes grecs au zéro indien et aux os d’Afrique.|Quién descubrió qué, en trece salas con los colores de sus culturas: de las tablillas de Babilonia y los bustos de Grecia al cero de la India y los huesos de África.|Hvem fandt ud af hvad, i tretten sale i deres kulturers farver: fra Babylons lertavler og Grækenlands buster til Indiens nul og Afrikas knogler.
+Greeks|Grecs|Griegos|Grækere
+Egyptians|Égyptiens|Egipcios|Egyptere
+Chinese|Chinois|Chinos|Kinesere
+Arabic-speaking scholars|Savants de langue arabe|Sabios de lengua árabe|Arabisksprogede lærde
+Museum of ships and vehicles|Musée des navires et des véhicules|Museo de barcos y vehículos|Museet for skibe og køretøjer
+Ships, aircraft, trains, cars, tanks and soldiers, each a model to turn.|Navires, avions, trains, voitures, chars et soldats, chacun en maquette à tourner.|Barcos, aviones, trenes, coches, tanques y soldados, cada uno como maqueta para girar.|Skibe, fly, tog, biler, kampvogne og soldater, hver som en model, du kan dreje.
+Trains|Trains|Trenes|Tog
+Cars|Voitures|Coches|Biler
+Tanks|Chars|Tanques|Kampvogne
+Soldiers|Soldats|Soldados|Soldater
+Museum of monks and nuns|Musée des moines et des religieuses|Museo de monjes y monjas|Museet for munke og nonner
+Monks and nuns of 99 orders in 14 halls, their monasteries from above and their day by the hour.|Moines et religieuses de 99 ordres en 14 salles, leurs monastères vus d’en haut et leur journée heure par heure.|Monjes y monjas de 99 órdenes en 14 salas, sus monasterios desde arriba y su día hora a hora.|Munke og nonner fra 99 ordener i 14 sale, deres klostre set fra oven og deres dag time for time.
+Monasteries|Monastères|Monasterios|Klostre
+Daily life|Vie quotidienne|Vida cotidiana|Dagligliv
+Museum of writers|Musée des écrivains|Museo de los escritores|Museet for forfattere
+Portraits and books from the minnesingers to Herta Müller, a room of his own for Theodor Fontane, and Shakespeare, Austen and Dickens as guests.|Portraits et livres, des Minnesänger à Herta Müller, une chambre à soi pour Theodor Fontane, et Shakespeare, Austen et Dickens en invités.|Retratos y libros de los Minnesänger a Herta Müller, una sala propia para Theodor Fontane, y Shakespeare, Austen y Dickens como invitados.|Portrætter og bøger fra minnesangerne til Herta Müller, en egen stue til Theodor Fontane og Shakespeare, Austen og Dickens som gæster.
+Goethe and Schiller’s time|Le temps de Goethe et Schiller|La época de Goethe y Schiller|Goethes og Schillers tid
+Burned books|Livres brûlés|Libros quemados|Brændte bøger
+Goethe’s circle on the map|Le cercle de Goethe sur la carte|El círculo de Goethe en el mapa|Goethes kreds på kortet
+Museum of the Enlightenment|Musée des Lumières|Museo de la Ilustración|Museet for oplysningstiden
+Kant, Voltaire, Lessing and their friends in eleven halls, rooms for Schiller, for the French Revolution and for the circle of Weimar and Jena, and 48 journeys to travel along.|Kant, Voltaire, Lessing et leurs amis en onze salles, des chambres pour Schiller, la Révolution française et le cercle de Weimar et d’Iéna, et 48 voyages à suivre.|Kant, Voltaire, Lessing y sus amigos en once salas, estancias para Schiller, la Revolución francesa y el círculo de Weimar y Jena, y 48 viajes para acompañar.|Kant, Voltaire, Lessing og deres venner i elleve sale, stuer til Schiller, Den Franske Revolution og kredsen i Weimar og Jena og 48 rejser, du kan følge.
+Schiller’s room|La chambre de Schiller|La sala de Schiller|Schillers stue
+Weimar and Jena|Weimar et Iéna|Weimar y Jena|Weimar og Jena
+Weimar in 3D|Weimar en 3D|Weimar en 3D|Weimar i 3D
+Jena in 3D|Iéna en 3D|Jena en 3D|Jena i 3D
+Their journeys|Leurs voyages|Sus viajes|Deres rejser
+Museum of biology|Musée de biologie|Museo de biología|Biologimuseet
+Famous animals from the mammoth to Laika, models that walk, swim and fly, the human body layer by layer, and how a life begins.|Des animaux célèbres, du mammouth à Laïka, des maquettes qui marchent, nagent et volent, le corps humain couche par couche, et comment une vie commence.|Animales famosos, del mamut a Laika, maquetas que andan, nadan y vuelan, el cuerpo humano capa a capa y cómo empieza una vida.|Berømte dyr fra mammutten til Lajka, modeller, der går, svømmer og flyver, menneskekroppen lag for lag, og hvordan et liv begynder.
+Human body|Corps humain|Cuerpo humano|Menneskekroppen
+Beginning of life|Le début de la vie|El comienzo de la vida|Livets begyndelse
+Dinosaurs|Dinosaures|Dinosaurios|Dinosaurer
+Ice Age|Période glaciaire|Edad de Hielo|Istiden
+Museum of chemistry|Musée de chimie|Museo de química|Kemimuseet
+All 118 elements behind glass, each a piece to turn, and a laboratory with fire, current, crystals and molecules to build.|Les 118 éléments sous verre, chacun à tourner, et un laboratoire avec du feu, du courant, des cristaux et des molécules à construire.|Los 118 elementos tras un cristal, cada uno para girar, y un laboratorio con fuego, corriente, cristales y moléculas para construir.|Alle 118 grundstoffer bag glas, hvert som et stykke, du kan dreje, og et laboratorium med ild, strøm, krystaller og molekyler, du kan bygge.
+Laboratory|Laboratoire|Laboratorio|Laboratorium
+Build a molecule|Construire une molécule|Construir una molécula|Byg et molekyle
+Noble gases|Gaz nobles|Gases nobles|Ædelgasser
+Radioactive elements|Éléments radioactifs|Elementos radiactivos|Radioaktive grundstoffer
+A table model of every battle from Salamis to Leyte, with measured hills, tin soldiers and ships, its course and its losses.|Une maquette de chaque bataille, de Salamine à Leyte, avec collines mesurées, soldats de plomb et navires, son déroulement et ses pertes.|Una maqueta de mesa de cada batalla, de Salamina a Leyte, con colinas medidas, soldados de plomo y barcos, su curso y sus pérdidas.|En bordmodel af hvert slag fra Salamis til Leyte, med opmålte bakker, tinsoldater og skibe, slagets gang og tab.
+Napoleon|Napoléon|Napoleón|Napoleon
+At sea|En mer|En el mar|Til havs
+Fleets in motion|Flottes en mouvement|Flotas en movimiento|Flåder i bevægelse
+Plans and battles in 3D|Plans et batailles en 3D|Planos y batallas en 3D|Planer og slag i 3D
+Museum of castles and palaces|Musée des châteaux et palais|Museo de castillos y palacios|Museet for borge og slotte
+Castles and palaces from Syria to Finland as models on the table, in halls by age and landscape, and what each wall and tower was for.|Châteaux et palais, de la Syrie à la Finlande, en maquettes sur table, en salles par époque et par paysage, et l’usage de chaque mur et de chaque tour.|Castillos y palacios de Siria a Finlandia como maquetas de mesa, en salas por época y paisaje, y para qué servía cada muro y cada torre.|Borge og slotte fra Syrien til Finland som bordmodeller, i sale efter tid og landskab, og hvad hver mur og hvert tårn var til for.
+Parts of a castle|Les parties d’un château fort|Partes de un castillo|En borgs dele
+On the Rhine|Sur le Rhin|En el Rin|Ved Rhinen
+Châteaux of France|Châteaux de France|Castillos de Francia|Frankrigs slotte
+Great cities as models on the table, from Athens to Berlin, house by house. Watch each grow through its years, then fly through its streets.|De grandes villes en maquettes sur table, d’Athènes à Berlin, maison par maison. Voyez-les grandir au fil des ans, puis volez dans leurs rues.|Grandes ciudades como maquetas de mesa, de Atenas a Berlín, casa a casa. Mira cómo crece cada una y vuela después por sus calles.|Store byer som bordmodeller, fra Athen til Berlin, hus for hus. Se dem vokse gennem årene, og flyv så gennem gaderne.
+Lost German cities|Villes allemandes disparues|Ciudades alemanas perdidas|Forsvundne tyske byer
+Old towns of today|Vieilles villes d’aujourd’hui|Cascos antiguos de hoy|Nutidens gamle bydele
+Museum of rulers and historians|Musée des souverains et des historiens|Museo de gobernantes e historiadores|Museet for herskere og historikere
+Rome’s consuls and emperors in busts and coins, the shoguns on hanging scrolls, the ancient historians with their books.|Les consuls et empereurs de Rome en bustes et monnaies, les shoguns sur rouleaux suspendus, les historiens antiques avec leurs livres.|Los cónsules y emperadores de Roma en bustos y monedas, los sogunes en rollos colgantes, los historiadores antiguos con sus libros.|Roms konsuler og kejsere på buster og mønter, shogunerne på hængeruller, oldtidens historikere med deres bøger.
+Emperors|Empereurs|Emperadores|Kejsere
+Consuls|Consuls|Cónsules|Konsuler
+Shoguns|Shoguns|Sogunes|Shoguner
+Shōguns|Shoguns|Sogunes|Shoguner
+Historians|Historiens|Historiadores|Historikere
+Museum of archaeological and historic sites|Musée des sites archéologiques et historiques|Museo de yacimientos y lugares históricos|Museet for arkæologiske og historiske steder
+Temples, tombs and lost cities from Stonehenge to Angkor: some to walk around in 3D, 131 as ground plans that grow stage by stage, with old excavation plans.|Temples, tombeaux et cités perdues, de Stonehenge à Angkor : certains à parcourir en 3D, 131 en plans qui se dessinent étape par étape, avec d’anciens plans de fouilles.|Templos, tumbas y ciudades perdidas de Stonehenge a Angkor: algunas para recorrer en 3D, 131 como plantas que crecen etapa a etapa, con antiguos planos de excavación.|Templer, grave og forsvundne byer fra Stonehenge til Angkor: nogle kan du gå rundt i i 3D, 131 er grundplaner, der vokser trin for trin, med gamle udgravningsplaner.
+In 3D|En 3D|En 3D|I 3D
+Along the Nile|Le long du Nil|A lo largo del Nilo|Langs Nilen
+Maya and Aztecs|Mayas et Aztèques|Mayas y aztecas|Mayaer og aztekere
+Egyptian museum|Musée égyptien|Museo egipcio|Det egyptiske museum
+Open a mastaba and watch it grow into Djoser’s Step Pyramid. Then 16 halls from the first boats on the Nile to the Suez Canal, with 55 objects, temples in 3D and every event on the map.|Ouvrez un mastaba et voyez-le devenir la pyramide à degrés de Djéser. Puis 16 salles, des premières barques du Nil au canal de Suez, avec 55 objets, des temples en 3D et chaque événement sur la carte.|Abre una mastaba y mira cómo se convierte en la pirámide escalonada de Zoser. Después, 16 salas de las primeras barcas del Nilo al canal de Suez, con 55 objetos, templos en 3D y cada acontecimiento en el mapa.|Åbn en mastaba, og se den vokse til Djosers trinpyramide. Derefter 16 sale fra de første både på Nilen til Suezkanalen, med 55 genstande, templer i 3D og hver begivenhed på kortet.
+From mastaba to pyramid|Du mastaba à la pyramide|De la mastaba a la pirámide|Fra mastaba til pyramide
+Life on the tomb walls|La vie sur les murs des tombeaux|La vida en los muros de las tumbas|Livet på gravenes vægge
+The gods|Les dieux|Los dioses|Guderne
+Roman and Greek museum|Musée romain et grec|Museo romano y griego|Det romerske og græske museum
+From Knossos to Constantine in 16 halls. Twenty inscribed stones, drawn letter by letter, spelled out and translated, and a guide to reading them.|De Cnossos à Constantin en 16 salles. Vingt pierres inscrites, dessinées lettre par lettre, développées et traduites, et un guide pour les lire.|De Cnosos a Constantino en 16 salas. Veinte piedras con inscripciones, dibujadas letra a letra, desarrolladas y traducidas, y una guía para leerlas.|Fra Knossos til Konstantin i 16 sale. Tyve indskriftsten, tegnet bogstav for bogstav, skrevet ud og oversat, og en vejledning i at læse dem.
+Read inscriptions|Lire des inscriptions|Leer inscripciones|Læs indskrifter
+Stones for the gods|Des pierres pour les dieux|Piedras para los dioses|Sten til guderne
+Museum of Danish history|Musée de l’histoire du Danemark|Museo de historia de Dinamarca|Museet for Danmarks historie
+From the Sun Chariot and the Vikings to Christian IV, 1864 and the Øresund Bridge: 18 halls with pictures, castles in 3D and maps of the borders.|Du char solaire et des Vikings à Christian IV, 1864 et le pont de l’Øresund : 18 salles avec images, châteaux en 3D et cartes des frontières.|Del carro solar y los vikingos a Cristián IV, 1864 y el puente de Öresund: 18 salas con imágenes, castillos en 3D y mapas de las fronteras.|Fra Solvognen og vikingerne til Christian 4., 1864 og Øresundsbroen: 18 sale med billeder, slotte i 3D og kort over grænserne.
+The Vikings|Les Vikings|Los vikingos|Vikingerne
+Golden Age|L’âge d’or|La Edad de Oro|Guldalderen
+1864 and the border|1864 et la frontière|1864 y la frontera|1864 og grænsen
+Napoleon museum|Musée Napoléon|Museo de Napoleón|Napoleonsmuseet
+From Corsica to St Helena: paintings, his hat and camp bed, all 26 marshals and the march on Moscow step by step.|De la Corse à Sainte-Hélène : tableaux, son chapeau et son lit de camp, les 26 maréchaux et la marche sur Moscou pas à pas.|De Córcega a Santa Elena: cuadros, su sombrero y su cama de campaña, los 26 mariscales y la marcha sobre Moscú paso a paso.|Fra Korsika til Sankt Helena: malerier, hans hat og feltseng, alle 26 marskaller og marchen mod Moskva skridt for skridt.
+The 26 marshals|Les 26 maréchaux|Los 26 mariscales|De 26 marskaller
+Wars of liberation|Campagnes d’Allemagne et de France, 1813–1814|Guerras de liberación|Befrielseskrigene
+March on Moscow|La marche sur Moscou|La marcha sobre Moscú|Marchen mod Moskva
+Museum of German history|Musée de l’histoire de l’Allemagne|Museo de historia de Alemania|Museet for Tysklands historie
+From the Nebra sky disc to the fall of the Wall in 24 halls: emperors and peasants, parliament and factory, dictatorship and genocide, two states and one, with the borders of each age.|Du disque de Nebra à la chute du Mur en 24 salles : empereurs et paysans, parlement et usine, dictature et génocide, deux États puis un seul, avec les frontières de chaque époque.|Del disco celeste de Nebra a la caída del Muro en 24 salas: emperadores y campesinos, parlamento y fábrica, dictadura y genocidio, dos Estados y uno, con las fronteras de cada época.|Fra himmelskiven fra Nebra til Murens fald i 24 sale: kejsere og bønder, parlament og fabrik, diktatur og folkedrab, to stater og én, med hver tids grænser.
+Revolution of 1848|Révolution de 1848|Revolución de 1848|Revolutionen 1848
+1933 to 1945|1933 à 1945|1933 a 1945|1933 til 1945
+Life in the GDR|La vie en RDA|La vida en la RDA|Livet i DDR
+Museum of the World Wars|Musée des guerres mondiales|Museo de las guerras mundiales|Museet for verdenskrigene
+Both wars in photographs, on maps and in numbers: trenches and home front, the bombing war, the Holocaust, resistance and what followed.|Les deux guerres en photographies, en cartes et en chiffres : tranchées et arrière, bombardements, Shoah, résistance et après-guerre.|Las dos guerras en fotografías, mapas y cifras: trincheras y retaguardia, los bombardeos, el Holocausto, la resistencia y lo que vino después.|Begge krige i fotografier, på kort og i tal: skyttegrave og hjemmefront, bombekrigen, Holocaust, modstand og det, der fulgte.
+The bombing war|La guerre des bombardements|La guerra de bombardeos|Bombekrigen
+Bombing war|Bombardements|Bombardeos|Bombekrigen
+The Holocaust|La Shoah|El Holocausto|Holocaust
+Museum of the slave trade|Musée de la traite des esclaves|Museo de la trata de esclavos|Museet for slavehandelen
+The trades over the Atlantic and to the Islamic world by the same measures: charts with their sources, the routes on the globe and the words of the enslaved.|La traite atlantique et celle vers le monde islamique mesurées de la même façon : graphiques avec leurs sources, routes sur le globe et paroles des personnes réduites en esclavage.|La trata atlántica y la dirigida al mundo islámico con las mismas medidas: gráficos con sus fuentes, las rutas en el globo y las palabras de los esclavizados.|Handelen over Atlanten og til den islamiske verden med samme mål: diagrammer med kilder, ruterne på globussen og de slavegjortes egne ord.
+Both compared|Les deux comparées|Ambas comparadas|Begge sammenlignet
+Routes on the globe|Les routes sur le globe|Las rutas en el globo|Ruterne på globussen
+Resistance|Résistance|Resistencia|Modstand
+Grand Canyon, map of 1886|Grand Canyon, carte de 1886|Gran Cañón, mapa de 1886|Grand Canyon, kort fra 1886
+Museum of old maps|Musée des cartes anciennes|Museo de mapas antiguos|Museet for gamle kort
+Old maps framed in halls by landscape, age or maker, each to lay over the terrain in 3D.|Des cartes anciennes encadrées, en salles par paysage, époque ou auteur, chacune à poser sur le relief en 3D.|Mapas antiguos enmarcados, en salas por paisaje, época o autor, cada uno para extender sobre el relieve en 3D.|Gamle kort i ramme, i sale efter landskab, tid eller ophavsmand, hvert til at lægge over terrænet i 3D.
+New York, then and now|New York, hier et aujourd’hui|Nueva York, ayer y hoy|New York før og nu
+Gallery of ships and vehicles|Galerie des navires et des véhicules|Galería de barcos y vehículos|Galleri med skibe og køretøjer
+All models at a glance, to search, sort and filter: thousands of ships, {} aircraft, {} cars, {} trains and {} tanks.|Toutes les maquettes d’un coup d’œil, à chercher, trier et filtrer : des milliers de navires, {} avions, {} voitures, {} trains et {} chars.|Todas las maquetas de un vistazo, para buscar, ordenar y filtrar: miles de barcos, {} aviones, {} coches, {} trenes y {} tanques.|Alle modeller i ét overblik, til at søge, sortere og filtrere: tusindvis af skibe, {} fly, {} biler, {} tog og {} kampvogne.
+Parts of the gallery|Parties de la galerie|Partes de la galería|Galleriets dele
+Cannons|Canons|Cañones|Kanoner
+Roman legionary|Légionnaire romain|Legionario romano|Romersk legionær
+Old Guard|Vieille Garde|Vieja Guardia|Den Gamle Garde
+French 12-pounder|Canon français de 12 livres|Cañón francés de 12 libras|Fransk 12-pundskanon
+Spartan hoplite|Hoplite spartiate|Hoplita espartano|Spartansk hoplit
+Zieten hussar|Hussard de Zieten|Húsar de Zieten|Zietens husar
+Macedonian phalanx|Phalange macédonienne|Falange macedonia|Makedonsk falanks
+French cuirassier|Cuirassier français|Coracero francés|Fransk kyrasser
+Greek war galley|Galère de guerre grecque|Galera de guerra griega|Græsk krigsgalej
+French poilu|Poilu français|Poilu francés|Fransk poilu
+British 9-pounder|Canon britannique de 9 livres|Cañón británico de 9 libras|Britisk 9-pundskanon
+Red Army rifleman|Fusilier de l’Armée rouge|Fusilero del Ejército Rojo|Infanterist fra Den Røde Hær
+Prague Castle|Château de Prague|Castillo de Praga|Prags borg
+Czechia|Tchéquie|Chequia|Tjekkiet
+{} castles and palaces rebuilt in 3D from surveys and plans, each a model on its table in the museum. Learn what gatehouse, moat and shield wall were for, and cut some of them open.|{} châteaux et palais reconstruits en 3D d’après relevés et plans, chacun en maquette sur sa table au musée. Découvrez à quoi servaient châtelet, douves et mur-bouclier, et ouvrez-en certains en coupe.|{} castillos y palacios reconstruidos en 3D a partir de mediciones y planos, cada uno como maqueta en su mesa del museo. Descubre para qué servían la puerta fortificada, el foso y el muro escudo, y abre algunos en corte.|{} borge og slotte genskabt i 3D efter opmålinger og planer, hver som en model på sit bord i museet. Se, hvad porthus, voldgrav og skjoldmur var til for, og skær nogle af dem op.
+Enter the museum|Entrer dans le musée|Entrar en el museo|Gå ind i museet
+More on castles|Plus sur les châteaux|Más sobre los castillos|Mere om borge
+The map of castles|La carte des châteaux|El mapa de los castillos|Kortet over borge
+{} castles and palaces from the Atlantic to the Holy Land, many as small models|{} châteaux et palais de l’Atlantique à la Terre sainte, beaucoup en petites maquettes|{} castillos y palacios del Atlántico a Tierra Santa, muchos como pequeñas maquetas|{} borge og slotte fra Atlanten til Det Hellige Land, mange som små modeller
+Castles|Châteaux|Castillos|Borge
+Hermann Castle, Narva|Château d’Hermann, Narva|Castillo de Hermann, Narva|Hermannsborgen, Narva
+Eiffel Tower|Tour Eiffel|Torre Eiffel|Eiffeltårnet
+Marselisborg Palace|Château de Marselisborg|Palacio de Marselisborg|Marselisborg Slot
+Bunratty Castle|Château de Bunratty|Castillo de Bunratty|Bunratty Castle
+Kalmar Castle|Château de Kalmar|Castillo de Kalmar|Kalmar Slot
+Château Gaillard|Château-Gaillard|Château Gaillard|Château Gaillard
+Fort St Angelo|Fort Saint-Ange|Fuerte de San Ángel|Fort St. Angelo
+Pena Palace|Palais de Pena|Palacio da Pena|Penapaladset
+Hagia Sophia, Istanbul|Sainte-Sophie, Istanbul|Santa Sofía, Estambul|Hagia Sophia, Istanbul
+Peterhof Palace|Palais de Peterhof|Palacio de Peterhof|Peterhof
+Château de Foix|Château de Foix|Castillo de Foix|Château de Foix
+Château d’Azay-le-Ferron|Château d’Azay-le-Ferron|Castillo de Azay-le-Ferron|Château d’Azay-le-Ferron
+Hunting palace of Stupinigi|Pavillon de chasse de Stupinigi|Palacete de caza de Stupinigi|Jagtslottet Stupinigi
+The great squadrons of the Seven Years’ War, at anchor or at sea, day by day, with the names and guns of their ships. Play the war, or choose another voyage.|Les grandes escadres de la guerre de Sept Ans, au mouillage ou en mer, jour par jour, avec les noms et les canons de leurs navires. Déroulez la guerre ou choisissez un autre voyage.|Las grandes escuadras de la guerra de los Siete Años, ancladas o en el mar, día a día, con los nombres y cañones de sus barcos. Reproduce la guerra o elige otro viaje.|Syvårskrigens store eskadrer, for anker eller til søs, dag for dag, med skibenes navne og kanoner. Afspil krigen, eller vælg en anden rejse.
+Open the map of ships|Ouvrir la carte des navires|Abrir el mapa de barcos|Åbn skibskortet
+Wars and voyages|Guerres et voyages|Guerras y viajes|Krige og rejser
+Hunt for the Bismarck, 1941|La traque du Bismarck, 1941|La caza del Bismarck, 1941|Jagten på Bismarck, 1941
+U 47 at Scapa Flow, 1939|L’U 47 à Scapa Flow, 1939|El U 47 en Scapa Flow, 1939|U 47 i Scapa Flow, 1939
+The fleets of the Seven Years’ War|Les flottes de la guerre de Sept Ans|Las flotas de la guerra de los Siete Años|Syvårskrigens flåder
+Stop the ships|Arrêter les navires|Detener los barcos|Stop skibene
+Machines at work|Machines en marche|Máquinas en marcha|Maskiner i arbejde
+Engines, tools and works that changed the world, cut open and running. Play with each, or take a tour.|Moteurs, outils et usines qui ont changé le monde, en coupe et en marche. Jouez avec chacun ou suivez la visite.|Motores, herramientas e instalaciones que cambiaron el mundo, en corte y en marcha. Juega con cada uno o haz la visita.|Motorer, værktøj og anlæg, der forandrede verden, skåret op og i gang. Leg med dem hver for sig, eller tag en rundtur.
+Pendulum clock|Horloge à pendule|Reloj de péndulo|Pendulur
+Atmospheric engine|Machine atmosphérique|Máquina atmosférica|Atmosfærisk dampmaskine
+Steam locomotive|Locomotive à vapeur|Locomotora de vapor|Damplokomotiv
+Steam hammer|Marteau-pilon|Martillo pilón|Damphammer
+Sewing machine|Machine à coudre|Máquina de coser|Symaskine
+Safety elevator|Ascenseur à parachute|Ascensor de seguridad|Sikkerhedselevator
+Steel converter|Convertisseur à acier|Convertidor de acero|Stålkonverter
+Dynamo|Dynamo|Dinamo|Dynamo
+Steam turbine|Turbine à vapeur|Turbina de vapor|Dampturbine
+Petrol engine|Moteur à essence|Motor de gasolina|Benzinmotor
+Induction motor|Moteur à induction|Motor de inducción|Induktionsmotor
+Jet engine|Moteur à réaction|Motor a reacción|Jetmotor
+Early computers|Premiers ordinateurs|Los primeros ordenadores|Tidlige computere
+From the calculating machine of Pascal to the Apple I, each a model to turn, with what it could do and what followed.|De la machine à calculer de Pascal à l’Apple I, chacun en maquette à tourner, avec ce qu’il savait faire et ce qui suivit.|De la máquina de calcular de Pascal al Apple I, cada uno como maqueta para girar, con lo que sabía hacer y lo que vino después.|Fra Pascals regnemaskine til Apple I, hver som en model, du kan dreje, med hvad den kunne, og hvad der fulgte.
+Try them|Essayez-les|Pruébalos|Prøv dem
+Encipher with the Enigma|Chiffrer avec l’Enigma|Cifrar con la Enigma|Kryptér med Enigma
+Calculate with the Pascaline|Calculer avec la Pascaline|Calcular con la Pascalina|Regn med Pascalinen
+Difference engine|Machine à différences|Máquina diferencial|Differensmaskine
+Pascaline|Pascaline|Pascalina|Pascaline
+Punched card tabulator|Tabulatrice à cartes perforées|Tabuladora de tarjetas perforadas|Hulkortmaskine
+Turing’s Bombe|La Bombe de Turing|La Bombe de Turing|Turings Bombe
+Build your own experiments and measure them, or start from a famous one.|Construisez vos propres expériences et mesurez-les, ou partez d’une expérience célèbre.|Construye tus propios experimentos y mídelos, o parte de uno famoso.|Byg dine egne forsøg, og mål på dem, eller begynd med et berømt.
+More experiments|Autres expériences|Más experimentos|Flere forsøg
+Experiments with atoms|Expériences avec les atomes|Experimentos con átomos|Forsøg med atomer
+Light|Lumière|Luz|Lys
+Lenses, prisms, mirrors and slits. Every ray is calculated.|Lentilles, prismes, miroirs et fentes. Chaque rayon est calculé.|Lentes, prismas, espejos y rendijas. Cada rayo está calculado.|Linser, prismer, spejle og spalter. Hver stråle er beregnet.
+Motion|Mouvement|Movimiento|Bevægelse
+Balls, pendulums, springs and slopes, on the Earth, on the Moon or without gravity.|Billes, pendules, ressorts et pentes, sur la Terre, sur la Lune ou sans pesanteur.|Bolas, péndulos, muelles y planos inclinados, en la Tierra, en la Luna o sin gravedad.|Kugler, penduler, fjedre og skråplaner, på Jorden, på Månen eller uden tyngdekraft.
+Electricity|Électricité|Electricidad|Elektricitet
+Batteries, lamps, coils and meters on a board, wired as you like.|Piles, lampes, bobines et appareils de mesure sur une planche, câblés à votre guise.|Pilas, lámparas, bobinas y medidores en un tablero, conectados como quieras.|Batterier, pærer, spoler og måleinstrumenter på en plade, forbundet som du vil.
+Substances|Substances|Sustancias|Stoffer
+Acids, metals and salts in glasses, with scales, thermometer and pH meter.|Acides, métaux et sels dans des verres, avec balance, thermomètre et pH-mètre.|Ácidos, metales y sales en vasos, con balanza, termómetro y medidor de pH.|Syrer, metaller og salte i glas, med vægt, termometer og pH-meter.
+Sky|Ciel|Cielo|Himmel
+Stars, planets, moons and probes that attract each other after Newton.|Étoiles, planètes, lunes et sondes qui s’attirent selon Newton.|Estrellas, planetas, lunas y sondas que se atraen según Newton.|Stjerner, planeter, måner og sonder, der tiltrækker hinanden efter Newton.
+Earthquakes|Séismes|Terremotos|Jordskælv
+Waves through the inside of the Earth, and seismographs that record them.|Des ondes à travers l’intérieur de la Terre, et les sismographes qui les enregistrent.|Ondas por el interior de la Tierra y sismógrafos que las registran.|Bølger gennem Jordens indre og seismografer, der registrerer dem.
+Inheritance|Hérédité|Herencia|Arvelighed
+Plants with genes of your choice. Cross them, count the seeds and find the law.|Des plantes aux gènes de votre choix. Croisez-les, comptez les graines et trouvez la loi.|Plantas con genes a tu elección. Crúzalas, cuenta las semillas y encuentra la ley.|Planter med gener efter dit valg. Kryds dem, tæl frøene, og find loven.
+Starlight|Lumière des étoiles|Luz de las estrellas|Stjernelys
+Stars, pulsating stars and galaxies: their colour, their brightness and how far away they are.|Étoiles, étoiles pulsantes et galaxies : leur couleur, leur éclat et leur distance.|Estrellas, estrellas pulsantes y galaxias: su color, su brillo y a qué distancia están.|Stjerner, pulserende stjerner og galakser: deres farve, lysstyrke og afstand.
+Minerals|Minéraux|Minerales|Mineraler
+Unknown stones, and the tests that give them a name: scratch, streak, weigh, magnet and acid.|Des pierres inconnues et les tests qui leur donnent un nom : rayure, trait, pesée, aimant et acide.|Piedras desconocidas y las pruebas que les dan nombre: rayado, raya, peso, imán y ácido.|Ukendte sten og de prøver, der giver dem et navn: ridse, streg, vægt, magnet og syre.
+49 writers from Hecataeus to Procopius: their lives and works, the journeys they made, and what they say about the events on the map.|49 auteurs, d’Hécatée à Procope : leur vie et leurs œuvres, leurs voyages et ce qu’ils disent des événements sur la carte.|49 autores de Hecateo a Procopio: su vida y sus obras, los viajes que hicieron y lo que dicen de los acontecimientos en el mapa.|49 forfattere fra Hekataios til Prokopios: deres liv og værker, deres rejser, og hvad de siger om begivenhederne på kortet.
+Journeys|Voyages|Viajes|Rejser
+Passages|Passages|Pasajes|Tekststeder
+Timeline|Frise chronologique|Línea del tiempo|Tidslinje
+Herodotus|Hérodote|Heródoto|Herodot
+Thucydides|Thucydide|Tucídides|Thukydid
+Xenophon|Xénophon|Jenofonte|Xenofon
+Caesar|César|César|Cæsar
+Sallust|Salluste|Salustio|Sallust
+Diodorus|Diodore|Diodoro|Diodor
+Livy|Tite-Live|Tito Livio|Livius
+Strabo|Strabon|Estrabón|Strabon
+Josephus|Flavius Josèphe|Flavio Josefo|Josefus
+Plutarch|Plutarque|Plutarco|Plutark
+Tacitus|Tacite|Tácito|Tacitus
+Suetonius|Suétone|Suetonio|Sueton
+Cassius Dio|Dion Cassius|Dion Casio|Cassius Dio
+Ammianus|Ammien Marcellin|Amiano Marcelino|Ammianus
+Europe in September 1916 and November 1942|L’Europe en septembre 1916 et en novembre 1942|Europa en septiembre de 1916 y noviembre de 1942|Europa i september 1916 og november 1942
+Halls from the road to war to the memorials: photographs, how the fronts moved, the bombing war, the crimes, resistance and the dead.|Des salles, de la marche à la guerre aux mémoriaux : photographies, mouvements des fronts, bombardements, crimes, résistance et morts.|Salas del camino a la guerra a los memoriales: fotografías, cómo se movieron los frentes, los bombardeos, los crímenes, la resistencia y los muertos.|Sale fra vejen til krig til mindesmærkerne: fotografier, fronternes bevægelser, bombekrigen, forbrydelserne, modstanden og de døde.
+More on the World Wars|Plus sur les guerres mondiales|Más sobre las guerras mundiales|Mere om verdenskrigene
+Themes|Thèmes|Temas|Temaer
+U-boats|Sous-marins allemands|Submarinos alemanes|Ubåde
+The armies compared|Les armées comparées|Los ejércitos comparados|Hærene sammenlignet
+River Plate|Río de la Plata|Río de la Plata|Río de la Plata
+Aircraft in 3D|Avions en 3D|Aviones en 3D|Fly i 3D
+The ways of writing, from its first homes|Les chemins de l’écriture, depuis ses premiers foyers|Los caminos de la escritura desde sus primeros hogares|Skriftens veje fra dens første hjemsteder
+Civilisations and their technology|Les civilisations et leurs techniques|Las civilizaciones y su técnica|Civilisationerne og deres teknik
+Who could write, sail or cast iron, and since when? 21 civilisations side by side: what arose on the spot and what came from elsewhere.|Qui savait écrire, naviguer à la voile ou fondre le fer, et depuis quand ? 21 civilisations côte à côte : ce qui est né sur place et ce qui est venu d’ailleurs.|¿Quién sabía escribir, navegar a vela o fundir hierro, y desde cuándo? 21 civilizaciones lado a lado: qué surgió allí y qué llegó de fuera.|Hvem kunne skrive, sejle eller støbe jern, og siden hvornår? 21 civilisationer side om side: hvad der opstod på stedet, og hvad der kom udefra.
+Open the comparison|Ouvrir la comparaison|Abrir la comparación|Åbn sammenligningen
+Technologies|Techniques|Técnicas|Teknikker
+Writing|Écriture|Escritura|Skrift
+Numbers|Nombres|Números|Tal
+Wheel|Roue|Rueda|Hjul
+Iron|Fer|Hierro|Jern
+Paper|Papier|Papel|Papir
+Share of the dwellings destroyed in each city by 1945|Part des logements détruits dans chaque ville en 1945|Proporción de viviendas destruidas en cada ciudad hasta 1945|Andel af ødelagte boliger i hver by i 1945
+Germany’s cities in the bombing war|Les villes d’Allemagne sous les bombes|Las ciudades de Alemania bajo las bombas|Tysklands byer i bombekrigen
+The great raids of 1940 to 1945 on the map, and how much of each city lay in ruins at the end.|Les grands raids de 1940 à 1945 sur la carte, et la part de chaque ville en ruines à la fin.|Los grandes ataques de 1940 a 1945 en el mapa y cuánto de cada ciudad quedó en ruinas al final.|De store angreb fra 1940 til 1945 på kortet, og hvor meget af hver by der lå i ruiner til sidst.
+More on the bombing war|Plus sur les bombardements|Más sobre los bombardeos|Mere om bombekrigen
+All cities|Toutes les villes|Todas las ciudades|Alle byer
+Month by month|Mois par mois|Mes a mes|Måned for måned
+Great raids|Grands raids|Grandes ataques|Store angreb
+Cities|Villes|Ciudades|Byer
+Hamburg|Hambourg|Hamburgo|Hamborg
+Cologne|Cologne|Colonia|Köln
+Würzburg|Wurtzbourg|Wurzburgo|Würzburg
+Hanover|Hanovre|Hannover|Hannover
+Nuremberg|Nuremberg|Núremberg|Nürnberg
+Magdeburg|Magdebourg|Magdeburgo|Magdeburg
+Mainz|Mayence|Maguncia|Mainz
+# Rulers
+Consuls and emperors of Rome|Consuls et empereurs de Rome|Cónsules y emperadores de Roma|Roms konsuler og kejsere
+From the first consuls to Justinian: who ruled when, their families, and their faces on coins and busts.|Des premiers consuls à Justinien : qui gouverna quand, leurs familles et leurs visages sur monnaies et bustes.|De los primeros cónsules a Justiniano: quién gobernó y cuándo, sus familias y sus rostros en monedas y bustos.|Fra de første konsuler til Justinian: hvem der regerede hvornår, deres familier og deres ansigter på mønter og buster.
+Family trees|Arbres généalogiques|Árboles genealógicos|Stamtræer
+Julius Caesar|Jules César|Julio César|Julius Cæsar
+consul 59 BCE|consul en 59 av. J.-C.|cónsul en 59 a. C.|konsul 59 f.Kr.
+Augustus|Auguste|Augusto|Augustus
+Nero|Néron|Nerón|Nero
+Vespasian|Vespasien|Vespasiano|Vespasian
+Trajan|Trajan|Trajano|Trajan
+Hadrian|Hadrien|Adriano|Hadrian
+Marcus Aurelius|Marc Aurèle|Marco Aurelio|Marcus Aurelius
+Septimius Severus|Septime Sévère|Septimio Severo|Septimius Severus
+Philip the Arab|Philippe l’Arabe|Filipo el Árabe|Filip Araberen
+Postumus|Postume|Póstumo|Postumus
+Zenobia|Zénobie|Zenobia|Zenobia
+Aurelian|Aurélien|Aureliano|Aurelian
+Diocletian|Dioclétien|Diocleciano|Diocletian
+Constantine|Constantin|Constantino|Konstantin
+Julian|Julien|Juliano|Julian
+Theodosius I|Théodose Ier|Teodosio I|Theodosius 1.
+Romulus Augustulus|Romulus Augustule|Rómulo Augústulo|Romulus Augustulus
+Justinian I|Justinien Ier|Justiniano I|Justinian 1.
+Three shogunates in almost 700 years: all 39 shoguns with their wives, sons and adopted heirs, most of them with a portrait or statue.|Trois shogunats en près de 700 ans : les 39 shoguns avec leurs épouses, leurs fils et leurs héritiers adoptés, la plupart avec un portrait ou une statue.|Tres sogunatos en casi 700 años: los 39 sogunes con sus esposas, hijos y herederos adoptivos, la mayoría con retrato o estatua.|Tre shogunater på næsten 700 år: alle 39 shoguner med deres hustruer, sønner og adopterede arvinger, de fleste med portræt eller statue.
+Prince Munetaka|Prince Munetaka|Príncipe Munetaka|Prins Munetaka
+# Battles
+Cape Ecnomus|Cap Ecnome|Cabo Ecnomo|Kap Ecnomus
+Cannae|Cannes|Cannas|Cannae
+Actium|Actium|Accio|Actium
+Marathon|Marathon|Maratón|Marathon
+Agincourt|Azincourt|Agincourt|Agincourt
+Fehmarn|Fehmarn|Fehmarn|Femern
+The Sound|Le Sund|El Sund|Øresund
+Four Days’ Battle|Bataille des Quatre Jours|Batalla de los Cuatro Días|Firedagesslaget
+Køge Bay 1677|Baie de Køge 1677|Bahía de Køge 1677|Køge Bugt 1677
+Køge Bay 1710|Baie de Køge 1710|Bahía de Køge 1710|Køge Bugt 1710
+Beachy Head|Cap Béveziers|Beachy Head|Beachy Head
+Quiberon Bay|Baie de Quiberon|Bahía de Quiberon|Quiberonbugten
+Chesapeake (Virginia Capes)|Chesapeake (caps de Virginie)|Chesapeake (cabos de Virginia)|Chesapeake (Virginias kapper)
+Pyramids|Les Pyramides|Las Pirámides|Pyramiderne
+Salamanca|Salamanque|Salamanca|Salamanca
+Borodino|La Moskova (Borodino)|Borodinó|Borodino
+First of June|Combat du 13 prairial an II|Glorioso Primero de Junio|Den 1. juni
+Genoa|Gênes|Génova|Genova
+Cornwallis’s Retreat|La retraite de Cornwallis|La retirada de Cornwallis|Cornwallis’ tilbagetog
+Hyères Islands|Îles d’Hyères|Islas de Hyères|Hyères-øerne
+Cape St Vincent|Cap Saint-Vincent|Cabo de San Vicente|Kap St. Vincent
+Battle of the Nile|Bataille d’Aboukir|Batalla del Nilo|Slaget ved Nilen
+Constellation against L’Insurgente|La Constellation contre L’Insurgente|La Constellation contra L’Insurgente|Constellation mod L’Insurgente
+Malta Convoy|Convoi de Malte|El convoy de Malta|Malta-konvojen
+Copenhagen|Copenhague|Copenhague|København
+Algeciras|Algésiras|Algeciras|Algeciras
+Strait of Gibraltar|Détroit de Gibraltar|Estrecho de Gibraltar|Gibraltarstrædet
+Burning of the Philadelphia|L’incendie du Philadelphia|El incendio del Philadelphia|Philadelphias brand
+Cape Finisterre|Cap Finisterre|Cabo Finisterre|Kap Finisterre
+Cape Ortegal|Cap Ortegal|Cabo Ortegal|Kap Ortegal
+San Domingo|Saint-Domingue|Santo Domingo|San Domingo
+Dardanelles|Dardanelles|Dardanelos|Dardanellerne
+Athos|Mont Athos|Monte Athos|Athos
+Zealand Point|Pointe de Seeland|Punta de Selandia|Sjællands Odde
+Loss of the Vsevolod|La perte du Vsevolod|La pérdida del Vsévolod|Tabet af Vsevolod
+Basque Roads|Île d’Aix|Rada de los Vascos|Basque Roads
+Constitution against Guerriere|La Constitution contre la Guerriere|La Constitution contra la Guerriere|Constitution mod Guerriere
+United States against Macedonian|L’United States contre la Macedonian|La United States contra la Macedonian|United States mod Macedonian
+Constitution against Java|La Constitution contre la Java|La Constitution contra la Java|Constitution mod Java
+Shannon against Chesapeake|La Shannon contre la Chesapeake|La Shannon contra la Chesapeake|Shannon mod Chesapeake
+Hornet against Penguin|Le Hornet contre le Penguin|La Hornet contra la Penguin|Hornet mod Penguin
+Lake Erie|Lac Érié|Lago Erie|Eriesøen
+Lake Borgne|Lac Borgne|Lago Borgne|Lake Borgne
+Navarino|Navarin|Navarino|Navarino
+Heligoland 1864|Heligoland 1864|Heligoland 1864|Helgoland 1864
+Falkland Islands|Îles Falkland|Islas Malvinas|Falklandsøerne
+D-Day, Normandy|Jour J, Normandie|Día D, Normandía|D-dag, Normandiet
+Omaha Beach|Omaha Beach|Playa de Omaha|Omaha Beach
+# Groups, quiz, newspaper
+Stories and lessons|Récits et leçons|Historias y lecciones|Fortællinger og undervisning
+Cities, machines and experiments|Villes, machines et expériences|Ciudades, máquinas y experimentos|Byer, maskiner og forsøg
+Famous ships and aircraft|Navires et avions célèbres|Barcos y aviones famosos|Berømte skibe og fly
+Ships in detail|Navires en détail|Barcos en detalle|Skibe i detaljer
+Ocean liners|Paquebots|Transatlánticos|Oceandampere
+Rulers, writers and civilisations|Souverains, écrivains et civilisations|Gobernantes, escritores y civilizaciones|Herskere, forfattere og civilisationer
+Emperors of Rome|Empereurs de Rome|Emperadores de Roma|Roms kejsere
+Civilisations|Civilisations|Civilizaciones|Civilisationer
+Wars|Guerres|Guerras|Krige
+On this day|Ce jour-là|Tal día como hoy|På denne dag
+Read the newspaper|Lire le journal|Leer el periódico|Læs avisen
+The week|La semaine|La semana|Ugen
+Discover|Découvrir|Descubrir|Opdag
+Ship in detail|Navire en détail|Barco en detalle|Skib i detaljer
+Something else|Autre chose|Otra cosa|Noget andet
+Challenge of the <span>day|Défi du <span>jour|Reto del <span>día|Dagens <span>udfordring
+Seven questions through all ages, new each day. This is the first:|Sept questions à travers les âges, nouvelles chaque jour. Voici la première :|Siete preguntas a través de los tiempos, nuevas cada día. Esta es la primera:|Syv spørgsmål gennem alle tider, nye hver dag. Her er det første:
+Which castle or palace is this?|Quel est ce château ou ce palais ?|¿Qué castillo o palacio es este?|Hvilken borg eller hvilket slot er dette?
+Practise by subject|S’entraîner par thème|Practicar por temas|Øv dig efter emne
+To the first question|Vers la première question|A la primera pregunta|Til det første spørgsmål
+The Orbiseum Gazette|La Gazette d’Orbiseum|La Gaceta de Orbiseum|Orbiseum-Tidende
+{} reports|{} articles|{} noticias|{} artikler
+# Painters
+Previous painter|Peintre précédent|Pintor anterior|Forrige maler
+Next painter|Peintre suivant|Pintor siguiente|Næste maler
+Watch artists paint|Regarder les artistes peindre|Ver pintar a los artistas|Se kunstnere male
+In the studio the picture grows stroke by stroke. Beside it, chapters with maps tell the story of artist and work.|Dans l’atelier, le tableau naît coup de pinceau après coup de pinceau. À côté, des chapitres avec cartes racontent l’artiste et l’œuvre.|En el estudio el cuadro crece pincelada a pincelada. Al lado, capítulos con mapas cuentan la historia del artista y la obra.|I atelieret vokser billedet strøg for strøg. Ved siden af fortæller kapitler med kort om kunstneren og værket.
+All {} paintings|Les {} tableaux|Los {} cuadros|Alle {} malerier
+Paintings|Tableaux|Cuadros|Malerier
+The Chess Game|La Partie d’échecs|La partida de ajedrez|Skakspillet
+The Chocolate Girl|La Belle Chocolatière|La chocolatera|Chokoladepigen
+Frederick the Great Playing the Flute at Sanssouci|Concert de flûte de Frédéric le Grand à Sanssouci|Concierto de flauta de Federico el Grande en Sanssouci|Frederik den Stores fløjtekoncert på Sanssouci
+The Laughing Cavalier|Le Cavalier riant|El caballero sonriente|Den leende kavaler
+Primavera|Le Printemps|La primavera|Foråret
+The Arcadian Shepherds|Les Bergers d’Arcadie|Los pastores de Arcadia|Hyrderne i Arkadien
+Wanderer above the Sea of Fog|Le Voyageur contemplant une mer de nuages|El caminante sobre el mar de nubes|Vandreren over tågehavet
+Marie Antoinette with a Rose|Marie-Antoinette à la rose|María Antonieta con una rosa|Marie Antoinette med en rose
+The Tempest|La Tempête|La tempestad|Uvejret
+Las Meninas|Les Ménines|Las meninas|Las Meninas
+Alexander Ivanov|Alexandre Ivanov|Aleksandr Ivánov|Aleksandr Ivanov
+The Appearance of Christ before the People|L’Apparition du Christ au peuple|La aparición de Cristo ante el pueblo|Kristus viser sig for folket
+Titian|Titien|Tiziano|Tizian
+Charles V at Mühlberg|Charles Quint à Mühlberg|Carlos V en Mühlberg|Karl 5. ved Mühlberg
+Jacopo Tintoretto|Le Tintoret|Jacopo Tintoretto|Jacopo Tintoretto
+The Last Supper|La Cène|La última cena|Den sidste nadver
+The Swing|Les Hasards heureux de l’escarpolette|El columpio|Gyngen
+Rembrandt van Rijn|Rembrandt|Rembrandt van Rijn|Rembrandt van Rijn
+The Night Watch|La Ronde de nuit|La ronda de noche|Nattevagten
+The Arnolfini Portrait|Les Époux Arnolfini|El matrimonio Arnolfini|Arnolfinis bryllup
+The Feast of Saint Nicholas|La Fête de saint Nicolas|La fiesta de San Nicolás|Sankt Nikolaus-festen
+Napoleon Crossing the Alps|Bonaparte franchissant le Grand-Saint-Bernard|Napoleón cruzando los Alpes|Napoleon krydser Alperne
+Karl Bryullov|Karl Brioullov|Karl Briulov|Karl Brjullov
+The Last Day of Pompeii|Le Dernier Jour de Pompéi|El último día de Pompeya|Pompejis sidste dag
+The Monk by the Sea|Le Moine au bord de la mer|Monje a la orilla del mar|Munken ved havet
+Caravaggio|Le Caravage|Caravaggio|Caravaggio
+The Supper at Emmaus|Le Repas à Emmaüs|La cena de Emaús|Måltidet i Emmaus
+A Burial at Ornans|Un enterrement à Ornans|Un entierro en Ornans|En begravelse i Ornans
+The Third of May 1808|Tres de mayo|El 3 de mayo en Madrid|Den 3. maj 1808
+Rudolf II as Vertumnus|Rodolphe II en Vertumne|Rodolfo II como Vertumno|Rudolf 2. som Vertumnus
+Peter Paul Rubens|Pierre Paul Rubens|Pedro Pablo Rubens|Peter Paul Rubens
+The Honeysuckle Bower|Sous la tonnelle de chèvrefeuille|La enramada de madreselva|Kaprifolieløvhytten
+Hans Holbein the Younger|Hans Holbein le Jeune|Hans Holbein el Joven|Hans Holbein den Yngre
+The Ambassadors|Les Ambassadeurs|Los embajadores|Ambassadørerne
+Doge Leonardo Loredan|Le Doge Leonardo Loredan|El dux Leonardo Loredan|Dogen Leonardo Loredan
+Self-Portrait|Autoportrait|Autorretrato|Selvportræt
+Grape and Melon Eaters|Les Mangeurs de melon et de raisin|Niños comiendo uvas y melón|Drengene med druer og melon
+Lucas Cranach the Elder|Lucas Cranach l’Ancien|Lucas Cranach el Viejo|Lucas Cranach den Ældre
+Martin Luther|Martin Luther|Martín Lutero|Martin Luther
+Joseph Wright of Derby|Joseph Wright de Derby|Joseph Wright de Derby|Joseph Wright of Derby
+An Experiment on a Bird in the Air Pump|Une expérience sur un oiseau dans la pompe à air|Experimento con un pájaro en la bomba de aire|Forsøg med en fugl i luftpumpen
+The Hay Wain|La Charrette de foin|El carro de heno|Høvognen
+The Raft of the Medusa|Le Radeau de la Méduse|La balsa de la Medusa|Medusas tømmerflåde
+Ophelia|Ophélie|Ofelia|Ofelia
+The House of Cards|Le Château de cartes|El castillo de naipes|Korthuset
+Albrecht Dürer|Albrecht Dürer|Alberto Durero|Albrecht Dürer
+The Four Apostles|Les Quatre Apôtres|Los cuatro apóstoles|De fire apostle
+Claude Lorrain|Claude Gellée, dit le Lorrain|Claudio de Lorena|Claude Lorrain
+Seaport with the Embarkation of the Queen of Sheba|Port de mer avec l’embarquement de la reine de Saba|Puerto con el embarque de la reina de Saba|Havn med dronningen af Sabas afrejse
+Leonardo da Vinci|Léonard de Vinci|Leonardo da Vinci|Leonardo da Vinci
+Mona Lisa|La Joconde|La Gioconda|Mona Lisa
+Paolo Veronese|Véronèse|Paolo Veronese|Paolo Veronese
+The Wedding at Cana|Les Noces de Cana|Las bodas de Caná|Brylluppet i Kana
+El Greco|Le Greco|El Greco|El Greco
+View of Toledo|Vue de Tolède|Vista de Toledo|Udsigt over Toledo
+Pieter Bruegel the Elder|Pieter Brueghel l’Ancien|Pieter Brueghel el Viejo|Pieter Bruegel den Ældre
+The Tower of Babel|La Tour de Babel|La torre de Babel|Babelstårnet
+Raphael|Raphaël|Rafael|Rafael
+Sistine Madonna|La Madone Sixtine|La Madonna Sixtina|Den Sixtinske Madonna
+Self-Portrait as an Old Woman|Autoportrait en vieille femme|Autorretrato de anciana|Selvportræt som gammel
+Flowers on a Marble Slab|Fleurs sur une dalle de marbre|Flores sobre una losa de mármol|Blomster på en marmorplade
+Chalk Cliffs on Rügen|Falaises de craie sur l’île de Rügen|Acantilados blancos en Rügen|Kridtklipperne på Rügen
+Liberty Leading the People|La Liberté guidant le peuple|La Libertad guiando al pueblo|Friheden fører folket på barrikaderne
+Girl with a Pearl Earring|La Jeune Fille à la perle|La joven de la perla|Pigen med perleøreringen
+Self-Portrait as the Allegory of Painting|Autoportrait en allégorie de la peinture|Autorretrato como alegoría de la pintura|Selvportræt som allegori på malerkunsten
+Marriage A-la-Mode|Le Mariage à la mode|Matrimonio a la moda|Ægteskab efter moden
+Pilgrimage to Cythera|Le Pèlerinage à l’île de Cythère|Peregrinación a la isla de Citera|Valfarten til Kythera
+Napoleon I on his Imperial Throne|Napoléon Ier sur le trône impérial|Napoleón I en su trono imperial|Napoleon 1. på kejsertronen
+Mr and Mrs Andrews|Monsieur et Madame Andrews|El señor y la señora Andrews|Hr. og fru Andrews
+The Fighting Temeraire|Le Dernier Voyage du Téméraire|El último viaje del Temerario|Temeraires sidste rejse
+Anthony van Dyck|Antoine van Dyck|Anton van Dyck|Anthonis van Dyck
+Charles I at the Hunt|Charles Ier à la chasse|Carlos I de caza|Karl 1. på jagt
+The Poor Poet|Le Pauvre Poète|El poeta pobre|Den fattige digter
+Edward VI as a Child|Édouard VI enfant|Eduardo VI niño|Edvard 6. som barn
+Annibale Carracci|Annibale Carrache|Annibale Carracci|Annibale Carracci
+The Bean Eater|Le Mangeur de fèves|El comedor de judías|Bønnespiseren
+The Horse Fair|Le Marché aux chevaux|La feria de caballos|Hestemarkedet
+Michelangelo|Michel-Ange|Miguel Ángel|Michelangelo
+The Creation of Adam|La Création d’Adam|La creación de Adán|Adams skabelse
+# Footer
+Support Orbiseum|Soutenir Orbiseum|Apoyar Orbiseum|Støt Orbiseum
+The website is free and has no ads. If you enjoy it, you can help pay for further work on it.|Le site est gratuit et sans publicité. S’il vous plaît, vous pouvez aider à financer la suite.|La web es gratuita y sin anuncios. Si te gusta, puedes ayudar a pagar su desarrollo.|Hjemmesiden er gratis og uden reklamer. Kan du lide den, kan du hjælpe med at betale for det videre arbejde.
+Is something missing or wrong?|Quelque chose manque ou est faux ?|¿Falta algo o hay un error?|Mangler der noget, eller er noget forkert?
+Ask for a vehicle, a city, a historic site or an object, and see what others would like. If you find an error, report it: each one is checked against sources.|Demandez un véhicule, une ville, un site historique ou un objet, et voyez ce que d’autres souhaitent. Si vous trouvez une erreur, signalez-la : chacune est vérifiée dans les sources.|Pide un vehículo, una ciudad, un lugar histórico o un objeto, y mira qué quieren otros. Si encuentras un error, avisa: cada uno se comprueba con las fuentes.|Ønsk dig et køretøj, en by, et historisk sted eller en genstand, og se, hvad andre ønsker sig. Finder du en fejl, så meld den: hver enkelt tjekkes i kilderne.
+Request an exhibit|Demander une pièce|Pedir una pieza|Ønsk en genstand
+Report an error|Signaler une erreur|Avisar de un error|Meld en fejl
+About|À propos|Acerca de|Om
+I am Hilthart Pedersen, h3p for short: data analyst, photographer and app developer in Germany, with a love of archaeology, history and technology. In a book, two events are two entries in a list. On one map, in one year, they become one moment. That is what I am after with Orbiseum.|Je suis Hilthart Pedersen, h3p en abrégé : analyste de données, photographe et développeur d’applications en Allemagne, passionné d’archéologie, d’histoire et de technique. Dans un livre, deux événements sont deux entrées d’une liste. Sur une même carte, la même année, ils deviennent un seul moment. C’est ce que je cherche avec Orbiseum.|Soy Hilthart Pedersen, h3p para abreviar: analista de datos, fotógrafo y desarrollador de aplicaciones en Alemania, apasionado de la arqueología, la historia y la técnica. En un libro, dos acontecimientos son dos entradas de una lista. En un mismo mapa, en un mismo año, se convierten en un solo momento. Eso es lo que busco con Orbiseum.|Jeg er Hilthart Pedersen, kort h3p: dataanalytiker, fotograf og app-udvikler i Tyskland med kærlighed til arkæologi, historie og teknik. I en bog er to begivenheder to punkter på en liste. På ét kort, i ét år, bliver de til ét øjeblik. Det er det, jeg vil med Orbiseum.
+My other apps|Mes autres applications|Mis otras aplicaciones|Mine andre apps
+Site design, texts and code. Maps, data and pictures from others keep the rights and licences of their|Conception, textes et code du site. Les cartes, données et images de tiers gardent les droits et licences de leurs|Diseño, textos y código de la web. Los mapas, datos e imágenes de terceros conservan los derechos y licencias de sus|Sidens design, tekster og kode. Kort, data og billeder fra andre beholder rettigheder og licenser fra deres
+sources|sources|fuentes|kilder
+Created with the help of Claude Code (Claude Opus 5.6). Checked against the named sources as far as possible; provided as is, errors may remain.|Créé avec l’aide de Claude Code (Claude Opus 5.6). Vérifié autant que possible à l’aide des sources citées ; fourni tel quel, des erreurs peuvent subsister.|Creado con la ayuda de Claude Code (Claude Opus 5.6). Comprobado en lo posible con las fuentes citadas; se ofrece tal cual, puede contener errores.|Skabt med hjælp fra Claude Code (Claude Opus 5.6). Tjekket så vidt muligt mod de nævnte kilder; leveres, som det er, og fejl kan forekomme.
+Mac and Apple TV beta|Bêta pour Mac et Apple TV|Beta para Mac y Apple TV|Beta til Mac og Apple TV
+Privacy|Confidentialité|Privacidad|Privatliv
+around the Moon in 2026|autour de la Lune en 2026|alrededor de la Luna en 2026|rundt om Månen i 2026
+on the way to the Moon|en route vers la Lune|camino de la Luna|på vej til Månen
+the first American in orbit|le premier Américain en orbite|el primer estadounidense en órbita|den første amerikaner i kredsløb
+ships|navires|barcos|skibe

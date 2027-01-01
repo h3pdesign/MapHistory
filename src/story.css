@@ -3,10 +3,13 @@
 :root.telling{--tale:calc(150px + env(safe-area-inset-bottom))}
 :root.told{--tale:calc(202px + env(safe-area-inset-bottom))}
 :root.aside{--tale:calc(52px + env(safe-area-inset-bottom))}
+/* A full screen covers the bar, and the view gets the room back. */
+:root:is(.telling,.aside):has(.wholeScreen){--tale:0px}
+:root:has(.wholeScreen) .storyBar{display:none}
 :is(.telling,.aside) dialog.view[open]{height:calc(100dvh - var(--tale))!important;inset:0 0 auto;margin:0}
 :is(.telling,.aside) #atlas .inventionGallery[open]{height:calc(100dvh - var(--tale))}
 :is(.telling,.aside) body.sectioned>main{height:calc(100dvh - var(--head) - var(--tabs,0px) - var(--tale))}
-.storyBar{position:fixed;inset:auto 0 0;z-index:20;height:var(--tale);display:grid;grid-template:auto minmax(0,1fr) auto/minmax(0,1fr) auto;column-gap:20px;padding:0 24px env(safe-area-inset-bottom);background:var(--surface);color:var(--text);border-top:1px solid var(--line);box-shadow:0 -6px 20px #0a20281a}
+.storyBar{position:fixed;inset:auto 0 0;z-index:20;width:auto;height:var(--tale);margin:0;border:0;overflow:visible;display:grid;grid-template:auto minmax(0,1fr) auto/minmax(0,1fr) auto;column-gap:20px;padding:0 24px env(safe-area-inset-bottom);background:var(--surface);color:var(--text);border-top:1px solid var(--line);box-shadow:0 -6px 20px #0a20281a}
 .storyWay{grid-column:1/-1;height:3px;margin:0 -24px;background:var(--line)}
 .storyWay i{display:block;height:100%;background:var(--accent);transform-origin:0 0}
 .loading .storyWay i{opacity:.5}

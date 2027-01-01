@@ -69,7 +69,9 @@ export function createWalks(leave){
     list.replaceChildren(...tour.map((s,i)=>make('li','',button('',()=>{list.hidden=true;walk?.go(i,false)},of(s.title)))))
     choose.show(sea);label()
   }
-  let size=()=>{}
+  // Made here and not in load(), where it would keep the whole place in memory.
+  const idle=()=>{}
+  let size=idle
   async function load(w,at){
     const mine=turn,gone=()=>mine!==turn||!el.open
     tour=[];hint.hidden=false;draw();wait.hidden=false;wait.textContent=t('Building the rooms …','Die Räume werden gebaut …')
@@ -77,11 +79,15 @@ export function createWalks(leave){
     let outer=null,end=()=>{free();outer?.dispose()};live=()=>end()
     // A place may stand in a model that is there already, as the Forum in the city of Rome.
     if(w.around){outer=await (await w.around()).surround({view,fast,place:w});if(gone())return outer.dispose()}
+    let show,lit=false;const needed=new Promise(done=>{show=done})
     const made=Promise.all(crew.map((worker,share)=>new Promise((done,fail)=>{
-      worker.onerror=e=>fail(new Error(e.message||''));worker.onmessage=({data})=>{if(data.error)fail(new Error(data.error));else if(data.place||data.lit)done(data);else if(!gone())wait.textContent=t('Lighting the lamps …','Die Lampen gehen an …')}
+      worker.onerror=e=>fail(new Error(e.message||''));worker.onmessage=({data})=>{if(data.error)fail(new Error(data.error));else if(data.place||data.lit)done(data);else if(data.surfaces)show(data.surfaces);if(data.surfaces&&!gone())wait.textContent=t('Lighting the lamps …','Die Lampen gehen an …')}
       worker.postMessage({id:w.id,rays:fast?10:16,around:outer?.around,share,of:crew.length})
     }))).then(([first,...rest])=>{for(const {lit} of rest)lit.forEach((l,i)=>{if(l)first.place.meshes[i].lit=l});return first})
-    const [T,{dress,surroundings},{heavens},{walkable},route,{place:built,about,ground}]=await Promise.all([import('three'),import('./walks/stage.js'),import('./walks/sky.js'),import('./walkGround.js'),w.tour(),made])
+    const stage=import('./walks/stage.js')
+    // The surfaces are painted while the workers light the rooms, each in a moment of its own, so that the page still answers.
+    needed.then(async list=>{const {surface,dropSurfaces}=await stage;for(const [name,bare] of list){if(gone())return void(live||dropSurfaces());if(lit)return;surface(name,{fast,bare});await new Promise(r=>setTimeout(r))}})
+    const [T,{dress,surroundings,dropSurfaces},{heavens},{walkable},route,{place:built,about,ground}]=await Promise.all([import('three'),stage,import('./walks/sky.js'),import('./walkGround.js'),w.tour(),made.then(m=>{lit=true;return m})])
     free();if(gone())return
     tour=route.stops
     const renderer=outer?.renderer||new T.WebGLRenderer({antialias:!fast||devicePixelRatio<2,powerPreference:'high-performance'}),canvas=outer?make('canvas'):renderer.domElement,scene=new T.Scene(),camera=new T.PerspectiveCamera(70,1,.04,9e4)
@@ -118,8 +124,8 @@ export function createWalks(leave){
     walk=walkControl(canvas,camera,{ground:floor,start:built.start,eye:about.eye,pace:about.pace,stops:tour},{changed(s){if(s.stop>=0||s.walking)hint.hidden=true;label();wake()},step:fast=>{hint.hidden=true;feet.step(fast)},mouse:on=>{if(on)list.hidden=true;label()},fade:k=>{shade.style.opacity=k},lean:way=>boat&&!still_?new T.Vector3(...way).applyQuaternion(upright_).toArray():way,wake})
     const go=walk.go,put=walk.play;walk.go=(...a)=>{go(...a);wake()};walk.play=()=>{put();wake()}
     const watch=new ResizeObserver(()=>{page.style.setProperty('--words',words.offsetHeight+'px');size()});watch.observe(view);watch.observe(words);document.addEventListener('visibilitychange',wake)
-    renderer.domElement.addEventListener('webglcontextlost',e=>{e.preventDefault();if(!gone())enter(id,walk?.state.stop)},{once:true})
-    end=()=>{cancelAnimationFrame(frame);watch.disconnect();document.removeEventListener('visibilitychange',wake);walk?.dispose();feet.dispose();dressed.dispose();sky?.dispose();land?.dispose();env.dispose();outer?outer.dispose():renderer.dispose();canvas.remove();size=()=>{}}
+    renderer.domElement.addEventListener('webglcontextlost',e=>{if(gone())return;e.preventDefault();enter(id,walk?.state.stop)},{once:true})
+    end=()=>{cancelAnimationFrame(frame);watch.disconnect();document.removeEventListener('visibilitychange',wake);walk?.dispose();feet.dispose();dressed.dispose();sky?.dispose();land?.dispose();env.dispose();dropSurfaces();if(outer)outer.dispose();else{renderer.dispose();renderer.forceContextLoss()}canvas.remove();el.walking=null;size=idle}
     size();renderer.compile(scene,camera);wait.hidden=true;draw();if(at>=0)walk.jump(at);canvas.focus({preventScroll:true});wake()
     el.walking={walk,ground:floor,built,renderer,camera,scene,dressed,outer}
   }

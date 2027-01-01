@@ -13,7 +13,7 @@ const ink={road:'#8c2f1c',route:'#1f4e5f',border:'#5d4034',empire:'#7a3b78',text
 // Screen pixels per degree from which each class of place appears.
 const steps=[5,17,42,85,150]
 const serif='Georgia,"Times New Roman",serif'
-const t=(en,de)=>language==='en'?en:de||en
+const t=(en,de)=>language==='de'&&de||en
 function about(notes){
   const words=[]
   for(const n of notes.split(' ')){

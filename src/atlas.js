@@ -2,11 +2,11 @@ import {placeCard} from './placeCard.js'
 import {highlight,nearby,routeCard} from './routeCard.js'
 import {spotAt,townAt,townCard} from './townCard.js'
 import {byPeriod,catalogue,dates,expeditions,findExpedition,journey,loadExpedition,localRoute} from './catalogue.js'
-import {language,onLanguage,translateTemplate,languageButton} from './i18n.js'
+import {language,onLanguage,translateTemplate,languageButton,say} from './i18n.js'
 import {explorer} from './explorers.js'
 import english from './atlas.en.json'
 import labels from './atlas-ui.en.json'
-const tr=text=>language==='en'&&Object.hasOwn(labels,text)?labels[text]:text
+const tr=text=>language!=='de'&&Object.hasOwn(labels,text)?say(labels[text]):text
 import {geoNaturalEarth1,geoNaturalEarth1Raw,geoProjection,geoOrthographic,geoPath,geoDistance} from 'd3-geo'
 import {courseSections,pieces,voyageTrack,expeditionLeader} from './voyage.js'
 import {music,onMusic,setMusic,setScene} from './music.js'

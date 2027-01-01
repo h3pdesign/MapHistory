@@ -52,7 +52,8 @@ export async function surround({view,fast}){
   const host=Object.assign(document.createElement('div'),{className:'walkCity'});view.prepend(host)
   const plan={...await cityFile('rome'),walked:true,hour:HOUR};plan.sights=[[['Forum','Forum'],12.4866,41.8918,420,140]]
   const near=collect()
-  const city=await new Promise((done,fail)=>{const api=openCity({host,id:'rome',city:plan,year:YEAR,from:null,setYear(){},turned(){},ready:()=>done(api)});setTimeout(()=>fail(new Error('WebGL')),60000)}).catch(e=>{host.remove();throw e}).finally(()=>{close.take=null})
+  let late // Its time limit would hold the city in memory for a minute after one has left.
+  const city=await new Promise((done,fail)=>{const api=openCity({host,id:'rome',city:plan,year:YEAR,from:null,setYear(){},turned(){},ready:()=>done(api)});late=setTimeout(()=>fail(new Error('WebGL')),60000)}).catch(e=>{host.remove();throw e}).finally(()=>{clearTimeout(late);close.take=null})
   const [x0,x1,z0,z1]=BOX,{scene,renderer,ground,woods,aim,solid:[earth,...walls]}=city.parts(),{sun,crowd,homes,standing,solid}=city.walk((x0+x1)/2,(z0+z1)/2,fast?260:420)
   // The people of the city view are made to be seen from afar.
   crowd.visible=false
