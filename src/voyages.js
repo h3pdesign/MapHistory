@@ -5,6 +5,20 @@
 export const voyages=[
   {file:'sevenyears',id:'fleets',area:'7',name:['Seven Years’ War, 1755–62','Siebenjähriger Krieg, 1755–62'],label:['See the fleets on that day','Die Flotten an diesem Tag'],events:[
     [1756,/Battle of Minorca|Minorca \(1756\)/,'1756-05-20T14:00'],[1759,/Battle of Lagos/,'1759-08-19T10:00'],[1759,/Quiberon/,'1759-11-20T15:30'],[1762,/Havana/,'1762-06-06T18:00'],[1762,/Manila/,'1762-10-06T12:00'],[1758,/Louisbourg/,'1758-06-08T06:00']]},
+  {file:'britain',id:'armadafleet',area:'g',name:['Spanish Armada, 1588','Spanische Armada, 1588'],label:['See the fleets on that day','Die Flotten an diesem Tag'],events:[
+    [1588,/Spanish Armada in the Channel/,'1588-08-08T01:00']]},
+  {file:'revolution',id:'fleets1778',area:'W',name:['American War of Independence, 1778–83','Amerikanischer Unabhängigkeitskrieg, 1778–83'],label:['See the fleets on that day','Die Flotten an diesem Tag'],events:[
+    [1778,/Battle of Ushant/,'1778-07-27T12:00'],[1779,/Battle of Grenada/,'1779-07-06T12:00'],[1780,/Battle of Martinique/,'1780-04-17T12:00'],[1781,/Battle of Porto Praya/,'1781-04-16T12:00'],[1781,/Battle of the Chesapeake/,'1781-09-05T16:00'],[1782,/Battle of St Kitts/,'1782-01-25T12:00'],[1782,/Battle of Sadras/,'1782-02-17T12:00'],[1782,/Battle of the Saintes/,'1782-04-12T12:00'],[1782,/Battle of Trincomalee/,'1782-09-03T12:00'],[1783,/Battle of Cuddalore/,'1783-06-20T12:00']]},
+  {file:'france',id:'nilefleet',area:'0',name:['To the Nile, 1798','Zum Nil, 1798'],label:['See the fleets on that day','Die Flotten an diesem Tag'],events:[
+    [1798,/Battle of the Nile/,'1798-08-01T18:00'],[1798,/takes Malta from the Knights/,'1798-06-12T12:00']]},
+  {file:'napoleon',id:'trafalgarfleets',area:'N',name:['Trafalgar, 1805','Trafalgar, 1805'],label:['See the fleets on that day','Die Flotten an diesem Tag'],events:[
+    [1805,/Battle of Trafalgar/,'1805-10-21T12:00'],[1805,/Battle of Cape Finisterre/,'1805-07-22T18:00'],[1805,/Battle of Cape Ortegal/,'1805-11-04T15:00']]},
+  {file:'russia',id:'tsushimafleets',area:'r',name:['To Tsushima, 1904–05','Nach Tsushima, 1904–05'],label:['See the fleets on that day','Die Flotten an diesem Tag'],events:[
+    [1905,/Battle of Tsushima/,'1905-05-27T13:45']]},
+  {file:'ww1',id:'speefleets',area:'1',name:['Spee’s squadron and the Emden, 1914','Spees Geschwader und die Emden, 1914'],label:['See the fleets on that day','Die Flotten an diesem Tag'],events:[
+    [1914,/Emden raids Penang/,'1914-10-28T05:00'],[1914,/HMAS Sydney defeats the Emden/,'1914-11-09T09:15'],[1914,/German cruisers shell Papeete/,'1914-09-22T22:00'],[1914,/Battle of Coronel/,'1914-11-01T18:30'],[1914,/Battle of the Falkland Islands/,'1914-12-08T09:45'],[1915,/End of the Dresden/,'1915-03-14T09:30']]},
+  {file:'ww2',id:'carriers1941',area:'2',name:['Carriers in the Pacific, 1941–42','Flugzeugträger im Pazifik, 1941–42'],label:['See the fleets on that day','Die Flotten an diesem Tag'],events:[
+    [1941,/Attack on Pearl Harbor/,'1941-12-07T06:00'],[1941,/Battle of Wake Island/,'1941-12-23T12:00'],[1942,/Bombing of Darwin/,'1942-02-19T12:00'],[1942,/Battle of the Coral Sea/,'1942-05-08T11:00'],[1942,/Battle of Midway/,'1942-06-04T10:00']]},
   {file:'ww2',id:'bismarck',area:'2',year:1941,name:['Hunt for the Bismarck, 1941','Jagd auf die Bismarck, 1941'],words:/Bismarck\b(?! Sea)|Battle of the Denmark Strait/,label:['Follow the hunt','Die Jagd verfolgen']},
   {file:'empire',id:'titanic',area:'e',year:1912,name:['Titanic, 1912','Titanic, 1912'],words:/Titanic|Carpathia\b/,label:['Follow the voyage','Die Fahrt verfolgen']},
   {file:'liners',id:'lusitania',area:'ł',year:1915,name:['Lusitania, 1915','Lusitania, 1915'],words:/Sinking of the Lusitania/,label:['Follow the voyage','Die Fahrt verfolgen']},

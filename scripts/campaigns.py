@@ -33,7 +33,10 @@ A line "squadrons" makes a campaign one of whole squadrons that plays by the day
 otherwise src/squadrons.js draws each squadron where it lay longest. A line below a route lists its ships with their guns, and
 before them the number of ships of the line if the sources name only some:
 ships 23 | Namur 90, Royal William 84
-A ship of the same name and navy in the register for 1759 gets a link to its page there.
+"squadrons | played" draws them only when someone chooses or plays the campaign, not on the map at rest.
+A ship whose guns do not tell her class, such as a galleon or one of steel, names her picture in src/shipSprites.js instead: Mikasa =mikasa
+A ship of the same name and navy in the register, known there at most 25 years before, gets a link to its page.
+A star keeps the link away where the register only knows an earlier ship of that name: Alexandre *80
 The times go to public/days, which loads when someone plays the campaign.
 Longitudes beyond 180 continue a route across the date line. Lines with # are comments.
 """
@@ -83,9 +86,16 @@ def places_of(text):
 sailed = {tuple(at for _,at,_ in places_of(parts[5])) for file in (root/'data/campaigns').glob('*.txt') for parts in (line.split('|') for line in file.read_text().splitlines() if re.match(r'[^#=!+ ]\S* s[ |]',line))}
 sailed = leads(sorted(sailed))
 
-# The ships of the line of 1759 in the register, by name and country.
-register = {(s['n'][0],s['c']):s['id'] for s in json.loads((root/'public/ships/index.json').read_text()) if s['id'].endswith('-1759')}
-navies = {'Britain and allies':'britain','France':'france','Spain':'spain'}
+# The ships of the register, by name and country, as their year, guns and id.
+register = defaultdict(list)
+for s in json.loads((root/'public/ships/index.json').read_text()):register[s['n'][0],s['c']].append((s['y'],s.get('g'),s['id']))
+navies = {'Britain and allies':'britain','British and allies':'britain','British, Dutch and their allies':'britain','British, Portuguese and Spanish':'britain','Entente and Allies':'britain','England, Parliament and government':'england',
+    'France':'france','French':'france','French Republic':'france','French and allies':'france','Spain':'spain','Spanish':'spain','Spanish fleet':'spain','Spanish Armada':'spain',
+    'Russia':'russia','Japan and China':'japan','Japan':'japan','Central Powers':'germany','Western Allies':'usa'}
+def page_of(name,navy,guns,span):
+    """The id of a ship in the register, the one nearest in time of those with this name."""
+    fit = [(abs(y-span[0]),ident) for y,its,ident in register[name,navy] if span[0]-25<=y<=span[1] and not (guns and its and abs(guns-its)>10)]
+    return min(fit)[1] if fit else None
 
 files,stops = {},defaultdict(list)
 for file in sorted((root/'data/campaigns').glob('*.txt')):
@@ -112,15 +122,17 @@ for file in sorted((root/'data/campaigns').glob('*.txt')):
                 assert re.fullmatch('#[0-9a-f]{6}',colour) and len(name)==2
                 sides[head[5:]] = [colour,*name]
             elif head=='squadrons':
-                campaigns[-1]['squadrons'] = True
+                assert rest in ([],['played'])
+                campaigns[-1]['squadrons'] = rest[0] if rest else True
                 days[campaigns[-1]['id']].update(byDay=True,ships={})
             elif re.fullmatch(r'ships( \d+)?',head):
                 campaign,crew = campaigns[-1],[]
                 navy = navies.get(sides[campaign['routes'][-1][0]][1])
                 for ship in rest[0].split(', ') if rest else []:
-                    name,guns = re.fullmatch(r'(.+) (\d+)',ship).groups()
-                    known = register.get((name,navy))
-                    crew.append([name,int(guns),*([known] if known else [])])
+                    name,sign,guns = re.fullmatch(r'(.+) ([=*]?)(\w+)',ship).groups()
+                    guns = guns if sign=='=' else int(guns)
+                    known = page_of(name,navy,None if sign=='=' else guns,campaign['years']) if sign!='*' else None
+                    crew.append([name,guns,*([known] if known else [])])
                 days[campaign['id']]['ships'][len(campaign['routes'])-1] = [int(head[6:] or 0),crew]
             elif head=='clock':
                 days[campaigns[-1]['id']]['clock'] = rest

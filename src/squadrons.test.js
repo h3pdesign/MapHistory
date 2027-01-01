@@ -2,7 +2,7 @@ import test from 'node:test'
 import assert from 'node:assert/strict'
 import {readFile,stat} from 'node:fs/promises'
 import {formation,restOf,shown} from './squadrons.js'
-import {headingOf,singleShip,sprites,warship} from './shipSprites.js'
+import {headingOf,navyOf,singleShip,sprites,warship} from './shipSprites.js'
 import {seaWars,trackOf} from './voyages.js'
 import {voyages as fought} from './battleMuseum/halls.js'
 import {VIEW} from './fleetsPreview.js'
@@ -23,23 +23,26 @@ test('every war of the map of ships has its days, its ships and moments with a v
   for(const {war,campaign,day} of played){
     assert.ok(campaign&&day,war.id)
     assert.ok(day.moments.length>2,war.id)
-    if(campaign.squadrons)assert.equal(Object.keys(day.ships).length,Object.keys(day.routes).length,war.id)
+    if(campaign.squadrons){
+      assert.equal(Object.keys(day.ships).length,Object.keys(day.routes).length,war.id)
+      assert.equal(campaign.squadrons,war.id==='fleets'||'played')
+    }
     else assert.ok(campaign.routes.some(r=>singleShip(r[3])),war.id)
   }
 })
 test('the ships of the squadrons have guns, and those with a link stand in the register',async()=>{
   const known=new Set((await read('ships/index')).map(s=>s.id))
-  for(const {day,war} of played)for(const [n,[count,ships]] of Object.entries(day.ships||{})){
+  for(const {campaign,day,war} of played)for(const [n,[count,ships]] of Object.entries(day.ships||{})){
     assert.ok(Math.max(count,ships.length)>=1,war.id+' '+n)
     for(const [name,guns,id] of ships){
-      assert.ok(name&&guns>=8&&guns<=120,name)
+      assert.ok(name&&(typeof guns==='string'||guns>=8&&guns<=136),name)
       assert.ok(!id||known.has(id),id)
-      assert.ok(Object.hasOwn(sprites,warship(guns,true).key)&&Object.hasOwn(sprites,warship(guns,false).key),name)
+      for(const side of ['Britain','France','Spain'])assert.ok(Object.hasOwn(sprites,warship(guns,navyOf(side,campaign.years[0])).key),name)
     }
   }
 })
 test('a battle of the museum leads to its moment on the map',()=>{
-  const words={quiberon:/Quiberon/}
+  const words={armada:/Gravelines/,quiberon:/Quiberon/,nile:/Nile/,finisterre:/Finisterre/,trafalgar:/Trafalgar/,tsushima:/Battle of Tsushima/,coronel:/Coronel/,falklands:/Falkland/,midway:/Battle of Midway/}
   for(const [battle,link] of Object.entries(fought)){
     const query=new URLSearchParams(link.split('?')[1]),{day}=played.find(p=>p.war.id===query.get('war'))
     if(query.has('moment'))assert.match(day.moments[query.get('moment')][1],words[battle])
