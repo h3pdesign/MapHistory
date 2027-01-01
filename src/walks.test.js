@@ -1,12 +1,20 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
-import {existsSync} from 'node:fs'
+import {existsSync,readFileSync} from 'node:fs'
 import {walks} from './walks/index.js'
 import {columns,floors,walkable} from './walkGround.js'
 import {light} from './walks/light.js'
+import {plots} from './walks/wonderPlots.js'
+import {take} from './walks/wonders.js'
+import {raise} from './castles/raise.js'
 
 // The Forum stands in the model of the city, which needs a browser. Here it gets flat land instead.
 const flat={forum:[[-253,-41],[-136,17],[-117,-33],[-218,-88]],road:[[89,131],[-132,-33]],solid:new Float32Array(),land:{x0:-300,z0:-130,step:2,nx:207,heights:new Float32Array(207*151).fill(14)}}
+// A wonder is walked in its model, as src/walks/wonderView.js raises it.
+async function wonder(plot){
+  const {castle}=await import(`./castles/${plot.castle}.js`),{buffer,byteOffset,length}=readFileSync(`public/castles/${castle.dem}.dem`),folk=[]
+  return take(castle,raise(castle,buffer.slice(byteOffset,byteOffset+length),{forest:true,folk}),folk,plot)
+}
 // Stops that one reaches through a fade only, because nobody could walk from one to the other.
 const apart={titanic:[9,10]}
 
@@ -21,7 +29,7 @@ test('each place has a picture, both languages and a mark of how sure it is',asy
   }
 })
 for(const {id,tour} of walks)test(`${id}: whole shapes, and a way from stop to stop`,async()=>{
-  const {build,about}=await import(`./walks/${id}.js`),place=build(flat),{stops}=await tour(),zones=new Set(place.zones.map(z=>z.id))
+  const {build,about}=await import(`./walks/${id}.js`),place=build(plots[id]?await wonder(plots[id]):flat),{stops}=await tour(),zones=new Set(place.zones.map(z=>z.id))
   for(const m of place.meshes){assert.ok(zones.has(m.zone));assert.ok(m.position.every(Number.isFinite)&&m.normal.every(Number.isFinite),m.zone+' '+m.surface);assert.ok(m.index.every(i=>i<m.position.length/3))}
   for(const z of place.zones)for(const other of z.sees||[])assert.ok(zones.has(other),`${z.id} sees ${other}`)
   const {figure,cell=.12,box,low:deep,high:tall}=about.walk||{},low=[1e9,1e9,1e9],high=[-1e9,-1e9,-1e9],parts=[...place.meshes.filter(m=>!m.ghost),...place.solid||[]]

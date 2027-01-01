@@ -8,6 +8,13 @@ Places that one can walk through at eye level, freely or on a guided tour: `#wal
 | Titanic | Rooms, stairs, boats and boilers, from the deck plans of The Shipbuilder (June 1911) | Panelling, furniture and lamps, from photographs, most of them of the Olympic |
 | Neuschwanstein | Rooms, walls, doors and columns of the third and fourth floor, from the floor plan; rooms and dates from the [Bavarian Palace Administration](https://www.neuschwanstein.de) | Heights, ceilings, furniture; the wall paintings are drawn new and simpler |
 | Forum Romanum, around 320 | The city model (see [cities in 3D](history-of-the-world.md)); measures of the Basilica of Maxentius from [Ancient Rome Live](https://ancientromelive.org/basilica-constantini/) and [Platner & Ashby](https://penelope.uchicago.edu/Thayer/E/Gazetteer/Places/Europe/Italy/Lazio/Roma/Rome/_Texts/PLATOP*/Basilica_Constantini.html), of the Senate House from the [Parco archeologico del Colosseo](https://colosseo.it/en/monumenti/curia-iulia/) | Marble on the walls, statues and furniture of both halls; people, stalls, shops, most houses and the painted walls of the house of the Vestals are invented. The colossus is known from its head, hands and feet |
+| Giza, around 2470 BCE | Pyramids, temples, Sphinx; Grand Gallery and King's Chamber after [Petrie, The Pyramids and Temples of Gizeh (1883)](https://www.rombergintegrali.org/gizapiramitleri/Pyramids_and_Temples_of_Gizeh/) | Lamps, boards and people; nobody entered the closed pyramid in that year |
+| Temple of Zeus at Olympia, around 430 BCE | Plan and columns of the temple, the order of throne, basin and paintings after Pausanias | Statue, face, colours, galleries' stair, places of the shields |
+| Pharos, around 280 BCE | Three storeys, ramp and terrace after Arab travellers, blocks of the door from the sea | Widths, vaults, narrow stair, lantern, asses and wood |
+| Colossus of Rhodes, around 280 BCE | Height, bronze, iron and stone after Pliny and Philo | Place, pose, face, stalls |
+| Temple of Artemis at Ephesus, around 300 BCE | Size and columns after Pliny and the excavation | The whole hall inside; the goddess follows Roman copies, larger |
+| Mausoleum of Halicarnassus, around 340 BCE | Plan, tomb chamber and steps from the excavations | Gifts in the tomb except the jar of Xerxes, places of the statues |
+| Hanging Gardens of Babylon, around 570 BCE | Nothing was found; terraces, galleries and ceilings after Diodorus and Strabo | Everything else |
 
 Photographs were only looked at. None is part of the website.
 
@@ -20,6 +27,7 @@ Photographs were only looked at. None is part of the website.
 - `src/walks/light.js` works out how much light of lamps, sky and sun reaches each corner. Up to four workers share the rooms. Only rooms in sight are drawn. A wall between two rooms needs each side in the zone of the room that sees it, or it stays dark (`sided` in `uboat.js`).
 - The Forum stands in the city model of `src/cityView.js`. `romeCity.js` opens it, `rome.js` adds paving, people and stalls. The two halls lie below the city; one enters them through their doors.
 - A finer Forum than the city draws from afar: while `close.take` of `src/cityModel.js` is set, statues, capitals, reliefs and doors near the walk are handed to `romeCity.js` instead of being drawn, and `rome.js` carves them anew. `walls` in `rome.js` finds the walls of the city with level rays, so that paintings and shops hang on them.
+- The Seven Wonders are walked in their models of [castles in 3D](castles-3d.md). `wonderView.js` opens the model on the main thread, `take` in `wonders.js` hands its triangles near the walk to the worker, as what stands in the way, and its people, which the walk draws anew and finer (`folk`; while `k.folk` is set, a model leaves out what the walk draws better, such as flames). `wonderPlots.js` holds for each wonder its castle, the box one may walk in, and the room inside the model that becomes a hall with light of its own, 400 m below (`hall`, `DEEP`). Gates with a fade lead there, because the real passages are too low or not known. `kit.shape` takes triangles of a model into a room.
 - The legends on the walls of Neuschwanstein are in `legends.js`, the measured Alps outside its windows in `land.js`. The world map in the gymnasium of the Titanic is drawn from the coasts of [Natural Earth](https://www.naturalearthdata.com) (public domain).
 - `src/seaState.js` holds the sea to choose, from calm to storm, for the U-boat and the Bismarck. A place offers it if its `sky.sea` has a `hull`, the part that no water may fill. The boat stays where it is; sea, sky and the head of the visitor lean. With reduced motion asked for, only the sea moves.
 
@@ -29,4 +37,5 @@ Photographs were only looked at. None is part of the website.
 2. `src/walks/IDTour.js` exports `stops`, each with a place on the floor, a point to look at, a title and a text in both languages.
 3. Add a line to `src/walks/index.js`, with how sure the model is, and one to `src/walks/worker.js`.
 4. Add a picture of 960 × 600 pixels, `public/walks/ID.webp`, and a large one for the start page with `node scripts/start-previews.mjs ID`.
-5. `node --test src/walks.test.js` checks the shapes, both languages, and that there is a way on foot from stop to stop.
+5. A model of `src/castles` that one walks in also needs a line in `src/walks/wonderPlots.js`, and `around` in `src/walks/index.js`.
+6. `node --test src/walks.test.js` checks the shapes, both languages, and that there is a way on foot from stop to stop.
