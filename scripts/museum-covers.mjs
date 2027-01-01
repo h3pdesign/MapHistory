@@ -84,6 +84,13 @@ const rooms={
     {image:'army/models/poilu.webp',x:355,top:812,high:280},
     {image:'battles/tables/dday.webp',x:800,top:826,high:215},
     {image:'aviation/planes/camel.webp',x:1240,top:806,high:190}]},
+  // The home of a metal worker in Birmingham between a Roman tenant and a family of 1960, behind them Tenochtitlan and Edo.
+  everyday:{wall:['#56788a','#14232c'],floor:['#5a4636','#1c140d'],plinth:stone,light:'#ffeecb',pieces:[
+    {image:'everyday/tenochtitlan.webp',x:400,top:545,high:330,wide:450},
+    {image:'everyday/edo.webp',x:1200,top:545,high:330,wide:450},
+    {image:'everyday/rome.webp',x:335,top:800,high:300,wide:420},
+    {image:'everyday/flat1960.webp',x:1270,top:800,high:275,wide:440},
+    {image:'everyday/birmingham.webp',x:800,top:822,high:620,wide:480}]},
   // The crown of the Empire between the sky disc of Nebra, the head of Barbarossa, a book of Gutenberg and a Trabant.
   germany:{wall:['#5b6a78','#141b22'],floor:['#5f4c3a','#1e1610'],plinth:stone,light:'#fff0d2',pieces:[
     {image:'countries/germany/large/nebra.avif',x:475,top:560,high:350,wide:330},

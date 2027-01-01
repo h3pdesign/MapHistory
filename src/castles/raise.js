@@ -23,6 +23,14 @@ export function natural(buffer,zero){
     return k<=0?fine_(x,z):k>=1?far(x,z):fine(x,z)*(1-k)+far(x,z)*k
   }
 }
+/** The lines of the grid of the land: close under the castle, wide far off; wide: the widest step within 1.4 km, for a valley with a town, or up to `till`; step: the closest one. */
+export function gridLines(reach,wide=1e4,{step=2.3,till=1400}={}){
+  const near=reach*1.02,out=[]
+  let x=0
+  while(x<12700){out.push(x);if(x>near)step*=1.17;if(x<till)step=Math.min(step,wide);x+=step}
+  out.push(12760)
+  return [...out.slice(1).reverse().map(v=>-v),...out]
+}
 /** Builds a castle: sheets of triangles by years and the height of the ground. widen: turns its heights into those of a wider land, see beyond.js. */
 export function raise(castle,buffer,{widen,...options}={}){
   const own=buffer?natural(buffer,castle.zero):()=>0,heights=widen?widen(own):own,ground=(x,z,year=castle.usual)=>castle.land(x,z,heights(x,z),year),kit=castleKit(castle.seed,options)

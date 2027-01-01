@@ -78,7 +78,7 @@ export function createWalks(leave){
     const fast=small(),crew=Array.from({length:Math.max(1,Math.min(fast?2:4,(navigator.hardwareConcurrency||2)-1))},()=>new Worker(new URL('./walks/worker.js',import.meta.url),{type:'module'})),free=()=>{for(const w of crew)w.terminate()}
     let outer=null,end=()=>{free();outer?.dispose()};live=()=>end()
     // A place may stand in a model that is there already, as the Forum in the city of Rome.
-    if(w.around){outer=await (await w.around()).surround({view,fast});if(gone())return outer.dispose()}
+    if(w.around){outer=await (await w.around()).surround({view,fast,place:w});if(gone())return outer.dispose()}
     let show,lit=false;const needed=new Promise(done=>{show=done})
     const made=Promise.all(crew.map((worker,share)=>new Promise((done,fail)=>{
       worker.onerror=e=>fail(new Error(e.message||''));worker.onmessage=({data})=>{if(data.error)fail(new Error(data.error));else if(data.place||data.lit)done(data);else if(data.surfaces)show(data.surfaces);if(data.surfaces&&!gone())wait.textContent=t('Lighting the lamps …','Die Lampen gehen an …')}
