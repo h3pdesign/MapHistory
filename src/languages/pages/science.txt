@@ -16,7 +16,6 @@ Knowledge of the cultures|Le savoir des cultures|El saber de las culturas|Kultur
 Nothing fits these filters. |Rien ne correspond à ces filtres. |Nada encaja con estos filtros. |Intet passer til disse filtre. 
 Show everything|Tout afficher|Mostrar todo|Vis alt
 Path with {} steps|Parcours en {} étapes|Camino de {} pasos|Vej med {} trin
-Picture: |Image : |Imagen: |Billede: 
 Public domain|Domaine public|Dominio público|Offentligt eje
 Simplified drawing|Dessin simplifié|Dibujo simplificado|Forenklet tegning
 Earlier entry|Fiche précédente|Ficha anterior|Tidligere opslag

@@ -16,7 +16,6 @@ your answer, wrong|votre réponse, fausse|tu respuesta, incorrecta|dit svar, for
 Check the order|Vérifier l’ordre|Comprobar el orden|Tjek rækkefølgen
 Tap them one after the other, from the earliest to the latest. Tap again to take one back.|Touchez-les l’un après l’autre, du plus ancien au plus récent. Touchez de nouveau pour en retirer un.|Tócalos uno tras otro, del más antiguo al más reciente. Toca de nuevo para quitar uno.|Tryk på dem én efter én, fra den tidligste til den seneste. Tryk igen for at tage en tilbage.
 Not quite|Pas tout à fait|No del todo|Ikke helt
-Picture: |Image : |Imagen: |Billede: 
 To the result|Au résultat|Al resultado|Til resultatet
 Next question|Question suivante|Pregunta siguiente|Næste spørgsmål
 Challenge of the day|Défi du jour|Reto del día|Dagens udfordring

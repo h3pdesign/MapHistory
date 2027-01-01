@@ -861,3 +861,8 @@ What they ate|Ce qu’on mangeait|Qué comían|Hvad de spiste
 What they wore|Ce qu’on portait|Qué vestían|Hvad de gik i
 What a day’s work bought|Ce que valait une journée de travail|Lo que compraba un día de trabajo|Hvad en dags arbejde kunne købe
 A Roman flat|Un appartement romain|Un piso romano|En romersk lejlighed
+Nothing found. Try another word.|Rien trouvé. Essayez un autre mot.|No se ha encontrado nada. Prueba con otra palabra.|Intet fundet. Prøv et andet ord.
+{} found|{} trouvés|{} encontrados|{} fundet
+Palace of Versailles|Château de Versailles|Palacio de Versalles|Versailles-slottet
+public domain|domaine public|dominio público|offentlig ejendom
+Picture: |Image : |Imagen: |Billede: 
