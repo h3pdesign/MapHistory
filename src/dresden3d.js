@@ -24,7 +24,7 @@ const known={
 const tile={roof:'tile'},copper={roof:'copper'},gothic=(turn,ridge,towers,more)=>({turn,ridge,towers,...more}),round=(turn,ridge,towers,more)=>({turn,ridge,towers,round:true,...more})
 const quays=[[1857,[13.7304,51.0608],[13.7362,51.0557],110.9],[1857,[13.7364,51.0556],[13.7540,51.0562],107.9]]
 export const dresden3d={
-  id:'dresden',name:['Dresden','Dresden'],span:[1750,1944],usual:1930,shapes:{...saxon,garden:greatGarden,quay:elbeQuay,stage:landingStage},town:true,timed:true,fields:true,labels:'light',
+  id:'dresden',name:['Dresden','Dresden'],span:[1750,1944],usual:1930,shapes:{...saxon,garden:greatGarden,quay:(m,way,river,ground,top)=>elbeQuay(m,way,river,ground,top),stage:landingStage},town:true,timed:true,fields:true,labels:'light',
   ground:{file:'plans/dresden.dem',west:13.695,south:51.028,east:13.785,north:51.078,nx:394,ny:348,far:{cells:72,reach:110}},
   river:104.5,water:'Elbe',waterName:['Elbe','Elbe'],waterAt:[13.7480,51.0547],beyond:'plans/dresden-river',heart:[13.7390,51.0515],country:'#a9ad6c',haze:'#d3d8c8',fog:[4500,26000],
   // The quays: the high one of the customs yard, and the lower one from Theaterplatz past Brühl’s Terrace. The last number is the height of

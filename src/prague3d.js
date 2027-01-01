@@ -1,6 +1,8 @@
 import {readPark} from './kasselPark.js'
 import {prague} from './pragueModels.js'
 import {pragueHouse} from './pragueHouses.js'
+import {elbeGround} from './elbe.js'
+import {harbourQuay} from './harbour.js'
 
 // Prague from the baroque city of 1760 to today; it opens today. See src/rome3d.js, src/paris3d.js, src/dresden3d.js and src/lisbon3d.js for
 // what each entry means. The houses come from the survey of today with the years of its register, see registered() in scripts/cityhouses.py;
@@ -15,11 +17,13 @@ const on=(lon,lat,turn,more)=>({at:[lon,lat],turn,...more}),known=source.survey
 const towers=(height,lon,lat,turn,list,more)=>['towers',height,known,{at:[lon,lat],turn,list,...more}]
 const VYSEHRAD=[[-154.1,-172.4],[-153.4,-135.7],[-155.6,-77.8],[-147.7,-30],[-169.1,24.5],[-189.8,77.8],[-157,92.3],[-136.3,157.9],[-46.4,146.8],[-37.8,111.2],[93.5,144.6],[84.9,181.2],[165.5,234.6],[189.8,167.9],[168.4,150.1],[224.8,84.5],[244.8,102.3],[299.7,66.7],[244.8,15.6],[224.8,24.5],[189.8,-56.7],[210.5,-65.6],[199.8,-134.5],[123.4,-139],[112,-102.3],[-77.1,-155.7],[-65.6,-190.1],[-154.8,-236.8],[-154.1,-172.4]]
 const NEGRELLI=[[-44.2,500.4],[-25.7,460.3],[20,326.9],[22.8,299.1],[18.6,230.2],[6.4,172.4],[-8.6,70.1],[-37.1,-112.3],[-104.9,-532.6]]
+// The quays: first year, where they begin and end, the height of their edge, and what src/harbour.js puts on them. Their heights are estimated.
+const quays=[[1845,[14.4132,50.0815],[14.4160,50.0903],189.4,{rail:9999,granite:1845,ships:.12,goods:0,barge:true,flag:false}]]
 export const prague3d={
-  id:'prague',name:['Prague','Prag'],span:[1760,2026],usual:2026,pack:[1760,2,8,8],shapes:prague,load:()=>readPark('prague'),town:true,timed:true,fields:true,labels:'light',
+  id:'prague',name:['Prague','Prag'],span:[1760,2026],usual:2026,pack:[1760,2,8,8],shapes:{...prague,quay:harbourQuay},load:()=>readPark('prague'),town:true,timed:true,fields:true,labels:'light',
   ground:{file:'plans/prague.dem',west:14.383,south:50.0605,east:14.4545,north:50.0985,nx:426,ny:353,far:{cells:72,reach:110}},
   river:185.2,water:'Vltava',waterName:['Vltava','Moldau'],waterAt:[14.4120,50.0840],beyond:'plans/prague-river',heart:[14.4175,50.0862],country:'#9ca76a',haze:'#d3dadd',fog:[6000,30000],
-  bridges:'^(Bridge of the Legions|(Palacký|Čech|Hlávka|Mánes|Jirásek|Štefánik|Railway) Bridge)$',gates:/^-$/,groves:/^-$/,houses:()=>({kind:'northern'}),house:pragueHouse,clear:[],
+  quays,form:o=>elbeGround(o,{level:185.2,quays}),bridges:'^(Bridge of the Legions|(Palacký|Čech|Hlávka|Mánes|Jirásek|Štefánik|Railway) Bridge)$',gates:/^-$/,groves:/^-$/,houses:()=>({kind:'northern'}),house:pragueHouse,clear:[],
   // The plan has these as points or as part of a wall; the text file of the city gives them their ground.
   moved:['|null','|None','Powder Tower|1475','Hunger Wall|1360','Vyšehrad fortress|1070','Stalin monument|1955','National Monument in Vitkov|1929','Nusle Bridge|1973','Negrelli Viaduct|1850'],
   hour:16,windows:.4,lamps:year=>year<1850?.4:1,
@@ -127,13 +131,13 @@ export const prague3d={
     <p><b>The Jewish Town</b> was torn down from 1896 on; only synagogues, the town hall and the cemetery stayed. Its lanes and houses are invented here in the manner of old views and follow no plan.</p>
     <p><b>Great buildings</b> were drawn by hand. Their ground plans and most heights come from the survey; windows, figures and ornament are simplified. The castle is that of the museum of castles. Saint Vitus had only its choir and the great tower until the building of 1873 to 1929; here nave and western towers appear in 1905. The thirty statues of Charles Bridge stand in all years, though a few are younger than 1760.</p>
     <p><b>Ground, river and streets</b> are those of today in every year. The river has one level, and the weirs are left out. The first bridges of the 19th century looked different from those that stand here for them. The city is only drawn within its frame; the suburbs beyond are missing.</p>
-    <p><b>Trees</b> stand where the survey sees them today, in every year. <b>Fields and people are invented.</b></p>`,
+    <p><b>Trees</b> stand where the survey sees them today, in every year. <b>Fields, people and the boats at the quay are invented.</b></p>`,
     `<h2>Was bekannt ist, was ergänzt ist</h2>
     <p><b>Häuser:</b> Jedes der rund 13.000 Gebäude steht auf seinem Umriss im tschechischen Register, mit Höhe, Neigung und Farbe des Daches aus der amtlichen Vermessung. Für Gebäude seit 1920 nennt das Register ein Jahr. Von älteren weiß es nur, dass sie älter sind: Ihre Jahre sind nach dem Wachstum jedes Viertels geschätzt. Der Knopf „Welche Häuser sind bekannt?“ färbt jedes Haus danach, was man von ihm weiß. Fenster, Türen und Farben der Wände folgen dem Alter eines Hauses und sind nicht die des echten.</p>
     <p><b>Vor den Mietshäusern</b> standen auf vielen Grundstücken der Altstadt und Neustadt niedrigere Häuser. Sie sind erfunden, auf dem heutigen Umriss.</p>
     <p><b>Die Judenstadt</b> wurde ab 1896 abgerissen; nur Synagogen, Rathaus und Friedhof blieben. Ihre Gassen und Häuser sind hier nach Art alter Ansichten erfunden und folgen keinem Plan.</p>
     <p><b>Die großen Bauten</b> sind von Hand gezeichnet. Grundrisse und die meisten Höhen stammen aus der Vermessung; Fenster, Figuren und Schmuck sind vereinfacht. Die Burg ist die aus dem Burgenmuseum. Der Veitsdom hatte bis zum Bau von 1873 bis 1929 nur Chor und großen Turm; hier erscheinen Langhaus und Westtürme im Jahr 1905. Die dreißig Figuren der Karlsbrücke stehen in allen Jahren, obwohl einige jünger als 1760 sind.</p>
     <p><b>Gelände, Fluss und Straßen</b> sind in jedem Jahr die von heute. Der Fluss hat einen einzigen Wasserstand, die Wehre fehlen. Die ersten Brücken des 19. Jahrhunderts sahen anders aus als die, die hier für sie stehen. Gezeichnet ist die Stadt nur in ihrem Rahmen; die Vororte dahinter fehlen.</p>
-    <p><b>Bäume</b> stehen in jedem Jahr dort, wo die Vermessung sie heute sieht. <b>Felder und Menschen sind erfunden.</b></p>`],
+    <p><b>Bäume</b> stehen in jedem Jahr dort, wo die Vermessung sie heute sieht. <b>Felder, Menschen und die Kähne am Kai sind erfunden.</b></p>`],
   sources:[['State Administration of Land Surveying and Cadastre (ČÚZK), CC BY 4.0, changed','https://geoportal.cuzk.gov.cz/'],['Overture Maps, OpenStreetMap (ODbL)','https://docs.overturemaps.org/attribution/'],['Copernicus DEM GLO-30','https://dataspace.copernicus.eu/explore-data/data-collections/copernicus-contributing-missions/collections-description/COP-DEM'],['Prague City Tourism: the towers of Prague','https://prague.eu/en/2024/04/08/the-towers-of-prague'],['Prague City Tourism: Charles Bridge','https://prague.eu/en/objevujte/charles-bridge/'],['archiweb.cz: the clearance of the Jewish Town','https://www.archiweb.cz/en/n/home/asanace-z-prelomu-19-a-20-stoleti-zasadne-zmenila-tvar-prahy'],['archiweb.cz: the Stalin monument','https://archiweb.cz/en/n/home/stalinuv-pomnik-vydrzel-na-letne-sedm-let']]
 }

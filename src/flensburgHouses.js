@@ -1,5 +1,5 @@
 import {box,gable,hip,put,back,side,ASHLAR,TILES} from './cityModel.js'
-import {PLASTER,FRAMED,broken,lucarne,chimney} from './parisHouses.js'
+import {broken,lucarne,chimney} from './parisHouses.js'
 
 // The dwelling houses of Flensburg between 1600 and 1939, for src/cityView.js. Place and outline are those of the houses of today, see
 // outlines() in scripts/cityhouses.py; the form follows what was usual for the year and the size of a house:
@@ -9,9 +9,10 @@ import {PLASTER,FRAMED,broken,lucarne,chimney} from './parisHouses.js'
 //   tenement  from about 1865 on: three to five storeys, plaster with a cornice or red brick, a flat roof behind a steep front
 //   villa     from about 1885 on: alone in its garden, a roof to all sides
 //   low       a cottage of seamen and craftsmen
+export const NORDIC=45
 const hex=v=>[1,3,5].map(i=>parseInt(v.slice(i,i+2),16)/255),list=text=>text.split(' ').map(hex)
-const lime=list('#efe9dc #e9dfc8 #f1ece2 #e6d3ae #ead9bd #dfe3dc #efe6d6 #e4c9a4 #d9dfe0'),brick=list('#a8674f #b3765b #9c5d49 #ab6e58 #bb8469'),town=list('#e6d6b2 #dccba2 #efe4cc #d8c7ab #e3cfa6 #cfc7b4 #e9dcc4 #d9b98f #c9cfc4')
-const tiles=list('#96553e #83503f #9f6048 #8b5a47 #74493b #a3654c #6f5448 #7c6355'),slate=list('#5f6467 #6d6f6f #54595c #777672'),trim=hex('#e4dcc9'),dark=hex('#4a3a2e'),woods=list('#2f4a3c #5a3f30 #3d4b5a #6b3a30 #3b3b38')
+const lime=list('#dcc08a #cfd6d2 #e3bfa6 #efe9dc #e9dfc8 #f1ece2 #e6d3ae #ead9bd #dfe3dc #efe6d6 #e4c9a4 #d9dfe0'),brick=list('#97614f #a06e5a #8a5748 #946557 #a77d69 #7f5347'),town=list('#c9a27a #b9c0b0 #d9b6a0 #e6d6b2 #dccba2 #efe4cc #d8c7ab #e3cfa6 #cfc7b4 #e9dcc4 #d9b98f #c9cfc4')
+const tiles=list('#935643 #824c3d #a0634c #8e5a48 #744638 #a86e54 #6c5349 #80604f #ae785c #63493f'),slate=list('#5f6467 #6d6f6f #54595c #777672'),trim=hex('#e4dcc9'),dark=hex('#4a3a2e'),woods=list('#2f4a3c #5a3f30 #3d4b5a #6b3a30 #3b3b38')
 const pick=(l,v)=>l[Math.floor(v*97)%l.length],nowhere={quad(){},tri(){},round(){}}
 
 /** What a house is, from its first year and its size. Also for the test. */
@@ -41,7 +42,7 @@ export function flensburgHouse(m,house,ground,style,near=2,edges,mark){
     return
   }
   const p=(a,b,q)=>put(f,a*l/2,b*w/2,q),shops=late&&luck<.45||kind==='merchant'&&luck>.6,up=(q,front)=>(q-y)/storey+(shops&&front?0:10)
-  const face=(a,b,c,d,long,front)=>m.quad(p(a,b,low),p(c,d,low),p(c,d,top),p(a,b,top),wall,late?FRAMED:PLASTER,Math.max(1,Math.round(long/bay)),up(top,front),up(low,front),Math.floor(tint*50)*7)
+  const face=(a,b,c,d,long,front)=>m.quad(p(a,b,low),p(c,d,low),p(c,d,top),p(a,b,top),wall,NORDIC,Math.max(1,Math.round(long/bay)),up(top,front),up(low,front),Math.floor(tint*50)*7+(late||villa?512:store?1024:0))
   face(-1,1,1,1,l,true);face(1,-1,-1,-1,l,true);face(1,1,1,-1,w);face(-1,-1,-1,1,w)
   if(villa&&near)hip(m,f,-l/2-.5,l/2+.5,-w/2-.5,w/2+.5,top,rise,roof)
   else if(flat&&near)broken(m,f,l,w,top,steep,rise-steep,roof,wall,over)
@@ -59,8 +60,74 @@ export function flensburgHouse(m,house,ground,style,near=2,edges,mark){
   // Hatches with a beam for the rope, one above the other, in the storehouses.
   if(store&&near>1){const a=(luck-.5)*l*.5,n=Math.max(1,Math.round(h/storey));for(const g of [f,back(f)]){const b=w/2+.06;for(let k=0;k<n;k++){const q=y+storey*k+.2;m.quad(put(g,a-.75,b,q),put(g,a+.75,b,q),put(g,a+.75,b,q+2),put(g,a-.75,b,q+2),pick(woods,luck))}box(m,g,a-1,a+1,w/2-2.2,b+.1,top-.3,top+1.9,wall,roof);box(m,g,a-.1,a+.1,w/2,w/2+1.2,top+1.6,top+1.8,dark)}}
   // A gable in the middle of the front.
-  if(kind==='merchant'&&near>1&&l>8&&shape>.35){const s=Math.min(2.6,l*.17);for(const g of [f,back(f)]){box(m,g,-s,s,w/2-2.6,w/2+.12,top-.3,top+1.9,wall,null,PLASTER,2,1.9,top-.3);gable(m,side(g),.4,w/2+.3,-s-.25,s+.25,top+1.9,Math.min(rise-2.1,s*.8),roof,wall,TILES)}}
+  if(kind==='merchant'&&near>1&&l>8&&shape>.35){const s=Math.min(2.6,l*.17);for(const g of [f,back(f)]){box(m,g,-s,s,w/2-2.6,w/2+.12,top-.3,top+1.9,wall,null,NORDIC,2,1.9,top-10*1.9);gable(m,side(g),.4,w/2+.3,-s-.25,s+.25,top+1.9,Math.min(rise-2.1,s*.8),roof,wall,TILES)}}
   if(near>1&&steep){const n=Math.max(1,Math.round(l/bay/1.4));for(const g of [f,back(f)])for(let i=0;i<n;i++)lucarne(m,g,((i+.5)/n-.5)*l,w/2-.25,top+.15,1.1,1.05,1.5,wall,roof)}
   if(!store)chimney(m,f,(tint<.5?-1:1)*(villa?l*.2:l/2-1),(luck-.5)*w*.3,low_?.8:1.3,top+rise*.3,top+rise+.6,Math.min(near,low_?1:2))
   if(near>1&&!shops&&!store){const a=(luck-.5)*l*.5,q=(u,v)=>put(f,a+u,w/2+.05,v);m.quad(q(-.55,y-.3),q(.55,y-.3),q(.55,y+2.1),q(-.55,y+2.1),pick(woods,luck))}
 }
+
+/** The fronts of the north as the graphics card draws them: a part of the pattern in src/cityView.js, with its names. Bays from 512 on belong to
+    houses after 1865, with mouldings; those from 1024 on to storehouses, whose few windows have shutters. */
+export const northernFronts=`else if(kind==45){
+          float sort_=floor(p.x/512.);cell.x=mod(cell.x,512.);
+          bool rich_=sort_==1.,store_=sort_==2.;
+          float luck=chance(cell+.5),own=chance(vec2(floor(cell.x/7.),11.)),yard=step(9.5,cell.y),shop=step(cell.y,.5)*up,first_=step(.5,cell.y)*step(cell.y,1.5);
+          bool bricks=paint.r>paint.b*2.1;
+          float fine=clamp(1.7-20.*max(wide.x,wide.y),0.,1.);
+          vec3 white_=vec3(.8,.78,.7),wall_=paint*(bricks?1.:.95+.1*grain(p*vec2(1.7,2.3)));
+          if(bricks){wall_*=brickCourse(p*vec2(10.,38.),wide*vec2(10.,38.),-.3);wall_*=.9+.2*grain(p*vec2(.7,1.1)+own*9.);}
+          // A foot of fieldstone or dark paint.
+          wall_=mix(wall_,bricks?paint*.5:mix(vec3(.16,.15,.14),paint*.55,step(.5,own)),shop*step(p.y,.13));
+          float half_=store_?.12:rich_?.18:.19,low=store_?.3:rich_?.2:.25,high=store_?.62:rich_?.82:.79;
+          // The head of a window in brick is a low arch of standing stones, in rich plaster a cornice on small brackets.
+          float bow=bricks?.05*(1.-c.x*c.x/(half_*half_)):0.,round_=WITHIN(c.x,half_+.03)*BAND(c.y,high,high+bow+.085);
+          if(bricks)wall_=mix(wall_,paint*mix(1.25,.8+.6*step(.4,fract(c.x*26.)),fine),round_);
+          else if(rich_){
+            float hood_=WITHIN(c.x,half_+.085)*BAND(c.y,high+.05,high+.095),peak_=first_*step(high+.09,c.y)*step(c.y,high+.09+.07*(1.-abs(c.x)/(half_+.085)));
+            wall_=mix(wall_,paint*.72,WITHIN(c.x,half_+.085)*BAND(c.y,high+.015,high+.05));
+            wall_=mix(wall_,min(paint*1.3+.05,vec3(.9)),max(max(hood_,peak_),WITHIN(c.x,half_+.05)*BAND(c.y,low-.02,high+.03)));
+            // Deep joints at street level, pilasters between the bays above.
+            wall_*=1.-.26*shop*step(.86,fract(p.y*6.))*clamp(1.6-14.*wide.y,0.,1.);
+          }
+          wall_=mix(wall_,min(paint*1.2+.04,vec3(.88))*mix(1.,.9,step(c.y,low-.045)),WITHIN(c.x,half_+.06)*BAND(c.y,low-.07,low-.02)*(1.-shop));
+          float hole=WITHIN(c.x,half_)*BAND(c.y,low,high+bow);
+          // White wood: an outer frame, a post, a bar across, and small panes in the lower wings of old houses.
+          vec2 s=c+lean*.16;float in_=step(abs(s.x),half_)*step(low,s.y)*step(s.y,high+bow);
+          float cross_=low+(high-low)*.66,frame_=max(step(half_-.032,abs(s.x)),max(step(s.y,low+.03),step(high+bow-.03,s.y)));
+          float bar=max(max(step(abs(s.x),.017),step(abs(s.y-cross_),.016)),rich_?0.:max(step(.9,fract((s.y-low)/(cross_-low)*2.))*step(s.y,cross_),step(abs(abs(s.x)-half_*.52),.007))*fine);
+          // Curtains hang to both sides, a plant or a lace blind stands below, the sky lies on the glass.
+          float drape=step(half_*(.95-.55*luck),abs(s.x)+.25*max(0.,cross_-s.y)*.2)*step(.3,luck),lace=step(s.y,low+(high-low)*.36)*step(.62,chance(cell+8.));
+          vec3 glass=mix(vec3(.022,.028,.034),vec3(.17,.22,.27),.75*smoothstep(low,high,s.y)*step(.35,chance(cell+2.))+.12);
+          glass=mix(glass,vec3(.5,.48,.42)*(.8+.2*sin(s.x*190.)*fine),max(drape,lace)*.75);
+          vec3 wood=own<.55?white_:own<.75?vec3(.13,.2,.15):own<.9?vec3(.3,.13,.08):vec3(.14,.19,.26);
+          vec3 opening=mix(mix(glass,wood,mix(.22,1.,fine)*max(frame_,bar)),wall_*(s.y<low?.95:s.x<0.?.7:.45),1.-in_);
+          opening*=1.-.45*BAND(c.y,high+bow-.045,high+bow+.01);
+          vec3 near_=mix(wall_,opening,hole*(store_?step(.25,luck):1.));
+          near_*=1.-.2*WITHIN(c.x,half_+.04)*BAND(c.y,low-.1,low-.07)*(1.-shop);
+          // Shutters on storehouses and on some of the old houses.
+          float shut=store_?step(.25,luck):(rich_||bricks&&own<.4?0.:step(own,.34))*step(.5,cell.y);
+          near_=mix(near_,(store_?vec3(.2,.1,.06):vec3(.1,.17,.13))*(1.15-.3*step(.5,fract(c.y*24.))*fine),shut*WITHIN(abs(c.x)-half_-.065,.055)*BAND(c.y,low,high));
+          // Street level: a door with a light above it and steps, or a shop between posts of painted wood.
+          if(shop>.5&&!store_&&yard<.5){
+            float door=step(luck,.3),trade=step(.42,own)*(1.-door);
+            vec3 timber=own<.5?vec3(.05,.14,.1):own<.62?vec3(.28,.07,.05):own<.74?vec3(.07,.11,.2):own<.87?vec3(.2,.11,.06):vec3(.32,.28,.2);
+            float way=WITHIN(c.x,.19)*BAND(c.y,-1.,.8),case_=WITHIN(c.x,.235)*BAND(c.y,-1.,.85);
+            vec3 leaf=timber*(1.25-.45*max(step(abs(c.x),.008),step(abs(abs(abs(c.x)-.095)-.055),.006)*step(.12,c.y)*step(c.y,.58))*fine);
+            leaf=mix(leaf,vec3(.04,.05,.06),step(.66,c.y)*step(c.y,.77)*step(abs(c.x),.165)*(1.-step(.9,fract(atan(c.y-.64,c.x)*2.2))*fine));
+            vec3 entry=mix(mix(wall_,white_,case_),leaf,way);entry=mix(entry,vec3(.4,.39,.37),WITHIN(c.x,.27)*step(c.y,.09));
+            // The pane of the shop with goods behind it, its board with pale letters above.
+            float pane_=WITHIN(c.x,.43)*BAND(c.y,.25,.72),board=WITHIN(c.x,.5)*BAND(c.y,.75,.9);
+            vec3 goods=mix(vec3(.035,.033,.03),mix(vec3(.45,.28,.14),vec3(.3,.36,.3),chance(floor(vec2(c.x*13.,3.))+cell)),step(c.y,.32+.14*chance(floor(vec2(c.x*13.,1.))+cell))*.6);
+            goods=mix(goods,vec3(.2,.25,.29),.35*smoothstep(.35,.72,c.y));
+            vec3 front_=mix(timber*1.15,goods,pane_*(1.-step(.94,fract(c.x*3.3+.5))));
+            front_=mix(front_,mix(timber*.7,vec3(.72,.6,.32),step(abs(c.y-.825),.03)*step(.42,chance(floor(vec2(p.x*17.,2.))))*step(abs(c.x),.36)*fine),board);
+            front_*=1.-.4*BAND(c.y,.7,.75);
+            near_=mix(near_,entry,door*case_+door*WITHIN(c.x,.27)*step(c.y,.09)*(1.-case_));near_=mix(near_,front_,trade*step(c.y,.9));
+            GLOW(max(trade*pane_*.9,door*way*step(.66,c.y)),1.);
+          }
+          // Bands between the storeys, rain below the sills.
+          near_*=(1.+.1*BAND(c.y,.955,1.1)-.17*BAND(c.y,.925,.955)*up*(store_?0.:1.))*base_*(1.-.1*WITHIN(c.x,half_)*BAND(c.y,-.1,low)*(1.-shop));
+          paint=mix(paint*(rich_?.9:.86),near_,far);
+          GLOW(hole*in_*(1.-.8*max(frame_,bar)*fine)*(1.-shop)*(store_?0.:1.),1.);
+          WASH(p.y);
+        }`

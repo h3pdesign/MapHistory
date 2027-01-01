@@ -10,11 +10,12 @@ import {dragMoves,trackpad} from './trackpad.js'
 import {cityTrees} from './cityTrees.js'
 import {demCredit} from './export.js'
 import {still} from './flow.js'
-import {cityShadow,haze as haze_,lampsOf,lights,pondOf,shine,skyOf,sunAt,water} from './cityLight.js'
-import {cityRivers,fields,fieldsOf,inWater,readTown} from './cityTown.js'
-import {Mesh,hex,aqueduct,area,areas,along,bridge,colours,frame,house,houses,inside,lid,models,person,WATER,random,rider,wall} from './cityModel.js'
+import {cityShadow,haze as haze_,inNook,nook,nooksOf,lampsOf,lights,pondOf,shine,skyOf,sunAt,water} from './cityLight.js'
+import {cityRivers,fields,fieldsOf,hedgerows,inWater,readTown} from './cityTown.js'
+import {Mesh,hex,aqueduct,area,areas,along,box,bridge,colours,drum,frame,house,houses,inside,lid,models,person,WATER,random,rider,wall} from './cityModel.js'
 import {sureMark} from './certainty.js'
 import {fronts} from './parisHouses.js'
+import {northernFronts} from './flensburgHouses.js'
 import './cityView.css'
 import {photoStage} from './photoStage.js'
 import {fetch} from './files.js'
@@ -118,7 +119,7 @@ function material(options,clock,light){
     shader.vertexShader='attribute vec3 pattern;varying vec3 vPattern;varying vec3 vSite;\n'+shader.vertexShader.replace('#include <begin_vertex>','#include <begin_vertex>\nvPattern=pattern;vSite=position;')
     Object.assign(shader.uniforms,light)
     if(clock)rises(shader,clock)
-    shader.fragmentShader=shader.fragmentShader.replace('#include <opaque_fragment>','if(int(floor(vPattern.z+.001))==17)outgoingLight=mirror(outgoingLight,vSite.xz,vSite,normalize(vViewPosition),1.);else outgoingLight+=lit*(vec3(1.,.5,.16)*glow_+diffuseColor.rgb*vec3(1.,.6,.3)*wash_*.26);\n#include <opaque_fragment>').replace('#include <fog_fragment>',haze_).replace('void main()',water+leaning+lamplight+'void main()')
+    shader.fragmentShader=shader.fragmentShader.replace('#include <opaque_fragment>','if(int(floor(vPattern.z+.001))==17)outgoingLight=mirror(outgoingLight,vSite.xz,vSite,normalize(vViewPosition),1.);else outgoingLight+=lit*(vec3(1.,.5,.16)*glow_+diffuseColor.rgb*vec3(1.,.6,.3)*wash_*.26);\n#include <opaque_fragment>').replace('#include <aomap_fragment>',inNook('vSite')).replace('#include <fog_fragment>',haze_).replace('void main()',water+nook+leaning+lamplight+'void main()')
     shader.fragmentShader=`varying vec3 vPattern;varying vec3 vSite;
       float arch(vec2 p,float half_,float spring){return p.y<spring?abs(p.x)-half_:length(vec2(p.x,p.y-spring))-half_;}
       float chance(vec2 p){return fract(sin(dot(p,vec2(127.1,311.7)))*43758.5453);}
@@ -377,7 +378,7 @@ function material(options,clock,light){
           vec3 glass=mix(vec3(.035,.045,.085),vec3(.085,.04,.05),step(.5,fract(floor(atan(v.y,v.x)/6.28319*n)*.5)))*(.7+.7*chance(floor(v*18.)));
           float near_=clamp(1.7-30.*wide.x,0.,1.);
           paint=mix(paint*mix(1.,.6,step(r,.9)),mix(paint*(1.+.08*step(.92,r)),glass,open_),near_);
-        }${fronts}else if(kind==24){
+        }${fronts}${northernFronts}else if(kind==24){
           // Leaves in tufts.
           vec2 g=p+.3*sin(p.yx*3.1),h=p*1.7+.4*sin(p.yx*2.3+1.);
           float near_=clamp(1.7-2.6*max(wide.x,wide.y),0.,1.),tuft=chance(floor(g*2.6)),leaf=chance(floor(h*4.));
@@ -450,9 +451,26 @@ function material(options,clock,light){
 }
 // The ground: the sheet of the whole city, over it the sharp one. patch holds its middle, half its width, and 1 while it shows.
 const soil=`
+  uniform float setts;
   float grain(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);
     #define DOT(q) fract(sin(dot(q,vec2(127.1,311.7)))*43758.5453)
     return mix(mix(DOT(i),DOT(i+vec2(1.,0.)),f.x),mix(DOT(i+vec2(0.,1.)),DOT(i+1.),f.x),f.y);}
+  // Streets of small dressed stones in rows, grey, brown and blue, laid in fields that do not quite match, with worn tracks and damp joints.
+  vec3 cobbled(vec3 ink,vec2 p,float w,float broad,float mid){
+    ink=mix(ink,vec3(dot(ink,vec3(.3,.59,.11)))*vec3(1.04,1.,.92),.45);ink*=1.-.38*smoothstep(.28,.6,ink.g);
+    vec2 part=p/17.+.35*vec2(grain(p*.05),grain(p*.05+5.)),id=floor(part);
+    float turn=.35+.5*floor(DOT(id+3.)*3.),laid=DOT(id+11.);
+    vec2 q=vec2(cos(turn)*p.x+sin(turn)*p.y,cos(turn)*p.y-sin(turn)*p.x);q.y+=.1*sin(q.x*.9);
+    vec2 s=q/vec2(.34,.25);s.x+=.5*step(.5,fract(floor(s.y)*.5))+.25*DOT(vec2(floor(s.y),7.));
+    vec2 c=floor(s),f=abs(fract(s)-.5);
+    float seen=1.-smoothstep(.05,.2,w),joint=smoothstep(.36,.47,max(f.x,f.y)),luck=DOT(c),rows=(1.-smoothstep(.12,.5,w))*(grain(vec2(s.x*.3,s.y))-.5);
+    vec3 stone=ink*mix(vec3(.95,.97,1.05),vec3(1.06,1.,.9),DOT(c+21.));
+    ink=mix(ink,stone*(.84+.34*luck)*(1.-.5*joint),seen);
+    ink*=1.+.22*rows+.1*(laid-.5);
+    // Tracks polished by wheels, damp and dust between them.
+    float worn=grain(vec2(dot(p,vec2(.8,.6))*.05,dot(p,vec2(-.6,.8))*.55)),damp=smoothstep(.52,.78,grain(p*.11+31.)*.6+mid*.4);
+    return ink*(.93+.16*worn)*mix(vec3(1.),vec3(.76,.77,.8),damp*.75);
+  }
   // Earth and grass are never even: worn spots, dry spots, tufts and pebbles.
   vec3 soil(vec3 ink,vec2 p){
     if(ink.b>ink.r)return ink;
@@ -471,6 +489,7 @@ const soil=`
       vec2 c=floor(p/.8),q=fract(p/.8)-.3-.4*vec2(DOT(c),DOT(c+17.));
       ink*=1.+earth*near_*step(DOT(c+5.),.22)*(1.-smoothstep(.1,.17,length(q)))*(DOT(c+31.)-.35)*.8;
     }
+    if(stone*setts>.01){ink=mix(ink,cobbled(ink,p,w,broad,mid),stone);stone*=1.-setts;}
     if(stone*near_>.01){
       // Stones of many corners, cut to fit each other.
       vec2 s=p/.95,c=floor(s),f=s-c,own=c;float first=9.,second=9.;
@@ -500,13 +519,13 @@ function farm(shader,open){
   shader.vertexShader='varying vec2 vGround;\n'+shader.vertexShader.replace('#include <begin_vertex>','#include <begin_vertex>\nvGround=position.xz;')
   shader.fragmentShader='varying vec2 vGround;'+strips+shader.fragmentShader.replace('#include <color_fragment>','#include <color_fragment>\ndiffuseColor.rgb=farmed(diffuseColor.rgb,vGround);')
 }
-function ground_(map,close,patch,gardens,light,open=country){
+function ground_(map,close,patch,gardens,light,open=country,setts=0){
   const m=new T.MeshLambertMaterial({map})
   m.onBeforeCompile=shader=>{
     Object.assign(shader.uniforms,light)
-    shader.uniforms.closeMap={value:close};shader.uniforms.patch_={value:patch}
+    shader.uniforms.closeMap={value:close};shader.uniforms.patch_={value:patch};shader.uniforms.setts={value:setts}
     // What is painted bluer than red is water.
-    shader.fragmentShader=shader.fragmentShader.replace('#include <opaque_fragment>','outgoingLight=mirror(outgoingLight,vGround,vec3(vGround.x,level_,vGround.y),normalize(vViewPosition),smoothstep(.015,.05,diffuseColor.b-diffuseColor.r));\n#include <opaque_fragment>').replace('#include <fog_fragment>',haze_).replace('void main()',water+'uniform float level_;'+soil+'void main()').replace('#include <color_fragment>','#include <color_fragment>\ndiffuseColor.rgb=soil(diffuseColor.rgb,vGround);')
+    shader.fragmentShader=shader.fragmentShader.replace('#include <opaque_fragment>','outgoingLight=mirror(outgoingLight,vGround,vec3(vGround.x,level_,vGround.y),normalize(vViewPosition),smoothstep(.015,.05,diffuseColor.b-diffuseColor.r));\n#include <opaque_fragment>').replace('#include <aomap_fragment>',inNook('vec3(vGround.x,-900.,vGround.y)')).replace('#include <fog_fragment>',haze_).replace('void main()',water+nook+'uniform float level_;'+soil+'void main()').replace('#include <color_fragment>','#include <color_fragment>\ndiffuseColor.rgb=soil(diffuseColor.rgb,vGround);')
     if(gardens){fieldsOf(shader,gardens);return}
     farm(shader,open)
     shader.fragmentShader=`uniform sampler2D closeMap;uniform vec4 patch_;
@@ -788,7 +807,7 @@ function scene({city,items,town,buffer,host,names,year,show,from,stand,turned}){
   canvas.tabIndex=0
   const world=new T.Scene();world.fog=new T.Fog(air,...city.fog||[5500,19000])
   const hemisphere=new T.HemisphereLight('#cfe0f5','#9c8763',1.45),light={...lights(),level_:{value:city.river??0}},lamps=lampsOf(light),pond=!phone&&river&&pondOf(light,city.river)
-  const sky=skyOf(light,soil)
+  const sky=skyOf(light,soil),nooks=nooksOf(light,{x1,z1,step:Math.max(phone?6:4,x1/700)})
   world.add(hemisphere,sky,lamps.group)
   const woods=cityTrees(renderer,light,phone);world.add(woods.group)
   const sun=new T.DirectionalLight('#ffefd6',3.3),bounce=new T.DirectionalLight,aim=light.toSun.value
@@ -810,10 +829,12 @@ function scene({city,items,town,buffer,host,names,year,show,from,stand,turned}){
   const close=document.createElement('canvas');close.width=close.height=phone?1536:2048
   const closePaint=close.getContext('2d'),closeTexture=new T.CanvasTexture(close),patch=new T.Vector4(0,0,1,0)
   closeTexture.colorSpace=T.SRGBColorSpace;closeTexture.anisotropy=texture.anisotropy
+  // Towns of the modern age have small paving stones, ancient ones slabs.
+  const setts=Boolean(town)&&city.setts!==false,walks=setts?['#7d766a','#b3ab9c','#a39b8d','#6f695f','#8b8478']:['#9a8963','#ddd0b0','#c9bda2','#80755f','#a89d86']
   const meadow=town&&gardenSheet()
   // Painted ground lies on the fields with its own transparency.
   if(town)for(const sheet of [texture,closeTexture])Object.assign(sheet,{colorSpace:T.NoColorSpace,premultiplyAlpha:true})
-  const earth=ground_(texture,closeTexture,patch,meadow&&{map:meadow.texture,x1,z1},light,green),floor=new T.Group()
+  const earth=ground_(texture,closeTexture,patch,meadow&&{map:meadow.texture,x1,z1},light,green,setts?1:0),floor=new T.Group()
   // In 36 parts that share their corners, so that those outside the view are skipped.
   const tiles=[],{array:faces}=shape.index
   for(let b=0;b<6;b++)for(let a=0;a<6;a++){
@@ -823,6 +844,7 @@ function scene({city,items,town,buffer,host,names,year,show,from,stand,turned}){
     const mesh=new T.Mesh(part,earth);mesh.castShadow=mesh.receiveShadow=true
     floor.add(mesh);tiles.push(part)
   }
+  const apron=new T.Mesh(new T.BufferGeometry(),earth);apron.receiveShadow=true;floor.add(apron)
   // The outskirts and the detailed terrain meet at the same atmospheric depth.
   function distant(shader){
     Object.assign(shader.uniforms,light)
@@ -910,13 +932,25 @@ function scene({city,items,town,buffer,host,names,year,show,from,stand,turned}){
     const line_=(ways,ink,width)=>{trace(paint,s,ways,false);paint.strokeStyle=ink;paint.lineWidth=width*s;paint.stroke()}
     if(town_){const soil=city.soil?.(year())||'#c6b48c';fill([town_],soil);trace(paint,s,[town_]);paint.strokeStyle=soil;paint.lineWidth=24*s;paint.globalAlpha=.6;paint.stroke();paint.globalAlpha=1}
     // Yards, gardens and workshops where a city has grown, in place of fields.
-    if(city.timed)for(const item of now)if(item.kind==='g')fill(ringsOf(item),'#adaa7c')
+    if(city.timed)for(const item of now)if(item.kind==='g')fill(ringsOf(item),city.hedges?'#98a06a':'#adaa7c')
     for(const [,,ink,ring] of paved()){
       // The paving ends little by little.
       if(city.timed)for(const width of [44,30,18,8]){trace(paint,s,[ring]);paint.strokeStyle=ink;paint.lineWidth=width*s;paint.globalAlpha=.22;paint.stroke();paint.globalAlpha=1}
       fill([ring],ink)
     }
     for(const [,,ink,ring] of clear())fill([ring],ink)
+    if(city.hedges){
+      // A garden to each house outside the old streets: grass, beds and a hedge.
+      const plots=random(83),hidden=paved().map(p=>p[3])
+      for(const h of homes){
+        const u=plots(),v=plots(),side_=v<.5?1:-1,deep=9+u*13,a=h.l/2+2+v*3,b0=side_*(h.w/2-1),b1=side_*(h.w/2+deep),{x,z,ux,uz}=h
+        if(Math.abs(x-x0-paint.canvas.width/2/s)>paint.canvas.width/2/s+40||Math.abs(z-z0-paint.canvas.height/2/s)>paint.canvas.height/2/s+40||hidden.some(r=>inside(r,x,z)))continue
+        const q=(c,b)=>[x+c*ux-b*uz,z+c*uz+b*ux],ring=[q(-a,b0),q(a,b0),q(a,b1),q(-a,b1)]
+        fill([ring],['#7f9a55','#8ca05f','#748f4f','#97a468'][Math.floor(u*4)],.9)
+        if(near||s>.9)for(let k=0;k<3;k++){const c=-a+(k+.3)*a*.6,d=b0+(b1-b0)*.42;fill([[q(c,d),q(c+a*.42,d),q(c+a*.42,b1*.96),q(c,b1*.96)]],['#7a6a48','#8b7a50','#6c7f43'][Math.floor(v*97+k)%3],.75)}
+        trace(paint,s,[ring]);paint.strokeStyle='#4f6a38';paint.lineWidth=1.3*s;paint.stroke()
+      }
+    }
     if(town){
       // Trodden earth around the houses, which makes the streets between them.
       const x9=x0+paint.canvas.width/s+20,z9=z0+paint.canvas.height/s+20
@@ -930,6 +964,7 @@ function scene({city,items,town,buffer,host,names,year,show,from,stand,turned}){
         if(++drawn%100===0){paint.fill();paint.beginPath()}
       }
       paint.fill()
+      if(setts)for(const [,,ink,ring] of paved())fill([ring],ink,.72)
     }
     for(const item of now)if(item.kind==='o'&&item.rank<9){fill(ringsOf(item),'#7f9a58');trace(paint,s,ringsOf(item));paint.strokeStyle='#b8a878';paint.lineWidth=3*s;paint.stroke()}
     if(town)for(const item of now)if(item.kind==='e'){line_(item.ways,'#94876f',7);line_(item.ways,'#5f564a',near?1.5:2.6);if(near)line_(item.ways,'#94876f',1.2)}
@@ -939,16 +974,16 @@ function scene({city,items,town,buffer,host,names,year,show,from,stand,turned}){
     const fronts=(town?.blocks||[]).filter(b=>b.first<=year()&&b.rings[0].some(([x,z])=>Math.abs(x-x0-paint.canvas.width/2/s)<paint.canvas.width/2/s+60&&Math.abs(z-z0-paint.canvas.height/2/s)<paint.canvas.height/2/s+60))
     const edge=(ink,width)=>{for(const b of fronts){trace(paint,s,b.rings);paint.strokeStyle=ink;paint.lineWidth=width*s;paint.stroke()}}
     if(fronts.length)edge(near?'#a89d86':'#b9ad93',22)
-    for(const item of roads)line_(item.ways,'#9a8963',wide(item.rank)+(near?1.6:2.5))
+    for(const item of roads)line_(item.ways,walks[0],wide(item.rank)+(near?1.6:2.5))
     // Raised walks on both sides of a roadway of dark stone. From afar both blend into one tone.
-    for(const item of roads)line_(item.ways,near?'#ddd0b0':'#c9bda2',wide(item.rank)+(near?1:0))
+    for(const item of roads)line_(item.ways,walks[near?1:2],wide(item.rank)+(near?1:0))
 
     if(near){
       const inView=(x,z)=>x>x0-3&&z>z0-3&&(x-x0)*s<paint.canvas.width+3*s&&(z-z0)*s<paint.canvas.height+3*s
-      for(const item of roads)line_(item.ways,'#80755f',wide(item.rank)*.7+.5)
-      for(const item of roads)line_(item.ways,'#a89d86',wide(item.rank)*.7)
+      for(const item of roads)line_(item.ways,walks[3],wide(item.rank)*.7+.5)
+      for(const item of roads)line_(item.ways,walks[4],wide(item.rank)*.7)
       // Single slabs, as large as those of the Via Appia.
-      if(s>1.1)for(const item of roads)for(const way of item.ways){
+      if(s>1.1&&!setts)for(const item of roads)for(const way of item.ways){
         const half=wide(item.rank)*.35,rows=Math.max(3,Math.round(half*2/1.15)),step=half*2/rows
         for(const [x,z,ux,uz] of along(way,1.25))if(inView(x,z))for(let k=0;k<rows;k++){
           const b=-half+(k+.5)*step,a=(k%2)*.6+(next()-.5)*.3,tone=next()
@@ -1036,6 +1071,8 @@ function scene({city,items,town,buffer,host,names,year,show,from,stand,turned}){
     if(flows)keepOld()
     const y0=year(),now=items.filter(i=>stands(i.row,y0)),mesh=new Mesh(),lift=city.river??-10,late=new Mesh()
     mesh.posts=new Mesh();late.posts=new Mesh()
+    // Corners of ground that a quay lays over the slope of the shore, and the lamps on it.
+    mesh.apron=[];mesh.lights=[]
     // Going forward in time, what is new gets a list of its own.
     news=new Set(built_<y0?now.filter(i=>!standing.includes(i)&&!standing.some(o=>o.name[0]&&o.name[0]===i.name[0])):[]);const before=built_;built_=y0
     const into=item=>news.has(item)?late:mesh
@@ -1097,7 +1134,7 @@ function scene({city,items,town,buffer,host,names,year,show,from,stand,turned}){
       }else if(item.bridge)part(item,list=>{for(const way of town?spans(item.ways):item.ways)item.top=(city.crossings?.[item.name[0]]?.(list,way,lift,land.at,y0)??bridge(list,way,lift,land.at,item.name[0]==='Pons Sublicius',town?7.5:4.2,city.refuges?.test(item.name[0])))+2;const ruler=city.riders?.[item.name[0]];if(ruler?.[0]<=y0){const [,lon,lat,tall,turn]=ruler,[x,z]=place(lon,lat),a=turn*Math.PI/180;rider(list,{x,z,ux:-Math.cos(a),uz:-Math.sin(a)},item.top-2,tall,land.at(x,z)-3)}if(city.housed?.[item.name[0]]>=y0)onBridge(list,spans(item.ways),item.top-1.5)})
     }
 
-    if(river)for(const [first,a,b,top] of city.quays||[])if(first<=y0)shapes.quay(mesh,bank(place(...a),b&&place(...b)),lift,land.at,top)
+    if(river)for(const [first,a,b,top,more] of city.quays||[])if(first<=y0)shapes.quay(mesh,bank(place(...a),b&&place(...b)),lift,land.at,top,y0,(city.quiet||[]).map(([lon,lat,far])=>[...place(lon,lat),far]),more)
     if(river)for(const [first,...at] of city.stages||[])if(first<=y0)shapes.stage(mesh,ringsOf(river)[0],place(...at),lift,land.at)
 
     /* Houses, first as a map of what is free. */
@@ -1138,7 +1175,21 @@ function scene({city,items,town,buffer,host,names,year,show,from,stand,turned}){
     // Trees and people on a raised terrace stand on its top.
     const decks=built.filter(i=>i.more.deck),floor=(x,z)=>decks.find(i=>i.parts.some(p=>inside(p.ring,x,z)))?.top??land.at(x,z)
     const plant=(x,z,h)=>square(x,z).trees.push([x,z,floor(x,z)-.3,h,town?.6+.4*next():next()])
-    if(town)for(const t of town.trees)if(t.first<=y0&&t.last>=y0)plant(t.x,t.z,t.h)
+    if(town)for(const t of town.trees)if(t.first<=y0&&t.last>=y0&&!(city.quays&&inWater(river.parts,t.x,t.z)))plant(t.x,t.z,t.h)
+    if(city.hedges){
+      // Gardens behind the houses outside the old streets, and hedges with trees around the fields.
+      const held=new Set(list.flatMap(h=>[-1,0,1].flatMap(a=>[-1,0,1].map(b=>(Math.floor(h.x/16)+a)*9999+Math.floor(h.z/16)+b)))),stony=paved().map(p=>p[3])
+      const wet=(x,z)=>river&&land.at(x,z)<lift+6&&inWater(river.parts,x,z),open=(x,z,some=0)=>Math.abs(x)<x1-40&&Math.abs(z)<z1-40&&(some>.8||!stony.some(r=>inside(r,x,z)))&&!wet(x,z)
+      const yard=random(61),clear_=(x,z)=>!list_.some(h=>Math.abs(h.x-x)<30&&Math.abs(h.z-z)<30&&Math.abs((x-h.x)*h.ux+(z-h.z)*h.uz)<h.l/2+2&&Math.abs((z-h.z)*h.ux-(x-h.x)*h.uz)<h.w/2+2)
+      let list_=[]
+      for(const q of squares.values()){
+        list_=q.houses
+        for(const h of q.houses)for(let i=0;i<(phone?1:3);i++){const a=(yard()-.5)*(h.l+14),b=(h.w/2+4+yard()*15)*(yard()<.5?1:-1),x=h.x+a*h.ux-b*h.uz,z=h.z+a*h.uz+b*h.ux;if(yard()<.5&&open(x,z,yard())&&clear_(x,z))plant(x,z,2.5+yard()*5.5)}
+      }
+      for(let i=0;i<(phone?900:2600);i++){const x=(yard()*2-1)*x1,z=(yard()*2-1)*z1;if(!held.has(Math.floor(x/16)*9999+Math.floor(z/16))&&land.at(x,z)>lift+2.5&&open(x,z))plant(x,z,4+yard()*8)}
+      hedges_??=hedgerows(x1,z1,(x,z)=>land.at(x,z)>lift+2.5)
+      for(const [x,z,l] of hedges_)if(l<(phone?.35:.8)&&!held.has(Math.floor(x/16)*9999+Math.floor(z/16))&&open(x,z))plant(x,z,l<.06?8+l*60:2.2+l*2.4)
+    }
     for(const item of gardens){const a=frame(item.parts[0].ring);for(let i=0;i<a.l*a.w/260;i++){const x=a.x+(next()-.5)*a.l*1.1,z=a.z+(next()-.5)*a.l*1.1;if(inside(item.parts[0].ring,x,z))plant(x,z,7+next()*8)}}
     for(const [,,ink,ring,trees=420] of clear())if(ink==='#b5b184'){const a=frame(ring);for(let i=0;i<trees;i++){const x=a.x+(next()-.5)*a.l,z=a.z+(next()-.5)*a.l;if(inside(ring,x,z)&&!built.some(b=>{const f=frame(b.parts[0].ring);return Math.abs((x-f.x)*f.ux+(z-f.z)*f.uz)<f.l/2+5&&Math.abs((z-f.z)*f.ux-(x-f.x)*f.uz)<f.w/2+5}))plant(x,z,6+next()*8)}}
     for(const item of now)if(item.kind==='m'&&item.parts[0]?.holes.length){
@@ -1198,6 +1249,8 @@ function scene({city,items,town,buffer,host,names,year,show,from,stand,turned}){
       return {...q,make,far:make(0)}
     })
     woods.set([...squares.values()].flatMap(q=>q.trees))
+    nooks.set([...list.map(h=>({...h,top:land.at(h.x,h.z)+h.h})),...built.filter(i=>i.model.height>4&&i.more.shade!==false).flatMap(i=>i.parts.map(p=>{const f=frame(p.ring),area=[p.ring,...p.holes||[]].reduce((sum,ring,n)=>sum+(n?-1:1)*Math.abs(ring.reduce((a,[x,z],k)=>{const [u,v]=ring[(k+1)%ring.length];return a+(x*v-u*z)/2},0)),0);return {...f,top:i.base+Math.min(14,i.model.height*.6),share:Math.max(0,Math.min(1,area/(f.l*f.w||1)))}}))])
+    pave(mesh.apron)
     const position=shape.attributes.position
     for(let i=0;i<position.count;i++){
       const x=position.getX(i),z=position.getZ(i),edge=Math.min(1,Math.min(x1-Math.abs(x),z1-Math.abs(z))/600)
@@ -1209,7 +1262,7 @@ function scene({city,items,town,buffer,host,names,year,show,from,stand,turned}){
     draw(paint,sheet.width/(2*x1),now,town_);texture.needsUpdate=true;sharpen(true)
     shown=now.filter(i=>i.name[0]&&i.kind!=='g'&&i.model.kind!=='gone')
     host.dataset.houses=list.length
-    lamps.set(...lanterns(now,y0))
+    const lit_=lanterns(now,y0);if(city.lamps?.(y0))lit_[0].push(...mesh.lights);posts_=lit_[0];lamps.set(...lit_)
     shade(true);redraw()
     dress(true)
     if(flows)fadeOld()
@@ -1224,6 +1277,13 @@ function scene({city,items,town,buffer,host,names,year,show,from,stand,turned}){
     const i=nearest(ring,a),j=nearest(ring,b),n=ring.length,go=step=>{const out=[ring[i]];for(let k=i;k!==j;)out.push(ring[k=(k+step+n)%n]);return out},long=way=>way.slice(1).reduce((sum,p,k)=>sum+away(p,way[k]),0)
     const one=go(1),two=go(-1)
     return long(one)<long(two)?one:two
+  }
+  function pave(corners){
+    const made=new T.BufferGeometry(),n=corners.length
+    made.setAttribute('position',new T.Float32BufferAttribute(corners.flat(),3))
+    made.setAttribute('normal',new T.Float32BufferAttribute(corners.flatMap(()=>[0,1,0]),3))
+    made.setAttribute('uv',new T.Float32BufferAttribute(corners.flatMap(([x,,z])=>[(x+x1)/2/x1,1-(z+z1)/2/z1]),2))
+    apron.geometry.dispose();apron.geometry=made;apron.visible=n>0
   }
   // The sphere around the corners that a part of the ground uses, not around all of them.
   function boundsOf(tile){
@@ -1368,6 +1428,14 @@ function scene({city,items,town,buffer,host,names,year,show,from,stand,turned}){
   const edges=new T.Mesh(new T.BufferGeometry(),plaster),crowd=new T.Mesh(new T.BufferGeometry(),plaster)
   let people=[],manner,dressed
   edges.receiveShadow=crowd.castShadow=crowd.receiveShadow=true;world.add(edges,crowd)
+  // A post of cast iron with its lantern, or before the gas a lantern on a wooden pole.
+  let posts_=[],hedges_
+  function lampPost(m,[x,y,z],gas){
+    const f={x,z,ux:1,uz:0},iron=gas?[.1,.13,.12]:[.24,.18,.13]
+    if(gas)drum(m,x,z,.17,.12,y-.1,y+.7,iron,6)
+    drum(m,x,z,.07,.05,y+(gas?.7:-.1),y+3.7,iron,5);if(gas)box(m,f,-.34,.34,-.03,.03,y+3.35,y+3.41,iron)
+    drum(m,x,z,.11,.21,y+3.7,y+4.25,[.85,.83,.7],4);drum(m,x,z,.26,.03,y+4.25,y+4.55,iron,4)
+  }
   function dress(force){
     const {target}=controls,away=camera.position.distanceTo(target),reach=phone?230:330
     edges.visible=crowd.visible=away<reach*2.2&&!climb
@@ -1378,6 +1446,7 @@ function scene({city,items,town,buffer,host,names,year,show,from,stand,turned}){
     dressed={x,z}
     const began=performance.now(),close=(a,b)=>Math.hypot(a-x,b-z)<reach,lines=new Mesh(),folk=new Mesh()
     for(const h of homes)if(close(h.x,h.z))drawHouse(null,h,land.at,manner,phone?1:2,lines,told&&told[h.sure])
+    for(const p of posts_)if(close(p[0],p[2]))lampPost(folk,p,(city.lamps?.(year())||0)>.4)
     for(const [a,b,look,y] of people)if(close(a,b))drawPerson(folk,a,y,b,look,manner)
     for(const [mesh,list] of [[edges,lines],[crowd,folk]]){mesh.geometry.dispose();mesh.geometry=geometry(list);mesh.visible=list.count>0}
     renderer.shadowMap.needsUpdate=true
@@ -1615,11 +1684,11 @@ function scene({city,items,town,buffer,host,names,year,show,from,stand,turned}){
     },
     dispose(){
       observer.disconnect();cancelAnimationFrame(pending);cancelAnimationFrame(flight);cancelAnimationFrame(climb);clearTimeout(settle);lost=true
-      controls.dispose();edges.geometry.dispose();crowd.geometry.dispose();texture.dispose();closeTexture.dispose();shape.dispose();for(const tile of tiles)tile.dispose();monuments.geometry.dispose();posts.geometry.dispose();beyond.geometry.dispose();fresh.geometry.dispose();freshPosts.geometry.dispose();wide_?.geometry.dispose();wide_?.material.dispose()
+      controls.dispose();apron.geometry.dispose();edges.geometry.dispose();crowd.geometry.dispose();texture.dispose();closeTexture.dispose();shape.dispose();for(const tile of tiles)tile.dispose();monuments.geometry.dispose();posts.geometry.dispose();beyond.geometry.dispose();fresh.geometry.dispose();freshPosts.geometry.dispose();wide_?.geometry.dispose();wide_?.material.dispose()
       clearTown()
       dropOld()
       for(const m of [stone,rising,sprouting,shadow,plaster,earth,beyond.material])m.dispose()
-      woods.dispose();pond?.dispose?.();sun.shadow.map?.dispose();renderer.dispose();renderer.forceContextLoss()
+      woods.dispose();nooks.dispose();pond?.dispose?.();sun.shadow.map?.dispose();renderer.dispose();renderer.forceContextLoss()
       sheet.width=close.width=plot.width=0;canvas.remove()
     }}
 }

@@ -1,10 +1,11 @@
-import {box,cornice,dome,drum,gable,hip,limb,back,pediment,put,side,skirt,ARCADE,ASHLAR,CASEMENT,FRENCH,GOTHIC,LATTICE,MERLONS,SHINGLES,TILES,WINDOWS} from './cityModel.js'
+import {box,cornice,dome,drum,gable,hip,limb,back,pediment,put,random,side,skirt,ARCADE,ASHLAR,CASEMENT,FRENCH,GOTHIC,LATTICE,MERLONS,SHINGLES,TILES,WINDOWS} from './cityModel.js'
+import {harbourQuay,ship} from './harbour.js'
 import {at,cross,facing,four,lathe,move,pane,saxon,storey} from './saxonModels.js'
 
 // The great buildings of Flensburg between 1600 and 1939, for src/flensburg3d.js. Measures are metres from the middle `at` of a building,
 // along the direction `turn` (clockwise from north) and to its right. Length and place are those of today's outlines; the forms follow the
 // bird's-eye view in Braun and Hogenberg, photographs of about 1895 and later ones. o.year chooses the state of a building.
-const BRICK=[.66,.43,.34],PALE=[.72,.47,.36],LIME=[.92,.89,.82],CREAM=[.89,.82,.67],FIELD=[.62,.59,.54],VERD=[.42,.56,.49],BLACK=[.16,.15,.14],TIMBER=[.36,.25,.18],SAIL=[.88,.84,.72],RED=[.62,.32,.22]
+const BRICK=[.6,.415,.345],PALE=[.67,.47,.38],LIME=[.92,.89,.82],CREAM=[.89,.82,.67],FIELD=[.62,.59,.54],VERD=[.42,.56,.49],BLACK=[.16,.15,.14],TIMBER=[.36,.25,.18],SAIL=[.88,.84,.72],RED=[.62,.32,.22]
 const both=draw=>{for(const s of [-1,1])draw(s)}
 /** A house of storeys with a roof along its first direction. */
 function body(m,f,a0,a1,b0,b1,y,h,ink,{kind=WINDOWS,bay=3.4,rows=Math.max(1,Math.round(h/3.6)),rise=5,roof='tile',end=ink,hips=false,trim,over=.4}={}){
@@ -22,23 +23,6 @@ function stepped(m,f,a,half,y,rise,ink,{n=5,mid=0,deep=.7,blind=true}={}){
 const spire=(m,x,z,r,y0,y1,ink)=>{drum(m,x,z,r,r*.42,y0,y0+(y1-y0)*.45,ink,8);drum(m,x,z,r*.42,0,y0+(y1-y0)*.45,y1,ink,8);drum(m,x,z,.3,.3,y1-1.6,y1-1,'gilt',6)}
 const chimney=(m,x,z,y,h,r=1.5)=>{drum(m,x,z,r,r*.62,y-2,y+h,BRICK,12);drum(m,x,z,r*.8,r*.8,y+h-1,y+h,BRICK,12)}
 
-/** A ship at the quay, bow ahead: `masts` with their heights, `funnel` for a steamer. */
-function ship(m,f,y,l,w,{masts=[],high=2.4,funnel=0,hull=TIMBER,house=0,square=false,stern=1.2}={}){
-  const n=9,half=t=>w/2*Math.min(1,Math.pow(Math.sin(Math.PI*Math.min(1,Math.max(0,t*.86+.14))),.55)),top=t=>y+high+stern*Math.pow(Math.max(0,.35-t)/.35,1.5)+high*.45*Math.pow(Math.max(0,t-.7)/.3,2)
-  const p=(t,s,q)=>put(f,(t-.5)*l,s*(t>=1?0:half(t)),q)
-  for(let i=0;i<n;i++){const t=i/n,u=(i+1)/n
-    m.quad(p(t,1,y-1.5),p(u,1,y-1.5),p(u,1,top(u)),p(t,1,top(t)),hull);m.quad(p(u,-1,y-1.5),p(t,-1,y-1.5),p(t,-1,top(t)),p(u,-1,top(u)),hull)
-    m.quad(p(t,1,top(t)-.5),p(u,1,top(u)-.5),p(u,-1,top(u)-.5),p(t,-1,top(t)-.5),'wood')}
-  m.quad(p(0,-1,y-1.5),p(0,1,y-1.5),p(0,1,top(0)),p(0,-1,top(0)),hull)
-  if(house){box(m,f,-l*.3,l*.12,-w*.3,w*.3,y+high-.6,y+high+house,LIME,'wood',CASEMENT,1.6,house,y+high)}
-  if(funnel){const [x,z]=at(f,-l*.05,0);drum(m,x,z,l*.022,l*.02,y+high,y+high+funnel,BLACK,10);drum(m,x,z,l*.024,l*.023,y+high+funnel*.62,y+high+funnel*.8,RED,10)}
-  for(const [a,h] of masts){const base=y+high-.5,foot=put(f,a*l,0,base),tip=put(f,a*l,0,base+h);limb(m,foot,tip,.2,.08,TIMBER,5)
-    for(const [q,s] of square?[[.42,.95],[.64,.75],[.82,.5]]:[[.62,.0]]){if(!s)continue;limb(m,put(f,a*l+.2,-w*s,base+h*q),put(f,a*l+.2,w*s,base+h*q),.1,.1,TIMBER,4);limb(m,put(f,a*l+.25,-w*s*.94,base+h*q+.25),put(f,a*l+.25,w*s*.94,base+h*q+.25),.22,.22,SAIL,5)}
-    // Boom and gaff with the furled sail, and the shrouds.
-    if(!square||a<0){limb(m,put(f,a*l-.2,0,base+2),put(f,a*l-l*.24,0,base+2.4),.12,.1,TIMBER,4);limb(m,put(f,a*l-.3,0,base+2.35),put(f,a*l-l*.22,0,base+2.7),.26,.2,SAIL,5)}
-    both(s=>{for(const d of [-.6,.5])limb(m,put(f,a*l+d,s*w*.46,y+high-.2),put(f,a*l,0,base+h*.78),.035,.035,BLACK,3)})}
-  if(masts.length){const [a,h]=masts[0];limb(m,put(f,l*.46,0,top(1)-.6),put(f,l*.66,0,top(1)+1.4),.16,.07,TIMBER,5);limb(m,put(f,l*.65,0,top(1)+1.3),put(f,a*l,0,y+high+h*.8),.035,.035,BLACK,3)}
-}
 // The rectangles of a list of ships, with the direction in which each was typed.
 const berths=parts=>parts.map((ring,i)=>{const [a,b,c]=ring,l1=Math.hypot(b[0]-a[0],b[1]-a[1]),l2=Math.hypot(c[0]-b[0],c[1]-b[1]),[u,v]=l1>l2?[b[0]-a[0],b[1]-a[1]]:[c[0]-b[0],c[1]-b[1]],l=Math.max(l1,l2),k=i%2?-1:1;return {x:(a[0]+c[0])/2,z:(a[1]+c[1])/2,ux:k*u/l,uz:k*v/l,l,w:Math.min(l1,l2),i}})
 
@@ -155,11 +139,8 @@ export const flensburg={
   // The landing of the steamers: a house of timber frame with a lookout, half over the water.
   landing:(m,_,h,y,o)=>{const f=facing(o,[]);box(m,f,-10,10,-5.4,5.4,y-3,y+1,TIMBER,'wood');body(m,f,-7,9,-4.4,4.4,y+1,7,CREAM,{kind:LATTICE,bay:2.6,rows:2,rise:2.6,roof:'lead',hips:true,trim:TIMBER,over:1});box(m,f,-1.6,1.6,-1.6,1.6,y+9,y+h-1.4,CREAM,null,ARCADE,1.6,2.6);hip(m,f,-2.2,2.2,-2.2,2.2,y+h-1.4,1.4,'lead',SHINGLES);both(s=>box(m,f,-9.4,9.4,s*5.2-.06,s*5.2+.06,y+4.6,y+5.4,TIMBER))},
   // The yard of the Flensburger Schiffbau-Gesellschaft: halls, a chimney, and slips with a ship on the stocks.
-  yard:(m,_,h,y,o)=>{const f=facing(o,[]);for(let i=0;i<7;i++)body(m,f,-134+i*24,-112+i*24,-72+i%3*6,-14,y,9,'brickwork',{kind:LATTICE,bay:5,rows:1,rise:4,roof:'slate'});chimney(m,...at(f,-120,-6),y,h,2);for(let k=0;k<3;k++){const c=move(f,20,14+k*26);box(m,c,-60,64,-9,9,y-1,y+.6,'paving');if(k===1){const s={...c};ship(m,s,y+2.6,92,13,{high:8,hull:RED,stern:1})}for(let i=0;i<6;i++)both(s=>box(m,c,-54+i*21-.35,-54+i*21+.35,s*10.4-.35,s*10.4+.35,y,y+20,BLACK));both(s=>box(m,c,-55,52,s*10.4-.3,s*10.4+.3,y+19.6,y+20.4,BLACK))}},
+  yard:(m,_,h,y,o)=>{const f=facing(o,[]);for(let i=0;i<7;i++)body(m,f,-134+i*24,-112+i*24,-72+i%3*6,-14,y,9,'brickwork',{kind:LATTICE,bay:5,rows:1,rise:4,roof:'slate'});chimney(m,...at(f,-120,-6),y,h,2);for(let k=0;k<3;k++){const c=move(f,20,14+k*26);box(m,c,-60,64,-9,9,y-1,y+.6,'paving');if(k===1){const s={...c};ship(m,s,y+2.6,92,13,{red:RED})}for(let i=0;i<6;i++)both(s=>box(m,c,-54+i*21-.35,-54+i*21+.35,s*10.4-.35,s*10.4+.35,y,y+20,BLACK));both(s=>box(m,c,-55,52,s*10.4-.3,s*10.4+.3,y+19.6,y+20.4,BLACK))}},
   // Merchant ships of the 17th century, then brigs and West Indiamen, then steamers and schooners.
-  ships:(m,parts,h,y,o)=>{for(const f of berths(parts.map(p=>p.ring))){const {l,w,i}=f,age=o.age
-    if(age===0)ship(m,f,y,l,w,{masts:[[.26,l*.62],[-.02,l*.78],[-.32,l*.5]].slice(0,l>24?3:2),square:true,high:2.8,stern:2.4})
-    else if(age===1)ship(m,f,y,l,w,{masts:l>32?[[.24,l*.78],[-.04,l*.86],[-.32,l*.66]]:[[.18,l*.86],[-.22,l*.8]],square:l>26,high:2.8,stern:.8,hull:i%2?BLACK:TIMBER})
-    else if(i%2===0||l>40)ship(m,f,y,l,w,{masts:[[.34,l*.36],[-.36,l*.34]],funnel:l*.17,house:2.4,hull:BLACK,high:3,stern:.6})
-    else ship(m,f,y,l,w,{masts:[[.16,l*.86],[-.22,l*.82]],high:2.4,stern:.7,hull:i%4===1?BLACK:TIMBER})}}
+  ships:(m,parts,h,y,o)=>{for(const f of berths(parts.map(p=>p.ring)))ship(m,f,y,f.l,f.w,{year:o.year,luck:random(f.i*7+3)()})},
+  quay:harbourQuay
 }

@@ -12,7 +12,7 @@ const known={
 }
 const old=[.86,.8,.66],pale=[.9,.88,.8]
 export const weimar3d={
-  id:'weimar',name:['Weimar','Weimar'],span:[1775,2026],usual:1804,shapes:weimar,town:true,timed:true,fields:true,labels:'light',pack:[1530,2,8,8],
+  id:'weimar',name:['Weimar','Weimar'],span:[1775,2026],usual:1804,shapes:weimar,town:true,timed:true,fields:true,hedges:true,labels:'light',pack:[1530,2,8,8],
   ground:{file:'plans/weimar.dem',west:11.300,south:50.943,east:11.372,north:50.999,nx:421,ny:520,far:{cells:28,reach:105}},
   river:190,water:'-',heart:[11.3295,50.9800],country:'#a3aa6a',haze:'#d5dccf',fog:[5200,26000],
   bridges:/^-$/.source,gates:/^-$/,groves:/^-$/,houses:()=>({kind:'northern'}),house:thuringianHouse,clear:[],
@@ -104,12 +104,12 @@ export const weimar3d={
     <p><b>The great buildings and the poets’ houses</b> are drawn by hand on their measured outlines after photographs, and simplified. Heights are mostly estimated. How the palace looked as a ruin, and the town gates that are gone, is free drawing after their time. Fronts stand as they are known best, also in earlier years: Schiller’s House, the Herder Church and the town hall changed more than the view shows.</p>
     <p><b>The Gauforum</b> was begun by the National Socialists in 1937 for marches and party offices; a whole quarter was pulled down for it. The view shows it because it still stands. The concentration camp Buchenwald on the Ettersberg, seven kilometres to the northwest, lies outside this view and has a plan of its own on the map.</p>
     <p><b>The air raids of 1945</b> are not shown: a house that was rebuilt keeps its place through the years.</p>
-    <p><b>Fields, people and most trees are invented.</b> Woods and park have today’s edges. The ground is modelled from the heights and the shading of the state’s maps, the streets run as today in all years.</p>`,
+    <p><b>Fields, gardens, hedges, people and most trees are invented.</b> Woods and park have today’s edges. The ground is modelled from the heights and the shading of the state’s maps, the streets run as today in all years.</p>`,
     `<h2>Was bekannt ist, was ergänzt ist</h2>
     <p><b>Die Häuser</b>, die heute stehen, haben Umriss und Zahl der Geschosse aus dem Liegenschaftskataster. Pläne von 1840, 1894 und 1925 zeigen, welche davon damals standen; zwischen zwei Plänen und vor dem ersten ist das Jahr geschätzt. Verschwundene Häuser sind als Blöcke aus diesen Plänen gelesen. Der Knopf „Welche Häuser sind belegt?“ färbt jedes Haus danach. Fenster, Farben und Dachformen folgen dem, was zu ihrer Zeit üblich war.</p>
     <p><b>Die großen Bauten und die Häuser der Dichter</b> sind auf ihrem vermessenen Umriss nach Fotografien von Hand gezeichnet und vereinfacht. Die Höhen sind meist geschätzt. Die Brandruine des Schlosses und die verschwundenen Stadttore sind frei nach ihrer Zeit gezeichnet. Die Fassaden stehen so, wie sie am besten bekannt sind, auch in früheren Jahren: Schillers Wohnhaus, die Herderkirche und das Rathaus haben sich stärker verändert, als die Ansicht zeigt.</p>
     <p><b>Das Gauforum</b> begannen die Nationalsozialisten 1937 für Aufmärsche und Parteibüros; ein ganzes Viertel wurde dafür abgerissen. Die Ansicht zeigt es, weil es noch steht. Das Konzentrationslager Buchenwald auf dem Ettersberg, sieben Kilometer nordwestlich, liegt außerhalb dieser Ansicht und hat einen eigenen Plan auf der Karte.</p>
     <p><b>Die Luftangriffe von 1945</b> sind nicht dargestellt: Ein wiederaufgebautes Haus steht in allen Jahren an seinem Platz.</p>
-    <p><b>Felder, Menschen und die meisten Bäume sind erfunden.</b> Wälder und Park haben die heutigen Ränder. Das Gelände ist aus den Höhen und der Schummerung der Landeskarten geformt, die Straßen verlaufen in allen Jahren wie heute.</p>`],
+    <p><b>Felder, Gärten, Hecken, Menschen und die meisten Bäume sind erfunden.</b> Wälder und Park haben die heutigen Ränder. Das Gelände ist aus den Höhen und der Schummerung der Landeskarten geformt, die Straßen verlaufen in allen Jahren wie heute.</p>`],
   sources:[['GDI-Th: ALKIS, DGM2, DTK (CC BY 4.0)','https://geoportal.thueringen.de/'],['Bechstein, Plan der Residenzstadt Weimar (1840)','https://commons.wikimedia.org/wiki/Category:Old_maps_of_Weimar'],['Overture Maps','https://docs.overturemaps.org/attribution/'],known.heritage,known.bauhaus,known.theatre]
 }

@@ -91,6 +91,24 @@ export const fields=`
     return screen(crop*(.95+.1*luck(id+2.2)));
   }
 `
+/** Places along the hedges between the parts of the fields above, [x, z, luck] for every few metres. The same sums as in the shader. */
+export function hedgerows(x1,z1,free){
+  const {fround,floor,sin,sqrt}=Math,out=[],part=v=>v-floor(v)
+  const luck=(x,y)=>{let a=fround(part(fround(x*.1031))),b=fround(part(fround(y*.1031))),c=a;const d=fround(a*(b+33.33)+b*(c+33.33)+c*(a+33.33));a+=d;b+=d;c+=d;return part(fround(fround(a+b)*c))}
+  const next=random(77),points=new Map(),point=(x,y)=>{const key=x*4096+y;let p=points.get(key);if(!p)points.set(key,p=[luck(x,y),luck(x+61.7,y+61.7)]);return p}
+  // How far a place is from the line between two parts of the land.
+  const away=(x,z)=>{
+    const g=x/290+.16*sin(z/290*2.3+1),h=z/290+.16*sin(x/290*2.3+1),i=floor(g),j=floor(h);let first=9,second=9
+    for(let a=-1;a<2;a++)for(let b=-1;b<2;b++){const p=point(i+a+400,j+b+400),u=i+a+p[0]-g,v=j+b+p[1]-h,d=u*u+v*v;if(d<first){second=first;first=d}else if(d<second)second=d}
+    return sqrt(second)-sqrt(first)
+  }
+  // First squares of 20 metres, then only those that a hedge can cross.
+  for(let z=-z1;z<z1;z+=20)for(let x=-x1;x<x1;x+=20){
+    if(away(x+10,z+10)>.15)continue
+    for(let i=0;i<16;i++){const px=x+(i%4+next())*5,pz=z+((i>>2)+next())*5;if(away(px,pz)<.011&&free(px,pz))out.push([px,pz,next()])}
+  }
+  return out
+}
 /** Puts the fields on a sheet of ground. With `gardens` ({map,x1,z1}) also its painted parts, the sharp ones near the view. */
 export function fieldsOf(shader,gardens){
   shader.vertexShader='varying vec2 vGround;\n'+shader.vertexShader.replace('#include <begin_vertex>','#include <begin_vertex>\nvGround=position.xz;')

@@ -151,7 +151,14 @@ const robes={town:['#d9cdb4','#c9b48f','#a7674b','#e4dcc8','#8d7a5a','#b98d5c'],
 for(const list of Object.values(robes))list.forEach((v,i)=>list[i]=hex(v))
 export function person(m,x,y,z,look,style){
   const list=robes[style==='northern'?'northern':'town'],ink=list[Math.floor(look*97)%list.length],h=1.55+look*.25
-  drum(m,x,z,.3,.17,y,y+h*.84,ink,5);drum(m,x,z,.13,.1,y+h*.84,y+h,skin,4)
+  if(style!=='northern'){drum(m,x,z,.3,.17,y,y+h*.84,ink,5);drum(m,x,z,.13,.1,y+h*.84,y+h,skin,4);return}
+  // A skirt to the ground, or a coat over trousers; arms, and a hat or a cap.
+  const a=look*40,f={x,z,ux:Math.cos(a),uz:Math.sin(a)},dress=look*53%1<.45,hat=dress?list[(Math.floor(look*31)+2)%list.length]:list[0]
+  if(dress)drum(m,x,z,.34,.15,y,y+h*.58,ink,7)
+  else{for(const s of [-.1,.1])box(m,f,s-.07,s+.07,-.09,.09,y,y+h*.5,list[2]);drum(m,x,z,.23,.17,y+h*.36,y+h*.6,ink,6)}
+  drum(m,x,z,.15,.21,y+h*.56,y+h*.8,ink,6);drum(m,x,z,.21,.06,y+h*.8,y+h*.85,ink,6)
+  for(const s of [-.24,.24])box(m,f,s-.05,s+.05,-.06,.07,y+h*.46,y+h*.79,ink)
+  drum(m,x,z,.09,.1,y+h*.84,y+h*.95,skin,6);drum(m,x,z,dress?.17:.15,dress?.15:.12,y+h*.94,y+h*.96,hat,6);drum(m,x,z,.11,dress?.05:.1,y+h*.96,y+h*(look*17%1<.3?1.1:1.02),hat,6)
 }
 // A gable roof with thick edges, the field of its pediments set back between them.
 export function pediment(m,f,a0,a1,b0,b1,y,rise,roof='tile',ink='marble',field='relief',deep=.9){
