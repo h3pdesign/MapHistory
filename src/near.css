@@ -1,5 +1,5 @@
 /* History near you: a dial and a list. */
-#nearYou{--castle:light-dark(#8a4b12,#e0a566);--battle:light-dark(#b23324,#f08a78);--site:light-dark(#2f6b3f,#86c795);--event:light-dark(#2b5f9e,#8fbcf0);inset:0;width:100vw;height:100dvh;max-width:none;max-height:none;margin:0;border-radius:0;background:var(--page)}
+#nearYou{--dot-castle:#8a4b12;--dot-battle:#b23324;--dot-site:#2f6b3f;--dot-event:#2b5f9e;--castle:light-dark(#8a4b12,#e0a566);--battle:light-dark(#b23324,#f08a78);--site:light-dark(#2f6b3f,#86c795);--event:light-dark(#2b5f9e,#8fbcf0);inset:0;width:100vw;height:100dvh;max-width:none;max-height:none;margin:0;border-radius:0;background:var(--page)}
 #nearYou[open]{display:flex;flex-direction:column}
 #nearYou>header{flex:none}
 #nearYou h1{margin:0;font-size:16px;font-weight:650;letter-spacing:-.3px}
@@ -45,6 +45,19 @@
 .nearDial.charted text{paint-order:stroke;stroke:var(--surface);stroke-width:2.5px}
 #nearYou .nearChart{display:flex;align-items:center;justify-content:center;gap:9px;width:100%;height:44px;margin:0;border:1px solid var(--edge);border-radius:9px;background:var(--surface);color:var(--accent);font-weight:600}
 .nearChart svg{width:18px;height:18px}
+.nearSource{margin:-4px 0 0;font-size:12.5px;line-height:1.45;color:var(--muted)}
+.nearResult.street{grid-template-columns:minmax(0,1.15fr) minmax(0,1fr)}
+.nearStreet{isolation:isolate;height:min(64dvh,560px);border:1px solid var(--edge);border-radius:12px;color:#222;background:var(--tint);font-family:inherit}
+@media(prefers-color-scheme:dark){.nearStreet{color:#eee}.nearStreet .leaflet-tile-pane{filter:invert(1) hue-rotate(180deg) brightness(.9) contrast(.9)}}
+#nearYou .nearStreet .leaflet-bar a{width:44px;height:44px;line-height:44px}
+#nearYou .nearStreet :is(.leaflet-bar a,.leaflet-popup-content-wrapper,.leaflet-popup-tip,.leaflet-control-attribution){color:var(--text);background:var(--surface)}
+#nearYou .nearStreet .leaflet-control-attribution a,#nearYou .nearCard a{color:var(--accent)}
+#nearYou .nearStreet .leaflet-popup-close-button{width:32px;height:32px;line-height:32px;color:var(--muted)}
+.nearCard{font-size:14px;line-height:1.4}
+.nearCard strong{display:block;padding-right:18px;font-size:15px}
+.nearCard small{display:block;margin:2px 0 6px;font-size:12.5px;color:var(--muted)}
+.nearCard ul{max-height:170px;margin:0;padding:0;overflow:auto;list-style:none}
+.nearCard a{display:block;padding:7px 0}
 .nearDial text{font:650 9px 'Inter Variable',sans-serif;fill:var(--text);text-anchor:middle}
 .nearDial .far{font-size:7px;font-weight:550;fill:var(--muted);text-anchor:start;paint-order:stroke;stroke:var(--surface);stroke-width:2.5px}
 #nearYou .nearSide select{width:100%;height:44px;margin:0;padding:0 12px;border:1px solid var(--edge);border-radius:9px;background:var(--surface);color:var(--text);font-size:16px}
@@ -86,9 +99,10 @@
   .nearHero{padding:22px 0 18px}
   #nearYou .nearHero h2{font-size:30px}
   .nearTools>*{flex:1 1 100%}
-  .nearResult{grid-template-columns:minmax(0,1fr);gap:20px;padding:20px 0 calc(40px + env(safe-area-inset-bottom))}
+  .nearResult,.nearResult.street{grid-template-columns:minmax(0,1fr);gap:20px;padding:20px 0 calc(40px + env(safe-area-inset-bottom))}
   .nearSide{position:static}
   .nearDial{width:min(100%,340px);margin:auto}
+  .nearStreet{height:min(58dvh,460px)}
   .nearList .line{gap:10px;padding-inline:0}
   .nearList .face{width:52px;height:46px}
   #nearYou .nearList details ul{padding-left:62px}

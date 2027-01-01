@@ -28,7 +28,7 @@ MapHistoryWidget is part of the iPhone and iPad app (`iOS/Widget`). *On this day
 
 *History near you* (`#near`, `src/near.js`) works on the website and in these apps. `src/nearData.js` gathers the castles, battles, sites, megaliths and events around a point, on the device. The pages of the apps have no web address that a browser could ask for a location, so `src/whereabouts.js` asks the app, and [Locator.swift](../iOS/Location/Locator.swift) answers with the system’s own question. Its words stand in `iOS/Location/*.lproj`. The Mac app only takes a place that you type.
 
-In the iPhone, iPad and Vision Pro app, Apple Maps lies behind the places of that page and opens as a large map ([NearMap.swift](../iOS/NearMap.swift), `src/appleMap.js`). Apple then learns the area shown. Without a connection the page keeps its plain circle. The website has no such map, because MapKit JS needs a key from the developer account.
+In the iPhone, iPad and Vision Pro app, Apple Maps lies behind the places of that page and opens as a large map ([NearMap.swift](../iOS/NearMap.swift), `src/appleMap.js`). Apple then learns the area shown. Without a connection the page keeps its plain circle. The website shows OpenStreetMap with Leaflet instead (`src/streetMap.js`), and only after a tap, because its servers then learn the address and the area. The apps do not use those servers, which ask websites for their address and native apps for a name of their own.
 
 ## Apple Watch
 
