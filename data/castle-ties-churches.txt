@@ -5,3 +5,13 @@ frauenkirche 2005 The Frauenkirche rises again
 church-vienna 1359 Duke Rudolf enlarges Saint Stephen’s
 church-munich 1468 Frauenkirche begun in Munich
 church-frankfurt 1867 Fire in Frankfurt Cathedral
+petersdom 1506 New St Peter's Basilica begun
+petersdom 1546 Michelangelo takes over St Peter’s
+petersdom 1590 The dome of St Peter’s is completed
+church-florence 1420 Work begins on the dome of Florence
+church-florence 1436 The dome of Florence is finished
+hagiasophia 404 Fire destroys the first Hagia Sophia
+hagiasophia 1287 Rabban Bar Sauma visits Hagia Sophia
+hagiasophia 1050 Runes in Hagia Sophia
+stpauls 1675 St Paul's Cathedral rebuilt
+basilius 1560 St Basil's Cathedral completed
