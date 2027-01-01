@@ -206,6 +206,8 @@ select:hover{border-color:#9fb0a8}
 [hidden]{display:none!important}
 body.native{--head:0px}
 .native header{display:none}
+/* The header is the first row of these pages. Without it their other parts would move up into that row, which has no height in the Mac app. */
+.native :is(#aboard,#castles,#compare,#moon,#zeppelins)>header{display:block;visibility:hidden;height:0;min-height:0;padding:0;border:0;overflow:hidden}
 .native #expand{display:none}
 .native .card{background:color-mix(in srgb,var(--surface) 91.8%,transparent);backdrop-filter:blur(18px);border-radius:16px}
 #view #dots{position:absolute;inset:0;pointer-events:none}
