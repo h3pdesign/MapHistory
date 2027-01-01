@@ -1,8 +1,9 @@
 import {gunSound} from '../gunSound.js'
 import {onEffects} from '../effects.js'
-import {lay,loopOf} from '../recorded.js'
+import {loopOf} from '../recorded.js'
 import {prepare} from '../recordingFiles.js'
-import {knock,level,rate,wash} from '../soundTools.js'
+import {rate,wash} from '../soundTools.js'
+import {footfall} from '../stepSound.js'
 
 /** What one hears on deck: the water along the hull, the wind in the rigging, steps on wood and steel, and the guns. */
 export function deckSound(){
@@ -39,7 +40,7 @@ export function deckSound(){
     step(fast,wood){
       const {audio,to}=heard();if(!on||!audio)return
       const key=(wood?'w':'s')+Math.floor(Math.random()*4);let b=steps.get(key)
-      if(!b){const d=new Float32Array(rate*.45);if(!lay(d,'step',.01,1,{seed:steps.size*13+5,tune:wood?.9:1.12}))knock(d,.01,wood?95:140,.03,1,{soft:.002,drop:.3});if(!wood){knock(d,.012,610,.05,.16);knock(d,.014,1430,.03,.1)}level(d,.16);steps.set(key,b=buffer(audio,d))}
+      if(!b){const d=footfall(wood?'wood':'steel',steps.size);steps.set(key,b=buffer(audio,d))}
       const source=audio.createBufferSource(),gain=audio.createGain();source.buffer=b;source.playbackRate.value=.94+Math.random()*.12;gain.gain.value=fast?.34:.22;source.connect(gain).connect(to);source.start()
     },
     shot({cal,delay,far,pan}){if(on)gunSound.play({cal,naval:true,delay,far,pan})},
