@@ -30,3 +30,22 @@ church-westminster 1245 Henry III rebuilds Westminster Abbey
 church-westminster 1503 Henry VII’s Lady Chapel begun
 church-westminster 1745 Westminster Abbey gets its western towers
 church-westminster 1950 Students take the Stone of Scone
+church-strasbourg 1015 Bishop Werner begins Strasbourg Cathedral
+church-strasbourg 1277 The west front of Strasbourg begins
+church-strasbourg 1439 The spire of Strasbourg is finished
+church-strasbourg 1772 Goethe praises the builder of Strasbourg
+church-strasbourg 1870 Shells hit Strasbourg Cathedral
+church-strasbourg 1944 Bombs fall on Strasbourg Cathedral
+church-milan 1386 Milan Cathedral begun
+church-milan 1399 Jean Mignot warns that Milan will fall
+church-milan 1487 Models for the crossing tower of Milan
+church-milan 1774 The Madonnina rises over Milan
+church-milan 1805 Napoleon is crowned king of Italy
+church-milan 1965 The last door of Milan Cathedral
+church-aachen 793 Charlemagne's chapel in Aachen
+church-aachen 814 Charlemagne is buried in Aachen
+church-aachen 936 Otto I is crowned at Aachen
+church-aachen 1215 The Shrine of Charlemagne is completed
+church-aachen 1414 The glass choir of Aachen is consecrated
+church-aachen 1656 The great fire of Aachen
+church-aachen 1884 Aachen Cathedral gets its west tower
