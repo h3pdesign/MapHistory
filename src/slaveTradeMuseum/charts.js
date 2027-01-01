@@ -13,7 +13,8 @@ export const amount=({counted,low,high})=>high?t(`${short(low)} to ${short(high)
 const safe=text=>text.replaceAll('&','&amp;').replaceAll('"','&quot;').replaceAll('<','&lt;')
 const patterns=own=>['atlantic','islamic','sea','ink'].map(side=>`<pattern id="${own}-${side}" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="6" height="6" class="stWash ${side}"/><rect width="2.6" height="6" class="stFill ${side}"/></pattern>`).join('')
 // 16. is the 16th century.
-const century=(c,brief)=>c.replace('.',t('th','.'))+(brief?t(' c.',' Jh.'):t(' century',' Jahrhundert'))
+const centuries={16:['16th century','16. Jahrhundert'],17:['17th century','17. Jahrhundert'],18:['18th century','18. Jahrhundert'],19:['19th century','19. Jahrhundert']}
+const century=(c,brief)=>of(centuries[parseInt(c)]).replace(brief?/century|Jahrhundert|siècle|siglo|århundrede/:'',word=>({century:'c.',Jahrhundert:'Jh.','siècle':'s.',siglo:'s.','århundrede':'årh.'})[word]??word)
 let drawn=0
 const sheet=(w,h,label,draw)=>{const own='st'+ ++drawn;return `<svg class="stChart" viewBox="0 0 ${w} ${h}" width="${w}" height="${h}" role="group" aria-label="${safe(label)}"><defs>${patterns(own)}</defs>${draw(side=>`url(#${own}-${side})`)}</svg>`}
 const text=(x,y,words,cls='',more='')=>`<text x="${x}" y="${y}" class="${cls}" ${more}>${safe(words)}</text>`
