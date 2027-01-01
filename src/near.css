@@ -68,7 +68,7 @@
 .nearList strong{display:block;font-size:15px;font-weight:620;line-height:1.3}
 .nearList small{display:block;margin-top:2px;font-size:13px;line-height:1.35;color:var(--muted)}
 .nearList small svg{width:13px;height:13px;margin-right:5px;vertical-align:-2px;color:var(--accent)}
-.nearList .about{display:-webkit-box;overflow:hidden;margin-top:4px;font-size:13px;line-height:1.45;-webkit-box-orient:vertical;-webkit-line-clamp:2}
+.nearList .about{display:-webkit-box;overflow:hidden;margin-top:4px;padding:0;font-size:13px;line-height:1.45;-webkit-box-orient:vertical;-webkit-line-clamp:2}
 .nearList .line>.far{flex:none;font-size:14px;font-weight:600;font-variant-numeric:tabular-nums;text-align:right;white-space:nowrap}
 .nearList .way{display:grid;flex:none;place-items:center;width:44px;height:74px;color:var(--accent)}
 .nearList .way svg{width:18px;height:18px}
