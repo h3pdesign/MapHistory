@@ -15,3 +15,18 @@ hagiasophia 1287 Rabban Bar Sauma visits Hagia Sophia
 hagiasophia 1050 Runes in Hagia Sophia
 stpauls 1675 St Paul's Cathedral rebuilt
 basilius 1560 St Basil's Cathedral completed
+church-chartres 1145 Chartres Cathedral begun
+church-chartres 1194 Chartres burns, and a new cathedral rises
+church-chartres 1594 Henry IV is crowned at Chartres
+church-chartres 1836 Fire takes the roof of Chartres Cathedral
+church-reims 1211 Reims Cathedral begun
+church-reims 1429 Charles VII crowned at Reims
+church-reims 1654 Coronation of Louis XIV
+church-reims 1825 Charles X, the last king crowned at Reims
+church-reims 1914 Shells set Reims Cathedral on fire
+church-reims 1938 Reims Cathedral opens again
+church-westminster 1066 William is crowned king of England
+church-westminster 1245 Henry III rebuilds Westminster Abbey
+church-westminster 1503 Henry VII’s Lady Chapel begun
+church-westminster 1745 Westminster Abbey gets its western towers
+church-westminster 1950 Students take the Stone of Scone
