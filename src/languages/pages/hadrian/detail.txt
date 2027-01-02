@@ -1,0 +1,69 @@
+# French, Spanish and Danish for public/hadrian/detail.json: English|French|Spanish|Danish.
+Headquarters|Quartier général|Cuartel general|Hovedkvarter
+Principia, with courtyard, hall and the shrine of the standards|Principia, avec cour, halle et sanctuaire des enseignes|Principia, con patio, sala y santuario de los estandartes|Principia med gård, hal og felttegnenes helligdom
+Commander's house|Maison du commandant|Casa del comandante|Kommandantens hus
+Praetorium, rooms around a courtyard on the slope|Praetorium, pièces autour d’une cour sur la pente|Praetorium, habitaciones en torno a un patio en la ladera|Praetorium, rum omkring en gård på skråningen
+Hospital|Hôpital|Hospital|Hospital
+Behind the headquarters, with small rooms around a courtyard|Derrière le quartier général, petites pièces autour d’une cour|Tras el cuartel general, con pequeñas salas en torno a un patio|Bag hovedkvarteret, små rum omkring en gård
+Granaries|Greniers|Graneros|Kornlagre
+Floors on pillars and buttressed walls kept the grain dry|Planchers sur piliers et murs à contreforts gardaient le grain au sec|Suelos sobre pilares y muros con contrafuertes mantenían seco el grano|Gulve på piller og mure med støttepiller holdt kornet tørt
+Barracks|Casernes|Barracones|Barakker
+One century of up to 80 men, later rebuilt as separate small houses|Une centurie, 80 hommes au plus ; refaites plus tard en petites maisons séparées|Una centuria de hasta 80 hombres, después rehechos como casitas separadas|En centurie på op til 80 mand, siden ombygget til små enkelthuse
+Latrines|Latrines|Letrinas|Latriner
+Wooden seats over a drain, flushed with rainwater from tanks|Sièges de bois sur un égout, rincé à l’eau de pluie des citernes|Asientos de madera sobre un desagüe, limpiado con agua de lluvia de depósitos|Træsæder over en rende, skyllet med regnvand fra tanke
+East gate|Porte est|Puerta este|Østport
+Main gate of the fort|Porte principale du fort|Puerta principal del fuerte|Fortets hovedport
+North gate|Porte nord|Puerta norte|Nordport
+Opened to the north on the edge of the cliff|S’ouvrait au nord, au bord de la falaise|Se abría al norte al borde del precipicio|Vendte mod nord på klippens kant
+South gate|Porte sud|Puerta sur|Sydport
+Led to the civilian settlement on the slope|Menait au bourg civil sur la pente|Llevaba al poblado civil en la ladera|Førte til den civile bebyggelse på skråningen
+West gate|Porte ouest|Puerta oeste|Vestport
+Among the best preserved gates of the Wall|Parmi les portes les mieux conservées du Mur|Entre las puertas mejor conservadas del Muro|Blandt murens bedst bevarede porte
+Houses of the settlement|Maisons du bourg|Casas del poblado|Bebyggelsens huse
+Shops and homes stood outside the south gate|Boutiques et logis se trouvaient devant la porte sud|Tiendas y casas estaban ante la puerta sur|Butikker og boliger lå uden for sydporten
+Knag Burn Gate|Porte de Knag Burn|Puerta de Knag Burn|Knag Burn-porten
+Gate through the Wall of the 4th century, with a guard room on each side|Porte du IVe siècle à travers le Mur, avec un corps de garde de chaque côté|Puerta del siglo IV a través del Muro, con un cuerpo de guardia a cada lado|Port gennem muren fra 4. årh. med et vagtrum på hver side
+Principia, with courtyard, hall and a vaulted strongroom|Principia, avec cour, halle et chambre forte voûtée|Principia, con patio, sala y cámara abovedada|Principia med gård, hal og hvælvet skatkammer
+Praetorium with heated rooms and its own baths|Praetorium à pièces chauffées et thermes privés|Praetorium con salas calefactadas y termas propias|Praetorium med opvarmede rum og eget bad
+Cavalry barracks|Casernes de cavalerie|Barracones de caballería|Rytterbarakker
+Bath house|Thermes|Termas|Badehus
+Changing room, hot, warm and cold rooms by the river. Walls stand to great height|Vestiaire, salles chaude, tiède et froide près de la rivière. Les murs s’élèvent encore haut|Vestuario y salas caliente, templada y fría junto al río. Los muros conservan gran altura|Omklædningsrum, varme, lune og kolde rum ved floden. Murene står højt endnu
+Opened north of the Wall, which met the fort here|S’ouvrait au nord du Mur, qui rejoignait ici le fort|Se abría al norte del Muro, que aquí llegaba al fuerte|Åbnede nord for muren, som nåede fortet her
+Main gate to the north|Porte principale vers le nord|Puerta principal al norte|Hovedport mod nord
+Opened north of the Wall|S’ouvrait au nord du Mur|Se abría al norte del Muro|Åbnede nord for muren
+Led to the civilian settlement|Menait au bourg civil|Llevaba al poblado civil|Førte til den civile bebyggelse
+Bridge abutment|Culée de pont|Estribo del puente|Brofæste
+Eastern end of the bridge that carried the Wall over the North Tyne|Extrémité est du pont qui portait le Mur au-dessus de la North Tyne|Extremo este del puente que llevaba el Muro sobre el North Tyne|Østenden af broen, der bar muren over North Tyne
+One of two granaries of the early 3rd century|L’un des deux greniers du début du IIIe siècle|Uno de los dos graneros de principios del siglo III|Et af to kornlagre fra tidligt 3. årh.
+One of two granaries of the early 3rd century. Large timber halls later stood here|L’un des deux greniers du début du IIIe siècle. De grandes halles de bois s’y élevèrent plus tard|Uno de los dos graneros de principios del siglo III. Después hubo aquí grandes salones de madera|Et af to kornlagre fra tidligt 3. årh. Siden stod her store træhaller
+Main gate, one of the best preserved of the Wall|Porte principale, l’une des mieux conservées du Mur|Puerta principal, una de las mejor conservadas del Muro|Hovedport, en af murens bedst bevarede
+Main gate beside the granaries|Porte principale près des greniers|Puerta principal junto a los graneros|Hovedport ved kornlagrene
+Faced the steep bank above the Irthing|Face à la rive abrupte de l’Irthing|Frente a la escarpada orilla del Irthing|Vendte mod den stejle skrænt over Irthing
+Willowford bridge|Pont de Willowford|Puente de Willowford|Willowfordbroen
+Eastern end of the bridge that carried the Wall over the Irthing. The river has moved west since|Extrémité est du pont qui portait le Mur au-dessus de l’Irthing. La rivière s’est depuis déplacée vers l’ouest|Extremo este del puente que llevaba el Muro sobre el Irthing. El río se ha desplazado después al oeste|Østenden af broen, der bar muren over Irthing. Floden har siden flyttet sig mod vest
+Principia of the stone fort of the 3rd century|Principia du fort de pierre du IIIe siècle|Principia del fuerte de piedra del siglo III|Principia i stenfortet fra 3. årh.
+Praetorium of the stone fort beside the headquarters|Praetorium du fort de pierre près du quartier général|Praetorium del fuerte de piedra junto al cuartel general|Praetorium i stenfortet ved hovedkvarteret
+Granary and stores|Grenier et magasins|Granero y almacenes|Kornlager og lagerrum
+Barracks of the stone fort|Casernes du fort de pierre|Barracones del fuerte de piedra|Stenfortets barakker
+In the settlement west of the fort|Dans le bourg à l’ouest du fort|En el poblado al oeste del fuerte|I bebyggelsen vest for fortet
+Early bath house|Premiers thermes|Termas antiguas|Tidligt badehus
+Older than the Wall|Plus anciens que le Mur|Más antiguas que el Muro|Ældre end muren
+Raised floor with ventilators, among the best preserved in Britain|Plancher surélevé à soupiraux, parmi les mieux conservés de Grande-Bretagne|Suelo elevado con respiraderos, entre los mejor conservados de Gran Bretaña|Hævet gulv med luftkanaler, blandt Storbritanniens bedst bevarede
+Courtyard building|Bâtiment à cour|Edificio con patio|Gårdanlæg
+67 by 65.5 m, never finished. Goods were probably sold here|67 sur 65,5 m, jamais achevé. On y vendait sans doute des marchandises|67 por 65,5 m, nunca terminado. Probablemente se vendían aquí mercancías|67 gange 65,5 m, aldrig færdigt. Her blev nok solgt varer
+Fountain|Fontaine|Fuente|Fontæne
+Public fountain fed by an aqueduct|Fontaine publique alimentée par un aqueduc|Fuente pública alimentada por un acueducto|Offentlig fontæne med vand fra en akvædukt
+Legionary compounds|Enclos des légionnaires|Recintos de los legionarios|Legionærernes anlæg
+Two walled compounds for detachments of the Second and Sixth Legions|Deux enclos murés pour des détachements des IIe et VIe légions|Dos recintos amurallados para destacamentos de las legiones II y VI|To muromgivne anlæg til afdelinger af 2. og 6. legion
+Principia, rebuilt several times|Principia, plusieurs fois rebâtie|Principia, reconstruida varias veces|Principia, genopbygget flere gange
+Double granary of the first stone fort|Double grenier du premier fort de pierre|Granero doble del primer fuerte de piedra|Dobbelt kornlager i det første stenfort
+One of the granaries of the supply base|L’un des greniers de la base de ravitaillement|Uno de los graneros de la base de suministro|Et af forsyningsbasens kornlagre
+Courtyard house of the late fort in Mediterranean style|Maison à cour du fort tardif, de style méditerranéen|Casa con patio del fuerte tardío, de estilo mediterráneo|Det sene forts gårdhus i middelhavsstil
+Rebuilt in full size on its foundations in the 1980s|Rebâtie grandeur nature sur ses fondations dans les années 1980|Reconstruida a tamaño real sobre sus cimientos en los años 80|Genopbygget i fuld størrelse på fundamentet i 1980’erne
+Strongroom|Chambre forte|Cámara del tesoro|Skatkammer
+Vaulted cellar of the headquarters, still standing|Cave voûtée du quartier général, encore debout|Sótano abovedado del cuartel general, aún en pie|Hovedkvarterets hvælvede kælder, der endnu står
+Row of rooms in the south-west of the fort|Rangée de pièces au sud-ouest du fort|Hilera de salas en el suroeste del fuerte|Række af rum i fortets sydvestlige del
+Outside the fort to the south-east|Hors du fort, au sud-est|Fuera del fuerte, al sureste|Uden for fortet mod sydøst
+Temple of Mithras|Temple de Mithra|Templo de Mitra|Mithrastempel
+Small temple with three altars to Mithras|Petit temple à trois autels de Mithra|Pequeño templo con tres altares a Mitra|Lille tempel med tre altre for Mithras
+Gate where Dere Street passed the Wall on the way to Scotland|Porte où Dere Street franchissait le Mur vers l’Écosse|Puerta donde Dere Street cruzaba el Muro camino de Escocia|Port, hvor Dere Street passerede muren på vej til Skotland

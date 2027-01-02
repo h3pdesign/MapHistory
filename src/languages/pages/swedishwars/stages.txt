@@ -1,0 +1,31 @@
+# French, Spanish and Danish for public/swedishwars/stages.json: English|French|Spanish|Danish.
+Denmark–Norway|Danemark-Norvège|Dinamarca-Noruega|Danmark-Norge
+Frederik II goes to war|Frédéric II entre en guerre|Federico II va a la guerra|Frederik 2. går i krig
+Sweden loses Älvsborg and takes Trondheim|La Suède perd Älvsborg et prend Trondheim|Suecia pierde Älvsborg y toma Trondheim|Sverige mister Älvsborg og tager Trondheim
+The Swedes storm Varberg|Les Suédois prennent Varberg d’assaut|Los suecos asaltan Varberg|Svenskerne stormer Varberg
+Peace of Stettin: the old borders|Paix de Stettin : les anciennes frontières|Paz de Stettin: las viejas fronteras|Freden i Stettin: de gamle grænser
+Christian IV takes Kalmar|Christian IV prend Kalmar|Cristián IV toma Kalmar|Christian 4. tager Kalmar
+Älvsborg and Öland fall|Älvsborg et Öland tombent|Caen Älvsborg y Öland|Älvsborg og Øland falder
+Peace of Knäred: Älvsborg is held for ransom|Paix de Knäred : Älvsborg gardé contre rançon|Paz de Knäred: Älvsborg queda como prenda de un rescate|Freden i Knærød: Älvsborg holdes som pant for løsesum
+Sweden has paid the ransom|La Suède a payé la rançon|Suecia ha pagado el rescate|Sverige har betalt løsesummen
+Torstensson holds Jutland|Torstensson tient le Jutland|Torstensson ocupa Jutlandia|Torstensson holder Jylland
+Horn overruns Scania|Horn envahit la Scanie|Horn invade Escania|Horn løber Skåne over ende
+Peace of Brömsebro: Denmark loses Gotland, Ösel, Halland and Jämtland|Paix de Brömsebro : le Danemark perd Gotland, Ösel, Halland et Jämtland|Paz de Brömsebro: Dinamarca pierde Gotland, Ösel, Halland y Jämtland|Freden i Brømsebro: Danmark mister Gotland, Øsel, Halland og Jämtland
+The Danes enter Bremen|Les Danois entrent à Brême|Los daneses entran en Bremen|Danskerne går ind i Bremen
+Frederiksodde is stormed|Frederiksodde est pris d’assaut|Frederiksodde es asaltada|Frederiksodde stormes
+Over the ice to Funen|Sur la glace vers la Fionie|Sobre el hielo a Fionia|Over isen til Fyn
+Over the ice to Zealand|Sur la glace vers Seeland|Sobre el hielo a Selandia|Over isen til Sjælland
+Peace of Roskilde: Denmark loses a third of its land|Paix de Roskilde : le Danemark perd un tiers de ses terres|Paz de Roskilde: Dinamarca pierde un tercio de sus tierras|Freden i Roskilde: Danmark mister en tredjedel af sit land
+Copenhagen is besieged|Copenhague est assiégée|Copenhague es sitiada|København belejres
+Kronborg falls|Kronborg tombe|Cae Kronborg|Kronborg falder
+Bornholm and Trondheim are free, allies hold Jutland|Bornholm et Trondheim sont libres, les alliés tiennent le Jutland|Bornholm y Trondheim son libres, los aliados ocupan Jutlandia|Bornholm og Trondheim er frie, allierede holder Jylland
+Nakskov falls, only Copenhagen holds out|Nakskov tombe, seule Copenhague résiste|Cae Nakskov, solo resiste Copenhague|Nakskov falder, kun København holder stand
+Victory at Nyborg frees Funen|La victoire de Nyborg libère la Fionie|La victoria de Nyborg libera Fionia|Sejren ved Nyborg befrier Fyn
+Peace of Copenhagen: the borders of today take shape|Paix de Copenhague : les frontières actuelles se dessinent|Paz de Copenhague: toman forma las fronteras actuales|Freden i København: nutidens grænser tager form
+Allies enter Sweden’s German lands|Les alliés entrent dans les terres allemandes de la Suède|Los aliados entran en las tierras alemanas de Suecia|Allierede går ind i Sveriges tyske lande
+Christian V holds Scania|Christian V tient la Scanie|Cristián V ocupa Escania|Christian 5. holder Skåne
+The Swedes win at Lund|Les Suédois vainquent à Lund|Los suecos vencen en Lund|Svenskerne sejrer ved Lund
+Norwegians hold Bohuslän|Les Norvégiens tiennent le Bohuslän|Los noruegos ocupan Bohuslän|Nordmændene holder Bohuslen
+Sweden has lost Pomerania|La Suède a perdu la Poméranie|Suecia ha perdido Pomerania|Sverige har mistet Pommern
+Peace of Lund: all land goes back|Paix de Lund : toutes les terres sont rendues|Paz de Lund: se devuelven todas las tierras|Freden i Lund: alt land gives tilbage
+Paler: land held by the other side. Whole provinces after written accounts, circles are fortresses that held out.|Plus clair : terre tenue par l’autre camp. Provinces entières d’après des récits écrits ; les cercles sont des forteresses qui résistaient.|Más claro: tierra ocupada por el otro bando. Provincias enteras según relatos escritos; los círculos son fortalezas que resistieron.|Lysere: land, som modparten holdt. Hele provinser efter skriftlige beretninger; cirkler er fæstninger, der holdt stand.
