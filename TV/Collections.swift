@@ -110,7 +110,7 @@ enum Destination: Hashable {
         case "#everyday": return value("home").map { .piece("everyday",$0) } ?? .museum("everyday")
         case "#spaceflight": return value("item").map { .piece("spaceflight",$0) } ?? .museum("spaceflight",view:value("hall").map { "halls/"+$0 })
         case "#battlefields": return value("battle").map { .battle($0) } ?? .museum("battles")
-        case "#germany","#denmark","#antiquity","#egypt","#writing","#money","#myths","#medicine":
+        case "#germany","#denmark","#antiquity","#egypt","#writing","#money","#myths","#medicine","#americas":
             let id=String(parts[0].dropFirst())
             return value("piece").map { .piece(id,$0) } ?? .museum(id,view:value("hall").map { "halls/"+$0 })
         case "#heritage":

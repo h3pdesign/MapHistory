@@ -162,6 +162,13 @@ const rooms={
     {image:'countries/myths/large/re.avif',x:300,top:795,high:420,wide:240},
     {image:'countries/myths/large/perseus.avif',x:1300,top:795,high:420,wide:290},
     {image:'countries/myths/large/hammer.avif',x:800,top:800,high:560,wide:480}]},
+  // The Sun Stone between a head of the Olmecs and a bottle of the Wari, behind them the gold of Sicán.
+  americas:{wall:['#1f6a62','#0a2422'],floor:['#7a5836','#281a0e'],plinth:stone,light:'#ffecc2',pieces:[
+    {image:'countries/americas/large/tumi.avif',x:455,top:570,high:450,wide:230},
+    {image:'countries/americas/large/sican.avif',x:1150,top:560,high:300,wide:420},
+    {image:'countries/americas/large/olmechead.avif',x:285,top:795,high:350,wide:300},
+    {image:'countries/americas/large/wari.avif',x:1325,top:795,high:420,wide:280},
+    {image:'countries/americas/large/sunstone.avif',x:800,top:790,high:560,wide:590}]},
   // Aristotle between a cup of Rome, the star architect of Egypt, a healer of India and a telescope of Europe.
   cultures:{wall:['#35637f','#101f33'],floor:['#6b5138','#20160e'],plinth:stone,light:'#ffeccb',pieces:[
     {image:'science/cut/large/charakas-book-of-the-healing-art.avif',x:480,top:560,high:330,wide:240},

@@ -40,6 +40,9 @@ export function wayTo(href,known,area){
   return ['area',asked.get('area')||area]
 }
 
+// The themes of a museum that tells of several peoples.
+const american={Y:['the Maya','die Maya'],Z:['the Aztecs','die Azteken'],I:['the Inca','die Inka']}
+
 /* An inscription, drawn by src/stones/stone.js into these plain objects instead of a page, and written down as paths. */
 const plain=name=>{
   const el={name,attributes:{},children:[],style:{setProperty(){}},setAttribute(key,value){el.attributes[key]=String(value)},append(...list){el.children.push(...list)}}
@@ -161,7 +164,7 @@ export async function packCountries({out,save,known,busts,run,sips}){
     }
     const door=([href,name,note])=>({name,note,go:wayTo(href,known,theme)})
     const doors=h=>{
-      const list=[...(h.doors||[]).map(door),...h.span?[{name:['Everything that happened then','Alles, was damals geschah'],note:['The events of these years, on the map','Die Ereignisse dieser Jahre auf der Karte'],go:['area',theme,...h.span.map(String)]}]:[]]
+      const list=[...(h.doors||[]).map(door),...h.span?[...h.events||theme].map((letter,i,all)=>({name:['Everything that happened then','Alles, was damals geschah'].map((x,n)=>all.length>1?`${x}: ${american[letter][n]}`:x),note:['The events of these years, on the map','Die Ereignisse dieser Jahre auf der Karte'],go:['area',letter,...h.span.map(String)]})):[]]
       return list.length?list:undefined
     }
     const views=[{id:'halls',tab:['Halls','Säle'],title:heading,text:intro,starts:ways.filter(([to])=>number.has(to)).map(([to,name])=>({name,hall:number.get(to)})),

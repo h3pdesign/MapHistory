@@ -8,5 +8,6 @@ export const countries={
   writing:{title:['Museum of writing and books','Museum der Schrift und der Bücher'],scene:['5',1440,1470],load:()=>import('./writing/index.js')},
   money:{title:['Museum of money and trade','Museum des Geldes und des Handels'],scene:['ť',1602,1720],load:()=>import('./money/index.js')},
   myths:{title:['Museum of myths and gods','Museum der Mythen und Götter'],scene:['G',-480,-404],load:()=>import('./myths/index.js')},
-  medicine:{title:['Museum of medicine','Museum der Medizin'],scene:['ś',1846,1900],load:()=>import('./medicine/index.js')}
+  medicine:{title:['Museum of medicine','Museum der Medizin'],scene:['ś',1846,1900],load:()=>import('./medicine/index.js')},
+  americas:{title:['Museum of the Maya, Aztecs and Inca','Museum der Maya, Azteken und Inka'],scene:['Z',1428,1521],load:()=>import('./americas/index.js')}
 }

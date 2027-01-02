@@ -12,6 +12,7 @@ A museum of this kind tells the history of one country hall by hall: pictures wi
 [`#money`](https://orbiseum.com/#money) is the museum of money and trade. It follows a subject instead of a country: 14 halls, 50 exhibits, five charts and 23 coins to turn over, `#money?piece=owl`.
 [`#myths`](https://orbiseum.com/#myths) is the museum of myths and gods: 14 Greek, Roman, Egyptian and Norse stories told place by place on a map, then 17 halls. It has no borders, so its `index.js` gives a `door` instead, which builds what stands at the entrance.
 [`#medicine`](https://orbiseum.com/#medicine) is the museum of medicine: a subject instead of a country, so it has no maps of borders. 15 halls, 47 exhibits, 12 of them models to turn, the cholera map of 1854 to try out (`#medicine?hall=germs`) and the operating theatre of 1846 to walk into (`#walks?place=ether`).
+[`#americas`](https://orbiseum.com/#americas) is the museum of the Maya, Aztecs and Inca: 17 halls, 76 objects and three things to try. `?hall=numbers` writes a day in Maya numbers (`src/countries/americas/birthday.js`), `?hall=sunstone` leads through the rings of the Sun Stone (`stone.js`), `?hall=knots` ties a number into a khipu (`knots.js`).
 
 | What | Where |
 | --- | --- |
@@ -45,6 +46,8 @@ A **hall** has `id`, `wall` (colour), `title`, `dates`, `text`, and if you like:
 - `span`: the first and the last year; the hall then lists every event of these years in the museum’s theme, with links to the map. The halls of one museum should follow each other without a gap.
 - `extra`: a function that gives back what stands below the text of the hall, such as the guide to inscriptions or a chart of `src/countries/money/charts.js`.
 - `extra`: a function that builds what else stands there, such as the guide to inscriptions. It gets the exhibits and a function that opens one.
+- `events`: the letters of the themes whose events `span` lists, where they differ from the museum’s own, such as `YZI` for Maya, Aztecs and Inca together.
+- `extra`: a name; the function `extra` of the museum builds what stands there, such as the guide to inscriptions.
 - `quiet: true`: a sober hall. The tests let no soldiers, aircraft or battles stand there.
 
 An **exhibit** has `id`, `year`, `name`, `text`, and if you like `unsure` (what is uncertain), `event` (`YEAR English title` of an event on the map), `links`, `source`, `what` (what it is, such as `Oil on canvas · Anton Graff`) with `today` (the museum that keeps it) or `where` (the place it stands at or shows), or both in one line as `place`, `shot` (`[name, address]` of a picture that is not from Wikimedia Commons) and `stone` (its inscription, see below). Texts are pairs, English first.
@@ -108,6 +111,14 @@ A museum may bring its own parts in `index.js`: `entrance(visit)` stands at the 
 - The table of gods is a rough comparison. None of them has an exact counterpart.
 - 52 of the 66 pictures come from the Metropolitan Museum of Art (CC0), the others from Wikimedia Commons. `data/country-museum-myths.txt` names the files, `scripts/myths_cut.py` frees them from their background.
 - Coasts, lakes and rivers are those of today, from Natural Earth (`scripts/myths_land.py`). The coast at Troy, the Nile delta and Colchis has changed since.
+## Maya, Aztecs and Inca: sources and limits
+
+- Most objects and what is said of them follow their pages at the Metropolitan Museum of Art (CC0), listed by number in `data/country-museum-americas.txt`. The others come from Wikimedia Commons and name their source on their page. `python3 scripts/americas_cut.py FOLDER NAME` takes away the background; outlines drawn by hand stand in the script.
+- The Maya calendar uses the correlation 584283. Other scholars put each date two or three days later. The test compares a date with the Smithsonian’s table. The calendar before 1582 is counted back in the Gregorian way.
+- The Sun Stone is a photograph, its rings are marked by hand. Scholars do not agree on the face in the middle, nor on what the whole stone was for; the texts say so.
+- The khipu follows the reading of Leland Locke and Marcia Ascher, which holds for numbers only. Colours and lengths are chosen freely.
+- Numbers of people before and after the conquest are estimates that differ widely.
+- `scripts/tv-countries.mjs` leaves the three things to try out on Apple TV, which has no page for them.
 
 ## German history: sources
 

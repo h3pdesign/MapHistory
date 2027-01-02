@@ -73,7 +73,7 @@ export function createCountryMuseum(id,leave){
       floor?floor.before(doors):box.append(doors)
     }
     if(own.span){
-      const happened=eventList(country.area,own.span),floor=box.querySelector('.hallFloor')
+      const happened=eventList(own.events||country.area,own.span),floor=box.querySelector('.hallFloor')
       floor?floor.before(happened):box.append(happened)
     }
     return {id:own.id,number:own.number,title:of(own.title),wall:own.wall,tiles,words:plain(own.title.join(' ')),el:box}
