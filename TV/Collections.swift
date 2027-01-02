@@ -106,6 +106,7 @@ enum Destination: Hashable {
         case "#writers": return value("writer").map { .writer($0) } ?? .museum("writers")
         case "#napoleon": return value("piece").map { .napoleon($0) } ?? .museum("napoleon")
         case "#slavetrade": return value("piece").map { .slaveTrade($0) } ?? .museum("slavetrade")
+        case "#instruments": return value("instrument").map { .piece("instruments",$0) } ?? .museum("instruments")
         case "#everyday": return value("home").map { .piece("everyday",$0) } ?? .museum("everyday")
         case "#spaceflight": return value("item").map { .piece("spaceflight",$0) } ?? .museum("spaceflight",view:value("hall").map { "halls/"+$0 })
         case "#battlefields": return value("battle").map { .battle($0) } ?? .museum("battles")
