@@ -8,7 +8,8 @@ const make=(tag,name='',text='')=>Object.assign(document.createElement(tag),{cla
 const image=file=>Object.assign(new Image(),{alt:'',decoding:'async',draggable:false,src:'./expeditions/portraits/'+file+'.webp'})
 let stored
 export function explorers(){
-  return stored||=fetch('./expeditions/explorers.json',{cache:'no-cache'}).then(response=>{
+  // The third languages wait with the data, not with every page that names a journey.
+  return stored||=Promise.all([fetch('./expeditions/explorers.json',{cache:'no-cache'}),import('./explorerTexts.js')]).then(([response])=>{
     if(!response.ok)throw Error('explorers.json')
     return response.json()
   }).catch(error=>{stored=null;throw error})
@@ -44,7 +45,7 @@ export function explorer(id){
     const about=journeys[id]
     if(!about)return
     const [key,,,english,german]=about,list=make('ul')
-    list.append(...t(english,german).map(point=>make('li','',point)))
+    list.append(...english.map((point,i)=>make('li','',t(point,german[i]))))
     section.append(make('p','',summary(about)),list)
     if(pictures[key]){
       const [,,,en,de]=pictures[key],picture=image(key)
