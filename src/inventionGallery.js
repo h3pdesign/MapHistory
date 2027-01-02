@@ -14,6 +14,7 @@ import {platesOf} from './plates.js'
 import {livesOfInventors} from './details.js'
 import {backButton,goBack,leaving} from './trail.js'
 import {detailPage} from './closeDetail.js'
+import {growInto} from './grow.js'
 import {languageButton,onLanguage} from './i18n.js'
 import {musicButton} from './musicSwitch.js'
 import {enginePage,running,specialItems,specialPage} from './specials.js'
@@ -312,10 +313,11 @@ export function inventionGallery(host,{records,t,make,title,date,place,line,norm
   }
   // The model of an invention on its stand. The picture stays until the model stands, and for good where there is no WebGL.
   async function turn(box,item){
-    const {model,row}=item,name=t(...item.names),small=innerWidth<=900,still=box.firstChild
+    const {model,row}=item,name=t(...item.names),small=innerWidth<=900,still=box.firstChild,grown=growInto(box,'contain')
     const label=t(`Model: ${name}. Turn it with the arrow keys, plus and minus bring it closer, Shift and the arrow keys move it.`,`Modell: ${name}. Mit den Pfeiltasten drehen, mit Plus und Minus näher heran oder weiter weg, mit Umschalt und Pfeiltasten verschieben.`)
     try{
       let made
+      await grown
       const drive=model.tools&&await engineOf(model),stand=()=>({title:name,sub:date(row),year:row[0],label,...drive?.arms&&{arms:drive.arms}})
       if(model.ship){
         const [{shipStage},details]=await Promise.all([import('./shipStage.js'),json('ships/details')])

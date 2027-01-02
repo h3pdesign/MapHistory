@@ -7,9 +7,10 @@ import {links,openLink} from './links.js'
 import {routesWith} from './routes/index.js'
 import {leaving} from './trail.js'
 import {closeButton} from './closeDetail.js'
+import {growInto} from './grow.js'
 import {photoStage} from './photoStage.js'
 import {setVisited,visited,visitedCastles} from './keep.js'
-import {fetch} from './files.js'
+import {fetch,locate} from './files.js'
 import {fillScreen} from './fullScreen.js'
 import {alpine,beyond} from './castles/beyond.js'
 import {castles3d,planned} from './castles/index.js'
@@ -305,10 +306,11 @@ export function createCastles(leave){
     entry=next;el.classList.add('one')
     if(!castle){
       wait.hidden=false;wait.textContent=t('The castle is being built…','Die Burg wird gebaut…')
-      view.style.backgroundImage=`url(${entry.picture})`
+      view.style.backgroundImage=`url(${locate(entry.picture)})`
+      const grown=growInto(view)
       switches.replaceChildren();times.replaceChildren();cuts.hidden=true
       story();page.scrollTop=0
-      const [made,buffer,{castleStage},spot,events]=await Promise.all([entry.load(),fetch(`./castles/${entry.id}.dem`).then(r=>{if(!r.ok)throw Error(t('The land could not be loaded.','Das Gelände konnte nicht geladen werden.'));return r.arrayBuffer()}),import('./castles/view.js'),import('./castleNear.js').then(m=>m.castleOnMap(next.id)).catch(console.warn),import('./castleNear.js').then(m=>m.eventsAt(next)).catch(()=>[])])
+      const [made,buffer,{castleStage},spot,events]=await Promise.all([entry.load(),fetch(`./castles/${entry.id}.dem`).then(r=>{if(!r.ok)throw Error(t('The land could not be loaded.','Das Gelände konnte nicht geladen werden.'));return r.arrayBuffer()}),import('./castles/view.js'),import('./castleNear.js').then(m=>m.castleOnMap(next.id)).catch(console.warn),import('./castleNear.js').then(m=>m.eventsAt(next)).catch(()=>[]),grown])
       if(mine!==asked||!el.open)return
       // Without what lies beyond, the castle still stands on its own land.
       const far=await beyond(made).catch(console.warn)
@@ -327,7 +329,7 @@ export function createCastles(leave){
           wait.textContent=castle.id==='berlin'||castle.town?t('The city is being built…','Die Stadt wird gebaut…'):t('The palaces and the park are being built…','Die Schlösser und der Park werden gebaut…')
           await others;if(mine!==asked||!stage)return
         }
-        wait.hidden=true;view.style.backgroundImage=''
+        wait.hidden=true
         drawSwitches();drawLights();drawNames()
         noPhoto=forPhotos()
       }catch(e){

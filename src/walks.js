@@ -4,6 +4,7 @@ import {musicButton} from './musicSwitch.js'
 import {leaving} from './trail.js'
 import {openLink} from './links.js'
 import {closeButton} from './closeDetail.js'
+import {growInto} from './grow.js'
 import {photoStage} from './photoStage.js'
 import {fullScreenButton} from './fullScreen.js'
 import {sureMark} from './certainty.js'
@@ -76,6 +77,8 @@ export function createWalks(leave){
   async function load(w,at){
     const mine=turn,gone=()=>mine!==turn||!el.open
     tour=[];hint.hidden=false;draw();wait.hidden=false;wait.textContent=t('Building the rooms …','Die Räume werden gebaut …')
+    wait.style.setProperty('--picture',`url("${new URL(w.picture||`walks/${w.id}.webp`,document.baseURI)}")`)
+    const grown=growInto(wait)
     const fast=small(),crew=Array.from({length:Math.max(1,Math.min(fast?2:4,(navigator.hardwareConcurrency||2)-1))},()=>new Worker(new URL('./walks/worker.js',import.meta.url),{type:'module'})),free=()=>{for(const w of crew)w.terminate()}
     let outer=null,end=()=>{free();outer?.dispose()};live=()=>end()
     // A place may stand in a model that is there already, as the Forum in the city of Rome.
@@ -88,7 +91,7 @@ export function createWalks(leave){
     const stage=import('./walks/stage.js')
     // The surfaces are painted while the workers light the rooms, each in a moment of its own, so that the page still answers.
     needed.then(async list=>{const {surface,dropSurfaces}=await stage;for(const [name,bare] of list){if(gone())return void(live||dropSurfaces());if(lit)return;surface(name,{fast,bare});await new Promise(r=>setTimeout(r))}})
-    const [T,{dress,surroundings,dropSurfaces},{heavens},{walkable},route,{place:built,about,ground}]=await Promise.all([import('three'),stage,import('./walks/sky.js'),import('./walkGround.js'),w.tour(),made.then(m=>{lit=true;return m})])
+    const [T,{dress,surroundings,dropSurfaces},{heavens},{walkable},route,{place:built,about,ground}]=await Promise.all([import('three'),stage,import('./walks/sky.js'),import('./walkGround.js'),w.tour(),made.then(m=>{lit=true;return m}),grown])
     free();if(gone())return
     tour=route.stops
     const renderer=outer?.renderer||new T.WebGLRenderer({antialias:!fast||devicePixelRatio<2,powerPreference:'high-performance'}),canvas=outer?make('canvas'):renderer.domElement,scene=new T.Scene(),camera=new T.PerspectiveCamera(70,1,.04,9e4)

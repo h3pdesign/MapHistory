@@ -18,6 +18,7 @@ import {islands} from './islands.js'
 import {closest,groups,maps} from './maps.js'
 import {cities,plans} from './plans.js'
 import {flow,still} from './flow.js'
+import {flight} from './flight.js'
 import {readingTime} from './readingTime.js'
 import {passage} from './stages.js'
 import {aqueducts,visible as aqueductsIn} from './aqueducts.js'
@@ -324,7 +325,9 @@ export function createAtlas(){
     cancelFlight()
     cancelAnimationFrame(righting)
     hideEntry()
-    if(!here){[lon,lat,zoom]=plan.view;turnTo(0)}
+    // The map flies there while the city loads, which appears once it has arrived.
+    let landed
+    if(!here){turnTo(0);landed=fly(...plan.view)}
     // The timeline goes to a time that the city has in 3D.
     chronicle.limitStages(city.span)
     goTo(city.span)
@@ -335,7 +338,7 @@ export function createAtlas(){
     else if(outside)chronicle.setYears(...city.span)
     const from=at?{lon:at[0],lat:at[1],scale:.8,turned:0}:here===true?{lon,lat,scale:mapScale(),turned}:here||null
     solid=openCity({host,id,city,year:ground.yearOf(plan,chronicle.years())??plan.usual,from,
-      setYear:year=>chronicle.setYears(Math.max(city.span[0],year-25)||1,year),turned:showTurn,ready:draw,photos:true})
+      setYear:year=>chronicle.setYears(Math.max(city.span[0],year-25)||1,year),turned:showTurn,ready:draw,photos:true,landed})
     solid.plan=plan
     solid.span=city.span
     host.classList.add('solid')
@@ -579,8 +582,8 @@ export function createAtlas(){
     get('osmCredit').hidden=!text.includes('OpenStreetMap')
   }
   for(const event of ['pointerdown','wheel'])el.querySelector('.atlasMap').addEventListener(event,e=>{if(foot.open&&!foot.contains(e.target))foot.open=false},{capture:true,passive:true})
-  let flight
-  function cancelFlight(){cancelAnimationFrame(flight)}
+  let flying,landing
+  function cancelFlight(){cancelAnimationFrame(flying);landing?.();landing=null}
   for(const event of ['pointerdown','wheel','keydown'])el.addEventListener(event,cancelFlight,true)
   // Centred on a pole, half of the flat map would be empty.
   const flatLat=(y,k)=>globe||k>=5?y:clamp(y,-58,58)
@@ -592,21 +595,28 @@ export function createAtlas(){
     cancelFlight()
     if(aside&&middle)[x,y]=centreFor({...camera(),lat:y,scale:middle.fit*k},[x,y],...aside)
     y=flatLat(y,k)
-    if(!Number.isFinite(lon)||!historical||matchMedia('(prefers-reduced-motion: reduce)').matches){
+    fly(x,y,k)
+  }
+  /** Moves the map there. The promise is kept when it has arrived, or when something else moves it. */
+  function fly(x,y,k){
+    if(!Number.isFinite(lon)||!historical||document.hidden||still()){
       lon=x;lat=y;zoom=k;draw();return
     }
-    const start=performance.now(),from=lon,north=lat,z=zoom
-    const dx=((x-from+540)%360)-180
-    const duration=Math.min(1050,320+Math.hypot(dx,y-north)*6)
+    const way=flight([lon,lat,zoom],[x,y,k])
+    let last,spent=0
     function move(now){
-      const t=clamp((now-start)/duration,0,1),u=t*t*(3-2*t)
-      lon=((from+dx*u+540)%360)-180
-      lat=north+(y-north)*u
-      zoom=z+(k-z)*u
+      // A picture that took long to draw counts only half, so that the flight does not leap. A slow device still arrives soon.
+      const past=now-(last??now)
+      spent+=past>50?Math.max(50,past/2):past
+      last=now
+      const t=clamp(spent/way.length,0,1)
+      ;[lon,lat,zoom]=way.at(t*t*(3-2*t))
       draw()
-      if(t<1)flight=requestAnimationFrame(move)
+      if(t<1)flying=requestAnimationFrame(move)
+      else cancelFlight()
     }
-    flight=requestAnimationFrame(move)
+    flying=requestAnimationFrame(move)
+    return new Promise(done=>{landing=done})
   }
   // Turns the map clockwise. The compass shows it and sets north up again.
   const northUp=get('northUp')

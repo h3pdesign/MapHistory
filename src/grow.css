@@ -1,0 +1,9 @@
+/* The tapped picture on its way, see grow.js. The id only makes the rule stronger than those of the pages. */
+.growing:is(#_,*){position:fixed;inset:auto;margin:0;padding:0;border:0;max-width:none;max-height:none;background:none;overflow:clip;pointer-events:none}
+@media(prefers-reduced-motion:no-preference){
+  /* A view comes over the one before, which goes only after that. Only the opacity: a transform would move parts that are fixed to the window. */
+  .ready dialog.view[open]{animation:viewIn .24s ease-out}
+  .castleView canvas,.reliefField{animation:viewIn .5s ease-out}
+}
+@media(prefers-reduced-motion:reduce){:is(#_,.walkWait,.abWait){transition:none}}
+@keyframes viewIn{from{opacity:0}}

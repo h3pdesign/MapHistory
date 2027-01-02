@@ -4,6 +4,7 @@ import {musicButton} from './musicSwitch.js'
 import {openLink} from './links.js'
 import {leaving} from './trail.js'
 import {closeButton} from './closeDetail.js'
+import {growInto} from './grow.js'
 import {battles} from './battles/index.js'
 import {yearText} from './artData.js'
 import {fetch} from './files.js'
@@ -500,11 +501,12 @@ export function createShips(leave){
     openRoom(false)
     one.scrollTop=0
     one.focus({preventScroll:true})
+    const grown=growInto(host,'contain')
     el.dispatchEvent(new CustomEvent('shipchange',{detail:s.id}))
     try{
       const [{modelParts},{shipStage},{planeStage},{buildLand,buildAir,buildTrain,build}]=await Promise.all([import('./partCard.js'),...s.land?[{},import('./planeStage.js'),s.land.car?import('./cars/build.js').then(m=>m.carOf(s.id)):s.land.rail?import('./trains/build.js'):s.land.air?import('./airModel.js'):import('./land/build.js')]:[import('./shipStage.js'),{},{}]])
       // The picture stays until the model stands, and for good where there is no WebGL.
-      await new Promise(r=>setTimeout(r,60))
+      await (grown||new Promise(r=>setTimeout(r,60)))
       if(mine!==turn||!el.open)return
       if(s.land)stage=planeStage(host,s.land.car?build():s.land.rail?buildTrain(s.id):s.land.air?buildAir(s.id,innerWidth>900):buildLand(s.id),{title:nameOf(s),sub:s.land.air||s.land.car?[span(s),s.l&&metres(s.l)+' m'].filter(Boolean).join(' · '):`${type} · ${span(s)}`,year:s.y,arms:{...drive?.arms,model:s.id},weapons,label:t(`Model: ${nameOf(s)}. Turn it with the arrow keys, plus and minus bring it closer, Shift and the arrow keys move it.`,`Modell: ${nameOf(s)}. Mit den Pfeiltasten drehen, mit Plus und Minus näher heran oder weiter weg, mit Umschalt und Pfeiltasten verschieben.`)})
       else{stage=shipStage(host,d.model,{title:nameOf(s),sub:s.t?span(s):`${type} · ${span(s)}`,year:s.y,named:!s.t,weapons,arms:{weapons:details.arms[d.arms]?.w,count:d.guns},label:t(`Model of the ship ${nameOf(s)}. Turn it with the arrow keys, plus and minus bring it closer, Shift and the arrow keys move it.`,`Modell des Schiffs ${nameOf(s)}. Mit den Pfeiltasten drehen, mit Plus und Minus näher heran oder weiter weg, mit Umschalt und Pfeiltasten verschieben.`)})

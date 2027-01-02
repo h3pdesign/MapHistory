@@ -9,7 +9,8 @@
 .abView canvas{outline:none;cursor:grab}
 .abView canvas:active{cursor:grabbing}
 .abFade{position:absolute;inset:0;background:#05080b;opacity:0;pointer-events:none}
-#aboard .abWait{position:absolute;inset:0;display:grid;place-items:center;margin:0;padding:24px;text-align:center;font-size:15px;background:#0c141c;color:#dfe7ee}
+#aboard .abWait{position:absolute;inset:0;display:grid;place-items:center;margin:0;padding:24px;text-align:center;font-size:15px;background:linear-gradient(#0c141ca6,#0c141ca6),var(--picture,none) center/cover #0c141c;color:#dfe7ee;transition:opacity .5s,display .5s allow-discrete}
+#aboard .abWait[hidden]{opacity:0;pointer-events:none}
 .abWeather,.abTools{position:absolute;top:12px;display:flex;z-index:2}
 .abWeather{left:12px;flex-direction:column;align-items:flex-start;gap:8px}
 .abTimes{display:flex;gap:4px;padding:3px;border-radius:21px;background:var(--glass)}

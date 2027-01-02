@@ -3,6 +3,7 @@ import {onLanguage,languageButton} from './i18n.js'
 import {musicButton} from './musicSwitch.js'
 import {leaving} from './trail.js'
 import {closeButton} from './closeDetail.js'
+import {growInto} from './grow.js'
 import {fullScreenButton,leaveFullScreen} from './fullScreen.js'
 import {exhibit,hall,hallPlan,museumNav} from './museum.js'
 import {button,make,of,plain,t} from './biology/parts.js'
@@ -71,7 +72,7 @@ export function createEverydayMuseum(leave){
   function homePage(h){
     const room=hallOf.get(h.id),at=homes.indexOf(h),own=turn,host=make('div','edStage',Object.assign(picture(h.id,false),{alt:t(`Model: ${h.name[0]}`,`Modell: ${h.name[1]}`)})),hint=make('p','edHint',createElement(Rotate3d),t('Drag to turn, scroll or pinch to come closer.','Ziehen zum Drehen, scrollen oder zwei Finger zum Heranholen.'))
     hint.hidden=true
-    Promise.all([import('./planeStage.js'),import('./everyday/models/index.js').then(m=>m.buildHome(h.id))]).then(([{planeStage},model])=>{
+    Promise.all([import('./planeStage.js'),Promise.all([import('./everyday/models/index.js'),growInto(host,'contain')]).then(([m])=>m.buildHome(h.id))]).then(([{planeStage},model])=>{
       if(own!==turn||!host.isConnected)return model.dispose()
       stage=planeStage(host,model,{title:of(h.name),sub:of(h.when),label:t(`Model: ${h.name[0]}. Turn it with the arrow keys, plus and minus bring it closer, Shift and the arrow keys move it.`,`Modell: ${h.name[1]}. Mit den Pfeiltasten drehen, mit Plus und Minus heranholen, mit Umschalt und Pfeiltasten verschieben.`)})
       stage.settle();stage.view(...model.look)
