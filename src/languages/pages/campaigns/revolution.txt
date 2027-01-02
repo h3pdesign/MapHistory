@@ -1,0 +1,52 @@
+# French, Spanish and Danish for public/campaigns/revolution.json: English|French|Spanish|Danish.
+British and allies|Britanniques et alliés|Británicos y aliados|Briter og allierede
+Smith to Concord|Smith vers Concord|Smith a Concord|Smith til Concord
+Knox brings the guns|Knox apporte les canons|Knox trae los cañones|Knox kommer med kanonerne
+British leave Boston|Les Britanniques quittent Boston|Los británicos dejan Boston|Briterne forlader Boston
+New York and New Jersey|New York et New Jersey|Nueva York y Nueva Jersey|New York og New Jersey
+Howe’s fleet|Flotte de Howe|Flota de Howe|Howes flåde
+Washington leaves New York|Washington quitte New York|Washington deja Nueva York|Washington forlader New York
+Washington crosses New Jersey|Washington traverse le New Jersey|Washington cruza Nueva Jersey|Washington gennem New Jersey
+Landing at Newport|Débarquement à Newport|Desembarco en Newport|Landgang ved Newport
+Trenton and Princeton|Trenton et Princeton|Trenton y Princeton|Trenton og Princeton
+Washington crosses the Delaware|Washington franchit la Delaware|Washington cruza el Delaware|Washington krydser Delaware
+Washington to Morristown|Washington vers Morristown|Washington a Morristown|Washington til Morristown
+Arnold relieves Fort Stanwix|Arnold délivre Fort Stanwix|Arnold socorre Fort Stanwix|Arnold undsætter Fort Stanwix
+Clinton up the Hudson|Clinton remonte l’Hudson|Clinton Hudson arriba|Clinton op ad Hudson
+Burgoyne’s retreat|Retraite de Burgoyne|Retirada de Burgoyne|Burgoynes tilbagetog
+Philadelphia and Monmouth|Philadelphie et Monmouth|Filadelfia y Monmouth|Philadelphia og Monmouth
+Howe by sea|Howe par mer|Howe por mar|Howe over havet
+Washington after Brandywine|Washington après Brandywine|Washington tras Brandywine|Washington efter Brandywine
+Clinton to New York|Clinton vers New York|Clinton a Nueva York|Clinton til New York
+Washington to Monmouth|Washington vers Monmouth|Washington a Monmouth|Washington til Monmouth
+The western frontier|La frontière de l’Ouest|La frontera occidental|Den vestlige grænse
+Clark to the Illinois country|Clark vers le pays des Illinois|Clark a la región de Illinois|Clark til Illinoislandet
+Clark to Vincennes|Clark vers Vincennes|Clark a Vincennes|Clark til Vincennes
+Savannah and Charleston|Savannah et Charleston|Savannah y Charleston|Savannah og Charleston
+Campbell to Georgia|Campbell vers la Géorgie|Campbell a Georgia|Campbell til Georgia
+Lincoln to Savannah|Lincoln vers Savannah|Lincoln a Savannah|Lincoln til Savannah
+Clinton to Charleston|Clinton vers Charleston|Clinton a Charleston|Clinton til Charleston
+Siege of Charleston|Siège de Charleston|Asedio de Charleston|Belejring af Charleston
+The Carolinas|Les Carolines|Las Carolinas|Carolinastaterne
+Cornwallis to Charlotte|Cornwallis vers Charlotte|Cornwallis a Charlotte|Cornwallis til Charlotte
+Cornwallis to Winnsboro|Cornwallis vers Winnsboro|Cornwallis a Winnsboro|Cornwallis til Winnsboro
+Race to the Dan|Course vers la Dan|Carrera al Dan|Kapløb til Danfloden
+Cornwallis after Greene|Cornwallis à la poursuite de Greene|Cornwallis tras Greene|Cornwallis efter Greene
+Cornwallis to Wilmington|Cornwallis vers Wilmington|Cornwallis a Wilmington|Cornwallis til Wilmington
+Greene returns south|Greene retourne au sud|Greene vuelve al sur|Greene vender tilbage mod syd
+Rawdon relieves Ninety Six|Rawdon délivre Ninety Six|Rawdon socorre Ninety Six|Rawdon undsætter Ninety Six
+Arnold to Virginia|Arnold vers la Virginie|Arnold a Virginia|Arnold til Virginia
+Lafayette|La Fayette|Lafayette|Lafayette
+Cornwallis to Yorktown|Cornwallis vers Yorktown|Cornwallis a Yorktown|Cornwallis til Yorktown
+1778–83 Fleets day by day|1778–83 Flottes jour par jour|1778–83 Flotas día a día|1778–83 Flåder dag for dag
+Howe in America|Howe en Amérique|Howe en América|Howe i Amerika
+French and Spanish off England|Français et Espagnols devant l’Angleterre|Franceses y españoles frente a Inglaterra|Franskmænd og spaniere ud for England
+Ternay and Barras|Ternay et Barras|Ternay y Barras|Ternay og Barras
+Rodney’s return|Retour de Rodney|Regreso de Rodney|Rodneys tilbagekomst
+Córdoba before Gibraltar|Córdoba devant Gibraltar|Córdoba ante Gibraltar|Córdoba foran Gibraltar
+Howe to Gibraltar|Howe vers Gibraltar|Howe a Gibraltar|Howe til Gibraltar
+Gálvez on the Gulf|Gálvez sur le golfe|Gálvez en el golfo|Gálvez ved Golfen
+Gálvez up the Mississippi|Gálvez remonte le Mississippi|Gálvez Misisipi arriba|Gálvez op ad Mississippi
+Gálvez to Mobile|Gálvez vers Mobile|Gálvez a Mobile|Gálvez til Mobile
+Gálvez to Pensacola|Gálvez vers Pensacola|Gálvez a Pensacola|Gálvez til Pensacola
+Greene’s retreat|Retraite de Greene|Retirada de Greene|Greenes tilbagetog

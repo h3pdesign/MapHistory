@@ -1,0 +1,62 @@
+# French, Spanish and Danish for public/campaigns/roses.json: English|French|Spanish|Danish.
+Lancaster and Henry Tudor|Lancastre et Henri Tudor|Lancaster y Enrique Tudor|Lancaster og Henrik Tudor
+The Stanleys, waiting|Les Stanley, en attente|Los Stanley, a la espera|Stanleyerne, afventende
+St Albans and Towton 1461|St Albans et Towton 1461|St Albans y Towton 1461|St Albans og Towton 1461
+Queen Margaret|La reine Marguerite|La reina Margarita|Dronning Margaret
+Queen Margaret withdraws|La reine Marguerite se retire|La reina Margarita se retira|Dronning Margaret trækker sig tilbage
+Jasper Tudor and Wiltshire|Jasper Tudor et Wiltshire|Jasper Tudor y Wiltshire|Jasper Tudor og Wiltshire
+Edward IV|Édouard IV|Eduardo IV|Edvard IV
+Earl of Warwick|Comte de Warwick|Conde de Warwick|Jarlen af Warwick
+Henry VI flees to Scotland|Henri VI fuit en Écosse|Enrique VI huye a Escocia|Henrik VI flygter til Skotland
+Barnet and Tewkesbury 1471|Barnet et Tewkesbury 1471|Barnet y Tewkesbury 1471|Barnet og Tewkesbury 1471
+Edward IV returns|Retour d’Édouard IV|Vuelve Eduardo IV|Edvard IV vender tilbage
+Edward IV to Barnet|Édouard IV vers Barnet|Eduardo IV a Barnet|Edvard IV til Barnet
+Edward IV to Tewkesbury|Édouard IV vers Tewkesbury|Eduardo IV a Tewkesbury|Edvard IV til Tewkesbury
+Bastard of Fauconberg|Bâtard de Fauconberg|Bastardo de Fauconberg|Bastarden af Fauconberg
+Jasper and Henry Tudor flee|Fuite de Jasper et Henri Tudor|Huyen Jasper y Enrique Tudor|Jasper og Henrik Tudor flygter
+Henry Tudor|Henri Tudor|Enrique Tudor|Henrik Tudor
+Richard III|Richard III|Ricardo III|Richard III
+Duke of Norfolk|Duc de Norfolk|Duque de Norfolk|Hertugen af Norfolk
+Rebels against a king of York|Rebelles contre un roi d’York|Rebeldes contra un rey de York|Oprørere mod en konge af York
+York, Salisbury and Warwick|York, Salisbury et Warwick|York, Salisbury y Warwick|York, Salisbury og Warwick
+Henry VI and Somerset|Henri VI et Somerset|Enrique VI y Somerset|Henrik VI og Somerset
+Blore Heath and Ludford 1459|Blore Heath et Ludford 1459|Blore Heath y Ludford 1459|Blore Heath og Ludford 1459
+Earl of Salisbury|Comte de Salisbury|Conde de Salisbury|Jarlen af Salisbury
+Warwick from Calais|Warwick depuis Calais|Warwick desde Calais|Warwick fra Calais
+Henry VI|Henri VI|Enrique VI|Henrik VI
+York flees to Ireland|York s’enfuit en Irlande|York huye a Irlanda|York flygter til Irland
+Warwick flees to Calais|Warwick s’enfuit à Calais|Warwick huye a Calais|Warwick flygter til Calais
+Northampton and Wakefield 1460|Northampton et Wakefield 1460|Northampton y Wakefield 1460|Northampton og Wakefield 1460
+Warwick and Edward of March|Warwick et Édouard de March|Warwick y Eduardo de March|Warwick og Edward af March
+Queen Margaret’s flight|Fuite de la reine Marguerite|Huida de la reina Margarita|Dronning Margaretes flugt
+York returns from Ireland|York revient d’Irlande|York vuelve de Irlanda|York vender tilbage fra Irland
+Somerset and Devon|Somerset et Devon|Somerset y Devon|Somerset og Devon
+York’s last march|Dernière marche d’York|Última marcha de York|Yorks sidste march
+War for the northern castles 1462–64|Guerre pour les châteaux du nord 1462–64|Guerra por los castillos del norte 1462–64|Krigen om de nordlige borge 1462–64
+Margaret and Pierre de Brézé|Marguerite et Pierre de Brézé|Margarita y Pierre de Brézé|Margarete og Pierre de Brézé
+Warwick’s sieges|Sièges de Warwick|Asedios de Warwick|Warwicks belejringer
+Scots relieve Alnwick|Les Écossais délivrent Alnwick|Los escoceses socorren Alnwick|Skotterne undsætter Alnwick
+Siege of Norham|Siège de Norham|Asedio de Norham|Belejring af Norham
+Warwick relieves Norham|Warwick délivre Norham|Warwick socorre Norham|Warwick undsætter Norham
+Margaret leaves England|Marguerite quitte l’Angleterre|Margarita deja Inglaterra|Margarete forlader England
+Duke of Somerset|Duc de Somerset|Duque de Somerset|Hertugen af Somerset
+Warwick takes the castles|Warwick prend les châteaux|Warwick toma los castillos|Warwick indtager borgene
+Robin of Redesdale|Robin de Redesdale|Robin de Redesdale|Robin af Redesdale
+Earl of Pembroke|Comte de Pembroke|Conde de Pembroke|Jarlen af Pembroke
+Warwick and Clarence|Warwick et Clarence|Warwick y Clarence|Warwick og Clarence
+Edward IV, prisoner of Warwick|Édouard IV, prisonnier de Warwick|Eduardo IV, prisionero de Warwick|Edward IV, Warwicks fange
+Edward IV loses the throne 1470|Édouard IV perd le trône 1470|Eduardo IV pierde el trono 1470|Edward IV mister tronen 1470
+Warwick and Clarence flee|Warwick et Clarence s’enfuient|Warwick y Clarence huyen|Warwick og Clarence flygter
+Warwick returns for Henry VI|Warwick revient pour Henri VI|Warwick vuelve por Enrique VI|Warwick vender tilbage for Henrik VI
+Edward IV escapes|Édouard IV s’échappe|Eduardo IV escapa|Edward IV undslipper
+Gloucester takes Berwick 1482|Gloucester prend Berwick 1482|Gloucester toma Berwick 1482|Gloucester indtager Berwick 1482
+Richard of Gloucester|Richard de Gloucester|Ricardo de Gloucester|Richard af Gloucester
+Buckingham’s rebellion 1483|Rébellion de Buckingham 1483|Rebelión de Buckingham 1483|Buckinghams oprør 1483
+Duke of Buckingham|Duc de Buckingham|Duque de Buckingham|Hertugen af Buckingham
+Buckingham is taken|Buckingham est pris|Buckingham es capturado|Buckingham tages til fange
+Henry Tudor’s first attempt|Première tentative d’Henri Tudor|Primer intento de Enrique Tudor|Henrik Tudors første forsøg
+Earl of Lincoln and Martin Swart|Comte de Lincoln et Martin Swart|Conde de Lincoln y Martin Swart|Jarlen af Lincoln og Martin Swart
+Lambert Simnel’s army|Armée de Lambert Simnel|Ejército de Lambert Simnel|Lambert Simnels hær
+Henry VII|Henri VII|Enrique VII|Henrik VII
+Earl of Lincoln|Comte de Lincoln|Conde de Lincoln|Jarlen af Lincoln
+Margaret|Marguerite|Margarita|Margarete

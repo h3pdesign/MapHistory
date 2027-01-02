@@ -1,0 +1,69 @@
+# French, Spanish and Danish for public/campaigns/germany.json: English|French|Spanish|Danish.
+1189 Barbarossa’s crusade|1189 Croisade de Barberousse|1189 Cruzada de Barbarroja|1189 Barbarossas korstog
+Frederick Barbarossa|Frédéric Barberousse|Federico Barbarroja|Frederik Barbarossa
+Kings and emperors|Rois et empereurs|Reyes y emperadores|Konger og kejsere
+Protestants and rebels|Protestants et rebelles|Protestantes y rebeldes|Protestanter og oprørere
+Princes and towns|Princes et villes|Príncipes y ciudades|Fyrster og byer
+Brandenburg and Prussia|Brandebourg et Prusse|Brandeburgo y Prusia|Brandenburg og Preussen
+Austria and German allies|Autriche et alliés allemands|Austria y aliados alemanes|Østrig og tyske allierede
+Kings, wars and journeys|Rois, guerres et voyages|Reyes, guerras y viajes|Konger, krige og rejser
+961 Otto the Great to Rome|961 Otton le Grand vers Rome|961 Otón el Grande a Roma|961 Otto den Store til Rom
+Otto I|Otton Ier|Otón I|Otto I
+Henry IV crosses the Alps|Henri IV traverse les Alpes|Enrique IV cruza los Alpes|Henrik IV krydser Alperne
+1154–55 Barbarossa’s journey to Rome|1154–55 Voyage de Barberousse à Rome|1154–55 Viaje de Barbarroja a Roma|1154–55 Barbarossas romertog
+Return|Retour|Regreso|Hjemrejse
+1267 Conradin, the last Hohenstaufen|1267 Conradin, le dernier Hohenstaufen|1267 Conradino, el último Hohenstaufen|1267 Konradin, den sidste hohenstaufer
+Conradin|Conradin|Conradino|Konradin
+1521 Luther before the emperor|1521 Luther devant l’empereur|1521 Lutero ante el emperador|1521 Luther for kejseren
+To the hearing at Augsburg|À l’interrogatoire d’Augsbourg|Al interrogatorio de Augsburgo|Til forhøret i Augsburg
+To the diet at Worms|À la diète de Worms|A la dieta de Worms|Til rigsdagen i Worms
+To the Wartburg|Vers la Wartbourg|Al Wartburg|Til Wartburg
+1525 Peasants’ War|1525 Guerre des Paysans|1525 Guerra de los campesinos|1525 Bondekrigen
+Swabian League under Waldburg|Ligue de Souabe sous Waldburg|Liga de Suabia con Waldburg|Det Schwabiske Forbund under Waldburg
+Odenwald band|Troupe de l’Odenwald|Banda del Odenwald|Odenwaldskaren
+Philip of Hesse|Philippe de Hesse|Felipe de Hesse|Filip af Hessen
+1546–47 Schmalkaldic War|1546–47 Guerre de Smalkalde|1546–47 Guerra de Esmalcalda|1546–47 Den Schmalkaldiske Krig
+Charles V|Charles Quint|Carlos V|Karl V
+League of Schmalkalden|Ligue de Smalkalde|Liga de Esmalcalda|Det Schmalkaldiske Forbund
+John Frederick returns to Saxony|Jean-Frédéric revient en Saxe|Juan Federico vuelve a Sajonia|Johan Frederik vender tilbage til Sachsen
+1552 The princes’ revolt|1552 La révolte des princes|1552 La rebelión de los príncipes|1552 Fyrsteoprøret
+Maurice of Saxony|Maurice de Saxe|Mauricio de Sajonia|Moritz af Sachsen
+Charles V flees|Charles Quint s’enfuit|Carlos V huye|Karl V flygter
+1848 Hecker in Baden|1848 Hecker en Bade|1848 Hecker en Baden|1848 Hecker i Baden
+Hecker’s volunteers|Volontaires de Hecker|Voluntarios de Hecker|Heckers frivillige
+1849 Palatinate and Baden|1849 Palatinat et Bade|1849 Palatinado y Baden|1849 Pfalz og Baden
+Prince William of Prussia|Prince Guillaume de Prusse|Príncipe Guillermo de Prusia|Prins Vilhelm af Preussen
+1866 Hanover and the Main|1866 Hanovre et le Main|1866 Hannover y el Meno|1866 Hannover og Main
+Hanoverian army|Armée hanovrienne|Ejército de Hannover|Den hannoveranske hær
+Army of the Main|Armée du Main|Ejército del Meno|Mainhæren
+To Würzburg|Vers Wurtzbourg|A Wurzburgo|Til Würzburg
+1870 Metz and Sedan|1870 Metz et Sedan|1870 Metz y Sedán|1870 Metz og Sedan
+Second Army|Deuxième armée|Segundo Ejército|Anden Armé
+Third Army of the crown prince|Troisième armée du prince héritier|Tercer Ejército del príncipe heredero|Kronprinsens Tredje Armé
+Army of the Meuse|Armée de la Meuse|Ejército del Mosa|Maasarméen
+MacMahon|Mac-Mahon|MacMahon|MacMahon
+To relieve Metz|Au secours de Metz|En socorro de Metz|Til undsætning af Metz
+Bazaine into Metz|Bazaine dans Metz|Bazaine hacia Metz|Bazaine ind i Metz
+1870–71 Paris and the Loire|1870–71 Paris et la Loire|1870–71 París y el Loira|1870–71 Paris og Loire
+Third Army to Paris|Troisième armée vers Paris|Tercer Ejército a París|Tredje Armé til Paris
+Army of the Meuse to Paris|Armée de la Meuse vers Paris|Ejército del Mosa a París|Maasarméen til Paris
+Bavarians to Orléans|Bavarois vers Orléans|Bávaros a Orleans|Bayrerne til Orléans
+Army of the Loire|Armée de la Loire|Ejército del Loira|Loirearméen
+Prince Frederick Charles|Prince Frédéric-Charles|Príncipe Federico Carlos|Prins Friedrich Karl
+First Army to the north|Première armée vers le nord|Primer Ejército al norte|Første Armé mod nord
+Bourbaki’s Army of the East|Armée de l’Est de Bourbaki|Ejército del Este de Bourbaki|Bourbakis Østarmé
+Into Switzerland|En Suisse|A Suiza|Ind i Schweiz
+Manteuffel’s Army of the South|Armée du Sud de Manteuffel|Ejército del Sur de Manteuffel|Manteuffels Sydarmé
+1948–49 Berlin Airlift|1948–49 Pont aérien de Berlin|1948–49 Puente aéreo de Berlín|1948–49 Luftbroen til Berlin
+Southern corridor|Couloir sud|Corredor sur|Sydlig korridor
+Central corridor, way back|Couloir central, retour|Corredor central, regreso|Midterkorridor, hjemvej
+Northern corridor|Couloir nord|Corredor norte|Nordlig korridor
+Loire Army|Armée de la Loire|Ejército del Loira|Loirehæren
+Main Army|Armée principale|Ejército principal|Hovedhæren
+Meuse Army|Armée de la Meuse|Ejército del Mosa|Maashæren
+Bourbaki’s Army|Armée de Bourbaki|Ejército de Bourbaki|Bourbakis hær
+Central corridor|Couloir central|Corredor central|Den centrale korridor
+John Frederick|Jean-Frédéric|Juan Federico|Johan Frederik
+Manteuffel’s Army|Armée de Manteuffel|Ejército de Manteuffel|Manteuffels hær
+Luther to Worms|Luther vers Worms|Lutero a Worms|Luther til Worms
+Luther to Augsburg|Luther vers Augsbourg|Lutero a Augsburgo|Luther til Augsburg

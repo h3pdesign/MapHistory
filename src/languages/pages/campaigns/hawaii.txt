@@ -1,0 +1,33 @@
+# French, Spanish and Danish for public/campaigns/hawaii.json: English|French|Spanish|Danish.
+His rivals|Ses rivaux|Sus rivales|Hans rivaler
+Rebels|Rebelles|Rebeldes|Oprørere
+Missionaries|Missionnaires|Misioneros|Missionærer
+Plantation workers|Ouvriers des plantations|Trabajadores de las plantaciones|Plantagearbejdere
+1782–91 War for the island of Hawaii|1782–91 Guerre pour l’île d’Hawaï|1782–91 Guerra por la isla de Hawái|1782–91 Krig om øen Hawaii
+Kamehameha to Mokuʻōhai|Kamehameha vers Mokuʻōhai|Kamehameha a Mokuʻōhai|Kamehameha til Mokuʻōhai
+Kīwalaʻō from Kaʻū|Kīwalaʻō depuis Kaʻū|Kīwalaʻō desde Kaʻū|Kīwalaʻō fra Kaʻū
+Keōua ravages the north|Keōua ravage le nord|Keōua arrasa el norte|Keōua hærger nord
+Keōua’s army passes Kīlauea|L’armée de Keōua passe le Kīlauea|El ejército de Keōua pasa el Kīlauea|Keōuas hær passerer Kīlauea
+Keōua to Puʻukoholā|Keōua vers Puʻukoholā|Keōua a Puʻukoholā|Keōua til Puʻukoholā
+1790–95 Conquest of the islands|1790–95 Conquête des îles|1790–95 Conquista de las islas|1790–95 Erobring af øerne
+To Maui and Kepaniwai|Vers Maui et Kepaniwai|A Maui y Kepaniwai|Til Maui og Kepaniwai
+Into the ʻĪao valley|Dans la vallée de ʻĪao|Al valle de ʻĪao|Ind i ʻĪao-dalen
+Fleet of Kahekili to Hawaii|Flotte de Kahekili vers Hawaï|Flota de Kahekili a Hawái|Kahekilis flåde til Hawaii
+The great fleet to Oʻahu|La grande flotte vers Oʻahu|La gran flota a Oʻahu|Den store flåde til Oʻahu
+Up the Nuʻuanu valley|En remontant la vallée de Nuʻuanu|Valle de Nuʻuanu arriba|Op gennem Nuʻuanudalen
+1819 The last fight for the old gods|1819 Dernier combat pour les anciens dieux|1819 La última lucha por los antiguos dioses|1819 Den sidste kamp for de gamle guder
+Army of the king|Armée du roi|Ejército del rey|Kongens hær
+1819–68 Missionaries and workers|1819–68 Missionnaires et ouvriers|1819–68 Misioneros y trabajadores|1819–68 Missionærer og arbejdere
+The Thaddeus from Boston|Le Thaddeus depuis Boston|El Thaddeus desde Boston|Thaddeus fra Boston
+First contract workers from China|Premiers travailleurs sous contrat de Chine|Primeros trabajadores contratados de China|De første kontraktarbejdere fra Kina
+The Scioto from Yokohama|Le Scioto depuis Yokohama|El Scioto desde Yokohama|Scioto fra Yokohama
+1824 Rising on Kauaʻi|1824 Soulèvement à Kauaʻi|1824 Levantamiento en Kauaʻi|1824 Oprør på Kauaʻi
+Humehume attacks the fort|Humehume attaque le fort|Humehume ataca el fuerte|Humehume angriber fortet
+1941 To Pearl Harbor|1941 Vers Pearl Harbor|1941 A Pearl Harbor|1941 Til Pearl Harbor
+Fleet of Kahekili|Flotte de Kahekili|Flota de Kahekili|Kahekilis flåde
+To Kepaniwai|Vers Kepaniwai|A Kepaniwai|Til Kepaniwai
+Keōua’s raid|Raid de Keōua|Incursión de Keōua|Keōuas togt
+Keōua past Kīlauea|Keōua près du Kīlauea|Keōua junto al Kīlauea|Keōua forbi Kīlauea
+Kamehameha’s fleet|Flotte de Kamehameha|Flota de Kamehameha|Kamehamehas flåde
+To Maui|Vers Maui|A Maui|Til Maui
+To Nuʻuanu Pali|Vers Nuʻuanu Pali|A Nuʻuanu Pali|Til Nuʻuanu Pali

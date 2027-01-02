@@ -1,0 +1,52 @@
+# French, Spanish and Danish for public/campaigns/weimar.json: English|French|Spanish|Danish.
+Schiller and Herder|Schiller et Herder|Schiller y Herder|Schiller og Herder
+Humboldt and Forster|Humboldt et Forster|Humboldt y Forster|Humboldt og Forster
+Romantics|Romantiques|Románticos|Romantikerne
+1769 Herder to France|1769 Herder en France|1769 Herder a Francia|1769 Herder til Frankrig
+Herder by ship to France|Herder en bateau vers la France|Herder en barco a Francia|Herder med skib til Frankrig
+Herder to Goethe in Strasbourg|Herder rejoint Goethe à Strasbourg|Herder con Goethe en Estrasburgo|Herder til Goethe i Strasbourg
+1774 Goethe on the Rhine|1774 Goethe sur le Rhin|1774 Goethe en el Rin|1774 Goethe ved Rhinen
+Goethe with Lavater and Basedow|Goethe avec Lavater et Basedow|Goethe con Lavater y Basedow|Goethe med Lavater og Basedow
+1777 Goethe in the Harz|1777 Goethe dans le Harz|1777 Goethe en el Harz|1777 Goethe i Harzen
+Goethe’s winter ride to the Brocken|Chevauchée hivernale de Goethe au Brocken|Cabalgata invernal de Goethe al Brocken|Goethes vinterridt til Brocken
+1779 Goethe to Switzerland|1779 Goethe en Suisse|1779 Goethe a Suiza|1779 Goethe til Schweiz
+Goethe and Duke Carl August|Goethe et le duc Charles-Auguste|Goethe y el duque Carlos Augusto|Goethe og hertug Carl August
+1782 Schiller’s flight to Weimar|1782 La fuite de Schiller vers Weimar|1782 La huida de Schiller a Weimar|1782 Schillers flugt til Weimar
+Schiller’s flight|Fuite de Schiller|Huida de Schiller|Schillers flugt
+Schiller by way of Dresden to Weimar|Schiller par Dresde vers Weimar|Schiller por Dresde a Weimar|Schiller over Dresden til Weimar
+1786 Goethe’s Italian Journey|1786 Le voyage en Italie de Goethe|1786 El viaje a Italia de Goethe|1786 Goethes italienske rejse
+Goethe to Rome and Sicily|Goethe vers Rome et la Sicile|Goethe a Roma y Sicilia|Goethe til Rom og Sicilien
+Goethe back to Weimar|Goethe revient à Weimar|Goethe vuelve a Weimar|Goethe tilbage til Weimar
+1788 Wilhelm von Humboldt on the Rhine|1788 Wilhelm von Humboldt sur le Rhin|1788 Wilhelm von Humboldt en el Rin|1788 Wilhelm von Humboldt ved Rhinen
+Wilhelm von Humboldt to Forster and Jacobi|Wilhelm von Humboldt chez Forster et Jacobi|Wilhelm von Humboldt a Forster y Jacobi|Wilhelm von Humboldt til Forster og Jacobi
+1792 Goethe in the war|1792 Goethe à la guerre|1792 Goethe en la guerra|1792 Goethe i krig
+Goethe to Valmy|Goethe vers Valmy|Goethe a Valmy|Goethe til Valmy
+Goethe by way of Jacobi back home|Goethe rentre par chez Jacobi|Goethe vuelve a casa pasando por Jacobi|Goethe hjem over Jacobi
+1793 Tieck and Wackenroder|1793 Tieck et Wackenroder|1793 Tieck y Wackenroder|1793 Tieck og Wackenroder
+Tieck and Wackenroder|Tieck et Wackenroder|Tieck y Wackenroder|Tieck og Wackenroder
+1793 Schiller comes home to Swabia|1793 Schiller revient en Souabe|1793 Schiller vuelve a Suabia|1793 Schiller hjem til Schwaben
+Schiller to Ludwigsburg and Stuttgart|Schiller vers Ludwigsbourg et Stuttgart|Schiller a Ludwigsburg y Stuttgart|Schiller til Ludwigsburg og Stuttgart
+Schiller back to Jena|Schiller retourne à Iéna|Schiller vuelve a Jena|Schiller tilbage til Jena
+1798 The Romantics to Dresden|1798 Les romantiques à Dresde|1798 Los románticos a Dresde|1798 Romantikerne til Dresden
+August Wilhelm and Friedrich Schlegel from Berlin|August Wilhelm et Friedrich Schlegel depuis Berlin|August Wilhelm y Friedrich Schlegel desde Berlín|August Wilhelm og Friedrich Schlegel fra Berlin
+Schelling from Leipzig|Schelling depuis Leipzig|Schelling desde Leipzig|Schelling fra Leipzig
+Novalis from Freiberg|Novalis depuis Freiberg|Novalis desde Freiberg|Novalis fra Freiberg
+1801 Schiller to Dresden|1801 Schiller à Dresde|1801 Schiller a Dresde|1801 Schiller til Dresden
+Schiller to Körner in Dresden|Schiller chez Körner à Dresde|Schiller a casa de Körner en Dresde|Schiller til Körner i Dresden
+Schiller by way of Leipzig back home|Schiller rentre par Leipzig|Schiller vuelve a casa por Leipzig|Schiller hjem over Leipzig
+1801 Hölderlin to Bordeaux|1801 Hölderlin à Bordeaux|1801 Hölderlin a Burdeos|1801 Hölderlin til Bordeaux
+Hölderlin to Bordeaux|Hölderlin vers Bordeaux|Hölderlin a Burdeos|Hölderlin til Bordeaux
+Hölderlin comes home|Hölderlin rentre|Hölderlin vuelve a casa|Hölderlin kommer hjem
+1801 Kleist’s wanderings|1801 Les errances de Kleist|1801 Las andanzas de Kleist|1801 Kleists vandringer
+Kleist to Paris and Thun|Kleist vers Paris et Thoune|Kleist a París y Thun|Kleist til Paris og Thun
+Kleist to Wieland|Kleist chez Wieland|Kleist a casa de Wieland|Kleist til Wieland
+1803 Madame de Staël in Germany|1803 Madame de Staël en Allemagne|1803 Madame de Staël en Alemania|1803 Madame de Staël i Tyskland
+Madame de Staël to Weimar and Berlin|Madame de Staël vers Weimar et Berlin|Madame de Staël a Weimar y Berlín|Madame de Staël til Weimar og Berlin
+Madame de Staël and Schlegel to Coppet|Madame de Staël et Schlegel vers Coppet|Madame de Staël y Schlegel a Coppet|Madame de Staël og Schlegel til Coppet
+1804 Schiller to Berlin|1804 Schiller à Berlin|1804 Schiller a Berlín|1804 Schiller til Berlin
+Schiller to Berlin|Schiller vers Berlin|Schiller a Berlín|Schiller til Berlin
+1814 Goethe back on the Rhine|1814 Goethe de retour sur le Rhin|1814 Goethe de nuevo en el Rin|1814 Goethe igen ved Rhinen
+Goethe to Heidelberg|Goethe vers Heidelberg|Goethe a Heidelberg|Goethe til Heidelberg
+Goethe with Stein to Cologne|Goethe avec Stein vers Cologne|Goethe con Stein a Colonia|Goethe med Stein til Köln
+1824 Heine’s Harz Journey|1824 Le voyage de Heine dans le Harz|1824 El viaje de Heine por el Harz|1824 Heines Harzrejse
+Heine on foot to Goethe|Heine à pied chez Goethe|Heine a pie a casa de Goethe|Heine til fods til Goethe

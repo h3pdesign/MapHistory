@@ -16,7 +16,7 @@ The plugin recognises `language`, `lang`, `german` and constants made from them.
 
 A visitor who has not chosen a language gets that of a French, Spanish or Danish browser. The iPhone, iPad and Vision Pro app follows the language of the device in the same way; the Mac app starts in English or German. The browser loads only the texts of the language in use. Apple TV, workers and tests know English and German only. Stories and museums are still read aloud in English.
 
-Long texts that only one page shows go into `src/languages/pages/` under the name of its module or folder: `pages/science.txt` for `src/science.js`, `pages/lessons.txt` for `src/lessons/`. They are fetched when that page is opened. Dates such as “14 October 1066” need no line.
+Long texts that only one page shows go into `src/languages/pages/` under the name of its module or folder: `pages/science.txt` for `src/science.js`, `pages/lessons.txt` for `src/lessons/`. They are fetched when that page is opened. Texts of data belong to the data: `pages/campaigns/rome.txt` comes along when `read()` of `src/vectorMap.js` fetches `public/campaigns/rome.json`. Dates such as “14 October 1066” or “from spring 414 BCE” need no line.
 
 ## Finding what is missing
 

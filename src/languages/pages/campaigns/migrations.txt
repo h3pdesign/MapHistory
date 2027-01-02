@@ -1,0 +1,128 @@
+# French, Spanish and Danish for public/campaigns/migrations.json: English|French|Spanish|Danish.
+Ostrogoths|Ostrogoths|Ostrogodos|Østgotere
+Franks and Alamanni|Francs et Alamans|Francos y alamanes|Frankere og alemannere
+Belisarius to Rome|Bélisaire vers Rome|Belisario a Roma|Belisar til Rom
+Belisarius to Ravenna|Bélisaire vers Ravenne|Belisario a Rávena|Belisar til Ravenna
+Theudebert crosses the Po|Théodebert passe le Pô|Teodeberto cruza el Po|Theudebert krydser Po
+Totila wins back the south|Totila reconquiert le sud|Totila recupera el sur|Totila genvinder syden
+Totila crosses to Sicily|Totila passe en Sicile|Totila cruza a Sicilia|Totila sætter over til Sicilien
+Teia’s last march|Dernière marche de Teias|Última marcha de Teya|Tejas sidste march
+Butilin and Leuthari|Butilin et Leuthari|Butilino y Leutaris|Butilin og Leuthari
+Burgundians|Bourguignons|Borgoñones|Burgundere
+Visigoths|Wisigoths|Visigodos|Vestgotere
+Huns|Huns|Hunos|Hunnere
+Vandals and Alans|Vandales et Alains|Vándalos y alanos|Vandaler og alaner
+Suebi|Suèves|Suevos|Svebere
+Angles, Saxons and Jutes|Angles, Saxons et Jutes|Anglos, sajones y jutos|Anglere, saksere og jyder
+Britons|Bretons|Britanos|Britonere
+Lombards|Lombards|Lombardos|Langobarder
+Avars|Avars|Ávaros|Avarer
+Slavs, Bulgars and Kutrigurs|Slaves, Bulgares et Koutrigours|Eslavos, búlgaros y kutrigures|Slaver, bulgarer og kutrigurer
+The Huns and the Danube 375–395|Les Huns et le Danube 375–395|Los hunos y el Danubio 375–395|Hunnerne og Donau 375–395
+Huns drive west|Les Huns avancent vers l’ouest|Los hunos avanzan al oeste|Hunnerne trænger mod vest
+Goths cross the Danube to Adrianople|Les Goths passent le Danube jusqu’à Andrinople|Los godos cruzan el Danubio hasta Adrianópolis|Goterne krydser Donau til Adrianopel
+Athanaric withdraws to the Carpathians|Athanaric se retire dans les Carpates|Atanarico se retira a los Cárpatos|Athanarik trækker sig til Karpaterne
+Goths before Constantinople|Les Goths devant Constantinople|Los godos ante Constantinopla|Goterne foran Konstantinopel
+Valens|Valens|Valente|Valens
+Hun raid across the Caucasus|Raid des Huns par le Caucase|Incursión de los hunos por el Cáucaso|Hunnernes togt over Kaukasus
+The Visigoths 395–418|Les Wisigoths 395–418|Los visigodos 395–418|Vestgoterne 395–418
+Alaric in Greece|Alaric en Grèce|Alarico en Grecia|Alarik i Grækenland
+First invasion of Italy|Première invasion de l’Italie|Primera invasión de Italia|Første invasion af Italien
+Stilicho|Stilicon|Estilicón|Stilicho
+Alaric to Rome and Cosenza|Alaric vers Rome et Cosenza|Alarico a Roma y Cosenza|Alarik til Rom og Cosenza
+Athaulf leads the Goths to Gaul|Athaulf mène les Goths en Gaule|Ataúlfo lleva a los godos a la Galia|Athaulf fører goterne til Gallien
+Goths in Spain|Les Goths en Espagne|Los godos en Hispania|Goterne i Spanien
+Settlement in Aquitaine|Établissement en Aquitaine|Asentamiento en Aquitania|Bosættelse i Aquitanien
+Across the Rhine 405–443|Par-delà le Rhin 405–443|Más allá del Rin 405–443|Over Rhinen 405–443
+Radagaisus|Radagaise|Radagaiso|Radagais
+Vandals and Alans through Gaul|Vandales et Alains à travers la Gaule|Vándalos y alanos por la Galia|Vandaler og alaner gennem Gallien
+Suebi through Gaul|Suèves à travers la Gaule|Suevos por la Galia|Svebere gennem Gallien
+Suebi to Gallaecia|Suèves en Galice|Suevos a Gallaecia|Sveberne til Gallaecia
+Vandals and Alans across Spain|Vandales et Alains à travers l’Espagne|Vándalos y alanos por Hispania|Vandaler og alaner gennem Spanien
+Asding Vandals move south|Les Vandales Hasdings vont vers le sud|Los vándalos asdingos van al sur|Hasdingerne drager mod syd
+Burgundians to Worms|Burgondes vers Worms|Burgundios a Worms|Burgunderne til Worms
+Survivors settled in Sapaudia|Survivants établis en Sapaudie|Supervivientes asentados en Sapaudia|De overlevende bosættes i Sapaudia
+The Vandals at sea 425–468|Les Vandales sur mer 425–468|Los vándalos en el mar 425–468|Vandalerne til søs 425–468
+Raid on the Balearics|Raid sur les Baléares|Incursión en las Baleares|Togt mod Balearerne
+March to the straits|Marche vers le détroit|Marcha al estrecho|March til strædet
+Crossing to Africa|Passage en Afrique|Paso a África|Overfarten til Afrika
+Geiseric to Carthage|Genséric vers Carthage|Genserico a Cartago|Geiserik til Karthago
+Attack on Sicily|Attaque de la Sicile|Ataque a Sicilia|Angreb på Sicilien
+Geiseric sacks Rome|Genséric pille Rome|Genserico saquea Roma|Geiserik plyndrer Rom
+Corsica, Sardinia and the Balearics|Corse, Sardaigne et Baléares|Córcega, Cerdeña y Baleares|Korsika, Sardinien og Balearerne
+Basiliscus against Carthage|Basiliscus contre Carthage|Basilisco contra Cartago|Basiliscus mod Karthago
+Attila 441–454|Attila 441–454|Atila 441–454|Attila 441–454
+Huns into the Balkans|Les Huns dans les Balkans|Los hunos en los Balcanes|Hunnerne ind i Balkan
+Second Balkan campaign|Seconde campagne des Balkans|Segunda campaña de los Balcanes|Andet felttog i Balkan
+Towards Thermopylae|Vers les Thermopyles|Hacia las Termópilas|Mod Thermopylæ
+Embassy of Priscus|Ambassade de Priscus|Embajada de Prisco|Priskos’ gesandtskab
+Attila in Gaul|Attila en Gaule|Atila en la Galia|Attila i Gallien
+Aetius|Aetius|Aecio|Aetius
+Theoderic I|Théodoric Ier|Teodorico I|Theoderik I
+Attila withdraws|Attila se retire|Atila se retira|Attila trækker sig tilbage
+Attila in Italy|Attila en Italie|Atila en Italia|Attila i Italien
+Angles, Saxons and Jutes 441–568|Angles, Saxons et Jutes 441–568|Anglos, sajones y jutos 441–568|Anglere, saksere og jyder 441–568
+Jutes to Kent|Jutes vers le Kent|Jutos a Kent|Jyderne til Kent
+from the mid-5th century|dès le milieu du Ve siècle|desde mediados del siglo V|fra midten af 5. årh.
+Saxons to the Thames|Saxons vers la Tamise|Sajones al Támesis|Sakserne til Themsen
+Angles to East Anglia and the Humber|Angles vers l’Est-Anglie et la Humber|Anglos a Anglia Oriental y el Humber|Anglerne til East Anglia og Humber
+Ælle to Sussex|Ælle vers le Sussex|Ælle a Sussex|Ælle til Sussex
+477, by tradition|477, selon la tradition|477, según la tradición|477, ifølge traditionen
+Cerdic and Cynric to Wessex|Cerdic et Cynric vers le Wessex|Cerdic y Cynric a Wessex|Cerdic og Cynric til Wessex
+495, by tradition|495, selon la tradition|495, según la tradición|495, ifølge traditionen
+Up the Avon to Old Sarum|En remontant l’Avon vers Old Sarum|Avon arriba a Old Sarum|Op ad Avon til Old Sarum
+Ida to Bamburgh|Ida vers Bamburgh|Ida a Bamburgh|Ida til Bamburgh
+547, by tradition|547, selon la tradition|547, según la tradición|547, ifølge traditionen
+Britons to Brittany|Bretons vers la Bretagne|Britanos a Bretaña|Britonerne til Bretagne
+5th–6th century|Ve–VIe siècle|siglos V–VI|5.–6. årh.
+Theoderic to Italy 473–493|Théodoric vers l’Italie 473–493|Teodorico a Italia 473–493|Theoderik til Italien 473–493
+From Pannonia to Moesia|De Pannonie en Mésie|De Panonia a Mesia|Fra Pannonien til Moesien
+Across Macedonia to Dyrrhachium|Par la Macédoine vers Dyrrachium|Por Macedonia a Dirraquio|Gennem Makedonien til Dyrrhachium
+March to Italy|Marche vers l’Italie|Marcha a Italia|March til Italien
+War against Odoacer|Guerre contre Odoacre|Guerra contra Odoacro|Krig mod Odoaker
+Odoacer destroys the Rugian kingdom|Odoacre détruit le royaume ruge|Odoacro destruye el reino rugio|Odoaker knuser rugiernes rige
+Clovis and his sons 481–534|Clovis et ses fils 481–534|Clodoveo y sus hijos 481–534|Klodvig og hans sønner 481–534
+Clovis against Syagrius|Clovis contre Syagrius|Clodoveo contra Siagrio|Klodvig mod Syagrius
+Against the Alamanni|Contre les Alamans|Contra los alamanes|Mod alemannerne
+Against Gundobad|Contre Gondebaud|Contra Gundobaldo|Mod Gundobad
+Vouillé and Aquitaine|Vouillé et l’Aquitaine|Vouillé y Aquitania|Vouillé og Aquitanien
+Visigoths fall back to Spain|Les Wisigoths se replient en Espagne|Los visigodos se repliegan a Hispania|Vestgoterne trækker sig til Spanien
+Ostrogoths relieve Arles|Les Ostrogoths secourent Arles|Los ostrogodos socorren Arlés|Østgoterne undsætter Arles
+Conquest of Thuringia|Conquête de la Thuringe|Conquista de Turingia|Erobring af Thüringen
+Conquest of Burgundy|Conquête de la Bourgogne|Conquista de Borgoña|Erobring af Burgund
+The Gothic War 535–554|La guerre des Goths 535–554|La guerra gótica 535–554|Goterkrigen 535–554
+Belisarius takes Sicily|Bélisaire prend la Sicile|Belisario toma Sicilia|Belisar indtager Sicilien
+Witigis besieges Rome|Vitigès assiège Rome|Vitiges asedia Roma|Vitiges belejrer Rom
+Narses to Taginae and Rome|Narsès vers Taginae et Rome|Narsés a Tagina y Roma|Narses til Taginae og Rom
+Raids across the Danube 540–559|Raids par le Danube 540–559|Incursiones por el Danubio 540–559|Togter over Donau 540–559
+Bulgars to the Long Wall and Greece|Les Bulgares vers le Long Mur et la Grèce|Los búlgaros a la Muralla Larga y Grecia|Bulgarerne til Den Lange Mur og Grækenland
+Slavs to Dyrrhachium|Les Slaves vers Dyrrachium|Los eslavos a Dirraquio|Slaverne til Dyrrhachium
+Slavs take Topirus|Les Slaves prennent Topiros|Los eslavos toman Topiro|Slaverne indtager Topiros
+Zabergan before Constantinople|Zabergan devant Constantinople|Zabergan ante Constantinopla|Zabergan foran Konstantinopel
+Kutrigurs to Thermopylae|Koutrigours vers les Thermopyles|Kutrigures a las Termópilas|Kutrigurerne til Thermopylæ
+Lombards and Avars 489–569|Lombards et Avars 489–569|Lombardos y ávaros 489–569|Langobarder og avarer 489–569
+From the Elbe to the Danube|De l’Elbe au Danube|Del Elba al Danubio|Fra Elben til Donau
+Into the plains of the Danube|Dans les plaines du Danube|A las llanuras del Danubio|Ind på Donausletterne
+Alboin to Italy|Alboïn vers l’Italie|Alboino a Italia|Alboin til Italien
+Avars to the Carpathian Basin|Avars vers le bassin des Carpates|Ávaros a la cuenca de los Cárpatos|Avarerne til Karpaterbækkenet
+Narses|Narsès|Narsés|Narses
+Theudebert|Théodebert|Teodeberto|Theudebert
+Across Macedonia|À travers la Macédoine|Por Macedonia|Gennem Makedonien
+Alaric|Alaric|Alarico|Alarik
+Angles|Angles|Anglos|Anglerne
+Asding Vandals|Vandales Hasdings|Vándalos asdingos|Asdingiske vandaler
+Athanaric|Athanaric|Atanarico|Athanarik
+Athaulf|Athaulf|Ataúlfo|Athaulf
+Bulgars|Bulgares|Búlgaros|Bulgarere
+Corsica|Corse|Córcega|Korsika
+First invasion|Première invasion|Primera invasión|Første invasion
+Pannonia – Moesia|Pannonie – Mésie|Panonia – Mesia|Pannonien – Moesien
+Elbe – Danube|Elbe – Danube|Elba – Danubio|Elben – Donau
+Hun raid|Raid hunnique|Incursión huna|Hunnertogt
+Danube plains|Plaines du Danube|Llanuras del Danubio|Donausletterne
+Towards the straits|Vers les détroits|Hacia los estrechos|Mod stræderne
+Odoacer|Odoacre|Odoacro|Odoaker
+Balearic raid|Raid sur les Baléares|Incursión a Baleares|Balearisk togt
+Saxons|Saxons|Sajones|Sakserne
+Burgundians resettled|Burgondes réinstallés|Burgundios reasentados|Burgunderne bosættes
+Up the Avon|En remontant l’Avon|Avon arriba|Op ad Avon

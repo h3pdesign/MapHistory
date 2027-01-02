@@ -1,0 +1,83 @@
+# French, Spanish and Danish for public/campaigns/syracuse.json: English|French|Spanish|Danish.
+Athens and its allies|Athènes et ses alliés|Atenas y sus aliados|Athen og dets allierede
+Syracuse and its allies|Syracuse et ses alliés|Siracusa y sus aliados|Syrakus og dets allierede
+Demosthenes brings 73 ships|Démosthène amène 73 navires|Demóstenes trae 73 barcos|Demosthenes kommer med 73 skibe
+Siege of Syracuse|Siège de Syracuse|Asedio de Siracusa|Belejringen af Syrakus
+Landing in the Great Harbour|Débarquement dans le Grand Port|Desembarco en el Gran Puerto|Landgang i Den Store Havn
+Syracusans lured to Catana|Les Syracusains attirés à Catane|Los siracusanos atraídos a Catania|Syrakusanerne lokkes til Catania
+Fleet from Catana by night|Flotte de Catane pendant la nuit|Flota de Catania de noche|Flåde fra Catania om natten
+Syracusans line up|Les Syracusains se rangent en ligne|Los siracusanos forman en línea|Syrakusanerne stiller op
+Athenian attack|Attaque athénienne|Ataque ateniense|Athensk angreb
+Syracuse prepares|Syracuse se prépare|Siracusa se prepara|Syrakus forbereder sig
+Wall round Temenites|Mur autour du Téménite|Muralla en torno a Temenites|Mur omkring Temenites
+Fort at the Olympieum|Fort à l’Olympieion|Fuerte en el Olimpieo|Fort ved Olympieion
+Stakes along the shore|Pieux le long du rivage|Estacas a lo largo de la orilla|Pæle langs kysten
+Camp at Catana burnt|Le camp de Catane incendié|Campamento de Catania incendiado|Lejren ved Catania brændt
+The Athenians take Epipolae|Les Athéniens prennent les Épipoles|Los atenienses toman las Epípolas|Athenerne indtager Epipolai
+Fleet to Leon and Thapsus|Flotte vers Léon et Thapsos|Flota a León y Tapso|Flåde til Leon og Thapsos
+Run up to the Euryelus|Montée au pas de course vers l’Euryale|Carrera hasta el Euríalo|Løb op til Euryelos
+Diomilus with 600 men|Diomilos et 600 hommes|Diómilo con 600 hombres|Diomilos med 600 mand
+Labdalum|Labdalon|Lábdalo|Labdalon
+The Circle and the first counter-wall|Le Cercle et le premier contre-mur|El Círculo y el primer contramuro|Cirklen og den første modmur
+Circle|Cercle|Círculo|Cirklen
+First counter-wall|Premier contre-mur|Primer contramuro|Første modmur
+300 picked men|300 hommes d’élite|300 hombres escogidos|300 udvalgte mænd
+To the gate of Temenites|Vers la porte du Téménite|A la puerta de Temenites|Til Temenitesporten
+Fight in the marsh, death of Lamachus|Combat dans le marais, mort de Lamachos|Combate en el pantano, muerte de Lámaco|Kamp i sumpen, Lamachos’ død
+Wall to the cliff|Mur vers la falaise|Muro hacia el acantilado|Mur til klinten
+Stockade and ditch|Palissade et fossé|Empalizada y foso|Palisade og grav
+Lamachus across the marsh|Lamachos à travers le marais|Lámaco por el pantano|Lamachos over sumpen
+Attack on the Circle|Attaque du Cercle|Ataque al Círculo|Angreb på Cirklen
+Fleet into the Great Harbour|La flotte entre dans le Grand Port|La flota entra en el Gran Puerto|Flåden ind i Den Store Havn
+Gylippus saves the city|Gylippe sauve la ville|Gilipo salva la ciudad|Gylippos redder byen
+Double wall to the harbour|Double mur vers le port|Doble muro hasta el puerto|Dobbeltmur til havnen
+Second line of the wall|Seconde ligne du mur|Segunda línea del muro|Murens anden linje
+Cross wall|Mur transversal|Muro transversal|Tværmur
+Gylippus over the Euryelus|Gylippe par l’Euryale|Gilipo por el Euríalo|Gylippos over Euryelos
+Attack on Labdalum|Attaque de Labdalon|Ataque a Lábdalo|Angreb på Labdalon
+Fort on Plemmyrium|Fort sur le Plemmyrion|Fuerte en Plemirio|Fort på Plemmyrion
+Nicias’ ships to Plemmyrium|Navires de Nicias vers le Plemmyrion|Barcos de Nicias a Plemirio|Nikias’ skibe til Plemmyrion
+Plemmyrium falls|Le Plemmyrion tombe|Cae Plemirio|Plemmyrion falder
+Gylippus by night|Gylippe pendant la nuit|Gilipo de noche|Gylippos om natten
+45 ships from the lesser harbour|45 navires du petit port|45 barcos del puerto menor|45 skibe fra den lille havn
+35 ships in the Great Harbour|35 navires dans le Grand Port|35 barcos en el Gran Puerto|35 skibe i Den Store Havn
+60 Athenian ships|60 navires athéniens|60 barcos atenienses|60 athenske skibe
+Night battle on Epipolae|Bataille de nuit sur les Épipoles|Batalla nocturna en las Epípolas|Natteslaget på Epipolai
+Demosthenes by moonlight|Démosthène au clair de lune|Demóstenes a la luz de la luna|Demosthenes i måneskin
+The Boeotians hold and strike back|Les Béotiens tiennent et contre-attaquent|Los beocios resisten y contraatacan|Bøoterne holder stand og slår tilbage
+Flight over the cliffs|Fuite par les falaises|Huida por los acantilados|Flugt ud over klinterne
+Eclipse and last sea battle|Éclipse et dernier combat naval|Eclipse y última batalla naval|Måneformørkelse og sidste søslag
+Barrier of chained ships|Barrage de navires enchaînés|Barrera de barcos encadenados|Spærring af sammenlænkede skibe
+Eurymedon cut off|Eurymédon isolé|Eurimedonte aislado|Eurymedon afskæres
+About 110 ships try to break out|Environ 110 navires tentent de percer|Unos 110 barcos intentan romper el cerco|Ca. 110 skibe forsøger at bryde ud
+Syracusan and Corinthian ships|Navires syracusains et corinthiens|Barcos siracusanos y corintios|Syrakusanske og korinthiske skibe
+Agatharchus and Sicanus|Agatharchos et Sicanos|Agatarco y Sicano|Agatharchos og Sikanos
+Retreat and surrender|Retraite et reddition|Retirada y rendición|Tilbagetog og overgivelse
+Retreat towards the hills|Retraite vers les collines|Retirada hacia las colinas|Tilbagetog mod bakkerne
+Night march to the coast|Marche de nuit vers la côte|Marcha nocturna a la costa|Natmarch til kysten
+Nicias to the Assinarus|Nicias vers l’Assinaros|Nicias al Asínaro|Nikias til Assinaros
+Gylippus and the cavalry follow|Gylippe et la cavalerie suivent|Gilipo y la caballería los siguen|Gylippos og rytteriet følger efter
+Prisoners to the quarries|Prisonniers aux carrières|Prisioneros a las canteras|Fanger til stenbruddene
+Prisoners|Prisonniers|Prisioneros|Fanger
+Camp|Camp|Campamento|Lejr
+Demosthenes|Démosthène|Demóstenes|Demosthenes
+Athenian flight|Fuite athénienne|Huida ateniense|Athensk flugt
+Nicias|Nicias|Nicias|Nikias
+35 Syracusan ships|35 navires syracusains|35 barcos siracusanos|35 syrakusanske skibe
+45 Syracusan ships|45 navires syracusains|45 barcos siracusanos|45 syrakusanske skibe
+Athenian breakout|Percée athénienne|Ruptura ateniense|Athensk udbrud
+Barrier|Barrage|Barrera|Spærring
+Diomilus|Diomilos|Diómilo|Diomilos
+Double wall|Double mur|Doble muro|Dobbeltmur
+Athenian fleet|Flotte athénienne|Flota ateniense|Athensk flåde
+Fort|Fort|Fuerte|Fort
+Gylippus|Gylippe|Gilipo|Gylippos
+Lamachus|Lamachos|Lámaco|Lamachos
+Nicias’ ships|Navires de Nicias|Barcos de Nicias|Nikias’ skibe
+Athenian army|Armée athénienne|Ejército ateniense|Athensk hær
+Stakes|Pieux|Estacas|Pæle
+Syracusans and Corinthians|Syracusains et Corinthiens|Siracusanos y corintios|Syrakusanere og korinthere
+To Catana|Vers Catane|A Catania|Til Catania
+Boeotians strike back|Contre-attaque des Béotiens|Contraataque beocio|Bøoterne slår tilbage
+Towards Temenites|Vers le Téménite|Hacia Temenites|Mod Temenites
+Wall|Mur|Muro|Mur

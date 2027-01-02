@@ -1,0 +1,51 @@
+# French, Spanish and Danish for public/campaigns/hittites.json: English|French|Spanish|Danish.
+Sea Peoples|Peuples de la mer|Pueblos del Mar|Havfolkene
+Campaigns and trade|Campagnes et commerce|Campañas y comercio|Felttog og handel
+Assyrian caravans to Kanesh|Caravanes assyriennes vers Kanesh|Caravanas asirias a Kanesh|Assyriske karavaner til Kanesh
+Caravans with tin and cloth|Caravanes d’étain et d’étoffes|Caravanas con estaño y telas|Karavaner med tin og klæde
+Onward to Hattush|Puis vers Hattush|Luego a Hattush|Videre til Hattush
+Onward to Purushanda|Puis vers Purushanda|Luego a Purushanda|Videre til Purushanda
+Pithana and Anitta|Pithana et Anitta|Pithana y Anitta|Pithana og Anitta
+Anitta against Hattusa and Zalpa|Anitta contre Hattusa et Zalpa|Anitta contra Hattusa y Zalpa|Anitta mod Hattusa og Zalpa
+To Aleppo and Babylon|Vers Alep et Babylone|A Alepo y Babilonia|Til Aleppo og Babylon
+Hattusili I to Alalakh|Hattusili Ier vers Alalakh|Hattusili I a Alalakh|Hattusili I til Alalakh
+Mursili I to Babylon|Mursili Ier vers Babylone|Mursili I a Babilonia|Mursili I til Babylon
+Suppiluliuma I against Mitanni|Suppiluliuma Ier contre le Mitanni|Suppiluliuma I contra Mitanni|Suppiluliuma I mod Mitanni
+Through Isuwa to Washukanni|Par l’Isuwa vers Washukanni|Por Isuwa a Washukanni|Gennem Isuwa til Washukanni
+From Mitanni through Syria|Du Mitanni à travers la Syrie|De Mitanni por Siria|Fra Mitanni gennem Syrien
+Siege of Carchemish|Siège de Karkemish|Asedio de Carquemis|Belejring af Karkemish
+Mursili II in the west and east|Mursili II à l’ouest et à l’est|Mursili II en el oeste y el este|Mursili II i vest og øst
+To Apasa, capital of Arzawa|Vers Apasa, capitale de l’Arzawa|A Apasa, capital de Arzawa|Til Apasa, Arzawas hovedstad
+To the Seha River Land|Vers le pays de la rivière Seha|Al país del río Seha|Til Sehaflodens land
+Against Azzi-Hayasa|Contre l’Azzi-Hayasa|Contra Azzi-Hayasa|Mod Azzi-Hayasa
+Kadesh 1274 BCE|Qadesh, 1274 av. J.-C.|Qadesh, 1274 a. C.|Kadesh 1274 f.Kr.
+Muwatalli II to Kadesh|Muwatalli II vers Qadesh|Muwatalli II a Qadesh|Muwatalli II til Kadesh
+Ramesses II to Kadesh|Ramsès II vers Qadesh|Ramsés II a Qadesh|Ramses II til Kadesh
+Ramesses II returns|Ramsès II rentre|Ramsés II regresa|Ramses II vender hjem
+Hittites follow to Damascus|Les Hittites suivent jusqu’à Damas|Los hititas siguen hasta Damasco|Hittitterne følger efter til Damaskus
+A princess travels to Egypt|Une princesse part pour l’Égypte|Una princesa viaja a Egipto|En prinsesse rejser til Egypten
+Journey of the bride|Voyage de la fiancée|Viaje de la novia|Brudens rejse
+The last great kings|Les derniers grands rois|Los últimos grandes reyes|De sidste storkonger
+Tudhaliya IV into the Lukka lands|Tudhaliya IV en pays lukka|Tudhaliya IV a las tierras lukka|Tudhaliya IV ind i Lukkalandene
+Tudhaliya IV to Nihriya|Tudhaliya IV vers Nihriya|Tudhaliya IV a Nihriya|Tudhaliya IV til Nihriya
+Tukulti-Ninurta I to Nihriya|Tukulti-Ninurta Ier vers Nihriya|Tukulti-Ninurta I a Nihriya|Tukulti-Ninurta I til Nihriya
+Suppiluliuma II to Alashiya|Suppiluliuma II vers Alashiya|Suppiluliuma II a Alashiya|Suppiluliuma II til Alashiya
+Raids by sea|Raids par mer|Incursiones por mar|Angreb fra havet
+By land towards Egypt|Par terre vers l’Égypte|Por tierra hacia Egipto|Over land mod Egypten
+Shalmaneser III in Syria|Salmanazar III en Syrie|Salmanasar III en Siria|Shalmaneser III i Syrien
+To the Amanus and the sea|Vers l’Amanus et la mer|Al Amanus y al mar|Til Amanus og havet
+To Qarqar|Vers Qarqar|A Qarqar|Til Qarqar
+Assyria takes the kingdoms|L’Assyrie prend les royaumes|Asiria toma los reinos|Assyrien tager kongerigerne
+Tiglath-Pileser III to Arpad|Teglath-Phalasar III vers Arpad|Tiglatpileser III a Arpad|Tiglat-Pileser III til Arpad
+Sargon II to Hamath|Sargon II vers Hamath|Sargón II a Hamat|Sargon II til Hamath
+Sargon II to Carchemish|Sargon II vers Karkemish|Sargón II a Carquemis|Sargon II til Karkemish
+Sargon II to Melid and Tabal|Sargon II vers Melid et Tabal|Sargón II a Melid y Tabal|Sargon II til Melid og Tabal
+Tin caravans|Caravanes d’étain|Caravanas de estaño|Tinkaravaner
+From Mitanni|Depuis le Mitanni|Desde Mitani|Fra Mitanni
+Hittite pursuit|Poursuite hittite|Persecución hitita|Hittitisk forfølgelse
+Bride’s journey|Voyage de la mariée|Viaje de la novia|Brudens rejse
+Ramesses II|Ramsès II|Ramsés II|Ramses II
+Through Isuwa|Par l’Isuwa|Por Isuwa|Gennem Isuwa
+To Apasa|Vers Apasa|A Apasa|Til Apasa
+To Amanus|Vers l’Amanus|Al Amano|Til Amanus
+To Seha River|Vers le Seha|Al río Seha|Til Sehafloden

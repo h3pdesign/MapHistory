@@ -1,0 +1,64 @@
+# French, Spanish and Danish for public/campaigns/liners.json: English|French|Spanish|Danish.
+Migrants from the colonies|Migrants des colonies|Migrantes de las colonias|Migranter fra kolonierne
+1912 The Titanic and the Carpathia|1912 Le Titanic et le Carpathia|1912 El Titanic y el Carpathia|1912 Titanic og Carpathia
+From the Caribbean to Tilbury|Des Caraïbes à Tilbury|Del Caribe a Tilbury|Fra Caribien til Tilbury
+The St. Louis to Havana|Le St. Louis vers La Havane|El St. Louis a La Habana|St. Louis til Havana
+The St. Louis is sent back|Le St. Louis est refoulé|El St. Louis es devuelto|St. Louis sendes tilbage
+British ships|Navires britanniques|Barcos británicos|Britiske skibe
+German ships|Navires allemands|Barcos alemanes|Tyske skibe
+French ships|Navires français|Barcos franceses|Franske skibe
+Italian ships|Navires italiens|Barcos italianos|Italienske skibe
+Dutch, Swedish and Polish ships|Navires néerlandais, suédois et polonais|Barcos neerlandeses, suecos y polacos|Hollandske, svenske og polske skibe
+American ships|Navires américains|Barcos estadounidenses|Amerikanske skibe
+Japanese ships|Navires japonais|Barcos japoneses|Japanske skibe
+Voyages and lines|Voyages et lignes|Viajes y líneas|Rejser og linjer
+1838–43 The first steamers to America|1838–43 Les premiers vapeurs vers l’Amérique|1838–43 Los primeros vapores a América|1838–43 De første dampere til Amerika
+Britannia opens Cunard’s mail service|Le Britannia ouvre le service postal de Cunard|El Britannia inaugura el servicio postal de Cunard|Britannia åbner Cunards postrute
+1852–76 The Great Britain to Australia|1852–76 Le Great Britain en Australie|1852–76 El Great Britain a Australia|1852–76 Great Britain til Australien
+The Great Britain to Melbourne|Le Great Britain vers Melbourne|El Great Britain a Melbourne|Great Britain til Melbourne
+32 voyages, 1852–76|32 voyages, 1852–76|32 viajes, 1852–76|32 rejser, 1852–76
+The Great Britain home by Cape Horn|Le Great Britain rentre par le cap Horn|El Great Britain vuelve por el cabo de Hornos|Great Britain hjem om Kap Horn
+The Great Eastern to New York|Le Great Eastern vers New York|El Great Eastern a Nueva York|Great Eastern til New York
+The Great Eastern lays the Atlantic cable|Le Great Eastern pose le câble de l’Atlantique|El Great Eastern tiende el cable atlántico|Great Eastern lægger atlantkablet
+1889–1914 Express steamers to New York|1889–1914 Paquebots express vers New York|1889–1914 Vapores exprés a Nueva York|1889–1914 Hurtigdampere til New York
+Cunard and White Star from Liverpool|Cunard et White Star de Liverpool|Cunard y White Star desde Liverpool|Cunard og White Star fra Liverpool
+White Star from Southampton|White Star de Southampton|White Star desde Southampton|White Star fra Southampton
+North German Lloyd from Bremerhaven|Norddeutscher Lloyd de Bremerhaven|Norddeutscher Lloyd desde Bremerhaven|Norddeutscher Lloyd fra Bremerhaven
+Hamburg America Line from Cuxhaven|Hamburg-Amerika Linie de Cuxhaven|Hamburg-Amerika Linie desde Cuxhaven|Hamburg-Amerika Linie fra Cuxhaven
+French Line from Le Havre|Compagnie générale transatlantique du Havre|Compagnie Générale Transatlantique desde El Havre|Compagnie Générale Transatlantique fra Le Havre
+Holland America Line from Rotterdam|Holland-Amerika Lijn de Rotterdam|Holland-Amerika Lijn desde Róterdam|Holland-Amerika Lijn fra Rotterdam
+Canadian Pacific to Quebec|Canadian Pacific vers Québec|Canadian Pacific a Quebec|Canadian Pacific til Quebec
+1909 The Waratah|1909 Le Waratah|1909 El Waratah|1909 Waratah
+Last voyage of the Waratah|Dernier voyage du Waratah|Último viaje del Waratah|Waratahs sidste rejse
+1909–39 Liners to the south and east|1909–39 Paquebots vers le sud et l’est|1909–39 Transatlánticos al sur y al este|1909–39 Linjeskibe mod syd og øst
+P&O and Orient Line to Australia|P&O et Orient Line vers l’Australie|P&O y Orient Line a Australia|P&O og Orient Line til Australien
+Union-Castle to the Cape|Union-Castle vers Le Cap|Union-Castle a El Cabo|Union-Castle til Kapstaden
+Cap Arcona to the River Plate|Cap Arcona vers le Río de la Plata|Cap Arcona al Río de la Plata|Cap Arcona til Río de la Plata
+L’Atlantique to the River Plate|L’Atlantique vers le Río de la Plata|L’Atlantique al Río de la Plata|L’Atlantique til Río de la Plata
+Principessa Mafalda to Buenos Aires|Principessa Mafalda vers Buenos Aires|Principessa Mafalda a Buenos Aires|Principessa Mafalda til Buenos Aires
+Morro Castle to Havana|Morro Castle vers La Havane|Morro Castle a La Habana|Morro Castle til Havana
+1915 Last voyage of the Lusitania|1915 Dernier voyage du Lusitania|1915 Último viaje del Lusitania|1915 Lusitanias sidste rejse
+1929–39 Rivals for the Blue Riband|1929–39 Rivaux pour le Ruban bleu|1929–39 Rivales por la Banda Azul|1929–39 Kampen om Det Blå Bånd
+Bremen and Europa|Bremen et Europa|Bremen y Europa|Bremen og Europa
+Rex and Conte di Savoia|Rex et Conte di Savoia|Rex y Conte di Savoia|Rex og Conte di Savoia
+Gripsholm from Gothenburg|Gripsholm de Göteborg|Gripsholm desde Gotemburgo|Gripsholm fra Göteborg
+Batory from Gdynia|Batory de Gdynia|Batory desde Gdynia|Batory fra Gdynia
+Empress of Britain to Quebec|Empress of Britain vers Québec|Empress of Britain a Quebec|Empress of Britain til Quebec
+1929–41 Liners of the Pacific|1929–41 Paquebots du Pacifique|1929–41 Transatlánticos del Pacífico|1929–41 Stillehavets linjeskibe
+Asama Maru to San Francisco|Asama Maru vers San Francisco|Asama Maru a San Francisco|Asama Maru til San Francisco
+Hikawa Maru to Seattle|Hikawa Maru vers Seattle|Hikawa Maru a Seattle|Hikawa Maru til Seattle
+Empress of Japan from Vancouver|Empress of Japan de Vancouver|Empress of Japan desde Vancouver|Empress of Japan fra Vancouver
+1939 Refugees on the St. Louis|1939 Réfugiés sur le St. Louis|1939 Refugiados en el St. Louis|1939 Flygtninge på St. Louis
+1939–46 Liners in the war|1939–46 Paquebots en guerre|1939–46 Transatlánticos en la guerra|1939–46 Linjeskibe i krigen
+The Bremen escapes home|Le Bremen s’échappe et rentre|El Bremen escapa a casa|Bremen slipper hjem
+Secret voyage of the Queen Elizabeth|Voyage secret du Queen Elizabeth|Viaje secreto del Queen Elizabeth|Queen Elizabeths hemmelige rejse
+The Queen Mary to Sydney|Le Queen Mary vers Sydney|El Queen Mary a Sídney|Queen Mary til Sydney
+The two Queens as troopships|Les deux Queens, transports de troupes|Los dos Queens como transportes de tropas|De to Queens som troppetransportskibe
+The Gripsholm exchanges civilians|Le Gripsholm échange des civils|El Gripsholm canjea civiles|Gripsholm udveksler civile
+The Lancastria is lost|Le Lancastria est perdu|Se pierde el Lancastria|Lancastria går tabt
+1952–2026 The last liners|1952–2026 Les derniers paquebots|1952–2026 Los últimos transatlánticos|1952–2026 De sidste linjeskibe
+Leonardo da Vinci and Michelangelo|Leonardo da Vinci et Michelangelo|Leonardo da Vinci y Michelangelo|Leonardo da Vinci og Michelangelo
+Oriana and Canberra to Sydney|Oriana et Canberra vers Sydney|Oriana y Canberra a Sídney|Oriana og Canberra til Sydney
+1956 Andrea Doria and Stockholm|1956 Andrea Doria et Stockholm|1956 Andrea Doria y Stockholm|1956 Andrea Doria og Stockholm
+Caribbean – Tilbury|Caraïbes – Tilbury|Caribe – Tilbury|Caribien – Tilbury
+Queens as troopships|Les Queen, transports de troupes|Los Queen como transportes|Queenskibene som troppeskibe

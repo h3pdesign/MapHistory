@@ -1,0 +1,219 @@
+# French, Spanish and Danish for public/campaigns/iran.json: English|French|Spanish|Danish.
+Alexander|Alexandre|Alejandro|Alexander
+Cyrus the Great|Cyrus le Grand|Ciro el Grande|Kyros den Store
+Cyrus takes Ecbatana|Cyrus prend Ecbatane|Ciro toma Ecbatana|Kyros indtager Ekbatana
+Campaign against Croesus|Campagne contre Crésus|Campaña contra Creso|Felttog mod Kroisos
+Conquest of the east|Conquête de l’est|Conquista del este|Erobring af østen
+between 545 and 540 BCE|entre 545 et 540 av. J.-C.|entre 545 y 540 a. C.|mellem 545 og 540 f.Kr.
+March on Babylon|Marche sur Babylone|Marcha sobre Babilonia|March mod Babylon
+Last campaign, against the Massagetae|Dernière campagne, contre les Massagètes|Última campaña, contra los masagetas|Sidste felttog, mod massageterne
+Cambyses and Darius|Cambyse et Darius|Cambises y Darío|Kambyses og Dareios
+Cambyses conquers Egypt|Cambyse conquiert l’Égypte|Cambises conquista Egipto|Kambyses erobrer Egypten
+March towards Kush|Marche vers Koush|Marcha hacia Kush|March mod Kush
+Darius reaches the Indus lands|Darius atteint les terres de l’Indus|Darío llega a las tierras del Indo|Dareios når Induslandene
+Scylax explores the Indus|Scylax explore l’Indus|Escílax explora el Indo|Skylax udforsker Indus
+Scythian campaign|Campagne de Scythie|Campaña de Escitia|Felttog mod skyterne
+Greco-Persian Wars|Guerres médiques|Guerras médicas|Perserkrigene
+Ionians burn Sardis|Les Ioniens brûlent Sardes|Los jonios queman Sardes|Ionierne brænder Sardes
+Mardonius|Mardonios|Mardonio|Mardonios
+Datis crosses the Aegean|Datis traverse l’Égée|Datis cruza el Egeo|Datis krydser Ægæerhavet
+Xerxes invades Greece|Xerxès envahit la Grèce|Jerjes invade Grecia|Xerxes går ind i Grækenland
+Persian fleet|Flotte perse|Flota persa|Persisk flåde
+Xerxes returns to Asia|Xerxès rentre en Asie|Jerjes vuelve a Asia|Xerxes vender tilbage til Asien
+Greek fleet to Mycale|Flotte grecque vers Mycale|Flota griega a Mícala|Græsk flåde til Mykale
+Alexander: to Egypt and Babylon|Alexandre : vers l’Égypte et Babylone|Alejandro: a Egipto y Babilonia|Alexander: til Egypten og Babylon
+Asia Minor|Asie Mineure|Asia Menor|Lilleasien
+To Issus|Vers Issos|A Issos|Til Issos
+Darius III marches to Issus|Darius III marche sur Issos|Darío III marcha a Issos|Dareios III drager mod Issos
+Phoenicia, Egypt and Siwa|Phénicie, Égypte et Siwa|Fenicia, Egipto y Siwa|Fønikien, Egypten og Siwa
+To Gaugamela and Babylon|Vers Gaugamèles et Babylone|A Gaugamela y Babilonia|Til Gaugamela og Babylon
+Alexander: Iran and Central Asia|Alexandre : Iran et Asie centrale|Alejandro: Irán y Asia Central|Alexander: Iran og Centralasien
+To Persepolis|Vers Persépolis|A Persépolis|Til Persepolis
+Darius III flees east|Darius III fuit vers l’est|Darío III huye al este|Dareios III flygter østpå
+Pursuit of Darius|Poursuite de Darius|Persecución de Darío|Forfølgelse af Dareios
+Through eastern Iran|À travers l’est de l’Iran|Por el este de Irán|Gennem det østlige Iran
+Bactria and Sogdia|Bactriane et Sogdiane|Bactriana y Sogdiana|Baktrien og Sogdiana
+Alexander: India and return|Alexandre : l’Inde et le retour|Alejandro: India y regreso|Alexander: Indien og hjemvejen
+Across the Hindu Kush to Taxila|Par l’Hindou Kouch vers Taxila|Por el Hindú Kush a Taxila|Over Hindu Kush til Taxila
+Hydaspes and Hyphasis|Hydaspe et Hyphase|Hidaspes e Hífasis|Hydaspes og Hyphasis
+Down the Indus|Descente de l’Indus|Indo abajo|Ned ad Indus
+Through the Gedrosian desert|À travers le désert de Gédrosie|Por el desierto de Gedrosia|Gennem Gedrosiens ørken
+Craterus|Cratère|Crátero|Krateros
+Last journey to Babylon|Dernier voyage vers Babylone|Último viaje a Babilonia|Sidste rejse til Babylon
+Parthia and Rome|Les Parthes et Rome|Partia y Roma|Parthien og Rom
+Crassus to Carrhae|Crassus vers Carrhes|Craso a Carras|Crassus til Carrhae
+Pacorus and Labienus|Pacorus et Labienus|Pacoro y Labieno|Pakoros og Labienus
+Mark Antony to Phraaspa|Marc Antoine vers Phraaspa|Marco Antonio a Fraaspa|Marcus Antonius til Phraaspa
+Antony’s retreat|Retraite d’Antoine|Retirada de Antonio|Antonius’ tilbagetog
+Avars, Bulgarians and Rus’|Avars, Bulgares et Rus’|Ávaros, búlgaros y rus|Avarer, bulgarere og rus’
+622–628 Heraclius against Persia|622–628 Héraclius contre la Perse|622–628 Heraclio contra Persia|622–628 Herakleios mod Persien
+Heraclius to Dvin and Ganzak|Héraclius vers Dvin et Ganzak|Heraclio a Dvin y Ganzak|Herakleios til Dvin og Ganzak
+Shahrbaraz to the Bosporus|Chahrbaraz vers le Bosphore|Shahrbaraz al Bósforo|Shahrbaraz til Bosporus
+Avars and Slavs|Avars et Slaves|Ávaros y eslavos|Avarer og slavere
+Heraclius to Nineveh|Héraclius vers Ninive|Heraclio a Nínive|Herakleios til Nineve
+Armies of the caliphs|Armées des califes|Ejércitos de los califas|Kaliffernes hære
+Conquest of Iran|Conquête de l’Iran|Conquista de Irán|Erobring af Iran
+Qadisiyya, Ctesiphon and Jalula|Qadisiyya, Ctésiphon et Jalula|Qadisiya, Ctesifonte y Jalula|Qadisiyya, Ktesifon og Jalula
+From Basra into Khuzistan|De Bassora au Khouzistan|De Basora a Juzestán|Fra Basra ind i Khuzistan
+Nahavand, Hamadan and Rayy|Nahavand, Hamadan et Rayy|Nehavand, Hamadán y Ray|Nahavand, Hamadan og Rayy
+Ibn Amir takes Fars and Khurasan|Ibn Amir prend le Fars et le Khorasan|Ibn Amir toma Fars y Jorasán|Ibn Amir tager Fars og Khurasan
+Flight of the last Persian king|Fuite du dernier roi de Perse|Huida del último rey persa|Den sidste perserkonges flugt
+The black banners from Khurasan|Les bannières noires du Khorasan|Los estandartes negros de Jorasán|De sorte bannere fra Khurasan
+The Seljuks reach Baghdad|Les Seldjoukides atteignent Bagdad|Los selyúcidas llegan a Bagdad|Seldsjukkerne når Bagdad
+Tughril Beg from Khurasan to Baghdad|Tughril Beg du Khorasan à Bagdad|Tughril Beg de Jorasán a Bagdad|Tughril Beg fra Khurasan til Bagdad
+Medes and Parthians|Mèdes et Parthes|Medos y partos|Medere og parthere
+Romans and Byzantines|Romains et Byzantins|Romanos y bizantinos|Romere og byzantinere
+Mongols and Timur|Mongols et Tamerlan|Mongoles y Tamerlán|Mongoler og Timur
+Afghans|Afghans|Afganos|Afghanere
+Russia and Britain|Russie et Grande-Bretagne|Rusia y Gran Bretaña|Rusland og Storbritannien
+The Medes against Assyria and Lydia|Les Mèdes contre l’Assyrie et la Lydie|Los medos contra Asiria y Lidia|Mederne mod Assyrien og Lydien
+Cyaxares to Assur and Nineveh|Cyaxare vers Assour et Ninive|Ciáxares a Asur y Nínive|Kyaxares til Assur og Nineve
+Medes and Babylonians take Harran|Mèdes et Babyloniens prennent Harran|Medos y babilonios toman Harrán|Medere og babyloniere tager Harran
+War with Lydia|Guerre contre la Lydie|Guerra con Lidia|Krig mod Lydien
+Vologases I in Armenia|Vologèse Ier en Arménie|Vologases I en Armenia|Vologases I i Armenien
+Vologases I into Armenia|Vologèse Ier entre en Arménie|Vologases I entra en Armenia|Vologases I ind i Armenien
+Trajan in the east|Trajan en Orient|Trajano en Oriente|Trajan i øst
+Trajan takes Armenia|Trajan prend l’Arménie|Trajano toma Armenia|Trajan tager Armenien
+Down to the Persian Gulf|Jusqu’au golfe Persique|Hasta el golfo Pérsico|Ned til Den Persiske Golf
+Return and failure at Hatra|Retour et échec devant Hatra|Regreso y fracaso en Hatra|Tilbagetog og nederlag ved Hatra
+Avidius Cassius|Avidius Cassius|Avidio Casio|Avidius Cassius
+Avidius Cassius takes Ctesiphon|Avidius Cassius prend Ctésiphon|Avidio Casio toma Ctesifonte|Avidius Cassius indtager Ktesifon
+Severus sacks Ctesiphon|Sévère pille Ctésiphon|Severo saquea Ctesifonte|Severus plyndrer Ktesifon
+Ardashir I founds the Sasanian Empire|Ardachir Ier fonde l’Empire sassanide|Ardashir I funda el Imperio sasánida|Ardashir I grundlægger Sasanideriget
+Ardashir I to Ctesiphon|Ardachir Ier vers Ctésiphon|Ardashir I a Ctesifonte|Ardashir I til Ktesifon
+Hatra and Nisibis|Hatra et Nisibe|Hatra y Nísibis|Hatra og Nisibis
+Shapur I against Rome|Chapour Ier contre Rome|Sapor I contra Roma|Shapur I mod Rom
+Gordian III down the Euphrates|Gordien III descend l’Euphrate|Gordiano III Éufrates abajo|Gordian III ned ad Eufrat
+Shapur I to Antioch|Chapour Ier vers Antioche|Sapor I a Antioquía|Shapur I til Antiokia
+Valerian is captured|Valérien est capturé|Valeriano es capturado|Valerian tages til fange
+Shapur I captures Valerian|Chapour Ier capture Valérien|Sapor I captura a Valeriano|Shapur I tager Valerian til fange
+Shapur II and Julian|Chapour II et Julien|Sapor II y Juliano|Shapur II og Julian
+Shapur II to Amida|Chapour II vers Amida|Sapor II a Amida|Shapur II til Amida
+Singara and Bezabde|Singara et Bezabde|Singara y Bezabde|Singara og Bezabde
+Julian to Ctesiphon|Julien vers Ctésiphon|Juliano a Ctesifonte|Julian til Ktesifon
+Retreat of the Romans|Retraite des Romains|Retirada de los romanos|Romernes tilbagetog
+Peroz against the Hephthalites|Péroz contre les Hephtalites|Peroz contra los heftalitas|Peroz mod heftalitterne
+Last campaign of Peroz|Dernière campagne de Péroz|Última campaña de Peroz|Peroz’ sidste felttog
+Kavad I and Khosrow I|Kavadh Ier et Khosro Ier|Kavad I y Cosroes I|Kavad I og Khosrow I
+Kavad I takes Amida|Kavadh Ier prend Amida|Kavad I toma Amida|Kavad I indtager Amida
+Khosrow I to Antioch|Khosro Ier vers Antioche|Cosroes I a Antioquía|Khosrow I til Antiokia
+Return through Mesopotamia|Retour par la Mésopotamie|Regreso por Mesopotamia|Hjem gennem Mesopotamien
+Persian fleet to Yemen|Flotte perse vers le Yémen|Flota persa a Yemen|Persisk flåde til Yemen
+Khosrow II conquers the Near East|Khosro II conquiert le Proche-Orient|Cosroes II conquista el Próximo Oriente|Khosrow II erobrer Mellemøsten
+Dara, Edessa and Antioch|Dara, Édesse et Antioche|Dara, Edesa y Antioquía|Dara, Edessa og Antiokia
+Shahrbaraz to Jerusalem and Egypt|Schahr-Barâz vers Jérusalem et l’Égypte|Sharbaraz a Jerusalén y Egipto|Shahrbaraz til Jerusalem og Egypten
+Shahin to Chalcedon|Shahin vers Chalcédoine|Shahin a Calcedonia|Shahin til Kalkedon
+Yaqub the coppersmith|Yaqub le chaudronnier|Yaqub el calderero|Yaqub kobbersmeden
+Yaqub to Kabul|Yaqub vers Kaboul|Yaqub a Kabul|Yaqub til Kabul
+Yaqub takes Nishapur|Yaqub prend Nichapour|Yaqub toma Nishapur|Yaqub indtager Nishapur
+March on Baghdad|Marche sur Bagdad|Marcha sobre Bagdad|March mod Bagdad
+The Buyids take Iran and Baghdad|Les Bouyides prennent l’Iran et Bagdad|Los buyíes toman Irán y Bagdad|Buyiderne tager Iran og Bagdad
+Ali ibn Buya to Shiraz|Ali ibn Buya vers Chiraz|Alí ibn Buya a Shiraz|Ali ibn Buya til Shiraz
+Ahmad ibn Buya to Baghdad|Ahmad ibn Buya vers Bagdad|Ahmad ibn Buya a Bagdad|Ahmad ibn Buya til Bagdad
+Khwarazm 1218–24|Khwarezm 1218–24|Corasmia 1218–24|Khwarezm 1218–24
+Jebe against Qara Khitai|Djebé contre le Qara Khitai|Jebe contra los kara-kitán|Jebe mod Kara-Khitai
+Chinggis Khan and Tolui|Gengis Khan et Tolui|Gengis Kan y Tolui|Djengis Khan og Tolui
+Jochi down the Syr Darya|Djötchi descend le Syr-Daria|Jochi Sir Daria abajo|Jochi ned ad Syr-Darja
+Chagatai and Ögedei|Djaghataï et Ögedei|Chagatai y Ogodei|Chagatai og Ögedei
+Chinggis Khan to the Indus|Gengis Khan vers l’Indus|Gengis Kan al Indo|Djengis Khan til Indus
+Tolui in Khorasan|Tolui au Khorasan|Tolui en Jorasán|Tolui i Khurasan
+Flight of Shah Muhammad|Fuite du chah Muhammad|Huida del sah Muhammad|Shah Muhammads flugt
+Return to Mongolia|Retour en Mongolie|Regreso a Mongolia|Tilbage til Mongoliet
+Hülegü 1253–60|Houlagou 1253–60|Hulagu 1253–60|Hülegü 1253–60
+Hülegü|Houlagou|Hulagu|Hülegü
+Hülegü to Baghdad|Houlagou vers Bagdad|Hulagu a Bagdad|Hülegü til Bagdad
+Baiju from the west|Baïdju depuis l’ouest|Baiju desde el oeste|Baiju fra vest
+Into Syria|En Syrie|A Siria|Ind i Syrien
+Mamluks|Mamelouks|Mamelucos|Mamlukker
+Hülegü turns back|Houlagou fait demi-tour|Hulagu da la vuelta|Hülegü vender om
+Timur conquers Iran|Tamerlan conquiert l’Iran|Tamerlán conquista Irán|Timur erobrer Iran
+Herat and Mazandaran|Hérat et Mazandaran|Herat y Mazandarán|Herat og Mazandaran
+Tabriz, Isfahan and Shiraz|Tabriz, Ispahan et Chiraz|Tabriz, Isfahán y Shiraz|Tabriz, Isfahan og Shiraz
+Five Years’ Campaign to Baghdad|Campagne de cinq ans vers Bagdad|Campaña de los Cinco Años a Bagdad|Femårsfelttoget til Bagdad
+Shah Ismail I unites Iran|Le chah Ismaïl Ier unifie l’Iran|El sah Ismail I une Irán|Shah Ismail I samler Iran
+Ismail I to Tabriz|Ismaïl Ier vers Tabriz|Ismail I a Tabriz|Ismail I til Tabriz
+Hamadan, Shiraz and Baghdad|Hamadan, Chiraz et Bagdad|Hamadán, Shiraz y Bagdad|Hamadan, Shiraz og Bagdad
+Against the Uzbeks at Merv|Contre les Ouzbeks à Merv|Contra los uzbekos en Merv|Mod usbekerne ved Merv
+To Chaldiran and Tabriz|Vers Tchaldiran et Tabriz|A Chaldirán y Tabriz|Til Chaldiran og Tabriz
+The Two Iraqs campaign|Campagne des Deux Iraks|Campaña de los Dos Iraks|Felttoget til de to Irak
+Shah Abbas I|Chah Abbas Ier|Sah Abás I|Shah Abbas I
+Abbas I regains Herat|Abbas Ier reprend Hérat|Abás I recupera Herat|Abbas I genvinder Herat
+Tabriz and Yerevan|Tabriz et Erevan|Tabriz y Ereván|Tabriz og Jerevan
+Murad IV retakes Baghdad|Mourad IV reprend Bagdad|Murad IV recupera Bagdad|Murad IV generobrer Bagdad
+Murad IV to Baghdad|Mourad IV vers Bagdad|Murad IV a Bagdad|Murad IV til Bagdad
+The Afghans take Isfahan|Les Afghans prennent Ispahan|Los afganos toman Isfahán|Afghanerne indtager Isfahan
+Mahmud Hotak to Isfahan|Mahmud Hotaki vers Ispahan|Mahmud Hotak a Isfahán|Mahmud Hotak til Isfahan
+1722–23 Caspian coast|1722–23 Côte de la Caspienne|1722–23 Costa del Caspio|1722–23 Det Kaspiske Havs kyst
+Peter I down the Volga|Pierre Ier descend la Volga|Pedro I Volga abajo|Peter I ned ad Volga
+Landing at Agrakhan|Débarquement à Agrakhan|Desembarco en Agraján|Landgang ved Agrakhan
+March on Derbent|Marche sur Derbent|Marcha sobre Derbent|March mod Derbent
+To Baku|Vers Bakou|A Bakú|Til Baku
+Nader Shah|Nader Chah|Nader Sah|Nader Shah
+Nader drives out the Afghans|Nader chasse les Afghans|Nader expulsa a los afganos|Nader fordriver afghanerne
+War with the Ottomans|Guerre contre les Ottomans|Guerra con los otomanos|Krig mod osmannerne
+Nader Shah to Delhi|Nader Chah vers Delhi|Nader Sah a Delhi|Nader Shah til Delhi
+Bukhara and Khiva|Boukhara et Khiva|Bujará y Jiva|Bukhara og Khiva
+Karim Khan takes Basra|Karim Khan prend Bassora|Karim Kan toma Basora|Karim Khan indtager Basra
+Zand army to Basra|Armée zand vers Bassora|Ejército zand a Basora|Zandhæren til Basra
+Agha Mohammad Khan unites Iran|Agha Mohammad Khan unifie l’Iran|Agha Mohammad Kan une Irán|Agha Mohammad Khan samler Iran
+From Astarabad to Tehran|D’Astarabad à Téhéran|De Astarabad a Teherán|Fra Astarabad til Teheran
+Shiraz and Kerman|Chiraz et Kerman|Shiraz y Kermán|Shiraz og Kerman
+Sack of Tiflis|Sac de Tiflis|Saqueo de Tiflis|Plyndringen af Tiflis
+Wars with Russia|Guerres contre la Russie|Guerras con Rusia|Krige mod Rusland
+Pavel Tsitsianov|Pavel Tsitsianov|Pável Tsitsiánov|Pavel Tsitsianov
+Pyotr Kotlyarevsky|Piotr Kotliarevski|Piotr Kotliarevski|Pjotr Kotljarevskij
+Abbas Mirza|Abbas Mirza|Abás Mirza|Abbas Mirza
+Herat and the war with Britain|Hérat et la guerre contre la Grande-Bretagne|Herat y la guerra con Gran Bretaña|Herat og krigen mod Storbritannien
+Mohammad Shah besieges Herat|Mohammad Chah assiège Hérat|Mohammad Sah asedia Herat|Mohammad Shah belejrer Herat
+Persians take Herat|Les Persans prennent Hérat|Los persas toman Herat|Perserne indtager Herat
+British fleet to Bushehr|Flotte britannique vers Bouchehr|Flota británica a Bushehr|Britisk flåde til Bushehr
+The constitutionalists march on Tehran|Les constitutionnalistes marchent sur Téhéran|Los constitucionalistas marchan sobre Teherán|De konstitutionelle marcherer mod Teheran
+From Rasht|De Racht|Desde Rasht|Fra Rasht
+Bakhtiari from Isfahan|Bakhtiaris d’Ispahan|Bajtiaríes desde Isfahán|Bakhtiarer fra Isfahan
+Hindu Kush crossing|Passage de l’Hindou Kouch|Cruce del Hindu Kush|Over Hindukush
+Eastern conquest|Conquête de l’est|Conquista del este|Erobring af østen
+Darius III|Darius III|Darío III|Dareios III
+Darius|Darius|Darío|Dareios
+Greek fleet|Flotte grecque|Flota griega|Græsk flåde
+Last campaign|Dernière campagne|Última campaña|Sidste felttog
+Return to Babylon|Retour à Babylone|Regreso a Babilonia|Tilbage til Babylon
+Mark Antony|Marc Antoine|Marco Antonio|Marcus Antonius
+Phoenicia|Phénicie|Fenicia|Fønikien
+Alexander in Iran|Alexandre en Iran|Alejandro en Irán|Alexander i Iran
+Gedrosian desert|Désert de Gédrosie|Desierto de Gedrosia|Gedrosiens ørken
+To Gaugamela|Vers Gaugamèles|A Gaugamela|Til Gaugamela
+Xerxes|Xerxès|Jerjes|Xerxes
+Heraclius|Héraclius|Heraclio|Herakleios
+Yazdegerd’s flight|Fuite de Yazdgard|Huida de Yazdegerd|Yazdegerds flugt
+Basra – Khuzistan|Bassora – Khouzistan|Basora – Juzestán|Basra – Khuzestan
+Black banners|Bannières noires|Estandartes negros|De sorte bannere
+To Antioch|Vers Antioche|A Antioquía|Til Antiokia
+Abbas I|Abbas Ier|Abás I|Abbas I
+Against Uzbeks|Contre les Ouzbeks|Contra los uzbekos|Mod usbekerne
+Ardashir I|Ardachir Ier|Ardacher I|Ardashir I
+British fleet|Flotte britannique|Flota británica|Britisk flåde
+Cyaxares|Cyaxare|Ciáxares|Kyaxares
+To Persian Gulf|Vers le golfe Persique|Al golfo Pérsico|Til Den Persiske Golf
+Five Years’ Campaign|Campagne de cinq ans|Campaña de Cinco Años|Femårsfelttoget
+Shah Muhammad flees|Fuite de Chah Muhammad|Huye Shah Muhammad|Shah Muhammad flygter
+Astarabad – Tehran|Astarabad – Téhéran|Astarabad – Teherán|Astarabad – Teheran
+Gordian III|Gordien III|Gordiano III|Gordian III
+Ismail to Baghdad|Ismaïl vers Bagdad|Ismail a Bagdad|Ismail til Bagdad
+Timur to Herat|Tamerlan vers Hérat|Tamerlán a Herat|Timur til Herat
+Ismail I|Ismaïl Ier|Ismail I|Ismail I
+Jebe|Djebé|Jebe|Jebe
+Jochi|Djötchi|Jochi|Jochi
+Kavad I|Kavadh Ier|Kavad I|Kavad I
+Khosrow I|Khosro Ier|Cosroes I|Khosrau I
+Peroz|Péroz|Peroz|Peroz
+To Harran|Vers Harran|A Harrán|Til Harran
+Roman retreat|Retraite romaine|Retirada romana|Romersk tilbagetog
+Return by Hatra|Retour par Hatra|Regreso por Hatra|Tilbage over Hatra
+Shapur I|Chapour Ier|Sapor I|Shapur I
+Shapur II|Chapour II|Sapor II|Shapur II
+Timur in Iran|Tamerlan en Iran|Tamerlán en Irán|Timur i Iran
+Two Iraqs campaign|Campagne des deux Irak|Campaña de los dos Irak|De to Iraks felttog
+To Chaldiran|Vers Tchaldiran|A Chaldirán|Til Chaldiran
+Vologases I|Vologèse Ier|Vologases I|Vologases I
+Ottoman war|Guerre ottomane|Guerra otomana|Osmannisk krig
+Zand army|Armée zand|Ejército zand|Zandhæren

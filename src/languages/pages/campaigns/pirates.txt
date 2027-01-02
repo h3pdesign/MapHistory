@@ -1,0 +1,124 @@
+# French, Spanish and Danish for public/campaigns/pirates.json: English|French|Spanish|Danish.
+Vernon to Portobelo|Vernon vers Portobelo|Vernon a Portobelo|Vernon til Portobelo
+Vernon and Wentworth to Cartagena|Vernon et Wentworth vers Carthagène|Vernon y Wentworth a Cartagena|Vernon og Wentworth til Cartagena
+Last voyage|Dernier voyage par mer|Último viaje por mar|Sidste sørejse
+Pirates|Pirates|Piratas|Pirater
+Spanish fleets|Flottes espagnoles|Flotas españolas|Spanske flåder
+United States Navy|Marine des États-Unis|Armada de Estados Unidos|USA’s flåde
+Voyages, raids and hunts|Voyages, raids et chasses|Viajes, asaltos y persecuciones|Rejser, togter og jagter
+1561–1739 Treasure fleets|1561–1739 Flottes des Indes|1561–1739 Flotas de Indias|1561–1739 Skatteflåderne
+Fleet of New Spain|Flotte de Nouvelle-Espagne|Flota de Nueva España|Ny Spaniens flåde
+From Seville each summer, in most years|De Séville chaque été, la plupart des années|De Sevilla cada verano, casi todos los años|Fra Sevilla hver sommer, de fleste år
+Galleons for Tierra Firme|Galions de Terre-Ferme|Galeones de Tierra Firme|Galeoner til Tierra Firme
+From Seville, in most years|De Séville, la plupart des années|De Sevilla, casi todos los años|Fra Sevilla, de fleste år
+Home with the silver|Retour avec l’argent|A casa con la plata|Hjem med sølvet
+Veracruz–Havana–Seville|Veracruz – La Havane – Séville|Veracruz – La Habana – Sevilla|Veracruz – Havana – Sevilla
+Galleons to Havana|Galions vers La Havane|Galeones a La Habana|Galeoner til Havana
+Portobelo–Cartagena–Havana|Portobelo – Carthagène – La Havane|Portobelo – Cartagena – La Habana|Portobelo – Cartagena – Havana
+Silver of Peru over the isthmus|L’argent du Pérou par l’isthme|La plata de Perú por el istmo|Perus sølv over landtangen
+By mule and river boat|À dos de mule et en bateau|En mula y barco fluvial|Med muldyr og flodbåd
+1567–69 Hawkins at San Juan de Ulúa|1567–69 Hawkins à San Juan de Ulúa|1567–69 Hawkins en San Juan de Ulúa|1567–69 Hawkins ved San Juan de Ulúa
+John Hawkins and Francis Drake|John Hawkins et Francis Drake|John Hawkins y Francis Drake|John Hawkins og Francis Drake
+Drake escapes in the Judith|Drake s’échappe sur le Judith|Drake escapa en el Judith|Drake undslipper på Judith
+1572–73 Drake and the mule train|1572–73 Drake et le convoi de mules|1572–73 Drake y la recua de mulas|1572–73 Drake og muldyrkaravanen
+To Cartagena and back to the Sound of Darien|Vers Carthagène et retour dans le golfe de Darién|A Cartagena y de vuelta al golfo del Darién|Til Cartagena og tilbage til Dariénbugten
+With the Cimarrons towards Panama|Avec les Cimarrons vers Panama|Con los cimarrones hacia Panamá|Med cimarronerne mod Panama
+Drake and Le Testu take the silver|Drake et Le Testu prennent l’argent|Drake y Le Testu toman la plata|Drake og Le Testu tager sølvet
+1585–86 Drake’s great raid|1585–86 Le grand raid de Drake|1585–86 El gran asalto de Drake|1585–86 Drakes store togt
+Drake with 25 ships|Drake et 25 navires|Drake con 25 barcos|Drake med 25 skibe
+Home by St Augustine and Roanoke|Retour par Saint Augustine et Roanoke|A casa por San Agustín y Roanoke|Hjem over St. Augustine og Roanoke
+1595–96 Last voyage of Drake and Hawkins|1595–96 Dernier voyage de Drake et Hawkins|1595–96 Último viaje de Drake y Hawkins|1595–96 Drakes og Hawkins’ sidste rejse
+Drake and Hawkins|Drake et Hawkins|Drake y Hawkins|Drake og Hawkins
+Baskerville towards Panama|Baskerville vers Panama|Baskerville hacia Panamá|Baskerville mod Panama
+1628 Piet Heyn takes the silver fleet|1628 Piet Heyn prend la flotte d’argent|1628 Piet Heyn toma la flota de la plata|1628 Piet Heyn tager sølvflåden
+Fleet of New Spain under Benavides|Flotte de Nouvelle-Espagne de Benavides|Flota de Nueva España de Benavides|Ny Spaniens flåde under Benavides
+1655 Penn and Venables|1655 Penn et Venables|1655 Penn y Venables|1655 Penn og Venables
+Penn and Venables|Penn et Venables|Penn y Venables|Penn og Venables
+Two defeats before Santo Domingo|Deux défaites devant Saint-Domingue|Dos derrotas ante Santo Domingo|To nederlag foran Santo Domingo
+1659–66 Raiders from Port Royal|1659–66 Pillards de Port Royal|1659–66 Asaltantes de Port Royal|1659–66 Plyndrere fra Port Royal
+Myngs to Cumaná and Coro|Myngs vers Cumaná et Coro|Myngs a Cumaná y Coro|Myngs til Cumaná og Coro
+Myngs to Santiago de Cuba|Myngs vers Santiago de Cuba|Myngs a Santiago de Cuba|Myngs til Santiago de Cuba
+Myngs to Campeche|Myngs vers Campeche|Myngs a Campeche|Myngs til Campeche
+Mansfield to Costa Rica and Providence Island|Mansfield vers le Costa Rica et l’île de la Providence|Mansfield a Costa Rica y la isla de Providencia|Mansfield til Costa Rica og Providence Island
+1667–68 L’Olonnais|1667–68 L’Olonnais|1667–68 El Olonés|1667–68 L’Olonnais
+L’Olonnais and Michel le Basque to Maracaibo|L’Olonnais et Michel le Basque vers Maracaibo|El Olonés y Miguel el Vasco a Maracaibo|L’Olonnais og Michel le Basque til Maracaibo
+1668–69 Morgan at Portobelo and Maracaibo|1668–69 Morgan à Portobelo et Maracaibo|1668–69 Morgan en Portobelo y Maracaibo|1668–69 Morgan ved Portobelo og Maracaibo
+Morgan to Puerto Príncipe|Morgan vers Puerto Príncipe|Morgan a Puerto Príncipe|Morgan til Puerto Príncipe
+Sack of Puerto Príncipe|Sac de Puerto Príncipe|Saqueo de Puerto Príncipe|Plyndringen af Puerto Príncipe
+Morgan to Portobelo|Morgan vers Portobelo|Morgan a Portobelo|Morgan til Portobelo
+Morgan to Maracaibo|Morgan vers Maracaibo|Morgan a Maracaibo|Morgan til Maracaibo
+1670–71 Morgan marches on Panama|1670–71 Morgan marche sur Panama|1670–71 Morgan marcha sobre Panamá|1670–71 Morgan marcherer mod Panama
+Morgan’s fleet|Flotte de Morgan|Flota de Morgan|Morgans flåde
+Bradley to San Lorenzo|Bradley vers San Lorenzo|Bradley a San Lorenzo|Bradley til San Lorenzo
+March across the isthmus|Marche à travers l’isthme|Marcha por el istmo|March over landtangen
+Back with the loot|Retour avec le butin|De vuelta con el botín|Tilbage med byttet
+1678–80 D’Estrées and Grammont|1678–80 D’Estrées et Grammont|1678–80 D’Estrées y Grammont|1678–80 D’Estrées og Grammont
+D’Estrées runs onto Las Aves|D’Estrées s’échoue sur Las Aves|D’Estrées encalla en Las Aves|D’Estrées løber på grund ved Las Aves
+Grammont to Maracaibo|Grammont vers Maracaibo|Grammont a Maracaibo|Grammont til Maracaibo
+Raid on Trujillo|Raid sur Trujillo|Asalto a Trujillo|Angreb på Trujillo
+Grammont to La Guaira|Grammont vers La Guaira|Grammont a La Guaira|Grammont til La Guaira
+1680–82 Across Darien into the Pacific|1680–82 Par le Darién vers le Pacifique|1680–82 Por el Darién al Pacífico|1680–82 Gennem Darién til Stillehavet
+Coxon, Sharp and others to Portobelo|Coxon, Sharp et d’autres vers Portobelo|Coxon, Sharp y otros a Portobelo|Coxon, Sharp og andre til Portobelo
+To Golden Island|Vers Golden Island|A Golden Island|Til Golden Island
+Across the isthmus with Kuna guides|À travers l’isthme avec des guides kuna|Por el istmo con guías kuna|Over landtangen med kunaførere
+Sharp around Cape Horn|Sharp par le cap Horn|Sharp por el cabo de Hornos|Sharp rundt om Kap Horn
+1683–85 Veracruz and Campeche|1683–85 Veracruz et Campeche|1683–85 Veracruz y Campeche|1683–85 Veracruz og Campeche
+De Graaf, Van Horn and Grammont|De Graaf, Van Horn et Grammont|De Graaf, Van Horn y Grammont|De Graaf, Van Horn og Grammont
+Grammont and De Graaf to Campeche|Grammont et De Graaf vers Campeche|Grammont y De Graaf a Campeche|Grammont og De Graaf til Campeche
+1694–97 Ducasse and Pointis|1694–97 Ducasse et Pointis|1694–97 Ducasse y Pointis|1694–97 Ducasse og Pointis
+Ducasse against Jamaica|Ducasse contre la Jamaïque|Ducasse contra Jamaica|Ducasse mod Jamaica
+Pointis to Cartagena|Pointis vers Carthagène|Pointis a Cartagena|Pointis til Cartagena
+Pointis slips away|Pointis s’esquive|Pointis se escabulle|Pointis slipper væk
+1696–99 Every and Kidd come west|1696–99 Every et Kidd viennent à l’ouest|1696–99 Every y Kidd vienen al oeste|1696–99 Every og Kidd kommer vestpå
+Henry Every with the loot of the Ganj-i-Sawai|Henry Every et le butin du Ganj-i-Sawai|Henry Every con el botín del Ganj-i-Sawai|Henry Every med byttet fra Ganj-i-Sawai
+Kidd in the Quedagh Merchant|Kidd sur le Quedagh Merchant|Kidd en el Quedagh Merchant|Kidd på Quedagh Merchant
+Kidd in the sloop San Antonio to Boston|Kidd sur le sloop San Antonio vers Boston|Kidd en la balandra San Antonio a Boston|Kidd på sluppen San Antonio til Boston
+1715–17 Silver wrecks and the Whydah|1715–17 Épaves d’argent et Whydah|1715–17 Naufragios de la plata y el Whydah|1715–17 Sølvvragene og Whydah
+The plate fleet of Ubilla|La flotte d’argent d’Ubilla|La flota de la plata de Ubilla|Ubillas sølvflåde
+Jennings plunders the salvage camp|Jennings pille le camp de récupération|Jennings saquea el campamento de rescate|Jennings plyndrer bjergningslejren
+1717–18 Blackbeard|1717–18 Barbe-Noire|1717–18 Barbanegra|1717–18 Sortskæg
+La Concorde becomes Queen Anne’s Revenge|La Concorde devient le Queen Anne’s Revenge|La Concorde se convierte en el Queen Anne’s Revenge|La Concorde bliver til Queen Anne’s Revenge
+Honduras, Havana, Charles Town|Honduras, La Havane, Charles Town|Honduras, La Habana, Charles Town|Honduras, Havana, Charles Town
+Lieutenant Maynard|Lieutenant Maynard|Teniente Maynard|Løjtnant Maynard
+Rhett to the Cape Fear River|Rhett vers la Cape Fear River|Rhett al río Cape Fear|Rhett til Cape Fear River
+1718–20 Rogers, Vane and Rackham|1718–20 Rogers, Vane et Rackham|1718–20 Rogers, Vane y Rackham|1718–20 Rogers, Vane og Rackham
+Governor Woodes Rogers|Gouverneur Woodes Rogers|Gobernador Woodes Rogers|Guvernør Woodes Rogers
+Jack Rackham, Anne Bonny and Mary Read|Jack Rackham, Anne Bonny et Mary Read|Jack Rackham, Anne Bonny y Mary Read|Jack Rackham, Anne Bonny og Mary Read
+Barnet takes Rackham|Barnet prend Rackham|Barnet captura a Rackham|Barnet fanger Rackham
+From Príncipe to Barbados|De Príncipe à la Barbade|De Príncipe a Barbados|Fra Príncipe til Barbados
+To Newfoundland and back|Vers Terre-Neuve et retour|A Terranova y de vuelta|Til Newfoundland og tilbage
+Missed Africa, then Martinique|L’Afrique manquée, puis la Martinique|Fallida África, luego Martinica|Forbi Afrika, derefter Martinique
+To Africa|Vers l’Afrique|A África|Til Afrika
+1721–24 Lowther and Low|1721–24 Lowther et Low|1721–24 Lowther y Low|1721–24 Lowther og Low
+Lowther meets Low|Lowther rencontre Low|Lowther encuentra a Low|Lowther møder Low
+Low to Nova Scotia and the Azores|Low vers la Nouvelle-Écosse et les Açores|Low a Nueva Escocia y las Azores|Low til Nova Scotia og Azorerne
+Low and Harris to Long Island|Low et Harris vers Long Island|Low y Harris a Long Island|Low og Harris til Long Island
+1739–41 War of Jenkins’ Ear|1739–41 Guerre de l’oreille de Jenkins|1739–41 Guerra del Asiento|1739–41 Krigen om Jenkins’ øre
+1759–62 The Caribbean|1759–62 Les Caraïbes|1759–62 El Caribe|1759–62 Caribien
+Hopson and Barrington|Hopson et Barrington|Hopson y Barrington|Hopson og Barrington
+To Dominica|Vers la Dominique|A Dominica|Til Dominica
+Monckton and Rodney to Martinique|Monckton et Rodney vers la Martinique|Monckton y Rodney a Martinica|Monckton og Rodney til Martinique
+Pocock and Albemarle to Havana|Pocock et Albemarle vers La Havane|Pocock y Albemarle a La Habana|Pocock og Albemarle til Havana
+1814–25 Lafitte and the end of piracy|1814–25 Lafitte et la fin de la piraterie|1814–25 Lafitte y el fin de la piratería|1814–25 Lafitte og pirateriets slutning
+Patterson and Ross to Barataria|Patterson et Ross vers Barataria|Patterson y Ross a Barataria|Patterson og Ross til Barataria
+Jean Laffite leaves Galveston|Jean Laffite quitte Galveston|Jean Laffite deja Galveston|Jean Laffite forlader Galveston
+Allen in the Alligator|Allen sur l’Alligator|Allen en el Alligator|Allen på Alligator
+Porter’s squadron to Key West|Escadre de Porter vers Key West|Escuadra de Porter a Cayo Hueso|Porters eskadre til Key West
+Porter to Fajardo|Porter vers Fajardo|Porter a Fajardo|Porter til Fajardo
+Across the isthmus|À travers l’isthme|Por el istmo|Over landtangen
+Back with loot|Retour avec le butin|De vuelta con el botín|Tilbage med byttet
+New Spain fleet|Flotte de Nouvelle-Espagne|Flota de Nueva España|Ny Spaniens flåde
+Príncipe – Barbados|Príncipe – Barbade|Príncipe – Barbados|Príncipe – Barbados
+Galleons|Galions|Galeones|Galeoner
+Drake’s way home|Retour de Drake|Regreso de Drake|Drakes hjemvej
+Silver fleet home|Retour de la flotte d’argent|Regreso de la flota|Sølvflåden hjem
+L’Olonnais|L’Olonnais|El Olonés|L’Olonnais
+Africa missed|L’Afrique manquée|África fallida|Forbi Afrika
+Porter’s squadron|Escadre de Porter|Escuadra de Porter|Porters eskadre
+To Puerto Príncipe|Vers Puerto Príncipe|A Puerto Príncipe|Til Puerto Príncipe
+Peruvian silver|Argent du Pérou|Plata peruana|Peruansk sølv
+Ubilla’s plate fleet|Flotte d’argent d’Ubilla|Flota de Ubilla|Ubillas sølvflåde
+Cartagena and back|Carthagène et retour|Cartagena y vuelta|Cartagena og tilbage
+To Newfoundland|Vers Terre-Neuve|A Terranova|Til Newfoundland
+Before Santo Domingo|Devant Saint-Domingue|Ante Santo Domingo|Foran Santo Domingo
+Drake and Cimarrons|Drake et les Cimarrons|Drake y cimarrones|Drake og cimarronerne

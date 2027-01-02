@@ -1,0 +1,190 @@
+# French, Spanish and Danish for public/campaigns/peloponnesian.json: English|French|Spanish|Danish.
+Athens and its allies|Athènes et ses alliés|Atenas y sus aliados|Athen og dets allierede
+Sparta and its allies|Sparte et ses alliés|Esparta y sus aliados|Sparta og dets allierede
+Syracuse and its allies|Syracuse et ses alliés|Siracusa y sus aliados|Syrakus og dets allierede
+Odrysian Thracians|Thraces odryses|Tracios odrisios|Odrysiske thrakere
+Corcyra and Potidaea|Corcyre et Potidée|Corcira y Potidea|Korkyra og Poteidaia
+Corinthian settlers to Epidamnus|Colons corinthiens vers Épidamne|Colonos corintios a Epidamno|Korinthiske nybyggere til Epidamnos
+Corinthian fleet beaten off Leucimme|Flotte corinthienne battue devant Leucimme|Flota corintia rechazada frente a Leucimna|Korinthisk flåde slået ved Leukimme
+Athenian ships to Corcyra|Navires athéniens vers Corcyre|Barcos atenienses a Corcira|Athenske skibe til Korkyra
+Corinth’s 150 ships to Sybota|Les 150 navires de Corinthe vers Sybota|Los 150 barcos de Corinto a Síbota|Korinths 150 skibe til Sybota
+Archestratus to Macedonia|Archestratos vers la Macédoine|Arquéstrato a Macedonia|Archestratos til Makedonien
+Aristeus to Potidaea|Aristée vers Potidée|Aristeo a Potidea|Aristeus til Poteidaia
+Callias to Potidaea|Callias vers Potidée|Calias a Potidea|Kallias til Poteidaia
+Invasions of Attica|Invasions de l’Attique|Invasiones del Ática|Invasioner af Attika
+Archidamus invades Attica|Archidamos envahit l’Attique|Arquidamo invade el Ática|Archidamos trænger ind i Attika
+Home by Oropus and Boeotia|Retour par Oropos et la Béotie|A casa por Oropo y Beocia|Hjem over Oropos og Bøotien
+Second invasion, down to Laurium|Deuxième invasion, jusqu’au Laurion|Segunda invasión, hasta Laurio|Anden invasion, ned til Laurion
+Last invasion, only 15 days|Dernière invasion, 15 jours seulement|Última invasión, solo 15 días|Sidste invasion, kun 15 dage
+Hundred ships round the Peloponnese|Cent navires autour du Péloponnèse|Cien barcos alrededor del Peloponeso|Hundrede skibe rundt om Peloponnes
+Pericles ravages Megara|Périclès ravage Mégare|Pericles arrasa Mégara|Perikles hærger Megara
+Pericles to Epidaurus|Périclès vers Épidaure|Pericles a Epidauro|Perikles til Epidauros
+Asopius to Leucas|Asopios vers Leucade|Asopio a Léucade|Asopios til Leukas
+Siege of Potidaea, Sitalces|Siège de Potidée, Sitalcès|Asedio de Potidea, Sitalces|Belejringen af Poteidaia, Sitalkes
+Phormio closes the ring|Phormion ferme le cercle|Formión cierra el cerco|Phormion slutter ringen
+Hagnon brings the plague north|Hagnon apporte la peste au nord|Hagnón lleva la peste al norte|Hagnon bringer pesten nordpå
+Defeat at Spartolus|Défaite à Spartolos|Derrota en Espartolo|Nederlag ved Spartolos
+Sitalces invades Macedonia|Sitalcès envahit la Macédoine|Sitalces invade Macedonia|Sitalkes trænger ind i Makedonien
+War in the northwest|Guerre dans le nord-ouest|Guerra en el noroeste|Krig i nordvest
+Cnemus to Zacynthus|Cnémos vers Zacynthe|Cnemo a Zacinto|Knemos til Zakynthos
+Cnemus crosses to Leucas|Cnémos passe à Leucade|Cnemo cruza a Léucade|Knemos sætter over til Leukas
+Cnemus marches on Stratus|Cnémos marche sur Stratos|Cnemo marcha sobre Estrato|Knemos marcherer mod Stratos
+Fleet from Corinth to Patrae|Flotte de Corinthe vers Patras|Flota de Corinto a Patras|Flåde fra Korinth til Patras
+Phormio’s 20 ships|Les 20 navires de Phormion|Los 20 barcos de Formión|Phormions 20 skibe
+Demosthenes to Leucas and Naupactus|Démosthène vers Leucade et Naupacte|Demóstenes a Léucade y Naupacto|Demosthenes til Leukas og Naupaktos
+Demosthenes into Aetolia|Démosthène en Étolie|Demóstenes a Etolia|Demosthenes ind i Ætolien
+Flight from Aegitium|Fuite d’Aigition|Huida de Egitio|Flugt fra Aigition
+Eurylochus to Olpae|Eurylochos vers Olpai|Euríloco a Olpas|Eurylochos til Olpai
+Ambraciots to Olpae and Idomene|Ambraciotes vers Olpai et Idomène|Ambraciotas a Olpas e Idómene|Ambrakioterne til Olpai og Idomene
+Lesbos, Plataea and Corcyra|Lesbos, Platées et Corcyre|Lesbos, Platea y Corcira|Lesbos, Plataiai og Korkyra
+Forty ships to Mytilene|Quarante navires vers Mytilène|Cuarenta barcos a Mitilene|Fyrre skibe til Mytilene
+Paches with 1,000 hoplites|Pachès et 1 000 hoplites|Paques con 1000 hoplitas|Paches med 1.000 hoplitter
+Alcidas comes too late|Alcidas arrive trop tard|Alcidas llega demasiado tarde|Alkidas kommer for sent
+Alcidas flees to Cyllene|Alcidas s’enfuit vers Cyllène|Alcidas huye a Cilene|Alkidas flygter til Kyllene
+Paches gives chase to Patmos|Pachès le poursuit jusqu’à Patmos|Paques lo persigue hasta Patmos|Paches forfølger ham til Patmos
+Archidamus besieges Plataea|Archidamos assiège Platées|Arquidamo asedia Platea|Archidamos belejrer Plataiai
+212 men escape to Athens|212 hommes s’échappent vers Athènes|212 hombres escapan a Atenas|212 mænd undslipper til Athen
+Alcidas to Corcyra|Alcidas vers Corcyre|Alcidas a Corcira|Alkidas til Korkyra
+Eurymedon’s 60 ships|Les 60 navires d’Eurymédon|Los 60 barcos de Eurimedonte|Eurymedons 60 skibe
+First expedition to Sicily|Première expédition de Sicile|Primera expedición a Sicilia|Første ekspedition til Sicilien
+Laches to Rhegium|Lachès vers Rhégion|Laques a Regio|Laches til Rhegion
+Raid on the Aeolian Islands|Raid sur les îles Éoliennes|Incursión en las islas Eolias|Togt mod De Æoliske Øer
+Laches takes Mylae and Messana|Lachès prend Mylai et Messine|Laques toma Milas y Mesana|Laches tager Mylai og Messene
+Syracusans retake Messana|Les Syracusains reprennent Messine|Los siracusanos recuperan Mesana|Syrakusanerne generobrer Messene
+Eurymedon by Corcyra to Sicily|Eurymédon par Corcyre vers la Sicile|Eurimedonte por Corcira a Sicilia|Eurymedon over Korkyra til Sicilien
+Home after the peace of Gela|Retour après la paix de Géla|A casa tras la paz de Gela|Hjem efter freden i Gela
+Pylos, Corinth and Cythera|Pylos, Corinthe et Cythère|Pilos, Corinto y Citera|Pylos, Korinth og Kythera
+Demosthenes fortifies Pylos|Démosthène fortifie Pylos|Demóstenes fortifica Pilos|Demosthenes befæster Pylos
+The Spartans hurry to Pylos|Les Spartiates accourent à Pylos|Los espartanos acuden a Pilos|Spartanerne iler til Pylos
+Sixty ships from Corcyra|Soixante navires de Corcyre|Sesenta barcos desde Corcira|Tres skibe fra Korkyra
+Cleon to Sphacteria|Cléon vers Sphactérie|Cleón a Esfacteria|Kleon til Sphakteria
+292 prisoners to Athens|292 prisonniers vers Athènes|292 prisioneros a Atenas|292 fanger til Athen
+Nicias lands at Solygeia|Nicias débarque à Solygeia|Nicias desembarca en Soligea|Nikias går i land ved Solygeia
+Nicias takes Cythera|Nicias prend Cythère|Nicias toma Citera|Nikias indtager Kythera
+Megara and Delium|Mégare et Délion|Mégara y Delio|Megara og Delion
+By night to Minoa and Nisaea|De nuit vers Minoa et Nisée|De noche a Minoa y Nisea|Om natten til Minoa og Nisaia
+4,000 hoplites by Eleusis|4 000 hoplites par Éleusis|4000 hoplitas por Eleusis|4.000 hoplitter over Eleusis
+Brasidas saves Megara|Brasidas sauve Mégare|Brásidas salva Mégara|Brasidas redder Megara
+Demosthenes to Siphae|Démosthène vers Siphai|Demóstenes a Sifas|Demosthenes til Siphai
+Hippocrates to Delium|Hippocrate vers Délion|Hipócrates a Delio|Hippokrates til Delion
+Boeotians from Tanagra|Béotiens depuis Tanagra|Beocios desde Tanagra|Bøoterne fra Tanagra
+Flight of the Athenians|Fuite des Athéniens|Huida de los atenienses|Athenernes flugt
+Brasidas and Cleon in the north|Brasidas et Cléon dans le nord|Brásidas y Cleón en el norte|Brasidas og Kleon i nord
+Brasidas crosses Thessaly|Brasidas traverse la Thessalie|Brásidas cruza Tesalia|Brasidas gennem Thessalien
+To Amphipolis by night|De nuit vers Amphipolis|De noche a Anfípolis|Om natten til Amfipolis
+Brasidas takes Torone|Brasidas prend Toroné|Brásidas toma Torone|Brasidas indtager Torone
+Thucydides saves Eion|Thucydide sauve Éion|Tucídides salva Eyón|Thukydid redder Eion
+With Perdiccas against Lyncus|Avec Perdiccas contre la Lyncestide|Con Perdicas contra Linco|Med Perdikkas mod Lynkos
+Brasidas fights his way back|Brasidas se fraie un chemin de retour|Brásidas se abre paso de vuelta|Brasidas kæmper sig tilbage
+Nicias to Mende and Scione|Nicias vers Mendé et Scioné|Nicias a Mende y Escione|Nikias til Mende og Skione
+Cleon to Torone and Eion|Cléon vers Toroné et Éion|Cleón a Torone y Eyón|Kleon til Torone og Eion
+Cleon before Amphipolis|Cléon devant Amphipolis|Cleón ante Anfípolis|Kleon foran Amfipolis
+Argos and Mantinea|Argos et Mantinée|Argos y Mantinea|Argos og Mantineia
+Alcibiades to Patrae|Alcibiade vers Patras|Alcibíades a Patras|Alkibiades til Patras
+Agis against Argos|Agis contre Argos|Agis contra Argos|Agis mod Argos
+1,000 Athenians to Argos|1 000 Athéniens vers Argos|1000 atenienses a Argos|1.000 athenere til Argos
+Allies to Orchomenus and Mantinea|Alliés vers Orchomène et Mantinée|Aliados a Orcómeno y Mantinea|De allierede til Orchomenos og Mantineia
+Agis to the battle of Mantinea|Agis vers la bataille de Mantinée|Agis a la batalla de Mantinea|Agis til slaget ved Mantineia
+Melos|Mélos|Melos|Melos
+38 ships against Melos|38 navires contre Mélos|38 barcos contra Melos|38 skibe mod Melos
+Reinforcements under Philocrates|Renforts de Philocratès|Refuerzos con Filócrates|Forstærkninger under Philokrates
+Sicilian expedition|Expédition de Sicile|Expedición a Sicilia|Siciliensekspeditionen
+The great fleet to Catana|La grande flotte vers Catane|La gran flota a Catania|Den store flåde til Catania
+Alcibiades flees to Sparta|Alcibiade s’enfuit à Sparte|Alcibíades huye a Esparta|Alkibiades flygter til Sparta
+Alcibiades by land to Sparta|Alcibiade par terre vers Sparte|Alcibíades por tierra a Esparta|Alkibiades over land til Sparta
+Nicias along the north coast|Nicias le long de la côte nord|Nicias por la costa norte|Nikias langs nordkysten
+From Catana to Syracuse|De Catane à Syracuse|De Catania a Siracusa|Fra Catania til Syrakus
+Gylippus to Himera|Gylippe vers Himère|Gilipo a Hímera|Gylippos til Himera
+Gylippus reaches Syracuse|Gylippe atteint Syracuse|Gilipo llega a Siracusa|Gylippos når Syrakus
+Demosthenes brings 73 ships|Démosthène amène 73 navires|Demóstenes trae 73 barcos|Demosthenes kommer med 73 skibe
+600 Spartan hoplites by Libya|600 hoplites spartiates par la Libye|600 hoplitas espartanos por Libia|600 spartanske hoplitter over Libyen
+Retreat to the Assinarus|Retraite vers l’Assinaros|Retirada al Asínaro|Tilbagetog til Assinaros
+Decelea and the revolt of Ionia|Décélie et la révolte de l’Ionie|Decelia y la revuelta de Jonia|Dekeleia og Ioniens oprør
+Agis fortifies Decelea|Agis fortifie Décélie|Agis fortifica Decelia|Agis befæster Dekeleia
+Thracians to Mycalessus|Thraces vers Mycalessos|Tracios a Micaleso|Thrakerne til Mykalessos
+Alcibiades raises Chios and Miletus|Alcibiade soulève Chios et Milet|Alcibíades subleva Quíos y Mileto|Alkibiades rejser Chios og Milet til oprør
+Strombichides to Samos and Teos|Strombichidès vers Samos et Téos|Estrombíquides a Samos y Teos|Strombichides til Samos og Teos
+Phrynichus lands at Miletus|Phrynichos débarque à Milet|Frínico desembarca en Mileto|Phrynichos går i land ved Milet
+Leon and Diomedon to Lesbos|Léon et Diomédon vers Lesbos|León y Diomedonte a Lesbos|Leon og Diomedon til Lesbos
+55 ships by Leros to Iasus|55 navires par Léros vers Iasos|55 barcos por Leros a Yaso|55 skibe over Leros til Iasos
+94 ships to Rhodes|94 navires vers Rhodes|94 barcos a Rodas|94 skibe til Rhodos
+Agesandridas to Euboea|Agésandridas vers l’Eubée|Agesándridas a Eubea|Agesandridas til Euboia
+War in the Hellespont|Guerre dans l’Hellespont|Guerra en el Helesponto|Krig i Hellespont
+Dercylidas to Abydos|Dercylidas vers Abydos|Dercílidas a Abido|Derkylidas til Abydos
+Helixus raises Byzantium|Hélixos soulève Byzance|Hélixo subleva Bizancio|Helixos rejser Byzans til oprør
+Mindarus to Abydos|Mindaros vers Abydos|Míndaro a Abido|Mindaros til Abydos
+Thrasyllus to Sestos|Thrasylle vers Sestos|Trasilo a Sesto|Thrasyllos til Sestos
+Alcibiades to Cyzicus|Alcibiade vers Cyzique|Alcibíades a Cícico|Alkibiades til Kyzikos
+Thrasyllus to Ephesus and Lampsacus|Thrasylle vers Éphèse et Lampsaque|Trasilo a Éfeso y Lámpsaco|Thrasyllos til Efesos og Lampsakos
+Alcibiades takes Byzantium|Alcibiade prend Byzance|Alcibíades toma Bizancio|Alkibiades indtager Byzans
+Alcibiades sails home|Alcibiade rentre|Alcibíades vuelve a casa|Alkibiades sejler hjem
+Thrasybulus to Thasos|Thrasybule vers Thasos|Trasíbulo a Tasos|Thrasybulos til Thasos
+Notium and Arginusae|Notion et les Arginuses|Notio y las Arginusas|Notion og Arginuserne
+Lysander to Ephesus|Lysandre vers Éphèse|Lisandro a Éfeso|Lysander til Efesos
+Alcibiades to Andros and Notium|Alcibiade vers Andros et Notion|Alcibíades a Andros y Notio|Alkibiades til Andros og Notion
+Callicratidas to Mytilene|Callicratidas vers Mytilène|Calicrátidas a Mitilene|Kallikratidas til Mytilene
+Conon driven into Mytilene|Conon repoussé dans Mytilène|Conón empujado a Mitilene|Konon drives ind i Mytilene
+150 ships to Arginusae|150 navires vers les Arginuses|150 barcos a las Arginusas|150 skibe til Arginuserne
+Callicratidas to his last battle|Callicratidas vers sa dernière bataille|Calicrátidas a su última batalla|Kallikratidas til sit sidste slag
+Flight to Chios|Fuite vers Chios|Huida a Quíos|Flugt til Chios
+Aegospotami, end of the war|Aigos Potamos, fin de la guerre|Egospótamos, fin de la guerra|Aigospotamoi, krigens slutning
+Lysander to Lampsacus|Lysandre vers Lampsaque|Lisandro a Lámpsaco|Lysander til Lampsakos
+180 ships to Aegospotami|180 navires vers Aigos Potamos|180 barcos a Egospótamos|180 skibe til Aigospotamoi
+Conon escapes to Cyprus|Conon s’échappe vers Chypre|Conón escapa a Chipre|Konon undslipper til Cypern
+Lysander blockades Athens|Lysandre bloque Athènes|Lisandro bloquea Atenas|Lysander blokerer Athen
+Pausanias camps at the Academy|Pausanias campe à l’Académie|Pausanias acampa en la Academia|Pausanias slår lejr ved Akademiet
+Agis from Decelea|Agis depuis Décélie|Agis desde Decelia|Agis fra Dekeleia
+Lysander takes Samos|Lysandre prend Samos|Lisandro toma Samos|Lysander indtager Samos
+Second invasion|Seconde invasion|Segunda invasión|Anden invasion
+1,000 Athenians|1 000 Athéniens|1000 atenienses|1.000 athenere
+Ships to Arginusae|Navires vers les Arginuses|Barcos a Arginusas|Skibe til Arginuserne
+180 Athenian ships|180 navires athéniens|180 barcos atenienses|180 athenske skibe
+Escape from Plataea|Évasion de Platées|Fuga de Platea|Flugt fra Plataiai
+292 prisoners|292 prisonniers|292 prisioneros|292 fanger
+Ships to Melos|Navires vers Mélos|Barcos a Melos|Skibe til Melos
+4,000 hoplites|4 000 hoplites|4000 hoplitas|4.000 hoplitter
+55 Spartan ships|55 navires spartiates|55 barcos espartanos|55 spartanske skibe
+600 Spartan hoplites|600 hoplites spartiates|600 hoplitas espartanos|600 spartanske hoplitter
+Ships to Rhodes|Navires vers Rhodes|Barcos a Rodas|Skibe til Rhodos
+Agis to Mantinea|Agis vers Mantinée|Agis a Mantinea|Agis til Mantineia
+Alcibiades|Alcibiade|Alcibíades|Alkibiades
+Alcidas|Alcidas|Álcidas|Alkidas
+Allies|Alliés|Aliados|Allierede
+Ambraciots|Ambraciotes|Ambraciotas|Ambrakioterne
+Athenian ships|Navires athéniens|Barcos atenienses|Athenske skibe
+Brasidas|Brasidas|Brásidas|Brasidas
+Attack on Nisaea|Attaque de Nisée|Ataque a Nisea|Angreb på Nisaia
+Callicratidas|Callicratidas|Calicrátidas|Kallikratidas
+Cleon|Cléon|Cleón|Kleon
+Cnemus|Cnémos|Cnemo|Knemos
+Conon|Conon|Conón|Konon
+Corinthian fleet|Flotte corinthienne|Flota corintia|Korinthisk flåde
+Corinthian settlers|Colons corinthiens|Colonos corintios|Korinthiske nybyggere
+150 Corinthian ships|150 navires corinthiens|150 barcos corintios|150 korinthiske skibe
+Demosthenes|Démosthène|Demóstenes|Demosthenes
+Eurymedon|Eurymédon|Eurimedonte|Eurymedon
+Fleet from Corinth|Flotte de Corinthe|Flota de Corinto|Flåde fra Korinth
+Athenian flight|Fuite athénienne|Huida ateniense|Athensk flugt
+Forty ships|Quarante navires|Cuarenta barcos|Fyrre skibe
+Catana – Syracuse|Catane – Syracuse|Catania – Siracusa|Catania – Syrakus
+Hagnon|Hagnon|Hagnón|Hagnon
+Home from Sicily|Retour de Sicile|Regreso de Sicilia|Hjem fra Sicilien
+Home through Boeotia|Retour par la Béotie|Regreso por Beocia|Hjem gennem Bøotien
+Hundred ships|Cent navires|Cien barcos|Hundrede skibe
+Laches|Lachès|Laques|Laches
+Last invasion|Dernière invasion|Última invasión|Sidste invasion
+Leon|Léon|León|Leon
+Nicias|Nicias|Nicias|Nikias
+Paches|Pachès|Paques|Paches
+Phormio|Phormion|Formión|Phormion
+Phrynichus|Phrynichos|Frínico|Phrynichos
+Aeolian Islands|Îles Éoliennes|Islas Eolias|De Æoliske Øer
+Philocrates|Philocrate|Filócrates|Philokrates
+Athenian retreat|Retraite athénienne|Retirada ateniense|Athensk tilbagetog
+Sixty ships|Soixante navires|Sesenta barcos|Tres skibe
+Strombichides|Strombichidès|Estrombíquides|Strombichides
+Spartans|Spartiates|Espartanos|Spartanerne
+Great Athenian fleet|Grande flotte athénienne|Gran flota ateniense|Stor athensk flåde
+Thrasyllus|Thrasylle|Trasilo|Thrasyllos
+Brasidas to Amphipolis|Brasidas vers Amphipolis|Brásidas a Anfípolis|Brasidas til Amfipolis
+Brasidas and Perdiccas|Brasidas et Perdiccas|Brásidas y Perdicas|Brasidas og Perdikkas

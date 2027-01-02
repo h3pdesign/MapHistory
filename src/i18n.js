@@ -45,16 +45,31 @@ export function say(text,german){
 // "c. 64 BCE–24 CE" needs no line of its own.
 const dates=/^(?=.*[a-zA-Z])(?:[\d\s,.–-]|c\.|\bBCE?\b|\bCE\b|\bafter\b)+$/
 const english='January February March April May June July August September October November December'.split(' ')
-const day=`(?<![\\d])\\d{1,2}(?=(?:(?:–| and | to )\\d{1,2})* (?:${english.join('|')}))`
-const days=new RegExp(day,'g'),whole=new RegExp(`^(?:\\d{1,4}|${english.join('|')}|and|to|BC|[ –])+$`),names=new RegExp(`(\\d\\.? )?(${english.join('|')})( \\d{1,4})?`,'g')
-const joints={fr:{and:'et',to:'au',BC:'av. J.-C.'},es:{and:'y',to:'a',BC:'a. C.'},da:{and:'og',to:'til',BC:'f.Kr.'}}
-/** "14 October 1066" and "31 May and 1 June 1916" in a third language, or nothing if the text is no such date. */
+const short='Jan Feb Mar Apr May Jun Jul Aug Sep Oct Nov Dec'.split(' ')
+const month=`(?:${english.join('|')}|${short.join('|')}|Sept)`
+// The words that may stand beside the numbers of a date, in the order of their English ones.
+const beside='spring summer autumn winter and to or from until since by about before after early late BCE BC CE'.split(' ')
+const words={
+  fr:'printemps|été|automne|hiver|et|à|ou|dès|jusqu’en|depuis|au plus tard|vers|avant|après|début|fin|av. J.-C.|av. J.-C.|apr. J.-C.'.split('|'),
+  es:'primavera|verano|otoño|invierno|y|a|o|desde|hasta|desde|a más tardar|hacia|antes de|después de|comienzos de|finales de|a. C.|a. C.|d. C.'.split('|'),
+  da:'foråret|sommeren|efteråret|vinteren|og|til|eller|fra|indtil|siden|senest|ca.|før|efter|tidligt i|sent i|f.Kr.|f.Kr.|e.Kr.'.split('|')
+}
+const whole=new RegExp(`^(?=.*\\d)(?=.*[a-zA-Z])(?:\\d{1,4}|(?:the )?\\d{3,4}s|\\b(?:${month}|[Ss]pring|[Ss]ummer|[Aa]utumn|[Ww]inter|[Ff]rom|[Uu]ntil|[Ss]ince|[Bb]y|[Aa]bout|[Bb]efore|[Aa]fter|[Ee]arly|[Ll]ate|c\\.|and|to|or|BCE?|CE)(?![a-zA-Z])|[ –/,])+$|^(?:${english.join('|')}|[ –])+$`)
+const parts=new RegExp(`(?<!\\d)\\d{1,2}(?=(?: ?(?:–| and | to ) ?\\d{1,2})* ${month}\\b)|(?:the )?(\\d{3,4})s\\b|[a-zA-Z]+\\.?`,'g')
+/** "14 October 1066", "31 May and 1 June 1916" and "from spring 414 BCE" in a third language, or nothing if the text is no such date. */
 export function datedText(text,language){
-  if(!whole.test(text)||!english.some(month=>text.includes(month)))return
-  const month=name=>new Date(2000,english.indexOf(name),1).toLocaleString(language,{month:'long'}),de=language==='es'?'de ':''
-  return text.replace(days,n=>language==='da'?n+'.':language==='fr'&&n==='1'?'1er':n)
-    .replace(names,(_,before='',name,year='')=>before+(before&&de)+month(name)+(year&&' '+de+year.trim()))
-    .replace(/and|to|BC/g,(word,at,all)=>/\d/.test(all)&&/[a-zû]/.test(all[at-1]??' ')?word:joints[language][word])
+  if(!whole.test(text))return
+  const brief=text.match(new RegExp(`\\b(?!May)(?:${short.join('|')}|Sept)\\b`))
+  return text.replace(parts,(word,decade,at,all)=>{
+    if(decade)return {fr:'les années '+decade,es:'los años '+decade,da:decade+'’erne'}[language]
+    if(/\d/.test(word))return language==='da'?word+'.':language==='fr'&&word==='1'?'1er':word
+    if(word==='c.')return language==='fr'?'vers':language==='es'?'c.':'ca.'
+    const place=short.indexOf(word.slice(0,3)),named=beside.indexOf(word)<0?beside.indexOf(word.toLowerCase()):beside.indexOf(word),day=/\d $/.test(all.slice(0,at))
+    const of=language==='es'&&!brief&&/^ \d{1,4}(?! [A-Z][a-z])/.test(all.slice(at+word.length))?' de':''
+    if(named<0)return (of||language==='es'&&!brief&&day?day?'de ':'':'')+new Date(2000,place,1).toLocaleString(language,{month:brief?'short':'long'})+of
+    if(word==='to'&&language==='fr'&&/\d $/.test(all.slice(0,at))&&/^ \d{1,2} /.test(all.slice(at+2)))return 'au'
+    return words[language][named]+(named<4?of:'')
+  })
 }
 /** The same for a template with values: `${n} castles` is looked up as "{} castles". A translation may number them, {2} before {1}. */
 export function phrase(parts,...values){
@@ -78,11 +93,15 @@ export function onLanguage(fn){
   fn()
   return ()=>listeners.delete(fn)
 }
-// How the texts of each third language are fetched, those of all pages under '' and the long ones by page.
+// How the texts of each third language are fetched: those of all pages, with a list of the long ones by page.
 // Only the page itself has them, not Apple TV, workers and tests.
 let loaders={}
-const pages=new Set([''])
-const fetchTexts=(language,names)=>Promise.all(names.map(name=>loaders[language][name]().then(m=>Object.entries(m.default),error=>{console.warn(error);return []}))).then(lists=>lists.flat())
+const pages=new Set()
+const entries=load=>load?load().then(m=>Object.entries(m.default),error=>{console.warn(error);return []}):[]
+const fetchTexts=async(language,names)=>{
+  const {areas={}}=await loaders[language]().catch(()=>({}))
+  return (await Promise.all(names.map(name=>entries(name?areas[name]:loaders[language])))).flat()
+}
 /** The module of a page, once its long texts are there as well. The build puts this around import(). */
 export function withPages(names,module){
   const now=language
@@ -94,11 +113,13 @@ export function withPages(names,module){
     return m
   })
 }
+/** The texts that belong to data in public, if it has any: pages/campaigns/rome.txt for campaigns/rome.json. */
+export const pageTexts=file=>withPages([file],null)
 export function setLanguage(next){
   if(!Object.hasOwn(tongues,next))return
   wanted=next
   if(!loaders[next])return change(next,null)
-  return fetchTexts(next,[...pages]).then(list=>{if(wanted===next)change(next,new Map(list))})
+  return fetchTexts(next,['',...pages]).then(list=>{if(wanted===next)change(next,new Map(list))})
 }
 function change(next,texts){
   table=texts

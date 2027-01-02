@@ -1,0 +1,73 @@
+# French, Spanish and Danish for public/campaigns/reformation.json: English|French|Spanish|Danish.
+Lutherans|Luthériens|Luteranos|Lutheranere
+Reformed|Réformés|Reformados|Reformerte
+Church of England|Église d’Angleterre|Iglesia de Inglaterra|Den engelske kirke
+Free churches|Églises libres|Iglesias libres|Frikirker
+Catholic reform|Réforme catholique|Reforma católica|Den katolske reform
+Journeys of reformers and refugees|Voyages de réformateurs et de réfugiés|Viajes de reformadores y refugiados|Reformatorers og flygtninges rejser
+1518–22 Luther on the way to Worms|1518–22 Luther en route vers Worms|1518–22 Lutero camino de Worms|1518–22 Luther på vej til Worms
+Luther to Cardinal Cajetan|Luther chez le cardinal Cajetan|Lutero ante el cardenal Cayetano|Luther til kardinal Cajetan
+Luther to the Diet of Worms|Luther à la diète de Worms|Lutero a la dieta de Worms|Luther til rigsdagen i Worms
+Luther is taken to the Wartburg|Luther est emmené à la Wartbourg|Lutero es llevado al Wartburg|Luther føres til Wartburg
+Luther returns to Wittenberg|Luther revient à Wittenberg|Lutero vuelve a Wittenberg|Luther vender tilbage til Wittenberg
+1524–36 Tyndale’s Bible|1524–36 La Bible de Tyndale|1524–36 La Biblia de Tyndale|1524–36 Tyndales bibel
+Tyndale leaves England|Tyndale quitte l’Angleterre|Tyndale deja Inglaterra|Tyndale forlader England
+Tyndale has his Bible printed|Tyndale fait imprimer sa Bible|Tyndale hace imprimir su Biblia|Tyndale får trykt sin bibel
+Forbidden Bibles to London|Bibles interdites vers Londres|Biblias prohibidas a Londres|Forbudte bibler til London
+Tyndale in Antwerp and Vilvoorde|Tyndale à Anvers et Vilvorde|Tyndale en Amberes y Vilvoorde|Tyndale i Antwerpen og Vilvoorde
+1528–39 Bugenhagen reforms the north|1528–39 Bugenhagen réforme le Nord|1528–39 Bugenhagen reforma el norte|1528–39 Bugenhagen reformerer Norden
+Bugenhagen to Brunswick and Hamburg|Bugenhagen vers Brunswick et Hambourg|Bugenhagen a Brunswick y Hamburgo|Bugenhagen til Braunschweig og Hamborg
+Bugenhagen to Lübeck|Bugenhagen vers Lübeck|Bugenhagen a Lübeck|Bugenhagen til Lübeck
+Bugenhagen to Pomerania|Bugenhagen vers la Poméranie|Bugenhagen a Pomerania|Bugenhagen til Pommern
+Bugenhagen to Copenhagen|Bugenhagen vers Copenhague|Bugenhagen a Copenhague|Bugenhagen til København
+1523–36 Farel in French Switzerland|1523–36 Farel en Suisse romande|1523–36 Farel en la Suiza francesa|1523–36 Farel i det fransktalende Schweiz
+Farel flees from Meaux|Farel s’enfuit de Meaux|Farel huye de Meaux|Farel flygter fra Meaux
+Farel to Neuchâtel and Geneva|Farel vers Neuchâtel et Genève|Farel a Neuchâtel y Ginebra|Farel til Neuchâtel og Genève
+Farel visits the Waldensians|Farel chez les vaudois|Farel visita a los valdenses|Farel besøger valdenserne
+1533–41 Calvin’s way to Geneva|1533–41 Le chemin de Calvin vers Genève|1533–41 El camino de Calvino a Ginebra|1533–41 Calvins vej til Genève
+Calvin flees from Paris to Basel|Calvin fuit Paris pour Bâle|Calvino huye de París a Basilea|Calvin flygter fra Paris til Basel
+Calvin visits Renée in Ferrara|Calvin rend visite à Renée à Ferrare|Calvino visita a Renata en Ferrara|Calvin besøger Renée i Ferrara
+Calvin is held in Geneva|Calvin est retenu à Genève|Calvino es retenido en Ginebra|Calvin holdes tilbage i Genève
+Calvin in Strasbourg|Calvin à Strasbourg|Calvino en Estrasburgo|Calvin i Strasbourg
+1526–61 The Anabaptists|1526–61 Les anabaptistes|1526–61 Los anabaptistas|1526–61 Gendøberne
+Hubmaier to Moravia|Hubmaier vers la Moravie|Hubmaier a Moravia|Hubmaier til Mähren
+Hutter leads Tyroleans to Moravia|Hutter mène des Tyroliens en Moravie|Hutter lleva tiroleses a Moravia|Hutter fører tyrolere til Mähren
+Menno Simons along the coast|Menno Simons le long de la côte|Menno Simons por la costa|Menno Simons langs kysten
+1550–59 Refugees under Mary I|1550–59 Réfugiés sous Marie Ire|1550–59 Refugiados bajo María I|1550–59 Flygtninge under Mary I
+English exiles to Emden|Exilés anglais vers Emden|Exiliados ingleses a Emden|Engelske flygtninge til Emden
+English exiles to the Rhine and Zurich|Exilés anglais vers le Rhin et Zurich|Exiliados ingleses al Rin y Zúrich|Engelske flygtninge til Rhinen og Zürich
+John Knox returns to Scotland|John Knox revient en Écosse|John Knox vuelve a Escocia|John Knox vender tilbage til Skotland
+John Knox lands at Leith|John Knox débarque à Leith|John Knox desembarca en Leith|John Knox går i land i Leith
+Laski’s refugees find no harbour|Les réfugiés de Laski ne trouvent pas de port|Los refugiados de Laski no hallan puerto|Laskis flygtninge finder ingen havn
+1555 From Locarno to Zurich|1555 De Locarno à Zurich|1555 De Locarno a Zúrich|1555 Fra Locarno til Zürich
+Protestants of Locarno to Zurich|Protestants de Locarno vers Zurich|Protestantes de Locarno a Zúrich|Locarnos protestanter til Zürich
+1567–90 Refugees from the Netherlands|1567–90 Réfugiés des Pays-Bas|1567–90 Refugiados de los Países Bajos|1567–90 Flygtninge fra Nederlandene
+Flemish weavers to Norwich|Tisserands flamands vers Norwich|Tejedores flamencos a Norwich|Flamske vævere til Norwich
+Refugees to Wesel and Frankenthal|Réfugiés vers Wesel et Frankenthal|Refugiados a Wesel y Frankenthal|Flygtninge til Wesel og Frankenthal
+Refugees to Emden|Réfugiés vers Emden|Refugiados a Emden|Flygtninge til Emden
+From Antwerp to Holland|D’Anvers en Hollande|De Amberes a Holanda|Fra Antwerpen til Holland
+1572 Flight of the Huguenots|1572 Fuite des huguenots|1572 Huida de los hugonotes|1572 Huguenotternes flugt
+Huguenots to Geneva|Huguenots vers Genève|Hugonotes a Ginebra|Huguenotter til Genève
+Huguenots to La Rochelle|Huguenots vers La Rochelle|Hugonotes a La Rochelle|Huguenotter til La Rochelle
+Huguenots to England|Huguenots vers l’Angleterre|Hugonotes a Inglaterra|Huguenotter til England
+1548–64 Trubar and his books|1548–64 Trubar et ses livres|1548–64 Trubar y sus libros|1548–64 Trubar og hans bøger
+Trubar flees to Germany|Trubar s’enfuit en Allemagne|Trubar huye a Alemania|Trubar flygter til Tyskland
+Books from Urach to Ljubljana|Livres d’Urach vers Ljubljana|Libros de Urach a Liubliana|Bøger fra Urach til Ljubljana
+1549–70 The Jesuits in central Europe|1549–70 Les jésuites en Europe centrale|1549–70 Los jesuitas en Europa Central|1549–70 Jesuitterne i Centraleuropa
+Peter Canisius in Germany|Pierre Canisius en Allemagne|Pedro Canisio en Alemania|Petrus Canisius i Tyskland
+Jesuits to Braunsberg and Vilnius|Jésuites vers Braunsberg et Vilnius|Jesuitas a Braunsberg y Vilna|Jesuitterne til Braunsberg og Vilnius
+1608–09 English separatists in Holland|1608–09 Séparatistes anglais en Hollande|1608–09 Separatistas ingleses en Holanda|1608–09 Engelske separatister i Holland
+John Smyth’s group to Amsterdam|Le groupe de John Smyth vers Amsterdam|El grupo de John Smyth a Ámsterdam|John Smyths gruppe til Amsterdam
+The Scrooby group to Amsterdam|Le groupe de Scrooby vers Amsterdam|El grupo de Scrooby a Ámsterdam|Scroobygruppen til Amsterdam
+From Amsterdam to Leiden|D’Amsterdam à Leyde|De Ámsterdam a Leiden|Fra Amsterdam til Leiden
+Books|Livres|Libros|Bøger
+Calvin|Calvin|Calvino|Calvin
+English|Exilés anglais|Exiliados ingleses|Engelske flygtninge
+Flemish|Tisserands flamands|Tejedores flamencos|Flamske vævere
+Forbidden Bibles|Bibles interdites|Biblias prohibidas|Forbudte bibler
+Amsterdam – Leiden|Amsterdam – Leyde|Ámsterdam – Leiden|Amsterdam – Leiden
+Antwerp – Holland|Anvers – Hollande|Amberes – Holanda|Antwerpen – Holland
+Luther|Luther|Lutero|Luther
+Peter Canisius|Pierre Canisius|Pedro Canisio|Petrus Canisius
+Protestants of Locarno|Protestants de Locarno|Protestantes de Locarno|Locarnos protestanter
+Refugees|Réfugiés|Refugiados|Flygtninge

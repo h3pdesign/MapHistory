@@ -1,0 +1,96 @@
+# French, Spanish and Danish for public/campaigns/napoleon.json: English|French|Spanish|Danish.
+Swedes|Suédois|Suecos|Svenskere
+1798 Egypt|1798 Égypte|1798 Egipto|1798 Egypten
+Nelson’s pursuit|Poursuite de Nelson|Persecución de Nelson|Nelsons forfølgelse
+March on Cairo|Marche sur Le Caire|Marcha a El Cairo|March mod Kairo
+Desaix in Upper Egypt|Desaix en Haute-Égypte|Desaix en el Alto Egipto|Desaix i Øvre Egypten
+Syrian campaign|Campagne de Syrie|Campaña de Siria|Felttoget i Syrien
+Retreat from Acre|Retraite d’Acre|Retirada de Acre|Tilbagetog fra Akko
+British advance on Cairo|Avance britannique sur Le Caire|Avance británico a El Cairo|Britisk fremrykning mod Kairo
+Army of the Reserve|Armée de réserve|Ejército de Reserva|Reservearméen
+Moreau in Germany|Moreau en Allemagne|Moreau en Alemania|Moreau i Tyskland
+Moreau towards Vienna|Moreau vers Vienne|Moreau hacia Viena|Moreau mod Wien
+Charles through Bohemia|Charles à travers la Bohême|Carlos por Bohemia|Karl gennem Böhmen
+Archduke John|Archiduc Jean|Archiduque Juan|Ærkehertug Johann
+John’s retreat|Retraite de Jean|Retirada de Juan|Johanns tilbagetog
+Eugène|Eugène|Eugenio|Eugène
+1815 Murat in Italy|1815 Murat en Italie|1815 Murat en Italia|1815 Murat i Italien
+Murat to the Panaro|Murat vers le Panaro|Murat al Panaro|Murat til Panaro
+D’Ambrosio to the Po|D’Ambrosio vers le Pô|D’Ambrosio al Po|D’Ambrosio til Po
+Royal Guard to Tuscany|Garde royale en Toscane|Guardia Real a Toscana|Den kongelige garde til Toscana
+Murat’s retreat to Tolentino|Retraite de Murat vers Tolentino|Retirada de Murat a Tolentino|Murats tilbagetog til Tolentino
+Murat’s retreat to Capua|Retraite de Murat vers Capoue|Retirada de Murat a Capua|Murats tilbagetog til Capua
+Bianchi to Naples|Bianchi vers Naples|Bianchi a Nápoles|Bianchi til Napoli
+Murat’s last landing|Dernier débarquement de Murat|Último desembarco de Murat|Murats sidste landgang
+French and allies|Français et alliés|Franceses y aliados|Franskmænd og allierede
+Austrians|Autrichiens|Austriacos|Østrigere
+Army of the North|Armée du Nord|Ejército del Norte|Nordarméen
+Spanish fleet|Flotte espagnole|Flota española|Spansk flåde
+1805 Trafalgar day by day|1805 Trafalgar jour par jour|1805 Trafalgar día a día|1805 Trafalgar dag for dag
+Spaniards in Cádiz|Espagnols à Cadix|Españoles en Cádiz|Spanierne i Cádiz
+Cornwallis off Brest|Cornwallis devant Brest|Cornwallis frente a Brest|Cornwallis ud for Brest
+Collingwood off Cádiz|Collingwood devant Cadix|Collingwood frente a Cádiz|Collingwood ud for Cádiz
+1806 Jena|1806 Iéna|1806 Jena|1806 Jena
+Napoleon with the centre|Napoléon au centre|Napoleón en el centro|Napoleon i midten
+Lannes and Augereau|Lannes et Augereau|Lannes y Augereau|Lannes og Augereau
+Soult and Ney|Soult et Ney|Soult y Ney|Soult og Ney
+Murat’s pursuit|Poursuite de Murat|Persecución de Murat|Murats forfølgelse
+Lannes to the Oder|Lannes vers l’Oder|Lannes al Óder|Lannes til Oder
+1806–12 Russia and the Ottomans|1806–12 Russie et Ottomans|1806–12 Rusia y los otomanos|1806–12 Rusland og osmannerne
+Mikhelson to the Danube|Mikhelson vers le Danube|Mijelsón al Danubio|Mikhelson til Donau
+Meyendorff to Izmail|Meyendorff vers Izmaïl|Meyendorff a Izmail|Meyendorff til Izmajil
+Senyavin|Seniavine|Seniavin|Senjavin
+Ottoman advance on Bucharest|Avance ottomane sur Bucarest|Avance otomano a Bucarest|Osmannisk fremrykning mod Bukarest
+Bagration|Bagration|Bagratión|Bagration
+Kamensky|Kamenski|Kámenski|Kamenskij
+Grand vizier Ahmed Pasha|Grand vizir Ahmed Pacha|Gran visir Ahmed Pachá|Storvesir Ahmed Pasha
+Markov’s crossing|Passage de Markov|Cruce de Márkov|Markovs overgang
+1808 Spain|1808 Espagne|1808 España|1808 Spanien
+Moore’s retreat|Retraite de Moore|Retirada de Moore|Moores tilbagetog
+Soult in Portugal|Soult au Portugal|Soult en Portugal|Soult i Portugal
+Wellesley to Oporto|Wellesley vers Porto|Wellesley a Oporto|Wellesley til Porto
+Wellesley to Talavera|Wellesley vers Talavera|Wellesley a Talavera|Wellesley til Talavera
+1808–09 Finland|1808–09 Finlande|1808–09 Finlandia|1808–09 Finland
+Tuchkov through Savonia|Toutchkov par la Savonie|Tuchkov por Savonia|Tutjkov gennem Savolax
+Klingspor’s retreat|Retraite de Klingspor|Retirada de Klingspor|Klingspors tilbagetog
+Retreat to Tornio|Retraite vers Tornio|Retirada a Tornio|Tilbagetog til Torneå
+Bagration to Åland|Bagration vers Åland|Bagratión a Åland|Bagration til Åland
+Barclay across the ice|Barclay sur la glace|Barclay sobre el hielo|Barclay over isen
+Shuvalov|Chouvalov|Shuválov|Sjuvalov
+Landing at Ratan|Débarquement à Ratan|Desembarco en Ratan|Landgang ved Ratan
+Soult in Andalusia|Soult en Andalousie|Soult en Andalucía|Soult i Andalusien
+Masséna’s retreat|Retraite de Masséna|Retirada de Masséna|Massénas tilbagetog
+Wellington’s pursuit|Poursuite de Wellington|Persecución de Wellington|Wellingtons forfølgelse
+Soult to Badajoz and Albuera|Soult vers Badajoz et Albuera|Soult a Badajoz y La Albuera|Soult til Badajoz og Albuera
+Wellington to Badajoz|Wellington vers Badajoz|Wellington a Badajoz|Wellington til Badajoz
+Wellington to Madrid and Burgos|Wellington vers Madrid et Burgos|Wellington a Madrid y Burgos|Wellington til Madrid og Burgos
+Retreat from Burgos|Retraite de Burgos|Retirada de Burgos|Tilbagetog fra Burgos
+King Joseph’s army|Armée du roi Joseph|Ejército del rey José|Kong Josephs hær
+Wellington to Vitoria|Wellington vers Vitoria|Wellington a Vitoria|Wellington til Vitoria
+Wellington in France|Wellington en France|Wellington en Francia|Wellington i Frankrig
+1812 Russia|1812 Russie|1812 Rusia|1812 Rusland
+Retreat of the Grande Armée|Retraite de la Grande Armée|Retirada de la Grande Armée|Den Store Armés tilbagetog
+Davout and Poniatowski|Davout et Poniatowski|Davout y Poniatowski|Davout og Poniatowski
+King Jérôme|Roi Jérôme|Rey Jerónimo|Kong Jérôme
+Macdonald and the Prussians|Macdonald et les Prussiens|Macdonald y los prusianos|Macdonald og preusserne
+Chichagov|Tchitchagov|Chichágov|Tjitjagov
+1814 France|1814 France|1814 Francia|1814 Frankrig
+Napoleon in February|Napoléon en février|Napoleón en febrero|Napoleon i februar
+Napoleon in March|Napoléon en mars|Napoleón en marzo|Napoleon i marts
+Bülow and Wintzingerode|Bülow et Wintzingerode|Bülow y Wintzingerode|Bülow og Wintzingerode
+Allied march on Paris|Marche alliée sur Paris|Marcha aliada a París|De allieredes march mod Paris
+Exile to Elba|Exil à l’île d’Elbe|Exilio en Elba|Eksil på Elba
+Escape from Elba|Évasion de l’île d’Elbe|Fuga de Elba|Flugten fra Elba
+Napoleon’s march on Paris|Marche de Napoléon sur Paris|Marcha de Napoleón a París|Napoleons march mod Paris
+Wellington to Paris|Wellington vers Paris|Wellington a París|Wellington til Paris
+Blücher to Paris|Blücher vers Paris|Blücher a París|Blücher til Paris
+1815 To St Helena|1815 Vers Sainte-Hélène|1815 A Santa Elena|1815 Til Sankt Helena
+HMS Northumberland to St Helena|Le HMS Northumberland vers Sainte-Hélène|El HMS Northumberland a Santa Elena|HMS Northumberland til Sankt Helena
+Reserve Army|Armée de réserve|Ejército de reserva|Reservehæren
+Murat’s retreat|Retraite de Murat|Retirada de Murat|Murats tilbagetog
+Royal Guard|Garde royale|Guardia Real|Kongegarden
+Allied march|Marche alliée|Marcha aliada|Allieret march
+Napoleon’s army|Armée de Napoléon|Ejército de Napoleón|Napoleons hær
+Ahmed Pasha|Ahmed Pacha|Ahmed Pachá|Ahmed Pasha
+Napoleon’s march|Marche de Napoléon|Marcha de Napoleón|Napoleons march
+Grande Armée retreats|Retraite de la Grande Armée|Retirada de la Grande Armée|Grande Armée trækker sig tilbage

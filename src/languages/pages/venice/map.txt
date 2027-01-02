@@ -1,0 +1,161 @@
+# French, Spanish and Danish for public/venice/map.json: English|French|Spanish|Danish.
+Croatia|Croatie|Croacia|Kroatien
+Holy Roman Empire|Saint-Empire|Sacro Imperio|Det Tysk-Romerske Rige
+Normans|Normands|Normandos|Normannerne
+Sicily|Sicile|Sicilia|Sicilien
+Almohads|Almohades|Almohades|Almohaderne
+Golden Horde|Horde d’or|Horda de Oro|Den Gyldne Horde
+Albania|Albanie|Albania|Albanien
+Kingdom of Cyprus|Royaume de Chypre|Reino de Chipre|Kongeriget Cypern
+Transylvania|Transylvanie|Transilvania|Transsylvanien
+Padua|Padoue|Padua|Padova
+Chalkis|Chalcis|Calcis|Chalkis
+Constantinople|Constantinople|Constantinopla|Konstantinopel
+Smyrna|Smyrne|Esmirna|Smyrna
+Rhodes|Rhodes|Rodas|Rhodos
+Cyprus (shared rule)|Chypre (domination partagée)|Chipre (dominio compartido)|Cypern (delt herredømme)
+Serbia|Serbie|Serbia|Serbien
+Abbasid Caliphate|Califat abbasside|Califato abasí|Abbasidekalifatet
+Benevento|Bénévent|Benevento|Benevento
+Khazars|Khazars|Jázaros|Khazarerne
+Frankish Empire|Empire franc|Imperio franco|Frankerriget
+Sardinia|Sardaigne|Cerdeña|Sardinien
+Emirate of Sicily|Émirat de Sicile|Emirato de Sicilia|Emiratet Sicilien
+Fatimid Caliphate|Califat fatimide|Califato fatimí|Fatimidekalifatet
+Dalmatia|Dalmatie|Dalmacia|Dalmatien
+Rus’ principalities|Principautés de la Rus’|Principados de la Rus|Russiske fyrstendømmer
+Danishmendids|Danichmendides|Danisméndidas|Danishmendiderne
+Cilicia|Cilicie|Cilicia|Kilikien
+Sultanate of Rum|Sultanat de Roum|Sultanato de Rum|Sultanatet Rum
+Venetian Dalmatia|Dalmatie vénitienne|Dalmacia veneciana|Det venetianske Dalmatien
+Bosnia|Bosnie|Bosnia|Bosnien
+Cyprus (Isaac Komnenos)|Chypre (Isaac Comnène)|Chipre (Isaac Comneno)|Cypern (Isak Komnenos)
+Achaea|Achaïe|Acaya|Achaia
+Thessalonica|Thessalonique|Tesalónica|Thessaloniki
+Empire of Nicaea|Empire de Nicée|Imperio de Nicea|Kejserriget Nikæa
+Latin Empire|Empire latin|Imperio latino|Det Latinske Kejserrige
+Ionian Islands|Îles Ioniennes|Islas Jónicas|De Ioniske Øer
+Crete (Candia)|Crète (Candie)|Creta (Candía)|Kreta (Candia)
+Duchy of the Archipelago|Duché de l’Archipel|Ducado del Archipiélago|Hertugdømmet Archipelagos
+Hafsids|Hafsides|Háfsidas|Hafsiderne
+Mamluk Sultanate|Sultanat mamelouk|Sultanato mameluco|Mamluksultanatet
+Thessaly|Thessalie|Tesalia|Thessalien
+Mongols (Ilkhanate)|Mongols (Ilkhanat)|Mongoles (Ilkanato)|Mongolerne (Ilkhanatet)
+Istria|Istrie|Istria|Istrien
+Aydin|Aydın|Aydın|Aydın
+Ahis|Akhis|Ahíes|Ahierne
+Catalans|Catalans|Catalanes|Catalanerne
+Eretnids|Eretnides|Erétnidas|Eretniderne
+Wallachia|Valachie|Valaquia|Valakiet
+Dobruja|Dobroudja|Dobruya|Dobrudsja
+Moldavia|Moldavie|Moldavia|Moldavien
+Serbian Empire|Empire serbe|Imperio serbio|Det serbiske kejserrige
+Famagusta (Genoa)|Famagouste (Gênes)|Famagusta (Génova)|Famagusta (Genova)
+Friuli|Frioul|Friul|Friuli
+Venetian Albania|Albanie vénitienne|Albania veneciana|Det venetianske Albanien
+Crimean Khanate|Khanat de Crimée|Kanato de Crimea|Krimkhanatet
+Venetian Cyprus|Chypre vénitienne|Chipre veneciano|Det venetianske Cypern
+Swiss Confederation|Confédération suisse|Confederación Suiza|Det schweiziske edsforbund
+Habsburg lands|Terres des Habsbourg|Tierras de los Habsburgo|Habsburgernes lande
+Tuscany|Toscane|Toscana|Toscana
+Sardinia-Piedmont|Piémont-Sardaigne|Piamonte-Cerdeña|Sardinien-Piemonte
+Seat of the doge|Siège du doge|Sede del dux|Dogens sæde
+Seat of the doge, first in Heraclea and Malamocco and from about 811 on the Rialto. About 133,000 people lived here in 1338 and 190,000 in the 15th century.|Siège du doge, d’abord à Héraclée et Malamocco, puis au Rialto dès 811 environ. Environ 133 000 personnes y vivaient en 1338, 190 000 au XVe siècle.|Sede del dux, primero en Heraclea y Malamocco y desde cerca de 811 en Rialto. Aquí vivían unas 133 000 personas en 1338 y 190 000 en el siglo XV.|Dogens sæde, først i Heraclea og Malamocco og fra ca. 811 på Rialto. Omkring 133.000 mennesker boede her i 1338 og 190.000 i 15. årh.
+Town under Venetian rule|Ville sous domination vénitienne|Ciudad bajo dominio veneciano|By under venetiansk styre
+Taken from the Carrara family in November 1405. Its university, founded in 1222, became that of the Republic.|Prise à la famille Carrara en novembre 1405. Son université, fondée en 1222, devint celle de la République.|Tomada a la familia Carrara en noviembre de 1405. Su universidad, fundada en 1222, pasó a ser la de la República.|Taget fra familien Carrara i november 1405. Byens universitet, grundlagt i 1222, blev Republikkens.
+Went over to Venice in 1426 and was sacked by the French in 1512 for returning to it.|Elle passa à Venise en 1426 et fut saccagée par les Français en 1512 pour y être revenue.|Se pasó a Venecia en 1426 y fue saqueada por los franceses en 1512 por volver a ella.|Gik over til Venedig i 1426 og blev plyndret af franskmændene i 1512 for at vende tilbage til den.
+Surrendered in June 1420. The secular state of the patriarchs of Aquileia ended with it.|Elle se rendit en juin 1420. Ce fut la fin de l’État séculier des patriarches d’Aquilée.|Se rindió en junio de 1420. Con ello acabó el Estado secular de los patriarcas de Aquilea.|Overgav sig i juni 1420. Dermed endte patriarkerne af Aquileias verdslige stat.
+Chief town of Dalmatia. It rose against Venice several times; the crusaders took it for the doge in 1202, and a siege ended in 1346.|Chef-lieu de la Dalmatie. Elle se souleva plusieurs fois contre Venise ; les croisés la prirent pour le doge en 1202, et un siège s’acheva en 1346.|Capital de Dalmacia. Se alzó varias veces contra Venecia; los cruzados la tomaron para el dux en 1202, y un asedio acabó en 1346.|Dalmatiens hovedby. Den rejste sig flere gange mod Venedig; korsfarerne tog den for dogen i 1202, og en belejring endte i 1346.
+Venetian fortress and harbour|Forteresse et port vénitiens|Fortaleza y puerto venecianos|Venetiansk fæstning og havn
+Bought with the rights to Dalmatia from Ladislaus of Naples on 9 July 1409 for 100,000 ducats. Seat of the governor of Dalmatia.|Achetée avec les droits sur la Dalmatie à Ladislas de Naples le 9 juillet 1409 pour 100 000 ducats. Siège du gouverneur de Dalmatie.|Comprada con los derechos sobre Dalmacia a Ladislao de Nápoles el 9 de julio de 1409 por 100 000 ducados. Sede del gobernador de Dalmacia.|Købt med rettighederne til Dalmatien af Ladislaus af Napoli den 9. juli 1409 for 100.000 dukater. Sæde for Dalmatiens guvernør.
+Ragusa|Raguse|Ragusa|Ragusa
+Under Venetian counts until 1358, then a republic of its own and a rival in trade.|Sous des comtes vénitiens jusqu’en 1358, puis république indépendante et rivale commerciale.|Bajo condes venecianos hasta 1358, después república propia y rival en el comercio.|Under venetianske grever indtil 1358, derefter egen republik og rival i handelen.
+Venice took the town in on 25 July 1420, after refusing its offer four times. It kept its own statute.|Venise accueillit la ville le 25 juillet 1420, après avoir refusé son offre quatre fois. Elle garda son propre statut.|Venecia aceptó la ciudad el 25 de julio de 1420, tras rechazar su oferta cuatro veces. Conservó su propio estatuto.|Venedig optog byen den 25. juli 1420 efter at have afslået dens tilbud fire gange. Den beholdt sine egne love.
+Scutari|Scutari|Escútari|Scutari
+Ceded by George II Balša in 1396. Antonio Loredan held it in the siege of 1474; the peace of 1479 gave it to the Ottomans.|Cédée par Georges II Balša en 1396. Antonio Loredan la tint lors du siège de 1474 ; la paix de 1479 la donna aux Ottomans.|Cedida por Jorge II Balša en 1396. Antonio Loredan la defendió en el asedio de 1474; la paz de 1479 la dio a los otomanos.|Afstået af Georg 2. Balša i 1396. Antonio Loredan holdt den under belejringen i 1474; freden i 1479 gav den til osmannerne.
+Corfu|Corfou|Corfú|Korfu
+Naval base at the mouth of the Adriatic, occupied in 1386 and bought in 1401. It withstood Turkish sieges in 1537 and 1716.|Base navale à l’entrée de l’Adriatique, occupée en 1386 et achetée en 1401. Elle résista aux sièges turcs de 1537 et 1716.|Base naval en la boca del Adriático, ocupada en 1386 y comprada en 1401. Resistió los asedios turcos de 1537 y 1716.|Flådebase ved Adriaterhavets munding, besat i 1386 og købt i 1401. Den modstod tyrkiske belejringer i 1537 og 1716.
+Modon|Modon|Modona|Modon
+With Coron one of the “chief eyes of the Republic”, a stop of all galleys to the Levant. The Ottomans stormed it on 9 August 1500.|Avec Coron l’un des « yeux principaux de la République », escale de toutes les galères du Levant. Les Ottomans la prirent d’assaut le 9 août 1500.|Con Corona, uno de los «ojos principales de la República», escala de todas las galeras a Levante. Los otomanos la asaltaron el 9 de agosto de 1500.|Sammen med Coron et af „Republikkens vigtigste øjne“, anløb for alle galejer til Levanten. Osmannerne stormede den 9. august 1500.
+Nauplia|Nauplie|Nauplia|Nauplia
+Bought in 1388 from Maria of Enghien, ceded to the Ottomans in 1540.|Achetée en 1388 à Marie d’Enghien, cédée aux Ottomans en 1540.|Comprada en 1388 a María de Enghien, cedida a los otomanos en 1540.|Købt i 1388 af Maria af Enghien, afstået til osmannerne i 1540.
+Retaken in 1686 and capital of the Morea. Morosini died here on 6 January 1694. Lost again in 1715.|Reprise en 1686, capitale de la Morée. Morosini y mourut le 6 janvier 1694. Reperdue en 1715.|Recuperada en 1686 y capital de Morea. Morosini murió aquí el 6 de enero de 1694. Perdida de nuevo en 1715.|Generobret i 1686 og hovedstad i Morea. Morosini døde her den 6. januar 1694. Tabt igen i 1715.
+Negroponte|Nègrepont|Negroponte|Negroponte
+Main base in the Aegean. Venice shared the island with Lombard lords until 1390. Mehmed II took it in July 1470.|Base principale en mer Égée. Venise partagea l’île avec des seigneurs lombards jusqu’en 1390. Mehmed II la prit en juillet 1470.|Base principal en el Egeo. Venecia compartió la isla con señores lombardos hasta 1390. Mehmed II la tomó en julio de 1470.|Hovedbase i Ægæerhavet. Venedig delte øen med lombardiske herrer indtil 1390. Mehmed 2. tog den i juli 1470.
+Candia|Candie|Candía|Candia
+Heraklion|Héraklion|Heraclión|Iraklion
+Capital of Crete. After a siege of more than twenty years Morosini surrendered it on 6 September 1669.|Capitale de la Crète. Après un siège de plus de vingt ans, Morosini la rendit le 6 septembre 1669.|Capital de Creta. Tras un asedio de más de veinte años, Morosini la entregó el 6 de septiembre de 1669.|Kretas hovedstad. Efter over tyve års belejring overgav Morosini den den 6. september 1669.
+Surrendered on 1 August 1571. The Turks killed its commander Marcantonio Bragadin on 17 August.|Rendue le 1er août 1571. Les Turcs tuèrent son commandant Marcantonio Bragadin le 17 août.|Se rindió el 1 de agosto de 1571. Los turcos mataron a su comandante Marcantonio Bragadin el 17 de agosto.|Overgivet den 1. august 1571. Tyrkerne dræbte kommandanten Marcantonio Bragadin den 17. august.
+Nicosia|Nicosie|Nicosia|Nicosia
+Quarter of Venetian merchants|Quartier de marchands vénitiens|Barrio de mercaderes venecianos|Venetianske købmænds kvarter
+Quarter of the Venetians on the Golden Horn. On 12 March 1171 the emperor had them arrested in the whole empire.|Quartier des Vénitiens sur la Corne d’Or. Le 12 mars 1171, l’empereur les fit arrêter dans tout l’empire.|Barrio de los venecianos en el Cuerno de Oro. El 12 de marzo de 1171 el emperador los hizo detener en todo el imperio.|Venetianernes kvarter ved Det Gyldne Horn. Den 12. marts 1171 lod kejseren dem arrestere i hele riget.
+Three eighths of the city belonged to Venice under a podestà until the Byzantines returned in 1261.|Trois huitièmes de la ville appartinrent à Venise sous un podestat jusqu’au retour des Byzantins en 1261.|Tres octavos de la ciudad fueron de Venecia bajo un podestà hasta que volvieron los bizantinos en 1261.|Tre ottendedele af byen tilhørte Venedig under en podestà, til byzantinerne vendte tilbage i 1261.
+Seat of the bailo, head of the Venetians in the city and envoy to the emperor and later the sultan.|Siège du baile, chef des Vénitiens de la ville et envoyé auprès de l’empereur, puis du sultan.|Sede del bailo, jefe de los venecianos de la ciudad y enviado ante el emperador y después ante el sultán.|Sæde for bailoen, venetianernes leder i byen og udsending til kejseren og senere sultanen.
+Handed over by the Byzantines in 1423, lost to Murad II in 1430.|Cédée par les Byzantins en 1423, perdue face à Murad II en 1430.|Entregada por los bizantinos en 1423, perdida ante Murad II en 1430.|Overdraget af byzantinerne i 1423, tabt til Murad 2. i 1430.
+The treaty of 1123 promised Venice a street, a church and its own court in every town of the kingdom of Jerusalem.|Le traité de 1123 promit à Venise une rue, une église et son propre tribunal dans chaque ville du royaume de Jérusalem.|El tratado de 1123 prometió a Venecia una calle, una iglesia y tribunal propio en cada ciudad del reino de Jerusalén.|Traktaten af 1123 lovede Venedig en gade, en kirke og egen domstol i hver by i kongeriget Jerusalem.
+Port of the galleys of Beirut, where the spices of Damascus were loaded.|Port des galères de Beyrouth, où l’on chargeait les épices de Damas.|Puerto de las galeras de Beirut, donde se cargaban las especias de Damasco.|Havn for Beirutgalejerne, hvor krydderierne fra Damaskus blev lastet.
+Heraclea|Héraclée|Heraclea|Heraclea
+First seat of the doges.|Premier siège des doges.|Primera sede de los dux.|Dogernes første sæde.
+Second seat of the doges, on the shore of the lagoon.|Deuxième siège des doges, au bord de la lagune.|Segunda sede de los dux, a orillas de la laguna.|Dogernes andet sæde ved lagunens bred.
+The Genoese took the town in August 1379. Pisani and Zeno starved them out, and they gave up on 24 June 1380.|Les Génois prirent la ville en août 1379. Pisani et Zeno les affamèrent, et ils se rendirent le 24 juin 1380.|Los genoveses tomaron la ciudad en agosto de 1379. Pisani y Zeno los rindieron por hambre el 24 de junio de 1380.|Genoveserne tog byen i august 1379. Pisani og Zeno udsultede dem, og de gav op den 24. juni 1380.
+Fortress town in the shape of a star against Turks and Austrians. The first stone was laid on 7 October 1593.|Ville forteresse en étoile contre Turcs et Autrichiens. La première pierre fut posée le 7 octobre 1593.|Ciudad fortaleza en forma de estrella contra turcos y austriacos. La primera piedra se puso el 7 de octubre de 1593.|Stjerneformet fæstningsby mod tyrkere og østrigere. Grundstenen blev lagt den 7. oktober 1593.
+Given to Catherine Cornaro in 1489 when she gave up the crown of Cyprus.|Donnée à Catherine Cornaro en 1489 quand elle renonça à la couronne de Chypre.|Dada a Catalina Cornaro en 1489 cuando renunció a la corona de Chipre.|Givet til Caterina Cornaro i 1489, da hun opgav Cyperns krone.
+Santa Maura|Sainte-Maure|Santa Maura|Santa Maura
+Lefkada|Leucade|Léucade|Lefkada
+Taken by Francesco Morosini on 6 August 1684.|Prise par Francesco Morosini le 6 août 1684.|Tomada por Francesco Morosini el 6 de agosto de 1684.|Taget af Francesco Morosini den 6. august 1684.
+Zakynthos|Zakynthos|Zacinto|Zakynthos
+Nafpaktos|Naupacte|Naupacto|Nafpaktos
+Coron|Coron|Corona|Coron
+Cerigo|Cérigo|Cerigo|Cerigo
+Kythira|Cythère|Citera|Kythera
+Canea|La Canée|La Canea|Canea
+Chania|La Canée|La Canea|Chania
+Rettimo|Réthymnon|Rétino|Rettimo
+Rethymno|Réthymnon|Rétino|Rethymno
+Suda|Souda|Suda|Suda
+Souda|Souda|Suda|Souda
+A third of the town went to Venice for its help in the siege of 1124.|Un tiers de la ville revint à Venise pour son aide au siège de 1124.|Un tercio de la ciudad fue para Venecia por su ayuda en el asedio de 1124.|En tredjedel af byen gik til Venedig for hjælpen under belejringen i 1124.
+Laiazzo|Laïas|Laiazzo|Laiazzo
+Mantua|Mantoue|Mantua|Mantova
+Nest of the Uskoks, pirates in Austrian pay who raided Venetian and Turkish ships until 1617.|Nid des Uscoques, pirates à la solde de l’Autriche qui pillèrent navires vénitiens et turcs jusqu’en 1617.|Nido de los uscoques, piratas a sueldo de Austria que asaltaron barcos venecianos y turcos hasta 1617.|Rede for uskokkerne, sørøvere i østrigsk sold, der plyndrede venetianske og tyrkiske skibe indtil 1617.
+Venetian from 1339 to 1380.|Vénitien de 1339 à 1380.|Veneciano de 1339 a 1380.|Venetiansk fra 1339 til 1380.
+Venetian from 1388 to 1797.|Vénitien de 1388 à 1797.|Veneciano de 1388 a 1797.|Venetiansk fra 1388 til 1797.
+Venetian from 1405 to 1508.|Vénitien de 1405 à 1508.|Veneciano de 1405 a 1508.|Venetiansk fra 1405 til 1508.
+Venetian from 1517 to 1797.|Vénitien de 1517 à 1797.|Veneciano de 1517 a 1797.|Venetiansk fra 1517 til 1797.
+Venetian from 1428 to 1508.|Vénitien de 1428 à 1508.|Veneciano de 1428 a 1508.|Venetiansk fra 1428 til 1508.
+Venetian from 1331 to 1797.|Vénitien de 1331 à 1797.|Veneciano de 1331 a 1797.|Venetiansk fra 1331 til 1797.
+Venetian from 1000 to 1018.|Vénitien de 1000 à 1018.|Veneciano de 1000 a 1018.|Venetiansk fra 1000 til 1018.
+Venetian from 1115 to 1179.|Vénitien de 1115 à 1179.|Veneciano de 1115 a 1179.|Venetiansk fra 1115 til 1179.
+Venetian from 1420 to 1797.|Vénitien de 1420 à 1797.|Veneciano de 1420 a 1797.|Venetiansk fra 1420 til 1797.
+Venetian from 1392 to 1501.|Vénitien de 1392 à 1501.|Veneciano de 1392 a 1501.|Venetiansk fra 1392 til 1501.
+Venetian from 1206 to 1214.|Vénitien de 1206 à 1214.|Veneciano de 1206 a 1214.|Venetiansk fra 1206 til 1214.
+Venetian from 1686 to 1715.|Vénitien de 1686 à 1715.|Veneciano de 1686 a 1715.|Venetiansk fra 1686 til 1715.
+Venetian from 1489 to 1570.|Vénitien de 1489 à 1570.|Veneciano de 1489 a 1570.|Venetiansk fra 1489 til 1570.
+Venetian from 697 to 1797.|Vénitien de 697 à 1797.|Veneciano de 697 a 1797.|Venetiansk fra 697 til 1797.
+Venetian from 1291 to 1797.|Vénitien de 1291 à 1797.|Veneciano de 1291 a 1797.|Venetiansk fra 1291 til 1797.
+Venetian from 1404 to 1797.|Vénitien de 1404 à 1797.|Veneciano de 1404 a 1797.|Venetiansk fra 1404 til 1797.
+Venetian from 1449 to 1797.|Vénitien de 1449 à 1797.|Veneciano de 1449 a 1797.|Venetiansk fra 1449 til 1797.
+Venetian from 1441 to 1508.|Vénitien de 1441 à 1508.|Veneciano de 1441 a 1508.|Venetiansk fra 1441 til 1508.
+Venetian from 1484 to 1797.|Vénitien de 1484 à 1797.|Veneciano de 1484 a 1797.|Venetiansk fra 1484 til 1797.
+Venetian from 1279 to 1797.|Vénitien de 1279 à 1797.|Veneciano de 1279 a 1797.|Venetiansk fra 1279 til 1797.
+Venetian from 1267 to 1797.|Vénitien de 1267 à 1797.|Veneciano de 1267 a 1797.|Venetiansk fra 1267 til 1797.
+Venetian from 1412 to 1797.|Vénitien de 1412 à 1797.|Veneciano de 1412 a 1797.|Venetiansk fra 1412 til 1797.
+Venetian from 1648 to 1797.|Vénitien de 1648 à 1797.|Veneciano de 1648 a 1797.|Venetiansk fra 1648 til 1797.
+Venetian from 1688 to 1797.|Vénitien de 1688 à 1797.|Veneciano de 1688 a 1797.|Venetiansk fra 1688 til 1797.
+Venetian from 1278 to 1357.|Vénitien de 1278 à 1357.|Veneciano de 1278 a 1357.|Venetiansk fra 1278 til 1357.
+Venetian from 1386 to 1797.|Vénitien de 1386 à 1797.|Veneciano de 1386 a 1797.|Venetiansk fra 1386 til 1797.
+Venetian from 1401 to 1797.|Vénitien de 1401 à 1797.|Veneciano de 1401 a 1797.|Venetiansk fra 1401 til 1797.
+Venetian from 1500 to 1797.|Vénitien de 1500 à 1797.|Veneciano de 1500 a 1797.|Venetiansk fra 1500 til 1797.
+Venetian from 1407 to 1499.|Vénitien de 1407 à 1499.|Veneciano de 1407 a 1499.|Venetiansk fra 1407 til 1499.
+Venetian from 1207 to 1500.|Vénitien de 1207 à 1500.|Veneciano de 1207 a 1500.|Venetiansk fra 1207 til 1500.
+Venetian from 1685 to 1715.|Vénitien de 1685 à 1715.|Veneciano de 1685 a 1715.|Venetiansk fra 1685 til 1715.
+Venetian from 1463 to 1540.|Vénitien de 1463 à 1540.|Veneciano de 1463 a 1540.|Venetiansk fra 1463 til 1540.
+Venetian from 1690 to 1715.|Vénitien de 1690 à 1715.|Veneciano de 1690 a 1715.|Venetiansk fra 1690 til 1715.
+Venetian from 1363 to 1797.|Vénitien de 1363 à 1797.|Veneciano de 1363 a 1797.|Venetiansk fra 1363 til 1797.
+Venetian from 1390 to 1715.|Vénitien de 1390 à 1715.|Veneciano de 1390 a 1715.|Venetiansk fra 1390 til 1715.
+Venetian from 1207 to 1566.|Vénitien de 1207 à 1566.|Veneciano de 1207 a 1566.|Venetiansk fra 1207 til 1566.
+Venetian from 1252 to 1645.|Vénitien de 1252 à 1645.|Veneciano de 1252 a 1645.|Venetiansk fra 1252 til 1645.
+Venetian from 1211 to 1646.|Vénitien de 1211 à 1646.|Veneciano de 1211 a 1646.|Venetiansk fra 1211 til 1646.
+Venetian from 1573 to 1715.|Vénitien de 1573 à 1715.|Veneciano de 1573 a 1715.|Venetiansk fra 1573 til 1715.
+Venetian from 1579 to 1715.|Vénitien de 1579 à 1715.|Veneciano de 1579 a 1715.|Venetiansk fra 1579 til 1715.
+Venetian from 1261 to 1347.|Vénitien de 1261 à 1347.|Veneciano de 1261 a 1347.|Venetiansk fra 1261 til 1347.

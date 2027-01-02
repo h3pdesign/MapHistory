@@ -1,0 +1,37 @@
+# French, Spanish and Danish for public/campaigns/norse.json: English|French|Spanish|Danish.
+Settlers of Iceland|Colons de l’Islande|Colonos de Islandia|Islands nybyggere
+Greenlanders|Groenlandais|Groenlandeses|Grønlændere
+Merchants and envoys from Norway|Marchands et envoyés de Norvège|Mercaderes y enviados de Noruega|Købmænd og udsendinge fra Norge
+Rides to the Althing|Chevauchées vers l’Althing|Cabalgadas al Althing|Ridt til Altinget
+Voyages and rides|Voyages et chevauchées|Viajes y cabalgadas|Rejser og ridt
+870–930 The settlers come to Iceland|870–930 Les colons arrivent en Islande|870–930 Los colonos llegan a Islandia|870–930 Nybyggerne kommer til Island
+Skalla-Grímur to Borg|Skalla-Grímur vers Borg|Skalla-Grímur a Borg|Skalla-Grímur til Borg
+Auður by way of the isles|Auður par les îles|Auður por las islas|Auður over øerne
+Helgi the Lean to Eyjafjörður|Helgi le Maigre vers l’Eyjafjörður|Helgi el Flaco a Eyjafjörður|Helge Magre til Eyjafjörður
+Ingimundur to the north|Ingimundur vers le nord|Ingimundur al norte|Ingimundur mod nord
+Þórólfur to Þórsnes|Þórólfur vers Þórsnes|Þórólfur a Þórsnes|Þórólfur til Þórsnes
+Örlygur from the Hebrides|Örlygur des Hébrides|Örlygur desde las Hébridas|Örlygur fra Hebriderne
+930–1262 Rides to the Althing|930–1262 Chevauchées vers l’Althing|930–1262 Cabalgadas al Althing|930–1262 Ridt til Altinget
+From the north over Kjölur|Du nord par le Kjölur|Del norte por Kjölur|Fra nord over Kjölur
+every June|chaque année en juin|cada junio|hver juni
+From the west|De l’ouest|Del oeste|Fra vest
+From the south|Du sud|Del sur|Fra syd
+From the east|De l’est|Del este|Fra øst
+985–1350 Life between the settlements|985–1350 La vie entre les établissements|985–1350 Vida entre los asentamientos|985–1350 Livet mellem bygderne
+The settlers’ fleet|La flotte des colons|La flota de los colonos|Nybyggernes flåde
+Between the settlements|Entre les établissements|Entre los asentamientos|Mellem bygderne
+Hunting in Norðursetur|Chasse au Norðrsetur|Caza en Norðursetur|Jagt i Nordrsetur
+every summer|chaque été|cada verano|hver sommer
+Timber from Markland|Bois du Markland|Madera de Markland|Tømmer fra Markland
+1000–1410 Trade with Norway|1000–1410 Commerce avec la Norvège|1000–1410 Comercio con Noruega|1000–1410 Handel med Norge
+Nidaros to Gásir|De Nidaros à Gásir|De Nidaros a Gásir|Nidaros til Gásir
+Bergen to southern Iceland|De Bergen au sud de l’Islande|De Bergen al sur de Islandia|Bergen til det sydlige Island
+Bergen straight to Greenland|De Bergen droit vers le Groenland|De Bergen directo a Groenlandia|Bergen direkte til Grønland
+Walrus ivory to Bergen|Ivoire de morse vers Bergen|Marfil de morsa a Bergen|Hvalrostand til Bergen
+1347–1410 The last voyages|1347–1410 Les derniers voyages|1347–1410 Los últimos viajes|1347–1410 De sidste rejser
+Driven off from Markland|Dérivés depuis le Markland|A la deriva desde Markland|Drevet bort fra Markland
+The wedding guests go home|Les invités de la noce rentrent|Los invitados de la boda vuelven a casa|Bryllupsgæsterne sejler hjem
+Driven|Repoussés|Rechazados|Drevet bort
+From Kjölur|Depuis le Kjölur|Desde Kjölur|Fra Kjölur
+Wedding|Invités de la noce|Invitados de boda|Bryllupsgæster
+Walrus|Ivoire de morse|Marfil de morsa|Hvalrostand

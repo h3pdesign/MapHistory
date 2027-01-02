@@ -1,0 +1,55 @@
+# French, Spanish and Danish for public/campaigns/northern.json: English|French|Spanish|Danish.
+Saxony and Poland|Saxe et Pologne|Sajonia y Polonia|Sachsen og Polen
+Cossacks and Ottomans|Cosaques et Ottomans|Cosacos y otomanos|Kosakker og osmannere
+Denmark 1700|Danemark 1700|Dinamarca 1700|Danmark 1700
+Charles XII|Charles XII|Carlos XII|Karl XII
+Riga and Narva 1700|Riga et Narva 1700|Riga y Narva 1700|Riga og Narva 1700
+Saxon army|Armée saxonne|Ejército sajón|Sachsisk hær
+Peter I and de Croÿ|Pierre Ier et de Croÿ|Pedro I y de Croÿ|Peter I og de Croÿ
+Riga and Courland 1701|Riga et Courlande 1701|Riga y Curlandia 1701|Riga og Kurland 1701
+Raid on Archangel|Raid sur Arkhangelsk|Incursión a Arcángel|Togt mod Arkhangelsk
+Ingria and Livonia 1701–04|Ingrie et Livonie 1701–04|Ingria y Livonia 1701–04|Ingermanland og Livland 1701–04
+Sheremetev|Cheremetiev|Sheremétev|Sjeremetev
+Peter I and Sheremetev|Pierre Ier et Cheremetiev|Pedro I y Sheremétev|Peter I og Sjeremetev
+Poland 1702–04|Pologne 1702–04|Polonia 1702–04|Polen 1702–04
+Augustus II|Auguste II|Augusto II|August II
+Grodno to Saxony 1705–06|De Grodno à la Saxe 1705–06|De Grodno a Sajonia 1705–06|Grodno til Sachsen 1705–06
+Peter I and Ogilvy|Pierre Ier et Ogilvy|Pedro I y Ogilvy|Peter I og Ogilvy
+Augustus II and Menshikov|Auguste II et Menchikov|Augusto II y Ménshikov|August II og Mensjikov
+Peter I|Pierre Ier|Pedro I|Peter I
+Menshikov|Menchikov|Ménshikov|Mensjikov
+Zaporozhian Cossacks|Cosaques zaporogues|Cosacos de Zaporiyia|Zaporogkosakker
+Charles XII and Mazepa|Charles XII et Mazepa|Carlos XII y Mazepa|Karl XII og Mazepa
+Scania 1709–10|Scanie 1709–10|Escania 1709–10|Skåne 1709–10
+Danish landing|Débarquement danois|Desembarco danés|Dansk landgang
+Reventlow and Rantzau|Reventlow et Rantzau|Reventlow y Rantzau|Reventlow og Rantzau
+Baltic fortresses 1709–10|Forteresses de la Baltique 1709–10|Fortalezas del Báltico 1709–10|Østersøens fæstninger 1709–10
+Apraksin|Apraxine|Apraksin|Apraksin
+Siege corps|Corps de siège|Cuerpo de asedio|Belejringskorps
+Pruth 1711|Prut 1711|Prut 1711|Prut 1711
+Ottoman army|Armée ottomane|Ejército otomano|Osmannisk hær
+Stenbock in Germany 1711–13|Stenbock en Allemagne 1711–13|Stenbock en Alemania 1711–13|Stenbock i Tyskland 1711–13
+Saxons and Russians|Saxons et Russes|Sajones y rusos|Sachsere og russere
+Frederick IV|Frédéric IV|Federico IV|Frederik IV
+Peter I and allies|Pierre Ier et alliés|Pedro I y aliados|Peter I og allierede
+Finland 1713–14|Finlande 1713–14|Finlandia 1713–14|Finland 1713–14
+Apraksin’s galleys|Galères d’Apraxine|Galeras de Apraksin|Apraksins galejer
+Apraksin and Peter I|Apraxine et Pierre Ier|Apraksin y Pedro I|Apraksin og Peter I
+Golitsyn|Golitsyne|Golitsyn|Golitsyn
+Galley fleet|Flotte de galères|Flota de galeras|Galejflåde
+Charles XII rides home|Charles XII rentre à cheval|Carlos XII cabalga a casa|Karl XII rider hjem
+Prussians and Saxons|Prussiens et Saxons|Prusianos y sajones|Preussere og sachsere
+Allied landing|Débarquement allié|Desembarco aliado|De allieredes landgang
+Charles XII escapes|Charles XII s’échappe|Carlos XII escapa|Karl XII undslipper
+Norway 1716–18|Norvège 1716–18|Noruega 1716–18|Norge 1716–18
+Armfelt’s death march|Marche de la mort d’Armfelt|Marcha de la muerte de Armfelt|Armfelts dødsmarch
+Raids on Sweden 1719–21|Raids sur la Suède 1719–21|Incursiones en Suecia 1719–21|Togter mod Sverige 1719–21
+Raid from Vasa|Raid depuis Vaasa|Incursión desde Vaasa|Togt fra Vasa
+Wessel by way of Marstrand|Wessel par Marstrand|Wessel por Marstrand|Wessel over Marstrand
+Wessel joins the fleet|Wessel rejoint la flotte|Wessel se une a la flota|Wessel slutter sig til flåden
+Wessel at Fehmarn and Kiel|Wessel à Fehmarn et Kiel|Wessel en Fehmarn y Kiel|Wessel ved Femern og Kiel
+Gothenburg and Strömstad|Göteborg et Strömstad|Gotemburgo y Strömstad|Göteborg og Strömstad
+News of the king’s death|Nouvelle de la mort du roi|Noticia de la muerte del rey|Nyheden om kongens død
+Attacks on Gothenburg|Attaques de Göteborg|Ataques a Gotemburgo|Angreb på Göteborg
+Tordenskiold’s last journey|Dernier voyage de Tordenskiold|Último viaje de Tordenskiold|Tordenskjolds sidste rejse
+News|La nouvelle|La noticia|Nyheden

@@ -1,0 +1,61 @@
+# French, Spanish and Danish for public/campaigns/gothicwar.json: English|French|Spanish|Danish.
+Army of Justinian|Armée de Justinien|Ejército de Justiniano|Justinians hær
+Ostrogoths|Ostrogoths|Ostrogodos|Østgotere
+Franks and Alamanni|Francs et Alamans|Francos y alamanes|Frankere og alemannere
+From Sicily to Rome 535–536|De la Sicile à Rome 535–536|De Sicilia a Roma 535–536|Fra Sicilien til Rom 535–536
+Belisarius lands in Sicily|Bélisaire débarque en Sicile|Belisario desembarca en Sicilia|Belisar går i land på Sicilien
+Belisarius to Rome|Bélisaire vers Rome|Belisario a Roma|Belisar til Rom
+Mundus takes Salona|Mundus prend Salone|Mundo toma Salona|Mundus indtager Salona
+Constantian recovers Salona|Constantien reprend Salone|Constanciano recupera Salona|Constantianus generobrer Salona
+Witigis goes to Ravenna|Vitigès va à Ravenne|Vitiges va a Rávena|Vitiges drager til Ravenna
+Siege of Rome 537–538|Siège de Rome 537–538|Asedio de Roma 537–538|Belejringen af Rom 537–538
+Witigis marches on Rome|Vitigès marche sur Rome|Vitiges marcha sobre Roma|Vitiges marcherer mod Rom
+Witigis retreats|Vitigès se retire|Vitiges se retira|Vitiges trækker sig tilbage
+John rides to Rimini|Jean chevauche vers Rimini|Juan cabalga a Rímini|Johannes rider til Rimini
+Reinforcements by sea|Renforts par mer|Refuerzos por mar|Forstærkninger over havet
+To Milan and Ravenna 538–540|Vers Milan et Ravenne 538–540|A Milán y Rávena 538–540|Til Milano og Ravenna 538–540
+Belisarius to Ravenna|Bélisaire vers Ravenne|Belisario a Rávena|Belisar til Ravenna
+Mundilas sails to Genoa|Mundilas fait voile vers Gênes|Mundilas navega a Génova|Mundilas sejler til Genova
+Mundilas to Milan|Mundilas vers Milan|Mundilas a Milán|Mundilas til Milano
+Uraias besieges Milan|Uraias assiège Milan|Uraias asedia Milán|Uraias belejrer Milano
+Theudebert crosses the Po|Théodebert passe le Pô|Teodeberto cruza el Po|Theudebert krydser Po
+Siege of Fiesole|Siège de Fiesole|Asedio de Fiesole|Belejring af Fiesole
+Totila’s victories 541–543|Victoires de Totila 541–543|Victorias de Totila 541–543|Totilas sejre 541–543
+Totila wins back the south|Totila reconquiert le sud|Totila recupera el sur|Totila genvinder syden
+Failed attack on Verona|Attaque manquée sur Vérone|Ataque fallido a Verona|Mislykket angreb på Verona
+Retreat to Faenza|Retraite vers Faenza|Retirada a Faenza|Tilbagetog til Faenza
+Fight for Rome 544–547|Lutte pour Rome 544–547|Lucha por Roma 544–547|Kampen om Rom 544–547
+Belisarius returns to Italy|Bélisaire revient en Italie|Belisario vuelve a Italia|Belisar vender tilbage til Italien
+Belisarius to Porto|Bélisaire vers Porto|Belisario a Porto|Belisar til Porto
+John clears the south|Jean nettoie le sud|Juan despeja el sur|Johannes rydder syden
+Totila closes in on Rome|Totila encercle Rome|Totila cerca Roma|Totila indeslutter Rom
+Totila drives John back|Totila repousse Jean|Totila rechaza a Juan|Totila driver Johannes tilbage
+Belisarius enters Rome again|Bélisaire rentre dans Rome|Belisario entra de nuevo en Roma|Belisar går igen ind i Rom
+Totila takes Rome and the islands 549–551|Totila prend Rome et les îles 549–551|Totila toma Roma y las islas 549–551|Totila tager Rom og øerne 549–551
+Totila crosses to Sicily|Totila passe en Sicile|Totila cruza a Sicilia|Totila sætter over til Sicilien
+Gothic fleet raids Corfu|La flotte gothe ravage Corfou|La flota goda saquea Corfú|Gotisk flåde hærger Korfu
+Goths land on Corsica and Sardinia|Les Goths débarquent en Corse et en Sardaigne|Los godos desembarcan en Córcega y Cerdeña|Goterne går i land på Korsika og Sardinien
+Goths sail to Sena Gallica|Les Goths font voile vers Sena Gallica|Los godos navegan a Sena Gallica|Goterne sejler til Sena Gallica
+John sails from Salona|Jean appareille de Salone|Juan zarpa de Salona|Johannes sejler fra Salona
+Germanus gathers an army|Germanus rassemble une armée|Germano reúne un ejército|Germanus samler en hær
+Belisarius tries to save Rossano|Bélisaire tente de sauver Rossano|Belisario intenta salvar Rossano|Belisar forsøger at redde Rossano
+Narses defeats the Goths 552|Narsès bat les Goths 552|Narsés derrota a los godos 552|Narses slår goterne 552
+Narses to Taginae and Vesuvius|Narsès vers Taginae et le Vésuve|Narsés a Tagina y el Vesubio|Narses til Taginae og Vesuv
+Totila to Taginae|Totila vers Taginae|Totila a Tagina|Totila til Taginae
+Teia’s last march|Dernière marche de Teias|Última marcha de Teya|Tejas sidste march
+Narses in Tuscany|Narsès en Toscane|Narsés en Toscana|Narses i Toscana
+Franks and Alamanni 553–555|Francs et Alamans 553–555|Francos y alamanes 553–555|Frankere og alemannere 553–555
+Butilin and Leuthari|Butilin et Leuthari|Butilino y Leutaris|Butilin og Leuthari
+Butilin to the Strait|Butilin vers le détroit|Butilino al estrecho|Butilin til strædet
+Leuthari to Otranto|Leuthari vers Otrante|Leutaris a Otranto|Leuthari til Otranto
+Leuthari’s retreat|Retraite de Leuthari|Retirada de Leutaris|Leutharis tilbagetog
+Narses to the Volturno|Narsès vers le Volturno|Narsés al Volturno|Narses til Volturno
+Siege of Compsa|Siège de Compsa|Asedio de Compsa|Belejring af Compsa
+Belisarius|Bélisaire|Belisario|Belisar
+Butilin|Butilin|Butilino|Butilin
+Failed attack|Attaque manquée|Ataque fallido|Mislykket angreb
+Gothic fleet|Flotte gothique|Flota goda|Gotisk flåde
+John|Jean|Juan|Johannes
+Narses|Narsès|Narsés|Narses
+Theudebert|Théodebert|Teodeberto|Theudebert
+Witigis|Vitigès|Vitiges|Vitiges

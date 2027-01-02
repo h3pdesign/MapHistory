@@ -1,0 +1,123 @@
+# French, Spanish and Danish for public/campaigns/aviation.json: English|French|Spanish|Danish.
+Pioneers and races|Pionniers et courses|Pioneros y carreras|Pionerer og væddeløb
+British lines|Lignes britanniques|Líneas británicas|Britiske ruter
+French lines|Lignes françaises|Líneas francesas|Franske ruter
+German lines|Lignes allemandes|Líneas alemanas|Tyske ruter
+Dutch and Belgian lines|Lignes néerlandaises et belges|Líneas neerlandesas y belgas|Nederlandske og belgiske ruter
+Italian lines|Lignes italiennes|Líneas italianas|Italienske ruter
+American lines|Lignes américaines|Líneas estadounidenses|Amerikanske ruter
+Other lines|Autres lignes|Otras líneas|Andre ruter
+Flights and air lines|Vols et lignes aériennes|Vuelos y líneas aéreas|Flyvninger og flyruter
+1908–13 First flights across country|1908–13 Premiers vols de ville à ville|1908–13 Primeros vuelos por el país|1908–13 Første flyvninger over land
+From town to town|De ville en ville|De ciudad en ciudad|Fra by til by
+Blériot crosses the Channel|Blériot traverse la Manche|Blériot cruza el canal de la Mancha|Blériot krydser Kanalen
+Paulhan to Manchester|Paulhan vers Manchester|Paulhan a Mánchester|Paulhan til Manchester
+Chávez over the Simplon|Chávez par le Simplon|Chávez por el Simplón|Chávez over Simplon
+London to Paris without stop|Londres-Paris sans escale|Londres–París sin escala|London–Paris uden stop
+Garros over the Mediterranean|Garros par-dessus la Méditerranée|Garros por el Mediterráneo|Garros over Middelhavet
+1911–14 Coast to coast and Tampa|1911–14 D’une côte à l’autre et Tampa|1911–14 De costa a costa y Tampa|1911–14 Fra kyst til kyst og Tampa
+Rodgers flies across America|Rodgers traverse l’Amérique en avion|Rodgers cruza América volando|Rodgers flyver tværs over Amerika
+1919–25 First lines in Europe|1919–25 Premières lignes d’Europe|1919–25 Primeras líneas de Europa|1919–25 Europas første ruter
+Berlin to Weimar|Berlin – Weimar|Berlín – Weimar|Berlin – Weimar
+Berlin to Hamburg|Berlin – Hambourg|Berlín – Hamburgo|Berlin – Hamborg
+Berlin to the Ruhr|Berlin – Ruhr|Berlín – Ruhr|Berlin – Ruhr
+Paris to Brussels|Paris – Bruxelles|París – Bruselas|Paris – Bruxelles
+London to Paris|Londres – Paris|Londres – París|London – Paris
+Amsterdam to London|Amsterdam – Londres|Ámsterdam – Londres|Amsterdam – London
+Paris to Constantinople|Paris – Constantinople|París – Constantinopla|Paris – Konstantinopel
+Prague to Warsaw|Prague – Varsovie|Praga – Varsovia|Prag – Warszawa
+Königsberg to Moscow|Königsberg – Moscou|Königsberg – Moscú|Königsberg – Moskva
+Prague to Bratislava|Prague – Bratislava|Praga – Bratislava|Prag – Bratislava
+Moscow to Nizhny Novgorod|Moscou – Nijni Novgorod|Moscú – Nizhni Nóvgorod|Moskva – Nizjnij Novgorod
+1919 The race to Australia|1919 La course vers l’Australie|1919 La carrera a Australia|1919 Kapflyvningen til Australien
+Vimy to Australia|Vimy vers l’Australie|Vimy a Australia|Vimy til Australien
+1919–30 The line of Latécoère|1919–30 La ligne Latécoère|1919–30 La línea de Latécoère|1919–30 Latécoères rute
+Toulouse to Casablanca|Toulouse – Casablanca|Toulouse – Casablanca|Toulouse – Casablanca
+Casablanca to Dakar|Casablanca – Dakar|Casablanca – Dakar|Casablanca – Dakar
+Natal to Buenos Aires|Natal – Buenos Aires|Natal – Buenos Aires|Natal – Buenos Aires
+Over the Andes to Santiago|Par les Andes vers Santiago|Por los Andes a Santiago|Over Andes til Santiago
+Mermoz over the South Atlantic|Mermoz par-dessus l’Atlantique Sud|Mermoz por el Atlántico Sur|Mermoz over Sydatlanten
+1924 Around the world|1924 Autour du monde|1924 Alrededor del mundo|1924 Jorden rundt
+Two Douglas around the world|Deux Douglas autour du monde|Dos Douglas alrededor del mundo|To Douglasfly jorden rundt
+1924–39 Mail and passengers across America|1924–39 Courrier et passagers à travers l’Amérique|1924–39 Correo y pasajeros por América|1924–39 Post og passagerer på tværs af Amerika
+Transcontinental airmail|Poste aérienne transcontinentale|Correo aéreo transcontinental|Transkontinental luftpost
+Lindbergh’s mail to St. Louis|Courrier de Lindbergh vers Saint-Louis|Correo de Lindbergh a San Luis|Lindberghs post til St. Louis
+Chicago to Dallas|Chicago – Dallas|Chicago – Dallas|Chicago – Dallas
+Pasco to Elko|Pasco – Elko|Pasco – Elko|Pasco – Elko
+Salt Lake City to Los Angeles|Salt Lake City – Los Angeles|Salt Lake City – Los Ángeles|Salt Lake City – Los Angeles
+TWA from coast to coast|TWA d’une côte à l’autre|TWA de costa a costa|TWA fra kyst til kyst
+1926–39 Lines from Berlin|1926–39 Lignes de Berlin|1926–39 Líneas desde Berlín|1926–39 Ruter fra Berlin
+Berlin to Königsberg by night|Berlin – Königsberg de nuit|Berlín – Königsberg de noche|Berlin – Königsberg om natten
+Berlin to Paris|Berlin – Paris|Berlín – París|Berlin – Paris
+Berlin to London|Berlin – Londres|Berlín – Londres|Berlin – London
+Berlin to Vienna|Berlin – Vienne|Berlín – Viena|Berlin – Wien
+Berlin to Rome|Berlin – Rome|Berlín – Roma|Berlin – Rom
+Two Junkers to Beijing|Deux Junkers vers Pékin|Dos Junkers a Pekín|To Junkersfly til Beijing
+1928 The Bremen over the Atlantic|1928 Le Bremen par-dessus l’Atlantique|1928 El Bremen sobre el Atlántico|1928 Bremen over Atlanten
+Baldonnel to Greenly Island|Baldonnel – Greenly Island|Baldonnel – Greenly Island|Baldonnel – Greenly Island
+1921–39 Lines of Latin America|1921–39 Lignes d’Amérique latine|1921–39 Líneas de Latinoamérica|1921–39 Latinamerikas ruter
+First line to Havana|Première ligne vers La Havane|Primera línea a La Habana|Første rute til Havana
+Miami by Mexico to Panama|Miami – Panama par le Mexique|Miami – Panamá por México|Miami – Panama over Mexico
+Brownsville to Panama|Brownsville – Panama|Brownsville – Panamá|Brownsville – Panama
+Along the Atlantic to Buenos Aires|Le long de l’Atlantique vers Buenos Aires|Por el Atlántico a Buenos Aires|Langs Atlanten til Buenos Aires
+Panagra along the Pacific|Panagra le long du Pacifique|Panagra por el Pacífico|Panagra langs Stillehavet
+SCADTA up the Magdalena|La SCADTA remonte le Magdalena|SCADTA por el Magdalena arriba|SCADTA op ad Magdalena
+1929–39 London and Amsterdam to Asia|1929–39 Londres et Amsterdam vers l’Asie|1929–39 Londres y Ámsterdam a Asia|1929–39 London og Amsterdam til Asien
+London to Karachi|Londres – Karachi|Londres – Karachi|London – Karachi
+Karachi to Singapore|Karachi – Singapour|Karachi – Singapur|Karachi – Singapore
+Singapore to Brisbane|Singapour – Brisbane|Singapur – Brisbane|Singapore – Brisbane
+Flying boats to Sydney|Hydravions vers Sydney|Hidroaviones a Sídney|Flyvebåde til Sydney
+Bangkok to Hong Kong|Bangkok – Hong Kong|Bangkok – Hong Kong|Bangkok – Hongkong
+Amsterdam to Batavia|Amsterdam – Batavia|Ámsterdam – Batavia|Amsterdam – Batavia
+Marseille to Saigon and Hanoi|Marseille – Saïgon et Hanoï|Marsella – Saigón y Hanói|Marseille – Saigon og Hanoi
+Hanoi to Hong Kong|Hanoï – Hong Kong|Hanói – Hong Kong|Hanoi – Hongkong
+Tata from Karachi to Madras|Tata de Karachi à Madras|Tata de Karachi a Madrás|Tata fra Karachi til Madras
+The race to Melbourne|La course vers Melbourne|La carrera a Melbourne|Kapflyvningen til Melbourne
+1925–39 Over Africa|1925–39 Au-dessus de l’Afrique|1925–39 Sobre África|1925–39 Over Afrika
+Thieffry to the Congo|Thieffry vers le Congo|Thieffry al Congo|Thieffry til Congo
+Cairo to Cape Town|Le Caire – Le Cap|El Cairo – Ciudad del Cabo|Kairo – Cape Town
+Flying boats to Durban|Hydravions vers Durban|Hidroaviones a Durban|Flyvebåde til Durban
+Khartoum to Lagos|Khartoum – Lagos|Jartum – Lagos|Khartoum – Lagos
+Sabena to the Congo|La Sabena vers le Congo|Sabena al Congo|Sabena til Congo
+Rome to Mogadishu|Rome – Mogadiscio|Roma – Mogadiscio|Rom – Mogadishu
+1934–39 Airmail to South America|1934–39 Poste aérienne vers l’Amérique du Sud|1934–39 Correo aéreo a Sudamérica|1934–39 Luftpost til Sydamerika
+Luft Hansa to Buenos Aires|Luft Hansa vers Buenos Aires|Luft Hansa a Buenos Aires|Luft Hansa til Buenos Aires
+On to Santiago de Chile|Puis vers Santiago du Chili|Y a Santiago de Chile|Videre til Santiago de Chile
+Air France to Santiago de Chile|Air France vers Santiago du Chili|Air France a Santiago de Chile|Air France til Santiago de Chile
+1935–39 Clippers over the Pacific|1935–39 Clippers sur le Pacifique|1935–39 Clippers sobre el Pacífico|1935–39 Clippere over Stillehavet
+San Francisco to Manila|San Francisco – Manille|San Francisco – Manila|San Francisco – Manila
+Manila to Hong Kong|Manille – Hong Kong|Manila – Hong Kong|Manila – Hongkong
+Musick to New Zealand|Musick vers la Nouvelle-Zélande|Musick a Nueva Zelanda|Musick til New Zealand
+1929–39 Lines of Japan and New Guinea|1929–39 Lignes du Japon et de Nouvelle-Guinée|1929–39 Líneas de Japón y Nueva Guinea|1929–39 Ruter i Japan og Ny Guinea
+Tokyo to Dairen|Tokyo – Dairen|Tokio – Dairen|Tokyo – Dairen
+Gold dredges to Bulolo|Dragues d’or vers Bulolo|Dragas de oro a Bulolo|Guldgravemaskiner til Bulolo
+1938–39 Over the North Atlantic|1938–39 Par-dessus l’Atlantique Nord|1938–39 Sobre el Atlántico Norte|1938–39 Over Nordatlanten
+Condor from Berlin to New York|Condor de Berlin à New York|Condor de Berlín a Nueva York|Condor fra Berlin til New York
+Clippers by the Azores|Clippers par les Açores|Clippers por las Azores|Clippere over Azorerne
+Clippers by Newfoundland|Clippers par Terre-Neuve|Clippers por Terranova|Clippere over Newfoundland
+1927 Lindbergh, New York to Paris|1927 Lindbergh, New York – Paris|1927 Lindbergh, Nueva York – París|1927 Lindbergh, New York – Paris
+Lindbergh alone to Paris|Lindbergh seul vers Paris|Lindbergh solo a París|Lindbergh alene til Paris
+1919–36 Over the North Atlantic|1919–36 Par-dessus l’Atlantique Nord|1919–36 Sobre el Atlántico Norte|1919–36 Over Nordatlanten
+Costes and Bellonte|Costes et Bellonte|Costes y Bellonte|Costes og Bellonte
+Amelia Earhart alone|Amelia Earhart seule|Amelia Earhart sola|Amelia Earhart alene
+Balbo to Chicago|Balbo vers Chicago|Balbo a Chicago|Balbo til Chicago
+Beryl Markham alone|Beryl Markham seule|Beryl Markham sola|Beryl Markham alene
+1922–26 Over the South Atlantic|1922–26 Par-dessus l’Atlantique Sud|1922–26 Sobre el Atlántico Sur|1922–26 Over Sydatlanten
+Coutinho and Cabral|Coutinho et Cabral|Coutinho y Cabral|Coutinho og Cabral
+The Plus Ultra|Le Plus Ultra|El Plus Ultra|Plus Ultra
+1928–31 Over the Pacific|1928–31 Par-dessus le Pacifique|1928–31 Sobre el Pacífico|1928–31 Over Stillehavet
+The Southern Cross|Le Southern Cross|El Southern Cross|Southern Cross
+Pangborn and Herndon|Pangborn et Herndon|Pangborn y Herndon|Pangborn og Herndon
+1928–36 Alone to Australia and New Zealand|1928–36 Seuls vers l’Australie et la Nouvelle-Zélande|1928–36 Solos a Australia y Nueva Zelanda|1928–36 Alene til Australien og New Zealand
+1933–38 Around the world and over the pole|1933–38 Autour du monde et par-dessus le pôle|1933–38 Alrededor del mundo y sobre el polo|1933–38 Jorden rundt og over polen
+Chkalov over the pole|Tchkalov par-dessus le pôle|Chkálov sobre el polo|Tjkalov over polen
+Along Atlantic|Le long de l’Atlantique|Por el Atlántico|Langs Atlanten
+Chkalov|Tchkalov|Chkálov|Tjkalov
+Flying|Hydravions|Hidroaviones|Flyvebåde
+Town – town|De ville en ville|De ciudad en ciudad|Fra by til by
+Manila|Manille|Manila|Manila
+On|Suite du voyage|Continuación|Videre
+Over Andes|Par les Andes|Por los Andes|Over Andesbjergene
+Race|La course|La carrera|Kapflyvningen
+Two Douglas|Deux Douglas|Dos Douglas|To Douglasfly
+Two Junkers|Deux Junkers|Dos Junkers|To Junkersfly

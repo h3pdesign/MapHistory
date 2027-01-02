@@ -1,0 +1,79 @@
+# French, Spanish and Danish for public/campaigns/templars.json: English|French|Spanish|Danish.
+Campaigns and journeys|Campagnes et voyages|Campañas y viajes|Felttog og rejser
+Christian kings to Las Navas de Tolosa|Rois chrétiens vers Las Navas de Tolosa|Reyes cristianos a Las Navas de Tolosa|Kristne konger til Las Navas de Tolosa
+Muslim powers|Puissances musulmanes|Potencias musulmanas|Muslimske magter
+Louis VII|Louis VII|Luis VII|Ludvig VII
+Louis VII sails to Antioch|Louis VII fait voile vers Antioche|Luis VII navega a Antioquía|Ludvig VII sejler til Antiokia
+Siege of Damascus|Siège de Damas|Asedio de Damasco|Belejring af Damaskus
+From Acre to Damietta|D’Acre à Damiette|De Acre a Damieta|Fra Akko til Damiette
+Along the Nile to Mansura|Le long du Nil vers Mansourah|Por el Nilo a Mansura|Langs Nilen til Mansura
+1244 Jerusalem and La Forbie|1244 Jérusalem et La Forbie|1244 Jerusalén y La Forbie|1244 Jerusalem og La Forbie
+Khwarazmian horsemen|Cavaliers khwarezmiens|Jinetes corasmios|Khwarezmiske ryttere
+Army of the kingdom|Armée du royaume|Ejército del reino|Kongerigets hær
+Siege of Safed|Siège de Safed|Asedio de Safed|Belejring af Safed
+Al-Ashraf Khalil besieges Acre|Al-Ashraf Khalil assiège Acre|Al-Ashraf Khalil asedia Acre|Al-Ashraf Khalil belejrer Akko
+The Templars leave the coast|Les Templiers quittent la côte|Los templarios dejan la costa|Tempelridderne forlader kysten
+Templars on Ruad|Les Templiers à Rouad|Templarios en Ruad|Tempelriddere på Ruad
+From Jaffa to Jerusalem|De Jaffa à Jérusalem|De Jaffa a Jerusalén|Fra Jaffa til Jerusalem
+Templars and allies|Templiers et alliés|Templarios y aliados|Tempelriddere og allierede
+Crusaders and kings|Croisés et rois|Cruzados y reyes|Korsfarere og konger
+Pilgrims and supplies|Pèlerins et ravitaillement|Peregrinos y suministros|Pilgrimme og forsyninger
+1119–86 Guarding the pilgrim roads|1119–86 La garde des routes de pèlerinage|1119–86 Guardia de los caminos de peregrinos|1119–86 Vagt over pilgrimsvejene
+From Jerusalem to the Jordan|De Jérusalem au Jourdain|De Jerusalén al Jordán|Fra Jerusalem til Jordanfloden
+Along the coast from Acre to Jaffa|Le long de la côte d’Acre à Jaffa|Por la costa de Acre a Jaffa|Langs kysten fra Akko til Jaffa
+1127–29 Hugh of Payns seeks support|1127–29 Hugues de Payns cherche des appuis|1127–29 Hugo de Payns busca apoyo|1127–29 Hugo af Payns søger støtte
+Hugh of Payns to the West|Hugues de Payns vers l’Occident|Hugo de Payns a Occidente|Hugo af Payns til Vesten
+Through France to England and Scotland|Par la France vers l’Angleterre et l’Écosse|Por Francia a Inglaterra y Escocia|Gennem Frankrig til England og Skotland
+Back to the council of Troyes|Retour au concile de Troyes|De vuelta al concilio de Troyes|Tilbage til konciliet i Troyes
+1147–48 With Louis VII|1147–48 Avec Louis VII|1147–48 Con Luis VII|1147–48 Med Ludvig VII
+1147–53 Conquests in Iberia|1147–53 Conquêtes en Ibérie|1147–53 Conquistas en Iberia|1147–53 Erobringer i Iberien
+Santarém and Lisbon|Santarém et Lisbonne|Santarém y Lisboa|Santarém og Lissabon
+Siege of Tortosa|Siège de Tortosa|Asedio de Tortosa|Belejring af Tortosa
+Lleida falls|Lérida tombe|Cae Lérida|Lleida falder
+Miravet is taken|Prise de Miravet|Toma de Miravet|Miravet indtages
+1149–53 Gaza and Ascalon|1149–53 Gaza et Ascalon|1149–53 Gaza y Ascalón|1149–53 Gaza og Askalon
+The Templars occupy Gaza|Les Templiers occupent Gaza|Los templarios ocupan Gaza|Tempelridderne besætter Gaza
+Siege of Ascalon|Siège d’Ascalon|Asedio de Ascalón|Belejring af Askalon
+1177–79 Montgisard and Jacob's Ford|1177–79 Montgisard et le Gué de Jacob|1177–79 Montgisard y el Vado de Jacob|1177–79 Montgisard og Jakobs Vad
+Saladin from Egypt to Montgisard|Saladin de l’Égypte à Montgisard|Saladino de Egipto a Montgisard|Saladin fra Egypten til Montgisard
+Templars of Gaza join the king|Les Templiers de Gaza rejoignent le roi|Los templarios de Gaza se unen al rey|Tempelridderne i Gaza slutter sig til kongen
+A castle at Jacob's Ford|Un château au Gué de Jacob|Un castillo en el Vado de Jacob|En borg ved Jakobs Vad
+Saladin destroys the castle|Saladin détruit le château|Saladino destruye el castillo|Saladin ødelægger borgen
+1187 Springs of Cresson|1187 Sources de Cresson|1187 Fuentes de Cresson|1187 Cressons kilder
+Gerard of Ridefort to Cresson|Gérard de Ridefort vers Cresson|Gerardo de Ridefort a Cresson|Gerard af Ridefort til Cresson
+Saladin's horsemen in Galilee|Cavaliers de Saladin en Galilée|Jinetes de Saladino en Galilea|Saladins ryttere i Galilæa
+1190–1291 Supplies for the East|1190–1291 Ravitaillement de l’Orient|1190–1291 Suministros para Oriente|1190–1291 Forsyninger til Østen
+From Marseille to Acre|De Marseille à Acre|De Marsella a Acre|Fra Marseille til Akko
+From Apulia to Acre|D’Apulie à Acre|De Apulia a Acre|Fra Apulien til Akko
+1190 Siege of Tomar|1190 Siège de Tomar|1190 Asedio de Tomar|1190 Belejringen af Tomar
+Yaqub al-Mansur to Tomar|Yaqub al-Mansur vers Tomar|Yaqub al-Mansur a Tomar|Yaqub al-Mansur til Tomar
+1218–21 Damietta|1218–21 Damiette|1218–21 Damieta|1218–21 Damiette
+1229–38 With James I of Aragon|1229–38 Avec Jacques Ier d’Aragon|1229–38 Con Jaime I de Aragón|1229–38 Med Jakob I af Aragonien
+Fleet to Majorca|Flotte vers Majorque|Flota a Mallorca|Flåde til Mallorca
+Burriana and Valencia|Burriana et Valence|Burriana y Valencia|Burriana og Valencia
+1266 Siege of Safed|1266 Siège de Safed|1266 Asedio de Safed|1266 Belejringen af Safed
+1291 Acre and the last castles|1291 Acre et les derniers châteaux|1291 Acre y los últimos castillos|1291 Akko og de sidste borge
+1300–02 Ruad|1300–02 Rouad|1300–02 Ruad|1300–02 Ruad
+1307–14 Jacques de Molay and the trial|1307–14 Jacques de Molay et le procès|1307–14 Jacques de Molay y el proceso|1307–14 Jacques de Molay og processen
+Jacques de Molay sails to France|Jacques de Molay part pour la France|Jacques de Molay navega a Francia|Jacques de Molay sejler til Frankrig
+To the pope and to Paris|Chez le pape et à Paris|Al papa y a París|Til paven og til Paris
+Prisoners at Chinon|Prisonniers à Chinon|Prisioneros en Chinon|Fanger i Chinon
+James II besieges Miravet|Jacques II assiège Miravet|Jaime II asedia Miravet|Jakob II belejrer Miravet
+Christian kings|Rois chrétiens|Reyes cristianos|Kristne konger
+Siege of Acre|Siège d’Acre|Asedio de Acre|Belejringen af Akko
+To Mansura|Vers Mansourah|A Mansura|Til Mansura
+To La Forbie|Vers La Forbie|A La Forbie|Til La Forbie
+Acre – Damietta|Acre – Damiette|Acre – Damieta|Akko – Damiette
+Templars leave|Départ des Templiers|Parten los templarios|Tempelridderne drager bort
+Jaffa – Jerusalem|Jaffa – Jérusalem|Jaffa – Jerusalén|Jaffa – Jerusalem
+Castle|Château|Castillo|Borg
+Along Jaffa|Le long de la côte vers Jaffa|Por la costa a Jaffa|Langs kysten til Jaffa
+Back Troyes|Retour à Troyes|De vuelta a Troyes|Tilbage til Troyes
+Apulia – Acre|Apulie – Acre|Apulia – Acre|Apulien – Akko
+Jerusalem – Jordan|Jérusalem – Jourdain|Jerusalén – Jordán|Jerusalem – Jordanfloden
+Marseille – Acre|Marseille – Acre|Marsella – Acre|Marseille – Akko
+Gerard of Ridefort|Gérard de Ridefort|Gerardo de Ridefort|Gerard af Ridefort
+Hugh of Payns|Hugues de Payns|Hugo de Payns|Hugo af Payns
+Templars of Gaza|Templiers de Gaza|Templarios de Gaza|Tempelridderne i Gaza
+Through France|À travers la France|Por Francia|Gennem Frankrig
+To Paris|Vers Paris|A París|Til Paris

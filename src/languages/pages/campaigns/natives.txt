@@ -1,0 +1,85 @@
+# French, Spanish and Danish for public/campaigns/natives.json: English|French|Spanish|Danish.
+1648–53 The Haudenosaunee against the Wendat|1648–53 Les Haudenosaunee contre les Wendats|1648–53 Los haudenosaunee contra los wendat|1648–53 Haudenosaunee mod wendat
+Haudenosaunee against the Wendat|Haudenosaunee contre Wendats|Haudenosaunee contra wendat|Haudenosaunee mod wendat
+Wendat to Quebec|Wendats vers Québec|Wendat a Quebec|Wendat til Quebec
+Wendat to the upper lakes|Wendats vers les Grands Lacs d’en haut|Wendat a los lagos superiores|Wendat til de øvre søer
+1870 Wolseley to the Red River|1870 Wolseley vers la rivière Rouge|1870 Wolseley al río Rojo|1870 Wolseley til Red River
+1885 March to the North-West|1885 Marche vers le Nord-Ouest|1885 Marcha al Noroeste|1885 March til Nordvestterritorierne
+English colonies|Colonies anglaises|Colonias inglesas|Engelske kolonier
+Migrations, wars and removals|Migrations, guerres et déplacements|Migraciones, guerras y traslados|Vandringer, krige og tvangsflytninger
+c. 1000–1300 The Thule Inuit move east|v. 1000–1300 Les Inuits de Thulé vont vers l’est|c. 1000–1300 Los inuit thule van al este|ca. 1000–1300 Thuleinuit drager mod øst
+Thule along the Arctic coast|Thulé le long de la côte arctique|Thule por la costa ártica|Thulefolket langs den arktiske kyst
+Thule to Hudson Bay|Thulé vers la baie d’Hudson|Thule a la bahía de Hudson|Thulefolket til Hudsonbugten
+13th century|XIIIe siècle|siglo XIII|13. årh.
+Thule to Baffin and Labrador|Thulé vers Baffin et le Labrador|Thule a Baffin y Labrador|Thulefolket til Baffin og Labrador
+13th–15th century|XIIIe–XVe siècle|siglos XIII–XV|13.–15. årh.
+1539–43 De Soto in the south-east|1539–43 De Soto dans le Sud-Est|1539–43 De Soto en el sureste|1539–43 De Soto i sydøst
+Survivors down the Mississippi|Les survivants descendent le Mississippi|Los supervivientes Misisipi abajo|De overlevende ned ad Mississippi
+1675–76 King Philip’s War|1675–76 Guerre du roi Philip|1675–76 Guerra del rey Felipe|1675–76 Kong Philips krig
+Metacom to the Nipmuc|Metacom chez les Nipmucs|Metacom a los nipmuc|Metacom til nipmuc
+Raids on the frontier towns|Raids sur les villes de la frontière|Ataques a los pueblos de la frontera|Angreb på grænsebyerne
+Winslow into the Great Swamp|Winslow dans le Great Swamp|Winslow al Great Swamp|Winslow ind i Great Swamp
+Metacom returns home|Metacom rentre chez lui|Metacom vuelve a casa|Metacom vender hjem
+1711–22 The Tuscarora move north|1711–22 Les Tuscaroras vont vers le nord|1711–22 Los tuscarora van al norte|1711–22 Tuscarora drager nordpå
+Moore from Charleston|Moore depuis Charleston|Moore desde Charleston|Moore fra Charleston
+Tuscarora to the Haudenosaunee|Les Tuscaroras chez les Haudenosaunee|Los tuscarora a los haudenosaunee|Tuscarora til haudenosaunee
+1763–64 Pontiac’s War|1763–64 Guerre de Pontiac|1763–64 Guerra de Pontiac|1763–64 Pontiacs krig
+Risings at the lake forts|Soulèvements aux forts des lacs|Levantamientos en los fuertes de los lagos|Oprør ved forterne ved søerne
+Bouquet relieves Fort Pitt|Bouquet délivre Fort Pitt|Bouquet socorre Fort Pitt|Bouquet undsætter Fort Pitt
+Bouquet into Ohio|Bouquet dans l’Ohio|Bouquet a Ohio|Bouquet ind i Ohio
+1790–94 War for the Ohio country|1790–94 Guerre pour le pays de l’Ohio|1790–94 Guerra por la región del Ohio|1790–94 Krigen om Ohiolandet
+1811–13 Tecumseh’s confederacy|1811–13 Confédération de Tecumseh|1811–13 Confederación de Tecumseh|1811–13 Tecumsehs forbund
+Tecumseh’s journey south|Voyage de Tecumseh dans le sud|Viaje de Tecumseh al sur|Tecumsehs rejse mod syd
+Harrison to Tippecanoe|Harrison vers Tippecanoe|Harrison a Tippecanoe|Harrison til Tippecanoe
+Tecumseh beside the British|Tecumseh aux côtés des Britanniques|Tecumseh junto a los británicos|Tecumseh på briternes side
+1813–14 Creek War|1813–14 Guerre des Creeks|1813–14 Guerra Creek|1813–14 Creekkrigen
+Red Sticks to Fort Mims|Les Bâtons rouges vers Fort Mims|Los Red Sticks a Fort Mims|Red Sticks til Fort Mims
+1816–42 Seminole Wars|1816–42 Guerres séminoles|1816–42 Guerras seminolas|1816–42 Seminolekrigene
+Jackson into Florida|Jackson en Floride|Jackson a Florida|Jackson ind i Florida
+Taylor to Okeechobee|Taylor vers Okeechobee|Taylor a Okeechobee|Taylor til Okeechobee
+Seminole to the Indian Territory|Les Séminoles vers le Territoire indien|Los seminolas al Territorio Indio|Seminolerne til Indianerterritoriet
+1830–39 Trail of Tears|1830–39 Piste des Larmes|1830–39 Sendero de las Lágrimas|1830–39 Tårernes vej
+Cherokee by the northern road|Cherokees par la route du nord|Cheroquis por la ruta del norte|Cherokee ad den nordlige vej
+Cherokee by water|Cherokees par voie d’eau|Cheroquis por agua|Cherokee ad vandvejen
+1832 Black Hawk War|1832 Guerre de Black Hawk|1832 Guerra de Halcón Negro|1832 Black Hawk-krigen
+Black Hawk returns|Retour de Black Hawk|Halcón Negro regresa|Black Hawk vender tilbage
+Black Hawk’s flight|Fuite de Black Hawk|Huida de Halcón Negro|Black Hawks flugt
+1838 Potawatomi Trail of Death|1838 Piste de la mort des Potawatomis|1838 Sendero de la Muerte potawatomi|1838 Potawatomis Dødsvej
+Potawatomi Trail of Death|Piste de la mort des Potawatomis|Sendero de la Muerte potawatomi|Potawatomis Dødsvej
+1862–64 Dakota War|1862–64 Guerre des Dakotas|1862–64 Guerra dakota|1862–64 Dakotakrigen
+Sibley to the Missouri|Sibley vers le Missouri|Sibley al Misuri|Sibley til Missouri
+Dakota to Crow Creek|Dakotas vers Crow Creek|Dakotas a Crow Creek|Dakota til Crow Creek
+1863–68 The Long Walk of the Navajo|1863–68 La Longue Marche des Navajos|1863–68 La Larga Caminata de los navajos|1863–68 Navajoernes Lange Gang
+Long Walk|Longue Marche|Larga Caminata|Den Lange Gang
+Return of the Navajo|Retour des Navajos|Regreso de los navajos|Navajoerne vender hjem
+1864–75 Wars on the southern Plains|1864–75 Guerres dans les Plaines du Sud|1864–75 Guerras en las Llanuras del Sur|1864–75 Krige på de sydlige sletter
+Chivington to Sand Creek|Chivington vers Sand Creek|Chivington a Sand Creek|Chivington til Sand Creek
+Custer to the Washita|Custer vers la Washita|Custer al Washita|Custer til Washita
+Mackenzie to Palo Duro|Mackenzie vers Palo Duro|Mackenzie a Palo Duro|Mackenzie til Palo Duro
+Quanah surrenders|Quanah se rend|Quanah se rinde|Quanah overgiver sig
+1876–77 Great Sioux War|1876–77 Grande guerre des Sioux|1876–77 Gran Guerra Sioux|1876–77 Den Store Siouxkrig
+Terry and Custer|Terry et Custer|Terry y Custer|Terry og Custer
+Sitting Bull to Canada|Sitting Bull vers le Canada|Toro Sentado a Canadá|Sitting Bull til Canada
+Crazy Horse surrenders|Crazy Horse se rend|Caballo Loco se rinde|Crazy Horse overgiver sig
+1877 Flight of the Nez Perce|1877 Fuite des Nez-Percés|1877 Huida de los nez percé|1877 Nez Percé’ernes flugt
+Joseph and the Nez Perce|Joseph et les Nez-Percés|Joseph y los nez percé|Joseph og Nez Percé
+Miles from the Yellowstone|Miles depuis la Yellowstone|Miles desde el Yellowstone|Miles fra Yellowstone
+Nez Perce into exile|Les Nez-Percés en exil|Los nez percé al exilio|Nez Percé i eksil
+1878–79 Northern Cheyenne go home|1878–79 Les Cheyennes du Nord rentrent chez eux|1878–79 Los cheyenes del norte vuelven a casa|1878–79 Nordcheyennerne drager hjem
+Little Wolf and Morning Star|Little Wolf et Morning Star|Little Wolf y Morning Star|Little Wolf og Morning Star
+Morning Star to Fort Robinson|Morning Star vers Fort Robinson|Morning Star a Fort Robinson|Morning Star til Fort Robinson
+Little Wolf to the Tongue River|Little Wolf vers la Tongue River|Little Wolf al río Tongue|Little Wolf til Tongue River
+1885–86 Geronimo’s last war|1885–86 Dernière guerre de Geronimo|1885–86 Última guerra de Gerónimo|1885–86 Geronimos sidste krig
+Geronimo to Mexico|Geronimo vers le Mexique|Gerónimo a México|Geronimo til Mexico
+Crook’s scouts|Éclaireurs de Crook|Exploradores de Crook|Crooks spejdere
+Surrender at Skeleton Canyon|Reddition à Skeleton Canyon|Rendición en Skeleton Canyon|Overgivelsen i Skeleton Canyon
+Apache prisoners to Florida|Prisonniers apaches vers la Floride|Prisioneros apaches a Florida|Apachefanger til Florida
+Nez Perce|Nez-Percés|Nez Percé|Nez Perce
+Trail of Death|Piste de la mort|Sendero de la Muerte|Dødens spor
+Raids|Raids|Incursiones|Overfald
+Red Sticks|Bâtons-Rouges|Palos Rojos|Red Sticks
+Risings|Soulèvements|Levantamientos|Oprør
+Seminole|Séminoles|Seminolas|Seminoler
+Sitting Bull|Sitting Bull|Toro Sentado|Sitting Bull
+Surrender|Reddition|Rendición|Overgivelse
+Survivors|Survivants|Supervivientes|Overlevende

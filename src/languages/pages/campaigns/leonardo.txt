@@ -1,0 +1,68 @@
+# French, Spanish and Danish for public/campaigns/leonardo.json: English|French|Spanish|Danish.
+Scholars|Savants|Eruditos|Lærde
+Italian states|États italiens|Estados italianos|Italienske stater
+Imperial and Spanish|Impériaux et Espagnols|Imperiales y españoles|Kejserlige og spaniere
+Journeys and wars|Voyages et guerres|Viajes y guerras|Rejser og krige
+To Florence|Vers Florence|A Florencia|Til Firenze
+To the court of Milan|À la cour de Milan|A la corte de Milán|Til hoffet i Milano
+Mantua, Venice, Florence|Mantoue, Venise, Florence|Mantua, Venecia, Florencia|Mantova, Venedig, Firenze
+Back to Milan|Retour à Milan|De vuelta a Milán|Tilbage til Milano
+To Rome|Vers Rome|A Roma|Til Rom
+To Amboise|Vers Amboise|A Amboise|Til Amboise
+Leonardo in the duchy of Milan|Léonard dans le duché de Milan|Leonardo en el ducado de Milán|Leonardo i hertugdømmet Milano
+To the cathedral of Pavia|À la cathédrale de Pavie|A la catedral de Pavía|Til domkirken i Pavia
+First journey to Italy|Premier voyage en Italie|Primer viaje a Italia|Første rejse til Italien
+Second stay in Venice|Second séjour à Venise|Segunda estancia en Venecia|Andet ophold i Venedig
+Journey to the Netherlands|Voyage aux Pays-Bas|Viaje a los Países Bajos|Rejse til Nederlandene
+1494 The French march to Naples|1494 Les Français marchent sur Naples|1494 Los franceses marchan a Nápoles|1494 Franskmændene marcherer til Napoli
+Charles VIII|Charles VIII|Carlos VIII|Karl VIII
+Return to France|Retour en France|Regreso a Francia|Tilbage til Frankrig
+Francesco Gonzaga with the League|François de Gonzague avec la Ligue|Francisco Gonzaga con la Liga|Francesco Gonzaga med Ligaen
+The campaigns of Cesare Borgia|Les campagnes de César Borgia|Las campañas de César Borgia|Cesare Borgias felttog
+Cesare takes Imola and Forlì|César prend Imola et Forlì|César toma Imola y Forlì|Cesare indtager Imola og Forlì
+Pesaro, Rimini and Faenza|Pesaro, Rimini et Faenza|Pésaro, Rímini y Faenza|Pesaro, Rimini og Faenza
+Cesare surprises Urbino|César surprend Urbino|César sorprende Urbino|Cesare overrumpler Urbino
+The trap at Senigallia|Le piège de Senigallia|La trampa de Senigallia|Fælden i Senigallia
+Machiavelli visits Cesare|Machiavel rend visite à César|Maquiavelo visita a César|Machiavelli besøger Cesare
+The fall of Ludovico Sforza|La chute de Ludovic Sforza|La caída de Ludovico Sforza|Ludovico Sforzas fald
+Ludovico flees to Maximilian|Ludovic s’enfuit chez Maximilien|Ludovico huye junto a Maximiliano|Ludovico flygter til Maximilian
+Ludovico, prisoner in France|Ludovic, prisonnier en France|Ludovico, prisionero en Francia|Ludovico, fange i Frankrig
+1499 The fall of Milan|1499 La chute de Milan|1499 La caída de Milán|1499 Milanos fald
+Trivulzio takes Milan|Trivulzio prend Milan|Trivulzio toma Milán|Trivulzio indtager Milano
+Ludovico Sforza returns|Ludovic Sforza revient|Ludovico Sforza regresa|Ludovico Sforza vender tilbage
+Leonardo in Venice and Rome|Léonard à Venise et à Rome|Leonardo en Venecia y Roma|Leonardo i Venedig og Rom
+To the Isonzo for Venice|Vers l’Isonzo pour Venise|Al Isonzo por Venecia|Til Isonzo for Venedig
+Rome and Hadrian’s villa|Rome et la villa d’Hadrien|Roma y la villa de Adriano|Rom og Hadrians villa
+Leonardo with Cesare Borgia|Léonard avec César Borgia|Leonardo con César Borgia|Leonardo hos Cesare Borgia
+Engineer of Cesare Borgia|Ingénieur de César Borgia|Ingeniero de César Borgia|Cesare Borgias ingeniør
+1503 The Spaniards win Naples|1503 Les Espagnols gagnent Naples|1503 Los españoles ganan Nápoles|1503 Spanierne vinder Napoli
+Gonzalo de Córdoba|Gonzalve de Cordoue|Gonzalo de Córdoba|Gonzalo de Córdoba
+From the Garigliano to Gaeta|Du Garigliano à Gaète|Del Garellano a Gaeta|Fra Garigliano til Gaeta
+Leonardo in the war against Pisa|Léonard dans la guerre contre Pise|Leonardo en la guerra contra Pisa|Leonardo i krigen mod Pisa
+To the camp before Pisa|Au camp devant Pise|Al campamento ante Pisa|Til lejren foran Pisa
+To the fortress of Piombino|À la forteresse de Piombino|A la fortaleza de Piombino|Til fæstningen Piombino
+Leonardo in French Lombardy|Léonard dans la Lombardie française|Leonardo en la Lombardía francesa|Leonardo i det franske Lombardiet
+To the foot of Monviso|Au pied du mont Viso|Al pie del Monviso|Til foden af Monviso
+With the Melzi on the Adda|Chez les Melzi sur l’Adda|Con los Melzi en el Adda|Hos Melzierne ved Adda
+Leonardo with the Medici|Léonard chez les Médicis|Leonardo con los Médici|Leonardo hos Medicierne
+To Parma and the Po|Vers Parme et le Pô|A Parma y el Po|Til Parma og Po
+To the meeting at Bologna|À l’entrevue de Bologne|Al encuentro de Bolonia|Til mødet i Bologna
+Leonardo on the Loire|Léonard sur la Loire|Leonardo en el Loira|Leonardo ved Loire
+To Romorantin|Vers Romorantin|A Romorantin|Til Romorantin
+Cesare|César|César|Cesare
+Cesare Borgia’s engineer|Ingénieur de César Borgia|Ingeniero de César Borgia|Cesare Borgias ingeniør
+First Italian journey|Premier voyage en Italie|Primer viaje a Italia|Første Italiensrejse
+Francesco Gonzaga|François Gonzague|Francisco Gonzaga|Francesco Gonzaga
+Garigliano – Gaeta|Garigliano – Gaète|Garellano – Gaeta|Garigliano – Gaeta
+Dürer to Netherlands|Dürer aux Pays-Bas|Durero a Países Bajos|Dürer til Nederlandene
+Ludovico|Ludovic|Ludovico|Ludovico
+Second Venice journey|Second voyage à Venise|Segundo viaje a Venecia|Anden Venedigrejse
+Trap|Le piège|La trampa|Fælden
+To Parma|Vers Parme|A Parma|Til Parma
+To Isonzo|Vers l’Isonzo|Al Isonzo|Til Isonzo
+To Pisa|Vers Pise|A Pisa|Til Pisa
+To Pavia|Vers Pavie|A Pavía|Til Pavia
+Leonardo to Milan|Léonard vers Milan|Leonardo a Milán|Leonardo til Milano
+To Monviso|Vers le mont Viso|Al Monviso|Til Monviso
+To Piombino|Vers Piombino|A Piombino|Til Piombino
+To Bologna|Vers Bologne|A Bolonia|Til Bologna

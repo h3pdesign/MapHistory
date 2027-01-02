@@ -1,0 +1,46 @@
+# French, Spanish and Danish for public/campaigns/minoans.json: English|French|Spanish|Danish.
+Cyclades|Cyclades|Cícladas|Kykladerne
+Minoan Crete|Crète minoenne|Creta minoica|Det minoiske Kreta
+Mycenaean Greece|Grèce mycénienne|Grecia micénica|Det mykenske Grækenland
+Lands of the East|Pays d’Orient|Tierras de Oriente|Østens lande
+Voyages and trade|Voyages et commerce|Viajes y comercio|Rejser og handel
+Obsidian and metals of the islands|Obsidienne et métaux des îles|Obsidiana y metales de las islas|Øernes obsidian og metaller
+Melian obsidian to Crete|Obsidienne de Milos vers la Crète|Obsidiana de Milo a Creta|Obsidian fra Melos til Kreta
+Melian obsidian to Keros and Syros|Obsidienne de Milos vers Kéros et Syros|Obsidiana de Milo a Keros y Siros|Obsidian fra Melos til Keros og Syros
+Melian obsidian to the mainland|Obsidienne de Milos vers le continent|Obsidiana de Milo al continente|Obsidian fra Melos til fastlandet
+Metals of Kythnos and Seriphos|Métaux de Kythnos et Sériphos|Metales de Citnos y Serifos|Metaller fra Kythnos og Serifos
+Minoan trade|Commerce minoen|Comercio minoico|Minoisk handel
+The Western String to Laurion|La chaîne d’îles de l’ouest vers le Laurion|La cadena occidental a Laurion|Den vestlige økæde til Laurion
+Crete to Cythera and the Peloponnese|La Crète vers Cythère et le Péloponnèse|Creta a Citera y el Peloponeso|Kreta til Kythera og Peloponnes
+Crete to Rhodes and Miletus|La Crète vers Rhodes et Milet|Creta a Rodas y Mileto|Kreta til Rhodos og Milet
+Crete to Cyprus and Ugarit|La Crète vers Chypre et Ougarit|Creta a Chipre y Ugarit|Kreta til Cypern og Ugarit
+Down the coast to Kabri and Avaris|Le long de la côte vers Kabri et Avaris|Por la costa a Kabri y Avaris|Ned langs kysten til Kabri og Avaris
+Straight across to Egypt|Tout droit vers l’Égypte|Directo a Egipto|Lige over til Egypten
+Tin for Crete|De l’étain pour la Crète|Estaño para Creta|Tin til Kreta
+Tin from Mari to Ugarit|Étain de Mari à Ougarit|Estaño de Mari a Ugarit|Tin fra Mari til Ugarit
+Cretans carry tin home|Des Crétois rapportent l’étain|Cretenses llevan el estaño a casa|Kreterne bringer tin hjem
+Cretan envoys in Egypt|Envoyés crétois en Égypte|Enviados cretenses en Egipto|Kretiske udsendinge i Egypten
+Envoys from Keftiu to Thebes|Envoyés de Keftiou à Thèbes|Enviados de Keftiu a Tebas|Udsendinge fra Keftiu til Theben
+Up the Nile to the vizier|En remontant le Nil chez le vizir|Nilo arriba al visir|Op ad Nilen til vesiren
+Mycenaeans overseas|Les Mycéniens outre-mer|Los micénicos en ultramar|Mykenerne oversøisk
+Mycenaeans to Crete|Mycéniens vers la Crète|Micénicos a Creta|Mykenerne til Kreta
+Mycenaeans to Rhodes and Miletus|Mycéniens vers Rhodes et Milet|Micénicos a Rodas y Mileto|Mykenerne til Rhodos og Milet
+Pottery and oil to Cyprus and Ugarit|Céramique et huile vers Chypre et Ougarit|Cerámica y aceite a Chipre y Ugarit|Keramik og olie til Cypern og Ugarit
+Mycenaean pottery to Troy|Céramique mycénienne vers Troie|Cerámica micénica a Troya|Mykensk keramik til Troja
+Mycenaeans to Italy|Mycéniens vers l’Italie|Micénicos a Italia|Mykenerne til Italien
+Cretan jars to Tiryns and Thebes|Jarres crétoises vers Tirynthe et Thèbes|Jarras cretenses a Tirinto y Tebas|Kretiske krukker til Tiryns og Theben
+Cretan jars|Jarres crétoises|Tinajas cretenses|Kretiske krukker
+Crete to Ugarit|De la Crète à Ougarit|Creta a Ugarit|Kreta til Ugarit
+Crete to Cythera|De la Crète à Cythère|Creta a Citera|Kreta til Kythera
+Crete to Miletus|De la Crète à Milet|Creta a Mileto|Kreta til Milet
+Coast to Avaris|La côte vers Avaris|Costa a Avaris|Kysten til Avaris
+Envoys from Keftiu|Envoyés de Keftiou|Enviados de Keftiu|Udsendinge fra Keftiu
+Obsidian to Crete|Obsidienne vers la Crète|Obsidiana a Creta|Obsidian til Kreta
+Melian obsidian|Obsidienne de Milo|Obsidiana de Milo|Obsidian fra Melos
+Island metals|Métaux des îles|Metales de las islas|Øernes metaller
+Mycenaeans to Troy|Mycéniens vers Troie|Micénicos a Troya|Mykenerne til Troja
+Mycenaeans to Miletus|Mycéniens vers Milet|Micénicos a Mileto|Mykenerne til Milet
+Mycenaean pottery|Poterie mycénienne|Cerámica micénica|Mykensk keramik
+Crete to Egypt|De la Crète à l’Égypte|Creta a Egipto|Kreta til Egypten
+Western String|Chaîne occidentale|Cadena occidental|Den vestlige økæde
+Tin from Mari|Étain de Mari|Estaño de Mari|Tin fra Mari

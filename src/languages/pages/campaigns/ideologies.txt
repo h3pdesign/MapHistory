@@ -1,0 +1,182 @@
+# French, Spanish and Danish for public/campaigns/ideologies.json: English|French|Spanish|Danish.
+Soviet Union and Warsaw Pact|Union soviétique et pacte de Varsovie|Unión Soviética y Pacto de Varsovia|Sovjetunionen og Warszawapagten
+Iron Curtain|Rideau de fer|Telón de acero|Jerntæppet
+Refugees and travellers|Réfugiés et voyageurs|Refugiados y viajeros|Flygtninge og rejsende
+The Iron Curtain 1949–89|Le rideau de fer 1949–89|El telón de acero 1949–89|Jerntæppet 1949–89
+Bulgaria’s border with NATO|Frontière de la Bulgarie avec l’OTAN|Frontera de Bulgaria con la OTAN|Bulgariens grænse til NATO
+Trains from the Prague embassy|Trains de l’ambassade de Prague|Trenes de la embajada de Praga|Tog fra ambassaden i Prag
+East Germans leave through Hungary|Des Allemands de l’Est partent par la Hongrie|Alemanes orientales salen por Hungría|Østtyskere rejser ud gennem Ungarn
+Hungary 1956|Hongrie 1956|Hungría 1956|Ungarn 1956
+Soviet tanks from the east|Chars soviétiques de l’est|Tanques soviéticos del este|Sovjetiske kampvogne fra øst
+Soviet troops from Székesfehérvár|Troupes soviétiques de Székesfehérvár|Tropas soviéticas de Székesfehérvár|Sovjetiske tropper fra Székesfehérvár
+Flight to Austria|Fuite en Autriche|Huida a Austria|Flugt til Østrig
+Exile brigade to the Bay of Pigs|Brigade d’exilés vers la baie des Cochons|Brigada de exiliados a Bahía de Cochinos|Eksilbrigaden til Svinebugten
+Soviet missiles for Cuba|Missiles soviétiques pour Cuba|Misiles soviéticos para Cuba|Sovjetiske missiler til Cuba
+Four Soviet submarines|Quatre sous-marins soviétiques|Cuatro submarinos soviéticos|Fire sovjetiske ubåde
+Naval quarantine of Cuba|Quarantaine navale de Cuba|Cuarentena naval de Cuba|Flådeblokaden af Cuba
+Mariel boatlift|Exode de Mariel|Éxodo del Mariel|Marielbådene
+Czechoslovakia 1968|Tchécoslovaquie 1968|Checoslovaquia 1968|Tjekkoslovakiet 1968
+Soviet troops from East Germany|Troupes soviétiques d’Allemagne de l’Est|Tropas soviéticas de Alemania Oriental|Sovjetiske tropper fra Østtyskland
+Soviet and Polish troops from Silesia|Troupes soviétiques et polonaises de Silésie|Tropas soviéticas y polacas de Silesia|Sovjetiske og polske tropper fra Schlesien
+Soviet troops from Ukraine|Troupes soviétiques d’Ukraine|Tropas soviéticas de Ucrania|Sovjetiske tropper fra Ukraine
+Soviet and Hungarian troops|Troupes soviétiques et hongroises|Tropas soviéticas y húngaras|Sovjetiske og ungarske tropper
+Red Army and communist forces|Armée rouge et forces communistes|Ejército Rojo y fuerzas comunistas|Den Røde Hær og kommunistiske styrker
+Opponents of the Bolsheviks|Adversaires des bolcheviks|Adversarios de los bolcheviques|Bolsjevikkernes modstandere
+Germany, Italy and their allies|Allemagne, Italie et leurs alliés|Alemania, Italia y sus aliados|Tyskland, Italien og deres allierede
+Spanish Nationalists|Nationalistes espagnols|Nacionales españoles|Spanske nationalister
+Deportees and prisoners|Déportés et prisonniers|Deportados y prisioneros|Deporterede og fanger
+Nationalists|Nationalistes|Nacionalistas|Nationalister
+Wars, deportations and flight|Guerres, déportations et fuite|Guerras, deportaciones y huida|Krige, deportationer og flugt
+Russia after the revolution 1917–1918|La Russie après la révolution 1917–1918|Rusia tras la revolución 1917–1918|Rusland efter revolutionen 1917–1918
+Lenin’s journey in the sealed train|Voyage de Lénine dans le wagon plombé|Viaje de Lenin en el tren sellado|Lenins rejse i det plomberede tog
+Czechoslovak Legion along the Trans-Siberian|Légion tchécoslovaque le long du Transsibérien|Legión Checoslovaca por el Transiberiano|Den tjekkoslovakiske legion langs Den Transsibiriske Jernbane
+Legion takes Kazan and Simbirsk|La Légion prend Kazan et Simbirsk|La Legión toma Kazán y Simbirsk|Legionen tager Kazan og Simbirsk
+Allies to Murmansk and Archangel|Alliés à Mourmansk et Arkhangelsk|Aliados a Múrmansk y Arcángel|De allierede til Murmansk og Arkhangelsk
+Japanese to Vladivostok|Japonais à Vladivostok|Japoneses a Vladivostok|Japanerne til Vladivostok
+Germans land in Finland|Les Allemands débarquent en Finlande|Los alemanes desembarcan en Finlandia|Tyskerne går i land i Finland
+Germans take Helsinki|Les Allemands prennent Helsinki|Los alemanes toman Helsinki|Tyskerne indtager Helsinki
+Mannerheim’s Whites to Tampere and Vyborg|Les Blancs de Mannerheim vers Tampere et Vyborg|Los blancos de Mannerheim a Tampere y Víborg|Mannerheims hvide til Tampere og Viborg
+Germans to Georgia|Allemands en Géorgie|Alemanes a Georgia|Tyskerne til Georgien
+Russian Civil War 1919–20|Guerre civile russe 1919–20|Guerra civil rusa 1919–20|Den russiske borgerkrig 1919–20
+Kolchak’s spring offensive|Offensive de printemps de Koltchak|Ofensiva de primavera de Kolchak|Koltjaks forårsoffensiv
+Kolchak’s army to Ufa and Buguruslan|L’armée de Koltchak vers Oufa et Bougourouslan|El ejército de Kolchak a Ufá y Buguruslán|Koltjaks hær til Ufa og Buguruslan
+Denikin’s march on Moscow|Marche de Denikine sur Moscou|Marcha de Denikin sobre Moscú|Denikins march mod Moskva
+Wrangel to Tsaritsyn|Wrangel vers Tsaritsyne|Wrangel a Tsaritsyn|Wrangel til Tsaritsyn
+Yudenich on Petrograd|Ioudenitch sur Petrograd|Yudénich sobre Petrogrado|Judenitj mod Petrograd
+Red Army across Siberia|Armée rouge à travers la Sibérie|Ejército Rojo por Siberia|Den Røde Hær gennem Sibirien
+Red Army to the Black Sea|Armée rouge vers la mer Noire|Ejército Rojo al mar Negro|Den Røde Hær til Sortehavet
+Storming of Perekop|Assaut de Perekop|Asalto de Perekop|Stormen på Perekop
+Wrangel’s army leaves Crimea|L’armée de Wrangel quitte la Crimée|El ejército de Wrangel deja Crimea|Wrangels hær forlader Krim
+Polish–Soviet War 1920|Guerre soviéto-polonaise 1920|Guerra polaco-soviética 1920|Den polsk-sovjetiske krig 1920
+Polish advance to Kyiv|Avance polonaise vers Kyiv|Avance polaco a Kiev|Polsk fremrykning til Kyiv
+Tukhachevsky to Warsaw|Toukhatchevski vers Varsovie|Tujachevski hacia Varsovia|Tukhatjevskij til Warszawa
+Budyonny’s cavalry to Lwów|Cavalerie de Boudionny vers Lwów|Caballería de Budionni a Lwów|Budjonnyjs kavaleri til Lwów
+Piłsudski’s attack from the Wieprz|Attaque de Piłsudski depuis le Wieprz|Ataque de Piłsudski desde el Wieprz|Piłsudskis angreb fra Wieprz
+March on Rome 1922|Marche sur Rome 1922|Marcha sobre Roma 1922|Marchen mod Rom 1922
+Blackshirts from Santa Marinella|Chemises noires de Santa Marinella|Camisas negras de Santa Marinella|Sortskjorter fra Santa Marinella
+Blackshirts from Monterotondo|Chemises noires de Monterotondo|Camisas negras de Monterotondo|Sortskjorter fra Monterotondo
+Blackshirts from Tivoli|Chemises noires de Tivoli|Camisas negras de Tívoli|Sortskjorter fra Tivoli
+Mussolini takes the sleeping car|Mussolini prend le wagon-lit|Mussolini toma el coche cama|Mussolini tager sovevognen
+Prisoners of the Gulag 1923–53|Prisonniers du Goulag 1923–53|Prisioneros del Gulag 1923–53|Gulags fanger 1923–53
+From Petrograd to the Solovetsky Islands|De Petrograd aux îles Solovetski|De Petrogrado a las islas Solovetski|Fra Petrograd til Solovetskijøerne
+By rail to the Pacific|Par le rail vers le Pacifique|En tren al Pacífico|Med tog til Stillehavet
+Prison ships to Kolyma|Navires-prisons vers la Kolyma|Barcos prisión a Kolimá|Fangeskibe til Kolyma
+The road of bones|La route des os|La carretera de los huesos|Knoglevejen
+Down the Yenisei to Norilsk|En descendant l’Ienisseï vers Norilsk|Yeniséi abajo a Norilsk|Ned ad Jenisej til Norilsk
+To the coal mines of Vorkuta|Vers les mines de charbon de Vorkouta|A las minas de carbón de Vorkutá|Til Vorkutas kulminer
+Trotsky’s exile 1928–37|Exil de Trotski 1928–37|Exilio de Trotski 1928–37|Trotskijs eksil 1928–37
+Trotsky to Alma-Ata|Trotski vers Alma-Ata|Trotski a Almá-Atá|Trotskij til Alma-Ata
+Trotsky to Turkey|Trotski vers la Turquie|Trotski a Turquía|Trotskij til Tyrkiet
+Trotsky to France|Trotski vers la France|Trotski a Francia|Trotskij til Frankrig
+Trotsky to Norway|Trotski vers la Norvège|Trotski a Noruega|Trotskij til Norge
+Trotsky to Mexico|Trotski vers le Mexique|Trotski a México|Trotskij til Mexico
+Flight from National Socialism 1933–39|Fuite du national-socialisme 1933–39|Huida del nacionalsocialismo 1933–39|Flugt fra nationalsocialismen 1933–39
+Children’s transports to Britain|Kindertransports vers la Grande-Bretagne|Transportes de niños a Gran Bretaña|Børnetransporter til Storbritannien
+Children’s transports across the North Sea|Kindertransports à travers la mer du Nord|Transportes de niños por el mar del Norte|Børnetransporter over Nordsøen
+The St. Louis to Havana|Le St. Louis vers La Havane|El St. Louis a La Habana|St. Louis til Havana
+The St. Louis is sent back|Le St. Louis est refoulé|El St. Louis es devuelto|St. Louis sendes tilbage
+1934–36 Long March|1934–36 Longue Marche|1934–36 Larga Marcha|1934–36 Den Lange March
+Long March of Mao’s army|Longue Marche de l’armée de Mao|Larga Marcha del ejército de Mao|Den Lange March med Maos hær
+Fourth Front Army|Quatrième armée de front|Cuarto Ejército del Frente|Fjerde Frontarmé
+Second Front Army|Deuxième armée de front|Segundo Ejército del Frente|Anden Frontarmé
+Spanish Civil War 1936–39|Guerre civile espagnole 1936–39|Guerra civil española 1936–39|Den spanske borgerkrig 1936–39
+German and Italian aircraft carry Franco’s army|Des avions allemands et italiens transportent l’armée de Franco|Aviones alemanes e italianos llevan el ejército de Franco|Tyske og italienske fly fragter Francos hær
+The Army of Africa to Madrid|L’armée d’Afrique vers Madrid|El Ejército de África a Madrid|Afrikahæren til Madrid
+Mola’s columns from Pamplona|Colonnes de Mola depuis Pampelune|Columnas de Mola desde Pamplona|Molas kolonner fra Pamplona
+Italians take Málaga|Les Italiens prennent Malaga|Los italianos toman Málaga|Italienerne indtager Málaga
+Campaign in the north|Campagne dans le nord|Campaña del Norte|Felttog i nord
+To the Mediterranean|Vers la Méditerranée|Al Mediterráneo|Til Middelhavet
+Republican attack across the Ebro|Attaque républicaine sur l’Èbre|Ataque republicano por el Ebro|Republikansk angreb over Ebro
+Conquest of Catalonia|Conquête de la Catalogne|Conquista de Cataluña|Erobring af Catalonien
+Volunteers for the International Brigades|Volontaires des Brigades internationales|Voluntarios de las Brigadas Internacionales|Frivillige til De Internationale Brigader
+Hundreds of thousands flee to France|Des centaines de milliers fuient en France|Cientos de miles huyen a Francia|Hundredtusinder flygter til Frankrig
+Deported peoples of the Soviet Union 1937–49|Peuples déportés d’Union soviétique 1937–49|Pueblos deportados de la Unión Soviética 1937–49|Sovjetunionens deporterede folk 1937–49
+Koreans to Central Asia|Coréens vers l’Asie centrale|Coreanos a Asia Central|Koreanere til Centralasien
+Poles from the annexed east|Polonais de l’est annexé|Polacos del este anexionado|Polakker fra det annekterede øst
+Lithuanians to the Altai|Lituaniens vers l’Altaï|Lituanos al Altái|Litauere til Altaj
+Estonians and Latvians to Siberia|Estoniens et Lettons vers la Sibérie|Estonios y letones a Siberia|Estere og lettere til Sibirien
+Deportations 1941–1945|Déportations 1941–1945|Deportaciones 1941–1945|Deportationer 1941–1945
+From Warsaw to Treblinka|De Varsovie à Treblinka|De Varsovia a Treblinka|Fra Warszawa til Treblinka
+From Lwów to Bełżec|De Lwów à Bełżec|De Lwów a Bełżec|Fra Lwów til Bełżec
+From Kraków to Bełżec|De Cracovie à Bełżec|De Cracovia a Bełżec|Fra Kraków til Bełżec
+From Łódź to Chełmno|De Łódź à Chełmno|De Łódź a Chełmno|Fra Łódź til Chełmno
+From Drancy to Auschwitz|De Drancy à Auschwitz|De Drancy a Auschwitz|Fra Drancy til Auschwitz
+From Westerbork to Auschwitz|De Westerbork à Auschwitz|De Westerbork a Auschwitz|Fra Westerbork til Auschwitz
+From Westerbork to Sobibór|De Westerbork à Sobibór|De Westerbork a Sobibór|Fra Westerbork til Sobibór
+From Mechelen to Auschwitz|De Malines à Auschwitz|De Malinas a Auschwitz|Fra Mechelen til Auschwitz
+From Thessaloniki to Auschwitz|De Thessalonique à Auschwitz|De Salónica a Auschwitz|Fra Thessaloniki til Auschwitz
+From Rome to Auschwitz|De Rome à Auschwitz|De Roma a Auschwitz|Fra Rom til Auschwitz
+From Theresienstadt to Auschwitz|De Theresienstadt à Auschwitz|De Theresienstadt a Auschwitz|Fra Theresienstadt til Auschwitz
+From Hungary to Auschwitz|De Hongrie à Auschwitz|De Hungría a Auschwitz|Fra Ungarn til Auschwitz
+From Berlin to Riga|De Berlin à Riga|De Berlín a Riga|Fra Berlin til Riga
+Volga Germans to Kazakhstan and Siberia|Allemands de la Volga vers le Kazakhstan et la Sibérie|Alemanes del Volga a Kazajistán y Siberia|Volgatyskere til Kasakhstan og Sibirien
+Chechens and Ingush to Central Asia|Tchétchènes et Ingouches vers l’Asie centrale|Chechenos e ingusetios a Asia Central|Tjetjenere og ingusjere til Centralasien
+Crimean Tatars to Uzbekistan|Tatars de Crimée vers l’Ouzbékistan|Tártaros de Crimea a Uzbekistán|Krimtatarer til Usbekistan
+Death marches 1945|Marches de la mort 1945|Marchas de la muerte 1945|Dødsmarcher 1945
+From Auschwitz to the railway at Loslau|D’Auschwitz à la gare de Loslau|De Auschwitz al ferrocarril en Loslau|Fra Auschwitz til jernbanen i Loslau
+From Stutthof to the west|De Stutthof vers l’ouest|De Stutthof al oeste|Fra Stutthof mod vest
+From Sachsenhausen towards Schwerin|De Sachsenhausen vers Schwerin|De Sachsenhausen hacia Schwerin|Fra Sachsenhausen mod Schwerin
+From Flossenbürg to the south|De Flossenbürg vers le sud|De Flossenbürg al sur|Fra Flossenbürg mod syd
+From Dachau to the Alps|De Dachau vers les Alpes|De Dachau a los Alpes|Fra Dachau til Alperne
+1947–50 Civil war|1947–50 Guerre civile|1947–50 Guerra civil|1947–50 Borgerkrig
+Lin Biao from Manchuria|Lin Biao depuis la Mandchourie|Lin Biao desde Manchuria|Lin Biao fra Manchuriet
+Lin Biao to Hainan|Lin Biao vers Hainan|Lin Biao a Hainan|Lin Biao til Hainan
+Third Field Army to the coast|Troisième armée de campagne vers la côte|Tercer Ejército de Campaña a la costa|Tredje Feltarmé til kysten
+Second Field Army to Sichuan|Deuxième armée de campagne vers le Sichuan|Segundo Ejército de Campaña a Sichuan|Anden Feltarmé til Sichuan
+Peng Dehuai to Xinjiang|Peng Dehuai vers le Xinjiang|Peng Dehuai a Xinjiang|Peng Dehuai til Xinjiang
+Government to Taiwan|Le gouvernement à Taïwan|El gobierno a Taiwán|Regeringen til Taiwan
+Exile brigade|Brigade d’exilés|Brigada de exiliados|Eksilbrigaden
+Naval quarantine|Quarantaine navale|Cuarentena naval|Flådekarantæne
+Soviets and Hungarians|Soviétiques et Hongrois|Soviéticos y húngaros|Sovjetere og ungarere
+Soviets and Poles|Soviétiques et Polonais|Soviéticos y polacos|Sovjetere og polakker
+Soviet missiles|Missiles soviétiques|Misiles soviéticos|Sovjetiske missiler
+Soviet tanks|Chars soviétiques|Tanques soviéticos|Sovjetiske kampvogne
+Soviet troops|Troupes soviétiques|Tropas soviéticas|Sovjetiske tropper
+Trains from Prague|Trains de Prague|Trenes de Praga|Tog fra Prag
+Allies to Murmansk|Alliés vers Mourmansk|Aliados a Múrmansk|De allierede til Murmansk
+Blackshirts|Chemises noires|Camisas negras|Sortskjorter
+Budyonny’s cavalry|Cavalerie de Boudienny|Caballería de Budionni|Budjonnyjs rytteri
+By Pacific|Par le Pacifique|Por el Pacífico|Over Stillehavet
+Campaign|Campagne|Campaña|Felttog
+Chechens|Tchétchènes|Chechenos|Tjetjenere
+Children|Transports d’enfants|Transportes de niños|Børnetransporter
+Crimean Tatars|Tatars de Crimée|Tártaros de Crimea|Krimtatarer
+Czechoslovak Legion|Légion tchécoslovaque|Legión checoslovaca|Den tjekkoslovakiske legion
+Denikin’s march|Marche de Denikine|Marcha de Denikin|Denikins march
+Down Yenisei|En descendant l’Ienisseï|Yeniséi abajo|Ned ad Jenisej
+Estonians|Estoniens|Estonios|Estere
+From Auschwitz|D’Auschwitz|Desde Auschwitz|Fra Auschwitz
+Berlin – Riga|Berlin – Riga|Berlín – Riga|Berlin – Riga
+Dachau – Alps|Dachau – Alpes|Dachau – Alpes|Dachau – Alperne
+Flossenbürg – south|Flossenbürg – sud|Flossenbürg – sur|Flossenbürg – syd
+Hungary – Auschwitz|Hongrie – Auschwitz|Hungría – Auschwitz|Ungarn – Auschwitz
+Kraków – Bełżec|Cracovie – Bełżec|Cracovia – Bełżec|Kraków – Bełżec
+Mechelen – Auschwitz|Malines – Auschwitz|Malinas – Auschwitz|Mechelen – Auschwitz
+Petrograd – Solovetsky Islands|Petrograd – îles Solovki|Petrogrado – islas Solovkí|Petrograd – Solovetskijøerne
+Rome – Auschwitz|Rome – Auschwitz|Roma – Auschwitz|Rom – Auschwitz
+Stutthof – west|Stutthof – ouest|Stutthof – oeste|Stutthof – vest
+Thessaloniki – Auschwitz|Thessalonique – Auschwitz|Salónica – Auschwitz|Thessaloniki – Auschwitz
+Warsaw – Treblinka|Varsovie – Treblinka|Varsovia – Treblinka|Warszawa – Treblinka
+German|Avions allemands|Aviones alemanes|Tyske fly
+Germans to Finland|Allemands vers la Finlande|Alemanes a Finlandia|Tyskerne til Finland
+Hundreds|Centaines de milliers|Cientos de miles|Hundredtusinder
+Kolchak’s army|Armée de Koltchak|Ejército de Kolchak|Koltjaks hær
+Koreans|Coréens|Coreanos|Koreanere
+Legion takes Kazan|La légion prend Kazan|La legión toma Kazán|Legionen indtager Kazan
+Lenin’s journey|Voyage de Lénine|Viaje de Lenin|Lenins rejse
+Lithuanians|Lituaniens|Lituanos|Litauere
+Long March|Longue Marche|Larga Marcha|Den Lange March
+Mannerheim’s Whites|Blancs de Mannerheim|Blancos de Mannerheim|Mannerheims hvide
+Piłsudski’s attack|Attaque de Piłsudski|Ataque de Piłsudski|Piłsudskis angreb
+Poles|Polonais|Polacos|Polakker
+Polish advance|Avance polonaise|Avance polaco|Polsk fremrykning
+Prison ships|Bateaux-prisons|Barcos prisión|Fangeskibe
+Red Army|Armée rouge|Ejército Rojo|Den Røde Hær
+Republican attack|Attaque républicaine|Ataque republicano|Republikansk angreb
+Second Field Army|2e armée de campagne|2.º Ejército de Campaña|Anden felthær
+Army of Africa|Armée d’Afrique|Ejército de África|Afrikahæren
+Third Field Army|3e armée de campagne|3.er Ejército de Campaña|Tredje felthær
+To Vorkuta|Vers Vorkouta|A Vorkutá|Til Vorkuta
+Volga Germans|Allemands de la Volga|Alemanes del Volga|Volgatyskere
+Volunteers|Volontaires|Voluntarios|Frivillige
+Wrangel’s army|Armée de Wrangel|Ejército de Wrangel|Wrangels hær

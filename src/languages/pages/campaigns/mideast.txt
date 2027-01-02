@@ -1,0 +1,163 @@
+# French, Spanish and Danish for public/campaigns/mideast.json: English|French|Spanish|Danish.
+1920 French march on Damascus|1920 Marche française sur Damas|1920 Marcha francesa sobre Damasco|1920 Fransk march mod Damaskus
+French army under Goybet|Armée française de Goybet|Ejército francés de Goybet|Fransk hær under Goybet
+Arab states|États arabes|Estados árabes|Arabiske stater
+Palestinians and Hezbollah|Palestiniens et Hezbollah|Palestinos y Hezbolá|Palæstinensere og Hizbollah
+Britain and France|Grande-Bretagne et France|Gran Bretaña y Francia|Storbritannien og Frankrig
+Iran|Iran|Irán|Iran
+House of Saud|Maison des Saoud|Casa de Saúd|Huset Saud
+Kurdish-led forces|Forces dirigées par les Kurdes|Fuerzas lideradas por los kurdos|Kurdisk ledede styrker
+Islamic State|État islamique|Estado Islámico|Islamisk Stat
+Houthis|Houthis|Hutíes|Houthierne
+Syrian opposition|Opposition syrienne|Oposición siria|Den syriske opposition
+1919–22 Greek-Turkish War|1919–22 Guerre gréco-turque|1919–22 Guerra greco-turca|1919–22 Den græsk-tyrkiske krig
+Greek landing at Smyrna|Débarquement grec à Smyrne|Desembarco griego en Esmirna|Græsk landgang ved Smyrna
+Greek advance to the Sakarya|Avance grecque vers la Sakarya|Avance griego al Sakarya|Græsk fremrykning til Sakarya
+Turkish Great Offensive|Grande Offensive turque|Gran Ofensiva turca|Den store tyrkiske offensiv
+1921–25 Conquests of Ibn Saud|1921–25 Conquêtes d’Ibn Saoud|1921–25 Conquistas de Ibn Saúd|1921–25 Ibn Sauds erobringer
+Ibn Saud against Hail|Ibn Saoud contre Haïl|Ibn Saúd contra Hail|Ibn Saud mod Hail
+Conquest of the Hejaz|Conquête du Hedjaz|Conquista del Hiyaz|Erobring af Hijaz
+Iraq, Syria and Iran 1941–1945|Irak, Syrie et Iran 1941–1945|Irak, Siria e Irán 1941–1945|Irak, Syrien og Iran 1941–1945
+From Palestine to Baghdad|De la Palestine à Bagdad|De Palestina a Bagdad|Fra Palæstina til Bagdad
+From Basra up the Tigris|De Bassora en remontant le Tigre|De Basora, Tigris arriba|Fra Basra op ad Tigris
+Along the coast to Beirut|Le long de la côte vers Beyrouth|Por la costa a Beirut|Langs kysten til Beirut
+To Damascus|Vers Damas|A Damasco|Til Damaskus
+From Iraq to Palmyra and Aleppo|D’Irak à Palmyre et Alep|De Irak a Palmira y Alepo|Fra Irak til Palmyra og Aleppo
+British into southern Iran|Les Britanniques dans le sud de l’Iran|Los británicos al sur de Irán|Briterne ind i det sydlige Iran
+British to Kermanshah|Les Britanniques vers Kermanchah|Los británicos a Kermanshah|Briterne til Kermanshah
+Soviets to Tabriz and Qazvin|Les Soviétiques vers Tabriz et Qazvin|Los soviéticos a Tabriz y Qazvín|Sovjetterne til Tabriz og Qazvin
+Persian Corridor|Corridor persan|Corredor persa|Den persiske korridor
+1947 The Exodus 1947|1947 L’Exodus 1947|1947 El Exodus 1947|1947 Exodus 1947
+Exodus 1947 to Palestine|L’Exodus 1947 vers la Palestine|El Exodus 1947 a Palestina|Exodus 1947 til Palæstina
+British transports back to Europe|Transports britanniques de retour en Europe|Transportes británicos de vuelta a Europa|Britiske transportskibe tilbage til Europa
+1948–49 First Arab-Israeli war|1948–49 Première guerre israélo-arabe|1948–49 Primera guerra árabe-israelí|1948–49 Første arabisk-israelske krig
+Egyptian army along the coast|Armée égyptienne le long de la côte|Ejército egipcio por la costa|Egyptisk hær langs kysten
+Egyptian column to Hebron|Colonne égyptienne vers Hébron|Columna egipcia a Hebrón|Egyptisk kolonne til Hebron
+Arab Legion of Transjordan|Légion arabe de Transjordanie|Legión Árabe de Transjordania|Transjordans Arabiske Legion
+Iraqi army|Armée irakienne|Ejército iraquí|Irakisk hær
+Syrian army|Armée syrienne|Ejército sirio|Syrisk hær
+Operation Hiram in Galilee|Opération Hiram en Galilée|Operación Hiram en Galilea|Operation Hiram i Galilæa
+Operations Yoav and Horev|Opérations Yoav et Horev|Operaciones Yoav y Horev|Operationerne Yoav og Horev
+March to Eilat|Marche vers Eilat|Marcha a Eilat|March til Eilat
+1956 Suez war|1956 Guerre de Suez|1956 Guerra de Suez|1956 Suezkrigen
+Paratroop brigade to the Mitla Pass|Brigade parachutiste vers le col de Mitla|Brigada paracaidista al paso de Mitla|Faldskærmsbrigaden til Mitlapasset
+Central Sinai|Sinaï central|Sinaí central|Det centrale Sinai
+Northern Sinai|Sinaï nord|Norte del Sinaí|Det nordlige Sinai
+Ninth Brigade to Sharm el-Sheikh|Neuvième brigade vers Charm el-Cheikh|Novena Brigada a Sharm el-Sheij|Niende Brigade til Sharm el-Sheikh
+Invasion fleet from Malta|Flotte d’invasion de Malte|Flota de invasión desde Malta|Invasionsflåde fra Malta
+British and French along the canal|Britanniques et Français le long du canal|Británicos y franceses por el canal|Briter og franskmænd langs kanalen
+1967 Six-Day War|1967 Guerre des Six Jours|1967 Guerra de los Seis Días|1967 Seksdageskrigen
+Air strike on Egypt|Frappe aérienne sur l’Égypte|Ataque aéreo a Egipto|Luftangreb på Egypten
+Tal's division in northern Sinai|Division de Tal dans le nord du Sinaï|División de Tal en el norte del Sinaí|Tals division i det nordlige Sinai
+Sharon's division in central Sinai|Division de Sharon dans le centre du Sinaï|División de Sharon en el Sinaí central|Sharons division i det centrale Sinai
+Into the West Bank|En Cisjordanie|A Cisjordania|Ind på Vestbredden
+From Jenin to Nablus|De Jénine à Naplouse|De Yenín a Nablus|Fra Jenin til Nablus
+1973 October War|1973 Guerre d’Octobre|1973 Guerra de Octubre|1973 Oktoberkrigen
+Egyptian Second Army over the canal|Deuxième armée égyptienne sur le canal|Segundo Ejército egipcio cruza el canal|Egyptens Anden Armé over kanalen
+Egyptian Third Army over the canal|Troisième armée égyptienne sur le canal|Tercer Ejército egipcio cruza el canal|Egyptens Tredje Armé over kanalen
+Syrian army on the Golan|Armée syrienne sur le Golan|Ejército sirio en el Golán|Syrisk hær på Golan
+Israeli counter-attack towards Damascus|Contre-attaque israélienne vers Damas|Contraataque israelí hacia Damasco|Israelsk modangreb mod Damaskus
+Israel crosses the canal|Israël franchit le canal|Israel cruza el canal|Israel krydser kanalen
+American airlift to Israel|Pont aérien américain vers Israël|Puente aéreo estadounidense a Israel|Amerikansk luftbro til Israel
+1974 Turkish invasion of Cyprus|1974 Invasion turque de Chypre|1974 Invasión turca de Chipre|1974 Tyrkiets invasion af Cypern
+Turkish landing|Débarquement turc|Desembarco turco|Tyrkisk landgang
+To Kyrenia and Nicosia|Vers Kyrenia et Nicosie|A Kyrenia y Nicosia|Til Kyrenia og Nicosia
+Second advance to the east|Seconde avance vers l’est|Segundo avance al este|Anden fremrykning mod øst
+Second advance to the west|Seconde avance vers l’ouest|Segundo avance al oeste|Anden fremrykning mod vest
+Hijacked Air France flight 139|Vol Air France 139 détourné|Vuelo 139 de Air France secuestrado|Det kaprede Air France-fly 139
+Israeli rescue flight|Vol de secours israélien|Vuelo de rescate israelí|Israelsk redningsflyvning
+Return by Nairobi|Retour par Nairobi|Regreso por Nairobi|Hjem over Nairobi
+1977 Sadat's journey to Jerusalem|1977 Voyage de Sadate à Jérusalem|1977 Viaje de Sadat a Jerusalén|1977 Sadats rejse til Jerusalem
+Anwar Sadat|Anouar el-Sadate|Anwar el-Sadat|Anwar Sadat
+1978–79 Shah and Khomeini|1978–79 Le chah et Khomeiny|1978–79 El sah y Jomeini|1978–79 Shahen og Khomeini
+Khomeini's return from exile|Khomeiny revient d’exil|Jomeini vuelve del exilio|Khomeini vender hjem fra eksil
+The shah leaves Iran|Le chah quitte l’Iran|El sah deja Irán|Shahen forlader Iran
+1978–82 Israel's invasions of Lebanon|1978–82 Invasions israéliennes du Liban|1978–82 Invasiones israelíes del Líbano|1978–82 Israels invasioner af Libanon
+Litani operation|Opération Litani|Operación Litani|Litanioperationen
+Through the Shouf mountains|À travers les monts du Chouf|Por las montañas del Shuf|Gennem Choufbjergene
+Into the Beqaa|Dans la Bekaa|Al valle de la Becá|Ind i Bekaadalen
+PLO leaves Beirut for Tunis|L’OLP quitte Beyrouth pour Tunis|La OLP sale de Beirut a Túnez|PLO forlader Beirut til Tunis
+1980–88 Iran–Iraq War|1980–88 Guerre Iran-Irak|1980–88 Guerra Irán-Irak|1980–88 Iran-Irak-krigen
+Iraqi advance to Khorramshahr|Avance irakienne vers Khorramchahr|Avance iraquí a Jorramchar|Irakisk fremrykning til Khorramshahr
+Iraqi advance towards Ahvaz|Avance irakienne vers Ahvaz|Avance iraquí hacia Ahvaz|Irakisk fremrykning mod Ahvaz
+Iraqi advance to Qasr-e Shirin|Avance irakienne vers Qasr-e Chirin|Avance iraquí a Qasr-e Shirin|Irakisk fremrykning til Qasr-e Shirin
+Iran frees Khorramshahr|L’Iran libère Khorramchahr|Irán libera Jorramchar|Iran befrier Khorramshahr
+Iranian attack on Faw|Attaque iranienne de Fao|Ataque iraní a Faw|Iransk angreb på Faw
+Iranian offensive against Basra|Offensive iranienne contre Bassora|Ofensiva iraní contra Basora|Iransk offensiv mod Basra
+Iraq retakes Faw|L’Irak reprend Fao|Irak recupera Faw|Irak generobrer Faw
+1981 Raid on Osirak|1981 Raid sur Osirak|1981 Ataque a Osirak|1981 Angrebet på Osirak
+Israeli air raid|Raid aérien israélien|Ataque aéreo israelí|Israelsk luftangreb
+1990–91 Kuwait and the Gulf War|1990–91 Le Koweït et la guerre du Golfe|1990–91 Kuwait y la guerra del Golfo|1990–91 Kuwait og Golfkrigen
+Iraqi invasion of Kuwait|Invasion irakienne du Koweït|Invasión iraquí de Kuwait|Irakisk invasion af Kuwait
+XVIII Airborne Corps|XVIIIe corps aéroporté|XVIII Cuerpo Aerotransportado|XVIII Luftbårne Korps
+VII Corps|VIIe corps|VII Cuerpo|VII Korps
+Marines and Arab allies to Kuwait|Marines et alliés arabes vers Koweït|Marines y aliados árabes a Kuwait|Marinesoldater og arabiske allierede til Kuwait
+2003 Invasion of Iraq|2003 Invasion de l’Irak|2003 Invasión de Irak|2003 Invasionen af Irak
+Third Infantry Division to Baghdad|Troisième division d’infanterie vers Bagdad|Tercera División de Infantería a Bagdad|Tredje Infanteridivision til Bagdad
+Marines along the Tigris|Marines le long du Tigre|Marines por el Tigris|Marinesoldater langs Tigris
+British troops to Basra|Troupes britanniques vers Bassora|Tropas británicas a Basora|Britiske tropper til Basra
+Kurdish fighters to Kirkuk|Combattants kurdes vers Kirkouk|Combatientes kurdos a Kirkuk|Kurdiske krigere til Kirkuk
+2014–19 War against the Islamic State|2014–19 Guerre contre l’État islamique|2014–19 Guerra contra el Estado Islámico|2014–19 Krig mod Islamisk Stat
+Islamic State down the Tigris|L’État islamique descend le Tigre|Estado Islámico Tigris abajo|Islamisk Stat ned ad Tigris
+Islamic State to Palmyra|L’État islamique vers Palmyre|Estado Islámico a Palmira|Islamisk Stat til Palmyra
+Kurdish-led forces to Baghouz|Forces dirigées par les Kurdes vers Baghouz|Fuerzas lideradas por los kurdos a Baguz|Kurdisk ledede styrker til Baghouz
+Iraqi army to Mosul|Armée irakienne vers Mossoul|Ejército iraquí a Mosul|Irakisk hær til Mosul
+2014–18 War in Yemen|2014–18 Guerre au Yémen|2014–18 Guerra en Yemen|2014–18 Krigen i Yemen
+Houthis from Saada to Aden|Les Houthis de Saada à Aden|Los hutíes de Saada a Adén|Houthierne fra Saada til Aden
+Coalition to Hodeidah|La coalition vers Hodeïda|La coalición a Hodeida|Koalitionen til Hodeidah
+2023–24 7 October and the Gaza war|2023–24 7 octobre et guerre de Gaza|2023–24 7 de octubre y guerra de Gaza|2023–24 7. oktober og Gazakrigen
+Hamas attack to Be'eri and Re'im|Attaque du Hamas à Be’eri et Re’im|Ataque de Hamás a Be’eri y Re’im|Hamas’ angreb på Be’eri og Re’im
+Hamas attack on Sderot|Attaque du Hamas à Sderot|Ataque de Hamás a Sderot|Hamas’ angreb på Sderot
+Israeli army to Gaza City|Armée israélienne vers Gaza-ville|Ejército israelí a Ciudad de Gaza|Israelsk hær til Gaza by
+Israeli army to Khan Yunis and Rafah|Armée israélienne vers Khan Younès et Rafah|Ejército israelí a Jan Yunis y Rafah|Israelsk hær til Khan Yunis og Rafah
+2024 Fall of Assad|2024 Chute d’Assad|2024 Caída de Asad|2024 Assads fald
+From Idlib to Aleppo|D’Idlib à Alep|De Idlib a Alepo|Fra Idlib til Aleppo
+From Aleppo to Damascus|D’Alep à Damas|De Alepo a Damasco|Fra Aleppo til Damaskus
+From Daraa to Damascus|De Deraa à Damas|De Daraa a Damasco|Fra Daraa til Damaskus
+Exodus|Exode|Éxodo|Udvandring
+Air strike|Frappe aérienne|Ataque aéreo|Luftangreb
+Along Beirut|Par la côte vers Beyrouth|Por la costa a Beirut|Langs kysten til Beirut
+American airlift|Pont aérien américain|Puente aéreo estadounidense|Amerikansk luftbro
+Arab Legion|Légion arabe|Legión Árabe|Den Arabiske Legion
+British transports|Transports britanniques|Transportes británicos|Britiske transportskibe
+British troops|Troupes britanniques|Tropas británicas|Britiske tropper
+Conquest|Conquête|Conquista|Erobring
+Egyptian Second Army|2e armée égyptienne|2.º Ejército egipcio|Egyptens 2. armé
+Egyptian Third Army|3e armée égyptienne|3.er Ejército egipcio|Egyptens 3. armé
+Egyptian army|Armée égyptienne|Ejército egipcio|Egyptisk hær
+Egyptian column|Colonne égyptienne|Columna egipcia|Egyptisk kolonne
+Aleppo – Damascus|Alep – Damas|Alepo – Damasco|Aleppo – Damaskus
+From Basra|Depuis Bassora|Desde Basora|Fra Basra
+Daraa – Damascus|Deraa – Damas|Daraa – Damasco|Daraa – Damaskus
+Idlib – Aleppo|Idlib – Alep|Idlib – Alepo|Idlib – Aleppo
+Iraq – Palmyra|Irak – Palmyre|Irak – Palmira|Irak – Palmyra
+Jenin – Nablus|Jénine – Naplouse|Yenín – Nablus|Jenin – Nablus
+Palestine – Baghdad|Palestine – Bagdad|Palestina – Bagdad|Palæstina – Bagdad
+Greek advance|Avance grecque|Avance griego|Græsk fremrykning
+Greek landing|Débarquement grec|Desembarco griego|Græsk landgang
+Hamas attack|Attaque du Hamas|Ataque de Hamás|Hamas’ angreb
+Hijacked airliner|Avion détourné|Avión secuestrado|Kapret fly
+Ibn Saud|Ibn Séoud|Ibn Saud|Ibn Saud
+Into West Bank|En Cisjordanie|A Cisjordania|Ind på Vestbredden
+Iranian attack|Attaque iranienne|Ataque iraní|Iransk angreb
+Iranian|Offensive iranienne|Ofensiva iraní|Iransk offensiv
+Iraqi advance|Avance irakienne|Avance iraquí|Irakisk fremrykning
+Iraqi invasion|Invasion irakienne|Invasión iraquí|Irakisk invasion
+Israeli army|Armée israélienne|Ejército israelí|Israels hær
+Israeli|Contre-attaque israélienne|Contraataque israelí|Israelsk modangreb
+Khomeini’s return|Retour de Khomeini|Regreso de Jomeini|Khomeinis hjemkomst
+Kurdish|Combattants kurdes|Combatientes kurdos|Kurdiske krigere
+Marines|Marines|Marines|Marinesoldater
+Ninth Brigade|9e brigade|9.ª Brigada|9. brigade
+Operation Hiram|Opération Hiram|Operación Hiram|Operation Hiram
+Operations Yoav|Opération Yoav|Operación Yoav|Operation Yoav
+PLO|OLP|OLP|PLO
+Paratroop|Brigade parachutiste|Brigada paracaidista|Faldskærmsbrigade
+Second advance|Seconde avance|Segundo avance|Anden fremrykning
+Sharon's division|Division de Sharon|División de Sharón|Sharons division
+Soviets|Soviétiques|Soviéticos|Sovjetere
+Tal's division|Division de Tal|División de Tal|Tals division
+Shah|Le chah|El sah|Shahen
+Third Infantry Division|3e division d’infanterie|3.ª División de Infantería|3. infanteridivision
+Through Shouf|Par le Chouf|Por el Shuf|Gennem Shouf
+To Kyrenia|Vers Kyrenia|A Kyrenia|Til Kyrenia

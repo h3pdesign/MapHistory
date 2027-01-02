@@ -1,0 +1,114 @@
+# French, Spanish and Danish for public/campaigns/alexander.json: English|French|Spanish|Danish.
+Alexander|Alexandre|Alejandro|Alexander
+Antigonus and other rivals|Antigone et autres rivaux|Antígono y otros rivales|Antigonos og andre rivaler
+Ptolemies|Ptolémées|Ptolomeos|Ptolemæere
+Parthians|Parthes|Partos|Parthere
+Bactrian Greeks|Grecs de Bactriane|Griegos de Bactria|Baktriske grækere
+Cyrus the Great|Cyrus le Grand|Ciro el Grande|Kyros den Store
+Cyrus takes Ecbatana|Cyrus prend Ecbatane|Ciro toma Ecbatana|Kyros indtager Ekbatana
+Campaign against Croesus|Campagne contre Crésus|Campaña contra Creso|Felttog mod Kroisos
+Conquest of the east|Conquête de l’est|Conquista del este|Erobring af østen
+between 545 and 540 BCE|entre 545 et 540 av. J.-C.|entre 545 y 540 a. C.|mellem 545 og 540 f.Kr.
+March on Babylon|Marche sur Babylone|Marcha sobre Babilonia|March mod Babylon
+Last campaign, against the Massagetae|Dernière campagne, contre les Massagètes|Última campaña, contra los masagetas|Sidste felttog, mod massageterne
+Cambyses and Darius|Cambyse et Darius|Cambises y Darío|Kambyses og Dareios
+Cambyses conquers Egypt|Cambyse conquiert l’Égypte|Cambises conquista Egipto|Kambyses erobrer Egypten
+March towards Kush|Marche vers Koush|Marcha hacia Kush|March mod Kush
+Darius reaches the Indus lands|Darius atteint les terres de l’Indus|Darío llega a las tierras del Indo|Dareios når Induslandene
+Scylax explores the Indus|Scylax explore l’Indus|Escílax explora el Indo|Skylax udforsker Indus
+Scythian campaign|Campagne de Scythie|Campaña de Escitia|Felttog mod skyterne
+Greco-Persian Wars|Guerres médiques|Guerras médicas|Perserkrigene
+Ionians burn Sardis|Les Ioniens brûlent Sardes|Los jonios queman Sardes|Ionierne brænder Sardes
+Mardonius|Mardonios|Mardonio|Mardonios
+Datis crosses the Aegean|Datis traverse l’Égée|Datis cruza el Egeo|Datis krydser Ægæerhavet
+Xerxes invades Greece|Xerxès envahit la Grèce|Jerjes invade Grecia|Xerxes går ind i Grækenland
+Persian fleet|Flotte perse|Flota persa|Persisk flåde
+Xerxes returns to Asia|Xerxès rentre en Asie|Jerjes vuelve a Asia|Xerxes vender tilbage til Asien
+Greek fleet to Mycale|Flotte grecque vers Mycale|Flota griega a Mícala|Græsk flåde til Mykale
+March of the Ten Thousand|Marche des Dix Mille|Marcha de los Diez Mil|De ti tusinds march
+Cyrus the Younger marches inland|Cyrus le Jeune marche vers l’intérieur|Ciro el Joven marcha al interior|Kyros den Yngre drager ind i landet
+Retreat to the Black Sea|Retraite vers la mer Noire|Retirada al mar Negro|Tilbagetog til Sortehavet
+Along the coast|Le long de la côte|A lo largo de la costa|Langs kysten
+Alexander: to Egypt and Babylon|Alexandre : vers l’Égypte et Babylone|Alejandro: a Egipto y Babilonia|Alexander: til Egypten og Babylon
+Asia Minor|Asie Mineure|Asia Menor|Lilleasien
+To Issus|Vers Issos|A Issos|Til Issos
+Darius III marches to Issus|Darius III marche sur Issos|Darío III marcha a Issos|Dareios III drager mod Issos
+Phoenicia, Egypt and Siwa|Phénicie, Égypte et Siwa|Fenicia, Egipto y Siwa|Fønikien, Egypten og Siwa
+To Gaugamela and Babylon|Vers Gaugamèles et Babylone|A Gaugamela y Babilonia|Til Gaugamela og Babylon
+Alexander: Iran and Central Asia|Alexandre : Iran et Asie centrale|Alejandro: Irán y Asia Central|Alexander: Iran og Centralasien
+To Persepolis|Vers Persépolis|A Persépolis|Til Persepolis
+Darius III flees east|Darius III fuit vers l’est|Darío III huye al este|Dareios III flygter østpå
+Pursuit of Darius|Poursuite de Darius|Persecución de Darío|Forfølgelse af Dareios
+Through eastern Iran|À travers l’est de l’Iran|Por el este de Irán|Gennem det østlige Iran
+Bactria and Sogdia|Bactriane et Sogdiane|Bactriana y Sogdiana|Baktrien og Sogdiana
+Alexander: India and return|Alexandre : l’Inde et le retour|Alejandro: India y regreso|Alexander: Indien og hjemvejen
+Across the Hindu Kush to Taxila|Par l’Hindou Kouch vers Taxila|Por el Hindú Kush a Taxila|Over Hindu Kush til Taxila
+Hydaspes and Hyphasis|Hydaspe et Hyphase|Hidaspes e Hífasis|Hydaspes og Hyphasis
+Down the Indus|Descente de l’Indus|Indo abajo|Ned ad Indus
+Through the Gedrosian desert|À travers le désert de Gédrosie|Por el desierto de Gedrosia|Gennem Gedrosiens ørken
+Craterus|Cratère|Crátero|Krateros
+Last journey to Babylon|Dernier voyage vers Babylone|Último viaje a Babilonia|Sidste rejse til Babylon
+Wars of the Successors|Guerres des Diadoques|Guerras de los diádocos|Diadokkrigene
+Perdiccas attacks Egypt|Perdiccas attaque l’Égypte|Pérdicas ataca Egipto|Perdikkas angriber Egypten
+Antigonus against Eumenes|Antigone contre Eumène|Antígono contra Eumenes|Antigonos mod Eumenes
+Ptolemy to Gaza|Ptolémée vers Gaza|Ptolomeo a Gaza|Ptolemaios til Gaza
+Seleucus returns to Babylon|Séleucos revient à Babylone|Seleuco vuelve a Babilonia|Seleukos vender tilbage til Babylon
+Demetrius to Cyprus|Démétrios vers Chypre|Demetrio a Chipre|Demetrios til Cypern
+Seleucus to the Indus|Séleucos vers l’Indus|Seleuco al Indo|Seleukos til Indus
+Seleucus to Ipsus|Séleucos vers Ipsos|Seleuco a Ipsos|Seleukos til Ipsos
+Lysimachus to Ipsus|Lysimaque vers Ipsos|Lisímaco a Ipsos|Lysimachos til Ipsos
+Third Syrian War and the brothers’ war|Troisième guerre de Syrie et guerre des frères|Tercera guerra siria y guerra de los hermanos|Tredje syriske krig og brødrekrigen
+Ptolemy III to Babylon|Ptolémée III vers Babylone|Ptolomeo III a Babilonia|Ptolemaios III til Babylon
+Seleucus II to Ancyra|Séleucos II vers Ancyre|Seleuco II a Ancira|Seleukos II til Ankyra
+Molon, Raphia and Achaeus|Molon, Raphia et Achaios|Molón, Rafia y Aqueo|Molon, Rafia og Achaios
+Molon takes Babylonia|Molon prend la Babylonie|Molón toma Babilonia|Molon tager Babylonien
+Antiochus III against Molon|Antiochos III contre Molon|Antíoco III contra Molón|Antiochos III mod Molon
+Antiochus III to Raphia|Antiochos III vers Raphia|Antíoco III a Rafia|Antiochos III til Rafia
+Siege of Achaeus in Sardis|Siège d’Achaios à Sardes|Asedio de Aqueo en Sardes|Belejring af Achaios i Sardes
+Antiochus the Great|Antiochos le Grand|Antíoco el Grande|Antiochos den Store
+Campaign to Bactria and India|Campagne vers la Bactriane et l’Inde|Campaña a Bactriana e India|Felttog til Baktrien og Indien
+Conquest of Coele Syria|Conquête de la Cœlé-Syrie|Conquista de Celesiria|Erobring af Koilesyrien
+Along the coast to Thrace|Le long de la côte vers la Thrace|Por la costa a Tracia|Langs kysten til Thrakien
+Into Greece|En Grèce|A Grecia|Ind i Grækenland
+Romans to Magnesia|Les Romains vers Magnésie|Los romanos a Magnesia|Romerne til Magnesia
+Antiochus IV|Antiochos IV|Antíoco IV|Antiochos IV
+Antiochus IV in Egypt|Antiochos IV en Égypte|Antíoco IV en Egipto|Antiochos IV i Egypten
+Armenia, Media and Elymais|Arménie, Médie et Élymaïde|Armenia, Media y Elimaida|Armenien, Medien og Elymais
+The Maccabean revolt|La révolte des Maccabées|La revuelta de los macabeos|Makkabæeropstanden
+Gorgias to Emmaus|Gorgias vers Emmaüs|Gorgias a Emaús|Gorgias til Emmaus
+Lysias to Beth Zur|Lysias vers Beth-Zour|Lisias a Bet Sur|Lysias til Beth Zur
+Bacchides defeats Judas|Bacchidès bat Judas|Báquides vence a Judas|Bakchides slår Judas
+The empire shrinks to Syria|L’empire se réduit à la Syrie|El imperio se reduce a Siria|Riget svinder ind til Syrien
+Demetrius II is captured in Parthia|Démétrios II est capturé chez les Parthes|Demetrio II es capturado en Partia|Demetrios II fanges i Parthien
+Tigranes of Armenia takes Syria|Tigrane d’Arménie prend la Syrie|Tigranes de Armenia toma Siria|Tigranes af Armenien tager Syrien
+Parthia and Rome|Les Parthes et Rome|Partia y Roma|Parthien og Rom
+Crassus to Carrhae|Crassus vers Carrhes|Craso a Carras|Crassus til Carrhae
+Pacorus and Labienus|Pacorus et Labienus|Pacoro y Labieno|Pakoros og Labienus
+Mark Antony to Phraaspa|Marc Antoine vers Phraaspa|Marco Antonio a Fraaspa|Marcus Antonius til Phraaspa
+Antony’s retreat|Retraite d’Antoine|Retirada de Antonio|Antonius’ tilbagetog
+Hindu Kush crossing|Passage de l’Hindou Kouch|Cruce del Hindu Kush|Over Hindukush
+Towards Thrace|Vers la Thrace|Hacia Tracia|Mod Thrakien
+Antiochus III|Antiochos III|Antíoco III|Antiochos III
+Antiochus IV east|Antiochos IV à l’est|Antíoco IV al este|Antiochos IV mod øst
+Towards India|Vers l’Inde|Hacia la India|Mod Indien
+Coele Syria|Cœlé-Syrie|Celesiria|Koilesyrien
+Eastern conquest|Conquête de l’est|Conquista del este|Erobring af østen
+Cyrus the Younger|Cyrus le Jeune|Ciro el Joven|Kyros den Yngre
+Darius III|Darius III|Darío III|Dareios III
+Darius|Darius|Darío|Dareios
+Demetrius II|Démétrios II|Demetrio II|Demetrios II
+Greek fleet|Flotte grecque|Flota griega|Græsk flåde
+Last campaign|Dernière campagne|Última campaña|Sidste felttog
+Return to Babylon|Retour à Babylone|Regreso a Babilonia|Tilbage til Babylon
+Mark Antony|Marc Antoine|Marco Antonio|Marcus Antonius
+Phoenicia|Phénicie|Fenicia|Fønikien
+Ptolemy III|Ptolémée III|Ptolomeo III|Ptolemaios III
+The Ten Thousand|Les Dix Mille|Los Diez Mil|De Ti Tusind
+Seleucus II|Séleucos II|Seleuco II|Seleukos II
+Seleucus to Indus|Séleucos vers l’Indus|Seleuco al Indo|Seleukos til Indus
+Against Achaeus|Contre Achaïos|Contra Aqueo|Mod Achaios
+Alexander in Iran|Alexandre en Iran|Alejandro en Irán|Alexander i Iran
+Gedrosian desert|Désert de Gédrosie|Desierto de Gedrosia|Gedrosiens ørken
+Tigranes of Armenia|Tigrane d’Arménie|Tigranes de Armenia|Tigranes af Armenien
+To Gaugamela|Vers Gaugamèles|A Gaugamela|Til Gaugamela
+Xerxes|Xerxès|Jerjes|Xerxes

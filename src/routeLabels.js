@@ -58,8 +58,9 @@ export function leader(people){
 // short holds the names that scripts/shorten.py gives, dates longer than 16 letters become years.
 // tight asks for the shortest date: the years of a campaign, the first year of a trade lane.
 export function labelText({names,dates,years,people,kind},short,tight){
-  const de=german(),words=short?.[names[0]]?.[de]||(kind==='x'&&people?leader(people):lanes[names[0]]?.[de]||names[de])
-  if(!brief(words))return ''
+  const de=german(),name=n=>short?.[names[0]]?.[n]||(kind==='x'&&people?leader(people):lanes[names[0]]?.[n]||names[n])
+  if(!brief(name(de)))return ''
+  const words=[name(0),name(1)][de]
   // A trade route of the caliphates only has the year of its first mention.
   const when=dates&&kind!=='t'?dates[de].split(' · ')[0]:''
   const date=!years||when&&when.length<17&&!tight?when:spanText(when?yearsIn(dates[0],years):tight?[years[0],years[0]]:years)

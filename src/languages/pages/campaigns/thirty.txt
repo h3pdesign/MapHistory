@@ -1,0 +1,89 @@
+# French, Spanish and Danish for public/campaigns/thirty.json: English|French|Spanish|Danish.
+1618 Bohemian Revolt|1618 Révolte de Bohême|1618 Revuelta de Bohemia|1618 Det bøhmiske oprør
+Thurn to Vienna|Thurn vers Vienne|Thurn a Viena|Thurn til Wien
+Maximilian and Tilly|Maximilien et Tilly|Maximiliano y Tilly|Maximilian og Tilly
+Saxony for the Emperor|La Saxe pour l’empereur|Sajonia por el emperador|Sachsen på kejserens side
+Spinola|Spinola|Spínola|Spinola
+Flight of the Winter King|Fuite du Roi d’un hiver|Huida del Rey de Invierno|Vinterkongens flugt
+Wallenstein in Silesia|Wallenstein en Silésie|Wallenstein en Silesia|Wallenstein i Schlesien
+Bernard to Regensburg|Bernard vers Ratisbonne|Bernardo a Ratisbona|Bernhard til Regensburg
+Ferdinand of Hungary|Ferdinand de Hongrie|Fernando de Hungría|Ferdinand af Ungarn
+Bernard and Horn|Bernard et Horn|Bernardo y Horn|Bernhard og Horn
+The Cardinal-Infante|Le cardinal-infant|El cardenal-infante|Kardinalinfanten
+France and the Weimar army|France et armée de Weimar|Francia y el ejército de Weimar|Frankrig og Weimarhæren
+Emperor, Catholic League and Bavaria|Empereur, Ligue catholique et Bavière|Emperador, Liga Católica y Baviera|Kejseren, Den katolske liga og Bayern
+1635 France enters the war|1635 La France entre en guerre|1635 Francia entra en la guerra|1635 Frankrig går ind i krigen
+Châtillon and Brézé|Châtillon et Brézé|Châtillon y Brézé|Châtillon og Brézé
+Bernard to Metz|Bernard vers Metz|Bernardo a Metz|Bernhard til Metz
+Into Picardy|En Picardie|A Picardía|Ind i Picardiet
+Gallas in Burgundy|Gallas en Bourgogne|Gallas en Borgoña|Gallas i Bourgogne
+Bernard across the Rhine|Bernard passe le Rhin|Bernardo cruza el Rin|Bernhard over Rhinen
+Bernard to Breisach|Bernard vers Brisach|Bernardo a Breisach|Bernhard til Breisach
+Bohemians and German Protestants|Bohémiens et protestants allemands|Bohemios y protestantes alemanes|Bøhmere og tyske protestanter
+Transylvania|Transylvanie|Transilvania|Transsylvanien
+Sweden and allies|Suède et alliés|Suecia y aliados|Sverige og allierede
+1622 War for the Palatinate|1622 Guerre pour le Palatinat|1622 Guerra por el Palatinado|1622 Krigen om Pfalz
+Mansfeld to the Rhine|Mansfeld vers le Rhin|Mansfeld al Rin|Mansfeld til Rhinen
+Christian of Brunswick|Christian de Brunswick|Cristián de Brunswick|Christian af Braunschweig
+Mansfeld and Christian to the Netherlands|Mansfeld et Christian vers les Pays-Bas|Mansfeld y Cristián a los Países Bajos|Mansfeld og Christian til Nederlandene
+Christian to Stadtlohn|Christian vers Stadtlohn|Cristián a Stadtlohn|Christian til Stadtlohn
+Tilly after Christian|Tilly à la poursuite de Christian|Tilly tras Cristián|Tilly efter Christian
+1625 Danish War|1625 Guerre danoise|1625 Guerra danesa|1625 Kejserkrigen
+Tilly across the Weser|Tilly passe la Weser|Tilly cruza el Weser|Tilly over Weser
+Wallenstein’s new army|Nouvelle armée de Wallenstein|Nuevo ejército de Wallenstein|Wallensteins nye hær
+Mansfeld to Hungary|Mansfeld vers la Hongrie|Mansfeld a Hungría|Mansfeld til Ungarn
+Wallenstein in pursuit|Wallenstein à sa poursuite|Wallenstein en persecución|Wallenstein i forfølgelse
+Christian IV to Lutter|Christian IV vers Lutter|Cristián IV a Lutter|Christian IV til Lutter
+Tilly to Lutter|Tilly vers Lutter|Tilly a Lutter|Tilly til Lutter
+Danish retreat|Retraite danoise|Retirada danesa|Dansk tilbagetog
+Wallenstein to Jutland|Wallenstein vers le Jutland|Wallenstein a Jutlandia|Wallenstein til Jylland
+Christian IV at Wolgast|Christian IV à Wolgast|Cristián IV en Wolgast|Christian IV ved Wolgast
+1630 Swedish landing|1630 Débarquement suédois|1630 Desembarco sueco|1630 Svensk landgang
+Gustavus Adolphus lands|Gustave II Adolphe débarque|Gustavo Adolfo desembarca|Gustav Adolf går i land
+Through Pomerania|À travers la Poméranie|Por Pomerania|Gennem Pommern
+To Breitenfeld|Vers Breitenfeld|A Breitenfeld|Til Breitenfeld
+1632 To the Rhine and Bavaria|1632 Vers le Rhin et la Bavière|1632 Al Rin y Baviera|1632 Til Rhinen og Bayern
+Gustavus Adolphus to the Rhine|Gustave II Adolphe vers le Rhin|Gustavo Adolfo al Rin|Gustav Adolf til Rhinen
+Tilly’s retreat|Retraite de Tilly|Retirada de Tilly|Tillys tilbagetog
+Saxons to Prague|Saxons vers Prague|Sajones a Praga|Sachserne til Prag
+Into Bavaria|En Bavière|A Baviera|Ind i Bayern
+Tilly from Bamberg|Tilly depuis Bamberg|Tilly desde Bamberg|Tilly fra Bamberg
+Wallenstein to Nuremberg|Wallenstein vers Nuremberg|Wallenstein a Núremberg|Wallenstein til Nürnberg
+Gustavus Adolphus to Nuremberg|Gustave II Adolphe vers Nuremberg|Gustavo Adolfo a Núremberg|Gustav Adolf til Nürnberg
+Wallenstein into Saxony|Wallenstein en Saxe|Wallenstein a Sajonia|Wallenstein ind i Sachsen
+Gustavus Adolphus to Lützen|Gustave II Adolphe vers Lützen|Gustavo Adolfo a Lützen|Gustav Adolf til Lützen
+Wallenstein’s retreat|Retraite de Wallenstein|Retirada de Wallenstein|Wallensteins tilbagetog
+Banér to Wittstock|Banér vers Wittstock|Banér a Wittstock|Banér til Wittstock
+After Wittstock|Après Wittstock|Tras Wittstock|Efter Wittstock
+Escape to Pomerania|Repli vers la Poméranie|Huida a Pomerania|Flugt til Pommern
+Banér to Prague|Banér vers Prague|Banér a Praga|Banér til Prag
+Raid on Regensburg|Raid sur Ratisbonne|Incursión en Ratisbona|Togt mod Regensburg
+Banér’s last retreat|Dernière retraite de Banér|Última retirada de Banér|Banérs sidste tilbagetog
+To Olomouc|Vers Olomouc|A Olomouc|Til Olomouc
+Back to Breitenfeld|Retour vers Breitenfeld|De vuelta a Breitenfeld|Tilbage til Breitenfeld
+Against Denmark|Contre le Danemark|Contra Dinamarca|Mod Danmark
+Horn in Scania|Horn en Scanie|Horn en Escania|Horn i Skåne
+Gallas to Holstein|Gallas vers le Holstein|Gallas a Holstein|Gallas til Holsten
+Gallas’s retreat|Retraite de Gallas|Retirada de Gallas|Gallas’ tilbagetog
+To the Danube|Vers le Danube|Al Danubio|Til Donau
+To Brno|Vers Brno|A Brno|Til Brno
+George Rákóczi|Georges Rákóczi|Jorge Rákóczi|György Rákóczi
+1643 Rocroi and the Rhine|1643 Rocroi et le Rhin|1643 Rocroi y el Rin|1643 Rocroi og Rhinen
+Guébriant and Rantzau|Guébriant et Rantzau|Guébriant y Rantzau|Guébriant og Rantzau
+Mercy to Freiburg|Mercy vers Fribourg|Mercy a Friburgo|Mercy til Freiburg
+Enghien and Turenne|Enghien et Turenne|Enghien y Turenne|Enghien og Turenne
+Turenne into Franconia|Turenne en Franconie|Turenne a Franconia|Turenne ind i Franken
+Turenne’s retreat|Retraite de Turenne|Retirada de Turenne|Turennes tilbagetog
+Enghien to Alerheim|Enghien vers Alerheim|Enghien a Alerheim|Enghien til Alerheim
+1648 Last campaigns|1648 Dernières campagnes|1648 Últimas campañas|1648 De sidste felttog
+Wrangel to Lake Constance|Wrangel vers le lac de Constance|Wrangel al lago de Constanza|Wrangel til Bodensøen
+Turenne into Bavaria|Turenne en Bavière|Turenne a Baviera|Turenne ind i Bayern
+Wrangel to Eger|Wrangel vers Eger|Wrangel a Eger|Wrangel til Eger
+Wrangel and Turenne to the Inn|Wrangel et Turenne vers l’Inn|Wrangel y Turenne al Eno|Wrangel og Turenne til Inn
+Retreat after Zusmarshausen|Retraite après Zusmarshausen|Retirada tras Zusmarshausen|Tilbagetog efter Zusmarshausen
+Königsmarck to Prague|Königsmarck vers Prague|Königsmarck a Praga|Königsmarck til Prag
+Condé to Lens|Condé vers Lens|Condé a Lens|Condé til Lens
+Archduke Leopold Wilhelm|Archiduc Léopold-Guillaume|Archiduque Leopoldo Guillermo|Ærkehertug Leopold Wilhelm
+Winter King flees|Fuite du roi d’hiver|Huye el Rey de Invierno|Vinterkongen flygter
+Elector of Saxony|Électeur de Saxe|Elector de Sajonia|Kurfyrsten af Sachsen
+Bernard of Weimar|Bernard de Weimar|Bernardo de Weimar|Bernhard af Weimar

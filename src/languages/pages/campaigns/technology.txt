@@ -1,0 +1,127 @@
+# French, Spanish and Danish for public/campaigns/technology.json: English|French|Spanish|Danish.
+Wheel and chariot|Roue et char|Rueda y carro|Hjul og stridsvogn
+Ways of the technologies|Chemins des techniques|Caminos de las tecnologías|Teknologiernes veje
+Farming to Crete|L’agriculture vers la Crète|La agricultura a Creta|Landbrug til Kreta
+Farming to Greece|L’agriculture vers la Grèce|La agricultura a Grecia|Landbrug til Grækenland
+Farming to Italy|L’agriculture vers l’Italie|La agricultura a Italia|Landbrug til Italien
+Farming to Egypt|L’agriculture vers l’Égypte|La agricultura a Egipto|Landbrug til Egypten
+Farming to Korea|L’agriculture vers la Corée|La agricultura a Corea|Landbrug til Korea
+Farming to the Maya|L’agriculture chez les Mayas|La agricultura a los mayas|Landbrug til mayaerne
+Farming to the Khmer|L’agriculture chez les Khmers|La agricultura a los jemeres|Landbrug til khmererne
+Farming to Japan|L’agriculture vers le Japon|La agricultura a Japón|Landbrug til Japan
+Farming to Tonga|L’agriculture vers les Tonga|La agricultura a Tonga|Landbrug til Tonga
+Farming to the caliphs|L’agriculture chez les califes|La agricultura a los califas|Landbrug til kaliffernes rige
+Bronze to Anatolia|Le bronze vers l’Anatolie|El bronce a Anatolia|Bronze til Anatolien
+by c. 1950 BCE, in part or debated|vers 1950 av. J.-C., en partie ou débattu|hacia 1950 a. C., en parte o debatido|ca. 1950 f.Kr., delvist eller omstridt
+Bronze to Kush|Le bronze vers Koush|El bronce a Kush|Bronze til Kush
+by c. 1900 BCE, in part or debated|vers 1900 av. J.-C., en partie ou débattu|hacia 1900 a. C., en parte o debatido|ca. 1900 f.Kr., delvist eller omstridt
+Bronze to China|Le bronze vers la Chine|El bronce a China|Bronze til Kina
+by c. 1700 BCE, in part or debated|vers 1700 av. J.-C., en partie ou débattu|hacia 1700 a. C., en parte o debatido|ca. 1700 f.Kr., delvist eller omstridt
+Bronze to Greece|Le bronze vers la Grèce|El bronce a Grecia|Bronze til Grækenland
+Bronze to the Khmer|Le bronze chez les Khmers|El bronce a los jemeres|Bronze til khmererne
+Bronze to Korea|Le bronze vers la Corée|El bronce a Corea|Bronze til Korea
+Bronze to Japan|Le bronze vers le Japon|El bronce a Japón|Bronze til Japan
+Bronze to Mexico|Le bronze vers le Mexique|El bronce a México|Bronze til Mexico
+Bronze to the Maya|Le bronze chez les Mayas|El bronce a los mayas|Bronze til mayaerne
+Iron to Greece|Le fer vers la Grèce|El hierro a Grecia|Jern til Grækenland
+Iron to Persia|Le fer vers la Perse|El hierro a Persia|Jern til Persien
+Iron to the Levant|Le fer vers le Levant|El hierro al Levante|Jern til Levanten
+Iron to Mesopotamia|Le fer vers la Mésopotamie|El hierro a Mesopotamia|Jern til Mesopotamien
+Iron to Egypt|Le fer vers l’Égypte|El hierro a Egipto|Jern til Egypten
+Iron to Japan|Le fer vers le Japon|El hierro a Japón|Jern til Japan
+Iron to Korea|Le fer vers la Corée|El hierro a Corea|Jern til Korea
+Writing to Anatolia|L’écriture vers l’Anatolie|La escritura a Anatolia|Skrift til Anatolien
+Writing to Greece|L’écriture vers la Grèce|La escritura a Grecia|Skrift til Grækenland
+by c. 1425 BCE, in part or debated|vers 1425 av. J.-C., en partie ou débattu|hacia 1425 a. C., en parte o debatido|ca. 1425 f.Kr., delvist eller omstridt
+Writing to the Levant|L’écriture vers le Levant|La escritura al Levante|Skrift til Levanten
+by c. 1050 BCE, in part or debated|vers 1050 av. J.-C., en partie ou débattu|hacia 1050 a. C., en parte o debatido|ca. 1050 f.Kr., delvist eller omstridt
+Writing to Italy|L’écriture vers l’Italie|La escritura a Italia|Skrift til Italien
+Writing to Persia|L’écriture vers la Perse|La escritura a Persia|Skrift til Persien
+by c. 520 BCE, in part or debated|vers 520 av. J.-C., en partie ou débattu|hacia 520 a. C., en parte o debatido|ca. 520 f.Kr., delvist eller omstridt
+Writing to the Maya|L’écriture chez les Mayas|La escritura a los mayas|Skrift til mayaerne
+by c. 300 BCE, in part or debated|vers 300 av. J.-C., en partie ou débattu|hacia 300 a. C., en parte o debatido|ca. 300 f.Kr., delvist eller omstridt
+Writing to Kush|L’écriture vers Koush|La escritura a Kush|Skrift til Kush
+by c. 290 BCE, in part or debated|vers 290 av. J.-C., en partie ou débattu|hacia 290 a. C., en parte o debatido|ca. 290 f.Kr., delvist eller omstridt
+Writing to Japan|L’écriture vers le Japon|La escritura a Japón|Skrift til Japan
+Writing to the Khmer|L’écriture chez les Khmers|La escritura a los jemeres|Skrift til khmererne
+Writing to West Africa|L’écriture vers l’Afrique de l’Ouest|La escritura a África occidental|Skrift til Vestafrika
+Writing to Korea|L’écriture vers la Corée|La escritura a Corea|Skrift til Korea
+by 1446, in part or debated|d’ici 1446, en partie ou débattu|hacia 1446, en parte o debatido|senest 1446, delvist eller omstridt
+Numbers to Greece|Les chiffres vers la Grèce|Los números a Grecia|Tal til Grækenland
+by c. 450 BCE, in part or debated|vers 450 av. J.-C., en partie ou débattu|hacia 450 a. C., en parte o debatido|ca. 450 f.Kr., delvist eller omstridt
+Numbers to the Maya|Les chiffres chez les Mayas|Los números a los mayas|Tal til mayaerne
+by 292 CE, in part or debated|d’ici 292, en partie ou débattu|hacia 292, en parte o debatido|senest 292 e.Kr., delvist eller omstridt
+Numbers to the Khmer|Les chiffres chez les Khmers|Los números a los jemeres|Tal til khmererne
+Numbers to the caliphs|Les chiffres chez les califes|Los números a los califas|Tal til kaliffernes rige
+Numbers to Europe|Les chiffres vers l’Europe|Los números a Europa|Tal til Europa
+Astronomy to Greece|L’astronomie vers la Grèce|La astronomía a Grecia|Astronomi til Grækenland
+by c. 432 BCE, in part or debated|vers 432 av. J.-C., en partie ou débattu|hacia 432 a. C., en parte o debatido|ca. 432 f.Kr., delvist eller omstridt
+Astronomy to the Maya|L’astronomie chez les Mayas|La astronomía a los mayas|Astronomi til mayaerne
+by c. 250 BCE, in part or debated|vers 250 av. J.-C., en partie ou débattu|hacia 250 a. C., en parte o debatido|ca. 250 f.Kr., delvist eller omstridt
+Astronomy to Italy|L’astronomie vers l’Italie|La astronomía a Italia|Astronomi til Italien
+Astronomy to Korea|L’astronomie vers la Corée|La astronomía a Corea|Astronomi til Korea
+by c. 640 CE, in part or debated|vers 640, en partie ou débattu|hacia 640, en parte o debatido|ca. 640 e.Kr., delvist eller omstridt
+Astronomy to the caliphs|L’astronomie chez les califes|La astronomía a los califas|Astronomi til kaliffernes rige
+by c. 900 CE, in part or debated|vers 900, en partie ou débattu|hacia 900, en parte o debatido|ca. 900 e.Kr., delvist eller omstridt
+Chariots to Anatolia|Les chars vers l’Anatolie|Los carros a Anatolia|Stridsvogne til Anatolien
+Chariots to Egypt|Les chars vers l’Égypte|Los carros a Egipto|Stridsvogne til Egypten
+Chariots to Greece|Les chars vers la Grèce|Los carros a Grecia|Stridsvogne til Grækenland
+Chariots to China|Les chars vers la Chine|Los carros a China|Stridsvogne til Kina
+Architecture to Persia|L’architecture vers la Perse|La arquitectura a Persia|Arkitektur til Persien
+Architecture to Japan|L’architecture vers le Japon|La arquitectura a Japón|Arkitektur til Japan
+by 607 CE, in part or debated|d’ici 607, en partie ou débattu|hacia 607, en parte o debatido|senest 607 e.Kr., delvist eller omstridt
+Architecture to the caliphs|L’architecture chez les califes|La arquitectura a los califas|Arkitektur til kaliffernes rige
+by 691 CE, in part or debated|d’ici 691, en partie ou débattu|hacia 691, en parte o debatido|senest 691 e.Kr., delvist eller omstridt
+Architecture to the Khmer|L’architecture chez les Khmers|La arquitectura a los jemeres|Arkitektur til khmererne
+by c. 1113, in part or debated|vers 1113, en partie ou débattu|hacia 1113, en parte o debatido|ca. 1113, delvist eller omstridt
+Dams of Persia|Barrages de Perse|Presas de Persia|Persiens dæmninger
+by c. 965 CE, in part or debated|vers 965, en partie ou débattu|hacia 965, en parte o debatido|ca. 965 e.Kr., delvist eller omstridt
+Water mills to England|Les moulins à eau vers l’Angleterre|Los molinos de agua a Inglaterra|Vandmøller til England
+Shipbuilding to Greece|La construction navale vers la Grèce|La construcción naval a Grecia|Skibsbygning til Grækenland
+Shipbuilding to Persia|La construction navale vers la Perse|La construcción naval a Persia|Skibsbygning til Persien
+Shipbuilding to Italy|La construction navale vers l’Italie|La construcción naval a Italia|Skibsbygning til Italien
+Shipbuilding to the caliphs|La construction navale chez les califes|La construcción naval a los califas|Skibsbygning til kaliffernes rige
+by c. 787 CE, in part or debated|vers 787, en partie ou débattu|hacia 787, en parte o debatido|ca. 787 e.Kr., delvist eller omstridt
+Medicine to Anatolia|La médecine vers l’Anatolie|La medicina a Anatolia|Lægekunst til Anatolien
+by c. 1400 BCE, in part or debated|vers 1400 av. J.-C., en partie ou débattu|hacia 1400 a. C., en parte o debatido|ca. 1400 f.Kr., delvist eller omstridt
+Medicine to Greece|La médecine vers la Grèce|La medicina a Grecia|Lægekunst til Grækenland
+by c. 400 BCE, in part or debated|vers 400 av. J.-C., en partie ou débattu|hacia 400 a. C., en parte o debatido|ca. 400 f.Kr., delvist eller omstridt
+Medicine to Italy|La médecine vers l’Italie|La medicina a Italia|Lægekunst til Italien
+by c. 50 CE, in part or debated|vers 50, en partie ou débattu|hacia 50 d. C., en parte o debatido|ca. 50 e.Kr., delvist eller omstridt
+Medicine to Persia|La médecine vers la Perse|La medicina a Persia|Lægekunst til Persien
+by c. 550 CE, in part or debated|vers 550, en partie ou débattu|hacia 550, en parte o debatido|ca. 550 e.Kr., delvist eller omstridt
+Medicine to the caliphs|La médecine chez les califes|La medicina a los califas|Lægekunst til kaliffernes rige
+by 981 CE, in part or debated|d’ici 981, en partie ou débattu|hacia 981, en parte o debatido|senest 981 e.Kr., delvist eller omstridt
+Medicine to the Khmer|La médecine chez les Khmers|La medicina a los jemeres|Lægekunst til khmererne
+by 1186, in part or debated|d’ici 1186, en partie ou débattu|hacia 1186, en parte o debatido|senest 1186, delvist eller omstridt
+Medicine to Korea|La médecine vers la Corée|La medicina a Corea|Lægekunst til Korea
+by 1613, in part or debated|d’ici 1613, en partie ou débattu|hacia 1613, en parte o debatido|senest 1613, delvist eller omstridt
+Weights reach Crete|Les poids atteignent la Crète|Las pesas llegan a Creta|Vægtlodder når Kreta
+by c. 1800 BCE, in part or debated|vers 1800 av. J.-C., en partie ou débattu|hacia 1800 a. C., en parte o debatido|ca. 1800 f.Kr., delvist eller omstridt
+Coins to Greece|Les monnaies vers la Grèce|Las monedas a Grecia|Mønter til Grækenland
+Coins to Persia|Les monnaies vers la Perse|Las monedas a Persia|Mønter til Persien
+Coins to the Levant|Les monnaies vers le Levant|Las monedas al Levante|Mønter til Levanten
+Coins to Italy|Les monnaies vers l’Italie|Las monedas a Italia|Mønter til Italien
+Coins to Egypt|Les monnaies vers l’Égypte|Las monedas a Egipto|Mønter til Egypten
+Coins to Kush|Les monnaies vers Koush|Las monedas a Kush|Mønter til Kush
+Coins to the caliphs|Les monnaies chez les califes|Las monedas a los califas|Mønter til kaliffernes rige
+by c. 698 CE, in part or debated|vers 698, en partie ou débattu|hacia 698, en parte o debatido|ca. 698 e.Kr., delvist eller omstridt
+Coins to Japan|Les monnaies vers le Japon|Las monedas a Japón|Mønter til Japan
+Coins to Korea|Les monnaies vers la Corée|Las monedas a Corea|Mønter til Korea
+Cacao money to Mexico|Le cacao-monnaie vers le Mexique|El cacao como dinero a México|Kakaopenge til Mexico
+Paper to Japan|Le papier vers le Japon|El papel a Japón|Papir til Japan
+Paper to Korea|Le papier vers la Corée|El papel a Corea|Papir til Korea
+by c. 740 CE, in part or debated|vers 740, en partie ou débattu|hacia 740, en parte o debatido|ca. 740 e.Kr., delvist eller omstridt
+Paper to the caliphs|Le papier chez les califes|El papel a los califas|Papir til kaliffernes rige
+Paper to India|Le papier vers l’Inde|El papel a la India|Papir til Indien
+Paper to Europe|Le papier vers l’Europe|El papel a Europa|Papir til Europa
+Gunpowder to the caliphs|La poudre chez les califes|La pólvora a los califas|Krudt til kaliffernes rige
+Gunpowder to Europe|La poudre vers l’Europe|La pólvora a Europa|Krudt til Europa
+Gunpowder to Korea|La poudre vers la Corée|La pólvora a Corea|Krudt til Korea
+Gunpowder to India|La poudre vers l’Inde|La pólvora a la India|Krudt til Indien
+by c. 1450, in part or debated|vers 1450, en partie ou débattu|hacia 1450, en parte o debatido|ca. 1450, delvist eller omstridt
+Gunpowder to Japan|La poudre vers le Japon|La pólvora a Japón|Krudt til Japan
+Architecture|Architecture|Arquitectura|Arkitektur
+Cacao|Cacao|Cacao|Kakao
+Coins|Monnaies|Monedas|Mønter
+Shipbuilding|Construction navale|Construcción naval|Skibsbygning

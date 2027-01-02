@@ -1,0 +1,99 @@
+# French, Spanish and Danish for public/campaigns/sicily.json: English|French|Spanish|Danish.
+1081–1085 War with the Normans|1081–1085 Guerre contre les Normands|1081–1085 Guerra contra los normandos|1081–1085 Krig mod normannerne
+Robert Guiscard|Robert Guiscard|Roberto Guiscardo|Robert Guiscard
+March into Thessaly|Marche en Thessalie|Marcha a Tesalia|March ind i Thessalien
+Alexios I|Alexis Ier|Alejo I|Alexios I
+Bohemond and Tancred|Bohémond et Tancrède|Bohemundo y Tancredo|Bohemund og Tankred
+1228–29 Crusade of Frederick II|1228–29 Croisade de Frédéric II|1228–29 Cruzada de Federico II|1228–29 Frederik II’s korstog
+To Jaffa and Jerusalem|Vers Jaffa et Jérusalem|A Jaffa y Jerusalén|Til Jaffa og Jerusalem
+Return to Apulia|Retour en Apulie|Regreso a Apulia|Tilbage til Apulien
+1016–1061 From Normandy to the south|1016–1061 De Normandie vers le sud|1016–1061 De Normandía al sur|1016–1061 Fra Normandiet mod syd
+Normans to southern Italy|Normands vers l’Italie du Sud|Normandos al sur de Italia|Normannerne til Syditalien
+Pilgrims to Monte Sant’Angelo|Pèlerins au Monte Sant’Angelo|Peregrinos a Monte Sant’Angelo|Pilgrimme til Monte Sant’Angelo
+Normans and Kingdom of Sicily|Normands et royaume de Sicile|Normandos y reino de Sicilia|Normannerne og Kongeriget Sicilien
+Byzantium|Byzance|Bizancio|Byzans
+Holy Roman Empire|Saint-Empire|Sacro Imperio|Det Tysk-Romerske Rige
+Pisa, Genoa and the papacy|Pise, Gênes et la papauté|Pisa, Génova y el papado|Pisa, Genova og paven
+Muslim fleets and armies|Flottes et armées musulmanes|Flotas y ejércitos musulmanes|Muslimske flåder og hære
+Journeys, wars and fleets|Voyages, guerres et flottes|Viajes, guerras y flotas|Rejser, krige og flåder
+1017–1018 Revolt of Melo|1017–1018 Révolte de Mélo|1017–1018 Revuelta de Melo|1017–1018 Melos oprør
+Melo and the first Normans|Mélo et les premiers Normands|Melo y los primeros normandos|Melo og de første normannere
+Basil Boioannes|Basile Boioannès|Basilio Bojoannes|Basileios Boioannes
+Melo flees to the emperor|Mélo s’enfuit chez l’empereur|Melo huye junto al emperador|Melo flygter til kejseren
+1038–1040 Byzantium attacks Sicily|1038–1040 Byzance attaque la Sicile|1038–1040 Bizancio ataca Sicilia|1038–1040 Byzans angriber Sicilien
+George Maniakes|Georges Maniakès|Jorge Maniaces|Georgios Maniakes
+Messina to Syracuse|De Messine à Syracuse|De Mesina a Siracusa|Messina til Syrakus
+Normans and Lombards join in|Normands et Lombards se joignent à lui|Se unen normandos y lombardos|Normannere og langobarder slutter sig til
+1041–1053 The Normans take Apulia|1041–1053 Les Normands prennent l’Apulie|1041–1053 Los normandos toman Apulia|1041–1053 Normannerne tager Apulien
+Arduin and the sons of Tancred|Ardouin et les fils de Tancrède|Arduino y los hijos de Tancredo|Arduin og Tankreds sønner
+Drogo takes Bovino|Drogon prend Bovino|Drogo toma Bovino|Drogo indtager Bovino
+Pope Leo IX|Pape Léon IX|Papa León IX|Pave Leo IX
+Humphrey, Richard and Robert|Onfroi, Richard et Robert|Hunifredo, Ricardo y Roberto|Humfred, Richard og Robert
+1057–1060 Calabria|1057–1060 Calabre|1057–1060 Calabria|1057–1060 Kalabrien
+Robert Guiscard and Roger|Robert Guiscard et Roger|Roberto Guiscardo y Roger|Robert Guiscard og Roger
+1061–1091 The conquest of Sicily|1061–1091 La conquête de la Sicile|1061–1091 La conquista de Sicilia|1061–1091 Erobringen af Sicilien
+Messina to Troina and Cerami|De Messine à Troina et Cerami|De Mesina a Troina y Cerami|Messina til Troina og Cerami
+To Palermo|Vers Palerme|A Palermo|Til Palermo
+Fleet from Bari to Palermo|Flotte de Bari à Palerme|Flota de Bari a Palermo|Flåde fra Bari til Palermo
+Mazara and Trapani|Mazara et Trapani|Mazara y Trapani|Mazara og Trapani
+Siege of Taormina|Siège de Taormine|Asedio de Taormina|Belejring af Taormina
+Syracuse, Agrigento and Noto|Syracuse, Agrigente et Noto|Siracusa, Agrigento y Noto|Syrakus, Agrigento og Noto
+Count Roger to Malta|Le comte Roger vers Malte|El conde Roger a Malta|Grev Roger til Malta
+1068–1084 Bari, Salerno and Rome|1068–1084 Bari, Salerne et Rome|1068–1084 Bari, Salerno y Roma|1068–1084 Bari, Salerno og Rom
+Siege of Bari|Siège de Bari|Asedio de Bari|Belejring af Bari
+Siege of Salerno|Siège de Salerne|Asedio de Salerno|Belejring af Salerno
+Robert Guiscard frees the pope|Robert Guiscard libère le pape|Roberto Guiscardo libera al papa|Robert Guiscard befrier paven
+1096–97 Bohemond joins the crusade|1096–97 Bohémond rejoint la croisade|1096–97 Bohemundo se une a la cruzada|1096–97 Bohemund slutter sig til korstoget
+1123–1160 Fleets to Africa|1123–1160 Flottes vers l’Afrique|1123–1160 Flotas a África|1123–1160 Flåder til Afrika
+Failed attack on Mahdia|Attaque manquée sur Mahdia|Ataque fallido a Mahdía|Mislykket angreb på Mahdia
+To Djerba|Vers Djerba|A Yerba|Til Djerba
+To Tripoli|Vers Tripoli|A Trípoli|Til Tripoli
+George of Antioch takes Mahdia|Georges d’Antioche prend Mahdia|Jorge de Antioquía toma Mahdía|Georg af Antiokia indtager Mahdia
+To Bona|Vers Bône|A Bona|Til Bona
+Abd al-Mumin and the Almohads|Abd al-Mumin et les Almohades|Abd al-Mumin y los almohades|Abd al-Mumin og almohaderne
+1127–1139 Roger II unites the south|1127–1139 Roger II unifie le sud|1127–1139 Roger II une el sur|1127–1139 Roger II samler syden
+Roger II to Salerno|Roger II vers Salerne|Roger II a Salerno|Roger II til Salerno
+Roger II becomes duke|Roger II devient duc|Roger II se hace duque|Roger II bliver hertug
+War against the barons of Apulia|Guerre contre les barons d’Apulie|Guerra contra los barones de Apulia|Krig mod Apuliens baroner
+Pisans plunder Amalfi|Les Pisans pillent Amalfi|Los pisanos saquean Amalfi|Pisanerne plyndrer Amalfi
+Emperor Lothair III|Empereur Lothaire III|Emperador Lotario III|Kejser Lothar III
+Victory at Mignano, then Naples|Victoire à Mignano, puis Naples|Victoria en Mignano, luego Nápoles|Sejr ved Mignano, derefter Napoli
+1147–1149 Raids on Greece|1147–1149 Raids sur la Grèce|1147–1149 Incursiones en Grecia|1147–1149 Togter mod Grækenland
+George of Antioch to Greece|Georges d’Antioche vers la Grèce|Jorge de Antioquía a Grecia|Georg af Antiokia til Grækenland
+Thebes and Corinth|Thèbes et Corinthe|Tebas y Corinto|Theben og Korinth
+To the walls of Constantinople|Jusqu’aux murs de Constantinople|Hasta las murallas de Constantinopla|Til Konstantinopels mure
+Manuel I wins back Corfu|Manuel Ier reprend Corfou|Manuel I recupera Corfú|Manuel I genvinder Korfu
+1155–1156 Byzantium returns to Apulia|1155–1156 Byzance revient en Apulie|1155–1156 Bizancio vuelve a Apulia|1155–1156 Byzans vender tilbage til Apulien
+Byzantine army and rebels|Armée byzantine et rebelles|Ejército bizantino y rebeldes|Byzantinsk hær og oprørere
+William I|Guillaume Ier|Guillermo I|Vilhelm I
+1174–1188 William II in the east|1174–1188 Guillaume II en Orient|1174–1188 Guillermo II en Oriente|1174–1188 Vilhelm II i øst
+Fleet to Alexandria|Flotte vers Alexandrie|Flota a Alejandría|Flåde til Alexandria
+Durazzo to Thessalonica|De Durazzo à Thessalonique|De Durazzo a Tesalónica|Durazzo til Thessaloniki
+Fleet to Thessalonica|Flotte vers Thessalonique|Flota a Tesalónica|Flåde til Thessaloniki
+Margaritus helps Tripoli and Tyre|Margaritus aide Tripoli et Tyr|Margaritus ayuda a Trípoli y Tiro|Margaritus hjælper Tripoli og Tyros
+1191–1194 Henry VI claims the kingdom|1191–1194 Henri VI revendique le royaume|1191–1194 Enrique VI reclama el reino|1191–1194 Henrik VI gør krav på riget
+Failed siege of Naples|Siège manqué de Naples|Asedio fallido de Nápoles|Mislykket belejring af Napoli
+Henry VI takes Sicily|Henri VI prend la Sicile|Enrique VI toma Sicilia|Henrik VI tager Sicilien
+Fleets of Genoa and Pisa|Flottes de Gênes et de Pise|Flotas de Génova y Pisa|Genovas og Pisas flåder
+Almohads|Almohades|Almohades|Almohaderne
+Manuel I|Manuel Ier|Manuel I|Manuel I
+To Jerusalem|Vers Jérusalem|A Jerusalén|Til Jerusalem
+Normans head south|Normands vers le sud|Normandos al sur|Normannerne mod syd
+Sons of Tancred|Fils de Tancrède|Hijos de Tancredo|Tankreds sønner
+Byzantines and rebels|Byzantins et rebelles|Bizantinos y rebeldes|Byzantinere og oprørere
+Roger to Malta|Roger vers Malte|Roger a Malta|Roger til Malta
+Drogo|Drogon|Drogo|Drogo
+Lothair III|Lothaire III|Lotario III|Lothar III
+Attack on Mahdia|Attaque de Mahdia|Ataque a Mahdía|Angreb på Mahdia
+Fleet to Palermo|Flotte vers Palerme|Flota a Palermo|Flåde til Palermo
+Genoa and Pisa|Gênes et Pise|Génova y Pisa|Genova og Pisa
+George of Antioch|Georges d’Antioche|Jorge de Antioquía|Georg af Antiokia
+Humphrey and Robert|Onfroi et Robert|Hunifredo y Roberto|Humfred og Robert
+Melo and Normans|Mélo et les Normands|Melo y los normandos|Melo og normannerne
+Melo flees|Fuite de Mélo|Melo huye|Melo flygter
+To Troina|Vers Troina|A Troina|Til Troina
+Normans join in|Les Normands se joignent|Se unen los normandos|Normannerne slutter sig til
+Guiscard to Rome|Guiscard vers Rome|Guiscardo a Roma|Guiscard til Rom
+The last fortresses|Les dernières forteresses|Las últimas fortalezas|De sidste fæstninger
+To Mignano, Naples|Vers Mignano, Naples|A Mignano, Nápoles|Til Mignano, Napoli
+War in Apulia|Guerre en Apulie|Guerra en Apulia|Krig i Apulien

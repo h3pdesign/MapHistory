@@ -1,0 +1,92 @@
+# French, Spanish and Danish for public/campaigns/eastindia.json: English|French|Spanish|Danish.
+1601–03 First voyage of the East India Company|1601–03 Premier voyage de la Compagnie des Indes orientales|1601–03 Primer viaje de la Compañía de las Indias Orientales|1601–03 Det Østindiske Kompagnis første rejse
+1607–11 The Hector and William Hawkins at Surat|1607–11 Le Hector et William Hawkins à Surate|1607–11 El Hector y William Hawkins en Surat|1607–11 Hector og William Hawkins i Surat
+The Hector|Le Hector|El Hector|Hector
+Hawkins to Agra|Hawkins vers Agra|Hawkins a Agra|Hawkins til Agra
+1611–14 The Clove sails to Japan|1611–14 Le Clove va au Japon|1611–14 El Clove navega a Japón|1611–14 Clove sejler til Japan
+John Saris in the Clove|John Saris sur le Clove|John Saris en el Clove|John Saris om bord på Clove
+1612–14 Thomas Best off Swally|1612–14 Thomas Best devant Swally|1612–14 Thomas Best frente a Swally|1612–14 Thomas Best ud for Swally
+Dragon and Hosiander|Dragon et Hosiander|Dragon y Hosiander|Dragon og Hosiander
+Portuguese galleons from Goa|Galions portugais de Goa|Galeones portugueses de Goa|Portugisiske galeoner fra Goa
+On to Aceh and Bantam|Puis vers Aceh et Bantam|Luego a Aceh y Bantam|Videre til Aceh og Bantam
+1615–19 Sir Thomas Roe at the Mughal court|1615–19 Sir Thomas Roe à la cour moghole|1615–19 Sir Thomas Roe en la corte mogola|1615–19 Sir Thomas Roe ved mogulhoffet
+Roe on the Lion|Roe à bord du Lion|Roe en el Lion|Roe om bord på Lion
+With the emperor’s camp|Avec le camp de l’empereur|Con el campamento del emperador|Med kejserens lejr
+1622 Persia and the Company take Hormuz|1622 La Perse et la Compagnie prennent Ormuz|1622 Persia y la Compañía toman Ormuz|1622 Persien og Kompagniet tager Hormuz
+English ships from Surat|Navires anglais de Surate|Barcos ingleses de Surat|Engelske skibe fra Surat
+Imam Quli Khan from Shiraz|Imam Quli Khan depuis Chiraz|Imam Quli Kan desde Shiraz|Imam Quli Khan fra Shiraz
+1636–38 John Weddell to Canton|1636–38 John Weddell vers Canton|1636–38 John Weddell a Cantón|1636–38 John Weddell til Kanton
+Weddell’s ships|Navires de Weddell|Barcos de Weddell|Weddells skibe
+1686–90 Josiah Child’s war on the Mughals|1686–90 Guerre de Josiah Child contre les Moghols|1686–90 Guerra de Josiah Child contra los mogoles|1686–90 Josiah Childs krig mod mogulerne
+Fleet to the Hooghly|Flotte vers le Hooghly|Flota al Hugli|Flåde til Hooghly
+The Siddi’s fleet against Bombay|La flotte du Siddi contre Bombay|La flota del Siddi contra Bombay|Siddiens flåde mod Bombay
+1751–52 Robert Clive and Arcot|1751–52 Robert Clive et Arcot|1751–52 Robert Clive y Arcot|1751–52 Robert Clive og Arcot
+Clive to Arcot|Clive vers Arcot|Clive a Arcot|Clive til Arcot
+Raza Sahib besieges Arcot|Raza Sahib assiège Arcot|Raza Sahib asedia Arcot|Raza Sahib belejrer Arcot
+Lawrence and Clive to Trichinopoly|Lawrence et Clive vers Trichinopoly|Lawrence y Clive a Trichinopoly|Lawrence og Clive til Trichinopoly
+1756–61 India|1756–61 Inde|1756–61 India|1756–61 Indien
+Siraj ud-Daula to Calcutta|Siraj ud-Daula vers Calcutta|Siraj ud-Daula a Calcuta|Siraj ud-Daula til Calcutta
+Clive and Watson to Bengal|Clive et Watson vers le Bengale|Clive y Watson a Bengala|Clive og Watson til Bengalen
+Clive to Plassey|Clive vers Plassey|Clive a Plassey|Clive til Plassey
+Forde to the Northern Circars|Forde vers les Circars du Nord|Forde a los Circars del Norte|Forde til de nordlige Circars
+Forde to Masulipatam|Forde vers Masulipatam|Forde a Masulipatam|Forde til Masulipatam
+Coote to Pondicherry|Coote vers Pondichéry|Coote a Pondicherry|Coote til Pondicherry
+1763–65 Mir Kasim and Buxar|1763–65 Mir Kasim et Buxar|1763–65 Mir Kasim y Buxar|1763–65 Mir Kasim og Buxar
+Mir Kasim flees to Oudh|Mir Kasim fuit en Oudh|Mir Kasim huye a Oudh|Mir Kasim flygter til Oudh
+1767–69 First Mysore War|1767–69 Première guerre du Mysore|1767–69 Primera guerra de Mysore|1767–69 Første Mysorekrig
+Haidar Ali to Madras|Haidar Ali vers Madras|Haidar Alí a Madrás|Haidar Ali til Madras
+1778–82 First Maratha War|1778–82 Première guerre marathe|1778–82 Primera guerra maratha|1778–82 Første marathkrig
+Thomas Goddard across India|Thomas Goddard à travers l’Inde|Thomas Goddard a través de la India|Thomas Goddard tværs gennem Indien
+Bombay army to Wadgaon|Armée de Bombay vers Wadgaon|Ejército de Bombay a Wadgaon|Bombayhæren til Wadgaon
+William Popham takes Gwalior|William Popham prend Gwalior|William Popham toma Gwalior|William Popham indtager Gwalior
+1780–84 Second Mysore War|1780–84 Deuxième guerre du Mysore|1780–84 Segunda guerra de Mysore|1780–84 Anden Mysorekrig
+Haidar Ali and Tipu|Haidar Ali et Tipu|Haidar Alí y Tipu|Haidar Ali og Tipu
+Richard Mathews to Bednur|Richard Mathews vers Bednur|Richard Mathews a Bednur|Richard Mathews til Bednur
+1782 The wreck of the Grosvenor|1782 Le naufrage du Grosvenor|1782 El naufragio del Grosvenor|1782 Grosvenors forlis
+The Grosvenor|Le Grosvenor|El Grosvenor|Grosvenor
+The castaways walk to the Cape|Les naufragés marchent vers Le Cap|Los náufragos caminan hacia El Cabo|De skibbrudne går mod Kapstaden
+1790–92 Third Mysore War|1790–92 Troisième guerre du Mysore|1790–92 Tercera guerra de Mysore|1790–92 Tredje Mysorekrig
+1792–94 Lord Macartney’s embassy to China|1792–94 Ambassade de Lord Macartney en Chine|1792–94 Embajada de Lord Macartney a China|1792–94 Lord Macartneys gesandtskab til Kina
+The Lion and the Hindostan|Le Lion et le Hindostan|El Lion y el Hindostan|Lion og Hindostan
+To Peking and Chengde|Vers Pékin et Chengde|A Pekín y Chengde|Til Peking og Chengde
+By river and canal to Canton|Par rivières et canaux vers Canton|Por ríos y canales a Cantón|Ad floder og kanaler til Kanton
+1799 Fall of Seringapatam|1799 Chute de Seringapatam|1799 Caída de Seringapatam|1799 Seringapatams fald
+James Stuart from the west|James Stuart depuis l’ouest|James Stuart desde el oeste|James Stuart fra vest
+1803–05 Second Maratha War|1803–05 Deuxième guerre marathe|1803–05 Segunda guerra maratha|1803–05 Anden marathkrig
+Lake to Bharatpur|Lake vers Bharatpur|Lake a Bharatpur|Lake til Bharatpur
+1804 The China fleet and Admiral Linois|1804 La flotte de Chine et l’amiral Linois|1804 La flota de China y el almirante Linois|1804 Kinaflåden og admiral Linois
+Nathaniel Dance and the tea ships|Nathaniel Dance et les navires à thé|Nathaniel Dance y los barcos del té|Nathaniel Dance og teskibene
+Linois with the Marengo|Linois avec le Marengo|Linois con el Marengo|Linois med Marengo
+Auchmuty and Lord Minto|Auchmuty et Lord Minto|Auchmuty y Lord Minto|Auchmuty og Lord Minto
+Fleet to central Java|Flotte vers le centre de Java|Flota al centro de Java|Flåde til Midtjava
+1814–16 War with Nepal|1814–16 Guerre contre le Népal|1814–16 Guerra con Nepal|1814–16 Krig mod Nepal
+David Ochterlony in the west|David Ochterlony à l’ouest|David Ochterlony en el oeste|David Ochterlony i vest
+Gardner and Nicolls to Almora|Gardner et Nicolls vers Almora|Gardner y Nicolls a Almora|Gardner og Nicolls til Almora
+Ochterlony towards Kathmandu|Ochterlony vers Katmandou|Ochterlony hacia Katmandú|Ochterlony mod Kathmandu
+1817–19 Third Maratha War|1817–19 Troisième guerre marathe|1817–19 Tercera guerra maratha|1817–19 Tredje marathkrig
+Flight of the Peshwa|Fuite du peshwa|Huida del peshwa|Peshwaens flugt
+1824–26 First war with Burma|1824–26 Première guerre contre la Birmanie|1824–26 Primera guerra con Birmania|1824–26 Første krig mod Burma
+Up the Irrawaddy|En remontant l’Irrawaddy|Irawadi arriba|Op ad Irrawaddy
+1838–42 First Afghan War|1838–42 Première guerre afghane|1838–42 Primera guerra afgana|1838–42 Første afghanske krig
+Army of the Indus|Armée de l’Indus|Ejército del Indo|Indushæren
+Retreat of the Kabul garrison|Retraite de la garnison de Kaboul|Retirada de la guarnición de Kabul|Kabulgarnisonens tilbagetog
+1842–43 Charles Napier takes Sindh|1842–43 Charles Napier prend le Sind|1842–43 Charles Napier toma Sind|1842–43 Charles Napier tager Sindh
+1845–49 Wars against the Sikhs|1845–49 Guerres contre les Sikhs|1845–49 Guerras contra los sijes|1845–49 Krigene mod sikherne
+1857–58 Indian Rebellion|1857–58 Révolte des cipayes|1857–58 Rebelión de la India|1857–58 Det indiske oprør
+Rebel sepoys from Meerut|Cipayes rebelles de Meerut|Cipayos rebeldes de Meerut|Oprørske sepoyer fra Meerut
+Delhi Field Force|Force de campagne de Delhi|Fuerza de campaña de Delhi|Delhis feltstyrke
+Indus Army|Armée de l’Indus|Ejército del Indo|Indushæren
+Bombay army|Armée de Bombay|Ejército de Bombay|Bombayhæren
+Macartney to Canton|Macartney vers Canton|Macartney a Cantón|Macartney til Kanton
+Fleet to Hooghly|Flotte vers Hooghly|Flota a Hooghly|Flåde til Hooghly
+Peshwa’s flight|Fuite du peshwa|Huida del peshwa|Peshwaens flugt
+Gardner and Nicolls|Gardner et Nicolls|Gardner y Nicolls|Gardner og Nicolls
+Lawrence and Clive|Lawrence et Clive|Lawrence y Clive|Lawrence og Clive
+Aceh and Bantam|Aceh et Banten|Aceh y Bantén|Aceh og Banten
+Portuguese galleons|Galions portugais|Galeones portugueses|Portugisiske galeoner
+Rebel sepoys|Cipayes rebelles|Cipayos rebeldes|Oprørske sepoyer
+Retreat from Kabul|Retraite de Kaboul|Retirada de Kabul|Tilbagetog fra Kabul
+Lion and Hindostan|Lion et Hindostan|Lion y Hindostan|Lion og Hindostan
+Siddi’s fleet|Flotte des Siddis|Flota del Siddi|Siddis flåde
+The castaways|Les naufragés|Los náufragos|De skibbrudne
+To Peking|Vers Pékin|A Pekín|Til Peking

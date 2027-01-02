@@ -1,0 +1,197 @@
+# French, Spanish and Danish for public/campaigns/crusades.json: English|French|Spanish|Danish.
+Rival Muslim powers and rebels|Puissances musulmanes rivales et rebelles|Potencias musulmanas rivales y rebeldes|Rivaliserende muslimske magter og oprørere
+Crusaders|Croisés|Cruzados|Korsfarere
+Muslim powers|Puissances musulmanes|Potencias musulmanas|Muslimske magter
+Italian and northern fleets|Flottes italiennes et du Nord|Flotas italianas y del norte|Italienske og nordiske flåder
+Military orders|Ordres militaires|Órdenes militares|Ridderordener
+Toulouse and Aragon|Toulouse et Aragon|Toulouse y Aragón|Toulouse og Aragonien
+1096–99 First Crusade|1096–99 Première croisade|1096–99 Primera cruzada|1096–99 Første korstog
+People's Crusade of Peter the Hermit|Croisade populaire de Pierre l’Ermite|Cruzada popular de Pedro el Ermitaño|Peter Eremittens folkekorstog
+Godfrey of Bouillon|Godefroy de Bouillon|Godofredo de Bouillón|Godfred af Bouillon
+Raymond of Toulouse|Raymond de Toulouse|Raimundo de Tolosa|Raimund af Toulouse
+Bohemond and Tancred|Bohémond et Tancrède|Bohemundo y Tancredo|Bohemund og Tankred
+Robert of Normandy and Stephen of Blois|Robert de Normandie et Étienne de Blois|Roberto de Normandía y Esteban de Blois|Robert af Normandiet og Stefan af Blois
+The joint army to Antioch|L’armée réunie vers Antioche|El ejército unido a Antioquía|Den samlede hær til Antiokia
+Tancred and Baldwin in Cilicia|Tancrède et Baudouin en Cilicie|Tancredo y Balduino en Cilicia|Tankred og Balduin i Kilikien
+Baldwin of Boulogne to Edessa|Baudouin de Boulogne vers Édesse|Balduino de Boulogne a Edesa|Balduin af Boulogne til Edessa
+Genoese fleet|Flotte génoise|Flota genovesa|Genuesisk flåde
+Kerbogha of Mosul to Antioch|Kerbogha de Mossoul vers Antioche|Kerbogha de Mosul a Antioquía|Kerbogha af Mosul til Antiokia
+From Antioch to Jerusalem|D’Antioche à Jérusalem|De Antioquía a Jerusalén|Fra Antiokia til Jerusalem
+Al-Afdal's Egyptian army|Armée égyptienne d’al-Afdal|Ejército egipcio de al-Afdal|Al-Afdals egyptiske hær
+Battle of Ascalon|Bataille d’Ascalon|Batalla de Ascalón|Slaget ved Askalon
+Pisan fleet|Flotte pisane|Flota pisana|Pisansk flåde
+1100–24 Conquest of the coast|1100–24 Conquête de la côte|1100–24 Conquista de la costa|1100–24 Erobring af kysten
+Baldwin I from Edessa to Jerusalem|Baudouin Ier d’Édesse à Jérusalem|Balduino I de Edesa a Jerusalén|Balduin I fra Edessa til Jerusalem
+Arsuf, Caesarea and Acre|Arsouf, Césarée et Acre|Arsuf, Cesarea y Acre|Arsuf, Cæsarea og Akko
+Sigurd of Norway|Sigurd de Norvège|Sigurd de Noruega|Sigurd af Norge
+Siege of Tripoli|Siège de Tripoli|Asedio de Trípoli|Belejring af Tripoli
+Beirut and Sidon|Beyrouth et Sidon|Beirut y Sidón|Beirut og Sidon
+Baldwin I to the Red Sea|Baudouin Ier vers la mer Rouge|Balduino I al mar Rojo|Balduin I til Det Røde Hav
+Baldwin I towards Egypt|Baudouin Ier vers l’Égypte|Balduino I hacia Egipto|Balduin I mod Egypten
+Venetian crusade to Tyre|Croisade vénitienne vers Tyr|Cruzada veneciana a Tiro|Venetiansk korstog til Tyros
+1101 The defeated crusade|1101 La croisade vaincue|1101 La cruzada derrotada|1101 Det slagne korstog
+Lombards and Raymond of Toulouse|Lombards et Raymond de Toulouse|Lombardos y Raimundo de Tolosa|Lombarder og Raimund af Toulouse
+William of Nevers|Guillaume de Nevers|Guillermo de Nevers|Vilhelm af Nevers
+William of Aquitaine and Welf of Bavaria|Guillaume d’Aquitaine et Welf de Bavière|Guillermo de Aquitania y Welf de Baviera|Vilhelm af Aquitanien og Welf af Bayern
+1144–64 Zengi and Nur al-Din|1144–64 Zengi et Nur al-Din|1144–64 Zengi y Nur al-Din|1144–64 Zengi og Nur al-Din
+Zengi takes Edessa|Zengi prend Édesse|Zengi toma Edesa|Zengi indtager Edessa
+Nur al-Din at Inab|Nur al-Din à Inab|Nur al-Din en Inab|Nur al-Din ved Inab
+Baldwin III takes Ascalon|Baudouin III prend Ascalon|Balduino III toma Ascalón|Balduin III indtager Askalon
+Nur al-Din enters Damascus|Nur al-Din entre à Damas|Nur al-Din entra en Damasco|Nur al-Din går ind i Damaskus
+Manuel I to Antioch|Manuel Ier vers Antioche|Manuel I a Antioquía|Manuel I til Antiokia
+Harim and Banias|Harim et Banias|Harim y Banias|Harim og Banias
+1147–49 Second Crusade|1147–49 Deuxième croisade|1147–49 Segunda cruzada|1147–49 Andet korstog
+Conrad III|Conrad III|Conrado III|Konrad III
+The beaten Germans return|Retour des Allemands vaincus|Vuelven los alemanes vencidos|De slagne tyskere vender tilbage
+Louis VII|Louis VII|Luis VII|Ludvig VII
+Louis VII sails to Antioch|Louis VII fait voile vers Antioche|Luis VII navega a Antioquía|Ludvig VII sejler til Antiokia
+Conrad III sails to Acre|Conrad III fait voile vers Acre|Conrado III navega a Acre|Konrad III sejler til Akko
+Siege of Damascus|Siège de Damas|Asedio de Damasco|Belejring af Damaskus
+Northern fleet takes Lisbon|La flotte du Nord prend Lisbonne|La flota del norte toma Lisboa|Den nordiske flåde indtager Lissabon
+1163–69 Contest for Egypt|1163–69 Lutte pour l’Égypte|1163–69 Lucha por Egipto|1163–69 Kampen om Egypten
+Shirkuh and Saladin to Egypt|Shirkuh et Saladin vers l’Égypte|Shirkuh y Saladino a Egipto|Shirkuh og Saladin til Egypten
+Amalric as far as Alexandria|Amaury jusqu’à Alexandrie|Amalarico hasta Alejandría|Amalrik helt til Alexandria
+Amalric attacks Bilbeis and Cairo|Amaury attaque Bilbeis et Le Caire|Amalarico ataca Bilbeis y El Cairo|Amalrik angriber Bilbeis og Kairo
+Byzantine fleet to Damietta|Flotte byzantine vers Damiette|Flota bizantina a Damieta|Byzantinsk flåde til Damiette
+March to Damietta|Marche vers Damiette|Marcha a Damieta|March til Damiette
+Crusades in the Baltic 1168–1219|Croisades dans la Baltique 1168–1219|Cruzadas en el Báltico 1168–1219|Korstogene i Østersøen 1168–1219
+Valdemar I and Absalon|Valdemar Ier et Absalon|Valdemar I y Absalón|Valdemar den Store og Absalon
+Valdemar II|Valdemar II|Valdemar II|Valdemar Sejr
+1187–88 Tyre and the north|1187–88 Tyr et le nord|1187–88 Tiro y el norte|1187–88 Tyros og nord
+Conrad of Montferrat saves Tyre|Conrad de Montferrat sauve Tyr|Conrado de Monferrato salva Tiro|Konrad af Montferrat redder Tyros
+Sicilian fleet|Flotte sicilienne|Flota siciliana|Siciliansk flåde
+Saladin in the north|Saladin dans le nord|Saladino en el norte|Saladin i nord
+1189 Barbarossa’s crusade|1189 Croisade de Barberousse|1189 Cruzada de Barbarroja|1189 Barbarossas korstog
+Frederick Barbarossa|Frédéric Barberousse|Federico Barbarroja|Frederik Barbarossa
+1189–92 Third Crusade|1189–92 Troisième croisade|1189–92 Tercera cruzada|1189–92 Tredje korstog
+Guy of Lusignan besieges Acre|Guy de Lusignan assiège Acre|Guido de Lusignan asedia Acre|Guy af Lusignan belejrer Akko
+The kings from Vézelay|Les rois depuis Vézelay|Los reyes desde Vézelay|Kongerne fra Vézelay
+Richard I by way of Cyprus|Richard Ier par Chypre|Ricardo I por Chipre|Richard I over Cypern
+English fleet round Spain|Flotte anglaise autour de l’Espagne|Flota inglesa alrededor de España|Engelsk flåde rundt om Spanien
+Frederick of Swabia to Acre|Frédéric de Souabe vers Acre|Federico de Suabia a Acre|Frederik af Schwaben til Akko
+Towards Jerusalem|Vers Jérusalem|Hacia Jerusalén|Mod Jerusalem
+Back to rebuild Ascalon|Retour pour rebâtir Ascalon|De vuelta para reconstruir Ascalón|Tilbage for at genopbygge Askalon
+Richard's voyage home|Retour de Richard par mer|Viaje de regreso de Ricardo|Richards hjemrejse
+1197 German crusade|1197 Croisade allemande|1197 Cruzada alemana|1197 Tysk korstog
+Henry VI's crusaders|Les croisés d’Henri VI|Los cruzados de Enrique VI|Henrik VI’s korsfarere
+Beirut and Toron|Beyrouth et Toron|Beirut y Toron|Beirut og Toron
+1209 Albigensian Crusade|1209 Croisade des albigeois|1209 Cruzada albigense|1209 Albigenserkorstoget
+To Béziers and Carcassonne|Vers Béziers et Carcassonne|A Béziers y Carcasona|Til Béziers og Carcassonne
+Simon de Montfort|Simon de Montfort|Simón de Montfort|Simon de Montfort
+To Muret|Vers Muret|A Muret|Til Muret
+Peter II of Aragon|Pierre II d’Aragon|Pedro II de Aragón|Peter II af Aragonien
+Louis VIII|Louis VIII|Luis VIII|Ludvig VIII
+1212 Children's Crusade|1212 Croisade des enfants|1212 Cruzada de los niños|1212 Børnekorstoget
+Nicholas of Cologne|Nicolas de Cologne|Nicolás de Colonia|Nikolaus af Köln
+Stephen of Vendôme|Étienne de Vendôme|Esteban de Vendôme|Stefan af Vendôme
+1217–21 Fifth Crusade|1217–21 Cinquième croisade|1217–21 Quinta cruzada|1217–21 Femte korstog
+Andrew II of Hungary and Leopold of Austria|André II de Hongrie et Léopold d’Autriche|Andrés II de Hungría y Leopoldo de Austria|Andreas II af Ungarn og Leopold af Østrig
+Attack on Mount Tabor|Attaque du mont Thabor|Ataque al monte Tabor|Angreb på Taborbjerget
+Rhinelanders and Frisians|Rhénans et Frisons|Renanos y frisones|Rhinlændere og frisere
+From Acre to Damietta|D’Acre à Damiette|De Acre a Damieta|Fra Akko til Damiette
+Al-Kamil defends the delta|Al-Kamil défend le delta|Al-Kamil defiende el delta|Al-Kamil forsvarer deltaet
+Along the Nile to Mansura|Le long du Nil vers Mansourah|Por el Nilo a Mansura|Langs Nilen til Mansura
+1228–29 Crusade of Frederick II|1228–29 Croisade de Frédéric II|1228–29 Cruzada de Federico II|1228–29 Frederik II’s korstog
+To Jaffa and Jerusalem|Vers Jaffa et Jérusalem|A Jaffa y Jerusalén|Til Jaffa og Jerusalem
+Return to Apulia|Retour en Apulie|Regreso a Apulia|Tilbage til Apulien
+1231–83 Conquest of Prussia|1231–83 Conquête de la Prusse|1231–83 Conquista de Prusia|1231–83 Erobring af Preussen
+Along the lagoon|Le long de la lagune|Por la laguna|Langs lagunen
+Ottokar of Bohemia|Ottokar de Bohême|Ottokar de Bohemia|Ottokar af Böhmen
+Against the Sudovians|Contre les Sudoviens|Contra los sudovios|Mod sudauerne
+1239–41 Barons' Crusade|1239–41 Croisade des barons|1239–41 Cruzada de los barones|1239–41 Baronernes korstog
+Theobald of Champagne|Thibaut de Champagne|Teobaldo de Champaña|Theobald af Champagne
+Defeat near Gaza|Défaite près de Gaza|Derrota cerca de Gaza|Nederlag ved Gaza
+Richard of Cornwall|Richard de Cornouailles|Ricardo de Cornualles|Richard af Cornwall
+Ascalon is fortified again|Ascalon est de nouveau fortifiée|Ascalón es fortificada de nuevo|Askalon befæstes igen
+1244 Jerusalem and La Forbie|1244 Jérusalem et La Forbie|1244 Jerusalén y La Forbie|1244 Jerusalem og La Forbie
+Khwarazmian horsemen|Cavaliers khwarezmiens|Jinetes corasmios|Khwarezmiske ryttere
+Army of the kingdom|Armée du royaume|Ejército del reino|Kongerigets hær
+1248 Crusade to Egypt|1248 Croisade en Égypte|1248 Cruzada a Egipto|1248 Korstog til Egypten
+Louis IX to Egypt|Louis IX vers l’Égypte|Luis IX a Egipto|Ludvig IX til Egypten
+To Acre and home|Vers Acre et retour|A Acre y a casa|Til Akko og hjem
+1265–71 Campaigns of Baybars|1265–71 Campagnes de Baybars|1265–71 Campañas de Baibars|1265–71 Baibars’ felttog
+Caesarea and Arsuf|Césarée et Arsouf|Cesarea y Arsuf|Cæsarea og Arsuf
+Siege of Safed|Siège de Safed|Asedio de Safed|Belejring af Safed
+Raid on Armenian Cilicia|Raid sur la Cilicie arménienne|Incursión en la Cilicia armenia|Togt mod det armenske Kilikien
+Jaffa, Beaufort and Antioch|Jaffa, Beaufort et Antioche|Jaffa, Beaufort y Antioquía|Jaffa, Beaufort og Antiokia
+Krak des Chevaliers and Montfort|Krak des Chevaliers et Montfort|Krak de los Caballeros y Montfort|Krak des Chevaliers og Montfort
+1270 Crusade to Tunis|1270 Croisade de Tunis|1270 Cruzada a Túnez|1270 Korstog til Tunis
+Louis IX|Louis IX|Luis IX|Ludvig IX
+The army returns by Sicily|L’armée revient par la Sicile|El ejército vuelve por Sicilia|Hæren vender hjem over Sicilien
+1270–72 Edward of England|1270–72 Édouard d’Angleterre|1270–72 Eduardo de Inglaterra|1270–72 Edward af England
+Lord Edward to Acre|Le prince Édouard vers Acre|El príncipe Eduardo a Acre|Prins Edward til Akko
+Raid on Caco|Raid sur Caco|Incursión en Caco|Togt mod Caco
+1285–1302 End of the mainland states|1285–1302 Fin des États de terre ferme|1285–1302 Fin de los estados en tierra firme|1285–1302 Korsfarerstaternes ende på fastlandet
+Qalawun takes Margat|Qalawun prend Margat|Qalawun toma Margat|Qalawun indtager Margat
+Qalawun takes Tripoli|Qalawun prend Tripoli|Qalawun toma Trípoli|Qalawun indtager Tripoli
+Al-Ashraf Khalil besieges Acre|Al-Ashraf Khalil assiège Acre|Al-Ashraf Khalil asedia Acre|Al-Ashraf Khalil belejrer Akko
+Syrian troops with siege engines|Troupes syriennes avec machines de siège|Tropas sirias con máquinas de asedio|Syriske tropper med belejringsmaskiner
+Flight to Cyprus|Fuite vers Chypre|Huida a Chipre|Flugt til Cypern
+The Templars leave the coast|Les Templiers quittent la côte|Los templarios dejan la costa|Tempelridderne forlader kysten
+Templars on Ruad|Les Templiers à Rouad|Templarios en Ruad|Tempelriddere på Ruad
+1306–90 Rhodes, Smyrna, Alexandria|1306–90 Rhodes, Smyrne, Alexandrie|1306–90 Rodas, Esmirna, Alejandría|1306–90 Rhodos, Smyrna, Alexandria
+Hospitallers to Rhodes|Hospitaliers vers Rhodes|Hospitalarios a Rodas|Johanniterne til Rhodos
+League against Smyrna|Ligue contre Smyrne|Liga contra Esmirna|Forbund mod Smyrna
+Peter I of Cyprus takes Attalia|Pierre Ier de Chypre prend Attalia|Pedro I de Chipre toma Atalia|Peter I af Cypern indtager Attaleia
+Peter I to Alexandria|Pierre Ier vers Alexandrie|Pedro I a Alejandría|Peter I til Alexandria
+Amadeus VI of Savoy|Amédée VI de Savoie|Amadeo VI de Saboya|Amadeus VI af Savoyen
+Raid on Tripoli and Tortosa|Raid sur Tripoli et Tortose|Incursión en Trípoli y Tortosa|Togt mod Tripoli og Tortosa
+Genoese and French to Mahdia|Génois et Français vers Mahdia|Genoveses y franceses a Mahdía|Genuesere og franskmænd til Mahdia
+1396 Crusade of Nicopolis|1396 Croisade de Nicopolis|1396 Cruzada de Nicópolis|1396 Nikopoliskorstoget
+Sigismund and John of Nevers|Sigismond et Jean de Nevers|Segismundo y Juan de Nevers|Sigismund og Johan af Nevers
+1444 Crusade of Varna|1444 Croisade de Varna|1444 Cruzada de Varna|1444 Varnakorstoget
+Władysław and Hunyadi|Ladislas et Hunyadi|Ladislao y Hunyadi|Władysław og Hunyadi
+Murad II|Mourad II|Murad II|Murad II
+1456 Relief of Belgrade|1456 Secours à Belgrade|1456 Socorro de Belgrado|1456 Undsætning af Beograd
+Hunyadi and John of Capistrano|Hunyadi et Jean de Capistran|Hunyadi y Juan de Capistrano|Hunyadi og Johannes Capistrano
+1480–1530 From Rhodes to Malta|1480–1530 De Rhodes à Malte|1480–1530 De Rodas a Malta|1480–1530 Fra Rhodos til Malta
+First Ottoman siege|Premier siège ottoman|Primer asedio otomano|Første osmanniske belejring
+Suleiman's fleet|Flotte de Soliman|Flota de Solimán|Süleymans flåde
+The Hospitallers to Malta|Les Hospitaliers vers Malte|Los hospitalarios a Malta|Johanniterne til Malta
+Siege of Acre|Siège d’Acre|Asedio de Acre|Belejringen af Akko
+To Mansura|Vers Mansourah|A Mansura|Til Mansura
+Amadeus VI|Amédée VI|Amadeo VI|Amadeus VI
+Amalric in Egypt|Amaury en Égypte|Amalarico en Egipto|Amalrik i Egypten
+Amalric at Cairo|Amaury au Caire|Amalarico en El Cairo|Amalrik ved Kairo
+Andrew II|André II|Andrés II|Andreas II
+To La Forbie|Vers La Forbie|A La Forbie|Til La Forbie
+Conquest of Acre|Conquête d’Acre|Conquista de Acre|Erobringen af Akko
+Mount Tabor|Mont Thabor|Monte Tabor|Tabors bjerg
+Back to Ascalon|Retour à Ascalon|De vuelta a Ascalón|Tilbage til Askalon
+Baldwin I|Baudouin Ier|Balduino I|Balduin I
+Towards Egypt|Vers l’Égypte|Hacia Egipto|Mod Egypten
+Baldwin of Boulogne|Baudouin de Boulogne|Balduino de Boulogne|Balduin af Boulogne
+Byzantine fleet|Flotte byzantine|Flota bizantina|Byzantinsk flåde
+Conrad of Montferrat|Conrad de Montferrat|Conrado de Monferrato|Konrad af Montferrat
+Frederick of Swabia|Frédéric de Souabe|Federico de Suabia|Frederik af Schwaben
+Acre – Damietta|Acre – Damiette|Acre – Damieta|Akko – Damiette
+Antioch – Jerusalem|Antioche – Jérusalem|Antioquía – Jerusalén|Antiokia – Jerusalem
+Mahdia Crusade|Croisade de Mahdia|Cruzada de Mahdía|Mahdiakorstoget
+Guy of Lusignan|Guy de Lusignan|Guido de Lusignan|Guy af Lusignan
+Hunyadi and Capistrano|Hunyadi et Capistran|Hunyadi y Capistrano|Hunyadi og Capistrano
+Baybars to Antioch|Baybars vers Antioche|Baibars a Antioquía|Baybars til Antiokia
+Kerbogha of Mosul|Kerbogha de Mossoul|Kerboga de Mosul|Kerbogha af Mosul
+Baybars at Krak|Baybars au Krak|Baibars en el Crac|Baybars ved Krak
+Lord Edward|Le prince Édouard|El príncipe Eduardo|Lord Edward
+Manuel I|Manuel Ier|Manuel I|Manuel I
+Northern fleet|Flotte du Nord|Flota del norte|Nordlig flåde
+People's Crusade|Croisade populaire|Cruzada popular|Folkekorstoget
+Peter II|Pierre II|Pedro II|Peter II
+Raid on Cilicia|Raid sur la Cilicie|Incursión en Cilicia|Togt mod Kilikien
+Northern French|Français du Nord|Franceses del norte|Nordfranskmænd
+Shirkuh and Saladin|Shirkuh et Saladin|Shirkuh y Saladino|Shirkuh og Saladin
+Sigismund|Sigismond|Segismundo|Sigismund
+Syrian troops|Troupes syriennes|Tropas sirias|Syriske tropper
+Tancred in Cilicia|Tancrède en Cilicie|Tancredo en Cilicia|Tankred i Kilikien
+Hospitallers to Malta|Hospitaliers vers Malte|Hospitalarios a Malta|Johannitterne til Malta
+Templars leave|Départ des Templiers|Parten los templarios|Tempelridderne drager bort
+Return by Sicily|Retour par la Sicile|Regreso por Sicilia|Hjem over Sicilien
+German retreat|Retraite allemande|Retirada alemana|Tysk tilbagetog
+Army to Antioch|Armée vers Antioche|Ejército a Antioquía|Hær til Antiokia
+Richard and Philip|Richard et Philippe|Ricardo y Felipe|Richard og Filip
+To Acre|Vers Acre|A Acre|Til Akko
+To Béziers|Vers Béziers|A Béziers|Til Béziers
+To Jerusalem|Vers Jérusalem|A Jerusalén|Til Jerusalem
+Valdemar I|Valdemar Ier|Valdemar I|Valdemar den Store
+Venetian crusade|Croisade vénitienne|Cruzada veneciana|Venetiansk korstog
+William of Aquitaine|Guillaume d’Aquitaine|Guillermo de Aquitania|Vilhelm af Aquitanien

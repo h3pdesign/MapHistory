@@ -1,0 +1,350 @@
+# French, Spanish and Danish for public/campaigns/trade.json: English|French|Spanish|Danish.
+Ivory road to Adulis|Route de l’ivoire vers Adoulis|Ruta del marfil a Adulis|Elfenbensvejen til Adulis
+from the 1st century|dès le Ier siècle|desde el siglo I|fra 1. århundrede
+Ships to Roman Egypt|Navires vers l’Égypte romaine|Barcos al Egipto romano|Skibe til det romerske Egypten
+Gold to the coast|Or vers la côte|Oro a la costa|Guld til kysten
+12th–15th century|XIIe–XVe siècle|siglos XII–XV|12.–15. århundrede
+Coastal ships to Kilwa|Caboteurs vers Kilwa|Barcos costeros a Kilwa|Kystskibe til Kilwa
+Monsoon voyage to Arabia|Traversée de la mousson vers l’Arabie|Viaje del monzón a Arabia|Monsunrejse til Arabien
+11th–15th century|XIe–XVe siècle|siglos XI–XV|11.–15. århundrede
+1863–1904 Pacific Islanders for Queensland|1863–1904 Insulaires du Pacifique pour le Queensland|1863–1904 Isleños del Pacífico para Queensland|1863–1904 Stillehavsøboere til Queensland
+From the New Hebrides to Brisbane|Des Nouvelles-Hébrides à Brisbane|De las Nuevas Hébridas a Brisbane|Fra Ny Hebriderne til Brisbane
+From the Solomon Islands to Mackay|Des îles Salomon à Mackay|De las islas Salomón a Mackay|Fra Salomonøerne til Mackay
+1779–1821 Canoes of the North West Company|1779–1821 Canots de la Compagnie du Nord-Ouest|1779–1821 Canoas de la Compañía del Noroeste|1779–1821 North West Companys kanoer
+Montreal to Lake Superior|De Montréal au lac Supérieur|De Montreal al lago Superior|Montreal til Lake Superior
+each summer from May|chaque été dès mai|cada verano desde mayo|hver sommer fra maj
+Fort William to Lake Athabasca|De Fort William au lac Athabasca|De Fort William al lago Athabasca|Fort William til Lake Athabasca
+each summer from July|chaque été dès juillet|cada verano desde julio|hver sommer fra juli
+York boats of the Hudson’s Bay Company|York boats de la Compagnie de la Baie d’Hudson|Botes York de la Compañía de la Bahía de Hudson|Hudson’s Bay Companys York-både
+Enslaved people|Personnes réduites en esclavage|Personas esclavizadas|Slavegjorte mennesker
+1767–68 The slave ship Fredensborg|1767–68 Le négrier Fredensborg|1767–68 El barco negrero Fredensborg|1767–68 Slaveskibet Fredensborg
+To the Gold Coast|Vers la Côte-de-l’Or|A la Costa de Oro|Til Guldkysten
+265 people in chains|265 personnes enchaînées|265 personas encadenadas|265 mennesker i lænker
+Home, wrecked|Retour et naufrage|Regreso y naufragio|Hjemrejse og forlis
+1250–1494 Bruges to Novgorod|1250–1494 De Bruges à Novgorod|1250–1494 De Brujas a Nóvgorod|1250–1494 Brugge til Novgorod
+Lübeck to Novgorod by Visby and Reval|De Lübeck à Novgorod par Visby et Reval|De Lübeck a Nóvgorod por Visby y Reval|Lübeck til Novgorod over Visby og Reval
+Neva and Volkhov to Novgorod|Neva et Volkhov vers Novgorod|Neva y Vóljov a Nóvgorod|Neva og Volkhov til Novgorod
+Hamburg to Lübeck by land|De Hambourg à Lübeck par terre|De Hamburgo a Lübeck por tierra|Hamborg til Lübeck over land
+Hamburg to Bruges|De Hambourg à Bruges|De Hamburgo a Brujas|Hamborg til Brugge
+Bruges to London|De Bruges à Londres|De Brujas a Londres|Brugge til London
+Cologne to Lübeck by Dortmund|De Cologne à Lübeck par Dortmund|De Colonia a Lübeck por Dortmund|Köln til Lübeck over Dortmund
+Reval to Novgorod by land|De Reval à Novgorod par terre|De Reval a Nóvgorod por tierra|Reval til Novgorod over land
+1277–1669 Stockfish from Bergen|1277–1669 Stockfisch de Bergen|1277–1669 Bacalao seco de Bergen|1277–1669 Tørfisk fra Bergen
+Grain to Bergen, stockfish to Lübeck|Grain vers Bergen, stockfisch vers Lübeck|Grano a Bergen, bacalao seco a Lübeck|Korn til Bergen, tørfisk til Lübeck
+Stockfish from Lofoten to Bergen|Stockfisch des Lofoten à Bergen|Bacalao seco de Lofoten a Bergen|Tørfisk fra Lofoten til Bergen
+Stockfish to Boston|Stockfisch vers Boston|Bacalao seco a Boston|Tørfisk til Boston
+Assyrian caravans to Kanesh|Caravanes assyriennes vers Kanesh|Caravanas asirias a Kanesh|Assyriske karavaner til Kanesh
+Caravans with tin and cloth|Caravanes d’étain et d’étoffes|Caravanas con estaño y telas|Karavaner med tin og klæde
+Onward to Hattush|Puis vers Hattush|Luego a Hattush|Videre til Hattush
+Onward to Purushanda|Puis vers Purushanda|Luego a Purushanda|Videre til Purushanda
+Ships of Meluhha to Sumer|Navires de Meluhha vers Sumer|Barcos de Meluhha a Sumer|Skibe fra Meluhha til Sumer
+Lapis lazuli from the Oxus|Lapis-lazuli de l’Oxus|Lapislázuli del Oxus|Lapis lazuli fra Oxus
+Minoan trade|Commerce minoen|Comercio minoico|Minoisk handel
+The Western String to Laurion|La chaîne d’îles de l’ouest vers le Laurion|La cadena occidental a Laurion|Den vestlige økæde til Laurion
+Crete to Cythera and the Peloponnese|La Crète vers Cythère et le Péloponnèse|Creta a Citera y el Peloponeso|Kreta til Kythera og Peloponnes
+Crete to Rhodes and Miletus|La Crète vers Rhodes et Milet|Creta a Rodas y Mileto|Kreta til Rhodos og Milet
+Crete to Cyprus and Ugarit|La Crète vers Chypre et Ougarit|Creta a Chipre y Ugarit|Kreta til Cypern og Ugarit
+Down the coast to Kabri and Avaris|Le long de la côte vers Kabri et Avaris|Por la costa a Kabri y Avaris|Ned langs kysten til Kabri og Avaris
+Straight across to Egypt|Tout droit vers l’Égypte|Directo a Egipto|Lige over til Egypten
+Black Death 1338–53|Peste noire 1338–53|Peste negra 1338–53|Den sorte død 1338–53
+From the steppe to the Black Sea, presumed|De la steppe à la mer Noire, supposé|De la estepa al mar Negro, supuesto|Fra steppen til Sortehavet, formodet
+Across the Black Sea|À travers la mer Noire|Por el mar Negro|Over Sortehavet
+To Alexandria|Vers Alexandrie|A Alejandría|Til Alexandria
+To Sicily and Provence|Vers la Sicile et la Provence|A Sicilia y Provenza|Til Sicilien og Provence
+Through Syria|À travers la Syrie|Por Siria|Gennem Syrien
+Cairo and Mecca|Le Caire et La Mecque|El Cairo y La Meca|Kairo og Mekka
+France and England|France et Angleterre|Francia e Inglaterra|Frankrig og England
+To Bergen|Vers Bergen|A Bergen|Til Bergen
+Central Europe and Rus’|Europe centrale et Rus’|Europa Central y Rus|Centraleuropa og Rus’
+Phoenician sea trade|Commerce maritime phénicien|Comercio marítimo fenicio|Fønikisk søhandel
+Purple and cedar to the west|Pourpre et cèdre vers l’ouest|Púrpura y cedro al oeste|Purpur og cedertræ mod vest
+To Gadir by the islands|Vers Gadir par les îles|A Gadir por las islas|Til Gadir over øerne
+Silver and tin back along Africa|Argent et étain, retour par l’Afrique|Plata y estaño de vuelta por África|Sølv og tin tilbage langs Afrika
+Down the Atlantic coast|Le long de la côte atlantique|Por la costa atlántica|Ned langs Atlanterhavskysten
+Elissa sails to Carthage|Élissa fait voile vers Carthage|Elisa navega a Cartago|Elissa sejler til Karthago
+814 BCE by tradition|814 av. J.-C. selon la tradition|814 a. C. según la tradición|814 f.Kr. ifølge traditionen
+1561–1739 Treasure fleets|1561–1739 Flottes des Indes|1561–1739 Flotas de Indias|1561–1739 Skatteflåderne
+Fleet of New Spain|Flotte de Nouvelle-Espagne|Flota de Nueva España|Ny Spaniens flåde
+From Seville each summer, in most years|De Séville chaque été, la plupart des années|De Sevilla cada verano, casi todos los años|Fra Sevilla hver sommer, de fleste år
+Galleons for Tierra Firme|Galions de Terre-Ferme|Galeones de Tierra Firme|Galeoner til Tierra Firme
+From Seville, in most years|De Séville, la plupart des années|De Sevilla, casi todos los años|Fra Sevilla, de fleste år
+Home with the silver|Retour avec l’argent|A casa con la plata|Hjem med sølvet
+Veracruz–Havana–Seville|Veracruz – La Havane – Séville|Veracruz – La Habana – Sevilla|Veracruz – Havana – Sevilla
+Galleons to Havana|Galions vers La Havane|Galeones a La Habana|Galeoner til Havana
+Portobelo–Cartagena–Havana|Portobelo – Carthagène – La Havane|Portobelo – Cartagena – La Habana|Portobelo – Cartagena – Havana
+Silver of Peru over the isthmus|L’argent du Pérou par l’isthme|La plata de Perú por el istmo|Perus sølv over landtangen
+By mule and river boat|À dos de mule et en bateau|En mula y barco fluvial|Med muldyr og flodbåd
+Gold, silver and other metals|Or, argent et autres métaux|Oro, plata y otros metales|Guld, sølv og andre metaller
+Silk, porcelain and tea|Soie, porcelaine et thé|Seda, porcelana y té|Silke, porcelæn og te
+Spices, incense and ivory|Épices, encens et ivoire|Especias, incienso y marfil|Krydderier, røgelse og elfenben
+Sugar, cotton and other plantation goods|Sucre, coton et autres produits des plantations|Azúcar, algodón y otros productos de plantación|Sukker, bomuld og andre plantagevarer
+Food, salt, furs and fertiliser|Vivres, sel, fourrures et engrais|Alimentos, sal, pieles y abono|Fødevarer, salt, pelse og gødning
+Oil and ore|Pétrole et minerai|Petróleo y mineral|Olie og malm
+Manufactured goods and containers|Produits manufacturés et conteneurs|Manufacturas y contenedores|Industrivarer og containere
+Crops, animals and diseases|Plantes, animaux et maladies|Cultivos, animales y enfermedades|Afgrøder, dyr og sygdomme
+Contract workers|Travailleurs sous contrat|Trabajadores contratados|Kontraktarbejdere
+Trade routes by goods|Routes commerciales par marchandise|Rutas comerciales por mercancía|Handelsruter efter varer
+2600–1900 BCE Indus to Sumer|2600–1900 av. J.-C. De l’Indus à Sumer|2600–1900 a. C. Del Indo a Sumer|2600–1900 f.Kr. Indus til Sumer
+300 BCE–200 CE Incense Road|300 av. J.-C. – 200 apr. J.-C. Route de l’encens|300 a. C.–200 d. C. Ruta del incienso|300 f.Kr.–200 e.Kr. Røgelsesvejen
+Frankincense from Dhofar|Encens du Dhofar|Incienso de Dhofar|Røgelse fra Dhofar
+3rd century BCE–2nd century CE|IIIe siècle av. J.-C. – IIe siècle apr. J.-C.|siglo III a. C. – siglo II d. C.|3. årh. f.Kr.–2. årh. e.Kr.
+Incense Road to Gaza|Route de l’encens vers Gaza|Ruta del incienso a Gaza|Røgelsesvejen til Gaza
+130 BCE–1450 CE Silk Roads|130 av. J.-C. – 1450 Routes de la soie|130 a. C.–1450 Rutas de la seda|130 f.Kr.–1450 e.Kr. Silkevejene
+From China to Samarkand|De la Chine à Samarcande|De China a Samarcanda|Fra Kina til Samarkand
+from the 2nd century BCE|dès le IIe siècle av. J.-C.|desde el siglo II a. C.|fra 2. årh. f.Kr.
+South of the desert|Au sud du désert|Al sur del desierto|Syd om ørkenen
+From Samarkand to Antioch|De Samarcande à Antioche|De Samarcanda a Antioquía|Fra Samarkand til Antiokia
+from the 1st century BCE|dès le Ier siècle av. J.-C.|desde el siglo I a. C.|fra 1. årh. f.Kr.
+Cotton and pepper from India|Coton et poivre de l’Inde|Algodón y pimienta de la India|Bomuld og peber fra Indien
+50 BCE–500 CE With the monsoon to India|50 av. J.-C. – 500 Avec la mousson vers l’Inde|50 a. C.–500 d. C. Con el monzón a la India|50 f.Kr.–500 e.Kr. Med monsunen til Indien
+Up the Nile and across the desert|Par le Nil et le désert|Nilo arriba y por el desierto|Op ad Nilen og gennem ørkenen
+1st century BCE–5th century CE|Ier siècle av. J.-C. – Ve siècle apr. J.-C.|siglo I a. C. – siglo V d. C.|1. årh. f.Kr.–5. årh. e.Kr.
+Pepper from Muziris|Poivre de Muziris|Pimienta de Muziris|Peber fra Muziris
+out in July, home in December or January|aller en juillet, retour en décembre ou janvier|salida en julio, regreso en diciembre o enero|ud i juli, hjem i december eller januar
+Grain from Egypt to Rome|Blé d’Égypte vers Rome|Grano de Egipto a Roma|Korn fra Egypten til Rom
+1st century BCE–4th century CE|Ier siècle av. J.-C. – IVe siècle apr. J.-C.|siglo I a. C. – siglo IV d. C.|1. årh. f.Kr.–4. årh. e.Kr.
+1–200 Amber Road|1–200 Route de l’ambre|1–200 Ruta del ámbar|1–200 Ravvejen
+Amber from the Baltic to Aquileia|Ambre de la Baltique à Aquilée|Ámbar del Báltico a Aquilea|Rav fra Østersøen til Aquileia
+1st–2nd century|Ier–IIe siècle|siglos I–II|1.–2. årh.
+50–575 Ivory from Aksum|50–575 Ivoire d’Aksoum|50–575 Marfil de Aksum|50–575 Elfenben fra Aksum
+750–1350 Dhows and junks|750–1350 Boutres et jonques|750–1350 Dhows y juncos|750–1350 Dhower og junker
+Dhows from Siraf to Guangzhou|Boutres de Siraf à Guangzhou|Dhows de Siraf a Guangzhou|Dhower fra Siraf til Guangzhou
+8th–11th century|VIIIe–XIe siècle|siglos VIII–XI|8.–11. årh.
+The ship of Belitung|Le navire de Belitung|El barco de Belitung|Belitungskibet
+Junks from Quanzhou|Jonques de Quanzhou|Juncos de Quanzhou|Junker fra Quanzhou
+11th–14th century|XIe–XIVe siècle|siglos XI–XIV|11.–14. årh.
+Copper coins for Japan|Pièces de cuivre pour le Japon|Monedas de cobre para Japón|Kobbermønter til Japan
+800–1591 Across the Sahara|800–1591 À travers le Sahara|800–1591 A través del Sahara|800–1591 Gennem Sahara
+Gold of Ghana and Mali|Or du Ghana et du Mali|Oro de Ghana y Malí|Guld fra Ghana og Mali
+9th–16th century|IXe–XVIe siècle|siglos IX–XVI|9.–16. årh.
+Salt from Taghaza|Sel de Taghaza|Sal de Taghaza|Salt fra Taghaza
+11th–16th century|XIe–XVIe siècle|siglos XI–XVI|11.–16. årh.
+People sold to the north|Personnes vendues vers le nord|Personas vendidas al norte|Mennesker solgt mod nord
+from the 8th century|dès le VIIIe siècle|desde el siglo VIII|fra 8. årh.
+1000–1500 Gold from Zimbabwe|1000–1500 Or du Zimbabwe|1000–1500 Oro de Zimbabue|1000–1500 Guld fra Zimbabwe
+1317–1533 Galleys to Flanders|1317–1533 Galères vers la Flandre|1317–1533 Galeras a Flandes|1317–1533 Galejer til Flandern
+Galleys to Bruges and London|Galères vers Bruges et Londres|Galeras a Brujas y Londres|Galejer til Brugge og London
+Southampton to London|De Southampton à Londres|De Southampton a Londres|Southampton til London
+1320–1500 Galleys to Alexandria|1320–1500 Galères vers Alexandrie|1320–1500 Galeras a Alejandría|1320–1500 Galejer til Alexandria
+Galleys to Alexandria|Galères vers Alexandrie|Galeras a Alejandría|Galejer til Alexandria
+late August – November, 14th and 15th centuries|fin août – novembre, XIVe et XVe siècles|finales de agosto – noviembre, siglos XIV y XV|sent i august – november, 14. og 15. årh.
+1493–1650 Columbian exchange|1493–1650 Échange colombien|1493–1650 Intercambio colombino|1493–1650 Den columbianske udveksling
+Horses, cattle and sugar cane go west|Chevaux, bovins et canne à sucre vont à l’ouest|Caballos, ganado y caña de azúcar van al oeste|Heste, kvæg og sukkerrør mod vest
+Smallpox reaches the Americas|La variole atteint les Amériques|La viruela llega a América|Kopper når Amerika
+Maize, beans, tobacco and tomatoes go east|Maïs, haricots, tabac et tomates vont à l’est|Maíz, judías, tabaco y tomates van al este|Majs, bønner, tobak og tomater mod øst
+Potatoes from the Andes|Pommes de terre des Andes|Patatas de los Andes|Kartofler fra Andes
+second half of the 16th century|seconde moitié du XVIe siècle|segunda mitad del siglo XVI|anden halvdel af 16. årh.
+Maize and cassava for Africa|Maïs et manioc pour l’Afrique|Maíz y mandioca para África|Majs og maniok til Afrika
+16th century|XVIe siècle|siglo XVI|16. årh.
+Chillies reach India|Les piments atteignent l’Inde|Los chiles llegan a la India|Chili når Indien
+recorded in 1542|attesté en 1542|documentado en 1542|omtalt i 1542
+Sweet potatoes for Fujian|Patates douces pour le Fujian|Batatas para Fujian|Søde kartofler til Fujian
+1498–1650 Portugal’s road to India|1498–1650 La route portugaise des Indes|1498–1650 La ruta de Portugal a la India|1498–1650 Portugals vej til Indien
+Lisbon to Goa|De Lisbonne à Goa|De Lisboa a Goa|Lissabon til Goa
+leaving in March, one voyage a year|départ en mars, un voyage par an|salida en marzo, un viaje al año|afgang i marts, én rejse om året
+Pepper from Cochin to Lisbon|Poivre de Cochin à Lisbonne|Pimienta de Cochín a Lisboa|Peber fra Cochin til Lissabon
+leaving in January|départ en janvier|salida en enero|afgang i januar
+Silk for silver, Macau to Nagasaki|Soie contre argent, de Macao à Nagasaki|Seda por plata, de Macao a Nagasaki|Silke for sølv, Macao til Nagasaki
+Brass and cloth for gold|Laiton et étoffes contre or|Latón y telas por oro|Messing og klæde for guld
+1525–1866 Atlantic slave trade|1525–1866 Traite atlantique|1525–1866 Trata atlántica|1525–1866 Den atlantiske slavehandel
+Luanda to Rio de Janeiro|De Luanda à Rio de Janeiro|De Luanda a Río de Janeiro|Luanda til Rio de Janeiro
+about 45 of 100 people came from the region of Angola|env. 45 personnes sur 100 venaient de la région de l’Angola|unas 45 de cada 100 personas venían de la región de Angola|ca. 45 af 100 mennesker kom fra Angolaområdet
+Ouidah to Salvador|De Ouidah à Salvador|De Ouidah a Salvador|Ouidah til Salvador
+about a million people from Ouidah|env. un million de personnes depuis Ouidah|alrededor de un millón de personas desde Ouidah|ca. en million mennesker fra Ouidah
+Bonny to Kingston|De Bonny à Kingston|De Bonny a Kingston|Bonny til Kingston
+Cacheu to Cartagena|De Cacheu à Carthagène|De Cacheu a Cartagena|Cacheu til Cartagena
+Sierra Leone to Charleston|De la Sierra Leone à Charleston|De Sierra Leona a Charleston|Sierra Leone til Charleston
+Gorée to Saint-Domingue|De Gorée à Saint-Domingue|De Gorea a Saint-Domingue|Gorée til Saint-Domingue
+Mozambique to Rio de Janeiro|Du Mozambique à Rio de Janeiro|De Mozambique a Río de Janeiro|Mozambique til Rio de Janeiro
+early 19th century|début du XIXe siècle|comienzos del siglo XIX|begyndelsen af 19. årh.
+The Clotilda, last slave ship to the United States|Le Clotilda, dernier négrier vers les États-Unis|El Clotilda, último barco negrero a Estados Unidos|Clotilda, det sidste slaveskib til USA
+110 people, 1860|110 personnes, 1860|110 personas, 1860|110 mennesker, 1860
+Cloth, guns and metal from Liverpool|Étoffes, fusils et métal de Liverpool|Telas, armas y metal de Liverpool|Klæde, geværer og metal fra Liverpool
+Jamaican sugar to Liverpool|Sucre jamaïcain vers Liverpool|Azúcar de Jamaica a Liverpool|Jamaicansk sukker til Liverpool
+grown by enslaved people|cultivé par des personnes réduites en esclavage|cultivado por personas esclavizadas|dyrket af slavegjorte mennesker
+Brazilian sugar to Lisbon|Sucre brésilien vers Lisbonne|Azúcar de Brasil a Lisboa|Brasiliansk sukker til Lissabon
+from the middle of the 16th century|dès le milieu du XVIe siècle|desde mediados del siglo XVI|fra midten af 16. årh.
+1565–1815 Manila galleons|1565–1815 Galions de Manille|1565–1815 Galeones de Manila|1565–1815 Manilagaleonerne
+Silver from Acapulco to Manila|Argent d’Acapulco à Manille|Plata de Acapulco a Manila|Sølv fra Acapulco til Manila
+about three months|environ trois mois|unos tres meses|ca. tre måneder
+Silk and porcelain back to Acapulco|Soie et porcelaine au retour vers Acapulco|Seda y porcelana de vuelta a Acapulco|Silke og porcelæn tilbage til Acapulco
+four to six months|quatre à six mois|de cuatro a seis meses|fire til seks måneder
+Chinese junks to Manila|Jonques chinoises vers Manille|Juncos chinos a Manila|Kinesiske junker til Manila
+each spring|chaque printemps|cada primavera|hvert forår
+1602–1795 Dutch East India Company|1602–1795 Compagnie néerlandaise des Indes orientales|1602–1795 Compañía Neerlandesa de las Indias Orientales|1602–1795 Det Hollandske Ostindiske Kompagni
+Silver from Texel to Batavia|Argent de Texel à Batavia|Plata de Texel a Batavia|Sølv fra Texel til Batavia
+4,722 voyages out, all companies together|4 722 voyages aller, toutes compagnies réunies|4722 viajes de ida, todas las compañías|4.722 rejser ud, alle kompagnier tilsammen
+Pepper, nutmeg and cloves home|Retour avec poivre, muscade et girofle|A casa con pimienta, nuez moscada y clavo|Peber, muskatnød og kryddernelliker hjem
+3,359 voyages home|3 359 voyages de retour|3359 viajes de regreso|3.359 rejser hjem
+Nutmeg from Banda|Muscade de Banda|Nuez moscada de Banda|Muskatnød fra Banda
+Cotton cloth from Coromandel|Cotonnades du Coromandel|Telas de algodón de Coromandel|Bomuldsstof fra Koromandel
+17th and 18th century|XVIIe et XVIIIe siècles|siglos XVII y XVIII|17. og 18. årh.
+Copper from Dejima|Cuivre de Dejima|Cobre de Dejima|Kobber fra Dejima
+1757–1842 Tea, silver and opium|1757–1842 Thé, argent et opium|1757–1842 Té, plata y opio|1757–1842 Te, sølv og opium
+Tea from Canton to London|Thé de Canton à Londres|Té de Cantón a Londres|Te fra Kanton til London
+about six months|environ six mois|unos seis meses|ca. seks måneder
+Opium from Calcutta to Canton|Opium de Calcutta à Canton|Opio de Calcuta a Cantón|Opium fra Calcutta til Kanton
+sold against Chinese law|vendu contre la loi chinoise|vendido contra la ley china|solgt i strid med kinesisk lov
+Sea otter furs for Canton|Fourrures de loutre de mer pour Canton|Pieles de nutria marina para Cantón|Havodderskind til Kanton
+1776–1873 Slave trade in the Indian Ocean|1776–1873 Traite dans l’océan Indien|1776–1873 Trata en el océano Índico|1776–1873 Slavehandel i Det Indiske Ocean
+Caravans from Lake Tanganyika|Caravanes du lac Tanganyika|Caravanas del lago Tanganica|Karavaner fra Tanganyikasøen
+Kilwa and Zanzibar to Muscat|De Kilwa et Zanzibar à Mascate|De Kilwa y Zanzíbar a Mascate|Kilwa og Zanzibar til Muscat
+Kilwa to Mauritius|De Kilwa à Maurice|De Kilwa a Mauricio|Kilwa til Mauritius
+Ivory and cloves to Bombay|Ivoire et girofle vers Bombay|Marfil y clavo a Bombay|Elfenben og kryddernelliker til Bombay
+1790–1865 Slave trade within the country|1790–1865 Traite intérieure|1790–1865 Trata dentro del país|1790–1865 Slavehandel inden for landet
+Slave coffles from Virginia to Natchez|Convois d’esclaves de Virginie à Natchez|Cuerdas de esclavos de Virginia a Natchez|Slavekolonner fra Virginia til Natchez
+Slave ships from the Chesapeake to New Orleans|Navires négriers de la Chesapeake à La Nouvelle-Orléans|Barcos negreros de Chesapeake a Nueva Orleans|Slaveskibe fra Chesapeake til New Orleans
+Sold down the river|Vendus en aval du fleuve|Vendidos río abajo|Solgt ned ad floden
+1793–1865 Cotton for the mills|1793–1865 Du coton pour les filatures|1793–1865 Algodón para las fábricas|1793–1865 Bomuld til spinderierne
+Cotton from New Orleans to Liverpool|Coton de La Nouvelle-Orléans à Liverpool|Algodón de Nueva Orleans a Liverpool|Bomuld fra New Orleans til Liverpool
+picked by enslaved people|cueilli par des personnes réduites en esclavage|recogido por personas esclavizadas|plukket af slavegjorte mennesker
+Machine-made cloth to Calcutta|Tissus mécaniques vers Calcutta|Telas hechas a máquina a Calcuta|Maskinvævet stof til Calcutta
+1834–1920 Workers under contract|1834–1920 Travailleurs sous contrat|1834–1920 Trabajadores contratados|1834–1920 Arbejdere på kontrakt
+Calcutta to Mauritius|De Calcutta à Maurice|De Calcuta a Mauricio|Calcutta til Mauritius
+almost half a million people|près d’un demi-million de personnes|casi medio millón de personas|næsten en halv million mennesker
+Calcutta to Guyana and Trinidad|De Calcutta à la Guyana et Trinité|De Calcuta a Guyana y Trinidad|Calcutta til Guyana og Trinidad
+Madras to Natal|De Madras au Natal|De Madrás a Natal|Madras til Natal
+Calcutta to Fiji|De Calcutta aux Fidji|De Calcuta a Fiyi|Calcutta til Fiji
+Macau to Peru|De Macao au Pérou|De Macao a Perú|Macao til Peru
+Chinese workers, 1849–1874|Travailleurs chinois, 1849–1874|Trabajadores chinos, 1849–1874|Kinesiske arbejdere, 1849–1874
+1840–1930 Guano and saltpetre|1840–1930 Guano et salpêtre|1840–1930 Guano y salitre|1840–1930 Guano og salpeter
+Guano from the Chincha Islands to London|Guano des îles Chincha à Londres|Guano de las islas Chincha a Londres|Guano fra Chinchaøerne til London
+Saltpetre from Iquique to Hamburg|Salpêtre d’Iquique à Hambourg|Salitre de Iquique a Hamburgo|Salpeter fra Iquique til Hamborg
+the last great sailing ships|les derniers grands voiliers|los últimos grandes veleros|de sidste store sejlskibe
+1866 The great tea race|1866 La grande course du thé|1866 La gran carrera del té|1866 Det store tekapløb
+The Ariel and the Taeping race home|L’Ariel et le Taeping font la course|El Ariel y el Taeping compiten hasta casa|Ariel og Taeping om kap hjem
+30 May–6 September 1866, 99 days|30 mai – 6 septembre 1866, 99 jours|30 de mayo – 6 de septiembre de 1866, 99 días|30. maj – 6. september 1866, 99 dage
+1869–1914 Steam through Suez|1869–1914 La vapeur par Suez|1869–1914 Vapores por Suez|1869–1914 Med damp gennem Suez
+London to Bombay through the canal|De Londres à Bombay par le canal|De Londres a Bombay por el canal|London til Bombay gennem kanalen
+Tea steamers from Shanghai|Vapeurs du thé de Shanghai|Vapores del té de Shanghái|Tedampere fra Shanghai
+Plantation rubber from Malaya|Caoutchouc des plantations de Malaisie|Caucho de plantación de Malaya|Plantagegummi fra Malaya
+The Glückauf, first modern oil tanker|Le Glückauf, premier pétrolier moderne|El Glückauf, primer petrolero moderno|Glückauf, det første moderne olietankskib
+1882–1939 Meat and grain across the oceans|1882–1939 Viande et céréales par les océans|1882–1939 Carne y grano por los océanos|1882–1939 Kød og korn over havene
+The Dunedin carries frozen meat|Le Dunedin transporte de la viande congelée|El Dunedin lleva carne congelada|Dunedin sejler med frosset kød
+Beef and wheat from the River Plate|Bœuf et blé du Río de la Plata|Carne y trigo del Río de la Plata|Oksekød og hvede fra Río de la Plata
+1914–1945 Through the Panama Canal|1914–1945 Par le canal de Panama|1914–1945 Por el canal de Panamá|1914–1945 Gennem Panamakanalen
+New York to San Francisco|De New York à San Francisco|De Nueva York a San Francisco|New York til San Francisco
+Copper and iron ore from Chile|Cuivre et minerai de fer du Chili|Cobre y mineral de hierro de Chile|Kobber og jernmalm fra Chile
+1945–2026 Oil from the Gulf|1945–2026 Pétrole du Golfe|1945–2026 Petróleo del Golfo|1945–2026 Olie fra Golfen
+Through Suez to Rotterdam|Par Suez vers Rotterdam|Por Suez a Róterdam|Gennem Suez til Rotterdam
+canal closed 1967–1975|canal fermé 1967–1975|canal cerrado 1967–1975|kanalen lukket 1967–1975
+Supertankers round the Cape|Superpétroliers par le Cap|Superpetroleros por El Cabo|Supertankskibe syd om Afrika
+To Japan by the Strait of Malacca|Vers le Japon par le détroit de Malacca|A Japón por el estrecho de Malaca|Til Japan gennem Malaccastrædet
+1956–1989 The first container ships|1956–1989 Les premiers porte-conteneurs|1956–1989 Los primeros portacontenedores|1956–1989 De første containerskibe
+The Ideal X from Newark to Houston|L’Ideal X de Newark à Houston|El Ideal X de Newark a Houston|Ideal X fra Newark til Houston
+26 April 1956, 58 containers|26 avril 1956, 58 conteneurs|26 de abril de 1956, 58 contenedores|26. april 1956, 58 containere
+The Fairland to Rotterdam|Le Fairland vers Rotterdam|El Fairland a Róterdam|Fairland til Rotterdam
+3 May 1966, 226 containers|3 mai 1966, 226 conteneurs|3 de mayo de 1966, 226 contenedores|3. maj 1966, 226 containere
+1990–2026 The great routes of today|1990–2026 Les grandes routes d’aujourd’hui|1990–2026 Las grandes rutas de hoy|1990–2026 Nutidens store ruter
+Containers, Shanghai to Rotterdam by Suez|Conteneurs, de Shanghai à Rotterdam par Suez|Contenedores, de Shanghái a Róterdam por Suez|Containere, Shanghai til Rotterdam over Suez
+about 10,600 nautical miles, 27 days|env. 10 600 milles marins, 27 jours|unas 10 600 millas náuticas, 27 días|ca. 10.600 sømil, 27 dage
+Containers, Shanghai to Los Angeles|Conteneurs, de Shanghai à Los Angeles|Contenedores, de Shanghái a Los Ángeles|Containere, Shanghai til Los Angeles
+about 14 days|environ 14 jours|unos 14 días|ca. 14 dage
+Containers, Shanghai to New York by Panama|Conteneurs, de Shanghai à New York par Panama|Contenedores, de Shanghái a Nueva York por Panamá|Containere, Shanghai til New York over Panama
+about 28 days|environ 28 jours|unos 28 días|ca. 28 dage
+Iron ore from Australia to China|Minerai de fer d’Australie vers la Chine|Mineral de hierro de Australia a China|Jernmalm fra Australien til Kina
+Iron ore from Brazil to China|Minerai de fer du Brésil vers la Chine|Mineral de hierro de Brasil a China|Jernmalm fra Brasilien til Kina
+up to 400,000 tonnes in one ship|jusqu’à 400 000 tonnes par navire|hasta 400 000 toneladas en un barco|op til 400.000 tons i ét skib
+Soybeans from Brazil to China|Soja du Brésil vers la Chine|Soja de Brasil a China|Sojabønner fra Brasilien til Kina
+Freight trains from Chongqing to Duisburg|Trains de marchandises de Chongqing à Duisbourg|Trenes de carga de Chongqing a Duisburgo|Godstog fra Chongqing til Duisburg
+about 10,300 km, 16 days in 2011|env. 10 300 km, 16 jours en 2011|unos 10 300 km, 16 días en 2011|ca. 10.300 km, 16 dage i 2011
+2023–2026 Round Africa again|2023–2026 De nouveau par l’Afrique|2023–2026 De nuevo rodeando África|2023–2026 Igen uden om Afrika
+Containers round the Cape|Conteneurs par le Cap|Contenedores por El Cabo|Containere syd om Kap
+about 13,800 nautical miles, 35 days|env. 13 800 milles marins, 35 jours|unas 13 800 millas náuticas, 35 días|ca. 13.800 sømil, 35 dage
+Coastal ships|Navires côtiers|Barcos costeros|Kystskibe
+Gold trade|Commerce de l’or|Comercio del oro|Guldhandel
+Ivory road|Route de l’ivoire|Ruta del marfil|Elfenbensvejen
+Monsoon voyage|Voyage de mousson|Viaje del monzón|Monsunrejse
+Ships to Egypt|Navires vers l’Égypte|Barcos a Egipto|Skibe til Egypten
+New Hebrides – Brisbane|Nouvelles-Hébrides – Brisbane|Nuevas Hébridas – Brisbane|Ny Hebriderne – Brisbane
+Solomon Islands – Mackay|Îles Salomon – Mackay|Islas Salomón – Mackay|Salomonøerne – Mackay
+Voyageurs’ canoes|Canots des voyageurs|Canoas de los voyageurs|Voyageurernes kanoer
+York boats|Bateaux York|Barcos York|Yorkbåde
+To Gold Coast|Vers la Côte-de-l’Or|A Costa de Oro|Til Guldkysten
+Cologne to Lübeck|De Cologne à Lübeck|Colonia a Lübeck|Köln til Lübeck
+Grain and stockfish|Blé et stockfisch|Grano y bacalao|Korn og tørfisk
+Hamburg to Lübeck|De Hambourg à Lübeck|Hamburgo a Lübeck|Hamborg til Lübeck
+Lübeck to Novgorod|De Lübeck à Novgorod|Lübeck a Nóvgorod|Lübeck til Novgorod
+Up the Volkhov|En remontant le Volkhov|Vóljov arriba|Op ad Volkhov
+Reval to Novgorod|De Reval à Novgorod|Reval a Nóvgorod|Reval til Novgorod
+Lofoten stockfish|Stockfisch des Lofoten|Bacalao de Lofoten|Lofotens tørfisk
+Tin caravans|Caravanes d’étain|Caravanas de estaño|Tinkaravaner
+Ships of Meluhha|Navires de Meluhha|Barcos de Meluhha|Meluhhas skibe
+Crete to Ugarit|De la Crète à Ougarit|Creta a Ugarit|Kreta til Ugarit
+Crete to Cythera|De la Crète à Cythère|Creta a Citera|Kreta til Kythera
+Crete to Miletus|De la Crète à Milet|Creta a Mileto|Kreta til Milet
+Coast to Avaris|La côte vers Avaris|Costa a Avaris|Kysten til Avaris
+Crete to Egypt|De la Crète à l’Égypte|Creta a Egipto|Kreta til Egypten
+Western String|Chaîne occidentale|Cadena occidental|Den vestlige økæde
+Black Sea crossing|Traversée de la mer Noire|Cruce del mar Negro|Over Sortehavet
+To Black Sea|Vers la mer Noire|Al mar Negro|Til Sortehavet
+To Sicily|Vers la Sicile|A Sicilia|Til Sicilien
+Atlantic coast|Côte atlantique|Costa atlántica|Atlanterhavskysten
+Elissa|Élissa|Elisa|Elissa
+Purple and cedar|Pourpre et cèdre|Púrpura y cedro|Purpur og cedertræ
+Silver and tin|Argent et étain|Plata y estaño|Sølv og tin
+Towards Gadir|Vers Gadir|Hacia Gadir|Mod Gadir
+New Spain fleet|Flotte de Nouvelle-Espagne|Flota de Nueva España|Ny Spaniens flåde
+Galleons|Galions|Galeones|Galeoner
+Silver fleet home|Retour de la flotte d’argent|Regreso de la flota|Sølvflåden hjem
+Peruvian silver|Argent du Pérou|Plata peruana|Peruansk sølv
+Amber|Ambre|Ámbar|Rav
+Beef|Bœuf|Carne de vaca|Oksekød
+Brass for gold|Laiton contre or|Latón por oro|Messing for guld
+Brazilian sugar|Sucre brésilien|Azúcar brasileño|Brasiliansk sukker
+Calcutta to Guyana|De Calcutta à la Guyana|Calcuta a Guyana|Calcutta til Guyana
+Caravans|Caravanes|Caravanas|Karavaner
+Junks to Manila|Jonques vers Manille|Juncos a Manila|Junker til Manila
+Cloth and guns|Étoffes et fusils|Telas y armas|Klæde og geværer
+Round the Cape|Par le Cap|Por El Cabo|Syd om Kap
+To Los Angeles|Vers Los Angeles|A Los Ángeles|Til Los Angeles
+To New York|Vers New York|A Nueva York|Til New York
+To Rotterdam|Vers Rotterdam|A Róterdam|Til Rotterdam
+Copper|Cuivre|Cobre|Kobber
+Cotton and pepper|Coton et poivre|Algodón y pimienta|Bomuld og peber
+Cotton|Coton|Algodón|Bomuld
+American cotton|Coton américain|Algodón americano|Amerikansk bomuld
+Dhows|Boutres|Dhows|Dhower
+Trains to Duisburg|Trains vers Duisbourg|Trenes a Duisburgo|Tog til Duisburg
+China – Samarkand|Chine – Samarcande|China – Samarcanda|Kina – Samarkand
+Samarkand – Antioch|Samarcande – Antioche|Samarcanda – Antioquía|Samarkand – Antiokia
+Flanders galleys|Galères de Flandre|Galeras de Flandes|Flandernsgalejer
+Gold of Ghana|Or du Ghana|Oro de Ghana|Ghanas guld
+Grain|Blé|Grano|Korn
+Horses and cattle|Chevaux et bovins|Caballos y ganado|Heste og kvæg
+Incense Road|Route de l’encens|Ruta del incienso|Røgelsesvejen
+Australian ore|Minerai australien|Mineral australiano|Australsk malm
+Brazilian ore|Minerai brésilien|Mineral brasileño|Brasiliansk malm
+Ivory|Ivoire|Marfil|Elfenben
+Jamaican sugar|Sucre jamaïcain|Azúcar jamaicano|Jamaicansk sukker
+Zanzibar to Muscat|De Zanzibar à Mascate|Zanzíbar a Mascate|Zanzibar til Muscat
+London to Bombay|De Londres à Bombay|Londres a Bombay|London til Bombay
+Luanda to Rio|De Luanda à Rio|Luanda a Río|Luanda til Rio
+Machine-made cloth|Tissus mécaniques|Telas a máquina|Maskinvævet stof
+Maize|Maïs|Maíz|Majs
+Mozambique to Rio|Du Mozambique à Rio|Mozambique a Río|Mozambique til Rio
+Through Panama|Par Panama|Por Panamá|Gennem Panama
+Opium|Opium|Opio|Opium
+Sahara slave trade|Traite saharienne|Trata sahariana|Saharas slavehandel
+Pepper|Poivre|Pimienta|Peber
+Malayan rubber|Caoutchouc malais|Caucho malayo|Malajisk gummi
+Potatoes|Pommes de terre|Patatas|Kartofler
+Saltpetre|Salpêtre|Salitre|Salpeter
+Sea otter furs|Fourrures de loutre|Pieles de nutria marina|Havodderskind
+Sierra Leone|Sierra Leone|Sierra Leona|Sierra Leone
+Manila galleon|Galion de Manille|Galeón de Manila|Manilagaleonen
+Silk for silver|Soie contre argent|Seda por plata|Silke for sølv
+Silver|Argent|Plata|Sølv
+Slave coffles|Convois d’esclaves|Cuerdas de esclavos|Slavekolonner
+Slave ships|Navires négriers|Barcos negreros|Slaveskibe
+Smallpox|Variole|Viruela|Kopper
+South|Au sud du désert|Al sur del desierto|Syd om ørkenen
+Soybeans|Soja|Soja|Sojabønner
+Supertankers|Superpétroliers|Superpetroleros|Supertankskibe
+Sweet potatoes|Patates douces|Batatas|Søde kartofler
+Tea steamers|Vapeurs du thé|Vapores del té|Tedampere
+The Clotilda|Le Clotilda|El Clotilda|Clotilda
+The Glückauf|Le Glückauf|El Glückauf|Glückauf
+Ship of Belitung|Navire de Belitung|Barco de Belitung|Belitungskibet
+Through Suez|Par Suez|Por Suez|Gennem Suez
+Up Nile|En remontant le Nil|Nilo arriba|Op ad Nilen

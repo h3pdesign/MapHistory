@@ -1,0 +1,2 @@
+# French, Spanish and Danish for public/campaigns/imjin.json: English|French|Spanish|Danish.
+Imjin War|Guerre d’Imjin|Guerra Imjin|Imjinkrigen

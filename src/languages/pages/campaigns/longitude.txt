@@ -1,0 +1,71 @@
+# French, Spanish and Danish for public/campaigns/longitude.json: English|French|Spanish|Danish.
+Dead reckoning|Navigation à l’estime|Navegación a estima|Bestiksregning
+Compass needle|Aiguille de la boussole|Aguja de la brújula|Kompasnålen
+Moon and Jupiter|Lune et Jupiter|Luna y Júpiter|Månen og Jupiter
+Clocks at sea|Horloges en mer|Relojes en el mar|Ure til søs
+Telegraph|Télégraphe|Telégrafo|Telegraf
+Voyages by method|Voyages par méthode|Viajes por método|Rejser efter metode
+1663–64 Holmes with two pendulum clocks|1663–64 Holmes et deux horloges à pendule|1663–64 Holmes con dos relojes de péndulo|1663–64 Holmes med to pendulure
+HMS Jersey home from São Tomé|Le HMS Jersey revient de São Tomé|El HMS Jersey vuelve de Santo Tomé|HMS Jersey hjem fra São Tomé
+1668 A clock to Crete|1668 Une horloge en Crète|1668 Un reloj a Creta|1668 Et ur til Kreta
+Clock of Huygens to Candia|Horloge de Huygens vers Candie|Reloj de Huygens a Candía|Huygens’ ur til Candia
+1686–87 Huygens’ clocks to the Cape|1686–87 Les horloges de Huygens au Cap|1686–87 Los relojes de Huygens a El Cabo|1686–87 Huygens’ ure til Kap
+The Alcmaer to the Cape|L’Alcmaer vers Le Cap|El Alcmaer a El Cabo|Alcmaer til Kap
+The Alcmaer home to Texel|L’Alcmaer rentre à Texel|El Alcmaer vuelve a Texel|Alcmaer hjem til Texel
+1699–1700 Halley in the Paramore|1699–1700 Halley sur le Paramore|1699–1700 Halley en el Paramore|1699–1700 Halley på Paramore
+Halley to the ice of the south|Halley vers les glaces du sud|Halley al hielo del sur|Halley til isen i syd
+Halley home by St Helena and Newfoundland|Halley rentre par Sainte-Hélène et Terre-Neuve|Halley vuelve por Santa Elena y Terranova|Halley hjem over Sankt Helena og Newfoundland
+1707 Shovell’s last voyage|1707 Dernier voyage de Shovell|1707 Último viaje de Shovell|1707 Shovells sidste rejse
+From Gibraltar to the rocks of Scilly|De Gibraltar aux rochers des Scilly|De Gibraltar a las rocas de Scilly|Fra Gibraltar til Scillyøernes klipper
+1741 Anson looks for Juan Fernández|1741 Anson cherche Juan Fernández|1741 Anson busca Juan Fernández|1741 Anson leder efter Juan Fernández
+East to Chile and back|À l’est vers le Chili et retour|Al este hacia Chile y de vuelta|Mod øst til Chile og tilbage
+1736 H1 to Lisbon|1736 H1 vers Lisbonne|1736 H1 a Lisboa|1736 H1 til Lissabon
+H1 out on the Centurion|H1 à l’aller sur le Centurion|H1 de ida en el Centurion|H1 ud på Centurion
+H1 home on the Orford|H1 au retour sur l’Orford|H1 de vuelta en el Orford|H1 hjem på Orford
+1761–62 Maskelyne and the Moon|1761–62 Maskelyne et la Lune|1761–62 Maskelyne y la Luna|1761–62 Maskelyne og Månen
+Maskelyne to St Helena|Maskelyne vers Sainte-Hélène|Maskelyne a Santa Elena|Maskelyne til Sankt Helena
+Maskelyne home to Plymouth|Maskelyne rentre à Plymouth|Maskelyne vuelve a Plymouth|Maskelyne hjem til Plymouth
+1761–62 H4 to Jamaica|1761–62 H4 vers la Jamaïque|1761–62 H4 a Jamaica|1761–62 H4 til Jamaica
+H4 on HMS Deptford|H4 sur le HMS Deptford|H4 en el HMS Deptford|H4 på HMS Deptford
+H4 on the Merlin|H4 sur le Merlin|H4 en el Merlin|H4 på Merlin
+1761 Niebuhr measures lunar distances|1761 Niebuhr mesure des distances lunaires|1761 Niebuhr mide distancias lunares|1761 Niebuhr måler måneafstande
+Niebuhr on the Grønland to Marseille|Niebuhr sur le Grønland vers Marseille|Niebuhr en el Grønland a Marsella|Niebuhr på Grønland til Marseille
+1763–64 Clock against Moon|1763–64 L’horloge contre la Lune|1763–64 El reloj contra la Luna|1763–64 Uret mod Månen
+Maskelyne on the Princess Louisa|Maskelyne sur le Princess Louisa|Maskelyne en el Princess Louisa|Maskelyne på Princess Louisa
+H4 on HMS Tartar|H4 sur le HMS Tartar|H4 en el HMS Tartar|H4 på HMS Tartar
+1767–68 The clocks of Le Roy|1767–68 Les horloges de Le Roy|1767–68 Los relojes de Le Roy|1767–68 Le Roys ure
+Courtanvaux on the Aurore|Courtanvaux sur l’Aurore|Courtanvaux en el Aurore|Courtanvaux på Aurore
+Cassini on the Enjouée|Cassini sur l’Enjouée|Cassini en el Enjouée|Cassini på Enjouée
+1768–69 Berthoud’s clocks on the Isis|1768–69 Les horloges de Berthoud sur l’Isis|1768–69 Los relojes de Berthoud en el Isis|1768–69 Berthouds ure på Isis
+The Isis to the Caribbean|L’Isis vers les Caraïbes|El Isis al Caribe|Isis til Caribien
+The Isis home by Newfoundland|L’Isis rentre par Terre-Neuve|El Isis vuelve por Terranova|Isis hjem over Newfoundland
+1771–72 All methods on the Flore|1771–72 Toutes les méthodes sur la Flore|1771–72 Todos los métodos en el Flore|1771–72 Alle metoder på Flore
+The Flore to Martinique|La Flore vers la Martinique|El Flore a Martinica|Flore til Martinique
+The Flore to Iceland and Copenhagen|La Flore vers l’Islande et Copenhague|El Flore a Islandia y Copenhague|Flore til Island og København
+1843–44 Struve’s chronometers|1843–44 Les chronomètres de Struve|1843–44 Los cronómetros de Struve|1843–44 Struves kronometre
+68 clocks from Pulkovo, 16 times|68 horloges de Poulkovo, 16 fois|68 relojes desde Púlkovo, 16 veces|68 ure fra Pulkovo, 16 gange
+42 clocks to Greenwich, 16 times|42 horloges vers Greenwich, 16 fois|42 relojes a Greenwich, 16 veces|42 ure til Greenwich, 16 gange
+1866 Longitude through the cable|1866 La longitude par le câble|1866 La longitud por el cable|1866 Længdegraden gennem kablet
+Signals from Valentia to Newfoundland|Signaux de Valentia à Terre-Neuve|Señales de Valentia a Terranova|Signaler fra Valentia til Newfoundland
+Struve’s 42 clocks|42 horloges de Struve|42 relojes de Struve|Struves 42 ure
+Struve’s 68 clocks|68 horloges de Struve|68 relojes de Struve|Struves 68 ure
+Huygens’ clock|Horloge de Huygens|Reloj de Huygens|Huygens’ ur
+Anson’s search|Recherche d’Anson|Búsqueda de Anson|Ansons søgen
+Shovell’s fleet|Flotte de Shovell|Flota de Shovell|Shovells flåde
+H1 home|H1 rentre|H1 de vuelta|H1 hjem
+H1 to Lisbon|H1 vers Lisbonne|H1 a Lisboa|H1 til Lissabon
+H4 to Jamaica|H4 vers la Jamaïque|H4 a Jamaica|H4 til Jamaica
+H4 to Barbados|H4 vers la Barbade|H4 a Barbados|H4 til Barbados
+H4 home|H4 rentre|H4 de vuelta|H4 hjem
+Halley returns|Retour de Halley|Halley regresa|Halley vender hjem
+Halley goes south|Halley vers le sud|Halley al sur|Halley mod syd
+Maskelyne returns|Retour de Maskelyne|Maskelyne regresa|Maskelyne vender hjem
+Maskelyne to Barbados|Maskelyne vers la Barbade|Maskelyne a Barbados|Maskelyne til Barbados
+Maskelyne outward|Maskelyne à l’aller|Maskelyne, ida|Maskelyne på udrejse
+Atlantic cable|Câble transatlantique|Cable transatlántico|Atlanterhavskablet
+Alcmaer home|L’Alcmaer rentre|Alcmaer de vuelta|Alcmaer hjem
+Alcmaer outward|L’Alcmaer à l’aller|Alcmaer, ida|Alcmaer på udrejse
+Flore to Iceland|La Flore vers l’Islande|Flore a Islandia|Flore til Island
+Flore to Martinique|La Flore vers la Martinique|Flore a Martinica|Flore til Martinique
+Isis home|L’Isis rentre|Isis de vuelta|Isis hjem
+Isis outward|L’Isis à l’aller|Isis, ida|Isis på udrejse

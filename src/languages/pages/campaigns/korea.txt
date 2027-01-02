@@ -1,0 +1,56 @@
+# French, Spanish and Danish for public/campaigns/korea.json: English|French|Spanish|Danish.
+Sui and Tang China|Chine des Sui et des Tang|China Sui y Tang|Sui- og Tangkina
+Khitan Liao|Liao des Khitan|Liao kitán|Khitanernes Liao
+Red Turbans|Turbans rouges|Turbantes Rojos|De Røde Turbaner
+Manchus|Mandchous|Manchúes|Manchuer
+Donghak farmers|Paysans du Donghak|Campesinos donghak|Donghakbønder
+Qing China|Chine des Qing|China Qing|Qingkina
+Japan and China|Japon et Chine|Japón y China|Japan og Kina
+Goguryeo’s wars in the south 396–475|Guerres de Goguryeo dans le sud 396–475|Guerras de Goguryeo en el sur 396–475|Goguryeos krige i syd 396–475
+Gwanggaeto’s army to Silla|Armée de Gwanggaeto vers Silla|Ejército de Gwanggaeto a Silla|Gwanggaetos hær til Silla
+Gwanggaeto to Hanseong|Gwanggaeto vers Hanseong|Gwanggaeto a Hanseong|Gwanggaeto til Hanseong
+Jangsu takes Hanseong|Jangsu prend Hanseong|Jangsu toma Hanseong|Jangsu indtager Hanseong
+Sui invasion 612|Invasion des Sui 612|Invasión Sui 612|Suiinvasionen 612
+Yu Zhongwen and Yuwen Shu|Yu Zhongwen et Yuwen Shu|Yu Zhongwen y Yuwen Shu|Yu Zhongwen og Yuwen Shu
+Lai Huer’s fleet|Flotte de Lai Huer|Flota de Lai Huer|Lai Huers flåde
+Tang invasion 645|Invasion des Tang 645|Invasión Tang 645|Tanginvasionen 645
+Li Shiji and Emperor Taizong|Li Shiji et l’empereur Taizong|Li Shiji y el emperador Taizong|Li Shiji og kejser Taizong
+Taizong withdraws|Taizong se retire|Taizong se retira|Taizong trækker sig tilbage
+Silla and Tang 660–676|Silla et les Tang 660–676|Silla y los Tang 660–676|Silla og Tang 660–676
+Japanese fleet for Baekje|Flotte japonaise pour Baekje|Flota japonesa por Baekje|Japansk flåde for Baekje
+Li Shiji to Pyongyang|Li Shiji vers Pyongyang|Li Shiji a Pionyang|Li Shiji til Pyongyang
+Silla’s army to Pyongyang|Armée de Silla vers Pyongyang|Ejército de Silla a Pionyang|Sillas hær til Pyongyang
+Khitan wars 1010–19|Guerres des Khitan 1010–19|Guerras kitanas 1010–19|Khitankrigene 1010–19
+Emperor Shengzong|Empereur Shengzong|Emperador Shengzong|Kejser Shengzong
+Xiao Paiya’s retreat|Retraite de Xiao Paiya|Retirada de Xiao Paiya|Xiao Paiyas tilbagetog
+Mongol invasions 1231–73|Invasions mongoles 1231–73|Invasiones mongolas 1231–73|Mongolinvasionerne 1231–73
+Salitai’s first campaign|Première campagne de Salitaï|Primera campaña de Salitai|Salitais første felttog
+Salitai to Cheoin|Salitaï vers Cheoin|Salitai a Cheoin|Salitai til Cheoin
+Tanggu to Gyeongju|Tanggu vers Gyeongju|Tanggu a Gyeongju|Tanggu til Gyeongju
+Court to Ganghwa|La cour vers Ganghwa|La corte a Ganghwa|Hoffet til Ganghwa
+The Sambyeolcho|Les Sambyeolcho|Los sambyeolcho|Sambyeolcho
+Red Turbans, pirates and Yi Seong-gye 1359–88|Turbans rouges, pirates et Yi Seong-gye 1359–88|Turbantes Rojos, piratas y Yi Seong-gye 1359–88|Røde Turbaner, pirater og Yi Seong-gye 1359–88
+Second invasion of the Red Turbans|Seconde invasion des Turbans rouges|Segunda invasión de los Turbantes Rojos|De Røde Turbaners anden invasion
+King Gongmin’s flight|Fuite du roi Gongmin|Huida del rey Gongmin|Kong Gongmins flugt
+Pirates inland from Jinpo|Pirates dans les terres depuis Jinpo|Piratas tierra adentro desde Jinpo|Pirater ind i landet fra Jinpo
+Yi Seong-gye to the Yalu and back|Yi Seong-gye vers le Yalou et retour|Yi Seong-gye al Yalu y de vuelta|Yi Seong-gye til Yalu og tilbage
+Manchu invasions 1627 and 1636–37|Invasions mandchoues 1627 et 1636–37|Invasiones manchúes 1627 y 1636–37|Manchuinvasionerne 1627 og 1636–37
+King Injo to Ganghwa|Le roi Injo vers Ganghwa|El rey Injo a Ganghwa|Kong Injo til Ganghwa
+Dorgon to Ganghwa|Dorgon vers Ganghwa|Dorgon a Ganghwa|Dorgon til Ganghwa
+French and Americans at Ganghwa 1866 and 1871|Français et Américains à Ganghwa 1866 et 1871|Franceses y estadounidenses en Ganghwa 1866 y 1871|Franskmænd og amerikanere ved Ganghwa 1866 og 1871
+Admiral Roze|Amiral Roze|Almirante Roze|Admiral Roze
+Donghak rising and Sino-Japanese War 1894|Soulèvement du Donghak et guerre sino-japonaise 1894|Levantamiento donghak y guerra sino-japonesa 1894|Donghakoprøret og Den Kinesisk-Japanske Krig 1894
+Jeon Bong-jun to Jeonju|Jeon Bong-jun vers Jeonju|Jeon Bong-jun a Jeonju|Jeon Bong-jun til Jeonju
+Second Donghak rising|Second soulèvement du Donghak|Segundo levantamiento donghak|Andet donghakoprør
+Japanese army to the Yalu|Armée japonaise vers le Yalou|Ejército japonés al Yalu|Japansk hær til Yalu
+Japanese to Seonghwan|Japonais vers Seonghwan|Japoneses a Seonghwan|Japanerne til Seonghwan
+Chinese troops to Asan|Troupes chinoises vers Asan|Tropas chinas a Asan|Kinesiske tropper til Asan
+Chinese retreat to Pyongyang|Retraite chinoise vers Pyongyang|Retirada china a Pionyang|Kinesisk tilbagetog til Pyongyang
+Chinese retreat|Retraite chinoise|Retirada china|Kinesisk tilbagetog
+Chinese troops|Troupes chinoises|Tropas chinas|Kinesiske tropper
+Gwanggaeto’s army|Armée de Gwanggaeto|Ejército de Gwanggaeto|Gwanggaetos hær
+Japanese army|Armée japonaise|Ejército japonés|Japansk hær
+Japanese fleet|Flotte japonaise|Flota japonesa|Japansk flåde
+King Injo|Roi Injo|Rey Injo|Kong Injo
+Second invasion|Seconde invasion|Segunda invasión|Anden invasion
+Silla’s army|Armée de Silla|Ejército de Silla|Sillas hær
