@@ -457,15 +457,20 @@ float arch(float2 p,float half_,float spring){return p.y<spring?abs(p.x)-half_:l
           k=mix(.98,(.93+.12*chance(floor(g)))*(1.+.16*step(.9,seam)-.22*step(seam,.09)-.12*step(.95,fract(g.y))),near_)*(.94+.1*grain(p*float2(.5,.35)));
         }else if(kind==45){
           float sort_=floor(p.x/512.);cell.x=fmod(cell.x,512.);
-          bool rich_=sort_==1.,store_=sort_==2.;
+          bool rich_=sort_==1.||sort_==3.||sort_==5.,store_=sort_==2.,framed_=sort_>5.5;
           float luck=chance(cell+.5),own=chance(float2(floor(cell.x/7.),11.)),yard=step(9.5,cell.y),shop=step(cell.y,.5)*up,first_=step(.5,cell.y)*step(cell.y,1.5);
-          bool bricks=paint.r>paint.b*2.1;
+          bool bricks=sort_>2.5?sort_!=3.&&paint.g<paint.r*.46:paint.r>paint.b*2.1;
           float fine=clamp(1.7-20.*max(wide.x,wide.y),0.,1.);
           float3 white_=float3(.8,.78,.7),wall_=paint*(bricks?1.:.95+.1*grain(p*float2(1.7,2.3)));
           if(bricks){wall_*=brickCourse(p*float2(10.,38.),wide*float2(10.,38.),-.3);wall_*=.9+.2*grain(p*float2(.7,1.1)+own*9.);}
+          // Blocks of sandstone with thin joints, and rain that has run down them.
+          if(sort_==3.){float2 b=float2(p.x*2.4,p.y*6.);b.x+=.5*step(.5,fract(floor(b.y)*.5));float close_=clamp(1.5-3.*max(wide.x*2.4,wide.y*6.),0.,1.);wall_*=1.+close_*(.1*(chance(floor(b))-.5)-.1*max(step(.95,fract(b.x)),step(.92,fract(b.y))));}
+          // Glazed tiles, in a pattern of four that changes from house to house.
+          if(sort_==7.&&own>.3){float2 t=p*float2(9.,11.),q_=abs(fract(t)-.5);float close_=clamp(1.4-2.5*max(wide.x*9.,wide.y*11.),0.,1.),flower=own<.55?step(abs(length(q_)-.3),.07):own<.8?step(q_.x+q_.y,.3)+step(.84,q_.x+q_.y):step(abs(q_.x-q_.y),.07);
+            float3 glaze=own<.5?float3(.12,.22,.42):own<.7?float3(.14,.3,.2):own<.85?float3(.5,.3,.07):float3(.3,.13,.1);wall_=mix(wall_,mix(float3(.72,.71,.64),glaze,mix(.3,min(1.,flower),close_)),(1.-shop)*.85);}
           // A foot of fieldstone or dark paint.
           wall_=mix(wall_,bricks?paint*.5:mix(float3(.16,.15,.14),paint*.55,step(.5,own)),shop*step(p.y,.13));
-          float half_=store_?.12:rich_?.18:.19,low=store_?.3:rich_?.2:.25,high=store_?.62:rich_?.82:.79;
+          float half_=store_?.12:rich_?.18:.19,low=store_?.3:framed_&&cell.y<2.5?.07:rich_?.2:.25,high=store_?.62:rich_?.82:.79;
           // The head of a window in brick is a low arch of standing stones, in rich plaster a cornice on small brackets.
           float bow=bricks?.05*(1.-c.x*c.x/(half_*half_)):0.,round_=WITHIN(c.x,half_+.03)*BAND(c.y,high,high+bow+.085);
           if(bricks)wall_=mix(wall_,paint*mix(1.25,.8+.6*step(.4,fract(c.x*26.)),fine),round_);
@@ -477,6 +482,8 @@ float arch(float2 p,float half_,float spring){return p.y<spring?abs(p.x)-half_:l
             wall_*=1.-.26*shop*step(.86,fract(p.y*6.))*clamp(1.6-14.*wide.y,0.,1.);
           }
           wall_=mix(wall_,min(paint*1.2+.04,float3(.88))*mix(1.,.9,step(c.y,low-.045)),WITHIN(c.x,half_+.06)*BAND(c.y,low-.07,low-.02)*(1.-shop));
+          // Frames: broad and of pale stone in Lisbon, a flat band of plaster on the old houses of other cities.
+          if(!bricks&&(framed_||sort_==4.&&own>.3))wall_=mix(wall_,framed_?float3(.72,.68,.58):min(paint*1.28+.05,float3(.9)),WITHIN(c.x,half_+(framed_?.055:.04))*BAND(c.y,low-.03,high+(framed_?.07:.045)));
           float hole=WITHIN(c.x,half_)*BAND(c.y,low,high+bow);
           // White wood: an outer frame, a post, a bar across, and small panes in the lower wings of old houses.
           float2 s=c+lean*.16;float in_=step(abs(s.x),half_)*step(low,s.y)*step(s.y,high+bow);
@@ -492,7 +499,7 @@ float arch(float2 p,float half_,float spring){return p.y<spring?abs(p.x)-half_:l
           float3 near_=mix(wall_,opening,hole*(store_?step(.25,luck):1.));
           near_*=1.-.2*WITHIN(c.x,half_+.04)*BAND(c.y,low-.1,low-.07)*(1.-shop);
           // Shutters on storehouses and on some of the old houses.
-          float shut=store_?step(.25,luck):(rich_||bricks&&own<.4?0.:step(own,.34))*step(.5,cell.y);
+          float shut=store_?step(.25,luck):(rich_||framed_||bricks&&own<.4?0.:step(own,.34))*step(.5,cell.y);
           near_=mix(near_,(store_?float3(.2,.1,.06):float3(.1,.17,.13))*(1.15-.3*step(.5,fract(c.y*24.))*fine),shut*WITHIN(abs(c.x)-half_-.065,.055)*BAND(c.y,low,high));
           // Street level: a door with a light above it and steps, or a shop between posts of painted wood.
           if(shop>.5&&!store_&&yard<.5){

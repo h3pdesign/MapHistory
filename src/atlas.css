@@ -1,5 +1,5 @@
 #atlas{inset:0;width:100vw;height:100dvh;max-width:none;max-height:none;margin:0;border-radius:0;background:var(--surface);color:var(--text)}
-#atlas[open]{display:grid;grid-template-columns:312px 1fr;grid-template-rows:64px minmax(0,1fr)}
+#atlas[open]{display:grid;grid-template-columns:calc(312px*var(--heading-size)) 1fr;grid-template-rows:64px minmax(0,1fr)}
 .atlasBar{grid-column:1/-1;display:flex;align-items:center;gap:12px;padding:0 20px;background:var(--surface);border-bottom:1px solid var(--line)}
 .atlasBar h1{font-size:18px;font-weight:660;line-height:1.1;letter-spacing:-.4px;margin:0}
 .atlasHeading{font-size:13px;font-weight:650;letter-spacing:-.1px}

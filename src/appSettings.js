@@ -9,6 +9,7 @@ import {effects,onEffects,setEffects} from './effects.js'
 import {voiceControls} from './audioGuide.js'
 import {downloads} from './downloads.js'
 import {pedestalToggle} from './museum.js'
+import {setTextSize,sizes,textSize} from './textSize.js'
 import './appSettings.css'
 
 if(macApp)installInspector(macApp)
@@ -63,6 +64,7 @@ export function settings(){
   panel.innerHTML=`<div class="settingsTitle"><h2 id="settingsTitle"></h2><button autofocus>${createElement(X).outerHTML}</button></div>
     <button class="store"><strong>Orbiseum Pro</strong><small></small>${createElement(ChevronRight).outerHTML}</button>
     <label><span></span><select>${Object.entries(tongues).map(([id,name])=>`<option value="${id}">${name}</option>`).join('')}</select></label>
+    <label class="textSetting"><span></span><select><option value="auto"></option>${sizes.map(size=>`<option value="${size}">${Math.round(size*100)} %</option>`).join('')}</select></label>
     <label><span></span><input type="checkbox" role="switch"></label>
     <label><span></span><input type="checkbox" role="switch"></label>
     <label class="effectsSetting"><span></span><input type="checkbox" role="switch"></label>
@@ -71,12 +73,15 @@ export function settings(){
     <section></section>`
   document.body.append(panel)
   const [close,store]=panel.querySelectorAll('button'),select=panel.querySelector('select')
-  const [sound,solid,fx]=panel.querySelectorAll('input'),[langLabel,soundLabel,solidLabel]=panel.querySelectorAll('label span')
+  const [sound,solid,fx]=panel.querySelectorAll('input'),[langLabel,textLabel,soundLabel,solidLabel]=panel.querySelectorAll('label span')
   panel.querySelector('.pedestalSetting').append(pedestalToggle())
   close.onclick=()=>panel.close()
   if(app)store.onclick=()=>app.postMessage({pro:'show'})
   else store.remove()
   select.onchange=()=>setLanguage(select.value)
+  const letters=panel.querySelector('.textSetting select')
+  letters.value=textSize()
+  letters.onchange=()=>setTextSize(letters.value)
   const position=panel.querySelector('.reachSetting select')
   if(!touchApp)position.parentElement.remove()
   else{
@@ -114,6 +119,8 @@ export function settings(){
     position.options[2].textContent=t('Right','Rechts')
     langLabel.textContent=t('Language','Sprache')
     select.value=language
+    textLabel.textContent=t('Text size','Textgröße')
+    letters.options[0].textContent=t('As on this device','Wie auf diesem Gerät')
     soundLabel.textContent=t('Background music','Hintergrundmusik')
     panel.querySelector('.effectsSetting span').textContent=t('Sound effects','Soundeffekte')
     solidLabel.textContent=t('Reduce transparency','Transparenz reduzieren')

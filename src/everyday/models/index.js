@@ -5,4 +5,4 @@ const files={
   edo:()=>import('./edo.js'),birmingham:()=>import('./birmingham.js'),berlin:()=>import('./berlin.js'),flat1960:()=>import('./flat1960.js')
 }
 export const modelled=Object.keys(files)
-export const buildHome=async id=>(await files[id]()).default()
+export const buildHome=async(id,bare)=>(await files[id]()).default(bare)

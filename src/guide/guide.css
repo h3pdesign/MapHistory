@@ -1,0 +1,99 @@
+/* The guide for first visitors: the questions on the left, the ticket on the right, on phones below. */
+#guide{inset:0;width:100vw;height:100dvh;max-width:none;max-height:none;margin:0;border-radius:0;background:var(--page)}
+#guide[open]{display:flex;flex-direction:column}
+#guide>header{flex:none}
+#guide h1{margin:0;font-size:16px;font-weight:650;letter-spacing:-.3px}
+#guide.tabbed>header h1{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+#guide :is(h2,p,ol,ul,dl,dd,fieldset){height:auto;min-width:0;margin:0;padding:0;border:0}
+#guide :is(ol,ul){list-style:none}
+#guide h2{display:block;font:normal 38px/1.12 var(--serif);letter-spacing:-.7px;text-wrap:balance}
+#guide h2:focus{outline:0}
+#guide svg{flex:none;width:18px;height:18px}
+#guide :is(button,a):focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+.gdPage{flex:1;min-height:0;overflow:auto;overscroll-behavior:contain}
+.gdPage:focus{outline:0}
+.gdWrap{box-sizing:border-box;width:min(1120px,100%);margin:0 auto;padding:34px 24px 60px}
+.gdHead{margin-bottom:26px}
+#guide .gdHead>p{max-width:640px;margin-top:8px;font-size:16px;line-height:1.5;color:var(--muted);text-wrap:pretty}
+.gdLast,.gdOn a{display:inline-flex;align-items:center;gap:8px;min-height:44px;font-size:15px;font-weight:570;color:var(--accent)}
+#guide .gdOn{display:flex;flex-wrap:wrap;gap:0 24px;margin-top:8px}
+.gdDesk{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:36px;align-items:start}
+.gdSide{position:sticky;top:20px}
+
+.gdAsk{display:grid;gap:30px}
+#guide legend{padding:0;font-size:19px;font-weight:640;letter-spacing:-.3px}
+#guide fieldset>p{margin-top:4px;font-size:14px;color:var(--muted)}
+#guide fieldset>div{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:12px}
+#guide label{position:relative;display:flex;align-items:center;gap:12px;min-height:52px;margin:0;padding:0;border:1px solid var(--edge);border-radius:12px;background:var(--surface);color:var(--text);font-size:14.5px;font-weight:570;line-height:1.3;cursor:pointer;overflow:hidden}
+#guide label:hover{border-color:var(--accent)}
+#guide label:has(:checked){border-color:var(--accent);background:var(--tint);box-shadow:inset 0 0 0 1px var(--accent)}
+#guide label:has(:focus-visible){outline:2px solid var(--accent);outline-offset:3px}
+#guide label input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:pointer}
+.gdLikes label img{flex:none;width:76px;height:68px;object-fit:cover}
+.gdLikes label span{flex:1;min-width:0;padding:6px 0;hyphens:auto}
+.gdLikes label svg{margin-right:10px;color:var(--accent);visibility:hidden}
+.gdLikes label:has(:checked) svg{visibility:visible}
+.gdRow label{padding:10px 16px!important}
+.gdRow strong{display:block;font-weight:600}
+.gdRow small{display:block;margin-top:2px;font-size:12.5px;font-weight:450;color:var(--muted)}
+
+/* The ticket, with a tear line above its stub */
+.gdTicket{border-radius:14px;color:#fff}
+.gdTicket>*{background:var(--hero)}
+#guide .gdAdmit{padding:20px 22px 0;border-radius:14px 14px 0 0;font-size:13.5px;color:color-mix(in srgb,var(--hero) 18%,white)}
+.gdAdmit span{display:block;margin-bottom:2px;font:normal 25px/1.2 var(--serif);color:#fff}
+#guide .gdTicket dl{display:grid;gap:12px;padding:18px 22px 12px}
+.gdTicket dt{font-size:12.5px;color:color-mix(in srgb,var(--hero) 22%,white)}
+#guide .gdTicket dd{margin-top:1px;font-size:15.5px;font-weight:570;line-height:1.35}
+.gdStub{position:relative;display:grid;gap:4px;padding:0 22px 16px;border-radius:0 0 14px 14px}
+.gdStub:before{content:'';height:22px;margin:0 -22px 8px;background:linear-gradient(90deg,#ffffff8c 55%,#0000 0) 50%/11px 1.5px repeat-x}
+.gdStub:after{content:'';position:absolute;top:2px;left:-9px;width:18px;height:18px;border-radius:50%;background:var(--page);box-shadow:300px 0 var(--page)}
+#guide .gdStub button{display:flex;align-items:center;justify-content:center;gap:9px;width:100%;height:46px;border-radius:10px;font-size:15px;font-weight:600}
+#guide .gdStub .primary{border:0;background:#fff;color:var(--hero)}
+#guide .gdStub .primary:hover{background:color-mix(in srgb,var(--hero) 12%,white)}
+#guide .gdStub .gdPlain{height:44px;border:0;background:none;color:#fff;font-size:14px;font-weight:550}
+#guide .gdStub .gdPlain:hover{background:#ffffff1f}
+#guide .gdStub button:focus-visible{outline-color:#fff}
+
+/* The stops along a line */
+.gdStops li{position:relative;display:flex;align-items:center;gap:16px;padding:6px 0}
+.gdStops li:before{content:'';position:absolute;top:0;bottom:0;left:17px;width:2px;background:var(--edge)}
+.gdStops li:first-child:before{top:50%}
+.gdStops li:last-child:before{bottom:50%}
+.gdStops b{position:relative;display:grid;place-items:center;flex:none;box-sizing:border-box;width:36px;height:36px;border:2px solid var(--accent);border-radius:50%;background:var(--page);color:var(--accent);font-size:15px;font-weight:650;font-variant-numeric:tabular-nums}
+.gdStops .seen b{background:var(--fill);border-color:var(--fill);color:#fff}
+#guide .gdStops button{display:flex;align-items:center;justify-content:flex-start;gap:16px;flex:1;min-width:0;height:auto;padding:0 16px 0 0;border:1px solid var(--line);border-radius:12px;background:var(--surface);color:var(--text);text-align:left;white-space:normal;overflow:hidden}
+#guide .gdStops button:hover{border-color:var(--accent)}
+.gdStops img{flex:none;align-self:stretch;width:132px;height:auto;min-height:96px;max-height:128px;object-fit:cover;background:var(--well)}
+.gdStops img.cut{object-fit:contain;padding:8px;box-sizing:border-box}
+.gdWhat{display:grid;gap:3px;min-width:0;padding:11px 0;font-weight:450}
+.gdWhat strong{font:normal 20px/1.2 var(--serif)}
+.gdWhat>span{font-size:14.5px;line-height:1.45;text-wrap:pretty}
+.gdWhat small{font-size:13px;color:var(--muted)}
+
+@media(max-width:860px){
+  .gdWrap{padding:22px 16px 30px}
+  .gdDesk{grid-template-columns:minmax(0,1fr);gap:26px}
+  .gdSide{position:static}
+  .gdStops~.gdSide{order:-1}
+  .gdStub:after{width:auto;left:-9px;right:-9px;border-radius:0;box-shadow:none;background:radial-gradient(circle at 9px 50%,var(--page) 9px,#0000 9.5px),radial-gradient(circle at calc(100% - 9px) 50%,var(--page) 9px,#0000 9.5px)}
+  .gdTicket dl{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .gdTicket dl>:first-child{grid-column:1/-1}
+}
+@media(max-width:600px){
+  #guide h2{font-size:31px}
+  #guide fieldset>div{grid-template-columns:minmax(0,1fr)}
+  #guide .gdTime>div{grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+  #guide .gdTime label{justify-content:center;padding:8px 6px!important;text-align:center}
+  #guide .gdLikes>div{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+  #guide .gdLikes label{flex-direction:column;align-items:stretch;gap:0;font-size:14px}
+  .gdLikes label img{width:100%;height:78px}
+  .gdLikes label span{padding:8px 10px 10px}
+  .gdLikes label svg{position:absolute;top:7px;right:7px;margin:0;padding:3px;border-radius:50%;background:var(--surface)}
+  .gdStops li{gap:10px}
+  .gdStops li:before{left:14px}
+  .gdStops b{width:30px;height:30px;font-size:14px}
+  #guide .gdStops button{gap:12px;padding-right:10px}
+  .gdStops img{width:84px}
+  .gdWhat strong{font-size:18px}
+}

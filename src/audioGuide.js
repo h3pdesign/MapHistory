@@ -183,7 +183,7 @@ export function guideButton(host){
   const drop=onLanguage(()=>{
     name.textContent=t('Listen','Anhören')
     button.title=t('Audio guide: read this page aloud','Audioguide: diese Seite vorlesen')
-    button.setAttribute('aria-label',button.title)
+    button.setAttribute('aria-label',name.textContent+': '+button.title)
   })
   return ()=>{drop();button.remove()}
 }

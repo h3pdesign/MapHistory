@@ -1,0 +1,229 @@
+# French, Spanish and Danish for src/guide: English|French|Spanish|Danish.
+# Questions, ticket, plan and bar
+What would you like to see?|Que voudriez-vous voir ?|¿Qué te gustaría ver?|Hvad vil du gerne se?
+Three questions, then a tour made for you. Your answers stay on this device.|Trois questions, puis une visite faite pour vous. Vos réponses restent sur cet appareil.|Tres preguntas y después un recorrido hecho para ti. Tus respuestas se quedan en este dispositivo.|Tre spørgsmål og så en tur lavet til dig. Dine svar bliver på denne enhed.
+What interests you?|Qu’est-ce qui vous intéresse ?|¿Qué te interesa?|Hvad interesserer dig?
+As many as you like. If you choose none, you get a bit of everything.|Autant que vous voulez. Sans choix, vous verrez un peu de tout.|Tantos como quieras. Si no eliges nada, verás un poco de todo.|Så mange du vil. Vælger du intet, får du lidt af det hele.
+How much time do you have?|De combien de temps disposez-vous ?|¿Cuánto tiempo tienes?|Hvor meget tid har du?
+Who is coming along?|Qui vous accompagne ?|¿Quién viene?|Hvem er med?
+Show my tour|Voir ma visite|Ver mi recorrido|Vis min tur
+Ticket for one tour|Billet pour une visite|Entrada para un recorrido|Billet til én tur
+To see|À voir|Para ver|At se
+For|Pour|Para|Til
+Your tour|Votre visite|Tu recorrido|Din tur
+You have seen it all|Vous avez tout vu|Lo has visto todo|Du har set det hele
+That was your tour. Here is where you can go on.|C’était votre visite. Voici où continuer.|Este ha sido tu recorrido. Aquí puedes seguir.|Det var din tur. Her kan du gå videre.
+{}, about {} minutes. A bar at the bottom leads you from one to the next. Look around as long as you like.|{}, environ {} minutes. Une barre en bas vous mène de l’une à l’autre. Regardez autour de vous aussi longtemps que vous voulez.|{}, unos {} minutos. Una barra en la parte inferior te lleva de una a otra. Mira a tu alrededor todo el tiempo que quieras.|{}, omkring {} minutter. En bjælke nederst fører dig fra det ene til det næste. Se dig omkring, så længe du vil.
+Go on with your last tour: {} of {} stops seen|Reprendre votre dernière visite : {} étapes vues sur {}|Seguir con tu último recorrido: {} de {} paradas vistas|Fortsæt din sidste tur: {} af {} stop set
+about {} minutes|environ {} minutes|unos {} minutos|omkring {} minutter
+, seen|, vu|, visto|, set
+1 stop|1 étape|1 parada|1 stop
+Another tour|Une autre visite|Otro recorrido|En anden tur
+Other stops|D’autres étapes|Otras paradas|Andre stop
+Change my answers|Modifier mes réponses|Cambiar mis respuestas|Ret mine svar
+To the end|Vers la fin|Al final|Til slutningen
+End the tour|Terminer la visite|Terminar el recorrido|Afslut turen
+# Answers
+Ancient worlds|Mondes anciens|Mundos antiguos|Gamle verdener
+Museum of sites and temples|Musée des sites et des temples|Museo de yacimientos y templos|Museet for fundsteder og templer
+Castles and cities|Châteaux et villes|Castillos y ciudades|Borge og byer
+All castles and palaces|Tous les châteaux et palais|Todos los castillos y palacios|Alle borge og slotte
+Ships, trains and aircraft|Bateaux, trains et avions|Barcos, trenes y aviones|Skibe, tog og fly
+Science and inventions|Sciences et inventions|Ciencia e inventos|Videnskab og opfindelser
+Animals and the body|Les animaux et le corps|Los animales y el cuerpo|Dyr og kroppen
+Rulers and battles|Souverains et batailles|Soberanos y batallas|Herskere og slag
+Journeys and discoveries|Voyages et découvertes|Viajes y descubrimientos|Rejser og opdagelser
+10 minutes|10 minutes|10 minutos|10 minutter
+Half an hour|Une demi-heure|Media hora|En halv time
+An hour|Une heure|Una hora|En time
+Children up to 11|Enfants jusqu’à 11 ans|Niños hasta 11 años|Børn op til 11 år
+with something to find at many stops|avec quelque chose à trouver à de nombreuses étapes|con algo que encontrar en muchas paradas|med noget at finde ved mange stop
+Young people, 12 to 16|Jeunes, de 12 à 16 ans|Jóvenes, de 12 a 16 años|Unge, 12 til 16 år
+things to try and the great stories|des choses à essayer et les grandes histoires|cosas que probar y las grandes historias|ting at prøve og de store fortællinger
+Adults|Adultes|Adultos|Voksne
+history, art and great stories|histoire, art et grands récits|historia, arte y grandes relatos|historie, kunst og store fortællinger
+# Ancient worlds
+Inside the Great Pyramid|Dans la Grande Pyramide|Dentro de la Gran Pirámide|Inde i Den Store Pyramide
+Walk from the Sphinx up the Grand Gallery to the King’s Chamber.|Marchez du Sphinx jusqu’à la chambre du roi, par la Grande Galerie.|Camina desde la Esfinge por la Gran Galería hasta la Cámara del Rey.|Gå fra Sfinksen gennem Det Store Galleri op til Kongekammeret.
+Find the stone coffin in the King’s Chamber. Is anyone in it?|Trouve le cercueil de pierre dans la chambre du roi. Y a-t-il quelqu’un dedans ?|Busca el ataúd de piedra en la Cámara del Rey. ¿Hay alguien dentro?|Find stenkisten i Kongekammeret. Ligger der nogen i den?
+A guided story past seven buildings. One still stands.|Une histoire guidée devant sept monuments. Un seul est encore debout.|Una historia guiada por siete construcciones. Una sigue en pie.|En guidet fortælling forbi syv bygningsværker. Ét står endnu.
+Which of the seven can you still visit today?|Laquelle des sept peux-tu encore visiter aujourd’hui ?|¿Cuál de las siete puedes visitar todavía hoy?|Hvilket af de syv kan du stadig besøge i dag?
+How the first pyramid grew|Comment la première pyramide a grandi|Cómo creció la primera pirámide|Sådan voksede den første pyramide
+Open a tomb and watch it become Djoser’s Step Pyramid.|Ouvrez une tombe et regardez-la devenir la pyramide à degrés de Djéser.|Abre una tumba y mira cómo se convierte en la pirámide escalonada de Zoser.|Åbn en grav, og se den blive til Djosers trinpyramide.
+Count the steps of the finished pyramid.|Compte les degrés de la pyramide terminée.|Cuenta los escalones de la pirámide terminada.|Tæl trinene på den færdige pyramide.
+A walk across the Forum of Rome|Une promenade sur le Forum romain|Un paseo por el Foro Romano|En tur over Forum Romanum
+Around the year 320: into the Senate House and up the Sacred Way.|Vers l’an 320 : dans la Curie et en remontant la Voie sacrée.|Hacia el año 320: a la Curia y subiendo por la Vía Sacra.|Omkring år 320: ind i Curia og op ad Den Hellige Vej.
+Read a Roman stone|Lire une pierre romaine|Leer una piedra romana|Læs en romersk sten
+Ten steps, a little Latin, and an altar from Mainz begins to speak.|Dix étapes, un peu de latin, et un autel de Mayence se met à parler.|Diez pasos, un poco de latín, y un altar de Maguncia empieza a hablar.|Ti trin, lidt latin, og et alter fra Mainz begynder at tale.
+Fly over ancient Athens|Survoler l’Athènes antique|Sobrevolar la Atenas antigua|Flyv over oldtidens Athen
+The city below the Acropolis in 3D. Move through its years with the time bar.|La ville au pied de l’Acropole en 3D. Parcourez ses années avec la barre du temps.|La ciudad al pie de la Acrópolis en 3D. Recorre sus años con la barra del tiempo.|Byen under Akropolis i 3D. Gå gennem dens år med tidslinjen.
+A king of twenty marches to the end of the known world.|Un roi de vingt ans marche jusqu’au bout du monde connu.|Un rey de veinte años marcha hasta el fin del mundo conocido.|En konge på tyve år drager til enden af den kendte verden.
+Tikal in the rain forest|Tikal dans la forêt tropicale|Tikal en la selva|Tikal i regnskoven
+Maya pyramids up to 65 metres high, in their red paint and as they stand today.|Des pyramides mayas hautes de 65 mètres, peintes en rouge et telles qu’elles sont aujourd’hui.|Pirámides mayas de hasta 65 metros, pintadas de rojo y como están hoy.|Mayapyramider på op til 65 meter, malet røde og som de står i dag.
+A murder in the Senate and the end of the Republic.|Un meurtre au Sénat et la fin de la République.|Un asesinato en el Senado y el fin de la República.|Et mord i Senatet og enden på republikken.
+# Castles and cities
+Through the rooms of Neuschwanstein|À travers les salles de Neuschwanstein|Por las salas de Neuschwanstein|Gennem Neuschwansteins sale
+From the Throne Hall through the grotto to the Singers’ Hall.|De la salle du trône à la salle des chanteurs, par la grotte.|Desde la sala del trono, por la gruta, hasta la sala de los cantores.|Fra tronsalen gennem grotten til sangersalen.
+Find the big swan in the salon. What does it carry?|Trouve le grand cygne dans le salon. Que porte-t-il ?|Busca el gran cisne en el salón. ¿Qué lleva?|Find den store svane i salonen. Hvad bærer den?
+What each part of a castle was for|À quoi servait chaque partie d’un château|Para qué servía cada parte de un castillo|Hvad hver del af en borg blev brugt til
+Walls, gates and towers, one by one.|Murs, portes et tours, un par un.|Murallas, puertas y torres, una por una.|Mure, porte og tårne, et ad gangen.
+Choose the part that you would least like to attack.|Choisis la partie que tu aurais le moins envie d’attaquer.|Elige la parte que menos te gustaría atacar.|Vælg den del, du helst ikke ville angribe.
+Flensburg and its harbour|Flensbourg et son port|Flensburgo y su puerto|Flensborg og havnen
+A harbour town from 1600 to 1939, house by house in 3D.|Une ville portuaire de 1600 à 1939, maison par maison en 3D.|Una ciudad portuaria de 1600 a 1939, casa por casa en 3D.|En havneby fra 1600 til 1939, hus for hus i 3D.
+Under the dome of Hagia Sophia|Sous la coupole de Sainte-Sophie|Bajo la cúpula de Santa Sofía|Under Hagia Sophias kuppel
+Constantinople in 563, with its silver screen and golden vaults.|Constantinople en 563, avec la clôture d’argent et les voûtes dorées.|Constantinopla en 563, con el cancel de plata y las bóvedas doradas.|Konstantinopel i 563 med sølvskranke og gyldne hvælvinger.
+The great crusader castle in Syria. Turn it and move through its years.|La grande forteresse des croisés en Syrie. Tournez-la et parcourez ses années.|El gran castillo de los cruzados en Siria. Gíralo y recorre sus años.|Korsfarernes store borg i Syrien. Drej den, og gå gennem dens år.
+How many rings of walls protect the castle?|Combien d’enceintes protègent le château ?|¿Cuántos anillos de murallas protegen el castillo?|Hvor mange ringe af mure beskytter borgen?
+Paris from 1610 to today|Paris de 1610 à aujourd’hui|París desde 1610 hasta hoy|Paris fra 1610 til i dag
+Fly over the Seine and let the city grow with the years.|Survolez la Seine et laissez la ville grandir avec les années.|Sobrevuela el Sena y deja que la ciudad crezca con los años.|Flyv over Seinen, og lad byen vokse med årene.
+Haithabu, town of the Vikings|Haithabu, ville des Vikings|Haithabu, ciudad de los vikingos|Hedeby, vikingernes by
+Reed roofs, jetties and a market inside a great rampart.|Toits de roseaux, pontons et marché à l’abri d’un grand rempart.|Techos de juncos, embarcaderos y un mercado dentro de una gran muralla de tierra.|Rørtage, anløbsbroer og et marked bag en stor vold.
+Find the ships at the jetties.|Trouve les bateaux aux pontons.|Busca los barcos en los embarcaderos.|Find skibene ved anløbsbroerne.
+The labyrinth of Chartres|Le labyrinthe de Chartres|El laberinto de Chartres|Labyrinten i Chartres
+Coloured light and a path of 260 metres on the floor of the cathedral.|De la lumière colorée et un chemin de 260 mètres sur le sol de la cathédrale.|Luz de colores y un camino de 260 metros en el suelo de la catedral.|Farvet lys og en vej på 260 meter i katedralens gulv.
+Walk the labyrinth on the floor. Can you reach the middle?|Suis le labyrinthe sur le sol. Arrives-tu au milieu ?|Recorre el laberinto del suelo. ¿Llegas al centro?|Gå gennem labyrinten på gulvet. Kan du nå ind til midten?
+The Inca estate above the Urubamba: lived in, overgrown and today.|Le domaine inca au-dessus de l’Urubamba : habité, envahi par la forêt et aujourd’hui.|La hacienda inca sobre el Urubamba: habitada, cubierta de vegetación y hoy.|Inkaernes gods over Urubamba: beboet, tilgroet og i dag.
+A route to follow day by day, here or on a real journey.|Un itinéraire à suivre jour après jour, ici ou lors d’un vrai voyage.|Una ruta para seguir día a día, aquí o en un viaje de verdad.|En rute at følge dag for dag, her eller på en rigtig rejse.
+# Ships, trains and aircraft
+Aboard the Titanic|À bord du Titanic|A bordo del Titanic|Om bord på Titanic
+Down the Grand Staircase to the dining saloon and the furnaces.|Descendez le grand escalier jusqu’à la salle à manger et aux chaudières.|Baja por la gran escalera hasta el comedor y las calderas.|Ned ad den store trappe til spisesalen og fyrene.
+Find the electric camel in the gymnasium.|Trouve le chameau électrique dans la salle de gymnastique.|Busca el camello eléctrico en el gimnasio.|Find den elektriske kamel i gymnastiksalen.
+Nelson’s flagship as a model. Turn it to see every side.|Le navire amiral de Nelson en modèle. Tournez-le pour voir chaque côté.|El buque insignia de Nelson en maqueta. Gíralo para ver todos los lados.|Nelsons flagskib som model. Drej det, og se alle sider.
+Count the rows of gun ports on one side.|Compte les rangées de sabords d’un côté.|Cuenta las filas de portas de cañón de un lado.|Tæl rækkerne af kanonporte på den ene side.
+How big is big?|Grand, c’est grand comment ?|¿Cómo de grande es grande?|Hvor stort er stort?
+Set two machines side by side at the same scale.|Placez deux machines côte à côte à la même échelle.|Pon dos máquinas una al lado de la otra a la misma escala.|Stil to maskiner side om side i samme målestok.
+Find something that is smaller than a bus.|Trouve quelque chose de plus petit qu’un bus.|Busca algo más pequeño que un autobús.|Find noget, der er mindre end en bus.
+The flyer of the Wright brothers|L’avion des frères Wright|El avión de los hermanos Wright|Brødrene Wrights flyvemaskine
+The machine that took off in December 1903.|La machine qui a décollé en décembre 1903.|La máquina que despegó en diciembre de 1903.|Maskinen, der lettede i december 1903.
+Where did the pilot sit, or did he lie?|Où le pilote était-il assis, ou était-il couché ?|¿Dónde se sentaba el piloto, o iba tumbado?|Hvor sad piloten, eller lå han ned?
+Inside a U-boat|À l’intérieur d’un sous-marin|Dentro de un submarino|Inde i en ubåd
+Through a narrow hull where 44 men lived and worked in 1941.|Dans une coque étroite où 44 hommes vivaient et travaillaient en 1941.|Por un casco estrecho donde 44 hombres vivían y trabajaban en 1941.|Gennem et smalt skrog, hvor 44 mand levede og arbejdede i 1941.
+From steam engine to express train|De la locomotive à vapeur au train rapide|De la locomotora de vapor al tren rápido|Fra damplokomotiv til eksprestog
+Famous trains as models to turn.|Des trains célèbres en modèles à faire tourner.|Trenes famosos en maquetas que se pueden girar.|Berømte tog som modeller, du kan dreje.
+Choose the fastest-looking train.|Choisis le train qui a l’air le plus rapide.|Elige el tren que parezca más rápido.|Vælg det tog, der ser hurtigst ud.
+Follow squadrons across the oceans day by day.|Suivez des escadres sur les océans, jour après jour.|Sigue a las escuadras por los océanos día a día.|Følg eskadrer over havene dag for dag.
+Fly with a Zeppelin|Voler en zeppelin|Volar en zepelín|Flyv med en zeppeliner
+See the land pass by below an airship.|Voyez le paysage défiler sous un dirigeable.|Mira cómo pasa la tierra bajo un dirigible.|Se landet glide forbi under et luftskib.
+Nine days in May 1941, when a whole fleet looked for one ship.|Neuf jours de mai 1941, où toute une flotte a cherché un seul navire.|Nueve días de mayo de 1941 en los que toda una flota buscó un solo barco.|Ni dage i maj 1941, da en hel flåde ledte efter ét skib.
+# Art and music
+Watch Vermeer paint|Regarder Vermeer peindre|Ver pintar a Vermeer|Se Vermeer male
+Girl with a Pearl Earring, layer by layer on the easel.|La Jeune Fille à la perle, couche après couche sur le chevalet.|La joven de la perla, capa a capa en el caballete.|Pigen med perleøreringen, lag for lag på staffeliet.
+Watch for the moment when the pearl appears.|Guette le moment où la perle apparaît.|Fíjate en el momento en que aparece la perla.|Hold øje med, hvornår perlen dukker op.
+Step into a winter of 1565|Entrer dans un hiver de 1565|Entrar en un invierno de 1565|Træd ind i en vinter i 1565
+Bruegel’s hunters in the snow become a space to look around in.|Les Chasseurs dans la neige de Bruegel deviennent un espace à explorer du regard.|Los cazadores en la nieve de Bruegel se convierten en un espacio para mirar alrededor.|Bruegels jægere i sneen bliver til et rum, du kan se dig om i.
+Send the hunters down to the ice and make them giants.|Envoie les chasseurs sur la glace et fais-en des géants.|Manda a los cazadores al hielo y conviértelos en gigantes.|Send jægerne ned på isen, og gør dem til kæmper.
+The hidden skull|Le crâne caché|La calavera escondida|Det skjulte kranium
+Something odd lies at the feet of Holbein’s Ambassadors. Find the spot from which it makes sense.|Quelque chose d’étrange se trouve aux pieds des Ambassadeurs de Holbein. Trouvez l’endroit d’où on le reconnaît.|Hay algo extraño a los pies de Los embajadores de Holbein. Encuentra el lugar desde el que se reconoce.|Noget mærkeligt ligger ved fødderne af Holbeins ambassadører. Find det sted, hvorfra man kan se, hvad det er.
+Meet Mozart|Rencontrer Mozart|Conoce a Mozart|Mød Mozart
+His life, and music to listen to.|Sa vie, et de la musique à écouter.|Su vida, y música para escuchar.|Hans liv og musik at lytte til.
+Trajan’s Column|La colonne Trajane|La Columna de Trajano|Trajansøjlen
+A band of pictures 200 metres long winds up the column.|Une bande d’images longue de 200 mètres s’enroule autour de la colonne.|Una banda de imágenes de 200 metros sube en espiral por la columna.|Et 200 meter langt billedbånd snor sig op ad søjlen.
+Watch Bruegel build his giant tower on the panel.|Regardez Bruegel construire sa tour géante sur le panneau.|Mira cómo Bruegel construye su torre gigante sobre la tabla.|Se Bruegel bygge sit kæmpetårn på tavlen.
+A stroll through the museum of art|Une flânerie au musée d’art|Un paseo por el museo de arte|En slentretur gennem kunstmuseet
+Paintings and statues from Greece to modern times. Stop where you like.|Tableaux et statues de la Grèce aux temps modernes. Arrêtez-vous où vous voulez.|Pinturas y estatuas desde Grecia hasta los tiempos modernos. Detente donde quieras.|Malerier og statuer fra Grækenland til nyere tid. Stands, hvor du har lyst.
+Choose one picture that you would hang in your room.|Choisis un tableau que tu accrocherais dans ta chambre.|Elige un cuadro que colgarías en tu habitación.|Vælg et billede, du ville hænge op på dit værelse.
+Turner and the last voyage|Turner et le dernier voyage|Turner y el último viaje|Turner og den sidste rejse
+An old warship, a steam tug and a sunset, painted before your eyes.|Un vieux navire de guerre, un remorqueur à vapeur et un coucher de soleil, peints sous vos yeux.|Un viejo buque de guerra, un remolcador de vapor y una puesta de sol, pintados ante tus ojos.|Et gammelt krigsskib, en dampslæbebåd og en solnedgang, malet for øjnene af dig.
+Writers and their books|Les écrivains et leurs livres|Los escritores y sus libros|Forfattere og deres bøger
+From the minnesingers to Herta Müller, with a room for Fontane.|Des Minnesänger à Herta Müller, avec une salle pour Fontane.|De los Minnesänger a Herta Müller, con una sala para Fontane.|Fra minnesangerne til Herta Müller, med et rum til Fontane.
+# Science and inventions
+Play with light|Jouer avec la lumière|Jugar con la luz|Leg med lyset
+Put lenses, prisms and mirrors into the ray.|Placez des lentilles, des prismes et des miroirs dans le rayon.|Pon lentes, prismas y espejos en el rayo.|Sæt linser, prismer og spejle i strålen.
+Make a rainbow with a prism.|Fais un arc-en-ciel avec un prisme.|Haz un arcoíris con un prisma.|Lav en regnbue med et prisme.
+Colours in the flame|Des couleurs dans la flamme|Colores en la llama|Farver i flammen
+Every salt colours the fire in its own way.|Chaque sel colore le feu à sa façon.|Cada sal colorea el fuego a su manera.|Hvert salt farver ilden på sin egen måde.
+Find a salt that makes the flame green.|Trouve un sel qui rend la flamme verte.|Busca una sal que ponga verde la llama.|Find et salt, der gør flammen grøn.
+Leonardo’s mechanical lion|Le lion mécanique de Léonard|El león mecánico de Leonardo|Leonardos mekaniske løve
+A walking machine for the king of France.|Une machine qui marche pour le roi de France.|Una máquina que camina para el rey de Francia.|En gående maskine til Frankrigs konge.
+Who looked up, with which instrument, and what they found.|Qui a levé les yeux, avec quel instrument, et ce qu’ils ont trouvé.|Quién miró al cielo, con qué instrumento y qué encontró.|Hvem der så op, med hvilket instrument, og hvad de fandt.
+Engines from steam to jet, all running.|Des moteurs, de la vapeur au réacteur, tous en marche.|Motores, del vapor al reactor, todos en marcha.|Motorer fra damp til jet, alle i gang.
+Which machine would be the loudest?|Quelle machine serait la plus bruyante ?|¿Qué máquina haría más ruido?|Hvilken maskine ville larme mest?
+Join atoms and see which shape they take.|Reliez des atomes et voyez quelle forme ils prennent.|Une átomos y mira qué forma toman.|Sæt atomer sammen, og se, hvilken form de tager.
+A carpenter builds a watch against the Moon.|Un charpentier construit une montre pour défier la Lune.|Un carpintero construye un reloj para competir con la Luna.|En tømrer bygger et ur i kapløb med Månen.
+Make your own solar system|Créez votre propre système solaire|Crea tu propio sistema solar|Lav dit eget solsystem
+Throw planets and moons around a star and watch where they go.|Lancez des planètes et des lunes autour d’une étoile et regardez où elles vont.|Lanza planetas y lunas alrededor de una estrella y mira adónde van.|Kast planeter og måner om en stjerne, og se, hvor de flyver hen.
+From the plough to the computer, with models to turn.|De la charrue à l’ordinateur, avec des modèles à faire tourner.|Del arado al ordenador, con maquetas que se pueden girar.|Fra ploven til computeren, med modeller, du kan dreje.
+# Animals and the body
+Sixty teeth and a run of some 22 kilometres an hour.|Soixante dents et une course d’environ 22 kilomètres à l’heure.|Sesenta dientes y una carrera de unos 22 kilómetros por hora.|Tres tænder og et løb på omkring 22 kilometer i timen.
+How many fingers does it have on each hand?|Combien de doigts a-t-il à chaque main ?|¿Cuántos dedos tiene en cada mano?|Hvor mange fingre har den på hver hånd?
+The human body, layer by layer|Le corps humain, couche par couche|El cuerpo humano, capa a capa|Menneskekroppen, lag for lag
+Take away the skin and the muscles and look at what lies below.|Retirez la peau et les muscles et regardez ce qu’il y a dessous.|Quita la piel y los músculos y mira lo que hay debajo.|Tag huden og musklerne væk, og se, hvad der ligger under.
+Find the heart.|Trouve le cœur.|Busca el corazón.|Find hjertet.
+The woolly mammoth|Le mammouth laineux|El mamut lanudo|Den uldhårede mammut
+The last ones still lived when the pyramids stood.|Les derniers vivaient encore quand les pyramides étaient debout.|Los últimos aún vivían cuando las pirámides ya estaban en pie.|De sidste levede endnu, da pyramiderne stod der.
+What are the long tusks good for?|À quoi servent les longues défenses ?|¿Para qué sirven los largos colmillos?|Hvad er de lange stødtænder gode til?
+Balto, the sled dog|Balto, le chien de traîneau|Balto, el perro de trineo|Balto, slædehunden
+How dogs carried medicine through a blizzard in 1925.|Comment des chiens ont porté un remède à travers le blizzard en 1925.|Cómo unos perros llevaron medicinas a través de una ventisca en 1925.|Hvordan hunde bragte medicin gennem en snestorm i 1925.
+Which other dog ran the longest and most dangerous stretch?|Quel autre chien a couru le trajet le plus long et le plus dangereux ?|¿Qué otro perro corrió el tramo más largo y peligroso?|Hvilken anden hund løb den længste og farligste strækning?
+The blue whale|La baleine bleue|La ballena azul|Blåhvalen
+The largest animal known to have lived, and its slow heart.|Le plus grand animal connu de tous les temps, et son cœur lent.|El animal más grande conocido de todos los tiempos y su corazón lento.|Det største kendte dyr nogensinde og dets langsomme hjerte.
+What does such a giant eat?|Que mange un tel géant ?|¿Qué come un gigante así?|Hvad spiser sådan en kæmpe?
+Cross plants like Mendel|Croiser des plantes comme Mendel|Cruzar plantas como Mendel|Kryds planter som Mendel
+Choose the genes, count the seeds and find the law.|Choisissez les gènes, comptez les graines et trouvez la loi.|Elige los genes, cuenta las semillas y encuentra la ley.|Vælg generne, tæl frøene, og find loven.
+The dodo|Le dodo|El dodo|Dronten
+A pigeon that had forgotten how to fly.|Un pigeon qui ne savait plus voler.|Una paloma que había olvidado cómo volar.|En due, der havde glemt, hvordan man flyver.
+Why did it not fly away from the sailors?|Pourquoi ne s’est-il pas envolé devant les marins ?|¿Por qué no huyó volando de los marineros?|Hvorfor fløj den ikke væk fra sømændene?
+How a life begins|Comment commence une vie|Cómo empieza una vida|Hvordan et liv begynder
+From the first cell to birth.|De la première cellule à la naissance.|De la primera célula al nacimiento.|Fra den første celle til fødslen.
+Hanno, the elephant of the pope|Hanno, l’éléphant du pape|Hanno, el elefante del papa|Hanno, pavens elefant
+In 1514 he marched through Rome with a silver tower on his back.|En 1514, il a traversé Rome avec une tour d’argent sur le dos.|En 1514 desfiló por Roma con una torre de plata sobre el lomo.|I 1514 gik han gennem Rom med et sølvtårn på ryggen.
+# Rulers and battles
+Salamis on the table|Salamine sur la table|Salamina sobre la mesa|Salamis på bordet
+A sea battle with model ships, phase by phase.|Une bataille navale avec des maquettes de navires, phase par phase.|Una batalla naval con barcos en miniatura, fase a fase.|Et søslag med modelskibe, fase for fase.
+From a house in Corsica to an island in the Atlantic.|D’une maison en Corse à une île de l’Atlantique.|De una casa en Córcega a una isla del Atlántico.|Fra et hus på Korsika til en ø i Atlanten.
+Rome’s emperors face to face|Face à face avec les empereurs de Rome|Cara a cara con los emperadores de Roma|Ansigt til ansigt med Roms kejsere
+Busts and coins, and what the emperors were like.|Bustes et monnaies, et le caractère des empereurs.|Bustos y monedas, y cómo eran los emperadores.|Buster og mønter, og hvordan kejserne var.
+Find an emperor with a beard.|Trouve un empereur barbu.|Busca un emperador con barba.|Find en kejser med skæg.
+Waterloo in 3D|Waterloo en 3D|Waterloo en 3D|Waterloo i 3D
+The landscape of 18 June 1815 and the troops in it, hour by hour.|Le paysage du 18 juin 1815 et ses troupes, heure par heure.|El paisaje del 18 de junio de 1815 y sus tropas, hora a hora.|Landskabet den 18. juni 1815 med tropperne, time for time.
+The shoguns of Japan|Les shoguns du Japon|Los sogunes de Japón|Japans shoguner
+The men who ruled in the emperor’s name, on hanging scrolls.|Les hommes qui gouvernaient au nom de l’empereur, sur des rouleaux suspendus.|Los hombres que gobernaban en nombre del emperador, en rollos colgantes.|Mændene, der herskede i kejserens navn, på hængeruller.
+Walls that held for a thousand years, and a giant gun.|Des murs qui ont tenu mille ans, et un canon géant.|Murallas que resistieron mil años y un cañón gigante.|Mure, der holdt i tusind år, og en kæmpekanon.
+Hills, tin soldiers and the day that changed England.|Des collines, des soldats de plomb et le jour qui a changé l’Angleterre.|Colinas, soldaditos de plomo y el día que cambió Inglaterra.|Bakker, tinsoldater og dagen, der forandrede England.
+Family trees of the rulers|Arbres généalogiques des souverains|Árboles genealógicos de los soberanos|Herskernes stamtræer
+Who was whose cousin on the thrones of Europe.|Qui était le cousin de qui sur les trônes d’Europe.|Quién era primo de quién en los tronos de Europa.|Hvem der var i familie med hvem på Europas troner.
+Both wars in photographs, on maps and in numbers.|Les deux guerres en photographies, en cartes et en chiffres.|Las dos guerras en fotografías, mapas y cifras.|Begge krige i fotografier, på kort og i tal.
+# Journeys and discoveries
+Stand on the Moon|Debout sur la Lune|De pie en la Luna|Stå på Månen
+Apollo 11 at its landing place. Look around.|Apollo 11 sur son lieu d’atterrissage. Regardez autour de vous.|El Apolo 11 en su lugar de aterrizaje. Mira a tu alrededor.|Apollo 11 på landingsstedet. Se dig omkring.
+Find the flag.|Trouve le drapeau.|Busca la bandera.|Find flaget.
+With Marco Polo to China|Avec Marco Polo jusqu’en Chine|Con Marco Polo a China|Med Marco Polo til Kina
+Follow his way from Venice stop by stop on the globe.|Suivez son chemin depuis Venise, étape par étape sur le globe.|Sigue su camino desde Venecia, parada a parada en el globo.|Følg hans vej fra Venedig, stop for stop på globen.
+In which city does the journey begin?|Dans quelle ville commence le voyage ?|¿En qué ciudad empieza el viaje?|I hvilken by begynder rejsen?
+From a beeping ball to footprints in the dust.|D’une boule qui fait bip aux empreintes dans la poussière.|De una bola que pitaba a las huellas en el polvo.|Fra en bippende kugle til fodspor i støvet.
+Frozen in with the Fram|Prisonnier des glaces avec le Fram|Atrapado en el hielo con el Fram|Frosset inde med Fram
+Nansen lets the ice carry his ship across the polar sea.|Nansen laisse la glace porter son navire à travers la mer polaire.|Nansen deja que el hielo lleve su barco por el mar polar.|Nansen lader isen bære sit skib over polarhavet.
+The globe of history|Le globe de l’histoire|El globo de la historia|Historiens globus
+Turn the world, choose a year and see what happened where.|Tournez le monde, choisissez une année et voyez ce qui s’est passé où.|Gira el mundo, elige un año y mira qué pasó y dónde.|Drej verden, vælg et år, og se, hvad der skete hvor.
+Turn the globe to the place where you live.|Tourne le globe jusqu’à l’endroit où tu habites.|Gira el globo hasta el lugar donde vives.|Drej globen hen til det sted, hvor du bor.
+Three ships find islands where people have long lived. They pay for it.|Trois navires trouvent des îles habitées depuis longtemps. Leurs habitants en paient le prix.|Tres barcos encuentran islas habitadas desde hace mucho. Sus habitantes pagan el precio.|Tre skibe finder øer, hvor der længe har boet mennesker. De betaler prisen.
+Around the world with Nellie Bly|Le tour du monde avec Nellie Bly|La vuelta al mundo con Nellie Bly|Jorden rundt med Nellie Bly
+In 1889 a reporter sets out to beat Phileas Fogg.|En 1889, une reporter part battre Phileas Fogg.|En 1889 una reportera sale a batir a Phileas Fogg.|I 1889 vil en kvindelig journalist slå Phileas Fogg.
+How many stops does she make?|Combien d’étapes fait-elle ?|¿Cuántas paradas hace?|Hvor mange stop gør hun?
+Shackleton in the ice|Shackleton dans les glaces|Shackleton en el hielo|Shackleton i isen
+The Endurance sails for the Weddell Sea and never comes back.|L’Endurance part pour la mer de Weddell et ne revient jamais.|El Endurance zarpa hacia el mar de Weddell y nunca regresa.|Endurance sejler mod Weddellhavet og kommer aldrig tilbage.
+Who led, who came along, and what they ate.|Qui dirigeait, qui était du voyage et ce qu’on mangeait.|Quién mandaba, quién iba y qué comían.|Hvem der ledede, hvem der var med, og hvad de spiste.
+# Everyday life
+A rented flat near Rome|Un appartement loué près de Rome|Un piso de alquiler cerca de Roma|En lejlighed til leje ved Rom
+Ostia around 300: what people ate, wore and earned.|Ostie vers 300 : ce qu’on mangeait, portait et gagnait.|Ostia hacia el año 300: qué se comía, se vestía y se ganaba.|Ostia omkring 300: hvad man spiste, gik klædt i og tjente.
+A house without a door|Une maison sans porte|Una casa sin puerta|Et hus uden dør
+Çatalhöyük, about 6500 BCE. People came in through the roof.|Çatalhöyük, vers 6500 av. J.-C. On entrait par le toit.|Çatalhöyük, hacia el 6500 a. C. Se entraba por el tejado.|Çatalhöyük, omkring 6500 f.Kr. Man kom ind gennem taget.
+Find the ladder.|Trouve l’échelle.|Busca la escalera.|Find stigen.
+Seven questions through all ages. How many can you answer?|Sept questions à travers toutes les époques. À combien saurez-vous répondre ?|Siete preguntas de todas las épocas. ¿Cuántas sabes responder?|Syv spørgsmål gennem alle tider. Hvor mange kan du svare på?
+Guess together. Every answer shows you something new.|Devinez ensemble. Chaque réponse vous montre quelque chose de nouveau.|Adivinad juntos. Cada respuesta os enseña algo nuevo.|Gæt sammen. Hvert svar viser jer noget nyt.
+A row house in old Tokyo|Une maison en rangée dans le vieux Tokyo|Una casa en hilera en el viejo Tokio|Et rækkehus i det gamle Tokyo
+How a carpenter lived in Edo about 1840.|Comment vivait un charpentier à Edo vers 1840.|Cómo vivía un carpintero en Edo hacia 1840.|Hvordan en tømrer boede i Edo omkring 1840.
+Where did the family sleep?|Où dormait la famille ?|¿Dónde dormía la familia?|Hvor sov familien?
+What was for dinner?|Qu’y avait-il à manger ?|¿Qué había para comer?|Hvad fik de at spise?
+Twelve homes and their food, from porridge to the refrigerator.|Douze foyers et leur nourriture, de la bouillie au réfrigérateur.|Doce hogares y su comida, de las gachas al frigorífico.|Tolv hjem og deres mad, fra grød til køleskab.
+Which meal would you like to try?|Quel repas aimerais-tu goûter ?|¿Qué comida te gustaría probar?|Hvilket måltid ville du gerne smage?
+Today’s museum newspaper|Le journal du musée d’aujourd’hui|El periódico del museo de hoy|Dagens museumsavis
+What happened on this date, printed like news.|Ce qui s’est passé à cette date, imprimé comme des nouvelles.|Lo que pasó en esta fecha, impreso como noticias.|Hvad der skete på denne dato, trykt som nyheder.
+Birmingham about 1845|Birmingham vers 1845|Birmingham hacia 1845|Birmingham omkring 1845
+A back-to-back house in the age of factories.|Une maison dos à dos au temps des usines.|Una casa adosada por detrás en la época de las fábricas.|Et hus ryg mod ryg i fabrikkernes tid.
+One hall from the museum of German history.|Une salle du musée de l’histoire allemande.|Una sala del museo de historia alemana.|En sal fra museet for tysk historie.
+A new flat in 1960|Un appartement neuf en 1960|Un piso nuevo en 1960|En ny lejlighed i 1960
+With a bathroom, a refrigerator and a television set.|Avec salle de bains, réfrigérateur et téléviseur.|Con baño, frigorífico y televisor.|Med badeværelse, køleskab og fjernsyn.
+What does your home have that this one lacks?|Qu’y a-t-il chez toi qui manque ici ?|¿Qué hay en tu casa que falte aquí?|Hvad har I derhjemme, som mangler her?
+A day in a monastery|Une journée au monastère|Un día en un monasterio|En dag i et kloster
+Hour by hour with monks and nuns.|Heure par heure avec des moines et des religieuses.|Hora a hora con monjes y monjas.|Time for time med munke og nonner.

@@ -1,7 +1,7 @@
 import {PI,bread,clay,dark,home,iron,leaf,linen,pale,reed,stone,straw,turnTo,wicker,wood} from './parts.js'
 
 // A house in Haithabu, about 890: walls of wattle and daub held by sloping posts outside, a hearth in the middle room, a workshop and a small room with an oven.
-export default ()=>home([20,20,1],h=>{
+export default bare=>home([20,20,1],h=>{
   const {box,bar,ball,at,wall,person,pad,tube,turned,thatch,ring}=h,daub=['#b59b72','paint'],W=10.2,D=4.6,H=2,x0=-W/2,z0=-D/2
   box([0,-.12,0],[W+1.4,.24,D+1.3],['#6f6a42','paint']);box([0,.004,0],[W,.02,D],['#8f7a5a','paint'])
   wall([x0,z0],[W/2,z0],H,.16,daub,[[4.4,5.3,0,1.8]]);wall([x0,z0],[x0,D/2],H,.16,daub);wall([W/2,z0],[W/2,D/2],.5,.16,daub);box([-.3,.9,z0-.05],[.86,1.8,.05],wood)
@@ -25,4 +25,4 @@ export default ()=>home([20,20,1],h=>{
   person([-.65,0,.85],turnTo.right,{...wool,pose:'sit',hold:'give',coat:['#7c8a58','cloth'],legs:'#57483a',skirt:.5,belt:'brown',beard:'short',hair:'#6b4526'})
   person([.95,0,.15],turnTo.left,{...wool,coat:['#d9cfb8','cloth'],skirt:.1,flare:.05,hold:'work',scarf:['#d9cfb8','cloth'],hair:'#a9763f',extra:()=>{h.loft([[.14,.33],[.5,.27],[.95,.19],[1.3,.175]].map(([y,r])=>Array.from({length:30},(_,i)=>{const a=i/30*2*PI,q=r+.01*Math.cos(a*9);return [q*Math.cos(a)*.86,y,q*Math.sin(a)*1.05]})),['#8c3f33','cloth'],{smooth:true});for(const s of [-1,1])tube([[.12,1.28,.1*s],[.08,1.44,.1*s],[0,1.5,.1*s],[-.1,1.4,.1*s],[-.13,1.28,.1*s]],[.014,.014,.014,.014,.014],['#8c3f33','cloth'],{n:7}),ball([.135,1.3,.1*s],[.02,.034,.026],['#c39a46','metal'],{n:12});tube([[.145,1.29,-.1],[.155,1.25,0],[.145,1.29,.1]],.006,['#d98a2b','gem'],{n:6})}})
   person([-.95,0,-.55],turnTo.front+.5,{...wool,size:.62,coat:['#a8794a','cloth'],legs:'#6b5a46',skirt:.5,hair:'#c79a5a'})
-})
+},bare)

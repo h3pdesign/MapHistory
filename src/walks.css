@@ -8,6 +8,8 @@
 .walkHall{flex:1;min-height:0;overflow:auto;overscroll-behavior:contain;padding:36px 24px 60px}
 .walkIntro{max-width:1240px;margin:0 auto 24px}
 #walks .walkIntro h2{display:block;height:auto;margin:0 0 8px;font:normal 42px/1.08 var(--serif);letter-spacing:-.9px;color:var(--text)}
+#walks .walkCards+.walkIntro{margin-top:44px}
+#walks .walkIntro h3{margin:0 0 6px;font:normal 30px/1.12 var(--serif);letter-spacing:-.6px;color:var(--text)}
 .walkIntro p{margin:0;font-size:15.5px;line-height:1.6;color:var(--muted)}
 .walkCards{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,420px),1fr));gap:22px;max-width:1240px;margin:auto}
 #walks .walkCard{display:grid;align-content:start;justify-items:start;gap:3px;height:auto;padding:0 0 16px;border:1px solid var(--line);border-radius:14px;overflow:hidden;background:var(--surface);color:var(--text);text-align:left;white-space:normal;line-height:1.45}
@@ -29,7 +31,8 @@
 .walkCity #city3d>:not(.cityScene),.walkCity .cityScene>:not(canvas),.walkCity .cityNames{display:none!important}
 .walkCity~canvas{position:absolute;inset:0}
 .walkShade{background:#000;opacity:0;pointer-events:none}
-.walkWait{position:absolute;inset:0;display:grid;place-items:center;margin:0;padding:30px;text-align:center;font-size:16px;background:#0b0f12}
+.walkWait{position:absolute;inset:0;display:grid;place-items:center;margin:0;padding:30px;text-align:center;font-size:16px;background:linear-gradient(#0b0f12a6,#0b0f12a6),var(--picture,none) center/cover #0b0f12;transition:opacity .5s,display .5s allow-discrete}
+.walkWait[hidden]{opacity:0;pointer-events:none}
 /* On dark panes, so that the words can be read before the sea as well as in a dark room. */
 .walkWords,.walkHint{background:#0b1216e0;border:1px solid #ffffff26;border-radius:14px}
 #walks .walkWords{position:absolute;left:50%;bottom:calc(var(--dock) + 8px);transform:translateX(-50%);width:min(660px,calc(100% - 32px));padding:14px 18px 12px}

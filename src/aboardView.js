@@ -5,6 +5,7 @@ import {sureMark} from './certainty.js'
 import {fullItem,leaveFullScreen,wholeScreen} from './fullScreen.js'
 import {dockChoice,stageDock} from './stageDock.js'
 import {closeButton} from './closeDetail.js'
+import {growInto} from './grow.js'
 import {photoStage} from './photoStage.js'
 import {goBack} from './trail.js'
 import {sources} from './shipyard/bismarck/texts.js'
@@ -86,8 +87,10 @@ export function createAboard(leave){
   }
   async function build(link){
     const own=++opened,canvas=Object.assign(document.createElement('canvas'),{tabIndex:0});shut();view.replaceChildren(canvas);wait.hidden=false;wait.textContent=t('The ship is being built …','Das Schiff wird gebaut …')
+    wait.style.setProperty('--picture',`url("${new URL('start/aboard/cover.webp',document.baseURI)}")`)
+    const grown=growInto(wait)
     try{
-      const [{aboardStage},{deckSound}]=await Promise.all([import('./aboard/stage.js'),import('./aboard/sound.js')]);if(own!==opened||!el.open)return
+      const [{aboardStage},{deckSound}]=await Promise.all([import('./aboard/stage.js'),import('./aboard/sound.js'),grown]);if(own!==opened||!el.open)return
       sound=deckSound()
       await new Promise((ready,failed)=>{
         scene=aboardStage(canvas,{hour,sea,start:{at:[-100,6.2,7.4],to:[-40,13,0]},stops:stops.map(s=>({...s,seconds:5+t(...s.text).length/14})),

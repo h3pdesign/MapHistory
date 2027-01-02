@@ -29,6 +29,15 @@ The database uses [FTS5](https://sqlite.org/fts5.html) for text and [R*Tree](htt
 - **Results** stay on the device (`maphistory.quiz` in its storage). Days in a row count only when the challenge was finished on its own day.
 - **Not there yet.** Apple TV has no quiz.
 
+## Guide for first visitors
+
+[`#guide`](https://orbiseum.com/#guide) asks for interests, time and age and makes a tour from the answers, which stand in the address: `#guide?likes=art,nature&time=30&for=kids`.
+
+- **Stops** are the rows of `src/guide/stops.js`. The best of each interest come first. A new one needs an address that opens without a click, a picture, its minutes, whom it suits and, for children, something to find there that the page really shows.
+- **The tour** takes one stop from each interest in turn until the time is full, see `src/guide/plan.js`. `&mix=1` gives another one. `-3d` pages are left out where they belong to Pro.
+- **The bar** of `src/guide/bar.js` moves into the view on top, as that of a guided story does, and makes room for a story while it runs.
+- **Not there yet.** Apple TV has no guide.
+
 ## Museum passport
 
 [`#passport`](https://orbiseum.com/#passport) shows a stamp for each castle marked as visited, each guided story followed to its last step and each finished challenge of the quiz.

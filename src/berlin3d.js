@@ -1,3 +1,5 @@
+import {elbeGround} from './elbe.js'
+import {harbourQuay} from './harbour.js'
 import {berlinShapes,palaceBridge} from './berlinModels.js'
 import {saxonHouse} from './saxonHouses.js'
 
@@ -12,8 +14,10 @@ const known={
 const tile={roof:'tile'},copper={roof:'copper'},plaster={tint:'plaster'}
 const gothic=(turn,ridge,towers,more)=>({turn,ridge,towers,tint:'brickwork',...more}),round=(turn,ridge,towers,more)=>({turn,ridge,towers,round:true,tint:'plaster',...more})
 const depot=(turn,halls,fronts)=>({turn,halls,fronts})
+// The quays: first year, where they begin and end, the height of their edge, and what src/harbour.js puts on them. Heights and years are estimated.
+const way={rail:9999,ships:.5,goods:.35,barge:true,flag:false},quays=[[1690,[13.4008,52.5214],[13.4168,52.5137],34.5,{...way,granite:1780}],[1690,[13.4012,52.5190],[13.4078,52.5150],34.5,{...way,granite:1780}]]
 export const berlin3d={
-  id:'berlin',name:['Berlin','Berlin'],span:[1690,1940],usual:1908,shapes:berlinShapes,town:true,timed:true,fields:true,labels:'light',
+  id:'berlin',name:['Berlin','Berlin'],boats:[5,25,46,.72],hedges:true,span:[1690,1940],usual:1908,shapes:{...berlinShapes,quay:harbourQuay},quays,form:o=>elbeGround(o,{level:32.2,quays}),town:true,timed:true,fields:true,labels:'light',
   ground:{file:'plans/berlin.dem',west:13.363,south:52.4965,east:13.441,north:52.5365,nx:372,ny:314,far:{cells:72,reach:110}},
   river:32.2,water:'',waterName:['Spree','Spree'],waterAt:[13.4170,52.5122],beyond:'plans/berlin-river',heart:[13.4025,52.5180],country:'#a9ad6c',haze:'#d3d8c8',fog:[4500,26000],
   crossings:{'Palace Bridge (Schloßbrücke)':palaceBridge},bridges:'[Bb]rücke|^Long Bridge|Bridge',
@@ -136,7 +140,7 @@ export const berlin3d={
     <p><b>The great buildings</b> were drawn by hand after the plan of 1910, today’s survey and photographs, simplified: storeys, columns, gables and domes follow each building, but not always the exact number of windows, and the figures on roofs and gables are plain. The memorial church on the north side of the cathedral, pulled down in 1975, is drawn freely, and older states of rebuilt houses are estimated. Buildings that are gone stand on their outline of 1910; their heights are published figures or estimates.</p>
     <p><b>The palace before 1698</b> is a free sketch of the Renaissance house, and Schlüter’s and Eosander’s building appears at once in the year when it was largely finished. Building sites, and the damage of 1848, 1919 and 1933 to 1940, are not shown.</p>
     <p><b>Fortress:</b> the line of walls and moats of 1662 to 1740 follows plans of 1652 and 1737; how high the ramparts were is estimated.</p>
-    <p><b>Trees, fields, people and colours are invented.</b> The rows of trees on Unter den Linden follow the plan.</p>
+    <p><b>Trees, fields, people and colours are invented.</b> The rows of trees on Unter den Linden follow the plan. Carts, carriages, market stalls and awnings, gardens and hedges, and the boats on the river, are invented too; they only follow the customs of the time.</p>
     <p><b>Ground:</b> today’s surface without buildings, so later fillings can show.</p>`,
     `<h2>Was bekannt ist, was ergänzt ist</h2>
     <p><b>Die Häuser um 1910</b> folgen Straubes Übersichtsplan von Berlin, der jedes Haus, jeden Seitenflügel und jedes Hinterhaus zeigt. Ein Programm las daraus nach der Farbe 27.859 Grundstücke. Wo ein Haus noch steht, ist seine Höhe aus der Luft vermessen; alle anderen Höhen sind geschätzt, höchstens die 22 Meter Traufhöhe der Bauordnung. Der Knopf „Welche Häuser sind belegt?“ färbt jedes Haus danach.</p>
@@ -144,7 +148,7 @@ export const berlin3d={
     <p><b>Die großen Bauten</b> sind nach dem Plan von 1910, heutiger Vermessung und Fotografien von Hand gezeichnet, vereinfacht: Geschosse, Säulen, Giebel und Kuppeln folgen jedem Gebäude, aber nicht immer der genauen Zahl der Fenster, und die Figuren auf Dächern und Giebeln sind schlicht. Die 1975 abgerissene Denkmalskirche an der Nordseite des Doms ist frei gezeichnet, ältere Zustände umgebauter Häuser sind geschätzt. Verschwundene Gebäude stehen auf ihrem Umriss von 1910; ihre Höhen sind veröffentlichte Angaben oder Schätzungen.</p>
     <p><b>Das Schloss vor 1698</b> ist eine freie Skizze des Renaissancebaus; Schlüters und Eosanders Bau erscheint auf einmal in dem Jahr, in dem er weitgehend fertig war. Baustellen und die Schäden von 1848, 1919 und 1933 bis 1940 sind nicht gezeigt.</p>
     <p><b>Festung:</b> Die Linie der Wälle und Gräben von 1662 bis 1740 folgt Plänen von 1652 und 1737; die Höhe der Wälle ist geschätzt.</p>
-    <p><b>Bäume, Felder, Menschen und Farben sind erfunden.</b> Die Baumreihen Unter den Linden folgen dem Plan.</p>
+    <p><b>Bäume, Felder, Menschen und Farben sind erfunden.</b> Die Baumreihen Unter den Linden folgen dem Plan. Auch Fuhrwerke, Kutschen, Marktstände und Markisen, Gärten und Hecken sowie die Boote auf dem Fluss sind erfunden; sie folgen nur dem Brauch der Zeit.</p>
     <p><b>Gelände:</b> die heutige Oberfläche ohne Gebäude, spätere Aufschüttungen können also sichtbar sein.</p>`],
   sources:[['Geoportal Berlin: Straube’s plan of about 1910, 3D buildings, DGM1, dl-de/zero-2-0','https://gdi.berlin.de/'],['Overture Maps','https://docs.overturemaps.org/attribution/'],known.dom,known.palace]
 }

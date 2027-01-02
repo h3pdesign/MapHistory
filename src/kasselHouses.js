@@ -1,5 +1,7 @@
 import {box,gable,put,back,side,PLAIN} from './cityModel.js'
 import {saxonHouse} from './saxonHouses.js'
+import {chimney} from './parisHouses.js'
+import {roofDetail,shopFront} from './streetLife.js'
 
 // The dwelling houses of Kassel between 1770 and 1943, for src/cityView.js. Most follow src/saxonHouses.js. In the Old Town, the
 // Unterneustadt and the villages stood houses of timber: storeys that jut out one above the other, dark beams around light panels, and a steep
@@ -12,11 +14,16 @@ export const timbered=({first=1740,h,sure=1})=>first<1600&&h<15.5&&sure!==3
 
 export function kasselHouse(m,house,ground,style,near=2,edges,mark){
   if(!timbered(house)||mark)return saxonHouse(m,house,ground,style,near,edges,mark)
-  if(edges)return
   const {x,z,ux,uz,h,tint}=house,luck=tint*13%1,whole={x,z,ux,uz,l:house.l,w:house.w},front={...whole},{l,w}=whole
   const at=[[-.5,-.5],[.5,-.5],[.5,.5],[-.5,.5]].map(([a,b])=>{const [px,,pz]=put(whole,a*l,b*w,0);return ground(px,pz)}),y=(Math.max(...at)+Math.min(...at))/2,low=Math.min(...at)-1
   const n=Math.max(1,Math.round(h/2.9)),storey=h/n,wall=pick(luck>(house.clad??.9)?slated:panels,tint),beam=pick(beams,luck*7%1),roof=pick(house.roofs||tiles,luck*3%1),plain=luck>(house.bare??.72)
   const jut=n>1?.28:0,out=k=>k&&jut*k-.3
+  if(edges){
+    const b=w/2+out(n-1),turned=l<9.5&&w<16,rise=turned?Math.min(l*.72,7):Math.min(w*.52,7)
+    roofDetail(edges,turned?side(front):front,turned?2*b:l,turned?l:2*b,y,{top:y+h,rise,ink:roof,wall,luck,gutter:!turned,hatch:!turned})
+    if(n>2&&luck>.5)shopFront(edges,front,l,w+.5,y,storey,Math.max(2.4,l/Math.max(1,Math.round(l/3))),tint*29%1)
+    return
+  }
   // Stone below, storeys of timber above, each a little wider towards the street and the yard.
   for(let k=0;k<n;k++){
     const y0=k?y+k*storey:low,y1=y+(k+1)*storey,b=w/2+out(k),ink=k||n<2?wall:pick(panels,luck*5%1)
@@ -43,6 +50,7 @@ export function kasselHouse(m,house,ground,style,near=2,edges,mark){
   }
   // Narrow houses turn their gable to the street, wide ones their eaves with a dormer.
   const b=w/2+out(n-1),top=y+h
+  if(near>0){const t=l<9.5&&w<16?Math.min(l*.72,7):Math.min(w*.52,7);chimney(m,front,(luck-.5)*l*.24,w*.12,.9,top+t*.35,top+t+.9,near)}
   if(l<9.5&&w<16){const g=side(front);gable(m,g,-b-.25,b+.25,-l/2-.2,l/2+.2,top,Math.min(l*.72,7),roof,wall);
     if(near>=1&&!plain){const t=Math.min(l*.72,7);for(const c of [front,back(front)])for(const [q,half] of [[.05,.46],[.36,.3],[.66,.15]]){const v=top+t*q;m.quad(put(c,-l*half,b+.3,v),put(c,l*half,b+.3,v),put(c,l*half,b+.3,v+.16),put(c,-l*half,b+.3,v+.16),beam);if(half>.2)for(const a of half>.4?[-l*.17,l*.17]:[0])m.quad(put(c,a-.36,b+.31,v+.5),put(c,a+.36,b+.31,v+.5),put(c,a+.36,b+.31,v+1.45),put(c,a-.36,b+.31,v+1.45),glass)}}
   }else{

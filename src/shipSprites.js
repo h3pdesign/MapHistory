@@ -23,6 +23,15 @@ export const sprites={
   scharnhorst:'scharnhorst-germanwar',stettin:'stettin-germanwar',bremen:'bremen-germanwar',emden:'emden08-germanwar',goodhope:'goodhope-white',monmouth:'monmouth-white',glasgow:'glasgow-white',canopus:'canopus-white',
   invincible:'invincible-white',carnarvon:'hampshire-white',sydney:'town-white',
   akagi:'akagi-japan',kaga:'kaga-japan',soryu:'soryu-japan',hiryu:'hiryu-japan',shokaku:'shokaku-japan',yorktown:'yorktown-usa48',lexington:'lexington-usa48',
+  // Lepanto, Jutland and the Atlantic convoys.
+  spanishlantern:'lantern-spain-burgundy',spanishgalley:'galley-spain-burgundy',venetianlantern:'lantern-venice-venice',venetiangalley:'galley-venice-venice',venetiangalleass:'galleass-venice-venice',
+  papallantern:'lantern-papal-papal',papalgalley:'galley-papal-papal',malteselantern:'lantern-malta-malta',maltesegalley:'galley-malta-malta',ottomanlantern:'lantern-ottoman-1-turkish',turkishgalley:'turk-ottoman-1-turkish',turkishgalliot:'galliot-ottoman-1-turkish',
+  ironduke:'duke-white',ajax:'kgv-white',erin:'erin-white',orion:'orion-white',royaloak:'revenge-white',bellerophon:'belle-white',stvincent:'vincent-white',colossus:'colossus-white',canada:'canada-white',agincourt:'agincourt-white',
+  warspite:'elizabeth-white',lion:'lion-white',queenmary:'mary-white',tiger:'tiger-white',newzealand:'indefatigable-white',defence:'minotaur-white',warrior:'warrior-white',blackprince:'edinburgh-white',sparrowhawk:'acasta-white',
+  konig:'konig-germanwar',kaiser:'kaiser-germanwar',helgoland:'helgoland-germanwar',nassau:'nassau-germanwar',deutschland:'deutschland-germanwar',hessen:'braunschweig-germanwar',
+  derfflinger:'derfflinger-germanwar',seydlitz:'seydlitz-germanwar',moltke:'moltke-germanwar',vondertann:'tann-germanwar',wiesbaden:'wiesbaden-germanwar',elbing:'pillau-germanwar',frauenlob:'frauenlob-germanwar',
+  freighter:'liberty',tanker:'tanker-german1938',jervisbay:'jervisbay39-white',audacity:'audacity41-white',sloop:'starling43-white',corvette:'bluebell40-white',destroyer:'hero36-white',frigate:'river42-white',oldfour:'campbeltown42-white',skeena:'acasta30-white',
+  london:'london41-white',nigeria:'fiji40-white',wichita:'wichita-usa48',tuscaloosa:'neworleans43-usa48',washington:'northcarolina-usa48',tirpitz:'tirpitz41-german1938',hipper:'hipper39-german1938',scheer:'scheer34-german1938',uboat:'uviic-german1938',uboat9:'uixc-german1938',
   titanic:'titanic',carpathia:'carpathia',lusitania:'liner-lusitania',u20:'u19-germanwar',andreadoria:'liner-andrea-doria',stockholm:'liner-stockholm-1948',iledefrance:'liner-ile-de-france',u47:'uviib-german1938'
 }
 // Ships of the campaigns that play by day and hour, by their English names, with their length in metres.
@@ -35,7 +44,11 @@ const classes={b:[100,90,74,70,64,60,50,30],f:[80,74,70,64,30],br:[100,98,80,74,
 // Sizes of the ships that name their picture. Those not listed here are 1, as large as a ship of 74 guns.
 const sizes={galleon:.9,nao:.85,urca:.8,racebuilt:.8,merchant:.72,izumrud:.72,svetlana:.75,donskoi:.8,monomakh:.8,nakhimov:.85,nikolai:.85,ushakov:.75,aurora:.85,oleg:.88,
   scharnhorst:1.05,stettin:.85,bremen:.8,emden:.85,monmouth:.95,glasgow:.9,canopus:.95,invincible:1.15,carnarvon:.98,goodhope:1.05,
-  akagi:1.25,kaga:1.2,soryu:1.1,hiryu:1.1,shokaku:1.25,yorktown:1.2,lexington:1.3}
+  akagi:1.25,kaga:1.2,soryu:1.1,hiryu:1.1,shokaku:1.25,yorktown:1.2,lexington:1.3,
+  spanishlantern:.95,venetianlantern:.95,papallantern:.95,malteselantern:.95,ottomanlantern:.95,spanishgalley:.8,venetiangalley:.8,papalgalley:.8,maltesegalley:.8,turkishgalley:.8,turkishgalliot:.62,venetiangalleass:1.05,
+  ironduke:1.2,ajax:1.18,erin:1.15,orion:1.18,royaloak:1.2,bellerophon:1.1,stvincent:1.1,colossus:1.12,canada:1.25,agincourt:1.25,warspite:1.22,lion:1.3,queenmary:1.3,tiger:1.3,newzealand:1.2,warrior:1.05,blackprince:1.05,defence:1.08,sparrowhawk:.65,
+  konig:1.15,kaiser:1.15,helgoland:1.12,nassau:1.05,deutschland:.97,hessen:.97,derfflinger:1.25,seydlitz:1.22,moltke:1.18,vondertann:1.15,wiesbaden:.9,elbing:.88,frauenlob:.78,
+  freighter:.85,tanker:.9,audacity:.9,sloop:.72,corvette:.62,destroyer:.75,frigate:.72,oldfour:.72,skeena:.72,nigeria:1.05,wichita:1.1,tuscaloosa:1.1,washington:1.25,kinggeorge:1.25,victorious:1.25,norfolk:1.1,london:1.1,tirpitz:1.3,hipper:1.12,scheer:1.1,uboat:.58,uboat9:.62}
 /** The pictures of a side by its English name, in a war that begins in this year. Before 1793 the Spanish share the French pictures. */
 export function navyOf(side,year){
   const navy=side.startsWith('Brit')?'b':side.startsWith('Spa')?'s':'f'

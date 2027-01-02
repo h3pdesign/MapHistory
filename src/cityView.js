@@ -10,6 +10,8 @@ import {dragMoves,trackpad} from './trackpad.js'
 import {cityTrees} from './cityTrees.js'
 import {demCredit} from './export.js'
 import {still} from './flow.js'
+import {ship} from './harbour.js'
+import {drawThing,streetPlaces,when} from './streetLife.js'
 import {cityShadow,haze as haze_,inNook,nook,nooksOf,lampsOf,lights,pondOf,shine,skyOf,sunAt,water} from './cityLight.js'
 import {cityRivers,fields,fieldsOf,hedgerows,inWater,readTown} from './cityTown.js'
 import {moodAt,wear} from './moods.js'
@@ -570,14 +572,14 @@ export const cityFile=async id=>(await ({rome:()=>import('./rome3d.js'),paris:()
 /**
  * Shows a city in 3D over the map in `host`. from is the place, scale and direction of the map, or null for the whole
  * city; setYear(year) moves the timeline, turned(degrees) reports how far the view is turned, ready() that it stands.
- * photos: the city can be photographed here. full: {on(), toggle()}, the full screen of the page around it.
+ * photos: the city can be photographed here. full: {on(), toggle()}, the full screen of the page around it. landed: a promise, the city appears only after it.
  * A city with `ages` has a town, models and sights for each of them, as in src/parisAges.js. The years between have no view.
  */
-export function openCity({host:map,id,city:whole,year,from,setYear,turned,ready,photos=false,full}){
+export function openCity({host:map,id,city:whole,year,from,setYear,turned,ready,photos=false,full,landed}){
   const {span,periods}=whole,ages=whole.ages||[whole],ageOf=y=>ages.findLast(a=>a.span[0]<=y)||ages[0]
   const el=document.createElement('section'),icon=i=>createElement(i).outerHTML
   el.id='city3d'
-  el.innerHTML=`<div class="cityScene"><canvas class="cityNames"></canvas><p class="cityWait" role="status"></p>
+  el.innerHTML=`<div class="cityScene"><canvas class="cityNames" aria-hidden="true"></canvas><p class="cityWait" role="status"></p>
       <p class="cityYear"></p>
       <div class="cityFoot"><section class="cityCard" hidden aria-live="polite"><button class="icon" data-hide>${icon(X)}</button><h2></h2><p class="cityDates"></p><p></p><p></p></section></div></div>`
   map.append(el)
@@ -711,7 +713,7 @@ export function openCity({host:map,id,city:whole,year,from,setYear,turned,ready,
     .then(([[plan,town],buffer])=>({items:unpack(town?town.join(mine.moved?plan.items.filter(i=>!mine.moved.includes(`${i[5]}|${i[2]}`)):plan.items):plan.items,plan.unit),town,buffer}))
   function load(stand){
     const mine=city
-    return partsOf(mine).then(parts=>{
+    return Promise.all([partsOf(mine),landed]).then(([parts])=>{
       if(done||mine!==city)return
       world=scene({city,...parts,host,names,year:()=>year,show,from,stand,turned(degrees){turned(degrees);follow()},hidden:pair.covers,front:()=>pair.leads()&&pair.world})
       follow()
@@ -1212,6 +1214,10 @@ function scene({city,items,town,buffer,host,names,year,show,from,stand,turned,le
       list=houses({box:bounds,free:free_,take,streets,tall,kind:style,share,sizes,gap})
     }
     }
+    // The houses around a place, and whether none stands there.
+    const beside=new Map(),cell=(x,z)=>Math.floor(x/30)*9999+Math.floor(z/30)
+    for(const h of list){const r=Math.hypot(h.l,h.w)/2+9,at=new Set();for(let x=h.x-r;x<h.x+r+30;x+=30)for(let z=h.z-r;z<h.z+r+30;z+=30)at.add(cell(Math.min(x,h.x+r),Math.min(z,h.z+r)));for(const k of at)beside.has(k)?beside.get(k).push(h):beside.set(k,[h])}
+    const unbuilt=(x,z,r=0)=>!beside.get(cell(x,z))?.some(h=>Math.abs((x-h.x)*h.ux+(z-h.z)*h.uz)<h.l/2+r&&Math.abs((z-h.z)*h.ux-(x-h.x)*h.uz)<h.w/2+r)
     // In squares of 700 metres, so that those outside the view are skipped and distant ones stay simple.
     const squares=new Map(),square=(x,z)=>{const i=Math.floor(x/700),j=Math.floor(z/700),key=i+','+j;if(!squares.has(key))squares.set(key,{x:(i+.5)*700,z:(j+.5)*700,houses:[],trees:[]});return squares.get(key)}
     for(const h of list)square(h.x,h.z).houses.push(h)
@@ -1224,16 +1230,15 @@ function scene({city,items,town,buffer,host,names,year,show,from,stand,turned,le
       // Gardens behind the houses outside the old streets, and hedges with trees around the fields.
       const held=new Set(list.flatMap(h=>[-1,0,1].flatMap(a=>[-1,0,1].map(b=>(Math.floor(h.x/16)+a)*9999+Math.floor(h.z/16)+b)))),stony=paved().map(p=>p[3])
       const wet=(x,z)=>river&&land.at(x,z)<lift+6&&inWater(river.parts,x,z),open=(x,z,some=0)=>Math.abs(x)<x1-40&&Math.abs(z)<z1-40&&(some>.8||!stony.some(r=>inside(r,x,z)))&&!wet(x,z)
-      const yard=random(61),clear_=(x,z)=>!list_.some(h=>Math.abs(h.x-x)<30&&Math.abs(h.z-z)<30&&Math.abs((x-h.x)*h.ux+(z-h.z)*h.uz)<h.l/2+2&&Math.abs((z-h.z)*h.ux-(x-h.x)*h.uz)<h.w/2+2)
-      let list_=[]
+      const yard=random(61)
       for(const q of squares.values()){
-        list_=q.houses
-        for(const h of q.houses)for(let i=0;i<(phone?1:3);i++){const a=(yard()-.5)*(h.l+14),b=(h.w/2+4+yard()*15)*(yard()<.5?1:-1),x=h.x+a*h.ux-b*h.uz,z=h.z+a*h.uz+b*h.ux;if(yard()<.5&&open(x,z,yard())&&clear_(x,z))plant(x,z,2.5+yard()*5.5)}
+        for(const h of q.houses)for(let i=0;i<(phone?1:3);i++){const a=(yard()-.5)*(h.l+14),b=(h.w/2+4+yard()*15)*(yard()<.5?1:-1),x=h.x+a*h.ux-b*h.uz,z=h.z+a*h.uz+b*h.ux;if(yard()<.5&&open(x,z,yard())&&unbuilt(x,z,2))plant(x,z,2.5+yard()*5.5)}
       }
       for(let i=0;i<(phone?900:2600);i++){const x=(yard()*2-1)*x1,z=(yard()*2-1)*z1;if(!held.has(Math.floor(x/16)*9999+Math.floor(z/16))&&land.at(x,z)>lift+2.5&&open(x,z))plant(x,z,4+yard()*8)}
       hedges_??=hedgerows(x1,z1,(x,z)=>land.at(x,z)>lift+2.5)
       for(const [x,z,l] of hedges_)if(l<(phone?.35:.8)&&!held.has(Math.floor(x/16)*9999+Math.floor(z/16))&&open(x,z))plant(x,z,l<.06?8+l*60:2.2+l*2.4)
     }
+    for(const [a,b,lon,lat,r,n] of city.planted||[])if(a<=y0&&b>=y0)for(let i=0;i<n;i++){const [x,z]=place(lon,lat),u=(next()*2-1)*r,v=(next()*2-1)*r;if(!built.some(b=>b.parts.some(p=>inside(p.ring,x+u,z+v)||inside(p.ring,x+u+4,z+v)||inside(p.ring,x+u-4,z+v))))plant(x+u,z+v,8+next()*6)}
     for(const item of gardens){const a=frame(item.parts[0].ring);for(let i=0;i<a.l*a.w/260;i++){const x=a.x+(next()-.5)*a.l*1.1,z=a.z+(next()-.5)*a.l*1.1;if(inside(item.parts[0].ring,x,z))plant(x,z,7+next()*8)}}
     for(const [,,ink,ring,trees=420] of clear())if(ink==='#b5b184'){const a=frame(ring);for(let i=0;i<trees;i++){const x=a.x+(next()-.5)*a.l,z=a.z+(next()-.5)*a.l;if(inside(ring,x,z)&&!built.some(b=>{const f=frame(b.parts[0].ring);return Math.abs((x-f.x)*f.ux+(z-f.z)*f.uz)<f.l/2+5&&Math.abs((z-f.z)*f.ux-(x-f.x)*f.uz)<f.w/2+5}))plant(x,z,6+next()*8)}}
     for(const item of now)if(item.kind==='m'&&item.parts[0]?.holes.length){
@@ -1254,9 +1259,28 @@ function scene({city,items,town,buffer,host,names,year,show,from,stand,turned,le
     people=[];manner=style
     for(const item of now){
       if(item.kind==='r')for(const way of item.bridge?[]:item.ways)for(const [x,z,ux,uz] of along(way,11)){const b=(luck()-.5)*wide(item.rank)*1.1,a=luck()*9;walk(x+a*ux-b*uz,z+a*uz+b*ux)}
-      else if(item.kind==='a'&&item.parts.length&&(item.model.kind==='none'||item.more.people)){const {ring,holes=[]}=item.parts[0],a=frame(ring);for(let i=0;i<Math.min(260,a.l*a.w/70);i++){const x=a.x+(luck()-.5)*a.l,z=a.z+(luck()-.5)*a.l;if(inside(ring,x,z)&&!holes.some(h=>inside(h,x,z)))walk(x,z)}}
+      else if(item.kind==='a'&&item.parts.length&&(/none|paving/.test(item.model.kind)||item.more.people)){const {ring,holes=[]}=item.parts[0],a=frame(ring);for(let i=0;i<Math.min(260,a.l*a.w/70);i++){const x=a.x+(luck()-.5)*a.l,z=a.z+(luck()-.5)*a.l;if(inside(ring,x,z)&&!holes.some(h=>inside(h,x,z)))walk(x,z)}}
     }
     for(const h of list)if(luck()<.3){const b=(h.w/2+1.2+luck()*2)*(luck()<.5?1:-1),a=(luck()-.5)*h.l;walk(h.x+a*h.ux-b*h.uz,h.z+a*h.uz+b*h.ux)}
+    // Carts, markets and benches, where no house or monument stands.
+    when.year=y0
+    const great=built.filter(i=>i.model.kind!=='paving').flatMap(i=>i.parts.map(p=>({ring:p.ring,holes:p.holes||[],f:frame(p.ring)})))
+    const empty=(x,z,r=0,wide=r)=>unbuilt(x,z,r)&&!great.some(({ring,holes,f})=>Math.hypot(x-f.x,z-f.z)<(f.l+f.w)/2+wide&&[[0,0],[wide,0],[-wide,0],[0,wide],[0,-wide],[wide/2,0],[-wide/2,0],[0,wide/2],[0,-wide/2]].some(([a,b])=>inside(ring,x+a,z+b)&&!holes.some(h=>inside(h,x+a,z+b))))&&!(river&&inWater(river.parts,x,z))
+    const crossings_=now.filter(i=>i.bridge).flatMap(i=>i.ways.flatMap(way=>along(way,8))),spanned=(x,z,r)=>crossings_.some(p=>Math.hypot(p[0]-x,p[1]-z)<r)
+    const fair=city.markets||/market|markt|rynek|halles|agora|am hof|freyung|forum boarium|old town square/i
+    life_=streetPlaces({roads:now.filter(i=>i.kind==='r'&&!i.bridge).flatMap(i=>i.ways.map(way=>[way,wide(i.rank)])),squares:now.filter(i=>i.kind==='a'&&i.parts.length&&/none|paving/.test(i.model.kind)).map(i=>[i.parts[0],fair.test(i.name[0]||'')]).concat((city.fairs||[]).filter(([a,b])=>a<=y0&&b>=y0).map(([,,lon,lat,r])=>{const [x,z]=place(lon,lat);return [{ring:[[-r,-r*.7],[r,-r*.7],[r,r*.7],[-r,r*.7]].map(([a,b])=>[x+a*.94-b*.34,z+a*.34+b*.94])},true]})),at:floor,free:empty,year:y0,classical:style!=='northern'})
+    // Boats along the banks near houses, and a few on their way.
+    if(river&&y0<1950)for(const [wide_,long,every,least=.4] of city.boats?[city.boats]:[]){
+      const luck=random(71),moored=[];let n=0
+      // Those near the middle of the city first.
+      for(const [x,z,u,v] of ringsOf(river).flatMap(ring=>along([...ring,ring[0]],every)).sort((p,q)=>Math.hypot(p[0]-cx,p[1]-cz)-Math.hypot(q[0]-cx,q[1]-cz))){
+        const a=luck(),b=luck(),c=luck(),sailing=c>.8,s=inWater(river.parts,x-v*4,z+u*4)?1:-1,off=sailing?wide_*(3+b*3):wide_*.5+1.6,l=long*(.7+b*.5),f={x:x-v*s*off,z:z+u*s*off,ux:u,uz:v}
+        if(a<least||n>=46||moored.some(p=>Math.hypot(p[0]-f.x,p[1]-f.z)<l*1.5))continue
+        if(!sailing&&![15,32,50,66].some(d=>!empty(x+v*s*d,z-u*s*d,9)))continue
+        if([-.5,-.25,0,.25,.5].some(t=>[-.5,.5].some(q=>!inWater(river.parts,f.x+t*l*u-q*wide_*v,f.z+t*l*v+q*wide_*u)))||spanned(f.x,f.z,l*.5+9))continue
+        ship(mesh,b<.5?f:{...f,ux:-u,uz:-v},lift+.1,l,wide_,{year:y0,luck:c,flag:false,barge:true});moored.push([f.x,f.z]);n++
+      }
+    }
     const swap=(object,made)=>{object.geometry.dispose();object.geometry=made}
     swap(monuments,geometry(mesh,true));touch=[[monuments,mesh.parts],[fresh,late.parts]];swap(posts,geometry(mesh.posts,city.walked))
     swap(fresh,geometry(late,true));swap(freshPosts,geometry(late.posts,city.walked));fresh.visible=late.count>0
@@ -1473,7 +1497,7 @@ function scene({city,items,town,buffer,host,names,year,show,from,stand,turned,le
   let people=[],manner,dressed
   edges.receiveShadow=crowd.castShadow=crowd.receiveShadow=true;world.add(edges,crowd)
   // A post of cast iron with its lantern, or before the gas a lantern on a wooden pole.
-  let posts_=[],hedges_
+  let posts_=[],life_=[],hedges_
   function lampPost(m,[x,y,z],gas){
     const f={x,z,ux:1,uz:0},iron=gas?[.1,.13,.12]:[.24,.18,.13]
     if(gas)drum(m,x,z,.17,.12,y-.1,y+.7,iron,6)
@@ -1490,6 +1514,7 @@ function scene({city,items,town,buffer,host,names,year,show,from,stand,turned,le
     dressed={x,z}
     const began=performance.now(),close=(a,b)=>Math.hypot(a-x,b-z)<reach,lines=new Mesh(),folk=new Mesh()
     for(const h of homes)if(close(h.x,h.z))drawHouse(null,h,land.at,manner,phone?1:2,lines,told&&told[h.sure])
+    for(const thing of life_)if(close(thing[1].x,thing[1].z))drawThing(folk,thing)
     for(const p of posts_)if(close(p[0],p[2]))lampPost(folk,p,(city.lamps?.(year())||0)>.4)
     for(const [a,b,look,y] of people)if(close(a,b))drawPerson(folk,a,y,b,look,manner)
     for(const [mesh,list] of [[edges,lines],[crowd,folk]]){mesh.geometry.dispose();mesh.geometry=geometry(list);mesh.visible=list.count>0}

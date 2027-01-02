@@ -4,6 +4,7 @@ import {musicButton} from './musicSwitch.js'
 import {leaving} from './trail.js'
 import {openLink} from './links.js'
 import {closeButton} from './closeDetail.js'
+import {growInto} from './grow.js'
 import {photoStage} from './photoStage.js'
 import {fullItem,wholeScreen} from './fullScreen.js'
 import {stageDock} from './stageDock.js'
@@ -56,10 +57,10 @@ export function createWalks(leave){
   function close(){turn++;live?.();live=walk=swell=null;boats=false;controls();shade.style.opacity=0}
   function cards(){
     hall.replaceChildren(make('div','walkIntro',make('h2','',t('Walking tours in 3D','Rundgänge in 3D')),make('p','',t('Look around, go where you like, or follow the guided tour.','Sieh dich um, geh, wohin du willst, oder folge der Führung.'))),
-      make('div','walkCards',...[...walks,...pages].map(w=>{
+      ...[[...walks.filter(w=>!w.home),...pages],walks.filter(w=>w.home)].flatMap((row,i)=>[i?make('div','walkIntro',make('h3','',t('At home in other times','Zu Hause in anderen Zeiten')),make('p','',t('Homes of farmers, craftsmen and workers from the museum of everyday life.','Häuser und Wohnungen von Bauern, Handwerkern und Arbeitern aus dem Museum des Alltags.'))):'',make('div','walkCards',...row.map(w=>{
         const open=button('walkCard',()=>{leaving();w.href?openLink(w.href):enter(w.id)},Object.assign(new Image(960,600),{src:w.picture||`walks/${w.id}.webp`,alt:'',decoding:'async',loading:'lazy'}),make('strong','',of(w.name)),make('small','',of(w.when)),make('span','',of(w.text)))
         return open
-      })))
+      }))]))
   }
   function label(){
     if(!place)return
@@ -86,19 +87,23 @@ export function createWalks(leave){
   async function load(w,at){
     const mine=turn,gone=()=>mine!==turn||!el.open
     tour=[];hint.hidden=false;draw();wait.hidden=false;wait.textContent=t('Building the rooms …','Die Räume werden gebaut …')
+    wait.style.setProperty('--picture',`url("${new URL(w.picture||`walks/${w.id}.webp`,document.baseURI)}")`)
+    const grown=growInto(wait)
     const fast=small(),crew=Array.from({length:Math.max(1,Math.min(fast?2:4,(navigator.hardwareConcurrency||2)-1))},()=>new Worker(new URL('./walks/worker.js',import.meta.url),{type:'module'})),free=()=>{for(const w of crew)w.terminate()}
     let outer=null,end=()=>{free();outer?.dispose()};live=()=>end()
     // A place may stand in a model that is there already, as the Forum in the city of Rome.
     if(w.around){outer=await (await w.around()).surround({view,fast,place:w});if(gone())return outer.dispose()}
+    // Or it is built around a model that only the page can make, as a home of src/everyday.
+    const given=w.given&&await (await w.given()).buildHome(w.id,true);if(gone())return
     let show,lit=false;const needed=new Promise(done=>{show=done})
     const made=Promise.all(crew.map((worker,share)=>new Promise((done,fail)=>{
       worker.onerror=e=>fail(new Error(e.message||''));worker.onmessage=({data})=>{if(data.error)fail(new Error(data.error));else if(data.place||data.lit)done(data);else if(data.surfaces)show(data.surfaces);if(data.surfaces&&!gone())wait.textContent=t('Lighting the lamps …','Die Lampen gehen an …')}
-      worker.postMessage({id:w.id,rays:fast?10:16,around:outer?.around,share,of:crew.length})
+      worker.postMessage({id:w.id,rays:fast?10:16,around:outer?.around||given,share,of:crew.length})
     }))).then(([first,...rest])=>{for(const {lit} of rest)lit.forEach((l,i)=>{if(l)first.place.meshes[i].lit=l});return first})
     const stage=import('./walks/stage.js')
     // The surfaces are painted while the workers light the rooms, each in a moment of its own, so that the page still answers.
     needed.then(async list=>{const {surface,dropSurfaces}=await stage;for(const [name,bare] of list){if(gone())return void(live||dropSurfaces());if(lit)return;surface(name,{fast,bare});await new Promise(r=>setTimeout(r))}})
-    const [T,{dress,surroundings,dropSurfaces},{heavens},{walkable},route,{place:built,about,ground}]=await Promise.all([import('three'),stage,import('./walks/sky.js'),import('./walkGround.js'),w.tour(),made.then(m=>{lit=true;return m})])
+    const [T,{dress,surroundings,dropSurfaces},{heavens},{walkable},route,{place:built,about,ground}]=await Promise.all([import('three'),stage,import('./walks/sky.js'),import('./walkGround.js'),w.tour(),made.then(m=>{lit=true;return m}),grown])
     free();if(gone())return
     tour=route.stops
     const renderer=outer?.renderer||new T.WebGLRenderer({antialias:!fast||devicePixelRatio<2,powerPreference:'high-performance'}),canvas=outer?make('canvas'):renderer.domElement,scene=new T.Scene(),camera=new T.PerspectiveCamera(70,1,.04,9e4)

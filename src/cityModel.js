@@ -859,7 +859,7 @@ export function house(m,{x,z,ux,uz,l,w,h,tint,shape,rise:known,sure},ground,styl
     const m=edges
     box(m,f,-l/2-.1,l/2+.1,-w/2-.1,w/2+.1,low,y+.45,trims)
     if(h>7)box(m,f,-l/2-.1,l/2+.1,-w/2-.1,w/2+.1,y+floor-.08,y+floor+.16,trims,null)
-    for(const s of [1,-1])if((tint*41+s*.3)%1>.62){
+    for(const s of [1,-1])if((tint*41+s*.3)%1>.4){
       const g=s>0?f:back(f),a=(tint*17%1-.5)*l*.5,q=y+floor*.8,ink=cloths[Math.floor(tint*53)%4],c=[put(g,a-1.6,w/2+1.7,q-.7),put(g,a+1.6,w/2+1.7,q-.7),put(g,a+1.6,w/2+.05,q),put(g,a-1.6,w/2+.05,q)]
       m.quad(...c,ink);m.quad(...c.reverse(),ink)
     }

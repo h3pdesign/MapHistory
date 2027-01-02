@@ -1,4 +1,5 @@
 import {box,drum,gable,put,back,side,ASHLAR,PLAIN,SHINGLES} from './cityModel.js'
+import {roofDetail,shopFront} from './streetLife.js'
 
 // The dwelling houses of Paris before the Revolution, for src/cityView.js. scripts/cityhouses.py says of each house what kind it
 // is, on which side its street lies, and whether it stands at a corner. Their form follows what was usual for its kind:
@@ -47,8 +48,9 @@ export function lucarne(m,f,a,b,y,deep,wide,tall,ink,roof){
 // A flat stack of flues on the wall between two houses.
 export function chimney(m,f,a,b,long,y0,y1,near){
   box(m,f,a-.32,a+.32,b-long/2,b+long/2,y0,y1,stack)
-  if(near<2)return
-  box(m,f,a-.42,a+.42,b-long/2-.1,b+long/2+.1,y1-.35,y1-.12,trim)
+  if(near<1)return
+  box(m,f,a-.42,a+.42,b-long/2-.1,b+long/2+.1,y1-.35,y1-.12,near<2?pots:trim)
+  if(near<2){box(m,f,a-.14,a+.14,b-.14,b+.14,y1,y1+.45,pots);return}
   const n=Math.max(2,Math.round(long/.6));for(let i=0;i<n;i++){const [x,,z]=put(f,a,b+((i+.5)/n-.5)*long*.86,0);drum(m,x,z,.13,.1,y1,y1+.55,pots,4)}
 }
 
@@ -112,7 +114,7 @@ export function parisHouse(m,house,ground,style,near=2,edges,mark){
     const g=side(f),rise=Math.min(7.5,l*.88),half=l/2,p=(a,b,q)=>put(f,a,b,q)
     if(edges){
       m=edges;for(const s of [-1,1]){const v=[p(s*(half+.05),w/2+.32,top-.3),p(0,w/2+.32,top+rise-.05),p(0,w/2+.32,top+rise+.22),p(s*(half+.3),w/2+.32,top-.05)];m.quad(...(s>0?v:v.reverse()),pick(woods,luck))}
-      box(m,f,-half,half,w/2,w/2+.14,y+storey-.14,y+storey+.14,pick(woods,luck),null);sign(m,f,l,w,y+storey*.95,tint);return
+      box(m,f,-half,half,w/2,w/2+.14,y+storey-.14,y+storey+.14,pick(woods,luck),null);sign(m,f,l,w,y+storey*.95,tint);roofDetail(m,g,w,l,y,{top,rise,ink:roof,wall:ink,luck,hatch:false});return
     }
     body(m,f,l,w,low,y,h,ink,PLASTER,storey,2.4,tint,true,corner,near)
     gable(m,g,-w/2-over,w/2+over,-half-(near?.15:0),half+(near?.15:0),top,rise,roof,ink,SHINGLES)
@@ -121,7 +123,7 @@ export function parisHouse(m,house,ground,style,near=2,edges,mark){
   }
   const rise=known||(low_?w*.4:Math.min(7,w*.56))
   if(edges){
-    m=edges;box(m,f,-l/2-.02,l/2+.02,-w/2-.3,w/2+.3,top-.32,top,trim);if(low_)return
+    m=edges;box(m,f,-l/2-.02,l/2+.02,-w/2-.3,w/2+.3,top-.32,top,trim);roofDetail(m,f,l,w,y,{top,rise,ink:roof,wall:ink,over:.38,luck});if(low_)return
     if(brick)for(const s of [-1,1])for(let i=0,n=Math.round(h/.9);i<n;i++){const q=s*(l/2-(i%2?.3:.45)),b=i%2?.3:.45;box(m,f,q-b,q+b,-w/2-.06,w/2+.06,y+i*h/n,y+(i+.94)*h/n,trim,null)}
     box(m,f,-l/2,l/2,w/2,w/2+.09,y+storey-.1,y+storey+.12,luck<.5?pick(woods,luck):trim,null);if(shape>.3)box(m,f,-l/2,l/2,w/2,w/2+.06,y+storey*2-.08,y+storey*2+.08,trim,null)
     sign(m,f,l,w,y+storey*.95,tint);return
