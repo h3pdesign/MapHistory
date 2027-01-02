@@ -289,3 +289,6 @@ Length|Longueur|Longitud|Længde
 20 h 14 min|20 h 14 min|20 h 14 min|20 t 14 min
 22 h 4 min|22 h 4 min|22 h 4 min|22 t 4 min
 6 Tracy's Rock|6 Rocher de Tracy|6 Roca de Tracy|6 Tracys klippe
+Spacecraft|Vaisseaux|Naves|Rumfartøjer
+Craft|Engins|Naves|Fartøjer
+Site|Site|Lugar|Sted

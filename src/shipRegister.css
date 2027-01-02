@@ -208,7 +208,7 @@
   .tall .shipText{columns:1;max-width:72ch}
 }
 /* On a phone the buttons stand below the model instead of over it. */
-@media(max-width:700px){#ships figure:not(.wholeScreen) .gunTools{grid-area:auto;margin:8px 0 2px;flex-wrap:wrap}}
+@media(max-width:700px){#ships figure:not(.wholeScreen) .gunTools{grid-area:auto;margin:8px 0 2px}}
 /* Full screen: the model with its buttons, the card of a part and the list of parts. */
 #ships figure.wholeScreen{display:grid;grid-template:minmax(0,1fr) auto/minmax(0,1fr)}
 #ships .wholeScreen .shipStage{height:100%}

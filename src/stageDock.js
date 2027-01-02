@@ -59,6 +59,7 @@ export function stageDock(host,{zoom,home}={}){
       const value=item.value??item.name
       dress(b,item.icon,value,item.value??item.state?`${item.name}: ${item.value??item.state}`:item.name)
       if(item.short)b.querySelector('span').dataset.short=item.short
+      else delete b.querySelector('span').dataset.short
       b.onclick=item.tray?()=>toggle(item.id):item.run
       if(item.on===undefined)b.removeAttribute('aria-pressed');else b.setAttribute('aria-pressed',String(item.on))
     }

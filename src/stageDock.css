@@ -38,7 +38,7 @@ button.dockButton span:is(#_#_,*){display:inline}
 .slim .dockBar button.dockButton span[data-short]:is(#_#_,*){font-size:0}
 .slim .dockBar button.dockButton span[data-short]::before{content:attr(data-short);font-size:11px}
 :is(.dockBar,.dockZoom):empty{display:none}
-.dockOpen :is(.walkStick,.walkWords,.abCard){visibility:hidden}
+.dockOpen :is(.walkStick,.walkWords,.abCard,.moonPlayer,.moonNote,.zepPlayer,.zepNote,.zepTold){visibility:hidden}
 /* A list of places to go to. */
 .dockList{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,170px),1fr));gap:2px;width:min(560px,calc(100vw - 40px));max-width:100%;margin:0;padding:0;list-style:none}
 .dockList button:is(#_#_,*){display:block;width:100%;height:auto;min-height:38px;padding:8px 12px;border:0;border-radius:13px;background:none;color:#fff;font:540 13px/1.3 'Inter Variable',system-ui,sans-serif;text-align:left;white-space:normal}

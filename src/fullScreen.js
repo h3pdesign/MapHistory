@@ -64,8 +64,10 @@ export function fullScreenButton(box,changed=()=>{}){
   const button=Object.assign(document.createElement('button'),{type:'button',className:'fullScreen'}),whole=wholeScreen(box,on=>{label();changed(on)})
   const label=()=>{
     const on=whole.on()
-    button.replaceChildren(createElement(on?Minimize:Maximize))
-    button.title=language==='de'?(on?'Vollbild beenden':'Vollbild'):(on?'Exit full screen':'Full screen')
+    const word=Object.assign(document.createElement('span'),{textContent:fullItem(on).name})
+    if(fullItem(on).short)word.dataset.short=fullItem(on).short
+    button.replaceChildren(createElement(on?Minimize:Maximize),word)
+    button.title=language==='de'?(on?'Verkleinern: Vollbild beenden':'Vollbild'):(on?'Smaller: exit full screen':'Full screen')
     button.setAttribute('aria-label',button.title)
   }
   button.onclick=whole.toggle

@@ -14,3 +14,5 @@ Look inside|Regarder à l’intérieur|Mirar dentro|Se indeni
 March|Marche|Marcha|March
 Run|Course|Recorrido|Løb
 Stop|Arrêter|Parar|Stop
+Found|Trouvé|Hallado|Fundet
+Inside|Dedans|Dentro|Indeni

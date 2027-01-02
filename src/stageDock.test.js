@@ -12,5 +12,5 @@ test('what does not fit goes behind More, which takes a place itself, and the or
 })
 test('every control can go behind More',()=>{for(const id of order)assert.equal(share([id,...order.filter(o=>o!==id)],1)[0].length,1)})
 test('the 3D places have the shared bar',()=>{
-  for(const file of ['castles','cityView','walks','aboardView'])assert.match(readFileSync(new URL(`./${file}.js`,import.meta.url),'utf8'),/stageDock\(/,file)
+  for(const file of ['castles','cityView','walks','aboardView','moon','zeppelins','waterloo'])assert.match(readFileSync(new URL(`./${file}.js`,import.meta.url),'utf8'),/stageDock\(/,file)
 })

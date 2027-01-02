@@ -226,3 +226,5 @@ on|activé|activado|til
 Sound|Son|Sonido|Lyd
 Whole view|Vue entière|Vista completa|Hele udsigten
 off|désactivé|desactivado|fra
+Smaller: exit full screen|Réduire : quitter le plein écran|Reducir: salir de pantalla completa|Mindre: afslut fuld skærm
+Move|Déplacer|Mover|Flyt
