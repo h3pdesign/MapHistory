@@ -707,7 +707,9 @@ export function openCity({host:map,id,city:whole,year,from,setYear,turned,ready,
   const failed=e=>{
     console.error(e)
     el.classList.add('failed')
-    wait.textContent=t('The 3D view could not be opened. It needs WebGL 2.','Die 3D-Ansicht ließ sich nicht öffnen. Sie braucht WebGL 2.')
+    // Without a connection the plan of the city is missing, which has nothing to do with WebGL.
+    wait.textContent=/WebGL/.test(e?.message)?t('The 3D view could not be opened. It needs WebGL 2.','Die 3D-Ansicht ließ sich nicht öffnen. Sie braucht WebGL 2.'):
+      t('The 3D view could not be loaded. Check the connection and try again.','Die 3D-Ansicht konnte nicht geladen werden. Bitte die Verbindung prüfen und erneut versuchen.')
   }
   // stand: the view of the age before, which the next one keeps.
   const partsOf=mine=>Promise.all([Promise.all([read('plans/'+id),mine.town&&readTown(mine.town_||id,mine)]),fetch('./'+mine.ground.file).then(r=>{if(!r.ok)throw Error(mine.ground.file);return r.arrayBuffer()}),new Promise(r=>setTimeout(r,30)),mine.load?.()])

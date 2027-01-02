@@ -143,7 +143,8 @@ export function createDepth(data,close){
     el.classList.add('loading')
     const made=await depthStage(host,data,{label:t(...data.title),turned}).catch(e=>{
       console.error(e)
-      q('.easel p').textContent=t('The picture could not be opened in 3D. It needs WebGL 2.','Das Bild ließ sich nicht in 3D öffnen. Es braucht WebGL 2.')
+      q('.easel p').textContent=/WebGL/.test(e?.message)?t('The picture could not be opened in 3D. It needs WebGL 2.','Das Bild ließ sich nicht in 3D öffnen. Es braucht WebGL 2.'):
+        t('The picture could not be loaded in 3D. Check the connection and try again.','Das Bild konnte nicht in 3D geladen werden. Bitte die Verbindung prüfen und erneut versuchen.')
     })
     el.classList.remove('loading')
     if(!made)return
