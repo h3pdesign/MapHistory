@@ -9,11 +9,17 @@ A museum of this kind tells the history of one country hall by hall: pictures wi
 [`#egypt`](https://orbiseum.com/#egypt) is the Egyptian museum: 16 halls from the first farmers to today, 55 objects of the Metropolitan Museum of Art, and what the site has on Egypt. `#egypt?hall=mastaba` tells how the pyramid came out of the mastaba, with a drawing at one scale (`src/countries/egypt/bench.js`) and the place itself in 3D, `#castles?castle=saqqara`.
 
 [`#writing`](https://orbiseum.com/#writing) is the museum of writing and books. It follows one subject through the world instead of a country: 14 halls from counting stones to the press and the scripts nobody can read. Visitors write their name in 16 old scripts (`#writing?hall=name`), follow a letter through the alphabets (`#writing?hall=alphabet`) and watch a book being made in 3D (`#writing?hall=scriptorium`). It has no maps of borders, so the slider at the entrance is left out.
+
 [`#money`](https://orbiseum.com/#money) is the museum of money and trade. It follows a subject instead of a country: 14 halls, 50 exhibits, five charts and 23 coins to turn over, `#money?piece=owl`.
-[`#myths`](https://orbiseum.com/#myths) is the museum of myths and gods: 14 Greek, Roman, Egyptian and Norse stories told place by place on a map, then 17 halls. It has no borders, so its `index.js` gives a `door` instead, which builds what stands at the entrance.
+
+[`#myths`](https://orbiseum.com/#myths) is the museum of myths and gods: 14 Greek, Roman, Egyptian and Norse stories told place by place on a map, then 17 halls. It has no borders, so its `index.js` gives an `entrance` instead, the map of the stories.
+
 [`#medicine`](https://orbiseum.com/#medicine) is the museum of medicine: a subject instead of a country, so it has no maps of borders. 15 halls, 47 exhibits, 12 of them models to turn, the cholera map of 1854 to try out (`#medicine?hall=germs`) and the operating theatre of 1846 to walk into (`#walks?place=ether`).
+
 [`#americas`](https://orbiseum.com/#americas) is the museum of the Maya, Aztecs and Inca: 17 halls, 76 objects and three things to try. `?hall=numbers` writes a day in Maya numbers (`src/countries/americas/birthday.js`), `?hall=sunstone` leads through the rings of the Sun Stone (`stone.js`), `?hall=knots` ties a number into a khipu (`knots.js`).
+
 [`#islam`](https://orbiseum.com/#islam) is the museum of the Islamic world: 17 halls from Mecca to the present with 73 objects, most from the Metropolitan Museum of Art. Four of its halls have something to use, each a file in `src/countries/islam`: the Round City of Baghdad (`city.js`), a bowl to read (`bowl.js`), an astrolabe (`astrolabe.js`) and star patterns (`pattern.js`).
+
 [`#chinajapan`](https://orbiseum.com/#chinajapan) is the museum of China and Japan: a hall on both lands side by side (`sides.js`), eleven halls on China, eight on Japan, 77 objects, most of them in the Metropolitan Museum of Art. Things to try are the kiln (`kiln.js`, its rules are checked in `kiln.test.js`) and the armour part by part (`armour.js`). `scripts/chinajapan_cut.py` frees the pictures from their background. The terracotta army and the tea house are [walking tours](walks.md).
 
 | What | Where |
@@ -39,23 +45,13 @@ A museum of this kind tells the history of one country hall by hall: pictures wi
 A **hall** has `id`, `wall` (colour), `title`, `dates`, `text`, and if you like:
 
 - `map`: the year of its map of the borders.
-- `hang` on the wall and `stand` on the floor: the id of an exhibit from `works.js`, or `KIND:ID` for something from another part of the site. The kinds are `ww` (World Wars), `napoleon`, `art`, `battle`, `unit`, `plane`, `castle`, `city`, `ruler` and `historian` (busts of the museum of rulers) `site` (ground plans), `piece` (an exhibit of another museum of this kind, `piece:egypt/palette`) and `invention` (a machine from the list `inventions` in `borrowed.js`).
-- `hang` on the wall and `stand` on the floor: the id of an exhibit from `works.js`, or `KIND:ID` for something from another part of the site. The kinds are `ww` (World Wars), `napoleon`, `art`, `battle`, `unit`, `plane`, `castle`, `city`, `ruler` and `historian` (busts of the museum of rulers), `site` (ground plans) and `country` (an exhibit of the Egyptian or Danish museum, such as `country:egypt/isis`).
-- `hang` on the wall and `stand` on the floor: the id of an exhibit from `works.js`, or `KIND:ID` for something from another part of the site. The kinds are `ww` (World Wars), `napoleon`, `art`, `battle`, `unit`, `plane`, `castle`, `city`, `ruler` and `historian` (busts of the museum of rulers) `site` (ground plans), `invention` (`YEAR Title` of its event; its short name stands in `inventionNames` of `borrowed.js`) and `walk` (a place of `#walks`; the TV app leaves it out).
+- `hang` on the wall and `stand` on the floor: the id of an exhibit from `works.js`, or `KIND:ID` for something from another part of the site. The kinds are `ww` (World Wars), `napoleon`, `art`, `battle`, `unit`, `plane`, `train`, `castle`, `city`, `ruler` and `historian` (busts of the museum of rulers), `site` (ground plans), `home` (museum of everyday life), `country` (an exhibit of the Egyptian or Danish museum, such as `country:egypt/isis`), `invention` (`YEAR Title` of its event; its short name stands in `inventionNames` of `borrowed.js`) and `walk` (walking tours; the TV app leaves them out).
 - `facts`: `[number, words]`, shown large. Name the source of each below.
 - `doors`: `[link, title, line]` to a theme or another museum.
 - `area` and `frame`: the theme of History that its map shows, and the part of the world, `[west, south, east, north]`, where they differ from the museum’s own.
-- `events`: the theme whose events `span` lists, where it is not the museum’s own.
-- `hang` on the wall and `stand` on the floor: the id of an exhibit from `works.js`, or `KIND:ID` for something from another part of the site. The kinds are `ww` (World Wars), `napoleon`, `art`, `battle`, `unit`, `plane`, `castle`, `city`, `ruler` and `historian` (busts of the museum of rulers) `site` (ground plans), `train`, `home` (museum of everyday life) and `walk` (walking tours).
-- `facts`: `[number, words]`, shown large. Name the source of each below.
-- `doors`: `[link, title, line]` to a theme or another museum.
-- `area` and `frame`: the theme of History that its map shows, and the part of the world, `[west, south, east, north]`, where they differ from the museum’s own.
-- `events`: the theme whose events the hall lists with `span`, where it differs from the museum’s own.
 - `span`: the first and the last year; the hall then lists every event of these years in the museum’s theme, with links to the map. The halls of one museum should follow each other without a gap.
-- `extra`: a function that gives back what stands below the text of the hall, such as the guide to inscriptions or a chart of `src/countries/money/charts.js`.
-- `extra`: a function that builds what else stands there, such as the guide to inscriptions. It gets the exhibits and a function that opens one.
 - `events`: the letters of the themes whose events `span` lists, where they differ from the museum’s own, such as `YZI` for Maya, Aztecs and Inca together.
-- `extra`: a name; the function `extra` of the museum builds what stands there, such as the guide to inscriptions.
+- `extra`: a function that builds what else stands there, such as the guide to inscriptions or a chart. It gets the exhibits and a function that opens one.
 - `quiet: true`: a sober hall. The tests let no soldiers, aircraft or battles stand there.
 
 An **exhibit** has `id`, `year`, `name`, `text`, and if you like `unsure` (what is uncertain), `event` (`YEAR English title` of an event on the map), `links`, `source`, `what` (what it is, such as `Oil on canvas · Anton Graff`) with `today` (the museum that keeps it) or `where` (the place it stands at or shows), or both in one line as `place`, `shot` (`[name, address]` of a picture that is not from Wikimedia Commons) and `stone` (its inscription, see below). Texts are pairs, English first.
@@ -67,6 +63,7 @@ An **exhibit** has `id`, `year`, `name`, `text`, and if you like `unsure` (what 
 **To add a country**, make its folder in `src/countries`, then add a line in `src/countries/index.js`, `src/links.js`, `src/museums.js`, the icons of `src/siteMenu.js`, `pages` of `src/searchIndex.js` and the table in the README. The picture for the start page comes from `node scripts/museum-covers.mjs ID`.
 
 A museum may bring its own parts in `index.js`: `entrance(visit)` stands at the entrance instead of the slider of the borders, `boxed(id)` shows an exhibit in its own way in a hall, `show(exhibit)` on its page. Where they give back nothing, the exhibit looks as usual.
+
 ## Islamic world: sources and limits
 
 `data/country-museum-islam.txt` names every picture by its number in the Metropolitan Museum of Art or its file on Wikimedia Commons; `python3 scripts/islam_cut.py FOLDER` loads and frees them. Dates, origins and readings follow the records of the museum that keeps the object, and what it marks as uncertain is said on the page.
@@ -120,6 +117,7 @@ A museum may bring its own parts in `index.js`: `entrance(visit)` stands at the 
 - **Scriptorium.** The room is invented. The steps of the work follow general accounts of parchment, ruling, writing, painting and binding. To draw its picture again, photograph the model at 1280 × 640 as `public/writing/scriptorium.webp`.
 - **Objects.** `data/country-museum-writing.txt` lists the pictures, from Wikimedia Commons and the Metropolitan Museum of Art. `python3 scripts/writing_pictures.py FOLDER NAME` loads them and takes away the background. Each page names its sources.
 - **Open questions** stand on the pages: how old rongorongo is, whether the signs of the Indus are a script, whether clay tokens led to writing.
+
 ## Myths and gods: sources and limits
 
 - The stories follow the old texts named on their first card: the Homeric Hymn to Demeter, Hesiod, Homer, the Library of Apollodorus, Apollonius of Rhodes, Virgil, Livy, Plutarch, Snorri Sturluson. They were retold from general knowledge of these texts and not compared line by line.
@@ -130,6 +128,7 @@ A museum may bring its own parts in `index.js`: `entrance(visit)` stands at the 
 - The table of gods is a rough comparison. None of them has an exact counterpart.
 - 52 of the 66 pictures come from the Metropolitan Museum of Art (CC0), the others from Wikimedia Commons. `data/country-museum-myths.txt` names the files, `scripts/myths_cut.py` frees them from their background.
 - Coasts, lakes and rivers are those of today, from Natural Earth (`scripts/myths_land.py`). The coast at Troy, the Nile delta and Colchis has changed since.
+
 ## Maya, Aztecs and Inca: sources and limits
 
 - Most objects and what is said of them follow their pages at the Metropolitan Museum of Art (CC0), listed by number in `data/country-museum-americas.txt`. The others come from Wikimedia Commons and name their source on their page. `python3 scripts/americas_cut.py FOLDER NAME` takes away the background; outlines drawn by hand stand in the script.

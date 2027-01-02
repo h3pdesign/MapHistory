@@ -1,8 +1,6 @@
 import {storeControls} from './appSettings.js'
 // The menu "More" of the header: the sections of the site in four groups. What stands in the header at every width (History, Expeditions, Battles, Models) is left out. src/sections.js loads it at the first tap.
-import {Footprints,Piano,Award,Unlink,Soup,Search,Anchor,BookOpen,Atom,Building2,Castle,Church,Cog,Columns3,Container,Crown,Feather,Flag,FlaskConical,Flower2,Globe,GraduationCap,Landmark,Lightbulb,LocateFixed,Map as MapIcon,MessageSquarePlus,Microscope,Moon,MoonStar,Mountain,Music,Network,Newspaper,Palette,PawPrint,Pickaxe,Plane,Pyramid,CircleQuestionMark,Rocket,Route,Ruler,Sailboat,Scale,Scroll,Shield,Ship,Coins,Signpost,Stethoscope,Sun,Sunrise,Swords,Wheat,Amphora,createElement} from 'lucide'
-import {PenTool} from 'lucide'
-createElement,Zap} from 'lucide'
+import {Footprints,Piano,Award,Unlink,Soup,Search,Anchor,BookOpen,Atom,Building2,Castle,Church,Cog,Columns3,Container,Crown,Feather,Flag,FlaskConical,Flower2,Globe,GraduationCap,Landmark,Lightbulb,LocateFixed,Map as MapIcon,MessageSquarePlus,Microscope,Moon,MoonStar,Mountain,Music,Network,Newspaper,Palette,PawPrint,PenTool,Pickaxe,Plane,Pyramid,CircleQuestionMark,Rocket,Route,Ruler,Sailboat,Scale,Scroll,Shield,Ship,Coins,Signpost,Stethoscope,Sun,Sunrise,Swords,Wheat,Zap,Amphora,createElement} from 'lucide'
 import {MessageSquareWarning} from 'lucide'
 import {language,onLanguage} from './i18n.js'
 import {lookDots} from './looks.js'

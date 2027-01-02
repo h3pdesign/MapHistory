@@ -2,7 +2,6 @@ import {of,t} from '../biology/parts.js'
 import {fetch} from '../files.js'
 import {language} from '../i18n.js'
 import {spanText} from '../lineageData.js'
-import {countries} from './index.js'
 
 // What a museum of a country shows of the other parts of the site, written KIND:ID in its halls. Each kind loads its list only when a hall asks for it.
 // A kind gives for an id: name, lines of the label, the link, and thing(), its picture.
@@ -16,7 +15,7 @@ export function framed(src,w,h){
 }
 const model=['Model in 3D','Modell in 3D']
 // The names of the inventions that hang in these museums, without the large list of events.
-export const inventionNames={'1590 Compound microscope':['A microscope with two lenses','Ein Mikroskop mit zwei Linsen'],'1895 Röntgen discovers X-rays':['Röntgen’s apparatus','Röntgens Apparat']}
+export const inventionNames={'1450 Gutenberg’s printing workshop':['Gutenberg’s press','Gutenbergs Presse'],'1868 Sholes typewriter':['Typewriter of Christopher Sholes','Schreibmaschine von Christopher Sholes'],'1590 Compound microscope':['A microscope with two lenses','Ein Mikroskop mit zwei Linsen'],'1895 Röntgen discovers X-rays':['Röntgen’s apparatus','Röntgens Apparat']}
 const find=(list,id,kind)=>{const own=list.find(one=>one.id===id);if(!own)throw Error(`No ${kind} ${id}`);return own}
 export const kinds={
   // A picture of the museum of the World Wars, and one of the Napoleon museum.
@@ -67,25 +66,29 @@ export const kinds={
     const {countries}=await import('./index.js'),{frame,yearOf}=await import('./page.js'),all=Object.fromEntries(await Promise.all(['egypt','denmark'].map(async id=>[id,(await countries[id].load()).default])))
     return id=>{const [museum,piece]=id.split('/'),p=find(all[museum].works,piece,'exhibit');return {name:p.name,lines:()=>[yearOf(p.year)],go:`#${museum}?piece=${piece}`,thing:()=>frame(all[museum],piece)}}
   },
+  // A model of the museum of inventions, by year and title of its event.
+  async invention(){
+    const {exhibits}=await import('../exhibits.js')
+    return id=>{const own=exhibits[id],name=inventionNames[id];if(!own||!name)throw Error('No invention '+id);return {name,lines:()=>[id.split(' ')[0],of(model)],go:'#history?inventions='+encodeURIComponent(id),thing:()=>image(own.picture,528,352)}}
+  },
+  async train(){
+    const {trainModels}=await import('../trains/data.js')
+    return id=>{const own=find(trainModels,'rail-'+id,'train');return {name:own.n,lines:()=>[of(model)],go:'#ships?ship=rail-'+id,thing:()=>image(own.picture,432,288)}}
+  },
+  // A home of the museum of everyday life, and a place to walk through.
+  async home(){
+    const {byId}=await import('../everyday/homes.js')
+    return id=>{const h=byId.get(id);return {name:h.name,lines:()=>[of(h.when),t('Cut open in 3D','Aufgeschnitten in 3D')],go:'#everyday?home='+id,thing:()=>image(`./everyday/${id}.webp`,840,615)}}
+  },
+  async walk(){
+    const {walks}=await import('../walks/index.js')
+    return id=>{const w=find(walks,id,'walk');return {name:w.name,lines:()=>[of(w.when),t('Walk through it in 3D','Rundgang in 3D')],go:'#walks?place='+id,thing:()=>framed(`./walks/${id}.webp`,960,600)}}
+  },
   // The ground plan of an ancient place in the museum of sites.
   async site(){
     const {sites}=await import('../siteMuseum/halls.js')
     return id=>{const s=sites.get(id);return {name:s.name,lines:()=>[t('Ground plan','Grundriss')],go:'#sites?site='+id,thing:()=>framed(s.picture,640,480)}}
-  },
-  // An exhibit of another museum of this kind, as COUNTRY/ID.
-  async piece(){
-    const own=new Map(await Promise.all(Object.entries(countries).map(async([id,{load}])=>[id,(await load()).default])))
-    return id=>{const [land,key]=id.split('/'),{works,pictures}=own.get(land),p=find(works,key,'exhibit'),[w,h,,,,cut]=pictures[key],src=`./countries/${land}/${key}.webp`;return {name:p.name,lines:()=>[typeof p.year==='string'?p.year.replace('c. ',t('c. ','um ')).replace(' BCE',t(' BCE',' v. Chr.')):of(p.year)],go:`#${land}?piece=${key}`,thing:()=>cut?image(src,w,h):framed(src,w,h)}}
-  },
-  // A machine of the museum of inventions, from the list below.
-  async invention(){
-    return id=>{const [event,name]=inventions[id];return {name,lines:()=>[t('Machine to use, in 3D','Maschine zum Ausprobieren, in 3D')],go:'#history?inventions='+encodeURIComponent(event),thing:()=>image(`./inventions/models/${id}.webp`,640,480)}}
   }
-}
-/** Name of the picture in public/inventions/models: the event of src/exhibits.js, and its name in a hall. */
-export const inventions={
-  press:['1450 Gutenberg’s printing workshop',['Gutenberg’s press','Gutenbergs Presse']],
-  typewriter:['1868 Sholes typewriter',['Typewriter of Christopher Sholes','Schreibmaschine von Christopher Sholes']]
 }
 export const kindOf=id=>id.includes(':')?id.slice(0,id.indexOf(':')):''
 /** Loads what the halls borrow and returns a Map from KIND:ID to it. A thing that is missing is left out with a message, so that the museum still opens. */

@@ -2,8 +2,8 @@ import test from 'node:test'
 import assert from 'node:assert/strict'
 import {access,readFile,readdir} from 'node:fs/promises'
 import {countries} from './countries/index.js'
-import {inventions} from './countries/borrowed.js'
-import {exhibits} from './exhibits.js'
+import {inventionNames} from './countries/borrowed.js'
+import {exhibits as machines} from './exhibits.js'
 import {cityLink,links,sectionOf} from './links.js'
 import {museums} from './museums.js'
 import {journeys} from './countries/myths/journeys.js'
@@ -28,12 +28,11 @@ for(const file of await readdir(new URL('public/history/',root)))if(/^index-\d+\
 const areas=new Set(await Promise.all((await readdir(new URL('src/maps/',root))).map(async file=>(await import('./maps/'+file)).default.area?.id)))
 const art=new Set((await json('public/art/art.json')).works.map(w=>w.id)),has=list=>{const ids=new Set(list);return id=>ids.has(id)}
 const borrowable={ww:id=>wars.has(id),napoleon:id=>napoleon.has(id),art:id=>art.has(id),battle:has(battles.map(b=>b.id)),unit:has(landModels.map(u=>u.id)),plane:has(planeModels.map(p=>p.id.slice(4))),castle:has(castles3d.map(c=>c.id)),ruler:id=>busts.rome[id],historian:id=>busts.historians[id],site:id=>sites.has(id),city:id=>startCities.some(([link])=>link===cityLink(id)),
-  piece:id=>countries[id.split('/')[0]]&&ids.has(id),invention:id=>inventions[id]&&exhibits[inventions[id][0]]?.picture===`./inventions/models/${id}.webp`}
+  country:id=>exhibits.has(id),invention:id=>machines[id]&&inventionNames[id],walk:has(walks.map(w=>w.id)),train:has(trainModels.map(p=>p.id.slice(5))),home:id=>homes.has(id)}
 const busts=await json('public/lineages/cut/museum.json')
 const exhibits=new Set((await Promise.all(['egypt','denmark'].map(async id=>(await countries[id].load()).default.works.map(w=>id+'/'+w.id)))).flat())
 const both=pair=>Array.isArray(pair)&&pair.length===2&&pair.every(words=>typeof words==='string'&&words.length)
 const own=Object.entries(countries).map(([id,{title,load}])=>({id,title,load}))
-const ids=new Set((await Promise.all(own.map(async({id,load})=>(await load()).default.works.map(w=>id+'/'+w.id)))).flat())
 async function leads(href,where){
   assert.ok(sectionOf(href),`${where}: ${href}`)
   const query=new URLSearchParams(href.split('?')[1])
