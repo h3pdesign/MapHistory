@@ -3,3 +3,456 @@ Play only this expedition|Dérouler seulement cette expédition|Mostrar solo est
 No matching journeys. Try another name or period.|Aucun voyage trouvé. Essayez un autre nom ou une autre période.|Ningún viaje coincide. Prueba otro nombre o periodo.|Ingen rejser passer. Prøv et andet navn eller en anden periode.
 Archive unavailable|Archives indisponibles|Archivo no disponible|Arkivet er ikke tilgængeligt
 Download failed|Échec du téléchargement|La descarga falló|Download mislykkedes
+An Egyptian caravan leader on the road to Yam|Un chef de caravane égyptien sur la route de Yam|Un jefe de caravana egipcio camino de Yam|En ægyptisk karavanefører på vej til Yam
+Hatshepsut’s ships sail to Punt|Les navires d’Hatchepsout voguent vers Pount|Los barcos de Hatshepsut navegan a Punt|Hatshepsuts skibe sejler til Punt
+Samian traders reach Tartessos|Des marchands de Samos atteignent Tartessos|Comerciantes de Samos llegan a Tartessos|Købmænd fra Samos når Tartessos
+The voyage around Africa|Le voyage autour de l’Afrique|El viaje alrededor de África|Rejsen rundt om Afrika
+Down the Indus and round Arabia for Darius|Descendre l’Indus et contourner l’Arabie pour Darius|Indo abajo y alrededor de Arabia para Darío|Ned ad Indus og rundt om Arabien for Dareios
+Carthage and the Atlantic coast|Carthage et la côte atlantique|Cartago y la costa atlántica|Karthago og Atlanterhavskysten
+The North Atlantic and the search for Thule|L’Atlantique nord et la quête de Thulé|El Atlántico norte y la búsqueda de Tule|Nordatlanten og jagten på Thule
+From the Indus to the Persian Gulf|De l’Indus au golfe Persique|Del Indo al golfo Pérsico|Fra Indus til Den Persiske Golf
+Down Africa’s Atlantic coast after the fall of Carthage|Le long de l’Afrique atlantique après la chute de Carthage|Por la costa atlántica de África tras la caída de Cartago|Ned langs Afrikas atlantkyst efter Karthagos fald
+An embassy to the Yuezhi|Une ambassade chez les Yuezhi|Una embajada a los yuezhi|Et gesandtskab til yuezhi
+By the monsoon to India, then towards Africa’s west|Avec la mousson vers l’Inde, puis vers l’ouest de l’Afrique|Con el monzón a la India y luego hacia el oeste de África|Med monsunen til Indien, siden mod Afrikas vest
+Caesar crosses to Britain|César passe en Bretagne|César cruza a Britania|Cæsar går over til Britannien
+To Arabia, the land of incense|Vers l’Arabie, pays de l’encens|A Arabia, tierra del incienso|Til Arabien, røgelsens land
+Up the Nile to Napata|En remontant le Nil jusqu’à Napata|Nilo arriba hasta Napata|Op ad Nilen til Napata
+Across the desert to the Garamantes|À travers le désert chez les Garamantes|Por el desierto hasta los garamantes|Gennem ørkenen til garamanterne
+Along the North Sea to the land of the Cimbri|Le long de la mer du Nord jusqu’au pays des Cimbres|Por el mar del Norte hasta la tierra de los cimbros|Langs Nordsøen til kimbrernes land
+A thousand ships and a storm on the North Sea|Mille navires et une tempête en mer du Nord|Mil barcos y una tormenta en el mar del Norte|Tusind skibe og en storm på Nordsøen
+Over the High Atlas|Par-dessus le Haut Atlas|Por encima del Alto Atlas|Over Høje Atlas
+Blown to Sri Lanka|Poussé par le vent jusqu’au Sri Lanka|Arrastrado por el viento hasta Sri Lanka|Blæst til Sri Lanka
+With the monsoon to the pepper coast|Avec la mousson vers la côte du poivre|Con el monzón a la costa de la pimienta|Med monsunen til peberkysten
+To the Baltic for amber|Vers la Baltique pour l’ambre|Al Báltico en busca de ámbar|Til Østersøen efter rav
+In search of the source of the Nile|À la recherche de la source du Nil|En busca de la fuente del Nilo|På jagt efter Nilens kilde
+Across the Sahara to Agisymba|À travers le Sahara jusqu’à Agisymba|Por el Sáhara hasta Agisimba|Gennem Sahara til Agisymba
+A Chinese envoy looks for Rome|Un envoyé chinois cherche Rome|Un enviado chino busca Roma|En kinesisk udsending leder efter Rom
+To the Stone Tower and the land of silk|Vers la Tour de Pierre et le pays de la soie|A la Torre de Piedra y la tierra de la seda|Til Stentårnet og silkens land
+Beyond the Golden Chersonese to Cattigara|Au-delà de la Chersonèse d’Or jusqu’à Cattigara|Más allá del Quersoneso Áureo hasta Catígara|Forbi Den Gyldne Chersones til Kattigara
+Along the eastern Black Sea for Hadrian|Le long de l’est de la mer Noire pour Hadrien|Por el este del mar Negro para Adriano|Langs det østlige Sortehav for Hadrian
+A Roman embassy to the Chinese court|Une ambassade romaine à la cour de Chine|Una embajada romana en la corte china|Et romersk gesandtskab til det kinesiske hof
+Constantius II sends a bishop to Himyar and Aksum|Constance II envoie un évêque à Himyar et à Aksoum|Constancio II envía un obispo a Himyar y Aksum|Constantius 2. sender en biskop til Himyar og Aksum
+A pilgrim’s Sinai itinerary|L’itinéraire d’une pèlerine au Sinaï|El itinerario de una peregrina al Sinaí|En pilgrims rejse til Sinai
+Buddhist texts across Asia|Des textes bouddhiques à travers l’Asie|Textos budistas a través de Asia|Buddhistiske tekster gennem Asien
+Envoys of the empress to Gandhara|Les envoyés de l’impératrice au Gandhara|Enviados de la emperatriz a Gandhara|Kejserindens udsendinge til Gandhara
+Across Central Asia to Nalanda|À travers l’Asie centrale jusqu’à Nalanda|Por Asia Central hasta Nalanda|Gennem Centralasien til Nalanda
+A Chinese monk sails to Nalanda|Un moine chinois navigue vers Nalanda|Un monje chino navega a Nalanda|En kinesisk munk sejler til Nalanda
+A monk from Silla sees the five Indias|Un moine de Silla voit les cinq Indes|Un monje de Silla ve las cinco Indias|En munk fra Silla ser de fem Indier
+A blind monk reaches Japan at the sixth attempt|Un moine aveugle atteint le Japon à la sixième tentative|Un monje ciego llega al Japón al sexto intento|En blind munk når Japan i sjette forsøg
+First raids on Britain and Ireland|Premiers raids sur la Bretagne et l’Irlande|Primeras incursiones en Gran Bretaña e Irlanda|De første togter mod Britannien og Irland
+Four voyages to Iceland|Quatre voyages vers l’Islande|Cuatro viajes a Islandia|Fire rejser til Island
+A Japanese pilgrim keeps a diary of Tang China|Un pèlerin japonais tient un journal de la Chine des Tang|Un peregrino japonés lleva un diario de la China Tang|En japansk pilgrim fører dagbog i Tang-tidens Kina
+From the Garonne to Seville|De la Garonne à Séville|Del Garona a Sevilla|Fra Garonne til Sevilla
+The Great Army in England|La Grande Armée en Angleterre|El Gran Ejército en Inglaterra|Den store hær i England
+Around the North Cape and to Hedeby|Par le cap Nord et jusqu’à Hedeby|Por el cabo Norte y hasta Hedeby|Rundt om Nordkap og til Hedeby
+From Hedeby to Truso|De Hedeby à Truso|De Hedeby a Truso|Fra Hedeby til Truso
+The Volga route to the silver of the Caliphate|La route de la Volga vers l’argent du califat|La ruta del Volga hacia la plata del califato|Volgaruten til kalifatets sølv
+Raid on the Caspian Sea|Raid sur la mer Caspienne|Incursión en el mar Caspio|Togt på Det Kaspiske Hav
+The traveller who wrote a world history|Le voyageur qui écrivit une histoire du monde|El viajero que escribió una historia del mundo|Den rejsende, der skrev en verdenshistorie
+An embassy to Volga Bulgaria|Une ambassade chez les Bulgares de la Volga|Una embajada a la Bulgaria del Volga|Et gesandtskab til volgabulgarerne
+From the Varangians to the Greeks|Des Varègues aux Grecs|De los varegos a los griegos|Fra varægerne til grækerne
+To Greenland|Vers le Groenland|A Groenlandia|Til Grønland
+A lost ship sights America|Un navire égaré aperçoit l’Amérique|Un barco perdido avista América|Et skib på afveje ser Amerika
+Vinland in the sagas|Le Vinland dans les sagas|Vinlandia en las sagas|Vinland i sagaerne
+An attempt to settle Vinland|Une tentative de s’établir au Vinland|Un intento de asentarse en Vinlandia|Et forsøg på at bosætte sig i Vinland
+Svein conquers England|Sven conquiert l’Angleterre|Svend conquista Inglaterra|Svend erobrer England
+Cnut wins the English crown|Knut gagne la couronne d’Angleterre|Canuto gana la corona inglesa|Knud vinder den engelske krone
+From Norway to the emperor’s guard and back|De la Norvège à la garde de l’empereur, et retour|De Noruega a la guardia del emperador y vuelta|Fra Norge til kejserens garde og hjem igen
+Towards Serkland|Vers le Serkland|Hacia Serkland|Mod Særkland
+A Persian poet travels to Cairo and Mecca|Un poète persan voyage au Caire et à La Mecque|Un poeta persa viaja a El Cairo y La Meca|En persisk digter rejser til Kairo og Mekka
+The last great invasion|La dernière grande invasion|La última gran invasión|Den sidste store invasion
+From Navarre to Constantinople and Baghdad|De la Navarre à Constantinople et Bagdad|De Navarra a Constantinopla y Bagdad|Fra Navarra til Konstantinopel og Bagdad
+Pilgrimage from al-Andalus|Pèlerinage depuis al-Andalus|Peregrinación desde al-Ándalus|Pilgrimsrejse fra al-Andalus
+A Daoist master visits Chinggis Khan|Un maître taoïste rend visite à Gengis Khan|Un maestro taoísta visita a Gengis Kan|En daoistisk mester besøger Djengis Khan
+The pope’s envoy to the Great Khan|L’envoyé du pape auprès du Grand Khan|El enviado del papa al Gran Kan|Pavens udsending til storkhanen
+A friar at Möngke’s court in Karakorum|Un frère à la cour de Möngke, à Karakorum|Un fraile en la corte de Möngke, en Karakórum|En munk ved Möngkes hof i Karakorum
+From Venice to the Yuan court|De Venise à la cour des Yuan|De Venecia a la corte Yuan|Fra Venedig til Yuan-hoffet
+A Mongol embassy to Europe|Une ambassade mongole en Europe|Una embajada mongola a Europa|Et mongolsk gesandtskab til Europa
+From China home to Venice|De Chine à Venise, le retour|De China de vuelta a Venecia|Fra Kina hjem til Venedig
+A year in Angkor|Un an à Angkor|Un año en Angkor|Et år i Angkor
+A Franciscan friar in India and China|Un franciscain en Inde et en Chine|Un fraile franciscano en la India y China|En franciskaner i Indien og Kina
+The king of Mali crosses the Sahara to Mecca|Le roi du Mali traverse le Sahara vers La Mecque|El rey de Malí cruza el Sáhara hacia La Meca|Malis konge rejser gennem Sahara til Mekka
+From Tangier to Mecca, the first journey|De Tanger à La Mecque, le premier voyage|De Tánger a La Meca, el primer viaje|Fra Tanger til Mekka, den første rejse
+Through the Golden Horde to India|Par la Horde d’Or jusqu’en Inde|Por la Horda de Oro hasta la India|Gennem Den Gyldne Horde til Indien
+The pope’s horse for the Great Khan|Le cheval du pape pour le Grand Khan|El caballo del papa para el Gran Kan|Pavens hest til storkhanen
+An envoy of Delhi on the way to China|Un envoyé de Delhi en route vers la Chine|Un enviado de Delhi camino de China|En udsending fra Delhi på vej til Kina
+Across the Sahara to Mali|À travers le Sahara jusqu’au Mali|Por el Sáhara hasta Malí|Gennem Sahara til Mali
+A Bavarian squire in Ottoman and Timurid captivity|Un écuyer bavarois captif des Ottomans et des Timourides|Un escudero bávaro, cautivo de otomanos y timúridas|En bayersk væbner i osmannisk og timuridisk fangenskab
+Castile’s embassy to Timur in Samarkand|L’ambassade de Castille auprès de Tamerlan à Samarcande|La embajada de Castilla a Tamerlán en Samarcanda|Castiliens gesandtskab til Timur i Samarkand
+First Ming fleet to India|La première flotte Ming vers l’Inde|La primera flota Ming a la India|Den første Ming-flåde til Indien
+A Venetian merchant between Damascus and Java|Un marchand vénitien entre Damas et Java|Un mercader veneciano entre Damasco y Java|En venetiansk købmand mellem Damaskus og Java
+The last voyage of the Ming fleet|Le dernier voyage de la flotte Ming|El último viaje de la flota Ming|Ming-flådens sidste rejse
+Past Cape Bojador|Au-delà du cap Bojador|Más allá del cabo Bojador|Forbi Kap Bojador
+To the Senegal and the Gambia|Vers le Sénégal et la Gambie|Al Senegal y al Gambia|Til Senegal- og Gambiafloden
+Beyond three seas|Au-delà de trois mers|Más allá de tres mares|Hinsides tre have
+To the mouth of the Congo|À l’embouchure du Congo|A la desembocadura del Congo|Til Congoflodens munding
+Around southern Africa|Autour de l’Afrique australe|Alrededor del sur de África|Rundt om det sydlige Afrika
+In disguise to India and Ethiopia|Déguisé, vers l’Inde et l’Éthiopie|Disfrazado, a la India y Etiopía|I forklædning til Indien og Etiopien
+Shipwrecked into Ming China|Naufragé dans la Chine des Ming|Náufrago en la China Ming|Skibbruden i Ming-tidens Kina
+First Atlantic voyage · Santa María, Niña, Pinta|Premier voyage atlantique · Santa María, Niña, Pinta|Primer viaje atlántico · Santa María, Niña, Pinta|Første atlantrejse · Santa María, Niña, Pinta
+Second voyage · The colony on Hispaniola|Deuxième voyage · La colonie d’Hispaniola|Segundo viaje · La colonia de La Española|Anden rejse · Kolonien på Hispaniola
+Atlantic to the Malabar coast|De l’Atlantique à la côte de Malabar|Del Atlántico a la costa de Malabar|Fra Atlanterhavet til Malabarkysten
+Matthew · North Atlantic crossing|Matthew · Traversée de l’Atlantique nord|Matthew · Travesía del Atlántico norte|Matthew · Over Nordatlanten
+Third voyage · Trinidad and the Orinoco|Troisième voyage · Trinité et l’Orénoque|Tercer viaje · Trinidad y el Orinoco|Tredje rejse · Trinidad og Orinoco
+South America under the Spanish flag|L’Amérique du Sud sous pavillon espagnol|Sudamérica bajo bandera española|Sydamerika under spansk flag
+To the mouth of the Amazon|À l’embouchure de l’Amazone|A la desembocadura del Amazonas|Til Amazonflodens munding
+Brazil and the Indian Ocean|Le Brésil et l’océan Indien|Brasil y el océano Índico|Brasilien og Det Indiske Ocean
+First along the coast of Colombia|Les premiers le long de la côte colombienne|Los primeros por la costa de Colombia|De første langs Colombias kyst
+Two brothers lost off Newfoundland|Deux frères disparus au large de Terre-Neuve|Dos hermanos perdidos frente a Terranova|To brødre forsvundet ud for Newfoundland
+Portuguese survey of Brazil|Relevé portugais du Brésil|Reconocimiento portugués de Brasil|Portugisisk opmåling af Brasilien
+Fourth voyage · Central America|Quatrième voyage · L’Amérique centrale|Cuarto viaje · América Central|Fjerde rejse · Mellemamerika
+To Mecca in disguise and on to the Spice Islands|Déguisé à La Mecque, puis aux îles aux Épices|Disfrazado a La Meca y luego a las islas de las Especias|I forklædning til Mekka og videre til Krydderiøerne
+From Fez to Timbuktu and Rome|De Fès à Tombouctou et Rome|De Fez a Tombuctú y Roma|Fra Fez til Timbuktu og Rom
+The first Portuguese in the Spice Islands|Les premiers Portugais aux îles aux Épices|Los primeros portugueses en las islas de las Especias|De første portugisere på Krydderiøerne
+Florida and the Gulf Stream|La Floride et le Gulf Stream|Florida y la corriente del Golfo|Florida og Golfstrømmen
+Crossing the Isthmus of Panama|La traversée de l’isthme de Panama|El cruce del istmo de Panamá|Over Panamatangen
+Malacca to Ming China|De Malacca à la Chine des Ming|De Malaca a la China Ming|Fra Malakka til Ming-tidens Kina
+Into the Río de la Plata|Dans le Río de la Plata|En el Río de la Plata|Ind i Río de la Plata
+The coast of Mexico before Cortés|La côte du Mexique avant Cortés|La costa de México antes de Cortés|Mexicos kyst før Cortés
+First circumnavigation · Victoria|Premier tour du monde · Victoria|Primera vuelta al mundo · Victoria|Første jordomsejling · Victoria
+From the Gulf coast to Tenochtitlan|De la côte du Golfe à Tenochtitlan|De la costa del Golfo a Tenochtitlan|Fra Golfkysten til Tenochtitlan
+La Dauphine · Atlantic seaboard|La Dauphine · La façade atlantique|La Dauphine · La costa atlántica|La Dauphine · Atlanterhavskysten
+Overland to Honduras|Par voie de terre au Honduras|Por tierra a Honduras|Over land til Honduras
+First voyage south from Panama|Premier voyage au sud depuis Panama|Primer viaje al sur desde Panamá|Første rejse sydpå fra Panama
+The founding of Santa Marta|La fondation de Santa Marta|La fundación de Santa Marta|Grundlæggelsen af Santa Marta
+Second voyage to the edge of the Inca Empire|Deuxième voyage aux confins de l’Empire inca|Segundo viaje al borde del Imperio inca|Anden rejse til randen af Inkariget
+Survivors of the Narváez expedition|Les survivants de l’expédition de Narváez|Los supervivientes de la expedición de Narváez|De overlevende fra Narváez’ ekspedition
+From Panama to Cusco|De Panama à Cuzco|De Panamá al Cuzco|Fra Panama til Cusco
+Cartagena and the gold of the Sinú|Carthagène et l’or du Sinú|Cartagena y el oro del Sinú|Cartagena og guldet fra Sinú
+From Peru to the Muisca|Du Pérou aux Muiscas|Del Perú a los muiscas|Fra Peru til muiscaerne
+First voyage · Gulf of St Lawrence|Premier voyage · Le golfe du Saint-Laurent|Primer viaje · El golfo de San Lorenzo|Første rejse · Saint Lawrence-bugten
+Second voyage · St Lawrence River|Deuxième voyage · Le fleuve Saint-Laurent|Segundo viaje · El río San Lorenzo|Anden rejse · Saint Lawrence-floden
+A colony in Baja California|Une colonie en Basse-Californie|Una colonia en Baja California|En koloni i Baja California
+Over the frozen Andes to Chile|Par les Andes gelées jusqu’au Chili|Por los Andes helados a Chile|Over de frosne Andesbjerge til Chile
+Up the Magdalena to the Muisca|En remontant le Magdalena jusqu’aux Muiscas|Magdalena arriba hasta los muiscas|Op ad Magdalena til muiscaerne
+From Venezuela over the Andes to the Muisca|Du Venezuela par les Andes jusqu’aux Muiscas|De Venezuela por los Andes a los muiscas|Fra Venezuela over Andes til muiscaerne
+Soldier, trader and storyteller in Asia|Soldat, marchand et conteur en Asie|Soldado, mercader y narrador en Asia|Soldat, købmand og fortæller i Asien
+Across the American Southeast|À travers le sud-est de l’Amérique du Nord|Por el sudeste de Norteamérica|Gennem det sydøstlige Nordamerika
+Down the Cauca to Antioquia|En descendant le Cauca jusqu’à Antioquia|Cauca abajo hasta Antioquia|Ned ad Cauca til Antioquia
+Cíbola to Quivira|De Cíbola à Quivira|De Cíbola a Quivira|Fra Cíbola til Quivira
+Through the Atacama to Santiago|Par l’Atacama jusqu’à Santiago|Por el Atacama a Santiago|Gennem Atacama til Santiago
+On foot to Asunción past the Iguazú Falls|À pied vers Asunción, par les chutes d’Iguazú|A pie a Asunción por las cataratas del Iguazú|Til fods til Asunción forbi Iguazúfaldene
+From the Andes down the Amazon|Des Andes à l’Amazone|De los Andes al Amazonas|Fra Andes ned ad Amazonfloden
+In search of El Dorado in the forests|À la recherche de l’Eldorado dans les forêts|En busca de El Dorado en las selvas|På jagt efter El Dorado i skovene
+A Basque Jesuit from India to Japan|Un jésuite basque de l’Inde au Japon|Un jesuita vasco de la India al Japón|En baskisk jesuit fra Indien til Japan
+California coast · San Salvador|La côte californienne · San Salvador|La costa de California · San Salvador|Californiens kyst · San Salvador
+A Hessian gunner among the Tupinambá|Un arquebusier hessois chez les Tupinambas|Un artillero de Hesse entre los tupinambás|En hessisk bøsseskytte blandt tupinambáerne
+The first English search for the Northeast Passage|La première quête anglaise du passage du Nord-Est|La primera búsqueda inglesa del paso del Nordeste|Den første engelske søgen efter Nordøstpassagen
+An Ottoman admiral walks home from India|Un amiral ottoman rentre de l’Inde à pied|Un almirante otomano vuelve a pie de la India|En osmannisk admiral går hjem fra Indien
+An English merchant at Bukhara|Un marchand anglais à Boukhara|Un mercader inglés en Bujará|En engelsk købmand i Bukhara
+Mutiny on the Amazon|Mutinerie sur l’Amazone|Motín en el Amazonas|Mytteri på Amazonfloden
+To the Philippines and back|Vers les Philippines, et retour|A las Filipinas y vuelta|Til Filippinerne og tilbage
+First Pacific expedition · Solomon Islands|Première expédition du Pacifique · Les îles Salomon|Primera expedición al Pacífico · Las islas Salomón|Første stillehavsekspedition · Salomonøerne
+Quesada’s last search for El Dorado|La dernière quête de l’Eldorado par Quesada|La última búsqueda de El Dorado de Quesada|Quesadas sidste jagt på El Dorado
+An Augsburg doctor looks for the plants of the Orient|Un médecin d’Augsbourg cherche les plantes de l’Orient|Un médico de Augsburgo busca las plantas de Oriente|En læge fra Augsburg leder efter Orientens planter
+Gabriel · Northwest Passage|Gabriel · Le passage du Nord-Ouest|Gabriel · El paso del Noroeste|Gabriel · Nordvestpassagen
+Golden Hind around the world|Le Golden Hind autour du monde|El Golden Hind alrededor del mundo|Golden Hind jorden rundt
+Cossacks over the Urals to Siberia|Des cosaques par-delà l’Oural en Sibérie|Cosacos más allá de los Urales, a Siberia|Kosakker over Ural til Sibirien
+Four Japanese boys see the pope|Quatre garçons japonais voient le pape|Cuatro muchachos japoneses ven al papa|Fire japanske drenge ser paven
+A London merchant in Mughal India and Burma|Un marchand de Londres dans l’Inde moghole et en Birmanie|Un mercader londinense en la India mogol y Birmania|En købmand fra London i mogulernes Indien og Burma
+Three voyages for the Northwest Passage|Trois voyages vers le passage du Nord-Ouest|Tres viajes en busca del paso del Noroeste|Tre rejser efter Nordvestpassagen
+The third ship round the world|Le troisième navire autour du monde|El tercer barco que dio la vuelta al mundo|Det tredje skib jorden rundt
+A Jesuit at the source of the Blue Nile|Un jésuite à la source du Nil Bleu|Un jesuita en la fuente del Nilo Azul|En jesuit ved Den Blå Nils kilde
+Across the Pacific to Manila|À travers le Pacifique jusqu’à Manille|Por el Pacífico hasta Manila|Over Stillehavet til Manila
+The first Dutch fleet to Java|La première flotte hollandaise vers Java|La primera flota holandesa a Java|Den første hollandske flåde til Java
+Up the Orinoco for El Dorado|En remontant l’Orénoque pour l’Eldorado|Orinoco arriba en busca de El Dorado|Op ad Orinoco efter El Dorado
+The Northeast Passage|Le passage du Nord-Est|El paso del Nordeste|Nordøstpassagen
+The first Dutch voyage around the world|Le premier voyage hollandais autour du monde|El primer viaje holandés alrededor del mundo|Den første hollandske jordomsejling
+New Mexico and the plains of Kansas|Le Nouveau-Mexique et les plaines du Kansas|Nuevo México y las llanuras de Kansas|New Mexico og Kansas’ sletter
+By caravan from India to find Cathay|En caravane depuis l’Inde pour trouver le Cathay|En caravana desde la India en busca de Catay|Med karavane fra Indien for at finde Cathay
+From a Basque convent to the wars of Chile|D’un couvent basque aux guerres du Chili|De un convento vasco a las guerras de Chile|Fra et baskisk kloster til Chiles krige
+Espiritu Santo and the Torres Strait|Espiritu Santo et le détroit de Torrès|Espíritu Santo y el estrecho de Torres|Espiritu Santo og Torresstrædet
+The first Europeans to see Australia|Les premiers Européens à voir l’Australie|Los primeros europeos que vieron Australia|De første europæere, der så Australien
+The Halve Maen on the Hudson|Le Halve Maen sur l’Hudson|El Halve Maen en el Hudson|Halve Maen på Hudsonfloden
+Discovery and the Northwest Passage|Le Discovery et le passage du Nord-Ouest|El Discovery y el paso del Noroeste|Discovery og Nordvestpassagen
+An English wit walks to India|Un bel esprit anglais va à pied en Inde|Un ingenioso inglés va a pie a la India|En engelsk vittighedsmager går til Indien
+A samurai travels to Mexico and Rome|Un samouraï voyage au Mexique et à Rome|Un samurái viaja a México y Roma|En samurai rejser til Mexico og Rom
+A Roman pilgrim in Persia and India|Un pèlerin romain en Perse et en Inde|Un peregrino romano en Persia y la India|En romersk pilgrim i Persien og Indien
+Around Cape Horn|Autour du cap Horn|Alrededor del cabo de Hornos|Rundt om Kap Horn
+To Lake Huron and a winter with the Wendat|Au lac Huron, et un hiver chez les Wendats|Al lago Hurón y un invierno con los wendat|Til Huronsøen og en vinter hos wendat
+Eendracht in the Indian Ocean|L’Eendracht dans l’océan Indien|El Eendracht en el océano Índico|Eendracht i Det Indiske Ocean
+Discovery · Around Baffin Bay|Discovery · Autour de la baie de Baffin|Discovery · Alrededor de la bahía de Baffin|Discovery · Rundt i Baffinbugten
+The winter on the Churchill River|L’hivernage sur la rivière Churchill|El invierno en el río Churchill|Vinteren ved Churchillfloden
+Over the Himalaya into Tibet|Par-dessus l’Himalaya jusqu’au Tibet|Por encima del Himalaya al Tíbet|Over Himalaya ind i Tibet
+The wreck of the Batavia|Le naufrage du Batavia|El naufragio del Batavia|Batavias forlis
+Holstein’s embassy to the shah of Persia|L’ambassade du Holstein auprès du chah de Perse|La embajada de Holstein al sah de Persia|Holstens gesandtskab til Persiens shah
+The last great journey of a Chinese wanderer|Le dernier grand voyage d’un marcheur chinois|El último gran viaje de un caminante chino|En kinesisk vandrers sidste store rejse
+Up the Amazon to Quito|En remontant l’Amazone jusqu’à Quito|Amazonas arriba hasta Quito|Op ad Amazonfloden til Quito
+The first Russians on the Pacific|Les premiers Russes au bord du Pacifique|Los primeros rusos en el Pacífico|De første russere ved Stillehavet
+Heemskerck and Zeehaen|Heemskerck et Zeehaen|Heemskerck y Zeehaen|Heemskerck og Zeehaen
+The first Russians on the Amur|Les premiers Russes sur l’Amour|Los primeros rusos en el Amur|De første russere på Amur
+North of Japan for gold and silver|Au nord du Japon pour l’or et l’argent|Al norte del Japón por oro y plata|Nord for Japan efter guld og sølv
+Limmen, Zeemeeuw and Bracq · Northern Australia|Limmen, Zeemeeuw et Bracq · Le nord de l’Australie|Limmen, Zeemeeuw y Bracq · El norte de Australia|Limmen, Zeemeeuw og Bracq · Det nordlige Australien
+From São Paulo to the Amazon|De São Paulo à l’Amazone|De São Paulo al Amazonas|Fra São Paulo til Amazonfloden
+From the Kolyma to the Anadyr|De la Kolyma à l’Anadyr|Del Kolimá al Anádir|Fra Kolyma til Anadyr
+Overland from Beijing by Lhasa to Rome|Par voie de terre de Pékin à Rome, par Lhassa|Por tierra de Pekín a Roma pasando por Lhasa|Over land fra Beijing over Lhasa til Rom
+An Ottoman traveller to Mecca and up the Nile|Un voyageur ottoman à La Mecque et sur le Nil|Un viajero otomano a La Meca y Nilo arriba|En osmannisk rejsende til Mekka og op ad Nilen
+By canoe down the Mississippi|En canoë sur le Mississippi|En canoa por el Misisipi|I kano ned ad Mississippi
+A Moldavian scholar as the tsar’s envoy to China|Un savant moldave, envoyé du tsar en Chine|Un erudito moldavo, enviado del zar a China|En moldavisk lærd som zarens udsending til Kina
+A buccaneer sails around the world|Un boucanier fait le tour du monde|Un bucanero da la vuelta al mundo|En buccaneer sejler jorden rundt
+Down the Mississippi to the Gulf of Mexico|Du Mississippi au golfe du Mexique|Misisipi abajo hasta el golfo de México|Ned ad Mississippi til Den Mexicanske Golf
+A Westphalian doctor on the way to Japan|Un médecin westphalien en route vers le Japon|Un médico de Westfalia camino del Japón|En westfalsk læge på vej til Japan
+Black swans on the west coast of Australia|Des cygnes noirs sur la côte ouest de l’Australie|Cisnes negros en la costa oeste de Australia|Sorte svaner på Australiens vestkyst
+The conquest of Kamchatka|La conquête du Kamtchatka|La conquista de Kamchatka|Erobringen af Kamtjatka
+Insects and plants in Suriname|Insectes et plantes au Suriname|Insectos y plantas en Surinam|Insekter og planter i Surinam
+An Italian Jesuit in Lhasa|Un jésuite italien à Lhassa|Un jesuita italiano en Lhasa|En italiensk jesuit i Lhasa
+To Easter Island|Vers l’île de Pâques|A la isla de Pascua|Til Påskeøen
+Bering’s first voyage into the strait|Le premier voyage de Béring dans le détroit|El primer viaje de Bering al estrecho|Berings første rejse ind i strædet
+Canoes to the Western Sea|En canoë vers la mer de l’Ouest|En canoa hacia el mar del Oeste|Kanoer mod Vesthavet
+A Swedish student discovers Lapland’s nature|Un étudiant suédois découvre la nature de Laponie|Un estudiante sueco descubre la naturaleza de Laponia|En svensk student opdager Laplands natur
+Measuring the Earth at the equator|La Terre mesurée à l’équateur|La medición de la Tierra en el ecuador|Jorden måles ved ækvator
+A war fleet lost, a treasure ship won|Une flotte perdue, un galion au trésor gagné|Una flota perdida, un galeón del tesoro ganado|En krigsflåde tabt, et skatteskib vundet
+St Peter in the North Pacific|Le Saint-Pierre dans le Pacifique nord|El San Pedro en el Pacífico norte|Sankt Peter i det nordlige Stillehav
+By sledge to the northern tip of Asia|En traîneau jusqu’à la pointe nord de l’Asie|En trineo al extremo norte de Asia|Med slæde til Asiens nordspids
+Denmark’s expedition to Arabia|L’expédition danoise en Arabie|La expedición danesa a Arabia|Den danske ekspedition til Arabien
+Journey to Russia|Voyage en Russie|Viaje a Rusia|Rejsen til Rusland
+The Dolphin at Tahiti|Le Dolphin à Tahiti|El Dolphin en Tahití|Dolphin ved Tahiti
+Botany aboard Étoile|Botanique à bord de l’Étoile|Botánica a bordo del Étoile|Botanik om bord på Étoile
+A Polynesian navigator aboard Endeavour|Un navigateur polynésien à bord de l’Endeavour|Un navegante polinesio a bordo del Endeavour|En polynesisk navigatør om bord på Endeavour
+An Amazon crossing to reunite a family|La traversée de l’Amazonie pour réunir une famille|El cruce de la Amazonia para reunir a una familia|Gennem Amazonas for at samle en familie
+To the Blue Nile headwaters|Aux sources du Nil Bleu|A las fuentes del Nilo Azul|Til Den Blå Nils udspring
+Overland to San Francisco Bay|Par voie de terre à la baie de San Francisco|Por tierra a la bahía de San Francisco|Over land til San Franciscobugten
+With the Dene to the Arctic Ocean|Avec les Dénés jusqu’à l’océan Arctique|Con los dene hasta el océano Ártico|Med dene-folket til Det Arktiske Ocean
+Escape from Kamchatka|L’évasion du Kamtchatka|La fuga de Kamchatka|Flugten fra Kamtjatka
+A pupil of Linnaeus at the Cape and in Japan|Un élève de Linné au Cap et au Japon|Un discípulo de Linneo en El Cabo y el Japón|En elev af Linné ved Kap og i Japan
+Second voyage · Resolution & Adventure|Deuxième voyage · Resolution et Adventure|Segundo viaje · Resolution y Adventure|Anden rejse · Resolution og Adventure
+With settlers to San Francisco|Avec des colons vers San Francisco|Con colonos a San Francisco|Med nybyggere til San Francisco
+Third voyage · Resolution & Discovery|Troisième voyage · Resolution et Discovery|Tercer viaje · Resolution y Discovery|Tredje rejse · Resolution og Discovery
+From Santa Fe through the land of the Utes|De Santa Fe à travers le pays des Utes|De Santa Fe por la tierra de los utes|Fra Santa Fe gennem utefolkets land
+A Japanese castaway meets Catherine the Great|Un naufragé japonais rencontre Catherine la Grande|Un náufrago japonés conoce a Catalina la Grande|En skibbruden japaner møder Katarina den Store
+Boussole and Astrolabe · Pacific survey|La Boussole et l’Astrolabe · Relevé du Pacifique|Boussole y Astrolabe · Exploración del Pacífico|Boussole og Astrolabe · Opmåling af Stillehavet
+HMS Bounty I · Breadfruit and mutiny|HMS Bounty I · Arbre à pain et mutinerie|HMS Bounty I · Árbol del pan y motín|HMS Bounty I · Brødfrugt og mytteri
+First research journey to the Rhine|Premier voyage d’étude au Rhin|Primer viaje de estudio al Rin|Første forskningsrejse til Rhinen
+HMS Bounty II · Open boat to Timor|HMS Bounty II · En chaloupe jusqu’à Timor|HMS Bounty II · En bote abierto a Timor|HMS Bounty II · I åben båd til Timor
+HMS Bounty III · Passage to Pitcairn|HMS Bounty III · Vers Pitcairn|HMS Bounty III · Rumbo a Pitcairn|HMS Bounty III · Rejsen til Pitcairn
+Science around the Spanish Empire|La science à travers l’Empire espagnol|La ciencia por el Imperio español|Videnskab rundt i det spanske imperium
+Down the great river to the Arctic|Le grand fleuve jusqu’à l’Arctique|Por el gran río hasta el Ártico|Ned ad den store flod til Arktis
+The Lower Rhine and western Europe|Le Bas-Rhin et l’Europe de l’Ouest|El Bajo Rin y Europa occidental|Nedre Rhin og Vesteuropa
+The search for La Pérouse|À la recherche de La Pérouse|En busca de La Pérouse|Eftersøgningen af La Pérouse
+Charting North America’s Pacific coast|Les cartes de la côte pacifique nord-américaine|La cartografía de la costa pacífica de Norteamérica|Kortlægningen af Nordamerikas stillehavskyst
+Crossing to the Pacific|La traversée jusqu’au Pacifique|La travesía hasta el Pacífico|Tværs over landet til Stillehavet
+First journey to the Niger|Premier voyage au Niger|Primer viaje al Níger|Første rejse til Niger
+Northern Italy and the Alps|L’Italie du Nord et les Alpes|El norte de Italia y los Alpes|Norditalien og Alperne
+From Jena to Spain, in search of a ship|D’Iéna à l’Espagne, en quête d’un navire|De Jena a España en busca de un barco|Fra Jena til Spanien på jagt efter et skib
+The Americas, from the Orinoco to Washington|Les Amériques, de l’Orénoque à Washington|Las Américas, del Orinoco a Washington|Amerika, fra Orinoco til Washington
+France explores the coasts of Australia|La France explore les côtes de l’Australie|Francia explora las costas de Australia|Frankrig udforsker Australiens kyster
+Investigator · around Australia|Investigator · Autour de l’Australie|Investigator · Alrededor de Australia|Investigator · Rundt om Australien
+Two enslaved Angolans cross Africa and return|Deux esclaves angolais traversent l’Afrique et reviennent|Dos esclavos angoleños cruzan África y regresan|To slavegjorte angolanere krydser Afrika og vender tilbage
+Children carry the smallpox vaccine around the world|Des enfants portent le vaccin contre la variole autour du monde|Unos niños llevan la vacuna de la viruela alrededor del mundo|Børn bærer koppevaccinen jorden rundt
+The first Russian voyage around the world|Le premier tour du monde russe|El primer viaje ruso alrededor del mundo|Den første russiske jordomsejling
+Italy and the eruption of Vesuvius|L’Italie et l’éruption du Vésuve|Italia y la erupción del Vesubio|Italien og Vesuvs udbrud
+Corps of Discovery to the Pacific|Le Corps of Discovery jusqu’au Pacifique|El Corps of Discovery hasta el Pacífico|Corps of Discovery til Stillehavet
+To the Rocky Mountains and into Spanish hands|Vers les Rocheuses, puis aux mains des Espagnols|A las Rocosas y a manos de los españoles|Til Rocky Mountains og i spanske hænder
+The mapmaker of the Columbia River|Le cartographe du Columbia|El cartógrafo del río Columbia|Columbiaflodens korttegner
+Down the river that is not the Columbia|Sur le fleuve qui n’est pas le Columbia|Por el río que no es el Columbia|Ned ad floden, der ikke er Columbia
+Sakhalin is an island|Sakhaline est une île|Sajalín es una isla|Sakhalin er en ø
+The Swiss who found Petra|Le Suisse qui trouva Pétra|El suizo que encontró Petra|Schweizeren, der fandt Petra
+An English lady rides into Palmyra|Une lady anglaise entre à cheval à Palmyre|Una dama inglesa entra a caballo en Palmira|En engelsk lady rider ind i Palmyra
+With a poet to the Pacific and the Bering Strait|Avec un poète dans le Pacifique et le détroit de Béring|Con un poeta al Pacífico y al estrecho de Bering|Med en digter til Stillehavet og Beringstrædet
+Two Bavarians in the forests of Brazil|Deux Bavarois dans les forêts du Brésil|Dos bávaros en las selvas de Brasil|To bayrere i Brasiliens skove
+Hecla and Griper · Halfway through the Northwest Passage|Hecla et Griper · À mi-chemin du passage du Nord-Ouest|Hecla y Griper · A mitad del paso del Noroeste|Hecla og Griper · Halvvejs gennem Nordvestpassagen
+Vostok and Mirny · First sight of the Antarctic ice shelf|Vostok et Mirny · Première vue de la banquise antarctique|Vostok y Mirny · Primera vista de la plataforma de hielo antártica|Vostok og Mirnyj · Første syn af Antarktis’ isshelf
+A Hungarian walks to the Himalaya for words|Un Hongrois marche vers l’Himalaya pour des mots|Un húngaro va a pie al Himalaya por las palabras|En ungarer går til Himalaya for ord
+Coppermine expedition · The man who ate his boots|Expédition du Coppermine · L’homme qui mangea ses bottes|Expedición del Coppermine · El hombre que se comió sus botas|Coppermine-ekspeditionen · Manden, der spiste sine støvler
+Verona and three ascents of Vesuvius|Vérone et trois ascensions du Vésuve|Verona y tres ascensiones al Vesubio|Verona og tre bestigninger af Vesuv
+Jane and Beaufoy · Into the Weddell Sea|Jane et Beaufoy · Dans la mer de Weddell|Jane y Beaufoy · En el mar de Weddell|Jane og Beaufoy · Ind i Weddellhavet
+Across the Sahara to Lake Chad and Sokoto|À travers le Sahara jusqu’au lac Tchad et à Sokoto|Por el Sáhara al lago Chad y Sokoto|Gennem Sahara til Tchadsøen og Sokoto
+The first European in Timbuktu by the desert road|Le premier Européen à Tombouctou par la route du désert|El primer europeo en Tombuctú por la ruta del desierto|Den første europæer i Timbuktu ad ørkenvejen
+Across the desert to California and back|Par le désert en Californie, et retour|Por el desierto a California y vuelta|Gennem ørkenen til Californien og tilbage
+Sledge boats towards the North Pole|Des bateaux-traîneaux vers le pôle Nord|Botes trineo hacia el Polo Norte|Slædebåde mod Nordpolen
+A baker’s son reaches Timbuktu and returns|Un fils de boulanger atteint Tombouctou et en revient|El hijo de un panadero llega a Tombuctú y regresa|En bagersøn når Timbuktu og kommer hjem
+Russia, from the Urals to the Altai and the Caspian Sea|La Russie, de l’Oural à l’Altaï et à la mer Caspienne|Rusia, de los Urales al Altái y el mar Caspio|Rusland, fra Ural til Altaj og Det Kaspiske Hav
+Victory · Four winters on Boothia|Victory · Quatre hivers à Boothia|Victory · Cuatro inviernos en Boothia|Victory · Fire vintre på Boothia
+Down the Murray in a whaleboat|Sur le Murray en baleinière|Murray abajo en una ballenera|Ned ad Murray i en hvalbåd
+Tula and Lively · Around Antarctica for seals|Tula et Lively · Autour de l’Antarctique pour les phoques|Tula y Lively · Alrededor de la Antártida por las focas|Tula og Lively · Rundt om Antarktis efter sæler
+Two brothers find the mouth of the Niger|Deux frères trouvent l’embouchure du Niger|Dos hermanos hallan la desembocadura del Níger|To brødre finder Nigers munding
+HMS Beagle · natural history and survey|HMS Beagle · Histoire naturelle et relevés|HMS Beagle · Historia natural y cartografía|HMS Beagle · Naturhistorie og opmåling
+Astrolabe and Zélée · Adélie Land|Astrolabe et Zélée · La terre Adélie|Astrolabe y Zélée · Tierra Adelia|Astrolabe og Zélée · Adélieland
+United States Exploring Expedition|L’expédition d’exploration des États-Unis|La expedición exploradora de los Estados Unidos|USA’s opdagelsesekspedition
+Erebus and Terror · The Ross Sea|Erebus et Terror · La mer de Ross|Erebus y Terror · El mar de Ross|Erebus og Terror · Rosshavet
+Two travellers show the world the Maya cities|Deux voyageurs montrent au monde les cités mayas|Dos viajeros muestran al mundo las ciudades mayas|To rejsende viser verden mayabyerne
+Along the Great Australian Bight|Le long de la Grande Baie australienne|Por la Gran Bahía Australiana|Langs Den Store Australske Bugt
+A castaway discovers America|Un naufragé découvre l’Amérique|Un náufrago descubre América|En skibbruden opdager Amerika
+From Queensland to the north coast of Australia|Du Queensland à la côte nord de l’Australie|De Queensland a la costa norte de Australia|Fra Queensland til Australiens nordkyst
+Two priests in lama robes go to Lhasa|Deux prêtres en robe de lama vont à Lhassa|Dos sacerdotes con hábito de lama van a Lhasa|To præster i lamadragt går til Lhasa
+Northwest Passage · HMS Erebus & HMS Terror|Passage du Nord-Ouest · HMS Erebus et HMS Terror|Paso del Noroeste · HMS Erebus y HMS Terror|Nordvestpassagen · HMS Erebus og HMS Terror
+A Finn among the Bedouin of Arabia|Un Finlandais chez les Bédouins d’Arabie|Un finlandés entre los beduinos de Arabia|En finne blandt Arabiens beduiner
+First journey around the world|Premier voyage autour du monde|Primer viaje alrededor del mundo|Første rejse jorden rundt
+An Inuit migration to Greenland|Une migration inuite vers le Groenland|Una migración inuit a Groenlandia|En inuitvandring til Grønland
+Investigator · First to cross the Northwest Passage|Investigator · Les premiers à franchir le passage du Nord-Ouest|Investigator · Los primeros en cruzar el paso del Noroeste|Investigator · De første gennem Nordvestpassagen
+Five years between Tripoli and Timbuktu|Cinq ans entre Tripoli et Tombouctou|Cinco años entre Trípoli y Tombuctú|Fem år mellem Tripoli og Timbuktu
+A Viennese woman’s second journey around the world|Le deuxième tour du monde d’une Viennoise|La segunda vuelta al mundo de una vienesa|En wienerindes anden rejse jorden rundt
+Linyanti, Luanda and the Zambezi|Linyanti, Luanda et le Zambèze|Linyanti, Luanda y el Zambeze|Linyanti, Luanda og Zambezi
+News of Franklin · Northwest Passage|Nouvelles de Franklin · Le passage du Nord-Ouest|Noticias de Franklin · El paso del Noroeste|Nyt om Franklin · Nordvestpassagen
+In disguise to Medina and Mecca|Déguisé à Médine et à La Mecque|Disfrazado a Medina y La Meca|I forklædning til Medina og Mekka
+Natural history in the Malay Archipelago|Histoire naturelle dans l’archipel malais|Historia natural en el archipiélago malayo|Naturhistorie i Det Malajiske Arkipelag
+To the great lakes of East Africa|Vers les grands lacs d’Afrique orientale|A los grandes lagos de África oriental|Til Østafrikas store søer
+Austria sails around the world|L’Autriche fait le tour du monde|Austria navega alrededor del mundo|Østrig sejler jorden rundt
+The Fox finds out what happened to Franklin|Le Fox découvre le sort de Franklin|El Fox averigua la suerte de Franklin|Fox finder ud af, hvad der skete med Franklin
+Siam, Angkor and Luang Prabang|Siam, Angkor et Luang Prabang|Siam, Angkor y Luang Prabang|Siam, Angkor og Luang Prabang
+Australian interior and Cooper Creek|L’intérieur de l’Australie et Cooper Creek|El interior de Australia y Cooper Creek|Australiens indre og Cooper Creek
+To the outflow of the Nile|Là où le Nil sort du lac|Hasta donde el Nilo sale del lago|Til Nilens udløb af søen
+Across Australia from south to north|À travers l’Australie du sud au nord|Por Australia de sur a norte|Gennem Australien fra syd til nord
+A couple finds Lake Albert|Un couple trouve le lac Albert|Una pareja encuentra el lago Alberto|Et ægtepar finder Albertsøen
+A rich Dutch traveller on the White Nile|Une riche voyageuse hollandaise sur le Nil Blanc|Una rica viajera holandesa en el Nilo Blanco|En rig hollandsk rejsende på Den Hvide Nil
+A Hungarian linguist dressed as a dervish|Un linguiste hongrois déguisé en derviche|Un lingüista húngaro vestido de derviche|En ungarsk sprogforsker klædt som dervish
+Surveying a route to Lhasa|Le relevé d’une route vers Lhassa|La medición de una ruta a Lhasa|Opmåling af en vej til Lhasa
+From the Mediterranean to the Gulf of Guinea|De la Méditerranée au golfe de Guinée|Del Mediterráneo al golfo de Guinea|Fra Middelhavet til Guineabugten
+France’s expedition up the Mekong|L’expédition française sur le Mékong|La expedición francesa por el Mekong|Frankrigs ekspedition op ad Mekong
+The last journey, in search of the Nile’s source|Le dernier voyage, en quête de la source du Nil|El último viaje, en busca de la fuente del Nilo|Den sidste rejse, på jagt efter Nilens kilde
+A botanist in the heart of Africa|Un botaniste au cœur de l’Afrique|Un botánico en el corazón de África|En botaniker i Afrikas hjerte
+A German doctor in the heart of the Sahara|Un médecin allemand au cœur du Sahara|Un médico alemán en el corazón del Sáhara|En tysk læge i Saharas hjerte
+First through the Grand Canyon by boat|Les premiers à descendre le Grand Canyon en bateau|Los primeros por el Gran Cañón en barca|De første gennem Grand Canyon i båd
+A Russian officer in Mongolia and northern Tibet|Un officier russe en Mongolie et au Tibet du Nord|Un oficial ruso en Mongolia y el norte del Tíbet|En russisk officer i Mongoliet og det nordlige Tibet
+Dr Livingstone, I presume?|Docteur Livingstone, je présume ?|¿El doctor Livingstone, supongo?|Dr. Livingstone, formoder jeg?
+Tegetthoff · Discovery of Franz Josef Land|Tegetthoff · Découverte de la terre François-Joseph|Tegetthoff · Descubrimiento de la Tierra de Francisco José|Tegetthoff · Opdagelsen af Franz Josefs Land
+The birth of deep-sea research|La naissance de l’exploration des grands fonds|El nacimiento de la investigación abisal|Dybhavsforskningens fødsel
+Across equatorial Africa from coast to coast|D’une côte à l’autre de l’Afrique équatoriale|Por África ecuatorial de costa a costa|Gennem ækvatorial-Afrika fra kyst til kyst
+Down the Congo at a terrible price|La descente du Congo à un prix terrible|Congo abajo a un precio terrible|Ned ad Congo til en frygtelig pris
+Alert and Discovery · British Arctic Expedition|Alert et Discovery · L’expédition arctique britannique|Alert y Discovery · La expedición ártica británica|Alert og Discovery · Den britiske arktiske ekspedition
+Up the Ogooué without conquest|En remontant l’Ogooué sans conquête|Ogooué arriba sin conquista|Op ad Ogooué uden erobring
+Twice across Australia with camels|Deux fois à travers l’Australie avec des chameaux|Dos veces por Australia con camellos|To gange gennem Australien med kameler
+From Angola to Durban|De l’Angola à Durban|De Angola a Durban|Fra Angola til Durban
+Northern Japan and Hokkaidō|Le nord du Japon et Hokkaidō|El norte del Japón y Hokkaidō|Det nordlige Japan og Hokkaidō
+Vega · First through the Northeast Passage|Vega · La première à franchir le passage du Nord-Est|Vega · El primero por el paso del Nordeste|Vega · Som den første gennem Nordøstpassagen
+Lord Byron’s granddaughter rides to Ha’il|La petite-fille de Lord Byron chevauche vers Haïl|La nieta de lord Byron cabalga a Hail|Lord Byrons barnebarn rider til Ha’il
+USS Jeannette · Crushed in the Siberian ice|USS Jeannette · Broyée par les glaces de Sibérie|USS Jeannette · Aplastado por el hielo siberiano|USS Jeannette · Knust i den sibiriske is
+A tailor from Sikkim tests the Tsangpo|Un tailleur du Sikkim explore le Tsangpo|Un sastre de Sikkim pone a prueba el Tsangpo|En skrædder fra Sikkim undersøger Tsangpo
+Lady Franklin Bay · A polar year that ended in famine|Baie de Lady Franklin · Une année polaire qui finit en famine|Bahía de Lady Franklin · Un año polar que acabó en hambre|Lady Franklin Bay · Et polarår, der endte i hungersnød
+Around the world on a high-wheel bicycle|Autour du monde en grand-bi|La vuelta al mundo en velocípedo de rueda alta|Jorden rundt på væltepeter
+A Hungarian count and an Austrian officer at Lake Turkana|Un comte hongrois et un officier autrichien au lac Turkana|Un conde húngaro y un oficial austríaco en el lago Turkana|En ungarsk greve og en østrigsk officer ved Turkanasøen
+From Peking over the Mustagh Pass|De Pékin par le col de Mustagh|De Pekín por el paso de Mustagh|Fra Beijing over Mustaghpasset
+Crossing the Greenland ice sheet|La traversée de la calotte du Groenland|La travesía del casquete de Groenlandia|Over Grønlands indlandsis
+Around the world in 72 days|Le tour du monde en 72 jours|La vuelta al mundo en 72 días|Jorden rundt på 72 dage
+First on the summit of Kilimanjaro|Les premiers au sommet du Kilimandjaro|Los primeros en la cima del Kilimanjaro|De første på Kilimanjaros top
+Across North Greenland|À travers le nord du Groenland|Por el norte de Groenlandia|Gennem Nordgrønland
+An English nurse rides to the lepers of Yakutia|Une infirmière anglaise chevauche vers les lépreux de Iakoutie|Una enfermera inglesa cabalga hasta los leprosos de Yakutia|En engelsk sygeplejerske rider til de spedalske i Jakutien
+Fram · Drift across the Arctic Ocean|Fram · La dérive à travers l’océan Arctique|Fram · La deriva por el océano Ártico|Fram · Driften over Det Arktiske Ocean
+Pamir, Taklamakan and northern Tibet|Pamir, Taklamakan et nord du Tibet|El Pamir, el Taklamakán y el norte del Tíbet|Pamir, Taklamakan og det nordlige Tibet
+Gabon and Mount Cameroon|Le Gabon et le mont Cameroun|Gabón y el monte Camerún|Gabon og Camerounbjerget
+From Fram to Franz Josef Land|Du Fram à la terre François-Joseph|Del Fram a la Tierra de Francisco José|Fra Fram til Franz Josefs Land
+Spray · Alone around the world under sail|Spray · Seul autour du monde à la voile|Spray · Solo alrededor del mundo a vela|Spray · Alene jorden rundt for sejl
+From the Atlantic to Fashoda|De l’Atlantique à Fachoda|Del Atlántico a Fashoda|Fra Atlanterhavet til Fashoda
+Örnen · By balloon towards the North Pole|Örnen · En ballon vers le pôle Nord|Örnen · En globo hacia el Polo Norte|Örnen · I ballon mod Nordpolen
+Belgica · First winter in the Antarctic ice|Belgica · Premier hivernage dans les glaces antarctiques|Belgica · Primer invierno en el hielo antártico|Belgica · Første vinter i Antarktis’ is
+A young woman from Geneva becomes a Sahara nomad|Une jeune Genevoise devient nomade du Sahara|Una joven ginebrina se hace nómada del Sáhara|En ung kvinde fra Genève bliver nomade i Sahara
+A Japanese monk in forbidden Lhasa|Un moine japonais dans Lhassa interdite|Un monje japonés en la Lhasa prohibida|En japansk munk i det forbudte Lhasa
+Second Fram expedition · New islands west of Ellesmere|Deuxième expédition du Fram · De nouvelles îles à l’ouest d’Ellesmere|Segunda expedición del Fram · Nuevas islas al oeste de Ellesmere|Anden Fram-ekspedition · Nye øer vest for Ellesmere
+Southern Cross · First winter on the continent|Southern Cross · Premier hivernage sur le continent|Southern Cross · Primer invierno en el continente|Southern Cross · Første vinter på kontinentet
+Stella Polare · Italians towards the pole|Stella Polare · Des Italiens vers le pôle|Stella Polare · Italianos hacia el polo|Stella Polare · Italienere mod polen
+Down the Tarim to Loulan and into Tibet|En descendant le Tarim vers Loulan et le Tibet|Tarim abajo a Loulan y al Tíbet|Ned ad Tarim til Loulan og ind i Tibet
+Zarya · The search for Sannikov Land|Zarya · À la recherche de la terre de Sannikov|Zariá · En busca de la Tierra de Sánnikov|Zarja · Jagten på Sannikovs Land
+Discovery · National Antarctic Expedition|Discovery · L’expédition antarctique nationale|Discovery · Expedición Antártica Nacional|Discovery · Den nationale antarktiske ekspedition
+Gauss · German South Polar Expedition|Gauss · L’expédition allemande au pôle Sud|Gauss · Expedición Alemana al Polo Sur|Gauss · Den tyske sydpolarekspedition
+Antarctic · Three parties lost and found|Antarctic · Trois groupes perdus et retrouvés|Antarctic · Tres grupos perdidos y hallados|Antarctic · Tre hold forsvundet og fundet
+Scotia · Scottish National Antarctic Expedition|Scotia · L’expédition antarctique nationale écossaise|Scotia · Expedición Antártica Nacional Escocesa|Scotia · Den skotske nationale antarktiske ekspedition
+Gjøa · Northwest Passage|Gjøa · Le passage du Nord-Ouest|Gjøa · El paso del Noroeste|Gjøa · Nordvestpassagen
+Français · French Antarctic Expedition|Français · L’expédition antarctique française|Français · Expedición Antártica Francesa|Français · Den franske antarktiske ekspedition
+Persia, Transhimalaya and the source of the Indus|La Perse, le Transhimalaya et la source de l’Indus|Persia, el Transhimalaya y la fuente del Indo|Persien, Transhimalaya og Indus’ kilde
+A Finnish spy rides across Asia|Un espion finlandais traverse l’Asie à cheval|Un espía finlandés cabalga por Asia|En finsk spion rider gennem Asien
+To the hidden library of Dunhuang|À la bibliothèque cachée de Dunhuang|A la biblioteca oculta de Dunhuang|Til det skjulte bibliotek i Dunhuang
+Peking to Paris by motor car|Pékin–Paris en automobile|De Pekín a París en automóvil|Peking til Paris i bil
+The dead city of Khara-Khoto|La ville morte de Khara-Khoto|La ciudad muerta de Jara-Joto|Den døde by Khara-Khoto
+Pourquoi-Pas? · Second French Antarctic Expedition|Pourquoi-Pas ? · Deuxième expédition antarctique française|Pourquoi-Pas? · Segunda Expedición Antártica Francesa|Pourquoi-Pas? · Den anden franske antarktiske ekspedition
+Nimrod · 180 kilometres from the South Pole|Nimrod · À 180 kilomètres du pôle Sud|Nimrod · A 180 kilómetros del Polo Sur|Nimrod · 180 kilometer fra Sydpolen
+Nimrod · To the South Magnetic Pole|Nimrod · Au pôle Sud magnétique|Nimrod · Al polo sur magnético|Nimrod · Til den magnetiske sydpol
+A disputed North Pole claim|Une conquête contestée du pôle Nord|Una discutida conquista del Polo Norte|Et omstridt krav på Nordpolen
+Kainan Maru · Japanese Antarctic Expedition|Kainan Maru · L’expédition antarctique japonaise|Kainan Maru · Expedición Antártica Japonesa|Kainan Maru · Den japanske antarktiske ekspedition
+From Framheim to the South Pole|De Framheim au pôle Sud|De Framheim al Polo Sur|Fra Framheim til Sydpolen
+Terra Nova · polar party|Terra Nova · Le groupe du pôle|Terra Nova · El grupo del polo|Terra Nova · Polholdet
+Deutschland · Second German Antarctic Expedition|Deutschland · Deuxième expédition antarctique allemande|Deutschland · Segunda Expedición Antártica Alemana|Deutschland · Den anden tyske antarktiske ekspedition
+Machu Picchu becomes known to the world|Le monde découvre le Machu Picchu|Machu Picchu se da a conocer al mundo|Machu Picchu bliver kendt i verden
+Far Eastern Party|Far Eastern Party, le groupe de l’Extrême-Est|Far Eastern Party, el grupo del extremo oriental|Far Eastern Party, holdet mod øst
+Karluk · Lost ship and Wrangel Island|Karluk · Navire perdu et île Wrangel|Karluk · Barco perdido e isla de Wrangel|Karluk · Skibet forsvandt, og Wrangeløen
+Alone to the emirs of Ha’il|Seule chez les émirs de Haïl|Sola ante los emires de Hail|Alene til emirerne i Ha’il
+Down the River of Doubt|Sur la rivière du Doute|Por el río de la Duda|Ned ad Tvivlens Flod
+Living off the ice of the Beaufort Sea|Vivre des glaces de la mer de Beaufort|Vivir del hielo del mar de Beaufort|At leve af isen i Beauforthavet
+Endurance and James Caird|L’Endurance et le James Caird|Endurance y James Caird|Endurance og James Caird
+Taimyr and Vaigach · The Northern Sea Route from the east|Taïmyr et Vaïgatch · La route maritime du Nord par l’est|Taimyr y Vaigach · La ruta marítima del Norte desde el este|Tajmyr og Vajgatj · Den Nordlige Sørute fra øst
+Ross Sea Party · Depots for Shackleton|Le groupe de la mer de Ross · Des dépôts pour Shackleton|El grupo del mar de Ross · Depósitos para Shackleton|Rosshavsholdet · Depoter til Shackleton
+L 59 · Without landing to Africa and back|L 59 · Sans escale en Afrique, aller et retour|L 59 · A África y vuelta sin aterrizar|L 59 · Uden landing til Afrika og tilbage
+Maud · Seven years in the Siberian Arctic|Maud · Sept ans dans l’Arctique sibérien|Maud · Siete años en el Ártico siberiano|Maud · Syv år i det sibiriske Arktis
+The first non-stop flight across the Atlantic|Le premier vol sans escale au-dessus de l’Atlantique|El primer vuelo sin escalas sobre el Atlántico|Den første flyvning uden mellemlanding over Atlanten
+Eight years around the world with a typewriter|Huit ans autour du monde avec une machine à écrire|Ocho años alrededor del mundo con una máquina de escribir|Otte år jorden rundt med en skrivemaskine
+England to Australia in 28 days|D’Angleterre en Australie en 28 jours|De Inglaterra a Australia en 28 días|England til Australien på 28 dage
+Fifth Thule Expedition · By dog sled from Greenland to Alaska|Cinquième expédition de Thulé · En traîneau à chiens du Groenland à l’Alaska|Quinta Expedición Thule · En trineo de perros de Groenlandia a Alaska|Femte Thuleekspedition · Med hundeslæde fra Grønland til Alaska
+Dinosaur eggs in the Gobi|Des œufs de dinosaures dans le Gobi|Huevos de dinosaurio en el Gobi|Dinosauræg i Gobi
+Through eastern Tibet to Lhasa|Par le Tibet oriental jusqu’à Lhassa|Por el Tíbet oriental a Lhasa|Gennem det østlige Tibet til Lhasa
+To the lost oases of the Libyan Desert|Vers les oasis perdues du désert de Libye|A los oasis perdidos del desierto de Libia|Til Den Libyske Ørkens glemte oaser
+Third British expedition to Everest|La troisième expédition britannique à l’Everest|La tercera expedición británica al Everest|Den tredje britiske ekspedition til Everest
+LZ 126 · An airship as a war debt, across the Atlantic|LZ 126 · Un dirigeable en réparation de guerre, par-dessus l’Atlantique|LZ 126 · Un dirigible como deuda de guerra sobre el Atlántico|LZ 126 · Et luftskib som krigserstatning, over Atlanten
+The first flight around the world|Le premier vol autour du monde|El primer vuelo alrededor del mundo|Den første flyvning jorden rundt
+N24 and N25 · Flying boats on the polar ice|N24 et N25 · Des hydravions sur la banquise|N24 y N25 · Hidroaviones sobre el hielo polar|N24 og N25 · Flyvebåde på polarisen
+Lost on the way to the city of Z|Disparus sur le chemin de la cité de Z|Perdidos camino de la ciudad de Z|Forsvundet på vej til byen Z
+Norge · By airship over the North Pole|Norge · En dirigeable au-dessus du pôle Nord|Norge · En dirigible sobre el Polo Norte|Norge · Med luftskib over Nordpolen
+Sino-Swedish Expedition · Across the Gobi|L’expédition sino-suédoise · À travers le Gobi|Expedición sino-sueca · A través del Gobi|Den kinesisk-svenske ekspedition · Gennem Gobi
+Around the world by car|Autour du monde en voiture|La vuelta al mundo en coche|Jorden rundt i bil
+Spirit of St. Louis · Alone from New York to Paris|Spirit of St. Louis · Seul de New York à Paris|Spirit of St. Louis · Solo de Nueva York a París|Spirit of St. Louis · Alene fra New York til Paris
+From Alaska to Spitsbergen by aeroplane|De l’Alaska au Spitzberg en avion|De Alaska a Spitsbergen en avión|Fra Alaska til Spitsbergen med fly
+Italia · The airship disaster|Italia · La catastrophe du dirigeable|Italia · La catástrofe del dirigible|Italia · Luftskibskatastrofen
+First flights over Antarctica|Premiers vols au-dessus de l’Antarctique|Primeros vuelos sobre la Antártida|De første flyvninger over Antarktis
+Southern Cross · First flight across the Pacific|Southern Cross · Premier vol au-dessus du Pacifique|Southern Cross · Primer vuelo sobre el Pacífico|Southern Cross · Første flyvning over Stillehavet
+The Graf Zeppelin takes the first guests to America|Le Graf Zeppelin emmène ses premiers passagers en Amérique|El Graf Zeppelin lleva a sus primeros pasajeros a América|Graf Zeppelin bringer de første gæster til Amerika
+Floyd Bennett · Flight over the South Pole|Floyd Bennett · Vol au-dessus du pôle Sud|Floyd Bennett · Vuelo sobre el Polo Sur|Floyd Bennett · Flyvning over Sydpolen
+The Graf Zeppelin flies around the world|Le Graf Zeppelin fait le tour du monde|El Graf Zeppelin da la vuelta al mundo|Graf Zeppelin flyver jorden rundt
+The Graf Zeppelin over the Orient|Le Graf Zeppelin au-dessus de l’Orient|El Graf Zeppelin sobre Oriente|Graf Zeppelin over Orienten
+To Eismitte in winter|À Eismitte en hiver|A Eismitte en invierno|Til Eismitte om vinteren
+Alone from London to Australia|Seule de Londres à l’Australie|Sola de Londres a Australia|Alene fra London til Australien
+To the castles of the Assassins|Vers les châteaux des Assassins|A los castillos de los Asesinos|Til assassinernes borge
+First recorded European crossing of the Empty Quarter|Première traversée européenne attestée du Rub al-Khali|Primera travesía europea documentada de Rub al-Jali|Første kendte europæiske rejse gennem Det Tomme Kvarter
+The Graf Zeppelin to Brazil and New York|Le Graf Zeppelin au Brésil et à New York|El Graf Zeppelin a Brasil y Nueva York|Graf Zeppelin til Brasilien og New York
+A million people unknown to the world|Un million d’habitants inconnus du monde|Un millón de personas desconocidas para el mundo|En million mennesker, verden ikke kendte
+A young German flies around the world|Une jeune Allemande fait le tour du monde en avion|Una joven alemana vuela alrededor del mundo|En ung tysk pilot flyver jorden rundt
+Croisière Jaune · Half-tracks along the Silk Road|Croisière Jaune · En autochenilles sur la route de la soie|Crucero Amarillo · Semiorugas por la Ruta de la Seda|Croisière Jaune · Med halvbæltebiler ad Silkevejen
+The Graf Zeppelin explores the Arctic|Le Graf Zeppelin explore l’Arctique|El Graf Zeppelin explora el Ártico|Graf Zeppelin udforsker Arktis
+By motor car along the Silk Road|En automobile sur la route de la soie|En automóvil por la Ruta de la Seda|I bil ad Silkevejen
+Polar Star · First flight across Antarctica|Polar Star · Premier vol à travers l’Antarctique|Polar Star · Primer vuelo a través de la Antártida|Polar Star · Første flyvning tværs over Antarktis
+Seven months from Beijing to Kashmir|Sept mois de Pékin au Cachemire|Siete meses de Pekín a Cachemira|Syv måneder fra Beijing til Kashmir
+North Pole-1 · The first drifting station|Pôle Nord-1 · La première station dérivante|Polo Norte-1 · La primera estación a la deriva|Nordpolen-1 · Den første drivende station
+The unfinished flight around the world|Le tour du monde inachevé|El vuelo inacabado alrededor del mundo|Den ufuldendte flyvning jorden rundt
+St Roch · Northwest Passage from west to east|St Roch · Le passage du Nord-Ouest d’ouest en est|St Roch · El paso del Noroeste de oeste a este|St Roch · Nordvestpassagen fra vest til øst
+Escape to Lhasa|L’évasion vers Lhassa|La fuga a Lhasa|Flugten til Lhasa
+Across the Empty Quarter|À travers le Rub al-Khali|A través de Rub al-Jali|Gennem Det Tomme Kvarter
+Kon-Tiki · balsa raft|Kon-Tiki · Le radeau de balsa|Kon-Tiki · La balsa|Kon-Tiki · Balsaflåden
+The first summit above 8,000 metres|Le premier sommet de plus de 8 000 mètres|La primera cumbre de más de 8000 metros|Den første top over 8.000 meter
+Alone across the Atlantic without provisions|Seul à travers l’Atlantique sans vivres|Solo por el Atlántico sin provisiones|Alene over Atlanten uden proviant
+Everest · southern route|Everest · La voie sud|Everest · La ruta sur|Everest · Sydruten
+Commonwealth Trans-Antarctic Expedition|L’expédition transantarctique du Commonwealth|Expedición Transantártica de la Commonwealth|Commonwealths transantarktiske ekspedition
+USS Nautilus · Under the North Pole|USS Nautilus · Sous le pôle Nord|USS Nautilus · Bajo el Polo Norte|USS Nautilus · Under Nordpolen
+Trieste · To the deepest point of the ocean|Trieste · Au point le plus profond de l’océan|Trieste · Al punto más profundo del océano|Trieste · Til havets dybeste punkt
+Round the world under water|Le tour du monde sous l’eau|La vuelta al mundo bajo el agua|Jorden rundt under vandet
+Vostok 1 · First human in space|Vostok 1 · Le premier homme dans l’espace|Vostok 1 · El primer ser humano en el espacio|Vostok 1 · Det første menneske i rummet
+From Ireland to India on a bicycle called Roz|D’Irlande en Inde sur un vélo nommé Roz|De Irlanda a la India en una bicicleta llamada Roz|Fra Irland til Indien på en cykel ved navn Roz
+Gipsy Moth IV · Around the world with one stop|Gipsy Moth IV · Autour du monde avec une escale|Gipsy Moth IV · La vuelta al mundo con una escala|Gipsy Moth IV · Jorden rundt med ét ophold
+British Trans-Arctic Expedition · On foot across the Arctic Ocean|L’expédition transarctique britannique · À pied à travers l’océan Arctique|Expedición Transártica Británica · A pie por el océano Ártico|Den britiske transarktiske ekspedition · Til fods over Det Arktiske Ocean
+The first non-stop solo voyage around the world|Le premier tour du monde en solitaire et sans escale|La primera vuelta al mundo en solitario sin escalas|Den første jordomsejling alene uden ophold
+Ra II · across the Atlantic|Ra II · À travers l’Atlantique|Ra II · A través del Atlántico|Ra II · Over Atlanten
+First woman on the summit of Everest|La première femme au sommet de l’Everest|La primera mujer en la cima del Everest|Den første kvinde på Everests top
+Wayfinding from Hawaiʻi to Tahiti|De Hawaï à Tahiti sans instruments|De Hawái a Tahití sin instrumentos|Uden instrumenter fra Hawaii til Tahiti
+The first woman to sail around the world alone|La première femme à faire seule le tour du monde à la voile|La primera mujer que navegó sola alrededor del mundo|Den første kvinde, der sejlede alene jorden rundt
+Brendan · Across the Atlantic in a leather boat|Brendan · À travers l’Atlantique en bateau de cuir|Brendan · Por el Atlántico en una barca de cuero|Brendan · Over Atlanten i en læderbåd
+Tracks · With four camels to the Indian Ocean|Tracks · Avec quatre chameaux jusqu’à l’océan Indien|Tracks · Con cuatro camellos al océano Índico|Tracks · Med fire kameler til Det Indiske Ocean
+Tigris · A reed ship on the routes of Sumer|Tigris · Un bateau de roseaux sur les routes de Sumer|Tigris · Un barco de juncos por las rutas de Sumer|Tigris · Et sivskib på Sumers ruter
+Transglobe · Around the world over both poles|Transglobe · Autour du monde par les deux pôles|Transglobe · La vuelta al mundo por ambos polos|Transglobe · Jorden rundt over begge poler
+First woman alone to the South Pole|La première femme seule au pôle Sud|La primera mujer sola en el Polo Sur|Den første kvinde alene til Sydpolen
+Alone across Antarctica|Seul à travers l’Antarctique|Solo a través de la Antártida|Alene tværs over Antarktis
+Around the world by balloon without a stop|Autour du monde en ballon sans escale|La vuelta al mundo en globo sin escalas|Jorden rundt i ballon uden ophold
+Hōkūleʻa sails round the world|Hōkūleʻa fait le tour du monde|Hōkūleʻa navega alrededor del mundo|Hōkūleʻa sejler jorden rundt
+MOSAiC · A year in the ice with Polarstern|MOSAiC · Un an dans les glaces avec le Polarstern|MOSAiC · Un año en el hielo con el Polarstern|MOSAiC · Et år i isen med Polarstern
+In search of what the Persians and their subjects tell|À la recherche de ce que racontent les Perses et leurs sujets|En busca de lo que cuentan los persas y sus súbditos|På jagt efter, hvad perserne og deres undersåtter fortæller
+Twenty years of exile|Vingt ans d’exil|Veinte años de exilio|Tyve års eksil
+A Greek doctor at the Persian court|Un médecin grec à la cour de Perse|Un médico griego en la corte persa|En græsk læge ved perserhoffet
+With the Ten Thousand to Babylon and home|Avec les Dix Mille jusqu’à Babylone et retour|Con los Diez Mil a Babilonia y de vuelta|Med de ti tusind til Babylon og hjem
+Envoy to Chandragupta on the Ganges|Envoyé auprès de Chandragupta sur le Gange|Enviado ante Chandragupta en el Ganges|Udsending til Chandragupta ved Ganges
+A hostage follows in Hannibal’s footsteps|Un otage sur les pas d’Hannibal|Un rehén sigue los pasos de Aníbal|Et gidsel i Hannibals fodspor
+To the tides of the Atlantic|Vers les marées de l’Atlantique|A las mareas del Atlántico|Til Atlanterhavets tidevand
+From the Black Sea to the borders of Ethiopia|De la mer Noire aux confins de l’Éthiopie|Del mar Negro a los confines de Etiopía|Fra Sortehavet til Etiopiens grænser
+From Jerusalem to Rome, as envoy and as captive|De Jérusalem à Rome, envoyé puis captif|De Jerusalén a Roma, como enviado y como cautivo|Fra Jerusalem til Rom, som udsending og som fange
+Pupil of Epictetus, governor on the Black Sea|Élève d’Épictète, gouverneur sur la mer Noire|Discípulo de Epicteto, gobernador en el mar Negro|Epiktets elev, statholder ved Sortehavet
+Greece, place by place|La Grèce, lieu par lieu|Grecia, lugar por lugar|Grækenland, sted for sted
+A senator’s posts under seven emperors|Les charges d’un sénateur sous sept empereurs|Los cargos de un senador bajo siete emperadores|En senators embeder under syv kejsere
+An officer on the Persian front|Un officier sur le front perse|Un oficial en el frente persa|En officer ved perserfronten
+From Braga to Augustine and Jerome|De Braga à Augustin et Jérôme|De Braga a Agustín y Jerónimo|Fra Braga til Augustin og Hieronymus
+To Attila’s wooden hall|Vers la salle de bois d’Attila|A la sala de madera de Atila|Til Attilas træhal
+With Belisarius on three fronts|Avec Bélisaire sur trois fronts|Con Belisario en tres frentes|Med Belisar på tre fronter
+The last flight of the Hindenburg|Le dernier vol du Hindenburg|El último vuelo del Hindenburg|Hindenburgs sidste flyvning
