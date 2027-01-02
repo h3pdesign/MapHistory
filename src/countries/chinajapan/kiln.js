@@ -31,7 +31,7 @@ export function fire({clay,glaze,heat,air}){
   }
   // The glaze.
   if(glaze==='lead'){
-    if(hot===800){out.skin='lead';say('Lead glaze melts early. Green comes from copper, amber from iron, and both run as they like. Lovely for a grave, poisonous for a cup.','Bleiglasur schmilzt früh. Grün kommt vom Kupfer, Bernstein vom Eisen, und beide laufen, wie sie wollen. Schön für ein Grab, giftig für eine Tasse.');if(clay!=='red')out.piece='horse'}
+    if(hot===800){out.skin='lead';say('Lead glaze melts early. Green comes from copper, amber from iron, and both run as they like. Lovely for a grave, poisonous for a cup.','Bleiglasur schmilzt früh. Grün kommt vom Kupfer, Bernstein vom Eisen, und beide laufen, wie sie wollen. Schön für ein Grab, giftig für eine Tasse.');if(clay==='kaolin')out.piece='horse'}
     else{out.skin='burnt';out.dull=true;say('The lead has burnt away or run down to the foot. What is left is stains.','Das Blei ist verbrannt oder zum Fuß hinuntergelaufen. Übrig sind Flecken.')}
   }else if(glaze!=='none'){
     if(hot===800){out.skin='dust';out.dull=true;say('The glaze has not melted. It lies on the vase like dust and rubs off.','Die Glasur ist nicht geschmolzen. Sie liegt wie Staub auf der Vase und reibt sich ab.')}
@@ -52,6 +52,18 @@ export function fire({clay,glaze,heat,air}){
 }
 const SHAPE='M84 18H136Q140 18 138 24Q131 44 134 66Q137 84 164 104Q194 128 188 172Q180 222 146 258Q142 264 142 276H78Q78 264 74 258Q40 222 32 172Q26 128 56 104Q83 84 86 66Q89 44 82 24Q80 18 84 18Z',SUNK='M58 186Q72 172 92 180Q104 170 124 178Q150 170 160 190Q192 204 202 240Q212 268 190 276H30Q8 268 20 240Q30 206 58 186Z'
 const SKIN={green:'#a9c6ae',yellow:'#b09a5b',black:'#1d1714',murky:'#7d786c',copper:'#8f1f26',copperGreen:'#6f9a7e',dust:'#d8d3c8',burnt:'#a58b72',lead:'#e3cf9c'}
+/** Peonies on a winding stem between pointed leaves at the foot and a collar on the shoulder, as the painters of Jingdezhen liked them. */
+function painting(ink,wash){
+  const leaf=(x,y,turn,size=1)=>`<path transform="translate(${x} ${y}) rotate(${turn}) scale(${size})" d="M0 0Q7 -8 20 -2Q10 7 0 0Z" fill="${ink}"/>`
+  const flower=(x,y,size)=>`<g transform="translate(${x} ${y}) scale(${size})">${[0,1,2,3,4,5,6,7].map(n=>`<ellipse cy="-13" rx="6.5" ry="9" transform="rotate(${n*45})" fill="${wash}" stroke="${ink}" stroke-width="1.6"/>`).join('')}${[0,1,2,3,4,5].map(n=>`<ellipse cy="-6" rx="4" ry="6" transform="rotate(${n*60+20})" fill="${ink}"/>`).join('')}<circle r="3" fill="#fff"/></g>`
+  const row=(n,from,step,draw)=>Array.from({length:n},(_,k)=>draw(from+k*step)).join('')
+  return `<g fill="none" stroke="${ink}" stroke-width="2" stroke-linecap="round"><path d="M84 28H136M85 33H135M86 76Q110 82 134 76M84 81Q110 87 136 81M36 128Q110 146 184 128M34 133Q110 151 186 133M46 226Q110 242 174 226M50 231Q110 247 170 231"/><path stroke-width="2.6" d="M24 190Q44 150 72 168T110 200T150 172T196 190"/><path d="M72 168Q84 158 80 148M150 172Q140 158 146 148M110 200Q112 214 122 216"/></g>
+    ${row(7,92,6,x=>`<path d="M${x} 40Q${x+5} 52 ${x} 64Q${x-5} 52 ${x} 40Z" fill="${ink}" opacity=".85"/>`)}
+    ${row(6,62,19.5,x=>`<path d="M${x-8} ${98+Math.abs(x-110)*-.06}Q${x} ${92} ${x+8} ${98+Math.abs(x-110)*-.06}Q${x+9} 112 ${x} 120Q${x-9} 112 ${x-8} ${98+Math.abs(x-110)*-.06}Z" fill="${wash}" stroke="${ink}" stroke-width="1.6"/><circle cx="${x}" cy="106" r="2.6" fill="${ink}"/>`)}
+    ${row(9,70,10,x=>`<path d="M${x-5} 276V258Q${x} 242 ${x+5} 258V276" fill="${wash}" stroke="${ink}" stroke-width="1.6"/><path d="M${x} 270V256" stroke="${ink}" stroke-width="2"/>`)}
+    ${leaf(50,172,-50)}${leaf(64,164,20,.9)}${leaf(88,178,60,.9)}${leaf(96,192,-70)}${leaf(126,196,-95)}${leaf(134,184,40,.9)}${leaf(164,172,-60)}${leaf(176,178,70,.8)}${leaf(122,216,10,.9)}${leaf(40,178,90)}
+    ${flower(110,172,1.25)}${flower(56,196,.9)}${flower(164,198,.9)}`
+}
 function drawing({body,skin,sunk,dull},{clay,heat}){
   const shape=sunk?SUNK:SHAPE,fill=skin==='blue'?body:SKIN[skin]||body,thin=clay==='kaolin'&&heat==='1300'
   let on=''
@@ -61,11 +73,10 @@ function drawing({body,skin,sunk,dull},{clay,heat}){
   if(skin==='dust'||skin==='burnt')on='<g fill="'+(skin==='dust'?body:'#6b5138')+'" opacity=".6">'+Array.from({length:26},(_,i)=>`<ellipse cx="${36+i*47%150}" cy="${30+i*67%240}" rx="${4+i%4*3}" ry="${3+i%3*3}"/>`).join('')+'</g>'
   if(skin==='green'&&!dull)on='<g fill="none" stroke="#6f8f78" stroke-width=".7" opacity=".7"><path d="M50 110L78 132L70 170L104 190L96 236M78 132L122 120L150 150L188 142M122 120L112 84L128 60M104 190L150 184L176 206M150 184L150 150M70 170L34 176M96 236L140 248"/></g>'
   if(skin==='blue'||skin==='murky'){
-    const ink=skin==='blue'?'#27489a':'#4a5570',wave=Array.from({length:8},(_,i)=>`<path d="M${24+i*22} 250q11 -16 22 0M${30+i*22} 250q5 -8 10 0"/>`).join('')
-    on=`<g fill="none" stroke="${ink}" stroke-width="2.4" stroke-linecap="round"><path d="M84 30H136M85 36H135M62 102Q110 118 158 102M66 97Q110 112 154 97M44 236Q110 252 176 236"/>${wave}<path stroke-width="3.2" d="M40 180Q58 138 82 164T120 172T152 146T182 176"/><path d="M60 158Q52 142 64 136Q76 134 72 146M102 176Q98 200 116 202Q130 198 122 186M150 148Q150 130 164 132Q172 140 162 146M84 208Q96 196 104 210M136 212Q150 200 158 212M48 204Q56 196 64 206"/></g><g fill="${ink}"><circle cx="110" cy="150" r="9"/><circle cx="96" cy="146" r="6"/><circle cx="124" cy="146" r="6"/><circle cx="102" cy="137" r="6"/><circle cx="118" cy="137" r="6"/><circle cx="110" cy="74" r="4"/><circle cx="98" cy="70" r="3"/><circle cx="122" cy="70" r="3"/></g><circle cx="110" cy="146" r="3.4" fill="#fff"/>`
+    on=painting(skin==='blue'?'#27489a':'#4a5570',skin==='blue'?'#8ea6d6':'#6d7686')
   }
   return `<svg viewBox="0 0 220 300" aria-hidden="true"><defs><clipPath id="klIn"><path d="${shape}"/></clipPath><linearGradient id="klSide"><stop offset="0" stop-color="#000" stop-opacity=".5"/><stop offset=".3" stop-color="#000" stop-opacity="0"/><stop offset=".62" stop-color="#000" stop-opacity=".04"/><stop offset="1" stop-color="#000" stop-opacity=".55"/></linearGradient><radialGradient id="klThin"><stop offset="0" stop-color="#ffe9c0" stop-opacity=".75"/><stop offset="1" stop-color="#ffe9c0" stop-opacity="0"/></radialGradient></defs>
-    <ellipse cx="110" cy="279" rx="${sunk?104:62}" ry="9" fill="#0007"/><path d="${shape}" fill="${fill}"/><g clip-path="url(#klIn)">${on}${skin&&!sunk?`<path d="M70 268H150V282H70Z" fill="${body}"/>`:''}${thin?'<ellipse cx="118" cy="170" rx="60" ry="76" fill="url(#klThin)" opacity=".6"/>':''}<path d="M0 0H220V300H0Z" fill="url(#klSide)"/>${skin&&!dull&&!sunk?'<path d="M70 128Q56 150 60 184" fill="none" stroke="#fff" stroke-width="8" stroke-linecap="round" opacity=".55"/><path d="M95 34Q92 52 94 64" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round" opacity=".45"/>':''}</g></svg>`
+    <ellipse cx="110" cy="279" rx="${sunk?104:62}" ry="9" fill="#0007"/><path d="${shape}" fill="${fill}"/><g clip-path="url(#klIn)">${on}${skin&&!sunk?`<path d="M70 268H150V282H70Z" fill="${body}"/>`:''}${thin&&(!skin||skin==='blue')?'<ellipse cx="118" cy="170" rx="60" ry="76" fill="url(#klThin)" opacity=".6"/>':''}<path d="M0 0H220V300H0Z" fill="url(#klSide)"/>${skin&&!dull&&!sunk?'<path d="M70 128Q56 150 60 184" fill="none" stroke="#fff" stroke-width="8" stroke-linecap="round" opacity=".55"/><path d="M95 34Q92 52 94 64" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round" opacity=".45"/>':''}</g></svg>`
 }
 export function kiln(pieces,visit){
   const show=make('div','klShow'),said=make('div','klSaid');said.setAttribute('aria-live','polite')

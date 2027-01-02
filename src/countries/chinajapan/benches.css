@@ -33,7 +33,8 @@
 .klSaid{min-height:190px;margin-top:16px;padding-top:14px;border-top:1px solid var(--line)}
 :is(.klSaid,.suSaid) p{margin:7px 0 0;font-size:15px;line-height:1.5}
 .countryMuseum .klSaid .cmLink{margin-top:12px}
-.suit{grid-template-columns:minmax(0,300px) minmax(320px,560px);justify-content:center;gap:44px}
+.suit{grid-template-columns:minmax(0,300px) minmax(320px,560px);justify-content:center;align-items:start;gap:44px}
+.suCard{position:sticky;top:24px}
 .suStage{position:relative}
 .suStage img{display:block;width:100%;height:auto;filter:drop-shadow(0 12px 12px #0008)}
 .countryMuseum .suMark{position:absolute;display:grid;place-items:center;width:28px;height:28px;min-width:0;min-height:0;margin:-14px 0 0 -14px;padding:0;border:2px solid #fff;border-radius:50%;background:#1d2226;color:#fff;font-size:12.5px;font-weight:650;box-shadow:0 2px 6px #0008}
@@ -48,7 +49,9 @@
 @media(max-width:800px){
   .sides{gap:0 4px;padding:12px 10px 20px}.sdSide a{padding:0 7px}.sdSide strong{font-size:12.5px}.sdSide span{font-size:11px}.sdThin span{display:none}.sdSea a{padding:2px 11px;font-size:11.5px;line-height:1.2}
   .countryMuseum .sides h3{font-size:16px}
-  .kiln,.suit{grid-template-columns:minmax(0,1fr);gap:16px;padding:12px 16px 22px}.klOven{width:min(100%,340px);height:380px;margin:auto}.klShow{width:200px}.suStage{width:min(64vw,230px);margin:auto}
+  .kiln,.suit{grid-template-columns:minmax(0,1fr);gap:16px;padding:12px 16px 22px}.klOven{width:min(100%,340px);height:210px;margin:auto;padding-bottom:12px;border-width:9px 9px 13px;position:sticky;top:6px;z-index:2}.klShow{width:118px}.suStage{width:min(64vw,230px);margin:auto}
+  /* The vase and what is said of the armour stay in sight while the rest scrolls below them. */
+  .suCard{order:-1;top:6px;z-index:2;padding:12px 16px}.suList{display:none}.suSaid p{font-size:14px;line-height:1.42}.suSteps{margin:6px 0 0}
   .klSaid,.suSaid{min-height:0}
 }
 @media(prefers-reduced-motion:reduce){.klHot{animation:none}}
