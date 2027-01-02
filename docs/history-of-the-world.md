@@ -172,6 +172,15 @@ Paris opens with the link `#paris-3d` and shows two ages: 1610 to 1789, first 17
 - **Weak points:** houses that disappeared for streets and parks are missing, so Paris of 1889 is too empty on the later ring road and too tidy elsewhere. Trees and most streets are those of today. The buildings of the world's fairs are missing apart from the Trocadéro Palace, the Grand Palais and the Petit Palais. The western wings of the Louvre are plain.
 - **A second age for another city** needs `ages`, `span` and `periods` as in `src/parisAges.js`. A town file can count years and sizes in other steps, see `pack` in `src/cityTown.js`, and have another name, `town_`.
 
+### Then and now in the 3D cities
+
+A button above each 3D city lays a later year over the year of the timeline, and a slider blends one into the other while the view can be moved. Jena, Weimar, Prague and Paris reach today, so their button says *Then and now*. The other cities end earlier and say *Compare two years* and where they end. Both years can be chosen among the periods of the city.
+
+- It opens with the year of the timeline and the last period. A year less than 100 years before that gives way to the first period, because too little would differ.
+- `src/cityCompare.js` holds the panel. The later city is a second `scene` of `src/cityView.js` in an element of its own, led by the camera of the first. It takes as much memory as the first and is freed when the panel closes. A scene that is fully covered or invisible is not drawn.
+- Names and taps belong to the year that is seen better. Photo mode is off meanwhile, because it would show one year only.
+- A city gets today by a last period of 2026 with its houses.
+
 ### Museum of cities in 3D
 
 `#cities` shows the cities in 3D as models on tables, in halls (`src/cities/halls.js`), and opens a page for each on which the table goes through the periods of the city. From there one flies into the 3D view, in the year on the table.

@@ -548,9 +548,9 @@ Next picture|Image suivante|Imagen siguiente|Næste billede
 Coptic monks|Moines coptes|Monjes coptos|Koptiske munke
 Orthodox monks|Moines orthodoxes|Monjes ortodoxos|Ortodokse munke
 Benedictines|Bénédictins|Benedictinos|Benediktinere
-Carthusians|Chartreux|Cartujos|Kartheusere
+Carthusians|Chartreux|Cartujos|Karteusere
 Cistercians|Cisterciens|Cistercienses|Cisterciensere
-Hospitallers|Hospitaliers|Hospitalarios|Johannitter
+Hospitallers|Hospitaliers|Hospitalarios|Johanniter
 Templars|Templiers|Templarios|Tempelriddere
 Premonstratensians|Prémontrés|Premonstratenses|Præmonstratensere
 Teutonic Order|Ordre Teutonique|Orden Teutónica|Den Tyske Orden
@@ -560,7 +560,7 @@ Poor Clares|Clarisses|Clarisas|Clarisser
 Dominicans|Dominicains|Dominicos|Dominikanere
 Jesuits|Jésuites|Jesuitas|Jesuitter
 Daughters of Charity|Filles de la Charité|Hijas de la Caridad|Barmhjertighedens Døtre
-Missionaries of Charity|Missionnaires de la Charité|Misioneras de la Caridad|Missionaries of Charity
+Missionaries of Charity|Missionnaires de la Charité|Misioneras de la Caridad|Kærlighedens Missionærer
 Cities in 3D|Villes en 3D|Ciudades en 3D|Byer i 3D
 Fly over great cities as they once stood, down to the single house, and watch them grow through the years.|Survolez de grandes villes telles qu’elles étaient, jusqu’à la moindre maison, et voyez-les grandir au fil des ans.|Sobrevuela grandes ciudades tal como fueron, hasta la última casa, y mira cómo crecen con los años.|Flyv over store byer, som de engang så ud, ned til det enkelte hus, og se dem vokse gennem årene.
 More on the cities|Plus sur les villes|Más sobre las ciudades|Mere om byerne
@@ -606,7 +606,7 @@ Sit back and be led through maps, battles, ships and cities. Stop wherever you l
 From Caesar to Augustus|De César à Auguste|De César a Augusto|Fra Cæsar til Augustus
 {} minutes · {} steps|{} minutes · {} étapes|{} minutos · {} pasos|{} minutter · {} trin
 The hunt for the Bismarck|La traque du Bismarck|La caza del Bismarck|Jagten på Bismarck
-Napoleon’s rise and fall|Ascension et chute de Napoléon|Ascenso y caída de Napoleón|Napoleons opstigning og fald
+Napoleon’s rise and fall|Ascension et chute de Napoléon|Ascenso y caída de Napoleón|Napoleons storhed og fald
 Lost at sea: the longitude|Perdus en mer : la longitude|Perdidos en el mar: la longitud|Faret vild på havet: længdegraden
 Alexander the Great|Alexandre le Grand|Alejandro Magno|Alexander den Store
 The fall of Constantinople|La chute de Constantinople|La caída de Constantinopla|Konstantinopels fald
@@ -947,7 +947,7 @@ Dardanelles|Dardanelles|Dardanelos|Dardanellerne
 Athos|Mont Athos|Monte Athos|Athos
 Zealand Point|Pointe de Seeland|Punta de Selandia|Sjællands Odde
 Loss of the Vsevolod|La perte du Vsevolod|La pérdida del Vsévolod|Tabet af Vsevolod
-Basque Roads|Île d’Aix|Rada de los Vascos|Basque Roads
+Basque Roads|Île d’Aix|Isla de Aix|Basque Roads
 Constitution against Guerriere|La Constitution contre la Guerriere|La Constitution contra la Guerriere|Constitution mod Guerriere
 United States against Macedonian|L’United States contre la Macedonian|La United States contra la Macedonian|United States mod Macedonian
 Constitution against Java|La Constitution contre la Java|La Constitution contra la Java|Constitution mod Java
@@ -1063,7 +1063,7 @@ The Fighting Temeraire|Le Dernier Voyage du Téméraire|El último viaje del Tem
 Anthony van Dyck|Antoine van Dyck|Anton van Dyck|Anthonis van Dyck
 Charles I at the Hunt|Charles Ier à la chasse|Carlos I de caza|Karl 1. på jagt
 The Poor Poet|Le Pauvre Poète|El poeta pobre|Den fattige digter
-Edward VI as a Child|Édouard VI enfant|Eduardo VI niño|Edvard 6. som barn
+Edward VI as a Child|Édouard VI enfant|Eduardo VI niño|Edward 6. som barn
 Annibale Carracci|Annibale Carrache|Annibale Carracci|Annibale Carracci
 The Bean Eater|Le Mangeur de fèves|El comedor de judías|Bønnespiseren
 The Horse Fair|Le Marché aux chevaux|La feria de caballos|Hestemarkedet

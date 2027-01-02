@@ -63,3 +63,12 @@ test('the build leads every choice between English and German through the other 
   assert.equal(line('a=`${n} houses`',new Set(['{} castles'])),'a=`${n} houses`')
   assert.equal(keyOf(['',' castles']),'{} castles')
 })
+test('notes joined with a dot and numbers in a text need no line of their own',async()=>{
+  globalThis.document??={documentElement:{}}
+  const {withTexts,setLanguage,say}=await import('./i18n.js')
+  withTexts({fr:async()=>({default:{'After ':'D’après ',Paved:'Pavée',CE:'apr. J.-C.','Built about {} to {}':'Construit vers {}–{}'}})})
+  await setLanguage('fr')
+  assert.equal(say('Alesia–Cabilonum · Paved · After Provost 2009'),'Alesia–Cabilonum · Pavée · D’après Provost 2009')
+  assert.equal(say('Built about 1220 to 1260'),'Construit vers 1220–1260')
+  await setLanguage('en')
+})

@@ -3,14 +3,14 @@
 Sigismund and John of Nevers|Sigismond et Jean de Nevers|Segismundo y Juan de Nevers|Sigismund og Johan af Nevers
 1444 Crusade of Varna|1444 Croisade de Varna|1444 Cruzada de Varna|1444 Varnakorstoget
 Władysław and Hunyadi|Ladislas et Hunyadi|Ladislao y Hunyadi|Władysław og Hunyadi
-Murad II|Mourad II|Murad II|Murad II
+Murad II|Mourad II|Murad II|Murad 2.
 1521–1532 Suleiman to Vienna|1521–1532 Soliman vers Vienne|1521–1532 Solimán hacia Viena|1521–1532 Süleyman til Wien
 Fleet to Rhodes|Flotte vers Rhodes|Flota a Rodas|Flåde til Rhodos
 To Mohács and Buda|Vers Mohács et Buda|A Mohács y Buda|Til Mohács og Buda
 Withdrawal|Repli|Retirada|Tilbagetog
 Suleiman’s last campaign|Dernière campagne de Soliman|Última campaña de Solimán|Süleymans sidste felttog
 1683 Vienna|1683 Vienne|1683 Viena|1683 Wien
-John III Sobieski|Jean III Sobieski|Juan III Sobieski|Jan III Sobieski
+John III Sobieski|Jean III Sobieski|Juan III Sobieski|Jan 3. Sobieski
 Charles of Lorraine withdraws|Charles de Lorraine se replie|Carlos de Lorena se repliega|Karl af Lothringen trækker sig tilbage
 Bavarians and Saxons|Bavarois et Saxons|Bávaros y sajones|Bayrere og sachsere
 Ottoman retreat|Retraite ottomane|Retirada otomana|Osmannisk tilbagetog
@@ -26,7 +26,7 @@ Battle on the Maritsa|Bataille de la Maritsa|Batalla del Maritsa|Slaget ved Mari
 1453–1461 Mehmed the Conqueror|1453–1461 Mehmed le Conquérant|1453–1461 Mehmed el Conquistador|1453–1461 Mehmed Erobreren
 Into the Morea|En Morée|A Morea|Ind i Morea
 To Trebizond|Vers Trébizonde|A Trebisonda|Til Trapezunt
-1514–1517 Selim I|1514–1517 Sélim Ier|1514–1517 Selim I|1514–1517 Selim I
+1514–1517 Selim I|1514–1517 Sélim Ier|1514–1517 Selim I|1514–1517 Selim 1.
 To Syria and Egypt|Vers la Syrie et l’Égypte|A Siria y Egipto|Til Syrien og Egypten
 1538–1571 War at sea|1538–1571 Guerre sur mer|1538–1571 Guerra en el mar|1538–1571 Krig til søs
 Barbarossa to Preveza|Barberousse vers Préveza|Barbarroja a Préveza|Barbarossa til Preveza
@@ -35,8 +35,8 @@ To Cyprus|Vers Chypre|A Chipre|Til Cypern
 Don John of Austria|Don Juan d’Autriche|Don Juan de Austria|Don Juan af Østrig
 Ali Pasha|Ali Pacha|Alí Pachá|Ali Pasha
 1621–1673 Podolia|1621–1673 Podolie|1621–1673 Podolia|1621–1673 Podolien
-Osman II to Khotyn|Osman II vers Khotyn|Osmán II a Jotín|Osman II til Khotyn
-Mehmed IV to Kamianets|Mehmed IV vers Kamianets|Mehmed IV a Kamianets|Mehmed IV til Kamjanets
+Osman II to Khotyn|Osman II vers Khotyn|Osmán II a Jotín|Osman 2. til Khotyn
+Mehmed IV to Kamianets|Mehmed IV vers Kamianets|Mehmed IV a Kamianets|Mehmed 4. til Kamjanets
 Sobieski to Khotyn|Sobieski vers Khotyn|Sobieski a Jotín|Sobieski til Khotyn
 Sigismund|Sigismond|Segismundo|Sigismund
 To Mohács|Vers Mohács|A Mohács|Til Mohács

@@ -7,8 +7,8 @@ Soissons Cathedral|Cathédrale de Soissons|Catedral de Soissons|Katedralen i Soi
 Bourges Cathedral|Cathédrale de Bourges|Catedral de Bourges|Katedralen i Bourges
 Amiens Cathedral|Cathédrale d’Amiens|Catedral de Amiens|Katedralen i Amiens
 Beauvais Cathedral|Cathédrale de Beauvais|Catedral de Beauvais|Katedralen i Beauvais
-Rouen Cathedral|Cathédrale de Rouen|Catedral de Rouen|Katedralen i Rouen
-Strasbourg Cathedral|Cathédrale de Strasbourg|Catedral de Estrasburgo|Katedralen i Strasbourg
+Rouen Cathedral|Cathédrale de Rouen|Catedral de Ruan|Katedralen i Rouen
+Strasbourg Cathedral|Cathédrale de Strasbourg|Catedral de Estrasburgo|Strasbourgs Domkirke
 Metz Cathedral|Cathédrale de Metz|Catedral de Metz|Katedralen i Metz
 Troyes Cathedral|Cathédrale de Troyes|Catedral de Troyes|Katedralen i Troyes
 Auxerre Cathedral|Cathédrale d’Auxerre|Catedral de Auxerre|Katedralen i Auxerre
@@ -31,52 +31,52 @@ Bayonne Cathedral|Cathédrale de Bayonne|Catedral de Bayona|Katedralen i Bayonne
 Lyon Cathedral|Cathédrale de Lyon|Catedral de Lyon|Katedralen i Lyon
 Nevers Cathedral|Cathédrale de Nevers|Catedral de Nevers|Katedralen i Nevers
 Nantes Cathedral|Cathédrale de Nantes|Catedral de Nantes|Katedralen i Nantes
-Orléans Cathedral|Cathédrale d’Orléans|Catedral de Orléans|Katedralen i Orléans
+Orléans Cathedral|Cathédrale d’Orléans|Catedral de Orleans|Katedralen i Orléans
 Meaux Cathedral|Cathédrale de Meaux|Catedral de Meaux|Katedralen i Meaux
 Toul Cathedral|Cathédrale de Toul|Catedral de Toul|Katedralen i Toul
 Châlons Cathedral|Cathédrale de Châlons|Catedral de Châlons|Katedralen i Châlons
 Quimper Cathedral|Cathédrale de Quimper|Catedral de Quimper|Katedralen i Quimper
 Saint-Omer Cathedral|Cathédrale de Saint-Omer|Catedral de Saint-Omer|Katedralen i Saint-Omer
-Canterbury Cathedral|Cathédrale de Canterbury|Catedral de Canterbury|Katedralen i Canterbury
-Wells Cathedral|Cathédrale de Wells|Catedral de Wells|Katedralen i Wells
-Lincoln Cathedral|Cathédrale de Lincoln|Catedral de Lincoln|Katedralen i Lincoln
-Salisbury Cathedral|Cathédrale de Salisbury|Catedral de Salisbury|Katedralen i Salisbury
-Ely Cathedral|Cathédrale d’Ely|Catedral de Ely|Katedralen i Ely
-Exeter Cathedral|Cathédrale d’Exeter|Catedral de Exeter|Katedralen i Exeter
-Winchester Cathedral|Cathédrale de Winchester|Catedral de Winchester|Katedralen i Winchester
-Gloucester Cathedral|Cathédrale de Gloucester|Catedral de Gloucester|Katedralen i Gloucester
-Lichfield Cathedral|Cathédrale de Lichfield|Catedral de Lichfield|Katedralen i Lichfield
-Worcester Cathedral|Cathédrale de Worcester|Catedral de Worcester|Katedralen i Worcester
-Bristol Cathedral|Cathédrale de Bristol|Catedral de Bristol|Katedralen i Bristol
-Ripon Cathedral|Cathédrale de Ripon|Catedral de Ripon|Katedralen i Ripon
-Hereford Cathedral|Cathédrale de Hereford|Catedral de Hereford|Katedralen i Hereford
-Glasgow Cathedral|Cathédrale de Glasgow|Catedral de Glasgow|Katedralen i Glasgow
+Canterbury Cathedral|Cathédrale de Canterbury|Catedral de Canterbury|Canterbury Domkirke
+Wells Cathedral|Cathédrale de Wells|Catedral de Wells|Wells Domkirke
+Lincoln Cathedral|Cathédrale de Lincoln|Catedral de Lincoln|Lincoln Domkirke
+Salisbury Cathedral|Cathédrale de Salisbury|Catedral de Salisbury|Salisbury Domkirke
+Ely Cathedral|Cathédrale d’Ely|Catedral de Ely|Ely Domkirke
+Exeter Cathedral|Cathédrale d’Exeter|Catedral de Exeter|Exeter Domkirke
+Winchester Cathedral|Cathédrale de Winchester|Catedral de Winchester|Winchester Domkirke
+Gloucester Cathedral|Cathédrale de Gloucester|Catedral de Gloucester|Gloucester Domkirke
+Lichfield Cathedral|Cathédrale de Lichfield|Catedral de Lichfield|Lichfield Domkirke
+Worcester Cathedral|Cathédrale de Worcester|Catedral de Worcester|Worcester Domkirke
+Bristol Cathedral|Cathédrale de Bristol|Catedral de Bristol|Bristol Domkirke
+Ripon Cathedral|Cathédrale de Ripon|Catedral de Ripon|Ripon Domkirke
+Hereford Cathedral|Cathédrale de Hereford|Catedral de Hereford|Hereford Domkirke
+Glasgow Cathedral|Cathédrale de Glasgow|Catedral de Glasgow|Glasgow Domkirke
 Tournai Cathedral|Cathédrale de Tournai|Catedral de Tournai|Katedralen i Tournai
-Brussels Cathedral|Cathédrale de Bruxelles|Catedral de Bruselas|Katedralen i Bruxelles
-Antwerp Cathedral|Cathédrale d’Anvers|Catedral de Amberes|Katedralen i Antwerpen
-Mechelen Cathedral|Cathédrale de Malines|Catedral de Malinas|Katedralen i Mechelen
+Brussels Cathedral|Cathédrale de Bruxelles|Catedral de Bruselas|Bruxelles’ Domkirke
+Antwerp Cathedral|Cathédrale d’Anvers|Catedral de Amberes|Antwerpens Domkirke
+Mechelen Cathedral|Cathédrale de Malines|Catedral de Malinas|Mechelens Domkirke
 Church of Our Lady, Bruges|Notre-Dame de Bruges|Nuestra Señora de Brujas|Vor Frue Kirke i Brugge
-Utrecht Cathedral|Cathédrale d’Utrecht|Catedral de Utrecht|Domkirken i Utrecht
+Utrecht Cathedral|Cathédrale d’Utrecht|Catedral de Utrecht|Utrechts Domkirke
 Freiburg Minster|Cathédrale de Fribourg-en-Brisgau|Catedral de Friburgo de Brisgovia|Münster i Freiburg
 Ulm Minster|Grande église d’Ulm|Gran iglesia de Ulm|Münster i Ulm
-Halberstadt Cathedral|Cathédrale de Halberstadt|Catedral de Halberstadt|Domkirken i Halberstadt
-Meissen Cathedral|Cathédrale de Meissen|Catedral de Meissen|Domkirken i Meissen
+Halberstadt Cathedral|Cathédrale de Halberstadt|Catedral de Halberstadt|Halberstadt Domkirke
+Meissen Cathedral|Cathédrale de Meissen|Catedral de Meissen|Meissen Domkirke
 Church of Our Lady, Trier|Notre-Dame de Trèves|Nuestra Señora de Tréveris|Vor Frue Kirke i Trier
 Saint Lawrence, Nuremberg|Saint-Laurent de Nuremberg|San Lorenzo de Núremberg|Sankt Lorenz i Nürnberg
-Munich Cathedral|Cathédrale de Munich|Catedral de Múnich|Domkirken i München
+Munich Cathedral|Cathédrale de Munich|Catedral de Múnich|Münchens Domkirke
 Doberan Minster|Abbatiale de Doberan|Iglesia abacial de Doberan|Klosterkirken i Doberan
-Lausanne Cathedral|Cathédrale de Lausanne|Catedral de Lausana|Katedralen i Lausanne
+Lausanne Cathedral|Cathédrale de Lausanne|Catedral de Lausana|Lausannes Domkirke
 Bern Minster|Collégiale de Berne|Gran iglesia de Berna|Münster i Bern
-Fribourg Cathedral|Cathédrale de Fribourg|Catedral de Friburgo|Katedralen i Fribourg
+Fribourg Cathedral|Cathédrale de Fribourg|Catedral de Friburgo|Fribourgs Domkirke
 Basel Minster|Cathédrale de Bâle|Catedral de Basilea|Münster i Basel
-Gniezno Cathedral|Cathédrale de Gniezno|Catedral de Gniezno|Domkirken i Gniezno
-Thorn Cathedral (Toruń)|Cathédrale de Toruń|Catedral de Toruń|Domkirken i Toruń
-Pelplin Cathedral|Cathédrale de Pelplin|Catedral de Pelplin|Domkirken i Pelplin
-Zagreb Cathedral|Cathédrale de Zagreb|Catedral de Zagreb|Katedralen i Zagreb
-Šibenik Cathedral|Cathédrale de Šibenik|Catedral de Šibenik|Katedralen i Šibenik
-Uppsala Cathedral|Cathédrale d’Uppsala|Catedral de Upsala|Domkirken i Uppsala
+Gniezno Cathedral|Cathédrale de Gniezno|Catedral de Gniezno|Gnieznos Domkirke
+Thorn Cathedral (Toruń)|Cathédrale de Toruń|Catedral de Thorn (Toruń)|Thorns Domkirke (Toruń)
+Pelplin Cathedral|Cathédrale de Pelplin|Catedral de Pelplin|Pelplins Domkirke
+Zagreb Cathedral|Cathédrale de Zagreb|Catedral de Zagreb|Zagrebs Domkirke
+Šibenik Cathedral|Cathédrale de Šibenik|Catedral de Šibenik|Šibeniks Domkirke
+Uppsala Cathedral|Cathédrale d’Uppsala|Catedral de Upsala|Uppsala Domkirke
 Aarhus Cathedral|Cathédrale d’Aarhus|Catedral de Aarhus|Aarhus Domkirke
-Turku Cathedral|Cathédrale de Turku|Catedral de Turku|Domkirken i Åbo
+Turku Cathedral|Cathédrale de Turku|Catedral de Turku|Åbo Domkirke
 Burgos Cathedral|Cathédrale de Burgos|Catedral de Burgos|Katedralen i Burgos
 Toledo Cathedral|Cathédrale de Tolède|Catedral de Toledo|Katedralen i Toledo
 León Cathedral|Cathédrale de León|Catedral de León|Katedralen i León
@@ -94,11 +94,11 @@ Palencia Cathedral|Cathédrale de Palencia|Catedral de Palencia|Katedralen i Pal
 Huesca Cathedral|Cathédrale de Huesca|Catedral de Huesca|Katedralen i Huesca
 Évora Cathedral|Cathédrale d’Évora|Catedral de Évora|Katedralen i Évora
 Guarda Cathedral|Cathédrale de Guarda|Catedral de Guarda|Katedralen i Guarda
-Milan Cathedral|Cathédrale de Milan|Catedral de Milán|Katedralen i Milano
-Siena Cathedral|Cathédrale de Sienne|Catedral de Siena|Katedralen i Siena
-Orvieto Cathedral|Cathédrale d’Orvieto|Catedral de Orvieto|Katedralen i Orvieto
+Milan Cathedral|Cathédrale de Milan|Catedral de Milán|Milanos Domkirke
+Siena Cathedral|Cathédrale de Sienne|Catedral de Siena|Sienas Domkirke
+Orvieto Cathedral|Cathédrale d’Orvieto|Catedral de Orvieto|Orvietos Domkirke
 Tarragona Cathedral|Cathédrale de Tarragone|Catedral de Tarragona|Katedralen i Tarragona
-St Andrews Cathedral|Cathédrale de St Andrews|Catedral de St Andrews|Katedralen i St Andrews
-Elgin Cathedral|Cathédrale d’Elgin|Catedral de Elgin|Katedralen i Elgin
+St Andrews Cathedral|Cathédrale de St Andrews|Catedral de St Andrews|St Andrews Domkirke
+Elgin Cathedral|Cathédrale d’Elgin|Catedral de Elgin|Elgin Domkirke
 Naumburg Cathedral|Cathédrale de Naumbourg|Catedral de Naumburgo|Naumburg Domkirke
 Roskilde Cathedral|Cathédrale de Roskilde|Catedral de Roskilde|Roskilde Domkirke

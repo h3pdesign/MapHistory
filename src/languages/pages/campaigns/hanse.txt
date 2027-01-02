@@ -1,7 +1,7 @@
 # French, Spanish and Danish for public/campaigns/hanse.json: English|French|Spanish|Danish.
 Count's Feud 1534–36|Guerre du comte 1534–36|Guerra del Conde 1534–36|Grevens Fejde 1534–36
 Count Christopher|Comte Christophe|Conde Cristóbal|Grev Christoffer
-Christian III|Christian III|Cristián III|Christian III
+Christian III|Christian III|Cristián III|Christian 3.
 Main trade routes|Principales routes commerciales|Principales rutas comerciales|Hovedhandelsruter
 Salt, fish, grain and other goods|Sel, poisson, grain et autres marchandises|Sal, pescado, grano y otras mercancías|Salt, fisk, korn og andre varer
 Fleets and armies of the Hanse|Flottes et armées de la Hanse|Flotas y ejércitos de la Hansa|Hansens flåder og hære
