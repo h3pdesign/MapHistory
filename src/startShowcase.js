@@ -1,4 +1,4 @@
-// The part of the header of the start page where models take turns, see src/startModelList.js. A picture of each is there at once.
+// The part of the museums page of the start page where models take turns, see src/startModelList.js. A picture of each is there at once.
 // Once the page is at rest the model itself takes its place and turns, where the device can draw it and motion is welcome.
 import {createElement,ChevronLeft,ChevronRight} from 'lucide'
 import {language} from './i18n.js'

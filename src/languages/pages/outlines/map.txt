@@ -1,0 +1,72 @@
+Algiers|Alger|Argel|Algier
+Tangier|Tanger|Tánger|Tanger
+Hong Kong|Hong Kong|Hong Kong|Hongkong
+Kazan|Kazan|Kazán|Kazan
+Havana|La Havane|La Habana|Havana
+Cape Town|Le Cap|Ciudad del Cabo|Cape Town
+Mexico City|Mexico|Ciudad de México|Mexico City
+Addis Ababa|Addis-Abeba|Adís Abeba|Addis Abeba
+Muscat|Mascate|Mascate|Muscat
+Bucharest|Bucarest|Bucarest|Bukarest
+Khartoum|Khartoum|Jartum|Khartoum
+Haiphong|Haïphong|Haiphong|Haiphong
+Kolkata|Calcutta|Calcuta|Kolkata
+Ürümqi|Ürümqi|Urumchi|Ürümqi
+Jeddah|Djeddah|Yeda|Jeddah
+Mashhad|Mechhed|Mashhad|Mashhad
+Tashkent|Tachkent|Taskent|Tasjkent
+Guatemala City|Guatemala (ville)|Ciudad de Guatemala|Guatemala City
+Mosul|Mossoul|Mosul|Mosul
+Shiraz|Chiraz|Shiraz|Shiraz
+Mecca|La Mecque|La Meca|Mekka
+Yekaterinburg|Ekaterinbourg|Ekaterimburgo|Jekaterinburg
+Tbilisi|Tbilissi|Tiflis|Tbilisi
+Nizhny Novgorod|Nijni Novgorod|Nizhni Nóvgorod|Nizjnij Novgorod
+Fez|Fès|Fez|Fez
+Voronezh|Voronej|Vorónezh|Voronezj
+Taipei|Taipei|Taipéi|Taipei
+Manila|Manille|Manila|Manila
+Guangzhou|Canton|Cantón|Guangzhou
+Pretoria|Prétoria|Pretoria|Pretoria
+Shanghai|Shanghai|Shanghái|Shanghai
+Kinshasa|Kinshasa|Kinsasa|Kinshasa
+Ho Chi Minh City|Hô Chi Minh-Ville|Ciudad Ho Chi Minh|Ho Chi Minh-byen
+Jakarta|Jakarta|Yakarta|Jakarta
+Nanjing|Nankin|Nankín|Nanjing
+Hanoi|Hanoï|Hanói|Hanoi
+Surat|Surate|Surat|Surat
+Rio de Janeiro|Rio de Janeiro|Río de Janeiro|Rio de Janeiro
+Riyadh|Riyad|Riad|Riyadh
+Kabul|Kaboul|Kabul|Kabul
+Bursa|Brousse|Bursa|Bursa
+Mogadishu|Mogadiscio|Mogadiscio|Mogadishu
+Baku|Bakou|Bakú|Baku
+Valencia|Valence|Valencia|Valencia
+Basra|Bassora|Basora|Basra
+Aleppo|Alep|Alepo|Aleppo
+Phnom Penh|Phnom Penh|Nom Pen|Phnom Penh
+Isfahan|Ispahan|Isfahán|Isfahan
+Novosibirsk|Novossibirsk|Novosibirsk|Novosibirsk
+Kharkiv|Kharkiv|Járkov|Kharkiv
+Makassar|Makassar|Macasar|Makassar
+Sofia|Sofia|Sofía|Sofia
+Beirut|Beyrouth|Beirut|Beirut
+Adelaide|Adélaïde|Adelaida|Adelaide
+Chelyabinsk|Tcheliabinsk|Cheliábinsk|Tjeljabinsk
+Rostov-on-Don|Rostov-sur-le-Don|Rostov del Don|Rostov ved Don
+Yerevan|Erevan|Ereván|Jerevan
+Medina|Médine|Medina|Medina
+Panama City|Panama|Ciudad de Panamá|Panama City
+Santo Domingo|Saint-Domingue|Santo Domingo|Santo Domingo
+Odesa|Odessa|Odesa|Odesa
+Brasília|Brasilia|Brasilia|Brasília
+Rotterdam|Rotterdam|Róterdam|Rotterdam
+Turin|Turin|Turín|Torino
+Valencia (Spain)|Valence (Espagne)|Valencia (España)|Valencia (Spanien)
+Essen and the Ruhr|Essen et la Ruhr|Essen y el Ruhr|Essen og Ruhrområdet
+St. Louis|Saint-Louis|San Luis|St. Louis
+Asunción|Asuncion|Asunción|Asunción
+Tunis|Tunis|Túnez|Tunis
+Kuwait City|Koweït|Ciudad de Kuwait|Kuwait City
+Tel Aviv|Tel-Aviv|Tel Aviv|Tel Aviv
+Kathmandu|Katmandou|Katmandú|Kathmandu

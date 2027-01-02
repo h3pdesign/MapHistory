@@ -138,3 +138,15 @@ House of the Templars|Maison des Templiers|Casa de los templarios|Tempelridderne
 Rome (Aventine)|Rome (Aventin)|Roma (Aventino)|Rom (Aventin)
 Brunswick|Brunswick|Brunswick|Braunschweig
 Tortosa (Spain)|Tortose (Espagne)|Tortosa (España)|Tortosa (Spanien)
+Aleppo|Alep|Alepo|Aleppo
+Damietta|Damiette|Damieta|Damietta
+Famagusta|Famagouste|Famagusta|Famagusta
+Toledo|Tolède|Toledo|Toledo
+Tortosa|Tortose|Tortosa|Tortosa
+Mansura|Mansourah|Mansura|Mansura
+Sidon|Sidon|Sidón|Sidon
+Perugia|Pérouse|Perugia|Perugia
+Avignon|Avignon|Aviñón|Avignon
+Siena|Sienne|Siena|Siena
+Trier|Trèves|Tréveris|Trier
+Augsburg|Augsbourg|Augsburgo|Augsburg
