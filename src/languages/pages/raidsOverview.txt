@@ -61,7 +61,6 @@ Crew|Équipage|Tripulación|Besætning
 Engines|Moteurs|Motores|Motorer
 Length|Longueur|Longitud|Længde
 Range|Autonomie|Alcance|Rækkevidde
-Size|Taille|Tamaño|Størrelse
 Top speed|Vitesse maximale|Velocidad máxima|Topfart
 Wing span|Envergure|Envergadura|Spændvidde
 up to |jusqu’à |hasta |op til 

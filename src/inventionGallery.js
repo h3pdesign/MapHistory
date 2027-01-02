@@ -6,7 +6,7 @@ import {placeLabel} from './placeLabel.js'
 import {createElement,ChevronLeft,ChevronRight,FlaskConical,Landmark,Map as MapIcon,MapPin,Play,Pointer,Square,Rotate3d,X} from 'lucide'
 import './inventionGallery.css'
 import {fetch} from './files.js'
-import {exhibit,hall,hallPlan,museumNav} from './museum.js'
+import {exhibit,hall,hallPlan,keyFacts,museumNav} from './museum.js'
 import {exhibits} from './exhibits.js'
 import {fairHalls,halls,machineWalls} from './halls.js'
 import {personPage} from './personPage.js'
@@ -404,6 +404,8 @@ export function inventionGallery(host,{records,t,make,title,date,place,line,norm
     }
     await note(section,item.row,followRow)
     if(!section.isConnected)return
+    section.querySelector(':scope>h2')?.after(keyFacts([t('When','Wann'),date(item.row)],[t('Where','Wo'),place(item.row)],[t('Field','Gebiet'),t(...room.title)]))
+    section.querySelector(':scope>small:first-child')?.remove()
     // The drawing is available at full size in the model controls.
     const drawn=section.querySelector(':scope>.inventionDrawing')
     if(drawn)drawn.remove()

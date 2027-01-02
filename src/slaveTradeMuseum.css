@@ -139,10 +139,8 @@
 #slavetrade .stLink{display:inline-flex;align-items:center;gap:8px;height:auto;min-height:38px;box-sizing:border-box;padding:6px 13px;border:1px solid var(--edge);border-radius:9px;background:none;color:var(--accent);font-size:13px;font-weight:570;line-height:1.25;text-align:left;text-decoration:none;white-space:normal}
 #slavetrade .stLink:hover{border-color:var(--accent);background:var(--tint)}
 .stLink svg{flex:none;width:17px;height:17px}
-.stNumbers{margin-top:18px;font-size:13.5px}
-.stNumbers summary,.stAbout summary{cursor:pointer;font-weight:570;color:var(--accent)}
-.stNumbers .stSlide{margin-top:8px}
-.stNumbers .stTable{font-size:12.5px}
+.stAbout summary{cursor:pointer;font-weight:570;color:var(--accent)}
+.unfold .stTable{font-size:12.5px}
 #slavetrade .stTold .stSource{margin-top:24px;font-size:12.5px;line-height:1.55;color:var(--muted)}
 .stSource a{color:inherit;overflow-wrap:anywhere}
 .stSource svg{width:11px;height:11px;margin-left:3px}

@@ -1,5 +1,6 @@
 import {ArrowLeft,ArrowRight,BookOpen,createElement,Globe,Route} from 'lucide'
 import {button,make,of,t} from '../biology/parts.js'
+import {keyFacts} from '../museum.js'
 import {links} from '../links.js'
 import {years} from '../people.js'
 import {fought,results} from './battles.js'
@@ -22,7 +23,7 @@ export function workPage(id,house){
   const own=works.get(id),room=!own.hall,row=[...works.values()].filter(w=>w.hall===own.hall),at=row.indexOf(own),near=w=>w&&[()=>house.visit({work:w.id}),of(w.name.length>1?w.name:[w.name[0],w.name[0]])]
   const told=make('div','amTold',
     ways(room?homeButton(house,'S',t('Schiller’s room','Schillers Zimmer')):homeButton(house,String(halls.indexOf(own.hall)+1),of(own.hall.title)),near(row[at-1]),near(row[at+1])),
-    make('h2','',second(own.name)),make('p','amWhat',second(own.by)+', '+second(own.year),own.where&&[make('br'),second(own.where)]),
+    make('h2','',second(own.name)),keyFacts([t('Made by','Geschaffen von'),second(own.by)],[t('When','Wann'),second(own.year)],[t('Today','Heute'),own.where&&second(own.where)]),
     make('p','',of(own.text)),
     make('div','amChips',own.people.map(key=>house.people.get(key)).filter(Boolean).map(p=>chip(p,()=>house.visit({person:p.id})))),credit(id))
   const el=make('article','amPiece',make('div','amShow',framed(id,true)),told)

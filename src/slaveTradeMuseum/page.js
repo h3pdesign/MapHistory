@@ -1,5 +1,6 @@
 import {createElement,ArrowLeft,ArrowRight,ChartNoAxesColumn,ExternalLink,Frame,Map as MapIcon,Ship,UserRound} from 'lucide'
 import {button,make,of,t} from '../biology/parts.js'
+import {keyFacts,unfold} from '../museum.js'
 import {chart,comparison,drawable,legend,numbers,tiles} from './charts.js'
 import {pieces,ways} from './halls.js'
 import pictures from './pictures.json'
@@ -76,12 +77,12 @@ export function piecePage(id,{visit,home}){
     }else paper.append(figure.kind==='table'?make('div','stSlide',comparison(figure)):tiles(figure))
     told.append(make('p','',of(own.text)))
     const table=numbers(figure)
-    if(table)told.append(Object.assign(make('details','stNumbers',make('summary','',figure.kind==='lanes'?t('All laws as a list','Alle Gesetze als Liste'):t('All numbers as a table','Alle Zahlen als Tabelle')),make('div','stSlide',table)),{open:figure.kind==='lanes'}))
-    told.append(links,make('p','stSource',t('Sources: ','Quellen: '),...cited(own.from)))
+    if(table)told.append(Object.assign(unfold(figure.kind==='lanes'?t('All laws as a list','Alle Gesetze als Liste'):t('All numbers as a table','Alle Zahlen als Tabelle'),make('div','stSlide',table)),{open:figure.kind==='lanes'}))
+    told.append(links,unfold(t('Sources','Quellen'),make('p','stSource',...cited(own.from))))
   }else{
     const [,,file,author,licence]=pictures[id],by=own.author||author
     show.append(frame(id,true,kind==='person'))
-    told.append(kind==='person'?make('p','stWhat',of(own.years),make('br'),of(own.role)):make('p','stWhat',of(own.painter)+', '+of(own.year),own.where&&[make('br'),of(own.where)]),make('p','',of(own.text)))
+    told.append(kind==='person'?keyFacts([t('Lived','Lebte'),of(own.years)],[t('Who','Wer'),of(own.role)]):keyFacts([t('Made by','Geschaffen von'),of(own.painter)],[t('When','Wann'),of(own.year)],[t('Today','Heute'),own.where&&of(own.where)]),make('p','',of(own.text)))
     if(own.quote)told.append(quotation(own.quote,[own.name[0],own.name[1]]))
     const from=Object.assign(make('a','','Wikimedia Commons',createElement(ExternalLink)),{href:'https://commons.wikimedia.org/wiki/File:'+encodeURIComponent(file.replaceAll(' ','_')),target:'_blank',rel:'noopener'})
     told.append(links,make('p','stSource',t('Picture: ','Bild: '),by?by+', ':'',/^(Public domain|No restrictions)$/.test(licence)?t('public domain','gemeinfrei'):licence,', ',from,own.from.length?[make('br'),t('Sources: ','Quellen: '),...cited(own.from)]:''))
