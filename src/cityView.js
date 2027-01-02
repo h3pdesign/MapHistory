@@ -1547,21 +1547,23 @@ function scene({city,items,town,buffer,host,names,year,show,from,stand,turned,le
   const sample=document.createElement('canvas').getContext('2d',{willReadFrequently:true})
   function labelLight(){
     const day=sunAt(hour,lat0).height>6
-    if(!sample||settle||climb)return ()=>day
+    // While the city moves, a name keeps the outline measured at the last rest, so that it does not flicker.
+    if(!sample||settle||climb)return (x,y,width,item)=>item.bright??day
     const cols=Math.ceil(w/8),rows=Math.ceil(h/8)
     if(sample.canvas.width!==cols||sample.canvas.height!==rows){
       sample.canvas.width=cols;sample.canvas.height=rows
     }
     sample.drawImage(canvas,0,0,cols,rows)
     const pixels=sample.getImageData(0,0,cols,rows).data
-    return (x,y,width)=>{
+    return (x,y,width,item)=>{
       const row=Math.floor(y*rows/h),left=Math.floor((x-width/2)*cols/w),right=Math.floor((x+width/2)*cols/w)
       let sum=0
       for(let i=left;i<=right;i++){
         const k=4*(row*cols+i)
         sum+=.213*pixels[k]+.715*pixels[k+1]+.072*pixels[k+2]
       }
-      return sum>=116*(right-left+1)
+      // A name changes its outline only when the ground is clearly lighter or darker than before.
+      return item.bright=sum>=(item.bright==null?116:item.bright?92:140)*(right-left+1)
     }
   }
   function title(){
@@ -1599,7 +1601,7 @@ function scene({city,items,town,buffer,host,names,year,show,from,stand,turned,le
       boxes.push(box);said.add(text)
       ctx.globalAlpha=risen(item)
       if(!district&&!light){ctx.strokeStyle='#33211a99';ctx.lineWidth=1;ctx.beginPath();ctx.moveTo(x,y-up+size*.7);ctx.lineTo(x,y);ctx.stroke()}
-      if(bright(x,y-up,wide_))write(ctx,text,x-wide_/2,y-up,news.has(item)?'#912f10':'#000','#fffdf2d9',1.65)
+      if(bright(x,y-up,wide_,item))write(ctx,text,x-wide_/2,y-up,news.has(item)?'#912f10':'#000','#fffdf2d9',1.65)
       else write(ctx,text,x-wide_/2,y-up,news.has(item)?'#ffe08a':'#fff','#100f0dd9',1.65)
       marks.push([box,item])
     }

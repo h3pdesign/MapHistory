@@ -141,7 +141,7 @@
   position:absolute;inset:var(--statusHeight,0px) 0 auto;z-index:6;
   background:transparent;border:0;box-shadow:none
 }
-.touchApp #start :is(.scene,.roomHead) .wrap{padding-top:calc(var(--head) + var(--statusHeight,0px) + 8px)}
+.touchApp #start :is(.scene,.roomHead,.foyer) .wrap{padding-top:calc(var(--head) + var(--statusHeight,0px) + 8px)}
 .touchApp #start>.page{scroll-padding-top:calc(var(--head) + var(--statusHeight,0px))}
 .touchApp #start>header:before{
   content:'';position:absolute;pointer-events:none;inset:calc(-1 * var(--statusHeight,0px)) 0 100%;
