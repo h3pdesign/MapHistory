@@ -425,23 +425,22 @@ final class RemoteTests: XCTestCase {
         let war=app.buttons["seaWar"]
         focus(war,.down,in:app)
         remote.press(.select)
-        // The rows of a menu are cells. The first one has the focus.
-        let lusitania=app.otherElements["Lusitania, 1915"]
-        XCTAssertTrue(lusitania.waitForExistence(timeout:10))
+        // The rows of a menu are cells. The first one has the focus, and the list is longer than the menu.
+        XCTAssertTrue(app.otherElements["Spanish Armada, 1588"].waitForExistence(timeout:10))
+        sleep(1)
         snapshot("The wars and voyages to choose from")
-        for _ in 0..<3 {remote.press(.down);usleep(400_000)}
+        for _ in 0..<10 {remote.press(.down);usleep(400_000)}
         remote.press(.select)
         XCTAssertTrue(app.staticTexts["1 / 27"].waitForNonExistence(timeout:20))
+        XCTAssertTrue(app.staticTexts["1 / 11"].waitForExistence(timeout:20))
         XCTAssertTrue(app.buttons["Pause"].waitForExistence(timeout:20))
         sleep(4)
         snapshot("The Lusitania")
         // The next one belongs to the same map.
         focus(war,.down,in:app)
         remote.press(.select)
-        let doria=app.otherElements["Andrea Doria, 1956"]
-        XCTAssertTrue(doria.waitForExistence(timeout:10))
-        usleep(600_000)
-        for _ in 0..<4 {remote.press(.down);usleep(400_000)}
+        sleep(2)
+        for _ in 0..<11 {remote.press(.down);usleep(400_000)}
         remote.press(.select)
         XCTAssertTrue(app.staticTexts["1 / 9"].waitForExistence(timeout:20))
         sleep(3)
