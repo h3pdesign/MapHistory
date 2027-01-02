@@ -1,0 +1,28 @@
+# French, Spanish and Danish for public/stuart/stages.json: English|French|Spanish|Danish.
+The king and his allies|Le roi et ses alliés|El rey y sus aliados|Kongen og hans allierede
+Parliament, from 1649 the Commonwealth|Parlement, dès 1649 le Commonwealth|Parlamento, desde 1649 la Commonwealth|Parlamentet, fra 1649 Commonwealth
+Scottish Covenanters, from 1650 with Charles II|Covenantaires écossais, dès 1650 avec Charles II|Covenanters escoceses, desde 1650 con Carlos II|Skotske covenanters, fra 1650 med Karl 2.
+Irish Confederates|Confédérés irlandais|Confederados irlandeses|Irske konfødererede
+Charles I rules three kingdoms|Charles Ier règne sur trois royaumes|Carlos I gobierna tres reinos|Karl 1. hersker over tre riger
+The Scots hold Newcastle|Les Écossais tiennent Newcastle|Los escoceses tienen Newcastle|Skotterne holder Newcastle
+Rising in Ireland|Soulèvement en Irlande|Levantamiento en Irlanda|Oprør i Irland
+The first winter|Le premier hiver|El primer invierno|Den første vinter
+Two sides, two capitals|Deux camps, deux capitales|Dos bandos, dos capitales|To sider, to hovedstæder
+After the royalist summer|Après l’été royaliste|Tras el verano realista|Efter royalisternes sommer
+The king at his strongest|Le roi au plus fort|El rey en su mejor momento|Kongen på sit stærkeste
+On the eve of Marston Moor|À la veille de Marston Moor|En vísperas de Marston Moor|Lige før Marston Moor
+After Marston Moor and Newbury|Après Marston Moor et Newbury|Tras Marston Moor y Newbury|Efter Marston Moor og Newbury
+Montrose in the Highlands|Montrose dans les Highlands|Montrose en las Highlands|Montrose i Højlandet
+After Naseby and Langport|Après Naseby et Langport|Tras Naseby y Langport|Efter Naseby og Langport
+Montrose holds Scotland after Kilsyth|Montrose tient l’Écosse après Kilsyth|Montrose domina Escocia tras Kilsyth|Montrose holder Skotland efter Kilsyth
+The king loses the west|Le roi perd l’Ouest|El rey pierde el oeste|Kongen mister vesten
+Oxford has surrendered|Oxford a capitulé|Oxford se ha rendido|Oxford har overgivet sig
+Risings and a Scottish invasion|Soulèvements et invasion écossaise|Levantamientos e invasión escocesa|Oprør og en skotsk invasion
+Ireland for Charles II|L’Irlande pour Charles II|Irlanda por Carlos II|Irland for Karl 2.
+Cromwell leaves Ireland|Cromwell quitte l’Irlande|Cromwell deja Irlanda|Cromwell forlader Irland
+Cromwell in Ireland and Scotland|Cromwell en Irlande et en Écosse|Cromwell en Irlanda y Escocia|Cromwell i Irland og Skotland
+Charles II marches to Worcester|Charles II marche sur Worcester|Carlos II marcha a Worcester|Karl 2. marcherer mod Worcester
+The last Irish strongholds|Les derniers bastions irlandais|Las últimas plazas fuertes irlandesas|De sidste irske støttepunkter
+The Commonwealth rules all three countries|Le Commonwealth gouverne les trois pays|La Commonwealth gobierna los tres países|Commonwealth hersker over alle tre lande
+Charles II returns|Charles II revient|Carlos II regresa|Karl 2. vender tilbage
+Colours show who was in control, small islands of colour are garrisons. After maps by Gardiner and Muir, on other days by county.|Les couleurs montrent qui contrôlait, les îlots de couleur sont des garnisons. D’après les cartes de Gardiner et de Muir, aux autres dates par comté.|Los colores muestran quién controlaba, las pequeñas islas de color son guarniciones. Según mapas de Gardiner y Muir, otros días por condados.|Farverne viser, hvem der havde kontrollen; små farveøer er garnisoner. Efter kort af Gardiner og Muir, andre dage efter grevskab.

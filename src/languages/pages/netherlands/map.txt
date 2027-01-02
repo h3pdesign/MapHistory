@@ -1,0 +1,124 @@
+# French, Spanish and Danish for public/netherlands/map.json: English|French|Spanish|Danish.
+Antwerp Cathedral|Cathédrale d’Anvers|Catedral de Amberes|Antwerpens Domkirke
+Utrecht Cathedral|Cathédrale d’Utrecht|Catedral de Utrecht|Utrechts Domkirke
+Roman Empire|Empire romain|Imperio romano|Romerriget
+Burgundian Netherlands|Pays-Bas bourguignons|Países Bajos borgoñones|De burgundiske Nederlande
+Habsburg Netherlands|Pays-Bas des Habsbourg|Países Bajos de los Habsburgo|De habsburgske Nederlande
+Spanish Netherlands|Pays-Bas espagnols|Países Bajos españoles|De spanske Nederlande
+The Revolt and the Dutch Republic|La Révolte et les Provinces-Unies|La rebelión y las Provincias Unidas|Opstanden og De Forenede Nederlande
+Generality Lands under the States General|Pays de la Généralité sous les États généraux|Tierras de la Generalidad bajo los Estados Generales|Generalitetslandene under Generalstaterne
+Kingdom|Royaume|Reino|Kongerige
+Under German occupation|Sous occupation allemande|Bajo ocupación alemana|Under tysk besættelse
+Prehistory|Préhistoire|Prehistoria|Forhistorisk tid
+Romans, Batavi and Frisii|Romains, Bataves et Frisons|Romanos, bátavos y frisios|Romere, batavere og frisere
+Frisians and Franks|Frisons et Francs|Frisios y francos|Frisere og franker
+Counties and bishops|Comtés et évêques|Condados y obispos|Grevskaber og bisper
+Dukes of Burgundy|Ducs de Bourgogne|Duques de Borgoña|Hertugerne af Burgund
+Revolt|Révolte|Rebelión|Opstand
+Twelve Years’ Truce to Münster|De la trêve de Douze Ans à Münster|De la Tregua de los Doce Años a Münster|Fra tolvårsvåbenhvilen til Münster
+Golden Age and wars with Louis XIV|Siècle d’or et guerres contre Louis XIV|Siglo de Oro y guerras con Luis XIV|Guldalder og krige mod Ludvig 14.
+Regents and Patriots|Régents et Patriotes|Regentes y patriotas|Regenter og patrioter
+French time|Époque française|Época francesa|Den franske tid
+United Kingdom and Belgium|Royaume-Uni et Belgique|Reino Unido y Bélgica|Det Forenede Kongerige og Belgien
+Constitution and industry|Constitution et industrie|Constitución e industria|Forfatning og industri
+World wars|Guerres mondiales|Guerras mundiales|Verdenskrigene
+Modern Netherlands|Pays-Bas modernes|Países Bajos modernos|Det moderne Nederlandene
+Frisii|Frisons|Frisios|Frisere
+Frankish kingdom|Royaume franc|Reino franco|Frankerriget
+Frisia|Frise|Frisia|Frisland
+Lotharingia|Lotharingie|Lotaringia|Lotharingien
+Flanders|Flandre|Flandes|Flandern
+Lower Lotharingia|Basse-Lotharingie|Baja Lotaringia|Nedre Lotharingien
+West Frisia|Frise-Occidentale|Frisia Occidental|Vestfrisland
+Zeeland|Zélande|Zelanda|Zeeland
+Hainaut|Hainaut|Henao|Hainaut
+Guelders|Gueldre|Güeldres|Geldern
+Liège|Liège|Lieja|Liège
+Friesland under Saxony|Frise sous la Saxe|Frisia bajo Sajonia|Frisland under Sachsen
+Upper Guelders|Haute-Gueldre|Alto Güeldres|Øvre Geldern
+Flanders in revolt|Flandre en révolte|Flandes en rebelión|Flandern i oprør
+Brabant in revolt|Brabant en révolte|Brabante en rebelión|Brabant i oprør
+States Brabant|Brabant des États|Brabante de los Estados|Staternes Brabant
+Batavian Republic|République batave|República Bátava|Bataviske Republik
+Annexed by France|Annexé par la France|Anexionado por Francia|Annekteret af Frankrig
+Kingdom of Holland|Royaume de Hollande|Reino de Holanda|Kongeriget Holland
+United Kingdom of the Netherlands|Royaume uni des Pays-Bas|Reino Unido de los Países Bajos|Det Forenede Kongerige Nederlandene
+Occupied Netherlands|Pays-Bas occupés|Países Bajos ocupados|Det besatte Nederlandene
+'s-Hertogenbosch|Bois-le-Duc|Bolduque|’s-Hertogenbosch
+Ghent|Gand|Gante|Gent
+Nijmegen|Nimègue|Nimega|Nijmegen
+Flushing|Flessingue|Flesinga|Vlissingen
+Leuven|Louvain|Lovaina|Leuven
+Mechelen|Malines|Malinas|Mechelen
+Ypres|Ypres|Ypres|Ypern
+Dunkirk|Dunkerque|Dunkerque|Dunkerque
+Pesse canoe|Pirogue de Pesse|Canoa de Pesse|Pessekanoen
+Elsloo: first farmers|Elsloo : premiers paysans|Elsloo: primeros agricultores|Elsloo: de første bønder
+Rijckholt flint mines|Mines de silex de Rijckholt|Minas de sílex de Rijckholt|Flintminerne i Rijckholt
+Borger: largest megalithic tomb (D27)|Borger : plus grand tombeau mégalithique (D27)|Borger: mayor tumba megalítica (D27)|Borger: største megalitgrav (D27)
+Rolde megalithic tombs|Tombeaux mégalithiques de Rolde|Tumbas megalíticas de Rolde|Megalitgravene i Rolde
+Emmen megalithic tombs|Tombeaux mégalithiques d’Emmen|Tumbas megalíticas de Emmen|Megalitgravene i Emmen
+Chieftain's grave of Oss|Tombe princière d’Oss|Tumba del caudillo de Oss|Høvdingegraven i Oss
+Ezinge terp|Terp d’Ezinge|Terp de Ezinge|Ezingeværftet
+Wijnaldum terp|Terp de Wijnaldum|Terp de Wijnaldum|Wijnaldumværftet
+Yde: bog body|Yde : corps des tourbières|Yde: momia de la turbera|Yde: moselig
+Legionary fortress of Nijmegen|Forteresse légionnaire de Nimègue|Fortaleza legionaria de Nimega|Legionslejren i Nijmegen
+Fectio road and ships (De Meern)|Voie et navires de Fectio (De Meern)|Calzada y barcos de Fectio (De Meern)|Fectio, vej og skibe (De Meern)
+Temple of Nehalennia, Domburg|Temple de Nehalennia, Domburg|Templo de Nehalennia, Domburg|Nehalennias tempel, Domburg
+Temple of Nehalennia, Colijnsplaat|Temple de Nehalennia, Colijnsplaat|Templo de Nehalennia, Colijnsplaat|Nehalennias tempel, Colijnsplaat
+Temple of Elst|Temple d’Elst|Templo de Elst|Templet i Elst
+Willibrord's Utrecht|L’Utrecht de Willibrord|La Utrecht de Willibrord|Willibrords Utrecht
+Palace of Nijmegen (Valkhof)|Palais de Nimègue (Valkhof)|Palacio de Nimega (Valkhof)|Kejserborgen i Nijmegen (Valkhof)
+Ring fort of Middelburg|Fort circulaire de Middelbourg|Fuerte circular de Middelburg|Ringborgen i Middelburg
+Egmond Abbey|Abbaye d’Egmond|Abadía de Egmond|Egmond Kloster
+Susteren Abbey|Abbaye de Susteren|Abadía de Susteren|Susteren Kloster
+Echternach Abbey|Abbaye d’Echternach|Abadía de Echternach|Echternach Kloster
+Stavelot Abbey|Abbaye de Stavelot|Abadía de Stavelot|Stavelot Kloster
+Rolduc Abbey|Abbaye de Rolduc|Abadía de Rolduc|Rolduc Kloster
+Klaarkamp Abbey|Abbaye de Klaarkamp|Abadía de Klaarkamp|Klaarkamp Kloster
+Aduard Abbey|Abbaye d’Aduard|Abadía de Aduard|Aduard Kloster
+Middelburg Abbey|Abbaye de Middelbourg|Abadía de Middelburg|Middelburg Kloster
+Agnietenberg: Thomas à Kempis|Agnietenberg : Thomas a Kempis|Agnietenberg: Tomás de Kempis|Agnietenberg: Thomas a Kempis
+Roermond Minster|Collégiale de Ruremonde|Colegiata de Roermond|Münsterkirken i Roermond
+St John's, 's-Hertogenbosch|Saint-Jean, Bois-le-Duc|San Juan, Bolduque|Sankt Jan, ’s-Hertogenbosch
+St Servatius, Maastricht|Saint-Servais, Maastricht|San Servacio, Maastricht|Sankt Servatius, Maastricht
+Binnenhof, The Hague|Binnenhof, La Haye|Binnenhof, La Haya|Binnenhof, Haag
+Muiden Castle|Château de Muiden|Castillo de Muiden|Muiderslot
+Loevestein Castle|Château de Loevestein|Castillo de Loevestein|Slottet Loevestein
+Radboud Castle, Medemblik|Château de Radboud, Medemblik|Castillo de Radboud, Medemblik|Slottet Radboud, Medemblik
+Burcht of Leiden|Burcht de Leyde|Burcht de Leiden|Burcht i Leiden
+De Haar Castle|Château de Haar|Castillo De Haar|Slottet De Haar
+Amerongen Castle|Château d’Amerongen|Castillo de Amerongen|Slottet Amerongen
+Doorwerth Castle|Château de Doorwerth|Castillo de Doorwerth|Slottet Doorwerth
+Rosendael Castle|Château de Rosendael|Castillo de Rosendael|Slottet Rosendael
+Heeswijk Castle|Château de Heeswijk|Castillo de Heeswijk|Slottet Heeswijk
+Valkenburg Castle|Château de Fauquemont|Castillo de Valkenburg|Borgen Valkenburg
+Bourtange fortress|Forteresse de Bourtange|Fortaleza de Bourtange|Fæstningen Bourtange
+Coevorden fortress|Forteresse de Coevorden|Fortaleza de Coevorden|Fæstningen Coevorden
+Naarden fortress|Forteresse de Naarden|Fortaleza de Naarden|Fæstningen Naarden
+Heusden fortress|Forteresse de Heusden|Fortaleza de Heusden|Fæstningen Heusden
+Willemstad fortress|Forteresse de Willemstad|Fortaleza de Willemstad|Fæstningen Willemstad
+Sluis fortress|Forteresse de L’Écluse|Fortaleza de Sluis|Fæstningen Sluis
+Het Loo Palace|Palais Het Loo|Palacio Het Loo|Slottet Het Loo
+Den Helder naval base|Base navale du Helder|Base naval de Den Helder|Flådebasen Den Helder
+New Dutch Waterline|Nouvelle ligne d’eau hollandaise|Nueva Línea de Agua Holandesa|Den Nye Hollandske Vandlinje
+Pampus, Amsterdam defence line|Pampus, ligne de défense d’Amsterdam|Pampus, línea de defensa de Ámsterdam|Pampus, Amsterdams forsvarslinje
+Peel-Raam line|Ligne Peel-Raam|Línea Peel-Raam|Peel-Raam-linjen
+Beemster polder|Polder du Beemster|Pólder de Beemster|Beemsterpolderen
+Kinderdijk windmills|Moulins de Kinderdijk|Molinos de Kinderdijk|Kinderdijks vindmøller
+Cruquius pumping station|Station de pompage de Cruquius|Estación de bombeo Cruquius|Pumpestationen Cruquius
+Wouda pumping station, Lemmer|Station de pompage Wouda, Lemmer|Estación de bombeo Wouda, Lemmer|Woudapumpestationen, Lemmer
+Frederiksoord: colony for the poor|Frederiksoord : colonie pour les pauvres|Frederiksoord: colonia para pobres|Frederiksoord: koloni for fattige
+Veenhuizen: colony for beggars|Veenhuizen : colonie pour mendiants|Veenhuizen: colonia para mendigos|Veenhuizen: koloni for tiggere
+Peace Palace|Palais de la Paix|Palacio de la Paz|Fredspaladset
+Slochteren gas field|Gisement de gaz de Slochteren|Yacimiento de gas de Slochteren|Gasfeltet Slochteren
+Eastern Scheldt barrier|Barrage de l’Escaut oriental|Barrera del Escalda oriental|Østerscheldedæmningen
+Maeslant barrier|Barrage de Maeslant|Barrera Maeslant|Maeslantporten
+Westerbork transit camp|Camp de transit de Westerbork|Campo de tránsito de Westerbork|Transitlejren Westerbork
+Vught concentration camp|Camp de concentration de Vught|Campo de concentración de Vught|Koncentrationslejren Vught
+Amersfoort camp|Camp d’Amersfoort|Campo de Amersfoort|Lejren Amersfoort
+Margraten war cemetery|Cimetière militaire de Margraten|Cementerio militar de Margraten|Krigskirkegården Margraten
+Coast as of about 100 CE.|Côte vers l’an 100.|Costa hacia el año 100.|Kysten ca. år 100.
+Coast and lakes as of about 1500.|Côte et lacs vers 1500.|Costa y lagos hacia 1500.|Kyst og søer ca. 1500.
+Water that was drained later is shown.|Les eaux asséchées plus tard sont indiquées.|Se muestra el agua desecada después.|Vand, der senere blev tørlagt, er vist.
+Zoom in for rivers, canals, windmills, terps, castles and monasteries.|Zoomez pour voir rivières, canaux, moulins, terps, châteaux et monastères.|Acércate para ver ríos, canales, molinos, terps, castillos y monasterios.|Zoom ind for floder, kanaler, vindmøller, værfter, slotte og klostre.
