@@ -95,6 +95,10 @@ test('the typefaces of the PDF have every letter of the reports',async()=>{
   for(const file of files){
     const bytes=await readFile(new URL(file,folder)),font=readFont(bytes.buffer.slice(bytes.byteOffset,bytes.byteOffset+bytes.length))
     assert.deepEqual([...signs].filter(s=>!font.letters.has(s.codePointAt(0))),[],file)
+    // Apple rejects an app with a font that lacks its family, style, full or PostScript name.
+    const tables=Array.from({length:bytes.readUInt16BE(4)},(_,i)=>12+i*16),at=bytes.readUInt32BE(tables.find(t=>bytes.toString('latin1',t,t+4)==='name')+8)
+    const names=new Set(Array.from({length:bytes.readUInt16BE(at+2)},(_,i)=>bytes.readUInt16BE(at+6+i*12+6)))
+    assert.deepEqual([1,2,4,6].filter(id=>!names.has(id)),[],file)
   }
 })
 test('a PDF holds its text, its links and only the letters it needs',async()=>{

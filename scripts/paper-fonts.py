@@ -58,7 +58,9 @@ for number,face in enumerate(faces,1):
     build.setupGlyf(glyphs)
     build.setupHorizontalMetrics({name:(w,getattr(glyphs[name],'xMin',0) or 0) for name,(w,_) in widths.items()})
     build.setupHorizontalHeader(ascent=first['hhea'].ascent,descent=first['hhea'].descent)
-    build.setupNameTable({'familyName':f'Gazette {number:02}','styleName':'Regular','licenseDescription':'SIL Open Font License 1.1, see https://orbiseum.com/paper/OFL.txt'})
+    # Apple rejects an app with a font that lacks its full or PostScript name (TN3214).
+    title=f'Gazette {number:02}'
+    build.setupNameTable({'familyName':title,'styleName':'Regular','uniqueFontIdentifier':f'Orbiseum {title}','fullName':title,'version':'Version 1.000','psName':f'Gazette{number:02}-Regular','licenseDescription':'SIL Open Font License 1.1, see https://orbiseum.com/paper/OFL.txt'})
     build.setupOS2(sTypoAscender=first['hhea'].ascent,sTypoDescender=first['hhea'].descent,sTypoLineGap=0,usWinAscent=max(0,first['hhea'].ascent),usWinDescent=max(0,-first['hhea'].descent))
     build.setupPost(keepGlyphNames=False)
     target=root/f'src/paper/pdf/{face}.ttf'

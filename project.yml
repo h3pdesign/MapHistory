@@ -244,9 +244,7 @@ targets:
     deploymentTarget: '11.0'
     sources:
       - Watch
-      # The Watch app speaks English and German only and has its own words for the question about the location.
-      - path: iOS/Location
-        excludes: ['*.lproj']
+      - iOS/Location
       - path: public/history/events.sqlite
         buildPhase: resources
     postBuildScripts:
