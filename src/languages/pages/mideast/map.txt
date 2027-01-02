@@ -1,0 +1,96 @@
+Chad|Tchad|Chad|Tchad
+British Somaliland|Somaliland britannique|Somalilandia Británica|Britisk Somaliland
+Anglo-Egyptian Sudan|Soudan anglo-égyptien|Sudán angloegipcio|Anglo-egyptisk Sudan
+South Sudan|Soudan du Sud|Sudán del Sur|Sydsudan
+Yemen|Yémen|Yemen|Yemen
+Azerbaijan|Azerbaïdjan|Azerbaiyán|Aserbajdsjan
+Trucial States|États de la Trêve|Estados de la Tregua|Trucialstaterne
+Palestine|Palestine|Palestina|Palæstina
+South Yemen|Yémen du Sud|Yemen del Sur|Sydyemen
+North Yemen|Yémen du Nord|Yemen del Norte|Nordyemen
+United Arab Emirates|Émirats arabes unis|Emiratos Árabes Unidos|De Forenede Arabiske Emirater
+Northern Cyprus|Chypre du Nord|Chipre del Norte|Nordcypern
+UN buffer zone|Zone tampon de l’ONU|Zona de separación de la ONU|FN’s stødpudezone
+Kazakhstan|Kazakhstan|Kazajistán|Kasakhstan
+Uzbekistan|Ouzbékistan|Uzbekistán|Usbekistan
+Tajikistan|Tadjikistan|Tayikistán|Tadsjikistan
+Moldova|Moldavie|Moldavia|Moldova
+Kyrgyzstan|Kirghizistan|Kirguistán|Kirgisistan
+Aden Protectorate|Protectorat d’Aden|Protectorado de Adén|Aden-protektoratet
+Transjordan|Transjordanie|Transjordania|Transjordanien
+Khuzestan|Khouzistan|Juzestán|Khuzestan
+Libya (Italian)|Libye (italienne)|Libia (italiana)|Libyen (italiensk)
+Italian Somalia|Somalie italienne|Somalia Italiana|Italiensk Somalia
+Central Africa|Afrique centrale|África Central|Centralafrika
+Nejd|Nedjd|Néyed|Nejd
+Hejaz|Hedjaz|Hiyaz|Hejaz
+Muscat and Oman|Mascate et Oman|Mascate y Omán|Muskat og Oman
+Hadramawt|Hadramaout|Hadramaut|Hadramawt
+Anatolia|Anatolie|Anatolia|Anatolien
+Hejaz and Nejd|Hedjaz et Nedjd|Hiyaz y Néyed|Hejaz og Nejd
+West Bank (Jordan)|Cisjordanie (Jordanie)|Cisjordania (Jordania)|Vestbredden (Jordan)
+Gaza Strip (Egypt)|Bande de Gaza (Égypte)|Franja de Gaza (Egipto)|Gazastriben (Egypten)
+United Arab Republic|République arabe unie|República Árabe Unida|Den Forenede Arabiske Republik
+British bases|Bases britanniques|Bases británicas|Britiske baser
+West Bank|Cisjordanie|Cisjordania|Vestbredden
+Gaza Strip|Bande de Gaza|Franja de Gaza|Gazastriben
+Israeli zone in Lebanon|Zone israélienne au Liban|Zona israelí en el Líbano|Israelsk zone i Libanon
+Kuwait (Iraq)|Koweït (Irak)|Kuwait (Irak)|Kuwait (Irak)
+North Macedonia|Macédoine du Nord|Macedonia del Norte|Nordmakedonien
+Kurdish region|Région kurde|Región kurda|Kurdisk region
+Rebels and Turkish troops|Rebelles et troupes turques|Rebeldes y tropas turcas|Oprørere og tyrkiske tropper
+Ethiopia|Éthiopie|Etiopía|Etiopien
+Djibouti|Djibouti|Yibuti|Djibouti
+Libya|Libye|Libia|Libyen
+Armenia|Arménie|Armenia|Armenien
+Georgia|Géorgie|Georgia|Georgien
+Serbia|Serbie|Serbia|Serbien
+Albania|Albanie|Albania|Albanien
+British India|L’Inde britannique|La India británica|Britisk Indien
+Qatar|Qatar|Catar|Qatar
+Saudi Arabia|Arabie saoudite|Arabia Saudí|Saudi-Arabien
+Cyrenaica|Cyrénaïque|Cirenaica|Kyrenaika
+Islamic State|État islamique|Estado Islámico|Islamisk Stat
+Houthis|Houthis|Hutíes|Houthierne
+Kurdish-led forces|Forces dirigées par les Kurdes|Fuerzas lideradas por los kurdos|Kurdisk ledede styrker
+Mecca|La Mecque|La Meca|Mekka
+Riyadh|Riyad|Riad|Riyadh
+Beirut|Beyrouth|Beirut|Beirut
+Kuwait City|Koweït|Ciudad de Kuwait|Kuwait City
+Tel Aviv|Tel-Aviv|Tel Aviv|Tel Aviv
+Sanaa|Sanaa|Saná|Sanaa
+Aden|Aden|Adén|Aden
+Haifa|Haïfa|Haifa|Haifa
+Aleppo|Alep|Alepo|Aleppo
+Mosul|Mossoul|Mosul|Mosul
+Basra|Bassora|Basora|Basra
+Isfahan|Ispahan|Isfahán|Isfahan
+Shiraz|Chiraz|Shiraz|Shiraz
+Mashhad|Mechhed|Mashhad|Mashhad
+Jeddah|Djeddah|Yeda|Jeddah
+Medina|Médine|Medina|Medina
+Muscat|Mascate|Mascate|Muscat
+Izmir|Smyrne|Esmirna|Izmir
+Nicosia|Nicosie|Nicosia|Nicosia
+Khartoum|Khartoum|Jartum|Khartoum
+Benghazi|Benghazi|Bengasi|Benghazi
+Ismailia|Ismaïlia|Ismailía|Ismailia
+Beersheba|Beer-Sheva|Beerseba|Beersheba
+Hebron|Hébron|Hebrón|Hebron
+Nablus|Naplouse|Nablus|Nablus
+Sidon|Sidon|Sidón|Sidon
+Latakia|Lattaquié|Latakia|Latakia
+Raqqa|Raqqa|Raqa|Raqqa
+Fallujah|Falloujah|Faluya|Fallujah
+Najaf|Nadjaf|Náyaf|Najaf
+Karbala|Kerbala|Kerbala|Karbala
+Bushehr|Bouchehr|Bushehr|Bushehr
+Kerman|Kerman|Kermán|Kerman
+Najran|Nadjran|Najrán|Najran
+Sharjah|Charjah|Sarja|Sharjah
+Trabzon|Trébizonde|Trebisonda|Trabzon
+Van@Van|Van|Van|Van
+Famagusta|Famagouste|Famagusta|Famagusta
+Aswan|Assouan|Asuán|Aswan
+Luxor|Louxor|Lúxor|Luxor
+Jenin|Jénine|Yenín|Jenin
