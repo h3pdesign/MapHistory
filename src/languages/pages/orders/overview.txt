@@ -1,0 +1,17 @@
+# French, Spanish and Danish for public/orders/overview.json: English|French|Spanish|Danish.
+Black, like other Benedictines|Noir, comme les autres bénédictins|Negro, como otros benedictinos|Sort som andre benediktinere
+John Gualbert|Jean Gualbert|Juan Gualberto|Johannes Gualbertus
+Bernard Tolomei|Bernard Tolomei|Bernardo Tolomei|Bernardo Tolomei
+Spanish Augustinians|Augustins espagnols|Agustinos españoles|Spanske augustinere
+Peter Nolasco|Pierre Nolasque|Pedro Nolasco|Peter Nolascus
+Anthony Mary Zaccaria|Antoine-Marie Zaccaria|Antonio María Zaccaria|Antonio Maria Zaccaria
+Philip Neri|Philippe Néri|Felipe Neri|Filippo Neri
+Francis Caracciolo|François Caracciolo|Francisco Caracciolo|Francesco Caracciolo
+John Baptist de La Salle|Jean-Baptiste de La Salle|Juan Bautista de La Salle|Jean-Baptiste de La Salle
+Black cloth|Drap noir|Paño negro|Sort klæde
+William Joseph Chaminade|Guillaume-Joseph Chaminade|Guillermo José Chaminade|Guillaume-Joseph Chaminade
+Mary Euphrasia Pelletier|Marie-Euphrasie Pelletier|María Eufrasia Pelletier|Marie-Euphrasie Pelletier
+Anthony Mary Claret|Antoine-Marie Claret|Antonio María Claret|Antonio María Claret
+John Bosco|Jean Bosco|Juan Bosco|Giovanni Bosco
+Cardinal Charles Lavigerie|Cardinal Charles Lavigerie|Cardenal Charles Lavigerie|Kardinal Charles Lavigerie
+Mother Teresa|Mère Teresa|Madre Teresa|Moder Teresa
