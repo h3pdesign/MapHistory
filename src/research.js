@@ -144,10 +144,10 @@ export function createResearch() {
       <button class="plain" data-id="back" aria-label="Back to Orbiseum" title="Back to Orbiseum">${icon(ArrowLeft)}</button>
       <h1>Research view</h1>
       <select data-id="dataset" aria-label="Dataset"></select>
-      <button data-id="open">${icon(FolderOpen)}<span>Open data</span></button>
+      <button data-id="open" aria-label="Open data">${icon(FolderOpen)}<span>Open data</span></button>
       <div class="spacer"></div>
       <div class="segmented" role="group" aria-label="Projection"><button data-mode="map" aria-pressed="true">Map</button><button data-mode="terrain" aria-pressed="false">3D terrain</button></div>
-      <details class="menu" data-id="exportMenu"><summary>${icon(Download)}<span>Export</span></summary><div>
+      <details class="menu" data-id="exportMenu"><summary aria-label="Export">${icon(Download)}<span>Export</span></summary><div>
         <button data-export="svg">Figure · SVG</button><button data-export="png">Figure · PNG, 300 dpi</button><button data-export="csv">Filtered sites · CSV</button><button data-export="gpkg">Research database · GeoPackage</button></div></details>
     </header>
     <aside class="controls" aria-label="Map content">

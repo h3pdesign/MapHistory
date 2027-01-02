@@ -15,6 +15,8 @@ import {resumeMusic,setScene} from './music.js'
 import './style.css'
 import './enlarge.css'
 import './looks.js'
+import './textSize.js'
+import './textSize.css'
 import { archaeology } from './sites.js'
 import {Landmark, ChevronRight, Database, createElement, Layers, Map, MapPin, MapPinned, ChevronDown, PanelLeftClose, Upload, Download, CircleHelp, Eye, EyeOff, MountainSnow, Mountain, Sun, ChartNoAxesGantt, Box, Plus, Minus, Info, Orbit, Hand, Ruler, Maximize, RotateCcw, Crosshair, X, Trash2, Settings2, FileImage, Globe, Check, LocateFixed, FlaskConical, Columns2, Play, Images} from 'lucide'
 import { readDEM, dimensions } from './geo.js'
@@ -26,6 +28,7 @@ import {cityOf,links,sectionOf} from './links.js'
 import {seaWars} from './voyages.js'
 import {overviewFirst} from './expeditionLeaders/first.js'
 import {detailOpen} from './closeDetail.js'
+import {focused,refocus,skipButton} from './keepFocus.js'
 import {backButton,goBack,leaving,onlyWhen,startTrail} from './trail.js'
 import {app,macApp as native,touchApp} from './app.js'
 import {withPro} from './pro.js'
@@ -576,6 +579,9 @@ function adopt(el,bar){
     photoButton(el.querySelector(bar))
   }
   el.classList.add('tabbed')
+  // Two views have no name but their heading.
+  const name=!el.ariaLabel&&!el.hasAttribute('aria-labelledby')&&el.querySelector('h1')
+  if(name)el.setAttribute('aria-labelledby',name.id||=el.id+'Name')
   // Opening a view would otherwise put the focus ring on its first tab.
   el.tabIndex=-1
   const open=el.showModal
@@ -584,7 +590,7 @@ function adopt(el,bar){
     open.call(el)
     el.focus()
   }
-  el.querySelector(bar).prepend(backButton(),document.querySelector('header .brand').cloneNode(true),...el.querySelectorAll('.by'),sectionTabs(go))
+  el.querySelector(bar).prepend(skipButton(),backButton(),document.querySelector('header .brand').cloneNode(true),...el.querySelectorAll('.by'),sectionTabs(go))
   if(el.id==='atlas'){
     const title=el.querySelector('#atlasTitle')
     title.className='panelTitle'
@@ -685,10 +691,12 @@ function capture(){
   const back={start:()=>start?.place(),art:()=>art?.place(),music:()=>art?.place(),ships:()=>ships?.place(),models:()=>models?.place(),moon:()=>moon?.place(),zeppelins:()=>zeppelins?.place(),aboard:()=>aboard?.place(),worldwars:()=>worldwars?.place(),navies:()=>navies?.place(),armies:()=>armies?.place(),civilisations:()=>civilisations?.place(),science:()=>science?.place(),cities:()=>cities?.place(),castles:()=>castles?.place(),compare:()=>compare?.place(),walks:()=>walks?.place(),rulers:()=>rulers?.place(),biology:()=>biology?.place(),napoleon:()=>napoleon?.place(),chemistry:()=>chemistry?.place(),battlefields:()=>battlefields?.place(),writers:()=>writers?.place(),aufklaerung:()=>aufklaerung?.place(),slavetrade:()=>slavetrade?.place(),everyday:()=>everyday?.place(),sites:()=>siteMuseum?.place(),leaders:()=>leaders?.place(),request:()=>wishes?.place(),newspaper:()=>paper?.place(),near:()=>near?.place(),routes:()=>routes?.place(),lessons:()=>lessons?.place(),quiz:()=>quiz?.place(),passport:()=>passport?.place(),guide:()=>guide?.place(),...each((c,id)=>()=>lands[id]?.place()),genealogy:()=>genealogy?.place(),research:()=>research?.place(),heritage:()=>heritage?.place(),
     battles:()=>battle?.place(),history:()=>atlas?.place(),expeditions:()=>atlas?.place(),maps:()=>hallShown?()=>showHall(top):()=>startMaps(region,sheet)}[id]?.()
   const scrolled=views().filter(v=>v.open).flatMap(v=>[v,...v.querySelectorAll('*')]).filter(e=>e.scrollTop||e.scrollLeft).map(e=>[e,e.scrollLeft,e.scrollTop])
+  const place=focused()
   return {id,detail:detailOpen(),page:back?.page,story:teller?.place(),async restore(){
     await back?.()
     if(page&&section===id)nameAlone(page)
     for(const [e,left,top] of scrolled)e.scrollTo({left,top,behavior:'instant'})
+    refocus(place)
   }}
 }
 async function restore(place,address){
@@ -756,7 +764,7 @@ document.addEventListener('click',e=>{
 })
 if(!native){
   document.body.classList.add('sectioned')
-  document.querySelector('header').prepend(backButton())
+  document.querySelector('header').prepend(skipButton(),backButton())
   favouriteButton(document.querySelector('header'),here)
   document.querySelector('header .brand').after(sectionTabs(go))
 }

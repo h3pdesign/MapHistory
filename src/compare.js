@@ -40,7 +40,7 @@ export function createCompare(leave){
         <input class="compareDivider" type="range" min="2" max="98" value="50" hidden><p class="compareWait" role="status"></p><div class="compareRuler" aria-hidden="true"><i></i><span></span></div>
         <div class="compareLooks" role="group"></div><button class="compareFull"></button><div class="compareNear" role="group"></div></div>
         <section class="partCard" aria-live="polite" hidden></section></div>
-      <div role="separator" aria-orientation="horizontal" tabindex="0" class="compareResize"></div>
+      <div role="separator" aria-orientation="horizontal" tabindex="0" aria-valuemin="260" aria-valuenow="500" class="compareResize"></div>
       <div class="partKinds" role="group"></div>
       <div class="compareText"><p class="compareSay" aria-live="polite"></p><table></table><div class="compareNotes"></div><h2></h2><div class="comparePairs"></div></div>
     </div>`
@@ -85,6 +85,7 @@ export function createCompare(leave){
     handle.onpointermove=event=>resizeHeight(start+event.clientY)
   }
   handle.onlostpointercapture=()=>{handle.onpointermove=null}
+  handle.onfocus=()=>handle.setAttribute('aria-valuenow',viewport.clientHeight)
   handle.onkeydown=e=>{
     if(!['ArrowUp','ArrowDown'].includes(e.key))return
     e.preventDefault();resizeHeight(viewport.clientHeight+(e.key==='ArrowUp'?-30:30))

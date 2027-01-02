@@ -579,7 +579,7 @@ export function openCity({host:map,id,city:whole,year,from,setYear,turned,ready,
   const {span,periods}=whole,ages=whole.ages||[whole],ageOf=y=>ages.findLast(a=>a.span[0]<=y)||ages[0]
   const el=document.createElement('section'),icon=i=>createElement(i).outerHTML
   el.id='city3d'
-  el.innerHTML=`<div class="cityScene"><canvas class="cityNames"></canvas><p class="cityWait" role="status"></p>
+  el.innerHTML=`<div class="cityScene"><canvas class="cityNames" aria-hidden="true"></canvas><p class="cityWait" role="status"></p>
       <p class="cityYear"></p>
       <div class="cityFoot"><section class="cityCard" hidden aria-live="polite"><button class="icon" data-hide>${icon(X)}</button><h2></h2><p class="cityDates"></p><p></p><p></p></section></div></div>`
   map.append(el)

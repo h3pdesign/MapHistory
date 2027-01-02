@@ -95,12 +95,13 @@ export function historyLayer(el,camera,draw,journeys,clear,routes){
     <div class="eraRow"><strong></strong><button id="eraReset" disabled></button><button id="eraRails" hidden></button><div id="eraChapter" class="spacer"></div>
     <button id="eraPrev"></button><button id="eraPlay"></button><button id="eraNext"></button></div>
     <input id="eventScrub" type="range" min="0" step="1" value="0">
-    <canvas id="eraLanes"></canvas><canvas id="eraOverview" tabindex="0" role="group"></canvas>`
+    <canvas id="eraLanes" aria-hidden="true"></canvas><canvas id="eraOverview" tabindex="0" role="group"></canvas>`
   el.querySelector('#switchAtlas').after(panel)
   el.append(dock)
   const markers=make('div'),card=make('article')
   markers.className='historyMarkers'
   card.className='eventCard'
+  card.setAttribute('aria-live','polite')
   const tip=make('div')
   tip.className='eventTip'
   tip.hidden=true

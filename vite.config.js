@@ -10,6 +10,7 @@ import {counts} from './scripts/counts.mjs'
 import {startTexts} from './scripts/start-texts.mjs'
 import {languages} from './scripts/languages.mjs'
 import {sharpPictures} from './scripts/sharp.mjs'
+import {textSize} from './scripts/text-size.mjs'
 
 const shipFile=name=>JSON.parse(readFileSync(new URL('./public/ships/'+name+'.json',import.meta.url),'utf8'))
 const pack=promisify(gzip)
@@ -50,6 +51,7 @@ async function second(site,folder){
 let out,media
 export default {
   define:{__NAVAL__:JSON.stringify(navalRegister(shipFile('index'),shipFile('details'))),__COUNTS__:JSON.stringify(counts()),__SHARP__:JSON.stringify(sharpPictures())},
+  css:{postcss:{plugins:[textSize()]}},
   plugins:[languages(),{
     name:'start-texts',
     resolveId:id=>id==='virtual:start-texts'?'\0start-texts':undefined,
