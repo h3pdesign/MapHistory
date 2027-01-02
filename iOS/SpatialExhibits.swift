@@ -120,6 +120,7 @@ struct ExhibitControl: View {
         return VStack(alignment: .leading, spacing: 18) {
             Text(title).font(.title)
             Text(tr(["Move the window aside. Leave enough clear space to view the models from all sides.", "Verschiebe das Fenster zur Seite. Lass genug Platz, um die Modelle von allen Seiten anzusehen.", "Déplacez la fenêtre sur le côté. Laissez assez de place pour voir les modèles de tous les côtés.", "Aparta la ventana a un lado. Deja espacio suficiente para ver los modelos por todos los lados.", "Flyt vinduet til side. Sørg for plads nok til at se modellerne fra alle sider."]))
+                .fixedSize(horizontal: false, vertical: true)
             Picker(tr(["Exhibit", "Modell", "Modèle", "Modelo", "Model"]), selection: $exhibits.first) {
                 ForEach(exhibits.items) { Text($0.title(de)).tag($0.id) }
             }
