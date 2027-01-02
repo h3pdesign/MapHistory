@@ -1,0 +1,35 @@
+/* The bar along a tour of the guide. A guided story has a bar of its own, which takes this place as long as it runs. */
+:root.guided:not(.telling,.aside){--tale:calc(68px + env(safe-area-inset-bottom))}
+:root.guided:has(.wholeScreen):not(.telling,.aside){--tale:0px}
+:root:is(.telling,.aside) .tourBar,:root:has(.wholeScreen) .tourBar{display:none}
+.guided:not(.telling,.aside) dialog.view[open]{height:calc(100dvh - var(--tale))!important;inset:0 0 auto;margin:0}
+.guided:not(.telling,.aside) #atlas :is(.inventionGallery,.ordersOverview)[open]{height:calc(100dvh - var(--tale))}
+.guided:not(.telling,.aside) body.sectioned>main{height:calc(100dvh - var(--head) - var(--tabs,0px) - var(--tale))}
+/* The studio and the depth view of a painting fill the screen above their page. */
+.guided:not(.telling,.aside) .atelier{bottom:var(--tale)}
+.tourBar{position:fixed;inset:auto 0 0;z-index:20;box-sizing:border-box;width:auto;height:var(--tale);margin:0;padding:0 20px env(safe-area-inset-bottom);border:0;border-top:3px solid var(--accent);overflow:visible;background:var(--surface);color:var(--text);box-shadow:0 -6px 20px #0a20281a}
+.tourBar:popover-open{display:flex;align-items:center;gap:18px}
+.gbWords{flex:1;min-width:0;max-height:100%;overflow:auto}
+.gbWords strong{display:block;font-size:14.5px;font-weight:650;line-height:1.3;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.gbWords strong span{margin-right:9px;font-weight:550;color:var(--muted);font-variant-numeric:tabular-nums}
+.tourBar .gbWords p{margin:2px 0 0;font-size:14px;line-height:1.35;color:var(--text)}
+.gbWays{display:flex;flex:none;gap:6px}
+.tourBar:not(#_) button{display:inline-flex;align-items:center;justify-content:center;gap:8px;width:44px;height:44px;padding:0;border:1px solid var(--edge);border-radius:9px;background:none;color:var(--accent);font-size:14px;font-weight:570;white-space:nowrap}
+.tourBar:not(#_) .gbNext{width:auto;padding:0 16px;border-color:var(--fill);background:var(--fill);color:#fff}
+.tourBar:not(#_) .gbClose{border-color:transparent}
+.tourBar:not(#_) button:disabled{opacity:.4}
+.tourBar button:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.tourBar svg{width:18px;height:18px}
+@media(max-width:900px),(max-height:480px){
+  :root.guided:not(.telling,.aside):has(.sections){--tabs:0px}
+  .guided:not(.telling,.aside) .sections{display:none}
+}
+@media(max-width:600px){
+  :root.guided:not(.telling,.aside){--tale:calc(122px + env(safe-area-inset-bottom))}
+  .tourBar{padding:0 14px env(safe-area-inset-bottom)}
+  .tourBar:popover-open{flex-direction:column;align-items:stretch;justify-content:center;gap:7px}
+  .gbWords{flex:none;max-height:58px}
+  .tourBar .gbWords p{font-size:13.5px;line-height:1.3}
+  .gbNext{flex:1}
+}
+@media print{.tourBar{display:none}}
