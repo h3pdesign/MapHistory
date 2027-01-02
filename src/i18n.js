@@ -15,7 +15,7 @@ export function defaultLanguage(locale='',zone=''){
 function preferred(){
   if(typeof window==='undefined')return 'en'
   try{
-    // The apps hand over English or German. A third language is known only to the page.
+    // What the page saved as a third language counts before the language of the app.
     const own=localStorage.getItem('maphistory.language'),saved=own!=='en'&&own!=='de'&&Object.hasOwn(tongues,own)?own:window.mapHistoryLanguage||own
     if(saved!==null&&Object.hasOwn(tongues,saved))return saved
   }catch{}
