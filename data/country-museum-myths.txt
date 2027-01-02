@@ -1,0 +1,71 @@
+# Pictures of the museum of myths and gods (src/countries/myths), read by scripts/myths_cut.py.
+# NAME | number of the object in the open collection of the Metropolitan Museum of Art (CC0), or a file on Wikimedia Commons | n for the nth further picture there | how it is freed:
+#   cut                  the object without its background
+#   box L T R B          a slab that fills the picture, trimmed to these parts of the width and height, without a frame
+#   frame L T R B        a painting or page, trimmed the same way, in a frame
+winged | 552609 | 0 | cut
+ptah | 545966 | 0 | cut
+khnum | 570353 | 0 | cut
+zeus | 251078 | 0 | cut
+athena | 251476 | 0 | cut
+apollo | 255057 | 0 | cut
+artemis | 255695 | 0 | cut
+hermes | 250955 | 0 | cut
+dionysos | 254996 | 0 | cut
+neptune | 437802 | 0 | frame .052 .048 .948 .945
+persephone | 252973 | 0 | cut
+herakles | 252975 | 0 | cut
+geryon | 242142 | 0 | cut
+kerberos | 254349 | 0 | cut
+amazon | 253373 | 0 | cut
+danae | 256900 | 0 | cut
+perseus | 254523 | 0 | cut
+medusa | 255243 | 0 | cut
+theseus | 254578 | 0 | cut
+jason | 253427 | 0 | cut
+argonauts | 436994 | 0 | frame .004 .012 .996 .99
+oedipus | 437153 | 0 | frame .022 .012 .983 .985
+paris | 436037 | 0 | frame .014 .01 .984 .988
+iliad | 251473 | 0 | cut
+circe | 253627 | 0 | cut
+penelope | 253053 | 0 | cut
+skylla | 248471 | 0 | cut
+siren | 254191 | 0 | cut
+sirens | John William Waterhouse - Ulysses and the Sirens - Google Art Project.jpg | 0 | frame .004 .006 .996 .994
+flight | Aeneas' Flight from Troy by Federico Barocci.jpg | 0 | frame 0 0 1 1
+sibyl | 435813 | 0 | frame .01 .012 .99 .985
+dream | 437507 | 0 | frame .014 .01 .986 .99
+twins | Rubens, Peter Paul - Romulus and Remus - 1614-1616.jpg | 0 | frame 0 0 1 1
+shewolf | 253818 | 0 | cut
+jupiter | 250540 | 0 | cut
+mars | 250709 | 0 | cut
+venus | 256241 | 0 | cut
+lar | 250783 | 0 | cut
+bes | 570279 | 0 | cut
+taweret | 551328 | 0 | cut
+re | 551042 | 0 | cut
+khepri | 549700 | 0 | cut
+scarab | 551629 | 0 | cut
+amduat | 549650 | 0 | cut
+sakhmet | 544485 | 0 | cut
+thoth | 544092 | 0 | cut
+osiris | 545802 | 0 | cut
+nephthys | 551501 | 0 | cut
+cornosiris | 553820 | 0 | cut
+horus | 545962 | 0 | cut
+worldtree | Yggdrasil AM 738 4to.jpg | 0 | frame 0 0 1 1
+odin | NKS 1867 4to, 97v, Odin on Sleipnir.jpg | 0 | frame .006 .004 .984 .996
+wildhunt | Peter Nicolai Arbo - The wild Hunt of Odin - NG.M.00258 - National Museum of Art, Architecture and Design.jpg | 0 | frame .003 .004 .997 .992
+giants | Mårten Eskil Winge - Tor's Fight with the Giants - Google Art Project.jpg | 0 | frame .012 .008 .985 .99
+hammer | Claes Kurck Skåne hammer - HST DIG55488 original.jpg | 0 | cut
+thor | Reykjavik - Thor-Figur 1.jpg | 0 | cut
+serpent | NKS 1867 4to, 93v, Thor and Jörmungandr.jpg | 0 | frame .006 .008 .99 .992
+loki | Lokistone.jpg | 0 | cut
+ledberg | Rune stone, Ledberg, Östergötland, Sweden (30081882821).jpg | 0 | cut
+balder | Baldr dead by Eckersberg.jpg | 0 | frame .004 .004 .996 .994
+cybele | 246700 | 0 | cut
+mithras | 256570 | 0 | cut
+serapis | 255985 | 0 | cut
+mercury | 899859 | 0 | cut
+icarus | Bruegel, Pieter de Oude - De val van icarus - hi res.jpg | 0 | frame 0 0 1 1
+orion | 437326 | 0 | frame .005 .006 .995 .99

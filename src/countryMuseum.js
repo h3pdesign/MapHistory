@@ -14,6 +14,8 @@ import {frame,link,piecePage,yearOf} from './countries/page.js'
 import './countryMuseum.css'
 import './stones/stones.css'
 import './countries/egypt/bench.css'
+import './countries/myths/atlas.css'
+import './countries/myths/charts.css'
 
 // The museum of a country's history: halls in the order of time with pictures, a map of the borders in each, and what the other parts of the site have on it.
 // The countries stand in src/countries. docs/country-museums.md tells how to add one and how its files are written.
@@ -89,7 +91,7 @@ export function createCountryMuseum(id,leave){
     }
     rooms=country.halls.map(room)
     door=make('section','cmDoor',make('div','cmSay',make('h2','',of(country.heading)),make('p','',of(country.intro)),
-      make('div','cmWaysIn',country.ways.map(([to,name])=>button('',()=>to[0]==='#'?openLink(to):toHall(to),of(name))))),borders(country,chart,toHall))
+      make('div','cmWaysIn',country.ways.map(([to,name])=>button('',()=>to[0]==='#'?openLink(to):toHall(to),of(name))))),country.door?country.door(visit):borders(country,chart,toHall))
     wall.replaceChildren(door,...rooms.map(r=>r.el))
     plan.draw(rooms)
     filter()

@@ -1,0 +1,67 @@
+/* The map of the myths, see atlas.js. Each people has the colours of its own pictures: Greek vases, the red walls of Pompeii, papyrus and faience, slate and bronze.
+   The step beside it looks as in the guide to inscriptions (stones.css). */
+.maAtlas{--sea:#1d1815;--land:#c7703f;--coast:#6e3115;--water:#1d1815;--route:#fff1d6;--pin:#1d1815;--pinText:#fff1d6;--name:#fff6e6;--halo:#1d1815;--band:#c7703f;--mark:#9a4a22;max-width:1360px;margin:auto;padding:6px 40px 30px;box-sizing:border-box}
+.maAtlas[data-people=roman]{--sea:#7a2418;--land:#ead2a0;--coast:#a98643;--water:#7a2418;--route:#2b1a12;--pin:#2b1a12;--pinText:#ffe9bf;--name:#2b1a12;--halo:#f4e2ba;--band:#ead2a0;--mark:#7a2418}
+.maAtlas[data-people=egyptian]{--sea:#1f6f7c;--land:#e6cf98;--coast:#a88748;--water:#1f6f7c;--route:#8f2f1c;--pin:#8f2f1c;--pinText:#fff3d6;--name:#3a2413;--halo:#f2e2b8;--band:#d9a93c;--mark:#1f6470}
+.maAtlas[data-people=norse]{--sea:#222d35;--land:#7f8d86;--coast:#46534f;--water:#2c3a43;--route:#f0c169;--pin:#8a5a1c;--pinText:#fff4dc;--name:#fff8ea;--halo:#222d35;--band:#c08a3c;--mark:#7a5014}
+.maChoice{display:flex;flex-wrap:wrap;justify-content:center;gap:7px;padding:0 0 16px}
+.countryMuseum .maChoice button{display:flex;align-items:center;gap:8px;height:auto;min-height:36px;padding:5px 13px;border:1px solid var(--line);border-radius:18px;background:var(--surface);color:var(--text);font-size:13px;font-weight:560;text-align:left}
+.countryMuseum .maChoice button:hover{border-color:var(--accent)}
+.countryMuseum .maChoice [aria-pressed=true]{background:#1d1815;border-color:#fff3;color:#fff6e6}
+.maChoice i{flex:none;width:10px;height:10px;border-radius:50%;background:#c7703f}
+.maChoice [data-people=roman] i{background:#a32f20}
+.maChoice [data-people=egyptian] i{background:#23848f}
+.maChoice [data-people=norse] i{background:#8296a1}
+.maLesson{display:grid;grid-template-columns:minmax(0,1.75fr) minmax(300px,1fr);gap:26px;align-items:start}
+.maSheet{position:relative;overflow:hidden;border:6px solid #17120f;box-shadow:0 14px 26px -8px #000b;padding:19px 0;background:#17120f}
+/* The names on the map keep their size, so that they still find room. */
+.maMap{--text-size:1;--heading-size:1;display:block;background:var(--sea);width:100%;height:clamp(380px,64vh,640px);transition:background .5s}
+/* A band of ornament above and below: meander, mosaic, the painted blocks of a tomb wall, a plait. */
+.maSheet::before,.maSheet::after{content:'';position:absolute;z-index:1;left:0;right:0;height:16px;background:var(--band);pointer-events:none;--shape:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M0 14H14V3H5V10H9V7' fill='none' stroke='%23000' stroke-width='2'/%3E%3C/svg%3E");mask:var(--shape) 0 0/16px 16px round;-webkit-mask:var(--shape) 0 0/16px 16px round}
+.maSheet::before{top:1px}
+.maSheet::after{bottom:1px;transform:scaleY(-1)}
+[data-people=roman] .maSheet::before,[data-people=roman] .maSheet::after{--shape:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M0 1H16M0 15H16' stroke='%23000' stroke-width='2'/%3E%3Cpath d='M2 8L8 4 14 8 8 12Z'/%3E%3C/svg%3E")}
+[data-people=egyptian] .maSheet::before,[data-people=egyptian] .maSheet::after{mask:none;-webkit-mask:none;height:12px;background:repeating-linear-gradient(90deg,#a8442f 0 18px,#f2e6c8 18px 21px,#2b6f9a 21px 39px,#f2e6c8 39px 42px,#d9a93c 42px 60px,#f2e6c8 60px 63px,#2f7f5f 63px 81px,#f2e6c8 81px 84px);border-block:2px solid #2a1c12}
+[data-people=norse] .maSheet::before,[data-people=norse] .maSheet::after{--shape:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 16'%3E%3Cpath d='M0 3C10 3 11 13 21 13S27 8 32 3M0 13C3 13 6 11 8 9M13 6C17 2 23 2 32 13' fill='none' stroke='%23000' stroke-width='2.6'/%3E%3C/svg%3E");mask-size:32px 16px;-webkit-mask-size:32px 16px}
+.ma-land{fill:var(--land);stroke:var(--coast);stroke-width:1.2px;vector-effect:non-scaling-stroke;transition:fill .5s}
+.ma-lakes{fill:var(--water)}
+.ma-rivers{fill:none;stroke:var(--water);stroke-width:1.5px;stroke-linejoin:round;vector-effect:non-scaling-stroke;opacity:.75}
+[data-people=egyptian] .ma-rivers{stroke-width:3px;opacity:1}
+.maDots,.maWay{fill:none;stroke:var(--route);stroke-linecap:round;stroke-linejoin:round}
+.maDots{vector-effect:non-scaling-stroke;stroke-width:2.2px;stroke-dasharray:.1 6.5;opacity:.85}
+/* Its width follows the view by itself, because the line that draws itself (maTravel) needs dashes in parts of its length. */
+.maWay{stroke-width:calc(3px*var(--u));visibility:hidden}
+.maWay.on{visibility:visible}
+/* The sea is as dark as the route of these two, so it gets a light edge there. */
+[data-people=roman] .maDots,[data-people=roman] .maWay,[data-people=egyptian] .maDots,[data-people=egyptian] .maWay{filter:drop-shadow(0 0 1px #fff3d6) drop-shadow(0 0 1px #fff3d6)}
+.maMap :is(g,text)[style]{transform:translate(var(--x),var(--y)) scale(var(--u))}
+.maMap g[style]{cursor:pointer}
+.maMap circle{fill:var(--pin);stroke:var(--pinText);stroke-width:1.6px}
+.maMap .guess circle{stroke-dasharray:3 2.6;fill:var(--land)}
+.maMap g[style] text{fill:var(--pinText);font:650 11.5px system-ui,sans-serif;text-anchor:middle;pointer-events:none}
+.maMap .guess text{fill:var(--halo)!important}
+[data-people=roman] .maMap .guess text,[data-people=egyptian] .maMap .guess text{fill:var(--name)!important}
+.maMap .on circle{r:13px;fill:#ffd45c;stroke:#1d1815;stroke-width:2px}
+.maMap .guess.on circle{stroke-dasharray:4 3}
+.maMap .on.on text{fill:#1d1815!important}
+.maMap .maNames text{fill:var(--name);font:600 13px/1 var(--serif);paint-order:stroke;stroke:var(--halo);stroke-width:3.5px;stroke-linejoin:round}
+.maAtlas .gdStep{align-self:stretch}
+.countryMuseum .maAtlas .gdSaid h3{height:auto;font:normal 25px/1.2 var(--serif);letter-spacing:-.3px}
+.maSure{display:flex;flex-wrap:wrap;align-items:center;gap:4px 16px;font-style:italic;opacity:.85}
+.maSure span{display:flex;align-items:center;gap:8px}
+.maPin{display:inline-block;width:12px;height:12px;border-radius:50%;background:var(--mark);border:2px solid var(--mark)}
+.maPin.guess{background:none;border-style:dashed}
+.maAtlas .cmLinks{margin:12px 0 16px}
+.maAtlas .cmLinks:empty{margin:0}
+.countryMuseum .maAtlas .cmLink:disabled{opacity:.4}
+.countryMuseum .maAtlas .gdStep .gdNext{background:var(--mark);border-color:var(--mark)}
+.countryMuseum .maAtlas .gdStep .gdNext:hover:not(:disabled){filter:brightness(1.15)}
+.countryMuseum .maAtlas .gdDots [aria-current]{background:var(--mark)}
+/* At the entrance, on a dark ground. */
+.countryMuseum .cmDoor .maAtlas{width:100%;max-width:1240px;padding:8px 40px 40px}
+.countryMuseum .cmDoor .maChoice{justify-content:flex-start}
+.countryMuseum .cmDoor .gdStep .cmLink:not(.gdNext){color:var(--accent);border-color:var(--edge)}
+@media(prefers-reduced-motion:no-preference){.maWay.now{stroke-dasharray:1;animation:maTravel 1.3s ease-in-out both}}
+@keyframes maTravel{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}
+@media(max-width:900px){.maLesson{grid-template-columns:minmax(0,1fr);gap:14px}.maMap{height:min(58vh,440px)}.maSheet{border-width:4px}.maAtlas,.countryMuseum .cmDoor .maAtlas{padding:4px 14px 22px}}
+@media(max-width:700px){.maChoice,.countryMuseum .cmDoor .maChoice{flex-wrap:nowrap;justify-content:flex-start;margin:0 -14px;padding:0 14px 14px;overflow-x:auto;scrollbar-width:none}.countryMuseum .maChoice button{flex:none}}

@@ -120,6 +120,13 @@ const rooms={
     {image:'countries/egypt/large/hippo.avif',x:310,top:795,high:260,wide:380},
     {image:'countries/egypt/large/cat.avif',x:1305,top:795,high:430,wide:290},
     {image:'countries/egypt/large/tut.avif',x:800,top:790,high:540,wide:430}]},
+  // Thor's hammer between Ra and the jar with Medusa, behind it Jupiter and Athena.
+  myths:{wall:['#54407a','#1b1230'],floor:['#5f5140','#1f1812'],plinth:stone,light:'#ffeccb',pieces:[
+    {image:'countries/myths/large/jupiter.avif',x:500,top:560,high:410,wide:260},
+    {image:'countries/myths/large/athena.avif',x:1110,top:560,high:440,wide:240},
+    {image:'countries/myths/large/re.avif',x:300,top:795,high:420,wide:240},
+    {image:'countries/myths/large/perseus.avif',x:1300,top:795,high:420,wide:290},
+    {image:'countries/myths/large/hammer.avif',x:800,top:800,high:560,wide:480}]},
   // Aristotle between a cup of Rome, the star architect of Egypt, a healer of India and a telescope of Europe.
   cultures:{wall:['#35637f','#101f33'],floor:['#6b5138','#20160e'],plinth:stone,light:'#ffeccb',pieces:[
     {image:'science/cut/large/charakas-book-of-the-healing-art.avif',x:480,top:560,high:330,wide:240},

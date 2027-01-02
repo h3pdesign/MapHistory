@@ -108,7 +108,7 @@ enum Destination: Hashable {
         case "#slavetrade": return value("piece").map { .slaveTrade($0) } ?? .museum("slavetrade")
         case "#everyday": return value("home").map { .piece("everyday",$0) } ?? .museum("everyday")
         case "#battlefields": return value("battle").map { .battle($0) } ?? .museum("battles")
-        case "#germany","#denmark","#antiquity","#egypt":
+        case "#germany","#denmark","#antiquity","#egypt","#myths":
             let id=String(parts[0].dropFirst())
             return value("piece").map { .piece(id,$0) } ?? .museum(id,view:value("hall").map { "halls/"+$0 })
         case "#heritage":
@@ -306,7 +306,7 @@ struct Section: Identifiable {
                     Entry(title:["The march on Moscow","Der Marsch nach Moskau"],route:.museum("napoleon",view:"march")),
                     Entry(title:["Schiller’s room","Schillers Zimmer"],route:.museum("enlightenment",view:"schiller")),
                     Entry(title:["The great astronomers","Die großen Astronomen"],route:.museum("astronomers")),
-                    Entry(title:["Reading inscriptions","Inschriften lesen"],route:.museum("antiquity",view:"extra")),Entry(title:["From mastaba to pyramid","Von der Mastaba zur Pyramide"],route:.museum("egypt",view:"extra")),
+                    Entry(title:["Reading inscriptions","Inschriften lesen"],route:.museum("antiquity",view:"extra")),Entry(title:["From mastaba to pyramid","Von der Mastaba zur Pyramide"],route:.museum("egypt",view:"extra")),Entry(title:["Myths on the map","Mythen auf der Karte"],route:.museum("myths",view:"extra")),
                     Entry(title:["Open laboratory","Offenes Labor"],route:.laboratory("open")),Entry(title:["Science: please touch","Wissenschaft zum Anfassen"],route:.laboratory(nil)),Entry(title:["Inventions to use","Erfindungen zum Benutzen"],route:.laboratory("inventions"))])
     }
     @MainActor private static var expeditions:Section {

@@ -59,6 +59,11 @@ export const kinds={
     const [{historians:shapes},{people}]=await Promise.all([(await fetch('./lineages/cut/museum.json')).json(),(await fetch('./historians/map.json')).json()])
     return id=>{const p=people.find(([key])=>key===id),[,w,h]=shapes[id];return {name:[p[4],p[5]],lines:()=>[of(p[11].dates)],go:'#rulers?wing=historians&person='+id,thing:()=>image(`./lineages/cut/historians/${id}.webp`,w,h)}}
   },
+  // An exhibit of another museum of this kind, written country:egypt/isis.
+  async country(){
+    const {countries}=await import('./index.js'),{frame,yearOf}=await import('./page.js'),all=Object.fromEntries(await Promise.all(['egypt','denmark'].map(async id=>[id,(await countries[id].load()).default])))
+    return id=>{const [museum,piece]=id.split('/'),p=find(all[museum].works,piece,'exhibit');return {name:p.name,lines:()=>[yearOf(p.year)],go:`#${museum}?piece=${piece}`,thing:()=>frame(all[museum],piece)}}
+  },
   // The ground plan of an ancient place in the museum of sites.
   async site(){
     const {sites}=await import('../siteMuseum/halls.js')
