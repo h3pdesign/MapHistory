@@ -31,12 +31,12 @@ Storm on Trans|Assaut de Trans|Asalto a Trans|Stormen på Trans
 Normans to southern Italy|Normands vers l’Italie du Sud|Normandos al sur de Italia|Normannerne til Syditalien
 Pilgrims to Monte Sant’Angelo|Pèlerins au Monte Sant’Angelo|Peregrinos a Monte Sant’Angelo|Pilgrimme til Monte Sant’Angelo
 William flees from Valognes|Guillaume s’enfuit de Valognes|Guillermo huye de Valognes|Vilhelm flygter fra Valognes
-King Henry I and Duke William|Le roi Henri Ier et le duc Guillaume|El rey Enrique I y el duque Guillermo|Kong Henrik I og hertug Vilhelm
+King Henry I and Duke William|Le roi Henri Ier et le duc Guillaume|El rey Enrique I y el duque Guillermo|Kong Henrik 1. og hertug Vilhelm
 Siege of Brionne|Siège de Brionne|Asedio de Brionne|Belejring af Brionne
 France and Anjou against William 1051–57|France et Anjou contre Guillaume 1051–57|Francia y Anjou contra Guillermo 1051–57|Frankrig og Anjou mod Vilhelm 1051–57
 William takes Domfront and Alençon|Guillaume prend Domfront et Alençon|Guillermo toma Domfront y Alençon|Vilhelm indtager Domfront og Alençon
 Odo to Mortemer|Eudes vers Mortemer|Odón a Mortemer|Odo til Mortemer
-Henry I to Varaville|Henri Ier vers Varaville|Enrique I a Varaville|Henrik I til Varaville
+Henry I to Varaville|Henri Ier vers Varaville|Enrique I a Varaville|Henrik 1. til Varaville
 Maine and Brittany 1063–64|Maine et Bretagne 1063–64|Maine y Bretaña 1063–64|Maine og Bretagne 1063–64
 William takes Le Mans|Guillaume prend Le Mans|Guillermo toma Le Mans|Vilhelm indtager Le Mans
 William and Harold in Brittany|Guillaume et Harold en Bretagne|Guillermo y Harold en Bretaña|Vilhelm og Harold i Bretagne
@@ -48,14 +48,14 @@ William to Scotland|Guillaume vers l’Écosse|Guillermo a Escocia|Vilhelm til S
 Quarrels with France 1076–87|Querelles avec la France 1076–87|Disputas con Francia 1076–87|Stridigheder med Frankrig 1076–87
 Father against son at Gerberoy|Père contre fils à Gerberoy|Padre contra hijo en Gerberoy|Far mod søn ved Gerberoy
 William burns Mantes|Guillaume brûle Mantes|Guillermo quema Mantes|Vilhelm brænder Mantes
-Robert and Henry I 1101–06|Robert et Henri Ier 1101–06|Roberto y Enrique I 1101–06|Robert og Henrik I 1101–06
+Robert and Henry I 1101–06|Robert et Henri Ier 1101–06|Roberto y Enrique I 1101–06|Robert og Henrik 1. 1101–06
 Robert lands at Portsmouth|Robert débarque à Portsmouth|Roberto desembarca en Portsmouth|Robert går i land ved Portsmouth
-Henry I crosses to Normandy|Henri Ier passe en Normandie|Enrique I cruza a Normandía|Henrik I sætter over til Normandiet
-Henry I to Bayeux and Caen|Henri Ier vers Bayeux et Caen|Enrique I a Bayeux y Caen|Henrik I til Bayeux og Caen
-Henry I to Tinchebray|Henri Ier vers Tinchebray|Enrique I a Tinchebray|Henrik I til Tinchebray
+Henry I crosses to Normandy|Henri Ier passe en Normandie|Enrique I cruza a Normandía|Henrik 1. sætter over til Normandiet
+Henry I to Bayeux and Caen|Henri Ier vers Bayeux et Caen|Enrique I a Bayeux y Caen|Henrik 1. til Bayeux og Caen
+Henry I to Tinchebray|Henri Ier vers Tinchebray|Enrique I a Tinchebray|Henrik 1. til Tinchebray
 Revolts and France 1118–24|Révoltes et France 1118–24|Revueltas y Francia 1118–24|Oprør og Frankrig 1118–24
-Louis VI to Brémule|Louis VI vers Brémule|Luis VI a Brémule|Ludvig VI til Brémule
-Henry I to Évreux and Brémule|Henri Ier vers Évreux et Brémule|Enrique I a Évreux y Brémule|Henrik I til Évreux og Brémule
+Louis VI to Brémule|Louis VI vers Brémule|Luis VI a Brémule|Ludvig 6. til Brémule
+Henry I to Évreux and Brémule|Henri Ier vers Évreux et Brémule|Enrique I a Évreux y Brémule|Henrik 1. til Évreux og Brémule
 Royal knights at Bourgthéroulde|Chevaliers du roi à Bourgthéroulde|Caballeros del rey en Bourgthéroulde|Kongens riddere ved Bourgthéroulde
 Matilda and Stephen 1136–53|Mathilde et Étienne 1136–53|Matilde y Esteban 1136–53|Matilda og Stefan 1136–53
 Geoffrey conquers Normandy|Geoffroy conquiert la Normandie|Godofredo conquista Normandía|Geoffrey erobrer Normandiet
@@ -65,14 +65,14 @@ Stephen to Lincoln|Étienne vers Lincoln|Esteban a Lincoln|Stefan til Lincoln
 Normans in Ireland 1170–72|Normands en Irlande 1170–72|Normandos en Irlanda 1170–72|Normannerne i Irland 1170–72
 Strongbow to Waterford|Strongbow vers Waterford|Strongbow a Waterford|Strongbow til Waterford
 Strongbow to Dublin|Strongbow vers Dublin|Strongbow a Dublín|Strongbow til Dublin
-Henry II to Waterford|Henri II vers Waterford|Enrique II a Waterford|Henrik II til Waterford
-Henry II to Dublin|Henri II vers Dublin|Enrique II a Dublín|Henrik II til Dublin
-Richard and Philip II 1193–99|Richard et Philippe II 1193–99|Ricardo y Felipe II 1193–99|Richard og Filip II 1193–99
-Philip II takes the Vexin|Philippe II prend le Vexin|Felipe II toma el Vexin|Filip II tager Vexin
+Henry II to Waterford|Henri II vers Waterford|Enrique II a Waterford|Henrik 2. til Waterford
+Henry II to Dublin|Henri II vers Dublin|Enrique II a Dublín|Henrik 2. til Dublin
+Richard and Philip II 1193–99|Richard et Philippe II 1193–99|Ricardo y Felipe II 1193–99|Richard og Filip 2. 1193–99
+Philip II takes the Vexin|Philippe II prend le Vexin|Felipe II toma el Vexin|Filip 2. tager Vexin
 Richard returns|Richard revient|Ricardo regresa|Richard vender tilbage
 Richard to Courcelles and Gisors|Richard vers Courcelles et Gisors|Ricardo a Courcelles y Gisors|Richard til Courcelles og Gisors
 Richard to Châlus|Richard vers Châlus|Ricardo a Châlus|Richard til Châlus
-Henry II|Henri II|Enrique II|Henrik II
+Henry II|Henri II|Enrique II|Henrik 2.
 Loire and Poitou|Loire et Poitou|Loira y Poitou|Loire og Poitou
 Rollo arrives|Arrivée de Rollon|Llega Rollón|Rollo ankommer
 Asgeir to Beauvais|Asgeir vers Beauvais|Asgeir a Beauvais|Asgeir til Beauvais
@@ -84,11 +84,11 @@ William to Gerberoy|Guillaume vers Gerberoy|Guillermo a Gerberoy|Vilhelm til Ger
 Winter at Jeufosse|Hiver à Jeufosse|Invierno en Jeufosse|Vinter ved Jeufosse
 Paris to Saint-Lô|De Paris à Saint-Lô|París a Saint-Lô|Paris til Saint-Lô
 Hastein|Hasting|Hastein|Hasting
-Henry I crosses|Traversée d’Henri Ier|Cruza Enrique I|Henrik I sejler over
-Henry I|Henri Ier|Enrique I|Henrik I
+Henry I crosses|Traversée d’Henri Ier|Cruza Enrique I|Henrik 1. sejler over
+Henry I|Henri Ier|Enrique I|Henrik 1.
 King to Varaville|Le roi vers Varaville|El rey a Varaville|Kongen til Varaville
 King and duke|Roi et duc|Rey y duque|Konge og hertug
-Louis VI|Louis VI|Luis VI|Ludvig VI
+Louis VI|Louis VI|Luis VI|Ludvig 6.
 Normans head south|Normands vers le sud|Normandos al sur|Normannerne mod syd
 Richard to Gisors|Richard vers Gisors|Ricardo a Gisors|Richard til Gisors
 Robert|Robert|Roberto|Robert

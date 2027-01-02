@@ -36,7 +36,7 @@ Manteuffel’s Army of the South|Armée du Sud de Manteuffel|Ejército del Sur d
 Into Moravia|En Moravie|A Moravia|Ind i Mähren
 Back to Bohemia|Retour en Bohême|De vuelta a Bohemia|Tilbage til Böhmen
 1744–45 Second Silesian War|1744–45 Deuxième guerre de Silésie|1744–45 Segunda guerra de Silesia|1744–45 Anden Schlesiske Krig
-Frederick II to Prague|Frédéric II vers Prague|Federico II a Praga|Frederik II til Prag
+Frederick II to Prague|Frédéric II vers Prague|Federico II a Praga|Frederik 2. til Prag
 Retreat to Silesia|Retraite en Silésie|Retirada a Silesia|Tilbagetog til Schlesien
 Night march|Marche de nuit|Marcha nocturna|Natmarch
 The Old Dessauer|Le Vieux Dessauer|El viejo Dessauer|Den Gamle Dessauer
@@ -57,10 +57,10 @@ Escape from Elba|Évasion de l’île d’Elbe|Fuga de Elba|Flugten fra Elba
 Napoleon’s march on Paris|Marche de Napoléon sur Paris|Marcha de Napoleón a París|Napoleons march mod Paris
 Wellington to Paris|Wellington vers Paris|Wellington a París|Wellington til Paris
 Blücher to Paris|Blücher vers Paris|Blücher a París|Blücher til Paris
-Charles XII rides home|Charles XII rentre à cheval|Carlos XII cabalga a casa|Karl XII rider hjem
+Charles XII rides home|Charles XII rentre à cheval|Carlos XII cabalga a casa|Karl 12. rider hjem
 Prussians and Saxons|Prussiens et Saxons|Prusianos y sajones|Preussere og sachsere
 Allied landing|Débarquement allié|Desembarco aliado|De allieredes landgang
-Charles XII escapes|Charles XII s’échappe|Carlos XII escapa|Karl XII undslipper
+Charles XII escapes|Charles XII s’échappe|Carlos XII escapa|Karl 12. undslipper
 Poland and Lithuania|Pologne et Lituanie|Polonia y Lituania|Polen og Litauen
 Journeys and settlers|Voyages et colons|Viajes y colonos|Rejser og nybyggere
 Jagiełło and Vytautas|Jagellon et Vytautas|Jagellón y Vytautas|Jagiełło og Vytautas

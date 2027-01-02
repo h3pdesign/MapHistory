@@ -8,8 +8,8 @@ Zoom in to see more routes.|Zoomez pour voir plus de trajets.|Acerca para ver m�
 Seleucids|Séleucides|Seléucidas|Seleukider
 Bactria and the rise of Parthia|La Bactriane et l’essor des Parthes|Bactriana y el ascenso de Partia|Baktrien og Parthiens fremgang
 Bactrian Greeks cross the Hindu Kush|Les Grecs de Bactriane passent l’Hindou Kouch|Los griegos de Bactria cruzan el Hindú Kush|Baktriske grækere krydser Hindu Kush
-Mithridates I takes Media and Babylonia|Mithridate Ier prend la Médie et la Babylonie|Mitrídates I toma Media y Babilonia|Mithridates I tager Medien og Babylonien
-Antiochus VII against the Parthians|Antiochos VII contre les Parthes|Antíoco VII contra los partos|Antiochos VII mod partherne
+Mithridates I takes Media and Babylonia|Mithridate Ier prend la Médie et la Babylonie|Mitrídates I toma Media y Babilonia|Mithridates 1. tager Medien og Babylonien
+Antiochus VII against the Parthians|Antiochos VII contre les Parthes|Antíoco VII contra los partos|Antiochos 7. mod partherne
 Dutch|Néerlandais|Neerlandeses|Nederlændere
 British|Britanniques|Británicos|Briter
 To the Coral Sea|Vers la mer de Corail|Al mar del Coral|Til Koralhavet
@@ -20,8 +20,8 @@ Scots|Écossais|Escoceses|Skotter
 Norman Conquest 1066–70|Conquête normande 1066–70|Conquista normanda 1066–70|Normannernes erobring 1066–70
 William of Normandy|Guillaume de Normandie|Guillermo de Normandía|Vilhelm af Normandiet
 Harrying of the North|Dévastation du Nord|Devastación del Norte|Hærgningen af Nordengland
-James II|Jacques II|Jacobo II|Jakob II
-William III|Guillaume III|Guillermo III|Vilhelm III
+James II|Jacques II|Jacobo II|Jakob 2.
+William III|Guillaume III|Guillermo III|Vilhelm 3.
 Duke of Cumberland|Duc de Cumberland|Duque de Cumberland|Hertugen af Cumberland
 Byzantines|Byzantins|Bizantinos|Byzantinere
 1202–1204 Fourth Crusade|1202–1204 Quatrième croisade|1202–1204 Cuarta cruzada|1202–1204 Fjerde korstog
@@ -31,7 +31,7 @@ Saladin|Saladin|Saladino|Saladin
 From Cairo to Damascus and Aleppo|Du Caire à Damas et Alep|De El Cairo a Damasco y Alepo|Fra Kairo til Damaskus og Aleppo
 Hattin and Jerusalem|Hattin et Jérusalem|Hattin y Jerusalén|Hattin og Jerusalem
 Franks march to Hattin|Les Francs marchent vers Hattin|Los francos marchan a Hattin|Frankerne drager til Hattin
-Richard I from Acre to Jaffa|Richard Ier d’Acre à Jaffa|Ricardo I de Acre a Jaffa|Richard I fra Akko til Jaffa
+Richard I from Acre to Jaffa|Richard Ier d’Acre à Jaffa|Ricardo I de Acre a Jaffa|Richard 1. fra Akko til Jaffa
 French|Français|Franceses|Franskmænd
 British and Canadians|Britanniques et Canadiens|Británicos y canadienses|Briter og canadiere
 Americans|Américains|Estadounidenses|Amerikanere
@@ -101,11 +101,11 @@ Danes|Danois|Daneses|Danere
 Russians|Russes|Rusos|Russere
 Local states and peoples|États et peuples locaux|Estados y pueblos locales|Lokale stater og folk
 French crown and Republic|Couronne et République françaises|Corona y República francesas|Frankrigs krone og republik
-Philip II|Philippe II|Felipe II|Filip II
-Frederick II|Frédéric II|Federico II|Frederik II
-Bayezid I|Bayezid Ier|Bayaceto I|Bayezid I
+Philip II|Philippe II|Felipe II|Filip 2.
+Frederick II|Frédéric II|Federico II|Frederik 2.
+Bayezid I|Bayezid Ier|Bayaceto I|Bayezid 1.
 Swedish army|Armée suédoise|Ejército sueco|Svensk hær
-Christian IV|Christian IV|Cristián IV|Christian IV
+Christian IV|Christian IV|Cristián IV|Christian 4.
 Danish army|Armée danoise|Ejército danés|Den danske hær
 Prussians|Prussiens|Prusianos|Preussere
 Voyages and wars|Voyages et guerres|Viajes y guerras|Rejser og krige
@@ -318,9 +318,9 @@ Southern Sakhalin|Sud de Sakhaline|Sur de Sajalín|Sydlige Sakhalin
 Kuril Islands|Îles Kouriles|Islas Kuriles|Kurilerne
 From Mongolia towards Beijing|De Mongolie vers Pékin|De Mongolia hacia Pekín|Fra Mongoliet mod Beijing
 1509 War of the League of Cambrai|1509 Guerre de la ligue de Cambrai|1509 Guerra de la Liga de Cambrai|1509 Cambrailigaens krig
-Louis XII|Louis XII|Luis XII|Ludvig XII
+Louis XII|Louis XII|Luis XII|Ludvig 12.
 1515 Marignano|1515 Marignan|1515 Marignano|1515 Marignano
-Francis I crosses the Alps|François Ier traverse les Alpes|Francisco I cruza los Alpes|Frans I krydser Alperne
+Francis I crosses the Alps|François Ier traverse les Alpes|Francisco I cruza los Alpes|Frans 1. krydser Alperne
 Into Poland|En Pologne|A Polonia|Ind i Polen
 Bennigsen’s winter offensive|Offensive d’hiver de Bennigsen|Ofensiva invernal de Bennigsen|Bennigsens vinteroffensiv
 Napoleon to Eylau|Napoléon vers Eylau|Napoleón a Eylau|Napoleon til Eylau
@@ -344,8 +344,8 @@ Frederick to Kunersdorf|Frédéric vers Kunersdorf|Federico a Kunersdorf|Frederi
 Raid on Berlin|Raid sur Berlin|Incursión en Berlín|Togt mod Berlin
 Rumyantsev to Kolberg|Roumiantsev vers Kolberg|Rumiántsev a Kolberg|Rumjantsev til Kolberg
 Swedes from Pomerania|Suédois depuis la Poméranie|Suecos desde Pomerania|Svenskerne fra Pommern
-Antiochus VII|Antiochos VII|Antíoco VII|Antiochos VII
-Mithridates I|Mithridate Ier|Mitrídates I|Mithridates I
+Antiochus VII|Antiochos VII|Antíoco VII|Antiochos 7.
+Mithridates I|Mithridate Ier|Mitrídates I|Mithridates 1.
 Seleucus|Séleucos|Seleuco|Seleukos
 Australian landings|Débarquements australiens|Desembarcos australianos|Australske landgange
 Australians|Australiens|Australianos|Australiere
@@ -354,7 +354,7 @@ Harrying the North|Ravage du Nord|Devastación del norte|Nordens hærgen
 Last|Dernier trajet|Último viaje|Sidste færd
 Frankish army|Armée franque|Ejército franco|Frankisk hær
 Cairo – Damascus|Le Caire – Damas|El Cairo – Damasco|Kairo – Damaskus
-Richard I|Richard Ier|Ricardo I|Richard I
+Richard I|Richard Ier|Ricardo I|Richard 1.
 American invasion|Invasion américaine|Invasión estadounidense|Amerikansk invasion
 Dearborn’s Americans|Américains de Dearborn|Estadounidenses de Dearborn|Dearborns amerikanere
 Hindenburg Line|Ligne Hindenburg|Línea Hindenburg|Hindenburglinjen

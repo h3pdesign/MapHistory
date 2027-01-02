@@ -32,3 +32,23 @@ Remains visible or on record|Vestiges visibles ou répertoriés|Restos visibles 
 Remains levelled or destroyed|Vestiges nivelés ou détruits|Restos allanados o destruidos|Rester udjævnet eller ødelagt
 Recorded monument or short stretch|Monument répertorié ou court tronçon|Monumento registrado o tramo corto|Registreret fortidsminde eller kort stykke
 Roads|Routes|Caminos|Veje
+After |D’après |Según |Efter 
+Built or repaired by: |Construite ou réparée par : |Construida o reparada por: |Bygget eller repareret af: 
+Paved|Pavée|Pavimentada|Brolagt
+Gravel|Gravier|Grava|Grus
+Basalt paving|Pavage de basalte|Pavimento de basalto|Basaltbelægning
+Post road|Route de poste|Camino de postas|Postvej
+Ptolemaic road|Route ptolémaïque|Camino ptolemaico|Ptolemæisk vej
+Old road|Ancienne route|Camino viejo|Gammel vej
+Connecting road|Route de liaison|Camino de enlace|Forbindelsesvej
+Network connecting road|Route de liaison du réseau|Camino de enlace de la red|Forbindelsesvej i nettet
+Winter road over frozen ground or ice|Route d’hiver sur sol gelé ou glace|Camino de invierno sobre suelo helado o hielo|Vintervej over frossen jord eller is
+On the list of roads by Pedro Juan Villuga, 1546|Dans le répertoire des routes de Pedro Juan Villuga, 1546|En el repertorio de caminos de Pedro Juan Villuga, 1546|På Pedro Juan Villugas liste over veje, 1546
+Straight line between two post houses|Ligne droite entre deux relais de poste|Línea recta entre dos casas de postas|Lige linje mellem to poststationer
+On the Gough Map, drawn about 1360 to 1430|Sur la carte de Gough, dessinée vers 1360–1430|En el mapa de Gough, dibujado hacia 1360–1430|På Gough-kortet, tegnet ca. 1360–1430
+Several old roads side by side|Plusieurs anciennes routes côte à côte|Varios caminos viejos paralelos|Flere gamle veje side om side
+Royal road over Filefjell|Route royale par le Filefjell|Camino real por Filefjell|Kongevejen over Filefjell
+Royal road over Dovrefjell|Route royale par le Dovrefjell|Camino real por Dovrefjell|Kongevejen over Dovrefjell
+Open steppe without a built road|Steppe ouverte sans route aménagée|Estepa abierta sin camino construido|Åben steppe uden anlagt vej
+Roman stone paving, later repaired|Pavage romain en pierre, réparé plus tard|Empedrado romano, reparado después|Romersk stenbelægning, senere repareret
+Carriage road with bridges, cuttings and embankments|Route carrossable avec ponts, tranchées et remblais|Carretera con puentes, desmontes y terraplenes|Kørevej med broer, gennemskæringer og dæmninger

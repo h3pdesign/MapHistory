@@ -17,8 +17,8 @@ Compare the sizes of two models|Comparer la taille de deux maquettes|Comparar el
 Show all: {}|Tout afficher : {}|Mostrar todo: {}|Vis alle: {}
 Landship, prototype|Cuirassé terrestre, prototype|Acorazado terrestre, prototipo|Landskib, prototype
 Stone-thrower with twisted cords|Lanceur de pierres à torsion|Lanzapiedras de torsión|Stenkaster med snoede reb
-Polybolos (repeating catapult)|Polybolos (catapulte à répétition)|Polybolos (catapulta de repetición)|Polybolos (gentagelseskatapult)
-Repeating bolt-thrower|Lance-traits à répétition|Lanzadardos de repetición|Boltkaster med gentagelse
+Polybolos (repeating catapult)|Polybolos (catapulte à répétition)|Polybolos (catapulta de repetición)|Polybolos (repeterende katapult)
+Repeating bolt-thrower|Lance-traits à répétition|Lanzadardos de repetición|Repeterende boltkaster
 Bolt-thrower with twisted cords|Lance-traits à torsion|Lanzadardos de torsión|Boltkaster med snoede reb
 Heavy stone-thrower|Lanceur de pierres lourd|Lanzapiedras pesado|Tung stenkaster
 Thracian peltast|Peltaste thrace|Peltasta tracio|Thrakisk peltast
@@ -76,7 +76,7 @@ These old towns still stand, or stand again. Official surveys give the outline a
 Cities on the table|Villes sur la table|Ciudades sobre la mesa|Byer på bordet
 Great cities as they once stood, house by house. Choose one, let the years pass over its table, and then fly through its streets in 3D.|De grandes villes telles qu’elles étaient, maison par maison. Choisissez-en une, laissez passer les années sur sa table, puis survolez ses rues en 3D.|Grandes ciudades tal como fueron, casa a casa. Elige una, deja pasar los años sobre su mesa y después vuela por sus calles en 3D.|Store byer, som de engang stod, hus for hus. Vælg en, lad årene gå hen over bordet, og flyv så gennem gaderne i 3D.
 # Quiz and lessons
-Quiz|Quiz|Concurso|Quiz
+Quiz|Quiz|Cuestionario|Quiz
 The challenge of the day|Le défi du jour|El reto del día|Dagens udfordring
 Seven questions through all ages, the same for everyone, new each day.|Sept questions à travers toutes les époques, les mêmes pour tous, nouvelles chaque jour.|Siete preguntas de todas las épocas, iguales para todos, nuevas cada día.|Syv spørgsmål gennem alle tider, de samme for alle, nye hver dag.
 days in a row|jours de suite|días seguidos|dage i træk
@@ -766,7 +766,7 @@ Show all {}|Afficher les {}|Mostrar los {}|Vis alle {}
 Europe |Europe |Europa |Europa 
 Museum passport|Passeport du musée|Pasaporte del museo|Museumspas
 My passport|Mon passeport|Mi pasaporte|Mit pas
-Size of the exhibits|Taille des objets exposés|Tamaño de las piezas|Udstillingens størrelse
+Size of the exhibits|Taille des objets exposés|Tamaño de las piezas|Genstandenes størrelse
 Order|Ordre|Orden|Rækkefølge
 By name|Par nom|Por nombre|Efter navn
 Pedestals|Socles|Pedestales|Sokler
@@ -851,7 +851,7 @@ Open the large map|Ouvrir la grande carte|Abrir el mapa grande|Åbn det store ko
 {} experiments to try for yourself, {} of them in 3D.|{} expériences à faire soi-même, dont {} en 3D.|{} experimentos para probar tú mismo, {} de ellos en 3D.|{} forsøg, du selv kan prøve, {} af dem i 3D.
 Landers|Atterrisseurs|Módulos de aterrizaje|Landere
 Soil brought to the Earth|Sol rapporté sur Terre|Suelo traído a la Tierra|Jord bragt til Jorden
-Fly-bys, orbiters, first hits|Survols, orbiteurs, premiers impacts|Sobrevuelos, orbitadores, primeros impactos|Forbiflyvninger, kredsløb, første træffere
+Fly-bys, orbiters, first hits|Survols, orbiteurs, premiers impacts|Sobrevuelos, orbitadores, primeros impactos|Forbiflyvninger, kredsløbssonder, første nedslag
 Landings that failed|Atterrissages manqués|Aterrizajes fallidos|Mislykkede landinger
 unknown|inconnu|desconocido|ukendt
 Everyday life|Vie quotidienne|Vida cotidiana|Dagligliv
@@ -861,7 +861,7 @@ What they ate|Ce qu’on mangeait|Qué comían|Hvad de spiste
 What they wore|Ce qu’on portait|Qué vestían|Hvad de gik i
 What a day’s work bought|Ce que valait une journée de travail|Lo que compraba un día de trabajo|Hvad en dags arbejde kunne købe
 A Roman flat|Un appartement romain|Un piso romano|En romersk lejlighed
-Nothing found. Try another word.|Rien trouvé. Essayez un autre mot.|No se ha encontrado nada. Prueba con otra palabra.|Intet fundet. Prøv et andet ord.
+Nothing found. Try another word.|Aucun résultat. Essayez un autre mot.|No se ha encontrado nada. Prueba con otra palabra.|Intet fundet. Prøv et andet ord.
 {} found|{} trouvés|{} encontrados|{} fundet
 Palace of Versailles|Château de Versailles|Palacio de Versalles|Versailles-slottet
 public domain|domaine public|dominio público|offentlig ejendom
@@ -928,7 +928,7 @@ What is uncertain: |Ce qui est incertain : |Lo que es incierto: |Hvad der er usi
 model of this site|modèle de ce site|modelo de este sitio|model fra dette websted
 The Minoan world|Le monde minoen|El mundo minoico|Den minoiske verden
 Merer’s logbook|Le journal de Merer|El diario de Merer|Merers dagbog
-Public domain|Domaine public|Dominio público|Offentligt eje
+Public domain|Domaine public|Dominio público|Offentlig ejendom
 The Great Sphinx|Le grand Sphinx|La Gran Esfinge|Den store sfinks
 The Roman Empire|L’Empire romain|El Imperio romano|Romerriget
 The Greek world|Le monde grec|El mundo griego|Den græske verden
