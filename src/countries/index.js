@@ -10,5 +10,6 @@ export const countries={
   myths:{title:['Museum of myths and gods','Museum der Mythen und Götter'],scene:['G',-480,-404],load:()=>import('./myths/index.js')},
   medicine:{title:['Museum of medicine','Museum der Medizin'],scene:['ś',1846,1900],load:()=>import('./medicine/index.js')},
   americas:{title:['Museum of the Maya, Aztecs and Inca','Museum der Maya, Azteken und Inka'],scene:['Z',1428,1521],load:()=>import('./americas/index.js')},
-  islam:{title:['Museum of the Islamic world','Museum der islamischen Welt'],scene:['L',762,900],load:()=>import('./islam/index.js')}
+  islam:{title:['Museum of the Islamic world','Museum der islamischen Welt'],scene:['L',762,900],load:()=>import('./islam/index.js')},
+  chinajapan:{title:['Museum of China and Japan','Museum Chinas und Japans'],scene:['C',618,907],load:()=>import('./chinajapan/index.js')}
 }

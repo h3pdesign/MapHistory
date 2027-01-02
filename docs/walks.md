@@ -25,6 +25,8 @@ Places that one can walk through at eye level, freely or on a guided tour: `#wal
 | Tenement in Berlin, about 1890 | Furniture, after an account of a caster's family of that time | Wallpaper, stairwell, courtyard and people |
 | New flat in West Germany, about 1960 | Furniture and colours, after pieces of the time | Plan of the flat, the view and people |
 | Operating theatre in Boston, 16 October 1846 | The room with dome, lantern, steep half round rows, stair and large window, after descriptions and photographs; the mummy of Padihershef; who operated | All sizes, colours, furniture, where each person stood, the spectators, the painting of the coffin |
+| Terracotta army, Pit 1, about 210 BCE | Size of the pit, corridors, walls, beams, mats, bricks, order of the front rows, colours of which traces were found, after [Smarthistory](https://smarthistory.org/the-terracotta-warriors/) and the [museum's facts](https://www.terracottaarmymuseum.org/facts) | Only five of eleven corridors are shown; which man wore which colour, the workers and the unfinished roof |
+| Tea house after Tai-an, about 1582 | Two mats, hearth in the corner, rounded alcove, door for crawling and windows, after the [description of Myōki-an](https://www.japanesewiki.com/shrines/Myoki-an%20Temple.html) | Garden, details of the roof, utensils and the host; that Rikyū built it is tradition |
 
 The sources of the six homes are in `src/everyday/sources.js`; the [museum of everyday life](everyday-life.md) names them on the page of each home.
 

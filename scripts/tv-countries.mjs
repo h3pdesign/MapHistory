@@ -9,6 +9,8 @@ import {countries} from '../src/countries/index.js'
 import {inventions,kindOf} from '../src/countries/borrowed.js'
 import {djoser,scene,steps as tombs} from '../src/countries/egypt/bench.js'
 import {landModels} from '../src/land/register.js'
+import {trainModels} from '../src/trains/data.js'
+import {byId as homes} from '../src/everyday/homes.js'
 import {cityLink,cityOf} from '../src/links.js'
 import {pieces as napoleon} from '../src/napoleonMuseum/halls.js'
 import {startCities} from '../src/startCities.js'
@@ -122,6 +124,8 @@ async function told(out,run,sips){
 export async function packCountries({out,save,known,busts,run,sips}){
   // The lists of pictures belong to the page and are read here from their files.
   const hooks=registerHooks({load:(url,context,next)=>url.endsWith('.css')?{format:'module',source:'',shortCircuit:true}:next(url,context)})
+  // The walking tours and the things to try of the museum of China and Japan are only on the website.
+  const stays=([href])=>!href.startsWith('#walks'),shown=ref=>kindOf(ref)!=='walk'
   const museums=await Promise.all(Object.entries(countries).map(async([id,{title,scene,load}])=>({title,scene,...(await load()).default})))
   const stories=await told(out,run,sips)
   hooks.deregister()
@@ -135,6 +139,8 @@ export async function packCountries({out,save,known,busts,run,sips}){
     battle(id){const b=by(fought,id,'battle');return {picture:`museums/battles/${id}.webp`,ratio:ratio(stills[id]),name:both(b.name),lines:[both(b.date),['Table model','Tischmodell']],go:['battle',id]}},
     unit(id){return {picture:`ships/land-${id}.webp`,ratio:1.5,name:both(by(landModels,id,'unit').n),lines:[model],go:['unit',id]}},
     plane(id){return {picture:`ships/land-air-${id}.webp`,ratio:1.5,name:both(by(planeModels,'air-'+id,'aircraft').n),lines:[model],go:['unit','air-'+id]}},
+    train(id){return {picture:`ships/land-rail-${id}.webp`,ratio:1.5,name:both(by(trainModels,'rail-'+id,'train').n),lines:[model],go:['unit','rail-'+id]}},
+    home(id){const h=homes.get(id);return {picture:`museums/everyday/${id}.webp`,ratio:1.333,name:h.name,lines:[h.when],go:['piece','everyday',id]}},
     castle(id){return {picture:`museums/castles/${id}.webp`,ratio:1.067,name:by(castles3d,id,'castle').name,lines:[model],go:['castle',id]}},
     city(id){const [link,,years,name]=startCities.find(([link])=>link===cityLink(id));return {picture:`museums/cities/${cityOf(link)}.webp`,ratio:1.5,name,lines:[span(years),['City in 3D','Stadt in 3D']],go:['city',cityOf(link)]}},
     ruler(id){return bust('rome:'+id)},
@@ -170,11 +176,11 @@ export async function packCountries({out,save,known,busts,run,sips}){
       return list.length?list:undefined
     }
     const views=[{id:'halls',tab:['Halls','Säle'],title:heading,text:intro,starts:ways.filter(([to])=>number.has(to)).map(([to,name])=>({name,hall:number.get(to)})),
-      ways:ways.filter(([to])=>!number.has(to)).map(([to,name])=>({name,go:wayTo(to,known,theme)})),
+      ways:ways.filter(way=>!number.has(way[0])&&stays(way)).map(([to,name])=>({name,go:wayTo(to,known,theme)})),
       halls:halls.map(h=>({id:h.id,title:h.title,dates:both(h.dates),wall:h.wall,text:h.text,facts:h.facts?.length?h.facts.map(([figure,words])=>[both(figure),words]):undefined,
         links:h.extra&&guides.includes(id)?[{name:id==='egypt'?['From the bench to the pyramid','Von der Bank zur Pyramide']:['Learn to read it, step by step','Schritt für Schritt lesen lernen'],go:['museum',id,'extra']}]:undefined,
         doors:doors(h),
-        hanging:[...h.map===undefined?[]:[{picture:`${folder}maps/${h.map}.webp`,ratio:1.333,frame:'dark',name:['The borders in ','Die Grenzen '].map((word,i)=>word+mapYear(h.map)[i]),lines:[['Open the map','Karte öffnen']],go:onMap(h)}],...h.hang.map(item)],standing:h.stand.map(item)}))}]
+        hanging:[...h.map===undefined?[]:[{picture:`${folder}maps/${h.map}.webp`,ratio:1.333,frame:'dark',name:['The borders in ','Die Grenzen '].map((word,i)=>word+mapYear(h.map)[i]),lines:[['Open the map','Karte öffnen']],go:onMap(h)}],...h.hang.filter(shown).map(item)],standing:h.stand.map(item)}))}]
     if(mapped.length)views.push({id:'borders',tab:['Borders','Grenzen'],halls:[]})
     if(guides.includes(id))views.push({id:'extra',tab:id==='egypt'?['From mastaba to pyramid','Von der Mastaba zur Pyramide']:['Reading inscriptions','Inschriften lesen'],halls:[]})
     await save('museums/'+id,{title,views,scene:{area,from,to},
@@ -187,7 +193,7 @@ export async function packCountries({out,save,known,busts,run,sips}){
       const from=p.source?['Sources: ','Quellen: '].map(word=>word+p.source.map(([name])=>name).join(', ')+'\n'):['','']
       return {id:ref,hall:[i+1,h.title],wall:h.wall,name:p.name,picture:large(ref)||`${folder}${ref}.webp`,ratio:ratio(pictures[ref]),work:!small(ref)||undefined,cut:cut?true:undefined,
         about:[both(yearOf(p.year)),...p.place?[p.place]:[]],text:p.text,unsure:p.unsure,stone:p.stone?{...stoneOf(p.stone),full:p.full}:undefined,
-        links:[...p.event?[{name:['On the map','Auf der Karte'],go:wayTo('#history?event='+encodeURIComponent(p.event),known,theme)}]:[],...(p.links||[]).map(([name,href])=>({name,go:wayTo(href,known,theme)}))],
+        links:[...p.event?[{name:['On the map','Auf der Karte'],go:wayTo('#history?event='+encodeURIComponent(p.event),known,theme)}]:[],...(p.links||[]).filter(([,href])=>!href.startsWith('#walks')).map(([name,href])=>({name,go:wayTo(href,known,theme)}))],
         credit:from.map((sources,n)=>sources+['Picture: ','Bild: '][n]+(file?(author?author+', ':'')+free[n]+', '+(p.shot?p.shot[0]:'Wikimedia Commons')+(cut?['. Background removed.','. Hintergrund entfernt.'][n]:''):['model of this app','Modell dieser App'][n]))}
     })))
   }

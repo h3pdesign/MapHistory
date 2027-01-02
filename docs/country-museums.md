@@ -14,6 +14,7 @@ A museum of this kind tells the history of one country hall by hall: pictures wi
 [`#medicine`](https://orbiseum.com/#medicine) is the museum of medicine: a subject instead of a country, so it has no maps of borders. 15 halls, 47 exhibits, 12 of them models to turn, the cholera map of 1854 to try out (`#medicine?hall=germs`) and the operating theatre of 1846 to walk into (`#walks?place=ether`).
 [`#americas`](https://orbiseum.com/#americas) is the museum of the Maya, Aztecs and Inca: 17 halls, 76 objects and three things to try. `?hall=numbers` writes a day in Maya numbers (`src/countries/americas/birthday.js`), `?hall=sunstone` leads through the rings of the Sun Stone (`stone.js`), `?hall=knots` ties a number into a khipu (`knots.js`).
 [`#islam`](https://orbiseum.com/#islam) is the museum of the Islamic world: 17 halls from Mecca to the present with 73 objects, most from the Metropolitan Museum of Art. Four of its halls have something to use, each a file in `src/countries/islam`: the Round City of Baghdad (`city.js`), a bowl to read (`bowl.js`), an astrolabe (`astrolabe.js`) and star patterns (`pattern.js`).
+[`#chinajapan`](https://orbiseum.com/#chinajapan) is the museum of China and Japan: a hall on both lands side by side (`sides.js`), eleven halls on China, eight on Japan, 77 objects, most of them in the Metropolitan Museum of Art. Things to try are the kiln (`kiln.js`, its rules are checked in `kiln.test.js`) and the armour part by part (`armour.js`). `scripts/chinajapan_cut.py` frees the pictures from their background. The terracotta army and the tea house are [walking tours](walks.md).
 
 | What | Where |
 | --- | --- |
@@ -45,6 +46,11 @@ A **hall** has `id`, `wall` (colour), `title`, `dates`, `text`, and if you like:
 - `doors`: `[link, title, line]` to a theme or another museum.
 - `area` and `frame`: the theme of History that its map shows, and the part of the world, `[west, south, east, north]`, where they differ from the museum’s own.
 - `events`: the theme whose events `span` lists, where it is not the museum’s own.
+- `hang` on the wall and `stand` on the floor: the id of an exhibit from `works.js`, or `KIND:ID` for something from another part of the site. The kinds are `ww` (World Wars), `napoleon`, `art`, `battle`, `unit`, `plane`, `castle`, `city`, `ruler` and `historian` (busts of the museum of rulers) `site` (ground plans), `train`, `home` (museum of everyday life) and `walk` (walking tours).
+- `facts`: `[number, words]`, shown large. Name the source of each below.
+- `doors`: `[link, title, line]` to a theme or another museum.
+- `area` and `frame`: the theme of History that its map shows, and the part of the world, `[west, south, east, north]`, where they differ from the museum’s own.
+- `events`: the theme whose events the hall lists with `span`, where it differs from the museum’s own.
 - `span`: the first and the last year; the hall then lists every event of these years in the museum’s theme, with links to the map. The halls of one museum should follow each other without a gap.
 - `extra`: a function that gives back what stands below the text of the hall, such as the guide to inscriptions or a chart of `src/countries/money/charts.js`.
 - `extra`: a function that builds what else stands there, such as the guide to inscriptions. It gets the exhibits and a function that opens one.

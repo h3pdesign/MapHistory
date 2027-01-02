@@ -89,5 +89,18 @@ export const walks=[
 /** Walks with a page of their own. */
 export const pages=[
   {href:'#aboard',picture:'start/aboard/cover.webp',name:['Battleship Bismarck','Schlachtschiff Bismarck'],when:['Denmark Strait, May 1941','Dänemarkstraße, Mai 1941'],
+    text:['Across the decks at sea, from the bow and the main guns to the bridge and the foretop.','Auf See über die Decks, vom Bug und den schweren Geschützen zur Brücke und in den Vormars.']},
+  {id:'terracotta',steps:{floor:'stone',echo:.3},name:['The terracotta army','Die Terrakotta-Armee'],when:['Near Xi’an, China, around 210 BCE','Bei Xi’an, China, um 210 v. Chr.'],words:'china terracotta warriors terrakotta krieger qin shi huang shihuangdi first emperor erster kaiser xian lintong pit grube horses pferde chariot wagen',tour:()=>import('./terracottaTour.js'),
+    text:['Down the ramp and eye to eye with the painted soldiers of the First Emperor, before the roof closes over them.','Die Rampe hinab und Auge in Auge mit den bemalten Soldaten des Ersten Kaisers, bevor sich das Dach über ihnen schließt.'],
+    level:'reconstructed',why:['Size and order of the pit, walls, beams, mats, bricks and the three rows in front follow the excavation; the figures carry the colours of which traces were found. Shown are five of eleven corridors. Which man wore which colour, the workers and the unfinished roof are invented.','Maße und Ordnung der Grube, Wände, Balken, Matten, Ziegel und die drei Reihen vorn folgen der Ausgrabung; die Figuren tragen die Farben, von denen man Spuren fand. Gezeigt sind fünf von elf Gängen. Wer welche Farbe trug, die Arbeiter und das halb fertige Dach sind erfunden.'],
+    more:['The hall of the First Emperor','Der Saal des Ersten Kaisers','#chinajapan?hall=qin']},
+  {id:'teahouse',steps:{floor:'wood',echo:.12},name:['A tea house of Sen no Rikyū','Ein Teehaus des Sen no Rikyū'],when:['Yamazaki near Kyoto, about 1582','Yamazaki bei Kyoto, um 1582'],words:'japan tea tee rikyu tai-an taian chashitsu tatami zen wabi sabi garden garten ceremony teezeremonie',tour:()=>import('./teahouseTour.js'),
+    text:['Over stepping stones through the garden, past the basin and through a door for crawling into a room of two mats.','Über Trittsteine durch den Garten, am Wasserbecken vorbei und durch eine Tür zum Kriechen in einen Raum von zwei Matten.'],
+    level:'reconstructed',why:['The room follows Tai-an: two mats, the hearth in the corner, the rounded alcove, the small door and the windows. The garden, the roof in its details, the utensils and the host are invented. That Rikyū built it is an old tradition.','Der Raum folgt Tai-an: zwei Matten, der Herd in der Ecke, die gerundete Nische, die kleine Tür und die Fenster. Der Garten, das Dach im Einzelnen, die Geräte und der Gastgeber sind erfunden. Dass Rikyū ihn baute, ist eine alte Überlieferung.'],
+    more:['The hall of tea','Der Saal des Tees','#chinajapan?hall=tea']}
+]
+/** Walks with a page of their own. */
+export const pages=[
+  {href:'#aboard',picture:'start/aboard/cover.webp',name:['Battleship Bismarck','Schlachtschiff Bismarck'],when:['Denmark Strait, May 1941','Dänemarkstraße, Mai 1941'],
     text:['Across the decks at sea, from the bow and the main guns to the bridge and the foretop.','Auf See über die Decks, vom Bug und den schweren Geschützen zur Brücke und in den Vormars.']}
 ]
