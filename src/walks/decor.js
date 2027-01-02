@@ -49,7 +49,7 @@ export function door(k,w=.85,h=2.05,{surface='oak',ink,leaves=1,frameInk=ink,gla
 export function chair(k,{wood='mahogany',ink,seat='leather',cover='#35523f',arms=false,high=.98,w=.5,d=.5}={}){
   k.use(wood,ink,()=>{for(const sx of [-1,1]){k.box(sx*w/2-.02,sx*w/2+.02,0,.44,d/2-.04,d/2,{skip:'yY'});k.box(sx*w/2-.02,sx*w/2+.02,0,high,-d/2,-d/2+.04,{skip:'y'});if(arms){k.box(sx*w/2-.025,sx*w/2+.025,.66,.69,-d/2,d/2-.05);k.box(sx*w/2-.015,sx*w/2+.015,.44,.66,d/2-.1,d/2-.06,{skip:'yY'})}}
     k.box(-w/2,w/2,.38,.44,-d/2,d/2,{skip:'Y'});k.box(-w/2,w/2,high-.09,high,-d/2,-d/2+.035)})
-  k.use(seat,cover,()=>{k.soft(-w/2+.01,w/2-.01,.42,.5,-d/2+.03,d/2,.035);k.soft(-w/2+.06,w/2-.06,.58,high-.12,-d/2+.005,-d/2+.065,.025)})
+  k.use(seat,cover,()=>{k.soft(-w/2+.01,w/2-.01,.42,.5,-d/2+.03,d/2,.035);k.soft(-w/2+.015,w/2-.015,.58,high-.07,-d/2+.005,-d/2+.065,.025)})
 }
 /** A deep arm chair or a sofa. */
 export function easy(k,w=.8,{cover='#5c6f52',surface='cloth',wood='mahogany',ink,gilt=false}={}){
@@ -87,7 +87,7 @@ export function curtains(k,w,h,ink='#6f2b2b',{part=.24,surface='cloth'}={}){
 export function fireplace(k,w=1.4,{surface='marble',ink,glow=true,shelf=1.12}={}){
   k.use(surface,ink,()=>{for(const s of [-1,1]){k.box(s*w/2,s*(w/2-.2),0,shelf-.08,0,.16,{skip:'z'});frame(k,s>0?w/2-.18:-w/2+.02,s>0?w/2-.02:-w/2+.18,.12,shelf-.2,.03,.012,.16)}k.box(-w/2+.2,w/2-.2,shelf-.32,shelf-.08,0,.13,{skip:'zxX'});k.soft(-w/2-.05,w/2+.05,shelf-.08,shelf,-.01,.24,.02)})
   k.use('dark',()=>{k.box(-w/2+.2,w/2-.2,0,shelf-.32,.0,.02,{skip:'z'})});k.use('iron',()=>{for(let i=0;i<7;i++)k.box(-.24+i*.08-.01,-.24+i*.08+.01,.1,.3,.13,.15);k.box(-.28,.28,.08,.1,.02,.16);k.box(-.28,.28,.3,.32,.13,.155)})
-  if(glow)k.ghost(()=>k.use('glow',[2.6,.75,.16],()=>{for(let i=0;i<9;i++)k.ball(-.22+.055*i,.16+.03*((i*7)%3),.07,.05,6)}))
+  if(glow)k.ghost(()=>k.use('glow',[2.6,.75,.16],()=>{for(let i=0;i<9;i++)k.ball(-.22+.055*i,.16+.03*((i*7)%3),.07,.05,6)}));if(glow)for(let i=0;i<6;i++)k.flame(-.2+i*.08,.16,.09,.24+.06*((i*5)%3),{wide:.17})
 }
 /** A bed head and foot with a made bed between: long in x. */
 export function bed(k,long=2,w=1.2,{wood='mahogany',ink,cover='#7d3b36',brass=false}={}){
@@ -107,6 +107,6 @@ export function bowl(k,r=.2,{drop=.1,power=1.4,reach=7,ink=[1,.78,.52],light=tru
 /** A chandelier with candles or small lamps. */
 export function crown(k,r=.5,{arms=8,drop=1,tiers=1,metal='gold',power=2.4,reach=10,ink=[1,.72,.42],candle=true}={}){
   k.use(metal,()=>{k.pipe([[0,0,0],[0,-drop,0]],.012,6);k.lathe(0,0,[[.01,-drop-.2],[.06,-drop-.1],[.03,-drop],[.07,-drop+.1],[.02,-drop+.25]],10)})
-  for(let t=0;t<tiers;t++){const q=r*(1-t*.32),y=-drop+t*.38,n=max(4,round(arms*(1-t*.25)));k.use(metal,()=>{k.pipe(Array.from({length:25},(_,i)=>[q*cos(i/24*2*PI),y,q*sin(i/24*2*PI)]),.014,5,{caps:false})});for(let i=0;i<n;i++){const a=i/n*2*PI;k.at({turn:a/rad},()=>{k.use(metal,()=>{k.pipe([[.03,y-.06,0],[q*.5,y-.16,0],[q*.95,y-.1,0],[q,y+.02,0]],.009,5,{round:.1});k.lathe(q,0,[[.01,y+.01],[.035,y+.04],[.03,y+.045]],8)});if(candle)k.use('paint','#f4ecd6',()=>k.cyl(q,0,.011,y+.04,y+.15,6));k.ghost(()=>k.use('glow',ink.map(v=>v*4),()=>k.lathe(q,0,[[0,y+.15],[.012,y+.172],[0,y+.215]],6)))})}}
+  for(let t=0;t<tiers;t++){const q=r*(1-t*.32),y=-drop+t*.38,n=max(4,round(arms*(1-t*.25)));k.use(metal,()=>{k.pipe(Array.from({length:25},(_,i)=>[q*cos(i/24*2*PI),y,q*sin(i/24*2*PI)]),.014,5,{caps:false})});for(let i=0;i<n;i++){const a=i/n*2*PI;k.at({turn:a/rad},()=>{k.use(metal,()=>{k.pipe([[.03,y-.06,0],[q*.5,y-.16,0],[q*.95,y-.1,0],[q,y+.02,0]],.009,5,{round:.1});k.lathe(q,0,[[.01,y+.01],[.035,y+.04],[.03,y+.045]],8)});k.use('paint','#f4ecd6',()=>k.cyl(q,0,.011,y+.04,y+.152,6));candle?k.flame(q,y+.145,0,.085,{ink:ink.map(v=>v*4)}):k.ghost(()=>k.use('glow',ink.map(v=>v*4),()=>k.lathe(q,0,[[0,y+.15],[.012,y+.172],[0,y+.215]],6)))})}}
   k.lamp(0,-drop-.28,0,ink.map(v=>v*power*.5),{size:.3,reach});k.lamp(0,-drop+.55,0,ink.map(v=>v*power*.5),{size:.3,reach})
 }

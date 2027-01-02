@@ -103,7 +103,7 @@ export function createWalks(leave){
     const stage=import('./walks/stage.js')
     // The surfaces are painted while the workers light the rooms, each in a moment of its own, so that the page still answers.
     needed.then(async list=>{const {surface,dropSurfaces}=await stage;for(const [name,bare] of list){if(gone())return void(live||dropSurfaces());if(lit)return;surface(name,{fast,bare});await new Promise(r=>setTimeout(r))}})
-    const [T,{dress,surroundings,dropSurfaces},{heavens},{walkable},route,{place:built,about,ground}]=await Promise.all([import('three'),stage,import('./walks/sky.js'),import('./walkGround.js'),w.tour(),made.then(m=>{lit=true;return m}),grown])
+    const [T,{dress,surroundings,dropSurfaces,burning},{heavens},{walkable},route,{place:built,about,ground}]=await Promise.all([import('three'),stage,import('./walks/sky.js'),import('./walkGround.js'),w.tour(),made.then(m=>{lit=true;return m}),grown])
     free();if(gone())return
     tour=route.stops
     const renderer=outer?.renderer||new T.WebGLRenderer({antialias:!fast||devicePixelRatio<2,powerPreference:'high-performance'}),canvas=outer?make('canvas'):renderer.domElement,scene=new T.Scene(),camera=new T.PerspectiveCamera(70,1,.04,9e4)
@@ -114,18 +114,21 @@ export function createWalks(leave){
     const env=surroundings(renderer),dressed=dress(built,{fast}),sky=built.sky&&heavens(built.sky)
     scene.environment=env.texture;scene.background=new T.Color('#000');scene.add(dressed.group);if(sky)scene.add(sky.group)
     const street=outer&&dressed.rooms.get('street').group;if(street){outer.scene.add(street);street.traverse(o=>{if(o.material?.metalness===1){o.material.envMap=env.texture;o.material.envMapIntensity=.38}})}
-    let out=null,land=null,time=0
+    let out=null,land=null,time=0,calm=false
     // On a boat the sea can be chosen. Who walks there stays upright while she rolls; where less motion is asked for, only the sea moves.
     const boat=sky&&built.sky.sea?.hull,still_=matchMedia('(prefers-reduced-motion:reduce)').matches,lie={roll:0,pitch:0,heave:0},state={...seas[sea]}
+    const fires=still_?[]:[...dressed.rooms.values()].filter(r=>r.group.children.some(m=>m.userData.surface==='flame'))
     if(boat){boats=true;swell=()=>wake()}
     // Measured land outside the windows comes a little later than the rooms.
     if(about.land)import('./walks/land.js').then(m=>m.beyond(about.land,{...built.sky,fast})).then(l=>{if(gone())return l.dispose();land=l;scene.add(l.group);wake()},()=>{})
     size=()=>{const wide=view.clientWidth,high=view.clientHeight;if(!wide||!high)return;renderer.setPixelRatio(sharp);renderer.setSize(wide,high);camera.aspect=wide/high;camera.fov=wide<high?82:68;camera.updateProjectionMatrix();wake()}
-    const wake=()=>{still=0;frame||=requestAnimationFrame(paint)}
+    const wake=()=>{still=0;calm=false;frame||=requestAnimationFrame(paint)}
     function paint(now){
       frame=0;if(gone()||document.hidden)return
+      // While nothing but flames moves, about twenty pictures a second are enough.
+      if(calm&&now-was<45){frame=requestAnimationFrame(paint);return}
       const dt=was?(now-was)/1000:.016;was=now
-      time+=dt;const busy=walk.update(dt);if(boat&&!still_){const to=seas[sea],k=1-Math.exp(-dt*.7);for(const n of ['roll','pitch','wave'])state[n]+=(to[n]-state[n])*k;Object.assign(lie,rolling(state,time));camera.quaternion.copy(upright_.setFromEuler(upright.set(-lie.roll*.8,0,-lie.pitch*.8))).multiply(turned.setFromEuler(headed.set(walk.tip,walk.yaw,walk.roll,'YXZ')));camera.updateMatrix()}
+      time+=dt;if(!still_)burning.uTime.value=time;const busy=walk.update(dt);if(boat&&!still_){const to=seas[sea],k=1-Math.exp(-dt*.7);for(const n of ['roll','pitch','wave'])state[n]+=(to[n]-state[n])*k;Object.assign(lie,rolling(state,time));camera.quaternion.copy(upright_.setFromEuler(upright.set(-lie.roll*.8,0,-lie.pitch*.8))).multiply(turned.setFromEuler(headed.set(walk.tip,walk.yaw,walk.roll,'YXZ')));camera.updateMatrix()}
       seen=dressed.from(camera.position)
       // Sea and clouds move only where one can see them.
       const outside=sky&&(!seen||seen.open||built.zones.some(z=>z.open&&seen.sees?.includes(z.id)));if(land)land.group.visible=!!outside;if(sky){sky.group.visible=!!outside;if(boat)sky.water.visible=!!seen?.open;if(outside)sky.update(boat?time:now/1000,camera.position,boat&&seas[sea],lie)}
@@ -134,7 +137,8 @@ export function createWalks(leave){
       // A slow device gets a coarser picture.
       if(busy&&dt>.045&&dt<.5)slow++;else if(slow>0)slow-=.5
       if(slow>24&&sharp>.9){sharp=Math.max(.85,sharp*.78);slow=0;size()}
-      if(busy||outside||boat&&!still_||still++<3)frame||=requestAnimationFrame(paint);else was=0
+      const burns=fires.some(r=>r.group.visible);calm=burns&&!busy&&!outside&&!boat
+      if(busy||outside||boat&&!still_||burns||still++<3)frame||=requestAnimationFrame(paint);else was=0
     }
     const floor=walkable(ground,built.links),feet=stepSound(w.steps)
     walk=walkControl(canvas,camera,{ground:floor,start:built.start,eye:about.eye,pace:about.pace,stops:tour},{changed(s){if(s.stop>=0||s.walking)hint.hidden=true;label();wake()},step:fast=>{hint.hidden=true;feet.step(fast)},mouse:on=>{if(on)dock.close();label()},fade:k=>{shade.style.opacity=k},lean:way=>boat&&!still_?new T.Vector3(...way).applyQuaternion(upright_).toArray():way,wake})

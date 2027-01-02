@@ -92,7 +92,7 @@ function curia(k,next){
     k.use('coffers','#ffffff',()=>k.quad([-L,H,-W],[L,H,-W],[L,H,W],[-L,H,W],{cut:1}));k.use('gold','#c9a050',()=>{for(let x=-L;x<=L+.1;x+=L/3)k.box(x-.22,x+.22,H-.45,H,-W,W);for(const z of [-W,-W/3,W/3,W])k.box(-L,L,H-.45,H,z-.22,z+.22)})
     k.at({x:L-1.2,y:.6,z:0,turn:180,size:1.12},()=>victory(k))
     // The altar on which the senators burned incense before the sessions
-    k.at({x:L-4.6},()=>{k.use('marble',WHITE,()=>{k.box(-.5,.5,0,.16,-.6,.6);k.box(-.38,.38,.16,1.0,-.48,.48);k.box(-.48,.48,1,1.14,-.58,.58);for(const s of [-1,1])k.at({z:s*.5,y:1.17,turn:0},()=>k.pipe([[-.45,0,0],[.45,0,0]],.075,10))});k.use('copper','#a07a44',()=>k.lathe(0,0,[[.1,1.14],[.05,1.2],[.24,1.33],[.22,1.33],[.0,1.25]],16));k.ghost(()=>k.use('glow',[3,1.1,.2],()=>{for(let i=0;i<7;i++)k.ball(.1*cos(i*2.4),1.35+.02*(i%3),.1*sin(i*2.4),.045,6)}));k.lamp(0,1.75,0,[1.3,.7,.3],{size:.2,reach:6})})
+    k.at({x:L-4.6},()=>{k.use('marble',WHITE,()=>{k.box(-.5,.5,0,.16,-.6,.6);k.box(-.38,.38,.16,1.0,-.48,.48);k.box(-.48,.48,1,1.14,-.58,.58);for(const s of [-1,1])k.at({z:s*.5,y:1.17,turn:0},()=>k.pipe([[-.45,0,0],[.45,0,0]],.075,10))});k.use('copper','#a07a44',()=>k.lathe(0,0,[[.1,1.14],[.05,1.2],[.24,1.33],[.22,1.33],[.0,1.25]],16));k.ghost(()=>k.use('glow',[3,1.1,.2],()=>{for(let i=0;i<7;i++)k.ball(.1*cos(i*2.4),1.35+.02*(i%3),.1*sin(i*2.4),.045,6)}));k.fire(0,1.35,0,.13,.4,{n:6});k.lamp(0,1.75,0,[1.3,.7,.3],{size:.2,reach:6})})
     // Chairs of the consuls, benches, and a session
     const seat=(ink='#e8dcc0')=>{k.use('paint','#efe6d2',()=>{for(const z of [-.2,.2])for(const s of [-1,1])k.pipe([[s*.2,0,z],[0,.22,z],[-s*.2,.42,z]],.022,6,{round:.1})});k.use('leather',ink,()=>k.soft(-.24,.24,.41,.47,-.25,.25,.025))}
     for(const z of [-2.5,2.5])k.at({x:L-1.4,y:.6,z,turn:180},()=>{seat('#7a2230');roman(k,{sit:true,seed:z,beard:z>0,hair:'#5c4c3e'})})
@@ -257,7 +257,7 @@ function street(k,next,{carved:taken,land,forum,road,top,wall,houses}){
     k.at({z:-.95,turn:-90},()=>passerBy(k,next,{dress:'tunic'}))
   },a)
   // Bowls of fire on bronze feet before the temples
-  for(const [x,z] of [[-122,-30],[-119.5,-25.5]])stand(x,z,()=>{k.use('copper','#8f6a3c',()=>{for(let i=0;i<3;i++){const a=i/3*2*PI;k.pipe([[.34*cos(a),0,.34*sin(a)],[.2*cos(a),.6,.2*sin(a)],[.3*cos(a),1.05,.3*sin(a)]],.025,6,{round:.2})}k.lathe(0,0,[[.05,.9],[.36,1.05],[.4,1.12],[.36,1.12],[0,1.0]],20)});k.ghost(()=>k.use('glow',[2.4,.9,.2],()=>{for(let i=0;i<9;i++)k.ball(.2*cos(i*2.4),1.13+.03*(i%3),.2*sin(i*2.4),.07,6)}))})
+  for(const [x,z] of [[-122,-30],[-119.5,-25.5]])stand(x,z,()=>{k.use('copper','#8f6a3c',()=>{for(let i=0;i<3;i++){const a=i/3*2*PI;k.pipe([[.34*cos(a),0,.34*sin(a)],[.2*cos(a),.6,.2*sin(a)],[.3*cos(a),1.05,.3*sin(a)]],.025,6,{round:.2})}k.lathe(0,0,[[.05,.9],[.36,1.05],[.4,1.12],[.36,1.12],[0,1.0]],20)});k.ghost(()=>k.use('glow',[2.4,.9,.2],()=>{for(let i=0;i<9;i++)k.ball(.2*cos(i*2.4),1.13+.03*(i%3),.2*sin(i*2.4),.07,6)}));k.fire(0,1.13,0,.24,.62,{n:8})})
   const ground=(x,z)=>max(land(x,z),top(x,z))
   /** The wall met by a ray, if it is flat over the breadth w and the height h. */
   const flatWall=(x,z,dx,dz,w,h,far)=>{const y=ground(x,z)+.03,m=wall(x,y+1.4,z,dx,dz,far);if(!m)return null

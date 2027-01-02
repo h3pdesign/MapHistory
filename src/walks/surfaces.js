@@ -117,6 +117,41 @@ export function lit(material){
   material.customProgramCacheKey=()=>'lit'
   return material
 }
+/** The time of all flames, in seconds. */
+export const burning={uTime:{value:0}}
+/** Flames of kit.js: each turns towards the viewer, rises and flickers in its own time. Small ones stand nearly still, as those of candles do. */
+const flames=()=>new T.ShaderMaterial({uniforms:burning,vertexColors:true,transparent:true,depthWrite:false,side:T.DoubleSide,blending:T.CustomBlending,blendSrc:T.OneFactor,blendDst:T.OneMinusSrcAlphaFactor,
+  vertexShader:`#include <common>
+    #include <logdepthbuf_pars_vertex>
+    varying vec2 at;varying vec3 ink;varying float seed,tall;
+    void main(){
+      vec4 foot=modelMatrix*vec4(position,1.);vec3 to=cameraPosition-foot.xyz;vec2 flat_=normalize(to.xz+vec2(1e-5,0.));
+      // Seen from above, a flame leans back, so that it does not shrink to a line.
+      vec3 up=normalize(vec3(0.,1.,0.)-.6*max(0.,normalize(to).y)*vec3(flat_.x,0.,flat_.y));
+      at=vec2(sign(uv.x),uv.y>0.?1.:0.);ink=color;tall=abs(uv.x)*4.8;seed=fract(sin(dot(position,vec3(12.99,78.23,37.72)))*437.5)*40.;
+      vec4 mvPosition=viewMatrix*vec4(foot.xyz+vec3(flat_.y,0.,-flat_.x)*uv.x*1.5+up*uv.y*1.12,1.);gl_Position=projectionMatrix*mvPosition;
+      #include <logdepthbuf_vertex>
+    }`,
+  fragmentShader:`#include <common>
+    #include <logdepthbuf_pars_fragment>
+    uniform float uTime;varying vec2 at;varying vec3 ink;varying float seed,tall;
+    float luck(vec2 p){return fract(sin(dot(p,vec2(127.1,311.7)))*43758.5);}
+    float cloud(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(luck(i),luck(i+vec2(1.,0.)),f.x),mix(luck(i+vec2(0.,1.)),luck(i+1.),f.x),f.y);}
+    void main(){
+      #include <logdepthbuf_fragment>
+      // wild: 0 for a candle, 1 for a fire of a metre and more
+      float y=at.y*1.12,wild=smoothstep(.1,.5,tall),t=uTime*mix(1.1,1.7,wild)+seed;if(y>1.1)discard;
+      float lick=cloud(vec2(at.x*1.2+seed,y*mix(1.2,2.4,wild)-t*1.6))-.5,fine=cloud(vec2(at.x*3.+seed,y*5.-t*2.9))-.5;
+      float x=at.x*1.5+lick*y*mix(.5,2.1,wild)+fine*y*mix(.08,.8,wild),high=1.+.16*(cloud(vec2(t*1.3,seed))-.5)*(1.+2.*wild);y/=high;
+      float w=1.05*pow(clamp(y+.03,0.,1.),.42)*pow(clamp(1.-y,0.,1.),.85)*1.35,d=1.-abs(x)/max(w,.001),a=smoothstep(0.,mix(.55,.8,wild),d);
+      a*=1.-wild*smoothstep(.25,1.,y)*smoothstep(-.1,.35,fine+lick*.5);
+      float heat=smoothstep(.15,.95,d)*(1.-.45*y);
+      vec3 c=ink*mix(1.,.4,wild)*mix(vec3(.72,mix(.24,.13,wild),.05),vec3(1.,1.,mix(1.15,.8,wild)),heat*heat);
+      gl_FragColor=vec4(c,a);
+      #include <tonemapping_fragment>
+      #include <colorspace_fragment>
+      gl_FragColor.rgb*=a;gl_FragColor.a*=mix(.8,.97,wild);
+    }`})
 /** The material of a surface. fast leaves out the relief, for small devices. bare takes the light of the scene, not that of light.js. */
 export function surface(name,{fast=false,bare=false}={}){
   const key=name+fast+bare;if(pictures.has(key))return pictures.get(key)
@@ -124,6 +159,7 @@ export function surface(name,{fast=false,bare=false}={}){
   if(name==='glow')material=new T.MeshBasicMaterial({vertexColors:true,toneMapped:true})
   // Light that one sees in the dust of a large room.
   else if(name==='ray')material=new T.MeshBasicMaterial({vertexColors:true,transparent:true,blending:T.AdditiveBlending,depthWrite:false,side:T.DoubleSide})
+  else if(name==='flame')material=flames()
   else if(name==='glass'||name==='clear')material=new T.MeshStandardMaterial({vertexColors:true,transparent:true,opacity:name==='glass'?.34:.13,roughness:.06,metalness:0,depthWrite:false,side:T.DoubleSide,envMapIntensity:1.4})
   else{
     const [paint,size,strong,more={}]=kinds[name]||kinds.paint,f=paint(),map=texture(f.colour,T.SRGBColorSpace),roughnessMap=texture(f.rough)
@@ -131,7 +167,7 @@ export function surface(name,{fast=false,bare=false}={}){
     material=new T.MeshStandardMaterial({map,roughnessMap,roughness:1,vertexColors:true,...more})
     if(!fast&&strong){material.normalMap=texture(relief(f.height,strong*3));material.normalMap.repeat.setScalar(1/size);material.normalScale.set(1,1)}
   }
-  if(name!=='glow'&&name!=='ray'&&!bare)lit(material)
+  if(!['glow','ray','flame'].includes(name)&&!bare)lit(material)
   material.name=name;pictures.set(key,material);return material
 }
 export function dropSurfaces(){for(const m of pictures.values()){m.map?.dispose();m.normalMap?.dispose();m.roughnessMap?.dispose();m.dispose()}pictures.clear()}

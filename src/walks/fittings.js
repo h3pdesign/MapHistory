@@ -14,7 +14,9 @@ export function wheel(k,r,{spokes=4,ink='#a3281f',surface='worn',thick=r*.09,ste
   if(stem>0)k.use('iron',()=>k.cyl(0,0,Math.max(.008,r*.08),0,stem,8))
 }
 /** A round instrument, its face towards y. */
-export function gauge(k,r,{rim='brass',needle=40,ticks=10,red=0,deep=.05,ground='#efece0'}={}){
+export function gauge(k,r,{rim='brass',needle=40,ticks=10,red=0,deep=.05,ground='#efece0',back=.08}={}){
+  // The pipe behind that carries it
+  if(back)k.use('iron',()=>k.cyl(0,0,r*.22,-back,.01,7))
   k.use(rim,()=>k.lathe(0,0,[[r*1.02,0],[r*1.06,deep],[r*.94,deep+.006],[r*.9,deep-.006]],18))
   k.use('paint',ground,()=>k.lathe(0,0,[[r*.92,deep-.008],[0,deep-.008]],18))
   k.use('paint','#16181a',()=>{
@@ -24,8 +26,8 @@ export function gauge(k,r,{rim='brass',needle=40,ticks=10,red=0,deep=.05,ground=
   if(red)k.use('paint','#b3261c',()=>k.lathe(0,0,[[r*.9,deep-.0045],[r*.8,deep-.0045]],8,{from:-45,part:red}))
 }
 /** A lamp in a cage on a wall or ceiling, shining towards y. */
-export function cage(k,{r=.07,ink=[1,.78,.5],power=1,reach=6,light=true,body='#d8d6cb'}={}){
-  k.use('steel',body,()=>k.cyl(0,0,r*1.25,0,.03,14))
+export function cage(k,{r=.07,ink=[1,.78,.5],power=1,reach=6,light=true,body='#d8d6cb',back=.1}={}){
+  k.use('steel',body,()=>{k.cyl(0,0,r*1.25,0,.03,14);k.cyl(0,0,r*.25,-back,0,7)})
   k.ghost(()=>k.use('glow',ink.map(v=>v*3.4),()=>k.lathe(0,0,[[r*.85,.03],[r*.85,.07],[r*.6,.12],[0,.135]],12)))
   k.use('iron',()=>{for(let i=0;i<3;i++){const a=i/3*PI,p=(q,y)=>[cos(a)*q,y,sin(a)*q];k.pipe([p(r,.03),p(r,.085),p(r*.6,.145),p(-r*.6,.145),p(-r,.085),p(-r,.03)],.004,4,{caps:false})}})
   if(light)k.lamp(0,.17,0,ink.map(v=>v*power),{size:.09,reach})
