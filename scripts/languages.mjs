@@ -9,7 +9,7 @@ export const others=['fr','es','da']
 const folder=new URL('../src/languages/',import.meta.url)
 export const files=()=>readdirSync(folder).filter(file=>file.endsWith('.txt')).sort()
 /** The texts of one file: [English, French, Spanish, Danish]. # begins a remark, \\n stands for a new line. */
-export const rows=file=>readFileSync(new URL(file,folder),'utf8').split('\n').filter(line=>line&&!line.startsWith('#')).map(line=>line.split('|').map(text=>text.replaceAll('\\n','\n')))
+export const rows=file=>readFileSync(new URL(file,folder),'utf8').split(/\r?\n/).filter(line=>line&&!line.startsWith('#')).map(line=>line.split('|').map(text=>text.replaceAll('\\n','\n')))
 /** The long texts of one page or museum wait in pages/ until it opens: pages/lessons.txt for src/lessons.js and src/lessons/. */
 export const areas=()=>existsSync(new URL('pages/',folder))?readdirSync(new URL('pages/',folder),{recursive:true}).filter(file=>file.endsWith('.txt')).map(file=>file.slice(0,-4).replaceAll('\\','/')).sort():[]
 /** All texts of the given files: English → [French, Spanish, Danish]. A template such as `${n} castles` has the key "{} castles". */
