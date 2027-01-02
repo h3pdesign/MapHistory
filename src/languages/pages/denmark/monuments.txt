@@ -1,0 +1,20 @@
+# French, Spanish and Danish for public/denmark/monuments.json: English|French|Spanish|Danish.
+Barrows|Tumulus|Túmulos|Gravhøje
+Barrow|Tumulus|Túmulo|Gravhøj
+Dolmens and passage graves|Dolmens et tombes à couloir|Dólmenes y sepulcros de corredor|Dysser og jættestuer
+Dolmen or passage grave|Dolmen ou tombe à couloir|Dolmen o sepulcro de corredor|Dysse eller jættestue
+Standing stones and ship settings|Pierres dressées et bateaux de pierres|Menhires y barcos de piedra|Bautasten og skibssætninger
+Standing stone or ship setting|Pierre dressée ou bateau de pierres|Menhir o barco de piedra|Bautasten eller skibssætning
+Runestones|Pierres runiques|Piedras rúnicas|Runesten
+Runestone|Pierre runique|Piedra rúnica|Runesten
+Castle mounds and moats|Mottes et douves de châteaux|Motas y fosos de castillos|Voldsteder
+Castle mound or moat|Motte ou douve de château|Mota o foso de castillo|Voldsted
+Ancient strongholds|Forteresses anciennes|Fortalezas antiguas|Oldtidsborge
+Ancient stronghold|Forteresse ancienne|Fortaleza antigua|Oldtidsborg
+Earthworks|Levées de terre|Obras de tierra|Volde
+Earthwork|Levée de terre|Obra de tierra|Vold
+Church ruins and holy wells|Ruines d’églises et sources sacrées|Ruinas de iglesias y fuentes sagradas|Kirkeruiner og helligkilder
+Church ruin or holy well|Ruine d’église ou source sacrée|Ruina de iglesia o fuente sagrada|Kirkeruin eller helligkilde
+Monastery|Monastère|Monasterio|Kloster
+Manors and palaces|Manoirs et palais|Casas señoriales y palacios|Herregårde og slotte
+Manor or palace|Manoir ou palais|Casa señorial o palacio|Herregård eller slot

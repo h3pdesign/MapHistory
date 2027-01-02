@@ -1,0 +1,56 @@
+# French, Spanish and Danish for public/ww2/stages.json: English|French|Spanish|Danish.
+Western Front|Front de l’Ouest|Frente occidental|Vestfronten
+Eastern Front|Front de l’Est|Frente oriental|Østfronten
+Axis in Europe|Axe en Europe|Eje en Europa|Aksen i Europa
+Partisans of Yugoslavia and Albania|Partisans de Yougoslavie et d’Albanie|Partisanos de Yugoslavia y Albania|Partisaner i Jugoslavien og Albanien
+Japan takes Nanjing|Le Japon prend Nankin|Japón toma Nankín|Japan tager Nanjing
+Front in northern China|Front de Chine du Nord|Frente en el norte de China|Fronten i Nordkina
+Front on the Yangtze|Front du Yangtsé|Frente del Yangtsé|Fronten ved Yangtze
+Czechoslovakia|Tchécoslovaquie|Checoslovaquia|Tjekkoslovakiet
+Japan takes Wuhan, Germany the Sudetenland|Le Japon prend Wuhan, l’Allemagne les Sudètes|Japón toma Wuhan, Alemania los Sudetes|Japan tager Wuhan, Tyskland Sudeterlandet
+Front at Canton|Front de Canton|Frente de Cantón|Fronten ved Kanton
+On the eve of war|À la veille de la guerre|En vísperas de la guerra|Lige før krigen
+Bohemia and Moravia|Bohême-Moravie|Bohemia y Moravia|Bøhmen og Mähren
+Poland is divided|La Pologne est partagée|Polonia es repartida|Polen deles
+German–Soviet line|Ligne germano-soviétique|Línea germano-soviética|Den tysk-sovjetiske linje
+Germany holds western Europe|L’Allemagne tient l’Europe occidentale|Alemania domina Europa occidental|Tyskland holder Vesteuropa
+Demarcation line in France|Ligne de démarcation en France|Línea de demarcación en Francia|Demarkationslinjen i Frankrig
+The day before the attack on the Soviet Union|La veille de l’attaque contre l’Union soviétique|La víspera del ataque a la Unión Soviética|Dagen før angrebet på Sovjetunionen
+German–Soviet border|Frontière germano-soviétique|Frontera germano-soviética|Den tysk-sovjetiske grænse
+Front at Sollum|Front de Sollum|Frente de Sollum|Fronten ved Sollum
+The German advance stops before Moscow|L’avance allemande s’arrête devant Moscou|El avance alemán se detiene ante Moscú|Den tyske fremrykning standser foran Moskva
+Siege of Leningrad|Siège de Leningrad|Sitio de Leningrado|Leningrads belejring
+Siege of Sevastopol|Siège de Sébastopol|Sitio de Sebastopol|Sevastopols belejring
+Finnish front in Karelia|Front finlandais en Carélie|Frente finlandés en Carelia|Den finske front i Karelen
+Finnish front on the Svir|Front finlandais sur le Svir|Frente finlandés en el Svir|Den finske front ved Svir
+Front in Libya|Front de Libye|Frente de Libia|Fronten i Libyen
+Japan holds South-East Asia|Le Japon tient l’Asie du Sud-Est|Japón domina el Sudeste Asiático|Japan holder Sydøstasien
+Last days of Sevastopol|Derniers jours de Sébastopol|Últimos días de Sebastopol|Sevastopols sidste dage
+Front at El Alamein|Front d’El-Alamein|Frente de El Alamein|Fronten ved El Alamein
+Front in New Guinea|Front de Nouvelle-Guinée|Frente de Nueva Guinea|Fronten på Ny Guinea
+Front on the Salween|Front du Salouen|Frente del Saluén|Fronten ved Salween
+Greatest extent of the Axis|Plus grande extension de l’Axe|Máxima extensión del Eje|Aksens største udstrækning
+Front on the Kokoda Track|Front de la piste Kokoda|Frente de la senda de Kokoda|Fronten på Kokodastien
+Before the Battle of Kursk|Avant la bataille de Koursk|Antes de la batalla de Kursk|Før slaget ved Kursk
+Kuban bridgehead|Tête de pont du Kouban|Cabeza de puente del Kubán|Kubanbrohovedet
+Pocket of Oranienbaum|Poche d’Oranienbaum|Bolsa de Oranienbaum|Oranienbaumlommen
+Germany is driven back to the Dnieper|L’Allemagne est repoussée au Dniepr|Alemania es rechazada hasta el Dniéper|Tyskland trænges tilbage til Dnepr
+Gustav Line|Ligne Gustave|Línea Gustav|Gustavlinjen
+The Allies have landed in Normandy|Les Alliés ont débarqué en Normandie|Los Aliados han desembarcado en Normandía|De Allierede er gået i land i Normandiet
+Bridgehead in Normandy|Tête de pont de Normandie|Cabeza de puente en Normandía|Brohovedet i Normandiet
+Front in Italy|Front d’Italie|Frente de Italia|Fronten i Italien
+Front in northern Burma|Front de Birmanie du Nord|Frente en el norte de Birmania|Fronten i Nordburma
+France is free, the Red Army reaches the Vistula|La France est libre, l’Armée rouge atteint la Vistule|Francia es libre, el Ejército Rojo llega al Vístula|Frankrig er frit, Den Røde Hær når Wisła
+Gothic Line|Ligne gothique|Línea Gótica|Gotiske Linje
+Front in Burma|Front de Birmanie|Frente de Birmania|Fronten i Burma
+The day before the attack in the Ardennes|La veille de l’attaque des Ardennes|La víspera del ataque en las Ardenas|Dagen før angrebet i Ardennerne
+Courland pocket|Poche de Courlande|Bolsa de Curlandia|Kurlandslommen
+Front in southern China|Front de Chine du Sud|Frente en el sur de China|Fronten i Sydkina
+The Allies stand on the Oder and close to the Rhine|Les Alliés sont sur l’Oder et près du Rhin|Los Aliados están en el Óder y cerca del Rin|De Allierede står ved Oder og tæt ved Rhinen
+Germany surrenders|L’Allemagne capitule|Alemania se rinde|Tyskland kapitulerer
+Line where the Allies met|Ligne de jonction des Alliés|Línea donde se encontraron los Aliados|Linjen, hvor De Allierede mødtes
+Last front in Bohemia|Dernier front en Bohême|Último frente en Bohemia|Sidste front i Bøhmen
+The day before Japan gives up|La veille du renoncement du Japon|La víspera de la rendición de Japón|Dagen før Japan giver op
+Border of the Soviet zone|Limite de la zone soviétique|Límite de la zona soviética|Den sovjetiske zones grænse
+Soviet zone in Austria|Zone soviétique en Autriche|Zona soviética en Austria|Den sovjetiske zone i Østrig
+Soviet advance in Manchuria|Avance soviétique en Mandchourie|Avance soviético en Manchuria|Sovjetisk fremrykning i Manchuriet

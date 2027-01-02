@@ -1,0 +1,29 @@
+# French, Spanish and Danish for public/vietnam/stages.json: English|French|Spanish|Danish.
+Viet Minh, North Vietnam, Viet Cong, Pathet Lao, Khmer Rouge|Viêt-minh, Nord-Viêt Nam, Viêt-cong, Pathet Lao, Khmers rouges|Viet Minh, Vietnam del Norte, Viet Cong, Pathet Lao, Jemeres Rojos|Viet Minh, Nordvietnam, Viet Cong, Pathet Lao, Røde Khmerer
+South Vietnam, allied governments of Laos and Cambodia|Sud-Viêt Nam, gouvernements alliés du Laos et du Cambodge|Vietnam del Sur, gobiernos aliados de Laos y Camboya|Sydvietnam, allierede regeringer i Laos og Cambodja
+France returns, Ho Chi Minh governs the north|La France revient, Hô Chi Minh gouverne le Nord|Francia vuelve, Ho Chi Minh gobierna el norte|Frankrig vender tilbage, Ho Chi Minh styrer nord
+16th parallel: Chinese troops to the north, British to the south|16e parallèle : troupes chinoises au nord, britanniques au sud|Paralelo 16: tropas chinas al norte, británicas al sur|16. breddegrad: kinesiske tropper mod nord, britiske mod syd
+France holds the towns, the Viet Minh the mountains|La France tient les villes, le Viêt-minh les montagnes|Francia tiene las ciudades, el Viet Minh las montañas|Frankrig holder byerne, Viet Minh bjergene
+The French lose the border with China|Les Français perdent la frontière chinoise|Los franceses pierden la frontera con China|Franskmændene mister grænsen til Kina
+Paratroopers hold Dien Bien Phu|Des parachutistes tiennent Diên Biên Phu|Paracaidistas ocupan Dien Bien Phu|Faldskærmstropper holder Dien Bien Phu
+Ceasefire at Geneva|Cessez-le-feu de Genève|Alto el fuego en Ginebra|Våbenhvile i Genève
+Two states in Vietnam|Deux États au Viêt Nam|Dos Estados en Vietnam|To stater i Vietnam
+Demarcation line of 1954|Ligne de démarcation de 1954|Línea de demarcación de 1954|Demarkationslinjen fra 1954
+North Vietnam|Nord-Viêt Nam|Vietnam del Norte|Nordvietnam
+South Vietnam|Sud-Viêt Nam|Vietnam del Sur|Sydvietnam
+Ceasefire in Laos, rising in South Vietnam|Cessez-le-feu au Laos, soulèvement au Sud|Alto el fuego en Laos, levantamiento en Vietnam del Sur|Våbenhvile i Laos, oprør i Sydvietnam
+Ceasefire line in Laos|Ligne de cessez-le-feu au Laos|Línea de alto el fuego en Laos|Våbenhvilelinjen i Laos
+The Viet Cong hold much of the countryside|Le Viêt-cong tient une grande partie des campagnes|El Viet Cong domina gran parte del campo|Viet Cong holder meget af landet uden for byerne
+The Tet Offensive|L’offensive du Têt|La ofensiva del Tet|Tetoffensiven
+The war spreads through Cambodia|La guerre gagne le Cambodge|La guerra se extiende por Camboya|Krigen breder sig gennem Cambodja
+The Easter Offensive|L’offensive de Pâques|La ofensiva de Pascua|Påskeoffensiven
+Khmer Republic|République khmère|República Jemer|Khmerrepublikken
+Ceasefire of Paris|Cessez-le-feu de Paris|Alto el fuego de París|Våbenhvilen i Paris
+Phước Long falls|Phước Long tombe|Cae Phước Long|Phước Long falder
+The Highlands and Da Nang are lost|Les Hauts Plateaux et Da Nang sont perdus|Se pierden las Tierras Altas y Da Nang|Højlandet og Da Nang er tabt
+Limit of the North Vietnamese advance|Limite de l’avance nord-vietnamienne|Límite del avance norvietnamita|Grænsen for den nordvietnamesiske fremrykning
+Phnom Penh falls, Xuân Lộc holds out|Phnom Penh tombe, Xuân Lộc résiste|Cae Phnom Penh, Xuân Lộc resiste|Phnom Penh falder, Xuân Lộc holder stand
+Cambodia|Cambodge|Camboya|Cambodja
+Saigon falls|Saïgon tombe|Cae Saigón|Saigon falder
+Laos becomes a people’s republic|Le Laos devient une république populaire|Laos se vuelve república popular|Laos bliver folkerepublik
+Rough control, not front lines. After declassified maps for 1950, 1961, 1970 and 1972, other days are estimates.|Contrôle approximatif, non des lignes de front. D’après des cartes déclassifiées pour 1950, 1961, 1970 et 1972 ; les autres dates sont estimées.|Control aproximado, no líneas de frente. Según mapas desclasificados de 1950, 1961, 1970 y 1972; otros días son estimaciones.|Omtrentlig kontrol, ikke frontlinjer. Efter frigivne kort for 1950, 1961, 1970 og 1972; andre dage er skønnet.

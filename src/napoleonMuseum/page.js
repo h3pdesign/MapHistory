@@ -2,6 +2,7 @@ import {createElement,ArrowLeft,ArrowRight,ExternalLink,Frame,Map as MapIcon,Rot
 import {battles} from '../battles/index.js'
 import {still} from '../battleMuseum/page.js'
 import {button,make,of,t} from '../biology/parts.js'
+import {keyFacts} from '../museum.js'
 import {landModels,landPicture} from '../land/register.js'
 import {maps,pieces} from './halls.js'
 import {marshals} from './marshals.js'
@@ -66,8 +67,8 @@ export function piecePage(id,{visit,home,from}){
   }else{
     const [w,h,file,author,licence]=pictures[id],large=kind==='work',thing=make('span','nmFrame large',image(large?`./napoleon/museum/large/${id}.avif`:`./napoleon/museum/${id}.webp`,w,h,'eager'))
     thing.style.setProperty('--ratio',(w/h).toFixed(3));show.append(thing)
-    if(kind==='person')told.append(make('p','nmWhat',own.years,make('br'),of(own.role)))
-    else{const [high,wide]=own.size||[],de=t('','de');told.append(make('p','nmWhat',of(own.painter)+', '+ofYear(own.year),own.where&&[make('br'),of(own.where)],own.size&&[make('br'),t(`${size(high)} × ${size(wide)} m`,`${size(high,de)} × ${size(wide,de)} m`)]))}
+    if(kind==='person')told.append(keyFacts([t('Lived','Lebte'),own.years],[t('Who','Wer'),of(own.role)]))
+    else{const [high,wide]=own.size||[],de=t('','de');told.append(keyFacts([t('Painted by','Gemalt von'),of(own.painter)+', '+ofYear(own.year)],[t('Size','Größe'),own.size&&t(`${size(high)} × ${size(wide)} m`,`${size(high,de)} × ${size(wide,de)} m`)],[t('Today','Heute'),own.where&&of(own.where)]))}
     const from=Object.assign(make('a','',t('Wikimedia Commons','Wikimedia Commons'),createElement(ExternalLink)),{href:'https://commons.wikimedia.org/wiki/File:'+encodeURIComponent(file.replaceAll(' ','_')),target:'_blank',rel:'noopener'})
     if(rated)told.append(sum=line())
     told.append(make('p','',of(own.text)),make('div','nmLinks',...links),make('p','nmSource',t('Picture: ','Bild: '),author?author+', ':'',licence==='Public domain'?t('public domain','gemeinfrei'):licence,', ',from))

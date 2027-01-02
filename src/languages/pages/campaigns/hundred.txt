@@ -6,17 +6,17 @@ Free Companies|Grandes Compagnies|Compañías Blancas|De Frie Kompagnier
 1337–40 Flanders and Sluys|1337–40 Flandre et L’Écluse|1337–40 Flandes y La Esclusa|1337–40 Flandern og Sluis
 Raid on Cadzand|Raid sur Cadzand|Incursión en Cadzand|Angreb på Cadzand
 Raid on Southampton|Raid sur Southampton|Incursión en Southampton|Angreb på Southampton
-Edward III to the Thiérache|Édouard III vers la Thiérache|Eduardo III a la Thiérache|Edward III til Thiérache
-Philip VI|Philippe VI|Felipe VI|Filip VI
-Edward III to Sluys|Édouard III vers L’Écluse|Eduardo III a La Esclusa|Edward III til Sluis
+Edward III to the Thiérache|Édouard III vers la Thiérache|Eduardo III a la Thiérache|Edward 3. til Thiérache
+Philip VI|Philippe VI|Felipe VI|Filip 6.
+Edward III to Sluys|Édouard III vers L’Écluse|Eduardo III a La Esclusa|Edward 3. til Sluis
 Siege of Tournai|Siège de Tournai|Asedio de Tournai|Belejring af Tournai
-Philip VI to Bouvines|Philippe VI vers Bouvines|Felipe VI a Bouvines|Filip VI til Bouvines
+Philip VI to Bouvines|Philippe VI vers Bouvines|Felipe VI a Bouvines|Filip 6. til Bouvines
 1341–64 War for Brittany|1341–64 Guerre de Bretagne|1341–64 Guerra por Bretaña|1341–64 Krig om Bretagne
 John of Normandy to Nantes|Jean de Normandie vers Nantes|Juan de Normandía a Nantes|Johan af Normandiet til Nantes
 Charles of Blois|Charles de Blois|Carlos de Blois|Karl af Blois
 Walter Mauny relieves Hennebont|Gautier de Mauny secourt Hennebont|Walter Mauny socorre Hennebont|Walter Mauny undsætter Hennebont
-Edward III to Brest|Édouard III vers Brest|Eduardo III a Brest|Edward III til Brest
-Edward III to Vannes|Édouard III vers Vannes|Eduardo III a Vannes|Edward III til Vannes
+Edward III to Brest|Édouard III vers Brest|Eduardo III a Brest|Edward 3. til Brest
+Edward III to Vannes|Édouard III vers Vannes|Eduardo III a Vannes|Edward 3. til Vannes
 Charles of Blois to La Roche-Derrien|Charles de Blois vers La Roche-Derrien|Carlos de Blois a La Roche-Derrien|Karl af Blois til La Roche-Derrien
 Guy de Nesle to Mauron|Guy de Nesle vers Mauron|Guy de Nesle a Mauron|Guy de Nesle til Mauron
 Walter Bentley to Mauron|Walter Bentley vers Mauron|Walter Bentley a Mauron|Walter Bentley til Mauron
@@ -27,23 +27,23 @@ Bergerac and Auberoche|Bergerac et Auberoche|Bergerac y Auberoche|Bergerac og Au
 John of Normandy before Aiguillon|Jean de Normandie devant Aiguillon|Juan de Normandía ante Aiguillon|Johan af Normandiet foran Aiguillon
 Ride to Poitiers|Chevauchée vers Poitiers|Cabalgada a Poitiers|Ridt til Poitiers
 1346 Crécy and Calais|1346 Crécy et Calais|1346 Crécy y Calais|1346 Crécy og Calais
-Edward III lands in Normandy|Édouard III débarque en Normandie|Eduardo III desembarca en Normandía|Edward III går i land i Normandiet
-Edward III through Normandy|Édouard III à travers la Normandie|Eduardo III por Normandía|Edward III gennem Normandiet
+Edward III lands in Normandy|Édouard III débarque en Normandie|Eduardo III desembarca en Normandía|Edward 3. går i land i Normandiet
+Edward III through Normandy|Édouard III à travers la Normandie|Eduardo III por Normandía|Edward 3. gennem Normandiet
 March to Calais|Marche vers Calais|Marcha a Calais|March til Calais
 Failed relief of Calais|Secours manqué à Calais|Socorro fallido de Calais|Mislykket undsætning af Calais
-David II to Durham|David II vers Durham|David II a Durham|David II til Durham
+David II to Durham|David II vers Durham|David II a Durham|David 2. til Durham
 1355–56 The Black Prince and Poitiers|1355–56 Le Prince Noir et Poitiers|1355–56 El Príncipe Negro y Poitiers|1355–56 Den Sorte Prins og Poitiers
 Black Prince to Narbonne|Le Prince Noir vers Narbonne|El Príncipe Negro a Narbona|Den Sorte Prins til Narbonne
 Return to Bordeaux|Retour à Bordeaux|Regreso a Burdeos|Tilbage til Bordeaux
 Black Prince to the Loire|Le Prince Noir vers la Loire|El Príncipe Negro al Loira|Den Sorte Prins til Loire
 Back towards Poitiers|Retour vers Poitiers|De vuelta hacia Poitiers|Tilbage mod Poitiers
-John II|Jean II|Juan II|Johan II
+John II|Jean II|Juan II|Johan 2.
 Lancaster in Normandy|Lancastre en Normandie|Lancaster en Normandía|Lancaster i Normandiet
 March with the captive king|Marche avec le roi captif|Marcha con el rey cautivo|March med den fangne konge
-John II to England|Jean II vers l’Angleterre|Juan II a Inglaterra|Johan II til England
+John II to England|Jean II vers l’Angleterre|Juan II a Inglaterra|Johan 2. til England
 1359–60 Reims and Brétigny|1359–60 Reims et Brétigny|1359–60 Reims y Brétigny|1359–60 Reims og Brétigny
-Edward III to Reims|Édouard III vers Reims|Eduardo III a Reims|Edward III til Reims
-Edward III to Paris|Édouard III vers Paris|Eduardo III a París|Edward III til Paris
+Edward III to Reims|Édouard III vers Reims|Eduardo III a Reims|Edward 3. til Reims
+Edward III to Paris|Édouard III vers Paris|Eduardo III a París|Edward 3. til Paris
 Peace and departure|Paix et départ|Paz y partida|Fred og afrejse
 Raid on Winchelsea|Raid sur Winchelsea|Incursión en Winchelsea|Angreb på Winchelsea
 1361–69 Free Companies and Spain|1361–69 Grandes Compagnies et Espagne|1361–69 Compañías Blancas y España|1361–69 De Frie Kompagnier og Spanien
@@ -65,27 +65,27 @@ John of Gaunt across France|Jean de Gand à travers la France|Juan de Gante por 
 Jean de Vienne on the English coast|Jean de Vienne sur la côte anglaise|Jean de Vienne en la costa inglesa|Jean de Vienne ved Englands kyst
 Buckingham to Brittany|Buckingham vers la Bretagne|Buckingham a Bretaña|Buckingham til Bretagne
 1382–88 Flanders and invasion plans|1382–88 Flandre et projets d’invasion|1382–88 Flandes y planes de invasión|1382–88 Flandern og invasionsplaner
-Charles VI to Roosebeke|Charles VI vers Roosebeke|Carlos VI a Roosebeke|Karl VI til Roosebeke
+Charles VI to Roosebeke|Charles VI vers Roosebeke|Carlos VI a Roosebeke|Karl 6. til Roosebeke
 Bishop Despenser's crusade|Croisade de l’évêque Despenser|Cruzada del obispo Despenser|Biskop Despensers korstog
 Jean de Vienne to Scotland|Jean de Vienne vers l’Écosse|Jean de Vienne a Escocia|Jean de Vienne til Skotland
 French and Scots into England|Français et Écossais en Angleterre|Franceses y escoceses a Inglaterra|Franskmænd og skotter ind i England
-Richard II to Edinburgh|Richard II vers Édimbourg|Ricardo II a Edimburgo|Richard II til Edinburgh
+Richard II to Edinburgh|Richard II vers Édimbourg|Ricardo II a Edimburgo|Richard 2. til Edinburgh
 John of Gaunt to Castile|Jean de Gand vers la Castille|Juan de Gante a Castilla|Johan af Gent til Kastilien
 1415 Harfleur and Agincourt|1415 Harfleur et Azincourt|1415 Harfleur y Azincourt|1415 Harfleur og Agincourt
-Henry V to Harfleur|Henri V vers Harfleur|Enrique V a Harfleur|Henrik V til Harfleur
+Henry V to Harfleur|Henri V vers Harfleur|Enrique V a Harfleur|Henrik 5. til Harfleur
 March to Agincourt|Marche vers Azincourt|Marcha a Azincourt|March til Agincourt
 French army|Armée française|Ejército francés|Fransk hær
 To Calais|Vers Calais|A Calais|Til Calais
 1417–22 Conquest of Normandy|1417–22 Conquête de la Normandie|1417–22 Conquista de Normandía|1417–22 Erobring af Normandiet
-Henry V to Rouen|Henri V vers Rouen|Enrique V a Ruan|Henrik V til Rouen
+Henry V to Rouen|Henri V vers Rouen|Enrique V a Ruan|Henrik 5. til Rouen
 To Pontoise|Vers Pontoise|A Pontoise|Til Pontoise
 Burgundians into Paris|Les Bourguignons dans Paris|Los borgoñones a París|Burgunderne ind i Paris
 Troyes to Paris|De Troyes à Paris|De Troyes a París|Troyes til Paris
 Clarence to Baugé|Clarence vers Baugé|Clarence a Baugé|Clarence til Baugé
 Scots and French to Baugé|Écossais et Français vers Baugé|Escoceses y franceses a Baugé|Skotter og franskmænd til Baugé
 Salisbury's retreat|Retraite de Salisbury|Retirada de Salisbury|Salisburys tilbagetog
-Henry V to Meaux|Henri V vers Meaux|Enrique V a Meaux|Henrik V til Meaux
-Death of Henry V|Mort d’Henri V|Muerte de Enrique V|Henrik V’s død
+Henry V to Meaux|Henri V vers Meaux|Enrique V a Meaux|Henrik 5. til Meaux
+Death of Henry V|Mort d’Henri V|Muerte de Enrique V|Henrik 5.s død
 1423–29 Bedford to Orléans|1423–29 Bedford vers Orléans|1423–29 Bedford hacia Orleans|1423–29 Bedford til Orléans
 Salisbury to Cravant|Salisbury vers Cravant|Salisbury a Cravant|Salisbury til Cravant
 Stewart of Darnley to Cravant|Stewart de Darnley vers Cravant|Stewart de Darnley a Cravant|Stewart af Darnley til Cravant
@@ -112,9 +112,9 @@ Joan as a prisoner|Jeanne prisonnière|Juana prisionera|Jeanne som fange
 La Hire to Gerberoy|La Hire vers Gerberoy|La Hire a Gerberoy|La Hire til Gerberoy
 Richemont into Paris|Richemont entre dans Paris|Richemont entra en París|Richemont ind i Paris
 Philip the Good before Calais|Philippe le Bon devant Calais|Felipe el Bueno ante Calais|Filip den Gode foran Calais
-Charles VII into Paris|Charles VII entre dans Paris|Carlos VII entra en París|Karl VII ind i Paris
-Charles VII to Pontoise|Charles VII vers Pontoise|Carlos VII a Pontoise|Karl VII til Pontoise
-Charles VII in the south-west|Charles VII dans le Sud-Ouest|Carlos VII en el suroeste|Karl VII i sydvest
+Charles VII into Paris|Charles VII entre dans Paris|Carlos VII entra en París|Karl 7. ind i Paris
+Charles VII to Pontoise|Charles VII vers Pontoise|Carlos VII a Pontoise|Karl 7. til Pontoise
+Charles VII in the south-west|Charles VII dans le Sud-Ouest|Carlos VII en el suroeste|Karl 7. i sydvest
 The dauphin relieves Dieppe|Le dauphin délivre Dieppe|El delfín socorre Dieppe|Dauphinen undsætter Dieppe
 1449–50 Normandy regained|1449–50 La Normandie reconquise|1449–50 Normandía recuperada|1449–50 Normandiet genvundet
 Surienne takes Fougères|Surienne prend Fougères|Surienne toma Fougères|Surienne indtager Fougères
@@ -135,20 +135,20 @@ Return to Loire|Retour vers la Loire|De vuelta al Loira|Tilbage til Loire
 Despenser’s crusade|Croisade de Despenser|Cruzada de Despenser|Despensers korstog
 Black Prince|Prince Noir|Príncipe Negro|Den Sorte Prins
 Castilian fleet|Flotte castillane|Flota castellana|Kastiliansk flåde
-Charles VI|Charles VI|Carlos VI|Karl VI
-Charles VII|Charles VII|Carlos VII|Karl VII
-Henry V’s cortège|Cortège d’Henri V|Cortejo de Enrique V|Henrik V’s ligtog
-Edward III|Édouard III|Eduardo III|Edward III
+Charles VI|Charles VI|Carlos VI|Karl 6.
+Charles VII|Charles VII|Carlos VII|Karl 7.
+Henry V’s cortège|Cortège d’Henri V|Cortejo de Enrique V|Henrik 5.s ligtog
+Edward III|Édouard III|Eduardo III|Edward 3.
 Failed relief|Secours manqué|Socorro fallido|Mislykket undsætning
 French and Scots|Français et Écossais|Franceses y escoceses|Franskmænd og skotter
-Henry V|Henri V|Enrique V|Henrik V
+Henry V|Henri V|Enrique V|Henrik 5.
 Joan a prisoner|Jeanne prisonnière|Juana prisionera|Jeanne som fange
 Joan of Arc|Jeanne d’Arc|Juana de Arco|Jeanne d’Arc
 John of Gaunt|Jean de Gand|Juan de Gante|John af Gaunt
 John of Normandy|Jean de Normandie|Juan de Normandía|Johan af Normandiet
 Captive king|Le roi captif|Rey cautivo|Den fangne konge
 Philip the Good|Philippe le Bon|Felipe el Bueno|Filip den Gode
-Richard II|Richard II|Ricardo II|Richard II
+Richard II|Richard II|Ricardo II|Richard 2.
 Scots and French|Écossais et Français|Escoceses y franceses|Skotter og franskmænd
 Stewart of Darnley|Stewart de Darnley|Stewart de Darnley|Stewart af Darnley
 Dauphin Louis|Dauphin Louis|Delfín Luis|Dauphin Ludvig

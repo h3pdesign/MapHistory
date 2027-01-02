@@ -1,0 +1,30 @@
+Western Regions|Régions de l’Ouest|Regiones Occidentales|De vestlige egne
+Han Empire|Empire Han|Imperio Han|Hanriget
+South Sea|Mer du Sud|Mar del Sur|Sydhavet
+East Sea|Mer de l’Est|Mar del Este|Østhavet
+Qinghai Lake|Lac Qinghai|Lago Qinghai|Qinghaisøen
+Hexi Corridor|Corridor du Hexi|Corredor de Hexi|Hexikorridoren
+Sichuan Basin|Bassin du Sichuan|Cuenca de Sichuan|Sichuanbækkenet
+Wei River|Rivière Wei|Río Wei|Weifloden
+Yangtze|Yangtze|Yangtsé|Yangtze
+Yellow River|Fleuve Jaune|Río Amarillo|Den Gule Flod
+Han River|Rivière Han|Río Han|Hanfloden
+Taihang Mountains|Monts Taihang|Montañas Taihang|Taihangbjergene
+Central Plain|Plaine centrale|Llanura Central|Den centrale slette
+Huai River|Huai|Río Huai|Huaifloden
+Bohai Sea|Mer de Bohai|Mar de Bohai|Bohaihavet
+Tarim River|Tarim|Río Tarim|Tarimfloden
+Lop Nur|Lob Nor|Lop Nur|Lop Nur
+Qilian Mountains|Monts Qilian|Montañas Qilian|Qilianbjergene
+Lake Dian|Lac Dian|Lago Dian|Diansøen
+Helan Mountains|Monts Helan|Montañas Helan|Helanbjergene
+Yin Mountains|Monts Yin|Montañas Yin|Yinbjergene
+West River|Xi Jiang (rivière de l’Ouest)|Río del Oeste|Vestfloden
+Xiang River|Rivière Xiang|Río Xiang|Xiangfloden
+Dongting Lake|Lac Dongting|Lago Dongting|Dongtingsøen
+Former course of the Yellow River|Ancien cours du fleuve Jaune|Antiguo curso del río Amarillo|Den Gule Flods tidligere løb
+Wuyi Mountains|Monts Wuyi|Montañas Wuyi|Wuyibjergene
+Lake Tai|Lac Tai|Lago Tai|Taisøen
+Liao River|Liao|Río Liao|Liaofloden
+Weiyang Palace|Palais Weiyang|Palacio Weiyang|Weiyangpaladset
+Changle Palace|Palais Changle|Palacio Changle|Changlepaladset

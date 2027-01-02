@@ -1,7 +1,7 @@
 import {begin,course,free,read,slim,strength,tappable,town,vectors,write} from './vectorMap.js'
 import {overlaps} from './campaignMap.js'
 import {groundTrack} from './moon/track.js'
-import {language} from './i18n.js'
+import {language,pageTexts} from './i18n.js'
 import {openLink} from './links.js'
 
 // Launch sites, the ground below the first satellites and the Mercury flights, and the places where crews and capsules
@@ -10,6 +10,8 @@ const paper='#fffdf6',serif='Georgia,"Times New Roman",serif'
 const tones={satellite:'#6a4aa0',vostok:'#a8322d',mercury:'#0d6a80',moon:'#4a5663',pad:'#a34a10'}
 const toneOf=m=>tones[m.g]||tones.moon
 const t=(en,de)=>language==='de'?de:en
+// A text put together in the language of the page, where a pair of English and German is expected.
+const both=text=>[text,text]
 const periods=[
   [1957,1960,'First satellites','Erste Satelliten'],[1961,1963,'Vostok 1 and Mercury','Wostok 1 und Mercury'],
   [1964,1976,'Race to the Moon','Wettlauf zum Mond'],[2013,2026,'Back to the Moon','Zurück zum Mond']
@@ -23,22 +25,22 @@ const split=line=>Array.from({length:Math.max(1,Math.ceil((line.length-1)/15))},
 export function moonMap(draw){
   const at=[0,0,0]
   let pads,flights,landings,loading,chosen=null
-  const load=()=>loading??=read('moon/missions').then(data=>{
+  const load=()=>loading??=Promise.all([read('moon/missions'),pageTexts('moon')]).then(([data])=>{
     const events=list=>list.map(m=>m.n[0]).join(', ')
     pads=Object.entries(data.pads).map(([id,p])=>{
       const own=data.missions.filter(m=>m.pad===id),[from,to]=p.y.split('-'),last=to==='today'?9999:+to,[lon,lat]=p.at
       const started=n=>own.map(m=>m.n[n]+' ('+m.a.slice(0,4)+')').join(', ')
       return {id,names:p.n,rank:Number(!chief.has(id)),years:[+from,last],spot:course([p.at]),
-        place:{names:p.n,points:p.at,rank:Number(!chief.has(id)),record:[lon,lat,p.n[0],[['f',+from,9,0,''],...(last<9999?[['x',last,9,0,'']]:[])],['',0,0,''],['Launch site','Startplatz'],
-          [p.p[0]+' Flights shown here: '+started(0)+'.',p.p[1]+' Hier gezeigte Flüge: '+started(1)+'.',['NASA','https://www.nasa.gov/']],[]]}}
+        place:{names:p.n,points:p.at,rank:Number(!chief.has(id)),get record(){return [lon,lat,p.n[0],[['f',+from,9,0,''],...(last<9999?[['x',last,9,0,'']]:[])],['',0,0,''],['Launch site','Startplatz'],
+          [...both(t(p.p[0],p.p[1])+' '+t(`Flights shown here: ${started(0)}.`,`Hier gezeigte Flüge: ${started(1)}.`)),['NASA','https://www.nasa.gov/']],[]]}}}
     })
     flights=data.missions.filter(m=>m.orbit).map(m=>{
       const pieces=groundTrack(m,data.pads[m.pad].at),year=+m.a.slice(0,4),turns=m.orbit[3]
       return {m,years:[year,year],tracks:pieces.map(split),about:{names:m.n,years:[year,year],colour:toneOf(m),people:m.crew?.join(', '),
-        text:turns?[`${m.t[0]}. Ground below ${pieces.length>1?'the first turns':'the flight'}, calculated from height and tilt of the orbit`,`${m.t[1]}. Boden unter ${pieces.length>1?'den ersten Umläufen':'dem Flug'}, berechnet aus Höhe und Neigung der Bahn`]:m.t}}
+        get text(){return turns?both(t(m.t[0],m.t[1])+'. '+(pieces.length>1?t('Ground below the first turns, calculated from height and tilt of the orbit','Boden unter den ersten Umläufen, berechnet aus Höhe und Neigung der Bahn'):t('Ground below the flight, calculated from height and tilt of the orbit','Boden unter dem Flug, berechnet aus Höhe und Neigung der Bahn'))):m.t}}}
     })
     landings=data.missions.filter(m=>m.down).map(m=>({m,years:[+m.z.slice(0,4),+m.z.slice(0,4)],spot:course([m.down]),
-      about:{names:[m.n[0]+': back on the Earth',m.n[1]+': zurück auf der Erde'],years:[+m.z.slice(0,4),+m.z.slice(0,4)],colour:toneOf(m),people:m.crew?.join(', '),text:m.t}}))
+      about:{get names(){return both(t(m.n[0],m.n[1])+': '+t('back on the Earth','zurück auf der Erde'))},years:[+m.z.slice(0,4),+m.z.slice(0,4)],colour:toneOf(m),people:m.crew?.join(', '),text:m.t}}))
   }).catch(error=>{loading=null;throw error})
   const shown=(item,years)=>chosen?item.m===chosen:!years||overlaps(item.years,years)
   function base(ctx,view){

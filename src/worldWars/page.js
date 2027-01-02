@@ -3,6 +3,7 @@ import {battles} from '../battles/index.js'
 import {still} from '../battleMuseum/page.js'
 import {planeModels} from '../airRegister.js'
 import {button,make,of,t} from '../biology/parts.js'
+import {keyFacts} from '../museum.js'
 import {landModels,landPicture} from '../land/register.js'
 import {pieces} from './halls.js'
 import pictures from './pictures.json'
@@ -36,7 +37,7 @@ export function piecePage(id,{visit,home}){
   picture.firstChild.alt=of(own.name)
   const el=make('article','wwPiece',make('div','wwShow',picture),make('div','wwTold',
     make('div','wwWays',button('wwHome',home,make('i','',String(hall.number)),of(hall.title)),make('span','spacer'),step(hall.hang[at-1],ArrowLeft),step(hall.hang[at+1],ArrowRight)),
-    make('h2','',of(own.name)),make('p','wwWhat',yearOf(own.year)),make('p','',of(own.text)),
+    make('h2','',of(own.name)),author?keyFacts([t('When','Wann'),yearOf(own.year)],[t('Picture by','Bild von'),author]):make('p','wwWhat',yearOf(own.year)),make('p','',of(own.text)),
     own.event&&Object.assign(make('a','wwLink',createElement(MapIcon),t('On the map','Auf der Karte')),{href:'#history?event='+encodeURIComponent(own.event)}),
     make('p','wwSource',t('Picture: ','Bild: '),author?author+', ':'',licenceOf(licence),', ',from)))
   el.style.setProperty('--wall',hall.wall)

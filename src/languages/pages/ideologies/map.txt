@@ -1,0 +1,202 @@
+Chad|Tchad|Chad|Tchad
+Yemen|Yémen|Yemen|Yemen
+End of the Soviet Union|Fin de l’Union soviétique|Fin de la Unión Soviética|Sovjetunionens ende
+Soviet zone|Zone soviétique|Zona soviética|Sovjetisk zone
+Azerbaijan|Azerbaïdjan|Azerbaiyán|Aserbajdsjan
+Trucial States|États de la Trêve|Estados de la Tregua|Trucialstaterne
+Palestine|Palestine|Palestina|Palæstina
+South Yemen|Yémen du Sud|Yemen del Sur|Sydyemen
+North Yemen|Yémen du Nord|Yemen del Norte|Nordyemen
+United Arab Emirates|Émirats arabes unis|Emiratos Árabes Unidos|De Forenede Arabiske Emirater
+Kazakhstan|Kazakhstan|Kazajistán|Kasakhstan
+Uzbekistan|Ouzbékistan|Uzbekistán|Usbekistan
+Tajikistan|Tadjikistan|Tayikistán|Tadsjikistan
+Moldova|Moldavie|Moldavia|Moldova
+Kyrgyzstan|Kirghizistan|Kirguistán|Kirgisistan
+Mongolia|Mongolie|Mongolia|Mongoliet
+Transjordan|Transjordanie|Transjordania|Transjordanien
+Revolution in Russia|Révolution en Russie|Revolución en Rusia|Revolution i Rusland
+Civil war|Guerre civile|Guerra civil|Borgerkrig
+The Soviet Union is founded|Fondation de l’Union soviétique|Se funda la Unión Soviética|Sovjetunionen grundlægges
+Mussolini’s dictatorship|La dictature de Mussolini|La dictadura de Mussolini|Mussolinis diktatur
+Hitler comes to power|Hitler arrive au pouvoir|Hitler llega al poder|Hitler kommer til magten
+Austria and the Sudetenland|L’Autriche et les Sudètes|Austria y los Sudetes|Østrig og Sudeterlandet
+War of annihilation in the east|Guerre d’anéantissement à l’Est|Guerra de aniquilación en el este|Udslettelseskrig i øst
+Germany is driven back|L’Allemagne est repoussée|Alemania es rechazada|Tyskland drives tilbage
+End of National Socialism|Fin du national-socialisme|Fin del nacionalsocialismo|Nationalsocialismens ende
+The Wall and new allies|Le Mur et de nouveaux alliés|El Muro y nuevos aliados|Muren og nye allierede
+Greatest extent of communist rule|Extension maximale du pouvoir communiste|Máxima extensión del poder comunista|Kommuniststyrets største udbredelse
+The peaceful revolutions|Les révolutions pacifiques|Las revoluciones pacíficas|De fredelige revolutioner
+Colony or under foreign rule|Colonie ou sous domination étrangère|Colonia o bajo dominio extranjero|Koloni eller under fremmed styre
+National Socialist Germany|Allemagne national-socialiste|Alemania nacionalsocialista|Det nationalsocialistiske Tyskland
+Occupied by Germany and its allies|Occupé par l’Allemagne et ses alliés|Ocupado por Alemania y sus aliados|Besat af Tyskland og dets allierede
+Fascist Italy, and states on Germany’s side in the war|Italie fasciste et États aux côtés de l’Allemagne pendant la guerre|Italia fascista y Estados del lado de Alemania en la guerra|Det fascistiske Italien og stater på Tysklands side i krigen
+Communist or Marxist-Leninist one-party state|État à parti unique, communiste ou marxiste-léniniste|Estado comunista o marxista-leninista de partido único|Kommunistisk eller marxistisk-leninistisk etpartistat
+Under Soviet occupation or control|Sous occupation ou contrôle soviétique|Bajo ocupación o control soviético|Under sovjetisk besættelse eller kontrol
+Other dictatorship (Europe only)|Autre dictature (Europe seulement)|Otra dictadura (solo Europa)|Andet diktatur (kun Europa)
+Held by opponents of the Bolsheviks, 1918–1919|Tenu par des adversaires des bolcheviks, 1918-1919|En manos de adversarios de los bolcheviques, 1918-1919|Holdt af bolsjevikkernes modstandere, 1918–1919
+Other states|Autres États|Otros Estados|Andre stater
+Spanish Sahara|Sahara espagnol|Sahara Español|Spansk Sahara
+The Gambia|Gambie|Gambia|The Gambia
+French Sudan|Soudan français|Sudán Francés|Fransk Sudan
+Ivory Coast|Côte d’Ivoire|Costa de Marfil|Elfenbenskysten
+Upper Volta|Haute-Volta|Alto Volta|Øvre Volta
+Gold Coast|Côte-de-l’Or|Costa de Oro|Guldkysten
+Gabon|Gabon|Gabón|Gabon
+Central African Republic|République centrafricaine|República Centroafricana|Den Centralafrikanske Republik
+Equatorial Guinea|Guinée équatoriale|Guinea Ecuatorial|Ækvatorialguinea
+São Tomé and Príncipe|Sao Tomé-et-Principe|Santo Tomé y Príncipe|São Tomé og Príncipe
+Belgian Congo|Congo belge|Congo Belga|Belgisk Congo
+Kenya|Kenya|Kenia|Kenya
+Tanganyika|Tanganyika|Tanganica|Tanganyika
+Tanzania|Tanzanie|Tanzania|Tanzania
+Madagascar|Madagascar|Madagascar|Madagaskar
+Comoros|Comores|Comoras|Comorerne
+Seychelles|Seychelles|Seychelles|Seychellerne
+Nyasaland|Nyassaland|Nyasalandia|Nyasaland
+Northern Rhodesia|Rhodésie du Nord|Rodesia del Norte|Nordrhodesia
+Zambia|Zambie|Zambia|Zambia
+Southern Rhodesia|Rhodésie du Sud|Rodesia del Sur|Sydrhodesia
+Bechuanaland|Bechuanaland|Bechuanalandia|Bechuanaland
+South Africa|Afrique du Sud|Sudáfrica|Sydafrika
+Swaziland|Swaziland|Suazilandia|Swaziland
+Western occupation zones|Zones d’occupation occidentales|Zonas de ocupación occidentales|Vestlige besættelseszoner
+Saar|Sarre|Sarre|Saar
+American zone|Zone américaine|Zona estadounidense|Amerikansk zone
+South Korea|Corée du Sud|Corea del Sur|Sydkorea
+Japan (occupied)|Japon (occupé)|Japón (ocupado)|Japan (besat)
+Vietnam (French)|Viêt Nam (français)|Vietnam (francés)|Vietnam (fransk)
+Sarawak and Sabah|Sarawak et Sabah|Sarawak y Sabah|Sarawak og Sabah
+Netherlands Indies|Indes néerlandaises|Indias Orientales Neerlandesas|Hollandsk Ostindien
+Dutch New Guinea|Nouvelle-Guinée néerlandaise|Nueva Guinea Neerlandesa|Hollandsk Ny Guinea
+East Timor|Timor oriental|Timor Oriental|Østtimor
+Papua New Guinea|Papouasie-Nouvelle-Guinée|Papúa Nueva Guinea|Papua Ny Guinea
+Bangladesh|Bangladesh|Bangladés|Bangladesh
+East Pakistan|Pakistan oriental|Pakistán Oriental|Østpakistan
+Western Sahara|Sahara occidental|Sahara Occidental|Vestsahara
+Republic of the Congo|République du Congo|República del Congo|Republikken Congo
+Rhodesia|Rhodésie|Rodesia|Rhodesia
+South West Africa|Sud-Ouest africain|África del Sudoeste|Sydvestafrika
+British Honduras|Honduras britannique|Honduras Británica|Britisk Honduras
+Dominican Republic|République dominicaine|República Dominicana|Den Dominikanske Republik
+The Bahamas|Bahamas|Las Bahamas|Bahamas
+Trinidad and Tobago|Trinité-et-Tobago|Trinidad y Tobago|Trinidad og Tobago
+Saint Lucia|Sainte-Lucie|Santa Lucía|Saint Lucia
+Saint Vincent and the Grenadines|Saint-Vincent-et-les-Grenadines|San Vicente y las Granadinas|Saint Vincent og Grenadinerne
+Antigua and Barbuda|Antigua-et-Barbuda|Antigua y Barbuda|Antigua og Barbuda
+Saint Kitts and Nevis|Saint-Christophe-et-Niévès|San Cristóbal y Nieves|Saint Kitts og Nevis
+British Guiana|Guyane britannique|Guayana Británica|Britisk Guiana
+New Hebrides|Nouvelles-Hébrides|Nuevas Hébridas|Ny Hebriderne
+Federated States of Micronesia|États fédérés de Micronésie|Estados Federados de Micronesia|Mikronesiens Forenede Stater
+Marshall Islands|Îles Marshall|Islas Marshall|Marshalløerne
+New Caledonia|Nouvelle-Calédonie|Nueva Caledonia|Ny Kaledonien
+French Polynesia|Polynésie française|Polinesia Francesa|Fransk Polynesien
+French Southern and Antarctic Lands|Terres australes et antarctiques françaises|Tierras Australes y Antárticas Francesas|De franske sydlige og antarktiske lande
+South Georgia and the South Sandwich Islands|Géorgie du Sud et îles Sandwich du Sud|Islas Georgias del Sur y Sandwich del Sur|South Georgia og South Sandwich Islands
+French Guiana|Guyane française|Guayana Francesa|Fransk Guyana
+Syria and Lebanon|Syrie et Liban|Siria y Líbano|Syrien og Libanon
+Dodecanese|Dodécanèse|Dodecaneso|Dodekaneserne
+Korea (Japanese)|Corée (japonaise)|Corea (japonesa)|Korea (japansk)
+Transcaucasia|Transcaucasie|Transcaucasia|Transkaukasien
+Serbia (occupied)|Serbie (occupée)|Serbia (ocupada)|Serbien (besat)
+Dodecanese (Italian)|Dodécanèse (italien)|Dodecaneso (italiano)|Dodekaneserne (italiensk)
+Belgium (occupied)|Belgique (occupée)|Bélgica (ocupada)|Belgien (besat)
+Occupied by the Central Powers|Occupé par les puissances centrales|Ocupado por las Potencias Centrales|Besat af Centralmagterne
+North Caucasus|Caucase du Nord|Cáucaso Norte|Nordkaukasus
+Kolchak’s Siberia|La Sibérie de Koltchak|La Siberia de Kolchak|Koltjaks Sibirien
+Northern Region (Whites and Allies)|Région du Nord (Blancs et Alliés)|Región del Norte (blancos y Aliados)|Nordregionen (hvide og allierede)
+Crimea (Whites and Allies)|Crimée (Blancs et Alliés)|Crimea (blancos y Aliados)|Krim (hvide og allierede)
+Don and Kuban (Whites)|Don et Kouban (Blancs)|Don y Kubán (blancos)|Don og Kuban (hvide)
+German Reich|Reich allemand|Reich alemán|Det Tyske Rige
+Siberia (Whites)|Sibérie (Blancs)|Siberia (blancos)|Sibirien (hvide)
+Northern Region (Whites)|Région du Nord (Blancs)|Región del Norte (blancos)|Nordregionen (hvide)
+Denikin’s South Russia|La Russie du Sud de Dénikine|La Rusia del Sur de Denikin|Denikins Sydrusland
+Memel (French)|Memel (français)|Memel (francés)|Memel (fransk)
+Far Eastern Republic|République d’Extrême-Orient|República del Lejano Oriente|Den Fjernøstlige Republik
+Manchukuo|Mandchoukouo|Manchukuo|Manchukuo
+Spanish Republic|République espagnole|República española|Den spanske republik
+Nationalist Spain|Espagne nationaliste|España sublevada|Det nationalistiske Spanien
+General Government|Gouvernement général|Gobierno General|Generalguvernementet
+Vichy France|France de Vichy|Francia de Vichy|Vichyfrankrig
+Saint Pierre and Miquelon|Saint-Pierre-et-Miquelon|San Pedro y Miquelón|Saint Pierre og Miquelon
+Occupied Soviet territory|Territoire soviétique occupé|Territorio soviético ocupado|Besat sovjetisk område
+Italian Social Republic|République sociale italienne|República Social Italiana|Den Italienske Socialrepublik
+Operational zones|Zones d’opérations|Zonas de operaciones|Operationszoner
+Baltic States|États baltes|Estados bálticos|De baltiske stater
+Manchuria|Mandchourie|Manchuria|Manchuriet
+East Prussia|Prusse-Orientale|Prusia Oriental|Østpreussen
+Catalonia|Catalogne|Cataluña|Catalonien
+Ethiopia|Éthiopie|Etiopía|Etiopien
+Djibouti|Djibouti|Yibuti|Djibouti
+Libya|Libye|Libia|Libyen
+United Kingdom|Royaume-Uni|Reino Unido|Storbritannien
+Armenia|Arménie|Armenia|Armenien
+Georgia|Géorgie|Georgia|Georgien
+Croatia|Croatie|Croacia|Kroatien
+Serbia|Serbie|Serbia|Serbien
+Albania|Albanie|Albania|Albanien
+Czechoslovakia|Tchécoslovaquie|Checoslovaquia|Tjekkoslovakiet
+Transylvania|Transylvanie|Transilvania|Transsylvanien
+British India|L’Inde britannique|La India británica|Britisk Indien
+Qatar|Qatar|Catar|Qatar
+Saudi Arabia|Arabie saoudite|Arabia Saudí|Saudi-Arabien
+Poland is divided|La Pologne est partagée|Polonia es repartida|Polen deles
+Communist rule from the Elbe to China|Le communisme de l’Elbe à la Chine|Dominio comunista del Elba a China|Kommunistisk styre fra Elben til Kina
+Bukhara|Boukhara|Bujará|Bukhara
+German Empire|Empire allemand|Imperio alemán|Det Tyske Kejserrige
+Morocco|Maroc|Marruecos|Marokko
+Algeria|Algérie|Argelia|Algeriet
+Tunisia|Tunisie|Túnez|Tunesien
+Cape Verde|Cap-Vert|Cabo Verde|Kap Verde
+Mauritania|Mauritanie|Mauritania|Mauretanien
+Cameroon|Cameroun|Camerún|Cameroun
+Zimbabwe|Zimbabwe|Zimbabue|Zimbabwe
+New Zealand|Nouvelle-Zélande|Nueva Zelanda|New Zealand
+Greenland|Groenland|Groenlandia|Grønland
+Iceland|Islande|Islandia|Island
+New Guinea|Nouvelle-Guinée|Nueva Guinea|Ny Guinea
+Bolivia|Bolivie|Bolivia|Bolivia
+Mexico|Mexique|México|Mexico
+West Germany|Allemagne de l’Ouest|Alemania Occidental|Vesttyskland
+East Germany|RDA|RDA|DDR
+People’s Republic of China|République populaire de Chine|República Popular China|Folkerepublikken Kina
+Hong Kong|Hong Kong|Hong Kong|Hongkong
+North Korea|Corée du Nord|Corea del Norte|Nordkorea
+North Vietnam|Nord-Viêt Nam|Vietnam del Norte|Nordvietnam
+South Vietnam|Sud-Viêt Nam|Vietnam del Sur|Sydvietnam
+Cambodia|Cambodge|Camboya|Cambodja
+Burma|Birmanie|Birmania|Burma
+Indonesia|Indonésie|Indonesia|Indonesien
+Maldives|Maldives|Maldivas|Maldiverne
+Jamaica|Jamaïque|Jamaica|Jamaica
+Colombia|Colombie|Colombia|Colombia
+Fiji|Fidji|Fiyi|Fiji
+Solomon Islands|Îles Salomon|Islas Salomón|Salomonøerne
+Crimea|Crimée|Crimea|Krim
+Bavaria|Bavière|Baviera|Bayern
+French Indochina|Indochine française|Indochina francesa|Fransk Indokina
+Faroe Islands|Îles Féroé|Islas Feroe|Færøerne
+Soviet Russia|Russie soviétique|Rusia soviética|Sovjetrusland
+Bukhara and Khiva|Boukhara et Khiva|Bujará y Jiva|Bukhara og Khiva
+Bohemia and Moravia|Bohême-Moravie|Bohemia y Moravia|Bøhmen og Mähren
+Siberia|Sibérie|Siberia|Sibirien
+Rhineland|Rhénanie|Renania|Rhinlandet
+Silesia|Silésie|Silesia|Schlesien
+Leningrad|Leningrad|Leningrado|Leningrad
+Bucharest|Bucarest|Bucarest|Bukarest
+Sofia|Sofia|Sofía|Sofia
+Kharkiv|Kharkiv|Járkov|Kharkiv
+Tbilisi|Tbilissi|Tiflis|Tbilisi
+Hanoi|Hanoï|Hanói|Hanoi
+Phnom Penh|Phnom Penh|Nom Pen|Phnom Penh
+Vientiane|Vientiane|Vientián|Vientiane
+Havana|La Havane|La Habana|Havana
+Kabul|Kaboul|Kabul|Kabul
+Addis Ababa|Addis-Abeba|Adís Abeba|Addis Abeba
+Novosibirsk|Novossibirsk|Novosibirsk|Novosibirsk
+Danzig|Dantzig|Dánzig|Danzig
+Gdańsk|Gdańsk|Gdansk|Gdańsk
+Lviv|Lviv|Leópolis|Lviv
+Vilnius|Vilnius|Vilna|Vilnius
+Tallinn|Tallinn|Tallin|Tallinn
+BAM camps, Tynda|Camps du BAM, Tynda|Campos del BAM, Tynda|BAM-lejrene, Tynda

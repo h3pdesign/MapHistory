@@ -1,0 +1,71 @@
+/* The moods of the periods. moods.js chooses one and sets data-mood. Each gives
+     --lettering   typeface of titles, with --letterSize against the usual size and --letterWeight
+     --mood        its colour, as light-dark(light,dark), readable on the panels of every look (moods.test.js)
+     --frieze      a tile 12 px high, used as a mask so that it takes the colour
+   Titles in countries outside Europe keep a plain face, because Latin letters that imitate another script look false. */
+[data-mood=stone]{--mood:light-dark(#6a5138,#d8c0a2);--lettering:'Paper Marcellus',var(--serif);--letterSize:1;--letterWeight:400;
+  --frieze:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 30 12' width='30' height='12'%3E%3Ccircle cx='8' cy='6' r='4.9' fill='none' stroke='%23000' stroke-width='1.3' stroke-linecap='round' stroke-linejoin='round'/%3E%3Ccircle cx='8' cy='6' r='2.4' fill='none' stroke='%23000' stroke-width='1.3' stroke-linecap='round' stroke-linejoin='round'/%3E%3Ccircle cx='8' cy='6' r='0.7'/%3E%3Cpath fill='none' stroke='%23000' stroke-width='1.3' stroke-linecap='round' stroke-linejoin='round' d='M17 9.5L20 2.5L23 9.5L26 2.5L28 7'/%3E%3C/svg%3E")}
+[data-mood=bronze]{--mood:light-dark(#7b4a12,#e6b777);--lettering:'Paper Marcellus',var(--serif);--letterSize:1;--letterWeight:400;
+  --frieze:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 12' width='20' height='12'%3E%3Cpath fill='none' stroke='%23000' stroke-width='1.3' stroke-linecap='round' stroke-linejoin='round' d='M0 10.5C6 10.5 4 1.5 11 1.5C17 1.5 17 9 11.8 9C8 9 8 4.4 11.4 4.4C13.6 4.4 13.6 6.8 11.8 6.8M11 1.5C18 1.5 14 10.5 20 10.5'/%3E%3C/svg%3E")}
+[data-mood=egypt]{--mood:light-dark(#17606b,#82cfd6);--lettering:'Paper Marcellus',var(--serif);--letterSize:1;--letterWeight:400;
+  --frieze:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 28 12' width='28' height='12'%3E%3Cpath d='M6.8 9.4Q3.5 6.2 0.2 7.0Q2.2 9.7 6.8 9.4ZM7.7 8.3Q6.8 3.7 3.6 2.5Q3.7 5.9 7.7 8.3ZM9.0 7.8Q10.9 3.6 9.0 0.8Q7.1 3.6 9.0 7.8ZM10.3 8.3Q14.3 5.9 14.4 2.5Q11.2 3.7 10.3 8.3ZM11.2 9.4Q15.8 9.7 17.8 7.0Q14.5 6.2 11.2 9.4Z'/%3E%3Cpath fill='none' stroke='%23000' stroke-width='1.3' stroke-linecap='round' stroke-linejoin='round' d='M0 11.2H28'/%3E%3Cpath d='M23 10.5C20.8 7.5 21.6 4.5 23 2.6C24.4 4.5 25.2 7.5 23 10.5Z'/%3E%3C/svg%3E")}
+[data-mood=mesopotamia]{--mood:light-dark(#25509a,#9fc0f5);--lettering:'Paper Marcellus',var(--serif);--letterSize:1;--letterWeight:400;
+  --frieze:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 12' width='20' height='12'%3E%3Cpath d='M8.3 6.0Q10.6 7.3 12.2 6.0Q10.6 4.7 8.3 6.0ZM7.9 6.9Q8.7 9.5 10.7 9.7Q10.5 7.7 7.9 6.9ZM7.0 7.3Q5.7 9.6 7.0 11.2Q8.3 9.6 7.0 7.3ZM6.1 6.9Q3.5 7.7 3.3 9.7Q5.3 9.5 6.1 6.9ZM5.7 6.0Q3.4 4.7 1.8 6.0Q3.4 7.3 5.7 6.0ZM6.1 5.1Q5.3 2.5 3.3 2.3Q3.5 4.3 6.1 5.1ZM7.0 4.7Q8.3 2.4 7.0 0.8Q5.7 2.4 7.0 4.7ZM7.9 5.1Q10.5 4.3 10.7 2.3Q8.7 2.5 7.9 5.1Z'/%3E%3Ccircle cx='17' cy='6' r='1.1'/%3E%3Ccircle cx='17' cy='1.8' r='0.7'/%3E%3Ccircle cx='17' cy='10.2' r='0.7'/%3E%3C/svg%3E")}
+[data-mood=greece]{--mood:light-dark(#9a3d17,#f5ac86);--lettering:'Paper Marcellus',var(--serif);--letterSize:1;--letterWeight:400;
+  --frieze:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 14 12' width='14' height='12'%3E%3Cpath fill='none' stroke='%23000' stroke-width='1.4' d='M0 10.8H11.8V1.2H2.6V7.6H8.4V4.4H5.4M11.8 10.8H14'/%3E%3C/svg%3E")}
+[data-mood=rome]{--mood:light-dark(#93262a,#f4a5a0);--lettering:'Paper Cinzel',var(--serif);--letterSize:0.84;--letterWeight:700;
+  --frieze:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 12' width='16' height='12'%3E%3Cpath fill='none' stroke='%23000' stroke-width='1.3' stroke-linecap='round' stroke-linejoin='round' d='M0 6H16'/%3E%3Cpath d='M2 5.4C3 2 6.5 .8 9.5 .8C9 3.8 6 5.6 2 5.4ZM2 6.6C3 10 6.5 11.2 9.5 11.2C9 8.2 6 6.4 2 6.6Z'/%3E%3Ccircle cx='12.5' cy='3.4' r='1'/%3E%3Ccircle cx='12.5' cy='8.6' r='1'/%3E%3C/svg%3E")}
+[data-mood=byzantium]{--mood:light-dark(#73409a,#d5b1ee);--lettering:'Paper Cinzel',var(--serif);--letterSize:0.84;--letterWeight:700;
+  --frieze:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 12' width='20' height='12'%3E%3Cpath d='M6 1L11 6L6 11L1 6Z'/%3E%3Cpath d='M12 1h2v2h-2z'/%3E%3Cpath d='M12 9h2v2h-2z'/%3E%3Cpath d='M15 1h2v2h-2z'/%3E%3Cpath d='M15 9h2v2h-2z'/%3E%3Cpath d='M18 1h2v2h-2z'/%3E%3Cpath d='M18 9h2v2h-2z'/%3E%3Cpath d='M15 5h2v2h-2z'/%3E%3C/svg%3E")}
+[data-mood=medieval]{--mood:light-dark(#98272f,#f4a6a3);--lettering:'Paper Grenze Gotisch',var(--serif);--letterSize:1.1;--letterWeight:600;
+  --frieze:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 14 12' width='14' height='12'%3E%3Cpath fill='none' stroke='%23000' stroke-width='1.3' stroke-linecap='round' stroke-linejoin='round' d='M1 12V7C1 3.5 4.2 1.8 7 .8C9.8 1.8 13 3.5 13 7V12M4 12V8.6C4 6.6 5.6 7 5.4 5.6C6 4.4 8 4.4 8.6 5.6C8.4 7 10 6.6 10 8.6V12'/%3E%3Ccircle cx='0' cy='1.8' r='1.1'/%3E%3Ccircle cx='14' cy='1.8' r='1.1'/%3E%3C/svg%3E")}
+[data-mood=norse]{--mood:light-dark(#2d5a70,#a3cbdd);--lettering:'Paper Metamorphous',var(--serif);--letterSize:0.88;--letterWeight:400;
+  --frieze:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 12' width='24' height='12'%3E%3Cpath fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round' stroke-linejoin='round' d='M0 2.2C6 2.2 6 9.8 12 9.8C14.4 9.8 15.9 8.6 17.1 7.1M19 4.6C20.2 3.2 21.6 2.2 24 2.2M0 9.8C2.4 9.8 3.8 8.8 5 7.4M7 4.8C8.2 3.4 9.6 2.2 12 2.2C18 2.2 18 9.8 24 9.8'/%3E%3C/svg%3E")}
+[data-mood=renaissance]{--mood:light-dark(#8a3c1c,#efb28f);--lettering:'Paper IM Fell English',var(--serif);--letterSize:1.06;--letterWeight:400;
+  --frieze:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 36 12' width='36' height='12'%3E%3Cpath fill='none' stroke='%23000' stroke-width='1.3' stroke-linecap='round' stroke-linejoin='round' d='M0 6C4 1 9 1 11 4.5C12.3 7.5 8 9.4 7.2 6.6M36 6C32 1 27 1 25 4.5C23.7 7.5 28 9.4 28.8 6.6'/%3E%3Cpath d='M18 .6C20 3 20.6 4 18 6.4C15.4 4 16 3 18 .6ZM17.4 7C15 6.6 13.6 7.6 12.8 10C15.4 10.6 17 9.4 17.4 7ZM18.6 7C21 6.6 22.4 7.6 23.2 10C20.6 10.6 19 9.4 18.6 7Z'/%3E%3C/svg%3E")}
+[data-mood=baroque]{--mood:light-dark(#79511a,#e6c184);--lettering:'Paper Libre Baskerville',var(--serif);--letterSize:0.88;--letterWeight:400;
+  --frieze:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 12' width='40' height='12'%3E%3Cpath d='M17.6 9.8Q13.8 7.2 10.5 7.9Q13.0 10.1 17.6 9.8ZM18.1 8.8Q15.7 4.8 12.5 4.1Q13.8 7.1 18.1 8.8ZM19.0 8.2Q18.5 3.5 15.9 1.5Q15.7 4.8 19.0 8.2ZM20.0 8.0Q21.5 3.5 20.0 0.6Q18.5 3.5 20.0 8.0ZM21.0 8.2Q24.3 4.8 24.1 1.5Q21.5 3.5 21.0 8.2ZM21.9 8.8Q26.2 7.1 27.5 4.1Q24.3 4.8 21.9 8.8ZM22.4 9.8Q27.0 10.1 29.5 7.9Q26.2 7.2 22.4 9.8Z'/%3E%3Cpath fill='none' stroke='%23000' stroke-width='1.3' stroke-linecap='round' stroke-linejoin='round' d='M0 9C3 11.4 7 11 9.4 8C11.4 5 8.4 2.4 6.4 4.2C5 5.8 7 7.4 8 6M40 9C37 11.4 33 11 30.6 8C28.6 5 31.6 2.4 33.6 4.2C35 5.8 33 7.4 32 6'/%3E%3C/svg%3E")}
+[data-mood=empire]{--mood:light-dark(#2a6045,#9bd3b4);--lettering:'Paper Libre Bodoni',var(--serif);--letterSize:0.94;--letterWeight:700;
+  --frieze:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 12' width='32' height='12'%3E%3Cpath d='M8 .8L9.3 4.5L13.2 4.6L10.1 7L11.2 10.8L8 8.5L4.8 10.8L5.9 7L2.8 4.6L6.7 4.5Z'/%3E%3Cpath fill='none' stroke='%23000' stroke-width='1.3' stroke-linecap='round' stroke-linejoin='round' d='M15 6H19.5L23 2.6L26.5 6H31M19.5 6L23 9.4L26.5 6'/%3E%3Ccircle cx='23' cy='6' r='1.2'/%3E%3C/svg%3E")}
+[data-mood=belle]{--mood:light-dark(#4c6220,#c0d78c);--lettering:'Paper Federo',var(--serif);--letterSize:1;--letterWeight:400;
+  --frieze:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 12' width='48' height='12'%3E%3Cpath fill='none' stroke='%23000' stroke-width='1.3' stroke-linecap='round' stroke-linejoin='round' d='M0 8C10 8 12 1.5 22 1.5C30 1.5 30 8.6 25 8.6C21.6 8.6 22 4.8 24.8 5M13 4.6C18 10.5 30 12.5 38 8.6C42 6.6 45 8 48 8'/%3E%3Cpath d='M38 8.4C36.6 5 38.4 2 42 .9C43 4.6 41.6 7.4 38 8.4Z'/%3E%3C/svg%3E")}
+[data-mood=modern]{--mood:light-dark(#4b5258,#c9cfd4);--lettering:'Paper League Gothic',var(--serif);--letterSize:1.14;--letterWeight:400;
+  --frieze:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12' width='12' height='12'%3E%3Cpath d='M0 2h12v4h-12zM0 8.4h12v1.2h-12z'/%3E%3C/svg%3E")}
+[data-mood=space]{--mood:light-dark(#2b539c,#a6c4f6);--lettering:'Paper Jost',var(--serif);--letterSize:0.94;--letterWeight:500;
+  --frieze:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 60 12' width='60' height='12'%3E%3Cpath fill='none' stroke='%23000' stroke-width='1' stroke-linecap='round' stroke-linejoin='round' d='M0 10V6M6 10V8M12 10V8M18 10V8M24 10V8M30 10V6M36 10V8M42 10V8M48 10V8M54 10V8M0 10H60'/%3E%3Cpath d='M45 .6L46 2.9L48.4 3.2L46.5 4.6L47 7L45 5.7L43 7L43.5 4.6L41.6 3.2L44 2.9Z'/%3E%3Ccircle cx='15' cy='3.4' r='1.1'/%3E%3C/svg%3E")}
+[data-mood=islam]{--mood:light-dark(#0f6455,#84d3bf);--lettering:'Paper EB Garamond',var(--serif);--letterSize:1.05;--letterWeight:600;
+  --frieze:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 12' width='16' height='12'%3E%3Cpath fill='none' stroke='%23000' stroke-width='1.2' stroke-linecap='round' stroke-linejoin='round' d='M6 1L7.5 2.4H9.6V4.5L11 6L9.6 7.5V9.6H7.5L6 11L4.5 9.6H2.4V7.5L1 6L2.4 4.5V2.4H4.5ZM11 6H17M-1 6H1M13.5 1L11.8 2.7M13.5 11L11.8 9.3M13.5 1L15.2 2.7M13.5 11L15.2 9.3'/%3E%3C/svg%3E")}
+[data-mood=eastasia]{--mood:light-dark(#a02c2c,#f5a79f);--lettering:'Paper EB Garamond',var(--serif);--letterSize:1.05;--letterWeight:600;
+  --frieze:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 12' width='20' height='12'%3E%3Cpath fill='none' stroke='%23000' stroke-width='1.1' stroke-linecap='round' stroke-linejoin='round' d='M0 11.4A10 10 0 0 1 20 11.4M3.3 11.4A6.7 6.7 0 0 1 16.7 11.4M6.7 11.4A3.3 3.3 0 0 1 13.3 11.4M-10 5.5A10 10 0 0 1 4.2 2.4M15.8 2.4A10 10 0 0 1 20 1.5'/%3E%3C/svg%3E")}
+[data-mood=india]{--mood:light-dark(#97401a,#f6b184);--lettering:'Paper EB Garamond',var(--serif);--letterSize:1.05;--letterWeight:600;
+  --frieze:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 14 12' width='14' height='12'%3E%3Cpath fill='none' stroke='%23000' stroke-width='1.3' stroke-linecap='round' stroke-linejoin='round' d='M0 11.3H14M1 11C-.6 7 3 4.6 7 1C11 4.6 14.6 7 13 11'/%3E%3Cpath d='M7 4.6C9.6 7 10.4 8.6 9.2 11H4.8C3.6 8.6 4.4 7 7 4.6Z'/%3E%3C/svg%3E")}
+[data-mood=americas]{--mood:light-dark(#9a352b,#f4a89c);--lettering:'Paper Marcellus',var(--serif);--letterSize:1;--letterWeight:400;
+  --frieze:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 12' width='20' height='12'%3E%3Cpath d='M0 12V9.6H3V7.2H6V4.8H9V2.4H12V0H20V2.2H14.2V9.8H18V7H16.2V4.8H20V12Z'/%3E%3C/svg%3E")}
+[data-mood=pacific]{--mood:light-dark(#1b5f7a,#8fcce3);--lettering:'Paper Marcellus',var(--serif);--letterSize:1;--letterWeight:400;
+  --frieze:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 12' width='16' height='12'%3E%3Cpath d='M0 0H8L4 5.4ZM8 12H16L12 6.6Z'/%3E%3Cpath fill='none' stroke='%23000' stroke-width='1.1' stroke-linecap='round' stroke-linejoin='round' d='M0 6.2L4 11.2L12 1.2L16 6.2'/%3E%3C/svg%3E")}
+[data-mood=africa]{--mood:light-dark(#86480f,#efb87c);--lettering:'Paper Marcellus',var(--serif);--letterSize:1;--letterWeight:400;
+  --frieze:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 12' width='20' height='12'%3E%3Cpath fill='none' stroke='%23000' stroke-width='1.1' stroke-linecap='round' stroke-linejoin='round' d='M0 6L6 .8L12 6L6 11.2ZM20 6L14 .8L8 6L14 11.2ZM3.6 6L6 3.8L8.4 6L6 8.2ZM16.4 6L14 3.8L11.6 6L14 8.2'/%3E%3C/svg%3E")}
+
+/* A band of the ornament. Without a mood it is not there. */
+.frieze{display:none}
+[data-mood] .frieze,#atlas .placeBody section[data-mood]::before,.cityCard[data-mood]::before{content:'';display:block;height:12px;background:var(--mood);mask:var(--frieze) 0 0/auto 12px repeat-x;opacity:.8}
+
+/* History of the World: the name of the theme, the first letter of its introduction, the chapters. */
+#atlas .historyPanel[data-mood] #themeButton{font-family:var(--lettering);font-weight:var(--letterWeight);font-size:calc(18px*var(--letterSize));line-height:1.25}
+.historyPanel[data-mood] .introduction h3{font:var(--letterWeight) calc(18px*var(--letterSize))/1.25 var(--lettering);color:var(--mood)}
+.historyPanel[data-mood] .introduction>summary+p::first-letter{float:left;margin:3px 7px 0 0;font:var(--letterWeight) calc(42px*var(--letterSize))/.8 var(--lettering);color:var(--mood)}
+.historyDock[data-mood] #eraChapter{font-family:var(--lettering);font-weight:var(--letterWeight);color:var(--mood)}
+@media(min-width:651px){.historyDock[data-mood] #eraChapter{font-size:calc(15px*var(--letterSize))}}
+
+/* The card of an event, and of a building in a 3D city. */
+#atlas .placeBody section[data-mood]::before{margin-right:34px}
+#atlas .placeBody section[data-mood]>h2{font:var(--letterWeight) calc(24px*var(--letterSize))/1.18 var(--lettering);letter-spacing:0}
+.cityCard[data-mood]::before{margin:0 34px 8px 0}
+.cityCard[data-mood] h2{font:var(--letterWeight) calc(20px*var(--letterSize))/1.2 var(--lettering)}
+
+/* The phases of a battle. */
+.battlePlayer[data-mood] h2{display:block;font:var(--letterWeight) calc(24px*var(--letterSize))/1.2 var(--lettering)}
+.battlePlayer[data-mood] h2::before{content:'';display:block;height:12px;margin-bottom:9px;background:var(--mood);mask:var(--frieze) 0 0/auto 12px repeat-x;opacity:.8}
+
+/* A small screen leaves the card too little room for it. */
+@media(max-width:650px){#atlas .placeBody section[data-mood]::before,.cityCard[data-mood]::before,.battlePlayer[data-mood] h2::before{display:none}.battlePlayer[data-mood] h2{font-size:calc(20px*var(--letterSize))}}
