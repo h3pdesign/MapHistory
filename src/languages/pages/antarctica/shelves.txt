@@ -37,7 +37,7 @@ Nivl Ice Shelf|Plateforme de Nivl|Plataforma Nivl|Nivlishylden
 Vigrid Ice Shelf|Plateforme de Vigrid|Plataforma Vigrid|Vigridishylden
 Roi Baudouin Ice Shelf|Plateforme du Roi-Baudouin|Plataforma Roi Baudouin|Roi Baudouin-ishylden
 Prince Harald Ice Shelf|Plateforme du Prince-Harald|Plataforma Príncipe Harald|Prins Harald-ishylden
-Edward VIII Ice Shelf|Plateforme d’Édouard VIII|Plataforma Eduardo VIII|Edward VIII-ishylden
+Edward VIII Ice Shelf|Plateforme d’Édouard VIII|Plataforma Eduardo VIII|Edward 8.-ishylden
 Publications Ice Shelf|Plateforme des Publications|Plataforma Publications|Publications-ishylden
 West Ice Shelf|Plateforme de glace Ouest|Plataforma Oeste|Vestishylden
 Shackleton Ice Shelf|Plateforme de Shackleton|Plataforma Shackleton|Shackletonishylden

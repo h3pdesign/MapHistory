@@ -1,7 +1,7 @@
 # French, Spanish and Danish for public/campaigns/expansion.json: English|French|Spanish|Danish.
 1415–1578 Portugal in Morocco|1415–1578 Le Portugal au Maroc|1415–1578 Portugal en Marruecos|1415–1578 Portugal i Marokko
 The fleet to Ceuta|La flotte vers Ceuta|La flota a Ceuta|Flåden til Ceuta
-Afonso V to Arzila and Tangier|Alphonse V vers Arzila et Tanger|Alfonso V a Arcila y Tánger|Afonso V til Arzila og Tanger
+Afonso V to Arzila and Tangier|Alphonse V vers Arzila et Tanger|Alfonso V a Arcila y Tánger|Afonso 5. til Arzila og Tanger
 Sebastian lands at Arzila|Sébastien débarque à Arzila|Sebastián desembarca en Arcila|Sebastian går i land ved Arzila
 March to Alcácer Quibir|Marche vers Alcácer-Quibir|Marcha a Alcazarquivir|March til Alcácer Quibir
 Abd al-Malik from Marrakesh|Abd al-Malik depuis Marrakech|Abd al-Malik desde Marrakech|Abd al-Malik fra Marrakesh
@@ -117,7 +117,7 @@ Cattle farmers move east|Des éleveurs gagnent l’est|Los ganaderos avanzan al 
 Van der Stel to Namaqualand|Van der Stel vers le Namaqualand|Van der Stel a Namaqualandia|Van der Stel til Namaqualand
 British landing at Simon’s Town|Débarquement britannique à Simon’s Town|Desembarco británico en Simon’s Town|Britisk landgang ved Simon’s Town
 Baird to Blaauwberg and Cape Town|Baird vers Blaauwberg et Le Cap|Baird a Blaauwberg y Ciudad del Cabo|Baird til Blaauwberg og Kapstaden
-Afonso V|Alphonse V|Alfonso V|Afonso V
+Afonso V|Alphonse V|Alfonso V|Afonso 5.
 Portuguese campaign|Campagne portugaise|Campaña portuguesa|Portugisisk felttog
 Portuguese march|Marche portugaise|Marcha portuguesa|Portugisisk march
 Sebastian|Sébastien|Sebastián|Sebastian

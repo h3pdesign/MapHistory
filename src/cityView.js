@@ -12,6 +12,7 @@ import {demCredit} from './export.js'
 import {still} from './flow.js'
 import {cityShadow,haze as haze_,inNook,nook,nooksOf,lampsOf,lights,pondOf,shine,skyOf,sunAt,water} from './cityLight.js'
 import {cityRivers,fields,fieldsOf,hedgerows,inWater,readTown} from './cityTown.js'
+import {moodAt,wear} from './moods.js'
 import {Mesh,hex,aqueduct,area,areas,along,box,bridge,colours,drum,frame,house,houses,inside,lid,models,person,WATER,random,rider,wall} from './cityModel.js'
 import {sureMark} from './certainty.js'
 import {fronts} from './parisHouses.js'
@@ -741,6 +742,7 @@ export function openCity({host:map,id,city:whole,year,from,setYear,turned,ready,
     card.hidden=!item
     if(!item)return
     const [dates,text,high]=card.querySelectorAll('p'),german=Number(language==='de'),{height,source,rough}=item.model
+    wear(card,moodAt(year,(city.ground.west+city.ground.east)/2,(city.ground.south+city.ground.north)/2))
     card.querySelector('h2').textContent=item.name[german]
     dates.textContent=item.about.dates[german];text.textContent=item.about.text[german]
     high.replaceChildren()

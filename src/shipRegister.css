@@ -81,7 +81,8 @@
    A long model has a low, wide stage. A tall one stands upright beside the text. */
 .shipPage{--stage:clamp(230px,40vw,calc(100dvh - var(--head) - 330px))}
 .shipPage.long{--stage:clamp(190px,33vw,calc(100dvh - var(--head) - 330px))}
-.shipRoom{padding:26px max(24px,calc(50% - 710px)) 16px;border-bottom:1px solid var(--line);background:radial-gradient(90% 75% at 50% 45%,light-dark(#fbfcfb,#36433f),light-dark(#e3ebea,#1a2322))}
+.shipRoom{padding:26px max(24px,calc(50% - 710px)) 16px;border-bottom:1px solid var(--line);color:var(--text);color-scheme:dark;
+  background:radial-gradient(ellipse 30% 46% at 50% 0,#fff3d81f,#0000),radial-gradient(ellipse 62% 66% at 50% 56%,#5d6f70,#0000),linear-gradient(#141b1d,#263235 55%,#171f21)}
 .shipHead{display:flex;flex-wrap:wrap;align-items:end;gap:10px 40px}
 .shipHead>div{min-width:0}
 .shipHead .sureMark{margin-left:auto}

@@ -274,7 +274,6 @@ India's launch base on an island in the Bay of Bengal. All three Chandrayaan mis
 Japan's launch base stands on the coast of a southern island. SLIM started here.|La base de lancement japonaise est sur la côte d’une île du sud. SLIM en partit.|La base de lanzamiento de Japón está en la costa de una isla del sur. De aquí partió SLIM.|Japans opsendelsesbase ligger på kysten af en sydlig ø. SLIM startede her.
 Russia's new base in the far east. Luna 25 started here in 2023.|La nouvelle base russe de l’Extrême-Orient. Luna 25 en partit en 2023.|La nueva base rusa en el Lejano Oriente. De aquí partió Luna 25 en 2023.|Ruslands nye base i Fjernøsten. Luna 25 startede her i 2023.
 Weight|Poids|Peso|Vægt
-Size|Taille|Tamaño|Størrelse
 Length|Longueur|Longitud|Længde
 4 h 55 min|4 h 55 min|4 h 55 min|4 t 55 min
 4 h 56 min|4 h 56 min|4 h 56 min|4 t 56 min

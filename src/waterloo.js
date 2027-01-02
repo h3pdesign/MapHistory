@@ -1,3 +1,4 @@
+import {moodAt,wear} from './moods.js'
 import {withPro} from './pro.js'
 import {detailPage,onEscape} from './closeDetail.js'
 import {language,t as tr,extraTexts,onLanguage,languageButton,translateTemplate} from './i18n.js'
@@ -116,7 +117,7 @@ export function createBattle(data,battles,choose){
     return at&&[at.x,at.y,at.h]
   }
   const height=data.plan.height
-  const {date}=battles.find(b=>b.id===data.id)
+  const {date,...battle}=battles.find(b=>b.id===data.id)
   extraTexts({...data.de,[date[0]]:date[1],...Object.fromEntries(battles.map(b=>[`${yearText(b.year)} · ${b.name[0]}`,`${yearText(b.year,true)} · ${b.name[1]}`]))})
   const el=document.createElement('dialog')
   el.id='battle'
@@ -173,6 +174,7 @@ export function createBattle(data,battles,choose){
       <select aria-label="Playback speed"><option value=".5">½×</option><option selected value="1">1×</option><option value="2">2×</option><option value="4">4×</option></select><button id="battleSound" aria-label="Sound" title="Sound"></button></div>
       <h2></h2><p></p>
     </div>`
+  wear(el.querySelector('.battlePlayer'),moodAt(battle.year,...battle.at))
   document.body.append(el)
   const get=s=>el.querySelector(s)
   // The events are loaded with the tap. Of several at the place of the battle the weightiest one is that of the battle.

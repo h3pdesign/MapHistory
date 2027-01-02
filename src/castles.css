@@ -17,7 +17,7 @@
 /* The parts of a castle stand free before the wall. The pictures have their shadow, and the rest of the castle fades out in them. */
 #castles .hallWall{align-items:start;gap:30px calc(20px*var(--stand))}
 #castles .hallWall .exhibit{justify-content:start;gap:0;width:calc(350px*var(--show));max-width:100%}
-#castles .hallWall .exhibit::before{display:none}
+#castles .hallWall .exhibit::before{inset:-50px -30px 30%}
 #castles .hallWall img{width:100%;height:auto}
 #castles .hallWall .exhibitLabel{width:min(100%,290px*var(--stand));max-width:none;gap:4px;padding:2px 0 0;background:none;box-shadow:none;color:var(--ink)}
 #castles .hallWall .exhibitLabel strong{font:normal 21px/1.2 var(--serif)}
