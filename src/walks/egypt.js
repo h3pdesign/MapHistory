@@ -45,7 +45,7 @@ export function build(model){
   for(const z of [-1.75,.1])pole(k,[3.3,2.42,z],[5.35,2.42,z],.05,palm);for(const x of [3.4,4,4.6,5.2])pole(k,[x,2.5,-1.9],[x,2.5,.3],.035,palm);k.use('carpet',clay('#b8a468'),()=>k.box(3.3,5.3,2.53,2.57,-1.9,.3))
   // Light: the small windows below the ceiling, the lamp of the shrine, the oven
   k.lamp(-.1,2.92,-1.7,[2.6,2.6,2.5],{size:.7,reach:7});k.lamp(-4.8,1.5,.45,[2.4,2.3,2.1],{size:.9,reach:6});k.lamp(1.6,1.5,.62,[1.6,1.55,1.4],{size:.8,reach:5});blaze(k,4.05,.35,-.95,.7,[1,.42,.14],{reach:3})
-  k.at({x:-3.85,y:.76,z:-1.05},()=>{k.use('terra',clay('#a5623f'),()=>k.lathe(0,0,[[.03,0],[.06,.02],[.07,.04],[0,.035]],14));k.ghost(()=>k.use('glow',[4,2.2,.7],()=>k.lathe(.05,0,[[.008,.045],[.012,.07],[0,.11]],6)));blaze(k,.05,.14,0,.7)})
+  k.at({x:-3.85,y:.76,z:-1.05},()=>{k.use('terra',clay('#a5623f'),()=>k.lathe(0,0,[[.03,0],[.06,.02],[.07,.04],[0,.035]],14));k.flame(.05,.045,0,.09);blaze(k,.05,.14,0,.7)})
   // On the roof: mats, jars, a bed for hot nights
   k.zone('out');k.use('carpet',clay('#b9a468'),()=>k.box(-1.6,.2,HIGH,HIGH+.02,.2,1.5));k.use('linen',clay('#e9e2d0'),()=>k.soft(-1.5,.1,HIGH+.02,HIGH+.1,.45,1.25,.03));k.use('pine',[1,.9,.75],()=>k.soft(-1.4,-1.3,HIGH+.1,HIGH+.25,.7,1,.03))
   for(const [x,z,r] of [[-1.7,-1.5,.2],[-1.25,-1.7,.16]])k.use('terra',clay('#b5744d'),()=>k.lathe(x,z,[[.06,HIGH],[r,HIGH+.2],[r*.95,HIGH+.35],[r*.45,HIGH+.5],[r*.55,HIGH+.55],[r*.4,HIGH+.55],[0,HIGH+.4]],20))
@@ -55,14 +55,21 @@ export function build(model){
     const box=(a,b,y0,y1,c,d)=>k.box(Math.min(at(a),at(b)),Math.max(at(a),at(b)),y0,y1,c,d,{cut:far?2.5:.8})
     k.use('plaster',tone,()=>{box(-5.6,-2.3,0,h,z-2.25,z+2.25);box(-2.3,2.2,0,h2,z-2.25,z+2.25);for(const s of [-1,1])box(2.2,5.6,0,2.4,z+s*2.25,z+s*1.95);box(5.3,5.6,0,2.4,z-2.25,z+2.25);for(const s of [-1,1])box(-2.3,2.2,h2,h2+.2,z+s*2.25,z+s*2.07)})
     k.use('pine',[.5,.13,.08],()=>box(-5.64,-5.58,.02,1.95,z-.5,z+.35));k.use('plaster',red,()=>box(-5.66,-5.58,1.95,2.08,z-.62,z+.47))
-    if(!far)k.use('dark',[.03,.025,.02],()=>box(-5.62,-5.58,2.2,2.5,z+1.1,z+1.5))
+    if(!far){
+      k.use('dark',[.03,.025,.02],()=>box(-5.62,-5.58,2.2,2.5,z+1.1,z+1.5))
+      // White at the foot of the wall, a bench of clay or jars beside the door, here and there a mat against the sun
+      k.use('plaster',clay('#ddcfb2'),()=>{box(-5.612,-5.6,0,.62,z-2.25,z-.62);box(-5.612,-5.6,0,.62,z+.47,z+2.25)});const what=next()
+      if(what<.55)k.use('plaster',tone.map(v=>v*.94),()=>{box(-5.98,-5.61,0,.4,z+.75,z+2.05);box(-6,-5.61,.4,.44,z+.72,z+2.08)});else for(const d of [.85,1.35])k.use('terra',clay('#a86a45'),()=>k.lathe(at(-5.88),z+d,[[.15,0],[.15,.07],[.1,.09],[.2,.26],[.22,.42],[.11,.62],[.13,.68],[.09,.66],[0,.47]],18))
+      if(next()<.6){k.use('pine',[.55,.44,.32],()=>{for(const d of [-.85,.7])k.pipe([[at(-5.55),2.3,z+d],[at(-6.5),2.18,z+d]],.025,6);k.pipe([[at(-6.45),2.215,z-.95],[at(-6.45),2.215,z+.8]],.02,6)});k.use('carpet',clay('#b8a468'),()=>k.sheet(5,8,(u,v)=>[at(-6.55+.95*u),2.215+.125*u-.02*sin(u*PI),z-1+1.85*v],{both:true}))}
+    }
     if(next()<.5)k.use('carpet',clay('#b8a468'),()=>box(-1.5,.5,h2,h2+.03,z-1,z+.6))
   }
   for(let j=-5;j<=5;j++){if(j)house(-5.6,5.6,j*4.6);house(-18.9,-7.7,j*4.6+.6,true)}
   k.use('limestone',clay('#cbb083'),()=>{k.box(-7.7,-5.6,-.2,0,-26,26);k.box(-22,9,-.25,-.02,-29,29,{cut:3})})
   k.use('limestone',clay('#b99b70'),()=>{for(const s of [-1,1]){k.box(-22,9,0,2.9,s*26.5,s*27.3,{cut:3});}k.box(8.2,9,0,2.9,-27,27,{cut:3});k.box(-22,-21.2,0,2.9,-27,27,{cut:3})})
   for(const [x,z,turn] of [[-6.9,-3.6,90],[-6.3,-7.5,250],[-7,6.4,280]])k.at({x,z,turn},()=>looks.egyptian(k,next,{}))
-  for(const [x,z] of [[-5.95,2.5],[-5.95,2.95]])k.use('terra',clay('#a86a45'),()=>k.lathe(x,z,[[.06,0],[.22,.25],[.24,.45],[.12,.68],[.14,.74],[.1,.72],[0,.5]],18))
+  k.use('plaster',clay('#ddcfb2'),()=>{k.box(-X-T-.012,-X-T,0,.62,-D-T,.38);k.box(-X-T-.012,-X-T,0,.62,1.32,D+T)})
+  for(const [x,z] of [[-5.95,2.5],[-5.95,2.95]])k.use('terra',clay('#a86a45'),()=>k.lathe(x,z,[[.16,0],[.16,.07],[.1,.09],[.22,.25],[.24,.45],[.12,.68],[.14,.74],[.1,.72],[0,.5]],18))
   plain(k,-.3,(u,v)=>sin(u*70+v*20)*sin(v*40)>.1?'#d9bd8c':'#cdb07f',{from:24})
   const cliff=(r,y,f,c)=>k.use('limestone',()=>k.sheet(90,14,(u,v)=>{const a=u*2*PI,h=f(a),step=(Math.floor(v*5)+Math.min(1,(v*5%1)*2.2))/5,q=r*(1-.25*(1-step)+.06*sin(a*23+v*3)+.03*sin(a*61));return [q*cos(a),y+h*v,q*sin(a)]},{tint:(u,v)=>hex(c).map(q=>q*(.92+.07*sin(u*420)*sin(v*19)+.08*v))}))
   cliff(210,-3,a=>24+20*sin(a*2+2.2)+9*sin(a*7),'#cfae7c');cliff(420,-3,a=>75+45*sin(a*2+2.6)+16*sin(a*9),'#d6b88a')

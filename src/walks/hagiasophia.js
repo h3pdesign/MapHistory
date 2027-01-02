@@ -140,7 +140,7 @@ export function build(){
     k.use('silver',SILVER,()=>{for(const [a,b] of [[[-1.9,1.6],[1.9,1.6]],[[1.9,1.6],[1.9,-1.6]],[[1.9,-1.6],[-1.9,-1.6]],[[-1.9,-1.6],[-1.9,1.6]]]){const P=line(a,b),h={a:.2,b:P.long-.2,sill:4.2,spring:4.2};pierced(k,P,{u0:-.15,u1:P.long+.15,y0:4.2,y1:6.3,holes:[h],deep:.25,n:12,cut:.8});const Q=(u,y,d=0)=>P(P.long-u,y,.25-d);pierced(k,Q,{u0:-.15,u1:P.long+.15,y0:4.2,y1:6.3,holes:[h],n:12,cut:.8})}
       k.lathe(0,0,[[2.75,6.3],[2.85,6.42],[2.6,6.5],[.14,9.3]],8,{from:22.5});for(let i=0;i<8;i++){const a=(i+.5)*PI/4;k.pipe([[2.6*cos(a),6.5,2.6*sin(a)],[.14*cos(a),9.3,.14*sin(a)]],.05,6)}k.ball(0,9.55,0,.28,14)})
     k.use('gold',()=>{k.box(-.06,.06,9.8,10.9,-.05,.05);k.box(-.36,.36,10.4,10.52,-.05,.05);for(const s of [-1,1])for(const z of [-1.6,1.6]){k.lathe(s*1.9,z,[[.02,6.3],[.17,6.42],[.2,6.7],[.04,6.8]],10)}})
-    k.ghost(()=>k.use('glow',[2.6,1.6,.7],()=>{for(const x of [-.8,.8])k.ball(x,1.42,.2,.035,6)}));k.use('gold',()=>{for(const x of [-.8,.8]){k.cyl(x,.2,.03,1,1.36,8);k.lathe(x,.2,[[.12,1],[.03,1.06]],10)}})
+    k.ghost(()=>k.use('glow',[2.6,1.6,.7],()=>{for(const x of [-.8,.8])k.candle(x,1.42,.2,.035,6)}));k.use('gold',()=>{for(const x of [-.8,.8]){k.cyl(x,.2,.03,1,1.36,8);k.lathe(x,.2,[[.12,1],[.03,1.06]],10)}})
   })
   // The silver screen: twelve columns, three doors, round pictures of saints on the beam
   k.at({z:-29.6},()=>{
@@ -164,17 +164,17 @@ export function build(){
     k.use('silver',SILVER,()=>{for(const s of [1,-1]){k.sheet(12,1,(u,v)=>{const a=mix(-1.05,1.05,u)+(s>0?0:PI);return [3.07*cos(a),4.6+v*.5,-3.92*sin(a)]},{both:true});k.sheet(12,1,(u,v)=>{const a=mix(-1.05,1.05,u)+(s>0?0:PI);return [3.43*cos(a),4.6+v*.5,-4.28*sin(a)]},{both:true});k.sheet(12,1,(u,v)=>{const a=mix(-1.05,1.05,u)+(s>0?0:PI),q=mix(3.43,3.07,v),w=mix(4.28,3.92,v);return [q*cos(a),5.1,-w*sin(a)]},{both:true})
       // Silver trees with lights instead of fruit stand on the beam
       for(let i=0;i<6;i++){const a=mix(-.95,.95,i/5)+(s>0?0:PI),x=3.25*cos(a),z=-4.1*sin(a);k.lathe(x,z,[[.03,5.1],[.34,5.4],[.24,5.42],[.27,5.7],[.17,5.72],[.18,5.95],[0,6.3]],9)}}})
-    k.ghost(()=>k.use('glow',[2.7,1.7,.75],()=>{for(const s of [1,-1])for(let i=0;i<6;i++){const a=mix(-.95,.95,i/5)+(s>0?0:PI);for(let j=0;j<5;j++){const b=j/5*2*PI;k.ball(3.25*cos(a)+.34*cos(b),5.44,-4.1*sin(a)+.34*sin(b),.035,5)}}}))
+    k.ghost(()=>k.use('glow',[2.7,1.7,.75],()=>{for(const s of [1,-1])for(let i=0;i<6;i++){const a=mix(-.95,.95,i/5)+(s>0?0:PI);for(let j=0;j<5;j++){const b=j/5*2*PI;k.candle(3.25*cos(a)+.34*cos(b),5.44,-4.1*sin(a)+.34*sin(b),.035,5)}}}))
     k.use('revet',PAV,()=>{for(const s of [1,-1])k.sheet(14,1,(u,v)=>{const a=mix(-1.02,1.02,u)+(s>0?0:PI);return [3.25*cos(a),.3+v*1.05,-4.1*sin(a)]},{both:true})})
     k.use('revet','#a9b8a8',()=>{for(const x of [-1.15,1.15])k.box(x-.07,x+.07,0,1.05,-11.5,-5.1,{skip:'y'})});k.use('marble','#eae6dc',()=>{for(const x of [-1.15,1.15]){k.box(x-.12,x+.12,1.05,1.15,-11.55,-5.05);for(const z of [-11.5,-9.3,-7.2,-5.1])k.box(x-.13,x+.13,0,1.3,z-.13,z+.13,{skip:'y'})}})
   })
 
   // ---- Lamps: silver discs with glasses on long chains from the cornice, in two rings, and a smaller one in the middle
   const disc3=(x,z,y,r=.42,from=40)=>{k.use('silver',SILVER,()=>{k.lathe(x,z,[[r*.45,y],[r,y],[r,y+.025],[r*.45,y+.025]],14);k.pipe([[x,y+.02,z],[x,y+1,z]],.012,4);for(let i=0;i<3;i++){const a=i/3*2*PI;k.pipe([[x+r*.85*cos(a),y+.02,z+r*.85*sin(a)],[x,y+1,z]],.008,3,{caps:false})}})
-    k.ghost(()=>{k.use('dark',()=>{k.pipe([[x,y+1,z],[x*1.02,from,z*1.02]],.011,3,{caps:false})});k.use('glow',[2.5,1.6,.7],()=>{for(let i=0;i<7;i++){const a=i/7*2*PI;k.ball(x+r*.86*cos(a),y+.06,z+r*.86*sin(a),.035,5)}})})}
+    k.ghost(()=>{k.use('dark',()=>{k.pipe([[x,y+1,z],[x*1.02,from,z*1.02]],.011,3,{caps:false})});k.use('glow',[2.5,1.6,.7],()=>{for(let i=0;i<7;i++){const a=i/7*2*PI;k.candle(x+r*.86*cos(a),y+.06,z+r*.86*sin(a),.035,5)}})})}
   k.zone('nave');for(let i=0;i<24;i++){const a=(i+.5)*15*PI/180;disc3(13.4*sin(a),-13.4*cos(a),4.1)}for(let i=0;i<12;i++){const a=(i+.5)*30*PI/180;disc3(8.2*sin(a),-8.2*cos(a),4.9)}
-  k.use('silver',SILVER,()=>{k.lathe(0,0,[[1.9,5.4],[2,5.38],[2,5.6],[1.9,5.6]],32);k.lathe(0,0,[[1.9,5.6],[1.9,5.4]],32);for(let i=0;i<4;i++){const a=i*PI/2;k.pipe([[1.95*cos(a),5.6,1.95*sin(a)],[0,8.4,0]],.015,4)}k.box(-.05,.05,5.5,6.9,-.04,.04);k.box(-.4,.4,6.3,6.42,-.04,.04)});k.ghost(()=>{k.use('glow',[2.7,1.7,.75],()=>{for(let i=0;i<20;i++){const a=i/20*2*PI;k.ball(1.95*cos(a),5.66,1.95*sin(a),.045,5)}});k.use('dark',()=>k.pipe([[0,8.4,0],[0,54,0]],.014,3,{caps:false}))})
-  sides(()=>{k.zone('nave');for(const z of [-9.3,-4.8,0,4.8,9.3])k.ghost(()=>{k.use('silver',SILVER,()=>{k.pipe([[16,9.2,z],[15.1,9.2,z],[15.1,6.6,z]],.02,4);k.at({x:15.1,y:6.5,z},()=>k.sheet(8,4,(u,v)=>{const a=u*2*PI;return [.18*cos(a)*sin(v*PI),-.12*cos(v*PI)*-1-.1,-.48*sin(a)*sin(v*PI)]}))});k.use('glow',[2.6,1.7,.75],()=>{for(const q of [-.25,0,.25])k.ball(15.1,6.62,z+q,.04,5)})})})
+  k.use('silver',SILVER,()=>{k.lathe(0,0,[[1.9,5.4],[2,5.38],[2,5.6],[1.9,5.6]],32);k.lathe(0,0,[[1.9,5.6],[1.9,5.4]],32);for(let i=0;i<4;i++){const a=i*PI/2;k.pipe([[1.95*cos(a),5.6,1.95*sin(a)],[0,8.4,0]],.015,4)}k.box(-.05,.05,5.5,6.9,-.04,.04);k.box(-.4,.4,6.3,6.42,-.04,.04)});k.ghost(()=>{k.use('glow',[2.7,1.7,.75],()=>{for(let i=0;i<20;i++){const a=i/20*2*PI;k.candle(1.95*cos(a),5.66,1.95*sin(a),.045,5)}});k.use('dark',()=>k.pipe([[0,8.4,0],[0,54,0]],.014,3,{caps:false}))})
+  sides(()=>{k.zone('nave');for(const z of [-9.3,-4.8,0,4.8,9.3])k.ghost(()=>{k.use('silver',SILVER,()=>{k.pipe([[16,9.2,z],[15.1,9.2,z],[15.1,6.6,z]],.02,4);k.at({x:15.1,y:6.5,z},()=>k.sheet(8,4,(u,v)=>{const a=u*2*PI;return [.18*cos(a)*sin(v*PI),-.12*cos(v*PI)*-1-.1,-.48*sin(a)*sin(v*PI)]}))});k.use('glow',[2.6,1.7,.75],()=>{for(const q of [-.25,0,.25])k.candle(15.1,6.62,z+q,.04,5)})})})
 
   // ---- Aisles and galleries
   const cell=(x0,x1,z0,z1,s,c,ink='#f4dfb0',surface='scrollgold')=>k.use(surface,ink,()=>vault(k,[[x0,z0],[x1,z0],[x1,z1],[x0,z1]],s,c,{rib:0,boss:0,n:8,m:4}))
