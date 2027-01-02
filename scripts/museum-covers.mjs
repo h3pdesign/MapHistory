@@ -127,6 +127,13 @@ const rooms={
     {image:'countries/egypt/large/hippo.avif',x:310,top:795,high:260,wide:380},
     {image:'countries/egypt/large/cat.avif',x:1305,top:795,high:430,wide:290},
     {image:'countries/egypt/large/tut.avif',x:800,top:790,high:540,wide:430}]},
+  // A samurai's armour between the kneeling archer and a horse of the Tang, behind them Guanyin and a dragon jar.
+  chinajapan:{wall:['#8c332c','#30100f'],floor:['#5f4030','#1f120d'],plinth:stone,light:'#ffeccb',pieces:[
+    {image:'countries/chinajapan/large/guanyin.avif',x:505,top:570,high:400,wide:330},
+    {image:'countries/chinajapan/large/dragonjar.avif',x:1110,top:570,high:310,wide:320},
+    {image:'countries/chinajapan/large/archer.avif',x:290,top:795,high:440,wide:280},
+    {image:'countries/chinajapan/large/horse.avif',x:1310,top:795,high:400,wide:400},
+    {image:'countries/chinajapan/large/armour.avif',x:800,top:810,high:690,wide:300}]},
   // Aristotle between a cup of Rome, the star architect of Egypt, a healer of India and a telescope of Europe.
   cultures:{wall:['#35637f','#101f33'],floor:['#6b5138','#20160e'],plinth:stone,light:'#ffeccb',pieces:[
     {image:'science/cut/large/charakas-book-of-the-healing-art.avif',x:480,top:560,high:330,wide:240},

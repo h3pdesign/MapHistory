@@ -59,6 +59,19 @@ export const kinds={
     const [{historians:shapes},{people}]=await Promise.all([(await fetch('./lineages/cut/museum.json')).json(),(await fetch('./historians/map.json')).json()])
     return id=>{const p=people.find(([key])=>key===id),[,w,h]=shapes[id];return {name:[p[4],p[5]],lines:()=>[of(p[11].dates)],go:'#rulers?wing=historians&person='+id,thing:()=>image(`./lineages/cut/historians/${id}.webp`,w,h)}}
   },
+  async train(){
+    const {trainModels}=await import('../trains/data.js')
+    return id=>{const own=find(trainModels,'rail-'+id,'train');return {name:own.n,lines:()=>[of(model)],go:'#ships?ship=rail-'+id,thing:()=>image(own.picture,432,288)}}
+  },
+  // A home of the museum of everyday life, and a place to walk through.
+  async home(){
+    const {byId}=await import('../everyday/homes.js')
+    return id=>{const h=byId.get(id);return {name:h.name,lines:()=>[of(h.when),t('Cut open in 3D','Aufgeschnitten in 3D')],go:'#everyday?home='+id,thing:()=>image(`./everyday/${id}.webp`,840,615)}}
+  },
+  async walk(){
+    const {walks}=await import('../walks/index.js')
+    return id=>{const w=find(walks,id,'walk');return {name:w.name,lines:()=>[of(w.when),t('Walk through it in 3D','Rundgang in 3D')],go:'#walks?place='+id,thing:()=>framed(`./walks/${id}.webp`,960,600)}}
+  },
   // The ground plan of an ancient place in the museum of sites.
   async site(){
     const {sites}=await import('../siteMuseum/halls.js')

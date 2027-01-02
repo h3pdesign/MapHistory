@@ -8,6 +8,8 @@ A museum of this kind tells the history of one country hall by hall: pictures wi
 
 [`#egypt`](https://orbiseum.com/#egypt) is the Egyptian museum: 16 halls from the first farmers to today, 55 objects of the Metropolitan Museum of Art, and what the site has on Egypt. `#egypt?hall=mastaba` tells how the pyramid came out of the mastaba, with a drawing at one scale (`src/countries/egypt/bench.js`) and the place itself in 3D, `#castles?castle=saqqara`.
 
+[`#chinajapan`](https://orbiseum.com/#chinajapan) is the museum of China and Japan: a hall on both lands side by side (`sides.js`), eleven halls on China, eight on Japan, 77 objects, most of them in the Metropolitan Museum of Art. Things to try are the kiln (`kiln.js`, its rules are checked in `kiln.test.js`) and the armour part by part (`armour.js`). `scripts/chinajapan_cut.py` frees the pictures from their background. The terracotta army and the tea house are [walking tours](walks.md).
+
 | What | Where |
 | --- | --- |
 | Page of the museum, search, plan of the halls | `src/countryMuseum.js`, `src/countryMuseum.css` |
@@ -27,10 +29,11 @@ A museum of this kind tells the history of one country hall by hall: pictures wi
 A **hall** has `id`, `wall` (colour), `title`, `dates`, `text`, and if you like:
 
 - `map`: the year of its map of the borders.
-- `hang` on the wall and `stand` on the floor: the id of an exhibit from `works.js`, or `KIND:ID` for something from another part of the site. The kinds are `ww` (World Wars), `napoleon`, `art`, `battle`, `unit`, `plane`, `castle`, `city`, `ruler` and `historian` (busts of the museum of rulers) and `site` (ground plans).
+- `hang` on the wall and `stand` on the floor: the id of an exhibit from `works.js`, or `KIND:ID` for something from another part of the site. The kinds are `ww` (World Wars), `napoleon`, `art`, `battle`, `unit`, `plane`, `castle`, `city`, `ruler` and `historian` (busts of the museum of rulers) `site` (ground plans), `train`, `home` (museum of everyday life) and `walk` (walking tours).
 - `facts`: `[number, words]`, shown large. Name the source of each below.
 - `doors`: `[link, title, line]` to a theme or another museum.
 - `area` and `frame`: the theme of History that its map shows, and the part of the world, `[west, south, east, north]`, where they differ from the museum’s own.
+- `events`: the theme whose events the hall lists with `span`, where it differs from the museum’s own.
 - `span`: the first and the last year; the hall then lists every event of these years in the museum’s theme, with links to the map. The halls of one museum should follow each other without a gap.
 - `extra`: a name; the function `extra` of the museum builds what stands there, such as the guide to inscriptions.
 - `quiet: true`: a sober hall. The tests let no soldiers, aircraft or battles stand there.

@@ -9,6 +9,9 @@ import {castles3d} from './castles/index.js'
 import {landModels} from './land/register.js'
 import {planeModels} from './airRegister.js'
 import {startCities} from './startCities.js'
+import {trainModels} from './trains/data.js'
+import {byId as homes} from './everyday/homes.js'
+import {walks} from './walks/index.js'
 import {sites} from './siteMuseum/halls.js'
 import {glyph,letters} from './stones/letters.js'
 import {pieces as wars} from './worldWars/halls.js'
@@ -21,7 +24,7 @@ for(const file of await readdir(new URL('public/history/',root)))if(/^index-\d+\
   for(const row of await json('public/history/'+file))events.add(row[0]+' '+row[9])
 const areas=new Set(await Promise.all((await readdir(new URL('src/maps/',root))).map(async file=>(await import('./maps/'+file)).default.area?.id)))
 const art=new Set((await json('public/art/art.json')).works.map(w=>w.id)),has=list=>{const ids=new Set(list);return id=>ids.has(id)}
-const borrowable={ww:id=>wars.has(id),napoleon:id=>napoleon.has(id),art:id=>art.has(id),battle:has(battles.map(b=>b.id)),unit:has(landModels.map(u=>u.id)),plane:has(planeModels.map(p=>p.id.slice(4))),castle:has(castles3d.map(c=>c.id)),ruler:id=>busts.rome[id],historian:id=>busts.historians[id],site:id=>sites.has(id),city:id=>startCities.some(([link])=>link===cityLink(id))}
+const borrowable={ww:id=>wars.has(id),napoleon:id=>napoleon.has(id),art:id=>art.has(id),battle:has(battles.map(b=>b.id)),unit:has(landModels.map(u=>u.id)),plane:has(planeModels.map(p=>p.id.slice(4))),train:has(trainModels.map(p=>p.id.slice(5))),home:id=>homes.has(id),walk:has(walks.map(w=>w.id)),castle:has(castles3d.map(c=>c.id)),ruler:id=>busts.rome[id],historian:id=>busts.historians[id],site:id=>sites.has(id),city:id=>startCities.some(([link])=>link===cityLink(id))}
 const busts=await json('public/lineages/cut/museum.json')
 const both=pair=>Array.isArray(pair)&&pair.length===2&&pair.every(words=>typeof words==='string'&&words.length)
 const own=Object.entries(countries).map(([id,{title,load}])=>({id,title,load}))
