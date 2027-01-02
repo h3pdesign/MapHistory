@@ -14,7 +14,7 @@ const munichHouse=(m,h,...rest)=>saxonHouse(m,h.tint*7%1<.8?{...h,tiled:true}:h,
 const tile={roof:'tile'},copper={roof:'copper'}
 const gothic=(turn,ridge,towers,more)=>({turn,ridge,towers,...more}),round=(turn,ridge,towers,more)=>({turn,ridge,towers,round:true,...tile,...more})
 export const munich3d={
-  id:'munich',name:['Munich','München'],span:[1700,1942],usual:1910,shapes:munichShapes,town:true,timed:true,fields:true,labels:'light',
+  id:'munich',name:['Munich','München'],hedges:true,span:[1700,1942],usual:1910,shapes:munichShapes,town:true,timed:true,fields:true,labels:'light',
   ground:{file:'plans/munich.dem',west:11.540,south:48.119,east:11.612,north:48.164,nx:420,ny:392,far:{cells:48,reach:90}},
   river:505,water:'',waterName:['Isar','Isar'],waterAt:[11.5905,48.1365],beyond:'plans/munich-river',heart:[11.5755,48.1385],country:'#9fa869',haze:'#d3dbdc',fog:[5000,26000],
   bridges:'brücke$|^Kabelsteg$',gates:/^-$/,groves:/friedhof/i,houses:()=>({kind:'northern'}),house:munichHouse,clear:[],
@@ -122,14 +122,14 @@ export const munich3d={
     <p><b>In which year a house came</b> is a guess from when the city reached its quarter. Before about 1862 the same plots carry lower houses, derived. Streets have today’s course in all years.</p>
     <p><b>The great buildings</b> were drawn by hand after today’s survey and photographs, but simplified: windows, columns and figures follow the kind of the building, not always the exact number. Buildings that are gone, among them the Glaspalast, the army museum, the first Neue Pinakothek, the synagogue of 1887 and the old station, stand near their place; their size and height are estimates. So is the Residence before 1826.</p>
     <p><b>City walls:</b> their line is known, height and number of towers are estimated. The moat is left out. The ramparts of 1645 are drawn as a plain bank.</p>
-    <p><b>Trees, fields, people and colours are invented.</b></p>
+    <p><b>Trees, fields, people and colours are invented.</b> Carts, carriages, market stalls and awnings, gardens and hedges are invented too; they only follow the customs of the time.</p>
     <p><b>Ground:</b> today’s surface without buildings. The Isar falls by 14 metres within the view; the ground is tilted by that slope, so that its water can lie level. The river has today’s banks in all years, although it ran wild in many arms until the 19th century.</p>`,
     `<h2>Was bekannt ist, was ergänzt ist</h2>
     <p><b>Häuser:</b> Kein frei nutzbarer Plan zeigt jedes Haus des alten München. Nach 1945 wurde die Stadt weitgehend auf alten Grundstücken, Straßen und Baulinien wieder aufgebaut. Darum stehen hier die Häuser von heute für die um 1910, mit Umriss, Traufe und Dach aus der bayerischen Vermessung. Ein einzelnes Haus kann also Kopie, vereinfachter Wiederaufbau oder Neubau sein. Große Bauten mit Flachdach sind weggelassen; die Lücken an ihren Straßen füllen erfundene Häuser. Der Knopf „Welche Häuser sind belegt?“ färbt jedes Haus danach.</p>
     <p><b>In welchem Jahr ein Haus entstand,</b> ist daraus geschätzt, wann die Stadt sein Viertel erreichte. Vor etwa 1862 tragen dieselben Grundstücke niedrigere, abgeleitete Häuser. Die Straßen verlaufen in allen Jahren wie heute.</p>
     <p><b>Die großen Bauten</b> sind nach heutiger Vermessung und Fotografien von Hand gezeichnet, aber vereinfacht: Fenster, Säulen und Figuren folgen der Art des Gebäudes, nicht immer der genauen Zahl. Verschwundene Bauten, darunter Glaspalast, Armeemuseum, erste Neue Pinakothek, die Synagoge von 1887 und der alte Bahnhof, stehen nahe ihrem Ort; Größe und Höhe sind geschätzt. Das gilt auch für die Residenz vor 1826.</p>
     <p><b>Stadtmauer:</b> Ihr Verlauf ist bekannt, Höhe und Zahl der Türme sind geschätzt. Der Graben fehlt. Die Wälle von 1645 sind als einfacher Damm gezeichnet.</p>
-    <p><b>Bäume, Felder, Menschen und Farben sind erfunden.</b></p>
+    <p><b>Bäume, Felder, Menschen und Farben sind erfunden.</b> Auch Fuhrwerke, Kutschen, Marktstände und Markisen, Gärten und Hecken sind erfunden; sie folgen nur dem Brauch der Zeit.</p>
     <p><b>Gelände:</b> die heutige Oberfläche ohne Gebäude. Die Isar fällt im Ausschnitt um 14 Meter; das Gelände ist um dieses Gefälle gekippt, damit ihr Wasser eben liegen kann. Der Fluss hat in allen Jahren die heutigen Ufer, obwohl er bis ins 19. Jahrhundert in vielen Armen wild floss.</p>`],
   sources:[known.survey,['Overture Maps','https://docs.overturemaps.org/attribution/'],['Copernicus DEM GLO-30','https://dataspace.copernicus.eu/'],known.residence,known.hall]
 }

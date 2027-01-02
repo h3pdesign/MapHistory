@@ -1,4 +1,5 @@
 import {box,drum,gable,put,back,side,PLAIN,WINDOWS,TILES} from './cityModel.js'
+import {roofDetail,shopFront} from './streetLife.js'
 import {FRAMED,HAUSSMANN,PLASTER,ZINC,broken,lucarne,chimney} from './parisHouses.js'
 
 // The houses of Paris since the world's fair of 1889, for src/cityView.js. Place, outline and height come from the survey of today,
@@ -22,6 +23,7 @@ export function laterHouse(m,house,ground,style,near=2,edges,mark){
   const steep=kind===1&&w>5?Math.min(3,w*.3):0,rise=pitched?Math.min(kind===1?1.6:4,w*(kind===6?.36:.3)):0
   if(edges){
     m=edges;if(kind>5)return
+    if(kind<3&&h>8)shopFront(m,f,l,w,y,storey,bay,luck);if(pitched)roofDetail(m,f,l,w,y,{top:top+steep,rise,ink:roof,wall,over,luck,hatch:!steep,gutter:false})
     if(kind===1){
       // The great cornice on its blocks, two balconies on brackets, and on the noble floor hoods over the windows.
       const floors=Math.round(h/storey),bays=Math.max(1,Math.round(l/bay)),of=i=>((i+.5)/bays-.5)*l

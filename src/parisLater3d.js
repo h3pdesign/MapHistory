@@ -13,7 +13,7 @@ const measured=['IGN, LiDAR HD','https://geoservices.ign.fr/lidarhd'],tower=['To
 // The dome of Sacré-Cœur, from which its hill is measured.
 const hill=[2.343029,48.886672]
 export const parisLater3d={
-  id:'paris',name:['Paris','Paris'],span:[1889,2026],usual:2026,shapes:laterParis,town:true,town_:'paris-later',pack:[1800,1,2,4],fields:true,labels:'light',
+  id:'paris',name:['Paris','Paris'],boats:[5,30,46],span:[1889,2026],usual:2026,shapes:laterParis,town:true,town_:'paris-later',pack:[1800,1,2,4],fields:true,labels:'light',
   ground,river,water,waterName,waterAt,beyond,heart,country,haze,fog,streams,bridges,refuges,gates,squareGates,quays,riders:paris3d.riders,
   hour:14.5,windows:.45,lamps:()=>1,houses:()=>({kind:'northern'}),house:laterHouse,// The houses of today's map where the stations of the funicular stand.
   clear:[[1889,3000,'#8d8a82',[[2.34247,48.88575],[2.34265,48.88575],[2.34265,48.88559],[2.34247,48.88559]]],[1889,3000,'#8d8a82',[[2.34256,48.88481],[2.34276,48.88481],[2.34276,48.88461],[2.34256,48.88461]]]],
