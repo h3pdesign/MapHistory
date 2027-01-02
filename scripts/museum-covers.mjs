@@ -85,6 +85,13 @@ const rooms={
     {image:'battles/tables/dday.webp',x:800,top:826,high:215},
     {image:'aviation/planes/camel.webp',x:1240,top:806,high:190}]},
   // The home of a metal worker in Birmingham between a Roman tenant and a family of 1960, behind them Tenochtitlan and Edo.
+  // The harpsichord between the violin and the bronze bells, the sitar and the synthesiser
+  instruments:{wall:['#7a4636','#24120f'],floor:['#60452f','#1c120b'],plinth:stone,light:'#ffe9c0',pieces:[
+    {image:'instruments/bells.webp',x:420,top:545,high:330,wide:470},
+    {image:'instruments/gamelan.webp',x:1200,top:545,high:330,wide:420},
+    {image:'instruments/violin.webp',x:270,top:800,high:330,wide:230},
+    {image:'instruments/minimoog.webp',x:1290,top:800,high:250,wide:400},
+    {image:'instruments/harpsichord.webp',x:790,top:822,high:560,wide:600}]},
   everyday:{wall:['#56788a','#14232c'],floor:['#5a4636','#1c140d'],plinth:stone,light:'#ffeecb',pieces:[
     {image:'everyday/tenochtitlan.webp',x:400,top:545,high:330,wide:450},
     {image:'everyday/edo.webp',x:1200,top:545,high:330,wide:450},
