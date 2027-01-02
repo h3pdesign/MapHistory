@@ -1,10 +1,20 @@
 # Apps for Apple devices
 
-All apps use the data of the website and work offline.
+All apps use the data of the website. Apple TV and Apple Watch carry everything and work offline. The apps for iPhone, iPad, Vision Pro and Mac start small and download large parts, see below.
 
 `npm run build` packs the data files (JSON, GeoJSON, elevation grids and databases) with gzip under their usual names, because GitHub Pages allows 1 GB for a website. `public` keeps the plain files. `src/files.js` unpacks them in the website and in the Mac, iPhone, iPad and Vision Pro apps, so every module takes its `fetch` from there. Apple Watch reads the plain files.
 
-The published website loads its largest files from a second website: relief pictures, music, art, castles, the Moon, expeditions, portraits and city plans. That is [MapHistory-media](https://github.com/h3pdesign/MapHistory-media), and `movable` in `src/files.js` names the folders. The files stay in this repository, and `scripts/media-site.mjs` puts that website together. When `pages.yml` builds the main website, `vite.config.js` compares both and leaves out what the second one holds in the same version, so new files work at once. `fetch` from `src/files.js` and pictures made in code find the second website by themselves. The address of a picture written as HTML goes through `locate` from the same file. To move another folder, add it to `movable` and to the workflow of MapHistory-media. The apps carry all files themselves.
+The published website loads its largest files from a second website: relief pictures, music, art, castles, the Moon, expeditions, portraits and city plans. That is [MapHistory-media](https://github.com/h3pdesign/MapHistory-media), and `movable` in `src/files.js` names the folders. The files stay in this repository, and `scripts/media-site.mjs` puts that website together. When `pages.yml` builds the main website, `vite.config.js` compares both and leaves out what the second one holds in the same version, so new files work at once. `fetch` from `src/files.js` and pictures made in code find the second website by themselves. The address of a picture written as HTML goes through `locate` from the same file. To move another folder, add it to `movable` and to the workflow of MapHistory-media. The apps do not use that website.
+
+## Parts to download
+
+Large pictures, elevation grids, city plans and music are not in the apps for iPhone, iPad, Vision Pro and Mac. `src/parts.js` sorts them into parts such as *Castles and palaces*. All program code, texts and lists stay in the app, and so do the start page and the coarse globe. Each part is one file in the release [app-parts](https://github.com/h3pdesign/Orbiseum/releases/tag/app-parts).
+
+[PartStore.swift](../Pro/PartStore.swift) answers when a page asks for such a file: from the device, or else out of the part on GitHub, of which it loads only the bytes of that file. It checks every file against its hash. Under *Settings › Downloads* (`src/downloads.js`) a person keeps whole parts for use offline. Files are kept under their hash, so after an update only changed ones are loaded again, by itself on Wi-Fi.
+
+**Before a new build**, run the workflow *Publish app parts* for the same commit and wait until it has finished. It uploads the parts that changed. The Xcode build then runs `scripts/app-parts.mjs take`, which removes the published parts from the app. A part that is not published with exactly this content stays in the app, with a warning in the build log, so without the workflow the app is large but complete.
+
+Never delete or replace a file of that release while a version of the app that uses it is in the App Store or on TestFlight. A release holds 1000 files, two for each version of a part. When it is nearly full, give the next one another name in `scripts/app-parts.mjs` and in the workflow.
 
 ## Icon
 
@@ -18,7 +28,7 @@ The Mac app opens on the same start page as the website and has a house button f
 
 The apps are called Orbiseum. The project, its targets, the bundle identifiers, the address `maphistory://` and the stored settings keep the first name, MapHistory, so that updates, purchases and links go on working. Name and subtitle of the website stand in `src/name.js`.
 
-Run `npm ci`, then open `MapHistory.xcodeproj` and run the MapHistory scheme on macOS 26 or newer. Xcode builds the same Vite viewer and bundles its data for offline use. The build script looks for npm on PATH and in the two standard Homebrew locations. Mac Debug builds use local ad hoc signing. Release builds use the App Sandbox and automatic signing. Both TestFlight targets share the bundle identifier `de.h3pdesign.MapHistory`. Regenerate the project with XcodeGen only after changing `project.yml`.
+Run `npm ci`, then open `MapHistory.xcodeproj` and run the MapHistory scheme on macOS 26 or newer. Xcode builds the same Vite viewer and bundles it without the parts to download. The build script looks for npm on PATH and in the two standard Homebrew locations. Mac Debug builds use local ad hoc signing. Release builds use the App Sandbox and automatic signing. Both TestFlight targets share the bundle identifier `de.h3pdesign.MapHistory`. Regenerate the project with XcodeGen only after changing `project.yml`.
 
 ## iPhone, iPad and Apple Vision Pro
 
