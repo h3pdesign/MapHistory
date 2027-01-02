@@ -65,11 +65,15 @@ function show(){
 const told=new Set()
 let note,leaves
 function missing(id){
-  const part=parts.find(p=>p.id===id)
-  if(!part||told.has(id))return
+  const part=parts.find(p=>p.id===id),host=[...document.querySelectorAll('dialog[open]')].at(-1)||document.body
+  if(!part)return
+  if(told.has(id)){
+    // A view that has opened since would cover the note, as a battle covers the list of battles.
+    if(note?.matches(':popover-open')&&note.parentElement!==host){host.append(note);note.showPopover()}
+    return
+  }
   told.add(id)
   note??=Object.assign(document.createElement('p'),{className:'partMissing',popover:'manual',role:'status'})
-  const host=[...document.querySelectorAll('dialog[open]')].at(-1)||document.body
   if(note.parentElement!==host)host.append(note)
   const name=t(...part.name)
   note.textContent=t(`Parts of “${name}” could not be loaded. Connect to the internet, or download them under Settings for offline use.`,`Teile von „${name}“ konnten nicht geladen werden. Stellen Sie eine Internetverbindung her oder laden Sie sie in den Einstellungen für unterwegs.`)

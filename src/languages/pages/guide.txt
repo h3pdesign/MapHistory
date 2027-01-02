@@ -29,7 +29,6 @@ Museum of sites and temples|Musée des sites et des temples|Museo de yacimientos
 Castles and cities|Châteaux et villes|Castillos y ciudades|Borge og byer
 All castles and palaces|Tous les châteaux et palais|Todos los castillos y palacios|Alle borge og slotte
 Ships, trains and aircraft|Bateaux, trains et avions|Barcos, trenes y aviones|Skibe, tog og fly
-Science and inventions|Sciences et inventions|Ciencia e inventos|Videnskab og opfindelser
 Animals and the body|Les animaux et le corps|Los animales y el cuerpo|Dyr og kroppen
 Rulers and battles|Souverains et batailles|Soberanos y batallas|Herskere og slag
 Journeys and discoveries|Voyages et découvertes|Viajes y descubrimientos|Rejser og opdagelser
