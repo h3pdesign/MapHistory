@@ -17,7 +17,8 @@ import {sureMark} from './certainty.js'
 import {fronts} from './parisHouses.js'
 import {northernFronts} from './flensburgHouses.js'
 import './cityView.css'
-import {photoStage} from './photoStage.js'
+import {photoChanged,photoStage} from './photoStage.js'
+import {thenAndNow} from './cityCompare.js'
 import {fetch} from './files.js'
 
 // An ancient city in 3D: its plan raised to buildings on the ground of its time. The city itself is described in a file
@@ -588,7 +589,7 @@ export function openCity({host:map,id,city:whole,year,from,setYear,turned,ready,
   let city=ageOf(within(year)),kinds=city.known||[]
   const key=q('.cityKnown'),known=document.createElement('button')
   known.setAttribute('aria-pressed','false')
-  known.onclick=()=>{const on=key.hidden;known.setAttribute('aria-pressed',String(on));key.hidden=!on;world?.tell(on&&kinds.map(k=>k[0]));shares()}
+  known.onclick=()=>{const on=key.hidden;known.setAttribute('aria-pressed',String(on));key.hidden=!on;world?.tell(on&&kinds.map(k=>k[0]));pair.world?.tell(on&&(pair.world.city.known||[]).map(k=>k[0]));shares()}
   function shares(){
     if(key.hidden||!world)return
     const list=world.houses(),all=list.length||1
@@ -603,7 +604,7 @@ export function openCity({host:map,id,city:whole,year,from,setYear,turned,ready,
   const hours=[[Sunrise,low(3,12),'Morning','Morgen'],[Sun,city.hour??15,'Day','Tag'],[Sunset,low(24,12),'Evening','Abend'],[Moon,22,'Night','Nacht']]
   glow.prepend(...hours.map(([i,at])=>{const b=document.createElement('button');b.append(createElement(i));b.onclick=()=>daytime(at);return b}))
   function daytime(at){
-    if(at!==undefined)world?.shine(at)
+    if(at!==undefined){world?.shine(at);pair.world?.shine(at)}
     const now=at??city.hour??15
     clock_.value=now;glow.querySelector('output').textContent=`${Math.floor(now)%24}:${String(Math.round(now%1*60)).padStart(2,'0')}`
     ;[...glow.querySelectorAll('button')].forEach((b,i)=>b.setAttribute('aria-pressed',String(hours[i][1]===now)))
@@ -611,6 +612,21 @@ export function openCity({host:map,id,city:whole,year,from,setYear,turned,ready,
   clock_.oninput=()=>daytime(Number(clock_.value))
   let world,later,playing,done=false,asked=year
   year=within(year)
+  // The same city in a later year over this one. Both keep the same eye, hour and colours.
+  const follow=()=>{if(world)pair.world?.stand(world.held())}
+  const pair=thenAndNow({host,foot:q('.cityFoot'),periods,end:span[1],dated,year:()=>year,choose:next=>choose(next),
+    changed(on){el.classList.toggle('comparing',on);card.hidden=true;photoChanged();world?.redraw()},
+    redraw(){world?.redraw();pair.world?.redraw()},
+    async build(at,host,names,hidden){
+      const city=ageOf(at),parts=await partsOf(city)
+      if(done)return
+      const made=scene({city,...parts,host,names,year:()=>at,show,stand:world?.held()||held,turned(){},led:true,hidden})
+      made.shine(Number(clock_.value))
+      if(!key.hidden)made.tell((city.known||[]).map(k=>k[0]))
+      // The view may have moved while it was built.
+      made.stand(world?.held()||held)
+      return Object.assign(made,{city})
+    }})
   // The view below has its own keys.
   el.addEventListener('keydown',e=>e.stopPropagation())
   q('[data-hide]').onclick=()=>{card.hidden=true}
@@ -623,6 +639,7 @@ export function openCity({host:map,id,city:whole,year,from,setYear,turned,ready,
     slider.setAttribute('aria-valuetext',dated(year))
     slider.style.setProperty('--pct',(year-span[0])/(span[1]-span[0])*100+'%')
     ;[...q('.cityPeriods').children].forEach((b,i)=>b.setAttribute('aria-pressed',String(periods[i][0]===year)))
+    pair.years()
   }
   const title=(b,text)=>{b.title=text;b.setAttribute('aria-label',text)}
   const make=(text,action)=>{const b=document.createElement('button');b.textContent=text;b.onclick=action;return b}
@@ -634,15 +651,15 @@ export function openCity({host:map,id,city:whole,year,from,setYear,turned,ready,
     glow.setAttribute('aria-label',t('Time of day','Tageszeit'));clock_.setAttribute('aria-label',t('Hour','Uhrzeit'));[...glow.querySelectorAll('button')].forEach((b,i)=>title(b,t(...hours[i].slice(2))))
     known.textContent=t('Which houses are known?','Welche Häuser sind belegt?');shares()
     q('.cityPeriods').replaceChildren(...periods.map(([y,name])=>make(t(...name)+' · '+dated(y),()=>choose(y))))
-    sights.replaceChildren(info,modelSound('city',id),sureMark('city','reconstructed',['The ground plans come from the plan of the city. Most heights are estimated, and columns, windows and roofs follow what was usual, not a survey. The card of a building says where its height comes from.','Die Grundrisse stammen aus dem Plan der Stadt. Die meisten Höhen sind geschätzt, Säulen, Fenster und Dächer folgen dem Üblichen, nicht einer Vermessung. Woher seine Höhe stammt, sagt die Karte eines Gebäudes.']),...city.known?[known]:[],...city.sights.map(([name,lon,lat,far,turn,first=-Infinity])=>make(t(...name),()=>{
+    sights.replaceChildren(info,modelSound('city',id),pair.button,sureMark('city','reconstructed',['The ground plans come from the plan of the city. Most heights are estimated, and columns, windows and roofs follow what was usual, not a survey. The card of a building says where its height comes from.','Die Grundrisse stammen aus dem Plan der Stadt. Die meisten Höhen sind geschätzt, Säulen, Fenster und Dächer folgen dem Üblichen, nicht einer Vermessung. Woher seine Höhe stammt, sagt die Karte eines Gebäudes.']),...city.known?[known]:[],...city.sights.map(([name,lon,lat,far,turn,first=-Infinity])=>make(t(...name),()=>{
       if(city.dated){if(first>0&&year!==first)choose(first)}else if(year<first)choose(city.usual)
       world?.look(lon,lat,far,turn)
     })))
     wait.textContent=t('Building the city…','Die Stadt entsteht …')
     about.innerHTML=t(...city.about)+
       `<p>${city.sources.map(([name,url])=>`<a href="${url}" target="_blank" rel="noopener">${name}</a>`).join(' · ')} · <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">© OpenStreetMap contributors</a> (ODbL)</p><p>${demCredit}</p>`
-    dates()
-    world?.redraw()
+    pair.labels();dates()
+    world?.redraw();pair.world?.redraw()
   }
   // Full screen has no timeline, so the periods play here.
   function pause(){
@@ -672,11 +689,14 @@ export function openCity({host:map,id,city:whole,year,from,setYear,turned,ready,
     wait.textContent=t('The 3D view could not be opened. It needs WebGL 2.','Die 3D-Ansicht ließ sich nicht öffnen. Sie braucht WebGL 2.')
   }
   // stand: the view of the age before, which the next one keeps.
+  const partsOf=mine=>Promise.all([Promise.all([read('plans/'+id),mine.town&&readTown(mine.town_||id,mine)]),fetch('./'+mine.ground.file).then(r=>{if(!r.ok)throw Error(mine.ground.file);return r.arrayBuffer()}),new Promise(r=>setTimeout(r,30)),mine.load?.()])
+    .then(([[plan,town],buffer])=>({items:unpack(town?town.join(mine.moved?plan.items.filter(i=>!mine.moved.includes(`${i[5]}|${i[2]}`)):plan.items):plan.items,plan.unit),town,buffer}))
   function load(stand){
     const mine=city
-    return Promise.all([Promise.all([read('plans/'+id),mine.town&&readTown(mine.town_||id,mine)]),fetch('./'+mine.ground.file).then(r=>{if(!r.ok)throw Error(mine.ground.file);return r.arrayBuffer()}),new Promise(r=>setTimeout(r,30)),mine.load?.()]).then(([[plan,town],buffer])=>{
+    return partsOf(mine).then(parts=>{
       if(done||mine!==city)return
-      world=scene({city,items:unpack(town?town.join(city.moved?plan.items.filter(i=>!city.moved.includes(`${i[5]}|${i[2]}`)):plan.items):plan.items,plan.unit),town,buffer,host,names,year:()=>year,show,from,stand,turned})
+      world=scene({city,...parts,host,names,year:()=>year,show,from,stand,turned(degrees){turned(degrees);follow()},hidden:pair.covers,front:()=>pair.leads()&&pair.world})
+      follow()
       if(clock_.value!=world.hour())world.shine(Number(clock_.value))
       wait.hidden=true
       el.classList.add('ready')
@@ -688,7 +708,7 @@ export function openCity({host:map,id,city:whole,year,from,setYear,turned,ready,
   }
   /** Makes the city known to the photo mode. Its eye: hour and camera. */
   let noPhoto
-  const forPhotos=mine=>photoStage({...mine.photo,link:()=>`${cityLink(id)}?year=${year}`,name:()=>[t(...city.name),dated(year)],
+  const forPhotos=mine=>photoStage({...mine.photo,shown:()=>!el.classList.contains('comparing'),link:()=>`${cityLink(id)}?year=${year}`,name:()=>[t(...city.name),dated(year)],
     eye:()=>[mine.hour(),...mine.held().flat()],stand([hour,...seen]){daytime(hour);mine.stand([seen.slice(0,3),seen.slice(3)])}})
   let held
   function change(){
@@ -740,10 +760,11 @@ export function openCity({host:map,id,city:whole,year,from,setYear,turned,ready,
     // Centre, scale and direction of the map that shows the same.
     eye:()=>world?.eye(),
     // Turns back to a map seen from above. then() gets its centre, pixels per metre and direction.
-    flatten(then){el.classList.add('leaving');world.flatten(then)},
+    flatten(then){pair.close();el.classList.add('leaving');world.flatten(then)},
     remove(fade){
       if(done)return
       done=true
+      pair.close()
       noPhoto?.()
       pause();clearTimeout(later);clearTimeout(building);stopLabels()
       el.classList.remove('ready')
@@ -752,7 +773,9 @@ export function openCity({host:map,id,city:whole,year,from,setYear,turned,ready,
   }
 }
 
-function scene({city,items,town,buffer,host,names,year,show,from,stand,turned}){
+// led: another view moves the camera. hidden() tells that nobody sees the picture now. front() is the scene that lies over
+// this one and gets its taps.
+function scene({city,items,town,buffer,host,names,year,show,from,stand,turned,led=false,hidden,front}){
   // A city can bring houses of its own, drawn with the same arguments as house() in cityModel.js.
   const drawHouse=city.house||house,drawPerson=city.person||person
   const {ground}=city,k=Math.cos((ground.south+ground.north)/360*Math.PI)*METRES,lon0=(ground.west+ground.east)/2,lat0=(ground.south+ground.north)/2
@@ -1537,7 +1560,7 @@ function scene({city,items,town,buffer,host,names,year,show,from,stand,turned}){
     if(late>8&&!coarse&&sharp()>1){coarse=true;renderer.setPixelRatio(Math.max(1,sharp()*.6))}
   }
   function redraw(){
-    if(pending||lost)return
+    if(pending||lost||hidden?.())return
     pending=requestAnimationFrame(now=>{
       pending=0
       if(!w||!h||lost)return
@@ -1564,13 +1587,15 @@ function scene({city,items,town,buffer,host,names,year,show,from,stand,turned}){
     // It does not fit the city once the view moves.
     fading?.updatePlaybackRate(6)
     holding=true
-    // The view stays above the ground, and what it turns about lies on it.
+    // The view stays above the ground, and what it turns about lies on it. One that is led stands where the other does.
     const {target}=controls
+    if(!led){
     target.x=Math.max(-x1*.9,Math.min(x1*.9,target.x));target.z=Math.max(-z1*.9,Math.min(z1*.9,target.z))
     const lift=land.at(target.x,target.z)+6-target.y
     if(Math.abs(lift)>.5){target.y+=lift*.2;camera.position.y+=lift*.2}
     const floor_=land.at(camera.position.x,camera.position.z)+14
     if(camera.position.y<floor_){camera.position.y=floor_;camera.lookAt(target)}
+    }
     holding=false
     camera.near=Math.max(2,camera.position.distanceTo(target)/60);camera.updateProjectionMatrix()
     turned(-heading()*180/Math.PI)
@@ -1617,9 +1642,13 @@ function scene({city,items,town,buffer,host,names,year,show,from,stand,turned}){
   canvas.addEventListener('pointerdown',e=>{cancelAnimationFrame(flight);down=e.isPrimary?[e.clientX,e.clientY]:null})
   canvas.addEventListener('pointerup',e=>{
     if(!down||!e.isPrimary||Math.hypot(e.clientX-down[0],e.clientY-down[1])>6)return
-    const r=canvas.getBoundingClientRect(),x=e.clientX-r.left,y=e.clientY-r.top
+    const r=canvas.getBoundingClientRect(),point=[e.clientX-r.left,e.clientY-r.top]
+    show(front?.()?front().at(...point):at(...point))
+  })
+  // The building at a point of the picture, or nothing.
+  function at(x,y){
     const named=marks.find(([[a,b,c,d]])=>x>=a-3&&x<=c+3&&y>=b-3&&y<=d+3)
-    if(named)return show(named[1])
+    if(named)return named[1]
     const ray=new T.Raycaster();ray.setFromCamera(new T.Vector2(x/w*2-1,1-y/h*2),camera)
     // Only the corners are still in memory.
     let first
@@ -1631,8 +1660,8 @@ function scene({city,items,town,buffer,host,names,year,show,from,stand,turned}){
       if(hit&&(!first||hit.distance<first.distance))first={distance:hit.distance,item:parts.find(([a,b])=>hit.faceIndex>=a&&hit.faceIndex<b)?.[2]}
     }
     const item=first?.item
-    show(item?.name[0]?item:null)
-  })
+    return item?.name[0]?item:null
+  }
   function resize(){
     w=host.clientWidth;h=host.clientHeight
     if(!w||!h)return
@@ -1658,7 +1687,7 @@ function scene({city,items,town,buffer,host,names,year,show,from,stand,turned}){
   // The tilted view goes closer than the map. The way back undoes this, so that a mere look leaves the map as it was.
   const nearer=from?Math.min(.8,start()[2]/away):.8
   if(from&&!stand)look(from.lon,from.lat,away*nearer,-from.turned)
-  return {build,look,zoom,redraw,houses:()=>homes,held:()=>[controls.target.toArray(),camera.position.toArray()],
+  return {build,look,zoom,redraw,at,houses:()=>homes,held:()=>[controls.target.toArray(),camera.position.toArray()],
     stand([target,eye]){cancelAnimationFrame(flight);controls.target.fromArray(target);camera.position.fromArray(eye);controls.update();redraw()},
     photo:{canvas,renderer,draw(){if(lost)return;camera.updateMatrixWorld();refine();woods.update(camera,canvas.height);reflect();renderer.render(world,camera)}},
     // The hour of the day, from 0 to 24.
