@@ -43,15 +43,19 @@ export function elbeGround({heights,nx,ny,dx,dz,x1,z1,place,year,river},{level,q
       else if(away[n]<reach)heights[n]=Math.max(level+1,Math.min(heights[n],level+1.2+(away[n]-10)*.32))
     }
   }
-  const lines=quays.filter(([first])=>first<=year).map(([,a,b,top])=>{const ring=rings[0],{way,side}=stretch(ring,place(...a),place(...b)),xs=way.map(p=>p[0]),zs=way.map(p=>p[1]);return {way,side,top,box:[Math.min(...xs)-WIDE-6,Math.max(...xs)+WIDE+6,Math.min(...zs)-WIDE-6,Math.max(...zs)+WIDE+6]}})
+  const lines=quays.filter(([first])=>first<=year).map(([,a,b,top])=>{const ring=rings[0],{way,side}=stretch(ring,place(...a),place(...b)),xs=way.map(p=>p[0]),zs=way.map(p=>p[1]);const near=new Map(),cell=v=>Math.floor(v/40),r=WIDE+6
+    // The pieces of the line near each square of 40 metres.
+    way.slice(1).forEach(([bx,bz],i)=>{const [ax,az]=way[i];for(let a=cell(Math.min(ax,bx)-r);a<=cell(Math.max(ax,bx)+r);a++)for(let b=cell(Math.min(az,bz)-r);b<=cell(Math.max(az,bz)+r);b++){const k=a*9999+b;near.has(k)?near.get(k).push(i):near.set(k,[i])}})
+    return {way,side,top,near,box:[Math.min(...xs)-WIDE-6,Math.max(...xs)+WIDE+6,Math.min(...zs)-WIDE-6,Math.max(...zs)+WIDE+6]}})
   // The nearest quay of a place on land, at most `wide` metres away.
-  const behind=(x,z,wide)=>lines.find(({way,side,box:[xa,xb,za,zb]})=>{
+  const behind=(x,z,wide)=>lines.find(({way,side,near,box:[xa,xb,za,zb]})=>{
     if(x<xa||x>xb||z<za||z>zb)return false
     let far=wide,land=false
-    way.slice(1).forEach(([bx,bz],i)=>{
-      const [ax,az]=way[i],ux=bx-ax,uz=bz-az,l=ux*ux+uz*uz||1,t=((x-ax)*ux+(z-az)*uz)/l;if(t<(i?-.6:0)||t>(i<way.length-2?1.6:1))return
+    for(const i of near.get(Math.floor(x/40)*9999+Math.floor(z/40))||[]){
+      const [ax,az]=way[i],[bx,bz]=way[i+1]
+      const ux=bx-ax,uz=bz-az,l=ux*ux+uz*uz||1,t=((x-ax)*ux+(z-az)*uz)/l;if(t<(i?-.6:0)||t>(i<way.length-2?1.6:1))continue
       const e=Math.max(0,Math.min(1,t)),d=Math.hypot(x-ax-e*ux,z-az-e*uz);if(d<far){far=d;land=((x-ax)*-uz+(z-az)*ux)*side>0}
-    })
+    }
     return far<wide&&land
   })
   for(let j=0;j<ny;j++)for(let i=0;i<nx;i++){const n=j*nx+i,line=away[n]>=10&&away[n]<WIDE+6&&behind(i*dx-x1,j*dz-z1,WIDE+6);if(line)heights[n]=line.top-.3}
