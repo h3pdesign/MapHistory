@@ -70,16 +70,16 @@ export function startMuseums(drawn){
     showBuilding()
     showWing()
   }
-  const glide=to=>to.scrollIntoView({behavior:calm.matches?'auto':'smooth',block:'start'})
-  /** Opens a wing by its id. of: a museum whose room and card are marked. */
-  function open(id,{go=true,of}={}){
+  const glide=(to,smooth=true)=>to.scrollIntoView({behavior:smooth&&!calm.matches?'smooth':'auto',block:'start'})
+  /** Opens a wing by its id. of: a museum whose room and card are marked. smooth: whether the page glides there. */
+  function open(id,{go=true,of,smooth}={}){
     const next=wings.find(w=>w.id===id)
     if(!next)return
     wing=next
     showWing()
     if(!go)return
     const at=of&&q(`.wingHall li[data-museum=${of}]`)
-    glide(q('.wingRooms'))
+    glide(q('.wingRooms'),smooth)
     if(!at)return
     at.classList.add('found')
     q(`.wingView [data-museum=${of}]`).classList.add('found')

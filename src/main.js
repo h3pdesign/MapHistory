@@ -146,7 +146,7 @@ const openers={
     start.onScreen=start.open
     if(!back&&!start.open)start.visit()
     // On the way back the place itself opens its page.
-    if(!back)await start.enter(start.roomOf(asked),start.open)
+    if(!back)await start.enter(start.roomOf(asked),start.open,asked.get('wing'))
     start.showModal()
     if(asked.has('collection'))import('./library.js').then(m=>m.openLibrary(asked.get('collection')))
     if(asked.has('library'))import('./library.js').then(m=>m.openLibrary())
