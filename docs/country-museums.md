@@ -8,6 +8,8 @@ A museum of this kind tells the history of one country hall by hall: pictures wi
 
 [`#egypt`](https://orbiseum.com/#egypt) is the Egyptian museum: 16 halls from the first farmers to today, 55 objects of the Metropolitan Museum of Art, and what the site has on Egypt. `#egypt?hall=mastaba` tells how the pyramid came out of the mastaba, with a drawing at one scale (`src/countries/egypt/bench.js`) and the place itself in 3D, `#castles?castle=saqqara`.
 
+[`#money`](https://orbiseum.com/#money) is the museum of money and trade. It follows a subject instead of a country: 14 halls, 50 exhibits, five charts and 23 coins to turn over, `#money?piece=owl`.
+
 | What | Where |
 | --- | --- |
 | Page of the museum, search, plan of the halls | `src/countryMuseum.js`, `src/countryMuseum.css` |
@@ -32,7 +34,7 @@ A **hall** has `id`, `wall` (colour), `title`, `dates`, `text`, and if you like:
 - `doors`: `[link, title, line]` to a theme or another museum.
 - `area` and `frame`: the theme of History that its map shows, and the part of the world, `[west, south, east, north]`, where they differ from the museum’s own.
 - `span`: the first and the last year; the hall then lists every event of these years in the museum’s theme, with links to the map. The halls of one museum should follow each other without a gap.
-- `extra`: a name; the function `extra` of the museum builds what stands there, such as the guide to inscriptions.
+- `extra`: a function that gives back what stands below the text of the hall, such as the guide to inscriptions or a chart of `src/countries/money/charts.js`.
 - `quiet: true`: a sober hall. The tests let no soldiers, aircraft or battles stand there.
 
 An **exhibit** has `id`, `year`, `name`, `text`, and if you like `unsure` (what is uncertain), `event` (`YEAR English title` of an event on the map), `links`, `source`, `what` (what it is, such as `Oil on canvas · Anton Graff`) with `today` (the museum that keeps it) or `where` (the place it stands at or shows), or both in one line as `place`, `shot` (`[name, address]` of a picture that is not from Wikimedia Commons) and `stone` (its inscription, see below). Texts are pairs, English first.
@@ -42,6 +44,8 @@ An **exhibit** has `id`, `year`, `name`, `text`, and if you like `unsure` (what 
 **To draw the maps**, run `node scripts/country-maps.mjs ID`. It photographs the map of History for each year that has no map yet. With years it draws those again.
 
 **To add a country**, make its folder in `src/countries`, then add a line in `src/countries/index.js`, `src/links.js`, `src/museums.js`, the icons of `src/siteMenu.js`, `pages` of `src/searchIndex.js` and the table in the README. The picture for the start page comes from `node scripts/museum-covers.mjs ID`.
+
+A museum may bring its own parts in `index.js`: `entrance(visit)` stands at the entrance instead of the slider of the borders, `boxed(id)` shows an exhibit in its own way in a hall, `show(exhibit)` on its page. Where they give back nothing, the exhibit looks as usual.
 
 ## Inscriptions
 
@@ -104,3 +108,18 @@ The app has the same halls. `scripts/tv-countries.mjs` packs every museum of `sr
 - **Later pictures.** Many scenes were painted long after the event. The label then gives both years, and the text says what is invented where that is known.
 - **Maps.** They show the borders of the map of [Germany](historical-maps.md) in that year with its simplifications. Before 843 there is none.
 - **Austria, Switzerland and Bohemia** belonged to the Empire for centuries. They appear only where German history needs them.
+
+## Money and trade: sources and limits
+
+**Coins.** `src/countries/money/coins.js` holds metal, diameter, weight and what both sides show; a coin listed there lies on the tray of the entrance and turns on its page. `data/money-coins.txt` names the photographs of both sides. `python3 scripts/money_coins.py FOLDER NAME` loads them, takes away the ground and writes the pictures of front (`large`) and back (`back`) and the outlines (`outlines.json`). Run it after `scripts/country_museum.py money`, which drops what its own list does not name from `pictures.json`.
+
+- `coinStage.js` builds the coin in 3D from the two photographs and the outline of the front. Its thickness follows from weight, diameter and metal. The relief comes from light and dark in the photograph: an impression, not a measurement. No photograph shows the edges, so they are plain.
+- On the tray all coins lie at one scale. Where weight or diameter were not published with the picture (`approx`), usual values of the type stand in.
+- The sovereign is put together from two pieces, the Joachimsthaler is an electrotype copy. Both pages say so. The coin of the Tang has only one side with writing and does not turn.
+- Most coins were photographed by the Classical Numismatic Group (CC BY-SA). Weights and dates are those of the auction or the collection as given on Wikimedia Commons.
+
+**Charts.** Silver of the Roman coins after NGC Ancients; the bill of exchange of 1399 after John Munro; tulip prices after the Encyclopaedia Romana, and how few took part after Anne Goldgar; bread prices of 1919 to 1923 after the Bundestag, the dollar after David Luebke; the Dow Jones after Federal Reserve History. The line of the Dow joins five turning points and is no daily record.
+
+**Texts.** Each exhibit names its sources where figures need them; the rest, and the texts of the halls, were written from general knowledge. When coinage began, who painted Pacioli and how far one may trust the story of the sunken stone of Yap is uncertain, and the pages say so.
+
+The Apple TV app shows the halls and exhibits with the front of each coin, without the turning view and the charts.

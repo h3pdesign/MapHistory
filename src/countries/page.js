@@ -11,6 +11,7 @@ export const isSmall=([w,h])=>w<=460&&h<=560
 /** The picture of an exhibit in its frame. Things cut out of their photograph have none. */
 export function frame(country,id,large){
   const [w,h,,,,cut]=country.pictures[id]
+  if(cut&&country.boxed?.(id))return country.boxed(id)
   if(cut)return Object.assign(new Image(w,h),{className:'cmCut'+(large?' large':''),src:`./countries/${country.id}/${large?`large/${id}.avif`:id+'.webp'}`,alt:'',loading:large?'eager':'lazy',decoding:'async'})
   const little=isSmall([w,h]),el=make('span','cmFrame'+(little?' cmPortrait':'')+(large?' large':''))
   el.append(Object.assign(new Image(w,h),{src:`./countries/${country.id}/${large&&!little?`large/${id}.avif`:id+'.webp'}`,alt:'',loading:large?'eager':'lazy',decoding:'async'}))
@@ -21,9 +22,9 @@ export function frame(country,id,large){
 export function piecePage(country,own,{row,pieces,visit,home}){
   const {hall,id}=own,at=row.indexOf(id),[,,file,author,licence,cut]=country.pictures[id]
   const step=(to,icon)=>to&&Object.assign(button('icon',()=>visit(to),createElement(icon)),{title:of(pieces.get(to).name),ariaLabel:of(pieces.get(to).name)})
-  const picture=frame(country,id,true)
-  const image=picture.querySelector('img')||picture
-  image.alt=of(own.name)
+  // A museum may show a thing in its own way, such as a coin that turns.
+  const picture=country.show?.(own)||frame(country,id,true),image=picture.querySelector('img')||picture
+  if(image.tagName==='IMG')image.alt=of(own.name)
   if(image.width>image.height*1.8)image.classList.add('cmSlab')
   const links=(own.links||[]).map(([words,href])=>link('cmLink',href,of(words),createElement(ArrowRight)))
   if(own.event)links.unshift(link('cmLink','#history?event='+encodeURIComponent(own.event),createElement(MapIcon),t('On the map','Auf der Karte')))
