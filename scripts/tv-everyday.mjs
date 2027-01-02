@@ -6,7 +6,7 @@ import {wages} from '../src/everyday/wages.js'
 import {wayTo} from './tv-countries.mjs'
 
 /** Width by height of a WebP file with transparent ground, read from its head. */
-async function ratioOf(file){
+export async function ratioOf(file){
   const handle=await open(file),head=Buffer.alloc(30)
   await handle.read(head,0,30,0);await handle.close()
   if(head.toString('latin1',12,16)!=='VP8X')throw Error('Not a cut picture: '+file)

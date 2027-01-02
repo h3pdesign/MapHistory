@@ -1,0 +1,156 @@
+/* The museum of music. museum.css has the halls and plinths. Here stand the entrance (.muDoor), the one tune on many instruments (.muSame), and the page of an
+   instrument (.muPage): its model, the bench to play it (.muBench) and its story (.muTold). The keys are light and dark in every colour look, as on a piano. */
+#instruments{inset:0;width:100vw;height:100dvh;max-width:none;max-height:none;margin:0;border-radius:0;background:var(--surface)}
+#instruments[open]{display:flex;flex-direction:column}
+#instruments [hidden]{display:none!important}
+#instruments>:is(header,nav,.muTools,.hallPlan){flex:none}
+#instruments h1{margin:0;font-size:16px;font-weight:650;letter-spacing:-.3px}
+#instruments.tabbed>header h1{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+#instruments section{padding:0;border:0}
+#instruments .hallHead h2{display:block}
+.muTools{display:flex;align-items:center;gap:10px;padding:10px 20px;border-bottom:1px solid var(--line)}
+.muTools input{flex:0 1 300px;min-width:0;height:36px;padding:0 11px;border:1px solid var(--edge);border-radius:8px;background:var(--surface);font-size:13px}
+.muTools [role=status]{font-size:12.5px;color:var(--muted)}
+.muWall{position:relative;flex:1;min-height:0;overflow:auto;overscroll-behavior:contain;background:light-dark(#d9d8d4,#121416)}
+.muNone{margin:0;padding:60px 20px;text-align:center;color:var(--muted)}
+#instruments .hallFloor{--row:430px;--floorTone:#6f5237}
+.muWall .hallFloor img.exhibitThing{width:auto;height:auto;max-width:min(calc(330px*var(--show)),calc(100vw - 40px));max-height:calc(var(--high) - var(--base));object-fit:contain;object-position:bottom}
+
+/* The entrance: strings in the dark */
+.muDoor{color:#f8ecd8;background:repeating-linear-gradient(90deg,#0000 0 78px,#e8c98a26 78px 79px),radial-gradient(ellipse 70% 120% at 50% 0,#6d3a2b,#0000),#1d1418}
+.muDoor>div{max-width:860px;margin:auto;padding:54px 24px 48px;text-align:center}
+#instruments .muDoor h2{display:block;height:auto;margin:0 0 14px;font:normal 46px/1.08 var(--serif);letter-spacing:-.9px;color:inherit;text-wrap:balance}
+.muDoor p{max-width:680px;margin:auto;font-size:16px;line-height:1.6;text-wrap:pretty}
+.muStart{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin-top:26px}
+#instruments .muStart button{height:auto;min-height:42px;padding:8px 17px;border:1px solid color-mix(in srgb,currentColor 42%,#0000);border-radius:21px;background:none;color:inherit;font-size:14px;font-weight:570}
+#instruments .muStart button:hover{background:#ffffff1c}
+
+/* One tune on many instruments */
+#instruments .muSame{padding:40px 24px 44px;background:var(--surface);color:var(--text)}
+.muSame>*{max-width:1000px;margin-inline:auto}
+#instruments :is(.muSame,.muAbout)>h2{display:block;height:auto;margin-block:0 8px;font:normal 32px/1.15 var(--serif);letter-spacing:-.5px}
+.muSame>p{margin-block:0 18px;font-size:15.5px;line-height:1.6;text-wrap:pretty}
+.muAct{display:flex;flex-wrap:wrap;align-items:center;gap:8px 18px;min-height:46px}
+#instruments .muAll{display:inline-flex;align-items:center;gap:9px;height:auto;min-height:44px;padding:8px 18px;border:0;border-radius:9px;background:var(--accent);color:var(--surface);font-size:15px;font-weight:620}
+#instruments .muAll svg{width:17px;height:17px;fill:currentColor}
+.muNow{margin:0;font:normal 18px/1.3 var(--serif)}
+.muTiles{display:grid;grid-template-columns:repeat(auto-fill,minmax(112px,1fr));gap:10px;margin-block:18px}
+#instruments .muTile{display:flex;flex-direction:column;justify-content:end;align-items:center;gap:8px;height:auto;min-height:126px;padding:10px 6px;border:1px solid var(--line);border-radius:10px;background:none;color:var(--text);font-size:12.5px;font-weight:570;line-height:1.25;white-space:normal;text-align:center}
+.muTile img{max-width:96px;height:76px;object-fit:contain}
+#instruments .muTile:hover{border-color:var(--accent)}
+#instruments .muTile[aria-pressed=true]{border-color:var(--accent);background:color-mix(in srgb,var(--accent) 14%,#0000);box-shadow:0 0 0 1px var(--accent)}
+.muSame .muSmall{margin:0 auto;font-size:13px;color:var(--muted)}
+
+/* An instrument */
+.muPage{display:grid;grid-template:minmax(260px,1fr) auto/minmax(0,1fr) minmax(330px,420px);min-height:100%;height:100%;background:var(--surface)}
+.muShow{position:relative;min-width:0;min-height:0;background:radial-gradient(ellipse 75% 65% at 50% 45%,color-mix(in oklab,var(--wall),#fff 20%),#0000),linear-gradient(color-mix(in oklab,var(--wall),#000 28%),color-mix(in oklab,var(--wall),#000 55%))}
+.muStage{position:absolute;inset:0;overflow:hidden}
+.muStage:is(:fullscreen,.wholeScreen){background:radial-gradient(ellipse 75% 65% at 50% 45%,color-mix(in oklab,var(--wall),#fff 20%),#0000),color-mix(in oklab,var(--wall),#000 42%)}
+.muStage>img{position:absolute;inset:6%;width:88%;height:88%;object-fit:contain}
+.muStage.ready>img{display:none}
+.muStage canvas{display:block;width:100%;height:100%;cursor:grab;touch-action:pan-y;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+.muStage canvas:focus-visible{outline:2px solid #fff;outline-offset:-4px}
+.muHint{position:absolute;left:14px;right:70px;top:14px;display:flex;align-items:start;gap:7px;margin:0;font-size:12.5px;line-height:1.35;color:#fff;text-shadow:0 1px 4px #000c;pointer-events:none}
+.muHint svg{width:16px;height:16px;flex:none}
+.muTold{grid-column:2;grid-row:1/3;overflow:auto;padding:16px 26px 26px}
+.muPaths{display:flex;align-items:center;gap:4px;margin:0 38px 16px -8px}
+#instruments .muHome{height:auto;min-height:34px;padding:4px 10px 4px 5px;gap:8px;font-size:12.5px;font-weight:570;text-align:left}
+.muHome i{display:grid;place-items:center;flex:none;min-width:24px;height:24px;border-radius:2px;background:var(--wall);color:#fff;font:normal 14px/1 var(--serif)}
+#instruments .muTold>h2{display:block;height:auto;margin:0;font:normal 31px/1.12 var(--serif);letter-spacing:-.6px;overflow-wrap:break-word;text-wrap:balance}
+.muTold p{margin:6px 0 0;font-size:15.5px;line-height:1.6;text-wrap:pretty}
+.muTold .muIntro{margin-top:14px;font:normal 18.5px/1.5 var(--serif)}
+.muSubject{display:flex;align-items:center;gap:10px}
+.muSubject svg{flex:none;width:19px;height:19px;color:var(--accent)}
+.muLinks{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}
+#instruments .muLink{display:inline-flex;align-items:center;gap:8px;min-height:38px;box-sizing:border-box;padding:6px 13px;border:1px solid var(--edge);border-radius:9px;color:var(--accent);font-size:13px;font-weight:570;line-height:1.25;text-decoration:none}
+#instruments .muLink:hover{border-color:var(--accent);background:var(--tint)}
+.muLink svg{flex:none;width:16px;height:16px}
+.muTold .muSource{font-size:12.5px;line-height:1.55;color:var(--muted)}
+.muSource a{color:inherit;overflow-wrap:anywhere}
+.muSource svg{width:11px;height:11px;margin-left:3px}
+
+/* The bench below the model, dark like the top of a piano */
+#instruments .muBench{grid-column:1;min-width:0;padding:12px 16px 12px;background:#17181b;color:#f1ede4}
+.muBench>*+*{margin-top:10px}
+.muTop{display:flex;align-items:start;justify-content:space-between;gap:10px 18px}
+.muTunes{display:flex;flex-wrap:wrap;align-items:center;gap:8px;min-width:0}
+.muTunes small{flex-basis:100%;font-size:12.5px;line-height:1.4;color:#c5bfb2}
+#instruments .muBench :is(.muTune,.muOn,.muClear,.muChoice button){display:inline-flex;align-items:center;gap:8px;height:auto;min-height:40px;padding:7px 14px;border:1px solid #ffffff3d;border-radius:9px;background:#ffffff12;color:inherit;font-size:13.5px;font-weight:570;line-height:1.25;text-align:left;white-space:normal}
+#instruments .muBench :is(.muTune,.muOn,.muClear,.muChoice button):hover{background:#ffffff24}
+#instruments .muBench :is(.muTune.first,.muOn){border-color:#f0b75a;background:#f0b75a;color:#1b1206}
+#instruments .muBench :is(.muTune.first,.muOn):hover{background:#ffcb78}
+.muBench button svg{flex:none;width:16px;height:16px}
+.muMute{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin:0;font-size:14px}
+.muScopeBox{flex:0 0 260px}
+.muScope{display:block;width:100%;height:58px;border-radius:7px;background:#0b0d0f}
+.muScopeNames{display:flex;justify-content:space-between;gap:10px;margin-top:3px;font-size:11.5px;color:#b9b3a6}
+.muWays{display:flex;flex-wrap:wrap;align-items:center;gap:8px 16px}
+.muChoice{display:flex;flex-wrap:wrap;gap:6px}
+#instruments .muBench .muChoice [aria-pressed=true]{border-color:#8fe3c0;background:#8fe3c02e}
+.muSlide{display:flex;align-items:center;gap:8px;font-size:13px}
+#instruments .muSlide input{width:120px;margin:0;background:#ffffff4d;--fill:#f0b75a}
+.muShelf{display:flex;align-items:stretch;gap:6px}
+#instruments .muBench .muShift{flex:none;width:36px;height:auto;min-height:40px;border:1px solid #ffffff3d;border-radius:8px;background:none;color:inherit}
+#instruments .muBench .muShift:disabled{opacity:.3}
+.muKeys{position:relative;display:flex;flex-wrap:wrap;gap:5px;flex:1;min-width:0;touch-action:pan-y;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+#instruments .muKey{display:flex;flex-direction:column;align-items:center;justify-content:end;gap:3px;flex:1 1 42px;min-width:38px;max-width:110px;height:auto;min-height:56px;padding:6px 2px;border:0;border-radius:3px 3px 7px 7px;background:#f6f1e6;color:#24211c;font-size:13px;font-weight:620;line-height:1.1;touch-action:inherit;box-shadow:inset 0 -4px #d9d1bf}
+.muKey kbd{font:500 10.5px/1 var(--sans,inherit);color:#6c6558;background:none;border:0;padding:0}
+.piano{flex-wrap:nowrap;gap:2px}
+#instruments .piano .muKey{flex:1 1 0;max-width:none;min-width:0;min-height:104px}
+#instruments .piano .black{position:absolute;z-index:1;top:0;left:calc(100%/var(--many)*var(--at));width:calc(100%/var(--many)*.62);height:62%;min-height:0;transform:translateX(-50%);background:#232227;color:#f1ede4;box-shadow:inset 0 -4px #0b0b0d;font-size:11px}
+.piano .black kbd{color:#bdb7aa}
+#instruments .muKey:hover{background:#fffdf6}
+#instruments .piano .black:hover{background:#3a393f}
+#instruments .muBench .muKey.on{background:#f0b75a;color:#1b1206;box-shadow:inset 0 -2px #b57c23}
+.muBench .on kbd{color:inherit}
+.muTip{display:flex;align-items:center;gap:7px;margin-bottom:0;font-size:12px;color:#b9b3a6}
+.muTip svg{flex:none;width:15px;height:15px}
+@media(pointer:coarse){#instruments .muTip,.muKey kbd{display:none}}
+.muGrid{display:grid;gap:4px}
+.muRow{display:grid;grid-template-columns:118px minmax(0,1fr);gap:8px;border-radius:6px}
+#instruments .muHit{justify-content:start;height:auto;min-height:26px;padding:3px 9px;border:1px solid #ffffff30;border-radius:6px;background:#ffffff10;color:inherit;font-size:12.5px;font-weight:570;text-align:left;white-space:normal;touch-action:manipulation}
+#instruments .muHit.on,#instruments .chosen .muHit{border-color:#f0b75a}
+.muSteps{display:grid;grid-template-columns:repeat(16,minmax(0,1fr));gap:3px}
+#instruments .muStep{--c:#c8402c;width:auto;min-width:0;height:auto;min-height:26px;padding:0;border:1px solid color-mix(in srgb,var(--c) 55%,#0000);border-radius:4px;background:color-mix(in srgb,var(--c) 14%,#17181b)}
+#instruments .muStep.s1{--c:#e0852f}#instruments .muStep.s2{--c:#e2c43c}#instruments .muStep.s3{--c:#ece8dc}
+#instruments .muStep[aria-pressed=true]{background:var(--c)}
+#instruments .muStep.now{outline:2px solid #fff;outline-offset:0}
+
+#instruments .muAbout{padding:44px 24px 56px;background:var(--surface);color:var(--text);border-top:1px solid var(--line)}
+.muAbout>*{max-width:860px;margin-inline:auto}
+.muAbout p{font-size:15px;line-height:1.6}
+.muAbout summary{cursor:pointer;font-weight:570;color:var(--accent)}
+.muAbout li{margin:7px 0;font-size:13px;line-height:1.45}
+.muAbout a{color:inherit}
+#instruments :is(a,summary,.muTile,.muHit,.muStep):focus-visible{outline:2px solid currentColor;outline-offset:2px}
+#instruments .muKey:focus-visible{outline:3px solid #8fe3c0;outline-offset:-3px}
+
+@media(max-width:900px){
+  .muPage{display:block;height:auto}
+  .muShow{height:min(46dvh,400px)}
+  /* The X of the page stands in this corner. */
+  #instruments .muStage:not(.wholeScreen) .fullScreen{right:62px}
+  .muHint{right:118px}
+  .muTold{padding:14px 18px 26px;overflow:visible}
+  .muPaths{margin-right:-8px}
+  #instruments .muTold>h2{font-size:28px}
+}
+@media(max-width:620px){
+  .muTools{padding:8px 12px}
+  .muTools input{flex:1}
+  .muDoor>div{padding:34px 18px 32px}
+  #instruments .muDoor h2{font-size:33px}
+  .muDoor p{font-size:15px}
+  #instruments .hallFloor{--row:360px}
+  #instruments .muSame{padding:30px 16px 34px}
+  .muTiles{grid-template-columns:repeat(auto-fill,minmax(94px,1fr));gap:7px}
+  #instruments .muBench{padding:10px}
+  .muTop{flex-direction:column}
+  .muScopeBox{flex:none;width:100%}
+  .muScope{height:44px}
+  .muRow{grid-template-columns:88px minmax(0,1fr);gap:5px}
+  #instruments .muHit{padding:3px 5px;font-size:11.5px}
+  .largeText .muRow{grid-template-columns:minmax(0,1fr)}
+  .muSteps{gap:2px}
+  #instruments .muStep{min-height:32px}
+}

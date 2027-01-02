@@ -88,9 +88,9 @@ function audio(){
   })
 }
 /** Quiet while somebody reads aloud. Between two texts the music stays low for a moment. */
-export function duck(on){
+export function duck(on,to=.25){
   clearInterval(softer)
-  const aim=on?.25:1
+  const aim=on?to:1
   let wait=on?0:40
   softer=setInterval(()=>{
     if(wait-->0)return
