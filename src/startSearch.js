@@ -19,6 +19,7 @@ export function startSearch(form,go){
   box.tabIndex=-1
   box.setAttribute('role','region')
   form.append(box)
+  input.setAttribute('role','combobox')
   input.setAttribute('aria-controls',box.id)
   // Where the entries of each group are: a list, null while they load, or false after an error.
   const entries=new Map(),loading=new Map()

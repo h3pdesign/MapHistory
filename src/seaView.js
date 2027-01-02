@@ -1,7 +1,7 @@
 import * as T from 'three'
 import {OrbitControls} from 'three/addons/controls/OrbitControls.js'
 import {t as tr} from './i18n.js'
-import {dragMoves,trackpad} from './trackpad.js'
+import {dragMoves,trackpad,turnKeys} from './trackpad.js'
 import {seaLight,swellAt,common,clouds,shade,finish} from './seaLight.js'
 import {shipYard,pointsOf,lookOf,formOf} from './shipModel.js'
 import {isSteel,steelYard,steelPoints} from './steelShip.js'
@@ -1077,6 +1077,7 @@ export function seaView(host,{data,year,fleet,time,playing,changed,free,boom,eng
   }
   const orbit=(a,b)=>{controls.dispatchEvent({type:'start'});controls.rotateLeft(a);controls.rotateUp(b);if(still)request()}
   trackpad(canvas,{zoom,rotate:deg=>orbit(-deg*rad,0),swipe:(dx,dy)=>orbit(dx*Math.PI/h,dy*Math.PI/h)})
+  turnKeys(canvas,{zoom,swipe:(dx,dy)=>orbit(dx*Math.PI/h,dy*Math.PI/h)})
   /** Follow the battle, fly to a ship by its code, or show a place [x,y] from a distance. */
   function look(at,distance,bearing,pitch){
     // Stand on the side of the ship that the sun lights.

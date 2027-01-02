@@ -1,0 +1,152 @@
+Aquitaine|Aquitaine|Aquitania|Aquitanien
+Soviet zone|Zone soviétique|Zona soviética|Sovjetisk zone
+Picardy|Picardie|Picardía|Picardiet
+Arverni|Arvernes|Arvernos|Arvernere
+Aedui|Éduens|Eduos|Aeduere
+Sequani|Séquanes|Secuanos|Sequanere
+Lingones|Lingons|Lingones|Lingonere
+Senones|Sénons|Senones|Senonere
+Tricasses|Tricasses|Tricases|Tricassere
+Carnutes|Carnutes|Carnutes|Carnuter
+Bituriges Cubi|Bituriges Cubes|Bituriges cubos|Bituriges Cubi
+Parisii|Parisii|Parisios|Parisiere
+Meldi|Meldes|Meldos|Meldere
+Suessiones|Suessions|Suesiones|Suessionere
+Remi|Rèmes|Remos|Remere
+Bellovaci|Bellovaques|Belóvacos|Bellovakere
+Ambiani|Ambiens|Ambianos|Ambianere
+Morini|Morins|Morinos|Morinere
+Atrebates|Atrébates|Atrebates|Atrebater
+Nervii|Nerviens|Nervios|Nerviere
+Viromandui|Viromanduens|Viromanduos|Viromanduere
+Veliocasses|Véliocasses|Veliocases|Veliocassere
+Eburovices|Éburovices|Eburovices|Eburovicer
+Lexovii|Lexoviens|Lexovios|Lexoviere
+Baiocasses|Baiocasses|Bayocases|Baiocassere
+Esuvii|Ésuviens|Esuvios|Esuviere
+Unelli|Unelles|Unelos|Unellere
+Redones|Riedones|Redones|Redonere
+Coriosolites|Coriosolites|Coriosolites|Coriosoliter
+Osismii|Osismes|Osismios|Osismiere
+Veneti|Vénètes|Vénetos|Venetere
+Namnetes|Namnètes|Namnetes|Namneter
+Andecavi|Andécaves|Andecavos|Andekavere
+Cenomani|Cénomans|Cenómanos|Cenomanere
+Turones|Turons|Turones|Turonere
+Pictones|Pictons|Pictones|Pictonere
+Santones|Santons|Santones|Santonere
+Lemovices|Lémovices|Lemovices|Lemovicer
+Petrocorii|Pétrocores|Petrocorios|Petrocoriere
+Bituriges Vivisci|Bituriges Vivisques|Bituriges viviscos|Bituriges Vivisci
+Nitiobroges|Nitiobroges|Nitiobroges|Nitiobroger
+Cadurci|Cadurques|Cadurcos|Cadurkere
+Ruteni|Rutènes|Rutenos|Rutenere
+Gabali|Gabales|Gábalos|Gabalere
+Vellavi|Vellaves|Velavos|Vellavere
+Segusiavi|Ségusiaves|Segusiavos|Segusiavere
+Aquitani|Aquitains|Aquitanos|Aquitanere
+Leuci|Leuques|Leucos|Leukere
+Mediomatrici|Médiomatriques|Mediomátricos|Mediomatrikere
+Treveri|Trévires|Tréveros|Treverere
+Triboci|Triboques|Tribocos|Tribokere
+Alpine peoples|Peuples des Alpes|Pueblos alpinos|Alpefolk
+Realm of Syagrius|Domaine de Syagrius|Dominio de Siagrio|Syagrius’ rige
+Kingdom of the Franks|Royaume des Francs|Reino de los francos|Frankernes rige
+Austrasia|Austrasie|Austrasia|Austrasien
+Neustria|Neustrie|Neustria|Neustrien
+Catalan counties|Comtés catalans|Condados catalanes|Catalanske grevskaber
+Crown lands and bishoprics|Domaine royal et évêchés|Tierras de la Corona y obispados|Kronlande og bispedømmer
+Duchy of Burgundy|Duché de Bourgogne|Ducado de Borgoña|Hertugdømmet Bourgogne
+Angevin Empire|Empire Plantagenêt|Imperio angevino|Det angevinske rige
+Foix and Béarn|Foix et Béarn|Foix y Bearne|Foix og Béarn
+Burgundian lands|Terres bourguignonnes|Tierras borgoñonas|Burgundiske lande
+English France|France anglaise|Francia inglesa|Det engelske Frankrig
+Navarre and Foix|Navarre et Foix|Navarra y Foix|Navarra og Foix
+Spanish Habsburgs|Habsbourg d’Espagne|Habsburgo de España|De spanske habsburgere
+German states|États allemands|Estados alemanes|Tyske stater
+French Empire|Empire français|Imperio francés|Det franske kejserrige
+Kingdom of Sardinia|Royaume de Sardaigne|Reino de Cerdeña|Kongeriget Sardinien
+Italian duchies|Duchés italiens|Ducados italianos|Italienske hertugdømmer
+Two Sicilies|Deux-Siciles|Dos Sicilias|Begge Sicilier
+Alsace-Lorraine|Alsace-Lorraine|Alsacia-Lorena|Alsace-Lorraine
+Free zone (Vichy)|Zone libre (Vichy)|Zona libre (Vichy)|Frizone (Vichy)
+Annexed by Germany|Annexé par l’Allemagne|Anexionado por Alemania|Annekteret af Tyskland
+Occupied zone|Zone occupée|Zona ocupada|Besat zone
+United Kingdom|Royaume-Uni|Reino Unido|Storbritannien
+Great Britain|Grande-Bretagne|Gran Bretaña|Storbritannien
+Vandals|Vandales|Vándalos|Vandalerne
+Visigoths|Wisigoths|Visigodos|Vestgoterne
+Burgundians|Burgondes|Burgundios|Burgundere
+Bavarians|Bavarois|Bávaros|Bayrerne
+Lombards|Lombards|Lombardos|Langobarderne
+Avars|Avars|Ávaros|Avarer
+Franks|Les Francs|Los francos|Frankerne
+Croatia|Croatie|Croacia|Kroatien
+Benevento|Bénévent|Benevento|Benevento
+Sicily|Sicile|Sicilia|Sicilien
+Sardinia|Sardaigne|Cerdeña|Sardinien
+Holy Roman Empire|Saint-Empire romain germanique|Sacro Imperio Romano|Det Tysk-romerske Rige
+Almohads|Almohades|Almohades|Almohaderne
+Bosnia|Bosnie|Bosnia|Bosnien
+Bohemia|Bohême|Bohemia|Bøhmen
+Habsburg lands|Terres des Habsbourg|Tierras de los Habsburgo|Habsburgernes lande
+Swiss Confederation|Confédération suisse|Confederación Suiza|Det schweiziske edsforbund
+Savoy|Savoie|Saboya|Savoyen
+Asturias|Asturies|Asturias|Asturien
+West Francia|Francie occidentale|Francia Occidental|Vestfranken
+Caliphate of Córdoba|Califat de Cordoue|Califato de Córdoba|Kalifatet Córdoba
+Czechoslovakia|Tchécoslovaquie|Checoslovaquia|Tjekkoslovakiet
+Kalmar Union|Union de Kalmar|Unión de Kalmar|Kalmarunionen
+Burgundy|Bourgogne|Borgoña|Burgund
+Gascony|Gascogne|Gascuña|Gascogne
+Brittany|Bretagne|Bretaña|Bretagne
+Flanders|Flandre|Flandes|Flandern
+Tuscany|Toscane|Toscana|Toscana
+Lorraine|Lorraine|Lorena|Lothringen
+Kingdom of France|Royaume de France|Reino de Francia|Kongeriget Frankrig
+Dutch Republic|Provinces-Unies|República Neerlandesa|Den Nederlandske Republik
+Alsace|Alsace|Alsacia|Alsace
+Corsica|Corse|Córcega|Korsika
+French Republic|République française|República Francesa|Den Franske Republik
+Rauraci|Rauraques|Ráuracos|Raurakere
+Alemanni|Alamans|Alamanes|Alemannerne
+Bretons|Bretons|Bretones|Bretonerne
+Thuringians|Thuringiens|Turingios|Thüringere
+Ostrogoths|Ostrogoths|Ostrogodos|Østgoterne
+Suebi|Suèves|Suevos|Sveberne
+Anglo-Saxons|Anglo-Saxons|Anglosajones|Angelsakserne
+Britons|Bretons insulaires|Britanos|Briterne
+Scots and Britons|Scots et Bretons insulaires|Escotos y britanos|Skotter og briter
+Byzantium|Byzance|Bizancio|Byzans
+Frisians|Frisons|Frisones|Friserne
+Carantania|Carantanie|Carantania|Karantanien
+Frankish kingdom|Royaume franc|Reino franco|Frankerriget
+Great Moravia|Grande-Moravie|Gran Moravia|Stormähren
+Obotrites|Obodrites|Obodritas|Obotritterne
+Frankish Empire|Empire franc|Imperio franco|Frankerriget
+East Francia|Francie orientale|Francia Oriental|Østfranken
+Crown of Aragon|Couronne d’Aragon|Corona de Aragón|Aragoniens krone
+Navarre|Navarre|Navarra|Navarra
+Middle Francia|Francie médiane|Francia media|Mellemfranken
+Castile and León|Castille-et-León|Castilla y León|Kastilien og León
+Blois and Champagne|Blois et Champagne|Blois y Champaña|Blois og Champagne
+Kingdom of Burgundy|Royaume de Bourgogne|Reino de Borgoña|Kongeriget Burgund
+Crown lands|Domaine royal|Dominio real|Krondomænet
+Charles VII|Charles VII|Carlos VII|Karl 7.
+House of Anjou|Maison d’Anjou|Casa de Anjou|Huset Anjou
+Denmark-Norway|Danemark-Norvège|Dinamarca-Noruega|Danmark-Norge
+Sardinia-Piedmont|Piémont-Sardaigne|Piamonte-Cerdeña|Sardinien-Piemonte
+Bordeaux|Bordeaux|Burdeos|Bordeaux
+Rouen|Rouen|Ruan|Rouen
+Orléans|Orléans|Orleans|Orléans
+Avignon|Avignon|Aviñón|Avignon
+Nice|Nice|Niza|Nice
+Trier|Trèves|Tréveris|Trier
+Toulon|Toulon|Tolón|Toulon
+Aachen|Aix-la-Chapelle|Aquisgrán|Aachen
+Ghent|Gand|Gante|Gent
+Turin|Turin|Turín|Torino
+Gap@Gap|Gap|Gap|Gap
+Cherbourg|Cherbourg|Cherburgo|Cherbourg
+Dunkirk|Dunkerque|Dunkerque|Dunkerque
+Alesia|Alésia|Alesia|Alesia

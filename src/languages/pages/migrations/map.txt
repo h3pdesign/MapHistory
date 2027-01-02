@@ -1,0 +1,28 @@
+Iberia|Ibérie|Iberia|Iberien
+Alamanni|Alamans|Alamanes|Alemannere
+Syagrius|Syagrius|Siagrio|Syagrius
+Lazica|Lazique|Lázica|Lazika
+Vandals|Vandales|Vándalos|Vandalerne
+Armenia|Arménie|Armenia|Armenien
+Lakhmids|Lakhmides|Lájmidas|Lakhmiderne
+Sasanian Empire|Empire sassanide|Imperio sasánida|Sasanideriget
+Huns|Huns|Hunos|Hunnerne
+Visigoths|Wisigoths|Visigodos|Vestgoterne
+Burgundians|Burgondes|Burgundios|Burgundere
+Western Roman Empire|Empire romain d’Occident|Imperio romano de Occidente|Det Vestromerske Rige
+Eastern Roman Empire|Empire romain d’Orient|Imperio romano de Oriente|Det Østromerske Rige
+Bavarians|Bavarois|Bávaros|Bayrerne
+Gepids|Gépides|Gépidos|Gepiderne
+Lombards|Lombards|Lombardos|Langobarderne
+Ghassanids|Ghassanides|Gasánidas|Ghassaniderne
+Avars|Avars|Ávaros|Avarer
+Franks|Les Francs|Los francos|Frankerne
+Albania|Albanie|Albania|Albanien
+Thuringians|Thuringiens|Turingios|Thüringere
+Ostrogoths|Ostrogoths|Ostrogodos|Østgoterne
+Suebi|Suèves|Suevos|Sveberne
+Anglo-Saxons|Anglo-Saxons|Anglosajones|Angelsakserne
+Britons|Bretons insulaires|Britanos|Briterne
+Alans|Alains|Alanos|Alanerne
+Rugians|Ruges|Rugios|Rugierne
+Odoacer|Odoacre|Odoacro|Odoaker

@@ -7,7 +7,7 @@ import {musicButton} from './musicSwitch.js'
 import {gunSound} from './gunSound.js'
 import {battleSound,calibreOf,distanceIn} from './battleSound.js'
 import {fielded,movingAt} from './motors.js'
-import {createElement,Volume2,VolumeX,ChevronLeft,ChevronDown,ChevronRight,Play,Pause,RotateCcw,Swords,Hand,X,Plus,Minus,Scan,Globe,Rotate3d,Building2} from 'lucide'
+import {createElement,Volume2,VolumeX,ChevronLeft,ChevronDown,ChevronRight,Play,Pause,RotateCcw,Swords,Hand,X,Globe,Rotate3d,Building2,Box,Eye,Mountain,Tag} from 'lucide'
 import {mapDetail} from './mapDetail.js'
 import {tonePicker,onTone} from './battles/tones.js'
 import {demCredit} from './export.js'
@@ -20,6 +20,8 @@ import {modelsOf} from './battles/unitModels.js'
 import {along} from './battles/path.js'
 import {locate} from './files.js'
 import {photoStage} from './photoStage.js'
+import {dockChoice,stageDock} from './stageDock.js'
+import {fullItem,wholeScreen} from './fullScreen.js'
 import './waterloo.css'
 
 // Play one battle. Data modules live in src/battles.
@@ -139,21 +141,7 @@ export function createBattle(data,battles,choose){
       <button id="battleMode" class="proSign" aria-pressed="false">${sea?'3D sea view':'3D terrain'}</button>
       <button id="plateOnly" ${data.plan.drawn?'hidden':''} aria-pressed="false">Original map</button><button aria-label="All battles" title="All battles" id="backBattle">${icon(X)}</button></div>
     <div class="field"><div class="battleInfo" hidden><button aria-label="Close troop details" hidden>${icon(X)}</button><div class="unitReport"></div></div></div>
-    <div class="field reliefField" hidden>
-      <div class="reliefTools">${sea?`
-        <label><span>View</span> <select id="seaLook"><option value="follow">Follow the battle</option>${sea.views.map(([name,at],i)=>`<option value="${i}">${at?name:units[fleet.index[name]][2]}</option>`).join('')}<option value="free" hidden>Free view</option></select></label>
-        <label><input id="seaNames" type="checkbox" checked>Names</label>`:`
-        <label>Relief <select id="battleGain">${[1,4,8,12,16].map(n=>`<option${n===data.gain?' selected':''}>${n}</option>`).join('')}</select>×</label>
-        <label><input id="battleContours" type="checkbox">Contours</label>
-        <label><input id="battleModels" type="checkbox" checked>Models</label>
-        <label><span>View</span> <select id="battleLand"><option value="map">Historical map</option><option value="land">Landscape</option></select></label>`}
-      </div>
-      <div class="detailControls">
-        <button aria-label="Zoom in">${icon(Plus)}</button>
-        <button aria-label="Zoom out">${icon(Minus)}</button>
-        <button aria-label="Reset terrain">${icon(Scan)}</button>
-      </div>
-    </div>
+    <div class="field reliefField" hidden></div>
     <details class="battleLegend" ${!sea&&!data.foldKey&&matchMedia('(min-width:1100px) and (min-height:690px)').matches?'open':''}>
       <summary>Map legend <span class="keySwatches" aria-hidden="true">${colours.map(c=>`<i style="background:${c}"></i>`).join('')}</span>${icon(ChevronDown)}</summary>
       <div class="keyContent">
@@ -251,7 +239,7 @@ export function createBattle(data,battles,choose){
     shots:()=>barrages.filter(([from,to])=>t>=from&&t<to).map(([, ,unit,target])=>({unit:order.get(unit),target,ship:unit[1]==='Ships'})),
     fights:()=>clashes.filter(([from,to])=>t>=from&&t<to).map(([, ,x,y])=>[x,y]),
     // On a very slow device the landscape gives way to the historical map.
-    plain:()=>{get('#battleLand').value='map';setRelief()}}
+    plain:()=>{land=false;setRelief();bar()}}
   const directions=layer.querySelectorAll('.pursuit g')
   // The room that the arrows of the campaign and their names take
   let ways=[]
@@ -454,7 +442,7 @@ export function createBattle(data,battles,choose){
   let press,tapped=false
   el.addEventListener('pointerdown',e=>{
     tapped=false
-    press=e.button===0&&e.isPrimary&&e.target.closest('.field')&&!e.target.closest('button,[role=button],.battleInfo,.reliefTools')?e:null
+    press=e.button===0&&e.isPrimary&&e.target.closest('.field')&&!e.target.closest('button,[role=button],.battleInfo,.stageDock,.dockZoom,.transport')?e:null
   })
   el.addEventListener('pointerup',e=>{
     if(!press||press.pointerId!==e.pointerId)return
@@ -567,7 +555,7 @@ export function createBattle(data,battles,choose){
       return [...at,...half,own]
     }):[]
     if(!flat)layer.setAttribute('viewBox','0 0 '+relief.clientWidth+' '+relief.clientHeight)
-    const all=flat||get('#seaNames').checked
+    const all=flat||named
     for(const i of selected<0?rank:[selected,...rank.filter(k=>k!==selected)]){
       const node=nodes[i],name=node.querySelector('.shipName')
       let at=flat?here[i]:terrain?.label(i)
@@ -649,6 +637,7 @@ export function createBattle(data,battles,choose){
         relief.append(info,layer)
         terrain.resize()
         noPhoto||=forPhotos()
+        bar()
       }else{
         field.append(info)
         scene.append(layer)
@@ -666,30 +655,23 @@ export function createBattle(data,battles,choose){
   /** Makes the battle known to the photo mode. Its eye: time, on land also landscape or map and the relief, camera. */
   let noPhoto
   function forPhotos(){
-    const own=battles.find(b=>b.id===data.id),land=()=>sea?[]:[+(get('#battleLand').value==='land'),+get('#battleGain').value]
+    const own=battles.find(b=>b.id===data.id),ground=()=>sea?[]:[+land,gain]
     return photoStage({canvas:terrain.canvas,renderer:terrain.renderer,draw:terrain.picture,link:()=>`#${own.id}-3d`,name:()=>[tr(data.title),own.date[language==='de'?1:0]],
-      eye:()=>[t,...land(),...terrain.view()],
+      eye:()=>[t,...ground(),...terrain.view()],
       stand([time,...seen]){
         seek(time)
         if(!sea){
-          const [whole,gain]=seen.splice(0,2)
-          get('#battleLand').value=whole?'land':'map'
-          if([...get('#battleGain').options].some(o=>+o.value===gain))get('#battleGain').value=gain
-          setRelief()
+          const [whole,high]=seen.splice(0,2)
+          land=!!whole
+          if(gains.includes(high))gain=high
+          setRelief();bar()
         }
         terrain.restore(seen)
       }})
   }
   async function openSea(){
     const {seaView}=await import('./seaView.js')
-    const view=get('#seaLook')
-    const made=seaView(relief,{data,year:fought,fleet:sea.scenes?sceneFleet(data):fleet,time:()=>t,playing:()=>!!frame,free:()=>{view.value='free'},boom:(far,big,gun)=>{if(frame)big?sound.blast(far):gun?.muskets?sound.muskets(far):sound.guns(far,gun||{cal:.2,count:1})},engine:sound.engine,changed:names})
-    view.onchange=()=>{
-      if(view.value==='follow')return made.look('follow')
-      const [at,...rest]=sea.views[+view.value]
-      made.look(at&&rest.length?at:sea.views[+view.value][0],...rest)
-    }
-    get('#seaNames').onchange=names
+    const made=seaView(relief,{data,year:fought,fleet:sea.scenes?sceneFleet(data):fleet,time:()=>t,playing:()=>!!frame,free:()=>{looking='free';bar()},boom:(far,big,gun)=>{if(frame)big?sound.blast(far):gun?.muskets?sound.muskets(far):sound.guns(far,gun||{cal:.2,count:1})},engine:sound.engine,changed:names})
     // A tap on the water closes the report first, then the ship under the finger opens its own.
     made.canvas.addEventListener('click',e=>{
       if(!tapped)return
@@ -703,15 +685,41 @@ export function createBattle(data,battles,choose){
     const known=sea.views.findIndex(([code])=>code===sea.ships[i].code)
     pin(i)
     terrain.look(sea.ships[i].code)
-    get('#seaLook').value=known<0?'free':known
+    looking=known<0?'free':known;bar()
   }
-  const [plus,minus,reset]=relief.querySelectorAll('.detailControls button')
-  const hand=document.createElement('button')
-  hand.innerHTML=icon(Hand)
-  hand.title='Pan map with left mouse button'
-  hand.setAttribute('aria-label',hand.title)
-  hand.setAttribute('aria-pressed',String(!sea))
-  relief.querySelector('.detailControls').prepend(hand)
+  // The controls of the 3D picture, see docs/3d-controls.md. On land the historical map comes first; who prefers the landscape gets it in the next battle too.
+  const kept='battle-ground',gains=[1,4,8,12,16],say=(en,de)=>language==='de'?de:en
+  let land=false,gain=data.gain,contours=false,troops=true,named=true,looking='follow',hand=!sea,trays=null
+  if(!sea){
+    try{land=localStorage.getItem(kept)==='land'}catch{}
+    try{troops=localStorage.getItem('battle-models')!=='off'}catch{}
+  }
+  const dock=stageDock(relief,{zoom:k=>terrain?.zoom(k),home(){terrain?.reset();if(sea){looking='follow';bar()}}})
+  // The player comes along into the full screen.
+  const whole=wholeScreen(relief,on=>{if(on)relief.append(get('.transport'));else get('.battlePlayer').prepend(relief.querySelector('.transport'));bar()})
+  function makeTrays(){
+    const view=sea?dockChoice(tr('View'),[['follow',tr('Follow the battle')],...sea.views.map(([name,at],i)=>[i,tr(at?name:units[fleet.index[name]][2])])],seaLook)
+      :dockChoice(tr('View'),[['map',tr('Historical map')],['land',tr('Landscape')]],id=>{land=id==='land';setRelief();bar();try{localStorage.setItem(kept,id)}catch{}})
+    const height=document.createElement('div'),steps=dockChoice(tr('Relief'),gains.map(n=>[n,n+'×']),n=>{gain=+n;setRelief();bar()}),lines=dockChoice(tr('Contours'),[['on',tr('Contours')]],()=>{contours=!contours;setRelief();bar()})
+    height.append(steps,lines)
+    trays={view,height,steps,lines}
+  }
+  function seaLook(id){
+    looking=id==='follow'?id:+id;bar()
+    if(id==='follow')return terrain.look('follow')
+    const [at,...rest]=sea.views[+id]
+    terrain.look(at&&rest.length?at:sea.views[+id][0],...rest)
+  }
+  function bar(){
+    if(!terrain||!trays)return
+    trays.view.show(sea?looking:land?'land':'map');trays.steps.show(gain);trays.lines.show(contours&&'on')
+    dock.set([{id:'view',icon:Eye,name:tr('View'),tray:trays.view,once:true},
+      !sea&&{id:'relief',icon:Mountain,name:tr('Relief'),tray:trays.height},
+      sea&&{id:'names',icon:Tag,name:tr('Names'),on:named,run(){named=!named;names();bar()}},
+      !sea&&{id:'craft',icon:Box,name:tr('Models'),on:troops,run(){troops=!troops;setRelief();refresh();bar();try{localStorage.setItem('battle-models',troops?'on':'off')}catch{}}},
+      {id:'hand',icon:Hand,name:say('Move','Schieben'),on:hand,run(){hand=!hand;syncHand();bar()}},
+      fullItem(whole.on(),whole.toggle)])
+  }
   // A drag that starts on a unit moves the terrain below it.
   let held,dragged=false
   relief.addEventListener('pointerdown',e=>{
@@ -728,25 +736,9 @@ export function createBattle(data,battles,choose){
   relief.addEventListener('pointerup',()=>{held=null})
   relief.addEventListener('click',e=>{if(dragged&&e.target.closest('[role=button]'))e.stopPropagation()},true)
   function syncHand(){
-    terrain?.panMode(hand.getAttribute('aria-pressed')==='true')
+    terrain?.panMode(hand)
   }
-  hand.onclick=()=>{
-    hand.setAttribute('aria-pressed',hand.getAttribute('aria-pressed')!=='true')
-    syncHand()
-  }
-  plus.onclick=()=>terrain.zoom(1.4)
-  minus.onclick=()=>terrain.zoom(1/1.4)
-  reset.onclick=()=>{terrain.reset();if(sea)get('#seaLook').value='follow'}
-  // The historical map comes first; who prefers the landscape gets it in the next battle too.
-  const kept='battle-ground'
-  function setRelief(){terrain.set(+get('#battleGain').value,get('#battleContours').checked,get('#battleLand').value==='land',get('#battleModels').checked)}
-  if(!sea){
-    try{if(localStorage.getItem(kept)==='land')get('#battleLand').value='land'}catch{}
-    try{if(localStorage.getItem('battle-models')==='off')get('#battleModels').checked=false}catch{}
-    for(const id of ['#battleGain','#battleContours'])get(id).onchange=setRelief
-    get('#battleModels').onchange=()=>{setRelief();refresh();try{localStorage.setItem('battle-models',get('#battleModels').checked?'on':'off')}catch{}}
-    get('#battleLand').onchange=()=>{setRelief();try{localStorage.setItem(kept,get('#battleLand').value)}catch{}}
-  }
+  function setRelief(){terrain.set(gain,contours,land,troops)}
   // The guns are heard while the battle plays, in step with the shots that leave each battery on the map.
   const fought=battles.find(b=>b.id===data.id).year,sound=battleSound({year:fought,sea:!!sea}),loud=get('#battleSound')
   function hear(){frame&&gunSound.on?sound.start(!!sea&&!relief.hidden):sound.stop()}
@@ -860,6 +852,7 @@ export function createBattle(data,battles,choose){
     markers()
     phase=-1
     draw(t-start)
+    makeTrays();bar()
     if(terrain)syncHand()
   })
   el.place=()=>({time:t-start,relief:!relief.hidden})
@@ -877,6 +870,7 @@ export function createBattle(data,battles,choose){
     tones.stop()
     stopTone()
     noPhoto?.()
+    dock.remove()
     terrain?.dispose()
     sound.stop()
     planSize.disconnect()

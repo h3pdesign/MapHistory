@@ -18,23 +18,21 @@ export const earlier=(periods,year)=>year<=latest(periods)-100?year:periods[0][0
  * end is the last year in 3D. changed(on) is told when the comparison opens or closes, redraw() draws both pictures again.
  */
 export function thenAndNow({host,foot,periods,end,dated,year,choose,build,changed,redraw}){
-  const button=document.createElement('button'),panel=document.createElement('section'),over=document.createElement('div'),names=document.createElement('canvas')
+  const panel=document.createElement('section'),over=document.createElement('div'),names=document.createElement('canvas')
   let world=null,now=latest(periods),part=.5,on=false,turn=0
-  button.setAttribute('aria-pressed','false')
   panel.className='cityCompare';panel.hidden=true
   panel.innerHTML='<div><select></select><select></select><button class="icon"></button></div><input type="range" min="0" max="100" step="1"><p></p>'
   const [then_,now_]=panel.querySelectorAll('select'),close_=panel.querySelector('button'),slider=panel.querySelector('input'),note=panel.querySelector('p')
   close_.append(createElement(X))
   over.className='cityNow';over.inert=true;names.className='cityNames'
-  foot.querySelector('.cityLine').before(panel)
+  foot.append(panel)
   const label=(el,text)=>{el.title=text;el.setAttribute('aria-label',text)}
   function options(select,chosen){
     const list=periods.some(([y])=>y===chosen)?periods:[...periods,[chosen]].sort((a,b)=>a[0]-b[0])
     select.replaceChildren(...list.map(([y,name])=>new Option(name?dated(y)+' · '+t(...name):dated(y),y,false,y===chosen)))
   }
   function labels(){
-    button.textContent=latest(periods)===today?t('Then and now','Damals und heute'):t('Compare two years','Zwei Jahre vergleichen')
-    panel.setAttribute('aria-label',button.textContent)
+    panel.setAttribute('aria-label',latest(periods)===today?t('Then and now','Damals und heute'):t('Compare two years','Zwei Jahre vergleichen'))
     label(then_,t('Earlier year','Früheres Jahr'));label(now_,t('Later year','Späteres Jahr'))
     label(close_,t('End the comparison','Vergleich beenden'));slider.setAttribute('aria-label',t('Blend the two years','Die beiden Jahre überblenden'))
     note.hidden=end===today
@@ -67,7 +65,7 @@ export function thenAndNow({host,foot,periods,end,dated,year,choose,build,change
     if(on)return
     on=true;part=.5
     host.querySelector(':scope>.cityNames').after(over,names)
-    panel.hidden=false;button.setAttribute('aria-pressed','true')
+    panel.hidden=false
     const from=earlier(periods,year())
     if(from!==year())choose(from)
     years();changed(true)
@@ -78,11 +76,10 @@ export function thenAndNow({host,foot,periods,end,dated,year,choose,build,change
     on=false;turn++
     world?.dispose();world=null
     over.replaceChildren();over.remove();names.remove();blend()
-    panel.hidden=true;panel.classList.remove('waiting');button.setAttribute('aria-pressed','false')
+    panel.hidden=true;panel.classList.remove('waiting')
     changed(false)
   }
-  button.onclick=()=>on?close():open()
-  close_.onclick=()=>{close();button.focus()}
+  close_.onclick=()=>{close();host.querySelector('.stageDock button')?.focus()}
   then_.onchange=()=>choose(Number(then_.value))
   now_.onchange=()=>{now=Number(now_.value);blend();raise()}
   slider.oninput=()=>{
@@ -91,7 +88,7 @@ export function thenAndNow({host,foot,periods,end,dated,year,choose,build,change
     // Whoever was out of sight missed the last movements.
     if(was===0||was===1)redraw()
   }
-  return {button,labels,years,close,
+  return {labels,years,close,get on(){return on},toggle:()=>on?close():open(),
     /** The scene of the later year, or null. */
     get world(){return world},
     /** Whether the later year covers the earlier one whole, and whether it is the one that is seen better. */

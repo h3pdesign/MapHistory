@@ -76,7 +76,6 @@
 .cmHome i{display:grid;place-items:center;flex:none;min-width:24px;height:24px;border-radius:2px;background:var(--wall);color:#fff;font:normal 14px/1 var(--serif)}
 .countryMuseum .cmTold h2{display:block;height:auto;margin:0;font:normal 33px/1.12 var(--serif);letter-spacing:-.6px;overflow-wrap:break-word;text-wrap:balance}
 .cmTold p{margin:13px 0 0;font-size:15.5px;line-height:1.62;text-wrap:pretty}
-.countryMuseum .cmTold .cmWhat{margin-top:9px;font-size:13.5px;color:var(--muted)}
 .cmLinks{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}
 .countryMuseum .cmLink{display:inline-flex;align-items:center;gap:8px;height:auto;min-height:38px;box-sizing:border-box;padding:6px 13px;border:1px solid var(--edge);border-radius:9px;background:none;color:var(--accent);font-size:13px;font-weight:570;text-decoration:none}
 .countryMuseum .cmLink:hover{border-color:var(--accent);background:var(--tint)}

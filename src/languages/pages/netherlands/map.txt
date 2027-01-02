@@ -122,3 +122,10 @@ Coast as of about 100 CE.|Côte vers l’an 100.|Costa hacia el año 100.|Kysten
 Coast and lakes as of about 1500.|Côte et lacs vers 1500.|Costa y lagos hacia 1500.|Kyst og søer ca. 1500.
 Water that was drained later is shown.|Les eaux asséchées plus tard sont indiquées.|Se muestra el agua desecada después.|Vand, der senere blev tørlagt, er vist.
 Zoom in for rivers, canals, windmills, terps, castles and monasteries.|Zoomez pour voir rivières, canaux, moulins, terps, châteaux et monastères.|Acércate para ver ríos, canales, molinos, terps, castillos y monasterios.|Zoom ind for floder, kanaler, vindmøller, værfter, slotte og klostre.
+Groningen|Groningue|Groninga|Groningen
+Leiden|Leyde|Leiden|Leiden
+Rotterdam|Rotterdam|Róterdam|Rotterdam
+Breda|Bréda|Breda|Breda
+Oudenaarde|Audenarde|Oudenaarde|Oudenaarde
+Grave@Grave|Grave|Grave|Grave
+Oostende|Ostende|Ostende|Oostende

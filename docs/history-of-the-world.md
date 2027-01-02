@@ -60,6 +60,13 @@ Addresses that were added for stories work everywhere:
 | `#forster?route=columbus&stop=1&play` | a voyage of Discovering the World at one of its stops, counted from 0. With `play` the ship sails on to the next |
 | `#moon?mission=apollo11&fly=descent` | a flight from one of its parts on, named in [flight.js](../src/moon/flight.js). `&near=site` stands beside the craft on the Moon, `&near=earth` beside the rocket, `&spot=2` at a place of the landing site |
 
+## The start page
+
+The page opens with one scene, the search and four ways in: Explore, Museums, 3D places and Stories. Below it stand the cards of today, the figures, the support and the author. Each way in opens a page of its own, `#start?explore`, `?museums`, `?places` or `?stories`, and `#start?news` shows all that is new.
+
+- **The scene** is another one each day, in the order of `scenes` in `src/startScene.js`. `node scripts/start-films.mjs NAME` moves the camera of a walking tour and writes the film and its picture to `public/start/scenes`. It needs Playwright and ffmpeg and takes some minutes. A scene without a film drifts slowly. With reduced motion, or where data is saved, the picture stands still.
+- **The pages behind the ways in** have their tiles in `src/startRooms.js`. `src/start.js` draws the sections below them when a page is opened for the first time.
+
 ## Large pictures on the start page
 
 World history, Discovering the World, the battles, the cities in 3D, the guided stories and the rulers, historians and orders each show one of their cards in a large picture (`src/startStage.js`). It changes by itself, with the arrows, a swipe, or the card under the mouse. A picture loads only when its turn comes.

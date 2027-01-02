@@ -146,3 +146,10 @@ Otranto, Casole Monastery|Otrante, monastère de Casole|Otranto, monasterio de C
 A Greek monastery founded in 1099, famous for its library.|Monastère grec fondé en 1099, célèbre pour sa bibliothèque.|Monasterio griego fundado en 1099, famoso por su biblioteca.|Et græsk kloster grundlagt i 1099, berømt for sit bibliotek.
 Bari Castle|Château de Bari|Castillo de Bari|Baris borg
 Built under Frederick II around an older core that may be Norman. The castle before it was destroyed in 1156.|Bâti sous Frédéric II autour d’un noyau plus ancien, peut-être normand. Le château précédent fut détruit en 1156.|Construido bajo Federico II en torno a un núcleo más antiguo, quizá normando. El castillo anterior fue destruido en 1156.|Bygget under Frederik 2. omkring en ældre kerne, der kan være normannisk. Den tidligere borg blev ødelagt i 1156.
+Palermo|Palerme|Palermo|Palermo
+Capua|Capoue|Capua|Capua
+Gaeta|Gaète|Gaeta|Gaeta
+Brindisi|Brindisi|Bríndisi|Brindisi
+Otranto|Otrante|Otranto|Otranto
+Catania|Catane|Catania|Catania
+Taormina|Taormine|Taormina|Taormina
