@@ -55,7 +55,7 @@ export const rooms={
   writers:{wall:'#3f6350',floor:'parquet',paint:['writers/people/austen','writers/people/goethe','writers/people/shakespeare','writers/people/fontane','writers/people/kafka'],
     back:[p('@books',.9,''),p('@books',.9,''),p('@books',.9,''),p('@books',.9,'')],front:[p('@desk',.46,''),p('inventions/models/typewriter',.36,'c'),p('@globe',.52,''),p('@bench',.2,'')]},
   writing:{wall:'#8a6a3c',floor:'parquet',paint:['countries/writing/kells','countries/writing/mielot','countries/writing/bible42','countries/writing/hunmin','countries/writing/bluequran'],
-    back:[p(W+'rosetta',.62,'f'),p(W+'mesha',.62,'f'),p(W+'scribe',.5),p(W+'bulla',.36,'c'),p(W+'phaistos',.34,'c'),p(W+'flood',.4,'c'),p('@books',.6,'')],front:[p(V+'press',.74,''),p(W+'nestor',.3,'c'),p(W+'sphinx',.32,'c'),p(W+'bamboo',.38,'c'),p(W+'oinochoe',.4,'c'),p(W+'steampress',.6,'f')],near:[p(G+'gutenberg',.26,'c'),p(W+'writingbox',.24,'c'),p('@desk',.46,''),p(V+'typewriter',.34,'c')]},
+    back:[p(W+'rosetta',.62,'f'),p(W+'scribe',.5),p(W+'phaistos',.34,'c'),p('@books',.6,'')],front:[p(V+'press',.74,''),p(W+'oinochoe',.4,'c'),p(W+'steampress',.6,'f')],near:[p(G+'gutenberg',.26,'c'),p('@desk',.46,''),p(V+'typewriter',.34,'c')]},
   maps:{wall:'#5b4a78',floor:'dark',paint:['regional/troy/1880','regional/paris/cassini','regional/saintmichel/1866','regional/berlin/1862'],
     back:[p(G+'behaim',.7,''),p('@globe',.66,''),p(V+'sextant',.46,'c'),p(V+'chronometer',.42,'c'),p('@globe',.66,'')],front:[p('@maptable',.5,''),p('cities/dresden',.5,''),p('@maptable',.5,'')],near:[p('@globe',.5,''),p('@bench',.2,''),p('@bench',.2,'')]},
   everyday:{wall:'#a8893f',floor:'parquet',paint:['art/works/vermeer-the-milkmaid','art/works/bruegel-netherlandish-proverbs'],
