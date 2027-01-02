@@ -16,7 +16,7 @@ const dated=([from,to],german)=>from===to?year(from,german):from<0&&to<0?-from+'
 const year=(y,german)=>y<0?-y+(german?' v. Chr.':' BCE'):String(y)
 const query=link=>new URLSearchParams(link.split('?')[1]||'')
 // The list of the search in which the pages of a section stand. The others stand among the themes.
-const lists={battles:'battles',ships:'models',models:'models',art:'art',music:'art',expeditions:'journeys',writers:'writers',science:'science',biology:'biology',chemistry:'chemistry',napoleon:'napoleon',moon:'flights',zeppelins:'flights',sites:'sites',germany:'countries',denmark:'countries',antiquity:'countries',egypt:'countries',aufklaerung:'aufklaerung',genealogy:'rulers'}
+const lists={battles:'battles',ships:'models',models:'models',art:'art',music:'art',expeditions:'journeys',writers:'writers',science:'science',biology:'biology',chemistry:'chemistry',napoleon:'napoleon',moon:'flights',zeppelins:'flights',sites:'sites',germany:'countries',denmark:'countries',antiquity:'countries',egypt:'countries',money:'countries',aufklaerung:'aufklaerung',genealogy:'rulers'}
 const covers={battles:'battles',expeditions:'expeditions',leaders:'expeditions',genealogy:'genealogy',moon:'moon',zeppelins:'zeppelins',maps:'maps',research:'research',questions:'research',heritage:'research',music:'music',navies:'navies',armies:'armies',models:'register',civilisations:'civilisations',newspaper:'history',compare:'ships',history:'history'}
 const themes=new Map(areaGroups.flatMap(({areas,maps})=>maps?areas.map((area,i)=>[area.id,maps[i]]):[]))
 

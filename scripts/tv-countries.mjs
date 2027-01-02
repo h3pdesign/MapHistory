@@ -128,7 +128,8 @@ export async function packCountries({out,save,known,busts,run,sips}){
   await mkdir(out+'/museums/inventions',{recursive:true})
   await Promise.all(Object.keys(inventions).map(id=>copyFile(`public/inventions/models/${id}.webp`,`${out}/museums/inventions/${id}.webp`)))
   for(const {id,title,scene:[area,from,to],area:theme,heading,intro,ways,halls,works,pictures} of museums){
-    const folder=`museums/${id}/`,own=new Map(works.map(p=>[p.id,p])),small=p=>pictures[p][5]||pictures[p][0]<=460&&pictures[p][1]<=560,number=new Map(halls.map((h,i)=>[h.id,i+1]))
+    // What extra builds in a hall has a view of its own only in these two museums. The charts of the museum of money are left out.
+    const told=id==='egypt'||id==='antiquity',folder=`museums/${id}/`,own=new Map(works.map(p=>[p.id,p])),small=p=>pictures[p][5]||pictures[p][0]<=460&&pictures[p][1]<=560,number=new Map(halls.map((h,i)=>[h.id,i+1]))
     await mkdir(`${out}/${folder}large`,{recursive:true});await mkdir(`${out}/${folder}maps`,{recursive:true})
     // A cut picture stands without a frame, so its large file, which keeps the clear ground, is the only one it needs besides the small one.
     const large=p=>small(p)&&!pictures[p][5]?undefined:`${folder}large/${p}.avif`

@@ -118,6 +118,7 @@ Orbiseum is an interactive atlas and a set of museums for the browser and Apple 
 | [Monks and nuns](https://orbiseum.com/#history?area=ú&orders=cards) | 99 Christian orders with their habits, their monasteries and their day by the hour |
 | [German history](https://orbiseum.com/#germany) | 24 halls from the Nebra sky disc to unity, with the borders of each age, the dictatorship and the Holocaust, and both German states |
 | [World Wars](https://orbiseum.com/#worldwars) | 22 halls with photographs, maps, the bombing war, the Holocaust, resistance and the dead |
+| [Money and trade](https://orbiseum.com/#money) | 23 coins to turn over in 3D, and 14 halls from the lion of Lydia past the Fugger, Potosí and [tulip mania](https://orbiseum.com/#money?hall=tulips) to the crash of 1929 and the euro ([sources and limits](docs/country-museums.md#money-and-trade-sources-and-limits)) |
 | [Slave trade](https://orbiseum.com/#slavetrade) | The trades over the Atlantic and to the Islamic world in charts, on the globe and in the words of the enslaved |
 | [Spaceflight](https://orbiseum.com/#spaceflight) | Nine halls from Tsiolkovsky to Starship with 35 models in 3D, a [rocket to build](https://orbiseum.com/#spaceflight?try=rocket) and a [docking to steer](https://orbiseum.com/#spaceflight?try=dock) |
 | [Music](https://orbiseum.com/#instruments) | Twenty-seven instruments in 3D, from a bone flute of the Ice Age to the synthesiser, which you can play with fingers, mouse or keyboard, and one tune to compare their voices |

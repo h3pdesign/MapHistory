@@ -5,5 +5,6 @@ export const countries={
   denmark:{title:['Museum of Danish history','Museum der dänischen Geschichte'],scene:['6',1588,1648],load:()=>import('./denmark/index.js')},
   antiquity:{title:['Roman and Greek museum','Römisch-griechisches Museum'],scene:['R',14,117],load:()=>import('./antiquity/index.js')},
   egypt:{title:['Egyptian museum','Ägyptisches Museum'],scene:['E',-1450,-1300],load:()=>import('./egypt/index.js')},
-  writing:{title:['Museum of writing and books','Museum der Schrift und der Bücher'],scene:['5',1440,1470],load:()=>import('./writing/index.js')}
+  writing:{title:['Museum of writing and books','Museum der Schrift und der Bücher'],scene:['5',1440,1470],load:()=>import('./writing/index.js')},
+  money:{title:['Museum of money and trade','Museum des Geldes und des Handels'],scene:['ť',1602,1720],load:()=>import('./money/index.js')}
 }

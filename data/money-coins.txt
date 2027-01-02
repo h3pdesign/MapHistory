@@ -1,0 +1,26 @@
+# Coins of the museum of money and trade, read by scripts/money_coins.py: name | ground behind them (white, or white185 where brighter pixels than 185 are ground; black, dark, blue, red) | file on Wikimedia Commons
+# with both sides, or front + back | optional: single= (one side only), crop=, swap= (back stands first), hole= and hole2= (x y radius, or corners), tint=0 (this side gets the colour of the other), by= (author).
+lion | white | Electrum trite, Alyattes, Lydia, 620-563 BC.jpg | by=CNG
+croesus | white | Kroisos. Circa 564-53-550-39 BC. AV Stater (16mm, 10.76 g). Heavy series. Sardes mint.jpg
+turtle | white | Aegina Stater achaic.jpg
+owl | white | SNGCop 039.jpg
+karshapana | white | Mauryan Empire. temp. Salisuka or later. Circa 207-194 BC.jpg
+alexander | white | Alexander Tetradrachm Amphipolis.jpg
+caesar | white | Gaius Julius Caesar, denarius, 44 BC, RRC 480-10.jpg
+ides | black | Ides of March coin (2).jpg
+comet | white | Augustus, denarius, 19-18 BC, RIC I 37a.jpg
+gallienus | white | GALLIENUS-RIC V 18-807315.jpg
+solidus | white | Solidus of Constantine I, AD 320.jpg
+kanishka | white | Coin of Kanishka I.jpg
+kaiyuan | white185 | Kai Yuan Tong Bao (開元通寶) - Earliest Tang Dynasty issues - Scott Semans 01.png | single=1, crop=0.632 0.085 0.965 0.47, hole=0.362 0.362 0.638 0.362 0.638 0.638 0.362 0.638
+spanish | white | Arabic-Latin Umayyad dinar from Spain, 715-717 AD.jpg
+charlemagne | white | 813 Münze Karl der Große.jpg
+florin | white | Fiorino d'oro.jpg
+ducat | white | Venezia Ducato 1400.jpg
+joachimsthaler | blue dark | Bohemia, Joachimsthaler 1525 Electrotype Copy. VF. Obverse..jpg + Bohemia, Joachimsthaler 1525 Electrotype Copy. VF. Reverse..jpg
+potosi | white | 8 reales de 1651 (Potosí) - anverso.jpg + 8 reales de 1651 (Potosí) - reverso.jpg | hole=0.508 0.877 0.054, hole2=0.815 0.708 0.054
+pillars | white | Ocho reales de plata 1759.jpg | swap=1
+duit | white175 | Duit 1735 - Netherlands East-Indies (Dutch East India Company. Holland).jpg
+theresa | white | 1 thaler of Austria Maria Theresia - 1780MS.png
+sovereign | red white222 | Sovreign 1817 Georg III.JPG + 1817 sovereign reverse.jpg | tint=0
+eagle | black | NNC-US-1907-G$20-Saint Gaudens (Roman, ultra high relief, wire edge).jpg
