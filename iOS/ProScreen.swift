@@ -3,11 +3,11 @@ import StoreKit
 
 /// What Pro contains, with the trial, the purchase and a tip.
 struct ProScreen: View {
-    let german: Bool
+    let language: String
     @Environment(\.dismiss) private var dismiss
     @Environment(\.purchase) private var purchase
     private let store = ProStore.shared
-    private func tr(_ pair: [String]) -> String { pair[german ? 1 : 0] }
+    private func tr(_ texts: [String]) -> String { MapSession.text(texts, in: language) }
 
     var body: some View {
         NavigationStack {
@@ -34,8 +34,8 @@ struct ProScreen: View {
                     buttons
                     Text(tr(ProText.free)).font(.footnote).foregroundStyle(.secondary)
                     HStack(spacing: 20) {
-                        Link(german ? "Nutzungsbedingungen" : "Terms of Use", destination: ProStore.terms)
-                        Link(german ? "Datenschutz" : "Privacy Policy", destination: ProStore.privacy)
+                        Link(tr(["Terms of Use", "Nutzungsbedingungen", "Conditions d’utilisation", "Condiciones de uso", "Vilkår for brug"]), destination: ProStore.terms)
+                        Link(tr(["Privacy Policy", "Datenschutz", "Confidentialité", "Política de privacidad", "Privatlivspolitik"]), destination: ProStore.privacy)
                     }
                     .font(.footnote)
                 }
@@ -46,7 +46,7 @@ struct ProScreen: View {
             }
             .toolbar {
                 ToolbarItem(placement: .cancellationAction) {
-                    Button(german ? "Schließen" : "Close", systemImage: "xmark") { dismiss() }
+                    Button(tr(["Close", "Schließen", "Fermer", "Cerrar", "Luk"]), systemImage: "xmark") { dismiss() }
                 }
             }
         }

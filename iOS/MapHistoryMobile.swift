@@ -46,7 +46,7 @@ struct MapScreen: View {
             #if os(visionOS)
             .ornament(attachmentAnchor: .scene(.bottom)) {
                 if exhibits.active || (session.isReady && !session.isImmersive) {
-                    ExhibitControl(de: session.language == "de")
+                    ExhibitControl(language: session.language)
                 }
             }
             // visionOS always reports a dark style, so the pages would never be light there.
@@ -63,10 +63,10 @@ struct MapScreen: View {
             }
             #endif
             .fullScreenCover(item: $session.nearMap) { map in
-                NearMapScreen(map: map, german: session.language == "de") { session.openPlace($0) }
+                NearMapScreen(map: map, language: session.language) { session.openPlace($0) }
             }
-            .sheet(isPresented: $session.showsPro) { ProScreen(german: session.language == "de") }
-            .alert(session.language == "de" ? "Export nicht möglich" : "Export failed", isPresented: .constant(session.failure != nil)) {
+            .sheet(isPresented: $session.showsPro) { ProScreen(language: session.language) }
+            .alert(MapSession.text(["Export failed", "Export nicht möglich", "Échec de l’exportation", "No se pudo exportar", "Eksport mislykkedes"], in: session.language), isPresented: .constant(session.failure != nil)) {
                 Button("OK") { session.failure = nil }
             } message: { Text(session.failure ?? "") }
             .onOpenURL { session.open($0) }
@@ -272,7 +272,12 @@ final class MapSession: NSObject, WKURLSchemeHandler, WKScriptMessageHandler, WK
     private static let languages = ["en", "de", "fr", "es", "da"]
     private static var savedLanguage: String {
         if let saved = UserDefaults.standard.string(forKey: "atlasLanguage"), languages.contains(saved) { return saved }
-        return Locale.preferredLanguages.first?.hasPrefix("de") == true ? "de" : "en"
+        let device = String(Locale.preferredLanguages.first?.prefix(2) ?? "en")
+        return languages.contains(device) ? device : "en"
+    }
+    /// Picks from texts that stand in the order of `languages`.
+    static func text(_ texts: [String], in language: String) -> String {
+        texts[languages.firstIndex(of: language) ?? 0]
     }
 
     /// Opens the event of a widget. Only the part after # differs, so the page stays loaded and follows it like any link.

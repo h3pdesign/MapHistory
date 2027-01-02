@@ -87,14 +87,16 @@ struct ExhibitRoom: View {
 }
 
 struct ExhibitControl: View {
-    let de: Bool
+    let language: String
+    private var de: Bool { language == "de" }
+    private func tr(_ texts: [String]) -> String { MapSession.text(texts, in: language) }
     @Environment(SpatialExhibits.self) private var exhibits
     @Environment(\.openImmersiveSpace) private var open
     @Environment(\.dismissImmersiveSpace) private var close
     @State private var choosing = false
     @State private var busy = false
-    private var title: String { de ? "Modelle im Raum" : "Spatial exhibits" }
-    private var failure: String { de ? "Der Ausstellungsraum konnte nicht geöffnet werden." : "The exhibition space couldn’t open." }
+    private var title: String { tr(["Spatial exhibits", "Modelle im Raum", "Modèles dans l’espace", "Modelos en el espacio", "Modeller i rummet"]) }
+    private var failure: String { tr(["The exhibition space couldn’t open.", "Der Ausstellungsraum konnte nicht geöffnet werden.", "L’espace d’exposition n’a pas pu s’ouvrir.", "No se pudo abrir el espacio de exposición.", "Udstillingsrummet kunne ikke åbnes."]) }
 
     var body: some View {
         @Bindable var exhibits = exhibits
@@ -105,7 +107,7 @@ struct ExhibitControl: View {
             } else { choosing = true }
         } label: {
             if exhibits.active {
-                Label(de ? "Rundgang beenden" : "End walkaround", systemImage: "xmark")
+                Label(tr(["End walkaround", "Rundgang beenden", "Terminer la visite", "Terminar el recorrido", "Afslut rundgang"]), systemImage: "xmark")
             } else { Label(title, systemImage: "cube.transparent") }
         }
         .disabled(busy).glassBackgroundEffect()
@@ -117,29 +119,28 @@ struct ExhibitControl: View {
         @Bindable var exhibits = exhibits
         return VStack(alignment: .leading, spacing: 18) {
             Text(title).font(.title)
-            Text(de ? "Verschiebe das Fenster zur Seite. Lass genug Platz, um die Modelle von allen Seiten anzusehen." :
-                    "Move the window aside. Leave enough clear space to view the models from all sides.")
-            Picker(de ? "Modell" : "Exhibit", selection: $exhibits.first) {
+            Text(tr(["Move the window aside. Leave enough clear space to view the models from all sides.", "Verschiebe das Fenster zur Seite. Lass genug Platz, um die Modelle von allen Seiten anzusehen.", "Déplacez la fenêtre sur le côté. Laissez assez de place pour voir les modèles de tous les côtés.", "Aparta la ventana a un lado. Deja espacio suficiente para ver los modelos por todos los lados.", "Flyt vinduet til side. Sørg for plads nok til at se modellerne fra alle sider."]))
+            Picker(tr(["Exhibit", "Modell", "Modèle", "Modelo", "Model"]), selection: $exhibits.first) {
                 ForEach(exhibits.items) { Text($0.title(de)).tag($0.id) }
             }
             .onChange(of: exhibits.first) { _, value in
                 if exhibits.second == value { exhibits.second = "" }
             }
-            Picker(de ? "Vergleichen mit" : "Compare with", selection: $exhibits.second) {
-                Text(de ? "Kein Vergleich" : "None").tag("")
+            Picker(tr(["Compare with", "Vergleichen mit", "Comparer avec", "Comparar con", "Sammenlign med"]), selection: $exhibits.second) {
+                Text(tr(["None", "Kein Vergleich", "Aucun", "Ninguno", "Ingen"])).tag("")
                 ForEach(exhibits.items.filter { $0.id != exhibits.first }) { Text($0.title(de)).tag($0.id) }
             }
-            Picker(de ? "Maßstab" : "Scale", selection: $exhibits.lifeSize) {
-                Text(de ? "Originalgröße 1:1" : "Life size 1:1").tag(true)
-                Text(de ? "Miniatur 1:5" : "Miniature 1:5").tag(false)
+            Picker(tr(["Scale", "Maßstab", "Échelle", "Escala", "Målestok"]), selection: $exhibits.lifeSize) {
+                Text(tr(["Life size 1:1", "Originalgröße 1:1", "Grandeur nature 1:1", "Tamaño real 1:1", "Naturlig størrelse 1:1"])).tag(true)
+                Text(tr(["Miniature 1:5", "Miniatur 1:5", "Miniature 1:5", "Miniatura 1:5", "Miniature 1:5"])).tag(false)
             }.pickerStyle(.segmented)
             ForEach(exhibits.selection) { item in
                 Link(item.title(de) + " · " + item.measure[de ? 1 : 0], destination: item.source)
             }
             HStack {
-                Button(de ? "Abbrechen" : "Cancel") { choosing = false }
+                Button(tr(["Cancel", "Abbrechen", "Annuler", "Cancelar", "Annuller"])) { choosing = false }
                 Spacer()
-                Button(de ? "Im Raum ansehen" : "View in room") {
+                Button(tr(["View in room", "Im Raum ansehen", "Voir dans la pièce", "Ver en la habitación", "Se i rummet"])) {
                     busy = true
                     choosing = false
                     Task {
