@@ -451,7 +451,7 @@ export function createStart(go){
         <button class="primary">${t('About Pro','Über Pro')}</button>`
       q('.support button').onclick=()=>touchApp.postMessage({pro:'show'})
     }
-    q('.more').innerHTML=[...app?[]:[[links.request,t('Request an exhibit','Exponat wünschen')],[links.report,t('Report an error','Fehler melden')]],
+    q('ul.more').innerHTML=[...app?[]:[[links.request,t('Request an exhibit','Exponat wünschen')],[links.report,t('Report an error','Fehler melden')]],
       [links.passport,t('My passport','Mein Pass')],[links.start+'?library',t('My collections','Meine Sammlungen')],[links.newspaper,t('Museum newspaper','Museumszeitung')]].map(([to,name])=>`<li><a href="${to}">${name}</a></li>`).join('')
     q('.looks summary').textContent=t('Colour themes','Farbthemen')
     q('.author').innerHTML=`${signaturePicture}<div><h2>${t('About','Über mich')}</h2>
