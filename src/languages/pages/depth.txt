@@ -21,6 +21,7 @@ Steps|Pas|Pasos|Skridt
 Arrow keys look round.|Les flèches font regarder autour.|Las flechas miran alrededor.|Piletasterne ser omkring.
 Save picture|Enregistrer l’image|Guardar imagen|Gem billede
 The picture could not be opened in 3D. It needs WebGL 2.|Le tableau n’a pas pu s’ouvrir en 3D. Il a besoin de WebGL 2.|No se pudo abrir el cuadro en 3D. Necesita WebGL 2.|Billedet kunne ikke åbnes i 3D. Det kræver WebGL 2.
+The picture could not be loaded in 3D. Check the connection and try again.|Le tableau n’a pas pu être chargé en 3D. Vérifiez la connexion et réessayez.|No se pudo cargar el cuadro en 3D. Comprueba la conexión e inténtalo de nuevo.|Billedet kunne ikke hentes i 3D. Kontrollér forbindelsen, og prøv igen.
 Good to know|Bon à savoir|Bueno saberlo|Værd at vide
 Start again|Recommencer|Empezar de nuevo|Begynd forfra
 Depth|Profondeur|Profundidad|Dybde
