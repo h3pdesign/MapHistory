@@ -231,7 +231,7 @@ const drawn={
       for(let k=0;k<n;k++){const [b0,q0]=p(k),[b1,q1]=p(k+1);m.quad(put(f,a0,b0,q0),put(f,a0,b1,q1),put(f,a1,b1,q1),put(f,a1,b0,q0),k%4===1||k%4===2?'glass':'lead',k%4===1||k%4===2?FRENCH:0,Math.round((a1-a0)/6),1);for(const [a,s] of [[a0,1],[a1,-1]]){const v=[put(f,a,b0,q0),put(f,a,b0,y+low),put(f,a,b1,y+low),put(f,a,b1,q1)];m.quad(...(s>0?v:v.reverse()),'glass',CASEMENT,1,2)}}
       box(m,f,a0,a1,b-half,b+half,y-skirt,y+low,ink,null,ARCADE,8,low,y)
     }
-    for(const [a0,a1,b0,b1,q] of o.fronts){box(m,f,a0,a1,b0,b1,y-skirt,y+q,ink,'lead',LATTICE,6,q/2,y);cornice(m,f,a0,a1,b0,b1,y+q-1,.5,1,ink)}
+    for(const [a0,a1,b0,b1,q] of o.fronts){box(m,f,a0,a1,b0,b1,y-skirt,y+q,ink,'lead',LATTICE,6,q/2,y);cornice(m,f,a0,a1,b0,b1,y+q-1.3,.5,1,ink)}
     if(o.cupola){const [a,b,r]=o.cupola,p=at(f,a,b);box(m,move(f,a,b),-r,r,-r,r,y-skirt,y+19,ink,ink,LATTICE,r,9,y);dome(m,...p,r*.98,y+19,h-19,'glass',20);statue(m,...p,y+h-.4,4.4,ink)}
   },
   // A hall for exhibitions or a circus: a round room under a dome.
