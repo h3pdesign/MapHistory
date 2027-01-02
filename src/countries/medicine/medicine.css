@@ -1,0 +1,41 @@
+/* The map of the cholera of 1854 in the museum of medicine, src/countries/medicine/cholera.js, and the stage of a thing in 3D on its page, src/countries/turn.js. */
+.countryMuseum .chLab{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(280px,1fr);gap:30px;max-width:1160px;box-sizing:border-box;margin:18px auto 34px;padding:22px;border-radius:12px;background:var(--surface);color:var(--text)}
+.chSheet{align-self:start;padding:10px;background:#f2ead6;border:1px solid #c7b88f;line-height:0}
+.chSheet svg{display:block;width:100%;height:auto;cursor:crosshair}
+.chStreets{fill:none;stroke:#9c8c68;stroke-width:2.2;stroke-linejoin:round}
+.chDots circle{fill:#231c15}
+.open .chDots circle{fill:#8d8471}
+.open .chDots .on{fill:#b3261e}
+.chPump{cursor:pointer}
+.chPump circle{fill:#fdfaf1;stroke:#2c5573;stroke-width:3}
+.chPump path{fill:#2c5573}
+.chPump.on circle{fill:#2c5573}
+.chPump.on path{fill:#fff}
+.chGuess{fill:none;stroke:#0b62b8;stroke-width:6;stroke-linecap:round}
+.countryMuseum .chSide h3{height:auto;margin:0;font:normal 27px/1.15 var(--serif)}
+.chSide p{margin:10px 0 0;font-size:15px;line-height:1.55;text-wrap:pretty}
+.chSide .chWhen{margin-top:3px;font-size:13px;color:var(--muted)}
+.chSay{min-height:4.6em}
+.countryMuseum .chSide button{height:auto;min-height:36px;padding:6px 13px;border:1px solid var(--edge);border-radius:18px;background:none;color:var(--accent);font-size:13px;font-weight:570}
+.countryMuseum .chShow{margin-top:10px}
+.chPumps{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+.countryMuseum .chPumps button{min-height:32px;padding:4px 10px;gap:7px;color:var(--text);font-weight:400}
+.chPumps i{font-style:normal;font-variant-numeric:tabular-nums;color:var(--muted)}
+.countryMuseum .chPumps [aria-pressed=true]{border-color:#2c5573;background:#2c5573;color:#fff}
+.chPumps [aria-pressed=true] i{color:#fff}
+.chSide .chFrom{font-size:12.5px;color:var(--muted)}
+.chFrom a{color:inherit}
+
+.cmTurn{position:relative;width:100%;height:100%;min-height:0}
+.cmStage{position:absolute;inset:0;overflow:hidden;display:grid;place-items:center}
+.cmStage:is(:fullscreen,.wholeScreen){background:radial-gradient(ellipse 75% 65% at 50% 45%,color-mix(in oklab,var(--wall),#fff 20%),#0000),color-mix(in oklab,var(--wall),#000 42%)}
+.cmStage.ready>img{display:none}
+.cmStage canvas{display:block;width:100%;height:100%;cursor:grab;touch-action:pan-y}
+.cmStage canvas:active{cursor:grabbing}
+.cmStage canvas:focus-visible{outline:2px solid #fff;outline-offset:-4px}
+.cmHint{position:absolute;left:0;right:0;bottom:12px;display:flex;align-items:center;justify-content:center;gap:7px;margin:0;padding:0 60px;font-size:12.5px;color:#fff;text-shadow:0 1px 4px #000a;pointer-events:none}
+.cmHint svg{width:16px;height:16px;flex:none}
+@media(max-width:700px){
+  .countryMuseum .chLab{grid-template-columns:minmax(0,1fr);gap:16px;margin:12px 12px 24px;padding:12px}
+  .countryMuseum .chPumps button{min-height:40px}
+}

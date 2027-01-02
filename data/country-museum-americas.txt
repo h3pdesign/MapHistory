@@ -1,0 +1,82 @@
+# Pictures of the museum of the Maya, Aztecs and Inca (src/countries/americas). scripts/americas_cut.py reads this.
+# NAME | source | how it is freed from its background. The source is the number of an object of the Metropolitan Museum of Art (CC0), its main picture, or a file on Wikimedia Commons,
+# which is followed by its author and its licence.
+#   cut                  the object without its background, see the script
+#   box L T R B          a wall, slab or cloth that fills the picture, trimmed to these parts of the width and height, without a frame
+#   frame L T R B        a painting, page or photograph of a whole scene, trimmed the same way, in a frame
+baby | 313327 | cut
+olmecmask | 310486 | cut
+caiman | 310652 | cut
+chavin | 318334 | cut
+greenstone | 312781 | cut
+smiling | 313386 | cut
+censer | 318345 | cut
+ruler | 313240 | cut
+flint | 310644 | cut
+throne | 318662 | cut
+chahkcup | 310364 | cut
+trumpeter | 316274 | cut
+maizegod | 312915 | cut
+mirrorbearer | 313256 | cut
+whistling | 310542 | cut
+crocodile | 313335 | cut
+ballplayer | 318990 | cut
+yoke | 312660 | cut
+chahk | 309404 | cut
+temple | 316870 | cut
+kneeling | 307630 | cut
+drum | 312583 | cut
+brazier | 312582 | cut
+water | 307651 | cut
+cihuateotl | 307634 | cut
+serpent | 307635 | cut
+monkey | 765334 | cut
+labret | 321343 | cut
+necklace | 705547 | cut
+onyx | 313348 | cut
+cholula | 307659 | cut
+nascadrum | 310563 | cut
+runner | 309427 | cut
+moche | 307474 | cut
+waritunic | 314355 | cut
+feathers | 312677 | cut
+wari | 317793 | cut
+tiwanaku | 310552 | cut
+hat | 316980 | cut
+sican | 309959 | cut
+tumi | 309982 | cut
+beaker | 309414 | cut
+urpu | 309389 | cut
+hand | 313289 | cut
+tunic | 308120 | cut
+checkerboard | 751900 | cut
+paccha | 314954 | cut
+llama | 309960 | cut
+figurine | 313251 | cut
+sling | 316928 | cut
+kero | 316847 | cut
+tabard | 320054 | cut
+olmechead | San Lorenzo Monument 3.jpg | cut | Maribel Ponce Ixba | CC BY 2.0
+pakal | Maya Jade Mask of Kinich Hanab Pakal, Ruler of Palenque, 615-683 AD.jpg | cut | Gary Todd | CC0 1.0
+lintel | British Museum Maya blood-letting relief.jpg | cut |  | CC0 1.0
+dresden | Dresden Codex p09.jpg | frame .015 .01 .985 .99 |  | Public domain
+citymap | Map of Tenochtitlan, 1524.jpg | frame | Friedrich Peypus, Nuremberg | Public domain
+founding | Codex Mendoza folio 2r.jpg | frame |  | Public domain
+warriors | Codex Mendoza folio 64r.jpg | frame |  | Public domain
+sunstone | Monolito de la Piedra del Sol.jpg | cut | El Comandante | CC BY-SA 3.0
+moonstone | CoyolxauhquiDisk cropped.JPG | cut | Thelmadatter | Public domain
+mooncolour | Coyolxāuhqui.jpg | cut | Drini | CC BY-SA 4.0
+headdress | Moctezuma's feather headdress, ca. 1515, Mexico; Weltmuseum, Vienna (3).jpg | cut | Richard Mortel | CC BY 2.0
+borbonicus | Codex Borbonicus (p. 13).jpg | frame |  | Public domain
+featherwork | Chapter on feather work (amantecayotl) in Book 9 of the Florentine Codex, 1577.jpg | frame | Bernardino de Sahagún and Nahua painters | Public domain
+hummingbird | Líneas de Nazca, Nazca, Perú, 2015-07-29, DD 52.JPG | frame .05 .03 .97 .97 | Diego Delso | CC BY-SA 4.0
+raft | Muisca raft BOG 04 2012 Museo de Oro 1251.jpg | cut | Mario Roberto Durán Ortiz | CC BY-SA 3.0
+twelve | Cusco Piedra de los doce angulos.jpg | cut | Unukorno | CC BY 3.0
+chasqui | Guamán Poma de Ayala, Felipe (1616). Chasqui.jpg | frame | Felipe Guaman Poma de Ayala | CC BY-SA 4.0
+quipu | Inca (perù), quipù fatto con cordicelle annodate, usato per calcoli, numerazioni e comunicazioni, 1400-1500 dc ca.jpg | cut | Sailko | CC BY 3.0
+knotkeeper | Nueva corónica y buen gobierno (1936 facsimile) p360.png | frame | Felipe Guaman Poma de Ayala | Public domain
+lienzo | Cortez & La Malinche.jpg | frame | Painters of Tlaxcala | Public domain
+smallpox | FlorentineCodex BK12 F54 smallpox.jpg | frame .02 .04 .98 .96 | Bernardino de Sahagún and Nahua painters | Public domain
+atahualpa | Atawallpa Pizarro tinkuy.jpg | frame | Felipe Guaman Poma de Ayala | Public domain
+stelad | Catherwood stela d.jpg | frame | Frederick Catherwood | Public domain
+bingham | Machupicchu hb10.jpg | frame | Hiram Bingham | Public domain
