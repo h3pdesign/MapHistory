@@ -27,3 +27,5 @@ Overview not available|Vue d’ensemble indisponible|Resumen no disponible|Overb
 Orders and their colours|Les ordres et leurs couleurs|Las órdenes y sus colores|Ordener og deres farver
 Each order has a colour of its own, each family a sign. {} houses. More appear as you zoom in. For {} the year of foundation is known. The others have a pale sign and show once their order exists.|Chaque ordre a sa couleur, chaque famille un signe. {} maisons. D’autres apparaissent en zoomant. Pour {}, l’année de fondation est connue. Les autres ont un signe pâle et apparaissent dès que leur ordre existe.|Cada orden tiene su color, cada familia un signo. {} casas. Aparecen más al acercar. De {} se conoce el año de fundación. Las demás tienen un signo pálido y aparecen desde que existe su orden.|Hver orden har sin egen farve, hver familie et tegn. {} huse. Flere dukker op, når du zoomer ind. For {} kendes grundlæggelsesåret. De andre har et blegt tegn og vises, når deres orden findes.
 Areas|Régions|Zonas|Områder
+Lake Constance|Lac de Constance|Lago de Constanza|Bodensøen
+Mexico|Mexique|México|Mexico

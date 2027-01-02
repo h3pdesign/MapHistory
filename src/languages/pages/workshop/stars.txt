@@ -66,3 +66,4 @@ round|lisses|lisas|runde
 Moves away with|S’éloigne à|Se aleja a|Fjerner sig med
 Hα line at|Raie Hα à|Línea Hα en|Hα-linje ved
 Brightest at|Plus brillant à|Más brillante en|Klarest ved
+days|jours|días|dage

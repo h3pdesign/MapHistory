@@ -14,3 +14,4 @@ Prussian trench|Tranchée prussienne|Trinchera prusiana|Preussisk løbegrav
 Danish battery|Batterie danoise|Batería danesa|Dansk batteri
 Danish movement|Mouvement danois|Movimiento danés|Dansk bevægelse
 Prussian movement|Mouvement prussien|Movimiento prusiano|Preussisk bevægelse
+Burnt or destroyed|Brûlé ou détruit|Quemado o destruido|Brændt eller ødelagt

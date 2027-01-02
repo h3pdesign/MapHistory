@@ -12,3 +12,6 @@ Kassel and Hanover|Cassel et Hanovre|Kassel y Hannover|Kassel og Hannover
 Links and inventions|Liens et inventions|Vínculos e inventos|Forbindelser og opfindelser
 Fields|Domaines|Campos|Fagområder
 {} works, workshops and laboratories. More appear as you zoom in.|{} usines, ateliers et laboratoires. D’autres apparaissent en zoomant.|{} fábricas, talleres y laboratorios. Aparecen más al acercar.|{} fabrikker, værksteder og laboratorier. Flere dukker op, når du zoomer ind.
+Bavaria|Bavière|Baviera|Bayern
+Lake Constance|Lac de Constance|Lago de Constanza|Bodensøen
+Ruhr and Rhine|Ruhr et Rhin|Ruhr y Rin|Ruhr og Rhinen

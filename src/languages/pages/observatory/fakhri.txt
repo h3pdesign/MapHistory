@@ -2,11 +2,11 @@
 January|janvier|enero|januar
 February|février|febrero|februar
 March|mars|marzo|marts
-May|avril|abril|april
-June|mai|mayo|maj
-July|juin|junio|juni
-October|juillet|julio|juli
-December|octobre|octubre|oktober
+May|mai|mayo|maj
+June|juin|junio|juni
+July|juillet|julio|juli
+October|octobre|octubre|oktober
+December|décembre|diciembre|december
 Height of the Sun at noon|Hauteur du Soleil à midi|Altura del Sol a mediodía|Solens højde ved middag
 Place on the arc|Place sur l’arc|Lugar en el arco|Sted på buen
 Tilt of the Earth|Inclinaison de la Terre|Inclinación de la Tierra|Jordens hældning

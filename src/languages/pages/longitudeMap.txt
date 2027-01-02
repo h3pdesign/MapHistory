@@ -23,3 +23,5 @@ How far off|De combien on se trompait|Cuánto se desviaban|Hvor langt ved siden 
 Each value comes from one voyage or observation. The bars grow by powers of ten.|Chaque valeur vient d’un voyage ou d’une observation. Les barres croissent par puissances de dix.|Cada valor viene de un viaje u observación. Las barras crecen en potencias de diez.|Hver værdi kommer fra én rejse eller iagttagelse. Bjælkerne vokser med potenser af ti.
 Which zero ships used in 1884|Quel zéro suivaient les navires en 1884|Qué cero usaban los barcos en 1884|Hvilket nul skibene brugte i 1884
 Share of the tonnage, as read out at the conference in Washington.|Part du tonnage, telle que lue à la conférence de Washington.|Parte del tonelaje, como se leyó en la conferencia de Washington.|Andel af tonnagen, som læst op på konferencen i Washington.
+Atlantic|Atlantique|Atlántico|Atlanten
+Caribbean|Caraïbes|Caribe|Caribien

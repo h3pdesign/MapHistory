@@ -255,3 +255,4 @@ Theophilus|Théophile|Teófilo|Theophilus
 Tsiolkovskiy|Tsiolkovski|Tsiolkovski|Tsiolkovskij
 Montes Apenninus|Monts Apennins|Montes Apeninos|Appenninerne
 {}, {} UTC|{}, {} TU|{}, {} UTC|{}, {} UTC
+today|aujourd’hui|hoy|i dag

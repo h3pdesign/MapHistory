@@ -209,3 +209,5 @@ Put together later from finds, texts, old maps or related examples.|Recomposé p
 Size, shape or course is only roughly known, or simplified.|Taille, forme ou tracé ne sont connus qu’à peu près, ou sont simplifiés.|Tamaño, forma o trazado solo se conocen de modo aproximado, o están simplificados.|Størrelse, form eller forløb kendes kun omtrentligt eller er forenklet.
 How exact this is has not been established.|On n’a pas établi à quel point c’est exact.|No se ha determinado lo exacto que es.|Hvor nøjagtigt dette er, er ikke fastslået.
 Model|Maquette|Maqueta|Model
+Amidships|Milieu|En el centro|Midtskibs
+Follow the voyage|Suivre le voyage|Seguir el viaje|Følg rejsen

@@ -46,3 +46,7 @@ The field sweeps over the copper bars and makes currents in them, without any wi
 If the rotor were as fast as the field, no current would arise. So it lags a little, and more under load. Above about 165 per cent it stalls. Try the slider.|Si le rotor allait aussi vite que le champ, aucun courant ne naîtrait. Il retarde donc un peu, et plus en charge. Au-delà d’environ 165 pour cent, il cale. Essayez le curseur.|Si el rotor fuera tan rápido como el campo, no surgiría corriente. Por eso se retrasa un poco, y más con carga. Por encima de cerca del 165 por ciento se para. Prueba el control.|Var rotoren lige så hurtig som feltet, ville ingen strøm opstå. Derfor sakker den lidt, og mere under belastning. Over cirka 165 procent går den i stå. Prøv skyderen.
 5 · What came of it|5 · Ce qu’il en advint|5 · Lo que salió de ello|5 · Hvad der kom ud af det
 George Westinghouse bought the patents. Motors of this kind drive pumps, fans, lifts, trains and many electric cars today.|George Westinghouse acheta les brevets. Des moteurs de ce genre meuvent aujourd’hui pompes, ventilateurs, ascenseurs, trains et bien des voitures électriques.|George Westinghouse compró las patentes. Motores así mueven hoy bombas, ventiladores, ascensores, trenes y muchos coches eléctricos.|George Westinghouse købte patenterne. Motorer af denne slags driver i dag pumper, ventilatorer, elevatorer, tog og mange elbiler.
+Brake|Frein|Freno|Bremse
+Copper|Cuivre|Cobre|Kobber
+Magnetic field|Champ magnétique|Campo magnético|Magnetisk felt
+Wires|Fils|Cables|Ledninger

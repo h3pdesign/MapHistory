@@ -13,3 +13,7 @@ With a lens|À lentille|Con lente|Med linse
 Cut the tube open|Ouvrir le tube|Abrir el tubo|Skær røret op
 Close the tube|Fermer le tube|Cerrar el tubo|Luk røret
 Star or Jupiter|Étoile ou Jupiter|Estrella o Júpiter|Stjerne eller Jupiter
+ turns| tours| vueltas| omdrejninger
+Enlarges|Grossit|Aumenta|Forstørrer
+Turn the screw|Tourner la vis|Girar el tornillo|Drej skruen
+Turn the tube|Tourner le tube|Girar el tubo|Drej røret

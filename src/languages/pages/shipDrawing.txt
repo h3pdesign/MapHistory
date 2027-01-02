@@ -9,3 +9,4 @@ Checked against the original|Vérifié d’après l’original|Comprobado con el
 The life of the ship|La vie du navire|La vida del barco|Skibets liv
 Drawing. Arrow keys move, plus and minus zoom.|Dessin. Les flèches déplacent, plus et moins zooment.|Dibujo. Las flechas mueven; más y menos acercan.|Tegning. Piletasterne flytter, plus og minus zoomer.
 Show the whole sheet again|Montrer de nouveau toute la planche|Mostrar de nuevo toda la lámina|Vis hele arket igen
+Place of the cut|Emplacement de la coupe|Lugar del corte|Snittets placering

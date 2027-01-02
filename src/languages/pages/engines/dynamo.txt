@@ -50,3 +50,6 @@ Pull the speed below about 400 turns with the slider. The build-up fails and the
 7 · What came of it|7 · Ce qu’il en advint|7 · Lo que salió de ello|7 · Hvad der kom ud af det
 Dynamos could now be built as large as anyone wished. Light, trams and factories ran on them within twenty years. Charles Wheatstone and Samuel Varley found the same idea in England at almost the same time.|On put désormais bâtir des dynamos aussi grandes qu’on voulait. En vingt ans, lumière, tramways et usines en dépendirent. Charles Wheatstone et Samuel Varley eurent la même idée en Angleterre presque au même moment.|Ahora se podían hacer dinamos tan grandes como se quisiera. En veinte años luz, tranvías y fábricas funcionaban con ellas. Charles Wheatstone y Samuel Varley hallaron la misma idea en Inglaterra casi a la vez.|Nu kunne dynamoer bygges så store, man ønskede. Inden for tyve år drev de lys, sporvogne og fabrikker. Charles Wheatstone og Samuel Varley fandt samme idé i England næsten samtidig.
 One pole|Un pôle|Un polo|Den ene pol
+Commutator|Commutateur|Conmutador|Strømvender
+Copper wire|Fil de cuivre|Alambre de cobre|Kobbertråd
+Magnetic field|Champ magnétique|Campo magnético|Magnetisk felt

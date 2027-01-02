@@ -45,3 +45,7 @@ Now the weight of the air presses the open piston down and lifts the water on th
 Fresh steam blows out water and air. The plug rod works all the cocks, so the engine runs by itself.|La vapeur neuve chasse l’eau et l’air. La tige à chevilles manœuvre tous les robinets : la machine marche seule.|El vapor nuevo expulsa agua y aire. La varilla mueve todas las llaves, así que la máquina funciona sola.|Frisk damp blæser vand og luft ud. Styrestangen betjener alle haner, så maskinen går af sig selv.
 The cylinder is cooled and heated again with every stroke. That took mountains of coal, which only a coal pit had. James Watt solved this in 1765 with a separate condenser.|À chaque course, le cylindre est refroidi puis réchauffé. Cela demandait des montagnes de charbon, que seule une mine possédait. James Watt résolut cela en 1765 par un condenseur séparé.|El cilindro se enfría y se calienta de nuevo en cada carrera. Eso costaba montañas de carbón, que solo tenía una mina. James Watt lo resolvió en 1765 con un condensador aparte.|Cylinderen køles og varmes igen ved hvert slag. Det krævede bjerge af kul, som kun en kulmine havde. James Watt løste det i 1765 med en særskilt kondensator.
 Twice as fast|Deux fois plus vite|El doble de rápido|Dobbelt så hurtigt
+Beam|Balancier|Balancín|Balance
+Boiler|Chaudière|Caldera|Kedel
+Cylinder|Cylindre|Cilindro|Cylinder
+Steam|Vapeur|Vapor|Damp

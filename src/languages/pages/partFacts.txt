@@ -6,7 +6,6 @@ Barrels per mount|Tubes par affût|Tubos por montaje|Løb pr. opstilling
 Along the deck|Le long du pont|A lo largo de la cubierta|Langs dækket
 Forward|Avant|A proa|For
 Aft|Arrière|A popa|Agter
-Amidships|Milieu|En el centro|Midtskibs
 starboard|tribord|estribor|styrbord
 port|bâbord|babor|bagbord
 Mount location|Place de l’affût|Lugar del montaje|Opstillingens plads

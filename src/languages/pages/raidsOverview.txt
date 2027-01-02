@@ -57,3 +57,11 @@ People in 1939|Habitants en 1939|Habitantes en 1939|Indbyggere i 1939
 Days with raids|Jours avec raids|Días con ataques|Dage med angreb
  with 20 tonnes or more| de 20 tonnes ou plus| de 20 toneladas o más| med 20 tons eller mere
 Bombs in each month|Bombes par mois|Bombas en cada mes|Bomber hver måned
+Crew|Équipage|Tripulación|Besætning
+Engines|Moteurs|Motores|Motorer
+Length|Longueur|Longitud|Længde
+Range|Autonomie|Alcance|Rækkevidde
+Size|Taille|Tamaño|Størrelse
+Top speed|Vitesse maximale|Velocidad máxima|Topfart
+Wing span|Envergure|Envergadura|Spændvidde
+up to |jusqu’à |hasta |op til 

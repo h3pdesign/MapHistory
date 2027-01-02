@@ -33,3 +33,6 @@ More reports of the day|Autres nouvelles du jour|Más noticias del día|Flere af
 The days are those of the calendar in use at the time. Every report leads to its place on the globe. The look is an imitation, no newspaper of that age.|Les jours sont ceux du calendrier alors en usage. Chaque nouvelle mène à son lieu sur le globe. L’aspect est une imitation, non un journal de cet âge.|Los días son los del calendario usado entonces. Cada noticia lleva a su lugar en el globo. El aspecto es una imitación, no un periódico de esa época.|Dagene er dem i den kalender, der var i brug dengang. Hver melding fører til sit sted på kloden. Udseendet er en efterligning, ingen avis fra den tid.
 Typefaces|Caractères|Tipos de letra|Skrifter
 The paper could not be loaded.|Le journal n’a pas pu être chargé.|No se pudo cargar el periódico.|Avisen kunne ikke indlæses.
+Print|Imprimer|Imprimir|Udskriv
+Day|Jour|Día|Dag
+Week|Semaine|Semana|Uge

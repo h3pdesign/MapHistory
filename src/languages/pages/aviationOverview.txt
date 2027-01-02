@@ -26,3 +26,11 @@ Kind|Genre|Tipo|Slags
 Aircraft maker|Constructeur d’avions|Fabricante de aviones|Flyproducent
 Its aircraft|Ses avions|Sus aviones|Dets fly
 Aircraft it flew|Avions qu’elle exploita|Aviones que voló|Fly, det fløj med
+Engines|Moteurs|Motores|Motorer
+Follow the flight stop by stop|Suivre le vol étape par étape|Sigue el vuelo escala por escala|Følg flyvningen stop for stop
+Home@Sitz|Siège|Sede|Hjemsted
+Length|Longueur|Longitud|Længde
+Passengers|Passagers|Pasajeros|Passagerer
+Range|Autonomie|Alcance|Rækkevidde
+Wing span|Envergure|Envergadura|Spændvidde
+up to |jusqu’à |hasta |op til 

@@ -19,3 +19,5 @@ Year |An |Año |År
 since the founding of Rome|depuis la fondation de Rome|desde la fundación de Roma|siden Roms grundlæggelse
 as the Romans counted|comme comptaient les Romains|como contaban los romanos|som romerne talte
 consuls of the {}|consuls des {}|cónsules de los {}|konsuler af slægten {}
+ and | et | y | og 
+consul|consul|cónsul|konsul

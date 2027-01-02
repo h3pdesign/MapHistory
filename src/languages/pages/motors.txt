@@ -49,3 +49,6 @@ Screw turned by hand, water along the hull|Hélice tournée à la main, eau le l
 Electric motors under water|Moteurs électriques sous l’eau|Motores eléctricos bajo el agua|Elmotorer under vandet
 Water along the hull|Eau le long de la coque|Agua a lo largo del casco|Vand langs skroget
 two engines with |deux mécanismes à |dos mecanismos con |to maskiner med 
+Electric motors|Moteurs électriques|Motores eléctricos|Elektromotorer
+five|cinq|cinco|fem
+litres|litres|litros|liter

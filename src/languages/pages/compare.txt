@@ -36,3 +36,4 @@ The models could not be loaded.|Les modèles n’ont pas pu être chargés.|No s
 long@lang|longueur|longitud|længde
 wide@breit|largeur|anchura|bredde
 high@hoch|hauteur|altura|højde
+Remove |Retirer |Quitar |Fjern 

@@ -57,3 +57,6 @@ The metal comes to rest|Le métal se calme|El metal se calma|Metallet falder til
 The steel runs into the ladle|L’acier coule dans la poche|El acero cae en la cuchara|Stålet løber i støbeskeen
 The slag is tipped out|On vide le laitier|Se vierte la escoria|Slaggen hældes ud
 Ready for the next charge|Prêt pour la charge suivante|Listo para la siguiente carga|Klar til næste charge
+Lining|Garnissage|Revestimiento|Foring
+Metal|Métal|Metal|Metal
+minutes|minutes|minutos|minutter

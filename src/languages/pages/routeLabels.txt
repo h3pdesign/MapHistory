@@ -22,3 +22,4 @@ Nile road|Route du Nil|Camino del Nilo|Nilvejen
 Red Sea route|Route de la mer Rouge|Ruta del mar Rojo|Rødehavsruten
 Mediterranean sea route|Route de la Méditerranée|Ruta del Mediterráneo|Middelhavsruten
 To Sind|Vers le Sind|A Sind|Til Sind
+Middle Passage|Passage du milieu|Pasaje del Medio|Midterpassagen

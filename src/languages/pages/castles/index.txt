@@ -1,0 +1,47 @@
+Castle in 3D|Château en 3D|Castillo en 3D|Borg i 3D
+Church in 3D|Église en 3D|Iglesia en 3D|Kirke i 3D
+Egyptian site in 3D|Site égyptien en 3D|Sitio egipcio en 3D|Egyptisk sted i 3D
+Fortress in 3D|Forteresse en 3D|Fortaleza en 3D|Fæstning i 3D
+Inca site in 3D|Site inca en 3D|Sitio inca en 3D|Inkasted i 3D
+Landmark in 3D|Monument en 3D|Monumento en 3D|Vartegn i 3D
+Maya site in 3D|Site maya en 3D|Sitio maya en 3D|Mayasted i 3D
+Monastery in 3D|Monastère en 3D|Monasterio en 3D|Kloster i 3D
+Show it in 3D|Montrer en 3D|Mostrar en 3D|Vis i 3D
+Show the church in 3D|Montrer l’église en 3D|Mostrar la iglesia en 3D|Vis kirken i 3D
+Show the monastery in 3D|Montrer le monastère en 3D|Mostrar el monasterio en 3D|Vis klostret i 3D
+Show the place in 3D|Montrer le lieu en 3D|Mostrar el lugar en 3D|Vis stedet i 3D
+Show the redoubts in 3D|Montrer les redoutes en 3D|Mostrar los reductos en 3D|Vis skanserne i 3D
+Viking site in 3D|Site viking en 3D|Sitio vikingo en 3D|Vikingested i 3D
+Whole church|Église entière|Iglesia entera|Hele kirken
+Whole monastery|Monastère entier|Monasterio entero|Hele klostret
+Whole place|Lieu entier|Lugar entero|Hele stedet
+Whole position|Position entière|Posición entera|Hele stillingen
+Wonder of the World in 3D|Merveille du monde en 3D|Maravilla del mundo en 3D|Verdensvidunder i 3D
+From above|Vu d’en haut|Desde arriba|Ovenfra
+Bridge|Pont|Puente|Bro
+Bridges|Ponts|Puentes|Broer
+Gate|Porte|Puerta|Port
+The gate|La porte|La puerta|Porten
+Tower|Tour|Torre|Tårn
+Great hall|Grande salle|Gran salón|Riddersal
+Main building|Bâtiment principal|Edificio principal|Hovedbygning
+Shield wall|Mur-bouclier|Muro escudo|Skjoldmur
+Bastion|Bastion|Baluarte|Bastion
+Lantern|Lanterne|Linterna|Lanterne
+Dome|Coupole|Cúpula|Kuppel
+Church|Église|Iglesia|Kirke
+Cloister|Cloître|Claustro|Klostergård
+Barbican|Barbacane|Barbacana|Barbakane
+Gardens|Jardins|Jardines|Haver
+Yard|Cour|Patio|Gård
+The court|La cour|El patio|Gården
+House|Maison|Casa|Hus
+Kitchen|Cuisine|Cocina|Køkken
+Windmill|Moulin à vent|Molino de viento|Vindmølle
+Turret|Tourelle|Torreta|Karnaptårn
+Fountain|Fontaine|Fuente|Springvand
+Grotto|Grotte|Gruta|Grotte
+Steps|Marches|Escalones|Trappe
+Winter garden|Jardin d’hiver|Jardín de invierno|Vinterhave
+Over the lake|Au-dessus du lac|Sobre el lago|Over søen
+Holy Roman Empire|Saint-Empire romain germanique|Sacro Imperio Romano|Det Tysk-romerske Rige

@@ -19,3 +19,7 @@ Plans, sections and sources|Plans, coupes et sources|Planos, secciones y fuentes
 Leave the tour and walk freely|Quitter la visite et marcher librement|Dejar la visita y caminar libremente|Forlad turen og gå frit
 The ship is being built …|Le navire se construit …|Se construye el barco …|Skibet bygges …
 The ship cannot be shown on this device.|Cet appareil ne peut pas montrer le navire.|Este dispositivo no puede mostrar el barco.|Skibet kan ikke vises på denne enhed.
+Fire|Feu|Fuego|Ild
+Guided tour|Visite guidée|Visita guiada|Rundvisning
+Sound on|Son activé|Sonido activado|Lyd til
+on the way|sur le trajet|en el camino|på vejen

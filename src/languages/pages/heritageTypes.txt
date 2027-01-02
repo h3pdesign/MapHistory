@@ -48,3 +48,10 @@ Man-made structure|Construction humaine|Construcción humana|Menneskeskabt anlæ
 Row of posts|Rangée de poteaux|Hilera de postes|Pælerække
 Cremation in a wooden coffin|Crémation en cercueil de bois|Cremación en ataúd de madera|Brandgrav i trækiste
 Mill pond|Étang de moulin|Estanque de molino|Mølledam
+Anchor|Ancre|Ancla|Anker
+Battery|Batterie|Batería|Batteri
+Bridge|Pont|Puente|Bro
+Church|Église|Iglesia|Kirke
+House|Maison|Casa|Hus
+Road|Chemin|Camino|Vej
+Vessel|Embarcation|Embarcación|Fartøj

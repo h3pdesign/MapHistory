@@ -51,3 +51,7 @@ Used steam shoots up the chimney and drags the gas along. The faster the engine 
 7 · Light or heavy train|7 · Train léger ou lourd|7 · Tren ligero o pesado|7 · Let eller tungt tog
 At Rainhill the Rocket pulled 13 tonnes at 19 to 22 kilometres an hour on average and ran at about 48 without a train. Change the weight with the slider below and watch the speed.|À Rainhill, la Rocket tirait 13 tonnes à 19 à 22 kilomètres à l’heure en moyenne et atteignait environ 48 sans train. Changez le poids avec le curseur et observez la vitesse.|En Rainhill la Rocket tiró de 13 toneladas a entre 19 y 22 kilómetros por hora de media y llegó a unos 48 sin tren. Cambia el peso con el control y mira la velocidad.|Ved Rainhill trak Rocket 13 tons med 19 til 22 kilometer i timen i snit og løb omkring 48 uden tog. Ændr vægten med skyderen, og se farten.
 Hot gas from the fire|Gaz chaud du feu|Gas caliente del fuego|Varm gas fra ilden
+Boiler|Chaudière|Caldera|Kedel
+Chimney|Cheminée|Chimenea|Skorsten
+Cylinder|Cylindre|Cilindro|Cylinder
+Track|Voie|Vía|Spor

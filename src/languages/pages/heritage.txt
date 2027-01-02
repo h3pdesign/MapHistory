@@ -28,3 +28,4 @@ Map. Drag to move, scroll to zoom, Enter opens what lies in the middle.|Carte. G
 Back to Orbiseum|Retour à Orbiseum|Volver a Orbiseum|Tilbage til Orbiseum
 All of Denmark|Tout le Danemark|Toda Dinamarca|Hele Danmark
 The sites could not be loaded. Check the connection and try again.|Les sites n’ont pas pu être chargés. Vérifiez la connexion et réessayez.|No se pudieron cargar los sitios. Comprueba la conexión e inténtalo de nuevo.|Fundstederne kunne ikke indlæses. Tjek forbindelsen, og prøv igen.
+and|et|y|og

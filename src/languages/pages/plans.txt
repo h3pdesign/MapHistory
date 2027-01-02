@@ -79,3 +79,12 @@ remains of all periods|restes de toutes les époques|restos de todas las épocas
 {} around {}{}{} · {}{}|{} vers {}{}{} · {}{}|{} hacia {}{}{} · {}{}|{} omkring {}{}{} · {}{}
 No plan of this theme has this name.|Aucun plan de ce thème ne porte ce nom.|Ningún plano de este tema tiene este nombre.|Ingen plan i dette tema har dette navn.
 The first {} of {}|Les {} premiers sur {}|Los primeros {} de {}|De første {} af {}
+Bremen|Brême|Bremen|Bremen
+Brunswick|Brunswick|Brunswick|Braunschweig
+Byzantium|Byzance|Bizancio|Byzans
+Constantinople|Constantinople|Constantinopla|Konstantinopel
+Gdańsk|Gdańsk|Gdansk|Gdańsk
+Nanjing|Nankin|Nankín|Nanjing
+Nijmegen|Nimègue|Nimega|Nijmegen
+Tower|Tour|Torre|Tårn
+Wall|Mur|Muralla|Mur

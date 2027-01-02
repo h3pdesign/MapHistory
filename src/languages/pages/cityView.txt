@@ -13,3 +13,6 @@ The 3D view could not be opened. It needs WebGL 2.|La vue en 3D n’a pas pu s�
 About {} m high · |Environ {} m de haut · |Unos {} m de alto · |Omkring {} m høj · 
 About {} m high, estimated|Environ {} m de haut, estimation|Unos {} m de alto, estimado|Omkring {} m høj, skønnet
 See it with its park|Le voir avec son parc|Verlo con su parque|Se det med parken
+Time of day|Heure du jour|Hora del día|Tid på dagen
+Day|Jour|Día|Dag
+Whole city|Toute la ville|Toda la ciudad|Hele byen

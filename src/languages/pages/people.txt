@@ -943,3 +943,7 @@ Meetings and events|Rencontres et événements|Encuentros y sucesos|Møder og be
 Choose a person|Choisissez une personne|Elige una persona|Vælg en person
 Another story|Une autre histoire|Otra historia|En anden historie
 A story|Une histoire|Una historia|En historie
+ (Told later, not certain.)| (Raconté plus tard, pas certain.)| (Contado más tarde, no es seguro.)| (Fortalt senere, ikke sikkert.)
+All people|Toutes les personnes|Todas las personas|Alle personer
+Portrait: |Portrait : |Retrato: |Portræt: 
+Stories|Récits|Historias|Historier

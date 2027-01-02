@@ -27,3 +27,8 @@ Conditions at the start were|Les conditions au début étaient|Las condiciones a
 The line marks the mean of all rated rulers.|La ligne marque la moyenne de tous les souverains notés.|La línea marca la media de todos los soberanos valorados.|Linjen viser gennemsnittet af alle vurderede herskere.
 No great battle is known from this rule.|On ne connaît aucune grande bataille de ce règne.|No se conoce ninguna gran batalla de este reinado.|Intet stort slag fra denne regeringstid kendes.
 Every rated ruler by result. A tap on a face opens the page.|Chaque souverain noté par résultat. Toucher un visage ouvre la page.|Cada soberano valorado por resultado. Al tocar un rostro se abre la página.|Hver vurderet hersker efter resultat. Et tryk på et ansigt åbner siden.
+All alike|Toutes égales|Todas igual|Alle lige
+Lost|Perdu|Perdida|Tabt
+Undecided|Indécis|Indecisa|Uafgjort
+Won|Gagné|Ganada|Vundet
+fair|moyen|regular|middel

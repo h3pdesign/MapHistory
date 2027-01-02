@@ -6,3 +6,5 @@ Baths of Caracalla|Thermes de Caracalla|Termas de Caracalla|Caracallas termer
 Baths of Diocletian|Thermes de Dioclétien|Termas de Diocleciano|Diokletians termer
 Early Republic|Début de la République|República temprana|Den tidlige republik
 After the Empire|Après l’Empire|Después del Imperio|Efter kejserriget
+House of the Vestals|Maison des vestales|Casa de las vestales|Vestalindernes hus
+Republic|République|República|Republik

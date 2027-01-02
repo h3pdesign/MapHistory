@@ -23,3 +23,10 @@ Would it work?|Cela marcherait-il ?|¿Funcionaría?|Ville det virke?
 Leonardo and his time|Léonard et son temps|Leonardo y su época|Leonardo og hans tid
 Back to 3D model|Retour au modèle 3D|Volver al modelo 3D|Tilbage til 3D-modellen
 Explore the working drawing|Explorer le dessin technique|Explorar el dibujo de trabajo|Udforsk arbejdstegningen
+About the invention|À propos de l’invention|Sobre el invento|Om opfindelsen
+Field|Champ|Campo|Felt
+Model: {}. Turn it with the arrow keys, plus and minus bring it closer, Shift and the arrow keys move it.|Modèle : {}. Tournez-le avec les flèches, plus et moins l’approchent, Maj et les flèches le déplacent.|Modelo: {}. Gíralo con las flechas, más y menos lo acercan, Mayús y las flechas lo mueven.|Model: {}. Drej den med piletasterne, plus og minus bringer den nærmere, Shift og piletasterne flytter den.
+Stations|Étapes|Etapas|Stationer
+To the halls|Vers les salles|A las salas|Til salene
+Try it|Essayer|Pruébalo|Prøv det
+Stop|Arrêter|Parar|Stop

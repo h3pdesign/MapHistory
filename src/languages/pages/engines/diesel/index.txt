@@ -21,3 +21,5 @@ Pressure in the cylinder|Pression dans le cylindre|Presión en el cilindro|Tryk 
 Hot compressed air|Air comprimé chaud|Aire comprimido caliente|Varm trykluft
 Air for the nozzle|Air pour l’injecteur|Aire para el inyector|Luft til dysen
 Cooling water|Eau de refroidissement|Agua de refrigeración|Kølevand
+Fire|Feu|Fuego|Ild
+Fuel|Combustible|Combustible|Brændstof

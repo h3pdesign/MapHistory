@@ -87,7 +87,6 @@ Her decks and bridges at sea, by day, by night and in a storm.|Ses ponts et pass
 This text was written from general knowledge and has not been confirmed with a source yet.|Ce texte fut écrit d’après des connaissances générales et n’est pas encore confirmé par une source.|Este texto se escribió de conocimientos generales y aún no se ha confirmado con una fuente.|Teksten er skrevet ud fra almen viden og endnu ikke bekræftet med en kilde.
 Parts of this text have not been confirmed with a source yet.|Des parties de ce texte ne sont pas encore confirmées par une source.|Partes de este texto aún no se han confirmado con una fuente.|Dele af teksten er endnu ikke bekræftet med en kilde.
 Voyages|Voyages|Viajes|Rejser
-Follow the voyage|Suivre le voyage|Seguir el viaje|Følg rejsen
 Day by day|Jour par jour|Día a día|Dag for dag
 See also: |Voir aussi : |Véase también: |Se også: 
 How sure is the look?|L’aspect est-il sûr ?|¿Qué seguridad tiene el aspecto?|Hvor sikkert er udseendet?
@@ -125,3 +124,6 @@ Locomotive or railcar with an engine|Locomotive ou autorail|Locomotora o automot
 Sea mine or depth charge|Mine marine ou grenade sous-marine|Mina naval o carga de profundidad|Sømine eller dybdebombe
 Shell or shot|Obus ou boulet|Proyectil o bala|Granat eller kugle
 Hull, decks and gun ports are measured on the plans of the ship in Greenwich, scale 1:48. Masts, yards and ropes follow the rules printed by David Steel in 1794. The carvings, the places of the crew and the sails set are drawn freely.|Coque, ponts et sabords sont mesurés sur les plans du navire à Greenwich, au 1:48. Mâts, vergues et cordages suivent les règles imprimées par David Steel en 1794. Les sculptures, les places de l’équipage et les voiles établies sont dessinées librement.|Casco, cubiertas y portas están medidos en los planos del barco en Greenwich, escala 1:48. Mástiles, vergas y cabos siguen las reglas impresas por David Steel en 1794. Las tallas, los puestos de la tripulación y las velas desplegadas son dibujo libre.|Skrog, dæk og kanonporte er målt på skibets tegninger i Greenwich, målestok 1:48. Master, rær og tovværk følger de regler, David Steel trykte i 1794. Billedskærerarbejdet, mandskabets pladser og de satte sejl er tegnet frit.
+Airliner|Avion de ligne|Avión de pasajeros|Passagerfly
+Bomb|Bombe|Bomba|Bombe
+Ship of the line|Vaisseau de ligne|Navío de línea|Linjeskib

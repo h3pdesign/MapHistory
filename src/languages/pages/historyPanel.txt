@@ -3,3 +3,4 @@ Places · {} and key|Lieux · {} et légende|Lugares · {} y leyenda|Steder · {
 Key|Légende|Leyenda|Signaturer
 No theme has this name.|Aucun thème ne porte ce nom.|Ningún tema tiene este nombre.|Intet tema har dette navn.
  themes| thèmes| temas| temaer
+Show fewer|En montrer moins|Mostrar menos|Vis færre

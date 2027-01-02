@@ -18,3 +18,5 @@ Turn the platform|Tourner la plate-forme|Girar la plataforma|Drej platformen
 Raise the tube|Lever le tube|Subir el tubo|Løft røret
 Another goal|Un autre but|Otro objetivo|Et andet mål
 Let the workmen do it|Laisser faire les ouvriers|Que lo hagan los obreros|Lad arbejderne gøre det
+Direction|Direction|Dirección|Retning
+Height|Hauteur|Altura|Højde

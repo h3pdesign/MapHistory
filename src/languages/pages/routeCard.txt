@@ -10,3 +10,5 @@ Road|Route|Camino|Vej
  km along the drawn line| km le long de la ligne dessinée| km por la línea dibujada| km langs den tegnede linje
 Open this theme|Ouvrir ce thème|Abrir este tema|Åbn dette tema
 Events of that time along the route|Événements de ce temps le long du trajet|Sucesos de esa época a lo largo de la ruta|Datidens begivenheder langs ruten
+All stops|Toutes les étapes|Todas las paradas|Alle stop
+Follow the journey|Suivre le voyage|Seguir el viaje|Følg rejsen

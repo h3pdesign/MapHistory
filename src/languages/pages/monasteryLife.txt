@@ -132,3 +132,4 @@ Chamberlain|Chambrier|Camarero|Kammermester
 Looks after clothes, shoes and bedding and gives the old ones to the poor.|S’occupe des habits, souliers et literie et donne les vieux aux pauvres.|Cuida de ropa, zapatos y camas y da lo viejo a los pobres.|Passer tøj, sko og sengetøj og giver det gamle til de fattige.
 Novice master|Maître des novices|Maestro de novicios|Novicemester
 Teaches the newcomers for a year and tests whether they should stay.|Instruit les nouveaux pendant un an et éprouve s’ils doivent rester.|Enseña a los recién llegados un año y prueba si deben quedarse.|Underviser de nye i et år og prøver, om de skal blive.
+Work|Travail|Trabajo|Arbejde

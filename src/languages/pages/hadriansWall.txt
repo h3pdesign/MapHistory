@@ -22,3 +22,4 @@ Roman, year unknown|Romain, année inconnue|Romano, año desconocido|Romersk, å
 Ditch and bank of a temporary or practice camp|Fossé et talus d’un camp temporaire ou d’exercice|Foso y terraplén de un campamento temporal o de prácticas|Grav og vold omkring en midlertidig lejr eller øvelseslejr
 from about {}|à partir de {} environ|desde cerca de {}|fra omkring {}
 Roman camp, close up|Camp romain, vu de près|Campamento romano, de cerca|Romersk lejr, tæt på
+Turret|Tourelle|Torreta|Tårn

@@ -47,3 +47,5 @@ Now sixty times faster. The weight turns the wheels, each twelve times faster th
 5 · What it changed|5 · Ce que cela changea|5 · Lo que cambió|5 · Hvad det ændrede
 Astronomers could time the stars, and a minute hand made sense at last. Pendulum clocks stayed the best clocks for almost 300 years.|Les astronomes purent chronométrer les étoiles, et une aiguille des minutes eut enfin un sens. Les horloges à pendule restèrent les meilleures pendant près de 300 ans.|Los astrónomos pudieron cronometrar las estrellas, y una aguja de minutos tuvo por fin sentido. Los relojes de péndulo fueron los mejores durante casi 300 años.|Astronomer kunne tage tid på stjernerne, og en minutviser gav endelig mening. Pendulure forblev de bedste i næsten 300 år.
 Brass wheels|Roues en laiton|Ruedas de latón|Messinghjul
+Pendulum|Pendule|Péndulo|Pendul
+seconds|secondes|segundos|sekunder

@@ -33,3 +33,6 @@ Bodrum Castle|Château de Bodrum|Castillo de Bodrum|Borgen i Bodrum
 Palace of the Grand Master, Rhodes|Palais du grand maître, Rhodes|Palacio del Gran Maestre, Rodas|Stormesterens palads, Rhodos
 Terraces of the vineyard|Terrasses du vignoble|Terrazas del viñedo|Vinbjergets terrasser
 Palace of Charles V|Palais de Charles Quint|Palacio de Carlos V|Karl 5.s palads
+Château de Blois|Château de Blois|Castillo de Blois|Blois Slot
+Veste Coburg|Forteresse de Cobourg|Fortaleza de Coburgo|Veste Coburg
+Würzburg Residence|Résidence de Wurtzbourg|Residencia de Wurzburgo|Residensen i Würzburg

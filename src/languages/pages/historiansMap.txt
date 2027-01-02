@@ -11,3 +11,31 @@ Together with|Avec|Junto con|Sammen med
 Show all {} events told in the passages|Montrer les {} événements racontés dans les passages|Mostrar los {} sucesos contados en los pasajes|Vis alle {} begivenheder fortalt i tekststederne
 Works, passages and journeys|Œuvres, passages et voyages|Obras, pasajes y viajes|Værker, tekststeder og rejser
 Times|Époques|Épocas|Tider
+Greeks and Jews under Rome|Grecs et Juifs sous Rome|Griegos y judíos bajo Roma|Grækere og jøder under Rom
+Hecataeus of Miletus|Hécatée de Milet|Hecateo de Mileto|Hekataios fra Milet
+Hellanicus of Lesbos|Hellanicos de Lesbos|Helánico de Lesbos|Hellanikos fra Lesbos
+Ctesias of Cnidus|Ctésias de Cnide|Ctesias de Cnido|Ktesias fra Knidos
+Philistus of Syracuse|Philistos de Syracuse|Filisto de Siracusa|Filistos fra Syrakus
+Ephorus of Cyme|Éphore de Cumes|Éforo de Cime|Eforos fra Kyme
+Theopompus of Chios|Théopompe de Chios|Teopompo de Quíos|Theopompos fra Chios
+Callisthenes of Olynthus|Callisthène d’Olynthe|Calístenes de Olinto|Kallisthenes fra Olynthos
+Hieronymus of Cardia|Hiéronymos de Cardia|Jerónimo de Cardia|Hieronymos fra Kardia
+Timaeus of Tauromenium|Timée de Tauroménion|Timeo de Tauromenio|Timaios fra Tauromenion
+Polybius of Megalopolis|Polybe de Mégalopolis|Polibio de Megalópolis|Polyb fra Megalopolis
+Posidonius of Apamea|Posidonios d’Apamée|Posidonio de Apamea|Poseidonios fra Apameia
+Pliny the Elder|Pline l’Ancien|Plinio el Viejo|Plinius den Ældre
+Diodorus of Sicily|Diodore de Sicile|Diodoro de Sicilia|Diodor fra Sicilien
+Dionysius of Halicarnassus|Denys d’Halicarnasse|Dionisio de Halicarnaso|Dionysios fra Halikarnassos
+Strabo of Amasia|Strabon d’Amasée|Estrabón de Amasia|Strabon fra Amaseia
+Nicolaus of Damascus|Nicolas de Damas|Nicolás de Damasco|Nikolaos fra Damaskus
+Plutarch of Chaeronea|Plutarque de Chéronée|Plutarco de Queronea|Plutark fra Chaironeia
+Arrian of Nicomedia|Arrien de Nicomédie|Arriano de Nicomedia|Arrian fra Nikomedia
+Appian of Alexandria|Appien d’Alexandrie|Apiano de Alejandría|Appian fra Alexandria
+Eusebius of Caesarea|Eusèbe de Césarée|Eusebio de Cesarea|Eusebios fra Cæsarea
+Priscus of Panium|Priscos de Panion|Prisco de Panio|Priskos fra Panion
+Procopius of Caesarea|Procope de Césarée|Procopio de Cesarea|Prokop fra Cæsarea
+Alexandria in Arachosia · Kandahar|Alexandrie d’Arachosie · Kandahar|Alejandría de Aracosia · Kandahar|Alexandria i Arachosien · Kandahar
+Caesarea in Cappadocia|Césarée de Cappadoce|Cesarea de Capadocia|Cæsarea i Kappadokien
+Magnesia on the Sipylus|Magnésie du Sipyle|Magnesia del Sípilo|Magnesia ved Sipylos
+Alexander and his successors|Alexandre et ses successeurs|Alejandro y sus sucesores|Alexander og hans efterfølgere
+From the life|De sa vie|De su vida|Fra hans liv

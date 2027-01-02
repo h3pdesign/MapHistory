@@ -27,3 +27,4 @@ Largest of 1972|Le plus grand de 1972|El mayor de 1972|Den største i 1972
 Merchant ships as models|Navires marchands en modèles|Barcos mercantes como modelos|Handelsskibe som modeller
 What one ship carries|Ce que porte un navire|Lo que lleva un barco|Hvad ét skib bærer
 Tonnes, then standard containers (TEU). The bars grow by powers of ten, otherwise the early ships could not be seen.|Tonnes, puis conteneurs standard (EVP). Les barres croissent par puissances de dix, sinon on ne verrait pas les premiers navires.|Toneladas, luego contenedores estándar (TEU). Las barras crecen en potencias de diez; si no, no se verían los primeros barcos.|Ton, derefter standardcontainere (TEU). Bjælkerne vokser med potenser af ti, ellers kunne man ikke se de tidlige skibe.
+Atlantic|Atlantique|Atlántico|Atlanten

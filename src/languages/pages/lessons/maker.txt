@@ -54,3 +54,4 @@ Type a text here.|Écrivez un texte ici.|Escribe aquí un texto.|Skriv en tekst 
 Look for yourself: scan the code.|Voyez vous-même : scannez le code.|Míralo tú: escanea el código.|Se selv: scan koden.
 Text and picture credits: |Sources des textes et images : |Créditos de textos e imágenes: |Kilder til tekst og billeder: 
 Scan a code to open its page. Texts and picture credits: |Scannez un code pour ouvrir sa page. Sources des textes et images : |Escanea un código para abrir su página. Créditos de textos e imágenes: |Scan en kode for at åbne dens side. Kilder til tekst og billeder: 
+Name|Nom|Nombre|Navn

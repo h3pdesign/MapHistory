@@ -15,3 +15,7 @@ All liners as models|Tous les paquebots en modèles|Todos los transatlánticos c
 knots|nœuds|nudos|knob
 The Blue Riband|Le Ruban bleu|La Banda Azul|Det Blå Bånd
 Fastest crossings westward, each ship with its best average speed. 30 knots are 56 km/h.|Traversées les plus rapides vers l’ouest, chaque navire à sa meilleure vitesse moyenne. 30 nœuds font 56 km/h.|Travesías más rápidas hacia el oeste, cada barco con su mejor velocidad media. 30 nudos son 56 km/h.|Hurtigste overfarter mod vest, hvert skib med sin bedste gennemsnitsfart. 30 knob er 56 km/t.
+American|américain|estadounidense|amerikansk
+Atlantic|Atlantique|Atlántico|Atlanten
+British|britannique|británico|britisk
+South Atlantic|Atlantique Sud|Atlántico Sur|Sydatlanten

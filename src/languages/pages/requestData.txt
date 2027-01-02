@@ -15,3 +15,5 @@ Vehicle|Véhicule|Vehículo|Køretøj
 Ship|Navire|Barco|Skib
 Planned|Prévu|Previsto|Planlagt
 In the works|En préparation|En preparación|Under arbejde
+Castle or palace|Château ou palais|Castillo o palacio|Borg eller slot
+Requested|Demandé|Pedido|Ønsket
