@@ -1,7 +1,7 @@
 import SwiftUI
 import WebKit
 
-/// Orbiseum for iPhone, iPad and Apple Vision Pro. It shows the bundled website with its own tabs, offline.
+/// Orbiseum for iPhone, iPad and Apple Vision Pro. It shows the bundled website with its own tabs.
 @main
 struct MapHistoryMobileApp: App {
     #if os(visionOS)
