@@ -20,7 +20,7 @@ import {startWars} from './startWars.js'
 import {hashes,pack,take} from '../scripts/app-parts.mjs'
 
 test('the apps carry texts, lists, the start page and the coarse globe, and load the rest',()=>{
-  for(const file of ['index.html','assets/main.js','castles/map.json','earth/index.json','earth/0-1-1.webp','earth/1-3-2.webp','earth/cover.webp','start/a.webp','score/a.mp3','history/events.sqlite','plans.json','aarhus.tif'])assert.equal(partOf(file),undefined,file)
+  for(const file of ['index.html','assets/main.js','castles/map.json','earth/index.json','earth/0-1-1.webp','earth/1-3-2.webp','earth/cover.webp','start/a.webp','score/a.mp3','history/events.sqlite','plans.json','aarhus.tif','aarhus.jpg','regional/small/today-aarhus.avif'])assert.equal(partOf(file),undefined,file)
   for(const [file,id] of [['earth/2-3-4.webp','globe'],['castles/krak.dem','castles'],['plans/rome.json','plans'],['ships/a.webp','ships'],['aarhus1922.webp','maps'],['spruner500-detail.webp','maps']])assert.equal(partOf(file),id,file)
   assert.equal(new Set(parts.map(p=>p.id)).size,parts.length)
 })
