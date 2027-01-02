@@ -36,16 +36,9 @@ export async function fillScreenWith(view){
   setTimeout(()=>removeEventListener('close',quiet,true),200)
 }
 
-/** A button for the upper right corner of a stage, which gives box the full screen and takes it back. box must not lie in an element with a transform or a container query. */
-export function fullScreenButton(box,changed=()=>{}){
-  const button=Object.assign(document.createElement('button'),{type:'button',className:'fullScreen'})
+/** Gives box the full screen and takes it back: {on(), toggle()}. changed(on) is told. box must not lie in an element with a transform or a container query. */
+export function wholeScreen(box,changed=()=>{}){
   let scrolled=[]
-  const label=()=>{
-    const on=active===set
-    button.replaceChildren(createElement(on?Minimize:Maximize))
-    button.title=language==='de'?(on?'Vollbild beenden':'Vollbild'):(on?'Exit full screen':'Full screen')
-    button.setAttribute('aria-label',button.title)
-  }
   function set(on){
     if(on===(active===set))return
     if(on){
@@ -58,11 +51,24 @@ export function fullScreenButton(box,changed=()=>{}){
     if(!on)left=performance.now()
     box.classList.toggle('wholeScreen',on)
     if(!on)for(const [e,top] of scrolled)e.scrollTop=top
-    label()
     changed(on)
     fillScreen(box,on,()=>active===set)
   }
-  button.onclick=()=>set(active!==set)
+  return {on:()=>active===set,toggle:()=>set(active!==set)}
+}
+/** The full screen as a control for the bar of a 3D place, see stageDock.js. */
+export const fullItem=(on,run)=>({id:'full',icon:on?Minimize:Maximize,name:on?(language==='de'?'Verkleinern':'Smaller'):language==='de'?'Vollbild':'Full screen',short:on||language==='de'?undefined:'Full',run})
+
+/** A button for the upper right corner of a stage, which gives box the full screen and takes it back. */
+export function fullScreenButton(box,changed=()=>{}){
+  const button=Object.assign(document.createElement('button'),{type:'button',className:'fullScreen'}),whole=wholeScreen(box,on=>{label();changed(on)})
+  const label=()=>{
+    const on=whole.on()
+    button.replaceChildren(createElement(on?Minimize:Maximize))
+    button.title=language==='de'?(on?'Vollbild beenden':'Vollbild'):(on?'Exit full screen':'Full screen')
+    button.setAttribute('aria-label',button.title)
+  }
+  button.onclick=whole.toggle
   label()
   return button
 }

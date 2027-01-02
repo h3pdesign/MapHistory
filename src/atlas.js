@@ -335,7 +335,7 @@ export function createAtlas(){
     else if(outside)chronicle.setYears(...city.span)
     const from=at?{lon:at[0],lat:at[1],scale:.8,turned:0}:here===true?{lon,lat,scale:mapScale(),turned}:here||null
     solid=openCity({host,id,city,year:ground.yearOf(plan,chronicle.years())??plan.usual,from,
-      setYear:year=>chronicle.setYears(Math.max(city.span[0],year-25)||1,year),turned:showTurn,ready:draw,photos:true})
+      setYear:year=>chronicle.setYears(Math.max(city.span[0],year-25)||1,year),turned:showTurn,ready:draw,photos:true,full:{on:()=>el.classList.contains('immersive'),toggle:()=>fullscreen(!el.classList.contains('immersive'))}})
     solid.plan=plan
     solid.span=city.span
     host.classList.add('solid')
@@ -494,6 +494,7 @@ export function createAtlas(){
     expand.title=language==='de'?(full?'Vollbild beenden':'Vollbild'):(full?'Exit full screen':'Full screen')
     expand.setAttribute('aria-label',expand.title)
     expand.setAttribute('aria-pressed',String(full))
+    solid?.bar()
     timeLabel()
   }
   // In full screen the timeline of the history view can be put away.
