@@ -63,7 +63,7 @@
 #science :is(.sciGates,.sciOnward)>h2{display:block;height:auto;margin:0;font:normal 28px/1.15 var(--serif);letter-spacing:-.4px}
 .sciGates>p{max-width:78ch;margin:5px 0 16px;font-size:14px;line-height:1.5;color:var(--muted)}
 .sciGates>div{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,164px*var(--show)),1fr));gap:14px}
-#science .sciGate{--paint:light-dark(var(--wall),color-mix(in oklab,var(--wall),#000 28%));display:flex;flex-direction:column;align-items:center;justify-content:start;gap:0;height:auto;padding:0 0 14px;border-radius:3px;overflow:hidden;color:#fff;white-space:normal;text-align:center;background:linear-gradient(color-mix(in oklab,var(--paint),#fff 10%),var(--paint) 70%,color-mix(in oklab,var(--paint),#000 16%))}
+#science .sciGate{--paint:color-mix(in oklab,var(--wall),#0a0d10 var(--shade));display:flex;flex-direction:column;align-items:center;justify-content:start;gap:0;height:auto;padding:0 0 14px;border-radius:3px;overflow:hidden;color:#fff;white-space:normal;text-align:center;background:linear-gradient(color-mix(in oklab,var(--paint),#fff 10%),var(--paint) 70%,color-mix(in oklab,var(--paint),#000 16%))}
 #science .sciGate:hover{filter:brightness(1.09)}
 .sciGate .sciFrieze{align-self:stretch;margin:8px 0 12px}
 .sciGate strong{margin-top:12px;padding:0 8px;font:normal 20px/1.15 var(--serif);letter-spacing:-.2px}
@@ -87,7 +87,7 @@
 .of-african{border-radius:46% 46% 0 0/58% 58% 0 0}
 
 /* The entrance of the wing and of a culture. */
-.sciFront{--wall:#46535a;--paint:light-dark(var(--wall),color-mix(in oklab,var(--wall),#000 30%));position:relative;overflow:hidden;color:#fff;background:radial-gradient(46% 90% at 74% 20%,#fff0cc45,#0000),linear-gradient(color-mix(in oklab,var(--paint),#fff 8%),var(--paint) calc(100% - 44px),color-mix(in oklab,var(--paint),#fff 26%) 0 calc(100% - 37px),light-dark(#73553d,#4a3627) 0)}
+.sciFront{--wall:#46535a;--paint:color-mix(in oklab,var(--wall),#0a0d10 var(--shade));position:relative;overflow:hidden;color:#fff;background:radial-gradient(46% 90% at 74% 20%,#fff0cc45,#0000),linear-gradient(color-mix(in oklab,var(--paint),#fff 8%),var(--paint) calc(100% - 44px),color-mix(in oklab,var(--paint),#fff 26%) 0 calc(100% - 37px),light-dark(#73553d,#4a3627) 0)}
 .sciFront.all{background:radial-gradient(46% 90% at 74% 20%,#fff0cc2e,#0000),linear-gradient(100deg,#232f3b,#3d3444 60%,#46302a)}
 .sciFront>.sciFrieze{margin-top:14px}
 .sciFront>div{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:44px;align-items:end;width:min(1240px,100% - 48px);margin-inline:auto}

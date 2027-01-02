@@ -3,6 +3,7 @@ import {createElement,ArrowLeft,ArrowRight,Atom,ExternalLink,FlaskConical,Gem,Li
 import {lightColour,num} from '../labs/bench.js'
 import {openLink,links} from '../links.js'
 import {button,make,of,t} from '../biology/parts.js'
+import {keyFacts,unfold} from '../museum.js'
 import {elementOf,elements,halls} from './elements.js'
 import {yearText} from './cabinet.js'
 import {lines} from './lines.js'
@@ -72,7 +73,7 @@ export function elementPage(sign,{visit,home,lab,mix,rests}){
     make('div','chemShow',host,keys),
     make('div','chemText',make('div','chemWays',button('chemHome',home,make('i','',String(halls.indexOf(room)+1)),of(room.title)),make('span','spacer'),step(elements[e.number-2],ArrowLeft),step(elements[e.number],ArrowRight)),
       make('div','chemName',make('div','chemSign',make('small','',String(e.number)),make('b','',sign)),make('div','',make('h2','',of(e.name)),make('p','',of(e.shown)))),
-      make('p','chemStory',of(e.text)),make('h3','chemHead',t('What it is good for','Wozu es gut ist')),make('p','chemStory',of(useOf(sign))),deeds,make('h3','chemHead',t('Measured','Gemessen')),phase?.bar,facts,lines[sign]&&spectrum(sign),
+      keyFacts([t('Atomic mass','Atommasse'),facts.querySelector('dd').textContent],phase?.ends[0],[t('Found','Gefunden'),yearText(e)]),make('p','chemStory',of(e.text)),make('h3','chemHead',t('What it is good for','Wozu es gut ist')),make('p','chemStory',of(useOf(sign))),deeds,unfold(t('Measured','Gemessen'),phase?.bar,facts,lines[sign]&&spectrum(sign)),
       (e.entry||tries.length>0)&&make('h3','chemHead',t('Further on','Weiter')),(e.entry||tries.length>0)&&make('div','chemLinks',...tries.map(own=>button('chemLink',()=>lab(own.id),createElement(FlaskConical),of(own.title))),
         e.entry&&button('chemLink',()=>openLink(links.science+'?entry='+encodeURIComponent(e.entry)),createElement(Lightbulb),t('How it was discovered','Zur Entdeckung'))),
       make('p','chemSource',t('Values: CRC Handbook of Chemistry and Physics, IUPAC, NUBASE2020. More: ','Werte: CRC Handbook of Chemistry and Physics, IUPAC, NUBASE2020. Mehr: '),Object.assign(make('a','','Royal Society of Chemistry',createElement(ExternalLink)),{href:`https://periodic-table.rsc.org/element/${e.number}`,target:'_blank',rel:'noopener'}),make('br'),

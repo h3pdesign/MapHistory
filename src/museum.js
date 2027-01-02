@@ -104,6 +104,17 @@ export function hall({number,title,dates,text,wall='#5b6b66',light=pale(wall),ha
   el.style.setProperty('--wall',wall)
   return el
 }
+/** The facts below the title of an object, [name, value] each. Those without a value are left out, and the first three stay. */
+export function keyFacts(...facts){
+  const rows=facts.filter(row=>row&&row[1]).slice(0,3)
+  return rows.length?make('dl','keyFacts',...rows.map(([name,value])=>{
+    const dd=make('dd','',value)
+    dd.classList.toggle('long',dd.textContent.length>34)
+    return make('div','',make('dt','',name),dd)
+  })):''
+}
+/** A part of the page of an object that opens on a tap. */
+export const unfold=(title,...parts)=>parts.some(Boolean)?make('details','unfold',make('summary','',title),make('div','',...parts)):''
 /** The row above the halls: their plan, which marks the one in view, and the slider for the size. draw takes [{el,number,title,wall}] and may be called again, hidden halls lose their button. */
 export function hallPlan(scroller,label){
   const nav=make('nav',''),slider=sizeSlider(scroller)

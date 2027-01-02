@@ -1,7 +1,8 @@
 /* A museum for any collection: halls with a coloured wall lit from above, things that hang on it, things that stand on
    plinths, labels and a plan of the halls. museum.js builds the parts. A page only sets the colours.
 
-   .hall             one room. --wall is its colour. The class light turns the lettering dark, for a pale wall.
+   .hall             one dark room with a lamp above each thing on show. --wall is its colour, --paint the same by lamplight.
+                     The class light is for a pale wall, which needs more shade for the white lettering.
      .hallHead       number (.hallNo), title (h2), dates (small) and introduction (p), lettered on the wall
      .hallWall       .exhibit, .exhibit, … hang on a common middle line
      .hallFloor      .exhibit, .exhibit, … stand on plinths, every row on its own floor. --row is the height of a row,
@@ -12,16 +13,20 @@
                      .exhibitLabel (strong, small, span)
    .display          exhibits without a room, on the ground of the page. Those with .onPlinth stand. large is for a single one
    .cabinet          a chest of drawers at the end of a hall
-   .hallPlan         the plan, one button for each hall */
-:root{--show:1}
+   .hallPlan         the plan, one button for each hall
+   .keyFacts         up to three facts below the title of an object, by keyFacts()
+   .unfold           the rest of its page, closed until a tap, by unfold() */
+:root{--show:1;--shade:37%}
 .hall{
   --wall:#5b6b66;--ink:#fff;--quiet:#ffffffc4;--spot:#fff3d8;--floorTone:#8d6b4a;--stone:#e6e1d6;--stand:clamp(.75,var(--show),1.25);
-  /* The same wall by night is darker. */
-  --paint:light-dark(var(--wall),color-mix(in oklab,var(--wall),#000 34%));
+  --paint:color-mix(in oklab,var(--wall),#0a0d10 var(--shade));
+  --boards:linear-gradient(#000a,#0000 70%),radial-gradient(ellipse 50% 130% at 50% 0,#fff3d824,#0000),color-mix(in oklab,var(--floorTone),#0a0806 62%);
   position:relative;isolation:isolate;overflow:clip;color:var(--ink);
-  background:linear-gradient(#0003,#0000 7px),linear-gradient(color-mix(in oklab,var(--paint),#fff 13%),var(--paint) 340px,color-mix(in oklab,var(--paint),#000 12%))
+  background:linear-gradient(#0009,#0000 26px),linear-gradient(90deg,#0006,#0000 22% 78%,#0006),linear-gradient(color-mix(in oklab,var(--paint),#000 34%),var(--paint) 300px calc(100% - 260px),color-mix(in oklab,var(--paint),#000 38%))
 }
-.hall.light{--ink:light-dark(#1d2523,#f3f1ea);--quiet:light-dark(#46524e,#ffffffb8);--spot:#fff}
+.hall.light{--shade:54%}
+/* A moulding runs round the wall. */
+.hall::before{content:'';position:absolute;z-index:-1;inset:18px 18px 74px;border:1px solid #ffffff12;box-shadow:0 1px #0003,inset 0 1px #0003;pointer-events:none}
 .hallHead{display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 22px;align-items:baseline;max-width:860px;padding:44px 40px 10px}
 .hallHead:not(:has(.hallNo)){display:block}
 .hallHead .hallNo{grid-row:1/4;font:normal 76px/.8 var(--serif);letter-spacing:-3px;opacity:.5;font-variant-numeric:lining-nums}
@@ -31,22 +36,27 @@
 
 .hallWall{display:flex;flex-wrap:wrap;justify-content:space-evenly;align-items:center;gap:calc(46px*var(--stand)) calc(44px*var(--stand));padding:34px 40px 60px}
 /* Skirting board and floor close a wall without plinths. */
-.hall:not(:has(.hallFloor))::after{content:'';display:block;height:44px;background:linear-gradient(#0007,#0000 60%),var(--floorTone);border-top:9px solid color-mix(in oklab,var(--paint),#fff 22%)}
+.hall:not(:has(.hallFloor))::after{content:'';display:block;height:46px;background:var(--boards);border-top:9px solid color-mix(in oklab,var(--paint),#fff 7%)}
 .hallFloor{
   --row:460px;--base:170px;--deep:62px;
   --high:calc(var(--base) + (var(--row) - var(--base))*var(--show));
   display:flex;flex-wrap:wrap;justify-content:space-evenly;padding:0 30px;
-  background:linear-gradient(#0000 calc(100% - var(--deep) - 9px),color-mix(in oklab,var(--paint),#fff 22%) 0 calc(100% - var(--deep)),color-mix(in oklab,var(--floorTone),#000 46%) 0,var(--floorTone)) 0 0/100% var(--high)
+  background:linear-gradient(#0000 calc(100% - var(--deep) - 9px),color-mix(in oklab,var(--paint),#fff 7%) 0 calc(100% - var(--deep)),color-mix(in oklab,var(--floorTone),#0a0806 84%) 0,color-mix(in oklab,var(--floorTone),#0a0806 56%)) 0 0/100% var(--high)
 }
 
 :is(.hall,.display) .exhibit{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:15px;height:auto;padding:0;border:0;border-radius:2px;background:none;color:inherit;font-weight:450;line-height:1.3;text-align:left;text-decoration:none;min-width:0}
-/* The lamp above. */
-:is(.hall,.display) .exhibit::before{content:'';position:absolute;z-index:-1;inset:-80px -70px -10px;background:radial-gradient(closest-side,color-mix(in srgb,var(--spot),#0000 68%),color-mix(in srgb,var(--spot),#0000 88%) 55%,#0000);pointer-events:none}
+/* The lamp above: its cone on the wall, and the bright place behind the thing. */
+:is(.hall,.display) .exhibit::before{content:'';position:absolute;z-index:-1;inset:-80px -70px -10px;background:radial-gradient(closest-side,color-mix(in srgb,var(--spot),#0000 62%),color-mix(in srgb,var(--spot),#0000 84%) 52%,#0000);pointer-events:none}
+.hall .exhibit::before{
+  --lit:color-mix(in oklab,var(--wall),var(--spot) 62%);
+  background:radial-gradient(ellipse 36% 66% at 50% 0,color-mix(in srgb,var(--lit),#0000 72%),#0000),radial-gradient(closest-side,color-mix(in srgb,var(--lit),#0000 42%),color-mix(in srgb,var(--lit),#0000 76%) 54%,#0000);
+  mask-image:linear-gradient(#0000,#000 34%)
+}
 :is(.hall,.display) .exhibit:hover{background:none;color:inherit}
 :is(.hall,.display) .exhibit:focus-visible{outline:2px solid var(--spot);outline-offset:7px}
 .exhibitThing{display:block;transition:transform .25s}
 @media(hover:hover){.exhibit:hover .exhibitThing{transform:translateY(-3px)}}
-.exhibitLabel{display:grid;gap:1px;box-sizing:border-box;max-width:210px;padding:7px 11px 8px;background:light-dark(#f8f5ee,#d9d5ca);color:#22201c;border-radius:1px;box-shadow:0 1px 2px #0006}
+.exhibitLabel{display:grid;gap:1px;box-sizing:border-box;max-width:210px;padding:7px 11px 8px;background:light-dark(#efebe1,#d9d5ca);color:#22201c;border-radius:1px;box-shadow:0 1px 2px #0006}
 .exhibitLabel strong{font-size:12.5px;font-weight:640;overflow-wrap:anywhere}
 .exhibitLabel :is(small,span){font-size:11.5px;color:#5a544a}
 
@@ -116,6 +126,7 @@
 .hallPlan [aria-current]{background:var(--tint);color:var(--accent)}
 
 @media(max-width:700px){
+  .hall::before{inset:8px 8px 60px}
   .hallHead{gap:3px 14px;padding:28px 18px 4px}
   .hallHead .hallNo{font-size:50px}
   .hall .hallHead h2{font-size:26px}
@@ -135,6 +146,35 @@
   .museumNav{padding:0 14px}
 }
 @media(prefers-reduced-motion:reduce){.exhibitThing{transition:none}}
+/* Depth on scrolling, without a script: the lamps come up as a row enters, and the number of the hall lies behind its title.
+   A browser without these timelines shows every lamp lit. */
+@supports(animation-timeline:view()){
+  @media(prefers-reduced-motion:no-preference){
+    .hall .exhibit::before{animation:lampOn linear both;animation-timeline:view();animation-range:entry 10% entry 100%}
+    .hall .hallHead>*{animation:comeNear linear both;animation-timeline:view();animation-range:entry 0% cover 40%}
+    .hall .hallHead .hallNo{--far:54px}
+  }
+}
+@keyframes lampOn{from{opacity:.12}}
+@keyframes comeNear{from{translate:0 var(--far,18px)}}
+
+/* The page of an object: what it is in three facts, then its story, then the rest to unfold. */
+.keyFacts{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,104px),1fr));gap:12px 18px;margin:16px 0 18px!important;padding:13px 0 14px!important;border:solid var(--line)!important;border-width:1px 0!important;background:none!important}
+.keyFacts div{min-width:0}
+.keyFacts dt{margin:0;font-size:12px!important;line-height:1.4;color:var(--muted)}
+.keyFacts dd{margin:2px 0 0!important;font-size:15px!important;font-weight:620;line-height:1.35;overflow-wrap:break-word;font-variant-numeric:tabular-nums}
+.keyFacts dd.long{font-size:13.5px!important;font-weight:560}
+.unfold{margin:0;border-bottom:1px solid var(--line)}
+:not(.unfold)+.unfold{margin-top:22px;border-top:1px solid var(--line)}
+.unfold>summary{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:46px;list-style:none;cursor:pointer;font-size:14.5px;font-weight:620;color:var(--text)}
+.unfold>summary::-webkit-details-marker{display:none}
+.unfold>summary::after{content:'';flex:none;width:7px;height:7px;margin:0 5px 4px;border:solid var(--accent);border-width:0 2px 2px 0;rotate:45deg;transition:rotate .2s}
+.unfold[open]>summary::after{rotate:225deg;margin-bottom:-4px}
+.unfold>summary:hover{color:var(--accent)}
+.unfold>summary:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.unfold>div{padding-bottom:18px}
+.unfold>div>:first-child{margin-top:2px!important}
+@media(prefers-reduced-motion:reduce){.unfold>summary::after{transition:none}}
 
 .hallPlan .pedestalChoice{display:flex;align-items:center;gap:5px;flex:none;margin:0;min-height:38px;padding:0 10px;cursor:pointer;font-size:12px;font-weight:550}
 .pedestalChoice input{width:16px;height:16px;margin:0;accent-color:var(--fill)}

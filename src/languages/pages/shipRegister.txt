@@ -63,7 +63,6 @@ In this atlas|Dans cet atlas|En este atlas|I dette atlas
 Yard|Chantier|Astillero|Værft
 Fate|Sort|Destino|Skæbne
 Status|État|Estado|Status
-Size|Taille|Tamaño|Størrelse
 Rig and engines|Gréement et machines|Aparejo y máquinas|Rigning og maskiner
 Rig|Gréement|Aparejo|Rigning
 Men on board|Hommes à bord|Hombres a bordo|Mænd om bord

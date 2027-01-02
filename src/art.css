@@ -114,7 +114,6 @@
 .modelSure{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:6px 12px}
 .modelAbout summary{margin-top:8px;cursor:pointer}
 .modelAbout p{max-width:640px;margin:8px auto 0;text-align:left}
-.onWall.light .artModel{--on:light-dark(#22201c,#fff)}
 #art .modelEnd,#art:has(.artModel.whole) .closeDetail{display:none}
 .artModel.whole{position:fixed;inset:0;z-index:6;grid-template-rows:minmax(0,1fr) auto;padding:16px 16px max(14px,env(safe-area-inset-bottom));background:radial-gradient(ellipse 60% 75% at 50% 42%,#fff3d82e,#0000),color-mix(in oklab,var(--wall),#000 42%)}
 .whole .modelRoom{height:auto}
@@ -128,16 +127,14 @@
 .artWall .hallWall .exhibitLabel{max-width:max(170px,min(230px,100%))}
 
 /* The page of a work, on the wall of its hall. */
-.artOne.onWall{overflow-x:hidden;--paint:light-dark(var(--wall),color-mix(in oklab,var(--wall),#000 34%));background:radial-gradient(ellipse 60% 520px at 34% 300px,#fff3d83d,#0000),linear-gradient(color-mix(in oklab,var(--paint),#fff 12%),var(--paint) 420px)}
+.artOne.onWall{overflow-x:hidden;--paint:color-mix(in oklab,var(--wall),#0a0d10 var(--shade));--lit:color-mix(in oklab,var(--wall),#fff3d8 62%);background:radial-gradient(ellipse 48% 560px at 34% 320px,color-mix(in srgb,var(--lit),#0000 34%),#0000),linear-gradient(color-mix(in oklab,var(--paint),#000 30%),var(--paint) 420px)}
 .onWall .artPage{grid-template-columns:minmax(0,1.5fr) minmax(300px,1fr);align-items:start}
 .onWall .artText{padding:24px 26px 22px;background:light-dark(#f8f5ee,var(--surface));border-radius:2px;box-shadow:0 3px 14px #0006}
 .onWall figure>.artCredit{margin-top:24px;text-align:center;color:#fff}
 .onWall .artCredit,.onWall .artPage>.more h3{text-shadow:0 1px 3px #0009}
 #art .onWall .artPage>.more{border-color:#ffffff3d;color:#fff}
-.onWall.light{--on:light-dark(#22201c,#fff);--line:light-dark(#0003,#ffffff3d)}
-#art .onWall.light .artPage :is(figure>.artCredit,.more){border-color:var(--line);color:var(--on);text-shadow:none}
-.onWall.light .artPage>.more h3{text-shadow:none}
-.besideYou{margin-top:20px;padding-top:16px;border-top:1px solid var(--line)}
+.onWall.light{--shade:54%}
+.besideYou{margin-top:2px}
 .trueSize{display:block;width:100%;height:190px;border-radius:3px;background:light-dark(#e2ddd1,#33403c)}
 .trueSize .ground{fill:light-dark(#b9a483,#54483a)}
 .trueSize :is(.visitor,.hand){fill:light-dark(#4b524f,#a9b6b0);stroke:none}
@@ -169,12 +166,9 @@
 .artText p{margin:0 0 16px;font-size:15px;line-height:1.6}
 #art .byLine{display:flex;justify-content:start;height:auto;margin:0 0 16px -6px;padding:6px 14px 6px 6px;gap:11px;border:0;text-align:left}
 .byLine img{width:46px;height:46px;border-radius:50%;object-fit:cover}
-.byLine span,.museum>div{display:grid;gap:2px}
+.byLine span{display:grid;gap:2px}
 .byLine strong{font-size:14px;color:var(--text)}
-.byLine small,.museum :is(small,span){font-size:12.5px;font-weight:450;color:var(--muted)}
-.museum{display:flex;align-items:center;gap:13px;margin:0 0 16px;padding:13px 15px;border-radius:10px;background:light-dark(var(--soft),var(--sunken))}
-.museum svg{flex:none;width:22px;height:22px;color:var(--accent)}
-.museum strong{font-size:14.5px}
+.byLine small{font-size:12.5px;font-weight:450;color:var(--muted)}
 .artLinks{display:flex;flex-wrap:wrap;gap:9px}
 #art :is(.outward,.mapLink){display:inline-flex;align-items:center;gap:7px;height:38px;padding:0 13px;border:1px solid var(--edge);border-radius:9px;font-size:13px;font-weight:570;color:var(--text);text-decoration:none;background:var(--surface)}
 #art :is(.outward,.mapLink):hover{border-color:var(--accent);color:var(--accent)}
