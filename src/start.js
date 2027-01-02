@@ -26,7 +26,7 @@ import {exhibits} from './exhibits.js'
 import {benches} from './workshop/list.js'
 import {museums,nextMuseum} from './museums.js'
 import {mapModel} from './startMap.js'
-import {smallBuilding,startMuseums} from './startMuseums.js'
+import {houseFront,startMuseums} from './startMuseums.js'
 import {stories} from './stories/index.js'
 import {lessons} from './lessons/index.js'
 import {castles3d,kindOfCastle} from './castles/index.js'
@@ -156,6 +156,7 @@ export function createStart(go){
           ${links.guide?`<a class="newHere" href="${links.guide}"></a>`:''}</div>
           <div class="here"><a class="place"></a><button type="button" class="pause"></button></div></div></section>
         <nav class="ways"></nav></div>
+      <section class="houseFront"></section>
       <section class="wrap daily"></section>
       <div class="wrap journeyShelf"></div>
       <div class="sums"><div class="wrap"><dl></dl></div></div>
@@ -217,7 +218,8 @@ export function createStart(go){
     q('.scene').setAttribute('aria-label',t('Scene of the day','Szene des Tages'))
     if(links.guide)q('.newHere').textContent=t('New here? Three questions to begin','Zum ersten Mal hier? Drei Fragen zum Anfang')
     q('.ways').setAttribute('aria-label',t('Ways in','Eingänge'))
-    q('.ways').innerHTML=ways.map(({id,name,note,image})=>`<a href="${links.start}?${id}"><span class="pic" data-way="${id}">${id==='museums'?smallBuilding():`<img src="${locate('./'+image)}" alt="" decoding="async">`}</span><span class="words"><strong>${t(...name)}</strong><small>${t(...note)}</small></span></a>`).join('')
+    q('.ways').innerHTML=ways.map(({id,name,note,image})=>`<a href="${links.start}?${id}"><span class="pic" data-way="${id}"><img src="${locate('./'+image)}" alt="" decoding="async"></span><span class="words"><strong>${t(...name)}</strong><small>${t(...note)}</small></span></a>`).join('')
+    q('.houseFront').innerHTML=houseFront()
     tellSums()
     input.placeholder=t('Event, person or place','Ereignis, Person oder Ort')
     input.setAttribute('aria-label',t('Search the history of the world','Weltgeschichte durchsuchen'))
@@ -482,12 +484,9 @@ export function createStart(go){
   el.addEventListener('click',e=>{
     const tab=e.target.closest('[role=tab]')
     if(tab)choose(tab)
-    // A wing of the small building opens the page of museums at that wing. On a phone the wings are too small to aim at.
-    const wing=e.target.closest('.ways .wing')
-    if(wing&&!narrow.matches&&!e.ctrlKey&&!e.metaKey&&!e.shiftKey){
-      e.preventDefault()
-      go('start',links.start+'?museums&wing='+wing.dataset.wing)
-    }
+    // A wing of the building opens the page of museums at that wing.
+    const wing=e.target.closest('.houseFront .wing')
+    if(wing)go('start',links.start+'?museums&wing='+wing.dataset.wing)
   })
   el.addEventListener('keydown',e=>{
     const tab=e.target.closest('[role=tab]')

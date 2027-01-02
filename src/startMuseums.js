@@ -5,7 +5,7 @@ import {links} from './links.js'
 import {locate} from './files.js'
 import {museums,nextMuseum} from './museums.js'
 import {wings,wingOf,tries} from './museumWings.js'
-import {museumBuilding} from './museumBuilding.js'
+import {openLayer,closedLayer,wingLayer,nameSpot,measures,wingBox} from './museumBuilding.js'
 import {mapFigure} from './startMap.js'
 import {startNews} from './startNews.js'
 import './startMuseums.css'
@@ -13,16 +13,18 @@ import './startMuseums.css'
 const t=(en,de)=>language==='de'?de:en
 const museum=id=>museums.find(m=>m.id===id)
 const icon=of=>createElement(of).outerHTML
-const room=id=>locate(`./start/rooms/${id}.webp`)
-// What stands on the floor of the deep rooms: picture, how far to the right and into the room, and how wide.
-const things={battlefields:[['rider',.3,2.3,.5],['gun',.66,.9,.6]],worldwars:[['tank',.5,1.2,.8]],ships:[['car',.5,1.2,.74]]}
-const standing=Object.fromEntries(Object.entries(things).map(([id,list])=>[id,list.map(([name,...where])=>[room('thing-'+name),...where])]))
+/** A picture of the building (scripts/museum-building.mjs) below the layer that answers to the pointer. */
+const view=(name,layer,width,height)=>`<img src="${locate(`./start/building-${name}.webp`)}" width="${Math.round(width)}" height="${Math.round(height)}" alt="" decoding="async">${layer}`
+const inWings=()=>t(`${museums.length} museums in six wings. Tap one to open it.`,`${museums.length} Museen in sechs Flügeln. Tippen Sie auf einen, um ihn zu öffnen.`)
 /** The newest museums by src/startNews.js, without the one shown large. */
 const newest=but=>[...new Set(startNews.map(([,to])=>museums.find(m=>m.to===to)).filter(m=>m&&m.id!==but))].slice(0,3)
-/** The building small and closed, for the way in on the start page. Each wing opens the page of museums at that wing. */
-export const smallBuilding=()=>{
-  const {svg}=museumBuilding({wings})
-  return svg.replace(/<g class="wing" data-wing="(\w+)"(.*?)>/g,(all,id,rest)=>`<g class="wing" data-wing="${id}"${rest}><title>${t(...wings.find(w=>w.id===id).name)}</title>`)
+/** The building under its roofs, for the start page. Each wing opens the page of museums at that wing. */
+export const houseFront=()=>{
+  const at=name=>locate(`./start/building-${name}.webp`),{width,height}=measures('front')
+  return `<div class="head"><h2><a href="${links.start}?museums">${t('Museums','Museen')}</a></h2><p>${inWings()}</p></div>
+    <div class="house"><picture><source media="(max-width:700px)" srcset="${at('upright')}"><img src="${at('front')}" width="${width}" height="${Math.round(height)}" alt="" loading="lazy" decoding="async"></picture>${['front','upright'].map(view=>closedLayer({wings,view})).join('')}${wings.map(w=>{
+      const [x,y]=nameSpot(w,'front'),[u,v]=nameSpot(w,'upright')
+      return `<a href="${links.start}?museums&wing=${w.id}" style="--tone:${w.tone};--x:${x}%;--y:${y}%;--u:${u}%;--v:${v}%">${t(...w.name)}</a>`}).join('')}</div>`
 }
 
 /** drawn: called after the cards were written. */
@@ -45,14 +47,14 @@ export function startMuseums(drawn){
     const hall=q('.wingHall')
     hall.style.setProperty('--tone',wing.tone)
     hall.setAttribute('aria-labelledby','wing-'+wing.id)
-    hall.innerHTML=`<div class="head"><h2>${t(...wing.name)}</h2><p>${t(...wing.text)}</p></div><ul>${wing.museums.map(card).join('')}</ul>`
+    hall.innerHTML=`<div class="head"><h2>${t(...wing.name)}</h2><p>${t(...wing.text)}</p></div><div class="wingView">${view(wing.id,wingLayer({wing,names:id=>t(...museum(id).short)}),...wingBox(wing,measures('wide')).slice(2))}</div><ul>${wing.museums.map(card).join('')}</ul>`
     const bar=q('.wingTabs'),tab=bar.querySelector('[aria-selected=true]')
     bar.scrollLeft=tab.offsetLeft-bar.offsetLeft-(bar.clientWidth-tab.offsetWidth)/2
     drawn?.()
   }
   function showBuilding(){
-    const {svg}=museumBuilding({wings,pictures:room,names:w=>t(...w.name),things:standing,tall:narrow.matches})
-    q('.building').innerHTML=svg
+    const shape=narrow.matches?'tall':'wide',{width,height}=measures(shape)
+    q('.building').innerHTML=view(shape,openLayer({wings,names:w=>t(...w.name),view:shape}),width,height)
     for(const hall of el.querySelectorAll('.building .hall'))hall.insertAdjacentHTML('afterbegin',`<title>${t(...museum(hall.dataset.museum).name)}</title>`)
   }
   function render(){
@@ -61,7 +63,7 @@ export function startMuseums(drawn){
         <h1 tabindex="-1">${t('Museums','Museen')}</h1>
         <div class="front"><div class="chosen"><a class="large" href="${to}">${picture(opener)}<span><strong>${t(...name)}</strong><small>${t(...text)}</small></span></a><a class="try" href="${address}">${t(...words)}${icon(ArrowRight)}</a></div>
           ${others.length?`<div class="newest"><h2>${t('Newly opened','Neu eröffnet')}</h2><ul>${others.map(m=>`<li><a href="${m.to}">${picture(m,' loading="lazy"')}<span><strong>${t(...m.short)}</strong><small>${t(...tries[m.id][0])}</small></span></a></li>`).join('')}</ul></div>`:''}</div></div></section>
-      <section class="grounds"><div class="wrap"><div class="head"><h2>${t('Choose a wing','Wählen Sie einen Flügel')}</h2><p>${t(`${museums.length} museums in six wings. Tap one to open it.`,`${museums.length} Museen in sechs Flügeln. Tippen Sie auf einen, um ihn zu öffnen.`)}</p></div>
+      <section class="grounds"><div class="wrap"><div class="head"><h2>${t('Choose a wing','Wählen Sie einen Flügel')}</h2><p>${inWings()}</p></div>
         <div class="building" data-way="museums"></div></div></section>
       <section class="wingRooms"><div class="wrap"><div class="wingBar"><button type="button" class="toPlan">${icon(Plan)}<span>${t('Plan','Plan')}</span></button><div class="wingTabs" role="tablist" aria-label="${t('Wings','Flügel')}"></div></div>
         <div class="wingHall" id="wingHall" role="tabpanel"></div></div></section>`
@@ -69,23 +71,25 @@ export function startMuseums(drawn){
     showWing()
   }
   const glide=to=>to.scrollIntoView({behavior:calm.matches?'auto':'smooth',block:'start'})
-  /** Opens a wing by its id. id of a museum: its card is brought into view and marked. */
+  /** Opens a wing by its id. of: a museum whose room and card are marked. */
   function open(id,{go=true,of}={}){
     const next=wings.find(w=>w.id===id)
     if(!next)return
     wing=next
     showWing()
     if(!go)return
-    const at=of&&q(`.wingHall [data-museum=${of}]`)
-    glide(at&&!narrow.matches?at:q('.wingRooms'))
+    const at=of&&q(`.wingHall li[data-museum=${of}]`)
+    glide(q('.wingRooms'))
     if(!at)return
     at.classList.add('found')
+    q(`.wingView [data-museum=${of}]`).classList.add('found')
     if(narrow.matches)at.parentElement.scrollLeft=at.offsetLeft-16
   }
   el.addEventListener('click',e=>{
-    const tab=e.target.closest('[role=tab]'),hall=e.target.closest('.building .wing')
+    const tab=e.target.closest('[role=tab]'),hall=e.target.closest('.building .wing'),room=e.target.closest('.wingView .hall')
     // On a phone the rooms are too small to aim at, there a tap opens the wing.
     if(hall)open(hall.dataset.wing,{of:narrow.matches?'':e.target.closest('.hall')?.dataset.museum})
+    else if(room)q(`.wingHall li[data-museum=${room.dataset.museum}] .house`).click()
     else if(tab){
       e.stopPropagation()
       open(tab.id.slice(5),{go:false})
