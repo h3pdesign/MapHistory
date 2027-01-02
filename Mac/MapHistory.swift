@@ -120,6 +120,7 @@ enum MacText {
     private static let texts = [
         "Back": ["Zurück", "Retour", "Atrás", "Tilbage"],
         "Start page": ["Startseite", "Page d’accueil", "Página de inicio", "Startside"],
+        "Choose region": ["Region wählen", "Choisir une région", "Elegir región", "Vælg region"],
         "Layers": ["Ebenen", "Couches", "Capas", "Lag"],
         "Settings": ["Einstellungen", "Réglages", "Ajustes", "Indstillinger"],
         "Settings…": ["Einstellungen…", "Réglages…", "Ajustes…", "Indstillinger…"],
@@ -190,8 +191,13 @@ struct MapCanvas: NSViewRepresentable {
 
 @MainActor @Observable
 final class MapSession: NSObject, WKURLSchemeHandler, WKScriptMessageHandler, WKNavigationDelegate, WKUIDelegate, NSWindowDelegate {
-    var language = UserDefaults.standard.string(forKey: "atlasLanguage") ?? (Locale.preferredLanguages.first?.hasPrefix("de") == true ? "de" : "en")
-    var region = Locale.preferredLanguages.first?.hasPrefix("de") == true ? "Region wählen" : "Choose region"
+    /// The language chosen last, before that the one of the Mac if the pages have it, and else English.
+    private static var firstLanguage: String {
+        let own = UserDefaults.standard.string(forKey: "atlasLanguage") ?? String(Locale.preferredLanguages.first?.prefix(2) ?? "en")
+        return languages.contains { $0.code == own } ? own : "en"
+    }
+    var language = firstLanguage
+    var region = MacText.say("Choose region", firstLanguage)
     /// The languages of the pages, each by its own name, see `tongues` in src/i18n.js.
     static let languages: [(code: String, name: String)] = [("en", "English"), ("de", "Deutsch"), ("fr", "Français"), ("es", "Español"), ("da", "Dansk")]
     /// The page changes its texts and then reports the language back.
