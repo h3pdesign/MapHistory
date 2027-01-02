@@ -1,0 +1,28 @@
+# French, Spanish and Danish for public/gothicwar/stages.json: English|French|Spanish|Danish.
+Empire of Justinian|Empire de Justinien|Imperio de Justiniano|Justinians rige
+Theoderic leaves his kingdom|Théodoric laisse son royaume|Teodorico deja su reino|Theoderik efterlader sit rige
+Athalaric dies, Africa is Roman again|Athalaric meurt, l’Afrique est de nouveau romaine|Muere Atalarico, África es romana de nuevo|Atalarik dør, Afrika er romersk igen
+Belisarius holds Sicily|Bélisaire tient la Sicile|Belisario tiene Sicilia|Belisar holder Sicilien
+Belisarius enters Rome|Bélisaire entre à Rome|Belisario entra en Roma|Belisar går ind i Rom
+Italy in the Gothic War|L’Italie pendant la guerre des Goths|Italia en la guerra gótica|Italien i goterkrigen
+Witigis storms the walls of Rome|Vitigès assaille les murs de Rome|Vitiges asalta los muros de Roma|Vitiges stormer Roms mure
+The Goths give up the siege of Rome|Les Goths lèvent le siège de Rome|Los godos levantan el sitio de Roma|Goterne opgiver belejringen af Rom
+Rimini is relieved, Milan sides with Belisarius|Rimini est secourue, Milan rejoint Bélisaire|Rímini es socorrida, Milán se une a Belisario|Rimini undsættes, Milano går over til Belisar
+Milan falls to the Goths|Milan tombe aux mains des Goths|Milán cae ante los godos|Milano falder til goterne
+Belisarius enters Ravenna|Bélisaire entre à Ravenne|Belisario entra en Rávena|Belisar går ind i Ravenna
+Totila becomes king|Totila devient roi|Totila es rey|Totila bliver konge
+Naples surrenders to Totila|Naples se rend à Totila|Nápoles se rinde a Totila|Napoli overgiver sig til Totila
+Totila closes in on Rome|Totila resserre l’étau sur Rome|Totila cerca Roma|Totila nærmer sig Rom
+Totila takes Rome|Totila prend Rome|Totila toma Roma|Totila tager Rom
+Belisarius holds Rome again|Bélisaire tient de nouveau Rome|Belisario tiene Roma de nuevo|Belisar holder Rom igen
+Rome falls to Totila again|Rome retombe aux mains de Totila|Roma cae otra vez ante Totila|Rom falder til Totila igen
+Totila raids Sicily|Totila ravage la Sicile|Totila saquea Sicilia|Totila hærger Sicilien
+Goths hold Sardinia and Corsica|Les Goths tiennent la Sardaigne et la Corse|Los godos tienen Cerdeña y Córcega|Goterne holder Sardinien og Korsika
+Totila falls at Taginae|Totila tombe à Taginae|Totila cae en Taginae|Totila falder ved Taginae
+Teia falls near Vesuvius|Teia tombe près du Vésuve|Teya cae cerca del Vesubio|Teja falder nær Vesuv
+Franks and Alamanni raid Italy|Francs et Alamans ravagent l’Italie|Francos y alamanes saquean Italia|Franker og alemannere hærger Italien
+Narses has beaten the Franks|Narsès a battu les Francs|Narsés ha vencido a los francos|Narses har slået frankerne
+Italy under Justinian|L’Italie sous Justinien|Italia con Justiniano|Italien under Justinian
+The last Goths in the south surrender|Les derniers Goths du Sud se rendent|Se rinden los últimos godos del sur|De sidste gotere i syd overgiver sig
+Verona and Brescia fall|Vérone et Brescia tombent|Caen Verona y Brescia|Verona og Brescia falder
+After the towns that Procopius names. Whole provinces stand for who held most of them, circles are garrisons that held out.|D’après les villes que nomme Procope. Des provinces entières indiquent qui en tenait l’essentiel ; les cercles sont des garnisons qui résistaient.|Según las ciudades que nombra Procopio. Provincias enteras indican quién dominaba la mayor parte; los círculos son guarniciones que resistieron.|Efter byerne, som Prokop nævner. Hele provinser står for den, der holdt det meste; cirkler er garnisoner, der holdt stand.

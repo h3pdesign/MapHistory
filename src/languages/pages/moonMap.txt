@@ -2,3 +2,7 @@
 Vostok 1 and Mercury|Vostok 1 et Mercury|Vostok 1 y Mercury|Vostok 1 og Mercury
 Race to the Moon|Course à la Lune|Carrera a la Luna|Kapløbet til Månen
 Back to the Moon|Retour vers la Lune|De vuelta a la Luna|Tilbage til Månen
+Flights shown here: {}.|Vols montrés ici : {}.|Vuelos mostrados aquí: {}.|Flyvninger vist her: {}.
+Ground below the first turns, calculated from height and tilt of the orbit|Sol sous les premiers tours, calculé d’après la hauteur et l’inclinaison de l’orbite|Suelo bajo las primeras vueltas, calculado por la altura e inclinación de la órbita|Jorden under de første omløb, beregnet efter banens højde og hældning
+Ground below the flight, calculated from height and tilt of the orbit|Sol sous le vol, calculé d’après la hauteur et l’inclinaison de l’orbite|Suelo bajo el vuelo, calculado por la altura e inclinación de la órbita|Jorden under flyvningen, beregnet efter banens højde og hældning
+back on the Earth|de retour sur Terre|de vuelta en la Tierra|tilbage på Jorden
