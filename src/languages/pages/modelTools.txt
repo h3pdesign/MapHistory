@@ -1,5 +1,4 @@
 # French, Spanish and Danish for src/modelTools.js: English|French|Spanish|Danish.
-Sound|Son|Sonido|Lyd
 Gallop|Galop|Galope|Galop
 Drop|Larguer|Soltar|Kast
 Under way|En route|En marcha|Undervejs

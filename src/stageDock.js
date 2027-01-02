@@ -2,23 +2,12 @@ import {createElement,Camera,Ellipsis,Focus,Minus,Plus} from 'lucide'
 import {language,onLanguage} from './i18n.js'
 import {photoNow} from './photoStage.js'
 import {takePhoto} from './photoButton.js'
+import {order,share} from './dockOrder.js'
 import './stageDock.css'
 
 // The controls of every 3D place: one bar at the foot of the picture, always in the same order, see docs/3d-controls.md.
 const t=(en,de)=>language==='de'?de:en
-/** The order of the bar. */
-export const order=['view','light','sea','year','places','walk','cut','names','craft','route','clouds','fire','info','sound','photo','full']
-// On a narrow picture these go behind the button "More", the first ones first.
-const yielding=['home','away','closer','sound','info','clouds','craft','cut','route','names','fire','sea','walk','places','year','view','light','full','photo']
-
 let count=0
-
-/** Which of the controls stand in a bar with room for so many, and which behind "More". */
-export function share(ids,room){
-  if(ids.length<=room)return [ids,[]]
-  const behind=new Set(yielding.filter(id=>ids.includes(id)).slice(0,ids.length-Math.max(1,room-1)))
-  return [ids.filter(id=>!behind.has(id)),ids.filter(id=>behind.has(id))]
-}
 
 /**
  * host: the box of the picture, which is positioned. zoom(factor) brings the view closer or takes it away, home() shows the usual view.

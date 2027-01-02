@@ -15,7 +15,7 @@ button.dockButton span:is(#_#_,*){display:inline}
 /* Signs over their words, so that the thumb finds them. */
 .slim .dockBar{justify-content:space-around;border-radius:17px}
 .thumb .dockBar{width:100%}
-.slim .dockBar button.dockButton:is(#_#_,*){flex:1 1 0;flex-direction:column;gap:3px;min-width:min(var(--cell),100%);min-height:48px;padding:5px 2px;border-radius:13px;font-size:11px;font-weight:560}
+.slim .dockBar button.dockButton:is(#_#_,*){flex:1 1 0;flex-direction:column;gap:3px;min-width:var(--cell);min-height:48px;padding:5px 0;border-radius:13px;font-size:11px;font-weight:560;letter-spacing:-.15px}
 .slim .dockBar button.dockButton svg{width:20px;height:20px}
 .slim .dockBar button.dockButton span{max-width:100%;overflow:hidden;text-overflow:ellipsis}
 .dockZoom{position:absolute;z-index:2;right:max(12px,env(safe-area-inset-right));bottom:12px;display:grid;padding:4px;border-radius:24px}
@@ -49,6 +49,11 @@ button.dockButton span:is(#_#_,*){display:inline}
 .dockWords p{margin:8px 0 0}
 .dockWords>:first-child{margin-top:0}
 .dockWords a:is(#_#_,*){color:#a9d2f5}
-/* The header leaves the camera to the bar. */
+/* A phone held sideways has little height: signs alone. Their words stay for the ear. */
+@media(max-height:480px){
+  .slim .dockBar button.dockButton:is(#_#_,*){min-height:42px}
+  .slim .dockBar button.dockButton span:is(#_#_,*){position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+  .stageDock{padding-bottom:8px}.dockZoom{bottom:8px}
+}
 .wholeScreen>.stageDock,.immersive .stageDock{padding-bottom:max(12px,env(safe-area-inset-bottom))}
 .modelSound:not(.dockButton) span{display:none}

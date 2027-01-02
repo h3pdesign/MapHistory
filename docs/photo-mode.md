@@ -1,6 +1,6 @@
 # Photo mode
 
-The camera in the header of a view takes a photo of the place in 3D that is open: a castle, a city, a walk, a ship, a battle, the Moon or an airship. In the Mac app it is in the toolbar.
+The camera in the bar at the foot of the picture (docs/3d-controls.md), or in the header where a view has no such bar, takes a photo of the place in 3D that is open: a castle, a city, a walk, a ship, a battle, the Moon or an airship. In the Mac app it is in the toolbar.
 
 - The place shows alone, without buttons and names. It can still be turned and moved, and one can still walk.
 - The frame is the whole picture, 1:1, 4:5, 9:16 or 16:9. The photo is drawn afresh, larger than the screen shows it, with about 2,400 pixels on its longer side.
