@@ -17,4 +17,3 @@ Red and blue take turns, so the violet field goes round. It makes currents in th
 The rotor never quite catches up with the field. If it did, no current would arise in it. That is why the motor is called asynchronous. More load, more lag.|Le rotor ne rattrape jamais tout à fait le champ. Sinon, aucun courant n’y naîtrait. C’est pourquoi on dit le moteur asynchrone. Plus de charge, plus de retard.|El rotor nunca alcanza del todo al campo. Si lo hiciera, no surgiría en él ninguna corriente. Por eso el motor se llama asíncrono. Más carga, más retraso.|Rotoren indhenter aldrig helt feltet. Hvis den gjorde, ville der ikke opstå nogen strøm i den. Derfor kaldes motoren asynkron. Mere last, mere forsinkelse.
 Stop|Arrêter|Parar|Stop
 Close the circuit|Fermer le circuit|Cerrar el circuito|Slut kredsen
-off|arrêté|apagado|fra

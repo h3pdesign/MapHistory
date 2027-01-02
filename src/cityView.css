@@ -1,13 +1,19 @@
 /* The city lies over the map; the buttons of the map stay above it. */
-#city3d{position:absolute;inset:0;padding:0;margin:0;z-index:1;display:grid;grid-template-rows:minmax(0,1fr) auto}
+#city3d{position:absolute;inset:0;padding:0;margin:0;z-index:1}
 #atlas .atlasMap.solid :is(.windRose,.developCity){z-index:2}
 .atlasMap.solid :is(.historyMarkers,.eventTip,#tripStart){visibility:hidden}
-#atlas .atlasMap.solid .developCity{top:58px}
-#atlas .atlasMap.solid:has(:is(.cityAbout,.cityKnown):not([hidden])) .developCity{display:none}
-.cityScene{position:relative;overflow:hidden;min-width:0;color:var(--text)}
+#atlas .atlasMap.solid .developCity{top:54px}
+/* Of the buttons of the map only the way back to the flat plan stays. The rest stands in the bar of the city, see stageDock.js. */
+#atlas .atlasMap.solid .atlasZoom{display:block;top:14px;bottom:auto;right:14px}
+#atlas .atlasMap.solid .atlasZoom>:not(#cityRelief){display:none}
+.atlasMap.solid #cityRelief:not([hidden]){display:flex!important;border:0}
+.cityScene{container-type:size;position:absolute;inset:0;overflow:hidden;min-width:0;color:var(--text)}
 .cityScene>canvas{outline:0;opacity:0;transition:opacity .3s}
+.cityScene>canvas:focus-visible{outline:2px solid #fff;outline-offset:-3px}
 #city3d.ready .cityScene>canvas{opacity:1}
 .cityScene>.cityNames{pointer-events:none}
+.cityFoot,.cityYear{transition:opacity .3s}
+#city3d:not(.ready) :is(.cityFoot,.cityYear),#city3d.leaving :is(.stageDock,.dockZoom,.cityYear,.cityFoot,.cityNames){opacity:0}
 /* Then and now: the later year lies over the earlier one, and the slider sets how much of it is seen. */
 .cityNow{position:absolute;inset:0;pointer-events:none}
 #city3d .cityScene:not(.later)>.cityNow+.cityNames,#city3d .cityScene.later>.cityNames:not(.cityNow+*){opacity:0}
@@ -19,64 +25,54 @@
 .cityCompare input[type=range]{height:24px;margin:6px 0 0;background:linear-gradient(to right,var(--fill) var(--pct),var(--track) var(--pct)) center/100% 5px no-repeat}
 .cityCompare.waiting input[type=range]{opacity:.45}
 .cityCompare p{margin:4px 0 0;font-size:12px}
-.citySights,.cityFoot{transition:opacity .3s}
-#city3d:not(.ready) :is(.citySights,.cityFoot),#city3d.leaving :is(.citySights,.cityFoot,.cityNames){opacity:0}
 #city3d.leaving{pointer-events:none}
 .cityWait{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);margin:0;padding:10px 18px;border-radius:20px;background:var(--surface);box-shadow:var(--floating);font-size:13px;font-weight:600;text-align:center}
 .cityWait[hidden]{display:none}
-.citySights,.cityPeriods{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;overscroll-behavior-x:contain}
-.citySights::-webkit-scrollbar,.cityPeriods::-webkit-scrollbar{display:none}
-.citySights{position:absolute;left:96px;right:0;top:0;padding:14px 12px 8px 0}
-#atlas :is(.citySights,.cityPeriods) button{flex:none;height:34px;padding:0 12px;background:var(--surface);white-space:nowrap}
-#atlas .citySights button{box-shadow:var(--floating)}
-#atlas .citySights .icon{width:34px;padding:0}
-#atlas .cityPeriods button{border:1px solid var(--line)}
-#atlas :is(.citySights,.cityPeriods) button:hover{background:var(--tint)}
-#atlas .cityPeriods [aria-pressed=true]{background:var(--fill);border-color:var(--fill);color:#fff}
-.cityFoot{position:absolute;left:12px;bottom:12px;width:min(500px,calc(100% - 84px));display:grid;gap:8px;justify-items:start;pointer-events:none}
-.cityCard,.cityAbout{background:var(--surface);border-radius:12px;box-shadow:var(--floating);padding:14px 16px;line-height:1.45;pointer-events:auto}
-.cityCard{position:relative;width:min(330px,100%)}
-.cityYear{margin:0;padding:5px 11px;border-radius:8px;background:#0d2b35d0;color:#fff;font-size:12px;font-weight:600}
-.cityLine{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
-.cityLight{display:flex;align-items:center;gap:1px;padding:3px;border-radius:17px;background:var(--surface);box-shadow:var(--floating);pointer-events:auto}
-#atlas .cityLight button{display:grid;place-items:center;width:32px;height:28px;padding:0;border:0;border-radius:14px;background:none}
-#atlas .cityLight button:hover{background:var(--tint)}
-#atlas .cityLight button[aria-pressed=true]{background:var(--fill);color:#fff}
-.cityLight svg{width:16px;height:16px}
-.cityLight input{width:92px;height:4px;margin:0 6px;border-radius:2px;background:linear-gradient(90deg,#16224a 14%,#e79a5f 24%,#8fbfe6 36%,#8fbfe6 66%,#e98a4c 79%,#16224a 90%)}
-.cityLight output{min-width:38px;padding:0;background:none;color:var(--text);font-size:12px;font-weight:600;font-variant-numeric:tabular-nums}
-.cityCard h2,.cityAbout h2{font:600 18px var(--serif);margin:0 34px 4px 0}
+.cityYear{position:absolute;left:50%;top:14px;translate:-50% 0;width:max-content;max-width:calc(100% - 220px);box-sizing:border-box;margin:0;padding:6px 13px;border-radius:15px;background:#10171fe0;color:#fff;font-size:12.5px;font-weight:600;line-height:1.35;text-align:center;pointer-events:none}
+.cityFoot{position:absolute;left:12px;bottom:calc(var(--dock) + 8px);z-index:2;width:min(440px,calc(100% - 24px));display:grid;gap:8px;justify-items:start;pointer-events:none}
+.cityCard{position:relative;width:min(330px,100%);box-sizing:border-box;background:var(--surface);border-radius:12px;box-shadow:var(--floating);padding:14px 16px;line-height:1.45;pointer-events:auto}
+.cityCard h2{font:600 18px var(--serif);margin:0 34px 4px 0}
 .cityCard p{margin:3px 0 0;font-size:13px}
 .cityCard p:empty{display:none}
 .cityCard .cityDates{color:var(--accent);font-weight:600}
 .cityMuseum{font:inherit;padding:0;border:0;background:none;color:var(--accent);text-decoration:underline;cursor:pointer}
 .cityCard .icon{position:absolute;right:8px;top:8px}
-.cityAbout{position:absolute;left:96px;top:56px;width:min(400px,calc(100% - 168px));max-height:calc(100% - 68px);overflow:auto;z-index:1;font-size:13px}
-.cityAbout p{margin:8px 0 0}
-#atlas .citySights button[aria-pressed=true],#atlas .citySights button[aria-pressed=true]:hover{background:var(--fill);color:#fff}
-.cityKnown{position:absolute;left:96px;top:56px;width:min(330px,calc(100% - 168px));display:grid;gap:7px;padding:12px 14px;border-radius:12px;background:var(--surface);box-shadow:var(--floating);font-size:12.5px;line-height:1.35}
+.cityCard a{color:var(--accent)}
+.dockOpen .cityFoot{visibility:hidden}
+/* What opens above the bar: the hour, the years, what is known. */
+.cityClock{display:flex;align-items:center;gap:10px;padding:2px 12px 4px}
+.cityClock input:is(#_#_,*){height:5px;margin:8px 0;border-radius:3px;background:linear-gradient(90deg,#16224a 14%,#e79a5f 24%,#8fbfe6 36%,#8fbfe6 66%,#e98a4c 79%,#16224a 90%)}
+:is(.cityClock,.cityTime) output{padding:0;background:none;color:#fff;font-weight:600;font-variant-numeric:tabular-nums}
+.cityClock output{min-width:38px;font-size:12.5px}
+.cityTime{display:grid;grid-template-columns:auto auto minmax(100px,1fr);align-items:center;gap:6px 12px;width:min(620px,calc(100vw - 40px));max-width:100%;padding:3px 6px}
+#atlas .cityTime .icon{width:38px;height:38px;border-radius:50%;background:#f2f4f7;color:#10151d}
+.cityTime output{min-width:88px;font:600 18px var(--serif)}
+.cityTime input:is(#_#_,*){margin:8px 0;background:linear-gradient(90deg,#fff var(--pct),#ffffff4d var(--pct))}
+.cityPeriods{grid-column:1/-1;display:flex;gap:4px;overflow-x:auto;scrollbar-width:none;overscroll-behavior-x:contain}
+.cityPeriods::-webkit-scrollbar{display:none}
+#atlas .cityPeriods button{flex:none;height:auto;min-height:38px;padding:4px 12px;border-radius:15px;color:#fff;font-size:13px;white-space:nowrap}
+#atlas .cityPeriods button:hover{background:#ffffff24}
+#atlas .cityPeriods [aria-pressed=true]{background:#f2f4f7;color:#10151d}
+.cityAbout{font-size:13px}
+.cityAbout h2{font:600 18px var(--serif);margin:10px 0 4px}
+#atlas .cityTell{display:block;height:auto;min-height:38px;margin:8px 0 0;padding:4px 14px;border:1px solid #ffffff57;border-radius:19px;color:#fff;font-size:13px}
+#atlas .cityTell[aria-pressed=true]{background:#f2f4f7;color:#10151d}
+.cityKnown{display:grid;gap:7px;padding:10px 0 4px;font-size:12.5px;line-height:1.35}
 .cityKnown[hidden]{display:none}
 .cityKnown p{margin:0;display:grid;grid-template-columns:12px 38px 1fr;gap:8px}
 .cityKnown i{width:12px;height:12px;margin-top:3px;border-radius:3px}
-.cityScene a{color:var(--accent)}
-/* In full screen the city has a bar of its own in place of the timeline. */
-.cityTime{display:none;grid-template-columns:auto auto minmax(120px,1fr) auto;align-items:center;gap:14px;background:var(--surface);color:var(--text);border-top:1px solid var(--line);padding:10px 16px calc(10px + env(safe-area-inset-bottom))}
-.immersive .cityTime{display:grid}
-.immersive .atlasMap.solid .cityYear{display:none}
-#atlas.immersive .atlasMap.solid .atlasZoom{bottom:calc(70px + env(safe-area-inset-bottom))}
-.cityTime output{background:none;padding:0;color:var(--text);text-align:left;font:600 19px var(--serif);min-width:92px;font-variant-numeric:tabular-nums}
-.cityPeriods{max-width:52vw}
-@media(max-width:970px){.citySights{left:66px;padding-top:10px}#atlas .atlasMap.solid .developCity{top:52px}}
-@media(max-width:900px){
-  .cityTime{grid-template-columns:auto auto minmax(0,1fr);gap:8px 12px}
-  .cityPeriods{grid-column:1/-1;max-width:none;margin:0 -16px;padding:0 16px}
-  .cityAbout,.cityKnown{left:8px;width:calc(100% - 62px)}
-  .cityLight :is(input,output){display:none}
+@media(max-width:760px){
   .cityCard{padding:9px 12px;max-height:180px;overflow:auto}
-  /* The comparison needs the room that is left. */
-  .comparing .cityLight,#atlas .atlasMap.solid:has(.comparing) .developCity{display:none}
   .cityCard h2{font-size:16px}
   .cityCard p{font-size:12px}
-  #atlas.immersive .atlasMap.solid .atlasZoom{bottom:calc(112px + env(safe-area-inset-bottom))}
+  .cityYear{max-width:calc(100% - 176px)}
+  #atlas .atlasMap.solid .developCity{display:none}
 }
-@media(max-height:480px){.cityTime{grid-template-columns:auto auto minmax(100px,1fr) minmax(0,40vw);padding-block:5px}.cityPeriods{grid-column:auto;margin:0;padding:0}}
+/* On a phone the city has the whole page between the header and the tabs. Its years stand in its bar, and the panel comes back with the map. */
+@media(max-width:900px),(max-height:480px){
+  #atlas[open].historical:has(.atlasMap.solid):not(#_#_){grid-template-columns:minmax(0,1fr);grid-template-rows:var(--head) minmax(0,1fr)}
+  #atlas:has(.atlasMap.solid) :is(.atlasPanel,.historyDock){display:none}
+  #atlas:has(.atlasMap.solid) .atlasMap{grid-column:1;grid-row:2}
+}
+#atlas[open].historical.immersive:has(.atlasMap.solid):not(#_#_#_){grid-template-rows:100%}
+#atlas.immersive:has(.atlasMap.solid) .atlasMap.solid{grid-row:1}

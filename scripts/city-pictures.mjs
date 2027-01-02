@@ -16,7 +16,7 @@ let load=createRequire(import.meta.url)
 try{load.resolve('playwright')}catch{load=createRequire('/')}
 const {chromium}=load('playwright'),wanted=process.argv.slice(2).filter(a=>!a.startsWith('--')),only=process.argv.find(a=>a.startsWith('--year='))?.slice(7)
 const root=fileURLToPath(new URL('..',import.meta.url)),folder=join(root,'public/cities'),rough=await mkdtemp(join(tmpdir(),'cities-'))
-const blank='<!doctype html><meta charset="utf-8"><style>body{margin:0}#stage,#city3d,.cityScene{position:absolute;inset:0}.cityTime,.citySights,.cityFoot,.cityNames,.cityWait{display:none}canvas{position:absolute;inset:0}</style><div id="stage"></div>'
+const blank='<!doctype html><meta charset="utf-8"><style>body{margin:0}#stage,#city3d,.cityScene{position:absolute;inset:0}.cityYear,.cityFoot,.cityNames,.cityWait,.stageDock,.dockZoom{display:none!important}canvas{position:absolute;inset:0}</style><div id="stage"></div>'
 const server=await createServer({root,logLevel:'error',server:{port:0,hmr:false},plugins:[{name:'blank',configureServer:s=>{s.middlewares.use('/blank-city',(_,res)=>{res.setHeader('content-type','text/html');res.end(blank)})}}]})
 await server.listen()
 const base=server.resolvedUrls.local[0],browser=await chromium.launch({args:['--use-gl=angle','--use-angle=swiftshader','--enable-unsafe-swiftshader']})
