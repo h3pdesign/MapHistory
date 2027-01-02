@@ -46,6 +46,7 @@ import {packScience} from './tv-science.mjs'
 import {packStories} from './tv-stories.mjs'
 import {packSlaveTrade} from './tv-slavetrade.mjs'
 import {packEveryday} from './tv-everyday.mjs'
+import {packSpaceflight} from './tv-spaceflight.mjs'
 import {packEnlightenment} from './tv-enlightenment.mjs'
 import {packZeppelins} from './tv-zeppelins.mjs'
 import {packAviation} from './tv-aviation.mjs'
@@ -445,6 +446,7 @@ await packSites({out,save,rows})
 await packStories({out,save,copy,known})
 await packSlaveTrade({out,save,known})
 await packEveryday({out,save,known})
+await packSpaceflight({out,save,known})
 await packEnlightenment({out,save,known,paint:async(svg,name,wide,high,size)=>{
   await writeFile(out+'/'+name+'.svg',svg.replace('<svg ',`<svg xmlns="http://www.w3.org/2000/svg" width="${wide}" height="${high}" `))
   await run(sips,['-s','format','png','-Z',String(size),out+'/'+name+'.svg','--out',out+'/'+name+'.png'])
