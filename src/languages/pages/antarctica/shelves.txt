@@ -1,0 +1,70 @@
+# French, Spanish and Danish for public/antarctica/shelves.json: English|French|Spanish|Danish.
+The largest ice shelf on Earth. Amundsen wintered on it at Framheim in 1911.|La plus grande plateforme de glace du monde. Amundsen y hiverna à Framheim en 1911.|La mayor plataforma de hielo de la Tierra. Amundsen pasó en ella el invierno de 1911, en Framheim.|Jordens største ishylde. Amundsen overvintrede på den i Framheim i 1911.
+Named after Wilhelm Filchner, whose expedition reached it in 1912.|Nommée d’après Wilhelm Filchner, dont l’expédition l’atteignit en 1912.|Lleva el nombre de Wilhelm Filchner, cuya expedición la alcanzó en 1912.|Opkaldt efter Wilhelm Filchner, hvis ekspedition nåede den i 1912.
+Named after Carl Anton Larsen, who sailed along it in 1893.|Nommée d’après Carl Anton Larsen, qui la longea en 1893.|Lleva el nombre de Carl Anton Larsen, que navegó junto a ella en 1893.|Opkaldt efter Carl Anton Larsen, som sejlede langs den i 1893.
+What is left of it after the collapse of 2002.|Ce qu’il en reste après l’effondrement de 2002.|Lo que queda de ella tras el colapso de 2002.|Hvad der er tilbage efter kollapset i 2002.
+Halley station has stood on it since 1956.|La station Halley s’y trouve depuis 1956.|La estación Halley está en ella desde 1956.|Halleystationen har stået på den siden 1956.
+The German station Neumayer stands on it.|La station allemande Neumayer s’y trouve.|En ella está la estación alemana Neumayer.|Den tyske station Neumayer står på den.
+Discovered and named by Drygalski in 1902.|Découverte et nommée par Drygalski en 1902.|Descubierta y nombrada por Drygalski en 1902.|Opdaget og navngivet af Drygalski i 1902.
+Mapped by Mawson’s expedition of 1911 to 1914 and named after Xavier Mertz, who died on it.|Relevée par l’expédition de Mawson de 1911 à 1914 et nommée d’après Xavier Mertz, qui y mourut.|Cartografiada por la expedición de Mawson de 1911 a 1914 y llamada así por Xavier Mertz, que murió en ella.|Kortlagt af Mawsons ekspedition fra 1911 til 1914 og opkaldt efter Xavier Mertz, som døde på den.
+Named after Belgrave Ninnis, who fell into a crevasse on this glacier in 1912.|Nommée d’après Belgrave Ninnis, tombé dans une crevasse de ce glacier en 1912.|Lleva el nombre de Belgrave Ninnis, que cayó en una grieta de este glaciar en 1912.|Opkaldt efter Belgrave Ninnis, som faldt i en gletsjerspalte på denne gletsjer i 1912.
+Found by Scott in 1902 and named after Erich von Drygalski.|Trouvée par Scott en 1902 et nommée d’après Erich von Drygalski.|Hallada por Scott en 1902 y llamada así por Erich von Drygalski.|Fundet af Scott i 1902 og opkaldt efter Erich von Drygalski.
+The last 1,200 km² broke up within a few days in mid-March 2022.|Les derniers 1 200 km² se désagrégèrent en quelques jours à la mi-mars 2022.|Los últimos 1200 km² se deshicieron en pocos días a mediados de marzo de 2022.|De sidste 1.200 km² brød op inden for få dage midt i marts 2022.
+Iceberg A-38|Iceberg A-38|Iceberg A-38|Isbjerget A-38
+Broke off the Ronne Ice Shelf in October 1998 with about 5,600 km².|Détaché de la plateforme de Ronne en octobre 1998, environ 5 600 km².|Se desprendió de la plataforma Ronne en octubre de 1998 con unos 5600 km².|Brød af Ronneishylden i oktober 1998 med ca. 5.600 km².
+Iceberg B-15|Iceberg B-15|Iceberg B-15|Isbjerget B-15
+Broke off the Ross Ice Shelf in March 2000 with about 11,000 km².|Détaché de la plateforme de Ross en mars 2000, environ 11 000 km².|Se desprendió de la plataforma de Ross en marzo de 2000 con unos 11 000 km².|Brød af Rossishylden i marts 2000 med ca. 11.000 km².
+Collapse of Larsen B|Effondrement de Larsen B|Colapso de Larsen B|Larsen B’s kollaps
+From 31 January to 7 March 2002 about 2,700 km² broke up within 35 days.|Du 31 janvier au 7 mars 2002, environ 2 700 km² se désagrégèrent en 35 jours.|Del 31 de enero al 7 de marzo de 2002 se deshicieron unos 2700 km² en 35 días.|Fra 31. januar til 7. marts 2002 brød ca. 2.700 km² op på 35 dage.
+It began on 28 February 2008. More than 400 km² broke up within days, and more followed that year.|Elle commença le 28 février 2008. Plus de 400 km² se détachèrent en quelques jours, et davantage cette année-là.|Empezó el 28 de febrero de 2008. Más de 400 km² se rompieron en pocos días, y siguieron más ese año.|Det begyndte den 28. februar 2008. Over 400 km² brød op inden for få dage, og mere fulgte samme år.
+Iceberg A-68|Iceberg A-68|Iceberg A-68|Isbjerget A-68
+Broke off the Larsen C Ice Shelf between 10 and 12 July 2017 with about 5,800 km².|Détaché de la plateforme Larsen C entre le 10 et le 12 juillet 2017, environ 5 800 km².|Se desprendió de la plataforma Larsen C entre el 10 y el 12 de julio de 2017 con unos 5800 km².|Brød af Larsen C-ishylden mellem 10. og 12. juli 2017 med ca. 5.800 km².
+Iceberg D28|Iceberg D28|Iceberg D28|Isbjerget D28
+Broke off the Amery Ice Shelf in late September 2019 with about 1,600 km².|Détaché de la plateforme d’Amery fin septembre 2019, environ 1 600 km².|Se desprendió de la plataforma Amery a fines de septiembre de 2019 con unos 1600 km².|Brød af Ameryishylden i slutningen af september 2019 med ca. 1.600 km².
+Ross Ice Shelf|Plateforme de Ross|Plataforma Ross|Ross-ishylden
+Ronne Ice Shelf|Plateforme de Ronne|Plataforma Ronne|Ronneishylden
+Filchner Ice Shelf|Plateforme de Filchner|Plataforma Filchner|Filchnerishylden
+Amery Ice Shelf|Plateforme d’Amery|Plataforma Amery|Ameryishylden
+Larsen C Ice Shelf|Plateforme de Larsen C|Plataforma Larsen C|Larsen C-ishylden
+Larsen B Ice Shelf|Plateforme de Larsen B|Plataforma Larsen B|Larsen B-ishylden
+Riiser-Larsen Ice Shelf|Plateforme de Riiser-Larsen|Plataforma Riiser-Larsen|Riiser-Larsenishylden
+Brunt Ice Shelf|Plateforme de Brunt|Plataforma Brunt|Bruntishylden
+Fimbul Ice Shelf|Plateforme de Fimbul|Plataforma Fimbul|Fimbulishylden
+Jelbart Ice Shelf|Plateforme de Jelbart|Plataforma Jelbart|Jelbartishylden
+Ekström Ice Shelf|Plateforme d’Ekström|Plataforma Ekström|Ekströmishylden
+Quar Ice Shelf|Plateforme de Quar|Plataforma Quar|Quarishylden
+Nivl Ice Shelf|Plateforme de Nivl|Plataforma Nivl|Nivlishylden
+Vigrid Ice Shelf|Plateforme de Vigrid|Plataforma Vigrid|Vigridishylden
+Roi Baudouin Ice Shelf|Plateforme du Roi-Baudouin|Plataforma Roi Baudouin|Roi Baudouin-ishylden
+Prince Harald Ice Shelf|Plateforme du Prince-Harald|Plataforma Príncipe Harald|Prins Harald-ishylden
+Edward VIII Ice Shelf|Plateforme d’Édouard VIII|Plataforma Eduardo VIII|Edward VIII-ishylden
+Publications Ice Shelf|Plateforme des Publications|Plataforma Publications|Publications-ishylden
+West Ice Shelf|Plateforme de glace Ouest|Plataforma Oeste|Vestishylden
+Shackleton Ice Shelf|Plateforme de Shackleton|Plataforma Shackleton|Shackletonishylden
+Conger–Glenzer Ice Shelf|Plateforme de Conger–Glenzer|Plataforma Conger–Glenzer|Conger–Glenzer-ishylden
+Totten Ice Shelf|Plateforme de Totten|Plataforma Totten|Tottenishylden
+Moscow University Ice Shelf|Plateforme de l’Université de Moscou|Plataforma Universidad de Moscú|Moskvauniversitetets ishylde
+Voyeykov Ice Shelf|Plateforme de Voyeykov|Plataforma Voyeykov|Voyeykovishylden
+Mertz Glacier Tongue|Langue glaciaire de Mertz|Lengua glaciar Mertz|Mertzgletsjertungen
+Ninnis Glacier Tongue|Langue glaciaire de Ninnis|Lengua glaciar Ninnis|Ninnisgletsjertungen
+Cook Ice Shelf|Plateforme de Cook|Plataforma Cook|Cookishylden
+Rennick Glacier Tongue|Langue glaciaire de Rennick|Lengua glaciar Rennick|Rennickgletsjertungen
+Drygalski Ice Tongue|Langue de glace de Drygalski|Lengua de hielo Drygalski|Drygalskiistungen
+Nansen Ice Shelf|Plateforme de Nansen|Plataforma Nansen|Nansenishylden
+McMurdo Ice Shelf|Plateforme de McMurdo|Plataforma McMurdo|McMurdoishylden
+Sulzberger Ice Shelf|Plateforme de Sulzberger|Plataforma Sulzberger|Sulzbergerishylden
+Nickerson Ice Shelf|Plateforme de Nickerson|Plataforma Nickerson|Nickersonishylden
+Getz Ice Shelf|Plateforme de Getz|Plataforma Getz|Getzishylden
+Dotson Ice Shelf|Plateforme de Dotson|Plataforma Dotson|Dotsonishylden
+Crosson Ice Shelf|Plateforme de Crosson|Plataforma Crosson|Crossonishylden
+Thwaites Ice Shelf|Plateforme de Thwaites|Plataforma Thwaites|Thwaites-ishylden
+Pine Island Ice Shelf|Plateforme de Pine Island|Plataforma Pine Island|Pine Island-ishylden
+Cosgrove Ice Shelf|Plateforme de Cosgrove|Plataforma Cosgrove|Cosgroveishylden
+Abbot Ice Shelf|Plateforme d’Abbot|Plataforma Abbot|Abbotishylden
+Venable Ice Shelf|Plateforme de Venable|Plataforma Venable|Venableishylden
+Stange Ice Shelf|Plateforme de Stange|Plataforma Stange|Stangeishylden
+Bach Ice Shelf|Plateforme de Bach|Plataforma Bach|Bachishylden
+George VI Ice Shelf|Plateforme de George VI|Plataforma Jorge VI|George VI-ishylden
+Wilkins Ice Shelf|Plateforme de Wilkins|Plataforma Wilkins|Wilkins-ishylden
+Collapse of the Conger–Glenzer Ice Shelf|Effondrement de la plateforme de Conger–Glenzer|Colapso de la plataforma Conger–Glenzer|Conger–Glenzer-ishyldens kollaps
+Break-up of the Wilkins Ice Shelf|Rupture de la plateforme de Wilkins|Ruptura de la plataforma Wilkins|Wilkins-ishyldens opbrud

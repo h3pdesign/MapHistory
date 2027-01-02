@@ -25,3 +25,6 @@ Which zero ships used in 1884|Quel zéro suivaient les navires en 1884|Qué cero
 Share of the tonnage, as read out at the conference in Washington.|Part du tonnage, telle que lue à la conférence de Washington.|Parte del tonelaje, como se leyó en la conferencia de Washington.|Andel af tonnagen, som læst op på konferencen i Washington.
 Atlantic|Atlantique|Atlántico|Atlanten
 Caribbean|Caraïbes|Caribe|Caribien
+Harrison’s watch H4 in 3D|La montre H4 de Harrison en 3D|El reloj H4 de Harrison en 3D|Harrisons ur H4 i 3D
+Sextant in 3D|Le sextant en 3D|El sextante en 3D|Sekstanten i 3D
+Clock against Moon|L’horloge contre la Lune|El reloj contra la Luna|Uret mod Månen

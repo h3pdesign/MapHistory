@@ -1,0 +1,21 @@
+# French, Spanish and Danish for public/australia/monuments.json: English|French|Spanish|Danish.
+Other heritage places|Autres sites patrimoniaux|Otros lugares patrimoniales|Andre fredede steder
+Heritage place|Site patrimonial|Lugar patrimonial|Fredet sted
+Houses and homesteads|Maisons et domaines|Casas y granjas|Huse og gårde
+House or homestead|Maison ou domaine|Casa o granja|Hus eller gård
+Hotels, shops and offices|Hôtels, boutiques et bureaux|Hoteles, tiendas y oficinas|Hoteller, butikker og kontorer
+Hotel, shop or office|Hôtel, boutique ou bureau|Hotel, tienda u oficina|Hotel, butik eller kontor
+Schools, theatres and public buildings|Écoles, théâtres et bâtiments publics|Escuelas, teatros y edificios públicos|Skoler, teatre og offentlige bygninger
+Public building|Bâtiment public|Edificio público|Offentlig bygning
+Churches and cemeteries|Églises et cimetières|Iglesias y cementerios|Kirker og kirkegårde
+Church or cemetery|Église ou cimetière|Iglesia o cementerio|Kirke eller kirkegård
+Railways, bridges and industry|Chemins de fer, ponts et industrie|Ferrocarriles, puentes e industria|Jernbaner, broer og industri
+Railway, bridge or industry|Chemin de fer, pont ou industrie|Ferrocarril, puente o industria|Jernbane, bro eller industri
+Forts, gaols and convict sites|Forts, prisons et sites du bagne|Fuertes, cárceles y lugares de convictos|Forter, fængsler og straffefangesteder
+Fort, gaol or convict site|Fort, prison ou site du bagne|Fuerte, cárcel o lugar de convictos|Fort, fængsel eller straffefangested
+Ships and lighthouses|Navires et phares|Barcos y faros|Skibe og fyrtårne
+Ship or lighthouse|Navire ou phare|Barco o faro|Skib eller fyrtårn
+Parks and nature|Parcs et nature|Parques y naturaleza|Parker og natur
+Park or natural place|Parc ou site naturel|Parque o lugar natural|Park eller naturområde
+Places of the First Peoples|Lieux des Premiers Peuples|Lugares de los Primeros Pueblos|De oprindelige folks steder
+Place of the First Peoples|Lieu des Premiers Peuples|Lugar de los Primeros Pueblos|De oprindelige folks sted

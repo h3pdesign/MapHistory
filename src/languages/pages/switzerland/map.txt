@@ -1,0 +1,144 @@
+# French, Spanish and Danish for public/switzerland/map.json: English|French|Spanish|Danish.
+Lausanne Cathedral|Cathédrale de Lausanne|Catedral de Lausana|Lausannes Domkirke
+Bern Minster|Collégiale de Berne|Catedral de Berna|Berner Münster
+Basel Minster|Cathédrale de Bâle|Catedral de Basilea|Basels Domkirke
+Roman Empire|Empire romain|Imperio romano|Romerriget
+World wars|Guerres mondiales|Guerras mundiales|Verdenskrigene
+Annexed by France|Annexé par la France|Anexionado por Francia|Annekteret af Frankrig
+Burgundians|Burgondes|Burgundios|Burgundere
+Kingdom of Burgundy|Royaume de Bourgogne|Reino de Borgoña|Kongeriget Burgund
+Free towns and valleys|Villes et vallées libres|Ciudades y valles libres|Frie byer og dale
+Allies of the Confederation|Alliés de la Confédération|Aliados de la Confederación|Edsforbundets allierede
+Subject lands|Pays sujets|Territorios sometidos|Undersåtlande
+Separate states|États séparés|Estados separados|Adskilte stater
+The Sonderbund|Le Sonderbund|El Sonderbund|Sonderbund
+Ice Age to Bronze Age|De l’âge glaciaire à l’âge du bronze|De la Edad de Hielo a la del Bronce|Istid til bronzealder
+Celts and Raetians|Celtes et Rhètes|Celtas y retios|Keltere og rætere
+Roman time|Époque romaine|Época romana|Romersk tid
+Burgundians, Alemanni and Franks|Burgondes, Alamans et Francs|Burgundios, alamanes y francos|Burgundere, alemannere og franker
+Kingdom of Burgundy and Zähringer|Royaume de Bourgogne et Zähringen|Reino de Borgoña y los Zähringen|Kongeriget Burgund og Zähringerne
+Free valleys and Habsburg|Vallées libres et Habsbourg|Valles libres y Habsburgo|Frie dale og Habsburg
+The eight old members|Les huit anciens cantons|Los ocho miembros antiguos|De otte gamle medlemmer
+Aargau, Zurich War and Thurgau|Argovie, guerre de Zurich et Thurgovie|Argovia, guerra de Zúrich y Turgovia|Aargau, Zürichkrigen og Thurgau
+Burgundian Wars to Marignano|Des guerres de Bourgogne à Marignan|De las guerras de Borgoña a Marignano|Burgunderkrigene til Marignano
+Grisons, peasants and religious wars|Grisons, paysans et guerres de religion|Grisones, campesinos y guerras de religión|Graubünden, bønder og religionskrige
+Old Confederation|Ancienne Confédération|Antigua Confederación|Det gamle edsforbund
+Helvetic Republic and Mediation|République helvétique et Médiation|República Helvética y Mediación|Helvetiske Republik og Mediationen
+Restoration to Sonderbund|De la Restauration au Sonderbund|De la Restauración al Sonderbund|Restaurationen til Sonderbund
+Federal state and railways|État fédéral et chemins de fer|Estado federal y ferrocarriles|Forbundsstat og jernbaner
+Modern Switzerland|Suisse moderne|Suiza moderna|Det moderne Schweiz
+Helvetii|Helvètes|Helvecios|Helvetiere
+Rauraci|Rauraques|Ráuracos|Raurakere
+Seduni and Veragri|Sédunes et Véragres|Sedunos y veragros|Sedunere og veragrere
+Lepontii|Lépontiens|Leponcios|Lepontiere
+Raeti|Rhètes|Retios|Rætere
+Allobroges|Allobroges|Alóbroges|Allobrogere
+Helvetii and Rauraci|Helvètes et Rauraques|Helvecios y ráuracos|Helvetiere og raurakere
+Kingdom of the Burgundians|Royaume des Burgondes|Reino de los burgundios|Burgundernes rige
+Raetia|Rhétie|Recia|Rætien
+Frankish realm|Royaume franc|Reino franco|Frankerriget
+Lombard kingdom|Royaume lombard|Reino lombardo|Langobardernes rige
+Kingdom of Italy|Royaume d’Italie|Reino de Italia|Kongeriget Italien
+Middle Frankish realm|Francie médiane|Francia Media|Det Mellemfrankiske Rige
+East Frankish realm|Francie orientale|Francia Oriental|Det Østfrankiske Rige
+Duchy of Swabia|Duché de Souabe|Ducado de Suabia|Hertugdømmet Schwaben
+Abbey of St. Gallen|Abbaye de Saint-Gall|Abadía de San Galo|Klosteret Sankt Gallen
+Bishopric of Chur|Évêché de Coire|Obispado de Coira|Bispedømmet Chur
+Bishops of Como and Milan|Évêques de Côme et de Milan|Obispos de Como y Milán|Biskopperne af Como og Milano
+Burgundy in the Empire|Bourgogne dans l’Empire|Borgoña en el Imperio|Burgund i riget
+Dukes of Zähringen|Ducs de Zähringen|Duques de Zähringen|Hertugerne af Zähringen
+Lords of Vaud|Seigneurs de Vaud|Señores de Vaud|Herrerne af Vaud
+Bishopric of Sion|Évêché de Sion|Obispado de Sion|Bispedømmet Sion
+Bishopric of Lausanne|Évêché de Lausanne|Obispado de Lausana|Bispedømmet Lausanne
+Bishopric of Geneva|Évêché de Genève|Obispado de Ginebra|Bispedømmet Genève
+Bishopric of Basel|Évêché de Bâle|Obispado de Basilea|Bispedømmet Basel
+County of Gruyère|Comté de Gruyère|Condado de Gruyère|Grevskabet Gruyère
+County of Neuchâtel|Comté de Neuchâtel|Condado de Neuchâtel|Grevskabet Neuchâtel
+Vaud under Savoy|Vaud sous la Savoie|Vaud bajo Saboya|Vaud under Savoyen
+Counts of Kyburg|Comtes de Kybourg|Condes de Kyburg|Greverne af Kyburg
+Counts of Kyburg-Burgdorf|Comtes de Kybourg-Berthoud|Condes de Kyburg-Burgdorf|Greverne af Kyburg-Burgdorf
+Barons of the Oberland|Barons de l’Oberland|Barones del Oberland|Baronerne i Oberland
+Lucerne|Lucerne|Lucerna|Luzern
+Thurgau under Habsburg|Thurgovie sous les Habsbourg|Turgovia bajo los Habsburgo|Thurgau under Habsburg
+Aargau under Habsburg|Argovie sous les Habsbourg|Argovia bajo los Habsburgo|Aargau under Habsburg
+Fribourg|Fribourg|Friburgo|Fribourg
+Bernese Aargau|Argovie bernoise|Argovia bernesa|Det berniske Aargau
+Vaud under Bern|Vaud sous Berne|Vaud bajo Berna|Vaud under Bern
+Appenzell Outer Rhodes|Appenzell Rhodes-Extérieures|Appenzell Rodas Exteriores|Appenzell Ausserrhoden
+Appenzell Inner Rhodes|Appenzell Rhodes-Intérieures|Appenzell Rodas Interiores|Appenzell Innerrhoden
+Abbey and town of St. Gallen|Abbaye et ville de Saint-Gall|Abadía y ciudad de San Galo|Klosteret og byen Sankt Gallen
+League of God’s House|Ligue de la Maison-Dieu|Liga de la Casa de Dios|Gudshusforbundet
+Grey League|Ligue grise|Liga Gris|Det Grå Forbund
+The Three Leagues|Les Trois Ligues|Las Tres Ligas|De Tre Forbund
+Uznach and Gaster|Uznach et Gaster|Uznach y Gaster|Uznach og Gaster
+Lower Valais|Bas-Valais|Bajo Valais|Nedre Valais
+Valtellina|Valteline|Valtelina|Valtellina
+Geneva in France|Genève en France|Ginebra en Francia|Genève i Frankrig
+Republic of Valais|République du Valais|República del Valais|Republikken Valais
+Rhaetia|Rhétie|Recia|Rætien
+Ticino|Tessin|Tesino|Ticino
+Biel/Bienne|Bienne|Biel/Bienne|Biel/Bienne
+Wildkirchli cave: Neanderthals|Grotte du Wildkirchli : Néandertaliens|Cueva Wildkirchli: neandertales|Wildkirchlihulen: neandertalere
+Kesslerloch cave|Grotte du Kesslerloch|Cueva Kesslerloch|Kesslerlochhulen
+Schweizersbild rock shelter|Abri du Schweizersbild|Abrigo de Schweizersbild|Klippelyet Schweizersbild
+Lake dwellings of Robenhausen|Palafittes de Robenhausen|Palafitos de Robenhausen|Pælebyggerne i Robenhausen
+Lake dwellings of Lake Biel|Palafittes du lac de Bienne|Palafitos del lago de Biel|Pælebyggerne ved Bielersøen
+Lake dwellings of Zurich|Palafittes de Zurich|Palafitos de Zúrich|Pælebyggerne i Zürich
+Menhirs of Clendy|Menhirs de Clendy|Menhires de Clendy|Menhirerne i Clendy
+Tombs of Le Petit-Chasseur|Tombes du Petit-Chasseur|Tumbas de Le Petit-Chasseur|Gravene Le Petit-Chasseur
+Standing stones of Falera|Pierres dressées de Falera|Menhires de Falera|De rejste sten i Falera
+Celtic town on Mont Vully|Oppidum du mont Vully|Ciudad celta del Mont Vully|Keltisk by på Mont Vully
+Celtic town of Brenodurum|Oppidum de Brenodurum|Ciudad celta de Brenodurum|Den keltiske by Brenodurum
+Celtic town of Rheinau|Oppidum de Rheinau|Ciudad celta de Rheinau|Den keltiske by Rheinau
+Legionary camp of Vindonissa|Camp légionnaire de Vindonissa|Campamento legionario de Vindonissa|Legionslejren Vindonissa
+Turicum (Zurich)|Turicum (Zurich)|Turicum (Zúrich)|Turicum (Zürich)
+Roman villa of Orbe|Villa romaine d’Orbe|Villa romana de Orbe|Den romerske villa i Orbe
+Fort Irgenhausen|Fort d’Irgenhausen|Fuerte de Irgenhausen|Fortet Irgenhausen
+Fort Tasgetium|Fort de Tasgetium|Fuerte de Tasgetium|Fortet Tasgetium
+All Saints, Schaffhausen|Tous-les-Saints, Schaffhouse|Todos los Santos, Schaffhausen|Allerheiligen, Schaffhausen
+Ittingen Charterhouse|Chartreuse d’Ittingen|Cartuja de Ittingen|Kartusianerklosteret Ittingen
+Great St Bernard Hospice|Hospice du Grand-Saint-Bernard|Hospicio del Gran San Bernardo|Hospitset på Store Sankt Bernhard
+Geneva Cathedral|Cathédrale de Genève|Catedral de Ginebra|Genèves Domkirke
+Chur Cathedral|Cathédrale de Coire|Catedral de Coira|Churs Domkirke
+Grossmünster, Zurich|Grossmünster, Zurich|Grossmünster, Zúrich|Grossmünster, Zürich
+Aarburg Fortress|Forteresse d’Aarburg|Fortaleza de Aarburg|Fæstningen Aarburg
+Stockalper Palace, Brig|Palais Stockalper, Brigue|Palacio Stockalper, Brig|Stockalperpaladset, Brig
+Gotthard fortress|Forteresse du Gothard|Fortaleza del Gotardo|Gotthardfæstningen
+Mulhouse, allied town|Mulhouse, ville alliée|Mulhouse, ciudad aliada|Mulhouse, allieret by
+Rottweil, allied town|Rottweil, ville alliée|Rottweil, ciudad aliada|Rottweil, allieret by
+Zoom in for rivers, castles, monasteries and forts.|Zoomez pour voir rivières, châteaux, monastères et forts.|Acércate para ver ríos, castillos, monasterios y fuertes.|Zoom ind for floder, borge, klostre og forter.
+Abbey of Saint-Maurice|Abbaye de Saint-Maurice|Abadía de Saint-Maurice|Klosteret Saint-Maurice
+Disentis Abbey|Abbaye de Disentis|Abadía de Disentis|Klosteret Disentis
+Pfäfers Abbey|Abbaye de Pfäfers|Abadía de Pfäfers|Klosteret Pfäfers
+Rheinau Abbey|Abbaye de Rheinau|Abadía de Rheinau|Klosteret Rheinau
+Einsiedeln Abbey|Abbaye d’Einsiedeln|Abadía de Einsiedeln|Klosteret Einsiedeln
+Payerne Abbey|Abbaye de Payerne|Abadía de Payerne|Klosteret Payerne
+Muri Abbey|Abbaye de Muri|Abadía de Muri|Klosteret Muri
+Engelberg Abbey|Abbaye d’Engelberg|Abadía de Engelberg|Klosteret Engelberg
+Bellelay Abbey|Abbaye de Bellelay|Abadía de Bellelay|Klosteret Bellelay
+Hauterive Abbey|Abbaye de Hauterive|Abadía de Hauterive|Klosteret Hauterive
+Fischingen Abbey|Abbaye de Fischingen|Abadía de Fischingen|Klosteret Fischingen
+Kappel Abbey|Abbaye de Kappel|Abadía de Kappel|Klosteret Kappel
+St. Urban Abbey|Abbaye de Saint-Urbain|Abadía de San Urbano|Klosteret St. Urban
+Wettingen Abbey|Abbaye de Wettingen|Abadía de Wettingen|Klosteret Wettingen
+Königsfelden Abbey|Abbaye de Königsfelden|Abadía de Königsfelden|Klosteret Königsfelden
+Mariastein Abbey|Abbaye de Mariastein|Abadía de Mariastein|Klosteret Mariastein
+Chillon Castle|Château de Chillon|Castillo de Chillon|Borgen Chillon
+Habsburg Castle|Château de Habsbourg|Castillo de Habsburg|Borgen Habsburg
+Kyburg Castle|Château de Kybourg|Castillo de Kyburg|Borgen Kyburg
+Lenzburg Castle|Château de Lenzbourg|Castillo de Lenzburg|Borgen Lenzburg
+Thun Castle|Château de Thoune|Castillo de Thun|Borgen Thun
+Burgdorf Castle|Château de Berthoud|Castillo de Burgdorf|Borgen Burgdorf
+Yverdon Castle|Château d’Yverdon|Castillo de Yverdon|Borgen Yverdon
+Grandson Castle|Château de Grandson|Castillo de Grandson|Borgen Grandson
+Gruyères Castle|Château de Gruyères|Castillo de Gruyères|Borgen Gruyères
+Aigle Castle|Château d’Aigle|Castillo de Aigle|Borgen Aigle
+Vufflens Castle|Château de Vufflens|Castillo de Vufflens|Borgen Vufflens
+Rapperswil Castle|Château de Rapperswil|Castillo de Rapperswil|Borgen Rapperswil
+Werdenberg Castle|Château de Werdenberg|Castillo de Werdenberg|Borgen Werdenberg
+Sargans Castle|Château de Sargans|Castillo de Sargans|Borgen Sargans
+Tarasp Castle|Château de Tarasp|Castillo de Tarasp|Borgen Tarasp
+Mesocco Castle|Château de Mesocco|Castillo de Mesocco|Borgen Mesocco
+Spiez Castle|Château de Spiez|Castillo de Spiez|Borgen Spiez
+Laupen Castle|Château de Laupen|Castillo de Laupen|Borgen Laupen
+Tourbillon Castle|Château de Tourbillon|Castillo de Tourbillon|Borgen Tourbillon
