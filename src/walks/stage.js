@@ -4,7 +4,7 @@ import {RoomEnvironment} from 'three/addons/environments/RoomEnvironment.js'
 import {surface,shine} from './surfaces.js'
 import {signPicture} from './signs.js'
 
-export {surface,dropSurfaces} from './surfaces.js'
+export {surface,dropSurfaces,burning} from './surfaces.js'
 
 /** The meshes of a place as three.js objects. fast is for small devices. */
 export function dress(place,{fast=false}={}){
@@ -14,7 +14,7 @@ export function dress(place,{fast=false}={}){
     for(const [name,list,n] of [['position',m.position,3],['normal',m.normal,3],['uv',m.uv,2],['color',m.tint,3],['lit',m.lit||new Float32Array(m.position.length).fill(.6),3]])g.setAttribute(name,new T.BufferAttribute(list,n))
     g.setIndex(new T.BufferAttribute(m.index,1));g.computeBoundingBox();g.computeBoundingSphere();room.box.union(g.boundingBox)
     const sign=m.surface.startsWith('sign:')&&place.signs[+m.surface.slice(5)],material=sign?signPicture(sign,T):surface(m.surface,{fast,bare:room.bare})
-    const mesh=new T.Mesh(g,material);if(sign)own.push(material);if(material.transparent)mesh.renderOrder=2
+    const mesh=new T.Mesh(g,material);if(sign)own.push(material);if(material.transparent)mesh.renderOrder=m.surface==='flame'?3:2;if(m.surface==='flame')mesh.frustumCulled=false
     if(room.bare)mesh.castShadow=mesh.receiveShadow=!material.transparent
     mesh.userData=m;room.group.add(mesh)
   }

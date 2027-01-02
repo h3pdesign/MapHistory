@@ -1,5 +1,6 @@
 // Room and kitchen in the back building of a Berlin tenement around 1890. Furniture, people and the wall with the windows come from src/everyday/models/berlin.js;
 // the other walls, the ceiling, the stairs and the courtyard are added here.
+import {facing,sign} from './fittings.js'
 import {aboutHome,blaze,block,clay,furnish,kit,luck,pole} from './homes.js'
 
 const {sin,cos,PI,abs}=Math
@@ -39,6 +40,15 @@ export function build(model){
   // The kitchen: towels and a clock, and the wash on a line
   k.use('linen',()=>{for(const x of [1.72,2.05])k.sheet(8,10,(u,v)=>[x+u*.26,1.15+v*.55,Z-.03-.012*sin(u*12)])});k.use('pine',walnut,()=>k.box(1.66,2.38,1.7,1.74,Z-.05,Z))
 
+  // On the wall beside the range: a shelf with enamelled jars and ladles, and the embroidered cloth that hung in nearly every kitchen
+  const enamel=clay('#d3dbe0'),blue='#2f4f86'
+  k.at({x:X,z:.62,turn:-90},()=>{
+    k.use('pine',[.9,.74,.5],()=>{k.box(-.62,.62,1.62,1.645,0,.2);k.box(-.62,.62,1.4,1.46,0,.018);for(const s of [-1,1])k.plate([[0,1.62],[.18,1.62],[.03,1.42],[0,1.42]].map(([a,b])=>[a,b]),s*.5-.012,s*.5+.012,'x')})
+    for(const [i,t] of ['Mehl','Zucker','Salz','Grieß','Kaffee'].entries()){const x=-.46+i*.225,h=.2-i*.022,r=.075-i*.005;k.use('lino',enamel,()=>k.lathe(x,.1,[[r,1.645],[r,1.645+h],[r*1.04,1.65+h],[r*.95,1.66+h],[r*.4,1.675+h],[.016,1.68+h],[.018,1.7+h],[0,1.705+h]],22));k.at({x,y:1.645+h*.5,z:.1+r+.002},()=>sign(k,t,r*1.3,.045,{border:false,ground:'#d3dbe0',ink:blue,font:'italic 600 1px Georgia,serif'}))}
+    for(const [i,x] of [-.4,-.13,.14,.41].entries()){k.use('silver',()=>k.pipe([[x,1.445,.016],[x,1.43,.04],[x,1.44,.05]],.004,5));k.use(i%2?'silver':'lino',i%2?[.7,.72,.74]:enamel,()=>{k.pipe([[x,1.45,.03],[x,1.16,.03]],.006,6);i%2?k.at({x,y:1.1,z:.03},()=>facing(k,0,0,0,'Z',()=>k.lathe(0,0,[[.06,0],[.06,.006],[0,.008]],18))):k.ball(x,1.12,.04,.045,12,.03)})}
+  })
+  k.at({x:X,y:1.72,z:-.72,turn:-90},()=>{k.use('pine',[.6,.46,.32],()=>k.pipe([[-.5,.31,.02],[.5,.31,.02]],.011,7));k.use('linen',()=>k.box(-.46,.46,-.28,.31,0,.01));k.at({z:.01,y:.02},()=>sign(k,'Eigner Herd\nist Goldes wert',.84,.46,{ink:'#a3282c',ground:'#ece6d8',font:'italic 600 1px Georgia,serif'}))})
+
   // Stairs of the back building: landing, flights up and down, rail, painted walls
   k.zone('stairs');const A=1.9,B=4.9,Y0=Z+.1,Y1=4.75
   k.use('pine',[.55,.42,.3],()=>{for(let i=0;i<7;i++)k.box(A,B,-.05,0,Y0+i*.18,Y0+i*.18+.175);for(let i=0;i<9;i++){k.box(3.45+i*.0,B-.05,-.05-(i+1)*.18,-(i+1)*.18,Y0+1.26+i*.17,Y0+1.47+i*.17);k.box(A,3.35,(i+1)*.18-.04,(i+1)*.18,Y0+1.26+i*.17,Y0+1.47+i*.17)}})
@@ -48,6 +58,9 @@ export function build(model){
   side(-1.9,3.3,(l,h,o=0)=>{k.box(A-.1,A+o,l,h,Y0,Y1);k.box(B-o,B+.1,l,h,Y0,Y1);block(k,'x',[A,B],[Y1-o,Y1+.1],l,h,[[3.9,4.6,1.5,2.7]]);block(k,'x',[A,B],[Y0-.02,Y0+.001+o],Math.max(0,l),h,[[door[0]-.09,door[1]+.09,0,2.14]])})
   k.use('plaster',pale,()=>k.box(A,B,3.3,3.4,Y0,Y1));k.ghost(()=>k.use('glow',[.62,.7,.8],()=>k.quad([4.6,1.5,Y1+.06],[3.9,1.5,Y1+.06],[3.9,2.7,Y1+.06],[4.6,2.7,Y1+.06])));k.use('pine',pale,()=>{k.box(4.23,4.27,1.5,2.7,Y1,Y1+.05);k.box(3.9,4.6,2.2,2.24,Y1,Y1+.05)})
   k.lamp(4.25,2,Y1-.3,[2.8,3,3.3],{size:.8,reach:6});k.use('brass',()=>k.pipe([[A,2.05,Y0+.6],[A+.14,2.05,Y0+.6],[A+.14,2.14,Y0+.6]],.01,6));k.ghost(()=>k.use('glow',[3.4,2.5,1.2],()=>k.ball(A+.14,2.18,Y0+.6,.022,8,.04)));blaze(k,A+.2,2.2,Y0+.6,1.3,[1,.75,.42])
+  // Notices on the painted wall
+  k.at({x:2.16,y:1.62,z:Y0+.006},()=>{k.use('pine',walnut,()=>k.box(-.17,.17,-.25,.25,0,.01));k.at({z:.01},()=>sign(k,'Haus-Ordnung.\n\nDas Spielen auf Hof\nund Treppe ist verboten.\nDie Haustür wird um\n10 Uhr geschlossen.\nTeppiche klopft man nur\nFreitags und Sonnabends.\n\nDer Wirth.',.29,.44,{font:'600 1px Georgia,serif',ground:'#e6dcc0',border:false}))})
+  k.at({x:4.15,y:1.66,z:Y0+.006},()=>{k.use('lino',clay('#e8e6de'),()=>k.soft(-.21,.21,-.12,.12,0,.012,.008));k.at({z:.012},()=>sign(k,'Betteln und\nHausieren verboten',.38,.2,{ground:'#e8e6de',ink:'#1f3d73',font:'700 1px Georgia,serif'}))})
   // Sign and bell of the neighbours
   k.use('pine',walnut,()=>k.box(A,A+.02,0,2.05,Y0+.25,Y0+1.1));k.use('brass',()=>{k.box(A+.02,A+.026,1.42,1.5,Y0+.55,Y0+.8);k.ball(A+.04,1.05,Y0+.33,.02,8)})
 

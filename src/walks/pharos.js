@@ -83,8 +83,8 @@ export function build({solid,folk}){
   k.zone('street',{bare:true,sees:[]})
   for(const [x,z,t,l] of [[1.4,70,90,1],[1.4,66.6,90,1],[-1.5,50,-90,0]]){const y=3+8*(83.2-z)/67.8;k.at({x,y,z,turn:t,tip:l?6.7:-6.7},()=>donkey(k,next,{load:!!l}))}
   for(const [a,t,more] of [[2.5,200,{arm:'speak'}],[4,60,{}]])k.at({x:2.75*cos(a),y:LAMP,z:2.75*sin(a),turn:t},()=>looks.greek(k,next,{dress:'tunic',ink:'#a4603c',...more}))
-  // The fire from near by: tongues around the flame of the model.
-  k.ghost(()=>{for(let i=0;i<52;i++){const a=i*2.4,r=.35+1.02*((i*7)%11)/10,h=(3.6-r*1.35)*(.6+.5*next()),w=.5*next()-.25,s=.15+.12*next();k.use('glow',i%3===0?[.42,.045,.002]:i%3===1?[.6,.12,.006]:[.85,.3,.03],()=>k.pipe(Array.from({length:7},(_,j)=>{const t=j/6,q=r*(1-.5*t)+.07*sin(t*7+i);return [q*cos(a+w*t),100.72+h*t,-q*sin(a+w*t)]}),t=>s*(.45+1.2*t)*(1-t)**.8+.004,7,{caps:false}))}})
+  // The fire from near by
+  k.fire(0,100.72,0,1.35,3.9,{n:26,ink:[3.4,1.35,.22]})
   k.use('pine',[.3,.2,.13],()=>{for(let i=0;i<16;i++){const a=i*1.27;k.pipe([[1.5*cos(a),100.86,1.5*sin(a)],[-.5*cos(a+.5),101.15,-.5*sin(a+.5)]],.07,6)}})
   crowd(k,folk,looks.greek,next,{most:60,near:[0,70]})
   const done=k.done();done.solid=[...solid,barred([0,0,90],[-2.5,2.5,DOOR,DOOR+5,13.2,14.9])];done.start=start;return done

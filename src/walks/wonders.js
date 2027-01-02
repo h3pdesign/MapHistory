@@ -46,7 +46,7 @@ export function barred([x,z,turn],...boxes){
 }
 
 /** A small fire. */
-export function flame(k,x,y,z,r,{ink=[5,2.3,.5]}={}){k.ghost(()=>k.use('glow',ink,()=>{for(let i=0;i<5;i++){const a=i*2.5,q=i?r*.45:0,h=r*(i?1.9:3);k.lathe(x+q*Math.cos(a),z+q*Math.sin(a),[[0,y],[r*(i?.4:.6),y+h*.25],[r*.3,y+h*.6],[0,y+h]],7)}}))}
+export const flame=(k,x,y,z,r,{ink}={})=>r>.12?k.fire(x,y,z,r,r*3.4,{n:7,ink}):k.flame(x,y,z,r*3,{ink})
 /** A small lamp of bronze on a wall: it looks along x. */
 export function torch(k,{power=2.6,reach=8,ink=[1,.62,.3],r=.09}={}){
   k.use('brass',()=>{k.pipe([[0,-.3,0],[.14,-.26,0],[.2,-.1,0]],.014,5);k.lathe(.2,0,[[.02,-.12],[.1,-.03],[.11,0],[.08,-.01],[0,-.02]],12)})

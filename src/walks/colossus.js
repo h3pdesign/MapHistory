@@ -16,7 +16,7 @@ export function build({solid,folk}){
   for(const [x,z,ink] of [[14.5,70,'#b8473a'],[3.2,57,'#d8b45a']])k.at({x,y:1.9,z,turn:x>9?0:180},()=>{k.use('pine',()=>{for(const a of [-1,1])for(const b of [-1.4,1.4])k.cyl(a,b,.04,0,2.3,6);k.box(-.9,-.3,.8,.86,-1.3,1.3);for(const b of [-1.2,1.2])k.box(-.85,-.35,0,.8,b-.04,b+.04)});k.use('cloth',ink,()=>k.sheet(12,8,(u,v)=>[-1.3+2.5*u,2.35+.25*u-.12*sin(u*PI)-.05*sin(v*PI*4),1.6-3.2*v],{both:true}));for(let i=0;i<9;i++)k.use(i%2?'leaves':'terra',i%2?[1,1,.5]:[.9,.5,.2],()=>k.ball(-.75+(i%3)*.15,.92,-1.1+i*.27,.07,7));k.at({x:.35,turn:180},()=>looks.greek(k,next))})
   for(const [x,z,t] of [[6,62,90],[12,50,-80],[7.5,72,95]])k.at({x,y:1.9,z,turn:t},()=>donkey(k,next,{load:false}))
   // The fire on the altar of Helios, in the place of the model's own.
-  for(let i=0;i<5;i++)flame(k,17.2-.47*.9*(i-2),4.5,-9.15-.88*-.9*(i-2)*-1,.2+.04*(i%2),{ink:[1.6,.55,.08]})
+  for(let i=0;i<5;i++)flame(k,17.2-.47*.9*(i-2),4.5,-9.15-.88*-.9*(i-2)*-1,.2+.04*(i%2))
   crowd(k,folk,looks.greek,next,{most:72,near:[3,20]})
   const done=k.done();done.solid=solid;done.start=start;return done
 }
