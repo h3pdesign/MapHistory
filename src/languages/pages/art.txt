@@ -1,7 +1,7 @@
 # French, Spanish and Danish for src/art: English|French|Spanish|Danish.
 Watch it being painted|Le voir peindre|Ver cómo se pinta|Se det blive malet
 Step into the picture|Entrer dans le tableau|Entrar en el cuadro|Træd ind i billedet
-Nothing found. Try another name or period.|Rien trouvé. Essayez un autre nom ou une autre époque.|No se ha encontrado nada. Prueba con otro nombre o época.|Intet fundet. Prøv et andet navn eller en anden periode.
+Nothing found. Try another name or period.|Aucun résultat. Essayez un autre nom ou une autre époque.|No se ha encontrado nada. Prueba con otro nombre o época.|Intet fundet. Prøv et andet navn eller en anden periode.
 Search Google Arts & Culture|Chercher dans Google Arts & Culture|Buscar en Google Arts & Culture|Søg i Google Arts & Culture
 Height |Hauteur |Altura |Højde 
 In true proportion to a hand|En proportion réelle avec une main|En proporción real con una mano|I rigtigt forhold til en hånd

@@ -32,12 +32,12 @@ Along the coast|Le long de la côte|A lo largo de la costa|Langs kysten
 Alexander: to Egypt and Babylon|Alexandre : vers l’Égypte et Babylone|Alejandro: a Egipto y Babilonia|Alexander: til Egypten og Babylon
 Asia Minor|Asie Mineure|Asia Menor|Lilleasien
 To Issus|Vers Issos|A Issos|Til Issos
-Darius III marches to Issus|Darius III marche sur Issos|Darío III marcha a Issos|Dareios III drager mod Issos
+Darius III marches to Issus|Darius III marche sur Issos|Darío III marcha a Issos|Dareios 3. drager mod Issos
 Phoenicia, Egypt and Siwa|Phénicie, Égypte et Siwa|Fenicia, Egipto y Siwa|Fønikien, Egypten og Siwa
 To Gaugamela and Babylon|Vers Gaugamèles et Babylone|A Gaugamela y Babilonia|Til Gaugamela og Babylon
 Alexander: Iran and Central Asia|Alexandre : Iran et Asie centrale|Alejandro: Irán y Asia Central|Alexander: Iran og Centralasien
 To Persepolis|Vers Persépolis|A Persépolis|Til Persepolis
-Darius III flees east|Darius III fuit vers l’est|Darío III huye al este|Dareios III flygter østpå
+Darius III flees east|Darius III fuit vers l’est|Darío III huye al este|Dareios 3. flygter østpå
 Pursuit of Darius|Poursuite de Darius|Persecución de Darío|Forfølgelse af Dareios
 Through eastern Iran|À travers l’est de l’Iran|Por el este de Irán|Gennem det østlige Iran
 Bactria and Sogdia|Bactriane et Sogdiane|Bactriana y Sogdiana|Baktrien og Sogdiana
@@ -58,12 +58,12 @@ Seleucus to the Indus|Séleucos vers l’Indus|Seleuco al Indo|Seleukos til Indu
 Seleucus to Ipsus|Séleucos vers Ipsos|Seleuco a Ipsos|Seleukos til Ipsos
 Lysimachus to Ipsus|Lysimaque vers Ipsos|Lisímaco a Ipsos|Lysimachos til Ipsos
 Third Syrian War and the brothers’ war|Troisième guerre de Syrie et guerre des frères|Tercera guerra siria y guerra de los hermanos|Tredje syriske krig og brødrekrigen
-Ptolemy III to Babylon|Ptolémée III vers Babylone|Ptolomeo III a Babilonia|Ptolemaios III til Babylon
-Seleucus II to Ancyra|Séleucos II vers Ancyre|Seleuco II a Ancira|Seleukos II til Ankyra
+Ptolemy III to Babylon|Ptolémée III vers Babylone|Ptolomeo III a Babilonia|Ptolemaios 3. til Babylon
+Seleucus II to Ancyra|Séleucos II vers Ancyre|Seleuco II a Ancira|Seleukos 2. til Ankyra
 Molon, Raphia and Achaeus|Molon, Raphia et Achaios|Molón, Rafia y Aqueo|Molon, Rafia og Achaios
 Molon takes Babylonia|Molon prend la Babylonie|Molón toma Babilonia|Molon tager Babylonien
-Antiochus III against Molon|Antiochos III contre Molon|Antíoco III contra Molón|Antiochos III mod Molon
-Antiochus III to Raphia|Antiochos III vers Raphia|Antíoco III a Rafia|Antiochos III til Rafia
+Antiochus III against Molon|Antiochos III contre Molon|Antíoco III contra Molón|Antiochos 3. mod Molon
+Antiochus III to Raphia|Antiochos III vers Raphia|Antíoco III a Rafia|Antiochos 3. til Rafia
 Siege of Achaeus in Sardis|Siège d’Achaios à Sardes|Asedio de Aqueo en Sardes|Belejring af Achaios i Sardes
 Antiochus the Great|Antiochos le Grand|Antíoco el Grande|Antiochos den Store
 Campaign to Bactria and India|Campagne vers la Bactriane et l’Inde|Campaña a Bactriana e India|Felttog til Baktrien og Indien
@@ -71,15 +71,15 @@ Conquest of Coele Syria|Conquête de la Cœlé-Syrie|Conquista de Celesiria|Erob
 Along the coast to Thrace|Le long de la côte vers la Thrace|Por la costa a Tracia|Langs kysten til Thrakien
 Into Greece|En Grèce|A Grecia|Ind i Grækenland
 Romans to Magnesia|Les Romains vers Magnésie|Los romanos a Magnesia|Romerne til Magnesia
-Antiochus IV|Antiochos IV|Antíoco IV|Antiochos IV
-Antiochus IV in Egypt|Antiochos IV en Égypte|Antíoco IV en Egipto|Antiochos IV i Egypten
+Antiochus IV|Antiochos IV|Antíoco IV|Antiochos 4.
+Antiochus IV in Egypt|Antiochos IV en Égypte|Antíoco IV en Egipto|Antiochos 4. i Egypten
 Armenia, Media and Elymais|Arménie, Médie et Élymaïde|Armenia, Media y Elimaida|Armenien, Medien og Elymais
 The Maccabean revolt|La révolte des Maccabées|La revuelta de los macabeos|Makkabæeropstanden
 Gorgias to Emmaus|Gorgias vers Emmaüs|Gorgias a Emaús|Gorgias til Emmaus
 Lysias to Beth Zur|Lysias vers Beth-Zour|Lisias a Bet Sur|Lysias til Beth Zur
 Bacchides defeats Judas|Bacchidès bat Judas|Báquides vence a Judas|Bakchides slår Judas
 The empire shrinks to Syria|L’empire se réduit à la Syrie|El imperio se reduce a Siria|Riget svinder ind til Syrien
-Demetrius II is captured in Parthia|Démétrios II est capturé chez les Parthes|Demetrio II es capturado en Partia|Demetrios II fanges i Parthien
+Demetrius II is captured in Parthia|Démétrios II est capturé chez les Parthes|Demetrio II es capturado en Partia|Demetrios 2. fanges i Parthien
 Tigranes of Armenia takes Syria|Tigrane d’Arménie prend la Syrie|Tigranes de Armenia toma Siria|Tigranes af Armenien tager Syrien
 Parthia and Rome|Les Parthes et Rome|Partia y Roma|Parthien og Rom
 Crassus to Carrhae|Crassus vers Carrhes|Craso a Carras|Crassus til Carrhae
@@ -88,23 +88,23 @@ Mark Antony to Phraaspa|Marc Antoine vers Phraaspa|Marco Antonio a Fraaspa|Marcu
 Antony’s retreat|Retraite d’Antoine|Retirada de Antonio|Antonius’ tilbagetog
 Hindu Kush crossing|Passage de l’Hindou Kouch|Cruce del Hindu Kush|Over Hindukush
 Towards Thrace|Vers la Thrace|Hacia Tracia|Mod Thrakien
-Antiochus III|Antiochos III|Antíoco III|Antiochos III
-Antiochus IV east|Antiochos IV à l’est|Antíoco IV al este|Antiochos IV mod øst
+Antiochus III|Antiochos III|Antíoco III|Antiochos 3.
+Antiochus IV east|Antiochos IV à l’est|Antíoco IV al este|Antiochos 4. mod øst
 Towards India|Vers l’Inde|Hacia la India|Mod Indien
 Coele Syria|Cœlé-Syrie|Celesiria|Koilesyrien
 Eastern conquest|Conquête de l’est|Conquista del este|Erobring af østen
 Cyrus the Younger|Cyrus le Jeune|Ciro el Joven|Kyros den Yngre
-Darius III|Darius III|Darío III|Dareios III
+Darius III|Darius III|Darío III|Dareios 3.
 Darius|Darius|Darío|Dareios
-Demetrius II|Démétrios II|Demetrio II|Demetrios II
+Demetrius II|Démétrios II|Demetrio II|Demetrios 2.
 Greek fleet|Flotte grecque|Flota griega|Græsk flåde
 Last campaign|Dernière campagne|Última campaña|Sidste felttog
 Return to Babylon|Retour à Babylone|Regreso a Babilonia|Tilbage til Babylon
 Mark Antony|Marc Antoine|Marco Antonio|Marcus Antonius
 Phoenicia|Phénicie|Fenicia|Fønikien
-Ptolemy III|Ptolémée III|Ptolomeo III|Ptolemaios III
+Ptolemy III|Ptolémée III|Ptolomeo III|Ptolemaios 3.
 The Ten Thousand|Les Dix Mille|Los Diez Mil|De Ti Tusind
-Seleucus II|Séleucos II|Seleuco II|Seleukos II
+Seleucus II|Séleucos II|Seleuco II|Seleukos 2.
 Seleucus to Indus|Séleucos vers l’Indus|Seleuco al Indo|Seleukos til Indus
 Against Achaeus|Contre Achaïos|Contra Aqueo|Mod Achaios
 Alexander in Iran|Alexandre en Iran|Alejandro en Irán|Alexander i Iran

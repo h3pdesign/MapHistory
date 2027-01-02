@@ -13,7 +13,7 @@ Attack on Dai Viet|Attaque du Dai Viet|Ataque a Dai Viet|Angreb på Dai Viet
 Conquest of Vijaya|Conquête de Vijaya|Conquista de Vijaya|Erobring af Vijaya
 Cham fleet|Flotte cham|Flota cham|Chamflåden
 Up the Mekong to Angkor|En remontant le Mékong vers Angkor|Mekong arriba a Angkor|Op ad Mekong til Angkor
-Jayavarman VII takes Champa|Jayavarman VII prend le Champa|Jayavarman VII toma Champa|Jayavarman VII tager Champa
+Jayavarman VII takes Champa|Jayavarman VII prend le Champa|Jayavarman VII toma Champa|Jayavarman 7. tager Champa
 Royal roads of Angkor|Routes royales d’Angkor|Caminos reales de Angkor|Angkors kongeveje
 Royal road to Phimai|Route royale vers Phimai|Camino real a Phimai|Kongevej til Phimai
 about 225 km, with rest houses and hospitals|env. 225 km, avec gîtes et hôpitaux|unos 225 km, con posadas y hospitales|ca. 225 km, med hvilehuse og hospitaler
@@ -33,7 +33,7 @@ Mengrai moves south|Mengrai va vers le sud|Mengrai avanza al sur|Mengrai drager 
 Ayutthaya against Angkor 1350–1431|Ayutthaya contre Angkor 1350–1431|Ayutthaya contra Angkor 1350–1431|Ayutthaya mod Angkor 1350–1431
 Ayutthaya takes Angkor|Ayutthaya prend Angkor|Ayutthaya toma Angkor|Ayutthaya indtager Angkor
 The court moves south|La cour va vers le sud|La corte se traslada al sur|Hoffet flytter mod syd
-Boromaracha I against Sukhothai|Boromaracha Ier contre Sukhothaï|Boromaracha I contra Sukhothai|Boromaracha I mod Sukhothai
+Boromaracha I against Sukhothai|Boromaracha Ier contre Sukhothaï|Boromaracha I contra Sukhothai|Boromaracha 1. mod Sukhothai
 Ayutthaya and Lan Na 1441–75|Ayutthaya et le Lan Na 1441–75|Ayutthaya y Lan Na 1441–75|Ayutthaya og Lan Na 1441–75
 Tilokarat marches south|Tilokarat marche vers le sud|Tilokarat marcha al sur|Tilokarat marcherer mod syd
 Trailok defends the north|Trailok défend le nord|Trailok defiende el norte|Trailok forsvarer nord
@@ -49,7 +49,7 @@ Naresuan to Nong Sarai|Naresuan vers Nong Sarai|Naresuan a Nong Sarai|Naresuan t
 Naresuan takes Lovek|Naresuan prend Lovek|Naresuan toma Lovek|Naresuan indtager Lovek
 Naresuan at Pegu and Toungoo|Naresuan à Pegu et Taungû|Naresuan en Pegu y Toungoo|Naresuan ved Pegu og Toungoo
 Naresuan’s last campaign|Dernière campagne de Naresuan|Última campaña de Naresuan|Naresuans sidste felttog
-Siam and Louis XIV 1684–88|Le Siam et Louis XIV 1684–88|Siam y Luis XIV 1684–88|Siam og Ludvig XIV 1684–88
+Siam and Louis XIV 1684–88|Le Siam et Louis XIV 1684–88|Siam y Luis XIV 1684–88|Siam og Ludvig 14. 1684–88
 Chaumont’s embassy|Ambassade de Chaumont|Embajada de Chaumont|Chaumonts gesandtskab
 Kosa Pan sails to France|Kosa Pan part pour la France|Kosa Pan navega a Francia|Kosa Pan sejler til Frankrig
 Fall of Ayutthaya 1759–67|Chute d’Ayutthaya 1759–67|Caída de Ayutthaya 1759–67|Ayutthayas fald 1759–67
@@ -80,7 +80,7 @@ Fall of the Khmer Rouge 1978–79|Chute des Khmers rouges 1978–79|Caída de lo
 Vietnamese army takes Phnom Penh|L’armée vietnamienne prend Phnom Penh|El ejército vietnamita toma Nom Pen|Vietnams hær indtager Phnom Penh
 Vietnamese advance from the north-east|Avance vietnamienne depuis le nord-est|Avance vietnamita desde el noreste|Vietnamesisk fremrykning fra nordøst
 Vietnamese advance to the west|Avance vietnamienne vers l’ouest|Avance vietnamita al oeste|Vietnamesisk fremrykning mod vest
-Boromaracha I|Boromaracha Ier|Boromaracha I|Boromaracha I
+Boromaracha I|Boromaracha Ier|Boromaracha I|Boromaracha 1.
 Bangkok – Burma|Bangkok – Birmanie|Bangkok – Birmania|Bangkok – Burma
 Prince of Bassein|Prince de Bassein|Príncipe de Bassein|Prinsen af Bassein
 Royal road|Route royale|Camino real|Kongevej

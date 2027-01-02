@@ -11,31 +11,31 @@ Aulus Plautius and Claudius|Aulus Plautius et Claude|Aulo Plaucio y Claudio|Aulu
 Legion II under Vespasian|Légion II sous Vespasien|Legión II con Vespasiano|2. legion under Vespasian
 Boudica|Boudicca|Boudica|Boudica
 Conquest of Wales 1277–83|Conquête du pays de Galles 1277–83|Conquista de Gales 1277–83|Erobring af Wales 1277–83
-Edward I|Édouard Ier|Eduardo I|Edvard I
+Edward I|Édouard Ier|Eduardo I|Edward 1.
 Wars of Scottish Independence 1296–1314|Guerres d’indépendance de l’Écosse 1296–1314|Guerras de independencia de Escocia 1296–1314|Skotlands uafhængighedskrige 1296–1314
 William Wallace and Andrew Murray|William Wallace et Andrew Murray|William Wallace y Andrew Murray|William Wallace og Andrew Murray
 Robert Bruce|Robert Bruce|Roberto Bruce|Robert Bruce
-Edward II|Édouard II|Eduardo II|Edvard II
+Edward II|Édouard II|Eduardo II|Edward 2.
 Edward Bruce in Ireland 1315–18|Édouard Bruce en Irlande 1315–18|Eduardo Bruce en Irlanda 1315–18|Edward Bruce i Irland 1315–18
 Edward Bruce|Édouard Bruce|Eduardo Bruce|Edward Bruce
-Henry IV|Henri IV|Enrique IV|Henrik IV
+Henry IV|Henri IV|Enrique IV|Henrik 4.
 St Albans and Towton 1461|St Albans et Towton 1461|St Albans y Towton 1461|St Albans og Towton 1461
 Queen Margaret|La reine Marguerite|La reina Margarita|Dronning Margaret
 Queen Margaret withdraws|La reine Marguerite se retire|La reina Margarita se retira|Dronning Margaret trækker sig tilbage
 Jasper Tudor and Wiltshire|Jasper Tudor et Wiltshire|Jasper Tudor y Wiltshire|Jasper Tudor og Wiltshire
-Edward IV|Édouard IV|Eduardo IV|Edvard IV
+Edward IV|Édouard IV|Eduardo IV|Edward 4.
 Earl of Warwick|Comte de Warwick|Conde de Warwick|Jarlen af Warwick
-Henry VI flees to Scotland|Henri VI fuit en Écosse|Enrique VI huye a Escocia|Henrik VI flygter til Skotland
+Henry VI flees to Scotland|Henri VI fuit en Écosse|Enrique VI huye a Escocia|Henrik 6. flygter til Skotland
 Barnet and Tewkesbury 1471|Barnet et Tewkesbury 1471|Barnet y Tewkesbury 1471|Barnet og Tewkesbury 1471
-Edward IV returns|Retour d’Édouard IV|Vuelve Eduardo IV|Edvard IV vender tilbage
-Edward IV to Barnet|Édouard IV vers Barnet|Eduardo IV a Barnet|Edvard IV til Barnet
-Edward IV to Tewkesbury|Édouard IV vers Tewkesbury|Eduardo IV a Tewkesbury|Edvard IV til Tewkesbury
+Edward IV returns|Retour d’Édouard IV|Vuelve Eduardo IV|Edward 4. vender tilbage
+Edward IV to Barnet|Édouard IV vers Barnet|Eduardo IV a Barnet|Edward 4. til Barnet
+Edward IV to Tewkesbury|Édouard IV vers Tewkesbury|Eduardo IV a Tewkesbury|Edward 4. til Tewkesbury
 Bastard of Fauconberg|Bâtard de Fauconberg|Bastardo de Fauconberg|Bastarden af Fauconberg
 Jasper and Henry Tudor flee|Fuite de Jasper et Henri Tudor|Huyen Jasper y Enrique Tudor|Jasper og Henrik Tudor flygter
 Henry Tudor|Henri Tudor|Enrique Tudor|Henrik Tudor
-Richard III|Richard III|Ricardo III|Richard III
+Richard III|Richard III|Ricardo III|Richard 3.
 Duke of Norfolk|Duc de Norfolk|Duque de Norfolk|Hertugen af Norfolk
-James IV|Jacques IV|Jacobo IV|Jakob IV
+James IV|Jacques IV|Jacobo IV|Jakob 4.
 Earl of Surrey|Comte de Surrey|Conde de Surrey|Jarlen af Surrey
 Spanish Armada 1588|Invincible Armada 1588|Armada española 1588|Den spanske armada 1588
 Way home round Scotland|Retour par le nord de l’Écosse|Regreso rodeando Escocia|Hjemvejen nord om Skotland
@@ -43,7 +43,7 @@ Howard and Drake|Howard et Drake|Howard y Drake|Howard og Drake
 1588 Armada day by day|1588 L’Armada jour par jour|1588 La Armada día a día|1588 Armadaen dag for dag
 Three of the Levant squadron|Trois de l’escadre du Levant|Tres de la escuadra de Levante|Tre af Levanteskadren
 Seymour and Winter|Seymour et Winter|Seymour y Winter|Seymour og Winter
-Charles I|Charles Ier|Carlos I|Karl I
+Charles I|Charles Ier|Carlos I|Karl 1.
 March on London|Marche sur Londres|Marcha sobre Londres|March mod London
 Return to Oxford|Retour à Oxford|Regreso a Oxford|Tilbage til Oxford
 Earl of Essex|Comte d’Essex|Conde de Essex|Jarlen af Essex
@@ -57,7 +57,7 @@ Alasdair MacColla from Ireland|Alasdair MacColla depuis l’Irlande|Alasdair Mac
 Marquis of Montrose|Marquis de Montrose|Marqués de Montrose|Markien af Montrose
 March to the border|Marche vers la frontière|Marcha a la frontera|March mod grænsen
 Naseby and Langport 1645|Naseby et Langport 1645|Naseby y Langport 1645|Naseby og Langport 1645
-Charles I and Rupert|Charles Ier et Rupert|Carlos I y Ruperto|Karl I og Rupert
+Charles I and Rupert|Charles Ier et Rupert|Carlos I y Ruperto|Karl 1. og Rupert
 Flight into Wales|Fuite au pays de Galles|Huida a Gales|Flugt til Wales
 Fairfax and the New Model Army|Fairfax et la New Model Army|Fairfax y el Nuevo Ejército Modelo|Fairfax og New Model Army
 Fairfax in the west|Fairfax dans l’ouest|Fairfax en el oeste|Fairfax i vest
@@ -76,10 +76,10 @@ Coote to Galway|Coote vers Galway|Coote a Galway|Coote til Galway
 Dunbar and Worcester 1650–51|Dunbar et Worcester 1650–51|Dunbar y Worcester 1650–51|Dunbar og Worcester 1650–51
 Last campaign of Montrose|Dernière campagne de Montrose|Última campaña de Montrose|Montroses sidste felttog
 Cromwell to Worcester|Cromwell vers Worcester|Cromwell a Worcester|Cromwell til Worcester
-Charles II and the Scots|Charles II et les Écossais|Carlos II y los escoceses|Karl II og skotterne
-Escape of Charles II|Fuite de Charles II|Huida de Carlos II|Karl II’s flugt
+Charles II and the Scots|Charles II et les Écossais|Carlos II y los escoceses|Karl 2. og skotterne
+Escape of Charles II|Fuite de Charles II|Huida de Carlos II|Karl 2.s flugt
 Crossing to France|Traversée vers la France|Travesía a Francia|Overfart til Frankrig
-William III and James II 1688–91|Guillaume III et Jacques II 1688–91|Guillermo III y Jacobo II 1688–91|Vilhelm III og Jakob II 1688–91
+William III and James II 1688–91|Guillaume III et Jacques II 1688–91|Guillermo III y Jacobo II 1688–91|Vilhelm 3. og Jakob 2. 1688–91
 William of Orange|Guillaume d’Orange|Guillermo de Orange|Vilhelm af Oranien
 Viscount Dundee|Vicomte de Dundee|Vizconde de Dundee|Viscount Dundee
 Jacobite rising 1715–16|Soulèvement jacobite 1715–16|Levantamiento jacobita 1715–16|Jakobitopstand 1715–16
@@ -91,7 +91,7 @@ Flight of Charles Edward Stuart|Fuite de Charles Édouard Stuart|Huida de Carlos
 Ireland 1798|Irlande 1798|Irlanda 1798|Irland 1798
 French landing under Humbert|Débarquement français sous Humbert|Desembarco francés con Humbert|Fransk landgang under Humbert
 United Irishmen of Wexford|Irlandais unis de Wexford|Irlandeses Unidos de Wexford|De Forenede Irere fra Wexford
-Charles II|Charles II|Carlos II|Karl II
+Charles II|Charles II|Carlos II|Karl 2.
 Escape of Charles|Fuite de Charles|Huida de Carlos|Karls flugt
 French landing|Débarquement français|Desembarco francés|Fransk landgang
 Legion II|Légion II|Legión II|2. legion

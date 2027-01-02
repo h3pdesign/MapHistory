@@ -7,7 +7,7 @@ Lisyansky to Sitka|Lissianski vers Sitka|Lisianski a Sitka|Lisjanskij til Sitka
 Ivan Kuskov to Fort Ross|Ivan Kouskov vers Fort Ross|Iván Kuskov a Fort Ross|Ivan Kuskov til Fort Ross
 1849 Hungary|1849 Hongrie|1849 Hungría|1849 Ungarn
 1722–23 Caspian coast|1722–23 Côte de la Caspienne|1722–23 Costa del Caspio|1722–23 Det Kaspiske Havs kyst
-Peter I down the Volga|Pierre Ier descend la Volga|Pedro I Volga abajo|Peter I ned ad Volga
+Peter I down the Volga|Pierre Ier descend la Volga|Pedro I Volga abajo|Peter 1. ned ad Volga
 Landing at Agrakhan|Débarquement à Agrakhan|Desembarco en Agraján|Landgang ved Agrakhan
 March on Derbent|Marche sur Derbent|Marcha sobre Derbent|March mod Derbent
 To Baku|Vers Bakou|A Bakú|Til Baku
@@ -38,17 +38,17 @@ Davout and Poniatowski|Davout et Poniatowski|Davout y Poniatowski|Davout og Poni
 King Jérôme|Roi Jérôme|Rey Jerónimo|Kong Jérôme
 Macdonald and the Prussians|Macdonald et les Prussiens|Macdonald y los prusianos|Macdonald og preusserne
 Chichagov|Tchitchagov|Chichágov|Tjitjagov
-Charles XII|Charles XII|Carlos XII|Karl XII
+Charles XII|Charles XII|Carlos XII|Karl 12.
 Riga and Narva 1700|Riga et Narva 1700|Riga y Narva 1700|Riga og Narva 1700
 Saxon army|Armée saxonne|Ejército sajón|Sachsisk hær
-Peter I and de Croÿ|Pierre Ier et de Croÿ|Pedro I y de Croÿ|Peter I og de Croÿ
+Peter I and de Croÿ|Pierre Ier et de Croÿ|Pedro I y de Croÿ|Peter 1. og de Croÿ
 Ingria and Livonia 1701–04|Ingrie et Livonie 1701–04|Ingria y Livonia 1701–04|Ingermanland og Livland 1701–04
 Sheremetev|Cheremetiev|Sheremétev|Sjeremetev
-Peter I and Sheremetev|Pierre Ier et Cheremetiev|Pedro I y Sheremétev|Peter I og Sjeremetev
-Peter I|Pierre Ier|Pedro I|Peter I
+Peter I and Sheremetev|Pierre Ier et Cheremetiev|Pedro I y Sheremétev|Peter 1. og Sjeremetev
+Peter I|Pierre Ier|Pedro I|Peter 1.
 Menshikov|Menchikov|Ménshikov|Mensjikov
 Zaporozhian Cossacks|Cosaques zaporogues|Cosacos de Zaporiyia|Zaporogkosakker
-Charles XII and Mazepa|Charles XII et Mazepa|Carlos XII y Mazepa|Karl XII og Mazepa
+Charles XII and Mazepa|Charles XII et Mazepa|Carlos XII y Mazepa|Karl 12. og Mazepa
 Baltic fortresses 1709–10|Forteresses de la Baltique 1709–10|Fortalezas del Báltico 1709–10|Østersøens fæstninger 1709–10
 Apraksin|Apraxine|Apraksin|Apraksin
 Siege corps|Corps de siège|Cuerpo de asedio|Belejringskorps
@@ -56,7 +56,7 @@ Pruth 1711|Prut 1711|Prut 1711|Prut 1711
 Ottoman army|Armée ottomane|Ejército otomano|Osmannisk hær
 Finland 1713–14|Finlande 1713–14|Finlandia 1713–14|Finland 1713–14
 Apraksin’s galleys|Galères d’Apraxine|Galeras de Apraksin|Apraksins galejer
-Apraksin and Peter I|Apraxine et Pierre Ier|Apraksin y Pedro I|Apraksin og Peter I
+Apraksin and Peter I|Apraxine et Pierre Ier|Apraksin y Pedro I|Apraksin og Peter 1.
 Golitsyn|Golitsyne|Golitsyn|Golitsyn
 Galley fleet|Flotte de galères|Flota de galeras|Galejflåde
 Raids on Sweden 1719–21|Raids sur la Suède 1719–21|Incursiones en Suecia 1719–21|Togter mod Sverige 1719–21
@@ -69,10 +69,10 @@ France, Britain and allies|France, Grande-Bretagne et alliés|Francia, Gran Bret
 Campaigns and the way east|Campagnes et route de l’Est|Campañas y el camino al este|Felttog og vejen mod øst
 1471–80 Novgorod and the Ugra|1471–80 Novgorod et l’Ougra|1471–80 Nóvgorod y el Ugrá|1471–80 Novgorod og Ugra
 Daniil Kholmsky|Daniil Kholmski|Daniil Jolmski|Daniil Kholmskij
-Ivan III|Ivan III|Iván III|Ivan III
+Ivan III|Ivan III|Iván III|Ivan 3.
 Khan Akhmat|Khan Akhmat|Kan Ajmat|Akhmat Khan
 1552–56 Kazan and Astrakhan|1552–56 Kazan et Astrakhan|1552–56 Kazán y Astracán|1552–56 Kazan og Astrakhan
-Ivan IV|Ivan IV|Iván IV|Ivan IV
+Ivan IV|Ivan IV|Iván IV|Ivan 4.
 Guns and supplies on the Volga|Canons et vivres sur la Volga|Cañones y víveres por el Volga|Kanoner og forsyninger på Volga
 Down the Volga to Astrakhan|En descendant la Volga vers Astrakhan|Volga abajo a Astracán|Ned ad Volga til Astrakhan
 1558–83 Livonian War|1558–83 Guerre de Livonie|1558–83 Guerra de Livonia|1558–83 Den Livlandske Krig
@@ -94,7 +94,7 @@ Fyodor Golovin to Nerchinsk|Fiodor Golovine vers Nertchinsk|Fiódor Golovín a N
 The first False Dmitry|Le premier faux Dimitri|El primer falso Dimitri|Den første falske Dmitrij
 Ivan Bolotnikov|Ivan Bolotnikov|Iván Bolótnikov|Ivan Bolotnikov
 Skopin-Shuisky and the Swedes|Skopine-Chouïski et les Suédois|Skopin-Shuiski y los suecos|Skopin-Sjujskij og svenskerne
-Sigismund III|Sigismond III|Segismundo III|Sigismund III
+Sigismund III|Sigismond III|Segismundo III|Sigismund 3.
 Minin and Pozharsky|Minine et Pojarski|Minin y Pozharski|Minin og Pozjarskij
 Prince Władysław|Prince Ladislas|Príncipe Ladislao|Prins Władysław
 1632–67 Smolensk and Ukraine|1632–67 Smolensk et Ukraine|1632–67 Smolensk y Ucrania|1632–67 Smolensk og Ukraine
@@ -110,7 +110,7 @@ Flight to the Don|Fuite vers le Don|Huida al Don|Flugt til Don
 Razin taken to Moscow|Razine emmené à Moscou|Razin llevado a Moscú|Razin føres til Moskva
 1687–98 Azov and the Grand Embassy|1687–98 Azov et la Grande Ambassade|1687–98 Azov y la Gran Embajada|1687–98 Azov og Det Store Gesandtskab
 Vasily Golitsyn|Vassili Golitsyne|Vasili Golitsyn|Vasilij Golitsyn
-Peter I to Azov|Pierre Ier vers Azov|Pedro I a Azov|Peter I til Azov
+Peter I to Azov|Pierre Ier vers Azov|Pedro I a Azov|Peter 1. til Azov
 The Grand Embassy|La Grande Ambassade|La Gran Embajada|Det Store Gesandtskab
 1725–43 Bering and the northern coasts|1725–43 Béring et les côtes du nord|1725–43 Bering y las costas del norte|1725–43 Bering og de nordlige kyster
 First Kamchatka Expedition|Première expédition du Kamtchatka|Primera expedición a Kamchatka|Første Kamtjatkaekspedition
@@ -136,7 +136,7 @@ Through the Urals to Kazan|Par l’Oural vers Kazan|Por los Urales a Kazán|Genn
 Down the Volga|En descendant la Volga|Volga abajo|Ned ad Volga
 Pugachev taken to Moscow|Pougatchev emmené à Moscou|Pugachov llevado a Moscú|Pugatjov føres til Moskva
 1787–92 Ochakov and Izmail|1787–92 Otchakov et Izmaïl|1787–92 Ochákov e Izmail|1787–92 Otjakov og Izmajil
-Catherine II to the Crimea|Catherine II vers la Crimée|Catalina II a Crimea|Katarina II til Krim
+Catherine II to the Crimea|Catherine II vers la Crimée|Catalina II a Crimea|Katarina 2. til Krim
 Potemkin|Potemkine|Potemkin|Potemkin
 Suvorov|Souvorov|Suvórov|Suvorov
 Ushakov|Ouchakov|Ushakov|Usjakov
@@ -203,7 +203,7 @@ Allied fleet|Flotte alliée|Flota aliada|Allieret flåde
 Suez attack|Attaque de Suez|Ataque a Suez|Suezangrebet
 Baltic fleet|Flotte de la Baltique|Flota del Báltico|Østersøflåden
 Bering|Béring|Bering|Bering
-Catherine II|Catherine II|Catalina II|Katarina II
+Catherine II|Catherine II|Catalina II|Katarina 2.
 Caucasus front|Front du Caucase|Frente del Cáucaso|Kaukasusfronten
 Dolgorukov|Dolgoroukov|Dolgorúkov|Dolgorukov
 Circassians expelled|Circassiens expulsés|Circasianos expulsados|Tjerkesserne fordrives

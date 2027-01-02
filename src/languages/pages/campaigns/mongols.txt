@@ -64,7 +64,7 @@ Northern army|Armée du nord|Ejército del norte|Nordlig hær
 Southern army|Armée du sud|Ejército del sur|Sydlig hær
 Winter across the Danube|Hiver au-delà du Danube|Invierno al otro lado del Danubio|Vinter hinsides Donau
 Return through Bulgaria|Retour par la Bulgarie|Regreso por Bulgaria|Hjem gennem Bulgarien
-Flight of Béla IV|Fuite de Béla IV|Huida de Bela IV|Béla IV’s flugt
+Flight of Béla IV|Fuite de Béla IV|Huida de Bela IV|Béla 4.s flugt
 Baiju|Baïdju|Baiju|Baiju
 Dali and Sichuan 1253–59|Dali et Sichuan 1253–59|Dali y Sichuan 1253–59|Dali og Sichuan 1253–59
 Khubilai to Dali|Khubilaï vers Dali|Kublai a Dali|Kublai til Dali
