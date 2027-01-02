@@ -4,7 +4,7 @@ import {musicButton} from './musicSwitch.js'
 import {leaving} from './trail.js'
 import {closeButton} from './closeDetail.js'
 import {fullScreenButton,leaveFullScreen} from './fullScreen.js'
-import {exhibit,hall,hallPlan,museumNav} from './museum.js'
+import {exhibit,hall,hallPlan,keyFacts,museumNav,unfold} from './museum.js'
 import {button,make,of,plain,t} from './biology/parts.js'
 import {byId,halls,homes,subjects} from './everyday/homes.js'
 import {sources} from './everyday/sources.js'
@@ -80,12 +80,12 @@ export function createEverydayMuseum(leave){
     const step=(to,icon)=>to&&Object.assign(button('icon',()=>visit(to.id),createElement(icon)),{title:of(to.name),ariaLabel:of(to.name)})
     const told=make('div','edTold',
       make('div','edWays',button('edHome',front,make('i','',String(room.number)),of(room.title)),make('span','spacer'),step(homes[at-1],ArrowLeft),step(homes[at+1],ArrowRight)),
-      make('h2','',of(h.name)),make('p','edWhen',of(h.when),' · ',of(h.where),make('br'),of(h.who)),make('p','edIntro',of(h.intro)),
-      ...subjects.map(([id,title])=>make('section','edSubject',make('h3','',createElement(icons[id]),of(title)),make('p','',of(h[id])),
+      make('h2','',of(h.name)),keyFacts([t('When','Wann'),of(h.when)],[t('Where','Wo'),of(h.where)],[t('Who','Wer'),of(h.who)]),make('p','edIntro',of(h.intro)),
+      ...subjects.map(([id,title])=>unfold(make('span','edSubject',createElement(icons[id]),of(title)),make('p','',of(h[id])),
         button('edInline',()=>compare(id),t('Compare with the other homes','Mit den anderen Häusern vergleichen')))),
       make('p','edMade',createElement(Hammer),make('span','',make('b','',t('The model. ','Das Modell. ')),of(h.made),' ',t('The people in it are imagined.','Die Menschen darin sind erfunden.'))),
       make('div','edLinks',...h.links.map(([href,name])=>Object.assign(make('a','edLink',createElement(MapPin),of(name)),{href}))),
-      make('p','edSource',t('Sources: ','Quellen: '),...cited(h.from)))
+      unfold(t('Sources','Quellen'),make('p','edSource',...cited(h.from))))
     const page=make('article','edPage',make('div','edShow',host,hint),told)
     page.style.setProperty('--wall',room.wall)
     return page

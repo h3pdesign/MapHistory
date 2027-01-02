@@ -4,9 +4,7 @@ requests|demandes|peticiones|ønsker
 I want this too|Je le veux aussi|Yo también lo quiero|Det vil jeg også have
 optional|facultatif|opcional|valgfrit
 What is it?|Qu’est-ce que c’est ?|¿Qué es?|Hvad er det?
-Where|Où|Dónde|Hvor
 Country, town or sea|Pays, ville ou mer|País, ciudad o mar|Land, by eller hav
-When|Quand|Cuándo|Hvornår
 Year or period|Année ou période|Año o periodo|År eller periode
 What should it show?|Que doit-on voir ?|¿Qué debería mostrar?|Hvad skal det vise?
 A certain year, a version, a detail, or why it matters|Une année, une version, un détail, ou pourquoi c’est important|Un año concreto, una versión, un detalle o por qué importa|Et bestemt år, en udgave, en detalje, eller hvorfor det er vigtigt

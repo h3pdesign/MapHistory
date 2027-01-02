@@ -1,4 +1,4 @@
-import {createElement,ArrowLeft,ArrowUpRight,Box,ChevronLeft,ChevronRight,Landmark,MapPin,Paintbrush,Pause,Play,X,ZoomIn,ZoomOut} from 'lucide'
+import {createElement,ArrowLeft,ArrowUpRight,Box,ChevronLeft,ChevronRight,MapPin,Paintbrush,Pause,Play,X,ZoomIn,ZoomOut} from 'lucide'
 import {language,onLanguage,languageButton} from './i18n.js'
 import {musicButton} from './musicSwitch.js'
 import {music,setMusic} from './music.js'
@@ -11,7 +11,7 @@ import {ateliers} from './ateliers/index.js'
 import {depths} from './depths/index.js'
 import {paintersAtWork} from './paintersAtWork.js'
 import {personPage} from './personPage.js'
-import {display,exhibit,hall,hallPlan,museumNav,pale,showSize} from './museum.js'
+import {display,exhibit,hall,hallPlan,keyFacts,museumNav,pale,showSize,unfold} from './museum.js'
 import {pictureZoom} from './pictureZoom.js'
 import {trueSize} from './trueSize.js'
 import {artModels,modelView} from './artModels.js'
@@ -290,11 +290,11 @@ export function createArt(leave){
     if(frame)frame.setAttribute('aria-label',t('Large view','Große Ansicht'))
     const others=x.person.works.filter(w=>w!==x)
     return [frame?make('figure','',display([frame],true),watch(x,'primary watch'),stepInto(x,'primary watch'),credit(x)):inTheRound(x),make('div','artText',
-      make('p','kicker',[yearText(x),measures(x)].filter(Boolean).join(' · ')),make('h2','',nameOf(x)),
+      make('h2','',nameOf(x)),
       x.known&&button('byLine',()=>show(x.person),facePath(x.person)&&image(facePath(x.person)+'-s'),make('span','',make('strong','',nameOf(x.person)),make('small','',dates(x.person)))),
+      keyFacts([t('When','Wann'),yearText(x)],[t('Size','Größe'),measures(x)],[t('Today','Heute'),museum&&t(...museum.n)+', '+t(...museum.c)]),
       make('p','',t(...x.t)),
-      museum&&make('div','museum',icon(Landmark),make('div','',make('small','',t('Today','Heute')),make('strong','',t(...museum.n)),make('span','',t(...museum.c)))),
-      make('div','artLinks',toMap(x),museum&&(x.url||museum.url)&&outward(x.url?t('Page of the museum','Seite des Museums'):t('Museum website','Website des Museums'),x.url||museum.url),google(x)),beside(x)),
+      make('div','artLinks',toMap(x),museum&&(x.url||museum.url)&&outward(x.url?t('Page of the museum','Seite des Museums'):t('Museum website','Website des Museums'),x.url||museum.url),google(x)),unfold(t('How large it is','Wie groß es ist'),beside(x))),
       strip(x.known?t('More by ','Mehr von ')+nameOf(x.person):t('More from this time','Mehr aus dieser Zeit'),others.slice(0,x.known?9:6)),
       strip(t(`Also in hall ${x.hall.number}, `,`Auch in Saal ${x.hall.number}, `)+t(...x.hall.n),x.hall.w.filter(w=>w!==x&&w.by!==x.by).slice(0,9))]
   }
