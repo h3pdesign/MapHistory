@@ -1,0 +1,38 @@
+name: Publish app parts
+# Started by hand for the commit of a new app build, before Xcode packs it (docs/apps.md). Parts that are there already
+# are kept, and nothing is ever replaced or deleted: released versions of the apps still load theirs.
+on:
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: app-parts
+  cancel-in-progress: false
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    env:
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-node@v6
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci
+      - run: npm run build
+      - run: node scripts/app-parts.mjs pack dist "$RUNNER_TEMP/parts"
+      - name: Upload what is new
+        run: |
+          set -eu
+          cd "$RUNNER_TEMP/parts"
+          gh release view app-parts -R "$GITHUB_REPOSITORY" > /dev/null 2>&1 || gh release create app-parts -R "$GITHUB_REPOSITORY" --prerelease \
+            --title "Parts of the apps" --notes "Pictures, landscapes, plans and music that the Orbiseum apps download when they are wanted. Made by the workflow Publish app parts. Do not delete anything here: released versions of the apps need their files."
+          gh release view app-parts -R "$GITHUB_REPOSITORY" --json assets --jq '.assets[].name' > ../there
+          for list in *.json; do
+            name="${list%.json}"
+            if grep -qxF "$list" ../there; then echo "$name is there"; continue; fi
+            # The list comes last. Without it a part does not count as published, and a broken upload can be replaced.
+            gh release upload app-parts "$name.part" -R "$GITHUB_REPOSITORY" --clobber
+            gh release upload app-parts "$list" -R "$GITHUB_REPOSITORY"
+          done
