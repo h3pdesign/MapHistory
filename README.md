@@ -118,6 +118,7 @@ Orbiseum is an interactive atlas and a set of museums for the browser and Apple 
 | [German history](https://orbiseum.com/#germany) | 24 halls from the Nebra sky disc to unity, with the borders of each age, the dictatorship and the Holocaust, and both German states |
 | [World Wars](https://orbiseum.com/#worldwars) | 22 halls with photographs, maps, the bombing war, the Holocaust, resistance and the dead |
 | [Slave trade](https://orbiseum.com/#slavetrade) | The trades over the Atlantic and to the Islamic world in charts, on the globe and in the words of the enslaved |
+| [Spaceflight](https://orbiseum.com/#spaceflight) | Nine halls from Tsiolkovsky to Starship with 35 models in 3D, a [rocket to build](https://orbiseum.com/#spaceflight?try=rocket) and a [docking to steer](https://orbiseum.com/#spaceflight?try=dock) |
 | [Everyday life](https://orbiseum.com/#everyday) | Twelve homes cut open in 3D, from Çatalhöyük to a flat of 1960, with what people ate, wore, earned and built, and a chart of what a day’s work bought |
 | [Enlightenment](https://orbiseum.com/#aufklaerung) | Eleven halls, 48 journeys to travel along, Schiller’s room with a paper theatre, a room on the French Revolution with Georg Forster, and the circle of Weimar and Jena |
 | [Writers](https://orbiseum.com/#writers) | 68 writers with portraits and books in ten halls, and a room for Theodor Fontane |
