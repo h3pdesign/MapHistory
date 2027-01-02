@@ -4,13 +4,14 @@ import SwiftUI
 extension MuseumData {
     /// The borders at the time of a hall.
     struct Border:Decodable,Sendable {let year,title:[String];let hall:Int;let picture:String;let go:[String]}
-    /// A step on the way from the bench of a mastaba to the pyramid. The numbers stand at shares of the picture.
+    /// A step on the way from the bench of a mastaba to the pyramid, or a story on its map. The numbers stand at shares of the picture. note is the small print below.
     struct Tomb:Decodable,Sendable {
         struct Part:Decodable,Sendable {let at:[Double];let text:[String]}
         let year,title,size,text:[String]
         let picture:String
         let parts:[Part]
         let link:Link?
+        let note:[String]?
     }
     /// The guide to reading an inscription, with the words of its stone that a step speaks of.
     struct Lessons:Decodable,Sendable {
@@ -55,7 +56,7 @@ struct BordersWing: View {
     }
 }
 
-/// From the bench of a mastaba to the Great Pyramid, all tombs cut open. The numbers in the picture are told beside it.
+/// From the bench of a mastaba to the Great Pyramid, all tombs cut open, and the stories of the museum of myths on their maps. The numbers in the picture are told beside it.
 struct TombsWing: View {
     let steps:[MuseumData.Tomb]
     let tr:Lang
@@ -97,7 +98,7 @@ struct TombsWing: View {
                             }
                         }
                     }.padding(.horizontal,-16)
-                    Reading {Text(tr("Outlines after measurements, all at one scale. The cut runs through the middle; passages and rooms are simplified, colours and joints are drawn freely.","Umrisse nach Messungen, alle im selben Maßstab. Der Schnitt geht durch die Mitte; Gänge und Räume sind vereinfacht, Farben und Fugen frei gezeichnet.")).font(.system(size:19)).foregroundStyle(Color.quiet)}.padding(.horizontal,-16)
+                    Reading {Text(own.note.map { tr($0) } ?? tr("Outlines after measurements, all at one scale. The cut runs through the middle; passages and rooms are simplified, colours and joints are drawn freely.","Umrisse nach Messungen, alle im selben Maßstab. Der Schnitt geht durch die Mitte; Gänge und Räume sind vereinfacht, Farben und Fugen frei gezeichnet.")).font(.system(size:19)).foregroundStyle(Color.quiet)}.padding(.horizontal,-16)
                 }.padding(.horizontal,16).padding(.bottom,50).frame(maxWidth:.infinity,alignment:.leading)
             }.focusSection().id(at)
         }.padding(.leading,90).padding(.trailing,60)

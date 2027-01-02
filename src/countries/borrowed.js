@@ -14,6 +14,8 @@ export function framed(src,w,h){
   return el
 }
 const model=['Model in 3D','Modell in 3D']
+// The names of the inventions that hang in these museums, without the large list of events.
+export const inventionNames={'1450 Gutenberg’s printing workshop':['Gutenberg’s press','Gutenbergs Presse'],'1868 Sholes typewriter':['Typewriter of Christopher Sholes','Schreibmaschine von Christopher Sholes'],'1590 Compound microscope':['A microscope with two lenses','Ein Mikroskop mit zwei Linsen'],'1895 Röntgen discovers X-rays':['Röntgen’s apparatus','Röntgens Apparat']}
 const find=(list,id,kind)=>{const own=list.find(one=>one.id===id);if(!own)throw Error(`No ${kind} ${id}`);return own}
 export const kinds={
   // A picture of the museum of the World Wars, and one of the Napoleon museum.
@@ -58,6 +60,29 @@ export const kinds={
   async historian(){
     const [{historians:shapes},{people}]=await Promise.all([(await fetch('./lineages/cut/museum.json')).json(),(await fetch('./historians/map.json')).json()])
     return id=>{const p=people.find(([key])=>key===id),[,w,h]=shapes[id];return {name:[p[4],p[5]],lines:()=>[of(p[11].dates)],go:'#rulers?wing=historians&person='+id,thing:()=>image(`./lineages/cut/historians/${id}.webp`,w,h)}}
+  },
+  // An exhibit of another museum of this kind, written country:egypt/isis.
+  async country(){
+    const {countries}=await import('./index.js'),{frame,yearOf}=await import('./page.js'),all=Object.fromEntries(await Promise.all(['egypt','denmark'].map(async id=>[id,(await countries[id].load()).default])))
+    return id=>{const [museum,piece]=id.split('/'),p=find(all[museum].works,piece,'exhibit');return {name:p.name,lines:()=>[yearOf(p.year)],go:`#${museum}?piece=${piece}`,thing:()=>frame(all[museum],piece)}}
+  },
+  // A model of the museum of inventions, by year and title of its event.
+  async invention(){
+    const {exhibits}=await import('../exhibits.js')
+    return id=>{const own=exhibits[id],name=inventionNames[id];if(!own||!name)throw Error('No invention '+id);return {name,lines:()=>[id.split(' ')[0],of(model)],go:'#history?inventions='+encodeURIComponent(id),thing:()=>image(own.picture,528,352)}}
+  },
+  async train(){
+    const {trainModels}=await import('../trains/data.js')
+    return id=>{const own=find(trainModels,'rail-'+id,'train');return {name:own.n,lines:()=>[of(model)],go:'#ships?ship=rail-'+id,thing:()=>image(own.picture,432,288)}}
+  },
+  // A home of the museum of everyday life, and a place to walk through.
+  async home(){
+    const {byId}=await import('../everyday/homes.js')
+    return id=>{const h=byId.get(id);return {name:h.name,lines:()=>[of(h.when),t('Cut open in 3D','Aufgeschnitten in 3D')],go:'#everyday?home='+id,thing:()=>image(`./everyday/${id}.webp`,840,615)}}
+  },
+  async walk(){
+    const {walks}=await import('../walks/index.js')
+    return id=>{const w=find(walks,id,'walk');return {name:w.name,lines:()=>[of(w.when),t('Walk through it in 3D','Rundgang in 3D')],go:'#walks?place='+id,thing:()=>framed(`./walks/${id}.webp`,960,600)}}
   },
   // The ground plan of an ancient place in the museum of sites.
   async site(){

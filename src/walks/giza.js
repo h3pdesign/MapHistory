@@ -62,6 +62,26 @@ export function build({solid,folk}){
   // Into the pyramid one goes over the wall around it, to the entrance 17 metres up.
   k.link([[X,level(X,-483),-483],[X,way(LOW+1.6)+DEEP,LOW+1.6]],{inside:true})
   k.zone('street',{bare:true,sees:[]})
+  // Before the two doors of the valley temple lay pairs of sphinxes, some eight metres long; only their places are known. Doors of cedar, slabs of the quay.
+  const sphinx=(x,z)=>k.at({x,y:level(x,z)-.06,z},()=>{
+    k.use('limestone',LIME.map(v=>v*1.06),()=>{k.box(-4,4,0,.95,-1.15,1.15);k.box(-4.12,4.12,0,.3,-1.27,1.27)})
+    k.use('limestone',LIME.map(v=>v*1.2),()=>{
+      k.pipe([[-3.3,1.62,0],[-2.2,1.85,0],[-.6,1.75,0],[.7,1.95,0],[1.35,2.35,0]],t=>.62+.16*sin(t*PI*2+4.9)**2,18,{round:.3})
+      for(const q of [-1,1]){k.soft(1,3.75,.95,1.5,q*.68-.27,q*.68+.27,.16);k.ball(1.15,1.75,q*.55,.55,14,.72);k.ball(-2.35,1.55,q*.62,.78,16,.68);k.soft(-3,-1.2,.95,1.35,q*.95-.22,q*.95+.22,.14)}
+      k.pipe([[-3.75,1.5,.2],[-3.6,1.1,.75],[-2.6,1.05,1.02],[-1.4,1.08,1.05]],t=>.1,8,{round:.25})
+      k.pipe([[1.3,2.1,0],[1.42,2.9,0]],.42,14);k.ball(1.62,3.15,0,.42,20,.52);k.ball(1.98,3.08,0,.08,8,.13);for(const q of [-1,1]){k.ball(1.9,3.24,q*.15,.065,8,.035);k.soft(1.5,1.62,3,3.22,q*.44-.05,q*.44+.05,.03)}k.soft(1.94,2.02,2.84,2.89,-.13,.13,.02)
+    })
+    // The royal headcloth in folds, and the cobra on the brow
+    k.use('limestone',LIME.map(v=>v*1.1),()=>{k.sheet(44,12,(u,v)=>{const a=(-.5+u)*2*PI*.76,w=v*v*.34,r=.5+w+.014*sin(v*70);return [1.5-r*cos(a)*.92,3.62-1.35*v-.0*u,r*sin(a)*.96]},{both:true});k.ball(1.5,3.42,0,.49,18,.28);for(const q of [-1,1])k.soft(1.72,1.95,2.05,2.85,q*.5-.15,q*.5+.15,.14);k.pipe([[1.94,3.5,0],[2.05,3.6,0],[2.0,3.78,0]],.045,7,{round:.05});k.soft(1.9,2.04,2.5,2.8,-.09,.09,.04)})
+  })
+  for(const z of [128,153.5])for(const q of [-1,1])sphinx(487.6,z+q*3.1)
+  for(const [x,z,y,w,h] of [[481.3,128,-39.9,3.3,6.1],[481.3,153.5,-39.9,3.3,6.1],[483.35,71.5,-39.7,2.9,4.5],[483.35,103.7,-39.7,2.9,4.5]])k.at({x:x+.1,y,z,turn:90},()=>{
+    for(const q of [-1,1]){const a=q<0?-w/2:.02,b=q<0?-.02:w/2;k.use('pine',[.62,.36,.2],()=>{k.box(a,b,0,h,-.12,0);for(let i=0;i<5;i++){const u=.35+i*(h-.7)/4;k.box(a+.03,b-.03,u-.09,u+.09,0,.05)}});k.use('brass',[.8,.62,.5],()=>{for(const u of [.35,h/2,h-.35])for(let i=0;i<4;i++)k.ball(a+.16+i*(b-a-.32)/3,u,.055,.035,7)})}
+    k.use('pine',[.5,.3,.18],()=>k.box(-.5,.5,h*.42,h*.42+.1,.05,.13))
+  })
+  const quay=level(486,140);k.use('limestone',()=>{for(let i=0;i<9;i++)for(let j=0;j<32;j++){const q=.9+next()*.25,x=482.4+i*1.25,z=118.4+j*1.4+(i%2)*.7;k.use('limestone',LIME.map(v=>v*q),()=>k.box(x+.02,x+1.23,quay-.5,quay+.03+next()*.012,z+.02,z+1.38,{cut:3}))}})
+  // Jars and baskets brought by boat for the king
+  for(const [x,z,r] of [[489.5,137,.24],[490.1,137.3,.22],[489.8,137.9,.25],[490.6,136.8,.2],[489.2,138.4,.21]])k.use('terra',[.62,.36,.22],()=>k.lathe(x,z,[[r*.6,quay],[r*.6,quay+.08],[r*.4,quay+.1],[r,quay+r*1.5],[r*.95,quay+r*2.1],[r*.5,quay+r*2.9],[r*.58,quay+r*3.2],[0,quay+r*3.1]],18))
   const folk_=[...folk];for(const [x,z] of [[495,104],[491,121],[498,92],[488,128],[486,140],[431,57],[428.5,60],[458,50],[424,76],[421,83],[405,62],[396,60],[433,95],[500,78],[497,70],[186,-512],[192,-520],[178,-498],[150,-486],[120,-484],[88,-488],[71,-490],[66,-487],[150,-496],[207,-470],[203,-489],[210,-478]])folk_.push({x:x+next()*2,y:x>390&&x<460&&z<100?-40:level(x,z),z:z+next()*2,turn:next()*360})
   crowd(k,folk_,looks.egyptian,next,{most:60,near:[440,80]})
   const done=k.done();done.solid=solid;done.start=start;return done

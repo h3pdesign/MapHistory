@@ -8,7 +8,10 @@ import {works as wars} from '../src/worldWars/works.js'
 import {works as germany} from '../src/countries/germany/works.js'
 import {works as denmark} from '../src/countries/denmark/works.js'
 import {works as egypt} from '../src/countries/egypt/works.js'
+import {works as islam} from '../src/countries/islam/works.js'
 import {works as antiquity} from '../src/countries/antiquity/works.js'
+import {works as writing} from '../src/countries/writing/works.js'
+import {works as americas} from '../src/countries/americas/works.js'
 import {works as napoleon} from '../src/napoleonMuseum/works.js'
 
 const root=new URL('../',import.meta.url),read=name=>JSON.parse(readFileSync(new URL(name,root)))
@@ -37,7 +40,7 @@ for(const {id,name,event} of wars){
   const picture=warPictures[id]
   if(event&&picture)add(event,`worldwars/museum/${id}.webp`,picture,name,picture[3],picture[4],'#worldwars?piece='+id)
 }
-for(const [land,works] of Object.entries({germany,denmark,egypt,antiquity})){
+for(const [land,works] of Object.entries({germany,denmark,egypt,antiquity,writing,americas,islam})){
   const pictures=read(`src/countries/${land}/pictures.json`)
   for(const {id,name,event} of works){
     const picture=pictures[id]

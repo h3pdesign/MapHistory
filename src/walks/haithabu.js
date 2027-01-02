@@ -43,7 +43,7 @@ export function build(model){
   k.at({x:.24,z:-Z+.06,turn:105},()=>{boards(k,[-.84,0,-.02,.02],.03,1.78,.21,'z',next,[.8,.66,.5]);k.use('dark',()=>{for(const y of [.4,1.4])k.box(-.8,-.02,y,y+.05,.02,.03)})})
   // Light: hearth, oven, door and smoke hole
   blaze(k,.1,.5,.35,2.6,[1,.5,.2],{size:.2,reach:8});blaze(k,3.5,.3,-1.1,.7,[1,.42,.14],{reach:3.5});k.lamp(-.25,1.3,-2.1,[2.6,2.8,3],{size:1,reach:7});k.lamp(.1,3.7,0,[2,2.2,2.5],{size:.8,reach:7})
-  for(const [x,y,z] of [[-3.35,1.55,2.1],[3.3,1.5,2.1]]){k.use('terra',clay('#6a4a38'),()=>k.lathe(x,z,[[.03,y],[.06,y+.03],[.055,y+.035],[0,y+.02]],12));k.use('pine',()=>k.box(x-.12,x+.12,y-.03,y,z-.1,Z));k.ghost(()=>k.use('glow',[4,2.2,.7],()=>k.lathe(x,z,[[.01,y+.03],[.013,y+.06],[0,y+.1]],6)));blaze(k,x,y+.12,z-.05,1.5,[1,.62,.3])}
+  for(const [x,y,z] of [[-3.35,1.55,2.1],[3.3,1.5,2.1]]){k.use('terra',clay('#6a4a38'),()=>k.lathe(x,z,[[.03,y],[.06,y+.03],[.055,y+.035],[0,y+.02]],12));k.use('pine',()=>k.box(x-.12,x+.12,y-.03,y,z-.1,Z));k.flame(x,y+.03,z,.1);blaze(k,x,y+.12,z-.05,1.5,[1,.62,.3])}
 
   // The street of planks, fences, neighbours and the land behind them
   k.zone('out');boards(k,[-30,30,-5.3,-3.9],-.03,.04,.24,'x',next,[.62,.55,.48]);for(let x=-29.5;x<30;x+=1.6)k.use('pine',[.5,.43,.37],()=>k.box(x,x+.14,-.06,0,-5.45,-3.75));boards(k,[-.72,.22,-3.9,-2.35],-.02,.04,.24,'z',next,[.62,.55,.48])

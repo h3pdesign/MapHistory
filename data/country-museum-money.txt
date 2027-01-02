@@ -1,0 +1,30 @@
+# Pictures of the museum of money and trade, read by scripts/country_museum.py as explained in data/country-museum-denmark.txt.
+# The coins stand in data/money-coins.txt; run scripts/money_coins.py after this one, because this one keeps only its own pictures in the list.
+[work]
+cowrytrade | A print from 1845 shows cowry shells being used as money by an Arab trader.jpg
+ming | British Museum Ming banknote.jpg
+massijs | Quinten Massijs (I) - The Moneylender and his Wife - WGA14281.jpg
+pacioli | Pacioli.jpg
+fugger | Albrecht Dürer 080.jpg
+countinghouse | Fuggerkontor.jpg
+cerro | Capitulo-CIX.jpg
+mine | Theodoor de bry.jpg
+share | VOC aandeel 9 september 1606.jpg
+bourse | Job Adriaensz. Berckheyde 001.jpg
+semper | Semper Augustus Tulip 17th century.jpg
+satire | Jan Brueghel the Younger, Satire on Tulip Mania, c. 1640.jpg
+creditnote | Kreditivsedel 1661.png
+law | Billet de 100 livres tournois, Banque de Law, n° 445597, 1er juillet 1720, GB12.jpg
+folly | Het Groote Tafereel der Dwaasheid, Wie redeneeren wil is mis, men vind de Lapis by de gis.jpg
+hogarth | William Hogarth - The South Sea Scheme.png
+trillions | GER-140-Reichsbanknote-100 Trillion Mark (1924).jpg | 0 0 1 0.494
+bundles | Bundesarchiv Bild 183-R1215-506, Berlin, Reichsbank, Geldauflieferungsstelle.jpg
+wallpaper | Bundesarchiv Bild 102-00104, Inflation, Tapezieren mit Geldscheinen.jpg
+crowd | Crowd outside nyse.jpg
+keynes | WhiteandKeynes.jpg
+mclean | Malcolm McLean at railing, Port Newark, 1957 (7312751706).jpg
+[cut]
+tablet | Cuneiform tablet- caravan account MET DP-13441-005.jpg
+cowries | Monetaria moneta 01.JPG
+yap | Yap stone money 1.jpg
+plate | 10 daler sm plåtmynt.jpg

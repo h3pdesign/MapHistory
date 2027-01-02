@@ -1,0 +1,59 @@
+# Pictures of the museum of medicine (src/countries/medicine), read by scripts/country_museum.py: name | file on Wikimedia Commons | crop as left top right bottom in parts of the picture.
+# Pictures of things that stand in the museum as models come from scripts/medicine-pictures.mjs and are listed below [met]
+honey | 451400 | .03 .035 .975 .965
+[metcut]
+ear | 241911
+albarello | 199720
+[model].
+[work]
+edwinsmith | EdSmPaPlateVIandVIIPrintsx.jpg
+iapyx | Iapyx removing arrowhead from Aeneas.jpg
+nose | Indian method of surgical restoration of the nose. Wellcome L0017597.jpg
+acupuncture | Acupuncture chart, kidney channel of foot shaoyin, Chinese Wellcome L0037822.jpg | .065 .04 .89 .935
+hanaoka | Image from "Surgical Casebook" by Hanaoka Seishu.jpg
+zahrawi | Treatise on Surgery of al-Zahrawi (CBL Ar 3172, ff. 49b-50a).jpg | .02 .03 .98 .97
+avicenna | Avicenna canon 1597.jpg
+tournai | Burying Plague Victims of Tournai.jpg
+schnabel | Paul Fürst, Der Doctor Schnabel von Rom (coloured version).png
+hoteldieu | Hotel Dieu in Paris about 1500.gif
+ironhand | Ambroise Pare; prosthetics, mechanical arm Wellcome L0043497.jpg
+vesalius | Vesalius Fabrica fronticepiece.jpg
+thinker | Vesalius Fabrica p164.jpg
+harvey | William Harvey (1578-1657) Venenbild.jpg
+montagu | Lady Mary Wortley Montagu with her son Edward by Jean Baptiste Vanmour.jpg
+cowpock | The cow pock.jpg
+etherday | Robert Hinckley The First Operation Under Ether 1881-96.JPG
+gross | Thomas Eakins, American - Portrait of Dr. Samuel D. Gross (The Gross Clinic) - Google Art Project.jpg
+agnew | The Agnew Clinic - Thomas Eakins.jpg
+nightingale | Nightingale-mortality.jpg
+snowmap | Snow-cholera-map-1.jpg
+pasteur | Albert Edelfelt - Louis Pasteur - 1885.jpg
+bertha | First medical X-ray by Wilhelm Röntgen of his wife Anna Bertha Ludwig's hand - 18951222.jpg
+einthoven | Willem Einthoven ECG.jpg
+banting | Photograph of F.G. Banting and C.H. Best with a dog on the roof of the Medical Building (12309019434).jpg
+poster | PenicillinPSAedit.jpg
+ironward | Iron Lung ward-Rancho Los Amigos Hospital.gif
+doctorstrial | Doctors' trial, Nuremberg, 1946–1947.jpg
+tuskegee | Tuskegee-syphilis-study doctor-injecting-subject.jpg
+vaccinate | Poster for vaccination against smallpox.jpg
+quilt | Aids Quilt.jpg
+[cut]
+asclepius | Votive relief with Asclepius (4th cent. B.C.) in the National Archaeological Museum of Athens on 22 July 2018.jpg
+[met]
+honey | 451400 | .03 .035 .975 .965
+[metcut]
+ear | 241911
+albarello | 199720
+[model]
+tools | tools
+beak | beak
+pharmacy | pharmacy
+theatre | theatre
+saws | saws
+listening | listening
+inhaler | inhaler
+spray | spray
+mould | mould
+lung | lung
+scanner | scanner
+pacemaker | pacemaker

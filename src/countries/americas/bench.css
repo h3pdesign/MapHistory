@@ -1,0 +1,45 @@
+/* Three things to try in the museum of the Maya, Aztecs and Inca: birthday.js, stone.js, knots.js. The step beside each looks as in the guide to inscriptions (stones.css), the columns as in egypt/bench.css. */
+.amBench :is(.amStele,.amRock,.amBoard){position:sticky;top:12px}
+.amStele{padding:clamp(14px,2.4vw,30px);border-radius:5px;background:linear-gradient(#0002,#0000 20% 80%,#0003),#b9ab8d;box-shadow:inset 0 0 0 6px #a19270,inset 0 0 30px #5d4f3255,0 14px 26px -8px #000b}
+.amColumns{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.amPlace{display:grid;grid-template-rows:auto 1fr auto;justify-items:center;gap:10px;min-height:150px;padding:12px 6px;box-sizing:border-box;border-radius:14px;background:#a5956f;box-shadow:inset 0 2px 5px #4a3d2299,0 1px #e0d5ba;color:#2f2615}
+.amPlace small{font-size:12.5px;letter-spacing:.02em}
+.amPlace strong{font-size:17px;font-variant-numeric:tabular-nums;text-align:center}
+.amDay{background:#9a6a4a;color:#fff6e4}
+.amNumber{align-self:center;display:grid;gap:6px;width:min(84px,80%)}
+.amDots{display:flex;justify-content:center;gap:7px}
+.amNumber :is(i,b){display:block;background:#f6eedb;box-shadow:0 2px 2px #3d311aa6,inset 0 -2px 2px #b7a77f}
+.amDots i{width:15px;height:15px;border-radius:50%}
+.amNumber b{height:13px;border-radius:6px}
+.amNumber .amShell{justify-self:center;width:58px;height:28px;border-radius:50%;background:repeating-linear-gradient(90deg,#f6eedb 0 9px,#8b7a53 9px 11px)}
+.amAsk{display:flex;flex-wrap:wrap;align-items:center;gap:10px;font-size:15px;font-weight:600}
+.countryMuseum .amAsk input{width:auto;min-width:0;height:44px;padding:0 12px;box-sizing:border-box;border:1px solid var(--edge);border-radius:10px;background:var(--surface);color:var(--text);font:600 18px/1 system-ui,sans-serif;font-variant-numeric:tabular-nums}
+.amPicks{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0 18px}
+.gdSaid .amName{margin-top:6px;font:italic 21px/1.3 var(--serif)}
+.amName:empty{display:none}
+.amStone{display:block;width:100%;height:auto;filter:drop-shadow(0 16px 16px #0009)}
+.amDark{filter:brightness(.36) saturate(.6);opacity:0;transition:opacity .35s}
+.on .amDark{opacity:1}
+.amEdges path{fill:none;stroke:#ffd98a;stroke-width:1.6;stroke-linejoin:round}
+.amMarks circle{fill:#7a2620;stroke:#fff;stroke-width:1.5}
+.amMarks text{fill:#fff;font:650 15px system-ui,sans-serif;text-anchor:middle}
+.amDays path{fill:#fff0;cursor:pointer}
+.amDays path:hover{fill:#ffe9a855}
+.amChips{display:flex;flex-wrap:wrap;gap:6px;margin-top:14px}
+.amChips[hidden]{display:none}
+.countryMuseum .amChips button{height:auto;min-height:32px;gap:5px;padding:4px 10px;border:1px solid var(--edge);border-radius:9px;background:var(--surface);color:var(--text);font-size:13px;font-weight:450}
+.countryMuseum .amChips button[aria-pressed=true]{border-color:#7a2620;background:#7a2620;color:#fff}
+.amBoard{overflow:hidden;border:6px solid #23211f;background:#efe7d6;box-shadow:0 14px 26px -8px #000b}
+.amKhipu{display:block;width:100%;height:auto}
+.amKhipu text{fill:#5a4c33;font:500 16px system-ui,sans-serif}
+.amKhipu .amSum{fill:#2b2314;font-size:23px;font-weight:650}
+.amCord{fill:none;stroke-width:7;stroke-linecap:round}
+.amMain{fill:none;stroke:#7b5733;stroke-width:13;stroke-linecap:round}
+.amLine{stroke:#cdbf9f;stroke-width:1.2;stroke-dasharray:3 6}
+.amKnot{filter:drop-shadow(0 1.5px 1px #2b2314b0) brightness(.9)}
+.amThree{margin-top:16px}
+.countryMuseum .amThree input{flex:1;width:80px}
+.amRiddle{margin-top:16px;padding-top:14px;border-top:1px solid var(--line)}
+.amRiddle[hidden]{display:none}
+.amRiddle p{margin:0 0 10px}
+@media(max-width:900px){.amBench :is(.amStele,.amRock,.amBoard){position:static}.amPlace{min-height:128px}}

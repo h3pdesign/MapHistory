@@ -1,0 +1,108 @@
+/* The page of museums: the foyer with one large museum, the building on its lawn in the evening, and the wing that is open. Colours of rooms, walls and
+   lawn are those of the building and stay the same in every look. */
+.wingsPage{--grass:#1f4a3a;--dusk:#16382f;color:#fff;background:var(--dusk)}
+#start .wingsPage section{padding:0;border:0;border-radius:0;background:none}
+#start .wingsPage :is(h1,h2){display:block;margin:0;color:#fff;font-family:var(--serif);font-weight:400;letter-spacing:-.02em}
+.wingsPage .head{display:block}
+.wingsPage .head p{max-width:none;margin:5px 0 0;color:#ffffffd0;font-size:16px;line-height:1.5}
+.foyer .wrap{padding:16px 0 40px}
+#start .foyer .up{width:max-content;margin-bottom:10px}
+#start .foyer h1{font-size:clamp(34px,4vw,52px);line-height:1.08;outline:0}
+.front{display:grid;grid-template-columns:minmax(0,1.75fr) minmax(0,1fr);gap:22px 44px;align-items:stretch;margin-top:18px}
+.chosen{position:relative}
+#start .large{display:block;position:relative;overflow:hidden;border-radius:4px;color:#fff;text-decoration:none}
+.large img{display:block;width:100%;height:clamp(300px,48vh,480px);object-fit:cover}
+.large::after{content:'';position:absolute;inset:0;background:linear-gradient(0deg,#000d,#0009 30%,transparent 66%)}
+.large span{position:absolute;z-index:1;inset:auto 0 0;padding:0 24px 76px}
+.large strong{display:block;font:400 clamp(25px,2.7vw,36px)/1.12 var(--serif)}
+.large small{display:block;max-width:64ch;margin-top:6px;font-size:15px;line-height:1.45}
+#start .try{display:inline-flex;align-items:center;gap:9px;min-height:44px;padding:0 15px 0 17px;border-radius:22px;background:#ffe3a1;color:#2b2413;font-size:15px;font-weight:640;line-height:1.25;text-decoration:none}
+#start .try:hover{background:#fff}
+.try svg{width:17px;height:17px;transition:transform .2s}
+.try:hover svg{transform:translateX(3px)}
+#start .chosen .try{position:absolute;z-index:2;left:24px;bottom:20px}
+.newest{display:flex;flex-direction:column}
+#start .newest h2{font-size:24px}
+.newest ul{flex:1;display:flex;flex-direction:column;justify-content:space-between;gap:12px;margin:12px 0 0;padding:0;list-style:none}
+#start .newest a{display:grid;grid-template-columns:42% minmax(0,1fr);gap:16px;align-items:center;color:#fff;text-decoration:none}
+.newest img{display:block;width:100%;height:auto;aspect-ratio:16/10;object-fit:cover;border-radius:4px}
+.newest strong{display:block;font-size:17px;font-weight:620;line-height:1.3}
+.newest small{display:block;margin-top:3px;color:#ffe3a1;font-size:14px;line-height:1.4}
+#start .newest a:hover strong,#start .large:hover strong{text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:4px}
+#start .wingsPage a:focus-visible,.wingsPage button:focus-visible{outline:3px solid #ffe3a1;outline-offset:3px}
+#start .wingTabs button:focus-visible{outline-offset:-3px}
+/* The building */
+.wingsPage .grounds{scroll-margin-top:0;background:radial-gradient(60% 70% at 50% 54%,#336b50,var(--grass) 60%,var(--dusk))!important}
+.grounds .wrap{padding:36px 0 44px}
+.grounds .head{text-align:center}
+#start .grounds h2{font-size:clamp(28px,3vw,38px);line-height:1.15}
+.building{width:min(100%,112vh,1040px);margin:22px auto 0}
+.building svg{display:block;width:100%;height:auto;overflow:visible}
+.building .wing{cursor:pointer}
+.building text{font-family:var(--serif);letter-spacing:.01em;pointer-events:none}
+.building .hall{transition:filter .25s}
+.building .wing:hover .hall{filter:brightness(1.13)}
+.building .wing .hall:hover{filter:brightness(1.3)}
+.building .sign{transition:fill .25s}
+.building .wing:is(:hover,.open) .sign{fill:#ffe3a1}
+.building .wing:is(:hover,.open) text{fill:#2b2413}
+/* The wing that is open */
+#start .wingsPage .wingRooms{display:block;scroll-margin-top:0;background:radial-gradient(90% 700px at 50% 0,#285444,var(--dusk))}
+.wingBar{position:sticky;z-index:3;top:0;display:flex;align-items:center;gap:14px;margin-inline:calc(50% - 50vw);padding:10px max(24px,50vw - 620px);background:var(--dusk);box-shadow:0 1px 0 #ffffff24}
+#start .wingBar button{flex:none;min-height:44px;padding:0 15px;border-radius:22px;color:#fff;font-size:14.5px;font-weight:600;white-space:nowrap}
+#start .wingBar button:hover{background:#ffffff1f;color:#fff}
+#start .toPlan{box-shadow:inset 0 0 0 1px #ffffff66}
+.wingTabs{display:flex;flex:1;gap:4px;overflow-x:auto;scrollbar-width:none}
+#start .wingTabs [aria-selected=true]{background:color-mix(in srgb,var(--tone) 86%,#000);box-shadow:inset 0 0 0 1px #ffffff40}
+.wingHall{padding:30px 0 48px}
+#start .wingHall h2{font-size:clamp(28px,3vw,38px);line-height:1.15}
+.wingRooms ul{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:36px 26px;margin:24px 0 0;padding:0;list-style:none}
+.wingRooms li{grid-column:span var(--wide);scroll-margin-top:84px}
+#start .wingRooms .house{display:block;color:#fff;text-decoration:none}
+.wingRooms .house img{display:block;width:100%;height:auto;aspect-ratio:16/10;object-fit:cover;background:#201e1c;outline:1px solid #e8c991a6;box-shadow:0 0 0 4px #30241c,0 0 0 5px #ae905f99,0 8px 17px 1px #0008}
+.wingRooms .house:hover :is(img,canvas){filter:brightness(1.08)}
+.wingRooms .house strong{display:block;margin-top:16px;font:400 23px/1.22 var(--serif)}
+#start .wingRooms .house:hover strong{text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:4px}
+.wingRooms .house span{display:block;margin:5px 0 13px;color:#ffffffcf;font-size:15px;line-height:1.5}
+.wingRooms nav{display:flex;flex-wrap:wrap;gap:0 16px;margin-top:7px}
+#start .wingRooms nav a{display:inline-flex;align-items:center;min-height:32px;color:#ffffffcf;font-size:14px;text-decoration:underline;text-decoration-color:#ffffff59;text-underline-offset:4px}
+#start .wingRooms nav a:hover{color:#fff;text-decoration-color:#fff}
+.wingRooms .found img{animation:found 1.6s .3s ease-out}
+@keyframes found{0%,60%{box-shadow:0 0 0 4px #30241c,0 0 0 9px #ffe3a1}}
+/* The small building on the way in */
+.ways [data-way=museums]{background:radial-gradient(90% 80% at 50% 30%,#3b7a5a,#1f4a3a 75%)}
+.ways [data-way=museums] svg{position:absolute;inset:6% 0 auto 8%;width:92%;height:67%;overflow:visible;transition:transform .5s cubic-bezier(.2,.7,.2,1)}
+#start .ways a:has(.wing)::after{background:linear-gradient(0deg,#0b211adb,#0b211a80 26%,transparent 46%);pointer-events:none}
+.ways a:has(.wing) .words{pointer-events:none}
+.ways a:is(:hover,:focus-visible) svg{transform:scale(1.03)}
+.ways .wing .roof{transition:fill .2s}
+@media(max-width:1000px){
+  .front{grid-template-columns:minmax(0,1fr)}
+  .newest ul{display:grid;grid-template-columns:repeat(3,minmax(0,1fr))}
+  #start .newest a{grid-template-columns:minmax(0,1fr);gap:9px;align-items:start}
+  .wingRooms li{grid-column:span 6}
+  .wingRooms li:first-child:nth-last-child(odd){grid-column:1/-1}
+}
+@media(max-width:700px){
+  .foyer .wrap{padding:10px 0 26px}
+  .large img{height:min(54vh,430px)}
+  .large span{padding:0 16px 74px}
+  .large small{display:-webkit-box;overflow:hidden;-webkit-box-orient:vertical;-webkit-line-clamp:3}
+  .grounds .head{padding:0 20px}
+  .ways [data-way=museums] svg{inset:5% 0 auto;width:100%;height:70%}
+  #start .chosen .try{left:16px;bottom:16px}
+  .newest ul{gap:12px}
+  .newest strong{font-size:14px}
+  .newest small{display:none}
+  .grounds .wrap{width:100%!important;padding:28px 0 26px}
+  .building{width:100%;margin-top:14px}
+  .wingBar{gap:8px;padding:8px 0 8px 14px}
+  #start .toPlan{width:44px;padding:0}
+  .toPlan span{display:none}
+  .wingHall{padding:22px 0 30px}
+  .wingRooms ul{display:flex;gap:16px;margin-inline:-24px;padding:6px 24px 12px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding:24px;scrollbar-width:none}
+  .wingRooms li{flex:0 0 86%;scroll-snap-align:start}
+  #start .wingRooms nav a{min-height:40px}
+}
+@media(hover:hover){.ways .wing:hover .roof{fill:#ffe3a1}}
+@media(prefers-reduced-motion:reduce){.wingsPage *,.ways .wing *,.ways svg{animation:none!important;transition:none!important}}

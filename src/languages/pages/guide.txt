@@ -24,7 +24,6 @@ Change my answers|Modifier mes réponses|Cambiar mis respuestas|Ret mine svar
 To the end|Vers la fin|Al final|Til slutningen
 End the tour|Terminer la visite|Terminar el recorrido|Afslut turen
 # Answers
-Ancient worlds|Mondes anciens|Mundos antiguos|Gamle verdener
 Museum of sites and temples|Musée des sites et des temples|Museo de yacimientos y templos|Museet for fundsteder og templer
 Castles and cities|Châteaux et villes|Castillos y ciudades|Borge og byer
 All castles and palaces|Tous les châteaux et palais|Todos los castillos y palacios|Alle borge og slotte
