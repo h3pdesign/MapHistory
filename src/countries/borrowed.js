@@ -15,6 +15,8 @@ export function framed(src,w,h){
   return el
 }
 const model=['Model in 3D','Modell in 3D']
+// The names of the inventions that hang in these museums, without the large list of events.
+export const inventionNames={'1590 Compound microscope':['A microscope with two lenses','Ein Mikroskop mit zwei Linsen'],'1895 Röntgen discovers X-rays':['Röntgen’s apparatus','Röntgens Apparat']}
 const find=(list,id,kind)=>{const own=list.find(one=>one.id===id);if(!own)throw Error(`No ${kind} ${id}`);return own}
 export const kinds={
   // A picture of the museum of the World Wars, and one of the Napoleon museum.

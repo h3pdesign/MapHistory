@@ -31,7 +31,7 @@ export function createCountryMuseum(id,leave){
   musicButton(header);languageButton(header)
 
   // state: piece (its page is open), words (of the search). chart: the map of the borders that is open.
-  let state={piece:'',words:''},rooms=[],door,country,pieces,borrowed
+  let state={piece:'',words:''},rooms=[],door,country,pieces,borrowed,page
   const chart={at:0}
   function visit(piece){leaving();enter({...state,piece})}
   function home(){
@@ -78,7 +78,9 @@ export function createCountryMuseum(id,leave){
     }
     return {id:own.id,number:own.number,title:of(own.title),wall:own.wall,tiles,words:plain(own.title.join(' ')),el:box}
   }
+  const quiet=()=>{page?.stop?.();page=null}
   function draw(){
+    quiet()
     heading.textContent=of(title)
     el.setAttribute('aria-label',heading.textContent)
     back.setAttribute('aria-label',t('Back','Zurück'))
@@ -86,7 +88,8 @@ export function createCountryMuseum(id,leave){
     tools.hidden=plan.el.hidden=!!state.piece
     if(state.piece){
       const own=pieces.get(state.piece)
-      return wall.replaceChildren(piecePage(country,own,{row:[...own.hall.hang,...own.hall.stand].filter(id=>!kindOf(id)),pieces,visit,home}))
+      page=piecePage(country,own,{row:[...own.hall.hang,...own.hall.stand].filter(id=>!kindOf(id)),pieces,visit,home})
+      return wall.replaceChildren(page)
     }
     rooms=country.halls.map(room)
     door=make('section','cmDoor',make('div','cmSay',make('h2','',of(country.heading)),make('p','',of(country.intro)),
@@ -119,8 +122,8 @@ export function createCountryMuseum(id,leave){
     const next=museumNav(id);nav.replaceWith(next);nav=next
     draw()
   })
-  // A closed museum draws nothing.
-  el.addEventListener('close',()=>wall.replaceChildren())
+  // A closed museum draws nothing and gives the graphics memory back.
+  el.addEventListener('close',()=>{quiet();wall.replaceChildren()})
   el.place=()=>{const was={...state};return ()=>enter(was)}
   /** Opens the museum, with ?piece=ID or ?hall=ID. */
   el.start=async address=>{

@@ -11,6 +11,7 @@ A museum of this kind tells the history of one country hall by hall: pictures wi
 [`#writing`](https://orbiseum.com/#writing) is the museum of writing and books. It follows one subject through the world instead of a country: 14 halls from counting stones to the press and the scripts nobody can read. Visitors write their name in 16 old scripts (`#writing?hall=name`), follow a letter through the alphabets (`#writing?hall=alphabet`) and watch a book being made in 3D (`#writing?hall=scriptorium`). It has no maps of borders, so the slider at the entrance is left out.
 [`#money`](https://orbiseum.com/#money) is the museum of money and trade. It follows a subject instead of a country: 14 halls, 50 exhibits, five charts and 23 coins to turn over, `#money?piece=owl`.
 [`#myths`](https://orbiseum.com/#myths) is the museum of myths and gods: 14 Greek, Roman, Egyptian and Norse stories told place by place on a map, then 17 halls. It has no borders, so its `index.js` gives a `door` instead, which builds what stands at the entrance.
+[`#medicine`](https://orbiseum.com/#medicine) is the museum of medicine: a subject instead of a country, so it has no maps of borders. 15 halls, 47 exhibits, 12 of them models to turn, the cholera map of 1854 to try out (`#medicine?hall=germs`) and the operating theatre of 1846 to walk into (`#walks?place=ether`).
 
 | What | Where |
 | --- | --- |
@@ -24,6 +25,7 @@ A museum of this kind tells the history of one country hall by hall: pictures wi
 | One country: halls, exhibits, pictures | `src/countries/ID/index.js`, `halls.js`, `works.js`, `pictures.json` |
 | Files on Wikimedia Commons | `data/country-museum-ID.txt` |
 | Every event of a hall’s years | `src/countries/events.js` |
+| Stage of a model on the page of an exhibit | `src/countries/turn.js` |
 | Inscriptions: letters, carved stone, reading page, guide | `src/stones` |
 | Writing table, chart of the letters, scriptorium | `src/writing`, opened by `src/countries/writing/extras.js` |
 | Pictures and maps | `public/countries/ID` |
@@ -36,6 +38,7 @@ A **hall** has `id`, `wall` (colour), `title`, `dates`, `text`, and if you like:
 - `map`: the year of its map of the borders.
 - `hang` on the wall and `stand` on the floor: the id of an exhibit from `works.js`, or `KIND:ID` for something from another part of the site. The kinds are `ww` (World Wars), `napoleon`, `art`, `battle`, `unit`, `plane`, `castle`, `city`, `ruler` and `historian` (busts of the museum of rulers) `site` (ground plans), `piece` (an exhibit of another museum of this kind, `piece:egypt/palette`) and `invention` (a machine from the list `inventions` in `borrowed.js`).
 - `hang` on the wall and `stand` on the floor: the id of an exhibit from `works.js`, or `KIND:ID` for something from another part of the site. The kinds are `ww` (World Wars), `napoleon`, `art`, `battle`, `unit`, `plane`, `castle`, `city`, `ruler` and `historian` (busts of the museum of rulers), `site` (ground plans) and `country` (an exhibit of the Egyptian or Danish museum, such as `country:egypt/isis`).
+- `hang` on the wall and `stand` on the floor: the id of an exhibit from `works.js`, or `KIND:ID` for something from another part of the site. The kinds are `ww` (World Wars), `napoleon`, `art`, `battle`, `unit`, `plane`, `castle`, `city`, `ruler` and `historian` (busts of the museum of rulers) `site` (ground plans), `invention` (`YEAR Title` of its event; its short name stands in `inventionNames` of `borrowed.js`) and `walk` (a place of `#walks`; the TV app leaves it out).
 - `facts`: `[number, words]`, shown large. Name the source of each below.
 - `doors`: `[link, title, line]` to a theme or another museum.
 - `area` and `frame`: the theme of History that its map shows, and the part of the world, `[west, south, east, north]`, where they differ from the museum’s own.
@@ -121,6 +124,15 @@ The numbers in the halls:
 - Election of March 1933: LeMO, [1933](https://www.dhm.de/lemo/jahreschronik/1933). November 1938: LeMO, [Novemberpogrom](https://www.dhm.de/lemo/kapitel/ns-regime/ausgrenzung-und-verfolgung/novemberpogrom-1938.html).
 - Murdered Jews, homes destroyed, refugees, people who left the GDR: German History in Documents, [Introduction 1945–1961](https://germanhistorydocs.org/en/occupation-and-the-emergence-of-two-states-1945-1961/introduction).
 - Murder of the sick, Soviet prisoners, forced labour: LeMO, [Euthanasie](https://www.dhm.de/lemo/kapitel/der-zweite-weltkrieg/voelkermord/euthanasie.html), [Kriegsgefangenschaft](https://www.dhm.de/lemo/kapitel/der-zweite-weltkrieg/kriegsverlauf/kriegsgefangenschaft.html) and [Zwangsarbeit](https://www.dhm.de/lemo/kapitel/der-zweite-weltkrieg/industrie-und-wirtschaft/zwangsarbeit.html).
+
+## Medicine: sources and limits
+
+- The source of each fact stands on the page of its exhibit: museums, universities, the US National Library of Medicine, the CDC, the Nobel Prize. The pictures come from Wikimedia Commons and the Metropolitan Museum of Art; `data/country-museum-medicine.txt` lists them.
+- **Models** (`src/countries/medicine/models`): an exhibit with `model: true` is built by `build(id)` of the museum; `node scripts/medicine-pictures.mjs FOLDER` draws the pictures. The instruments of the surgeon follow finds from Pompeii and Rimini, the theatre in Padua the widths given by the university, the stethoscope, the inhaler, the penicillin vessel and the pacemaker single objects in collections. Pharmacy, amputation set, iron lung and MRI scanner are put together from several. Photographs were only looked at.
+- **The cholera of 1854** (`cholera.js`, `cholera.json`): deaths, pumps and streets of Snow's map from the R package HistData, digitised by Rusty Dodson and Waldo Tobler. 578 of 616 deaths; a few points are doubled or missing, as the package says itself. A death counts to the pump that is nearest in a straight line, whereas Snow went by the way on foot. Brewery and workhouse are not marked, because the data do not give their place.
+- **The theatre of 1846**: see [walking tours](walks.md). The room under the dome of the Bulfinch Building follows [the National Library of Medicine](https://pmc.ncbi.nlm.nih.gov/articles/PMC10431558/), the [Russell Museum](https://www.russellmuseum.org/the-ether-dome/) and the [Linda Hall Library](https://www.lindahall.org/about/news/scientist-of-the-day/ether-dome/), the mummy [Harvard Magazine](https://www.harvardmagazine.com/2014/01/from-egypt-to-the-ether-dome).
+- Uncertain: the date of the poster against smallpox, whether the miniature from Tournai shows the plague, and how often the dress with the beak was worn. The well-known picture of a hall full of iron lungs was arranged for a film; its page says so.
+- Missing so far: mental illness, childbirth and midwives, teeth, nursing after 1900, medicine in Africa and America before 1500.
 
 ## Apple TV
 
