@@ -17,8 +17,9 @@ export const parts=[
   {id:'people',files:folders('genealogy','lineages'),name:['Rulers and families','Herrscher und Familien'],about:['Portraits for the family trees','Porträts der Stammbäume']},
   {id:'expeditions',files:folders('expeditions'),name:['Expeditions','Expeditionen'],about:['Pictures of journeys and leaders','Bilder der Reisen und ihrer Leiter']},
   {id:'moon',files:folders('moon'),name:['The Moon','Der Mond'],about:['Surface, landing sites and launches','Oberfläche, Landeplätze und Starts']},
-  // The page reads the map of Aarhus whenever it opens, so that one stays, with its small pictures.
-  {id:'maps',files:/^(?!aarhus\.(tif|jpg)$|regional\/small\/[\w-]*aarhus)((regional|research|atlas-detail)\/.+\.(webp|avif|tif)|[\w-]+-(detail|modern)\.webp|(waterloo|aarhus|bryrup|rugen)\d*\.(jpg|tif|webp)|(city|roberts|spruner|sduk|janvier|rand|europe)\d+\.webp)$/,name:['Old maps and terrain','Alte Karten und Gelände'],about:['Historical sheets and elevation grids','Historische Blätter und Höhendaten']}
+  // The page reads the map of Aarhus whenever it opens, so that one stays, with its small pictures. The start page lays
+  // the sheet of the Grand Canyon over its model.
+  {id:'maps',files:/^(?!aarhus\.(tif|jpg)$|regional\/(small\/[\w-]*aarhus|canyon\/1886\.avif$))((regional|research|atlas-detail)\/.+\.(webp|avif|tif)|[\w-]+-(detail|modern)\.webp|(waterloo|aarhus|bryrup|rugen)\d*\.(jpg|tif|webp)|(city|roberts|spruner|sduk|janvier|rand|europe)\d+\.webp)$/,name:['Old maps and terrain','Alte Karten und Gelände'],about:['Historical sheets and elevation grids','Historische Blätter und Höhendaten']}
 ]
 // What the pages of the start page show of these folders: whole groups where the choice changes or grows, else single names.
 // src/parts.test.js compares it with the lists of the start page. Without a connection a missing one is an empty frame.
