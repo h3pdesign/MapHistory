@@ -8,6 +8,8 @@ A museum of this kind tells the history of one country hall by hall: pictures wi
 
 [`#egypt`](https://orbiseum.com/#egypt) is the Egyptian museum: 16 halls from the first farmers to today, 55 objects of the Metropolitan Museum of Art, and what the site has on Egypt. `#egypt?hall=mastaba` tells how the pyramid came out of the mastaba, with a drawing at one scale (`src/countries/egypt/bench.js`) and the place itself in 3D, `#castles?castle=saqqara`.
 
+[`#islam`](https://orbiseum.com/#islam) is the museum of the Islamic world: 17 halls from Mecca to the present with 73 objects, most from the Metropolitan Museum of Art. Four of its halls have something to use, each a file in `src/countries/islam`: the Round City of Baghdad (`city.js`), a bowl to read (`bowl.js`), an astrolabe (`astrolabe.js`) and star patterns (`pattern.js`).
+
 | What | Where |
 | --- | --- |
 | Page of the museum, search, plan of the halls | `src/countryMuseum.js`, `src/countryMuseum.css` |
@@ -31,6 +33,7 @@ A **hall** has `id`, `wall` (colour), `title`, `dates`, `text`, and if you like:
 - `facts`: `[number, words]`, shown large. Name the source of each below.
 - `doors`: `[link, title, line]` to a theme or another museum.
 - `area` and `frame`: the theme of History that its map shows, and the part of the world, `[west, south, east, north]`, where they differ from the museum’s own.
+- `events`: the theme whose events `span` lists, where it is not the museum’s own.
 - `span`: the first and the last year; the hall then lists every event of these years in the museum’s theme, with links to the map. The halls of one museum should follow each other without a gap.
 - `extra`: a name; the function `extra` of the museum builds what stands there, such as the guide to inscriptions.
 - `quiet: true`: a sober hall. The tests let no soldiers, aircraft or battles stand there.
@@ -42,6 +45,18 @@ An **exhibit** has `id`, `year`, `name`, `text`, and if you like `unsure` (what 
 **To draw the maps**, run `node scripts/country-maps.mjs ID`. It photographs the map of History for each year that has no map yet. With years it draws those again.
 
 **To add a country**, make its folder in `src/countries`, then add a line in `src/countries/index.js`, `src/links.js`, `src/museums.js`, the icons of `src/siteMenu.js`, `pages` of `src/searchIndex.js` and the table in the README. The picture for the start page comes from `node scripts/museum-covers.mjs ID`.
+
+## Islamic world: sources and limits
+
+`data/country-museum-islam.txt` names every picture by its number in the Metropolitan Museum of Art or its file on Wikimedia Commons; `python3 scripts/islam_cut.py FOLDER` loads and frees them. Dates, origins and readings follow the records of the museum that keeps the object, and what it marks as uncertain is said on the page.
+
+- **Round City**: nothing of it has been excavated. The drawing follows al-Ya’qubi and al-Khatib as given by [Archnet](https://www.archnet.org/sites/3826) and [Smarthistory](https://smarthistory.org/baghdad/), with Creswell’s diameter of 2,638 m, the largest of the estimates. Houses, lanes, suburbs and the front of the palace are drawn freely.
+- **Bowl** (Metropolitan Museum 451802): `scripts/islam_strip.py` unrolls its rim from the photograph. The museum gives the translation; where each word begins and ends is our reading.
+- **Star patterns**: the method of E. H. Hankin, *The Drawing of Geometric Patterns in Saracenic Art* (1925).
+- **Astrolabe**: stereographic projection, stars of the year 2000, a short formula for the sun that is good to about half a degree.
+- **Muslims in 2020**: [Pew Research Center, 2025](https://www.pewresearch.org/religion/2025/06/09/muslim-population-change/).
+- There are no pictures of the Prophet Muhammad.
+- Apple TV shows the halls and objects, not yet the four things to use.
 
 ## Inscriptions
 

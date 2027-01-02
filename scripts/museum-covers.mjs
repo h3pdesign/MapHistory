@@ -120,6 +120,13 @@ const rooms={
     {image:'countries/egypt/large/hippo.avif',x:310,top:795,high:260,wide:380},
     {image:'countries/egypt/large/cat.avif',x:1305,top:795,high:430,wide:290},
     {image:'countries/egypt/large/tut.avif',x:800,top:790,high:540,wide:430}]},
+  // The astrolabe of a prince between the lion of incense, a lamp of a mosque, the brazier of a sultan and a cock of bronze.
+  islam:{wall:['#1f6a70','#0a2230'],floor:['#7a5a36','#26180c'],plinth:stone,light:'#ffe9b8',pieces:[
+    {image:'countries/islam/large/lamp.avif',x:490,top:570,high:420,wide:280},
+    {image:'countries/islam/large/ewer.avif',x:1115,top:570,high:440,wide:230},
+    {image:'countries/islam/large/lion.avif',x:300,top:800,high:470,wide:270},
+    {image:'countries/islam/large/brazier.avif',x:1290,top:795,high:270,wide:350},
+    {image:'countries/islam/large/astrolabe.avif',x:800,top:795,high:600,wide:400}]},
   // Aristotle between a cup of Rome, the star architect of Egypt, a healer of India and a telescope of Europe.
   cultures:{wall:['#35637f','#101f33'],floor:['#6b5138','#20160e'],plinth:stone,light:'#ffeccb',pieces:[
     {image:'science/cut/large/charakas-book-of-the-healing-art.avif',x:480,top:560,high:330,wide:240},
