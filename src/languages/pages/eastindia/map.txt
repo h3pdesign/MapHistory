@@ -1,0 +1,32 @@
+# French, Spanish and Danish for public/eastindia/map.json: English|French|Spanish|Danish.
+British Crown|Couronne britannique|Corona británica|Den britiske krone
+Qing China|Chine des Qing|China Qing|Qing-Kina
+Ming China|Chine des Ming|China Ming|Ming-Kina
+Burma|Birmanie|Birmania|Burma
+Sultanate of Bantam|Sultanat de Bantam|Sultanato de Bantam|Sultanatet Bantam
+Ethiopia|Éthiopie|Etiopía|Etiopien
+Calcutta (Kolkata)|Calcutta (Kolkata)|Calcuta (Kolkata)|Calcutta (Kolkata)
+Bencoolen, Fort Marlborough|Bencoolen, fort Marlborough|Bencoolen, fuerte Marlborough|Bencoolen, Fort Marlborough
+Canton, factory|Canton, comptoir|Cantón, factoría|Kanton, faktori
+Rangoon (Yangon)|Rangoun (Yangon)|Rangún (Yangon)|Rangoon (Yangon)
+Blackwall, shipyard and docks|Blackwall, chantier naval et docks|Blackwall, astillero y muelles|Blackwall, skibsværft og dokke
+Hooghly|Hooghly|Hugli|Hooghly
+Patna, saltpetre and opium|Patna, salpêtre et opium|Patna, salitre y opio|Patna, salpeter og opium
+Bushire|Bouchehr|Bushehr|Bushehr
+Mocha, coffee|Moka, café|Moca, café|Mokka, kaffe
+Run, Banda Islands|Run, îles Banda|Run, islas de Banda|Run, Bandaøerne
+Tonkin (Hanoi)|Tonkin (Hanoï)|Tonkín (Hanói)|Tonkin (Hanoi)
+Malacca|Malacca|Malaca|Malakka
+Macau|Macao|Macao|Macao
+Cape Town|Le Cap|Ciudad del Cabo|Kapstaden
+London–Surat and Bombay, silver and wool|Londres–Surate et Bombay, argent et laine|Londres–Surat y Bombay, plata y lana|London–Surat og Bombay, sølv og uld
+London–Madras–Calcutta|Londres–Madras–Calcutta|Londres–Madrás–Calcuta|London–Madras–Calcutta
+Homeward by the Cape and St Helena, cotton, silk and saltpetre|Retour par Le Cap et Sainte-Hélène, coton, soie et salpêtre|Regreso por El Cabo y Santa Elena, algodón, seda y salitre|Hjem om Kap og Sankt Helena, bomuld, silke og salpeter
+Tea from Canton|Thé de Canton|Té de Cantón|Te fra Kanton
+Opium from Calcutta to China|Opium de Calcutta vers la Chine|Opio de Calcuta a China|Opium fra Calcutta til Kina
+Cotton cloth of the Coromandel Coast for pepper and spices|Cotonnades de la côte de Coromandel contre poivre et épices|Telas de algodón de la costa de Coromandel por pimienta y especias|Bomuldsstof fra Coromandelkysten for peber og krydderier
+Pepper from Bencoolen|Poivre de Bencoolen|Pimienta de Bencoolen|Peber fra Bencoolen
+Persian Gulf, silk and horses|Golfe Persique, soie et chevaux|Golfo Pérsico, seda y caballos|Den Persiske Golf, silke og heste
+Coffee from Mocha|Café de Moka|Café de Moca|Kaffe fra Mokka
+Steamers to Suez, mail in weeks instead of months|Vapeurs vers Suez, courrier en semaines au lieu de mois|Vapores a Suez, correo en semanas en lugar de meses|Dampskibe til Suez, post på uger i stedet for måneder
+Enslaved people from Madagascar to St Helena|Esclaves de Madagascar vers Sainte-Hélène|Personas esclavizadas de Madagascar a Santa Elena|Slavegjorte fra Madagaskar til Sankt Helena

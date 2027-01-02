@@ -1,0 +1,28 @@
+# French, Spanish and Danish for public/danishcolonies/map.json: English|French|Spanish|Danish.
+Denmark(-Norway)|Danemark(-Norvège)|Dinamarca(-Noruega)|Danmark(-Norge)
+Brandenburg-Prussia|Brandebourg-Prusse|Brandeburgo-Prusia|Brandenburg-Preussen
+Jan Conny of Ahanta|Jan Conny d’Ahanta|Jan Conny de Ahanta|Jan Conny af Ahanta
+Independent today|Indépendants aujourd’hui|Independientes hoy|Selvstændige i dag
+Danish West Indies|Antilles danoises|Antillas Danesas|Dansk Vestindien
+Danish Gold Coast|Côte-de-l’Or danoise|Costa de Oro Danesa|Dansk Guldkyst
+Greenland|Groenland|Groenlandia|Grønland
+Iceland|Islande|Islandia|Island
+Faroe Islands|Îles Féroé|Islas Feroe|Færøerne
+US Virgin Islands|Îles Vierges américaines|Islas Vírgenes de EE. UU.|De Amerikanske Jomfruøer
+Canton|Canton|Cantón|Kanton
+Nancowry, Nicobars|Nancowry, Nicobar|Nancowry, Nicobar|Nancowry, Nicobarerne
+Coral Bay, St John|Coral Bay, Saint-Jean|Coral Bay, San Juan|Coral Bay, Sankt Jan
+Crab Island (Vieques)|Île aux Crabes (Vieques)|Isla del Cangrejo (Vieques)|Krabbeøen (Vieques)
+Great Nicobar|Grande Nicobar|Gran Nicobar|Store Nicobar
+Copenhagen–Christiansborg|Copenhague–Christiansborg|Copenhague–Christiansborg|København–Christiansborg
+From Christiansborg to St Thomas|De Christiansborg à Saint-Thomas|De Christiansborg a Santo Tomás|Fra Christiansborg til Sankt Thomas
+Sugar to Copenhagen|Sucre vers Copenhague|Azúcar a Copenhague|Sukker til København
+Copenhagen–Tranquebar|Copenhague–Tranquebar|Copenhague–Tranquebar|København–Trankebar
+Tranquebar–Bantam–Makassar, cotton for spices|Tranquebar–Bantam–Makassar, coton contre épices|Tranquebar–Bantam–Makasar, algodón por especias|Trankebar–Bantam–Makassar, bomuld for krydderier
+Tranquebar–Serampore|Tranquebar–Serampore|Tranquebar–Serampore|Trankebar–Serampore
+Copenhagen–Canton, tea and porcelain|Copenhague–Canton, thé et porcelaine|Copenhague–Cantón, té y porcelana|København–Kanton, te og porcelæn
+Greenland trade|Commerce du Groenland|Comercio de Groenlandia|Grønlandshandelen
+Pillau–Guinea|Pillau–Guinée|Pillau–Guinea|Pillau–Guinea
+Gum from Arguin|Gomme d’Arguin|Goma de Arguin|Gummi fra Arguin
+From Guinea to St Thomas, Brandenburg|De Guinée à Saint-Thomas, Brandebourg|De Guinea a Santo Tomás, Brandeburgo|Fra Guinea til Sankt Thomas, Brandenburg
+Brandenburg’s sugar to Emden|Sucre du Brandebourg vers Emden|Azúcar de Brandeburgo a Emden|Brandenburgs sukker til Emden

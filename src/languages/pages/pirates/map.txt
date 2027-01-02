@@ -1,0 +1,67 @@
+# French, Spanish and Danish for public/pirates/map.json: English|French|Spanish|Danish.
+Jamaica|Jamaïque|Jamaica|Jamaica
+Isthmus of Darien|Isthme de Darién|Istmo del Darién|Dariéntangen
+Havana|La Havane|La Habana|Havana
+Panama|Panama|Panamá|Panama
+New Orleans|La Nouvelle-Orléans|Nueva Orleans|New Orleans
+England/Britain|Angleterre/Grande-Bretagne|Inglaterra/Gran Bretaña|England/Storbritannien
+Buccaneers and pirates|Boucaniers et pirates|Bucaneros y piratas|Bukanerer og pirater
+Indigenous lands|Terres indigènes|Tierras indígenas|Oprindelige folks land
+New states|Nouveaux États|Nuevos Estados|Nye stater
+Cayman Islands|Îles Caïmans|Islas Caimán|Caymanøerne
+Turks and Caicos|Îles Turques-et-Caïques|Turcas y Caicos|Turks- og Caicosøerne
+Old Providence|Providencia|Providencia|Providencia
+Virgin Islands|Îles Vierges|Islas Vírgenes|Jomfruøerne
+St Thomas|Saint-Thomas|Santo Tomás|Sankt Thomas
+St John|Saint-Jean|San Juan (Islas Vírgenes)|Sankt Jan
+St Croix|Sainte-Croix|Santa Cruz|Sankt Croix
+St Martin|Saint-Martin|San Martín|Saint Martin
+St Barthélemy|Saint-Barthélemy|San Bartolomé|Saint Barthélemy
+Saba and Statia|Saba et Saint-Eustache|Saba y San Eustaquio|Saba og Sint Eustatius
+St Kitts|Saint-Christophe|San Cristóbal|Saint Kitts
+St Lucia|Sainte-Lucie|Santa Lucía|Saint Lucia
+St Vincent|Saint-Vincent|San Vicente|Saint Vincent
+New Granada|Nouvelle-Grenade|Nueva Granada|Ny Granada
+Mosquito Coast|Côte des Mosquitos|Costa de los Mosquitos|Moskitokysten
+New Spain|Nouvelle-Espagne|Nueva España|Ny Spanien
+West Florida|Floride occidentale|Florida Occidental|Vestflorida
+Greater Antilles|Grandes Antilles|Antillas Mayores|De Store Antiller
+Leeward Islands|Îles-sous-le-Vent britanniques|Islas de Sotavento|Leeward Islands
+Windward Islands|Îles du Vent|Islas de Barlovento|Windward Islands
+Spanish Main|Tierra Firme|Tierra Firme|Den spanske fastlandskyst
+Bay of Honduras|Golfe du Honduras|Golfo de Honduras|Hondurasbugten
+Bay of Campeche|Baie de Campêche|Bahía de Campeche|Campechebugten
+Gulf of Mexico|Golfe du Mexique|Golfo de México|Den Mexicanske Golf
+Florida Strait|Détroit de Floride|Estrecho de Florida|Floridastrædet
+Bahama Channel|Canal des Bahamas|Canal de las Bahamas|Bahamakanalen
+Windward Passage|Passage du Vent|Paso de los Vientos|Windwardpassagen
+Mona Passage|Canal de la Mona|Canal de la Mona|Monapassagen
+Yucatán Channel|Canal du Yucatán|Canal de Yucatán|Yucatánkanalen
+Caribbean Sea|Mer des Caraïbes|Mar Caribe|Det Caribiske Hav
+Caicos Passage|Passage des Caïques|Paso de Caicos|Caicospassagen
+Santo Domingo|Saint-Domingue|Santo Domingo|Santo Domingo
+Old Panama|Vieux Panama|Panamá Viejo|Gamle Panama
+Basse-Terre (Tortuga)|Basse-Terre (île de la Tortue)|Basse-Terre (isla de la Tortuga)|Basse-Terre (Tortuga)
+Campeche|Campêche|Campeche|Campeche
+St Augustine|Saint Augustine|San Agustín|Saint Augustine
+Guantánamo Bay|Baie de Guantánamo|Bahía de Guantánamo|Guantánamobugten
+El Castillo (San Juan River)|El Castillo (fleuve San Juan)|El Castillo (río San Juan)|El Castillo (San Juanfloden)
+Oranjestad (St Eustatius)|Oranjestad (Saint-Eustache)|Oranjestad (San Eustaquio)|Oranjestad (Sint Eustatius)
+Basse-Terre (Guadeloupe)|Basse-Terre (Guadeloupe)|Basse-Terre (Guadalupe)|Basse-Terre (Guadeloupe)
+St George’s (Bermuda)|St George’s (Bermudes)|St George’s (Bermudas)|St George’s (Bermuda)
+Wreck of the 1715 fleet|Épaves de la flotte de 1715|Pecios de la flota de 1715|Vragene af 1715-flåden
+Wreck of the Atocha|Épave de l’Atocha|Pecio del Atocha|Vraget af Atocha
+Wrecks of the 1733 fleet|Épaves de la flotte de 1733|Pecios de la flota de 1733|Vragene af 1733-flåden
+Wreck of the Queen Anne’s Revenge|Épave du Queen Anne’s Revenge|Pecio del Queen Anne’s Revenge|Vraget af Queen Anne’s Revenge
+Las Aves, wrecks of 1678|Las Aves, épaves de 1678|Las Aves, pecios de 1678|Las Aves, vrag fra 1678
+Wreck of the Quedagh Merchant|Épave du Quedagh Merchant|Pecio del Quedagh Merchant|Vraget af Quedagh Merchant
+Wreck of USS Alligator|Épave de l’USS Alligator|Pecio del USS Alligator|Vraget af USS Alligator
+Spanish sea|Mer espagnole|Mar español|Spansk hav
+First rivals|Premiers rivaux|Primeros rivales|De første rivaler
+Jamaica English|Jamaïque anglaise|Jamaica inglesa|Jamaica engelsk
+After Panama|Après Panama|Tras Panamá|Efter Panama
+Peace of Ryswick|Paix de Ryswick|Paz de Ryswick|Freden i Rijswijk
+Pirates of Nassau|Pirates de Nassau|Piratas de Nassau|Piraterne i Nassau
+Peace of Paris|Paix de Paris|Paz de París|Freden i Paris
+New republics|Nouvelles républiques|Nuevas repúblicas|Nye republikker
+Spain withdraws|L’Espagne se retire|España se retira|Spanien trækker sig

@@ -1,0 +1,41 @@
+# French, Spanish and Danish for public/peasants/map.json: English|French|Spanish|Danish.
+Black Forest and Hegau|Forêt-Noire et Hegau|Selva Negra y Hegau|Schwarzwald og Hegau
+from summer 1524|dès l’été 1524|desde el verano de 1524|fra sommeren 1524
+Upper Swabia and Allgäu|Haute-Souabe et Allgäu|Alta Suabia y Algovia|Oberschwaben og Allgäu
+from January 1525|dès janvier 1525|desde enero de 1525|fra januar 1525
+Franconia|Franconie|Franconia|Franken
+from March 1525|dès mars 1525|desde marzo de 1525|fra marts 1525
+Odenwald and Württemberg|Odenwald et Wurtemberg|Odenwald y Wurtemberg|Odenwald og Württemberg
+from April 1525|dès avril 1525|desde abril de 1525|fra april 1525
+Alsace and Breisgau|Alsace et Brisgau|Alsacia y Brisgovia|Alsace og Breisgau
+Palatinate and Speyer|Palatinat et Spire|Palatinado y Espira|Pfalz og Speyer
+Hesse and Thuringia|Hesse et Thuringe|Hesse y Turingia|Hessen og Thüringen
+Rheingau and Mainz|Rheingau et Mayence|Rheingau y Maguncia|Rheingau og Mainz
+Tyrol|Tyrol|Tirol|Tyrol
+from May 1525|dès mai 1525|desde mayo de 1525|fra maj 1525
+Salzburg and Styria|Salzbourg et Styrie|Salzburgo y Estiria|Salzburg og Steiermark
+Freiburg|Fribourg-en-Brisgau|Friburgo de Brisgovia|Freiburg
+Würzburg, Marienberg|Wurtzbourg, Marienberg|Wurzburgo, Marienberg|Würzburg, Marienberg
+On 17 May the soldiers of the Duke of Lorraine kill the peasants who have surrendered. Estimates range from 16,000 to 20,000 dead.|Le 17 mai, les soldats du duc de Lorraine tuent les paysans qui se sont rendus. Les estimations vont de 16 000 à 20 000 morts.|El 17 de mayo los soldados del duque de Lorena matan a los campesinos que se han rendido. Las estimaciones van de 16 000 a 20 000 muertos.|Den 17. maj dræber hertugen af Lothringens soldater de bønder, der har overgivet sig. Skønnene går fra 16.000 til 20.000 døde.
+Salzburg, Hohensalzburg|Salzbourg, Hohensalzburg|Salzburgo, Hohensalzburg|Salzburg, Hohensalzburg
+Ingolstadt and Sulzdorf|Ingolstadt et Sulzdorf|Ingolstadt y Sulzdorf|Ingolstadt og Sulzdorf
+The Franconian band comes too late to help and is destroyed on 4 June near Giebelstadt.|La troupe franconienne arrive trop tard pour aider et est anéantie le 4 juin près de Giebelstadt.|La tropa franconia llega tarde para ayudar y es aniquilada el 4 de junio cerca de Giebelstadt.|Den frankiske bondehær kommer for sent til hjælp og bliver knust den 4. juni nær Giebelstadt.
+The imperial town sided with the peasants. It surrenders in July after days of shelling.|La ville impériale avait pris le parti des paysans. Elle se rend en juillet après des jours de bombardement.|La ciudad imperial se había puesto de parte de los campesinos. Se rinde en julio tras días de bombardeo.|Rigsstaden holdt med bønderne. Den overgiver sig i juli efter dages beskydning.
+The peasants of Alsace plunder the abbey and make it their headquarters.|Les paysans d’Alsace pillent l’abbaye et en font leur quartier général.|Los campesinos de Alsacia saquean la abadía y la hacen su cuartel general.|Alsaces bønder plyndrer klostret og gør det til deres hovedkvarter.
+On the evening of 20 May Duke Antoine defeats the peasants of central Alsace. Some 4,000 to 6,000 die.|Au soir du 20 mai, le duc Antoine bat les paysans d’Alsace centrale. Quelque 4 000 à 6 000 meurent.|En la tarde del 20 de mayo el duque Antonio derrota a los campesinos de la Alsacia central. Mueren entre 4000 y 6000.|Om aftenen den 20. maj slår hertug Anton bønderne fra det centrale Alsace. Omkring 4.000 til 6.000 dør.
+Brixen|Bressanone|Bresanona|Brixen
+Neustift Abbey|Abbaye de Novacella|Abadía de Novacella|Neustiftklostret
+Peasants plunder the abbey in May. Michael Gaismair is chosen here as their captain.|Des paysans pillent l’abbaye en mai. Michael Gaismair y est élu capitaine.|Los campesinos saquean la abadía en mayo. Michael Gaismair es elegido aquí su capitán.|Bønder plyndrer klostret i maj. Michael Gaismair vælges her til deres anfører.
+Tennenbach Abbey|Abbaye de Tennenbach|Abadía de Tennenbach|Tennenbachklostret
+Peasants of the Breisgau plunder the Cistercian abbey.|Les paysans du Brisgau pillent l’abbaye cistercienne.|Los campesinos de Brisgovia saquean la abadía cisterciense.|Bønder fra Breisgau plyndrer cistercienserklostret.
+Schöntal Abbey|Abbaye de Schöntal|Abadía de Schöntal|Schöntalklostret
+The bands of the Odenwald and the Neckar valley meet in the abbey on 4 April.|Les troupes de l’Odenwald et de la vallée du Neckar s’y réunissent le 4 avril.|Las tropas del Odenwald y del valle del Neckar se reúnen en la abadía el 4 de abril.|Bondehærene fra Odenwald og Neckardalen mødes i klostret den 4. april.
+Horneck Castle|Château de Horneck|Castillo de Horneck|Borgen Horneck
+Seat of the Teutonic Order’s German Master. Peasants burn it.|Siège du maître d’Allemagne de l’ordre Teutonique. Les paysans le brûlent.|Sede del maestre alemán de la Orden Teutónica. Los campesinos lo queman.|Sæde for Den Tyske Ordens tyske mester. Bønderne brænder den af.
+Schäftersheim Convent|Couvent de Schäftersheim|Convento de Schäftersheim|Nonneklostret Schäftersheim
+The Tauber valley band plunders the rich convent on 5 April.|La troupe de la vallée de la Tauber pille le riche couvent le 5 avril.|La tropa del valle del Tauber saquea el rico convento el 5 de abril.|Bondehæren fra Tauberdalen plyndrer det rige kloster den 5. april.
+Tückelhausen Charterhouse|Chartreuse de Tückelhausen|Cartuja de Tückelhausen|Karteuserklostret Tückelhausen
+Peasants plunder the monastery near Ochsenfurt.|Des paysans pillent le monastère près d’Ochsenfurt.|Los campesinos saquean el monasterio cerca de Ochsenfurt.|Bønder plyndrer klostret nær Ochsenfurt.
+Meran|Merano|Merano|Meran
+Trent|Trente|Trento|Trento
+Peasants of the surrounding valleys besiege the bishop’s town.|Les paysans des vallées voisines assiègent la ville de l’évêque.|Los campesinos de los valles vecinos sitian la ciudad del obispo.|Bønder fra dalene omkring belejrer biskoppens by.
