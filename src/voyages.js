@@ -5,6 +5,8 @@
 export const voyages=[
   {file:'sevenyears',id:'fleets',area:'7',name:['Seven Years’ War, 1755–62','Siebenjähriger Krieg, 1755–62'],label:['See the fleets on that day','Die Flotten an diesem Tag'],events:[
     [1756,/Battle of Minorca|Minorca \(1756\)/,'1756-05-20T14:00'],[1759,/Battle of Lagos/,'1759-08-19T10:00'],[1759,/Quiberon/,'1759-11-20T15:30'],[1762,/Havana/,'1762-06-06T18:00'],[1762,/Manila/,'1762-10-06T12:00'],[1758,/Louisbourg/,'1758-06-08T06:00']]},
+  {file:'ottoman',id:'lepantofleets',area:'3',name:['Lepanto, 1571','Lepanto, 1571'],label:['See the fleets on that day','Die Flotten an diesem Tag'],events:[
+    [1571,/Battle of Lepanto/,'1571-10-07T12:00'],[1571,/Famagusta surrenders/,'1571-08-05T12:00']]},
   {file:'britain',id:'armadafleet',area:'g',name:['Spanish Armada, 1588','Spanische Armada, 1588'],label:['See the fleets on that day','Die Flotten an diesem Tag'],events:[
     [1588,/Spanish Armada in the Channel/,'1588-08-08T01:00']]},
   {file:'revolution',id:'fleets1778',area:'W',name:['American War of Independence, 1778–83','Amerikanischer Unabhängigkeitskrieg, 1778–83'],label:['See the fleets on that day','Die Flotten an diesem Tag'],events:[
@@ -17,6 +19,10 @@ export const voyages=[
     [1905,/Battle of Tsushima/,'1905-05-27T13:45']]},
   {file:'ww1',id:'speefleets',area:'1',name:['Spee’s squadron and the Emden, 1914','Spees Geschwader und die Emden, 1914'],label:['See the fleets on that day','Die Flotten an diesem Tag'],events:[
     [1914,/Emden raids Penang/,'1914-10-28T05:00'],[1914,/HMAS Sydney defeats the Emden/,'1914-11-09T09:15'],[1914,/German cruisers shell Papeete/,'1914-09-22T22:00'],[1914,/Battle of Coronel/,'1914-11-01T18:30'],[1914,/Battle of the Falkland Islands/,'1914-12-08T09:45'],[1915,/End of the Dresden/,'1915-03-14T09:30']]},
+  {file:'ww1',id:'jutlandfleets',area:'1',name:['Jutland, 1916','Skagerrak, 1916'],label:['See the fleets on that day','Die Flotten an diesem Tag'],events:[
+    [1916,/Battle of Jutland/,'1916-05-31T18:20']]},
+  {file:'uboats',id:'convoys1940',area:'ŭ',name:['Atlantic convoys, 1940–43','Atlantikkonvois, 1940–43'],label:['See the fleets on that day','Die Flotten an diesem Tag'],events:[
+    [1940,/Convoy SC 7/,'1940-10-18T21:00'],[1941,/Convoy SC 42/,'1941-09-10T04:00'],[1941,/convoy HG 76/,'1941-12-19T04:15'],[1942,/Convoy PQ 17/,'1942-07-04T22:15'],[1943,/largest convoy battle/,'1943-03-17T03:00'],[1943,/Convoy ONS 5/,'1943-05-05T12:00']]},
   {file:'ww2',id:'carriers1941',area:'2',name:['Carriers in the Pacific, 1941–42','Flugzeugträger im Pazifik, 1941–42'],label:['See the fleets on that day','Die Flotten an diesem Tag'],events:[
     [1941,/Attack on Pearl Harbor/,'1941-12-07T06:00'],[1941,/Battle of Wake Island/,'1941-12-23T12:00'],[1942,/Bombing of Darwin/,'1942-02-19T12:00'],[1942,/Battle of the Coral Sea/,'1942-05-08T11:00'],[1942,/Battle of Midway/,'1942-06-04T10:00']]},
   {file:'ww2',id:'bismarck',area:'2',year:1941,name:['Hunt for the Bismarck, 1941','Jagd auf die Bismarck, 1941'],words:/Bismarck\b(?! Sea)|Battle of the Denmark Strait/,label:['Follow the hunt','Die Jagd verfolgen']},

@@ -82,7 +82,7 @@ export function worldWarMap(draw,id,start,dated,home){
     if(alone&&view.together)return campaigns.places(ctx,view,boxes)
     const taken=boxes
     // A campaign that plays by the hour shows its own time.
-    if(!view.together&&!campaigns.chosen()?.days)land?.caption(ctx,view,taken)
+    if(!view.together&&!view.undated&&!campaigns.chosen()?.days)land?.caption(ctx,view,taken)
     campaigns.places(ctx,land?{...view,noFronts:true}:view,taken)
     const {size,place}=begin(ctx,view),{globe,w,h}=view,german=Number(language==='de'),solid=strength(view.alpha)
     marks?.(ctx,view,taken,[0,1])

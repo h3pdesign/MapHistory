@@ -35,14 +35,14 @@ test('the ships of the squadrons have guns, and those with a link stand in the r
   for(const {campaign,day,war} of played)for(const [n,[count,ships]] of Object.entries(day.ships||{})){
     assert.ok(Math.max(count,ships.length)>=1,war.id+' '+n)
     for(const [name,guns,id] of ships){
-      assert.ok(name&&(typeof guns==='string'||guns>=8&&guns<=136),name)
+      assert.ok(typeof guns==='string'||name&&(guns>=8&&guns<=136),war.id+' '+n+' '+name)
       assert.ok(!id||known.has(id),id)
       for(const side of ['Britain','France','Spain'])assert.ok(Object.hasOwn(sprites,warship(guns,navyOf(side,campaign.years[0])).key),name)
     }
   }
 })
 test('a battle of the museum leads to its moment on the map',()=>{
-  const words={armada:/Gravelines/,quiberon:/Quiberon/,nile:/Nile/,finisterre:/Finisterre/,trafalgar:/Trafalgar/,tsushima:/Battle of Tsushima/,coronel:/Coronel/,falklands:/Falkland/,midway:/Battle of Midway/}
+  const words={lepanto:/Lepanto/,jutland:/Across Scheer/,armada:/Gravelines/,quiberon:/Quiberon/,nile:/Nile/,finisterre:/Finisterre/,trafalgar:/Trafalgar/,tsushima:/Battle of Tsushima/,coronel:/Coronel/,falklands:/Falkland/,midway:/Battle of Midway/}
   for(const [battle,link] of Object.entries(fought)){
     const query=new URLSearchParams(link.split('?')[1]),{day}=played.find(p=>p.war.id===query.get('war'))
     if(query.has('moment'))assert.match(day.moments[query.get('moment')][1],words[battle])

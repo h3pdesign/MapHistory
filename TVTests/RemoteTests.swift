@@ -429,7 +429,7 @@ final class RemoteTests: XCTestCase {
         XCTAssertTrue(app.otherElements["Spanish Armada, 1588"].waitForExistence(timeout:10))
         sleep(1)
         snapshot("The wars and voyages to choose from")
-        for _ in 0..<10 {remote.press(.down);usleep(400_000)}
+        for _ in 0..<13 {remote.press(.down);usleep(400_000)}
         remote.press(.select)
         XCTAssertTrue(app.staticTexts["1 / 27"].waitForNonExistence(timeout:20))
         XCTAssertTrue(app.staticTexts["1 / 11"].waitForExistence(timeout:20))
@@ -440,7 +440,7 @@ final class RemoteTests: XCTestCase {
         focus(war,.down,in:app)
         remote.press(.select)
         sleep(2)
-        for _ in 0..<11 {remote.press(.down);usleep(400_000)}
+        for _ in 0..<14 {remote.press(.down);usleep(400_000)}
         remote.press(.select)
         XCTAssertTrue(app.staticTexts["1 / 9"].waitForExistence(timeout:20))
         sleep(3)

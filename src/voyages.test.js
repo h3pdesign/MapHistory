@@ -31,7 +31,7 @@ test('every played campaign has moments in order and ships that sail at a possib
 test('events of the Bismarck, the Titanic and the march across the Belts offer to play their voyages',async()=>{
   const {pages}=await read('history/manifest'),rows=(await Promise.all(pages.map((_,i)=>read('history/index-'+i)))).flat()
   const found=rows.filter(voyageOf)
-  for(const [id,count] of [['bismarck',8],['titanic',4],['ice1658',2],['armadafleet',1],['fleets1778',10],['nilefleet',2],['trafalgarfleets',3],['tsushimafleets',1],['speefleets',6],['carriers1941',5]]){
+  for(const [id,count] of [['bismarck',8],['titanic',4],['ice1658',2],['armadafleet',1],['fleets1778',10],['nilefleet',2],['trafalgarfleets',3],['tsushimafleets',1],['speefleets',6],['lepantofleets',2],['jutlandfleets',1],['convoys1940',6],['carriers1941',5]]){
     const own=found.filter(row=>voyageOf(row).id===id)
     assert.equal(own.length,count)
     assert.ok(own.every(row=>row[2].includes(voyageOf(row).area)))

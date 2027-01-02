@@ -4,7 +4,7 @@
 // Its picture is cut to 2:1.
 export const themes=[
   {id:'land',name:['On land','Zu Lande'],cards:[
-    ['#history?area=1','ww1.webp',[1],'1914–1918',['Map of the First World War','Karte des Ersten Weltkriegs'],['Fronts on 16 dates, 23 campaigns and all events.','Fronten an 16 Tagen, 23 Feldzüge und alle Ereignisse.']],
+    ['#history?area=1','ww1.webp',[1],'1914–1918',['Map of the First World War','Karte des Ersten Weltkriegs'],['Fronts on 16 dates, 24 campaigns and all events.','Fronten an 16 Tagen, 24 Feldzüge und alle Ereignisse.']],
     ['#history?area=2','ww2.webp',[2],'1937–1945',['Map of the Second World War','Karte des Zweiten Weltkriegs'],['Who held which land on 17 dates, from Nanjing to Hiroshima.','Wer an 17 Tagen welches Land hielt, von Nanking bis Hiroshima.']],
     ['#armies','start/armies.webp',[1,2],'1914–1945',['The armies compared','Die Armeen im Vergleich'],['Strength, land battles, generals and the dead of the great armies, with tanks and soldiers as models.','Stärke, Landschlachten, Generale und Tote der großen Armeen, mit Panzern und Soldaten als Modellen.']],
     ['#ships?part=wonder','army/models/maus.webp',[2],'1942–1945',['German Wunderwaffen','Deutsche Wunderwaffen'],['What was built, what was only planned, and who paid for it.','Was gebaut wurde, was nur geplant war und wer dafür bezahlte.']],
