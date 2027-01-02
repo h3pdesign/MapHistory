@@ -1,5 +1,5 @@
-/* The page of museums: the foyer with one large museum, the building on its lawn in the evening, and the wing that is open. Colours of rooms, walls and
-   lawn are those of the building and stay the same in every look. */
+/* The page of museums: the foyer with one large museum, the building on its lawn in the evening, and the wing that is open. The building is a picture, the
+   lawn around it stays the same in every look. */
 .wingsPage{--grass:#1f4a3a;--dusk:#16382f;color:#fff;background:var(--dusk)}
 #start .wingsPage section{padding:0;border:0;border-radius:0;background:none}
 #start .wingsPage :is(h1,h2){display:block;margin:0;color:#fff;font-family:var(--serif);font-weight:400;letter-spacing:-.02em}
@@ -36,17 +36,21 @@
 .grounds .wrap{padding:36px 0 44px}
 .grounds .head{text-align:center}
 #start .grounds h2{font-size:clamp(28px,3vw,38px);line-height:1.15}
-.building{width:min(100%,112vh,1040px);margin:22px auto 0}
-.building svg{display:block;width:100%;height:auto;overflow:visible}
-.building .wing{cursor:pointer}
-.building text{font-family:var(--serif);letter-spacing:.01em;pointer-events:none}
-.building .hall{transition:filter .25s}
-.building .wing:hover .hall{filter:brightness(1.13)}
-.building .wing .hall:hover{filter:brightness(1.3)}
-.building .sign{transition:fill .25s}
-.building .wing:is(:hover,.open) .sign{fill:#ffe3a1}
+.building{width:min(100%,130vh,1180px);margin:16px auto 0}
+:is(.building,.wingView){position:relative}
+:is(.building,.wingView) img{display:block;width:100%;height:auto}
+:is(.building,.wingView) svg{position:absolute;inset:0;width:100%;height:100%}
+.building .wing,.wingView .hall{cursor:pointer}
+:is(.building,.wingView) text{font-family:var(--serif);letter-spacing:.01em;pointer-events:none}
+.building text{fill:#fff}
+polygon.room{fill:#fff;fill-opacity:0;stroke:#ffe3a1;stroke-opacity:0;stroke-width:2;transition:fill-opacity .2s,stroke-opacity .2s}
+.building .sign{fill:#fff;fill-opacity:0;transition:fill-opacity .25s}
+.building .wing:is(:hover,.open) .sign{fill:#ffe3a1;fill-opacity:1}
 .building .wing:is(:hover,.open) text{fill:#2b2413}
-/* The wing that is open */
+.building img{mask-image:linear-gradient(90deg,#0000,#000 9%,#000 91%,#0000)}
+/* The wing that is open, closer, with the names of its museums on the walls */
+.wingView{max-width:125vh;margin:22px auto 0;overflow:hidden;border-radius:4px;box-shadow:0 14px 40px #0006}
+.wingView text{fill:#4a3a28}
 #start .wingsPage .wingRooms{display:block;scroll-margin-top:0;background:radial-gradient(90% 700px at 50% 0,#285444,var(--dusk))}
 .wingBar{position:sticky;z-index:3;top:0;display:flex;align-items:center;gap:14px;margin-inline:calc(50% - 50vw);padding:10px max(24px,50vw - 620px);background:var(--dusk);box-shadow:0 1px 0 #ffffff24}
 #start .wingBar button{flex:none;min-height:44px;padding:0 15px;border-radius:22px;color:#fff;font-size:14.5px;font-weight:600;white-space:nowrap}
@@ -67,15 +71,27 @@
 .wingRooms nav{display:flex;flex-wrap:wrap;gap:0 16px;margin-top:7px}
 #start .wingRooms nav a{display:inline-flex;align-items:center;min-height:32px;color:#ffffffcf;font-size:14px;text-decoration:underline;text-decoration-color:#ffffff59;text-underline-offset:4px}
 #start .wingRooms nav a:hover{color:#fff;text-decoration-color:#fff}
-.wingRooms .found img{animation:found 1.6s .3s ease-out}
+.wingRooms li.found img{animation:found 1.6s .3s ease-out}
+.wingView .found polygon.room{animation:lit 2.4s .3s ease-out}
+@keyframes lit{0%,70%{fill-opacity:.12;stroke-opacity:1}}
 @keyframes found{0%,60%{box-shadow:0 0 0 4px #30241c,0 0 0 9px #ffe3a1}}
-/* The small building on the way in */
-.ways [data-way=museums]{background:radial-gradient(90% 80% at 50% 30%,#3b7a5a,#1f4a3a 75%)}
-.ways [data-way=museums] svg{position:absolute;inset:6% 0 auto 8%;width:92%;height:67%;overflow:visible;transition:transform .5s cubic-bezier(.2,.7,.2,1)}
-#start .ways a:has(.wing)::after{background:linear-gradient(0deg,#0b211adb,#0b211a80 26%,transparent 46%);pointer-events:none}
-.ways a:has(.wing) .words{pointer-events:none}
-.ways a:is(:hover,:focus-visible) svg{transform:scale(1.03)}
-.ways .wing .roof{transition:fill .2s}
+/* The building on the front of the start page, below the ways in */
+#start .houseFront{display:block;padding:40px 0 34px;border:0;background:radial-gradient(60% 76% at 50% 56%,#336b50,#1f4a3a 62%,#16382f);color:#fff}
+.houseFront .head{display:block;padding:0 24px;text-align:center}
+#start .houseFront h2{display:block;margin:0;font:400 clamp(28px,3vw,38px)/1.15 var(--serif);letter-spacing:-.02em}
+#start .houseFront h2 a{color:#fff;text-decoration:none}
+#start .houseFront h2 a:hover{text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:5px}
+#start .houseFront h2 a:focus-visible{outline:3px solid #ffe3a1;outline-offset:3px}
+.houseFront .head p{max-width:none;margin:5px 0 0;color:#ffffffd0;font-size:16px;line-height:1.5}
+.house{position:relative;width:min(100%,128vh,1240px);margin:0 auto}
+.houseFront img{display:block;width:100%;height:auto;mask-image:linear-gradient(90deg,#0000,#000 8%,#000 92%,#0000)}
+.house svg{position:absolute;inset:0;width:100%;height:100%}
+.house .upright{display:none}
+.house .wing{cursor:pointer}
+.house .roof{fill:#ffe3a1;fill-opacity:0;transition:fill-opacity .2s}
+/* Each name stands on a field in the tone of its wing. */
+#start .house a{position:absolute;left:var(--x);top:var(--y);transform:translate(-50%,-50%);padding:6px 15px 7px;border-radius:20px;background:color-mix(in srgb,var(--tone) 74%,#000);box-shadow:0 2px 9px #0008;color:#fff;font:400 clamp(16px,1.5vw,21px)/1.2 var(--serif);text-decoration:none;white-space:nowrap;transition:background .2s,color .2s}
+#start .house a:is(:hover,:focus-visible){background:#ffe3a1;color:#2b2413;outline-offset:3px}
 @media(max-width:1000px){
   .front{grid-template-columns:minmax(0,1fr)}
   .newest ul{display:grid;grid-template-columns:repeat(3,minmax(0,1fr))}
@@ -89,13 +105,20 @@
   .large span{padding:0 16px 74px}
   .large small{display:-webkit-box;overflow:hidden;-webkit-box-orient:vertical;-webkit-line-clamp:3}
   .grounds .head{padding:0 20px}
-  .ways [data-way=museums] svg{inset:5% 0 auto;width:100%;height:70%}
   #start .chosen .try{left:16px;bottom:16px}
   .newest ul{gap:12px}
   .newest strong{font-size:14px}
   .newest small{display:none}
   .grounds .wrap{width:100%!important;padding:28px 0 26px}
-  .building{width:100%;margin-top:14px}
+  #start .houseFront{padding:28px 0 20px}
+  .house{width:100%}
+  .house .front{display:none}
+  .house .upright{display:block}
+  #start .house a{left:var(--u);top:var(--v);padding:4px 9px 5px;font-size:13.5px}
+  :is(.houseFront,.building) img{mask-image:linear-gradient(90deg,#0000,#000 3%,#000 97%,#0000)}
+  .building{width:100%;margin-top:6px}
+  .wingView{margin:16px -24px 0;border-radius:0}
+  .wingView text{display:none}
   .wingBar{gap:8px;padding:8px 0 8px 14px}
   #start .toPlan{width:44px;padding:0}
   .toPlan span{display:none}
@@ -104,5 +127,8 @@
   .wingRooms li{flex:0 0 86%;scroll-snap-align:start}
   #start .wingRooms nav a{min-height:40px}
 }
-@media(hover:hover){.ways .wing:hover .roof{fill:#ffe3a1}}
-@media(prefers-reduced-motion:reduce){.wingsPage *,.ways .wing *,.ways svg{animation:none!important;transition:none!important}}
+@media(hover:hover){
+  .house .wing:hover .roof{fill-opacity:.26}
+  polygon.room:hover{fill-opacity:.1;stroke-opacity:1}
+}
+@media(prefers-reduced-motion:reduce){.wingsPage *,.house *{animation:none!important;transition:none!important}}
