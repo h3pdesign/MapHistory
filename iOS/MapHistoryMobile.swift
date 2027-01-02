@@ -85,9 +85,16 @@ struct MapScreen: View {
 @available(iOS 26, *)
 private struct GlassTabs: View {
     let session: MapSession
-    private let tabs = [("house", "Start", "Start"), ("clock.arrow.circlepath", "History", "Geschichte"),
-                        ("safari", "Expeditions", "Expeditionen"), ("shield", "Battles", "Schlachten"),
-                        ("cube", "Models", "Modelle"), ("square.grid.2x2", "More", "Mehr")]
+    private let symbols = ["house", "clock.arrow.circlepath", "safari", "shield", "cube", "square.grid.2x2"]
+    /// The names of the tabs, then those of the buttons at the top, as on the pages (src/languages/start.txt).
+    private static let names = [
+        "en": ["Start", "History", "Expeditions", "Battles", "Models", "More", "Music", "Choose a language", "Settings"],
+        "de": ["Start", "Geschichte", "Expeditionen", "Schlachten", "Modelle", "Mehr", "Musik", "Sprache wählen", "Einstellungen"],
+        "fr": ["Accueil", "Histoire", "Expéditions", "Batailles", "Maquettes", "Plus", "Musique", "Choisir une langue", "Réglages"],
+        "es": ["Inicio", "Historia", "Expediciones", "Batallas", "Maquetas", "Más", "Música", "Elegir idioma", "Ajustes"],
+        "da": ["Start", "Historie", "Ekspeditioner", "Slag", "Modeller", "Mere", "Musik", "Vælg sprog", "Indstillinger"]
+    ]
+    private var names: [String] { Self.names[session.language] ?? Self.names["en"]! }
 
     private func blockedHeight(_ proxy: GeometryProxy) -> CGFloat {
         if #available(iOS 27.1, *) {
@@ -99,15 +106,14 @@ private struct GlassTabs: View {
     }
 
     private func controls(side: Bool, height: CGFloat) -> some View {
-        ForEach(tabs.indices, id: \.self) { i in
-            let tab = tabs[i]
-            let name = session.language == "de" ? tab.2 : tab.1
+        ForEach(symbols.indices, id: \.self) { i in
+            let name = names[i]
             Button {
                 session.browser?.callAsyncJavaScript("window.sideTab?.(index)", arguments: ["index": i],
                                                      in: nil, in: .page, completionHandler: nil)
             } label: {
                 VStack(spacing: 3) {
-                    Image(systemName: tab.0).font(.system(size: 19, weight: .medium))
+                    Image(systemName: symbols[i]).font(.system(size: 19, weight: .medium))
                     if !side {
                         Text(name).font(.system(size: 11, weight: .semibold)).lineLimit(1).minimumScaleFactor(0.7)
                     }
@@ -168,13 +174,12 @@ private struct GlassTabs: View {
                             .position(x: center, y: height + proxy.safeAreaInsets.bottom - (compact ? 38 : 43))
                     }
                     if session.edgeToEdge {
-                        let de = session.language == "de"
                         GlassEffectContainer(spacing: 4) {
                             HStack(spacing: 6) {
-                                shortcut("music", "music.note", de ? "Musik" : "Music", width: 36)
-                                shortcut("language", nil, de ? "Switch to English" : "Auf Deutsch wechseln", width: 36)
+                                shortcut("music", "music.note", names[6], width: 36)
+                                shortcut("language", nil, names[7], width: 36)
                                 shortcut("pro", nil, "Orbiseum Pro", width: 56)
-                                shortcut("settings", "gearshape", de ? "Einstellungen" : "Settings", width: 44)
+                                shortcut("settings", "gearshape", names[8], width: 44)
                             }
                         }
                         .padding(.trailing, 10).padding(.top, 7)
@@ -263,8 +268,10 @@ final class MapSession: NSObject, WKURLSchemeHandler, WKScriptMessageHandler, WK
     /// The view that a widget asked for before the page existed.
     @ObservationIgnored var link: URL?
 
+    /// The languages of the pages, see `tongues` in src/i18n.js.
+    private static let languages = ["en", "de", "fr", "es", "da"]
     private static var savedLanguage: String {
-        if let saved = UserDefaults.standard.string(forKey: "atlasLanguage"), ["en", "de"].contains(saved) { return saved }
+        if let saved = UserDefaults.standard.string(forKey: "atlasLanguage"), languages.contains(saved) { return saved }
         return Locale.preferredLanguages.first?.hasPrefix("de") == true ? "de" : "en"
     }
 
@@ -371,7 +378,7 @@ final class MapSession: NSObject, WKURLSchemeHandler, WKScriptMessageHandler, WK
             collections.handle(value, page: browser)
             return
         }
-        if let value = data["language"], ["en", "de"].contains(value) {
+        if let value = data["language"], Self.languages.contains(value) {
             language = value
             UserDefaults.standard.set(value, forKey: "atlasLanguage")
         } else if let value = data["startPage"] {
