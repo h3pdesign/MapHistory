@@ -22,6 +22,8 @@ const known={
   hall:['Landeshauptstadt Dresden','https://www.dresden.de/media/pdf/presseamt/rathausturm_dt.pdf']
 }
 const tile={roof:'tile'},copper={roof:'copper'},gothic=(turn,ridge,towers,more)=>({turn,ridge,towers,...more}),round=(turn,ridge,towers,more)=>({turn,ridge,towers,round:true,...more})
+// The frame of the Epiphany Church, in which the houses around it are drawn too.
+const epiphany={turn:125,at:[13.743341,51.060883]}
 const quays=[[1857,[13.7304,51.0608],[13.7362,51.0557],110.9],[1857,[13.7364,51.0556],[13.7540,51.0562],107.9]]
 export const dresden3d={
   id:'dresden',name:['Dresden','Dresden'],boats:[5,26,44],hedges:true,span:[1750,1944],usual:1930,shapes:{...saxon,garden:greatGarden,quay:(m,way,river,ground,top)=>elbeQuay(m,way,river,ground,top),stage:landingStage},town:true,timed:true,fields:true,labels:'light',
@@ -66,6 +68,7 @@ export const dresden3d={
     [['Altmarkt and Kreuzkirche','Altmarkt und Kreuzkirche'],13.7385,51.0492,430,60,,1.02],
     [['New Town Hall','Neues Rathaus'],13.7407,51.0481,520,20,1910,1.05],
     [['Inner New Town','Innere Neustadt'],13.7427,51.0598,900,20,,.95],
+    [['Epiphany Church','Dreikönigskirche'],13.7434,51.0608,250,95,,1.1],
     [['Japanese Palace','Japanisches Palais'],13.7377,51.0598,380,330,,1.05],
     [['Yenidze','Yenidze'],13.7267,51.0589,330,150,1909,1.15],
     [['Central Station','Hauptbahnhof'],13.7320,51.0405,620,330,1898,1.02],
@@ -85,7 +88,9 @@ export const dresden3d={
     'Kreuzkirche':['kreuzkirche',94,known.views,{turn:97,at:[13.73919,51.04872]}],
     'Kreuzkirche (older church)':['parish',92,null,gothic(95,30,[[-26,0,7,92,'cap']],{roof:'tile'})],
     'Sophienkirche (Franciscan church)':['sophien',66,null,{turn:98}],
-    'Epiphany Church':['parish',87.5,known.views,round(125,37,[[-27,0,6.2,87.5,'stone',1857]],{eave:.57})],
+    'Epiphany Church':['dreikoenigskirche',87.5,known.views,{...epiphany,base:113.8}],
+    'Houses south of the Epiphany Church':['southrow',18,null,epiphany],'Hauptstraße 15 to 21':['mainstreet',18.3,null,{...epiphany,base:113.6}],'Houses north of the Epiphany Church':['northrow',17.8,null,epiphany],
+    'Corner house on Königstraße':['redhouse',20.5,null,epiphany],'Rebekka Fountain':['rebekka',4,null,{shade:false,turn:125,at:[13.742562,51.061242]}],
     'Annenkirche':['parish',52,null,round(219,24,[[-18,0,4,52,'cap',1824]],copper)],
     'Old St John’s Church':['parish',24,null,round(100,16,[[0,0,1.6,24,'cap']],tile)],
     'St Matthew’s Church':['parish',36,null,round(118,17,[[-14,0,2.6,36,'cap']],tile)],
@@ -119,7 +124,7 @@ export const dresden3d={
     'Japanese Palace':['japanese',25,null,{turn:152}],'Garden Palace':['garden',22,null,{at:[13.76286,51.03785],castle:'grossergarten'}],
     'Marcolini Palace':['house',14],'Kügelgen House':['house',18,null,tile],'Barracks':['house',14,null,tile],'Jägerhof (Hunting Court)':['house',13,null,tile],'Jägerhof':['house',14,null,tile],
     'Great Opera House at the Zwinger':['house',24,null,tile],'Moretti’s theatre':['house',18,null,tile],'Albert-Theater':['house',26],'Staatsschauspiel Dresden':['house',28,null,copper],
-    'Neustadt Market Hall':['house',22],'Exhibition palace':['house',26],'Sarrasani Circus':['circus',29],'Kugelhaus':['ball',28],
+    'Neustadt Market Hall':['markethall',25.1,null,{turn:125,at:[13.744584,51.060352],base:113.8}],'Exhibition palace':['house',26],'Sarrasani Circus':['circus',29],'Kugelhaus':['ball',28],
     'Central Station':['station',34,null,{turn:117,at:[13.73148,51.04039],halls:[[-4,30,32,-122,54,10],[-50,16,19,-121,121,9],[41.7,15.4,19,-121,121,9]],fronts:[[54,117,-34,26,15]],cupola:[106.3,-3,10]}],
     'Dresden-Neustadt station':['house',20],'Leipziger Bahnhof':['house',12],'Schlesischer Bahnhof':['house',11],
     'Yenidze':['yenidze',62,null,{turn:32}],'Erlweinspeicher':['store',40],'Hochhaus am Albertplatz':['high',40],
@@ -130,6 +135,7 @@ export const dresden3d={
   about:[`<h2>What is known, what is rebuilt</h2>
     <p><b>Streets and landmarks</b> stand on the lines of the city plan. Buildings that still stand, or stand again, have their outline of today. Those that are gone were placed after old plans, to about 30 metres. The great buildings are drawn by hand after ground plans, today’s survey and photographs, but simplified: windows, figures and dormers follow the kind of the building, not a count. A card names the source of a height; heights without one are estimates.</p>
     <p><b>Houses up to 1944</b> follow the official map 1:25,000 of 1938, which draws every closed block and every single house. Houses that still stand have the outline, eaves and roof measured today. Where a block burned in February 1945, its edge and its streets are known; how it was divided into houses, and how high they were, is derived. The button “Which houses are known?” colours each house by this.</p>
+    <p><b>Around the Epiphany Church</b> the church itself, the row south of it, Hauptstraße 15 to 21, the red corner house on Königstraße and the market hall follow today’s survey and photographs, window by window on the streets. The row north of the church has the front of the map of 1938; its division, heights and looks are estimated, and so are the church’s roof before 1859, the figures of its portals, the first year of the houses and the form of the Rebekka Fountain.</p>
     <p><b>Before about 1850</b> the suburbs stand on the ground that the Saxon survey of about 1781 (Meilenblätter) shows as built on. The blocks inside the old walls are those of 1938 in all years, so streets widened later, such as that to Pirnaischer Platz, already show too wide. In which year a house came is a guess; the plan only says when the city reached a place.</p>
     <p><b>In the Great Garden</b> the palace, pavilions and statues are drawn by hand as they stand today; trees and paths are those of today, so in earlier years they are only likely.</p>
     <p><b>Other trees, fields, people and the soot on the sandstone are invented.</b> Until 1820 the ramparts are shown as they were about 1781. Carts, carriages, market stalls and awnings, gardens and hedges, and the boats on the river, are invented too; they only follow the customs of the time.</p>
@@ -138,10 +144,11 @@ export const dresden3d={
     `<h2>Was bekannt ist, was ergänzt ist</h2>
     <p><b>Straßen und Wahrzeichen</b> stehen auf den Linien des Stadtplans. Gebäude, die noch oder wieder stehen, haben ihren heutigen Umriss. Verschwundene sind nach alten Plänen auf etwa 30 Meter genau platziert. Die großen Bauten sind nach Grundrissen, heutiger Vermessung und Fotografien von Hand gezeichnet, aber vereinfacht: Fenster, Figuren und Gauben folgen der Art des Gebäudes und sind nicht abgezählt. Die Karte eines Bauwerks nennt die Quelle seiner Höhe; Höhen ohne Quelle sind geschätzt.</p>
     <p><b>Häuser bis 1944</b> folgen dem Messtischblatt 1:25.000 von 1938, das jeden geschlossenen Block und jedes einzelne Haus zeigt. Häuser, die noch stehen, haben Umriss, Traufe und Dach der heutigen Vermessung. Wo ein Block im Februar 1945 verbrannte, sind sein Rand und seine Straßen bekannt; seine Teilung in Häuser und deren Höhe sind abgeleitet. Der Knopf „Welche Häuser sind belegt?“ färbt jedes Haus danach.</p>
+    <p><b>Rund um die Dreikönigskirche</b> folgen die Kirche selbst, die Häuserzeile südlich davon, die Hauptstraße 15 bis 21, das rote Eckhaus an der Königstraße und die Markthalle der heutigen Vermessung und Fotografien, an den Straßen Fenster für Fenster. Die Zeile nördlich der Kirche hat die Front der Karte von 1938; ihre Teilung, Höhen und ihr Aussehen sind geschätzt, ebenso das Dach der Kirche vor 1859, die Figuren der Portale, das erste Jahr der Häuser und die Form des Rebekkabrunnens.</p>
     <p><b>Vor etwa 1850</b> stehen die Vorstädte auf dem Grund, den die sächsischen Meilenblätter um 1781 als bebaut zeigen. Die Blöcke innerhalb der alten Mauern sind in allen Jahren die von 1938; später verbreiterte Straßen wie die zum Pirnaischen Platz erscheinen also zu früh so breit. In welchem Jahr ein Haus entstand, ist geschätzt; der Plan sagt nur, wann die Stadt einen Ort erreichte.</p>
     <p><b>Im Großen Garten</b> sind Palais, Pavillons und Statuen nach ihrem heutigen Stand von Hand gezeichnet; Bäume und Wege sind die von heute, für frühere Jahre also nur wahrscheinlich.</p>
     <p><b>Andere Bäume, Felder, Menschen und der Ruß auf dem Sandstein sind erfunden.</b> Die Wälle erscheinen bis 1820 so, wie sie um 1781 waren. Auch Fuhrwerke, Kutschen, Marktstände und Markisen, Gärten und Hecken sowie die Boote auf dem Fluss sind erfunden; sie folgen nur dem Brauch der Zeit.</p>
     <p><b>Die Elbe</b> hat die Ufer der amtlichen Karte von 1938, die Kais ihre heute vermessene Höhe; ihre Treppen sind frei gesetzt. Bis 1856 ist sie so breit, wie es die Aufnahme um 1781 nahelegt; wie viel breiter, ist geschätzt, ebenso das Jahr des Wechsels, der in Schritten kam.</p>
     <p><b>Gelände:</b> die heutige Oberfläche ohne Gebäude, spätere Aufschüttungen können also sichtbar sein.</p>`],
-  sources:[['GeoSN: Messtischblatt 4948, 1938; 3D-Stadtmodell LoD2, dl-de/by-2-0, changed','https://www.landesvermessung.sachsen.de/'],['Sächsische Meilenblätter, HTW Dresden','https://kosm.geoinformation.htw-dresden.de/'],['Overture Maps','https://docs.overturemaps.org/attribution/'],known.frauenkirche,known.views]
+  sources:[['GeoSN: Messtischblatt 4948, 1938; 3D-Stadtmodell LoD2, dl-de/by-2-0, changed','https://www.landesvermessung.sachsen.de/'],['Sächsische Meilenblätter, HTW Dresden','https://kosm.geoinformation.htw-dresden.de/'],['Overture Maps','https://docs.overturemaps.org/attribution/'],['Cornelius Gurlitt, Die Bau- und Kunstdenkmäler des Königreichs Sachsen, 21–23, Dresden 1900–1903','https://archive.org/details/pbc.gda.pl.503382_21_Die_Bau_und_Kunstdenkmaler_des_1903'],known.frauenkirche,known.views]
 }
