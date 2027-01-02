@@ -460,17 +460,17 @@ Model for a statue in Vienna by Alois Düll, 19th century|Modèle d’une statue
 Bust of the time of Augustus after a portrait from his lifetime, Naples|Buste de l’époque d’Auguste d’après un portrait de son vivant, Naples|Busto de la época de Augusto según un retrato hecho en vida, Nápoles|Buste fra Augustus’ tid efter et portræt fra hans levetid, Napoli
 Engraving after a gem, later invention|Gravure d’après une gemme, invention tardive|Grabado según una gema, invención posterior|Stik efter en gemme, senere opfindelse
 Ancient marble head, taken to be Caesar|Tête antique de marbre, tenue pour César|Cabeza antigua de mármol, tenida por César|Antikt marmorhoved, anset for Cæsar
-Engraving of about 1800, invented|Gravure vers 1800, inventée|Grabado de hacia 1800, inventado|Stik fra omkring 1800, opfundet
-Later engraving, invented|Gravure plus tardive, inventée|Grabado posterior, inventado|Senere stik, opfundet
-Engraving of 1859, invented|Gravure de 1859, inventée|Grabado de 1859, inventado|Stik fra 1859, opfundet
-Engraving of the 19th century, invented|Gravure du XIXe siècle, inventée|Grabado del siglo XIX, inventado|Stik fra 1800-tallet, opfundet
+Engraving of about 1800, invented|Gravure vers 1800, inventée|Grabado de hacia 1800, inventado|Stik fra omkring 1800, opdigtet
+Later engraving, invented|Gravure plus tardive, inventée|Grabado posterior, inventado|Senere stik, opdigtet
+Engraving of 1859, invented|Gravure de 1859, inventée|Grabado de 1859, inventado|Stik fra 1859, opdigtet
+Engraving of the 19th century, invented|Gravure du XIXe siècle, inventée|Grabado del siglo XIX, inventado|Stik fra 1800-tallet, opdigtet
 Engraving of 1823 after a manuscript in Milan|Gravure de 1823 d’après un manuscrit de Milan|Grabado de 1823 según un manuscrito de Milán|Stik fra 1823 efter et håndskrift i Milano
-Woodcut by André Thevet, 1584, invented|Gravure sur bois d’André Thevet, 1584, inventée|Xilografía de André Thevet, 1584, inventada|Træsnit af André Thevet, 1584, opfundet
-Dutch engraving, invented|Gravure hollandaise, inventée|Grabado holandés, inventado|Hollandsk stik, opfundet
+Woodcut by André Thevet, 1584, invented|Gravure sur bois d’André Thevet, 1584, inventée|Xilografía de André Thevet, 1584, inventada|Træsnit af André Thevet, 1584, opdigtet
+Dutch engraving, invented|Gravure hollandaise, inventée|Grabado holandés, inventado|Hollandsk stik, opdigtet
 Modern bust in Chaeronea|Buste moderne à Chéronée|Busto moderno en Queronea|Moderne buste i Chaironeia
 Initial in a manuscript of 1488–1490, Florence|Initiale d’un manuscrit de 1488–1490, Florence|Inicial en un manuscrito de 1488–1490, Florencia|Initial i et håndskrift fra 1488–1490, Firenze
 Miniature in a manuscript of 1485, Florence|Miniature d’un manuscrit de 1485, Florence|Miniatura en un manuscrito de 1485, Florencia|Miniature i et håndskrift fra 1485, Firenze
-Engraving of the 17th century, invented|Gravure du XVIIe siècle, inventée|Grabado del siglo XVII, inventado|Stik fra 1600-tallet, opfundet
+Engraving of the 17th century, invented|Gravure du XVIIe siècle, inventée|Grabado del siglo XVII, inventado|Stik fra 1600-tallet, opdigtet
 Gospel book of Rabbula, Syria, 6th century|Évangéliaire de Rabula, Syrie, VIe siècle|Evangelios de Rábula, Siria, siglo VI|Rabbulas evangeliebog, Syrien, 500-tallet
 Bust in Thessaloniki, thought by some to be Ammianus|Buste à Thessalonique, Ammien selon certains|Busto en Tesalónica, que algunos creen de Amiano|Buste i Thessaloniki, af nogle anset for Ammianus
 Manuscript of the 10th century, Florence|Manuscrit du Xe siècle, Florence|Manuscrito del siglo X, Florencia|Håndskrift fra 900-tallet, Firenze

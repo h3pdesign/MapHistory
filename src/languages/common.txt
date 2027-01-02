@@ -40,7 +40,7 @@ Searching …|Recherche …|Buscando …|Søger …
 Show all on the map|Tout afficher sur la carte|Mostrar todo en el mapa|Vis alle på kortet
 Show all|Tout afficher|Mostrar todo|Vis alle
 A part of the search could not be loaded.|Une partie de la recherche n’a pas pu être chargée.|No se pudo cargar una parte de la búsqueda.|En del af søgningen kunne ikke indlæses.
-Nothing found for “{}”. Try a shorter or another word.|Aucun résultat pour « {} ». Essayez un mot plus court ou différent, en anglais si possible.|Nada encontrado para «{}». Prueba con otra palabra o una más corta, si puedes en inglés.|Intet fundet for »{}«. Prøv et kortere eller et andet ord, gerne på engelsk.
+Nothing found for “{}”. Try a shorter or another word.|Aucun résultat pour « {} ». Essayez un mot plus court ou différent, en anglais si possible.|No se ha encontrado nada para «{}». Prueba con otra palabra o una más corta, si puedes en inglés.|Intet fundet for »{}«. Prøv et kortere eller et andet ord, gerne på engelsk.
 # Settings and sound
 Store and purchases|Boutique et achats|Tienda y compras|Butik og køb
 One-handed tabs|Onglets à une main|Pestañas para una mano|Faner til én hånd

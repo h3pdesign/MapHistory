@@ -13,7 +13,7 @@ First journey to Italy|Premier voyage en Italie|Primer viaje a Italia|Første re
 Second stay in Venice|Second séjour à Venise|Segunda estancia en Venecia|Andet ophold i Venedig
 Journey to the Netherlands|Voyage aux Pays-Bas|Viaje a los Países Bajos|Rejse til Nederlandene
 1494 The French march to Naples|1494 Les Français marchent sur Naples|1494 Los franceses marchan a Nápoles|1494 Franskmændene marcherer til Napoli
-Charles VIII|Charles VIII|Carlos VIII|Karl VIII
+Charles VIII|Charles VIII|Carlos VIII|Karl 8.
 Return to France|Retour en France|Regreso a Francia|Tilbage til Frankrig
 Francesco Gonzaga with the League|François de Gonzague avec la Ligue|Francisco Gonzaga con la Liga|Francesco Gonzaga med Ligaen
 1499 The fall of Milan|1499 La chute de Milan|1499 La caída de Milán|1499 Milanos fald
@@ -41,7 +41,7 @@ Paris and England|Paris et Angleterre|París e Inglaterra|Paris og England
 Basel and Louvain|Bâle et Louvain|Basilea y Lovaina|Basel og Leuven
 Freiburg and back|Fribourg et retour|Friburgo y de vuelta|Freiburg og tilbage
 1525 Pavia|1525 Pavie|1525 Pavía|1525 Pavia
-Francis I|François Ier|Francisco I|Frans I
+Francis I|François Ier|Francisco I|Frans 1.
 Lannoy, Pescara and Bourbon|Lannoy, Pescara et Bourbon|Lannoy, Pescara y Borbón|Lannoy, Pescara og Bourbon
 1527 The Sack of Rome|1527 Le sac de Rome|1527 El saqueo de Roma|1527 Plyndringen af Rom
 Frundsberg’s Landsknechts|Lansquenets de Frundsberg|Lansquenetes de Frundsberg|Frundsbergs landsknægte

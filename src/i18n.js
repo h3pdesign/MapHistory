@@ -40,7 +40,16 @@ export function say(text,german){
   if(own!==undefined)return own
   const plain=text.trim(),found=plain!==text&&table.get(plain)
   if(found)return text.replace(plain,()=>found)
-  return dates.test(text)?text.replace(/[a-zA-Z]+\.?/g,word=>table.get(word)??word):datedText(text,language)??missed(text)
+  return dates.test(text)?text.replace(/[a-zA-Z]+\.?/g,word=>table.get(word)??word):datedText(text,language)??numbered(text)??joined(text)??missed(text)
+}
+// "Built about 1220 to 1260" is looked up as "Built about {} to {}".
+const numbered=text=>/\d/.test(text)&&table.has(text.replace(/\d+/g,'{}'))?phrase(text.split(/\d+/),...text.match(/\d+/g)):undefined
+// A card joins its notes with a dot, a note of a road names its source: "Alesia–Cabilonum · After Provost 2009".
+const leads=/^(?:After |Built or repaired by: )/
+const joined=text=>{
+  if(text.includes(' · '))return text.split(' · ').map(part=>say(part)).join(' · ')
+  const lead=leads.exec(text)?.[0]
+  if(table.has(lead))return table.get(lead)+text.slice(lead.length).replace(/\bB?CE\b/g,word=>table.get(word)??word)
 }
 // "c. 64 BCE–24 CE" needs no line of its own.
 const dates=/^(?=.*[a-zA-Z])(?:[\d\s,.–-]|c\.|\bBCE?\b|\bCE\b|\bafter\b)+$/
