@@ -31,7 +31,6 @@ disputed|contesté|discutido|omstridt
 Parents, partners, children|Parents, conjoints, enfants|Padres, parejas, hijos|Forældre, partnere, børn
 In the tree of |Dans l’arbre : |En el árbol: |I stamtræet: 
 In the museum of rulers|Au musée des souverains|En el museo de los soberanos|I herskermuseet
-What is uncertain|Ce qui est incertain|Lo que es incierto|Hvad der er usikkert
 Reigns|Règnes|Reinados|Regeringstider
 Show these years on the map|Voir ces années sur la carte|Ver estos años en el mapa|Vis disse år på kortet
 Number of children|Nombre d’enfants|Número de hijos|Antal børn

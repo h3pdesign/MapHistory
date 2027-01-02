@@ -416,9 +416,11 @@ export function createShips(leave){
   /** The page of a tank, a field gun, a unit, an aircraft or an airship. */
   function landPage(s){
     const d=s.land,host=make('div','shipStage',Object.assign(image(s),{alt:t(`Model: ${nameOf(s)}`,`Modell: ${nameOf(s)}`)}))
+    // Three facts stand with the name, the others below the model.
+    const known=(d.car?carFacts:d.rail?trainFacts:d.air?airFacts:landFacts)(d,t,number)
     const near=ships.filter(o=>o.land&&o!==s&&o.a[0]===s.a[0]&&partOf(o)===partOf(s)).sort((a,b)=>(b.c===s.c)-(a.c===s.c)||Math.abs(a.y-s.y)-Math.abs(b.y-s.y)).slice(0,6)
     const soldiers=parts.units[1].includes(s.k),shape=soldiers&&!pikes.has(s.id)?'tall':longKinds.has(s.k)?'long':''
-    const box=layout(s,typeOf(s),shape,host,sureMark('model',landLevel(s),landLook(s)),[[t('Years','Jahre'),span(s)]],[...soldiers?[]:[[t('Status','Stand'),t(...builds[s.b||0])]],...(d.car?carFacts:d.rail?trainFacts:d.air?airFacts:landFacts)(d,t,number)],
+    const box=layout(s,typeOf(s),shape,host,sureMark('model',landLevel(s),landLook(s)),[[t('Years','Jahre'),span(s)],...known.slice(0,2)],[...soldiers?[]:[[t('Status','Stand'),t(...builds[s.b||0])]],...known.slice(2)],
       make('div','shipText',make('p','',t(...d.text)),
         d.battles&&section(t('Battles in 3D','Schlachten in 3D'),make('div','shipLinks',...d.battles.map(id=>{const b=battles.find(b=>b.id===id);return inward(`${t(...b.name)}, ${yearText({y:b.year})}`,`#${id}-3d`,Box)}))),
         d.events&&section(t('Events','Ereignisse'),make('ul','shipRows shipEvents',...d.events.map(e=>make('li','',make('div','',make('span','year',yearText({y:+e.split(' ')[0]})),button('shipTitle',()=>openLink('#history?event='+encodeURIComponent(e)),t(e.slice(e.indexOf(' ')+1),d.german[e]))))))),

@@ -934,3 +934,16 @@ The Roman Empire|L’Empire romain|El Imperio romano|Romerriget
 The Greek world|Le monde grec|El mundo griego|Den græske verden
 Compare with other civilisations|Comparer avec d’autres civilisations|Comparar con otras civilizaciones|Sammenlign med andre civilisationer
 Overview of the World Wars|Aperçu des guerres mondiales|Resumen de las guerras mundiales|Overblik over verdenskrigene
+# Facts and folded parts on the pages of objects
+When|Quand|Cuándo|Hvornår
+Where|Où|Dónde|Hvor
+Who|Qui|Quién|Hvem
+Size|Taille|Tamaño|Størrelse
+Lived|Vie|Vivió|Levede
+Made by|Réalisé par|Hecho por|Skabt af
+Painted by|Peint par|Pintado por|Malet af
+Picture by|Image de|Imagen de|Billede af
+What and where|Quoi et où|Qué y dónde|Hvad og hvor
+What is uncertain|Ce qui est incertain|Lo que es incierto|Hvad der er usikkert
+How large it is|Quelle est sa taille|Qué tamaño tiene|Hvor stort det er
+Sources and method|Sources et méthode|Fuentes y método|Kilder og metode
