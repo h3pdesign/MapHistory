@@ -7,6 +7,7 @@ import {music,onMusic,setMusic} from './music.js'
 import {mixControls} from './musicSwitch.js'
 import {effects,onEffects,setEffects} from './effects.js'
 import {voiceControls} from './audioGuide.js'
+import {downloads} from './downloads.js'
 import {pedestalToggle} from './museum.js'
 import {setTextSize,sizes,textSize} from './textSize.js'
 import './appSettings.css'
@@ -106,6 +107,7 @@ export function settings(){
     try{localStorage.setItem(key,solid.checked?'yes':'no')}catch{}
   }
   lookCards(panel.querySelector('section'))
+  if(app)panel.querySelector('section').before(downloads())
   onLanguage(()=>{
     panel.querySelector('h2').textContent=t('Settings','Einstellungen')
     close.setAttribute('aria-label',t('Close','Schließen'))

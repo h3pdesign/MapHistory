@@ -29,6 +29,8 @@ struct MapWindow: View {
             .onChange(of: phase, initial: true) {
                 store.start()
                 if phase == .active { Task { await store.refreshIfLocked() } }
+                // The list of files is long, so it is not read on the main thread.
+                if phase == .active { Task.detached { await PartStore.shared.resume() } }
             }
             .onDisappear { session.closeInspector() }
             .toolbarBackgroundVisibility(.hidden, for: .windowToolbar)
@@ -207,6 +209,7 @@ final class MapSession: NSObject, WKURLSchemeHandler, WKScriptMessageHandler, WK
     /// A text of the toolbar, the menus or the inspector in the chosen language, or in English if it has no translation.
     func say(_ english: String) -> String { MacText.say(english, language) }
     private let collections = CollectionStore()
+    private let parts = PartDesk()
     weak var browser: WKWebView?
     var showsPro = false
     @ObservationIgnored private var inspector: NSPanel?
@@ -288,13 +291,16 @@ final class MapSession: NSObject, WKURLSchemeHandler, WKScriptMessageHandler, WK
             return
         }
         let resource = root.appendingPathComponent(file).standardizedFileURL
-        guard resource.path.hasPrefix(root.path + "/"),
-              let bytes = try? Data(contentsOf: resource, options: .mappedIfSafe) else {
+        // Other files, such as the ground of the Moon, are plain data.
+        let type = mime[url.pathExtension] ?? "application/octet-stream"
+        guard resource.path.hasPrefix(root.path + "/") else {
             task.didFailWithError(URLError(.fileDoesNotExist))
             return
         }
-        // Other files, such as the ground of the Moon, are plain data.
-        let type = mime[url.pathExtension] ?? "application/octet-stream"
+        guard let bytes = try? Data(contentsOf: resource, options: .mappedIfSafe) else {
+            parts.serve(task, path: String(resource.path.dropFirst(root.path.count + 1)), type: type, page: webView)
+            return
+        }
         // Fetch checks response.ok, which is false for a plain URLResponse with status 0.
         guard let response = HTTPURLResponse(url: url, statusCode: 200, httpVersion: nil,
                                              headerFields: ["Content-Type": type, "Content-Length": String(bytes.count)]) else {
@@ -306,7 +312,7 @@ final class MapSession: NSObject, WKURLSchemeHandler, WKScriptMessageHandler, WK
         task.didFinish()
     }
 
-    func webView(_ webView: WKWebView, stop task: WKURLSchemeTask) {}
+    func webView(_ webView: WKWebView, stop task: WKURLSchemeTask) { parts.stop(task) }
 
     func webView(_ webView: WKWebView, runOpenPanelWith parameters: WKOpenPanelParameters,
                  initiatedByFrame frame: WKFrameInfo, completionHandler: @escaping @MainActor ([URL]?) -> Void) {
@@ -323,6 +329,10 @@ final class MapSession: NSObject, WKURLSchemeHandler, WKScriptMessageHandler, WK
         guard message.frameInfo.isMainFrame, message.frameInfo.request.url?.scheme == "maphistory" else { return }
         if let message = message.body as? [String:String], let value = message["collections"] {
             collections.handle(value, page: browser)
+            return
+        }
+        if let data = message.body as? [String: String], data["parts"] != nil {
+            parts.handle(data, page: browser)
             return
         }
         if let payload = message.body as? [String: Any], let data = payload["exhibit"] as? [String: Any] {

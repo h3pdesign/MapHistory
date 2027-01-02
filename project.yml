@@ -48,6 +48,7 @@ targets:
           cd "$SRCROOT"
           npm run build
           ditto dist "$TARGET_BUILD_DIR/$UNLOCALIZED_RESOURCES_FOLDER_PATH/dist"
+          node scripts/app-parts.mjs take "$TARGET_BUILD_DIR/$UNLOCALIZED_RESOURCES_FOLDER_PATH/dist"
   MapHistoryTV:
     type: application
     platform: tvOS
@@ -150,6 +151,7 @@ targets:
           cd "$SRCROOT"
           npm run build
           ditto dist "$TARGET_BUILD_DIR/$UNLOCALIZED_RESOURCES_FOLDER_PATH/dist"
+          node scripts/app-parts.mjs take "$TARGET_BUILD_DIR/$UNLOCALIZED_RESOURCES_FOLDER_PATH/dist"
     settings:
       base:
         CODE_SIGN_ENTITLEMENTS: Collections.entitlements
@@ -215,6 +217,7 @@ targets:
           npm run build
           node scripts/vision-models.mjs "$TARGET_BUILD_DIR/$UNLOCALIZED_RESOURCES_FOLDER_PATH/Spatial"
           ditto dist "$TARGET_BUILD_DIR/$UNLOCALIZED_RESOURCES_FOLDER_PATH/dist"
+          node scripts/app-parts.mjs take "$TARGET_BUILD_DIR/$UNLOCALIZED_RESOURCES_FOLDER_PATH/dist"
     settings:
       base:
         CODE_SIGN_ENTITLEMENTS: Collections.entitlements

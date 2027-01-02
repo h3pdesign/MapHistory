@@ -312,8 +312,11 @@ export function createCastles(leave){
       view.style.backgroundImage=`url(${locate(entry.picture)})`
       const grown=growInto(view)
       story();page.scrollTop=0
-      const [made,buffer,{castleStage},spot,events]=await Promise.all([entry.load(),fetch(`./castles/${entry.id}.dem`).then(r=>{if(!r.ok)throw Error(t('The land could not be loaded.','Das Gelände konnte nicht geladen werden.'));return r.arrayBuffer()}),import('./castles/view.js'),import('./castleNear.js').then(m=>m.castleOnMap(next.id)).catch(console.warn),import('./castleNear.js').then(m=>m.eventsAt(next)).catch(()=>[]),grown])
+      const noLand=t('The land could not be loaded.','Das Gelände konnte nicht geladen werden.')
+      const [made,buffer,{castleStage},spot,events]=await Promise.all([entry.load(),fetch(`./castles/${entry.id}.dem`).then(r=>{if(!r.ok)throw Error(noLand);return r.arrayBuffer()}).catch(console.warn),import('./castles/view.js'),import('./castleNear.js').then(m=>m.castleOnMap(next.id)).catch(console.warn),import('./castleNear.js').then(m=>m.eventsAt(next)).catch(()=>[]),grown])
       if(mine!==asked||!el.open)return
+      // Without a connection the page stays open with its picture and its story. The next visit tries again.
+      if(!buffer){onMap=spot;past=events;story();wait.textContent=noLand;return}
       // Without what lies beyond, the castle still stands on its own land.
       const far=await beyond(made).catch(console.warn)
       if(mine!==asked||!el.open)return
