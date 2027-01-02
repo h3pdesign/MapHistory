@@ -18,7 +18,6 @@ Tap them one after the other, from the earliest to the latest. Tap again to take
 Not quite|Pas tout à fait|No del todo|Ikke helt
 To the result|Au résultat|Al resultado|Til resultatet
 Next question|Question suivante|Pregunta siguiente|Næste spørgsmål
-Challenge of the day|Défi du jour|Reto del día|Dagens udfordring
 Question {} of 7|Question {} sur 7|Pregunta {} de 7|Spørgsmål {} af 7
 Practice: |Entraînement : |Práctica: |Øvelse: 
 a mix|un mélange|una mezcla|en blanding

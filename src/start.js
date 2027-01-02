@@ -1,6 +1,7 @@
-import {welcome} from './welcome.js'
+import {shortTours,welcome} from './welcome.js'
+import {showcase} from './startShowcase.js'
 import {storeControls} from './appSettings.js'
-import {createElement,ArrowRight,LocateFixed,MessageSquarePlus,MessageSquareWarning,Search} from 'lucide'
+import {createElement,ArrowRight,ChevronLeft,Search} from 'lucide'
 import {language,onLanguage,languageButton} from './i18n.js'
 import {lookCards} from './looks.js'
 import {musicButton} from './musicSwitch.js'
@@ -45,6 +46,9 @@ import {startSearch} from './startSearch.js'
 import {startFace,startLarge,startLineages} from './startLineages.js'
 import {startToday} from './startToday.js'
 import {startQuiz} from './startQuiz.js'
+import {startDaily} from './startDaily.js'
+import {openingScene} from './startScene.js'
+import {tiles,ways} from './startRooms.js'
 import {fleetsPreview} from './fleetsPreview.js'
 import {seaWars} from './voyages.js'
 import './fleetsPreview.css'
@@ -99,19 +103,19 @@ const sections=()=>[
   {id:'battles',name:t('Battles','Schlachten'),
     text:t(`${battles.length} battles as table models, each animated phase by phase on old plans, real terrain and the open sea.`,`${battles.length} Schlachten als Tischmodelle, jede Phase für Phase animiert auf alten Plänen, in echtem Gelände und auf offener See.`),
     more:[[t('Museum of battles','Museum der Schlachten'),links.battlefields],[t('All battles','Alle Schlachten'),'']],tabs:battleTabs()},
-  {id:'genealogy',row:'people',name:t('Rulers and family trees','Herrscher und Stammbäume'),
+  {id:'genealogy',name:t('Rulers and family trees','Herrscher und Stammbäume'),
     text:t('Who ruled Europe from 324 to today, with parents, marriages and children.','Wer Europa von 324 bis heute regierte, mit Eltern, Ehen und Kindern.'),
     rows:[['england','England'],['france','France','Frankreich'],['empire','Empire and Germany','Reich und Deutschland'],['russia','Russia','Russland']].map(([id,en,de=en])=>[t(en,de),'?throne='+id])},
-  {id:'enlightenment',row:'people',name:t('The Enlightenment','Die Aufklärung'),
+  {id:'enlightenment',name:t('The Enlightenment','Die Aufklärung'),
     text:t('Kant, Lessing, Voltaire and 76 others: where they lived, met and quarrelled.','Kant, Lessing, Voltaire und 76 andere: wo sie lebten, sich trafen und stritten.'),
     rows:[[t('Museum: eleven halls and 48 journeys','Museum: elf Säle und 48 Reisen'),links.aufklaerung],...[['1740-1758','Voltaire and the king','Voltaire und der König'],['1751-1772','Encyclopédie and salons','Encyclopédie und Salons'],['1770-1783','Reform and revolt','Reform und Aufstand'],['1784-1804','What is Enlightenment?','Was ist Aufklärung?']].map(([years,en,de])=>[t(en,de),links.enlightenment+'&years='+years])]},
-  {id:'music',row:'people',name:t('Music','Musik'),
+  {id:'music',name:t('Music','Musik'),
     text:t('Composers and musicians with portraits, main works and music to hear.','Komponisten und Musiker mit Bildnissen, Hauptwerken und Hörproben.'),
     rows:[[t('All musicians','Alle Musiker'),''],['Johann Sebastian Bach','?person=bach'],['Wolfgang Amadeus Mozart','?person=mozart'],['Ludwig van Beethoven','?person=beethoven']]},
-  {id:'weimar',row:'people',name:t('Goethe, Schiller and their circle','Goethe, Schiller und ihr Kreis'),
+  {id:'weimar',name:t('Goethe, Schiller and their circle','Goethe, Schiller und ihr Kreis'),
     text:t('Who met whom, where and when: poets, thinkers and scholars, with their stories.','Wer wen wo und wann traf: Dichter, Denker und Gelehrte, mit ihren Geschichten.'),
     rows:[[t('Schiller’s room in the museum','Schillers Zimmer im Museum'),links.aufklaerung+'?schiller'],[t('The circle year by year','Der Kreis, Jahr für Jahr'),links.aufklaerung+'?circle'],...[['1775-1788','The court of the Muses','Der Musenhof'],['1789-1795','Goethe finds Schiller','Goethe findet Schiller'],['1796-1805','Romantics in Jena','Romantiker in Jena'],['1816-1832','Visitors for old Goethe','Besuch beim alten Goethe']].map(([years,en,de])=>[t(en,de),links.weimar+'&years='+years])]},
-  {id:'research',row:'research',name:t('Social Spaces and Structures','Soziale Räume und Strukturen'),kicker:t('Research · PhD project','Forschung · Promotionsprojekt'),
+  {id:'research',name:t('Social Spaces and Structures','Soziale Räume und Strukturen'),kicker:t('Research · PhD project','Forschung · Promotionsprojekt'),
     lead:t('How did social hierarchy become established in the Neolithic?','Wie etablierte sich soziale Hierarchie in der Jungsteinzeit?'),
     text:t('The dissertation follows social differences between 4000 and 1701 BCE. Dated sites and test questions examine it with open data.','Die Dissertation verfolgt soziale Unterschiede zwischen 4000 und 1701 v. Chr. Datierte Fundorte und Prüffragen untersuchen sie mit offenen Daten.'),
     rows:[[t('Questions and findings','Fragen und Befunde'),links.questions],[t('Map of dated sites','Karte datierter Fundorte'),''],[t('Heat map of all known sites in Denmark','Dichtekarte aller bekannten Fundstellen in Dänemark'),links.heritage],
@@ -124,7 +128,6 @@ const missions=[['apollo11','Apollo 11',1969],['artemis2','Artemis II',2026],['a
   ['explorer1','Explorer 1',1958],['freedom7','Freedom 7',1961],['friendship7','Friendship 7',1962],['surveyor1','Surveyor 1',1966],['blueghost','Blue Ghost 1',2025]]
 // Numbers of the models, counted by scripts/counts.mjs when the page is built. registered is the whole register in full hundreds.
 const counted=__COUNTS__
-const cardRows=['people','research']
 
 // The yellow button, in the header and larger at the foot of the page.
 function coffeeLink(){
@@ -145,17 +148,23 @@ export function createStart(go){
   el.id='start'
   const signaturePicture='<img src="./start/h3p.webp" alt="" width="264" height="264">'
   el.innerHTML=`<header><a class="by" href="#start?author">${signaturePicture}by h3p</a><div class="spacer"></div></header><div class="page">
-    <div class="hero"><div class="wrap">
-      <div><h1></h1><p></p>
-      <form role="search">${createElement(Search).outerHTML}<input type="search" name="q" autocomplete="off" required><button></button></form>
-      <details><summary></summary><dl></dl></details></div><div class="featured"></div>
-    </div></div>
-    <div class="wrap journeyShelf"></div><div class="wrap sectionCards"></div>
-    ${donations.length||touchApp?`<section class="wrap support${donations.length?' donate':''}"></section>`:''}
-    ${app?'':'<section class="wrap support ask"></section>'}
-    <section class="wrap support looks"></section>
-    <section class="wrap support author"></section>
-    <footer class="wrap"></footer></div>`
+    <div class="home">
+      <div class="first"><section class="scene"><div class="film"></div>
+        <div class="wrap"><div class="intro"><h1></h1>
+          <form role="search">${createElement(Search).outerHTML}<input type="search" name="q" autocomplete="off" required><button></button></form>
+          ${links.guide?`<a class="newHere" href="${links.guide}"></a>`:''}</div>
+          <div class="here"><a class="place"></a><button type="button" class="pause"></button></div></div></section>
+        <nav class="ways"></nav></div>
+      <section class="wrap daily"></section>
+      <div class="wrap journeyShelf"></div>
+      <div class="sums"><div class="wrap"><dl></dl></div></div>
+      <div class="foot"><div class="wrap end">
+        ${donations.length||touchApp?'<section class="support"></section>':''}
+        <section class="author"></section>
+        <ul class="more"></ul></div>
+        <details class="wrap looks"><summary></summary></details>
+        <footer class="wrap"></footer></div></div>
+    ${[...ways.map(w=>w.id),'news'].map(id=>`<div class="room" data-room="${id}" hidden></div>`).join('')}</div>`
   document.body.append(el)
   musicButton(el.querySelector('header'))
   languageButton(el.querySelector('header'))
@@ -163,10 +172,9 @@ export function createStart(go){
   if(donations.length)el.querySelector('header').append(coffeeLink())
   lookCards(el.querySelector('.looks'))
   const q=s=>el.querySelector(s),input=q('input')
-  q('.by').onclick=event=>{
-    event.preventDefault()
-    q('.author').scrollIntoView({behavior:still.matches?'auto':'smooth',block:'center'})
-  }
+  // The page shown, '' for the start page itself. Each way in is drawn when it is opened for the first time.
+  let room=''
+  const shown=new Set(),part=id=>q(id?`[data-room=${id}]`:'.home')
   const year=y=>number(Math.abs(y)).replace(/[.,]/g,'')+(y<0?t(' BCE',' v. Chr.'):t(' CE',' n. Chr.'))
   const still=matchMedia('(prefers-reduced-motion: reduce)')
   // Chosen once, so that they stay when the language changes or the page is drawn again.
@@ -175,8 +183,10 @@ export function createStart(go){
   let opener=nextMuseum()
   // Below it the others fill every row: four and three abreast, or three and two on a tablet. In twelfths of the width.
   const rest=museums.length-1,share=(k,many)=>12/(k>rest-(many-1)*((many-rest%many)%many)?many-1:many)
-  const painters=paintersAtWork(),today=startToday(discoveries()),quiz=startQuiz()
-  let archive,flight=0
+  let painters,today,quiz,tellModels
+  const featured=document.createElement('div')
+  featured.className='featured'
+  let archive,flight=0,draw
   // The open tab of each section, which stays when the language changes.
   const opened={}
   // On phones the bars of tabs scroll sideways. The open tab stays in view.
@@ -195,21 +205,29 @@ export function createStart(go){
     const img=`<img src="${locate('./'+cover)}" width="1600" height="1000" alt="" loading="lazy" decoding="async">`
     return `<li style="--wide:${share(k,4)};--narrow:${share(k,3)}"><a class="house" href="${to}">${id==='maps'?mapFigure(img):img}<strong>${t(...name)}</strong><span>${t(...text)}</span></a>
         <nav aria-label="${t(...name)}">${more.map(([name,to])=>`<a href="${to}">${t(...name)}</a>`).join('')}</nav></li>`}).join('')
-  const refreshWelcome=welcome(el),refreshMap=mapModel(el)
-  function render(){
-    refreshWelcome()
-    el.setAttribute('aria-label',t('Start page','Startseite'))
-    q('h1').textContent=t(...subtitle)
-    q('.hero p').textContent=t('Follow events, expeditions and battles across globes, historical maps and real terrain.','Verfolgen Sie Ereignisse, Expeditionen und Schlachten auf Globen, historischen Karten und echtem Gelände.')
-    input.placeholder=t('Event, person or place','Ereignis, Person oder Ort')
-    input.setAttribute('aria-label',t('Search the history of the world','Weltgeschichte durchsuchen'))
-    q('form button').textContent=t('Search','Suchen')
-    q('dl').innerHTML=[
+  const refreshWelcome=welcome(el),refreshMap=mapModel(el),refreshScene=openingScene(el,q('.scene')),refreshDaily=startDaily(q('.daily'))
+  function tellSums(){
+    q('.sums dl').innerHTML=[
       ...archive?[[number(archive.count),t('events and journeys','Ereignisse und Reisen')],[archive.pages.map(p=>p.map(year)).reduce((a,b)=>[a[0],b[1]]).join(' – '),t('on one timeline','auf einer Zeitleiste')]]:[],
       [battles.length,t('animated battles','animierte Schlachten')],[number(counted.registered),t('ships, vehicles and armies','Schiffe, Fahrzeuge und Armeen')],
       [museums.length,t('museums','Museen')],[castles3d.length,t('castles and palaces in 3D','Burgen und Schlösser in 3D')],
       [number(counted.plans),t('plans of cities and buildings','Pläne von Städten und Bauten')],[number(counted.relatives),t('people in family trees','Menschen in Stammbäumen')]
     ].map(([value,name])=>`<div><dt>${name}</dt><dd>${value}</dd></div>`).join('')
+  }
+  function render(){
+    refreshWelcome()
+    refreshScene()
+    refreshDaily()
+    el.setAttribute('aria-label',t('Start page','Startseite'))
+    q('h1').textContent=t(...subtitle)
+    q('.scene').setAttribute('aria-label',t('Scene of the day','Szene des Tages'))
+    if(links.guide)q('.newHere').textContent=t('New here? Three questions to begin','Zum ersten Mal hier? Drei Fragen zum Anfang')
+    q('.ways').setAttribute('aria-label',t('Ways in','Eingänge'))
+    q('.ways').innerHTML=ways.map(({id,name,note,image})=>`<a href="${links.start}?${id}"><span class="pic" data-way="${id}"><img src="${locate('./'+image)}" alt="" decoding="async"></span><span class="words"><strong>${t(...name)}</strong><small>${t(...note)}</small></span></a>`).join('')
+    tellSums()
+    input.placeholder=t('Event, person or place','Ereignis, Person oder Ort')
+    input.setAttribute('aria-label',t('Search the history of the world','Weltgeschichte durchsuchen'))
+    q('form button').textContent=t('Search','Suchen')
     const all=sections(),address=(id,to)=>to.startsWith('#')?to:links[id]+to
     const title=({id,name,to=links[id]})=>`<h2><a href="${to}">${name.replace(/\S+$/,word=>`<span>${word}${createElement(ArrowRight).outerHTML}</span>`)}</a></h2>`
     const cover=id=>`<a class="cover" href="${links[id]}" tabindex="-1" aria-hidden="true">${picture(id)}</a>`
@@ -221,7 +239,7 @@ export function createStart(go){
         <div class="head"><div>${title(section)}<p>${text}</p></div><nav aria-label="${name}">${more.map(([text,to])=>`<a href="${address(id,to)}">${text}</a>`).join('')}</nav></div>
         ${stage(battle?'tables':'')}
         <div class="groupTabs" role="tablist" aria-label="${name}" data-section="${id}">${tabs.map(({name,tone,rows},i)=>`<button type="button" role="tab" id="${id}Tab${i}" aria-controls="${id}Group${i}" aria-selected="${i===open}" tabindex="${i===open?0:-1}" style="--tone:${tone}">${name}<span>${rows.length}</span></button>`).join('')}</div>
-        ${tabs.map(({tone,rows},i)=>`<ul role="tabpanel" id="${id}Group${i}" aria-labelledby="${id}Tab${i}" class="${battle?rows.length<6?'few':'':'shelf rows'+(rows.length<6?1:rows.length<11?2:3)}" style="--tone:${tone}"${i===open?'':' hidden'}>${(battle?tables:themed)(id,rows)}</ul>`).join('')}</section>`
+        ${tabs.map(({tone,rows},i)=>`<div role="tabpanel" id="${id}Group${i}" aria-labelledby="${id}Tab${i}"${i===open?'':' hidden'}><ul class="${battle?rows.length<6?'few':'':'shelf rows'+(rows.length<6?1:rows.length<11?2:3)}" style="--tone:${tone}">${(battle?tables:themed)(id,rows)}</ul></div>`).join('')}</section>`
     }
     const card=section=>{
       const {id,kicker,lead,text,rows}=section
@@ -229,7 +247,6 @@ export function createStart(go){
         <div class="about">${kicker?`<div class="kicker">${kicker}</div>`:''}${title(section)}${lead?`<p class="question">${lead}</p>`:''}<p>${text}</p>
         <ul>${rows.map(([text,to])=>`<li><a href="${address(id,to)}">${text}</a></li>`).join('')}</ul></div></section>`
     }
-    const nearby=`<a class="nearby" href="${links.near}">${createElement(LocateFixed).outerHTML}<span><strong>${t('History near you','Geschichte in Ihrer Nähe')}</strong> ${t('Castles, battlefields and old stones around the place where you stand','Burgen, Schlachtfelder und alte Steine rund um Ihren Standort')}</span>${createElement(ArrowRight).outerHTML}</a>`
     const moon=`<section class="feature moon"><a class="cover" href="${links.moon}">${picture(flights[flight][0])}<span></span></a>
       <div class="about">${title({name:t('Fly to the Moon','Zum Mond fliegen'),to:links.moon})}
         <p>${t('The places where people and machines landed on the Moon, and the flights there in 3D. With the first satellites and the Mercury programme.','Die Orte, an denen Menschen und Maschinen auf dem Mond landeten, und die Flüge dorthin in 3D. Mit den ersten Satelliten und dem Mercury-Programm.')}</p>
@@ -286,8 +303,7 @@ export function createStart(go){
       ${stage()}
       <ul class="shelf rows1 few">${cards(startCities.map(([to,image,years,name,text])=>[to,t(...name),spanText(years),`./start/${image}.webp`,shows(`./start/${image}-large.avif`,{text:t(...text)})]))}</ul></section>`
     const day=new Intl.DateTimeFormat(language==='de'?'de':'en-GB',{day:'numeric',month:'long',timeZone:'UTC'})
-    const news=`<section class="wide cities3d row news"><div class="head"><div><h2>${t('What’s new','Neu auf Orbiseum')}</h2></div></div>
-      <ol>${startNews.map(([date,to,image,name,text])=>`<li><a href="${to}"><img src="${locate('./'+image)}" alt="" loading="lazy"><strong>${t(...name)}</strong><small><time datetime="${date}">${day.format(new Date(date))}</time></small><span>${t(...text)}</span></a></li>`).join('')}</ol></section>`
+    const news=`<section class="wide cities3d news"><ol>${startNews.map(([date,to,image,name,text])=>`<li><a href="${to}"><img src="${locate('./'+image)}" alt="" loading="lazy"><strong>${t(...name)}</strong><small><time datetime="${date}">${day.format(new Date(date))}</time></small><span>${t(...text)}</span></a></li>`).join('')}</ol></section>`
     const walkCards=[...walks.map(w=>({...w,href:links.walks+'?place='+w.id,picture:`walks/${w.id}.webp`,large:`walks/${w.id}-large.avif`})),...walkPages]
     const walking=`<section class="wide walking" data-stage="walks"><div class="head"><div>${title({name:t('Walking tours in 3D','Rundgänge in 3D'),to:links.walks})}
         <p>${t('Step inside at eye level. Look around, go where you like, or follow the guided tour from stop to stop.','Treten Sie ein und sehen Sie alles auf Augenhöhe. Sehen Sie sich um, gehen Sie, wohin Sie möchten, oder folgen Sie der Führung von Station zu Station.')}</p></div></div>
@@ -308,6 +324,7 @@ export function createStart(go){
     const models=`<section class="wide cities3d row gallery"><div class="head"><div>${title({name:t('Gallery of ships and vehicles','Galerie der Schiffe und Fahrzeuge'),to:gallery()})}
         <p>${t(`All models at a glance, to search, sort and filter: thousands of ships, ${counted.planes} aircraft, ${counted.cars} cars, ${counted.trains} trains and ${counted.tanks} tanks.`,`Alle Modelle auf einen Blick, zum Suchen, Sortieren und Filtern: Tausende Schiffe, ${counted.planes} Flugzeuge, ${counted.cars} Autos, ${counted.trains} Züge und ${counted.tanks} Panzer.`)}</p></div>
         <nav aria-label="${t('Parts of the gallery','Teile der Galerie')}">${[['&part=ships','Ships','Schiffe'],['&part=planes','Aircraft','Flugzeuge'],['&part=airships','Airships','Luftschiffe'],['&part=cars','Cars','Autos'],['&part=trains','Trains','Züge'],['&type=tank','Tanks','Panzer'],['&type=cannon','Cannons','Kanonen'],['&part=units','Soldiers','Soldaten']].map(([to,en,de])=>`<a href="${gallery(to)}">${t(en,de)}</a>`).join('')}</nav></div>
+      <div class="featured"></div>
       <ol>${startRegister.map(([id,image,name,years])=>`<li><a href="${links.ships}?ship=${id}"><img class="model" src="./${image}.webp" alt="" loading="lazy"><strong>${t(name[0],name[1]||name[0])}</strong><small>${years[1]?spanText(years):years[0]<0?year(years[0]):years[0]}</small></a></li>`).join('')}</ol></section>`
     const [face,...row]=shownCastles,hall=id=>`${links.castles}?hall=${id}`
     // So near that the small models show, on a phone too.
@@ -376,34 +393,62 @@ export function createStart(go){
       return `<div class="bundle"><div class="groupTabs" role="tablist" aria-label="${name}" data-section="${id}">${all.map(([name,tone],i)=>`<button type="button" role="tab" id="${id}Tab${i}" aria-controls="${id}Group${i}" aria-selected="${i===open}" tabindex="${i===open?0:-1}" style="--tone:${tone}">${name}</button>`).join('')}</div>
         ${all.map(([,,section],i)=>`<div role="tabpanel" id="${id}Group${i}" aria-labelledby="${id}Tab${i}"${i===open?'':' hidden'}>${section}</div>`).join('')}</div>`
     }
-    const [first,...others]=all.filter(s=>s.tabs).map(wide)
-    q('.sectionCards').innerHTML=news+'<section class="today"></section>'+nearby+'<section class="dayQuiz"></section>'+houses+'<section class="studio"></section>'+walking+first+castles+fleets
-      +tabbed('learn',t('Stories and lessons','Geschichten und Unterricht'),[[t('Guided stories','Geführte Geschichten'),'#a3402f',told],[t('Lessons for schools','Unterricht für Schulen'),'#2a6099',taught]])
-      +tabbed('sights',t('Cities, machines and experiments','Städte, Maschinen und Experimente'),[[t('Cities','Städte'),'#a3402f',cities3d],[t('Machines at work','Maschinen in Bewegung'),'#1a6c80',engines],[t('Open lab','Offenes Labor'),'#64509c',openLab],[t('Early computers','Frühe Computer'),'#8f5b10',computers]])
-      +others[0]+moon+models
-      +tabbed('models',t('Famous ships and aircraft','Berühmte Schiffe und Flugzeuge'),[
-        [t('Ships in detail','Schiffe im Detail'),'#1a6c80',shipDetails],[t('Fire the guns','Feuer frei'),'#a3402f',firing],
-        [t('Ocean liners','Ozeanliner'),'#2a6099',liners],[t('Early aviation','Frühe Luftfahrt'),'#8f5b10',aviation],['Zeppelin'+t('s','e'),'#64509c',flyovers]])
-      +tabbed('people',t('Rulers, writers and civilisations','Herrscher, Autoren und Kulturen'),[
-        [t('Emperors of Rome','Kaiser Roms'),'#9a3f78',ruled[0]],[t('Shōguns','Shōgune'),'#a3402f',ruled[1]],[t('Historians','Historiker'),'#8f5b10',historians],[t('Orders','Orden'),'#2a6099',monks],[t('Civilisations','Kulturen'),'#116654',civilisations]])
-      +tabbed('wars',t('Wars','Kriege'),[[t('Sea battles in 3D','Seeschlachten in 3D'),'#1a6c80',seaBattles],[t('Aboard the Bismarck','An Bord der Bismarck'),'#2c5f8a',onDeck],[t('World Wars','Weltkriege'),'#a3402f',worldwars],[t('Bombing war','Bombenkrieg'),'#5d6470',raids]])
-      +others.slice(1).join('')+cardRows.map(row=>all.filter(s=>s.row===row)).filter(row=>row.length)
-      .map(row=>`<div class="cards ${row[0].row}${row.length<3?' flat':row.length===4?' four':''}">${row.map(card).join('')}</div>`).join('')
-    q('.today').replaceWith(today.el)
-    today.render()
-    q('.dayQuiz').replaceWith(quiz.el)
-    quiz.render()
-    q('.studio').replaceWith(painters.el)
-    painters.render()
-    q('.sailing').replaceWith(fleetsPreview(t,()=>language))
-    runEngines(q('.engines'))
-    signFlight()
-    setStages()
-    refreshMap()
+    const [world,journeys,fought]=all.filter(s=>s.tabs).map(wide)
+    const side=(...ids)=>{const some=ids.map(id=>all.find(s=>s.id===id));return `<div class="cards${some.length<3?' flat':''}">${some.map(card).join('')}</div>`}
+    const tile=([name,note,to,image])=>`<li><a href="${to}"><span class="pic"><img src="${locate('./'+image)}" alt="" loading="lazy" decoding="async"></span><strong>${t(...name)}</strong><small>${t(...note)}</small></a></li>`
+    const groups=id=>tiles[id].map(({name,large,tiles})=>`<section class="group"><h2>${t(...name)}</h2><ul class="tiles${large?' large':''}">${tiles.map(tile).join('')}</ul></section>`).join('')
+    const heading=(en,de)=>`<h2 class="closer">${t(en,de)}</h2>`,closer=heading('A closer look','Genauer hinsehen')
+    const inside={
+      explore:()=>groups('explore')+closer+world+journeys+fought+fleets+side('genealogy','research')
+        +tabbed('travel',t('Flights, civilisations and the bombing war','Flüge, Kulturen und Bombenkrieg'),[[t('To the Moon','Zum Mond'),'#2c5f8a',moon],['Zeppelin'+t('s','e'),'#64509c',flyovers],[t('Civilisations','Kulturen'),'#116654',civilisations],[t('Bombing war','Bombenkrieg'),'#5d6470',raids]]),
+      museums:()=>houses+'<section class="studio"></section>'+heading('Art, music and poets','Kunst, Musik und Dichter')+side('music','weimar','enlightenment')
+        +heading('Models to turn','Modelle zum Drehen')+models
+        +tabbed('models',t('Famous ships and aircraft','Berühmte Schiffe und Flugzeuge'),[
+          [t('Ships in detail','Schiffe im Detail'),'#1a6c80',shipDetails],[t('Fire the guns','Feuer frei'),'#a3402f',firing],
+          [t('Ocean liners','Ozeanliner'),'#2a6099',liners],[t('Early aviation','Frühe Luftfahrt'),'#8f5b10',aviation]])
+        +heading('Try it yourself','Zum Ausprobieren')
+        +tabbed('sights',t('Machines and experiments','Maschinen und Experimente'),[[t('Machines at work','Maschinen in Bewegung'),'#1a6c80',engines],[t('Open lab','Offenes Labor'),'#64509c',openLab],[t('Early computers','Frühe Computer'),'#8f5b10',computers]])
+        +heading('People and wars','Menschen und Kriege')
+        +tabbed('people',t('Rulers, writers and wars','Herrscher, Autoren und Kriege'),[
+          [t('Emperors of Rome','Kaiser Roms'),'#9a3f78',ruled[0]],[t('Shōguns','Shōgune'),'#a3402f',ruled[1]],[t('Historians','Historiker'),'#8f5b10',historians],[t('Orders','Orden'),'#2a6099',monks],[t('World Wars','Weltkriege'),'#5d6470',worldwars]]),
+      places:()=>groups('places')+closer+walking+cities3d+castles
+        +tabbed('wars',t('At sea','Auf See'),[[t('Aboard the Bismarck','An Bord der Bismarck'),'#2c5f8a',onDeck],[t('Sea battles in 3D','Seeschlachten in 3D'),'#1a6c80',seaBattles]]),
+      stories:()=>told+groups('stories')+closer+`<section class="dayQuiz"></section><section class="today"></section>`+taught
+        +`<section class="group"><h2>${t('Short tours','Kurze Rundgänge')}</h2><div class="journeys"></div></section>`,
+      news:()=>news
+    }
+    // What lives on when a page is drawn again takes its place in it.
+    const put=(of,className,make)=>{of.querySelector('.'+className).replaceWith(make.el);make.render()}
+    const after={
+      explore(of){of.querySelector('.sailing').replaceWith(fleetsPreview(t,()=>language));signFlight()},
+      museums(of){
+        put(of,'studio',painters??=paintersAtWork())
+        of.querySelector('.featured').replaceWith(featured)
+        tellModels??=showcase(el,featured)
+        tellModels()
+        runEngines(of.querySelector('.engines'))
+        refreshMap()
+      },
+      stories(of){
+        put(of,'dayQuiz',quiz??=startQuiz())
+        put(of,'today',today??=startToday(discoveries()))
+        shortTours(of.querySelector('.journeys'))
+      }
+    }
+    const heads=[...ways,{id:'news',name:['What’s new','Neu auf Orbiseum'],text:['The newest parts of Orbiseum, the latest first.','Die neuesten Teile von Orbiseum, das Neueste zuerst.'],image:startNews[0][2]}]
+    draw=id=>{
+      const of=part(id),{name,text,image}=heads.find(w=>w.id===id)
+      of.innerHTML=`<section class="roomHead"><span class="pic" data-way="${id}"><img src="${locate('./'+image)}" alt=""></span><div class="wrap"><a class="up" href="${links.start}">${createElement(ChevronLeft).outerHTML}Start</a><h1 tabindex="-1">${t(...name)}</h1><p>${t(...text)}</p></div></section>
+        <div class="wrap sectionCards">${inside[id]()}<nav class="others" aria-label="${t('Other ways in','Weitere Eingänge')}">${ways.filter(w=>w.id!==id).map(w=>`<a href="${links.start}?${w.id}">${t(...w.name)}</a>`).join('')}</nav></div>`
+      after[id]?.(of)
+      setStages()
+      shown.add(id)
+    }
+    shown.forEach(id=>draw(id))
     el.querySelectorAll('.groupTabs [aria-selected=true]').forEach(reveal)
     if(donations.length)q('.support').innerHTML=`<div><h2>${t('Support Orbiseum','Orbiseum unterstützen')}</h2>
       <p>${t('The website is free and has no ads. If you enjoy it, you can help pay for further work on it.','Die Website ist kostenlos und werbefrei. Wenn sie Ihnen gefällt, können Sie die weitere Arbeit daran unterstützen.')}</p></div>
-      <div class="ways">${coffeeLink().outerHTML}<ul>${donations.slice(1).map(([name,icon,href])=>`<li><a href="${href}" target="_blank" rel="noopener">${createElement(icon).outerHTML}${name}</a></li>`).join('')}</ul></div>`
+      <div class="gifts">${coffeeLink().outerHTML}<ul>${donations.slice(1).map(([name,icon,href])=>`<li><a href="${href}" target="_blank" rel="noopener">${createElement(icon).outerHTML}${name}</a></li>`).join('')}</ul></div>`
     // The Mac app has its Pro screen in the app menu.
     if(touchApp){
       q('.support').innerHTML=`<div><h2>Orbiseum Pro</h2>
@@ -411,24 +456,24 @@ export function createStart(go){
         <button class="primary">${t('About Pro','Über Pro')}</button>`
       q('.support button').onclick=()=>touchApp.postMessage({pro:'show'})
     }
-    if(!app)q('.ask').innerHTML=`<div><h2>${t('Is something missing or wrong?','Fehlt etwas oder ist etwas falsch?')}</h2>
-      <p>${t('Ask for a vehicle, a city, a historic site or an object, and see what others would like. If you find an error, report it: each one is checked against sources.','Wünschen Sie sich ein Fahrzeug, eine Stadt, eine historische Stätte oder einen Gegenstand und sehen Sie, was andere sich wünschen. Wenn Sie einen Fehler finden, melden Sie ihn: Jeder wird anhand von Quellen geprüft.')}</p></div>
-      <ul><li><a href="${links.request}">${createElement(MessageSquarePlus).outerHTML}${t('Request an exhibit','Exponat wünschen')}</a></li><li><a href="${links.report}">${createElement(MessageSquareWarning).outerHTML}${t('Report an error','Fehler melden')}</a></li></ul>`
+    q('.more').innerHTML=[...app?[]:[[links.request,t('Request an exhibit','Exponat wünschen')],[links.report,t('Report an error','Fehler melden')]],
+      [links.passport,t('My passport','Mein Pass')],[links.start+'?library',t('My collections','Meine Sammlungen')],[links.newspaper,t('Museum newspaper','Museumszeitung')]].map(([to,name])=>`<li><a href="${to}">${name}</a></li>`).join('')
+    q('.looks summary').textContent=t('Colour themes','Farbthemen')
     q('.author').innerHTML=`${signaturePicture}<div><h2>${t('About','Über mich')}</h2>
-      <p>${t('I am Hilthart Pedersen, h3p for short: data analyst, photographer and app developer in Germany, with a love of archaeology, history and technology. In a book, two events are two entries in a list. On one map, in one year, they become one moment. That is what I am after with Orbiseum.','Ich bin Hilthart Pedersen, kurz h3p: Datenanalyst, Fotograf und App-Entwickler in Deutschland, mit einer Leidenschaft für Archäologie, Geschichte und Technik. Im Buch sind zwei Ereignisse zwei Einträge in einer Liste. Auf einer Karte, im selben Jahr, werden sie zu einem Augenblick. Darum geht es mir bei Orbiseum.')}</p></div>
-      ${app?'':`<ul>${[['about.me','https://about.me/hilthartpedersen'],['h3p.me','https://h3p.me'],[t('My other apps','Meine anderen Apps'),'https://apps-h3p.com'],['GitHub','https://github.com/h3pdesign']].map(([name,href])=>`<li><a href="${href}" target="_blank" rel="noopener">${name}</a></li>`).join('')}</ul>`}`
+      <p>${t('I am Hilthart Pedersen, h3p for short: data analyst, photographer and app developer in Germany, with a love of archaeology, history and technology. In a book, two events are two entries in a list. On one map, in one year, they become one moment. That is what I am after with Orbiseum.','Ich bin Hilthart Pedersen, kurz h3p: Datenanalyst, Fotograf und App-Entwickler in Deutschland, mit einer Leidenschaft für Archäologie, Geschichte und Technik. Im Buch sind zwei Ereignisse zwei Einträge in einer Liste. Auf einer Karte, im selben Jahr, werden sie zu einem Augenblick. Darum geht es mir bei Orbiseum.')}</p>
+      ${app?'':`<ul>${[['about.me','https://about.me/hilthartpedersen'],['h3p.me','https://h3p.me'],[t('My other apps','Meine anderen Apps'),'https://apps-h3p.com'],['GitHub','https://github.com/h3pdesign']].map(([name,href])=>`<li><a href="${href}" target="_blank" rel="noopener">${name}</a></li>`).join('')}</ul>`}</div>`
     // The apps leave out the beta link, because Apple allows no betas in the App Store.
     q('footer').innerHTML=`<p><strong>© 2026 Hilthart Pedersen</strong> · ${t('Site design, texts and code. Maps, data and pictures from others keep the rights and licences of their','Gestaltung, Texte und Code. Für Karten, Daten und Bilder Dritter gelten die Rechte und Lizenzen ihrer')} <a href="https://github.com/h3pdesign/Orbiseum#sources-and-licences" target="_blank" rel="noopener">${t('sources','Quellen')}</a>.<br>${t('Created with the help of Claude Code (Claude Opus 5.6). Checked against the named sources as far as possible; provided as is, errors may remain.','Erstellt mit Hilfe von Claude Code (Claude Opus 5.6). So weit wie möglich anhand der genannten Quellen geprüft; ohne Gewähr, Fehler sind möglich.')}</p>
-      <span>${t('Header: Europe in 1812, Andriveau-Goujon, David Rumsey Map Collection. Headers of the colour themes, cut or recoloured: star chart by La Hire and de Fer 1705, portolan chart, chart of the Chinese coast 1787, Hokusai, The Great Wave (Library of Congress); amphora by Exekias (photograph: Sailko, CC BY-SA 3.0). Research: Stonehenge, c. 1890–1900, Library of Congress. Genealogy: portraits in the public domain. Art: Raphael, The School of Athens. Painters at work: portraits and studio pictures of their time, changed, credits in each story; photographs for Watteau (Museo Santa Caterina, Treviso) and Constable (Stephencdickson) CC BY-SA 4.0. Historians: portraits, credits on each page. Science: rafflesia (Maizal Chaniago) CC BY-SA 4.0, Antikythera mechanism (Marsyas) CC BY 2.5, water lily (Bilby) CC BY 3.0, black hole (Event Horizon Telescope) CC BY 4.0, Crab Nebula (NASA, ESA), more credits with each entry. Music: portraits of Vivaldi, Bach, Mozart and Beethoven. Inventions: Galerie des Machines, Paris 1889 (CC BY 2.0). All Wikimedia Commons. Sounds: USC Optical Sound Effects Library, National Park Service, United States Navy Band, Work With Sounds (CC BY 4.0), Gravity Sound (CC BY 4.0), PDSounds and others, shortened and changed. The Moon: NASA, LROC','Titelbild: Europa 1812, Andriveau-Goujon, David Rumsey Map Collection. Titelbilder der Farbthemen, zugeschnitten oder umgefärbt: Sternkarte von La Hire und de Fer 1705, Portolankarte, Karte der chinesischen Küste 1787, Hokusai, Die große Welle (Library of Congress); Amphora des Exekias (Foto: Sailko, CC BY-SA 3.0). Forschung: Stonehenge, um 1890–1900, Library of Congress. Genealogie: gemeinfreie Bildnisse. Kunst: Raffael, Die Schule von Athen. Maler bei der Arbeit: historische Bildnisse und Atelierbilder, verändert, Nachweise in jeder Geschichte; Aufnahmen zu Watteau (Museo Santa Caterina, Treviso) und Constable (Stephencdickson) CC BY-SA 4.0. Historiker: Bildnisse, Nachweise auf jeder Seite. Wissenschaft: Rafflesie (Maizal Chaniago) CC BY-SA 4.0, Mechanismus von Antikythera (Marsyas) CC BY 2.5, Seerose (Bilby) CC BY 3.0, Schwarzes Loch (Event Horizon Telescope) CC BY 4.0, Krebsnebel (NASA, ESA), weitere Nachweise bei jedem Eintrag. Musik: Bildnisse von Vivaldi, Bach, Mozart und Beethoven. Erfindungen: Galerie des Machines, Paris 1889 (CC BY 2.0). Alle Wikimedia Commons. Geräusche: USC Optical Sound Effects Library, National Park Service, United States Navy Band, Work With Sounds (CC BY 4.0), Gravity Sound (CC BY 4.0), PDSounds und andere, gekürzt und verändert. Der Mond: NASA, LROC')}</span>
+      <span>${t('Behind the figures: Europe in 1812, Andriveau-Goujon, David Rumsey Map Collection. Headers of the colour themes, cut or recoloured: star chart by La Hire and de Fer 1705, portolan chart, chart of the Chinese coast 1787, Hokusai, The Great Wave (Library of Congress); amphora by Exekias (photograph: Sailko, CC BY-SA 3.0). Research: Stonehenge, c. 1890–1900, Library of Congress. Genealogy: portraits in the public domain. Art: Raphael, The School of Athens. Painters at work: portraits and studio pictures of their time, changed, credits in each story; photographs for Watteau (Museo Santa Caterina, Treviso) and Constable (Stephencdickson) CC BY-SA 4.0. Historians: portraits, credits on each page. Science: rafflesia (Maizal Chaniago) CC BY-SA 4.0, Antikythera mechanism (Marsyas) CC BY 2.5, water lily (Bilby) CC BY 3.0, black hole (Event Horizon Telescope) CC BY 4.0, Crab Nebula (NASA, ESA), more credits with each entry. Music: portraits of Vivaldi, Bach, Mozart and Beethoven. Inventions: Galerie des Machines, Paris 1889 (CC BY 2.0). All Wikimedia Commons. Sounds: USC Optical Sound Effects Library, National Park Service, United States Navy Band, Work With Sounds (CC BY 4.0), Gravity Sound (CC BY 4.0), PDSounds and others, shortened and changed. The Moon: NASA, LROC','Hinter den Zahlen: Europa 1812, Andriveau-Goujon, David Rumsey Map Collection. Titelbilder der Farbthemen, zugeschnitten oder umgefärbt: Sternkarte von La Hire und de Fer 1705, Portolankarte, Karte der chinesischen Küste 1787, Hokusai, Die große Welle (Library of Congress); Amphora des Exekias (Foto: Sailko, CC BY-SA 3.0). Forschung: Stonehenge, um 1890–1900, Library of Congress. Genealogie: gemeinfreie Bildnisse. Kunst: Raffael, Die Schule von Athen. Maler bei der Arbeit: historische Bildnisse und Atelierbilder, verändert, Nachweise in jeder Geschichte; Aufnahmen zu Watteau (Museo Santa Caterina, Treviso) und Constable (Stephencdickson) CC BY-SA 4.0. Historiker: Bildnisse, Nachweise auf jeder Seite. Wissenschaft: Rafflesie (Maizal Chaniago) CC BY-SA 4.0, Mechanismus von Antikythera (Marsyas) CC BY 2.5, Seerose (Bilby) CC BY 3.0, Schwarzes Loch (Event Horizon Telescope) CC BY 4.0, Krebsnebel (NASA, ESA), weitere Nachweise bei jedem Eintrag. Musik: Bildnisse von Vivaldi, Bach, Mozart und Beethoven. Erfindungen: Galerie des Machines, Paris 1889 (CC BY 2.0). Alle Wikimedia Commons. Geräusche: USC Optical Sound Effects Library, National Park Service, United States Navy Band, Work With Sounds (CC BY 4.0), Gravity Sound (CC BY 4.0), PDSounds und andere, gekürzt und verändert. Der Mond: NASA, LROC')}</span>
       ${app?'':`<a href="https://testflight.apple.com/join/uv3X4rk4" target="_blank" rel="noopener">${t('Mac and Apple TV beta','Beta für Mac und Apple TV')}</a>`}
       <a href="https://orbiseum.com/privacy.html" target="_blank" rel="noopener">${t('Privacy','Datenschutz')}</a>`
   }
   onLanguage(render)
-  fetch('./history/manifest.json',{cache:'no-cache'}).then(r=>r.json()).then(data=>{archive=data;render()}).catch(()=>{})
+  fetch('./history/manifest.json',{cache:'no-cache'}).then(r=>r.json()).then(data=>{archive=data;tellSums()}).catch(()=>{})
   const resting=()=>!el.open||document.hidden||still.matches
   setInterval(async()=>{
     const next=(flight+1)%flights.length
-    if(!resting()&&await turn(q('.moon .cover'),flights[next][0],false,1800)){flight=next;signFlight()}
+    if(!resting()&&q('.moon .cover')?.offsetParent&&await turn(q('.moon .cover'),flights[next][0],false,1800)){flight=next;signFlight()}
   },6500)
   function choose(tab){
     const bar=tab.parentElement
@@ -464,12 +509,48 @@ export function createStart(go){
     opener=nextMuseum(last)
     try{localStorage.setItem(key,opener.id)}catch{}
     const list=q('.museums ul')
+    if(!list)return
     list.innerHTML=houseList()
     list.scrollLeft=0
     refreshMap()
   }
+  // The picture of a way in grows into the head of its page, and back again.
+  const grow=way=>{
+    for(const pic of el.querySelectorAll('[data-way]'))pic.style.viewTransitionName=''
+    part(room).querySelector(`[data-way=${way}]`)?.style.setProperty('view-transition-name','way')
+  }
+  /** The page behind a link such as #start?museums, '' without one. */
+  el.roomOf=asked=>[...ways.map(w=>w.id),'news'].find(id=>asked.has(id))||''
+  Object.defineProperty(el,'room',{get:()=>room})
+  /** Shows the start page itself or the page of a way in. soft: with a transition, when the start page is on the screen already. */
+  el.enter=async(to,soft)=>{
+    if(to===room)return
+    const way=to||room,change=()=>{
+      const from=room
+      if(to&&!shown.has(to))draw(to)
+      part(room).hidden=true
+      room=to
+      part(room).hidden=false
+      q('.page').scrollTop=0
+      if(!soft)return
+      // The keyboard goes on from the new page, or from the way in that was taken.
+      const next=to?part(to).querySelector('h1'):q(`.ways [href$="?${from}"]`)||q('.daily h2 a')
+      next?.focus({preventScroll:true})
+      if(!to)q('.page').scrollTop=0
+    }
+    if(!soft||!document.startViewTransition||still.matches)return change()
+    grow(way)
+    const turn=document.startViewTransition(()=>{change();grow(way)})
+    for(const end of [turn.ready,turn.finished])end.catch(()=>{})
+    await turn.updateCallbackDone
+  }
+  // onScreen: whether the start page was open before, see src/main.js.
+  el.place=()=>{
+    const was=room
+    return ()=>el.enter(was,el.onScreen)
+  }
   startSearch(q('form'),go)
-  // There is nothing behind the start page to return to.
-  el.addEventListener('cancel',e=>e.preventDefault())
+  // There is nothing behind the start page to return to, but the pages of the ways in lead back to it.
+  el.addEventListener('cancel',e=>{if(!room)e.preventDefault()})
   return el
 }
