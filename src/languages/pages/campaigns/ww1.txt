@@ -1,0 +1,266 @@
+# French, Spanish and Danish for public/campaigns/ww1.json: English|French|Spanish|Danish.
+Australians to New Guinea|Australiens vers la Nouvelle-Guinée|Australianos a Nueva Guinea|Australiere til Ny Guinea
+Africa 1914–1918|Afrique 1914–1918|África 1914–1918|Afrika 1914–1918
+Conquest of Togo|Conquête du Togo|Conquista de Togo|Erobring af Togo
+Cameroon: from the coast|Cameroun : depuis la côte|Camerún: desde la costa|Cameroun: fra kysten
+Cameroon: from Nigeria|Cameroun : depuis le Nigeria|Camerún: desde Nigeria|Cameroun: fra Nigeria
+Botha's northern force|Force nord de Botha|Fuerza norte de Botha|Bothas nordlige styrke
+Occupation of Windhoek|Occupation de Windhoek|Ocupación de Windhoek|Besættelse af Windhoek
+Advance from Lüderitz|Avance depuis Lüderitz|Avance desde Lüderitz|Fremrykning fra Lüderitz
+Smuts in German East Africa|Smuts en Afrique orientale allemande|Smuts en el África Oriental Alemana|Smuts i Tysk Østafrika
+Belgian advance to Tabora|Avance belge vers Tabora|Avance belga a Tabora|Belgisk fremrykning til Tabora
+Advance from Nyasaland|Avance depuis le Nyassaland|Avance desde Nyasalandia|Fremrykning fra Nyasaland
+Lettow-Vorbeck's march|Marche de Lettow-Vorbeck|Marcha de Lettow-Vorbeck|Lettow-Vorbecks march
+Serbia 1914–1915|Serbie 1914–1915|Serbia 1914–1915|Serbien 1914–1915
+Austro-Hungarian invasions|Invasions austro-hongroises|Invasiones austrohúngaras|Østrig-ungarske invasioner
+Serbian counter-attack|Contre-attaque serbe|Contraataque serbio|Serbisk modangreb
+Mackensen crosses the Danube|Mackensen passe le Danube|Mackensen cruza el Danubio|Mackensen krydser Donau
+Bulgarian First Army|1re armée bulgare|1.er Ejército búlgaro|Bulgarske 1. armé
+Bulgarian Second Army|2e armée bulgare|2.º Ejército búlgaro|Bulgarske 2. armé
+Serbian retreat through Albania|Retraite serbe par l’Albanie|Retirada serbia por Albania|Serbisk tilbagetog gennem Albanien
+Evacuation to Corfu|Évacuation vers Corfou|Evacuación a Corfú|Evakuering til Korfu
+Allied advance up the Vardar|Avance alliée remontant le Vardar|Avance aliado Vardar arriba|Allieret fremrykning op ad Vardar
+Italian Front 1915–1918|Front italien 1915–1918|Frente italiano 1915–1918|Den italienske front 1915–1918
+Battles of the Isonzo|Batailles de l’Isonzo|Batallas del Isonzo|Slagene ved Isonzo
+Asiago offensive|Offensive d’Asiago|Ofensiva de Asiago|Asiagooffensiven
+Breakthrough at Caporetto|Percée de Caporetto|Ruptura de Caporetto|Gennembruddet ved Caporetto
+Vittorio Veneto: to Belluno|Vittorio Veneto : vers Belluno|Vittorio Veneto: a Belluno|Vittorio Veneto: til Belluno
+Advance to Udine and Trieste|Avance vers Udine et Trieste|Avance a Udine y Trieste|Fremrykning til Udine og Trieste
+Advance to Trento|Avance vers Trente|Avance a Trento|Fremrykning til Trento
+Front, 1915–1917|Front, 1915–1917|Frente, 1915–1917|Fronten, 1915–1917
+Front on the Piave|Front sur la Piave|Frente en el Piave|Fronten ved Piave
+Balkans and Romania 1916–1918|Balkans et Roumanie 1916–1918|Balcanes y Rumania 1916–1918|Balkan og Rumænien 1916–1918
+Conquest of Montenegro|Conquête du Monténégro|Conquista de Montenegro|Erobring af Montenegro
+Romanian attack on Transylvania|Attaque roumaine sur la Transylvanie|Ataque rumano a Transilvania|Rumænsk angreb på Transsylvanien
+Advance through Dobruja|Avance à travers la Dobroudja|Avance por la Dobruya|Fremrykning gennem Dobrudsja
+Allied advance to Monastir|Avance alliée vers Monastir|Avance aliado a Monastir|Allieret fremrykning til Monastir
+Breakthrough at Dobro Pole|Percée de Dobro Polje|Ruptura de Dobro Pole|Gennembruddet ved Dobro Pole
+Macedonian front|Front de Macédoine|Frente macedonio|Den makedonske front
+Romanian front, 1917|Front roumain, 1917|Frente rumano, 1917|Den rumænske front, 1917
+Russia after the revolution 1917–1918|La Russie après la révolution 1917–1918|Rusia tras la revolución 1917–1918|Rusland efter revolutionen 1917–1918
+Lenin’s journey in the sealed train|Voyage de Lénine dans le wagon plombé|Viaje de Lenin en el tren sellado|Lenins rejse i det plomberede tog
+Czechoslovak Legion along the Trans-Siberian|Légion tchécoslovaque le long du Transsibérien|Legión Checoslovaca por el Transiberiano|Den tjekkoslovakiske legion langs Den Transsibiriske Jernbane
+Legion takes Kazan and Simbirsk|La Légion prend Kazan et Simbirsk|La Legión toma Kazán y Simbirsk|Legionen tager Kazan og Simbirsk
+Allies to Murmansk and Archangel|Alliés à Mourmansk et Arkhangelsk|Aliados a Múrmansk y Arcángel|De allierede til Murmansk og Arkhangelsk
+Japanese to Vladivostok|Japonais à Vladivostok|Japoneses a Vladivostok|Japanerne til Vladivostok
+Germans land in Finland|Les Allemands débarquent en Finlande|Los alemanes desembarcan en Finlandia|Tyskerne går i land i Finland
+Germans take Helsinki|Les Allemands prennent Helsinki|Los alemanes toman Helsinki|Tyskerne indtager Helsinki
+Mannerheim’s Whites to Tampere and Vyborg|Les Blancs de Mannerheim vers Tampere et Vyborg|Los blancos de Mannerheim a Tampere y Víborg|Mannerheims hvide til Tampere og Viborg
+Germans to Georgia|Allemands en Géorgie|Alemanes a Georgia|Tyskerne til Georgien
+Ottoman fronts 1914–1918|Fronts ottomans 1914–1918|Frentes otomanos 1914–1918|Osmanniske fronter 1914–1918
+Ottoman attack on Sarıkamış|Attaque ottomane de Sarıkamış|Ataque otomano a Sarıkamış|Osmannisk angreb på Sarıkamış
+Attack on the Suez Canal|Attaque du canal de Suez|Ataque al canal de Suez|Angreb på Suezkanalen
+Landings at Gallipoli|Débarquements de Gallipoli|Desembarcos en Galípoli|Landgangene ved Gallipoli
+Landings at Anzac and Suvla|Débarquements d’Anzac et de Suvla|Desembarcos en Anzac y Suvla|Landgangene ved Anzac og Suvla
+Advance up the Tigris|Avance remontant le Tigre|Avance Tigris arriba|Fremrykning op ad Tigris
+Retreat to Kut|Retraite vers Kut|Retirada a Kut|Tilbagetog til Kut
+Russian advance to Erzincan|Avance russe vers Erzincan|Avance ruso a Erzincan|Russisk fremrykning til Erzincan
+Russian advance to Trabzon|Avance russe vers Trabzon|Avance ruso a Trebisonda|Russisk fremrykning til Trabzon
+Russian advance to Bitlis|Avance russe vers Bitlis|Avance ruso a Bitlis|Russisk fremrykning til Bitlis
+Caucasus front, late 1916|Front du Caucase, fin 1916|Frente del Cáucaso, finales de 1916|Kaukasusfronten, sent i 1916
+Maude takes Baghdad|Maude prend Bagdad|Maude toma Bagdad|Maude indtager Bagdad
+Across the Sinai|À travers le Sinaï|Por el Sinaí|Gennem Sinai
+Allenby takes Jerusalem|Allenby prend Jérusalem|Allenby toma Jerusalén|Allenby indtager Jerusalem
+Arab Revolt|Révolte arabe|Rebelión árabe|Det arabiske oprør
+Ottoman advance to Baku|Avance ottomane vers Bakou|Avance otomano a Bakú|Osmannisk fremrykning til Baku
+Megiddo and the advance to Aleppo|Megiddo et l’avance vers Alep|Megido y el avance a Alepo|Megiddo og fremrykningen til Aleppo
+Advance to Mosul|Avance vers Mossoul|Avance a Mosul|Fremrykning til Mosul
+U-boats and blockade 1914–1918|Sous-marins et blocus 1914–1918|Submarinos y bloqueo 1914–1918|Ubåde og blokade 1914–1918
+U 20 sinks the Lusitania|L’U 20 coule le Lusitania|El U 20 hunde el Lusitania|U 20 sænker Lusitania
+Last voyage of the Lusitania|Dernier voyage du Lusitania|Último viaje del Lusitania|Lusitanias sidste rejse
+Merchant submarine Deutschland|Sous-marin marchand Deutschland|Submarino mercante Deutschland|Handelsubåden Deutschland
+U-boats from Flanders|Sous-marins de Flandre|Submarinos de Flandes|Ubåde fra Flandern
+U-boats to the Atlantic|Sous-marins vers l’Atlantique|Submarinos al Atlántico|Ubåde til Atlanterhavet
+U-boats from Cattaro|Sous-marins de Cattaro|Submarinos de Cattaro|Ubåde fra Cattaro
+U 151 off the American coast|L’U 151 devant la côte américaine|El U 151 frente a la costa americana|U 151 ud for den amerikanske kyst
+Atlantic convoys|Convois de l’Atlantique|Convoyes del Atlántico|Atlanterhavskonvojer
+First convoy from Gibraltar|Premier convoi de Gibraltar|Primer convoy de Gibraltar|Første konvoj fra Gibraltar
+Northern Patrol|Patrouille du Nord|Patrulla del Norte|Nordpatruljen
+Entente and Allies|Entente et Alliés|Entente y Aliados|Ententen og de allierede
+Western Front 1917–1918|Front de l’Ouest 1917–1918|Frente occidental 1917–1918|Vestfronten 1917–1918
+Tanks towards Cambrai|Chars vers Cambrai|Tanques hacia Cambrai|Kampvogne mod Cambrai
+Operation Michael|Opération Michael|Operación Michael|Operation Michael
+Operation Georgette|Opération Georgette|Operación Georgette|Operation Georgette
+Third offensive to the Marne|Troisième offensive vers la Marne|Tercera ofensiva hacia el Marne|Tredje offensiv mod Marne
+Second Battle of the Marne|Seconde bataille de la Marne|Segunda batalla del Marne|Andet slag ved Marne
+Advance through Flanders|Avance en Flandre|Avance por Flandes|Fremrykning gennem Flandern
+Meuse–Argonne offensive|Offensive Meuse-Argonne|Ofensiva del Mosa-Argonne|Meuse-Argonne-offensiven
+Front, July 1918|Front, juillet 1918|Frente, julio de 1918|Fronten, juli 1918
+Armistice line|Ligne d’armistice|Línea del armisticio|Våbenstilstandslinjen
+Western Front 1914|Front de l’Ouest 1914|Frente occidental 1914|Vestfronten 1914
+German First Army|1re armée allemande|1.er Ejército alemán|Tyske 1. armé
+German Second and Third Armies|2e et 3e armées allemandes|2.º y 3.er Ejércitos alemanes|Tyske 2. og 3. armé
+French attack in Lorraine|Attaque française en Lorraine|Ataque francés en Lorena|Fransk angreb i Lorraine
+French attack in Alsace|Attaque française en Alsace|Ataque francés en Alsacia|Fransk angreb i Alsace
+British Expeditionary Force|Corps expéditionnaire britannique|Fuerza Expedicionaria Británica|Den britiske ekspeditionsstyrke
+Retreat from Mons|Retraite de Mons|Retirada de Mons|Tilbagetoget fra Mons
+Counter-attack on the Marne|Contre-attaque sur la Marne|Contraataque en el Marne|Modangreb ved Marne
+Race to the Sea|Course à la mer|Carrera al mar|Kapløbet til havet
+Trench line, end of 1914|Ligne de tranchées, fin 1914|Línea de trincheras, finales de 1914|Skyttegravslinjen, slutningen af 1914
+Advance into Russia 1918|Avance en Russie 1918|Avance en Rusia 1918|Fremrykning i Rusland 1918
+Advance to Narva|Avance vers Narva|Avance a Narva|Fremrykning til Narva
+Advance to Pskov|Avance vers Pskov|Avance a Pskov|Fremrykning til Pskov
+Advance through Belarus|Avance à travers la Biélorussie|Avance por Bielorrusia|Fremrykning gennem Belarus
+Advance on Kyiv and Rostov|Avance sur Kyïv et Rostov|Avance hacia Kiev y Rostov|Fremrykning mod Kyiv og Rostov
+Austro-Hungarian advance to Odesa|Avance austro-hongroise vers Odessa|Avance austrohúngaro a Odesa|Østrig-ungarsk fremrykning til Odesa
+Advance into Crimea|Avance en Crimée|Avance a Crimea|Fremrykning ind på Krim
+Occupied area, May 1918|Zone occupée, mai 1918|Zona ocupada, mayo de 1918|Besat område, maj 1918
+War at sea and overseas 1914–1918|Guerre en mer et outre-mer 1914–1918|Guerra en el mar y en ultramar 1914–1918|Krig til søs og oversøisk 1914–1918
+East Asia Squadron|Escadre d’Extrême-Orient|Escuadra de Asia Oriental|Østasieneskadren
+Cruiser Emden|Croiseur Emden|Crucero Emden|Krydseren Emden
+Japanese landing at Tsingtao|Débarquement japonais à Tsingtao|Desembarco japonés en Tsingtao|Japansk landgang ved Tsingtao
+First Australian and New Zealand convoy|Premier convoi australien et néo-zélandais|Primer convoy australiano y neozelandés|Første australske og newzealandske konvoj
+British Grand Fleet|Grand Fleet britannique|Gran Flota británica|Britiske Grand Fleet
+German High Seas Fleet|Flotte de haute mer allemande|Flota de Alta Mar alemana|Tyske Hochseeflotte
+American troops to France|Troupes américaines vers la France|Tropas estadounidenses a Francia|Amerikanske tropper til Frankrig
+Western Front 1915–1917|Front de l’Ouest 1915–1917|Frente occidental 1915–1917|Vestfronten 1915–1917
+Battle of Loos|Bataille de Loos|Batalla de Loos|Slaget ved Loos
+Autumn battle in Champagne|Bataille d’automne en Champagne|Batalla de otoño en Champaña|Efterårsslaget i Champagne
+Attack on Verdun|Attaque de Verdun|Ataque a Verdún|Angreb på Verdun
+Attack west of the Meuse|Attaque à l’ouest de la Meuse|Ataque al oeste del Mosa|Angreb vest for Meuse
+Along the Voie Sacrée to Verdun|Par la Voie sacrée vers Verdun|Por la Voie Sacrée a Verdún|Ad Voie Sacrée til Verdun
+British attack on the Somme|Attaque britannique sur la Somme|Ataque británico en el Somme|Britisk angreb ved Somme
+French attack on the Somme|Attaque française sur la Somme|Ataque francés en el Somme|Fransk angreb ved Somme
+Withdrawal to the Hindenburg Line|Repli sur la ligne Hindenburg|Repliegue a la línea Hindenburg|Tilbagetrækning til Hindenburglinjen
+Withdrawal from Bapaume|Repli de Bapaume|Repliegue de Bapaume|Tilbagetrækning fra Bapaume
+Battle of Arras|Bataille d’Arras|Batalla de Arrás|Slaget ved Arras
+Canadians take Vimy Ridge|Les Canadiens prennent la crête de Vimy|Los canadienses toman la cresta de Vimy|Canadierne indtager Vimyhøjdedraget
+Nivelle’s offensive|Offensive Nivelle|Ofensiva de Nivelle|Nivelles offensiv
+Messines Ridge|Crête de Messines|Cresta de Messines|Messineshøjdedraget
+From Ypres to Passchendaele|D’Ypres à Passchendaele|De Ypres a Passchendaele|Fra Ypres til Passchendaele
+Gallipoli 1915|Gallipoli 1915|Galípoli 1915|Gallipoli 1915
+Fleet attack on the Dardanelles|Attaque navale des Dardanelles|Ataque naval a los Dardanelos|Flådeangreb på Dardanellerne
+Landing at Cape Helles|Débarquement au cap Helles|Desembarco en el cabo Helles|Landgang ved Kap Helles
+French diversion at Kum Kale|Diversion française à Kum Kale|Maniobra de distracción francesa en Kum Kale|Fransk afledningsangreb ved Kum Kale
+Landing at Anzac Cove|Débarquement à l’anse Anzac|Desembarco en la cala Anzac|Landgang ved Anzac Cove
+Attacks on Krithia|Attaques de Krithia|Ataques a Krithia|Angreb på Krithia
+To Chunuk Bair|Vers Chunuk Bair|A Chunuk Bair|Til Chunuk Bair
+Landing at Suvla Bay|Débarquement dans la baie de Suvla|Desembarco en la bahía de Suvla|Landgang i Suvlabugten
+Mustafa Kemal’s 19th Division|19e division de Mustafa Kemal|19.ª División de Mustafa Kemal|Mustafa Kemals 19. division
+Reserves from Bulair|Réserves de Bulair|Reservas de Bulair|Reserver fra Bulair
+Deportation of the Armenians 1915–1916|Déportation des Arméniens 1915–1916|Deportación de los armenios 1915–1916|Deportationen af armenierne 1915–1916
+From Erzurum to the desert|D’Erzurum au désert|De Erzurum al desierto|Fra Erzurum til ørkenen
+From Sivas|De Sivas|Desde Sivas|Fra Sivas
+From Trabzon|De Trabzon|Desde Trebisonda|Fra Trabzon
+From Harput|De Kharpout|Desde Harput|Fra Harput
+From western Anatolia by rail|De l’ouest de l’Anatolie par rail|Desde Anatolia occidental en tren|Fra det vestlige Anatolien med tog
+Along the Euphrates|Le long de l’Euphrate|A lo largo del Éufrates|Langs Eufrat
+Rescue from Musa Dagh|Sauvetage du Musa Dagh|Rescate de Musa Dagh|Redning fra Musa Dagh
+Flight from Van to the Caucasus|Fuite de Van vers le Caucase|Huida de Van al Cáucaso|Flugt fra Van til Kaukasus
+War in the air 1914–1918|Guerre aérienne 1914–1918|Guerra en el aire 1914–1918|Krig i luften 1914–1918
+First airship raid on Britain|Premier raid de dirigeables sur la Grande-Bretagne|Primer ataque de dirigibles a Gran Bretaña|Første luftskibsangreb på Storbritannien
+First airship raid on London|Premier raid de dirigeables sur Londres|Primer ataque de dirigibles a Londres|Første luftskibsangreb på London
+Gotha bombers to London|Bombardiers Gotha vers Londres|Bombarderos Gotha a Londres|Gothabombefly til London
+Gotha bombers to Folkestone|Bombardiers Gotha vers Folkestone|Bombarderos Gotha a Folkestone|Gothabombefly til Folkestone
+Airship L 59 to Africa|Dirigeable L 59 vers l’Afrique|Dirigible L 59 a África|Luftskibet L 59 til Afrika
+Raid on the airship sheds at Friedrichshafen|Raid sur les hangars à dirigeables de Friedrichshafen|Ataque a los hangares de dirigibles de Friedrichshafen|Angreb på luftskibshallerne i Friedrichshafen
+French raid on Karlsruhe|Raid français sur Karlsruhe|Ataque francés a Karlsruhe|Fransk angreb på Karlsruhe
+British bombers to the Rhine|Bombardiers britanniques vers le Rhin|Bombarderos británicos al Rin|Britiske bombefly til Rhinen
+British bombers to Cologne|Bombardiers britanniques vers Cologne|Bombarderos británicos a Colonia|Britiske bombefly til Köln
+D’Annunzio’s leaflets over Vienna|Tracts de D’Annunzio sur Vienne|Octavillas de D’Annunzio sobre Viena|D’Annunzios flyveblade over Wien
+Persia 1915–1918|Perse 1915–1918|Persia 1915–1918|Persien 1915–1918
+Baratov’s march through Persia|Marche de Baratov à travers la Perse|Marcha de Barátov por Persia|Baratovs march gennem Persien
+Ottoman advance to Hamadan|Avance ottomane vers Hamadan|Avance otomano a Hamadán|Osmannisk fremrykning til Hamadan
+Russians return to the Diyala|Les Russes reviennent vers la Diyala|Los rusos vuelven al Diyala|Russerne vender tilbage til Diyala
+Dunsterforce to Baku|Dunsterforce vers Bakou|Dunsterforce a Bakú|Dunsterforce til Baku
+Ottomans in Tabriz|Ottomans à Tabriz|Otomanos en Tabriz|Osmannerne i Tabriz
+Niedermayer and Hentig to Kabul|Niedermayer et Hentig vers Kaboul|Niedermayer y Hentig a Kabul|Niedermayer og Hentig til Kabul
+Sahara and Sudan 1915–1917|Sahara et Soudan 1915–1917|Sahara y Sudán 1915–1917|Sahara og Sudan 1915–1917
+Senussi attack on Egypt|Attaque des Senoussi contre l’Égypte|Ataque senusí a Egipto|Senussiernes angreb på Egypten
+British reconquest of the coast|Reconquête britannique de la côte|Reconquista británica de la costa|Britisk generobring af kysten
+Senussi in the oases|Les Senoussi dans les oasis|Los senusíes en los oasis|Senussierne i oaserne
+Armoured cars to Siwa|Automitrailleuses vers Siwa|Vehículos blindados a Siwa|Panserbiler til Siwa
+Conquest of Darfur|Conquête du Darfour|Conquista de Darfur|Erobring af Darfur
+Pacific 1914|Pacifique 1914|Pacífico 1914|Stillehavet 1914
+New Zealanders to Samoa|Néo-Zélandais vers les Samoa|Neozelandeses a Samoa|Newzealændere til Samoa
+Japanese to the Marshall and Caroline Islands|Japonais vers les îles Marshall et Carolines|Japoneses a las islas Marshall y Carolinas|Japanerne til Marshall- og Carolineøerne
+Japanese to Yap and Palau|Japonais vers Yap et Palaos|Japoneses a Yap y Palaos|Japanerne til Yap og Palau
+1914 Spee’s squadron day by day|1914 L’escadre de Spee jour par jour|1914 La escuadra de Spee día a día|1914 Spees eskadre dag for dag
+Stoddart’s cruisers|Croiseurs de Stoddart|Cruceros de Stoddart|Stoddarts krydsere
+Soldiers and workers from overseas|Soldats et travailleurs d’outre-mer|Soldados y trabajadores de ultramar|Soldater og arbejdere fra oversøiske lande
+Indian Corps to France|Corps indien vers la France|Cuerpo indio a Francia|Det indiske korps til Frankrig
+West African riflemen|Tirailleurs d’Afrique de l’Ouest|Tiradores de África occidental|Vestafrikanske skytter
+Soldiers from Algeria|Soldats d’Algérie|Soldados de Argelia|Soldater fra Algeriet
+First Canadian contingent|Premier contingent canadien|Primer contingente canadiense|Første canadiske kontingent
+Chinese workers across Canada|Travailleurs chinois à travers le Canada|Trabajadores chinos a través de Canadá|Kinesiske arbejdere gennem Canada
+Chinese workers across the Pacific|Travailleurs chinois par le Pacifique|Trabajadores chinos por el Pacífico|Kinesiske arbejdere over Stillehavet
+Chinese workers to Europe|Travailleurs chinois vers l’Europe|Trabajadores chinos a Europa|Kinesiske arbejdere til Europa
+Soldiers and workers from Indochina|Soldats et travailleurs d’Indochine|Soldados y trabajadores de Indochina|Soldater og arbejdere fra Indokina
+Russian brigade by the Indian Ocean|Brigade russe par l’océan Indien|Brigada rusa por el océano Índico|Russisk brigade over Det Indiske Ocean
+Portuguese corps to France|Corps portugais vers la France|Cuerpo portugués a Francia|Portugisisk korps til Frankrig
+South Africans to East Africa|Sud-Africains vers l’Afrique de l’Est|Sudafricanos a África oriental|Sydafrikanere til Østafrika
+Siamese to Marseille|Siamois vers Marseille|Siameses a Marsella|Siamesere til Marseille
+South Africans|Sud-Africains|Sudafricanos|Sydafrikanere
+Belgian advance|Avance belge|Avance belga|Belgisk fremrykning
+Towards Trieste|Vers Trieste|Hacia Trieste|Mod Trieste
+Isonzo front|Front de l’Isonzo|Frente del Isonzo|Isonzofronten
+Breakthrough|Percée|Ruptura|Gennembrud
+Piave front|Front du Piave|Frente del Piave|Piavefronten
+Romanian attack|Attaque roumaine|Ataque rumano|Rumænsk angreb
+Serbian retreat|Retraite serbe|Retirada serbia|Serbisk tilbagetog
+Allies to Murmansk|Alliés vers Mourmansk|Aliados a Múrmansk|De allierede til Murmansk
+Czechoslovak Legion|Légion tchécoslovaque|Legión checoslovaca|Den tjekkoslovakiske legion
+Germans to Finland|Allemands vers la Finlande|Alemanes a Finlandia|Tyskerne til Finland
+Legion takes Kazan|La légion prend Kazan|La legión toma Kazán|Legionen indtager Kazan
+Lenin’s journey|Voyage de Lénine|Viaje de Lenin|Lenins rejse
+Mannerheim’s Whites|Blancs de Mannerheim|Blancos de Mannerheim|Mannerheims hvide
+Up the Tigris|En remontant le Tigre|Tigris arriba|Op ad Tigris
+Suez attack|Attaque de Suez|Ataque a Suez|Suezangrebet
+Caucasus front|Front du Caucase|Frente del Cáucaso|Kaukasusfronten
+Anzac and Suvla|Anzac et Suvla|Anzac y Suvla|Anzac og Suvla
+Megiddo|Megiddo|Megido|Megiddo
+Ottoman attack|Attaque ottomane|Ataque otomano|Osmannisk angreb
+First convoy|Premier convoi|Primer convoy|Første konvoj
+U-boat Deutschland|Sous-marin Deutschland|Submarino Deutschland|Ubåden Deutschland
+Second Marne battle|Seconde bataille de la Marne|Segunda batalla del Marne|Andet Marneslag
+Third offensive|Troisième offensive|Tercera ofensiva|Tredje offensiv
+Towards Rostov|Vers Rostov|Hacia Rostov|Mod Rostov
+Airship L 59|Dirigeable L 59|Dirigible L 59|Luftskibet L 59
+Voie Sacrée|Voie sacrée|Voie Sacrée|Voie Sacrée
+American troops|Troupes américaines|Tropas estadounidenses|Amerikanske tropper
+Armoured cars|Automitrailleuses|Vehículos blindados|Panserbiler
+Austro-Hungarian advance|Avance austro-hongroise|Avance austrohúngaro|Østrig-ungarsk fremrykning
+Champagne 1915|Champagne 1915|Champaña 1915|Champagne 1915
+Baratov’s march|Marche de Baratov|Marcha de Barátov|Baratovs march
+British attack|Attaque britannique|Ataque británico|Britisk angreb
+Bombers to Cologne|Bombardiers vers Cologne|Bombarderos a Colonia|Bombefly til Köln
+Bombers to Mannheim|Bombardiers vers Mannheim|Bombarderos a Mannheim|Bombefly til Mannheim
+British counter-attack|Contre-attaque britannique|Contraataque británico|Britisk modangreb
+Canadians at Vimy|Canadiens à Vimy|Canadienses en Vimy|Canadierne ved Vimy
+Chinese workers|Travailleurs chinois|Trabajadores chinos|Kinesiske arbejdere
+Marne counter-attack|Contre-attaque de la Marne|Contraataque del Marne|Modangreb ved Marne
+D’Annunzio to Vienna|D’Annunzio vers Vienne|D’Annunzio a Viena|D’Annunzio til Wien
+First Anzac convoy|Premier convoi Anzac|Primer convoy Anzac|Første Anzackonvoj
+Airships to Norfolk|Dirigeables vers le Norfolk|Dirigibles a Norfolk|Luftskibe til Norfolk
+Airship to London|Dirigeable vers Londres|Dirigible a Londres|Luftskib til London
+Fleet attack|Attaque navale|Ataque naval|Flådeangreb
+Flight from Van|Fuite de Van|Huida de Van|Flugt fra Van
+French attack|Attaque française|Ataque francés|Fransk angreb
+French diversion|Diversion française|Distracción francesa|Fransk afledningsangreb
+French raid|Raid français|Incursión francesa|Fransk luftangreb
+Erzurum – desert|Erzurum – désert|Erzurum – desierto|Erzurum – ørkenen
+By rail|Par rail|En tren|Med tog
+German fleet|Flotte allemande|Flota alemana|Tysk flåde
+German armies|Armées allemandes|Ejércitos alemanes|Tyske hære
+Gothas to Folkestone|Gotha vers Folkestone|Gothas a Folkestone|Gothafly til Folkestone
+Gothas to London|Gotha vers Londres|Gothas a Londres|Gothafly til London
+Indian Corps|Corps indien|Cuerpo indio|Det indiske korps
+Japanese landing|Débarquement japonais|Desembarco japonés|Japansk landgang
+Japanese to Palau|Japonais vers Palaos|Japoneses a Palaos|Japanerne til Palau
+Japanese to Truk|Japonais vers Truk|Japoneses a Truk|Japanerne til Truk
+Anzac landing|Débarquement d’Anzac|Desembarco Anzac|Anzaclandgangen
+Helles landing|Débarquement d’Helles|Desembarco en Helles|Helleslandgangen
+Suvla landing|Débarquement de Suvla|Desembarco en Suvla|Suvlalandgangen
+New Zealanders|Néo-Zélandais|Neozelandeses|Newzealændere
+Niedermayer and Hentig|Niedermayer et Hentig|Niedermayer y Hentig|Niedermayer og Hentig
+Occupied area|Zone occupée|Zona ocupada|Besat område
+Portuguese corps|Corps portugais|Cuerpo portugués|Portugisisk korps
+Northward race|Course à la mer|Carrera al mar|Kapløbet til havet
+Raid on Friedrichshafen|Raid sur Friedrichshafen|Ataque a Friedrichshafen|Angreb på Friedrichshafen
+Musa Dagh rescue|Sauvetage du Musa Dagh|Rescate de Musa Dagh|Redning fra Musa Dagh
+Russian brigade|Brigade russe|Brigada rusa|Russisk brigade
+Russians return|Retour des Russes|Regreso ruso|Russerne vender tilbage
+Senussi attack|Attaque des Senoussi|Ataque senusí|Senussiangreb
+Senussi|Senoussi|Senusíes|Senussierne
+From Indochina|D’Indochine|Desde Indochina|Fra Indokina
+Trench line|Ligne de tranchées|Línea de trincheras|Skyttegravslinjen

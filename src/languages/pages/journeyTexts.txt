@@ -4240,51 +4240,9 @@ Australia, Sydney|Australie, Sydney|Australia, Sídney|Australien, Sydney
 Brazil, Natal|Brésil, Natal|Brasil, Natal|Brasilien, Natal
 The floe|Le floe|El témpano|Flagen
 Fram Strait|Détroit de Fram|Estrecho de Fram|Framstrædet
-Winter 424/423 BCE|hiver 424/423 av. J.-C.|invierno de 424/423 a. C.|vinteren 424/423 f.Kr.
-from 423 BCE|dès 423 av. J.-C.|desde 423 a. C.|fra 423 f.Kr.
 404 BCE or later|404 av. J.-C. ou plus tard|404 a. C. o después|404 f.Kr. eller senere
-September 401 BCE|septembre 401 av. J.-C.|septiembre de 401 a. C.|september 401 f.Kr.
-401/400 BCE|401/400 av. J.-C.|401/400 a. C.|401/400 f.Kr.
-Spring 401 BCE|printemps 401 av. J.-C.|primavera de 401 a. C.|foråret 401 f.Kr.
-Summer 401 BCE|été 401 av. J.-C.|verano de 401 a. C.|sommeren 401 f.Kr.
-Autumn 401 BCE|automne 401 av. J.-C.|otoño de 401 a. C.|efteråret 401 f.Kr.
-early 400 BCE|début 400 av. J.-C.|comienzos de 400 a. C.|begyndelsen af 400 f.Kr.
-Autumn 400 BCE|automne 400 av. J.-C.|otoño de 400 a. C.|efteråret 400 f.Kr.
-Winter 400/399 BCE|hiver 400/399 av. J.-C.|invierno de 400/399 a. C.|vinteren 400/399 f.Kr.
-Spring 399 BCE|printemps 399 av. J.-C.|primavera de 399 a. C.|foråret 399 f.Kr.
-Apr 1220|avril 1220|abr 1220|apr. 1220
-Apr 1221|avril 1221|abr 1221|apr. 1221
-Sep 1221|sept. 1221|sept 1221|sep. 1221
-Dec 1221|déc. 1221|dic 1221|dec. 1221
-May 1222|mai 1222|may 1222|maj 1222
-May 1223|mai 1223|may 1223|maj 1223
-Jan 1224|janv. 1224|ene 1224|jan. 1224
-Apr 1245|avril 1245|abr 1245|apr. 1245
-Feb 1246|févr. 1246|feb 1246|feb. 1246
-Apr 1246|avril 1246|abr 1246|apr. 1246
-May 1246|mai 1246|may 1246|maj 1246
-Jul–Nov 1246|juill.–nov. 1246|jul–nov 1246|juli–nov. 1246
-May 1247|mai 1247|may 1247|maj 1247
-Jun 1247|juin 1247|jun 1247|juni 1247
-May 1253|mai 1253|may 1253|maj 1253
-Aug 1253|août 1253|ago 1253|aug. 1253
-Aug–Sep 1253|août–sept. 1253|ago–sept 1253|aug.–sep. 1253
-Nov 1253|nov. 1253|nov 1253|nov. 1253
-87/86 BCE|87/86 av. J.-C.|87/86 a. C.|87/86 f.Kr.
 to 62 BCE and later|jusqu’en 62 av. J.-C. et plus tard|hasta 62 a. C. y después|til 62 f.Kr. og senere
-August 55 BCE|août 55 av. J.-C.|agosto de 55 a. C.|august 55 f.Kr.
-July 54 BCE|juillet 54 av. J.-C.|julio de 54 a. C.|juli 54 f.Kr.
-September 54 BCE|septembre 54 av. J.-C.|septiembre de 54 a. C.|september 54 f.Kr.
-27 March 19 BCE|27 mars 19 av. J.-C.|27 de marzo de 19 a. C.|27. marts 19 f.Kr.
-Summer 16|été 16|verano de 16|sommeren 16
 Under Claudius, 41–54|sous Claude, 41–54|bajo Claudio, 41–54|under Claudius, 41–54
-Winter 214/215|hiver 214/215|invierno de 214/215|vinteren 214/215
-from 229|dès 229|desde 229|fra 229
-Autumn 359|automne 359|otoño de 359|efteråret 359
-by 384|avant 384|antes de 384|senest 384
-Summer 416|été 416|verano de 416|sommeren 416
-Summer 533|été 533|verano de 533|sommeren 533
-c. 860s|vers les années 860|c. década de 860|ca. 860’erne
 Constantinople|Constantinople|Constantinopla|Konstantinopel
 Mexico City|Mexico|Ciudad de México|Mexico City
 Havana|La Havane|La Habana|Havana

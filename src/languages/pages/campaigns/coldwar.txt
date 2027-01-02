@@ -1,0 +1,125 @@
+# French, Spanish and Danish for public/campaigns/coldwar.json: English|French|Spanish|Danish.
+Soviet Union and Warsaw Pact|Union soviétique et pacte de Varsovie|Unión Soviética y Pacto de Varsovia|Sovjetunionen og Warszawapagten
+Iron Curtain|Rideau de fer|Telón de acero|Jerntæppet
+North Vietnam and Viet Cong|Nord-Vietnam et Viêt-cong|Vietnam del Norte y Viet Cong|Nordvietnam og Viet Cong
+South Vietnam|Sud-Vietnam|Vietnam del Sur|Sydvietnam
+Cuba and its allies|Cuba et ses alliés|Cuba y sus aliados|Cuba og dets allierede
+South Africa, UNITA and FNLA|Afrique du Sud, UNITA et FNLA|Sudáfrica, UNITA y FNLA|Sydafrika, UNITA og FNLA
+Somalia|Somalie|Somalia|Somalia
+Afghan mujahideen|Moudjahidines afghans|Muyahidines afganos|Afghanske mujahediner
+Congo and United Nations|Congo et Nations unies|Congo y Naciones Unidas|Congo og FN
+Refugees and travellers|Réfugiés et voyageurs|Refugiados y viajeros|Flygtninge og rejsende
+Crises and wars|Crises et guerres|Crisis y guerras|Kriser og krige
+Berlin Airlift 1948–49|Pont aérien de Berlin 1948–49|Puente aéreo de Berlín 1948–49|Luftbroen til Berlin 1948–49
+Southern corridor to Tempelhof|Couloir sud vers Tempelhof|Corredor sur a Tempelhof|Sydlig korridor til Tempelhof
+Northern corridor to Gatow|Couloir nord vers Gatow|Corredor norte a Gatow|Nordlig korridor til Gatow
+Middle corridor for the return flights|Couloir central pour les retours|Corredor central para los regresos|Midterkorridor til hjemflyvningerne
+The Iron Curtain 1949–89|Le rideau de fer 1949–89|El telón de acero 1949–89|Jerntæppet 1949–89
+Bulgaria’s border with NATO|Frontière de la Bulgarie avec l’OTAN|Frontera de Bulgaria con la OTAN|Bulgariens grænse til NATO
+Trains from the Prague embassy|Trains de l’ambassade de Prague|Trenes de la embajada de Praga|Tog fra ambassaden i Prag
+East Germans leave through Hungary|Des Allemands de l’Est partent par la Hongrie|Alemanes orientales salen por Hungría|Østtyskere rejser ud gennem Ungarn
+Hungary 1956|Hongrie 1956|Hungría 1956|Ungarn 1956
+Soviet tanks from the east|Chars soviétiques de l’est|Tanques soviéticos del este|Sovjetiske kampvogne fra øst
+Soviet troops from Székesfehérvár|Troupes soviétiques de Székesfehérvár|Tropas soviéticas de Székesfehérvár|Sovjetiske tropper fra Székesfehérvár
+Flight to Austria|Fuite en Autriche|Huida a Austria|Flugt til Østrig
+Vietnam War 1959–75|Guerre du Vietnam 1959–75|Guerra de Vietnam 1959–75|Vietnamkrigen 1959–75
+Ho Chi Minh Trail|Piste Hô Chi Minh|Ruta Ho Chi Minh|Ho Chi Minh-stien
+Sea route of the North|Route maritime du Nord-Vietnam|Ruta marítima del Norte|Nordvietnams søvej
+Marines land at Da Nang|Marines à Da Nang|Marines desembarcan en Da Nang|Marinesoldater går i land ved Da Nang
+B-52 bombers from Guam|Bombardiers B-52 de Guam|Bombarderos B-52 de Guam|B-52-bombefly fra Guam
+Air cavalry to Ia Drang|Cavalerie aéroportée à Ia Drang|Caballería aérea a Ia Drang|Luftkavaleri til Ia Drang
+Tet Offensive on Huế|Offensive du Têt sur Hué|Ofensiva del Tet en Hue|Tetoffensiven mod Huế
+Siege of Khe Sanh|Siège de Khe Sanh|Asedio de Khe Sanh|Belejringen af Khe Sanh
+Tet Offensive on Saigon|Offensive du Têt sur Saïgon|Ofensiva del Tet en Saigón|Tetoffensiven mod Saigon
+Into Cambodia|Au Cambodge|A Camboya|Ind i Cambodja
+Retreat from Laos|Retraite du Laos|Retirada de Laos|Tilbagetog fra Laos
+Easter Offensive in the north|Offensive de Pâques dans le nord|Ofensiva de Pascua en el norte|Påskeoffensiven i nord
+Easter Offensive on Kon Tum|Offensive de Pâques sur Kon Tum|Ofensiva de Pascua en Kon Tum|Påskeoffensiven mod Kon Tum
+Easter Offensive on An Lộc|Offensive de Pâques sur An Lộc|Ofensiva de Pascua en An Lộc|Påskeoffensiven mod An Lộc
+Final offensive along the coast|Offensive finale le long de la côte|Ofensiva final por la costa|Den sidste offensiv langs kysten
+From the Highlands to Saigon|Des Hauts Plateaux à Saïgon|De las Tierras Altas a Saigón|Fra højlandet til Saigon
+Retreat from the Highlands|Retraite des Hauts Plateaux|Retirada de las Tierras Altas|Tilbagetog fra højlandet
+Flight of the U-2 1960|Vol de l’U-2 1960|Vuelo del U-2 1960|U-2-flyvningen 1960
+Francis Gary Powers in the U-2|Francis Gary Powers à bord de l’U-2|Francis Gary Powers en el U-2|Francis Gary Powers i U-2
+Planned course to Norway|Route prévue vers la Norvège|Rumbo previsto a Noruega|Planlagt kurs til Norge
+Congo Crisis 1960–64|Crise du Congo 1960–64|Crisis del Congo 1960–64|Congokrisen 1960–64
+Lumumba’s last journey|Dernier voyage de Lumumba|Último viaje de Lumumba|Lumumbas sidste rejse
+Lumumba is flown to Katanga|Lumumba emmené au Katanga|Lumumba es llevado a Katanga|Lumumba flyves til Katanga
+Belgian paratroopers to Stanleyville|Paras belges à Stanleyville|Paracaidistas belgas a Stanleyville|Belgiske faldskærmssoldater til Stanleyville
+Gagarin’s orbit 1961|Orbite de Gagarine 1961|Órbita de Gagarin 1961|Gagarins kredsløb 1961
+Gagarin in Vostok 1|Gagarine dans Vostok 1|Gagarin en la Vostok 1|Gagarin i Vostok 1
+Gagarin’s way back over Africa|Retour de Gagarine par l’Afrique|Regreso de Gagarin sobre África|Gagarins vej tilbage over Afrika
+Exile brigade to the Bay of Pigs|Brigade d’exilés vers la baie des Cochons|Brigada de exiliados a Bahía de Cochinos|Eksilbrigaden til Svinebugten
+Soviet missiles for Cuba|Missiles soviétiques pour Cuba|Misiles soviéticos para Cuba|Sovjetiske missiler til Cuba
+Four Soviet submarines|Quatre sous-marins soviétiques|Cuatro submarinos soviéticos|Fire sovjetiske ubåde
+Naval quarantine of Cuba|Quarantaine navale de Cuba|Cuarentena naval de Cuba|Flådeblokaden af Cuba
+Mariel boatlift|Exode de Mariel|Éxodo del Mariel|Marielbådene
+American landings 1965 and 1983|Débarquements américains 1965 et 1983|Desembarcos estadounidenses 1965 y 1983|Amerikanske landgange 1965 og 1983
+Paratroopers to Santo Domingo|Paras à Saint-Domingue|Paracaidistas a Santo Domingo|Faldskærmssoldater til Santo Domingo
+Rangers to Grenada|Rangers vers la Grenade|Rangers a Granada|Rangers til Grenada
+Czechoslovakia 1968|Tchécoslovaquie 1968|Checoslovaquia 1968|Tjekkoslovakiet 1968
+Soviet troops from East Germany|Troupes soviétiques d’Allemagne de l’Est|Tropas soviéticas de Alemania Oriental|Sovjetiske tropper fra Østtyskland
+Soviet and Polish troops from Silesia|Troupes soviétiques et polonaises de Silésie|Tropas soviéticas y polacas de Silesia|Sovjetiske og polske tropper fra Schlesien
+Soviet troops from Ukraine|Troupes soviétiques d’Ukraine|Tropas soviéticas de Ucrania|Sovjetiske tropper fra Ukraine
+Soviet and Hungarian troops|Troupes soviétiques et hongroises|Tropas soviéticas y húngaras|Sovjetiske og ungarske tropper
+War for Bangladesh 1971|Guerre du Bangladesh 1971|Guerra por Bangladés 1971|Krigen om Bangladesh 1971
+Indian army from Tripura|Armée indienne depuis le Tripura|Ejército indio desde Tripura|Indisk hær fra Tripura
+Indian army from the west|Armée indienne de l’ouest|Ejército indio del oeste|Indisk hær fra vest
+Indian army from the north|Armée indienne du nord|Ejército indio del norte|Indisk hær fra nord
+The carrier Enterprise|Le porte-avions Enterprise|El portaaviones Enterprise|Hangarskibet Enterprise
+War in Angola 1975–88|Guerre en Angola 1975–88|Guerra en Angola 1975–88|Krigen i Angola 1975–88
+Cuban airlift to Luanda|Pont aérien cubain vers Luanda|Puente aéreo cubano a Luanda|Cubansk luftbro til Luanda
+South African column to Novo Redondo|Colonne sud-africaine vers Novo Redondo|Columna sudafricana a Novo Redondo|Sydafrikansk kolonne til Novo Redondo
+FNLA and Zaire towards Luanda|FNLA et Zaïre vers Luanda|FNLA y Zaire hacia Luanda|FNLA og Zaire mod Luanda
+Cubans and MPLA to the south|Cubains et MPLA vers le sud|Cubanos y MPLA al sur|Cubanere og MPLA mod syd
+Offensive towards Mavinga|Offensive vers Mavinga|Ofensiva hacia Mavinga|Offensiv mod Mavinga
+South Africans to Cuito Cuanavale|Sud-Africains vers Cuito Cuanavale|Sudafricanos a Cuito Cuanavale|Sydafrikanerne til Cuito Cuanavale
+Cubans towards Namibia|Cubains vers la Namibie|Cubanos hacia Namibia|Cubanerne mod Namibia
+Ogaden War 1977–78|Guerre de l’Ogaden 1977–78|Guerra de Ogadén 1977–78|Ogadenkrigen 1977–78
+Somali army to Harar|Armée somalienne vers Harar|Ejército somalí a Harar|Somalisk hær til Harar
+Somali army through the south|Armée somalienne par le sud|Ejército somalí por el sur|Somalisk hær gennem syd
+Ethiopians and Cubans take Jijiga|Éthiopiens et Cubains prennent Jijiga|Etíopes y cubanos toman Jijiga|Etiopiere og cubanere tager Jijiga
+War in Afghanistan 1979–89|Guerre d’Afghanistan 1979–89|Guerra en Afganistán 1979–89|Krigen i Afghanistan 1979–89
+Soviet army to Kabul|Armée soviétique vers Kaboul|Ejército soviético a Kabul|Sovjetisk hær til Kabul
+Soviet army to Kandahar|Armée soviétique vers Kandahar|Ejército soviético a Kandahar|Sovjetisk hær til Kandahar
+Paratroopers to Bagram|Paras à Bagram|Paracaidistas a Bagram|Faldskærmssoldater til Bagram
+Weapons through Pakistan|Armes par le Pakistan|Armas por Pakistán|Våben gennem Pakistan
+Withdrawal over the Salang|Retrait par le Salang|Retirada por el Salang|Tilbagetrækning over Salang
+Withdrawal through Herat|Retrait par Hérat|Retirada por Herat|Tilbagetrækning gennem Herat
+Flight 007 1983|Vol 007 1983|Vuelo 007 1983|Flight 007 1983
+Korean Air Lines Flight 007|Vol 007 de Korean Air Lines|Vuelo 007 de Korean Air Lines|Korean Air Lines Flight 007
+Rust’s flight 1987|Vol de Rust 1987|Vuelo de Rust 1987|Rusts flyvning 1987
+Mathias Rust to Red Square|Mathias Rust vers la place Rouge|Mathias Rust a la Plaza Roja|Mathias Rust til Den Røde Plads
+Air cavalry|Cavalerie aérienne|Caballería aérea|Luftkavaleri
+B-52 bombers|Bombardiers B-52|Bombarderos B-52|B-52-bombefly
+Belgian paratroopers|Parachutistes belges|Paracaidistas belgas|Belgiske faldskærmstropper
+Cuban airlift|Pont aérien cubain|Puente aéreo cubano|Cubansk luftbro
+Cubans and MPLA|Cubains et MPLA|Cubanos y MPLA|Cubanere og MPLA
+Easter Offensive|Offensive de Pâques|Ofensiva de Pascua|Påskeoffensiven
+Ethiopians and Cubans|Éthiopiens et Cubains|Etíopes y cubanos|Etiopiere og cubanere
+Exile brigade|Brigade d’exilés|Brigada de exiliados|Eksilbrigaden
+FNLA and Zaire|FNLA et Zaïre|FNLA y Zaire|FNLA og Zaire
+Final offensive|Offensive finale|Ofensiva final|Slutoffensiven
+Highlands – Saigon|Hauts Plateaux – Saïgon|Tierras Altas – Saigón|Højlandet – Saigon
+Gagarin|Gagarine|Gagarin|Gagarin
+Ho-Chi-Minh Trail|Piste Hô Chi Minh|Ruta Ho Chi Minh|Ho Chi Minh-stien
+Indian army|Armée indienne|Ejército indio|Indisk hær
+Flight 007|Vol 007|Vuelo 007|Fly 007
+To Katanga|Vers le Katanga|A Katanga|Til Katanga
+Marines land|Débarquement des Marines|Desembarcan marines|Marinesoldater går i land
+Middle corridor|Couloir central|Corredor central|Den midterste korridor
+Naval quarantine|Quarantaine navale|Cuarentena naval|Flådekarantæne
+Paratroopers|Parachutistes|Paracaidistas|Faldskærmstropper
+Planned course|Route prévue|Ruta prevista|Planlagt kurs
+Sea route|Route maritime|Ruta marítima|Sørute
+Somali army|Armée somalienne|Ejército somalí|Somalisk hær
+South African|Colonne sud-africaine|Columna sudafricana|Sydafrikansk kolonne
+South Africans|Sud-Africains|Sudafricanos|Sydafrikanere
+Soviets and Hungarians|Soviétiques et Hongrois|Soviéticos y húngaros|Sovjetere og ungarere
+Soviets and Poles|Soviétiques et Polonais|Soviéticos y polacos|Sovjetere og polakker
+Soviet army|Armée soviétique|Ejército soviético|Sovjetisk hær
+Soviet missiles|Missiles soviétiques|Misiles soviéticos|Sovjetiske missiler
+Soviet tanks|Chars soviétiques|Tanques soviéticos|Sovjetiske kampvogne
+Soviet troops|Troupes soviétiques|Tropas soviéticas|Sovjetiske tropper
+Tet Offensive|Offensive du Têt|Ofensiva del Tet|Tetoffensiven
+Trains from Prague|Trains de Prague|Trenes de Praga|Tog fra Prag

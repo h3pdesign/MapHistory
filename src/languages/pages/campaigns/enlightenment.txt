@@ -1,0 +1,131 @@
+# French, Spanish and Danish for public/campaigns/enlightenment.json: English|French|Spanish|Danish.
+German Aufklärung|Aufklärung allemande|Ilustración alemana|Den tyske oplysningstid
+French philosophes|Philosophes français|Filósofos franceses|Franske filosoffer
+Scholars of the North and Italy|Savants du Nord et d’Italie|Sabios del norte y de Italia|Lærde fra Norden og Italien
+America|Amérique|América|Amerika
+1726 Voltaire to England|1726 Voltaire en Angleterre|1726 Voltaire a Inglaterra|1726 Voltaire til England
+Voltaire to Calais|Voltaire vers Calais|Voltaire a Calais|Voltaire til Calais
+Voltaire across the Channel to London|Voltaire traverse la Manche vers Londres|Voltaire cruza el canal a Londres|Voltaire over Kanalen til London
+1728 Montesquieu studies Europe|1728 Montesquieu étudie l’Europe|1728 Montesquieu estudia Europa|1728 Montesquieu studerer Europa
+Montesquieu to Vienna, Italy and Germany|Montesquieu vers Vienne, l’Italie et l’Allemagne|Montesquieu a Viena, Italia y Alemania|Montesquieu til Wien, Italien og Tyskland
+Montesquieu to London|Montesquieu vers Londres|Montesquieu a Londres|Montesquieu til London
+1728 Haller in the Alps|1728 Haller dans les Alpes|1728 Haller en los Alpes|1728 Haller i Alperne
+Haller and Gessner through the Alps|Haller et Gessner à travers les Alpes|Haller y Gessner por los Alpes|Haller og Gessner gennem Alperne
+1730 Frederick’s flight|1730 La fuite de Frédéric|1730 La huida de Federico|1730 Frederiks flugt
+With his father to the south|Avec son père vers le sud|Con su padre hacia el sur|Med sin far mod syd
+Under guard to the Rhine|Sous garde vers le Rhin|Bajo custodia al Rin|Under bevogtning til Rhinen
+A prisoner to Küstrin|Prisonnier à Küstrin|Prisionero a Küstrin|Som fange til Küstrin
+1732 Linnaeus in Lapland|1732 Linné en Laponie|1732 Linneo en Laponia|1732 Linné i Lapland
+Linnaeus through Lapland|Linné à travers la Laponie|Linneo por Laponia|Linné gennem Lapland
+Linnaeus back round the Gulf of Bothnia|Linné revient par le golfe de Botnie|Linneo vuelve rodeando el golfo de Botnia|Linné tilbage rundt om Den Botniske Bugt
+1734 Frederick at the Rhine front|1734 Frédéric au front du Rhin|1734 Federico en el frente del Rin|1734 Frederik ved Rhinfronten
+To the army on the Rhine|Vers l’armée du Rhin|Al ejército del Rin|Til hæren ved Rhinen
+Camp and way home|Camp et retour|Campamento y regreso|Lejr og hjemrejse
+1736 Maupertuis to Lapland|1736 Maupertuis en Laponie|1736 Maupertuis a Laponia|1736 Maupertuis til Lapland
+Maupertuis by ship to Stockholm|Maupertuis en bateau vers Stockholm|Maupertuis en barco a Estocolmo|Maupertuis med skib til Stockholm
+Maupertuis up the coast to Tornio|Maupertuis le long de la côte jusqu’à Tornio|Maupertuis por la costa hasta Tornio|Maupertuis op langs kysten til Torneå
+1738 Frederick travels with his father|1738 Frédéric voyage avec son père|1738 Federico viaja con su padre|1738 Frederik rejser med sin far
+To Kleve and Het Loo|Vers Clèves et Het Loo|A Cléveris y Het Loo|Til Kleve og Het Loo
+Home through Brunswick|Retour par Brunswick|A casa por Brunswick|Hjem over Braunschweig
+1740 Frederick’s first tour as king|1740 Premier voyage de Frédéric comme roi|1740 Primer viaje de Federico como rey|1740 Frederiks første rejse som konge
+Homage in Königsberg|Hommage à Königsberg|Homenaje en Königsberg|Hyldning i Königsberg
+To Bayreuth, Strasbourg and Kleve|Vers Bayreuth, Strasbourg et Clèves|A Bayreuth, Estrasburgo y Cléveris|Til Bayreuth, Strasbourg og Kleve
+1740 Frederick takes Silesia|1740 Frédéric prend la Silésie|1740 Federico toma Silesia|1740 Frederik tager Schlesien
+March into Silesia|Marche en Silésie|Marcha a Silesia|March ind i Schlesien
+Mollwitz and Strehlen|Mollwitz et Strehlen|Mollwitz y Strehlen|Mollwitz og Strehlen
+Winter march to Moravia|Marche d’hiver en Moravie|Marcha invernal a Moravia|Vintermarch til Mähren
+To Chotusitz and home|Vers Chotusitz et retour|A Chotusitz y a casa|Til Chotusitz og hjem
+1744 Frederick in Bohemia and Dresden|1744 Frédéric en Bohême et à Dresde|1744 Federico en Bohemia y Dresde|1744 Frederik i Böhmen og Dresden
+To Prague and Tábor|Vers Prague et Tábor|A Praga y Tábor|Til Prag og Tábor
+Retreat through the mountains|Retraite par les montagnes|Retirada por las montañas|Tilbagetog gennem bjergene
+Hohenfriedberg and Soor|Hohenfriedberg et Soor|Hohenfriedberg y Soor|Hohenfriedberg og Soor
+To the peace in Dresden|Vers la paix de Dresde|A la paz en Dresde|Til freden i Dresden
+1746 Frederick at the sea and in Holland|1746 Frédéric à la mer et en Hollande|1746 Federico en el mar y en Holanda|1746 Frederik ved havet og i Holland
+To the waters of Pyrmont|Aux eaux de Pyrmont|A las aguas de Pyrmont|Til kurbadet Pyrmont
+To the sea at Emden|Vers la mer à Emden|Al mar en Emden|Til havet ved Emden
+Through Holland in a black wig|À travers la Hollande en perruque noire|Por Holanda con peluca negra|Gennem Holland i sort paryk
+1750 Voltaire with the king and back|1750 Voltaire chez le roi et retour|1750 Voltaire con el rey y de vuelta|1750 Voltaire hos kongen og tilbage
+Voltaire to Potsdam|Voltaire vers Potsdam|Voltaire a Potsdam|Voltaire til Potsdam
+Voltaire’s flight to Geneva|Fuite de Voltaire vers Genève|Huida de Voltaire a Ginebra|Voltaires flugt til Genève
+1755 Winckelmann to Rome|1755 Winckelmann vers Rome|1755 Winckelmann a Roma|1755 Winckelmann til Rom
+Winckelmann to Rome|Winckelmann vers Rome|Winckelmann a Roma|Winckelmann til Rom
+1756 Frederick from Lobositz to Leuthen|1756 Frédéric de Lobositz à Leuthen|1756 Federico de Lobositz a Leuthen|1756 Frederik fra Lobositz til Leuthen
+Attack on Saxony|Attaque de la Saxe|Ataque a Sajonia|Angreb på Sachsen
+To Prague and Kolín|Vers Prague et Kolín|A Praga y Kolín|Til Prag og Kolín
+Out of Bohemia|Hors de Bohême|Fuera de Bohemia|Ud af Böhmen
+Against the French|Contre les Français|Contra los franceses|Mod franskmændene
+To Silesia by forced marches|Vers la Silésie à marches forcées|A Silesia a marchas forzadas|Til Schlesien i ilmarcher
+1758 Frederick from Zorndorf to Kunersdorf|1758 Frédéric de Zorndorf à Kunersdorf|1758 Federico de Zorndorf a Kunersdorf|1758 Frederik fra Zorndorf til Kunersdorf
+To Olmütz|Vers Olmütz|A Olmütz|Til Olmütz
+Against the Russians at Zorndorf|Contre les Russes à Zorndorf|Contra los rusos en Zorndorf|Mod russerne ved Zorndorf
+Hochkirch and the march to Neisse|Hochkirch et la marche vers Neisse|Hochkirch y la marcha a Neisse|Hochkirch og marchen til Neisse
+To Kunersdorf|Vers Kunersdorf|A Kunersdorf|Til Kunersdorf
+After the defeat|Après la défaite|Tras la derrota|Efter nederlaget
+1760 Frederick from Liegnitz to the peace|1760 Frédéric de Liegnitz à la paix|1760 Federico de Liegnitz a la paz|1760 Frederik fra Liegnitz til freden
+To Dresden and Liegnitz|Vers Dresde et Liegnitz|A Dresde y Liegnitz|Til Dresden og Liegnitz
+To Torgau, winter in Leipzig|Vers Torgau, hiver à Leipzig|A Torgau, invierno en Leipzig|Til Torgau, vinter i Leipzig
+Camp of Bunzelwitz, winter in Breslau|Camp de Bunzelwitz, hiver à Breslau|Campamento de Bunzelwitz, invierno en Breslavia|Lejren ved Bunzelwitz, vinter i Breslau
+Burkersdorf and Schweidnitz|Burkersdorf et Schweidnitz|Burkersdorf y Schweidnitz|Burkersdorf og Schweidnitz
+Home after seven years|Retour après sept ans|A casa tras siete años|Hjem efter syv år
+1762 Rousseau in exile|1762 Rousseau en exil|1762 Rousseau en el exilio|1762 Rousseau i eksil
+Rousseau flees to Switzerland|Rousseau fuit en Suisse|Rousseau huye a Suiza|Rousseau flygter til Schweiz
+Rousseau with Hume to England|Rousseau avec Hume en Angleterre|Rousseau con Hume a Inglaterra|Rousseau med Hume til England
+Rousseau back to France|Rousseau revient en France|Rousseau vuelve a Francia|Rousseau tilbage til Frankrig
+1763 Frederick counts the damage|1763 Frédéric évalue les dégâts|1763 Federico cuenta los daños|1763 Frederik gør skaderne op
+Through the ruined west|À travers l’ouest ruiné|Por el oeste arruinado|Gennem det ødelagte vest
+1764 Adam Smith in France|1764 Adam Smith en France|1764 Adam Smith en Francia|1764 Adam Smith i Frankrig
+Adam Smith to Toulouse, Geneva and Paris|Adam Smith vers Toulouse, Genève et Paris|Adam Smith a Toulouse, Ginebra y París|Adam Smith til Toulouse, Genève og Paris
+1766 Madame Geoffrin to Warsaw|1766 Madame Geoffrin à Varsovie|1766 Madame Geoffrin a Varsovia|1766 Madame Geoffrin til Warszawa
+Madame Geoffrin by way of Vienna to Warsaw|Madame Geoffrin par Vienne vers Varsovie|Madame Geoffrin por Viena a Varsovia|Madame Geoffrin over Wien til Warszawa
+1766 Beccaria to Paris|1766 Beccaria à Paris|1766 Beccaria a París|1766 Beccaria til Paris
+Beccaria and Alessandro Verri to Paris|Beccaria et Alessandro Verri vers Paris|Beccaria y Alessandro Verri a París|Beccaria og Alessandro Verri til Paris
+1768 Frederick visits his niece in Holland|1768 Frédéric rend visite à sa nièce en Hollande|1768 Federico visita a su sobrina en Holanda|1768 Frederik besøger sin niece i Holland
+Reviews on the way west|Revues sur la route de l’ouest|Revistas de camino al oeste|Troppemønstringer på vej mod vest
+To Het Loo|Vers Het Loo|A Het Loo|Til Het Loo
+Home through Westphalia|Retour par la Westphalie|A casa por Westfalia|Hjem gennem Westfalen
+1769 Frederick meets the emperor|1769 Frédéric rencontre l’empereur|1769 Federico se reúne con el emperador|1769 Frederik møder kejseren
+Joseph II at Neisse|Joseph II à Neisse|José II en Neisse|Joseph II i Neisse
+Return visit in Moravia|Visite de retour en Moravie|Visita de vuelta en Moravia|Genvisit i Mähren
+1772 Frederick in West Prussia|1772 Frédéric en Prusse-Occidentale|1772 Federico en Prusia Occidental|1772 Frederik i Vestpreussen
+Before the partition|Avant le partage|Antes del reparto|Før delingen
+Through the new province|À travers la nouvelle province|Por la nueva provincia|Gennem den nye provins
+Home by Bromberg|Retour par Bromberg|A casa por Bromberg|Hjem over Bromberg
+1773 Diderot to Petersburg|1773 Diderot à Pétersbourg|1773 Diderot a Petersburgo|1773 Diderot til Petersborg
+Diderot to Catherine II|Diderot chez Catherine II|Diderot a ver a Catalina II|Diderot til Katarina II
+1776 Franklin to Paris|1776 Franklin à Paris|1776 Franklin a París|1776 Franklin til Paris
+Franklin crosses the Atlantic on the Reprisal|Franklin traverse l’Atlantique sur le Reprisal|Franklin cruza el Atlántico en el Reprisal|Franklin krydser Atlanten på Reprisal
+Franklin to Paris|Franklin vers Paris|Franklin a París|Franklin til Paris
+1778 Frederick’s Potato War|1778 La guerre des Patates de Frédéric|1778 La Guerra de las Patatas de Federico|1778 Frederiks Kartoffelkrig
+To the camp at Jaroměř|Vers le camp de Jaroměř|Al campamento de Jaroměř|Til lejren ved Jaroměř
+Back over the mountains|Retour par les montagnes|De vuelta por las montañas|Tilbage over bjergene
+1779 Frederick in the Rhinluch|1779 Frédéric dans le Rhinluch|1779 Federico en el Rhinluch|1779 Frederik i Rhinluch
+A day in the Rhinluch|Une journée dans le Rhinluch|Un día en el Rhinluch|En dag i Rhinluch
+1785 Frederick’s last review|1785 Dernière revue de Frédéric|1785 Última revista de Federico|1785 Frederiks sidste troppemønstring
+To the review at Gross-Tinz|Vers la revue de Gross-Tinz|A la revista de Gross-Tinz|Til mønstringen ved Gross-Tinz
+Home by Neisse and Breslau|Retour par Neisse et Breslau|A casa por Neisse y Breslavia|Hjem over Neisse og Breslau
+Day|Une journée|Un día|En dag
+Prisoner|Prisonnier|Prisionero|Som fange
+Against Russians|Contre les Russes|Contra los rusos|Mod russerne
+Back mountains|Retour par les montagnes|De vuelta por las montañas|Tilbage over bjergene
+Camp|Camp|Campamento|Lejr
+Camp of Bunzelwitz|Camp de Bunzelwitz|Campamento de Bunzelwitz|Lejren i Bunzelwitz
+Home|Retour|Vuelta a casa|Hjem
+Joseph II|Joseph II|José II|Joseph II
+Linnaeus|Linné|Linneo|Linné
+Montesquieu to Vienna|Montesquieu vers Vienne|Montesquieu a Viena|Montesquieu til Wien
+Reviews|Revues|Revistas de tropas|Troppemønstringer
+Through Holland|Par la Hollande|Por Holanda|Gennem Holland
+Through province|À travers la province|Por la provincia|Gennem provinsen
+Through west|À travers l’ouest|Por el oeste|Gennem vest
+To Bayreuth|Vers Bayreuth|A Bayreuth|Til Bayreuth
+To Chotusitz|Vers Chotusitz|A Chotusitz|Til Chotusitz
+To Dresden|Vers Dresde|A Dresde|Til Dresden
+To Kleve|Vers Clèves|A Cléveris|Til Kleve
+To Silesia|Vers la Silésie|A Silesia|Til Schlesien
+To Torgau|Vers Torgau|A Torgau|Til Torgau
+To Rhine|Vers le Rhin|Al Rin|Til Rhinen
+To Jaroměř|Vers Jaroměř|A Jaroměř|Til Jaroměř
+To Gross-Tinz|Vers Gross-Tinz|A Gross-Tinz|Til Gross-Tinz
+To Emden|Vers Emden|A Emden|Til Emden
+To Pyrmont|Vers Pyrmont|A Pyrmont|Til Pyrmont
+Under|Sous escorte|Bajo custodia|Under bevogtning

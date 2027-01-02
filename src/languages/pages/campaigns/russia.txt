@@ -1,0 +1,234 @@
+# French, Spanish and Danish for public/campaigns/russia.json: English|French|Spanish|Danish.
+1784–1841 Russian America|1784–1841 Amérique russe|1784–1841 América rusa|1784–1841 Russisk Amerika
+Grigory Shelikhov|Grigori Chelikhov|Grigori Shélijov|Grigorij Sjelikhov
+Aleksandr Baranov|Alexandre Baranov|Aleksandr Baránov|Aleksandr Baranov
+Krusenstern around the world|Krusenstern autour du monde|Krusenstern alrededor del mundo|Krusenstern jorden rundt
+Lisyansky to Sitka|Lissianski vers Sitka|Lisianski a Sitka|Lisjanskij til Sitka
+Ivan Kuskov to Fort Ross|Ivan Kouskov vers Fort Ross|Iván Kuskov a Fort Ross|Ivan Kuskov til Fort Ross
+1849 Hungary|1849 Hongrie|1849 Hungría|1849 Ungarn
+1722–23 Caspian coast|1722–23 Côte de la Caspienne|1722–23 Costa del Caspio|1722–23 Det Kaspiske Havs kyst
+Peter I down the Volga|Pierre Ier descend la Volga|Pedro I Volga abajo|Peter I ned ad Volga
+Landing at Agrakhan|Débarquement à Agrakhan|Desembarco en Agraján|Landgang ved Agrakhan
+March on Derbent|Marche sur Derbent|Marcha sobre Derbent|March mod Derbent
+To Baku|Vers Bakou|A Bakú|Til Baku
+Pavel Tsitsianov|Pavel Tsitsianov|Pável Tsitsiánov|Pavel Tsitsianov
+Pyotr Kotlyarevsky|Piotr Kotliarevski|Piotr Kotliarevski|Pjotr Kotljarevskij
+Abbas Mirza|Abbas Mirza|Abás Mirza|Abbas Mirza
+Japan and China|Japon et Chine|Japón y China|Japan og Kina
+1806–12 Russia and the Ottomans|1806–12 Russie et Ottomans|1806–12 Rusia y los otomanos|1806–12 Rusland og osmannerne
+Mikhelson to the Danube|Mikhelson vers le Danube|Mijelsón al Danubio|Mikhelson til Donau
+Meyendorff to Izmail|Meyendorff vers Izmaïl|Meyendorff a Izmail|Meyendorff til Izmajil
+Senyavin|Seniavine|Seniavin|Senjavin
+Ottoman advance on Bucharest|Avance ottomane sur Bucarest|Avance otomano a Bucarest|Osmannisk fremrykning mod Bukarest
+Bagration|Bagration|Bagratión|Bagration
+Kamensky|Kamenski|Kámenski|Kamenskij
+Grand vizier Ahmed Pasha|Grand vizir Ahmed Pacha|Gran visir Ahmed Pachá|Storvesir Ahmed Pasha
+Markov’s crossing|Passage de Markov|Cruce de Márkov|Markovs overgang
+1808–09 Finland|1808–09 Finlande|1808–09 Finlandia|1808–09 Finland
+Tuchkov through Savonia|Toutchkov par la Savonie|Tuchkov por Savonia|Tutjkov gennem Savolax
+Klingspor’s retreat|Retraite de Klingspor|Retirada de Klingspor|Klingspors tilbagetog
+Retreat to Tornio|Retraite vers Tornio|Retirada a Tornio|Tilbagetog til Torneå
+Bagration to Åland|Bagration vers Åland|Bagratión a Åland|Bagration til Åland
+Barclay across the ice|Barclay sur la glace|Barclay sobre el hielo|Barclay over isen
+Shuvalov|Chouvalov|Shuválov|Sjuvalov
+Landing at Ratan|Débarquement à Ratan|Desembarco en Ratan|Landgang ved Ratan
+1812 Russia|1812 Russie|1812 Rusia|1812 Rusland
+Retreat of the Grande Armée|Retraite de la Grande Armée|Retirada de la Grande Armée|Den Store Armés tilbagetog
+Davout and Poniatowski|Davout et Poniatowski|Davout y Poniatowski|Davout og Poniatowski
+King Jérôme|Roi Jérôme|Rey Jerónimo|Kong Jérôme
+Macdonald and the Prussians|Macdonald et les Prussiens|Macdonald y los prusianos|Macdonald og preusserne
+Chichagov|Tchitchagov|Chichágov|Tjitjagov
+Charles XII|Charles XII|Carlos XII|Karl XII
+Riga and Narva 1700|Riga et Narva 1700|Riga y Narva 1700|Riga og Narva 1700
+Saxon army|Armée saxonne|Ejército sajón|Sachsisk hær
+Peter I and de Croÿ|Pierre Ier et de Croÿ|Pedro I y de Croÿ|Peter I og de Croÿ
+Ingria and Livonia 1701–04|Ingrie et Livonie 1701–04|Ingria y Livonia 1701–04|Ingermanland og Livland 1701–04
+Sheremetev|Cheremetiev|Sheremétev|Sjeremetev
+Peter I and Sheremetev|Pierre Ier et Cheremetiev|Pedro I y Sheremétev|Peter I og Sjeremetev
+Peter I|Pierre Ier|Pedro I|Peter I
+Menshikov|Menchikov|Ménshikov|Mensjikov
+Zaporozhian Cossacks|Cosaques zaporogues|Cosacos de Zaporiyia|Zaporogkosakker
+Charles XII and Mazepa|Charles XII et Mazepa|Carlos XII y Mazepa|Karl XII og Mazepa
+Baltic fortresses 1709–10|Forteresses de la Baltique 1709–10|Fortalezas del Báltico 1709–10|Østersøens fæstninger 1709–10
+Apraksin|Apraxine|Apraksin|Apraksin
+Siege corps|Corps de siège|Cuerpo de asedio|Belejringskorps
+Pruth 1711|Prut 1711|Prut 1711|Prut 1711
+Ottoman army|Armée ottomane|Ejército otomano|Osmannisk hær
+Finland 1713–14|Finlande 1713–14|Finlandia 1713–14|Finland 1713–14
+Apraksin’s galleys|Galères d’Apraxine|Galeras de Apraksin|Apraksins galejer
+Apraksin and Peter I|Apraxine et Pierre Ier|Apraksin y Pedro I|Apraksin og Peter I
+Golitsyn|Golitsyne|Golitsyn|Golitsyn
+Galley fleet|Flotte de galères|Flota de galeras|Galejflåde
+Raids on Sweden 1719–21|Raids sur la Suède 1719–21|Incursiones en Suecia 1719–21|Togter mod Sverige 1719–21
+Raid from Vasa|Raid depuis Vaasa|Incursión desde Vaasa|Togt fra Vasa
+Cossacks and rebels|Cosaques et rebelles|Cosacos y rebeldes|Kosakker og oprørere
+Ottomans, Tatars and Persians|Ottomans, Tatars et Persans|Otomanos, tártaros y persas|Osmannere, tatarer og persere
+Poland–Lithuania and Saxony|Pologne-Lituanie et Saxe|Polonia-Lituania y Sajonia|Polen-Litauen og Sachsen
+Prussia, Austria and Germany|Prusse, Autriche et Allemagne|Prusia, Austria y Alemania|Preussen, Østrig og Tyskland
+France, Britain and allies|France, Grande-Bretagne et alliés|Francia, Gran Bretaña y aliados|Frankrig, Storbritannien og allierede
+Campaigns and the way east|Campagnes et route de l’Est|Campañas y el camino al este|Felttog og vejen mod øst
+1471–80 Novgorod and the Ugra|1471–80 Novgorod et l’Ougra|1471–80 Nóvgorod y el Ugrá|1471–80 Novgorod og Ugra
+Daniil Kholmsky|Daniil Kholmski|Daniil Jolmski|Daniil Kholmskij
+Ivan III|Ivan III|Iván III|Ivan III
+Khan Akhmat|Khan Akhmat|Kan Ajmat|Akhmat Khan
+1552–56 Kazan and Astrakhan|1552–56 Kazan et Astrakhan|1552–56 Kazán y Astracán|1552–56 Kazan og Astrakhan
+Ivan IV|Ivan IV|Iván IV|Ivan IV
+Guns and supplies on the Volga|Canons et vivres sur la Volga|Cañones y víveres por el Volga|Kanoner og forsyninger på Volga
+Down the Volga to Astrakhan|En descendant la Volga vers Astrakhan|Volga abajo a Astracán|Ned ad Volga til Astrakhan
+1558–83 Livonian War|1558–83 Guerre de Livonie|1558–83 Guerra de Livonia|1558–83 Den Livlandske Krig
+Against Narva and Dorpat|Contre Narva et Dorpat|Contra Narva y Dorpat|Mod Narva og Dorpat
+The oprichniki against Novgorod|Les opritchniks contre Novgorod|Los opríchniks contra Nóvgorod|Opritjnikerne mod Novgorod
+Devlet Giray burns Moscow|Devlet Giray brûle Moscou|Devlet Giray quema Moscú|Devlet Giray brænder Moskva
+Stephen Báthory|Étienne Báthory|Esteban Báthory|Stefan Báthory
+Siege of Pskov|Siège de Pskov|Asedio de Pskov|Belejring af Pskov
+1581–1689 Across Siberia|1581–1689 À travers la Sibérie|1581–1689 A través de Siberia|1581–1689 Gennem Sibirien
+Forts between Ob and Yenisei|Forts entre l’Ob et l’Ienisseï|Fuertes entre el Obi y el Yeniséi|Forter mellem Ob og Jenisej
+Fur route to Mangazeya|Route des fourrures vers Mangazeïa|Ruta de las pieles a Mangazeya|Pelsvejen til Mangazeja
+Pyotr Beketov to the Lena|Piotr Beketov vers la Lena|Piotr Beketov al Lena|Pjotr Beketov til Lena
+Ivan Moskvitin to the Pacific|Ivan Moskvitine vers le Pacifique|Iván Moskvitin al Pacífico|Ivan Moskvitin til Stillehavet
+Vasily Poyarkov|Vassili Poïarkov|Vasili Poyárkov|Vasilij Pojarkov
+Yerofey Khabarov|Erofeï Khabarov|Yeroféi Jabárov|Jerofej Khabarov
+Qing army before Albazin|Armée des Qing devant Albazine|Ejército Qing ante Albazin|Qinghæren foran Albazin
+Fyodor Golovin to Nerchinsk|Fiodor Golovine vers Nertchinsk|Fiódor Golovín a Nérchinsk|Fjodor Golovin til Nertjinsk
+1604–18 Time of Troubles|1604–18 Temps des troubles|1604–18 Período Tumultuoso|1604–18 De Urolige Tider
+The first False Dmitry|Le premier faux Dimitri|El primer falso Dimitri|Den første falske Dmitrij
+Ivan Bolotnikov|Ivan Bolotnikov|Iván Bolótnikov|Ivan Bolotnikov
+Skopin-Shuisky and the Swedes|Skopine-Chouïski et les Suédois|Skopin-Shuiski y los suecos|Skopin-Sjujskij og svenskerne
+Sigismund III|Sigismond III|Segismundo III|Sigismund III
+Minin and Pozharsky|Minine et Pojarski|Minin y Pozharski|Minin og Pozjarskij
+Prince Władysław|Prince Ladislas|Príncipe Ladislao|Prins Władysław
+1632–67 Smolensk and Ukraine|1632–67 Smolensk et Ukraine|1632–67 Smolensk y Ucrania|1632–67 Smolensk og Ukraine
+Mikhail Shein|Mikhaïl Cheïne|Mijaíl Shein|Mikhail Sjein
+Tsar Alexis|Tsar Alexis|Zar Alejo|Tsar Aleksej
+Khmelnytsky and Buturlin|Khmelnytsky et Boutourline|Jmelnitski y Buturlín|Khmelnytskyj og Buturlin
+Tsar Alexis against Riga|Le tsar Alexis contre Riga|El zar Alejo contra Riga|Tsar Aleksej mod Riga
+Aleksey Trubetskoy|Alexeï Troubetskoï|Alekséi Trubetskói|Aleksej Trubetskoj
+1667–71 Stenka Razin|1667–71 Stenka Razine|1667–71 Stenka Razin|1667–71 Stenka Razin
+Raid across the Caspian Sea|Raid à travers la mer Caspienne|Incursión por el mar Caspio|Togt over Det Kaspiske Hav
+Up the Volga|En remontant la Volga|Volga arriba|Op ad Volga
+Flight to the Don|Fuite vers le Don|Huida al Don|Flugt til Don
+Razin taken to Moscow|Razine emmené à Moscou|Razin llevado a Moscú|Razin føres til Moskva
+1687–98 Azov and the Grand Embassy|1687–98 Azov et la Grande Ambassade|1687–98 Azov y la Gran Embajada|1687–98 Azov og Det Store Gesandtskab
+Vasily Golitsyn|Vassili Golitsyne|Vasili Golitsyn|Vasilij Golitsyn
+Peter I to Azov|Pierre Ier vers Azov|Pedro I a Azov|Peter I til Azov
+The Grand Embassy|La Grande Ambassade|La Gran Embajada|Det Store Gesandtskab
+1725–43 Bering and the northern coasts|1725–43 Béring et les côtes du nord|1725–43 Bering y las costas del norte|1725–43 Bering og de nordlige kyster
+First Kamchatka Expedition|Première expédition du Kamtchatka|Primera expedición a Kamchatka|Første Kamtjatkaekspedition
+Bering through the strait|Béring par le détroit|Bering por el estrecho|Bering gennem strædet
+Malygin and Skuratov|Malyguine et Skouratov|Malyguin y Skurátov|Malygin og Skuratov
+Dmitry Ovtsyn|Dmitri Ovtsyne|Dmitri Ovtsyn|Dmitrij Ovtsyn
+Khariton Laptev and Chelyuskin|Khariton Laptev et Tcheliouskine|Jaritón Láptev y Cheliuskin|Khariton Laptev og Tjeljuskin
+Dmitry Laptev|Dmitri Laptev|Dmitri Láptev|Dmitrij Laptev
+Aleksei Chirikov|Alexeï Tchirikov|Alekséi Chírikov|Aleksej Tjirikov
+1735–39 War on the Black Sea|1735–39 Guerre sur la mer Noire|1735–39 Guerra en el mar Negro|1735–39 Krig ved Sortehavet
+Münnich into the Crimea|Münnich en Crimée|Münnich a Crimea|Münnich ind på Krim
+Lacy takes Azov|Lacy prend Azov|Lacy toma Azov|Lacy indtager Azov
+Münnich to Ochakov|Münnich vers Otchakov|Münnich a Ochákov|Münnich til Otjakov
+Münnich to Moldavia|Münnich vers la Moldavie|Münnich a Moldavia|Münnich til Moldavien
+1768–74 Danube, Crimea and Chesme|1768–74 Danube, Crimée et Tchesmé|1768–74 Danubio, Crimea y Chesme|1768–74 Donau, Krim og Çeşme
+Rumyantsev to the Danube|Roumiantsev vers le Danube|Rumiántsev al Danubio|Rumjantsev til Donau
+Dolgorukov into the Crimea|Dolgoroukov en Crimée|Dolgorúkov a Crimea|Dolgorukov ind på Krim
+Across the Danube|Par-delà le Danube|Al otro lado del Danubio|Over Donau
+Baltic fleet to the Aegean|Flotte de la Baltique vers l’Égée|Flota del Báltico al Egeo|Østersøflåden til Ægæerhavet
+1773–75 Pugachev|1773–75 Pougatchev|1773–75 Pugachov|1773–75 Pugatjov
+Pugachev to Orenburg|Pougatchev vers Orenbourg|Pugachov a Oremburgo|Pugatjov til Orenburg
+Through the Urals to Kazan|Par l’Oural vers Kazan|Por los Urales a Kazán|Gennem Ural til Kazan
+Down the Volga|En descendant la Volga|Volga abajo|Ned ad Volga
+Pugachev taken to Moscow|Pougatchev emmené à Moscou|Pugachov llevado a Moscú|Pugatjov føres til Moskva
+1787–92 Ochakov and Izmail|1787–92 Otchakov et Izmaïl|1787–92 Ochákov e Izmail|1787–92 Otjakov og Izmajil
+Catherine II to the Crimea|Catherine II vers la Crimée|Catalina II a Crimea|Katarina II til Krim
+Potemkin|Potemkine|Potemkin|Potemkin
+Suvorov|Souvorov|Suvórov|Suvorov
+Ushakov|Ouchakov|Ushakov|Usjakov
+1801–64 Caucasus and Persia|1801–64 Caucase et Perse|1801–64 Cáucaso y Persia|1801–64 Kaukasus og Persien
+Baryatinsky against Shamil|Bariatinski contre Chamil|Bariátinski contra Shamil|Barjatinskij mod Sjamil
+Expulsion of the Circassians|Expulsion des Circassiens|Expulsión de los circasianos|Fordrivelsen af tjerkesserne
+1828–29 Adrianople|1828–29 Andrinople|1828–29 Adrianópolis|1828–29 Adrianopel
+To Varna|Vers Varna|A Varna|Til Varna
+1831 Poland|1831 Pologne|1831 Polonia|1831 Polen
+1839–85 Central Asia|1839–85 Asie centrale|1839–85 Asia Central|1839–85 Centralasien
+Vasily Perovsky towards Khiva|Vassili Perovski vers Khiva|Vasili Perovski hacia Jiva|Vasilij Perovskij mod Khiva
+Perovsky to Ak-Mechet|Perovski vers Ak-Metchet|Perovski a Ak-Mechet|Perovskij til Ak-Metjet
+Mikhail Chernyayev|Mikhaïl Tcherniaïev|Mijaíl Cherniáyev|Mikhail Tjernjajev
+Konstantin von Kaufmann|Constantin von Kaufmann|Konstantin von Kaufmann|Konstantin von Kaufmann
+Kaufmann to Khiva|Kaufmann vers Khiva|Kaufmann a Jiva|Kaufmann til Khiva
+From Orenburg to Khiva|D’Orenbourg à Khiva|De Oremburgo a Jiva|Fra Orenburg til Khiva
+Kaufmann and Skobelev|Kaufmann et Skobelev|Kaufmann y Skóbelev|Kaufmann og Skobelev
+Skobelev to Geok-Tepe|Skobelev vers Gök-Tepe|Skóbelev a Geok-Tepe|Skobelev til Gök-Tepe
+To Merv|Vers Merv|A Merv|Til Merv
+Nikolai Przhevalsky|Nikolaï Prjevalski|Nikolái Przhevalski|Nikolaj Przjevalskij
+1853–56 Crimean War|1853–56 Guerre de Crimée|1853–56 Guerra de Crimea|1853–56 Krimkrigen
+Into the Danube lands|Dans les pays du Danube|A las tierras del Danubio|Ind i Donaulandene
+Nakhimov to Sinope|Nakhimov vers Sinope|Najímov a Sinope|Nakhimov til Sinope
+Allied fleet to the Crimea|Flotte alliée vers la Crimée|Flota aliada a Crimea|De allieredes flåde til Krim
+To Sevastopol|Vers Sébastopol|A Sebastopol|Til Sevastopol
+Relief army|Armée de secours|Ejército de socorro|Undsætningshær
+Nikolay Muravyov against Kars|Nikolaï Mouraviov contre Kars|Nikolái Muraviov contra Kars|Nikolaj Muravjov mod Kars
+Baltic squadron|Escadre de la Baltique|Escuadra del Báltico|Østersøeskadren
+Attack on Petropavlovsk|Attaque de Petropavlovsk|Ataque a Petropávlovsk|Angreb på Petropavlovsk
+1877–78 Plevna and San Stefano|1877–78 Plevna et San Stefano|1877–78 Plevna y San Stefano|1877–78 Plevna og San Stefano
+Osman Pasha|Osman Pacha|Osmán Pachá|Osman Pasha
+Siege of Plevna|Siège de Plevna|Asedio de Plevna|Belejring af Plevna
+Iosif Gurko|Iossif Gourko|Iósif Gurkó|Iosif Gurko
+Skobelev to San Stefano|Skobelev vers San Stefano|Skóbelev a San Stefano|Skobelev til San Stefano
+In the Caucasus|Dans le Caucase|En el Cáucaso|I Kaukasus
+1904–05 To Tsushima day by day|1904–05 Vers Tsushima jour par jour|1904–05 A Tsushima día a día|1904–05 Til Tsushima dag for dag
+Rozhestvensky|Rojestvenski|Rozhéstvenski|Rozjestvenskij
+Oleg and Izumrud|Oleg et Izoumroud|Oleg e Izumrud|Oleg og Izumrud
+Enkvist to Manila|Enkvist vers Manille|Enkvist a Manila|Enkvist til Manila
+Ottoman fronts 1914–1918|Fronts ottomans 1914–1918|Frentes otomanos 1914–1918|Osmanniske fronter 1914–1918
+Ottoman attack on Sarıkamış|Attaque ottomane de Sarıkamış|Ataque otomano a Sarıkamış|Osmannisk angreb på Sarıkamış
+Attack on the Suez Canal|Attaque du canal de Suez|Ataque al canal de Suez|Angreb på Suezkanalen
+Landings at Gallipoli|Débarquements de Gallipoli|Desembarcos en Galípoli|Landgangene ved Gallipoli
+Landings at Anzac and Suvla|Débarquements d’Anzac et de Suvla|Desembarcos en Anzac y Suvla|Landgangene ved Anzac og Suvla
+Advance up the Tigris|Avance remontant le Tigre|Avance Tigris arriba|Fremrykning op ad Tigris
+Retreat to Kut|Retraite vers Kut|Retirada a Kut|Tilbagetog til Kut
+Russian advance to Erzincan|Avance russe vers Erzincan|Avance ruso a Erzincan|Russisk fremrykning til Erzincan
+Russian advance to Trabzon|Avance russe vers Trabzon|Avance ruso a Trebisonda|Russisk fremrykning til Trabzon
+Russian advance to Bitlis|Avance russe vers Bitlis|Avance ruso a Bitlis|Russisk fremrykning til Bitlis
+Caucasus front, late 1916|Front du Caucase, fin 1916|Frente del Cáucaso, finales de 1916|Kaukasusfronten, sent i 1916
+Maude takes Baghdad|Maude prend Bagdad|Maude toma Bagdad|Maude indtager Bagdad
+Across the Sinai|À travers le Sinaï|Por el Sinaí|Gennem Sinai
+Allenby takes Jerusalem|Allenby prend Jérusalem|Allenby toma Jerusalén|Allenby indtager Jerusalem
+Arab Revolt|Révolte arabe|Rebelión árabe|Det arabiske oprør
+Ottoman advance to Baku|Avance ottomane vers Bakou|Avance otomano a Bakú|Osmannisk fremrykning til Baku
+Megiddo and the advance to Aleppo|Megiddo et l’avance vers Alep|Megido y el avance a Alepo|Megiddo og fremrykningen til Aleppo
+Advance to Mosul|Avance vers Mossoul|Avance a Mosul|Fremrykning til Mosul
+Ivan Kuskov|Ivan Kouskov|Iván Kuskov|Ivan Kuskov
+Ahmed Pasha|Ahmed Pacha|Ahmed Pachá|Ahmed Pasha
+Grande Armée retreats|Retraite de la Grande Armée|Retirada de la Grande Armée|Grande Armée trækker sig tilbage
+Up the Tigris|En remontant le Tigre|Tigris arriba|Op ad Tigris
+Against Narva|Contre Narva|Contra Narva|Mod Narva
+Allied fleet|Flotte alliée|Flota aliada|Allieret flåde
+Suez attack|Attaque de Suez|Ataque a Suez|Suezangrebet
+Baltic fleet|Flotte de la Baltique|Flota del Báltico|Østersøflåden
+Bering|Béring|Bering|Bering
+Catherine II|Catherine II|Catalina II|Katarina II
+Caucasus front|Front du Caucase|Frente del Cáucaso|Kaukasusfronten
+Dolgorukov|Dolgoroukov|Dolgorúkov|Dolgorukov
+Circassians expelled|Circassiens expulsés|Circasianos expulsados|Tjerkesserne fordrives
+Flight to Don|Fuite vers le Don|Huida al Don|Flugt til Don
+Orenburg – Khiva|Orenbourg – Khiva|Oremburgo – Jiva|Orenburg – Khiva
+Fur route|Route des fourrures|Ruta de las pieles|Pelsvejen
+Fyodor Golovin|Fiodor Golovine|Fiódor Golovín|Fjodor Golovin
+Guns and supplies|Canons et vivres|Cañones y víveres|Kanoner og forsyninger
+Danube lands|Pays du Danube|Tierras del Danubio|Donaulandene
+Ivan Moskvitin|Ivan Moskvitine|Iván Moskvitin|Ivan Moskvitin
+Khariton Laptev|Khariton Laptev|Jaritón Láptev|Khariton Laptev
+Anzac and Suvla|Anzac et Suvla|Anzac y Suvla|Anzac og Suvla
+Megiddo|Megiddo|Megido|Megiddo
+Nikolay Muravyov|Nikolaï Mouraviov|Nikolái Muraviov|Nikolaj Muravjov
+Ottoman attack|Attaque ottomane|Ataque otomano|Osmannisk angreb
+Pontus De|Pontus De la Gardie|Pontus De la Gardie|Pontus De la Gardie
+Pugachev|Pougatchev|Pugachov|Pugatjov
+Pyotr Beketov|Piotr Beketov|Piotr Beketov|Pjotr Beketov
+Qing army|Armée des Qing|Ejército Qing|Qinghæren
+Caspian raid|Raid sur la Caspienne|Incursión en el Caspio|Kaspisk togt
+Razin|Razine|Razin|Razin
+Rumyantsev|Roumiantsev|Rumiántsev|Rumjantsev
+Skobelev|Skobelev|Skóbelev|Skobelev
+Skopin-Shuisky|Skopine-Chouïski|Skopin-Shuiski|Skopin-Sjujskij
+First False Dmitry|Premier faux Dimitri|Primer falso Dimitri|Den første falske Dmitrij
+Oprichniki|Opritchniks|Opríchniks|Opritjnikerne
+Through the Urals|Par l’Oural|Por los Urales|Gennem Ural
+Vasily Perovsky|Vassili Perovski|Vasili Perovski|Vasilij Perovskij

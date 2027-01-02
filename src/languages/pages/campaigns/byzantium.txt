@@ -1,0 +1,43 @@
+# French, Spanish and Danish for public/campaigns/byzantium.json: English|French|Spanish|Danish.
+Arabs|Arabes|Árabes|Arabere
+Avars, Bulgarians and Rus’|Avars, Bulgares et Rus’|Ávaros, búlgaros y rus|Avarer, bulgarere og rus’
+Seljuks and Ottomans|Seldjoukides et Ottomans|Selyúcidas y otomanos|Seldsjukker og osmannere
+Normans, crusaders and Venetians|Normands, croisés et Vénitiens|Normandos, cruzados y venecianos|Normannere, korsfarere og venezianere
+533 Belisarius in Africa|533 Bélisaire en Afrique|533 Belisario en África|533 Belisar i Afrika
+Belisarius’ fleet|Flotte de Bélisaire|Flota de Belisario|Belisars flåde
+March on Carthage|Marche sur Carthage|Marcha sobre Cartago|March mod Karthago
+Tricamarum and Hippo|Tricamarum et Hippone|Tricamarum e Hipona|Tricamarum og Hippo
+622–628 Heraclius against Persia|622–628 Héraclius contre la Perse|622–628 Heraclio contra Persia|622–628 Herakleios mod Persien
+Heraclius to Dvin and Ganzak|Héraclius vers Dvin et Ganzak|Heraclio a Dvin y Ganzak|Herakleios til Dvin og Ganzak
+Shahrbaraz to the Bosporus|Chahrbaraz vers le Bosphore|Shahrbaraz al Bósforo|Shahrbaraz til Bosporus
+Avars and Slavs|Avars et Slaves|Ávaros y eslavos|Avarer og slavere
+Heraclius to Nineveh|Héraclius vers Ninive|Heraclio a Nínive|Herakleios til Nineve
+717–718 Siege by the Arabs|717–718 Siège par les Arabes|717–718 Asedio de los árabes|717–718 Arabernes belejring
+Arab fleet|Flotte arabe|Flota árabe|Arabisk flåde
+Arab withdrawal|Retraite arabe|Retirada árabe|Arabernes tilbagetog
+960–975 Crete, Antioch, Syria|960–975 Crète, Antioche, Syrie|960–975 Creta, Antioquía, Siria|960–975 Kreta, Antiokia, Syrien
+Nikephoros Phokas to Crete|Nicéphore Phocas vers la Crète|Nicéforo Focas a Creta|Nikeforos Fokas til Kreta
+Nikephoros to Cilicia and Antioch|Nicéphore vers la Cilicie et Antioche|Nicéforo a Cilicia y Antioquía|Nikeforos til Kilikien og Antiokia
+John Tzimiskes in Syria|Jean Tzimiskès en Syrie|Juan Tzimisces en Siria|Johannes Tzimiskes i Syrien
+971–1018 Conquest of Bulgaria|971–1018 Conquête de la Bulgarie|971–1018 Conquista de Bulgaria|971–1018 Erobring af Bulgarien
+John Tzimiskes to the Danube|Jean Tzimiskès vers le Danube|Juan Tzimisces al Danubio|Johannes Tzimiskes til Donau
+Basil II to Serdica|Basile II vers Serdica|Basilio II a Sérdica|Basileios II til Serdica
+Pliska, Skopje and Dyrrhachium|Pliska, Skopje et Dyrrachium|Pliska, Skopie y Dirraquio|Pliska, Skopje og Dyrrhachion
+1071 Manzikert|1071 Mantzikert|1071 Manzikert|1071 Manzikert
+Romanos IV|Romain IV|Romano IV|Romanos IV
+1081–1085 War with the Normans|1081–1085 Guerre contre les Normands|1081–1085 Guerra contra los normandos|1081–1085 Krig mod normannerne
+Robert Guiscard|Robert Guiscard|Roberto Guiscardo|Robert Guiscard
+March into Thessaly|Marche en Thessalie|Marcha a Tesalia|March ind i Thessalien
+Alexios I|Alexis Ier|Alejo I|Alexios I
+1259–1261 Return to Constantinople|1259–1261 Retour à Constantinople|1259–1261 Regreso a Constantinopla|1259–1261 Tilbage til Konstantinopel
+John Palaiologos to Pelagonia|Jean Paléologue vers la Pélagonie|Juan Paleólogo a Pelagonia|Johannes Palaiologos til Pelagonien
+1453 Fall of Constantinople|1453 Chute de Constantinople|1453 Caída de Constantinopla|1453 Konstantinopels fald
+Ottoman fleet|Flotte ottomane|Flota otomana|Osmannisk flåde
+Ships across the hill of Galata|Navires par la colline de Galata|Barcos por la colina de Gálata|Skibe over Galatahøjen
+Basil II|Basile II|Basilio II|Basileios II
+Heraclius|Héraclius|Heraclio|Herakleios
+John Palaiologos|Jean Paléologue|Juan Paleólogo|Johannes Palaiologos
+John Tzimiskes|Jean Tzimiskès|Juan Tzimisces|Johannes Tzimiskes
+Nikephoros Phokas|Nicéphore Phocas|Nicéforo Focas|Nikeforos Fokas
+Nikephoros|Nicéphore|Nicéforo|Nikeforos
+Ships over land|Navires par voie de terre|Barcos por tierra|Skibe over land

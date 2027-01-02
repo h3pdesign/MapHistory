@@ -1,0 +1,62 @@
+# French, Spanish and Danish for public/campaigns/empire.json: English|French|Spanish|Danish.
+1787–88 The First Fleet|1787–88 La Première Flotte|1787–88 La Primera Flota|1787–88 Den Første Flåde
+Arthur Phillip with convicts and marines|Arthur Phillip avec des forçats et des fusiliers marins|Arthur Phillip con convictos e infantes de marina|Arthur Phillip med straffefanger og marinesoldater
+1601–03 First voyage of the East India Company|1601–03 Premier voyage de la Compagnie des Indes orientales|1601–03 Primer viaje de la Compañía de las Indias Orientales|1601–03 Det Østindiske Kompagnis første rejse
+Auchmuty and Lord Minto|Auchmuty et Lord Minto|Auchmuty y Lord Minto|Auchmuty og Lord Minto
+Fleet to central Java|Flotte vers le centre de Java|Flota al centro de Java|Flåde til Midtjava
+1824–26 First war with Burma|1824–26 Première guerre contre la Birmanie|1824–26 Primera guerra con Birmania|1824–26 Første krig mod Burma
+Up the Irrawaddy|En remontant l’Irrawaddy|Irawadi arriba|Op ad Irrawaddy
+1838–42 First Afghan War|1838–42 Première guerre afghane|1838–42 Primera guerra afgana|1838–42 Første afghanske krig
+Army of the Indus|Armée de l’Indus|Ejército del Indo|Indushæren
+Retreat of the Kabul garrison|Retraite de la garnison de Kaboul|Retirada de la guarnición de Kabul|Kabulgarnisonens tilbagetog
+1845–49 Wars against the Sikhs|1845–49 Guerres contre les Sikhs|1845–49 Guerras contra los sijes|1845–49 Krigene mod sikherne
+1857–58 Indian Rebellion|1857–58 Révolte des cipayes|1857–58 Rebelión de la India|1857–58 Det indiske oprør
+Rebel sepoys from Meerut|Cipayes rebelles de Meerut|Cipayos rebeldes de Meerut|Oprørske sepoyer fra Meerut
+Delhi Field Force|Force de campagne de Delhi|Fuerza de campaña de Delhi|Delhis feltstyrke
+Boers|Boers|Bóeres|Boere
+Migrants from the colonies|Migrants des colonies|Migrantes de las colonias|Migranter fra kolonierne
+Argentina and the United States|Argentine et États-Unis|Argentina y Estados Unidos|Argentina og USA
+1585–1620 First settlements in America|1585–1620 Premières colonies en Amérique|1585–1620 Primeros asentamientos en América|1585–1620 De første bosættelser i Amerika
+Roanoke colonists under Richard Grenville|Colons de Roanoke avec Richard Grenville|Colonos de Roanoke con Richard Grenville|Nybyggere til Roanoke under Richard Grenville
+Virginia Company under Christopher Newport|Compagnie de Virginie avec Christopher Newport|Compañía de Virginia con Christopher Newport|Virginiakompagniet under Christopher Newport
+Pilgrims on the Mayflower|Pèlerins à bord du Mayflower|Peregrinos en el Mayflower|Pilgrimsfædrene på Mayflower
+1698–1700 Scottish colony at Darien|1698–1700 Colonie écossaise au Darién|1698–1700 Colonia escocesa en Darién|1698–1700 Skotsk koloni i Darién
+First fleet to New Caledonia|Première flotte vers New Caledonia|Primera flota a Nueva Caledonia|Første flåde til New Caledonia
+1813–14 Washington and Baltimore|1813–14 Washington et Baltimore|1813–14 Washington y Baltimore|1813–14 Washington og Baltimore
+Raids on Chesapeake Bay|Raids dans la baie de Chesapeake|Incursiones en la bahía de Chesapeake|Togter i Chesapeakebugten
+Ross marches on Washington|Ross marche sur Washington|Ross marcha sobre Washington|Ross marcherer mod Washington
+Return to the ships|Retour aux navires|Regreso a los barcos|Tilbage til skibene
+Gordon’s ships on the Potomac|Navires de Gordon sur le Potomac|Barcos de Gordon en el Potomac|Gordons skibe på Potomac
+The fleet turns to Baltimore|La flotte se tourne vers Baltimore|La flota se dirige a Baltimore|Flåden vender sig mod Baltimore
+From North Point towards Baltimore|De North Point vers Baltimore|De North Point hacia Baltimore|Fra North Point mod Baltimore
+1867–68 Expedition to Abyssinia|1867–68 Expédition d’Abyssinie|1867–68 Expedición a Abisinia|1867–68 Ekspeditionen til Abessinien
+1873–74 War against Asante|1873–74 Guerre contre les Ashanti|1873–74 Guerra contra los ashanti|1873–74 Krig mod Asante
+1879 War against the Zulu|1879 Guerre contre les Zoulous|1879 Guerra contra los zulúes|1879 Krig mod zuluerne
+Centre Column|Colonne du centre|Columna central|Midterkolonnen
+Zulu army|Armée zouloue|Ejército zulú|Zuluhæren
+Coastal Column|Colonne côtière|Columna costera|Kystkolonnen
+1882–98 Egypt and the Sudan|1882–98 Égypte et Soudan|1882–98 Egipto y Sudán|1882–98 Egypten og Sudan
+Forces of the Mahdi|Forces du Mahdi|Fuerzas del Mahdi|Mahdiens styrker
+Gordon relief expedition|Expédition de secours à Gordon|Expedición de socorro a Gordon|Ekspeditionen til Gordons undsætning
+Desert railway|Chemin de fer du désert|Ferrocarril del desierto|Ørkenbanen
+1899–1902 South African War|1899–1902 Guerre des Boers|1899–1902 Guerra de los Bóeres|1899–1902 Boerkrigen
+Relief of Mafeking|Délivrance de Mafeking|Liberación de Mafeking|Undsætning af Mafeking
+1912 The Titanic and the Carpathia|1912 Le Titanic et le Carpathia|1912 El Titanic y el Carpathia|1912 Titanic og Carpathia
+From the Caribbean to Tilbury|Des Caraïbes à Tilbury|Del Caribe a Tilbury|Fra Caribien til Tilbury
+1982 Falklands War|1982 Guerre des Malouines|1982 Guerra de las Malvinas|1982 Falklandskrigen
+Argentine landing|Débarquement argentin|Desembarco argentino|Argentinsk landgang
+British task force|Force britannique|Fuerza expedicionaria británica|Britisk flådestyrke
+Commandos and Parachute Regiment|Commandos et Parachute Regiment|Comandos y Regimiento de Paracaidistas|Kommandosoldater og Parachute Regiment
+2 Para|2e bataillon de parachutistes|2.º de Paracaidistas|2 Para
+Indus Army|Armée de l’Indus|Ejército del Indo|Indushæren
+Rebel sepoys|Cipayes rebelles|Cipayos rebeldes|Oprørske sepoyer
+Retreat from Kabul|Retraite de Kaboul|Retirada de Kabul|Tilbagetog fra Kabul
+Commandos|Commandos|Comandos|Kommandoer
+Mahdi’s forces|Forces du Mahdi|Fuerzas del Mahdi|Mahdiens styrker
+Caribbean – Tilbury|Caraïbes – Tilbury|Caribe – Tilbury|Caribien – Tilbury
+Gordon’s ships|Navires de Gordon|Barcos de Gordon|Gordons skibe
+Raids 1813|Raids 1813|Incursiones 1813|Togter 1813
+Roanoke colonists|Colons de Roanoke|Colonos de Roanoke|Roanokes nybyggere
+March on Washington|Marche sur Washington|Marcha sobre Washington|March mod Washington
+Towards Baltimore|Vers Baltimore|Hacia Baltimore|Mod Baltimore
+Virginia Company|Compagnie de Virginie|Compañía de Virginia|Virginiakompagniet

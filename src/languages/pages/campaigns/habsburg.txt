@@ -1,0 +1,244 @@
+# French, Spanish and Danish for public/campaigns/habsburg.json: English|French|Spanish|Danish.
+1859 Italy|1859 Italie|1859 Italia|1859 Italien
+Guard and Napoleon III to Genoa|Garde et Napoléon III vers Gênes|Guardia y Napoleón III a Génova|Garden og Napoleon III til Genova
+Across the Mont Cenis|Par le Mont-Cenis|Por el Mont Cenis|Over Mont Cenis
+Magenta and Solferino|Magenta et Solférino|Magenta y Solferino|Magenta og Solferino
+Austrians to the Quadrilateral|Autrichiens vers le Quadrilatère|Austriacos al Cuadrilátero|Østrigerne til fæstningsfirkanten
+Habsburgs and allies|Habsbourg et alliés|Habsburgo y aliados|Habsburgerne og allierede
+Opponents in the Empire|Adversaires dans l’Empire|Adversarios en el Imperio|Modstandere i riget
+Hungarians and Transylvanians|Hongrois et Transylvains|Húngaros y transilvanos|Ungarere og transsylvanere
+Piedmont and Italy|Piémont et Italie|Piamonte e Italia|Piemonte og Italien
+Swiss Confederates|Confédérés suisses|Confederados suizos|De schweiziske edsforbundne
+1276–78 Rudolf wins Austria|1276–78 Rodolphe gagne l’Autriche|1276–78 Rodolfo gana Austria|1276–78 Rudolf vinder Østrig
+King Rudolf to Vienna|Le roi Rodolphe vers Vienne|El rey Rodolfo a Viena|Kong Rudolf til Wien
+Rudolf to the Marchfeld|Rodolphe vers le Marchfeld|Rodolfo a Marchfeld|Rudolf til Marchfeld
+Ladislaus IV of Hungary|Ladislas IV de Hongrie|Ladislao IV de Hungría|Ladislaus IV af Ungarn
+Ottokar II of Bohemia|Ottokar II de Bohême|Ottokar II de Bohemia|Ottokar II af Böhmen
+1315–86 War with the Swiss|1315–86 Guerre contre les Suisses|1315–86 Guerra con los suizos|1315–86 Krig mod schweizerne
+Duke Leopold I|Duc Léopold Ier|Duque Leopoldo I|Hertug Leopold I
+Men of Schwyz|Hommes de Schwytz|Hombres de Schwyz|Mænd fra Schwyz
+Duke Leopold III|Duc Léopold III|Duque Leopoldo III|Hertug Leopold III
+1477 Maximilian rides to his bride|1477 Maximilien chevauche vers sa fiancée|1477 Maximiliano cabalga hacia su novia|1477 Maximilian rider til sin brud
+Maximilian to Ghent|Maximilien vers Gand|Maximiliano a Gante|Maximilian til Gent
+1517–56 Journeys of Charles V|1517–56 Voyages de Charles Quint|1517–56 Viajes de Carlos V|1517–56 Karl V’s rejser
+To Spain|Vers l’Espagne|A España|Til Spanien
+To Valladolid|Vers Valladolid|A Valladolid|Til Valladolid
+Back to the Netherlands|Retour aux Pays-Bas|De vuelta a los Países Bajos|Tilbage til Nederlandene
+To Aachen and Worms|Vers Aix-la-Chapelle et Worms|A Aquisgrán y Worms|Til Aachen og Worms
+Last voyage|Dernier voyage par mer|Último viaje por mar|Sidste sørejse
+To Yuste|Vers Yuste|A Yuste|Til Yuste
+1521–1532 Suleiman to Vienna|1521–1532 Soliman vers Vienne|1521–1532 Solimán hacia Viena|1521–1532 Süleyman til Wien
+Fleet to Rhodes|Flotte vers Rhodes|Flota a Rodas|Flåde til Rhodos
+To Mohács and Buda|Vers Mohács et Buda|A Mohács y Buda|Til Mohács og Buda
+Withdrawal|Repli|Retirada|Tilbagetog
+1527 Ferdinand in Hungary|1527 Ferdinand en Hongrie|1527 Fernando en Hungría|1527 Ferdinand i Ungarn
+Ferdinand takes Buda|Ferdinand prend Buda|Fernando toma Buda|Ferdinand indtager Buda
+Salm to Tokaj|Salm vers Tokaj|Salm a Tokaj|Salm til Tokaj
+To the coronation|Vers le couronnement|A la coronación|Til kroningen
+1535 Charles V at Tunis|1535 Charles Quint à Tunis|1535 Carlos V en Túnez|1535 Karl V ved Tunis
+The emperor’s fleet|Flotte de l’empereur|La flota del emperador|Kejserens flåde
+March on Tunis|Marche sur Tunis|Marcha sobre Túnez|March mod Tunis
+Return to Sicily|Retour en Sicile|Regreso a Sicilia|Tilbage til Sicilien
+Triumph through Italy|Triomphe à travers l’Italie|Triunfo por Italia|Triumftog gennem Italien
+Suleiman’s last campaign|Dernière campagne de Soliman|Última campaña de Solimán|Süleymans sidste felttog
+1567 Alba’s march|1567 Marche du duc d’Albe|1567 Marcha de Alba|1567 Albas march
+Alba on the Spanish Road|Albe sur la route espagnole|Alba en el Camino Español|Alba på Den Spanske Vej
+1572 Alba strikes back|1572 Albe contre-attaque|1572 Alba contraataca|1572 Alba slår tilbage
+1578–87 Parma’s reconquest|1578–87 Reconquête de Parme|1578–87 Reconquista de Parma|1578–87 Parmas generobring
+Parma to Maastricht and Tournai|Parme vers Maastricht et Tournai|Parma a Maastricht y Tournai|Parma til Maastricht og Tournai
+Parma to Antwerp|Parme vers Anvers|Parma a Amberes|Parma til Antwerpen
+Parma to Grave and Sluis|Parme vers Grave et L’Écluse|Parma a Grave y La Esclusa|Parma til Grave og Sluis
+Parma to Sluis|Parme vers L’Écluse|Parma a La Esclusa|Parma til Sluis
+1593–1601 Long Turkish War|1593–1601 Longue Guerre turque|1593–1601 Larga Guerra Turca|1593–1601 Den Lange Tyrkerkrig
+Hasan Pasha to Sisak|Hassan Pacha vers Sisak|Hasan Pachá a Sisak|Hasan Pasha til Sisak
+Relief of Sisak|Secours à Sisak|Socorro de Sisak|Undsætning af Sisak
+Sinan Pasha to Győr|Sinan Pacha vers Győr|Sinán Pachá a Győr|Sinan Pasha til Győr
+Mansfeld to Esztergom|Mansfeld vers Esztergom|Mansfeld a Esztergom|Mansfeld til Esztergom
+Michael the Brave|Michel le Brave|Miguel el Valiente|Mihai den Tapre
+Mehmed III to Eger|Mehmed III vers Eger|Mehmed III a Eger|Mehmed III til Eger
+Schwarzenberg retakes Győr|Schwarzenberg reprend Győr|Schwarzenberg recupera Győr|Schwarzenberg generobrer Győr
+Ibrahim Pasha to Kanizsa|Ibrahim Pacha vers Kanizsa|Ibrahim Pachá a Kanizsa|Ibrahim Pasha til Kanizsa
+Spinola to Twente|Spinola vers la Twente|Spínola a Twente|Spinola til Twente
+Spinola in the Achterhoek|Spinola dans l’Achterhoek|Spínola en el Achterhoek|Spinola i Achterhoek
+1618 Bohemian Revolt|1618 Révolte de Bohême|1618 Revuelta de Bohemia|1618 Det bøhmiske oprør
+Thurn to Vienna|Thurn vers Vienne|Thurn a Viena|Thurn til Wien
+Maximilian and Tilly|Maximilien et Tilly|Maximiliano y Tilly|Maximilian og Tilly
+Saxony for the Emperor|La Saxe pour l’empereur|Sajonia por el emperador|Sachsen på kejserens side
+Spinola|Spinola|Spínola|Spinola
+Flight of the Winter King|Fuite du Roi d’un hiver|Huida del Rey de Invierno|Vinterkongens flugt
+Wallenstein in Silesia|Wallenstein en Silésie|Wallenstein en Silesia|Wallenstein i Schlesien
+Bernard to Regensburg|Bernard vers Ratisbonne|Bernardo a Ratisbona|Bernhard til Regensburg
+Ferdinand of Hungary|Ferdinand de Hongrie|Fernando de Hungría|Ferdinand af Ungarn
+Bernard and Horn|Bernard et Horn|Bernardo y Horn|Bernhard og Horn
+The Cardinal-Infante|Le cardinal-infant|El cardenal-infante|Kardinalinfanten
+1683 Vienna|1683 Vienne|1683 Viena|1683 Wien
+John III Sobieski|Jean III Sobieski|Juan III Sobieski|Jan III Sobieski
+Charles of Lorraine withdraws|Charles de Lorraine se replie|Carlos de Lorena se repliega|Karl af Lothringen trækker sig tilbage
+Bavarians and Saxons|Bavarois et Saxons|Bávaros y sajones|Bayrere og sachsere
+Ottoman retreat|Retraite ottomane|Retirada otomana|Osmannisk tilbagetog
+1686–97 Great Turkish War|1686–97 Grande Guerre turque|1686–97 Gran Guerra Turca|1686–97 Den Store Tyrkerkrig
+Charles of Lorraine to Buda|Charles de Lorraine vers Buda|Carlos de Lorena a Buda|Karl af Lothringen til Buda
+Lorraine to Mount Harsány|Lorraine vers le mont Harsány|Lorena al monte Harsány|Lothringen til Harsánybjerget
+Winter in Transylvania|Hiver en Transylvanie|Invierno en Transilvania|Vinter i Transsylvanien
+Max Emanuel to Belgrade|Maximilien-Emmanuel vers Belgrade|Maximiliano Manuel a Belgrado|Max Emanuel til Beograd
+Louis William to Vidin|Louis-Guillaume vers Vidin|Luis Guillermo a Vidin|Ludvig Vilhelm til Vidin
+Piccolomini to Skopje|Piccolomini vers Skopje|Piccolomini a Skopie|Piccolomini til Skopje
+Köprülü Mustafa retakes Belgrade|Köprülü Mustafa reprend Belgrade|Köprülü Mustafá recupera Belgrado|Köprülü Mustafa generobrer Beograd
+Louis William to Slankamen|Louis-Guillaume vers Slankamen|Luis Guillermo a Slankamen|Ludvig Vilhelm til Slankamen
+Prince Eugene to Zenta|Le prince Eugène vers Zenta|El príncipe Eugenio a Zenta|Prins Eugen til Zenta
+Eugene’s raid on Sarajevo|Raid d’Eugène sur Sarajevo|Incursión de Eugenio en Sarajevo|Eugens togt mod Sarajevo
+Italy 1701–06|Italie 1701–06|Italia 1701–06|Italien 1701–06
+Prince Eugene|Prince Eugène|Príncipe Eugenio|Prins Eugen
+Duke of Orléans|Duc d’Orléans|Duque de Orleans|Hertugen af Orléans
+Rhine and Danube 1702–04|Rhin et Danube 1702–04|Rin y Danubio 1702–04|Rhinen og Donau 1702–04
+Elector of Bavaria, allied with France|Électeur de Bavière, allié de la France|Elector de Baviera, aliado de Francia|Kurfyrsten af Bayern, allieret med Frankrig
+Marsin and the Elector|Marsin et l’électeur|Marsin y el elector|Marsin og kurfyrsten
+Spain 1702–10|Espagne 1702–10|España 1702–10|Spanien 1702–10
+English and Dutch under Rooke|Anglais et Néerlandais de Rooke|Ingleses y neerlandeses de Rooke|Englændere og hollændere under Rooke
+Count of Toulouse|Comte de Toulouse|Conde de Toulouse|Greven af Toulouse
+Archduke Charles and Peterborough|Archiduc Charles et Peterborough|Archiduque Carlos y Peterborough|Ærkehertug Karl og Peterborough
+Galway and Das Minas|Galway et Das Minas|Galway y Das Minas|Galway og Das Minas
+Starhemberg and Stanhope|Starhemberg et Stanhope|Starhemberg y Stanhope|Starhemberg og Stanhope
+Philip V and Vendôme|Philippe V et Vendôme|Felipe V y Vendôme|Filip V og Vendôme
+1716–17 Prince Eugene|1716–17 Le prince Eugène|1716–17 El príncipe Eugenio|1716–17 Prins Eugen
+Damat Ali Pasha|Damat Ali Pacha|Damat Alí Pachá|Damat Ali Pasha
+Eugene to Temesvár|Eugène vers Temesvár|Eugenio a Temesvár|Eugen til Temesvár
+Eugene to Belgrade|Eugène vers Belgrade|Eugenio a Belgrado|Eugen til Beograd
+Halil Pasha to the relief|Halil Pacha vient au secours|Halil Pachá acude en socorro|Halil Pasha til undsætning
+1737–39 Lost war in Serbia|1737–39 Guerre perdue en Serbie|1737–39 Guerra perdida en Serbia|1737–39 Tabt krig i Serbien
+Seckendorff to Niš|Seckendorff vers Niš|Seckendorff a Niš|Seckendorff til Niš
+Wallis to Grocka|Wallis vers Grocka|Wallis a Grocka|Wallis til Grocka
+The grand vizier to Belgrade|Le grand vizir vers Belgrade|El gran visir a Belgrado|Storvesiren til Beograd
+1740–42 First Silesian War|1740–42 Première guerre de Silésie|1740–42 Primera guerra de Silesia|1740–42 Første Schlesiske Krig
+Into Moravia|En Moravie|A Moravia|Ind i Mähren
+Back to Bohemia|Retour en Bohême|De vuelta a Bohemia|Tilbage til Böhmen
+1741–43 Bavaria and Bohemia|1741–43 Bavière et Bohême|1741–43 Baviera y Bohemia|1741–43 Bayern og Böhmen
+Charles Albert of Bavaria|Charles-Albert de Bavière|Carlos Alberto de Baviera|Karl Albrecht af Bayern
+Khevenhüller to Munich|Khevenhüller vers Munich|Khevenhüller a Múnich|Khevenhüller til München
+Belle-Isle’s retreat from Prague|Retraite de Belle-Isle de Prague|Retirada de Belle-Isle de Praga|Belle-Isles tilbagetog fra Prag
+1744–45 Second Silesian War|1744–45 Deuxième guerre de Silésie|1744–45 Segunda guerra de Silesia|1744–45 Anden Schlesiske Krig
+Frederick II to Prague|Frédéric II vers Prague|Federico II a Praga|Frederik II til Prag
+Retreat to Silesia|Retraite en Silésie|Retirada a Silesia|Tilbagetog til Schlesien
+Night march|Marche de nuit|Marcha nocturna|Natmarch
+The Old Dessauer|Le Vieux Dessauer|El viejo Dessauer|Den Gamle Dessauer
+1788–89 Laudon and Coburg|1788–89 Laudon et Cobourg|1788–89 Laudon y Coburgo|1788–89 Laudon og Coburg
+Laudon in Bosnia|Laudon en Bosnie|Laudon en Bosnia|Laudon i Bosnien
+Laudon to Belgrade|Laudon vers Belgrade|Laudon a Belgrado|Laudon til Beograd
+The grand vizier in the Banat|Le grand vizir dans le Banat|El gran visir en el Banato|Storvesiren i Banatet
+Coburg to the Rymnik|Cobourg vers le Rymnik|Coburgo al Rymnik|Coburg til Rymnik
+Army of the Reserve|Armée de réserve|Ejército de Reserva|Reservearméen
+Moreau in Germany|Moreau en Allemagne|Moreau en Alemania|Moreau i Tyskland
+Moreau towards Vienna|Moreau vers Vienne|Moreau hacia Viena|Moreau mod Wien
+Charles through Bohemia|Charles à travers la Bohême|Carlos por Bohemia|Karl gennem Böhmen
+Archduke John|Archiduc Jean|Archiduque Juan|Ærkehertug Johann
+John’s retreat|Retraite de Jean|Retirada de Juan|Johanns tilbagetog
+Eugène|Eugène|Eugenio|Eugène
+1809 Rising in Tyrol|1809 Soulèvement du Tyrol|1809 Levantamiento en el Tirol|1809 Oprør i Tyrol
+Andreas Hofer to Bergisel|Andreas Hofer vers le Bergisel|Andreas Hofer a Bergisel|Andreas Hofer til Bergisel
+Lefebvre’s Bavarians and French|Bavarois et Français de Lefebvre|Bávaros y franceses de Lefebvre|Lefebvres bayrere og franskmænd
+Hofer is taken to Mantua|Hofer est emmené à Mantoue|Hofer es llevado a Mantua|Hofer føres til Mantova
+1815 Murat in Italy|1815 Murat en Italie|1815 Murat en Italia|1815 Murat i Italien
+Murat to the Panaro|Murat vers le Panaro|Murat al Panaro|Murat til Panaro
+D’Ambrosio to the Po|D’Ambrosio vers le Pô|D’Ambrosio al Po|D’Ambrosio til Po
+Royal Guard to Tuscany|Garde royale en Toscane|Guardia Real a Toscana|Den kongelige garde til Toscana
+Murat’s retreat to Tolentino|Retraite de Murat vers Tolentino|Retirada de Murat a Tolentino|Murats tilbagetog til Tolentino
+Murat’s retreat to Capua|Retraite de Murat vers Capoue|Retirada de Murat a Capua|Murats tilbagetog til Capua
+Bianchi to Naples|Bianchi vers Naples|Bianchi a Nápoles|Bianchi til Napoli
+Murat’s last landing|Dernier débarquement de Murat|Último desembarco de Murat|Murats sidste landgang
+1848–49 Radetzky in Italy|1848–49 Radetzky en Italie|1848–49 Radetzky en Italia|1848–49 Radetzky i Italien
+Radetzky leaves Milan|Radetzky quitte Milan|Radetzky deja Milán|Radetzky forlader Milano
+Charles Albert of Piedmont|Charles-Albert de Piémont|Carlos Alberto de Piamonte|Carlo Alberto af Piemonte
+Radetzky retakes Milan|Radetzky reprend Milan|Radetzky recupera Milán|Radetzky generobrer Milano
+Radetzky to Novara|Radetzky vers Novare|Radetzky a Novara|Radetzky til Novara
+1848–49 Vienna and Hungary|1848–49 Vienne et Hongrie|1848–49 Viena y Hungría|1848–49 Wien og Ungarn
+Jelačić crosses the Drava|Jelačić passe la Drave|Jelačić cruza el Drava|Jelačić krydser Drava
+Windisch-Graetz to Vienna|Windisch-Graetz vers Vienne|Windisch-Graetz a Viena|Windisch-Graetz til Wien
+Windisch-Graetz to Pest|Windisch-Graetz vers Pest|Windisch-Graetz a Pest|Windisch-Graetz til Pest
+Görgei’s spring campaign|Campagne de printemps de Görgei|Campaña de primavera de Görgei|Görgeis forårsfelttog
+1849 Hungary|1849 Hongrie|1849 Hungría|1849 Ungarn
+1857–59 The Novara round the world|1857–59 La Novara autour du monde|1857–59 La Novara alrededor del mundo|1857–59 Novara jorden rundt
+From Trieste to Sydney|De Trieste à Sydney|De Trieste a Sídney|Fra Trieste til Sydney
+From Sydney home|Retour de Sydney|De Sídney a casa|Hjem fra Sydney
+Back to Trieste|Retour à Trieste|De vuelta a Trieste|Tilbage til Trieste
+1864–67 Maximilian in Mexico|1864–67 Maximilien au Mexique|1864–67 Maximiliano en México|1864–67 Maximilian i Mexico
+The Novara to Mexico|La Novara vers le Mexique|La Novara a México|Novara til Mexico
+To Mexico City|Vers Mexico|A Ciudad de México|Til Mexico City
+Last stand at Querétaro|Dernière résistance à Querétaro|Última resistencia en Querétaro|Sidste modstand i Querétaro
+Tegetthoff brings him home|Tegetthoff le ramène|Tegetthoff lo lleva a casa|Tegetthoff bringer ham hjem
+Archduke Albrecht|Archiduc Albert|Archiduque Alberto|Ærkehertug Albrecht
+1878 Occupation of Bosnia|1878 Occupation de la Bosnie|1878 Ocupación de Bosnia|1878 Besættelse af Bosnien
+Philippovich to Sarajevo|Philippovich vers Sarajevo|Philippovich a Sarajevo|Philippovich til Sarajevo
+Württemberg to Travnik|Wurtemberg vers Travnik|Wurtemberg a Travnik|Württemberg til Travnik
+Jovanović to Mostar|Jovanović vers Mostar|Jovanović a Mostar|Jovanović til Mostar
+Szápáry to Tuzla|Szápáry vers Tuzla|Szápáry a Tuzla|Szápáry til Tuzla
+Serbia 1914–1915|Serbie 1914–1915|Serbia 1914–1915|Serbien 1914–1915
+Austro-Hungarian invasions|Invasions austro-hongroises|Invasiones austrohúngaras|Østrig-ungarske invasioner
+Serbian counter-attack|Contre-attaque serbe|Contraataque serbio|Serbisk modangreb
+Mackensen crosses the Danube|Mackensen passe le Danube|Mackensen cruza el Danubio|Mackensen krydser Donau
+Bulgarian First Army|1re armée bulgare|1.er Ejército búlgaro|Bulgarske 1. armé
+Bulgarian Second Army|2e armée bulgare|2.º Ejército búlgaro|Bulgarske 2. armé
+Serbian retreat through Albania|Retraite serbe par l’Albanie|Retirada serbia por Albania|Serbisk tilbagetog gennem Albanien
+Evacuation to Corfu|Évacuation vers Corfou|Evacuación a Corfú|Evakuering til Korfu
+Allied advance up the Vardar|Avance alliée remontant le Vardar|Avance aliado Vardar arriba|Allieret fremrykning op ad Vardar
+Italian Front 1915–1918|Front italien 1915–1918|Frente italiano 1915–1918|Den italienske front 1915–1918
+Battles of the Isonzo|Batailles de l’Isonzo|Batallas del Isonzo|Slagene ved Isonzo
+Asiago offensive|Offensive d’Asiago|Ofensiva de Asiago|Asiagooffensiven
+Breakthrough at Caporetto|Percée de Caporetto|Ruptura de Caporetto|Gennembruddet ved Caporetto
+Vittorio Veneto: to Belluno|Vittorio Veneto : vers Belluno|Vittorio Veneto: a Belluno|Vittorio Veneto: til Belluno
+Advance to Udine and Trieste|Avance vers Udine et Trieste|Avance a Udine y Trieste|Fremrykning til Udine og Trieste
+Advance to Trento|Avance vers Trente|Avance a Trento|Fremrykning til Trento
+Front, 1915–1917|Front, 1915–1917|Frente, 1915–1917|Fronten, 1915–1917
+Front on the Piave|Front sur la Piave|Frente en el Piave|Fronten ved Piave
+Balkans and Romania 1916–1918|Balkans et Roumanie 1916–1918|Balcanes y Rumania 1916–1918|Balkan og Rumænien 1916–1918
+Conquest of Montenegro|Conquête du Monténégro|Conquista de Montenegro|Erobring af Montenegro
+Romanian attack on Transylvania|Attaque roumaine sur la Transylvanie|Ataque rumano a Transilvania|Rumænsk angreb på Transsylvanien
+Advance through Dobruja|Avance à travers la Dobroudja|Avance por la Dobruya|Fremrykning gennem Dobrudsja
+Allied advance to Monastir|Avance alliée vers Monastir|Avance aliado a Monastir|Allieret fremrykning til Monastir
+Breakthrough at Dobro Pole|Percée de Dobro Polje|Ruptura de Dobro Pole|Gennembruddet ved Dobro Pole
+Macedonian front|Front de Macédoine|Frente macedonio|Den makedonske front
+Romanian front, 1917|Front roumain, 1917|Frente rumano, 1917|Den rumænske front, 1917
+1918–22 The last emperor in exile|1918–22 Le dernier empereur en exil|1918–22 El último emperador en el exilio|1918–22 Den sidste kejser i eksil
+From Vienna to Switzerland|De Vienne à la Suisse|De Viena a Suiza|Fra Wien til Schweiz
+Flight to Hungary|Vol vers la Hongrie|Vuelo a Hungría|Flyvning til Ungarn
+To the gates of Budapest|Aux portes de Budapest|A las puertas de Budapest|Til Budapests porte
+Prisoner at Tihany|Prisonnier à Tihany|Prisionero en Tihany|Fange i Tihany
+To Madeira|Vers Madère|A Madeira|Til Madeira
+Mont Cenis|Mont-Cenis|Mont Cenis|Mont Cenis
+Napoleon III|Napoléon III|Napoleón III|Napoleon III
+Towards Trieste|Vers Trieste|Hacia Trieste|Mod Trieste
+Alba|Albe|Alba|Alba
+Reserve Army|Armée de réserve|Ejército de reserva|Reservehæren
+Back Netherlands|Retour aux Pays-Bas|De vuelta a Países Bajos|Tilbage til Nederlandene
+Isonzo front|Front de l’Isonzo|Frente del Isonzo|Isonzofronten
+Belle-Isle’s retreat|Retraite de Belle-Isle|Retirada de Belle-Isle|Belle-Isles tilbagetog
+Breakthrough|Percée|Ruptura|Gennembrud
+Charles Albert|Charles-Albert|Carlos Alberto|Karl Albert
+Elector of Bavaria|Électeur de Bavière|Elector de Baviera|Kurfyrsten af Bayern
+Rooke’s fleet|Flotte de Rooke|Flota de Rooke|Rookes flåde
+Eugene’s raid|Raid d’Eugène|Incursión de Eugenio|Eugens togt
+Winter King flees|Fuite du roi d’hiver|Huye el Rey de Invierno|Vinterkongen flygter
+Vienna – Switzerland|Vienne – Suisse|Viena – Suiza|Wien – Schweiz
+Piave front|Front du Piave|Frente del Piave|Piavefronten
+Halil Pasha|Halil Pacha|Halil Pachá|Halil Pasha
+Hasan Pasha|Hasan Pacha|Hasán Pachá|Hasan Pasha
+Ibrahim Pasha|Ibrahim Pacha|Ibrahim Pachá|Ibrahim Pasha
+King Rudolf|Roi Rodolphe|Rey Rodolfo|Kong Rudolf
+Ladislaus IV|Ladislas IV|Ladislao IV|Ladislaus IV
+Lefebvre’s Bavarians|Bavarois de Lefebvre|Bávaros de Lefebvre|Lefebvres bayrere
+Lorraine|Lorraine|Lorena|Lothringen
+Louis William|Louis-Guillaume|Luis Guillermo|Ludvig Vilhelm
+Max Emanuel|Maximilien-Emmanuel|Maximiliano Manuel|Max Emanuel
+Murat’s retreat|Retraite de Murat|Retirada de Murat|Murats tilbagetog
+Parma|Parme|Parma|Parma
+Philip V|Philippe V|Felipe V|Filip V
+Romanian attack|Attaque roumaine|Ataque rumano|Rumænsk angreb
+Royal Guard|Garde royale|Guardia Real|Kongegarden
+Rudolf|Rodolphe|Rodolfo|Rudolf
+Elector of Saxony|Électeur de Saxe|Elector de Sajonia|Kurfyrsten af Sachsen
+Serbian retreat|Retraite serbe|Retirada serbia|Serbisk tilbagetog
+Sinan Pasha|Sinan Pacha|Sinán Pachá|Sinan Pasha
+Novara|Novare|Novara|Novara
+Grand|Grand vizir|Gran visir|Storvesiren
+To Aachen|Vers Aix-la-Chapelle|A Aquisgrán|Til Aachen
+To Mohács|Vers Mohács|A Mohács|Til Mohács
+To Budapest|Vers Budapest|A Budapest|Til Budapest

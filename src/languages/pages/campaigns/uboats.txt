@@ -1,0 +1,84 @@
+# French, Spanish and Danish for public/campaigns/uboats.json: English|French|Spanish|Danish.
+Their opponents|Leurs adversaires|Sus adversarios|Deres modstandere
+Voyages|Voyages|Viajes|Rejser
+First successes 1914|Premiers succès 1914|Primeros éxitos 1914|De første sejre 1914
+U 21 sinks the Pathfinder|L’U 21 coule le Pathfinder|El U 21 hunde el Pathfinder|U 21 sænker Pathfinder
+U 9 sinks three cruisers|L’U 9 coule trois croiseurs|El U 9 hunde tres cruceros|U 9 sænker tre krydsere
+U 17 stops the Glitra|L’U 17 arrête le Glitra|El U 17 detiene el Glitra|U 17 standser Glitra
+U 24 in the Channel|L’U 24 dans la Manche|El U 24 en el canal de la Mancha|U 24 i Den Engelske Kanal
+U-boats and blockade 1914–1918|Sous-marins et blocus 1914–1918|Submarinos y bloqueo 1914–1918|Ubåde og blokade 1914–1918
+U 20 sinks the Lusitania|L’U 20 coule le Lusitania|El U 20 hunde el Lusitania|U 20 sænker Lusitania
+Last voyage of the Lusitania|Dernier voyage du Lusitania|Último viaje del Lusitania|Lusitanias sidste rejse
+Merchant submarine Deutschland|Sous-marin marchand Deutschland|Submarino mercante Deutschland|Handelsubåden Deutschland
+U-boats from Flanders|Sous-marins de Flandre|Submarinos de Flandes|Ubåde fra Flandern
+U-boats to the Atlantic|Sous-marins vers l’Atlantique|Submarinos al Atlántico|Ubåde til Atlanterhavet
+U-boats from Cattaro|Sous-marins de Cattaro|Submarinos de Cattaro|Ubåde fra Cattaro
+U 151 off the American coast|L’U 151 devant la côte américaine|El U 151 frente a la costa americana|U 151 ud for den amerikanske kyst
+Atlantic convoys|Convois de l’Atlantique|Convoyes del Atlántico|Atlanterhavskonvojer
+First convoy from Gibraltar|Premier convoi de Gibraltar|Primer convoy de Gibraltar|Første konvoj fra Gibraltar
+Northern Patrol|Patrouille du Nord|Patrulla del Norte|Nordpatruljen
+U 21 to Constantinople 1915|L’U 21 vers Constantinople 1915|El U 21 a Constantinopla 1915|U 21 til Konstantinopel 1915
+U 21 to the Dardanelles|L’U 21 vers les Dardanelles|El U 21 a los Dardanelos|U 21 til Dardanellerne
+U 35 in the Mediterranean 1916|L’U 35 en Méditerranée 1916|El U 35 en el Mediterráneo 1916|U 35 i Middelhavet 1916
+The record patrol of U 35|La croisière record de l’U 35|La patrulla récord del U 35|U 35’s rekordtogt
+U 35 sinks the Gallia|L’U 35 coule le Gallia|El U 35 hunde el Gallia|U 35 sænker Gallia
+Across the ocean 1916–1918|À travers l’océan 1916–1918|A través del océano 1916–1918|Over oceanet 1916–1918
+U 53 to Newport and back|L’U 53 à Newport et retour|El U 53 a Newport y de vuelta|U 53 til Newport og tilbage
+U 155 to the Azores|L’U 155 vers les Açores|El U 155 a las Azores|U 155 til Azorerne
+Last voyage of U 156|Dernier voyage de l’U 156|Último viaje del U 156|U 156’s sidste togt
+U 117 lays mines off America|L’U 117 mouille des mines devant l’Amérique|El U 117 pone minas frente a América|U 117 lægger miner ud for Amerika
+Surrender 1918|Reddition 1918|Rendición 1918|Overgivelsen 1918
+The boats sail to Harwich|Les sous-marins gagnent Harwich|Los submarinos navegan a Harwich|Ubådene sejler til Harwich
+U 47 in Scapa Flow 1939|L’U 47 à Scapa Flow 1939|El U 47 en Scapa Flow 1939|U 47 i Scapa Flow 1939
+Battle of the Atlantic 1939–1945|Bataille de l’Atlantique 1939–1945|Batalla del Atlántico 1939–1945|Slaget om Atlanten 1939–1945
+Convoys from Halifax to Liverpool|Convois d’Halifax à Liverpool|Convoyes de Halifax a Liverpool|Konvojer fra Halifax til Liverpool
+Convoys from Freetown|Convois de Freetown|Convoyes de Freetown|Konvojer fra Freetown
+Convoys to Gibraltar|Convois vers Gibraltar|Convoyes a Gibraltar|Konvojer til Gibraltar
+Arctic convoys to Murmansk|Convois arctiques vers Mourmansk|Convoyes árticos a Múrmansk|Arktiske konvojer til Murmansk
+Convoys to the Mediterranean|Convois vers la Méditerranée|Convoyes al Mediterráneo|Konvojer til Middelhavet
+U-boats from Kiel|Sous-marins de Kiel|Submarinos de Kiel|Ubåde fra Kiel
+U-boats from the French coast|Sous-marins de la côte française|Submarinos de la costa francesa|Ubåde fra den franske kyst
+U-boats off the American coast|Sous-marins devant la côte américaine|Submarinos frente a la costa americana|Ubåde ud for den amerikanske kyst
+U-boats in the Caribbean|Sous-marins aux Caraïbes|Submarinos en el Caribe|Ubåde i Caribien
+Convoy battles 1940–1943|Batailles de convois 1940–1943|Batallas de convoyes 1940–1943|Konvojslag 1940–1943
+Convoy SC 7|Convoi SC 7|Convoy SC 7|Konvoj SC 7
+Convoy SC 42|Convoi SC 42|Convoy SC 42|Konvoj SC 42
+Convoy HG 76|Convoi HG 76|Convoy HG 76|Konvoj HG 76
+Convoy TM 1|Convoi TM 1|Convoy TM 1|Konvoj TM 1
+Convoy HX 229|Convoi HX 229|Convoy HX 229|Konvoj HX 229
+Convoy ONS 5|Convoi ONS 5|Convoy ONS 5|Konvoj ONS 5
+U-boats in the Mediterranean 1941–1944|Sous-marins en Méditerranée 1941–1944|Submarinos en el Mediterráneo 1941–1944|Ubåde i Middelhavet 1941–1944
+Through the strait of Gibraltar|Par le détroit de Gibraltar|Por el estrecho de Gibraltar|Gennem Gibraltarstrædet
+U 331 sinks the Barham|L’U 331 coule le Barham|El U 331 hunde el Barham|U 331 sænker Barham
+U 81 sinks the Ark Royal|L’U 81 coule l’Ark Royal|El U 81 hunde el Ark Royal|U 81 sænker Ark Royal
+Paukenschlag 1941–1942|Opération Paukenschlag 1941–1942|Operación Paukenschlag 1941–1942|Operation Paukenschlag 1941–1942
+U 123 to New York|L’U 123 vers New York|El U 123 a Nueva York|U 123 til New York
+U 202 lands saboteurs|L’U 202 débarque des saboteurs|El U 202 desembarca saboteadores|U 202 sætter sabotører i land
+U 166 to the Mississippi|L’U 166 vers le Mississippi|El U 166 al Misisipi|U 166 til Mississippi
+To the Caribbean and South Atlantic 1942|Vers les Caraïbes et l’Atlantique Sud 1942|Al Caribe y el Atlántico Sur 1942|Til Caribien og Sydatlanten 1942
+U 156 to Aruba|L’U 156 vers Aruba|El U 156 a Aruba|U 156 til Aruba
+U 507 off Brazil|L’U 507 devant le Brésil|El U 507 frente a Brasil|U 507 ud for Brasilien
+Group Eisbär to Cape Town|Le groupe Eisbär vers Le Cap|El grupo Eisbär a Ciudad del Cabo|Gruppe Eisbär til Cape Town
+To the Indian Ocean 1943–1944|Vers l’océan Indien 1943–1944|Al océano Índico 1943–1944|Til Det Indiske Ocean 1943–1944
+U 178 to Penang|L’U 178 vers Penang|El U 178 a Penang|U 178 til Penang
+U 180 with Bose to Madagascar|L’U 180 avec Bose vers Madagascar|El U 180 con Bose a Madagascar|U 180 med Bose til Madagaskar
+I-29 takes Bose to Sumatra|L’I-29 emmène Bose à Sumatra|El I-29 lleva a Bose a Sumatra|I-29 bringer Bose til Sumatra
+U 852 and the Peleus|L’U 852 et le Peleus|El U 852 y el Peleus|U 852 og Peleus
+A weather station in Labrador 1943|Une station météo au Labrador 1943|Una estación meteorológica en Labrador 1943|En vejrstation i Labrador 1943
+U 537 to Labrador|L’U 537 vers le Labrador|El U 537 a Labrador|U 537 til Labrador
+Last voyages 1944–1945|Derniers voyages 1944–1945|Últimos viajes 1944–1945|De sidste togter 1944–1945
+U 505 in tow to Bermuda|L’U 505 remorqué aux Bermudes|El U 505 remolcado a Bermudas|U 505 slæbes til Bermuda
+Last voyage of U 864|Dernier voyage de l’U 864|Último viaje del U 864|U 864’s sidste togt
+U 853 to Block Island|L’U 853 vers Block Island|El U 853 a Block Island|U 853 til Block Island
+U 234 bound for Japan|L’U 234 en route vers le Japon|El U 234 rumbo a Japón|U 234 på vej til Japan
+U 977 to Argentina|L’U 977 vers l’Argentine|El U 977 a Argentina|U 977 til Argentina
+U 530 to Argentina|L’U 530 vers l’Argentine|El U 530 a Argentina|U 530 til Argentina
+Operation Deadlight 1945–1946|Opération Deadlight 1945–1946|Operación Deadlight 1945–1946|Operation Deadlight 1945–1946
+From Loch Ryan|Depuis le Loch Ryan|Desde Loch Ryan|Fra Loch Ryan
+From Lisahally|Depuis Lisahally|Desde Lisahally|Fra Lisahally
+Convoys|Convois|Convoyes|Konvojer
+First convoy|Premier convoi|Primer convoy|Første konvoj
+Operation Deadlight|Opération Deadlight|Operación Deadlight|Operation Deadlight
+Group Eisbär|Groupe Eisbär|Grupo Eisbär|Gruppe Eisbär
+U-boat Deutschland|Sous-marin Deutschland|Submarino Deutschland|Ubåden Deutschland
+Surrendered boats|Sous-marins livrés|Submarinos entregados|Overgivne ubåde

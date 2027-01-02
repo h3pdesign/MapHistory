@@ -1,0 +1,108 @@
+# French, Spanish and Danish for public/campaigns/phoenicia.json: English|French|Spanish|Danish.
+Rome and allies|Rome et alliés|Roma y aliados|Rom og allierede
+Phoenician sea trade|Commerce maritime phénicien|Comercio marítimo fenicio|Fønikisk søhandel
+Purple and cedar to the west|Pourpre et cèdre vers l’ouest|Púrpura y cedro al oeste|Purpur og cedertræ mod vest
+To Gadir by the islands|Vers Gadir par les îles|A Gadir por las islas|Til Gadir over øerne
+Silver and tin back along Africa|Argent et étain, retour par l’Afrique|Plata y estaño de vuelta por África|Sølv og tin tilbage langs Afrika
+Down the Atlantic coast|Le long de la côte atlantique|Por la costa atlántica|Ned langs Atlanterhavskysten
+Elissa sails to Carthage|Élissa fait voile vers Carthage|Elisa navega a Cartago|Elissa sejler til Karthago
+814 BCE by tradition|814 av. J.-C. selon la tradition|814 a. C. según la tradición|814 f.Kr. ifølge traditionen
+Greek colonies in the west|Colonies grecques en Occident|Colonias griegas en el oeste|Græske kolonier i vest
+Chalkis and Eretria to Pithekoussai|Chalcis et Érétrie vers Pithécusses|Calcis y Eretria a Pitecusas|Chalkis og Eretria til Pithekoussai
+Chalkis to Naxos|Chalcis vers Naxos|Calcis a Naxos|Chalkis til Naxos
+Corinth to Kerkyra and Syracuse|Corinthe vers Corcyre et Syracuse|Corinto a Corcira y Siracusa|Korinth til Korkyra og Syrakus
+Sparta to Taras|Sparte vers Tarente|Esparta a Tarento|Sparta til Taras
+Achaeans to Sybaris and Kroton|Achéens vers Sybaris et Crotone|Aqueos a Síbaris y Crotona|Achaierne til Sybaris og Kroton
+Rhodes and Crete to Gela|Rhodes et la Crète vers Géla|Rodas y Creta a Gela|Rhodos og Kreta til Gela
+Phokaia to Massalia and Emporion|Phocée vers Massalia et Emporion|Focea a Masalia y Emporion|Phokaia til Massalia og Emporion
+Phocaeans flee the Persians|Les Phocéens fuient les Perses|Los foceos huyen de los persas|Phokaierne flygter fra perserne
+Thera to Kyrene|Théra vers Cyrène|Tera a Cirene|Thera til Kyrene
+Greek colonies on the Black Sea|Colonies grecques sur la mer Noire|Colonias griegas en el mar Negro|Græske kolonier ved Sortehavet
+Miletos to Sinope and Trapezous|Milet vers Sinope et Trapézonte|Mileto a Sinope y Trapezunte|Milet til Sinope og Trapezous
+Miletos to Istros and Olbia|Milet vers Istros et Olbia|Mileto a Istro y Olbia|Milet til Istros og Olbia
+Miletos to Pantikapaion|Milet vers Panticapée|Mileto a Panticapeo|Milet til Pantikapaion
+Megara to Kalchedon and Byzantion|Mégare vers Chalcédoine et Byzance|Mégara a Calcedonia y Bizancio|Megara til Kalchedon og Byzantion
+Herakleia to Chersonesos|Héraclée vers Chersonèse|Heraclea a Quersoneso|Herakleia til Chersonesos
+Carthage and the Greeks of Sicily|Carthage et les Grecs de Sicile|Cartago y los griegos de Sicilia|Karthago og Siciliens grækere
+Hamilcar to Himera|Hamilcar vers Himère|Amílcar a Hímera|Hamilkar til Himera
+Gelon to Himera|Gélon vers Himère|Gelón a Hímera|Gelon til Himera
+Hannibal Mago crosses|Hannibal Magon traverse|Aníbal Magón cruza|Hannibal Mago sætter over
+Against Selinous and Himera|Contre Sélinonte et Himère|Contra Selinunte e Hímera|Mod Selinus og Himera
+Himilco along the south coast|Himilcon le long de la côte sud|Himilcón por la costa sur|Himilko langs sydkysten
+Dionysius to Motya|Denys vers Motyé|Dionisio a Motia|Dionysios til Motya
+Himilco to Syracuse|Himilcon vers Syracuse|Himilcón a Siracusa|Himilko til Syrakus
+Timoleon sails from Corinth|Timoléon part de Corinthe|Timoleón zarpa de Corinto|Timoleon sejler fra Korinth
+Agathocles lands in Africa|Agathocle débarque en Afrique|Agatocles desembarca en África|Agathokles går i land i Afrika
+Agathocles in Africa|Agathocle en Afrique|Agatocles en África|Agathokles i Afrika
+First Punic War|Première guerre punique|Primera guerra púnica|Første Puniske Krig
+Appius Claudius to Messana|Appius Claudius vers Messine|Apio Claudio a Mesana|Appius Claudius til Messana
+March on Agrigentum|Marche sur Agrigente|Marcha sobre Agrigento|March mod Agrigentum
+Duilius to Mylae|Duilius vers Mylae|Duilio a Milas|Duilius til Mylae
+Regulus sails for Africa|Régulus part pour l’Afrique|Régulo zarpa a África|Regulus sejler mod Afrika
+Regulus to Tunis|Régulus vers Tunis|Régulo a Túnez|Regulus til Tunis
+Fleet lost off Camarina|Flotte perdue devant Camarina|Flota perdida frente a Camarina|Flåde tabt ud for Camarina
+Hamilcar Barca to Heircte and Eryx|Hamilcar Barca vers Heircté et Éryx|Amílcar Barca a Heircte y Érice|Hamilkar Barkas til Heirkte og Eryx
+Catulus to the Aegates|Catulus vers les Égates|Cátulo a las Egadas|Catulus til De Ægatiske Øer
+Hanno’s supply fleet|Flotte de ravitaillement d’Hannon|Flota de suministros de Hannón|Hannos forsyningsflåde
+The Barcids in Spain|Les Barcides en Espagne|Los bárcidas en Hispania|Barkiderne i Spanien
+Hamilcar Barca|Hamilcar Barca|Amílcar Barca|Hamilkar Barkas
+Hannibal to the Vaccaei|Hannibal chez les Vaccéens|Aníbal a los vacceos|Hannibal til vaccæerne
+Hannibal to Saguntum|Hannibal vers Sagonte|Aníbal a Sagunto|Hannibal til Saguntum
+Hannibal’s march|Marche d’Hannibal|Marcha de Aníbal|Hannibals march
+Hannibal to the Rhône|Hannibal vers le Rhône|Aníbal al Ródano|Hannibal til Rhône
+Over the Alps|Par les Alpes|Por los Alpes|Over Alperne
+Ticinus and Trebia|Tessin et Trébie|Tesino y Trebia|Ticinus og Trebia
+Through the marshes to Lake Trasimene|Par les marais vers le lac Trasimène|Por los pantanos al lago Trasimeno|Gennem sumpene til Trasimenersøen
+Picenum, Apulia and Campania|Picénum, Apulie et Campanie|Piceno, Apulia y Campania|Picenum, Apulien og Campanien
+To Cannae and Capua|Vers Cannes et Capoue|A Cannas y Capua|Til Cannae og Capua
+War in the south|Guerre dans le sud|Guerra en el sur|Krig i syd
+March on Rome|Marche sur Rome|Marcha sobre Roma|March mod Rom
+Back to Bruttium|Retour dans le Bruttium|De vuelta al Brucio|Tilbage til Bruttium
+Hannibal recalled to Africa|Hannibal rappelé en Afrique|Aníbal llamado de vuelta a África|Hannibal kaldes hjem til Afrika
+Second Punic War: Spain and Africa|Deuxième guerre punique : Espagne et Afrique|Segunda guerra púnica: Hispania y África|Anden Puniske Krig: Spanien og Afrika
+Gnaeus Scipio to Emporion|Cnaeus Scipion vers Emporion|Cneo Escipión a Emporion|Gnaeus Scipio til Emporion
+The elder Scipios|Les Scipions aînés|Los Escipiones mayores|De ældre Scipioner
+Scipio takes New Carthage|Scipion prend Carthagène|Escipión toma Cartago Nova|Scipio indtager Ny Karthago
+Baecula and Ilipa|Baecula et Ilipa|Baécula e Ilipa|Baecula og Ilipa
+Hasdrubal to the Metaurus|Hasdrubal vers le Métaure|Asdrúbal al Metauro|Hasdrubal til Metaurus
+Mago to Liguria|Magon vers la Ligurie|Magón a Liguria|Mago til Ligurien
+Scipio lands near Utica|Scipion débarque près d’Utique|Escipión desembarca cerca de Útica|Scipio går i land ved Utica
+Utica and the Great Plains|Utique et les Grandes Plaines|Útica y los Grandes Llanos|Utica og De Store Sletter
+Laelius and Masinissa to Cirta|Laelius et Massinissa vers Cirta|Lelio y Masinisa a Cirta|Laelius og Masinissa til Cirta
+Hannibal to Zama|Hannibal vers Zama|Aníbal a Zama|Hannibal til Zama
+Scipio to Zama|Scipion vers Zama|Escipión a Zama|Scipio til Zama
+Third Punic War|Troisième guerre punique|Tercera guerra púnica|Tredje Puniske Krig
+Consuls sail to Utica|Les consuls font voile vers Utique|Los cónsules navegan a Útica|Konsulerne sejler til Utica
+Siege of Carthage|Siège de Carthage|Asedio de Cartago|Belejring af Karthago
+Against Nepheris|Contre Néphéris|Contra Néferis|Mod Nepheris
+Achaeans|Achéens|Aqueos|Achaierne
+Against Selinous|Contre Sélinonte|Contra Selinunte|Mod Selinus
+Agathocles|Agathocle|Agatocles|Agathokles
+Appius Claudius|Appius Claudius|Apio Claudio|Appius Claudius
+Catulus|Catulus|Cátulo|Catulus
+Chalkis|Chalcis|Calcis|Chalkis
+Corinth|Corinthe|Corinto|Korinth
+Atlantic coast|Côte atlantique|Costa atlántica|Atlanterhavskysten
+Elissa|Élissa|Elisa|Elissa
+Fleet lost|Flotte perdue|Flota perdida|Flåde tabt
+Gnaeus Scipio|Cnaeus Scipion|Cneo Escipión|Gnaeus Scipio
+Hannibal|Hannibal|Aníbal|Hannibal
+Hasdrubal|Hasdrubal|Asdrúbal|Hasdrubal
+Himilco|Himilcon|Himilcón|Himilko
+Laelius|Laelius|Lelio|Laelius
+Megara|Mégare|Mégara|Megara
+Miletos|Milet|Mileto|Milet
+Phocaeans|Phocéens|Foceos|Phokaierne
+Phokaia|Phocée|Focea|Phokaia
+Picenum|Picénum|Piceno|Picenum
+Purple and cedar|Pourpre et cèdre|Púrpura y cedro|Purpur og cedertræ
+Regulus|Régulus|Régulo|Regulus
+Rhodes|Rhodes|Rodas|Rhodos
+Scipio|Scipion|Escipión|Scipio
+Silver and tin|Argent et étain|Plata y estaño|Sølv og tin
+To Lake Trasimene|Vers le lac Trasimène|Al lago Trasimeno|Til Trasimenersøen
+Timoleon|Timoléon|Timoleón|Timoleon
+To Cannae|Vers Cannes|A Cannas|Til Cannae
+Towards Gadir|Vers Gadir|Hacia Gadir|Mod Gadir
+Utica|Utique|Útica|Utica
+Southern war|Guerre du sud|Guerra del sur|Krigen i syd

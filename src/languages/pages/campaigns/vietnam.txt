@@ -1,0 +1,148 @@
+# French, Spanish and Danish for public/campaigns/vietnam.json: English|French|Spanish|Danish.
+South Vietnam|Sud-Vietnam|Vietnam del Sur|Sydvietnam
+Ho Chi Minh Trail|Piste Hô Chi Minh|Ruta Ho Chi Minh|Ho Chi Minh-stien
+Sea route of the North|Route maritime du Nord-Vietnam|Ruta marítima del Norte|Nordvietnams søvej
+Marines land at Da Nang|Marines à Da Nang|Marines desembarcan en Da Nang|Marinesoldater går i land ved Da Nang
+B-52 bombers from Guam|Bombardiers B-52 de Guam|Bombarderos B-52 de Guam|B-52-bombefly fra Guam
+Air cavalry to Ia Drang|Cavalerie aéroportée à Ia Drang|Caballería aérea a Ia Drang|Luftkavaleri til Ia Drang
+Tet Offensive on Huế|Offensive du Têt sur Hué|Ofensiva del Tet en Hue|Tetoffensiven mod Huế
+Siege of Khe Sanh|Siège de Khe Sanh|Asedio de Khe Sanh|Belejringen af Khe Sanh
+Tet Offensive on Saigon|Offensive du Têt sur Saïgon|Ofensiva del Tet en Saigón|Tetoffensiven mod Saigon
+Into Cambodia|Au Cambodge|A Camboya|Ind i Cambodja
+Retreat from Laos|Retraite du Laos|Retirada de Laos|Tilbagetog fra Laos
+Easter Offensive in the north|Offensive de Pâques dans le nord|Ofensiva de Pascua en el norte|Påskeoffensiven i nord
+Easter Offensive on Kon Tum|Offensive de Pâques sur Kon Tum|Ofensiva de Pascua en Kon Tum|Påskeoffensiven mod Kon Tum
+Easter Offensive on An Lộc|Offensive de Pâques sur An Lộc|Ofensiva de Pascua en An Lộc|Påskeoffensiven mod An Lộc
+Final offensive along the coast|Offensive finale le long de la côte|Ofensiva final por la costa|Den sidste offensiv langs kysten
+From the Highlands to Saigon|Des Hauts Plateaux à Saïgon|De las Tierras Altas a Saigón|Fra højlandet til Saigon
+Retreat from the Highlands|Retraite des Hauts Plateaux|Retirada de las Tierras Altas|Tilbagetog fra højlandet
+Leclerc returns to Tonkin|Leclerc revient au Tonkin|Leclerc vuelve a Tonkín|Leclerc vender tilbage til Tonkin
+Việt Minh on Route 4|Le Viêt-minh sur la route 4|El Viet Minh en la ruta 4|Việt Minh på Rute 4
+Airlift to Dien Bien Phu|Pont aérien vers Diên Biên Phu|Puente aéreo a Dien Bien Phu|Luftbro til Dien Bien Phu
+Giáp to Dien Bien Phu|Giáp vers Diên Biên Phu|Giáp a Dien Bien Phu|Giáp til Dien Bien Phu
+Viet Minh, North Vietnam and Viet Cong|Viêt Minh, Nord-Vietnam et Viêt Cong|Viet Minh, Vietnam del Norte y Viet Cong|Viet Minh, Nordvietnam og Viet Cong
+Other allies of South Vietnam and Laos|Autres alliés du Sud-Vietnam et du Laos|Otros aliados de Vietnam del Sur y Laos|Sydvietnams og Laos’ øvrige allierede
+China and the Soviet Union|Chine et Union soviétique|China y la Unión Soviética|Kina og Sovjetunionen
+Khmer Rouge|Khmers rouges|Jemeres Rojos|De Røde Khmerer
+Governments of Laos and Cambodia|Gouvernements du Laos et du Cambodge|Gobiernos de Laos y Camboya|Laos’ og Cambodjas regeringer
+1945–46 The French return|1945–46 Les Français reviennent|1945–46 Los franceses regresan|1945–46 Franskmændene vender tilbage
+British and Indian troops|Troupes britanniques et indiennes|Tropas británicas e indias|Britiske og indiske tropper
+Chinese army disarms the Japanese|L’armée chinoise désarme les Japonais|El ejército chino desarma a los japoneses|Kinesisk hær afvæbner japanerne
+Into the Mekong delta|Dans le delta du Mékong|Al delta del Mekong|Ind i Mekongdeltaet
+1947 Operation Léa|1947 Opération Léa|1947 Operación Léa|1947 Operation Léa
+Paratroopers on Bắc Kạn|Parachutistes sur Bắc Kạn|Paracaidistas sobre Bắc Kạn|Faldskærmstropper over Bắc Kạn
+Armoured column by Route 4|Colonne blindée par la route 4|Columna blindada por la ruta 4|Panserkolonne ad rute 4
+River column|Colonne fluviale|Columna fluvial|Flodkolonne
+1950 Route 4|1950 Route coloniale 4|1950 Ruta 4|1950 Rute 4
+Garrison of Cao Bằng|Garnison de Cao Bằng|Guarnición de Cao Bằng|Garnisonen fra Cao Bằng
+Lepage’s relief column|Colonne de secours de Lepage|Columna de socorro de Lepage|Lepages undsætningskolonne
+1951–52 Battles for the delta|1951–52 Batailles du delta|1951–52 Batallas por el delta|1951–52 Kampene om deltaet
+Giáp at Vĩnh Yên|Giáp à Vĩnh Yên|Giáp en Vĩnh Yên|Giáp ved Vĩnh Yên
+Giáp at Mạo Khê|Giáp à Mạo Khê|Giáp en Mạo Khê|Giáp ved Mạo Khê
+Giáp at the Đáy river|Giáp sur le Đáy|Giáp en el río Đáy|Giáp ved Đáyfloden
+French advance to Hòa Bình|Avance française vers Hòa Bình|Avance francés a Hòa Bình|Fransk fremrykning til Hòa Bình
+Retreat from Hòa Bình|Retraite de Hòa Bình|Retirada de Hòa Bình|Tilbagetog fra Hòa Bình
+Into the Thai country|Au pays thaï|Al país thai|Ind i Thailandet
+1953 Invasion of Laos|1953 Invasion du Laos|1953 Invasión de Laos|1953 Invasion af Laos
+Along the Nam Ou|Le long de la Nam Ou|Por el Nam Ou|Langs Nam Ou
+To the Plain of Jars|Vers la plaine des Jarres|A la Llanura de las Jarras|Til Krukkesletten
+To the Mekong|Vers le Mékong|Al Mekong|Til Mekong
+1953–54 Dien Bien Phu|1953–54 Diên Biên Phu|1953–54 Dien Bien Phu|1953–54 Dien Bien Phu
+Evacuation of Lai Châu|Évacuation de Lai Châu|Evacuación de Lai Châu|Evakuering af Lai Châu
+Mobile Group 100 on Route 19|Groupe mobile 100 sur la route 19|Grupo Móvil 100 en la ruta 19|Groupe Mobile 100 på rute 19
+1954–55 Moving north and south|1954–55 Départs vers le nord et le sud|1954–55 Traslados al norte y al sur|1954–55 Mod nord og mod syd
+Refugees to the south|Réfugiés vers le sud|Refugiados al sur|Flygtninge mod syd
+Refugees by air|Réfugiés par avion|Refugiados por aire|Flygtninge med fly
+Viet Minh from Qui Nhơn|Viêt Minh de Qui Nhơn|Viet Minh desde Qui Nhơn|Viet Minh fra Qui Nhơn
+Viet Minh from Cà Mau|Viêt Minh de Cà Mau|Viet Minh desde Cà Mau|Viet Minh fra Cà Mau
+1959–75 Ho Chi Minh Trail|1959–75 Piste Hô Chi Minh|1959–75 Ruta Ho Chi Minh|1959–75 Ho Chi Minh-stien
+Branch to the A Shau valley|Branche vers la vallée d’A Shau|Ramal al valle de A Shau|Gren til A Shau-dalen
+Branch to the Highlands|Branche vers les Hauts Plateaux|Ramal a las Tierras Altas|Gren til Højlandet
+Sihanouk Trail|Piste Sihanouk|Ruta Sihanouk|Sihanoukstien
+1960–73 War in Laos|1960–73 Guerre au Laos|1960–73 Guerra en Laos|1960–73 Krig i Laos
+Phoumi takes Vientiane|Phoumi prend Vientiane|Phoumi toma Vientián|Phoumi indtager Vientiane
+Kong Le to the Plain of Jars|Kong Le vers la plaine des Jarres|Kong Le a la Llanura de las Jarras|Kong Le til Krukkesletten
+Soviet airlift|Pont aérien soviétique|Puente aéreo soviético|Sovjetisk luftbro
+Flight from Nam Tha|Fuite de Nam Tha|Huida de Nam Tha|Flugt fra Nam Tha
+Vang Pao on the Plain of Jars|Vang Pao dans la plaine des Jarres|Vang Pao en la Llanura de las Jarras|Vang Pao på Krukkesletten
+North Vietnamese towards Long Tieng|Nord-Vietnamiens vers Long Tieng|Norvietnamitas hacia Long Tieng|Nordvietnamesere mod Long Tieng
+Weapons and troops from abroad|Armes et troupes de l’étranger|Armas y tropas del extranjero|Våben og tropper udefra
+American supplies by sea|Ravitaillement américain par mer|Suministros estadounidenses por mar|Amerikanske forsyninger ad søvejen
+American soldiers by air|Soldats américains par avion|Soldados estadounidenses por aire|Amerikanske soldater med fly
+South Koreans|Sud-Coréens|Surcoreanos|Sydkoreanere
+Australians and New Zealanders|Australiens et Néo-Zélandais|Australianos y neozelandeses|Australiere og newzealændere
+Supplies by rail from China|Ravitaillement par rail depuis la Chine|Suministros por tren desde China|Forsyninger med tog fra Kina
+Soviet ships|Navires soviétiques|Barcos soviéticos|Sovjetiske skibe
+1964–70 War in the air|1964–70 Guerre aérienne|1964–70 Guerra en el aire|1964–70 Krig i luften
+Carrier aircraft from the gulf|Avions embarqués depuis le golfe|Aviones embarcados desde el golfo|Hangarskibsfly fra bugten
+Secret B-52 raids on Cambodia|Raids secrets de B-52 sur le Cambodge|Ataques secretos de B-52 a Camboya|Hemmelige B-52-angreb på Cambodja
+1965 American troops land|1965 Des troupes américaines débarquent|1965 Desembarcan tropas estadounidenses|1965 Amerikanske tropper går i land
+Operation Starlite|Opération Starlite|Operación Starlite|Operation Starlite
+North Vietnamese regiments to Plei Me|Régiments nord-vietnamiens vers Plei Me|Regimientos norvietnamitas a Plei Me|Nordvietnamesiske regimenter til Plei Me
+1966–67 Search and destroy|1966–67 Rechercher et détruire|1966–67 Buscar y destruir|1966–67 Opsøg og ødelæg
+Masher and White Wing|Masher et White Wing|Masher y White Wing|Masher og White Wing
+Cedar Falls in the Iron Triangle|Cedar Falls dans le Triangle de fer|Cedar Falls en el Triángulo de Hierro|Cedar Falls i Jerntrekanten
+Junction City in War Zone C|Junction City dans la zone de guerre C|Junction City en la Zona de Guerra C|Junction City i krigszone C
+Hills around Đắk Tô|Collines autour de Đắk Tô|Colinas en torno a Đắk Tô|Højene omkring Đắk Tô
+Supply by air|Ravitaillement aérien|Suministro por aire|Forsyning fra luften
+Operation Pegasus|Opération Pegasus|Operación Pegasus|Operation Pegasus
+1968 Tet Offensive|1968 Offensive du Têt|1968 Ofensiva del Tet|1968 Tetoffensiven
+Marines to Huế|Marines vers Huê|Marines a Huế|Marinesoldater til Huế
+Tet Offensive on Buôn Ma Thuột|Offensive du Têt sur Buôn Ma Thuột|Ofensiva del Tet en Buôn Ma Thuột|Tetoffensiven mod Buôn Ma Thuột
+Tet Offensive in the delta|Offensive du Têt dans le delta|Ofensiva del Tet en el delta|Tetoffensiven i deltaet
+1969 A Shau valley|1969 Vallée d’A Shau|1969 Valle de A Shau|1969 A Shau-dalen
+1970–71 Cambodia|1970–71 Cambodge|1970–71 Camboya|1970–71 Cambodja
+South Vietnamese to Neak Luong|Sud-Vietnamiens vers Neak Luong|Survietnamitas a Neak Luong|Sydvietnamesere til Neak Luong
+Boats up the Mekong|Bateaux remontant le Mékong|Barcos Mekong arriba|Både op ad Mekong
+North Vietnamese to the west|Nord-Vietnamiens vers l’ouest|Norvietnamitas al oeste|Nordvietnamesere mod vest
+1972 Easter Offensive|1972 Offensive de Pâques|1972 Ofensiva de Pascua|1972 Påskeoffensiven
+Back to Quảng Trị|Retour à Quảng Trị|De vuelta a Quảng Trị|Tilbage til Quảng Trị
+Mines at Haiphong|Mines à Haïphong|Minas en Haiphong|Miner ved Haiphong
+Linebacker from Thailand|Linebacker depuis la Thaïlande|Linebacker desde Tailandia|Linebacker fra Thailand
+B-52 bombers from U-Tapao|Bombardiers B-52 d’U-Tapao|Bombarderos B-52 desde U-Tapao|B-52-bombefly fra U-Tapao
+1975 The final offensive|1975 L’offensive finale|1975 La ofensiva final|1975 Slutoffensiven
+From the north-west to Saigon|Du nord-ouest à Saïgon|Del noroeste a Saigón|Fra nordvest til Saigon
+Ships from Da Nang|Navires de Da Nang|Barcos desde Da Nang|Skibe fra Da Nang
+1975 Evacuation of Saigon|1975 Évacuation de Saïgon|1975 Evacuación de Saigón|1975 Evakueringen af Saigon
+Helicopters from Saigon|Hélicoptères de Saïgon|Helicópteros desde Saigón|Helikoptere fra Saigon
+South Vietnam’s fleet to Subic Bay|La flotte du Sud-Vietnam vers Subic Bay|La flota de Vietnam del Sur a la bahía de Súbic|Sydvietnams flåde til Subic Bay
+1975 Phnom Penh|1975 Phnom Penh|1975 Nom Pen|1975 Phnom Penh
+Khmer Rouge from the north|Khmers rouges depuis le nord|Jemeres Rojos desde el norte|De Røde Khmerer fra nord
+Khmer Rouge along the Mekong|Khmers rouges le long du Mékong|Jemeres Rojos por el Mekong|De Røde Khmerer langs Mekong
+Marines to Koh Tang|Marines vers Koh Tang|Marines a Koh Tang|Marinesoldater til Koh Tang
+Air cavalry|Cavalerie aérienne|Caballería aérea|Luftkavaleri
+B-52 bombers|Bombardiers B-52|Bombarderos B-52|B-52-bombefly
+Easter Offensive|Offensive de Pâques|Ofensiva de Pascua|Påskeoffensiven
+Final offensive|Offensive finale|Ofensiva final|Slutoffensiven
+Highlands – Saigon|Hauts Plateaux – Saïgon|Tierras Altas – Saigón|Højlandet – Saigon
+Ho-Chi-Minh Trail|Piste Hô Chi Minh|Ruta Ho Chi Minh|Ho Chi Minh-stien
+Marines land|Débarquement des Marines|Desembarcan marines|Marinesoldater går i land
+Paratroopers|Parachutistes|Paracaidistas|Faldskærmstropper
+Sea route|Route maritime|Ruta marítima|Sørute
+Tet Offensive|Offensive du Têt|Ofensiva del Tet|Tetoffensiven
+French airlift|Pont aérien français|Puente aéreo francés|Fransk luftbro
+Việt Minh|Viêt Minh|Viet Minh|Viet Minh
+Marines|Marines|Marines|Marinesoldater
+Refugees|Réfugiés|Refugiados|Flygtninge
+Along Nam Ou|Le long de la Nam Ou|Por el Nam Ou|Langs Nam Ou
+American|Américains|Estadounidenses|Amerikanerne
+Armoured|Colonne blindée|Columna blindada|Panserkolonne
+Back Trị|Retour à Quảng Trị|De vuelta a Quảng Trị|Tilbage til Quảng Trị
+Boats|Bateaux|Barcos|Både
+Branch|Embranchement|Ramal|Gren
+Carrier|Avions embarqués|Aviones embarcados|Hangarskibsfly
+Chinese army|Armée chinoise|Ejército chino|Kinesisk hær
+Evacuation of Lai|Évacuation de Lai Châu|Evacuación de Lai Châu|Evakuering af Lai Châu
+North-west – Saigon|Nord-ouest – Saïgon|Noroeste – Saigón|Nordvest – Saigon
+Garrison of Cao|Garnison de Cao Bằng|Guarnición de Cao Bằng|Garnisonen fra Cao Bằng
+Hills|Collines|Colinas|Høje
+Into Mekong|Delta du Mékong|Delta del Mekong|Mekongdeltaet
+Into Thai|Pays thaï|País thai|Thailandet
+Mobile Group|Groupe mobile|Grupo Móvil|Groupe Mobile
+North Vietnamese|Nord-Vietnamiens|Norvietnamitas|Nordvietnamesere
+Secret B-52 raids|Raids secrets de B-52|Ataques secretos de B-52|Hemmelige B-52-angreb
+South Vietnamese|Sud-Vietnamiens|Survietnamitas|Sydvietnamesere
+South Vietnam’s fleet|Flotte du Sud-Vietnam|Flota de Vietnam del Sur|Sydvietnams flåde
+Supplies|Ravitaillement|Suministros|Forsyninger
+To Plain of|Plaine des Jarres|Llanura de las Jarras|Krukkesletten
+Viet Minh|Viêt Minh|Viet Minh|Viet Minh

@@ -1,0 +1,128 @@
+# French, Spanish and Danish for public/campaigns/orders.json: English|French|Spanish|Danish.
+590–614 Columbanus and Gall|590–614 Colomban et Gall|590–614 Columbano y Galo|590–614 Columban og Gallus
+Columbanus to Luxeuil|Colomban vers Luxeuil|Columbano a Luxeuil|Columban til Luxeuil
+Driven out, to Lake Constance and Bobbio|Chassé, vers le lac de Constance et Bobbio|Expulsado, al lago de Constanza y Bobbio|Fordrevet, til Bodensøen og Bobbio
+Gall stays in the forest|Gall reste dans la forêt|Galo se queda en el bosque|Gallus bliver i skoven
+Monks and hermits|Moines et ermites|Monjes y ermitaños|Munke og eremitter
+Cistercians and Trappists|Cisterciens et trappistes|Cistercienses y trapenses|Cisterciensere og trappister
+Friars|Frères mendiants|Frailes|Tiggermunke
+Nuns and sisters|Moniales et sœurs|Monjas y hermanas|Nonner og søstre
+Orders of knights|Ordres de chevalerie|Órdenes de caballería|Ridderordener
+Journeys and foundations|Voyages et fondations|Viajes y fundaciones|Rejser og grundlæggelser
+c. 500–529 Benedict to Monte Cassino|v. 500–529 Benoît au Mont-Cassin|c. 500–529 Benito a Montecasino|ca. 500–529 Benedikt til Monte Cassino
+From Rome to a cave at Subiaco|De Rome à une grotte à Subiaco|De Roma a una cueva en Subiaco|Fra Rom til en hule i Subiaco
+With his monks to Monte Cassino|Avec ses moines au Mont-Cassin|Con sus monjes a Montecasino|Med sine munke til Monte Cassino
+1051 From Athos to Kyiv|1051 De l’Athos à Kyiv|1051 Del Athos a Kiev|1051 Fra Athos til Kyiv
+Anthony brings the monastic life to Kyiv|Antoine apporte la vie monastique à Kyiv|Antonio lleva la vida monástica a Kiev|Antonij bringer klosterlivet til Kyiv
+1098–1115 Cîteaux and its first daughters|1098–1115 Cîteaux et ses premières filles|1098–1115 Císter y sus primeras filiales|1098–1115 Cîteaux og dets første datterklostre
+Robert leaves Molesme for Cîteaux|Robert quitte Molesme pour Cîteaux|Roberto deja Molesme por Císter|Robert forlader Molesme for Cîteaux
+Bernard to Clairvaux|Bernard vers Clairvaux|Bernardo a Claraval|Bernhard til Clairvaux
+1132–53 Clairvaux sends out monks|1132–53 Clairvaux envoie des moines|1132–53 Claraval envía monjes|1132–53 Clairvaux sender munke ud
+To Rievaulx in Yorkshire|À Rievaulx dans le Yorkshire|A Rievaulx en Yorkshire|Til Rievaulx i Yorkshire
+To Mellifont in Ireland|À Mellifont en Irlande|A Mellifont en Irlanda|Til Mellifont i Irland
+To Esrum in Denmark|À Esrum au Danemark|A Esrum en Dinamarca|Til Esrum i Danmark
+To Alcobaça in Portugal|À Alcobaça au Portugal|A Alcobaça en Portugal|Til Alcobaça i Portugal
+1190–1809 Seats of the Teutonic Order|1190–1809 Sièges de l’ordre Teutonique|1190–1809 Sedes de la Orden Teutónica|1190–1809 Den Tyske Ordens hovedsæder
+From Acre to Venice|D’Acre à Venise|De Acre a Venecia|Fra Akko til Venedig
+From Venice to Marienburg|De Venise à Marienbourg|De Venecia a Marienburg|Fra Venedig til Marienburg
+The seat moves to Königsberg|Le siège passe à Königsberg|La sede pasa a Königsberg|Hovedsædet flytter til Königsberg
+The order goes on at Mergentheim|L’ordre continue à Mergentheim|La orden continúa en Mergentheim|Ordenen fortsætter i Mergentheim
+From Mergentheim to Vienna|De Mergentheim à Vienne|De Mergentheim a Viena|Fra Mergentheim til Wien
+1209–24 The first friars|1209–24 Les premiers frères|1209–24 Los primeros frailes|1209–24 De første tiggermunke
+Francis and his brothers go to the pope|François et ses frères chez le pape|Francisco y sus hermanos van al papa|Frans og hans brødre drager til paven
+Francis sails to Egypt|François fait voile vers l’Égypte|Francisco navega a Egipto|Frans sejler til Egypten
+Dominic sends friars to Paris|Dominique envoie des frères à Paris|Domingo envía frailes a París|Dominikus sender brødre til Paris
+Friars go to Spain|Des frères vont en Espagne|Frailes van a España|Brødre drager til Spanien
+Friars reach Bologna|Des frères atteignent Bologne|Frailes llegan a Bolonia|Brødre når Bologna
+Franciscans come to England|Les franciscains arrivent en Angleterre|Los franciscanos llegan a Inglaterra|Franciskanerne kommer til England
+1238–91 Carmelites leave the Holy Land|1238–91 Les Carmes quittent la Terre sainte|1238–91 Los carmelitas dejan Tierra Santa|1238–91 Karmeliterne forlader Det Hellige Land
+Hermits sail to Cyprus|Des ermites font voile vers Chypre|Ermitaños navegan a Chipre|Eremitter sejler til Cypern
+To Messina and Marseille|Vers Messine et Marseille|A Mesina y Marsella|Til Messina og Marseille
+To Aylesford in England|À Aylesford en Angleterre|A Aylesford en Inglaterra|Til Aylesford i England
+1291–1834 Seats of the Hospitallers|1291–1834 Sièges des Hospitaliers|1291–1834 Sedes de los hospitalarios|1291–1834 Johanniternes hovedsæder
+From Acre to Cyprus|D’Acre à Chypre|De Acre a Chipre|Fra Akko til Cypern
+From Cyprus to Rhodes|De Chypre à Rhodes|De Chipre a Rodas|Fra Cypern til Rhodos
+From Rhodes to Malta|De Rhodes à Malte|De Rodas a Malta|Fra Rhodos til Malta
+After Malta to Rome|Après Malte, à Rome|Tras Malta, a Roma|Efter Malta til Rom
+1349–74 Birgitta in Rome|1349–74 Brigitte à Rome|1349–74 Brígida en Roma|1349–74 Birgitta i Rom
+Birgitta leaves for Rome|Brigitte part pour Rome|Brígida parte a Roma|Birgitta rejser til Rom
+Pilgrimage to Jerusalem|Pèlerinage à Jérusalem|Peregrinación a Jerusalén|Pilgrimsrejse til Jerusalem
+Her daughter brings her body home|Sa fille ramène son corps|Su hija lleva su cuerpo a casa|Hendes datter bringer hendes lig hjem
+From Jaffa to Jerusalem|De Jaffa à Jérusalem|De Jaffa a Jerusalén|Fra Jaffa til Jerusalem
+1524 Twelve Franciscans to Mexico|1524 Douze franciscains au Mexique|1524 Doce franciscanos a México|1524 Tolv franciskanere til Mexico
+From Spain to New Spain|D’Espagne en Nouvelle-Espagne|De España a Nueva España|Fra Spanien til Ny Spanien
+Barefoot to the capital|Pieds nus jusqu’à la capitale|Descalzos hasta la capital|Barfodet til hovedstaden
+1541–52 Francis Xavier|1541–52 François Xavier|1541–52 Francisco Javier|1541–52 Frans Xavier
+From Lisbon to Goa|De Lisbonne à Goa|De Lisboa a Goa|Fra Lissabon til Goa
+To Malacca and the Moluccas|Vers Malacca et les Moluques|A Malaca y las Molucas|Til Malacca og Molukkerne
+To Japan|Vers le Japon|A Japón|Til Japan
+On foot to Kyoto|À pied vers Kyoto|A pie a Kioto|Til fods til Kyoto
+Towards China, where he dies offshore|Vers la Chine, où il meurt au large|Hacia China, donde muere frente a la costa|Mod Kina, hvor han dør ud for kysten
+1562–82 Teresa’s foundations|1562–82 Fondations de Thérèse|1562–82 Fundaciones de Teresa|1562–82 Teresas klostergrundlæggelser
+Salamanca and Alba|Salamanque et Alba|Salamanca y Alba|Salamanca og Alba
+To Beas and Seville|Vers Beas et Séville|A Beas y Sevilla|Til Beas og Sevilla
+1582–1601 Matteo Ricci to Beijing|1582–1601 Matteo Ricci à Pékin|1582–1601 Matteo Ricci a Pekín|1582–1601 Matteo Ricci til Beijing
+From Macau to Zhaoqing|De Macao à Zhaoqing|De Macao a Zhaoqing|Fra Macao til Zhaoqing
+To Shaozhou and Nanchang|Vers Shaozhou et Nanchang|A Shaozhou y Nanchang|Til Shaozhou og Nanchang
+To Nanjing and Beijing|Vers Nankin et Pékin|A Nankín y Pekín|Til Nanjing og Beijing
+1639 Ursulines to Quebec|1639 Les ursulines à Québec|1639 Ursulinas a Quebec|1639 Ursulinerne til Quebec
+Marie de l’Incarnation crosses the Atlantic|Marie de l’Incarnation traverse l’Atlantique|Marie de l’Incarnation cruza el Atlántico|Marie de l’Incarnation krydser Atlanten
+1769–82 Serra’s missions in California|1769–82 Missions de Serra en Californie|1769–82 Misiones de Serra en California|1769–82 Serras missioner i Californien
+From Loreto to San Diego|De Loreto à San Diego|De Loreto a San Diego|Fra Loreto til San Diego
+By ship to Monterey|En bateau vers Monterey|En barco a Monterey|Med skib til Monterey
+1791–1815 Flight of the Trappists|1791–1815 Fuite des trappistes|1791–1815 Huida de los trapenses|1791–1815 Trappisternes flugt
+From La Trappe to La Valsainte|De La Trappe à La Valsainte|De La Trapa a La Valsainte|Fra La Trappe til La Valsainte
+Before Napoleon’s troops to Russia|En Russie, devant les troupes de Napoléon|A Rusia, huyendo de las tropas de Napoleón|Til Rusland foran Napoleons tropper
+Back through Danzig to Westphalia|Retour par Dantzig en Westphalie|De vuelta por Dánzig a Westfalia|Tilbage over Danzig til Westfalen
+Return to La Trappe|Retour à La Trappe|Regreso a La Trapa|Tilbage til La Trappe
+1846–48 Monks to the United States|1846–48 Des moines aux États-Unis|1846–48 Monjes a Estados Unidos|1846–48 Munke til USA
+Wimmer sails from Rotterdam|Wimmer part de Rotterdam|Wimmer zarpa de Róterdam|Wimmer sejler fra Rotterdam
+To Latrobe in Pennsylvania|À Latrobe en Pennsylvanie|A Latrobe en Pensilvania|Til Latrobe i Pennsylvania
+Trappists of Melleray cross to New Orleans|Les trappistes de Melleray vers La Nouvelle-Orléans|Trapenses de Melleray a Nueva Orleans|Trappister fra Melleray til New Orleans
+Up the Mississippi to Kentucky|En remontant le Mississippi vers le Kentucky|Misisipi arriba a Kentucky|Op ad Mississippi til Kentucky
+1878–79 White Fathers to the Great Lakes|1878–79 Les Pères blancs vers les Grands Lacs|1878–79 Padres Blancos a los Grandes Lagos|1878–79 De Hvide Fædre til De Store Søer
+From Bagamoyo to Lake Victoria|De Bagamoyo au lac Victoria|De Bagamoyo al lago Victoria|Fra Bagamoyo til Victoriasøen
+Driven out|Chassés|Expulsados|Fordrevet
+Gall|Gall|Galo|Gallus
+Robert|Robert|Roberto|Robert
+After Malta|Après Malte|Tras Malta|Efter Malta
+Anthony|Antoine|Antonio|Antonius
+Back to Westphalia|Retour en Westphalie|De vuelta a Westfalia|Tilbage til Westfalen
+Flight to Russia|Fuite en Russie|Huida a Rusia|Flugt til Rusland
+Birgitta|Brigitte|Brígida|Birgitta
+To Monterey|Vers Monterey|A Monterrey|Til Monterey
+Dominic|Dominique|Domingo|Dominicus
+Francis|François|Francisco|Frans
+Friars to Spain|Frères vers l’Espagne|Frailes a España|Brødre til Spanien
+Acre – Cyprus|Acre – Chypre|Acre – Chipre|Akko – Cypern
+Acre – Venice|Acre – Venise|Acre – Venecia|Akko – Venedig
+Bagamoyo – Lake Victoria|Bagamoyo – lac Victoria|Bagamoyo – lago Victoria|Bagamoyo – Victoriasøen
+Cyprus – Rhodes|Chypre – Rhodes|Chipre – Rodas|Cypern – Rhodos
+Jaffa – Jerusalem|Jaffa – Jérusalem|Jaffa – Jerusalén|Jaffa – Jerusalem
+To La Valsainte|Vers La Valsainte|A La Valsainte|Til La Valsainte
+Lisbon – Goa|Lisbonne – Goa|Lisboa – Goa|Lissabon – Goa
+Macau – Zhaoqing|Macao – Zhaoqing|Macao – Zhaoqing|Macao – Zhaoqing
+Mergentheim – Vienna|Mergentheim – Vienne|Mergentheim – Viena|Mergentheim – Wien
+Rhodes – Malta|Rhodes – Malte|Rodas – Malta|Rhodos – Malta
+To Subiaco|Vers Subiaco|A Subiaco|Til Subiaco
+Spain – New Spain|Espagne – Nouvelle-Espagne|España – Nueva España|Spanien – Ny Spanien
+Venice – Marienburg|Venise – Marienbourg|Venecia – Marienburg|Venedig – Marienburg
+Birgitta’s last journey|Dernier voyage de Brigitte|Último viaje de Brígida|Birgittas sidste rejse
+Hermits|Ermites|Ermitaños|Eneboere
+To Kyoto|Vers Kyoto|A Kioto|Til Kyoto
+To La Trappe|Vers La Trappe|A La Trapa|Til La Trappe
+To Mergentheim|Vers Mergentheim|A Mergentheim|Til Mergentheim
+To Alcobaça|Vers Alcobaça|A Alcobaça|Til Alcobaça
+To Aylesford|Vers Aylesford|A Aylesford|Til Aylesford
+To Beas|Vers Beas|A Beas|Til Beas
+To Esrum|Vers Esrum|A Esrum|Til Esrum
+To Latrobe|Vers Latrobe|A Latrobe|Til Latrobe
+To Malacca|Vers Malacca|A Malaca|Til Malacca
+To Mellifont|Vers Mellifont|A Mellifont|Til Mellifont
+To Messina|Vers Messine|A Mesina|Til Messina
+To Nanjing|Vers Nankin|A Nankín|Til Nanjing
+To Rievaulx|Vers Rievaulx|A Rievaulx|Til Rievaulx
+To Shaozhou|Vers Shaozhou|A Shaozhou|Til Shaozhou
+Trappists of Melleray|Trappistes de Melleray|Trapenses de Melleray|Trappister fra Melleray
+To Kentucky|Vers le Kentucky|A Kentucky|Til Kentucky
+To Monte Cassino|Vers le Mont-Cassin|A Montecasino|Til Monte Cassino

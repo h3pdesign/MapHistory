@@ -1,0 +1,104 @@
+# French, Spanish and Danish for public/campaigns/gallia.json: English|French|Spanish|Danish.
+1830 Algeria|1830 Algérie|1830 Argelia|1830 Algeriet
+Fleet to Algiers|Flotte vers Alger|Flota a Argel|Flåde til Algier
+Algiers|Alger|Argel|Algier
+1862 Mexico|1862 Mexique|1862 México|1862 Mexico
+Lorencez to Puebla|Lorencez vers Puebla|Lorencez a Puebla|Lorencez til Puebla
+Forey to Mexico City|Forey vers Mexico|Forey a Ciudad de México|Forey til Mexico City
+Juárez to the north|Juárez vers le nord|Juárez al norte|Juárez mod nord
+1898 Marchand to Fashoda|1898 Marchand vers Fachoda|1898 Marchand a Fashoda|1898 Marchand til Fashoda
+Captain Marchand across Africa|Le capitaine Marchand à travers l’Afrique|El capitán Marchand a través de África|Kaptajn Marchand tværs gennem Afrika
+Kitchener up the Nile|Kitchener remonte le Nil|Kitchener Nilo arriba|Kitchener op ad Nilen
+1940 Leclerc and the Free French|1940 Leclerc et la France libre|1940 Leclerc y la Francia Libre|1940 Leclerc og De Frie Franske
+Cameroon, Chad and Kufra|Cameroun, Tchad et Koufra|Camerún, Chad y Kufra|Cameroun, Tchad og Kufra
+Through the Fezzan to Tunisia|Par le Fezzan vers la Tunisie|Por el Fezán a Túnez|Gennem Fezzan til Tunesien
+From Normandy to Paris and Strasbourg|De Normandie à Paris et Strasbourg|De Normandía a París y Estrasburgo|Fra Normandiet til Paris og Strasbourg
+De Lattre from Provence to Alsace|De Lattre de la Provence à l’Alsace|De Lattre de Provenza a Alsacia|De Lattre fra Provence til Alsace
+Toulouse and Aragon|Toulouse et Aragon|Toulouse y Aragón|Toulouse og Aragonien
+1209 Albigensian Crusade|1209 Croisade des albigeois|1209 Cruzada albigense|1209 Albigenserkorstoget
+To Béziers and Carcassonne|Vers Béziers et Carcassonne|A Béziers y Carcasona|Til Béziers og Carcassonne
+Simon de Montfort|Simon de Montfort|Simón de Montfort|Simon de Montfort
+To Muret|Vers Muret|A Muret|Til Muret
+Peter II of Aragon|Pierre II d’Aragon|Pedro II de Aragón|Peter II af Aragonien
+Louis VIII|Louis VIII|Luis VIII|Ludvig VIII
+1248 Crusade to Egypt|1248 Croisade en Égypte|1248 Cruzada a Egipto|1248 Korstog til Egypten
+Louis IX to Egypt|Louis IX vers l’Égypte|Luis IX a Egipto|Ludvig IX til Egypten
+To Acre and home|Vers Acre et retour|A Acre y a casa|Til Akko og hjem
+1270 Crusade to Tunis|1270 Croisade de Tunis|1270 Cruzada a Túnez|1270 Korstog til Tunis
+Louis IX|Louis IX|Luis IX|Ludvig IX
+The army returns by Sicily|L’armée revient par la Sicile|El ejército vuelve por Sicilia|Hæren vender hjem over Sicilien
+England and allies|Angleterre et alliés|Inglaterra y aliados|England og allierede
+Emperor, Germans and Austrians|Empereur, Allemands et Autrichiens|Emperador, alemanes y austriacos|Kejseren, tyskere og østrigere
+Crusaders of Simon de Montfort|Croisés de Simon de Montfort|Cruzados de Simón de Montfort|Simon de Montforts korsfarere
+Huguenots|Huguenots|Hugonotes|Huguenotter
+Catholic League and Spain|Ligue catholique et Espagne|Liga Católica y España|Den katolske liga og Spanien
+Algerians, Mexicans and other opponents|Algériens, Mexicains et autres adversaires|Argelinos, mexicanos y otros adversarios|Algeriere, mexicanere og andre modstandere
+Journeys and campaigns|Voyages et campagnes|Viajes y campañas|Rejser og felttog
+752 Pepin the Short|752 Pépin le Bref|752 Pipino el Breve|752 Pipin den Lille
+Septimania|Septimanie|Septimania|Septimanien
+To Pavia against the Lombards|À Pavie contre les Lombards|A Pavía contra los lombardos|Til Pavia mod langobarderne
+Conquest of Aquitaine|Conquête de l’Aquitaine|Conquista de Aquitania|Erobring af Aquitanien
+1204 Normandy and Anjou|1204 Normandie et Anjou|1204 Normandía y Anjou|1204 Normandiet og Anjou
+Bretons to Caen|Bretons vers Caen|Bretones a Caen|Bretonerne til Caen
+To the Loire and Poitou|Vers la Loire et le Poitou|Al Loira y Poitou|Til Loire og Poitou
+John leaves Normandy|Jean quitte la Normandie|Juan deja Normandía|Johan forlader Normandiet
+Emperor Otto IV|Empereur Otton IV|Emperador Otón IV|Kejser Otto IV
+John of England|Jean d’Angleterre|Juan de Inglaterra|Johan af England
+Prince Louis|Prince Louis|Príncipe Luis|Prins Ludvig
+1476 Charles the Bold|1476 Charles le Téméraire|1476 Carlos el Temerario|1476 Karl den Dristige
+To Grandson and Murten|Vers Grandson et Morat|A Grandson y Murten|Til Grandson og Murten
+To Nancy|Vers Nancy|A Nancy|Til Nancy
+Louis XI takes the duchy and Artois|Louis XI prend le duché et l’Artois|Luis XI toma el ducado y Artois|Ludvig XI tager hertugdømmet og Artois
+1552 Metz and Calais|1552 Metz et Calais|1552 Metz y Calais|1552 Metz og Calais
+Henry II to the Rhine|Henri II vers le Rhin|Enrique II al Rin|Henrik II til Rhinen
+Charles V besieges Metz|Charles Quint assiège Metz|Carlos V asedia Metz|Karl V belejrer Metz
+Guise takes Calais|Guise prend Calais|Guisa toma Calais|Guise indtager Calais
+1569 Coligny’s march|1569 Marche de Coligny|1569 Marcha de Coligny|1569 Colignys march
+Duke of Anjou|Duc d’Anjou|Duque de Anjou|Hertugen af Anjou
+Admiral Coligny through the south|L’amiral Coligny à travers le sud|El almirante Coligny por el sur|Admiral Coligny gennem syd
+1589 Henry IV|1589 Henri IV|1589 Enrique IV|1589 Henrik IV
+To Arques|Vers Arques|A Arques|Til Arques
+Paris, the Loire and Ivry|Paris, la Loire et Ivry|París, el Loira e Ivry|Paris, Loire og Ivry
+Siege of Paris|Siège de Paris|Asedio de París|Belejring af Paris
+Duke of Mayenne|Duc de Mayenne|Duque de Mayenne|Hertugen af Mayenne
+Parma relieves Paris|Parme secourt Paris|Parma socorre París|Parma undsætter Paris
+Coronation and entry into Paris|Sacre et entrée dans Paris|Coronación y entrada en París|Kroning og indtog i Paris
+Maurice de Saxe|Maurice de Saxe|Mauricio de Sajonia|Moritz af Sachsen
+Brabant and the Meuse|Brabant et Meuse|Brabante y el Mosa|Brabant og Maas
+1840 Napoleon’s return from St Helena|1840 Retour de Napoléon de Sainte-Hélène|1840 Regreso de Napoleón de Santa Elena|1840 Napoleons hjemkomst fra Sankt Helena
+Belle Poule sails out|La Belle Poule appareille|La Belle Poule zarpa|Belle Poule sejler ud
+Belle Poule sails home|La Belle Poule rentre|La Belle Poule vuelve a casa|Belle Poule sejler hjem
+1859 Italy|1859 Italie|1859 Italia|1859 Italien
+Guard and Napoleon III to Genoa|Garde et Napoléon III vers Gênes|Guardia y Napoleón III a Génova|Garden og Napoleon III til Genova
+Across the Mont Cenis|Par le Mont-Cenis|Por el Mont Cenis|Over Mont Cenis
+Magenta and Solferino|Magenta et Solférino|Magenta y Solferino|Magenta og Solferino
+Austrians to the Quadrilateral|Autrichiens vers le Quadrilatère|Austriacos al Cuadrilátero|Østrigerne til fæstningsfirkanten
+1870 War with Germany|1870 Guerre contre l’Allemagne|1870 Guerra con Alemania|1870 Krig mod Tyskland
+First and Second Armies|Première et Deuxième armées|Primer y Segundo Ejércitos|Første og Anden Armé
+Third Army to Sedan and Paris|Troisième armée vers Sedan et Paris|Tercer Ejército a Sedán y París|Tredje Armé til Sedan og Paris
+MacMahon to Sedan|Mac-Mahon vers Sedan|MacMahon a Sedán|MacMahon til Sedan
+Bazaine shut in Metz|Bazaine enfermé dans Metz|Bazaine encerrado en Metz|Bazaine indesluttet i Metz
+Gambetta’s balloon|Ballon de Gambetta|Globo de Gambetta|Gambettas ballon
+Armies of the Loire|Armées de la Loire|Ejércitos del Loira|Loirearméerne
+Frederick Charles to Le Mans|Frédéric-Charles vers Le Mans|Federico Carlos a Le Mans|Friedrich Karl til Le Mans
+Bourbaki to Switzerland|Bourbaki vers la Suisse|Bourbaki a Suiza|Bourbaki til Schweiz
+Captain Marchand|Capitaine Marchand|Capitán Marchand|Kaptajn Marchand
+Normandy – Paris|Normandie – Paris|Normandía – París|Normandiet – Paris
+Fezzan to Tunisia|Du Fezzan en Tunisie|De Fezán a Túnez|Fezzan til Tunesien
+Peter II|Pierre II|Pedro II|Peter II
+Return by Sicily|Retour par la Sicile|Regreso por Sicilia|Hjem over Sicilien
+To Acre|Vers Acre|A Acre|Til Akko
+To Béziers|Vers Béziers|A Béziers|Til Béziers
+Mont Cenis|Mont-Cenis|Mont Cenis|Mont Cenis
+Admiral Coligny|Amiral de Coligny|Almirante Coligny|Admiral Coligny
+Loire armies|Armées de la Loire|Ejércitos del Loira|Loirehærene
+Coronation journey|Voyage du sacre|Viaje de la coronación|Kroningsrejsen
+Two Prussian armies|Deux armées prussiennes|Dos ejércitos prusianos|To preussiske hære
+Frederick Charles|Frédéric-Charles|Federico Carlos|Frederik Karl
+Napoleon III|Napoléon III|Napoleón III|Napoleon III
+Henry II|Henri II|Enrique II|Henrik II
+Louis XI|Louis XI|Luis XI|Ludvig XI
+To Ivry|Vers Ivry|A Ivry|Til Ivry
+To Grandson|Vers Grandson|A Grandson|Til Grandson
+March on Pavia|Marche sur Pavie|Marcha sobre Pavía|March mod Pavia
+Loire and Poitou|Loire et Poitou|Loira y Poitou|Loire og Poitou

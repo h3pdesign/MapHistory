@@ -1,0 +1,87 @@
+# French, Spanish and Danish for public/campaigns/venice.json: English|French|Spanish|Danish.
+Venetian crusade to Tyre|Croisade vénitienne vers Tyr|Cruzada veneciana a Tiro|Venetiansk korstog til Tyros
+League against Smyrna|Ligue contre Smyrne|Liga contra Esmirna|Forbund mod Smyrna
+Trade routes and wars|Routes commerciales et guerres|Rutas comerciales y guerras|Handelsruter og krige
+1538–1571 War at sea|1538–1571 Guerre sur mer|1538–1571 Guerra en el mar|1538–1571 Krig til søs
+Barbarossa to Preveza|Barberousse vers Préveza|Barbarroja a Préveza|Barbarossa til Preveza
+Armada to Malta|Armada vers Malte|Armada a Malta|Armada til Malta
+To Cyprus|Vers Chypre|A Chipre|Til Cypern
+Don John of Austria|Don Juan d’Autriche|Don Juan de Austria|Don Juan af Østrig
+Ali Pasha|Ali Pacha|Alí Pachá|Ali Pasha
+1317–1533 Galleys to Flanders|1317–1533 Galères vers la Flandre|1317–1533 Galeras a Flandes|1317–1533 Galejer til Flandern
+Galleys to Bruges and London|Galères vers Bruges et Londres|Galeras a Brujas y Londres|Galejer til Brugge og London
+Southampton to London|De Southampton à Londres|De Southampton a Londres|Southampton til London
+1320–1500 Galleys to Alexandria|1320–1500 Galères vers Alexandrie|1320–1500 Galeras a Alejandría|1320–1500 Galejer til Alexandria
+Galleys to Alexandria|Galères vers Alexandrie|Galeras a Alejandría|Galejer til Alexandria
+late August – November, 14th and 15th centuries|fin août – novembre, XIVe et XVe siècles|finales de agosto – noviembre, siglos XIV y XV|sent i august – november, 14. og 15. årh.
+State galleys and pilgrims|Galères d’État et pèlerins|Galeras del Estado y peregrinos|Statens galejer og pilgrimme
+Venetian fleets and armies|Flottes et armées vénitiennes|Flotas y ejércitos venecianos|Venetianske flåder og hære
+1000 Doge Orseolo in Dalmatia|1000 Le doge Orseolo en Dalmatie|1000 El dogo Orseolo en Dalmacia|1000 Doge Orseolo i Dalmatien
+Pietro II Orseolo to Dalmatia|Pietro II Orseolo vers la Dalmatie|Pietro II Orseolo a Dalmacia|Pietro II Orseolo til Dalmatien
+1122–24 Crusade to Tyre|1122–24 Croisade vers Tyr|1122–24 Cruzada a Tiro|1122–24 Korstog til Tyros
+1171–72 War with Byzantium|1171–72 Guerre contre Byzance|1171–72 Guerra contra Bizancio|1171–72 Krig mod Byzans
+Vitale Michiel to Chios|Vitale Michiel vers Chios|Vitale Michiel a Quíos|Vitale Michiel til Chios
+1320–1452 Galleys to the Black Sea|1320–1452 Galères vers la mer Noire|1320–1452 Galeras al mar Negro|1320–1452 Galejer til Sortehavet
+Galleys of Romania to Tana|Galères de Romanie vers Tana|Galeras de Romania a Tana|Romaniagalejerne til Tana
+from late June, 14th and 15th centuries|dès fin juin, XIVe et XVe siècles|desde finales de junio, siglos XIV y XV|fra slutningen af juni, 14. og 15. årh.
+Constantinople to Trebizond|De Constantinople à Trébizonde|De Constantinopla a Trebisonda|Konstantinopel til Trapezunt
+14th and 15th centuries|XIVe et XVe siècles|siglos XIV y XV|14. og 15. årh.
+1320–1500 Galleys to Beirut|1320–1500 Galères vers Beyrouth|1320–1500 Galeras a Beirut|1320–1500 Galejer til Beirut
+Galleys to Beirut|Galères vers Beyrouth|Galeras a Beirut|Galejer til Beirut
+Spices from Damascus|Épices de Damas|Especias de Damasco|Krydderier fra Damaskus
+1343–44 League against Smyrna|1343–44 Ligue contre Smyrne|1343–44 Liga contra Esmirna|1343–44 Ligaen mod Smyrna
+1378–81 War of Chioggia|1378–81 Guerre de Chioggia|1378–81 Guerra de Chioggia|1378–81 Chioggiakrigen
+Genoese fleet to Pola and Chioggia|Flotte génoise vers Pola et Chioggia|Flota genovesa a Pola y Chioggia|Genovesisk flåde til Pola og Chioggia
+Carlo Zeno raids Genoese shores and returns|Carlo Zeno ravage les côtes génoises et revient|Carlo Zeno asalta costas genovesas y regresa|Carlo Zeno hærger genovesiske kyster og vender hjem
+Vettor Pisani blocks Chioggia|Vettor Pisani bloque Chioggia|Vettor Pisani bloquea Chioggia|Vettor Pisani spærrer Chioggia
+1400–1500 Galleys to the west|1400–1500 Galères vers l’ouest|1400–1500 Galeras al oeste|1400–1500 Galejer mod vest
+Galleys to Aigues-Mortes|Galères vers Aigues-Mortes|Galeras a Aigues-Mortes|Galejer til Aigues-Mortes
+back in December, 15th century|retour en décembre, XVe siècle|regreso en diciembre, siglo XV|tilbage i december, 15. årh.
+Galleys of Barbary|Galères de Barbarie|Galeras de Berbería|Barbariets galejer
+March or April – November, 15th century|mars ou avril – novembre, XVe siècle|marzo o abril – noviembre, siglo XV|marts eller april – november, 15. årh.
+1400–1530 Pilgrims to Jaffa|1400–1530 Pèlerins vers Jaffa|1400–1530 Peregrinos a Jaffa|1400–1530 Pilgrimme til Jaffa
+Pilgrim galleys to Jaffa|Galères de pèlerins vers Jaffa|Galeras de peregrinos a Jaffa|Pilgrimsgalejer til Jaffa
+June – July, as Pietro Casola in 1494|juin – juillet, comme Pietro Casola en 1494|junio – julio, como Pietro Casola en 1494|juni – juli, som Pietro Casola i 1494
+1404–20 Conquest of the mainland|1404–20 Conquête de la terre ferme|1404–20 Conquista de la tierra firme|1404–20 Erobring af fastlandet
+Venetian army to Vicenza and Verona|Armée vénitienne vers Vicence et Vérone|Ejército veneciano a Vicenza y Verona|Venetiansk hær til Vicenza og Verona
+Venetian army before Padua|Armée vénitienne devant Padoue|Ejército veneciano ante Padua|Venetiansk hær foran Padova
+Venetian army into Friuli|Armée vénitienne au Frioul|Ejército veneciano al Friuli|Venetiansk hær ind i Friuli
+1426–31 Carmagnola against Milan|1426–31 Carmagnola contre Milan|1426–31 Carmagnola contra Milán|1426–31 Carmagnola mod Milano
+Carmagnola to Brescia and Maclodio|Carmagnola vers Brescia et Maclodio|Carmagnola a Brescia y Maclodio|Carmagnola til Brescia og Maclodio
+Carmagnola towards Cremona|Carmagnola vers Crémone|Carmagnola hacia Cremona|Carmagnola mod Cremona
+1439 Galleys over the mountains|1439 Galères par-dessus les montagnes|1439 Galeras por las montañas|1439 Galejer over bjergene
+By sea to the Adige|Par mer vers l’Adige|Por mar al Adigio|Ad søvejen til Adige
+Up the Adige and over the pass|Par l’Adige et le col|Adigio arriba y por el paso|Op ad Adige og over passet
+1645–69 War for Crete|1645–69 Guerre de Candie|1645–69 Guerra de Creta|1645–69 Krigen om Kreta
+Ottoman fleet to Canea|Flotte ottomane vers La Canée|Flota otomana a La Canea|Osmannisk flåde til Canea
+Along the coast to Candia|Le long de la côte vers Candie|Por la costa a Candía|Langs kysten til Candia
+Venetian fleet to the Dardanelles|Flotte vénitienne vers les Dardanelles|Flota veneciana a los Dardanelos|Venetiansk flåde til Dardanellerne
+1684–88 Morosini in the Morea|1684–88 Morosini en Morée|1684–88 Morosini en Morea|1684–88 Morosini i Morea
+Morosini to Santa Maura and Coron|Morosini vers Sainte-Maure et Coron|Morosini a Santa Maura y Corón|Morosini til Santa Maura og Koron
+Morosini to Nauplia and Corinth|Morosini vers Nauplie et Corinthe|Morosini a Nauplia y Corinto|Morosini til Nauplia og Korinth
+Morosini to Athens|Morosini vers Athènes|Morosini a Atenas|Morosini til Athen
+Morosini against Negroponte|Morosini contre Négrepont|Morosini contra Negroponte|Morosini mod Negroponte
+1715–16 The Ottomans strike back|1715–16 Les Ottomans contre-attaquent|1715–16 Los otomanos contraatacan|1715–16 Osmannerne slår tilbage
+Ottoman army into the Morea|Armée ottomane en Morée|Ejército otomano a Morea|Osmannisk hær ind i Morea
+Ottoman landing on Corfu|Débarquement ottoman à Corfou|Desembarco otomano en Corfú|Osmannisk landgang på Korfu
+1784–86 Emo against Tunis|1784–86 Emo contre Tunis|1784–86 Emo contra Túnez|1784–86 Emo mod Tunis
+Angelo Emo to Tunis|Angelo Emo vers Tunis|Angelo Emo a Túnez|Angelo Emo til Tunis
+Venetian crusade|Croisade vénitienne|Cruzada veneciana|Venetiansk korstog
+Don John|Don Juan|Don Juan|Don Juan
+Flanders galleys|Galères de Flandre|Galeras de Flandes|Flandernsgalejer
+Advance on Candia|Avance sur Candie|Avance sobre Candía|Fremrykning mod Candia
+Emo to Tunis|Emo vers Tunis|Emo a Túnez|Emo til Tunis
+To the Adige|Vers l’Adige|Al Adigio|Til Adige
+Carmagnola to Maclodio|Carmagnola vers Maclodio|Carmagnola a Maclodio|Carmagnola til Maclodio
+Towards Cremona|Vers Crémone|Hacia Cremona|Mod Cremona
+Galleys to Tana|Galères vers Tana|Galeras a Tana|Galejer til Tana
+Against Negroponte|Contre Négrepont|Contra Negroponte|Mod Negroponte
+Landing on Corfu|Débarquement à Corfou|Desembarco en Corfú|Landgang på Korfu
+Orseolo to Dalmatia|Orseolo en Dalmatie|Orseolo a Dalmacia|Orseolo til Dalmatien
+Pilgrim galleys|Galères de pèlerins|Galeras de peregrinos|Pilgrimsgalejer
+Over the pass|Par le col|Por el paso|Over passet
+To Padua|Vers Padoue|A Padua|Til Padova
+Into Friuli|Au Frioul|Al Friuli|Ind i Friuli
+Venetian army|Armée vénitienne|Ejército veneciano|Venetiansk hær
+Venetian fleet|Flotte vénitienne|Flota veneciana|Venetiansk flåde
+Michiel to Chios|Michiel vers Chios|Michiel a Quíos|Michiel til Chios

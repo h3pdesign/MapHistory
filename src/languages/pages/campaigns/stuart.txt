@@ -1,0 +1,77 @@
+# French, Spanish and Danish for public/campaigns/stuart.json: English|French|Spanish|Danish.
+Charles I|Charles Ier|Carlos I|Karl I
+March on London|Marche sur Londres|Marcha sobre Londres|March mod London
+Return to Oxford|Retour à Oxford|Regreso a Oxford|Tilbage til Oxford
+Earl of Essex|Comte d’Essex|Conde de Essex|Jarlen af Essex
+Essex returns to London|Essex rentre à Londres|Essex vuelve a Londres|Essex vender tilbage til London
+Prince Rupert|Prince Rupert|Príncipe Ruperto|Prins Rupert
+Rupert returns to Chester|Rupert rentre à Chester|Ruperto vuelve a Chester|Rupert vender tilbage til Chester
+Earl of Leven|Comte de Leven|Conde de Leven|Jarlen af Leven
+The Fairfaxes|Les Fairfax|Los Fairfax|Fairfaxerne
+Manchester and Cromwell|Manchester et Cromwell|Manchester y Cromwell|Manchester og Cromwell
+Alasdair MacColla from Ireland|Alasdair MacColla depuis l’Irlande|Alasdair MacColla desde Irlanda|Alasdair MacColla fra Irland
+Marquis of Montrose|Marquis de Montrose|Marqués de Montrose|Markien af Montrose
+March to the border|Marche vers la frontière|Marcha a la frontera|March mod grænsen
+Naseby and Langport 1645|Naseby et Langport 1645|Naseby y Langport 1645|Naseby og Langport 1645
+Charles I and Rupert|Charles Ier et Rupert|Carlos I y Ruperto|Karl I og Rupert
+Flight into Wales|Fuite au pays de Galles|Huida a Gales|Flugt til Wales
+Fairfax and the New Model Army|Fairfax et la New Model Army|Fairfax y el Nuevo Ejército Modelo|Fairfax og New Model Army
+Fairfax in the west|Fairfax dans l’ouest|Fairfax en el oeste|Fairfax i vest
+Second Civil War 1648|Seconde guerre civile 1648|Segunda guerra civil 1648|Anden borgerkrig 1648
+Duke of Hamilton|Duc de Hamilton|Duque de Hamilton|Hertugen af Hamilton
+Cromwell in Wales|Cromwell au pays de Galles|Cromwell en Gales|Cromwell i Wales
+Cromwell to Preston|Cromwell vers Preston|Cromwell a Preston|Cromwell til Preston
+Cromwell to Edinburgh|Cromwell vers Édimbourg|Cromwell a Edimburgo|Cromwell til Edinburgh
+Royalists of Kent and Essex|Royalistes du Kent et de l’Essex|Realistas de Kent y Essex|Royalister fra Kent og Essex
+Conquest of Ireland 1649–52|Conquête de l’Irlande 1649–52|Conquista de Irlanda 1649–52|Erobring af Irland 1649–52
+Marquis of Ormond|Marquis d’Ormond|Marqués de Ormond|Markien af Ormond
+Cromwell in the east|Cromwell dans l’est|Cromwell en el este|Cromwell i øst
+Cromwell in Munster|Cromwell au Munster|Cromwell en Munster|Cromwell i Munster
+Ireton to Limerick|Ireton vers Limerick|Ireton a Limerick|Ireton til Limerick
+Coote to Galway|Coote vers Galway|Coote a Galway|Coote til Galway
+Dunbar and Worcester 1650–51|Dunbar et Worcester 1650–51|Dunbar y Worcester 1650–51|Dunbar og Worcester 1650–51
+Last campaign of Montrose|Dernière campagne de Montrose|Última campaña de Montrose|Montroses sidste felttog
+Cromwell to Worcester|Cromwell vers Worcester|Cromwell a Worcester|Cromwell til Worcester
+Charles II and the Scots|Charles II et les Écossais|Carlos II y los escoceses|Karl II og skotterne
+Escape of Charles II|Fuite de Charles II|Huida de Carlos II|Karl II’s flugt
+Crossing to France|Traversée vers la France|Travesía a Francia|Overfart til Frankrig
+The king and his allies|Le roi et ses alliés|El rey y sus aliados|Kongen og hans allierede
+Parliament and Commonwealth|Parlement et Commonwealth|Parlamento y Commonwealth|Parlamentet og Commonwealth
+Scottish Covenanters|Covenantaires écossais|Covenanters escoceses|Skotske covenantere
+Irish Confederates|Confédérés irlandais|Confederados irlandeses|Irske konfødererede
+Bishops’ Wars 1639–40|Guerres des évêques 1639–40|Guerras de los Obispos 1639–40|Bispekrigene 1639–40
+War in the north 1643|Guerre dans le nord 1643|Guerra en el norte 1643|Krigen i nord 1643
+Earl of Newcastle|Comte de Newcastle|Conde de Newcastle|Jarlen af Newcastle
+Newcastle in Lincolnshire|Newcastle dans le Lincolnshire|Newcastle en Lincolnshire|Newcastle i Lincolnshire
+Siege of Hull|Siège de Hull|Asedio de Hull|Belejring af Hull
+Queen Henrietta Maria|Reine Henriette-Marie|Reina Enriqueta María|Dronning Henriette Marie
+The Fairfaxes retreat|Les Fairfax se replient|Los Fairfax se retiran|Fairfaxerne trækker sig tilbage
+War in the west 1643|Guerre dans l’ouest 1643|Guerra en el oeste 1643|Krigen i vest 1643
+Prince Rupert takes Bristol|Le prince Rupert prend Bristol|El príncipe Ruperto toma Bristol|Prins Rupert indtager Bristol
+Prince Maurice|Prince Maurice|Príncipe Mauricio|Prins Moritz
+Earl of Stamford|Comte de Stamford|Conde de Stamford|Jarlen af Stamford
+Gloucester and Newbury 1643|Gloucester et Newbury 1643|Gloucester y Newbury 1643|Gloucester og Newbury 1643
+Essex relieves Gloucester|Essex délivre Gloucester|Essex socorre Gloucester|Essex undsætter Gloucester
+Essex marches home|Essex rentre|Essex marcha a casa|Essex marcherer hjem
+Lostwithiel and Newbury 1644|Lostwithiel et Newbury 1644|Lostwithiel y Newbury 1644|Lostwithiel og Newbury 1644
+The king returns|Le roi revient|El rey regresa|Kongen vender tilbage
+Manchester and Waller|Manchester et Waller|Manchester y Waller|Manchester og Waller
+End of the first war 1645–46|Fin de la première guerre 1645–46|Fin de la primera guerra 1645–46|Den første krigs slutning 1645–46
+The king flees to the Scots|Le roi s’enfuit chez les Écossais|El rey huye con los escoceses|Kongen flygter til skotterne
+Fairfax takes the west|Fairfax prend l’ouest|Fairfax toma el oeste|Fairfax tager vest
+The captive king 1647–49|Le roi captif 1647–49|El rey cautivo 1647–49|Den fangne konge 1647–49
+Charles I as a prisoner|Charles Ier prisonnier|Carlos I prisionero|Karl I som fange
+Escape to the Isle of Wight|Évasion vers l’île de Wight|Fuga a la isla de Wight|Flugt til Isle of Wight
+To the scaffold|Vers l’échafaud|Al cadalso|Til skafottet
+Confederate War in Ireland 1642–48|Guerre confédérée en Irlande 1642–48|Guerra confederada en Irlanda 1642–48|Konføderationskrigen i Irland 1642–48
+Viscount Taaffe|Vicomte Taaffe|Vizconde Taaffe|Vicomte Taaffe
+Scottish army of Monro|Armée écossaise de Monro|Ejército escocés de Monro|Monros skotske hær
+Baron Inchiquin|Baron Inchiquin|Barón Inchiquin|Baron Inchiquin
+Charles II|Charles II|Carlos II|Karl II
+Escape of Charles|Fuite de Charles|Huida de Carlos|Karls flugt
+March|Marche|Marcha|March
+Royalists of Kent|Royalistes du Kent|Realistas de Kent|Rojalister fra Kent
+Rupert|Rupert|Ruperto|Rupert
+Escape|Évasion|Fuga|Flugt
+Scottish army|Armée écossaise|Ejército escocés|Skotsk hær
+King|Le roi|El rey|Kongen

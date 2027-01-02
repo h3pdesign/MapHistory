@@ -1,0 +1,37 @@
+# French, Spanish and Danish for public/campaigns/zeppelins.json: English|French|Spanish|Danish.
+Raids and war flights|Raids et vols de guerre|Ataques y vuelos de guerra|Angreb og krigsflyvninger
+First long flights 1908–1913|Premiers longs vols 1908–1913|Primeros vuelos largos 1908–1913|De første lange flyvninger 1908–1913
+The long flight of LZ 4|Le long vol du LZ 4|El largo vuelo del LZ 4|LZ 4’s lange flyvning
+With the count to Vienna|Avec le comte vers Vienne|Con el conde a Viena|Med greven til Wien
+Raids on Britain 1915–1918|Raids sur la Grande-Bretagne 1915–1918|Ataques a Gran Bretaña 1915–1918|Angreb på Storbritannien 1915–1918
+The first raid on Britain|Le premier raid sur la Grande-Bretagne|El primer ataque a Gran Bretaña|Det første angreb på Storbritannien
+The first Zeppelin over London|Le premier zeppelin sur Londres|El primer zepelín sobre Londres|Den første zeppeliner over London
+Mathy’s night over London|La nuit de Mathy sur Londres|La noche de Mathy sobre Londres|Mathys nat over London
+To Africa 1917|Vers l’Afrique 1917|A África 1917|Til Afrika 1917
+L 59 to Africa and back|Le L 59 vers l’Afrique et retour|El L 59 a África y de vuelta|L 59 til Afrika og tilbage
+Friedrichshafen to Berlin 1919|De Friedrichshafen à Berlin 1919|De Friedrichshafen a Berlín 1919|Friedrichshafen til Berlin 1919
+The daily airship to Berlin|Le dirigeable quotidien pour Berlin|El dirigible diario a Berlín|Det daglige luftskib til Berlin
+R 34 to America 1919|Le R 34 vers l’Amérique 1919|El R 34 a América 1919|R 34 til Amerika 1919
+Across the Atlantic 1924–1937|À travers l’Atlantique 1924–1937|A través del Atlántico 1924–1937|Over Atlanten 1924–1937
+The gift that flew itself across|Le cadeau qui traversa par ses propres moyens|El regalo que cruzó volando por sí mismo|Gaven, der selv fløj over
+The first paying guests across the Atlantic|Les premiers passagers payants par l’Atlantique|Los primeros pasajeros de pago por el Atlántico|De første betalende gæster over Atlanten
+The last flight of the Hindenburg|Le dernier vol du Hindenburg|El último vuelo del Hindenburg|Hindenburgs sidste flyvning
+Voyages of the Graf Zeppelin|Voyages du Graf Zeppelin|Viajes del Graf Zeppelin|Graf Zeppelins rejser
+To the Holy Land|Vers la Terre sainte|A Tierra Santa|Til Det Hellige Land
+The great triangle to Brazil|Le grand triangle vers le Brésil|El gran triángulo a Brasil|Den store trekant til Brasilien
+To the edge of the Arctic|Au bord de l’Arctique|Al borde del Ártico|Til randen af Arktis
+Over the North Pole 1926|Au-dessus du pôle Nord 1926|Sobre el Polo Norte 1926|Over Nordpolen 1926
+To Chicago 1933|Vers Chicago 1933|A Chicago 1933|Til Chicago 1933
+To the World’s Fair in Chicago|Vers l’Exposition universelle de Chicago|A la Exposición Universal de Chicago|Til verdensudstillingen i Chicago
+The last voyage 1939|Le dernier voyage 1939|El último viaje 1939|Den sidste rejse 1939
+Listening for British radar|À l’écoute des radars britanniques|A la escucha del radar británico|På lyttetogt efter britisk radar
+L|L 59|L 59|L 59
+Listening|À l’écoute|A la escucha|Lyttetogt
+Over North Pole|Au-dessus du pôle Nord|Sobre el Polo Norte|Over Nordpolen
+Daily|Ligne quotidienne|Vuelo diario|Daglig rute
+Gift|Le cadeau|El regalo|Gaven
+Great|Grand triangle|Gran triángulo|Den store trekant
+Long|Long vol|Largo vuelo|Lang flyvning
+To Holy Land|Vers la Terre sainte|A Tierra Santa|Til Det Hellige Land
+To World’s Fair|Vers l’Exposition universelle|A la Exposición Universal|Til verdensudstillingen
+To Arctic|Vers l’Arctique|Al Ártico|Til Arktis

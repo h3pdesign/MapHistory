@@ -1,0 +1,132 @@
+# French, Spanish and Danish for public/campaigns/bolivar.json: English|French|Spanish|Danish.
+Venezuela, New Granada and Colombia|Venezuela, Nouvelle-Grenade et Colombie|Venezuela, Nueva Granada y Colombia|Venezuela, Ny Granada og Colombia
+Río de la Plata and Chile|Río de la Plata et Chili|Río de la Plata y Chile|Río de la Plata og Chile
+Spain and royalists|Espagne et royalistes|España y realistas|Spanien og royalister
+Indigenous risings|Soulèvements indigènes|Levantamientos indígenas|Oprindelige folks opstande
+Portugal and Brazil|Portugal et Brésil|Portugal y Brasil|Portugal og Brasilien
+Campaigns and journeys|Campagnes et voyages|Campañas y viajes|Felttog og rejser
+1780–81 Túpac Amaru and Túpac Katari|1780–81 Túpac Amaru et Túpac Katari|1780–81 Túpac Amaru y Túpac Katari|1780–81 Túpac Amaru og Túpac Katari
+Túpac Amaru to Lake Titicaca|Túpac Amaru vers le lac Titicaca|Túpac Amaru al lago Titicaca|Túpac Amaru til Titicacasøen
+March on Cuzco|Marche sur Cuzco|Marcha sobre Cuzco|March mod Cuzco
+Army from Lima|Armée de Lima|Ejército de Lima|Hær fra Lima
+Siege of La Paz|Siège de La Paz|Asedio de La Paz|Belejring af La Paz
+1781 March of the Comuneros|1781 Marche des Comuneros|1781 Marcha de los comuneros|1781 Comunerosmarchen
+Comuneros march on the capital|Les Comuneros marchent sur la capitale|Los comuneros marchan a la capital|Comuneros drager mod hovedstaden
+1799–1807 Bolívar’s journeys as a young man|1799–1807 Voyages du jeune Bolívar|1799–1807 Viajes del joven Bolívar|1799–1807 Bolívars rejser som ung
+First journey to Spain|Premier voyage en Espagne|Primer viaje a España|Første rejse til Spanien
+Madrid, Paris and Rome|Madrid, Paris et Rome|Madrid, París y Roma|Madrid, Paris og Rom
+Home by way of the United States|Retour par les États-Unis|Vuelta por Estados Unidos|Hjem over USA
+1806 Miranda’s expedition|1806 Expédition de Miranda|1806 Expedición de Miranda|1806 Mirandas ekspedition
+From New York to Venezuela|De New York au Venezuela|De Nueva York a Venezuela|Fra New York til Venezuela
+Landing near Coro|Débarquement près de Coro|Desembarco cerca de Coro|Landgang nær Coro
+1806–07 British invasions of the Río de la Plata|1806–07 Invasions britanniques du Río de la Plata|1806–07 Invasiones británicas del Río de la Plata|1806–07 Britiske invasioner ved Río de la Plata
+Popham and Beresford|Popham et Beresford|Popham y Beresford|Popham og Beresford
+Liniers retakes Buenos Aires|Liniers reprend Buenos Aires|Liniers recupera Buenos Aires|Liniers generobrer Buenos Aires
+1810–11 Buenos Aires in Upper Peru|1810–11 Buenos Aires au Haut-Pérou|1810–11 Buenos Aires en el Alto Perú|1810–11 Buenos Aires i Øvre Peru
+Balcarce and Castelli|Balcarce et Castelli|Balcarce y Castelli|Balcarce og Castelli
+Retreat to Tucumán|Retraite vers Tucumán|Retirada a Tucumán|Tilbagetog til Tucumán
+1810–11 Belgrano in Paraguay|1810–11 Belgrano au Paraguay|1810–11 Belgrano en Paraguay|1810–11 Belgrano i Paraguay
+Retreat over the Paraná|Retraite par le Paraná|Retirada por el Paraná|Tilbagetog over Paraná
+1811–12 Artigas and the exodus|1811–12 Artigas et l’exode|1811–12 Artigas y el éxodo|1811–12 Artigas og udvandringen
+Artigas besieges Montevideo|Artigas assiège Montevideo|Artigas sitia Montevideo|Artigas belejrer Montevideo
+Exodus of the people|Exode du peuple|Éxodo del pueblo|Folkets udvandring
+Portuguese intervention|Intervention portugaise|Intervención portuguesa|Portugisisk indgriben
+1812 Fall of the First Republic|1812 Chute de la Première République|1812 Caída de la Primera República|1812 Den Første Republiks fald
+1812–14 Belgrano in the north|1812–14 Belgrano dans le nord|1812–14 Belgrano en el norte|1812–14 Belgrano i nord
+Belgrano’s retreat|Retraite de Belgrano|Retirada de Belgrano|Belgranos tilbagetog
+1813 Bolívar’s Admirable Campaign|1813 Campagne admirable de Bolívar|1813 Campaña Admirable de Bolívar|1813 Bolívars Beundringsværdige Felttog
+Bolívar up the Magdalena|Bolívar remonte le Magdalena|Bolívar Magdalena arriba|Bolívar op ad Magdalena
+Bolívar to Caracas|Bolívar vers Caracas|Bolívar a Caracas|Bolívar til Caracas
+Mariño in the east|Mariño dans l’est|Mariño en el este|Mariño i øst
+1814 Boves and the end of the Second Republic|1814 Boves et la fin de la Seconde République|1814 Boves y el fin de la Segunda República|1814 Boves og Den Anden Republiks ende
+Bolívar and the flight from Caracas|Bolívar et la fuite de Caracas|Bolívar y la huida de Caracas|Bolívar og flugten fra Caracas
+1813–14 Nariño marches on Pasto|1813–14 Nariño marche sur Pasto|1813–14 Nariño marcha a Pasto|1813–14 Nariño drager mod Pasto
+1813–14 Spain retakes Chile|1813–14 L’Espagne reprend le Chili|1813–14 España recupera Chile|1813–14 Spanien generobrer Chile
+Pareja and Gaínza|Pareja et Gaínza|Pareja y Gaínza|Pareja og Gaínza
+Carrera and O’Higgins|Carrera et O’Higgins|Carrera y O’Higgins|Carrera og O’Higgins
+Flight over the Andes|Fuite par les Andes|Huida por los Andes|Flugt over Andes
+1814–15 Rebellion of Cuzco|1814–15 Rébellion de Cuzco|1814–15 Rebelión de Cuzco|1814–15 Oprør i Cuzco
+To Huamanga|Vers Huamanga|A Huamanga|Til Huamanga
+To La Paz|Vers La Paz|A La Paz|Til La Paz
+Pumacahua to Arequipa|Pumacahua vers Arequipa|Pumacahua a Arequipa|Pumacahua til Arequipa
+1815–16 Morillo’s reconquest|1815–16 Reconquête de Morillo|1815–16 Reconquista de Morillo|1815–16 Morillos generobring
+Morillo’s fleet from Cádiz|Flotte de Morillo depuis Cadix|Flota de Morillo desde Cádiz|Morillos flåde fra Cádiz
+To Santa Marta and Cartagena|Vers Santa Marta et Carthagène|A Santa Marta y Cartagena|Til Santa Marta og Cartagena
+Morillo to Bogotá|Morillo vers Bogotá|Morillo a Bogotá|Morillo til Bogotá
+1815 Rondeau in Upper Peru|1815 Rondeau au Haut-Pérou|1815 Rondeau en el Alto Perú|1815 Rondeau i Øvre Peru
+1815–17 Bolívar in exile and return|1815–17 Exil et retour de Bolívar|1815–17 Exilio y regreso de Bolívar|1815–17 Bolívars eksil og hjemkomst
+Into exile|En exil|Al exilio|I eksil
+Expedition from Haiti|Expédition depuis Haïti|Expedición desde Haití|Ekspedition fra Haiti
+Second expedition from Haiti|Deuxième expédition depuis Haïti|Segunda expedición desde Haití|Anden ekspedition fra Haiti
+To the Orinoco|Vers l’Orénoque|Al Orinoco|Til Orinoco
+1816–20 Portuguese conquest of the Banda Oriental|1816–20 Conquête portugaise de la Banda Oriental|1816–20 Conquista portuguesa de la Banda Oriental|1816–20 Portugisisk erobring af Banda Oriental
+Artigas goes into exile|Artigas part en exil|Artigas parte al exilio|Artigas går i eksil
+1817 San Martín crosses the Andes|1817 San Martín traverse les Andes|1817 San Martín cruza los Andes|1817 San Martín krydser Andes
+San Martín and O’Higgins over Los Patos|San Martín et O’Higgins par Los Patos|San Martín y O’Higgins por Los Patos|San Martín og O’Higgins over Los Patos
+Las Heras over Uspallata|Las Heras par Uspallata|Las Heras por Uspallata|Las Heras over Uspallata
+Zelada and Dávila|Zelada et Dávila|Zelada y Dávila|Zelada og Dávila
+1817–18 Cancha Rayada and Maipú|1817–18 Cancha Rayada et Maipú|1817–18 Cancha Rayada y Maipú|1817–18 Cancha Rayada og Maipú
+O’Higgins in the south|O’Higgins dans le sud|O’Higgins en el sur|O’Higgins i syd
+Osorio’s flight|Fuite d’Osorio|Huida de Osorio|Osorios flugt
+1818 Bolívar and Páez in the plains|1818 Bolívar et Páez dans les plaines|1818 Bolívar y Páez en los llanos|1818 Bolívar og Páez på sletterne
+Retreat after La Puerta|Retraite après La Puerta|Retirada tras La Puerta|Tilbagetog efter La Puerta
+1819 Bolívar crosses the Andes to Boyacá|1819 Bolívar traverse les Andes vers Boyacá|1819 Bolívar cruza los Andes a Boyacá|1819 Bolívar krydser Andes til Boyacá
+Viceroy Sámano flees|Le vice-roi Sámano s’enfuit|El virrey Sámano huye|Vicekonge Sámano flygter
+Bolívar returns to Angostura|Bolívar revient à Angostura|Bolívar vuelve a Angostura|Bolívar vender tilbage til Angostura
+1818–22 Cochrane in the Pacific|1818–22 Cochrane dans le Pacifique|1818–22 Cochrane en el Pacífico|1818–22 Cochrane i Stillehavet
+Blanco Encalada takes the María Isabel|Blanco Encalada prend la María Isabel|Blanco Encalada toma la María Isabel|Blanco Encalada tager María Isabel
+Cochrane before Callao|Cochrane devant Callao|Cochrane ante el Callao|Cochrane ud for Callao
+Capture of Valdivia|Prise de Valdivia|Captura de Valdivia|Erobring af Valdivia
+Hunt for the last Spanish frigates|Chasse aux dernières frégates espagnoles|Caza de las últimas fragatas españolas|Jagt på de sidste spanske fregatter
+1820–21 San Martín in Peru|1820–21 San Martín au Pérou|1820–21 San Martín en el Perú|1820–21 San Martín i Peru
+San Martín’s fleet|Flotte de San Martín|Flota de San Martín|San Martíns flåde
+Arenales in the highlands|Arenales dans les hautes terres|Arenales en la sierra|Arenales i højlandet
+San Martín enters Lima|San Martín entre à Lima|San Martín entra en Lima|San Martín går ind i Lima
+La Serna leaves Lima|La Serna quitte Lima|La Serna deja Lima|La Serna forlader Lima
+Canterac before Callao|Canterac devant Callao|Canterac ante el Callao|Canterac foran Callao
+La Torre’s retreat|Retraite de La Torre|Retirada de La Torre|La Torres tilbagetog
+1821–22 Sucre and Bolívar free Quito|1821–22 Sucre et Bolívar libèrent Quito|1821–22 Sucre y Bolívar liberan Quito|1821–22 Sucre og Bolívar befrier Quito
+Sucre by sea to Guayaquil|Sucre par mer vers Guayaquil|Sucre por mar a Guayaquil|Sucre ad søvejen til Guayaquil
+Sucre’s first advance|Première avance de Sucre|Primer avance de Sucre|Sucres første fremrykning
+Sucre to Pichincha|Sucre vers le Pichincha|Sucre al Pichincha|Sucre til Pichincha
+Peruvian and Argentine division|Division péruvienne et argentine|División peruana y argentina|Peruansk og argentinsk division
+Bolívar over Bomboná|Bolívar par Bomboná|Bolívar por Bomboná|Bolívar over Bomboná
+Bolívar to Guayaquil|Bolívar vers Guayaquil|Bolívar a Guayaquil|Bolívar til Guayaquil
+San Martín to the meeting|San Martín vers l’entrevue|San Martín a la entrevista|San Martín til mødet
+Sucre to the Pacific coast|Sucre vers la côte pacifique|Sucre a la costa del Pacífico|Sucre til Stillehavskysten
+1822–23 Defeats in southern Peru|1822–23 Défaites dans le sud du Pérou|1822–23 Derrotas en el sur del Perú|1822–23 Nederlag i det sydlige Peru
+Alvarado’s landing|Débarquement d’Alvarado|Desembarco de Alvarado|Alvarados landgang
+Alvarado inland|Alvarado vers l’intérieur|Alvarado al interior|Alvarado ind i landet
+Santa Cruz to Oruro|Santa Cruz vers Oruro|Santa Cruz a Oruro|Santa Cruz til Oruro
+1822–23 War on Lake Maracaibo|1822–23 Guerre sur le lac de Maracaibo|1822–23 Guerra en el lago de Maracaibo|1822–23 Krig på Maracaibosøen
+1823 Cochrane drives out the Portuguese|1823 Cochrane chasse les Portugais|1823 Cochrane expulsa a los portugueses|1823 Cochrane fordriver portugiserne
+Grenfell to Pará|Grenfell vers le Pará|Grenfell a Pará|Grenfell til Pará
+Portuguese garrison sails home|La garnison portugaise rentre par mer|La guarnición portuguesa vuelve a casa|Den portugisiske garnison sejler hjem
+1824 Junín and Ayacucho|1824 Junín et Ayacucho|1824 Junín y Ayacucho|1824 Junín og Ayacucho
+Bolívar to Peru|Bolívar vers le Pérou|Bolívar al Perú|Bolívar til Peru
+Canterac’s retreat|Retraite de Canterac|Retirada de Canterac|Canteracs tilbagetog
+Bolívar returns to Lima|Bolívar revient à Lima|Bolívar vuelve a Lima|Bolívar vender tilbage til Lima
+1825 To Potosí|1825 Vers Potosí|1825 A Potosí|1825 Til Potosí
+Bolívar’s journey|Voyage de Bolívar|Viaje de Bolívar|Bolívars rejse
+1825–28 War over the Banda Oriental|1825–28 Guerre de la Banda Oriental|1825–28 Guerra por la Banda Oriental|1825–28 Krig om Banda Oriental
+The Thirty-Three|Les Trente-Trois|Los Treinta y Tres|De Treogtredive
+Rivera to the Misiones|Rivera vers les Misiones|Rivera a las Misiones|Rivera til Misiones
+1828–29 War between Colombia and Peru|1828–29 Guerre entre la Colombie et le Pérou|1828–29 Guerra entre Colombia y Perú|1828–29 Krig mellem Colombia og Peru
+1830 Bolívar’s last journey|1830 Dernier voyage de Bolívar|1830 Último viaje de Bolívar|1830 Bolívars sidste rejse
+From Bogotá to Santa Marta|De Bogotá à Santa Marta|De Bogotá a Santa Marta|Fra Bogotá til Santa Marta
+Comuneros march|Marche des Comuneros|Marcha de los comuneros|Comunerosmarchen
+Exodus|Exode|Éxodo|Udvandring
+Journey to Spain|Voyage en Espagne|Viaje a España|Rejse til Spanien
+Over the Andes|Par-dessus les Andes|Por los Andes|Over Andesbjergene
+New York – Venezuela|New York – Venezuela|Nueva York – Venezuela|New York – Venezuela
+Bolívar’s way home|Retour de Bolívar|Regreso de Bolívar|Bolívars hjemrejse
+Hunting Spanish frigates|Chasse aux frégates|Caza de fragatas|Jagt på fregatter
+Bolívar in Europe|Bolívar en Europe|Bolívar en Europa|Bolívar i Europa
+Morillo’s fleet|Flotte de Morillo|Flota de Morillo|Morillos flåde
+Peruvians and Argentines|Péruviens et Argentins|Peruanos y argentinos|Peruanere og argentinere
+Portuguese garrison|Garnison portugaise|Guarnición portuguesa|Portugisisk garnison
+Bolívar’s retreat|Retraite de Bolívar|Retirada de Bolívar|Bolívars tilbagetog
+Paraná retreat|Retraite du Paraná|Retirada del Paraná|Paranátilbagetoget
+Second expedition|Seconde expédition|Segunda expedición|Anden ekspedition
+La Paz besieged|La Paz assiégée|Asedio de La Paz|La Paz belejret
+To Santa Marta|Vers Santa Marta|A Santa Marta|Til Santa Marta

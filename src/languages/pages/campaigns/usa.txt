@@ -1,0 +1,414 @@
+# French, Spanish and Danish for public/campaigns/usa.json: English|French|Spanish|Danish.
+1673 Jolliet and Marquette|1673 Jolliet et Marquette|1673 Jolliet y Marquette|1673 Jolliet og Marquette
+Jolliet and Marquette to the Mississippi|Jolliet et Marquette vers le Mississippi|Jolliet y Marquette al Misisipi|Jolliet og Marquette til Mississippi
+Return by the Illinois River|Retour par la rivière Illinois|Regreso por el río Illinois|Hjem ad Illinoisfloden
+Pepperrell’s New Englanders|Les Néo-Anglais de Pepperrell|Los de Nueva Inglaterra de Pepperrell|Pepperrells nyenglændere
+1896–99 Klondike Gold Rush|1896–99 Ruée vers l’or du Klondike|1896–99 Fiebre del oro del Klondike|1896–99 Guldfeberen i Klondike
+Over the Chilkoot Pass|Par le col Chilkoot|Por el paso de Chilkoot|Over Chilkootpasset
+Over the White Pass|Par le col White|Por el paso White|Over White Pass
+Steamers to Skagway|Vapeurs vers Skagway|Vapores a Skagway|Dampere til Skagway
+All-water route|Route tout par eau|Ruta toda por agua|Ruten helt ad vandvejen
+Up the Yukon|En remontant le Yukon|Yukón arriba|Op ad Yukon
+Overland from Edmonton|Par terre depuis Edmonton|Por tierra desde Edmonton|Over land fra Edmonton
+Union|Union|Unión|Unionen
+Confederates|Confédérés|Confederados|Konfødererede
+First Bull Run 1861|Première bataille de Bull Run 1861|Primera batalla de Bull Run 1861|Første slag ved Bull Run 1861
+Johnston joins Beauregard|Johnston rejoint Beauregard|Johnston se une a Beauregard|Johnston slutter sig til Beauregard
+Union retreat|Retraite de l’Union|Retirada de la Unión|Unionens tilbagetog
+McClellan in western Virginia|McClellan en Virginie-Occidentale|McClellan en el oeste de Virginia|McClellan i det vestlige Virginia
+Blockade and coast 1861–62|Blocus et côte 1861–62|Bloqueo y costa 1861–62|Blokade og kyst 1861–62
+Butler to Hatteras|Butler vers Hatteras|Butler a Hatteras|Butler til Hatteras
+Du Pont to Port Royal|Du Pont vers Port Royal|Du Pont a Port Royal|Du Pont til Port Royal
+Grant to Fort Donelson|Grant vers Fort Donelson|Grant a Fort Donelson|Grant til Fort Donelson
+Attack at Shiloh|Attaque à Shiloh|Ataque en Shiloh|Angreb ved Shiloh
+Halleck to Corinth|Halleck vers Corinth|Halleck a Corinth|Halleck til Corinth
+River fleet|Flotte fluviale|Flota fluvial|Flodflåde
+The West 1861–62|L’Ouest 1861–62|El Oeste 1861–62|Vesten 1861–62
+Sibley’s retreat|Retraite de Sibley|Retirada de Sibley|Sibleys tilbagetog
+Jackson in March|Jackson en mars|Jackson en marzo|Jackson i marts
+Jackson’s withdrawal|Repli de Jackson|Repliegue de Jackson|Jackson trækker sig tilbage
+Seven Days 1862|Les Sept Jours 1862|Los Siete Días 1862|De Syv Dage 1862
+McClellan’s army|Armée de McClellan|Ejército de McClellan|McClellans hær
+Jackson joins Lee|Jackson rejoint Lee|Jackson se une a Lee|Jackson slutter sig til Lee
+McClellan to the James|McClellan vers la James|McClellan al James|McClellan til James River
+Stuart rides round McClellan|Stuart contourne McClellan à cheval|Stuart cabalga alrededor de McClellan|Stuart rider uden om McClellan
+Jackson’s flank march|Marche de flanc de Jackson|Marcha de flanco de Jackson|Jacksons flankemarch
+Lee into Maryland|Lee dans le Maryland|Lee a Maryland|Lee ind i Maryland
+Jackson to Harpers Ferry|Jackson vers Harpers Ferry|Jackson a Harpers Ferry|Jackson til Harpers Ferry
+Lee withdraws|Lee se retire|Lee se retira|Lee trækker sig tilbage
+Retreat from Kentucky|Retraite du Kentucky|Retirada de Kentucky|Tilbagetog fra Kentucky
+Bragg to Tullahoma|Bragg vers Tullahoma|Bragg a Tullahoma|Bragg til Tullahoma
+Hooker’s retreat|Retraite de Hooker|Retirada de Hooker|Hookers tilbagetog
+Grant’s first advance|Première avance de Grant|Primer avance de Grant|Grants første fremrykning
+Porter passes the batteries|Porter passe les batteries|Porter pasa las baterías|Porter passerer batterierne
+Grierson’s raid|Raid de Grierson|Incursión de Grierson|Griersons togt
+Banks to Port Hudson|Banks vers Port Hudson|Banks a Port Hudson|Banks til Port Hudson
+Hooker, then Meade|Hooker, puis Meade|Hooker, luego Meade|Hooker, derefter Meade
+Lee’s retreat|Retraite de Lee|Retirada de Lee|Lees tilbagetog
+Meade follows|Meade suit|Meade lo sigue|Meade følger efter
+Bragg at Chickamauga|Bragg à Chickamauga|Bragg en Chickamauga|Bragg ved Chickamauga
+Longstreet by rail|Longstreet par le train|Longstreet en tren|Longstreet med tog
+Bragg’s defeat|Défaite de Bragg|Derrota de Bragg|Braggs nederlag
+Longstreet to Knoxville|Longstreet vers Knoxville|Longstreet a Knoxville|Longstreet til Knoxville
+Morgan’s raid|Raid de Morgan|Incursión de Morgan|Morgans togt
+Steele to Little Rock|Steele vers Little Rock|Steele a Little Rock|Steele til Little Rock
+Banks up the Red River|Banks remonte la Red River|Banks Red River arriba|Banks op ad Red River
+Banks’s retreat|Retraite de Banks|Retirada de Banks|Banks’ tilbagetog
+Steele to Camden|Steele vers Camden|Steele a Camden|Steele til Camden
+Steele’s retreat|Retraite de Steele|Retirada de Steele|Steeles tilbagetog
+Price’s raid|Raid de Price|Incursión de Price|Prices togt
+Price’s retreat|Retraite de Price|Retirada de Price|Prices tilbagetog
+Overland 1864|Campagne de l’Overland 1864|Campaña Overland 1864|Overlandfelttoget 1864
+Sheridan’s raid|Raid de Sheridan|Incursión de Sheridan|Sheridans togt
+Butler to Drewry’s Bluff|Butler vers Drewry’s Bluff|Butler a Drewry’s Bluff|Butler til Drewry’s Bluff
+Early to Washington|Early vers Washington|Early a Washington|Early til Washington
+Early’s withdrawal|Repli d’Early|Repliegue de Early|Early trækker sig tilbage
+Early at Cedar Creek|Early à Cedar Creek|Early en Cedar Creek|Early ved Cedar Creek
+Hood’s retreat|Retraite de Hood|Retirada de Hood|Hoods tilbagetog
+March to the Sea|Marche vers la mer|Marcha hacia el mar|Marchen til havet
+Right wing|Aile droite|Ala derecha|Højre fløj
+Through the Carolinas|À travers les Carolines|Por las Carolinas|Gennem Carolina-staterne
+To Fort Fisher|Vers Fort Fisher|A Fort Fisher|Til Fort Fisher
+Wilson’s raid|Raid de Wilson|Incursión de Wilson|Wilsons togt
+Richmond garrison|Garnison de Richmond|Guarnición de Richmond|Richmonds garnison
+1898 War with Spain|1898 Guerre contre l’Espagne|1898 Guerra con España|1898 Krig med Spanien
+Dewey to Manila Bay|Dewey vers la baie de Manille|Dewey a la bahía de Manila|Dewey til Manilabugten
+USS Oregon round South America|USS Oregon autour de l’Amérique du Sud|USS Oregon alrededor de Sudamérica|USS Oregon rundt om Sydamerika
+Shafter’s army to Santiago|L’armée de Shafter vers Santiago|El ejército de Shafter a Santiago|Shafters hær til Santiago
+Miles lands on Puerto Rico|Miles débarque à Porto Rico|Miles desembarca en Puerto Rico|Miles går i land på Puerto Rico
+Cervera’s squadron to Santiago|L’escadre de Cervera vers Santiago|La escuadra de Cervera a Santiago|Cerveras eskadre til Santiago
+1585–1620 First settlements in America|1585–1620 Premières colonies en Amérique|1585–1620 Primeros asentamientos en América|1585–1620 De første bosættelser i Amerika
+Roanoke colonists under Richard Grenville|Colons de Roanoke avec Richard Grenville|Colonos de Roanoke con Richard Grenville|Nybyggere til Roanoke under Richard Grenville
+Virginia Company under Christopher Newport|Compagnie de Virginie avec Christopher Newport|Compañía de Virginia con Christopher Newport|Virginiakompagniet under Christopher Newport
+Pilgrims on the Mayflower|Pèlerins à bord du Mayflower|Peregrinos en el Mayflower|Pilgrimsfædrene på Mayflower
+1813–14 Washington and Baltimore|1813–14 Washington et Baltimore|1813–14 Washington y Baltimore|1813–14 Washington og Baltimore
+Raids on Chesapeake Bay|Raids dans la baie de Chesapeake|Incursiones en la bahía de Chesapeake|Togter i Chesapeakebugten
+Ross marches on Washington|Ross marche sur Washington|Ross marcha sobre Washington|Ross marcherer mod Washington
+Return to the ships|Retour aux navires|Regreso a los barcos|Tilbage til skibene
+Gordon’s ships on the Potomac|Navires de Gordon sur le Potomac|Barcos de Gordon en el Potomac|Gordons skibe på Potomac
+The fleet turns to Baltimore|La flotte se tourne vers Baltimore|La flota se dirige a Baltimore|Flåden vender sig mod Baltimore
+From North Point towards Baltimore|De North Point vers Baltimore|De North Point hacia Baltimore|Fra North Point mod Baltimore
+1598–1716 New Mexico and Texas|1598–1716 Nouveau-Mexique et Texas|1598–1716 Nuevo México y Texas|1598–1716 New Mexico og Texas
+Oñate to New Mexico|Oñate vers le Nouveau-Mexique|Oñate a Nuevo México|Oñate til New Mexico
+The Pueblo march on Santa Fe|Les Pueblos marchent sur Santa Fe|Los pueblo marchan sobre Santa Fe|Puebloerne marcherer mod Santa Fe
+Otermín retreats to El Paso|Otermín se replie sur El Paso|Otermín se retira a El Paso|Otermín trækker sig tilbage til El Paso
+Vargas returns|Vargas revient|Vargas regresa|Vargas vender tilbage
+Ramón to East Texas|Ramón vers l’est du Texas|Ramón al este de Texas|Ramón til det østlige Texas
+1624–74 New Netherland|1624–74 Nouvelle-Néerlande|1624–74 Nuevos Países Bajos|1624–74 Ny Nederland
+Stuyvesant to New Sweden|Stuyvesant vers la Nouvelle-Suède|Stuyvesant a Nueva Suecia|Stuyvesant til Ny Sverige
+Nicolls to New Amsterdam|Nicolls vers La Nouvelle-Amsterdam|Nicolls a Nueva Ámsterdam|Nicolls til Ny Amsterdam
+Evertsen and Binckes retake New York|Evertsen et Binckes reprennent New York|Evertsen y Binckes recuperan Nueva York|Evertsen og Binckes generobrer New York
+1675–76 King Philip’s War|1675–76 Guerre du roi Philip|1675–76 Guerra del rey Felipe|1675–76 Kong Philips krig
+Metacom to the Nipmuc|Metacom chez les Nipmucs|Metacom a los nipmuc|Metacom til nipmuc
+Raids on the frontier towns|Raids sur les villes de la frontière|Ataques a los pueblos de la frontera|Angreb på grænsebyerne
+Winslow into the Great Swamp|Winslow dans le Great Swamp|Winslow al Great Swamp|Winslow ind i Great Swamp
+Metacom returns home|Metacom rentre chez lui|Metacom vuelve a casa|Metacom vender hjem
+1763–64 Pontiac’s War|1763–64 Guerre de Pontiac|1763–64 Guerra de Pontiac|1763–64 Pontiacs krig
+Risings at the lake forts|Soulèvements aux forts des lacs|Levantamientos en los fuertes de los lagos|Oprør ved forterne ved søerne
+Bouquet relieves Fort Pitt|Bouquet délivre Fort Pitt|Bouquet socorre Fort Pitt|Bouquet undsætter Fort Pitt
+Bouquet into Ohio|Bouquet dans l’Ohio|Bouquet a Ohio|Bouquet ind i Ohio
+1790–94 War for the Ohio country|1790–94 Guerre pour le pays de l’Ohio|1790–94 Guerra por la región del Ohio|1790–94 Krigen om Ohiolandet
+1811–13 Tecumseh’s confederacy|1811–13 Confédération de Tecumseh|1811–13 Confederación de Tecumseh|1811–13 Tecumsehs forbund
+Tecumseh’s journey south|Voyage de Tecumseh dans le sud|Viaje de Tecumseh al sur|Tecumsehs rejse mod syd
+Harrison to Tippecanoe|Harrison vers Tippecanoe|Harrison a Tippecanoe|Harrison til Tippecanoe
+Tecumseh beside the British|Tecumseh aux côtés des Britanniques|Tecumseh junto a los británicos|Tecumseh på briternes side
+1813–14 Creek War|1813–14 Guerre des Creeks|1813–14 Guerra Creek|1813–14 Creekkrigen
+Red Sticks to Fort Mims|Les Bâtons rouges vers Fort Mims|Los Red Sticks a Fort Mims|Red Sticks til Fort Mims
+1816–42 Seminole Wars|1816–42 Guerres séminoles|1816–42 Guerras seminolas|1816–42 Seminolekrigene
+Jackson into Florida|Jackson en Floride|Jackson a Florida|Jackson ind i Florida
+Taylor to Okeechobee|Taylor vers Okeechobee|Taylor a Okeechobee|Taylor til Okeechobee
+Seminole to the Indian Territory|Les Séminoles vers le Territoire indien|Los seminolas al Territorio Indio|Seminolerne til Indianerterritoriet
+1830–39 Trail of Tears|1830–39 Piste des Larmes|1830–39 Sendero de las Lágrimas|1830–39 Tårernes vej
+Cherokee by the northern road|Cherokees par la route du nord|Cheroquis por la ruta del norte|Cherokee ad den nordlige vej
+Cherokee by water|Cherokees par voie d’eau|Cheroquis por agua|Cherokee ad vandvejen
+1832 Black Hawk War|1832 Guerre de Black Hawk|1832 Guerra de Halcón Negro|1832 Black Hawk-krigen
+Black Hawk returns|Retour de Black Hawk|Halcón Negro regresa|Black Hawk vender tilbage
+Black Hawk’s flight|Fuite de Black Hawk|Huida de Halcón Negro|Black Hawks flugt
+1838 Potawatomi Trail of Death|1838 Piste de la mort des Potawatomis|1838 Sendero de la Muerte potawatomi|1838 Potawatomis Dødsvej
+Potawatomi Trail of Death|Piste de la mort des Potawatomis|Sendero de la Muerte potawatomi|Potawatomis Dødsvej
+1862–64 Dakota War|1862–64 Guerre des Dakotas|1862–64 Guerra dakota|1862–64 Dakotakrigen
+Sibley to the Missouri|Sibley vers le Missouri|Sibley al Misuri|Sibley til Missouri
+Dakota to Crow Creek|Dakotas vers Crow Creek|Dakotas a Crow Creek|Dakota til Crow Creek
+1863–68 The Long Walk of the Navajo|1863–68 La Longue Marche des Navajos|1863–68 La Larga Caminata de los navajos|1863–68 Navajoernes Lange Gang
+Long Walk|Longue Marche|Larga Caminata|Den Lange Gang
+Return of the Navajo|Retour des Navajos|Regreso de los navajos|Navajoerne vender hjem
+1864–75 Wars on the southern Plains|1864–75 Guerres dans les Plaines du Sud|1864–75 Guerras en las Llanuras del Sur|1864–75 Krige på de sydlige sletter
+Chivington to Sand Creek|Chivington vers Sand Creek|Chivington a Sand Creek|Chivington til Sand Creek
+Custer to the Washita|Custer vers la Washita|Custer al Washita|Custer til Washita
+Mackenzie to Palo Duro|Mackenzie vers Palo Duro|Mackenzie a Palo Duro|Mackenzie til Palo Duro
+Quanah surrenders|Quanah se rend|Quanah se rinde|Quanah overgiver sig
+1876–77 Great Sioux War|1876–77 Grande guerre des Sioux|1876–77 Gran Guerra Sioux|1876–77 Den Store Siouxkrig
+Terry and Custer|Terry et Custer|Terry y Custer|Terry og Custer
+Sitting Bull to Canada|Sitting Bull vers le Canada|Toro Sentado a Canadá|Sitting Bull til Canada
+Crazy Horse surrenders|Crazy Horse se rend|Caballo Loco se rinde|Crazy Horse overgiver sig
+1877 Flight of the Nez Perce|1877 Fuite des Nez-Percés|1877 Huida de los nez percé|1877 Nez Percé’ernes flugt
+Joseph and the Nez Perce|Joseph et les Nez-Percés|Joseph y los nez percé|Joseph og Nez Percé
+Miles from the Yellowstone|Miles depuis la Yellowstone|Miles desde el Yellowstone|Miles fra Yellowstone
+Nez Perce into exile|Les Nez-Percés en exil|Los nez percé al exilio|Nez Percé i eksil
+1878–79 Northern Cheyenne go home|1878–79 Les Cheyennes du Nord rentrent chez eux|1878–79 Los cheyenes del norte vuelven a casa|1878–79 Nordcheyennerne drager hjem
+Little Wolf and Morning Star|Little Wolf et Morning Star|Little Wolf y Morning Star|Little Wolf og Morning Star
+Morning Star to Fort Robinson|Morning Star vers Fort Robinson|Morning Star a Fort Robinson|Morning Star til Fort Robinson
+Little Wolf to the Tongue River|Little Wolf vers la Tongue River|Little Wolf al río Tongue|Little Wolf til Tongue River
+1885–86 Geronimo’s last war|1885–86 Dernière guerre de Geronimo|1885–86 Última guerra de Gerónimo|1885–86 Geronimos sidste krig
+Geronimo to Mexico|Geronimo vers le Mexique|Gerónimo a México|Geronimo til Mexico
+Crook’s scouts|Éclaireurs de Crook|Exploradores de Crook|Crooks spejdere
+Surrender at Skeleton Canyon|Reddition à Skeleton Canyon|Rendición en Skeleton Canyon|Overgivelsen i Skeleton Canyon
+Apache prisoners to Florida|Prisonniers apaches vers la Floride|Prisioneros apaches a Florida|Apachefanger til Florida
+British and allies|Britanniques et alliés|Británicos y aliados|Briter og allierede
+Smith to Concord|Smith vers Concord|Smith a Concord|Smith til Concord
+Knox brings the guns|Knox apporte les canons|Knox trae los cañones|Knox kommer med kanonerne
+British leave Boston|Les Britanniques quittent Boston|Los británicos dejan Boston|Briterne forlader Boston
+New York and New Jersey|New York et New Jersey|Nueva York y Nueva Jersey|New York og New Jersey
+Howe’s fleet|Flotte de Howe|Flota de Howe|Howes flåde
+Washington leaves New York|Washington quitte New York|Washington deja Nueva York|Washington forlader New York
+Washington crosses New Jersey|Washington traverse le New Jersey|Washington cruza Nueva Jersey|Washington gennem New Jersey
+Landing at Newport|Débarquement à Newport|Desembarco en Newport|Landgang ved Newport
+Trenton and Princeton|Trenton et Princeton|Trenton y Princeton|Trenton og Princeton
+Washington crosses the Delaware|Washington franchit la Delaware|Washington cruza el Delaware|Washington krydser Delaware
+Washington to Morristown|Washington vers Morristown|Washington a Morristown|Washington til Morristown
+Arnold relieves Fort Stanwix|Arnold délivre Fort Stanwix|Arnold socorre Fort Stanwix|Arnold undsætter Fort Stanwix
+Clinton up the Hudson|Clinton remonte l’Hudson|Clinton Hudson arriba|Clinton op ad Hudson
+Burgoyne’s retreat|Retraite de Burgoyne|Retirada de Burgoyne|Burgoynes tilbagetog
+Philadelphia and Monmouth|Philadelphie et Monmouth|Filadelfia y Monmouth|Philadelphia og Monmouth
+Howe by sea|Howe par mer|Howe por mar|Howe over havet
+Washington after Brandywine|Washington après Brandywine|Washington tras Brandywine|Washington efter Brandywine
+Clinton to New York|Clinton vers New York|Clinton a Nueva York|Clinton til New York
+Washington to Monmouth|Washington vers Monmouth|Washington a Monmouth|Washington til Monmouth
+The western frontier|La frontière de l’Ouest|La frontera occidental|Den vestlige grænse
+Clark to the Illinois country|Clark vers le pays des Illinois|Clark a la región de Illinois|Clark til Illinoislandet
+Clark to Vincennes|Clark vers Vincennes|Clark a Vincennes|Clark til Vincennes
+Savannah and Charleston|Savannah et Charleston|Savannah y Charleston|Savannah og Charleston
+Campbell to Georgia|Campbell vers la Géorgie|Campbell a Georgia|Campbell til Georgia
+Lincoln to Savannah|Lincoln vers Savannah|Lincoln a Savannah|Lincoln til Savannah
+Clinton to Charleston|Clinton vers Charleston|Clinton a Charleston|Clinton til Charleston
+Siege of Charleston|Siège de Charleston|Asedio de Charleston|Belejring af Charleston
+The Carolinas|Les Carolines|Las Carolinas|Carolinastaterne
+Cornwallis to Charlotte|Cornwallis vers Charlotte|Cornwallis a Charlotte|Cornwallis til Charlotte
+Cornwallis to Winnsboro|Cornwallis vers Winnsboro|Cornwallis a Winnsboro|Cornwallis til Winnsboro
+Race to the Dan|Course vers la Dan|Carrera al Dan|Kapløb til Danfloden
+Cornwallis after Greene|Cornwallis à la poursuite de Greene|Cornwallis tras Greene|Cornwallis efter Greene
+Cornwallis to Wilmington|Cornwallis vers Wilmington|Cornwallis a Wilmington|Cornwallis til Wilmington
+Greene returns south|Greene retourne au sud|Greene vuelve al sur|Greene vender tilbage mod syd
+Rawdon relieves Ninety Six|Rawdon délivre Ninety Six|Rawdon socorre Ninety Six|Rawdon undsætter Ninety Six
+Arnold to Virginia|Arnold vers la Virginie|Arnold a Virginia|Arnold til Virginia
+Lafayette|La Fayette|Lafayette|Lafayette
+Cornwallis to Yorktown|Cornwallis vers Yorktown|Cornwallis a Yorktown|Cornwallis til Yorktown
+Gálvez on the Gulf|Gálvez sur le golfe|Gálvez en el golfo|Gálvez ved Golfen
+Gálvez up the Mississippi|Gálvez remonte le Mississippi|Gálvez Misisipi arriba|Gálvez op ad Mississippi
+Gálvez to Mobile|Gálvez vers Mobile|Gálvez a Mobile|Gálvez til Mobile
+Gálvez to Pensacola|Gálvez vers Pensacola|Gálvez a Pensacola|Gálvez til Pensacola
+1790–1865 Slave trade within the country|1790–1865 Traite intérieure|1790–1865 Trata dentro del país|1790–1865 Slavehandel inden for landet
+Slave coffles from Virginia to Natchez|Convois d’esclaves de Virginie à Natchez|Cuerdas de esclavos de Virginia a Natchez|Slavekolonner fra Virginia til Natchez
+Slave ships from the Chesapeake to New Orleans|Navires négriers de la Chesapeake à La Nouvelle-Orléans|Barcos negreros de Chesapeake a Nueva Orleans|Slaveskibe fra Chesapeake til New Orleans
+Sold down the river|Vendus en aval du fleuve|Vendidos río abajo|Solgt ned ad floden
+Mexicans|Mexicains|Mexicanos|Mexicanere
+Settlers and traders|Colons et marchands|Colonos y comerciantes|Nybyggere og handelsfolk
+African Americans|Afro-Américains|Afroamericanos|Afroamerikanere
+Entente and Allies|Entente et Alliés|Entente y Aliados|Ententen og de allierede
+Wars and routes|Guerres et routes|Guerras y rutas|Krige og ruter
+1730–1810 Roads over the mountains|1730–1810 Routes par les montagnes|1730–1810 Caminos por las montañas|1730–1810 Veje over bjergene
+Great Wagon Road to the Carolinas|Great Wagon Road vers les Carolines|Great Wagon Road a las Carolinas|Great Wagon Road til Carolinastaterne
+Wilderness Road to Kentucky|Wilderness Road vers le Kentucky|Wilderness Road a Kentucky|Wilderness Road til Kentucky
+Settlers down the Ohio|Colons descendant l’Ohio|Colonos Ohio abajo|Nybyggere ned ad Ohio
+1800–65 Underground Railroad|1800–65 Chemin de fer clandestin|1800–65 Ferrocarril Subterráneo|1800–65 Underground Railroad
+Along the coast with Harriet Tubman|Le long de la côte avec Harriet Tubman|Por la costa con Harriet Tubman|Langs kysten med Harriet Tubman
+From Kentucky over the Ohio to Lake Erie|Du Kentucky par l’Ohio vers le lac Érié|De Kentucky por el Ohio al lago Erie|Fra Kentucky over Ohiofloden til Eriesøen
+From Missouri through Illinois to Detroit|Du Missouri par l’Illinois à Détroit|De Misuri por Illinois a Detroit|Fra Missouri gennem Illinois til Detroit
+Hidden on ships to New England|Cachés sur des navires vers la Nouvelle-Angleterre|Escondidos en barcos a Nueva Inglaterra|Skjult på skibe til New England
+To freedom in Mexico|Vers la liberté au Mexique|A la libertad en México|Til friheden i Mexico
+1801–05 War with Tripoli|1801–05 Guerre contre Tripoli|1801–05 Guerra contra Trípoli|1801–05 Krig mod Tripoli
+Preble’s squadron to Tripoli|Escadre de Preble vers Tripoli|Escuadra de Preble a Trípoli|Prebles eskadre til Tripoli
+Eaton’s march to Derna|Marche d’Eaton vers Derna|Marcha de Eaton a Derna|Eatons march til Derna
+1811–60 National Road and canals|1811–60 National Road et canaux|1811–60 National Road y canales|1811–60 National Road og kanaler
+Erie Canal to the Great Lakes|Canal Érié vers les Grands Lacs|Canal de Erie a los Grandes Lagos|Eriekanalen til De Store Søer
+1812–14 War at sea|1812–14 Guerre en mer|1812–14 Guerra en el mar|1812–14 Krig til søs
+USS Constitution against Guerriere|USS Constitution contre la Guerriere|USS Constitution contra la Guerriere|USS Constitution mod Guerriere
+USS Essex to the Pacific|USS Essex vers le Pacifique|USS Essex al Pacífico|USS Essex til Stillehavet
+1814–15 New Orleans|1814–15 La Nouvelle-Orléans|1814–15 Nueva Orleans|1814–15 New Orleans
+Jackson to Pensacola and New Orleans|Jackson vers Pensacola et La Nouvelle-Orléans|Jackson a Pensacola y Nueva Orleans|Jackson til Pensacola og New Orleans
+British fleet from Jamaica|Flotte britannique de la Jamaïque|Flota británica desde Jamaica|Britisk flåde fra Jamaica
+Pakenham attacks at Chalmette|Pakenham attaque à Chalmette|Pakenham ataca en Chalmette|Pakenham angriber ved Chalmette
+Last attack on Fort Bowyer|Dernière attaque de Fort Bowyer|Último ataque a Fort Bowyer|Sidste angreb på Fort Bowyer
+1821–69 Trails to the west|1821–69 Pistes vers l’Ouest|1821–69 Sendas al oeste|1821–69 Spor mod vest
+Santa Fe Trail|Piste de Santa Fe|Ruta de Santa Fe|Santa Fe-sporet
+Oregon Trail|Piste de l’Oregon|Ruta de Oregón|Oregonsporet
+California Trail|Piste de la Californie|Ruta de California|Californiensporet
+Mormon Trail|Piste mormone|Ruta mormona|Mormonsporet
+Old Spanish Trail|Old Spanish Trail|Antigua Ruta Española|Det gamle spanske spor
+1835–36 Texas Revolution|1835–36 Révolution texane|1835–36 Revolución de Texas|1835–36 Den texanske revolution
+Santa Anna’s march through Texas|Marche de Santa Anna à travers le Texas|Marcha de Santa Anna por Texas|Santa Annas march gennem Texas
+Urrea along the coast to Goliad|Urrea par la côte vers Goliad|Urrea por la costa a Goliad|Urrea langs kysten til Goliad
+Houston’s retreat and victory|Retraite et victoire de Houston|Retirada y victoria de Houston|Houstons tilbagetog og sejr
+Texans take San Antonio|Les Texans prennent San Antonio|Los texanos toman San Antonio|Texanerne indtager San Antonio
+1846–48 War with Mexico|1846–48 Guerre contre le Mexique|1846–48 Guerra contra México|1846–48 Krig mod Mexico
+Taylor to Monterrey and Buena Vista|Taylor vers Monterrey et Buena Vista|Taylor a Monterrey y Buena Vista|Taylor til Monterrey og Buena Vista
+Kearny to Santa Fe and California|Kearny vers Santa Fe et la Californie|Kearny a Santa Fe y California|Kearny til Santa Fe og Californien
+Doniphan to Chihuahua|Doniphan vers Chihuahua|Doniphan a Chihuahua|Doniphan til Chihuahua
+Scott lands at Veracruz|Scott débarque à Veracruz|Scott desembarca en Veracruz|Scott går i land i Veracruz
+Scott’s march to Mexico City|Marche de Scott sur Mexico|Marcha de Scott a Ciudad de México|Scotts march til Mexico City
+Santa Anna against Taylor|Santa Anna contre Taylor|Santa Anna contra Taylor|Santa Anna mod Taylor
+The Pacific Squadron in California|L’escadre du Pacifique en Californie|La Escuadra del Pacífico en California|Stillehavseskadren i Californien
+1848–55 By sea to the gold|1848–55 Par mer vers l’or|1848–55 Por mar hacia el oro|1848–55 Ad søvejen til guldet
+Round Cape Horn to San Francisco|Par le cap Horn vers San Francisco|Por el cabo de Hornos a San Francisco|Rundt om Kap Horn til San Francisco
+To the Isthmus of Panama|Vers l’isthme de Panama|Al istmo de Panamá|Til Panamatangen
+From Panama to San Francisco|De Panama à San Francisco|De Panamá a San Francisco|Fra Panama til San Francisco
+1857–61 Mail across the continent|1857–61 Le courrier à travers le continent|1857–61 Correo a través del continente|1857–61 Post tværs over kontinentet
+1866–85 Cattle trails|1866–85 Pistes du bétail|1866–85 Rutas del ganado|1866–85 Kvægdriverspor
+Chisholm Trail|Piste Chisholm|Ruta Chisholm|Chisholmsporet
+Great Western Trail|Great Western Trail|Gran Ruta del Oeste|Great Western-sporet
+Goodnight-Loving Trail|Piste Goodnight-Loving|Ruta Goodnight-Loving|Goodnight-Loving-sporet
+1907–09 Great White Fleet|1907–09 Grande flotte blanche|1907–09 Gran Flota Blanca|1907–09 Den Store Hvide Flåde
+Round South America to San Francisco|Par l’Amérique du Sud vers San Francisco|Rodeando Sudamérica a San Francisco|Uden om Sydamerika til San Francisco
+Across the Pacific|À travers le Pacifique|A través del Pacífico|Over Stillehavet
+Home through the Suez Canal|Retour par le canal de Suez|De vuelta por el canal de Suez|Hjem gennem Suezkanalen
+1910–70 Great Migration|1910–70 Grande Migration|1910–70 Gran Migración|1910–70 Den Store Migration
+From the coast to the north-east|De la côte au nord-est|De la costa al noreste|Fra kysten til nordøst
+From the Delta to Chicago|Du Delta à Chicago|Del Delta a Chicago|Fra Deltaet til Chicago
+From Alabama to Detroit|De l’Alabama à Détroit|De Alabama a Detroit|Fra Alabama til Detroit
+From Louisiana and Texas to California|De la Louisiane et du Texas à la Californie|De Luisiana y Texas a California|Fra Louisiana og Texas til Californien
+Western Front 1917–1918|Front de l’Ouest 1917–1918|Frente occidental 1917–1918|Vestfronten 1917–1918
+Tanks towards Cambrai|Chars vers Cambrai|Tanques hacia Cambrai|Kampvogne mod Cambrai
+Operation Michael|Opération Michael|Operación Michael|Operation Michael
+Operation Georgette|Opération Georgette|Operación Georgette|Operation Georgette
+Third offensive to the Marne|Troisième offensive vers la Marne|Tercera ofensiva hacia el Marne|Tredje offensiv mod Marne
+Second Battle of the Marne|Seconde bataille de la Marne|Segunda batalla del Marne|Andet slag ved Marne
+Advance through Flanders|Avance en Flandre|Avance por Flandes|Fremrykning gennem Flandern
+Meuse–Argonne offensive|Offensive Meuse-Argonne|Ofensiva del Mosa-Argonne|Meuse-Argonne-offensiven
+Front, July 1918|Front, juillet 1918|Frente, julio de 1918|Fronten, juli 1918
+Armistice line|Ligne d’armistice|Línea del armisticio|Våbenstilstandslinjen
+Africa 1940–1943|Afrique 1940–1943|África 1940–1943|Afrika 1940–1943
+Italian attack on Egypt|Attaque italienne de l’Égypte|Ataque italiano a Egipto|Italiensk angreb på Egypten
+Operation Compass|Opération Compass|Operación Compass|Operation Compass
+From Sudan into Eritrea|Du Soudan en Érythrée|De Sudán a Eritrea|Fra Sudan ind i Eritrea
+From Kenya to Addis Ababa|Du Kenya à Addis-Abeba|De Kenia a Adís Abeba|Fra Kenya til Addis Abeba
+Rommel's first advance|Première avance de Rommel|Primer avance de Rommel|Rommels første fremrykning
+Operation Crusader|Opération Crusader|Operación Crusader|Operation Crusader
+Rommel to El Alamein|Rommel vers El-Alamein|Rommel a El Alamein|Rommel til El Alamein
+From El Alamein to Tunisia|D’El-Alamein à la Tunisie|De El Alamein a Túnez|Fra El Alamein til Tunesien
+Torch: Western Task Force|Torch : force navale ouest|Torch: fuerza operativa occidental|Torch: den vestlige styrke
+Torch: from Britain|Torch : depuis la Grande-Bretagne|Torch: desde Gran Bretaña|Torch: fra Storbritannien
+Advance on Tunis|Avance sur Tunis|Avance hacia Túnez|Fremrykning mod Tunis
+Italian conquest of British Somaliland|Conquête italienne du Somaliland britannique|Conquista italiana de la Somalia británica|Italiensk erobring af Britisk Somaliland
+Free French and British attack on Dakar|Attaque de Dakar par la France libre et les Britanniques|Ataque de la Francia Libre y británicos a Dakar|Frie franske og briter angriber Dakar
+Leclerc from Chad to Tripoli|Leclerc du Tchad à Tripoli|Leclerc de Chad a Trípoli|Leclerc fra Tchad til Tripoli
+British landing on Madagascar|Débarquement britannique à Madagascar|Desembarco británico en Madagascar|Britisk landgang på Madagaskar
+To Tananarive|Vers Tananarive|A Tananarive|Til Tananarive
+Italy 1943–1945|Italie 1943–1945|Italia 1943–1945|Italien 1943–1945
+American landing on Sicily|Débarquement américain en Sicile|Desembarco estadounidense en Sicilia|Amerikansk landgang på Sicilien
+British landing on Sicily|Débarquement britannique en Sicile|Desembarco británico en Sicilia|Britisk landgang på Sicilien
+Patton to Palermo and Messina|Patton vers Palerme et Messine|Patton a Palermo y Mesina|Patton til Palermo og Messina
+Montgomery to Messina|Montgomery vers Messine|Montgomery a Mesina|Montgomery til Messina
+Up the toe of Italy|Remontée de la pointe de la botte|Por la punta de la bota italiana|Op gennem støvlens tå
+Landing at Salerno|Débarquement à Salerne|Desembarco en Salerno|Landgang ved Salerno
+From Salerno to Cassino|De Salerne à Cassino|De Salerno a Cassino|Fra Salerno til Cassino
+Along the Adriatic|Le long de l’Adriatique|A lo largo del Adriático|Langs Adriaterhavet
+Landing at Anzio|Débarquement à Anzio|Desembarco en Anzio|Landgang ved Anzio
+To Rome and Florence|Vers Rome et Florence|A Roma y Florencia|Til Rom og Firenze
+Ortona to Rimini|D’Ortona à Rimini|De Ortona a Rímini|Ortona til Rimini
+Spring offensive to the Brenner|Offensive de printemps vers le Brenner|Ofensiva de primavera al Brennero|Forårsoffensiv til Brenner
+To Venice and Trieste|Vers Venise et Trieste|A Venecia y Trieste|Til Venedig og Trieste
+Gustav Line|Ligne Gustave|Línea Gustav|Gustavlinjen
+Gothic Line|Ligne gothique|Línea Gótica|Den Gotiske Linje
+British landing at Taranto|Débarquement britannique à Tarente|Desembarco británico en Tarento|Britisk landgang ved Taranto
+Free French to Corsica|Français libres vers la Corse|Franceses libres a Córcega|Frie franske til Korsika
+Germans retake Kos and Leros|Les Allemands reprennent Kos et Léros|Los alemanes recuperan Cos y Leros|Tyskerne generobrer Kos og Leros
+Western Front 1944–1945|Front de l’Ouest 1944–1945|Frente occidental 1944–1945|Vestfronten 1944–1945
+American landing in Normandy|Débarquement américain en Normandie|Desembarco estadounidense en Normandía|Amerikansk landgang i Normandiet
+British and Canadian landing|Débarquement britannique et canadien|Desembarco británico y canadiense|Britisk og canadisk landgang
+Breakout to Paris|Percée vers Paris|Ruptura hacia París|Gennembrud til Paris
+Into Brittany|En Bretagne|A Bretaña|Ind i Bretagne
+From Paris to Aachen|De Paris à Aix-la-Chapelle|De París a Aquisgrán|Fra Paris til Aachen
+Patton to Metz|Patton vers Metz|Patton a Metz|Patton til Metz
+Operation Dragoon|Opération Dragoon|Operación Dragoon|Operation Dragoon
+Up the Rhône to Alsace|Par le Rhône vers l’Alsace|Ródano arriba a Alsacia|Op ad Rhône til Alsace
+Ardennes offensive|Offensive des Ardennes|Ofensiva de las Ardenas|Ardenneroffensiven
+Fifth Panzer Army at Bastogne|5e armée blindée à Bastogne|5.º Ejército Panzer en Bastoña|5. panserarmé ved Bastogne
+Bridge at Remagen|Pont de Remagen|Puente de Remagen|Broen ved Remagen
+Across the Rhine at Wesel|Passage du Rhin à Wesel|Cruce del Rin en Wesel|Over Rhinen ved Wesel
+British advance to the Baltic|Avance britannique vers la Baltique|Avance británico al Báltico|Britisk fremrykning til Østersøen
+Patton through Thuringia|Patton à travers la Thuringe|Patton por Turingia|Patton gennem Thüringen
+To the Mulde|Vers la Mulde|Al Mulde|Til Mulde
+To Munich and the Brenner|Vers Munich et le Brenner|A Múnich y el Brennero|Til München og Brenner
+Front, 15 December 1944|Front, 15 décembre 1944|Frente, 15 de diciembre de 1944|Fronten, 15. december 1944
+Line of contact with the Soviet army|Ligne de contact avec l’armée soviétique|Línea de contacto con el ejército soviético|Mødelinjen med den sovjetiske hær
+Operation Nordwind|Opération Nordwind|Operación Nordwind|Operation Nordwind
+Colmar pocket|Poche de Colmar|Bolsa de Colmar|Colmarlommen
+Closing the Ruhr pocket|Fermeture de la poche de la Ruhr|Cierre de la bolsa del Ruhr|Ruhrlommen lukkes
+1961–65 Civil rights|1961–65 Droits civiques|1961–65 Derechos civiles|1961–65 Borgerrettigheder
+The first Freedom Ride|Le premier Freedom Ride|El primer Freedom Ride|Den første Freedom Ride
+Freedom Riders to Jackson|Freedom Riders vers Jackson|Freedom Riders a Jackson|Freedom Riders til Jackson
+March from Selma to Montgomery|Marche de Selma à Montgomery|Marcha de Selma a Montgomery|March fra Selma til Montgomery
+Jolliet and Marquette|Jolliet et Marquette|Jolliet y Marquette|Jolliet og Marquette
+Over Chilkoot Pass|Par le col Chilkoot|Por el paso Chilkoot|Over Chilkootpasset
+Over White Pass|Par le White Pass|Por el White Pass|Over White Pass
+Jolliet returns|Retour de Jolliet|Regreso de Jolliet|Jolliet vender hjem
+Sherman’s March|Marche de Sherman|Marcha de Sherman|Shermans march
+Cervera’s squadron|Escadre de Cervera|Escuadra de Cervera|Cerveras eskadre
+Dewey to Manila|Dewey vers Manille|Dewey a Manila|Dewey til Manila
+To Puerto Rico|Vers Porto Rico|A Puerto Rico|Til Puerto Rico
+Shafter’s army|Armée de Shafter|Ejército de Shafter|Shafters hær
+Gordon’s ships|Navires de Gordon|Barcos de Gordon|Gordons skibe
+Raids 1813|Raids 1813|Incursiones 1813|Togter 1813
+Roanoke colonists|Colons de Roanoke|Colonos de Roanoke|Roanokes nybyggere
+March on Washington|Marche sur Washington|Marcha sobre Washington|March mod Washington
+Towards Baltimore|Vers Baltimore|Hacia Baltimore|Mod Baltimore
+Virginia Company|Compagnie de Virginie|Compañía de Virginia|Virginiakompagniet
+Pueblo march|Marche des Pueblos|Marcha de los pueblo|Pueblomarchen
+British fleet|Flotte britannique|Flota británica|Britisk flåde
+Nez Perce|Nez-Percés|Nez Percé|Nez Perce
+Trail of Death|Piste de la mort|Sendero de la Muerte|Dødens spor
+Raids|Raids|Incursiones|Overfald
+Red Sticks|Bâtons-Rouges|Palos Rojos|Red Sticks
+Risings|Soulèvements|Levantamientos|Oprør
+Seminole|Séminoles|Seminolas|Seminoler
+Sitting Bull|Sitting Bull|Toro Sentado|Sitting Bull
+Surrender|Reddition|Rendición|Overgivelse
+Greene’s retreat|Retraite de Greene|Retirada de Greene|Greenes tilbagetog
+Slave coffles|Convois d’esclaves|Cuerdas de esclavos|Slavekolonner
+Slave ships|Navires négriers|Barcos negreros|Slaveskibe
+Rhine at Wesel|Le Rhin à Wesel|Rin en Wesel|Rhinen ved Wesel
+American landing|Débarquement américain|Desembarco estadounidense|Amerikansk landgang
+British–Canadian landing|Débarquement anglo-canadien|Desembarco británico-canadiense|Britisk-canadisk landgang
+Closing|Poche de la Ruhr|Bolsa del Ruhr|Ruhrlommen
+Eaton’s march|Marche d’Eaton|Marcha de Eaton|Eatons march
+Erie Canal|Canal Érié|Canal de Erie|Eriekanalen
+Fifth Panzer Army|5e armée blindée|5.º Ejército Panzer|5. panserarmé
+Free French|Français libres|Franceses libres|Frie franske
+Migration to Detroit|Migration vers Détroit|Migración a Detroit|Migration til Detroit
+El Alamein – Tunisia|El-Alamein – Tunisie|El Alamein – Túnez|El Alamein – Tunesien
+Over the Ohio|Par l’Ohio|Por el Ohio|Over Ohiofloden
+Kenya – Addis Ababa|Kenya – Addis-Abeba|Kenia – Adís Abeba|Kenya – Addis Abeba
+Migration to California|Migration vers la Californie|Migración a California|Migration til Californien
+Through Illinois|Par l’Illinois|Por Illinois|Gennem Illinois
+Panama – San Francisco|Panama – San Francisco|Panamá – San Francisco|Panama – San Francisco
+Paris – Aachen|Paris – Aix-la-Chapelle|París – Aquisgrán|Paris – Aachen
+Salerno – Cassino|Salerne – Cassino|Salerno – Cassino|Salerno – Cassino
+Sudan – Eritrea|Soudan – Érythrée|Sudán – Eritrea|Sudan – Eritrea
+Migration to Chicago|Migration vers Chicago|Migración a Chicago|Migration til Chicago
+Migration north-east|Migration vers le nord-est|Migración al noreste|Migration mod nordøst
+Hidden on ships|Cachés sur des navires|Escondidos en barcos|Skjult på skibe
+Great White Fleet|Grande flotte blanche|Gran Flota Blanca|Den Store Hvide Flåde
+Houston’s retreat|Retraite de Houston|Retirada de Houston|Houstons tilbagetog
+Italian attack|Attaque italienne|Ataque italiano|Italiensk angreb
+Italian|Conquête italienne|Conquista italiana|Italiensk erobring
+Line of contact|Ligne de contact|Línea de contacto|Mødelinjen
+Selma to Montgomery|De Selma à Montgomery|Selma a Montgomery|Selma til Montgomery
+Preble’s squadron|Escadre de Preble|Escuadra de Preble|Prebles eskadre
+Round Cape Horn|Par le cap Horn|Por el cabo de Hornos|Rundt om Kap Horn
+Round South America|Par l’Amérique du Sud|Rodeando Sudamérica|Uden om Sydamerika
+Santa Anna’s march|Marche de Santa Anna|Marcha de Santa Anna|Santa Annas march
+Landing at Veracruz|Débarquement à Veracruz|Desembarco en Veracruz|Landgang i Veracruz
+Scott’s march|Marche de Scott|Marcha de Scott|Scotts march
+Second Marne battle|Seconde bataille de la Marne|Segunda batalla del Marne|Andet Marneslag
+Down the Ohio|En descendant l’Ohio|Ohio abajo|Ned ad Ohio
+Spring offensive|Offensive de printemps|Ofensiva de primavera|Forårsoffensiv
+To San Antonio|Vers San Antonio|A San Antonio|Til San Antonio
+Pacific Squadron|Escadre du Pacifique|Escuadra del Pacífico|Stillehavseskadren
+Third offensive|Troisième offensive|Tercera ofensiva|Tredje offensiv
+Towards Munich|Vers Munich|Hacia Múnich|Mod München
+To Venice|Vers Venise|A Venecia|Til Venedig
+To Mexico|Vers le Mexique|A México|Til Mexico
+To Panama|Vers Panama|A Panamá|Til Panama
+Western Task Force|Force navale ouest|Fuerza operativa occidental|Den vestlige styrke
+Up the Rhône|En remontant le Rhône|Ródano arriba|Op ad Rhône
+Toe of Italy|Pointe de la botte|Punta de Italia|Støvlens tå

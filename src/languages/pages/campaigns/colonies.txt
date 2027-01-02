@@ -1,0 +1,230 @@
+# French, Spanish and Danish for public/campaigns/colonies.json: English|French|Spanish|Danish.
+Congo Crisis 1960–64|Crise du Congo 1960–64|Crisis del Congo 1960–64|Congokrisen 1960–64
+Lumumba’s last journey|Dernier voyage de Lumumba|Último viaje de Lumumba|Lumumbas sidste rejse
+Lumumba is flown to Katanga|Lumumba emmené au Katanga|Lumumba es llevado a Katanga|Lumumba flyves til Katanga
+Belgian paratroopers to Stanleyville|Paras belges à Stanleyville|Paracaidistas belgas a Stanleyville|Belgiske faldskærmssoldater til Stanleyville
+Germans|Allemands|Alemanes|Tyskere
+Italians|Italiens|Italianos|Italienere
+Belgians and the Congo Free State|Belges et État indépendant du Congo|Belgas y Estado Libre del Congo|Belgiere og Fristaten Congo
+Swedes|Suédois|Suecos|Svenskere
+African, Asian and American peoples|Peuples d’Afrique, d’Asie et d’Amérique|Pueblos de África, Asia y América|Afrikas, Asiens og Amerikas folk
+Expeditions and wars|Expéditions et guerres|Expediciones y guerras|Ekspeditioner og krige
+1415–1578 Portugal in Morocco|1415–1578 Le Portugal au Maroc|1415–1578 Portugal en Marruecos|1415–1578 Portugal i Marokko
+The fleet to Ceuta|La flotte vers Ceuta|La flota a Ceuta|Flåden til Ceuta
+Afonso V to Arzila and Tangier|Alphonse V vers Arzila et Tanger|Alfonso V a Arcila y Tánger|Afonso V til Arzila og Tanger
+Sebastian lands at Arzila|Sébastien débarque à Arzila|Sebastián desembarca en Arcila|Sebastian går i land ved Arzila
+March to Alcácer Quibir|Marche vers Alcácer-Quibir|Marcha a Alcazarquivir|March til Alcácer Quibir
+Abd al-Malik from Marrakesh|Abd al-Malik depuis Marrakech|Abd al-Malik desde Marrakech|Abd al-Malik fra Marrakesh
+1505–46 Portugal in the Indian Ocean|1505–46 Le Portugal dans l’océan Indien|1505–46 Portugal en el océano Índico|1505–46 Portugal i Det Indiske Ocean
+Almeida to Diu|Almeida vers Diu|Almeida a Diu|Almeida til Diu
+The Mamluk fleet of Amir Husain|La flotte mamelouke de l’émir Husain|La flota mameluca del emir Husáin|Emir Husains mamlukiske flåde
+Albuquerque to Hormuz|Albuquerque vers Ormuz|Albuquerque a Ormuz|Albuquerque til Hormuz
+Albuquerque to Malacca|Albuquerque vers Malacca|Albuquerque a Malaca|Albuquerque til Malacca
+Abreu to the Spice Islands|Abreu vers les îles aux Épices|Abreu a las islas de las Especias|Abreu til Krydderiøerne
+Albuquerque to Aden and the Red Sea|Albuquerque vers Aden et la mer Rouge|Albuquerque a Adén y el mar Rojo|Albuquerque til Aden og Det Røde Hav
+An Ottoman fleet to Diu|Une flotte ottomane vers Diu|Una flota otomana a Diu|En osmannisk flåde til Diu
+Castro relieves Diu|Castro secourt Diu|Castro socorre Diu|Castro undsætter Diu
+1519–46 Mexico and Central America|1519–46 Mexique et Amérique centrale|1519–46 México y Centroamérica|1519–46 Mexico og Mellemamerika
+Alvarado to Guatemala|Alvarado vers le Guatemala|Alvarado a Guatemala|Alvarado til Guatemala
+Tlaxcalan and Nahua allies|Alliés tlaxcaltèques et nahuas|Aliados tlaxcaltecas y nahuas|Tlaxcalanske og nahua-allierede
+Nuño de Guzmán to Nueva Galicia|Nuño de Guzmán vers la Nouvelle-Galice|Nuño de Guzmán a Nueva Galicia|Nuño de Guzmán til Nueva Galicia
+The Montejos in Yucatán|Les Montejo au Yucatán|Los Montejo en Yucatán|Montejoerne i Yucatán
+1524–72 The Andes and Chile|1524–72 Les Andes et le Chili|1524–72 Los Andes y Chile|1524–72 Andes og Chile
+Almagro to Chile|Almagro vers le Chili|Almagro a Chile|Almagro til Chile
+Almagro’s return through the desert|Retour d’Almagro par le désert|Regreso de Almagro por el desierto|Almagros hjemvej gennem ørkenen
+Valdivia to Chile|Valdivia vers le Chili|Valdivia a Chile|Valdivia til Chile
+Lautaro’s attacks|Attaques de Lautaro|Ataques de Lautaro|Lautaros angreb
+Toledo’s troops to Vilcabamba|Troupes de Toledo vers Vilcabamba|Tropas de Toledo a Vilcabamba|Toledos tropper til Vilcabamba
+1530–1616 Brazil|1530–1616 Brésil|1530–1616 Brasil|1530–1616 Brasilien
+Tomé de Sousa to Salvador|Tomé de Sousa vers Salvador|Tomé de Sousa a Salvador|Tomé de Sousa til Salvador
+Villegagnon to Guanabara|Villegagnon vers Guanabara|Villegagnon a Guanabara|Villegagnon til Guanabara
+Mem de Sá to Rio de Janeiro|Mem de Sá vers Rio de Janeiro|Mem de Sá a Río de Janeiro|Mem de Sá til Rio de Janeiro
+Campaign against São Luís|Campagne contre São Luís|Campaña contra São Luís|Felttog mod São Luís
+Castelo Branco founds Belém|Castelo Branco fonde Belém|Castelo Branco funda Belém|Castelo Branco grundlægger Belém
+1565–1606 The Philippines|1565–1606 Les Philippines|1565–1606 Las Filipinas|1565–1606 Filippinerne
+Legazpi and Salcedo to Manila|Legazpi et Salcedo vers Manille|Legazpi y Salcedo a Manila|Legazpi og Salcedo til Manila
+Salcedo through northern Luzon|Salcedo dans le nord de Luçon|Salcedo por el norte de Luzón|Salcedo gennem det nordlige Luzon
+Acuña to Ternate|Acuña vers Ternate|Acuña a Ternate|Acuña til Ternate
+1637–55 New Sweden|1637–55 Nouvelle-Suède|1637–55 Nueva Suecia|1637–55 Ny Sverige
+Kalmar Nyckel and Fogel Grip|Kalmar Nyckel et Fogel Grip|Kalmar Nyckel y Fogel Grip|Kalmar Nyckel og Fogel Grip
+1733–34 Rising on St John|1733–34 Soulèvement à Saint-Jean|1733–34 Levantamiento en Saint John|1733–34 Oprøret på Sankt Jan
+Soldiers from Martinique|Soldats de la Martinique|Soldados de Martinica|Soldater fra Martinique
+1784–1841 Russian America|1784–1841 Amérique russe|1784–1841 América rusa|1784–1841 Russisk Amerika
+Grigory Shelikhov|Grigori Chelikhov|Grigori Shélijov|Grigorij Sjelikhov
+Aleksandr Baranov|Alexandre Baranov|Aleksandr Baránov|Aleksandr Baranov
+Krusenstern around the world|Krusenstern autour du monde|Krusenstern alrededor del mundo|Krusenstern jorden rundt
+Lisyansky to Sitka|Lissianski vers Sitka|Lisianski a Sitka|Lisjanskij til Sitka
+Ivan Kuskov to Fort Ross|Ivan Kouskov vers Fort Ross|Iván Kuskov a Fort Ross|Ivan Kuskov til Fort Ross
+1825–30 Java War|1825–30 Guerre de Java|1825–30 Guerra de Java|1825–30 Javakrigen
+Diponegoro towards Surakarta|Diponegoro vers Surakarta|Diponegoro hacia Surakarta|Diponegoro mod Surakarta
+De Kock to Yogyakarta|De Kock vers Yogyakarta|De Kock a Yogyakarta|De Kock til Yogyakarta
+Diponegoro’s last months|Derniers mois de Diponegoro|Últimos meses de Diponegoro|Diponegoros sidste måneder
+Diponegoro sent to exile|Diponegoro envoyé en exil|Diponegoro enviado al exilio|Diponegoro sendes i eksil
+1830 Algeria|1830 Algérie|1830 Argelia|1830 Algeriet
+Fleet to Algiers|Flotte vers Alger|Flota a Argel|Flåde til Algier
+Algiers|Alger|Argel|Algier
+1844–57 Isly and Kabylia|1844–57 Isly et Kabylie|1844–57 Isly y Cabilia|1844–57 Isly og Kabylien
+Bugeaud to Isly|Bugeaud vers l’Isly|Bugeaud a Isly|Bugeaud til Isly
+Randon in Kabylia|Randon en Kabylie|Randon en Cabilia|Randon i Kabylien
+1858–62 Tourane and Saigon|1858–62 Tourane et Saïgon|1858–62 Tourane y Saigón|1858–62 Tourane og Saigon
+Admiral Charner|L’amiral Charner|Almirante Charner|Admiral Charner
+1862 Mexico|1862 Mexique|1862 México|1862 Mexico
+Lorencez to Puebla|Lorencez vers Puebla|Lorencez a Puebla|Lorencez til Puebla
+Forey to Mexico City|Forey vers Mexico|Forey a Ciudad de México|Forey til Mexico City
+Juárez to the north|Juárez vers le nord|Juárez al norte|Juárez mod nord
+1866–68 Up the Mekong|1866–68 En remontant le Mékong|1866–68 Mekong arriba|1866–68 Op ad Mekong
+Lagrée and Garnier|Lagrée et Garnier|Lagrée y Garnier|Lagrée og Garnier
+1873–1904 War for Aceh|1873–1904 Guerre d’Aceh|1873–1904 Guerra de Aceh|1873–1904 Krigen om Aceh
+Köhler’s first landing|Premier débarquement de Köhler|Primer desembarco de Köhler|Köhlers første landgang
+Van Swieten takes the palace|Van Swieten prend le palais|Van Swieten toma el palacio|Van Swieten tager paladset
+Van Daalen in the Gayo highlands|Van Daalen dans les hautes terres gayo|Van Daalen en las tierras altas gayo|Van Daalen i Gayohøjlandet
+1874–89 Stanley on the Congo|1874–89 Stanley sur le Congo|1874–89 Stanley en el Congo|1874–89 Stanley på Congo
+Across Africa|À travers l’Afrique|A través de África|Tværs gennem Afrika
+Posts for Leopold II|Postes pour Léopold II|Puestos para Leopoldo II|Stationer til Leopold II
+Relief of Emin Pasha|Secours à Emin Pacha|Rescate de Emín Pachá|Undsætning af Emin Pasha
+1875–82 Brazza on Ogooué and Congo|1875–82 Brazza sur l’Ogooué et le Congo|1875–82 Brazza en el Ogooué y el Congo|1875–82 Brazza på Ogooué og Congo
+First journey|Premier voyage|Primer viaje|Første rejse
+To the Makoko|Vers le Makoko|Al Makoko|Til makokoen
+1881 Tunisia|1881 Tunisie|1881 Túnez|1881 Tunesien
+Landing at Bizerte|Débarquement à Bizerte|Desembarco en Bizerta|Landgang ved Bizerte
+From Algeria to El Kef|De l’Algérie au Kef|De Argelia a El Kef|Fra Algeriet til El Kef
+To Kairouan|Vers Kairouan|A Kairuán|Til Kairouan
+1882–98 Samory Touré|1882–98 Samori Touré|1882–98 Samori Turé|1882–98 Samory Touré
+Samory moves east|Samori va vers l’est|Samori se desplaza al este|Samory flytter mod øst
+Archinard and Humbert|Archinard et Humbert|Archinard y Humbert|Archinard og Humbert
+1883–85 Tonkin and China|1883–85 Tonkin et Chine|1883–85 Tonkín y China|1883–85 Tonkin og Kina
+Courbet at Thuận An|Courbet à Thuận An|Courbet en Thuận An|Courbet ved Thuận An
+Sơn Tây and Bắc Ninh|Sơn Tây et Bắc Ninh|Sơn Tây y Bắc Ninh|Sơn Tây og Bắc Ninh
+Lạng Sơn and Zhennan Pass|Lạng Sơn et la passe de Zhennan|Lạng Sơn y el paso de Zhennan|Lạng Sơn og Zhennanpasset
+Courbet against China|Courbet contre la Chine|Courbet contra China|Courbet mod Kina
+1885–96 Italy against Ethiopia|1885–96 L’Italie contre l’Éthiopie|1885–96 Italia contra Etiopía|1885–96 Italien mod Etiopien
+From Massawa to the highlands|De Massaoua aux hautes terres|De Masaua a las tierras altas|Fra Massawa til højlandet
+Baratieri to Adwa|Baratieri vers Adoua|Baratieri a Adua|Baratieri til Adwa
+Menelik II|Ménélik II|Menelik II|Menelik II
+1890–92 Race for Katanga|1890–92 Course au Katanga|1890–92 Carrera por Katanga|1890–92 Kapløb om Katanga
+Stairs from the east coast|Stairs depuis la côte est|Stairs desde la costa este|Stairs fra østkysten
+Le Marinel from Lusambo|Le Marinel depuis Lusambo|Le Marinel desde Lusambo|Le Marinel fra Lusambo
+1892–94 War against Dahomey|1892–94 Guerre contre le Dahomey|1892–94 Guerra contra Dahomey|1892–94 Krig mod Dahomey
+Dodds to Abomey|Dodds vers Abomey|Dodds a Abomey|Dodds til Abomey
+Paknam crisis 1893|Crise de Paknam 1893|Crisis de Paknam 1893|Paknamkrisen 1893
+French gunboats|Canonnières françaises|Cañoneras francesas|Franske kanonbåde
+French advance on the Mekong|Avance française sur le Mékong|Avance francés en el Mekong|Fransk fremrykning ved Mekong
+Expedition from Java|Expédition de Java|Expedición desde Java|Ekspedition fra Java
+1895 Madagascar|1895 Madagascar|1895 Madagascar|1895 Madagaskar
+Duchesne to Antananarivo|Duchesne vers Antananarivo|Duchesne a Antananarivo|Duchesne til Antananarivo
+Queen Ranavalona III into exile|La reine Ranavalona III en exil|La reina Ranavalona III al exilio|Dronning Ranavalona III i eksil
+1898 Marchand to Fashoda|1898 Marchand vers Fachoda|1898 Marchand a Fashoda|1898 Marchand til Fashoda
+Captain Marchand across Africa|Le capitaine Marchand à travers l’Afrique|El capitán Marchand a través de África|Kaptajn Marchand tværs gennem Afrika
+Kitchener up the Nile|Kitchener remonte le Nil|Kitchener Nilo arriba|Kitchener op ad Nilen
+1898–1900 Three columns to Lake Chad|1898–1900 Trois colonnes vers le lac Tchad|1898–1900 Tres columnas al lago Chad|1898–1900 Tre kolonner til Tchadsøen
+Foureau and Lamy across the Sahara|Foureau et Lamy à travers le Sahara|Foureau y Lamy por el Sahara|Foureau og Lamy gennem Sahara
+Voulet and Chanoine, then Joalland|Voulet et Chanoine, puis Joalland|Voulet y Chanoine, luego Joalland|Voulet og Chanoine, derefter Joalland
+Gentil from the Congo|Gentil depuis le Congo|Gentil desde el Congo|Gentil fra Congo
+1898 War with Spain|1898 Guerre contre l’Espagne|1898 Guerra con España|1898 Krig med Spanien
+Dewey to Manila Bay|Dewey vers la baie de Manille|Dewey a la bahía de Manila|Dewey til Manilabugten
+USS Oregon round South America|USS Oregon autour de l’Amérique du Sud|USS Oregon alrededor de Sudamérica|USS Oregon rundt om Sydamerika
+Shafter’s army to Santiago|L’armée de Shafter vers Santiago|El ejército de Shafter a Santiago|Shafters hær til Santiago
+Miles lands on Puerto Rico|Miles débarque à Porto Rico|Miles desembarca en Puerto Rico|Miles går i land på Puerto Rico
+Cervera’s squadron to Santiago|L’escadre de Cervera vers Santiago|La escuadra de Cervera a Santiago|Cerveras eskadre til Santiago
+1904–08 War against Herero and Nama|1904–08 Guerre contre les Herero et les Nama|1904–08 Guerra contra hereros y namas|1904–08 Krig mod herero og nama
+Trotha to the Waterberg|Trotha vers le Waterberg|Trotha al Waterberg|Trotha til Waterberg
+Herero driven into the desert|Les Herero chassés dans le désert|Los hereros, empujados al desierto|Hereroerne drives ud i ørkenen
+Against the Nama|Contre les Nama|Contra los namas|Mod nama
+Prisoners to Shark Island|Prisonniers vers l’île aux Requins|Prisioneros a la isla Tiburón|Fanger til Shark Island
+1905–07 Maji Maji war|1905–07 Guerre des Maji-Maji|1905–07 Guerra maji maji|1905–07 Maji Maji-krigen
+Spread of the rising|Extension du soulèvement|Extensión del levantamiento|Oprøret breder sig
+Troops from Kilwa|Troupes de Kilwa|Tropas de Kilwa|Tropper fra Kilwa
+Landing at Sanur|Débarquement à Sanur|Desembarco en Sanur|Landgang ved Sanur
+1907–14 France in Morocco|1907–14 La France au Maroc|1907–14 Francia en Marruecos|1907–14 Frankrig i Marokko
+Moinier to Fez|Moinier vers Fès|Moinier a Fez|Moinier til Fez
+Mangin to Marrakesh|Mangin vers Marrakech|Mangin a Marrakech|Mangin til Marrakesh
+Taza, link with Algeria|Taza, liaison avec l’Algérie|Taza, enlace con Argelia|Taza, forbindelse til Algeriet
+1911–31 Conquest of Libya|1911–31 Conquête de la Libye|1911–31 Conquista de Libia|1911–31 Erobring af Libyen
+Landing at Tripoli|Débarquement à Tripoli|Desembarco en Trípoli|Landgang ved Tripoli
+To Benghazi and Tobruk|Vers Benghazi et Tobrouk|A Bengasi y Tobruk|Til Benghazi og Tobruk
+Miani to the Fezzan|Miani vers le Fezzan|Miani al Fezán|Miani til Fezzan
+Graziani to Kufra|Graziani vers Koufra|Graziani a Kufra|Graziani til Kufra
+People of the Jebel into camps|Les gens du Djebel dans des camps|La gente del Yébel, a campos|Jebelbefolkningen i lejre
+Africa 1914–1918|Afrique 1914–1918|África 1914–1918|Afrika 1914–1918
+Conquest of Togo|Conquête du Togo|Conquista de Togo|Erobring af Togo
+Cameroon: from the coast|Cameroun : depuis la côte|Camerún: desde la costa|Cameroun: fra kysten
+Cameroon: from Nigeria|Cameroun : depuis le Nigeria|Camerún: desde Nigeria|Cameroun: fra Nigeria
+Botha's northern force|Force nord de Botha|Fuerza norte de Botha|Bothas nordlige styrke
+Occupation of Windhoek|Occupation de Windhoek|Ocupación de Windhoek|Besættelse af Windhoek
+Advance from Lüderitz|Avance depuis Lüderitz|Avance desde Lüderitz|Fremrykning fra Lüderitz
+Smuts in German East Africa|Smuts en Afrique orientale allemande|Smuts en el África Oriental Alemana|Smuts i Tysk Østafrika
+Belgian advance to Tabora|Avance belge vers Tabora|Avance belga a Tabora|Belgisk fremrykning til Tabora
+Advance from Nyasaland|Avance depuis le Nyassaland|Avance desde Nyasalandia|Fremrykning fra Nyasaland
+Lettow-Vorbeck's march|Marche de Lettow-Vorbeck|Marcha de Lettow-Vorbeck|Lettow-Vorbecks march
+1920 French march on Damascus|1920 Marche française sur Damas|1920 Marcha francesa sobre Damasco|1920 Fransk march mod Damaskus
+French army under Goybet|Armée française de Goybet|Ejército francés de Goybet|Fransk hær under Goybet
+1921–26 Rif War|1921–26 Guerre du Rif|1921–26 Guerra del Rif|1921–26 Rifkrigen
+Abd el-Krim towards Melilla|Abd el-Krim vers Melilla|Abd el-Krim hacia Melilla|Abd el-Krim mod Melilla
+To the edge of Fez|Jusqu’aux abords de Fès|Hasta las puertas de Fez|Til udkanten af Fez
+Landing at Alhucemas|Débarquement d’Al Hoceima|Desembarco de Alhucemas|Landgang ved Alhucemas
+French and Spanish to Targuist|Français et Espagnols vers Targuist|Franceses y españoles a Targuist|Franske og spanske til Targuist
+1935–36 Italy invades Ethiopia|1935–36 L’Italie envahit l’Éthiopie|1935–36 Italia invade Etiopía|1935–36 Italien invaderer Etiopien
+De Bono and Badoglio from Eritrea|De Bono et Badoglio depuis l’Érythrée|De Bono y Badoglio desde Eritrea|De Bono og Badoglio fra Eritrea
+Graziani from Somalia|Graziani depuis la Somalie|Graziani desde Somalia|Graziani fra Somalia
+Graziani to Harar|Graziani vers Harar|Graziani a Harar|Graziani til Harar
+Haile Selassie into exile|Haïlé Sélassié en exil|Haile Selassie al exilio|Haile Selassie i eksil
+1940 Leclerc and the Free French|1940 Leclerc et la France libre|1940 Leclerc y la Francia Libre|1940 Leclerc og De Frie Franske
+Cameroon, Chad and Kufra|Cameroun, Tchad et Koufra|Camerún, Chad y Kufra|Cameroun, Tchad og Kufra
+Through the Fezzan to Tunisia|Par le Fezzan vers la Tunisie|Por el Fezán a Túnez|Gennem Fezzan til Tunesien
+From Normandy to Paris and Strasbourg|De Normandie à Paris et Strasbourg|De Normandía a París y Estrasburgo|Fra Normandiet til Paris og Strasbourg
+De Lattre from Provence to Alsace|De Lattre de la Provence à l’Alsace|De Lattre de Provenza a Alsacia|De Lattre fra Provence til Alsace
+1947–49 War for Indonesia|1947–49 Guerre d’Indonésie|1947–49 Guerra por Indonesia|1947–49 Krigen om Indonesien
+Across western Java|À travers l’ouest de Java|Por el oeste de Java|Gennem det vestlige Java
+Across eastern Java|À travers l’est de Java|Por el este de Java|Gennem det østlige Java
+Paratroopers to Yogyakarta|Paras à Yogyakarta|Paracaidistas a Yogyakarta|Faldskærmssoldater til Yogyakarta
+Sudirman’s guerrilla march|Marche de guérilla de Sudirman|Marcha guerrillera de Sudirman|Sudirmans guerillamarch
+1946–54 War for Indochina|1946–54 Guerre d’Indochine|1946–54 Guerra de Indochina|1946–54 Krigen om Indokina
+Leclerc returns to Tonkin|Leclerc revient au Tonkin|Leclerc vuelve a Tonkín|Leclerc vender tilbage til Tonkin
+Việt Minh on Route 4|Le Viêt-minh sur la route 4|El Viet Minh en la ruta 4|Việt Minh på Rute 4
+Airlift to Dien Bien Phu|Pont aérien vers Diên Biên Phu|Puente aéreo a Dien Bien Phu|Luftbro til Dien Bien Phu
+Giáp to Dien Bien Phu|Giáp vers Diên Biên Phu|Giáp a Dien Bien Phu|Giáp til Dien Bien Phu
+1961–74 Portugal’s wars in Africa|1961–74 Guerres du Portugal en Afrique|1961–74 Guerras de Portugal en África|1961–74 Portugals krige i Afrika
+Troops from Lisbon to Angola|Troupes de Lisbonne vers l’Angola|Tropas de Lisboa a Angola|Tropper fra Lissabon til Angola
+Rising in northern Angola|Soulèvement dans le nord de l’Angola|Levantamiento en el norte de Angola|Oprør i det nordlige Angola
+FRELIMO to the Zambezi|Le FRELIMO vers le Zambèze|FRELIMO al Zambeze|FRELIMO til Zambezi
+PAIGC in Guinea|Le PAIGC en Guinée|PAIGC en Guinea|PAIGC i Guinea
+1975 Green March|1975 Marche verte|1975 Marcha Verde|1975 Den Grønne March
+The Green March|La Marche verte|La Marcha Verde|Den Grønne March
+Last Spanish soldiers leave|Départ des derniers soldats espagnols|Parten los últimos soldados españoles|De sidste spanske soldater rejser
+Belgian paratroopers|Parachutistes belges|Paracaidistas belgas|Belgiske faldskærmstropper
+To Katanga|Vers le Katanga|A Katanga|Til Katanga
+Afonso V|Alphonse V|Alfonso V|Afonso V
+French airlift|Pont aérien français|Puente aéreo francés|Fransk luftbro
+Belgian advance|Avance belge|Avance belga|Belgisk fremrykning
+Portuguese campaign|Campagne portugaise|Campaña portuguesa|Portugisisk felttog
+Captain Marchand|Capitaine Marchand|Capitán Marchand|Kaptajn Marchand
+Cervera’s squadron|Escadre de Cervera|Escuadra de Cervera|Cerveras eskadre
+Dewey to Manila|Dewey vers Manille|Dewey a Manila|Dewey til Manila
+Diponegoro into exile|Exil de Diponegoro|Exilio de Diponegoro|Diponegoro i eksil
+Foureau and Lamy|Foureau et Lamy|Foureau y Lamy|Foureau og Lamy
+French and Spanish|Français et Espagnols|Franceses y españoles|Franskmænd og spaniere
+Algeria – El Kef|Algérie – Le Kef|Argelia – El Kef|Algeriet – El Kef
+Massawa – highlands|Massaoua – hauts plateaux|Massawa – tierras altas|Massawa – højlandet
+Normandy – Paris|Normandie – Paris|Normandía – París|Normandiet – Paris
+Haile Selassie|Haïlé Sélassié|Haile Selassie|Haile Selassie
+Herero driven out|Herero chassés|Herero expulsados|Hereroerne fordrives
+Ivan Kuskov|Ivan Kouskov|Iván Kuskov|Ivan Kuskov
+Spanish withdrawal|Retrait espagnol|Retirada española|Spansk tilbagetrækning
+Portuguese march|Marche portugaise|Marcha portuguesa|Portugisisk march
+To Puerto Rico|Vers Porto Rico|A Puerto Rico|Til Puerto Rico
+Deportation|Déportation|Deportación|Deportation
+Prisoners|Prisonniers|Prisioneros|Fanger
+Rising in Angola|Soulèvement en Angola|Levantamiento en Angola|Oprør i Angola
+Sebastian|Sébastien|Sebastián|Sebastian
+Shafter’s army|Armée de Shafter|Ejército de Shafter|Shafters hær
+Stairs to Katanga|Stairs vers le Katanga|Stairs a Katanga|Stairs til Katanga
+Mamluk fleet|Flotte mamelouke|Flota mameluca|Mamlukisk flåde
+Montejos|Les Montejo|Los Montejo|Montejoerne
+Fleet to Ceuta|Flotte vers Ceuta|Flota a Ceuta|Flåde til Ceuta
+Fezzan to Tunisia|Du Fezzan en Tunisie|De Fezán a Túnez|Fezzan til Tunesien
+Tlaxcalan allies|Alliés tlaxcaltèques|Aliados tlaxcaltecas|Tlaxcalanske allierede
+To Benghazi|Vers Benghazi|A Bengasi|Til Benghazi
+Toledo’s troops|Troupes de Toledo|Tropas de Toledo|Toledos tropper
+Portuguese troops|Troupes portugaises|Tropas portuguesas|Portugisiske tropper
+Việt Minh|Viêt Minh|Viet Minh|Viet Minh
+Voulet and Chanoine|Voulet et Chanoine|Voulet y Chanoine|Voulet og Chanoine

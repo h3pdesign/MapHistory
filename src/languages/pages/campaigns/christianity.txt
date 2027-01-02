@@ -1,0 +1,140 @@
+# French, Spanish and Danish for public/campaigns/christianity.json: English|French|Spanish|Danish.
+Apostles|Apôtres|Apóstoles|Apostle
+Churches of the East|Églises d’Orient|Iglesias de Oriente|Østens kirker
+Missions from Rome and the Franks|Missions de Rome et des Francs|Misiones de Roma y los francos|Missioner fra Rom og frankerne
+Irish and English missions|Missions irlandaises et anglaises|Misiones irlandesas e inglesas|Irske og engelske missioner
+Constantinople|Constantinople|Constantinopla|Konstantinopel
+Exile|Exil|Exilio|Eksil
+Journeys and missions|Voyages et missions|Viajes y misiones|Rejser og missioner
+c. 34–44 From Jerusalem to Antioch|v. 34–44 De Jérusalem à Antioche|c. 34–44 De Jerusalén a Antioquía|ca. 34–44 Fra Jerusalem til Antiokia
+Philip preaches in Samaria|Philippe prêche en Samarie|Felipe predica en Samaria|Filip prædiker i Samaria
+Philip along the coast|Philippe le long de la côte|Felipe por la costa|Filip langs kysten
+Paul to Damascus|Paul vers Damas|Pablo a Damasco|Paulus til Damaskus
+Peter to Caesarea|Pierre vers Césarée|Pedro a Cesarea|Peter til Cæsarea
+The scattered community reaches Antioch|La communauté dispersée atteint Antioche|La comunidad dispersa llega a Antioquía|Den spredte menighed når Antiokia
+c. 47–49 Paul’s first journey|v. 47–49 Premier voyage de Paul|c. 47–49 Primer viaje de Pablo|ca. 47–49 Paulus’ første rejse
+Over Cyprus to Perga|Par Chypre vers Pergé|Por Chipre a Perge|Over Cypern til Perge
+To the cities of Galatia|Vers les villes de Galatie|A las ciudades de Galacia|Til Galatiens byer
+c. 49–52 Paul’s second journey|v. 49–52 Deuxième voyage de Paul|c. 49–52 Segundo viaje de Pablo|ca. 49–52 Paulus’ anden rejse
+Across Asia Minor to Troas|À travers l’Asie Mineure vers Troas|Por Asia Menor a Troas|Gennem Lilleasien til Troas
+Paul crosses to Europe|Paul passe en Europe|Pablo cruza a Europa|Paulus sætter over til Europa
+Philippi, Thessalonica, Athens and Corinth|Philippes, Thessalonique, Athènes et Corinthe|Filipos, Tesalónica, Atenas y Corinto|Filippi, Thessaloniki, Athen og Korinth
+Over Ephesus to Caesarea|Par Éphèse vers Césarée|Por Éfeso a Cesarea|Over Efesos til Cæsarea
+c. 53–58 Paul’s third journey|v. 53–58 Troisième voyage de Paul|c. 53–58 Tercer viaje de Pablo|ca. 53–58 Paulus’ tredje rejse
+To Ephesus|Vers Éphèse|A Éfeso|Til Efesos
+Through Macedonia to Corinth|Par la Macédoine vers Corinthe|Por Macedonia a Corinto|Gennem Makedonien til Korinth
+From Philippi to Jerusalem|De Philippes à Jérusalem|De Filipos a Jerusalén|Fra Filippi til Jerusalem
+c. 60 Paul is sent to Rome|v. 60 Paul est envoyé à Rome|c. 60 Pablo es enviado a Roma|ca. 60 Paulus sendes til Rom
+As a prisoner to Malta and Puteoli|Prisonnier, vers Malte et Pouzzoles|Como preso a Malta y Puteoli|Som fange til Malta og Puteoli
+On the Appian Way to Rome|Par la voie Appienne vers Rome|Por la vía Apia a Roma|Ad Via Appia til Rom
+52 Thomas in India, by tradition|52 Thomas en Inde, selon la tradition|52 Tomás en la India, según la tradición|52 Thomas i Indien, ifølge traditionen
+Thomas to Kerala|Thomas vers le Kerala|Tomás a Kerala|Thomas til Kerala
+52, by tradition|52, selon la tradition|52, según la tradición|52, ifølge traditionen
+Thomas to Mylapore|Thomas vers Mylapore|Tomás a Mylapore|Thomas til Mylapore
+by tradition|selon la tradition|según la tradición|ifølge traditionen
+c. 301–315 Armenia|v. 301–315 Arménie|c. 301–315 Armenia|ca. 301–315 Armenien
+Gregory to Caesarea and back|Grégoire vers Césarée et retour|Gregorio a Cesarea y vuelta|Gregor til Cæsarea og tilbage
+c. 316–330 Frumentius|v. 316–330 Frumence|c. 316–330 Frumencio|ca. 316–330 Frumentius
+The shipwreck of Frumentius|Naufrage de Frumence|Naufragio de Frumencio|Frumentius’ skibbrud
+Frumentius to Athanasius and back|Frumence chez Athanase et retour|Frumencio a Atanasio y vuelta|Frumentius til Athanasios og tilbage
+335–366 Exiles of Athanasius|335–366 Exils d’Athanase|335–366 Exilios de Atanasio|335–366 Athanasios’ eksiler
+First exile, in Trier|Premier exil, à Trèves|Primer exilio, en Tréveris|Første eksil, i Trier
+Second exile, in Rome|Deuxième exil, à Rome|Segundo exilio, en Roma|Andet eksil, i Rom
+With the monks of the desert|Avec les moines du désert|Con los monjes del desierto|Hos ørkenens munke
+c. 341–383 Ulfilas and the Goths|v. 341–383 Ulfila et les Goths|c. 341–383 Ulfilas y los godos|ca. 341–383 Wulfila og goterne
+Ulfilas becomes bishop of the Goths|Ulfila devient évêque des Goths|Ulfilas es obispo de los godos|Wulfila bliver goternes biskop
+Flight across the Danube|Fuite par le Danube|Huida por el Danubio|Flugt over Donau
+431–461 Ireland|431–461 Irlande|431–461 Irlanda|431–461 Irland
+Palladius is sent to the Irish|Palladius est envoyé aux Irlandais|Paladio es enviado a los irlandeses|Palladius sendes til irerne
+Palladius lands in Leinster|Palladius débarque au Leinster|Paladio desembarca en Leinster|Palladius går i land i Leinster
+Patrick returns to Ireland|Patrick revient en Irlande|Patricio vuelve a Irlanda|Patrick vender tilbage til Irland
+Patrick in the north|Patrick dans le nord|Patricio en el norte|Patrick i nord
+543–580 Missions to Nubia|543–580 Missions en Nubie|543–580 Misiones a Nubia|543–580 Missioner til Nubien
+Julian to Nobatia|Julien vers la Nobatie|Juliano a Nobatia|Julian til Nobatia
+Longinus to Alodia|Longin vers l’Alodie|Longino a Alodia|Longinus til Alodia
+563–597 Columba and the Picts|563–597 Colomba et les Pictes|563–597 Columba y los pictos|563–597 Columba og pikterne
+Columba sails to Iona|Colomba fait voile vers Iona|Columba navega a Iona|Columba sejler til Iona
+To the king of the Picts|Chez le roi des Pictes|Al rey de los pictos|Til pikternes konge
+596–604 Gregory’s mission to the English|596–604 Mission de Grégoire chez les Anglais|596–604 Misión de Gregorio a los ingleses|596–604 Gregors mission til englænderne
+Augustine to Kent|Augustin vers le Kent|Agustín a Kent|Augustin til Kent
+New sees in Rochester and London|Nouveaux sièges à Rochester et Londres|Nuevas sedes en Rochester y Londres|Nye bispesæder i Rochester og London
+590–614 Columbanus and Gall|590–614 Colomban et Gall|590–614 Columbano y Galo|590–614 Columban og Gallus
+Columbanus to Luxeuil|Colomban vers Luxeuil|Columbano a Luxeuil|Columban til Luxeuil
+Driven out, to Lake Constance and Bobbio|Chassé, vers le lac de Constance et Bobbio|Expulsado, al lago de Constanza y Bobbio|Fordrevet, til Bodensøen og Bobbio
+Gall stays in the forest|Gall reste dans la forêt|Galo se queda en el bosque|Gallus bliver i skoven
+625–687 The English kingdoms|625–687 Les royaumes anglais|625–687 Los reinos ingleses|625–687 De engelske kongeriger
+Paulinus to York|Paulin vers York|Paulino a York|Paulinus til York
+Aidan to Lindisfarne|Aidan vers Lindisfarne|Aidan a Lindisfarne|Aidan til Lindisfarne
+Birinus to the West Saxons|Birinus chez les Saxons de l’Ouest|Birino a los sajones occidentales|Birinus til vestsakserne
+Cedd to the East Saxons|Cedd chez les Saxons de l’Est|Cedd a los sajones orientales|Cedd til østsakserne
+Wilfrid to the South Saxons|Wilfrid chez les Saxons du Sud|Wilfrido a los sajones del sur|Wilfrid til sydsakserne
+635 The Church of the East reaches China|635 L’Église d’Orient atteint la Chine|635 La Iglesia de Oriente llega a China|635 Østens Kirke når Kina
+Alopen to Chang’an|Alopen vers Chang’an|Alopen a Chang’an|Alopen til Chang’an
+690–739 Willibrord and the Frisians|690–739 Willibrord et les Frisons|690–739 Willibrordo y los frisones|690–739 Willibrord og friserne
+From Ireland to the Rhine|D’Irlande au Rhin|De Irlanda al Rin|Fra Irland til Rhinen
+To Utrecht and Rome|Vers Utrecht et Rome|A Utrecht y Roma|Til Utrecht og Rom
+To the Danes and Heligoland|Chez les Danois et à Heligoland|A los daneses y Heligoland|Til danerne og Helgoland
+716–754 Boniface in Germany|716–754 Boniface en Allemagne|716–754 Bonifacio en Alemania|716–754 Bonifacius i Tyskland
+First journey, to Frisia|Premier voyage, en Frise|Primer viaje, a Frisia|Første rejse, til Frisland
+To Rome, Thuringia and Hesse|Vers Rome, la Thuringe et la Hesse|A Roma, Turingia y Hesse|Til Rom, Thüringen og Hessen
+Dioceses for Bavaria|Des diocèses pour la Bavière|Diócesis para Baviera|Stifter til Bayern
+Last journey, to Dokkum|Dernier voyage, à Dokkum|Último viaje, a Dokkum|Sidste rejse, til Dokkum
+His body is brought to Fulda|Son corps est porté à Fulda|Su cuerpo es llevado a Fulda|Hans lig føres til Fulda
+826–854 Ansgar in the North|826–854 Anschaire dans le Nord|826–854 Óscar en el Norte|826–854 Ansgar i Norden
+With King Harald to Denmark|Avec le roi Harald au Danemark|Con el rey Harald a Dinamarca|Med kong Harald til Danmark
+To Birka on Lake Mälaren|Vers Birka sur le lac Mälar|A Birka, en el lago Mälaren|Til Birka ved Mälaren
+Hamburg becomes a see|Hambourg devient un évêché|Hamburgo se vuelve sede episcopal|Hamborg bliver bispesæde
+Second journey to Birka|Deuxième voyage à Birka|Segundo viaje a Birka|Anden rejse til Birka
+863–893 Cyril, Methodius and their pupils|863–893 Cyrille, Méthode et leurs élèves|863–893 Cirilo, Metodio y sus discípulos|863–893 Kyrillos, Methodios og deres elever
+From Constantinople to Moravia|De Constantinople en Moravie|De Constantinopla a Moravia|Fra Konstantinopel til Mähren
+Over Venice to Rome|Par Venise vers Rome|Por Venecia a Roma|Over Venedig til Rom
+The pupils go to Bulgaria|Les élèves vont en Bulgarie|Los discípulos van a Bulgaria|Eleverne drager til Bulgarien
+Clement to Ohrid|Clément vers Ohrid|Clemente a Ohrid|Kliment til Ohrid
+957–989 The Rus|957–989 Les Rus’|957–989 Los rus|957–989 Rus’
+Olga to Constantinople|Olga vers Constantinople|Olga a Constantinopla|Olga til Konstantinopel
+From Cherson to Kyiv|De Chersonèse à Kyiv|De Quersoneso a Kiev|Fra Cherson til Kyiv
+983–1009 Adalbert and Bruno|983–1009 Adalbert et Bruno|983–1009 Adalberto y Bruno|983–1009 Adalbert og Bruno
+Adalbert to the Prussians|Adalbert chez les Prussiens|Adalberto a los prusianos|Adalbert til preusserne
+Otto III to the grave in Gniezno|Otton III à la tombe de Gniezno|Otón III a la tumba de Gniezno|Otto III til graven i Gniezno
+Bruno of Querfurt to the Baltic border|Bruno de Querfurt vers la frontière balte|Bruno de Querfurt a la frontera báltica|Bruno af Querfurt til den baltiske grænse
+Across Asia Minor|Par l’Asie Mineure|Por Asia Menor|Gennem Lilleasien
+Adalbert|Adalbert|Adalberto|Adalbert
+Paul to Malta|Paul vers Malte|Pablo a Malta|Paulus til Malta
+Bruno of Querfurt|Bruno de Querfurt|Bruno de Querfurt|Bruno af Querfurt
+Driven out|Chassés|Expulsados|Fordrevet
+First exile|Premier exil|Primer exilio|Første eksil
+Ulfilas to Moesia|Ulfila vers la Mésie|Ulfilas a Mesia|Wulfila til Moesien
+Cherson – Kyiv|Cherson – Kyïv|Quersón – Kiev|Cherson – Kyiv
+Constantinople – Moravia|Constantinople – Moravie|Constantinopla – Moravia|Konstantinopel – Mähren
+Ireland – Rhine|Irlande – Rhin|Irlanda – Rin|Irland – Rhinen
+Philippi – Jerusalem|Philippes – Jérusalem|Filipos – Jerusalén|Filippi – Jerusalem
+Frumentius|Frumence|Frumencio|Frumentius
+Gall|Gall|Galo|Gallus
+Gregory to Caesarea|Grégoire vers Césarée|Gregorio a Cesarea|Gregor til Cæsarea
+Ansgar to Hamburg|Anschaire vers Hambourg|Anscario a Hamburgo|Ansgar til Hamborg
+Boniface to Fulda|Boniface vers Fulda|Bonifacio a Fulda|Bonifatius til Fulda
+Last journey|Dernier voyage|Último viaje|Sidste rejse
+Mellitus to London|Mellitus vers Londres|Melito a Londres|Mellitus til London
+Paul to Rome|Paul vers Rome|Pablo a Roma|Paulus til Rom
+Otto III|Othon III|Otón III|Otto III
+Over Cyprus|Par Chypre|Por Chipre|Over Cypern
+Over Ephesus|Par Éphèse|Por Éfeso|Over Efesos
+Over Venice|Par Venise|Por Venecia|Over Venedig
+Patrick|Patrick|Patricio|Patrick
+Paul|Paul|Pablo|Paulus
+Philip|Philippe|Felipe|Filip
+Paul to Corinth|Paul vers Corinthe|Pablo a Corinto|Paulus til Korinth
+Second exile|Second exil|Segundo exilio|Andet eksil
+Ansgar to Birka|Anschaire vers Birka|Anscario a Birka|Ansgar til Birka
+Clement to Bulgaria|Clément en Bulgarie|Clemente a Bulgaria|Kliment til Bulgarien
+To Antioch|Vers Antioche|A Antioquía|Til Antiokia
+Shipwreck|Naufrage|Naufragio|Skibbrud
+Through Macedonia|À travers la Macédoine|Por Macedonia|Gennem Makedonien
+To Birka|Vers Birka|A Birka|Til Birka
+To Utrecht|Vers Utrecht|A Utrecht|Til Utrecht
+Willibrord to Denmark|Willibrord au Danemark|Willibrordo a Dinamarca|Willibrord til Danmark
+Paul to Galatia|Paul vers la Galatie|Pablo a Galacia|Paulus til Galatien
+Columba to Inverness|Colomba vers Inverness|Columba a Inverness|Columba til Inverness
+Ulfilas|Ulfila|Ulfilas|Wulfila
+With King Harald|Avec le roi Harald|Con el rey Harald|Med kong Harald
+Athanasius in hiding|Athanase caché|Atanasio oculto|Athanasios i skjul

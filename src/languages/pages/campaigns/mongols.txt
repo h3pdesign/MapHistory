@@ -1,0 +1,192 @@
+# French, Spanish and Danish for public/campaigns/mongols.json: English|French|Spanish|Danish.
+Khwarazm 1218–24|Khwarezm 1218–24|Corasmia 1218–24|Khwarezm 1218–24
+Jebe against Qara Khitai|Djebé contre le Qara Khitai|Jebe contra los kara-kitán|Jebe mod Kara-Khitai
+Chinggis Khan and Tolui|Gengis Khan et Tolui|Gengis Kan y Tolui|Djengis Khan og Tolui
+Jochi down the Syr Darya|Djötchi descend le Syr-Daria|Jochi Sir Daria abajo|Jochi ned ad Syr-Darja
+Chagatai and Ögedei|Djaghataï et Ögedei|Chagatai y Ogodei|Chagatai og Ögedei
+Chinggis Khan to the Indus|Gengis Khan vers l’Indus|Gengis Kan al Indo|Djengis Khan til Indus
+Tolui in Khorasan|Tolui au Khorasan|Tolui en Jorasán|Tolui i Khurasan
+Flight of Shah Muhammad|Fuite du chah Muhammad|Huida del sah Muhammad|Shah Muhammads flugt
+Return to Mongolia|Retour en Mongolie|Regreso a Mongolia|Tilbage til Mongoliet
+Hülegü 1253–60|Houlagou 1253–60|Hulagu 1253–60|Hülegü 1253–60
+Hülegü|Houlagou|Hulagu|Hülegü
+Hülegü to Baghdad|Houlagou vers Bagdad|Hulagu a Bagdad|Hülegü til Bagdad
+Baiju from the west|Baïdju depuis l’ouest|Baiju desde el oeste|Baiju fra vest
+Into Syria|En Syrie|A Siria|Ind i Syrien
+Mamluks|Mamelouks|Mamelucos|Mamlukker
+Hülegü turns back|Houlagou fait demi-tour|Hulagu da la vuelta|Hülegü vender om
+Timur conquers Iran|Tamerlan conquiert l’Iran|Tamerlán conquista Irán|Timur erobrer Iran
+Herat and Mazandaran|Hérat et Mazandaran|Herat y Mazandarán|Herat og Mazandaran
+Tabriz, Isfahan and Shiraz|Tabriz, Ispahan et Chiraz|Tabriz, Isfahán y Shiraz|Tabriz, Isfahan og Shiraz
+Five Years’ Campaign to Baghdad|Campagne de cinq ans vers Bagdad|Campaña de los Cinco Años a Bagdad|Femårsfelttoget til Bagdad
+Ilkhans|Ilkhans|Ilkanes|Ilkhanerne
+Opponents of the Mongols|Adversaires des Mongols|Adversarios de los mongoles|Mongolernes modstandere
+Black Death|Peste noire|Peste negra|Den sorte død
+Timur and the Timurids|Tamerlan et les Timourides|Tamerlán y los timúridas|Timur og timuriderne
+Golden Horde and Uzbeks|Horde d’or et Ouzbeks|Horda de Oro y uzbekos|Den Gyldne Horde og usbekerne
+Oirats and Dzungars|Oïrats et Dzoungars|Oirates y zúngaros|Oirater og dzungarer
+Ming and Qing|Ming et Qing|Ming y Qing|Ming og Qing
+Envoys|Envoyés|Enviados|Udsendinge
+Temüjin’s rise 1180–1208|Ascension de Temüjin 1180–1208|Ascenso de Temuyín 1180–1208|Temüjins vej til magten 1180–1208
+Against the Merkits|Contre les Merkits|Contra los merkitas|Mod merkitterne
+1180s, date uncertain|années 1180, date incertaine|década de 1180, fecha incierta|1180’erne, usikker dato
+Against the Tatars|Contre les Tatars|Contra los tártaros|Mod tatarerne
+Against the Naimans|Contre les Naïmans|Contra los naimanos|Mod naimanerne
+End of the Tatars|Fin des Tatars|Fin de los tártaros|Tatarernes endeligt
+Retreat to Baljuna|Retraite vers Baldjouna|Retirada a Baljuna|Tilbagetog til Baljuna
+Against Ong Khan|Contre Ong Khan|Contra Ong Kan|Mod Ong Khan
+Victory over the Naimans|Victoire sur les Naïmans|Victoria sobre los naimanos|Sejr over naimanerne
+Flight of Küchlüg|Fuite de Kütchlüg|Huida de Kuchlug|Küchlügs flugt
+Western Xia and Jin 1209–15|Xia occidentaux et Jin 1209–15|Xia occidental y Jin 1209–15|Vestlige Xia og Jin 1209–15
+Chinggis Khan|Gengis Khan|Gengis Kan|Djengis Khan
+Raids across the plain|Raids à travers la plaine|Incursiones por la llanura|Togter over sletten
+Fall of Zhongdu|Chute de Zhongdu|Caída de Zhongdu|Zhongdus fald
+Jin court moves south|La cour des Jin va vers le sud|La corte Jin se traslada al sur|Jinhoffet flytter mod syd
+Jebe and Sübedei 1220–23|Djebé et Subötaï 1220–23|Jebe y Subotai 1220–23|Jebe og Sübedei 1220–23
+Jebe and Sübedei|Djebé et Subötaï|Jebe y Subotai|Jebe og Sübedei
+Across the Caucasus|À travers le Caucase|Por el Cáucaso|Over Kaukasus
+Return along the Volga|Retour le long de la Volga|Regreso por el Volga|Hjem langs Volga
+Rus’ princes and Kipchaks|Princes de la Rus’ et Kiptchaks|Príncipes de la Rus y kipchakos|Rus’ fyrster og kiptjakker
+End of Western Xia 1226–27|Fin des Xia occidentaux 1226–27|Fin de Xia occidental 1226–27|Vestlige Xias endeligt 1226–27
+Chinggis Khan’s last march|Dernière marche de Gengis Khan|Última marcha de Gengis Kan|Djengis Khans sidste march
+End of the Jin 1230–34|Fin des Jin 1230–34|Fin de los Jin 1230–34|Jins endeligt 1230–34
+Ögedei|Ögedei|Ogodei|Ögedei
+Tolui through the Han valley|Tolui par la vallée de la Han|Tolui por el valle del Han|Tolui gennem Handalen
+Last Jin emperor|Dernier empereur des Jin|Último emperador Jin|Jins sidste kejser
+Siege of Caizhou|Siège de Caizhou|Asedio de Caizhou|Belejring af Caizhou
+Volga and Rus’ 1236–40|Volga et Rus’ 1236–40|Volga y Rus 1236–40|Volga og Rus’ 1236–40
+Batu and Sübedei|Batu et Subötaï|Batú y Subotai|Batu og Sübedei
+Battle on the Sit|Bataille de la Sit|Batalla del Sit|Slaget ved Sit
+Back to the steppe|Retour dans la steppe|De vuelta a la estepa|Tilbage til steppen
+Against Chernigov and Kiev|Contre Tchernigov et Kiev|Contra Chernígov y Kiev|Mod Tjernihiv og Kyiv
+Poland and Hungary 1241–42|Pologne et Hongrie 1241–42|Polonia y Hungría 1241–42|Polen og Ungarn 1241–42
+Northern army|Armée du nord|Ejército del norte|Nordlig hær
+Southern army|Armée du sud|Ejército del sur|Sydlig hær
+Winter across the Danube|Hiver au-delà du Danube|Invierno al otro lado del Danubio|Vinter hinsides Donau
+Return through Bulgaria|Retour par la Bulgarie|Regreso por Bulgaria|Hjem gennem Bulgarien
+Flight of Béla IV|Fuite de Béla IV|Huida de Bela IV|Béla IV’s flugt
+Baiju|Baïdju|Baiju|Baiju
+Dali and Sichuan 1253–59|Dali et Sichuan 1253–59|Dali y Sichuan 1253–59|Dali og Sichuan 1253–59
+Khubilai to Dali|Khubilaï vers Dali|Kublai a Dali|Kublai til Dali
+Uriyangkhadai to Đại Việt|Uriyangkhadaï vers le Đại Việt|Uriyangkhadai al Đại Việt|Uriyangkhadai til Đại Việt
+Khubilai to the Yangtze|Khubilaï vers le Yangtsé|Kublai al Yangtsé|Kublai til Yangtze
+Conquest of the Song 1267–79|Conquête des Song 1267–79|Conquista de los Song 1267–79|Erobring af Song 1267–79
+Siege of Xiangyang|Siège de Xiangyang|Asedio de Xiangyang|Belejring af Xiangyang
+Flight of the Song court|Fuite de la cour des Song|Huida de la corte Song|Songhoffets flugt
+By sea to Acre|Par mer vers Acre|Por mar a Acre|Over havet til Akko
+Outward by land|Aller par terre|Ida por tierra|Udrejse over land
+Return by sea|Retour par mer|Regreso por mar|Hjemrejse over havet
+Home by land and sea|Retour par terre et par mer|Regreso por tierra y mar|Hjem over land og hav
+Trebizond to Venice|De Trébizonde à Venise|De Trebisonda a Venecia|Trapezunt til Venedig
+Burma, Vietnam, Java 1277–93|Birmanie, Vietnam, Java 1277–93|Birmania, Vietnam, Java 1277–93|Burma, Vietnam, Java 1277–93
+Into Burma|En Birmanie|A Birmania|Ind i Burma
+Toghon to Thăng Long|Toghon vers Thăng Long|Toghon a Thăng Long|Toghon til Thăng Long
+Retreat from Đại Việt|Retraite du Đại Việt|Retirada del Đại Việt|Tilbagetog fra Đại Việt
+Fleet to Java|Flotte vers Java|Flota a Java|Flåde til Java
+From Tuban to Kediri|De Tuban à Kediri|De Tuban a Kediri|Fra Tuban til Kediri
+Ilkhans in Syria 1281–1303|Ilkhans en Syrie 1281–1303|Ilkanes en Siria 1281–1303|Ilkhanerne i Syrien 1281–1303
+Black Death 1338–53|Peste noire 1338–53|Peste negra 1338–53|Den sorte død 1338–53
+From the steppe to the Black Sea, presumed|De la steppe à la mer Noire, supposé|De la estepa al mar Negro, supuesto|Fra steppen til Sortehavet, formodet
+Across the Black Sea|À travers la mer Noire|Por el mar Negro|Over Sortehavet
+To Alexandria|Vers Alexandrie|A Alejandría|Til Alexandria
+To Sicily and Provence|Vers la Sicile et la Provence|A Sicilia y Provenza|Til Sicilien og Provence
+Through Syria|À travers la Syrie|Por Siria|Gennem Syrien
+Cairo and Mecca|Le Caire et La Mecque|El Cairo y La Meca|Kairo og Mekka
+France and England|France et Angleterre|Francia e Inglaterra|Frankrig og England
+To Bergen|Vers Bergen|A Bergen|Til Bergen
+Central Europe and Rus’|Europe centrale et Rus’|Europa Central y Rus|Centraleuropa og Rus’
+Ming against the Mongols 1368–1414|Les Ming contre les Mongols 1368–1414|Los Ming contra los mongoles 1368–1414|Ming mod mongolerne 1368–1414
+Flight of the Yuan court|Fuite de la cour des Yuan|Huida de la corte Yuan|Yuanhoffets flugt
+Ming army repulsed|Armée des Ming repoussée|Ejército Ming rechazado|Minghær slået tilbage
+Lan Yu to Lake Buir|Lan Yu vers le lac Buir|Lan Yu al lago Buir|Lan Yu til Buirsøen
+Yongle to the Onon|Yongle vers l’Onon|Yongle al Onon|Yongle til Onon
+Yongle against the Oirats|Yongle contre les Oïrats|Yongle contra los oirates|Yongle mod oiraterne
+Timur in Central Asia 1370–90|Tamerlan en Asie centrale 1370–90|Tamerlán en Asia Central 1370–90|Timur i Centralasien 1370–90
+Siege of Balkh|Siège de Balkh|Asedio de Balj|Belejring af Balkh
+Conquest of Khwarazm|Conquête du Khwarezm|Conquista de Corasmia|Erobring af Khwarezm
+Against Moghulistan|Contre le Moghulistan|Contra Mogulistán|Mod Moghulistan
+several campaigns, 1371–1390|plusieurs campagnes, 1371–1390|varias campañas, 1371–1390|flere felttog, 1371–1390
+Tokhtamysh invades Transoxiana|Toqtamich envahit la Transoxiane|Toqtamish invade Transoxiana|Tokhtamysh trænger ind i Transoxanien
+Timur and the Golden Horde 1391–96|Tamerlan et la Horde d’or 1391–96|Tamerlán y la Horda de Oro 1391–96|Timur og Den Gyldne Horde 1391–96
+March across the steppe|Marche à travers la steppe|Marcha por la estepa|March over steppen
+Return to Samarkand|Retour à Samarcande|Regreso a Samarcanda|Tilbage til Samarkand
+From the Terek to Yelets|Du Terek à Ielets|Del Térek a Yelets|Fra Terek til Jelets
+Astrakhan and New Sarai|Astrakhan et Nouvelle-Saraï|Astracán y Nueva Sarai|Astrakhan og Ny Saraj
+Timur in India 1398–99|Tamerlan en Inde 1398–99|Tamerlán en la India 1398–99|Timur i Indien 1398–99
+Timur in Syria and Baghdad 1399–1404|Tamerlan en Syrie et à Bagdad 1399–1404|Tamerlán en Siria y Bagdad 1399–1404|Timur i Syrien og Bagdad 1399–1404
+To the Caucasus and Sivas|Vers le Caucase et Sivas|Al Cáucaso y Sivas|Til Kaukasus og Sivas
+Aleppo and Damascus|Alep et Damas|Alepo y Damasco|Aleppo og Damaskus
+To Baghdad|Vers Bagdad|A Bagdad|Til Bagdad
+Slow return home|Lent retour|Lento regreso a casa|Langsom hjemfærd
+1402 Timur|1402 Tamerlan|1402 Tamerlán|1402 Timur
+Embassies to Samarkand and Herat 1403–15|Ambassades à Samarcande et Hérat 1403–15|Embajadas a Samarcanda y Herat 1403–15|Gesandtskaber til Samarkand og Herat 1403–15
+Clavijo by sea|Clavijo par mer|Clavijo por mar|Clavijo over havet
+Clavijo to Timur’s court|Clavijo à la cour de Tamerlan|Clavijo a la corte de Tamerlán|Clavijo til Timurs hof
+Clavijo’s way home|Retour de Clavijo|Regreso de Clavijo|Clavijos hjemvej
+Chen Cheng to Herat|Chen Cheng vers Hérat|Chen Cheng a Herat|Chen Cheng til Herat
+Timur’s last march 1404–05|Dernière marche de Tamerlan 1404–05|Última marcha de Tamerlán 1404–05|Timurs sidste march 1404–05
+Towards China|Vers la Chine|Hacia China|Mod Kina
+The Timurids and their rivals 1409–1507|Les Timourides et leurs rivaux 1409–1507|Los timúridas y sus rivales 1409–1507|Timuriderne og deres rivaler 1409–1507
+Shah Rukh takes Samarkand|Shah Rukh prend Samarcande|Sah Ruj toma Samarcanda|Shah Rukh indtager Samarkand
+Shah Rukh against the Black Sheep|Shah Rukh contre les Moutons noirs|Sah Ruj contra los Ovejas Negras|Shah Rukh mod De Sorte Får
+Abu Said’s last campaign|Dernière campagne d’Abu Saïd|Última campaña de Abu Said|Abu Saids sidste felttog
+Uzbeks under Shaybani|Ouzbeks de Chaybani|Uzbekos de Shaybani|Usbekerne under Shaybani
+The emperor captured at Tumu 1449|L’empereur capturé à Tumu 1449|El emperador capturado en Tumu 1449|Kejseren tages til fange ved Tumu 1449
+Emperor Yingzong|Empereur Yingzong|Emperador Yingzong|Kejser Yingzong
+Retreat to Tumu|Retraite vers Tumu|Retirada a Tumu|Tilbagetog til Tumu
+Esen before Beijing|Esen devant Pékin|Esen ante Pekín|Esen foran Beijing
+Altan Khan 1550–78|Altan Khan 1550–78|Altan Kan 1550–78|Altan Khan 1550–78
+Raid on Beijing|Raid sur Pékin|Incursión a Pekín|Togt mod Beijing
+Against the Oirats|Contre les Oïrats|Contra los oirates|Mod oiraterne
+To meet Sonam Gyatso|À la rencontre de Sonam Gyatso|Al encuentro de Sonam Gyatso|Til møde med Sonam Gyatso
+Oirats to the Volga and Tibet 1628–43|Les Oïrats vers la Volga et le Tibet 1628–43|Los oirates al Volga y al Tíbet 1628–43|Oiraterne til Volga og Tibet 1628–43
+Torghuts to the Volga|Torghuts vers la Volga|Torgutes al Volga|Torghuterne til Volga
+Gushi Khan to Lhasa|Güshi Khan vers Lhassa|Gushi Kan a Lhasa|Gushi Khan til Lhasa
+Ligdan Khan goes west|Ligdan Khan part vers l’ouest|Ligdan Kan va al oeste|Ligdan Khan drager mod vest
+Galdan and Kangxi 1677–97|Galdan et Kangxi 1677–97|Galdan y Kangxi 1677–97|Galdan og Kangxi 1677–97
+Galdan to the oases|Galdan vers les oasis|Galdan a los oasis|Galdan til oaserne
+Galdan across Mongolia|Galdan à travers la Mongolie|Galdan por Mongolia|Galdan gennem Mongoliet
+Qing to Ulan Butung|Les Qing vers Ulan Butung|Los Qing a Ulan Butung|Qing til Ulan Butung
+Kangxi to the Kherlen|Kangxi vers la Kherlen|Kangxi al Kherlen|Kangxi til Kherlen
+Galdan’s flight|Fuite de Galdan|Huida de Galdan|Galdans flugt
+Dzungars and Qing in Tibet 1717–20|Dzoungars et Qing au Tibet 1717–20|Zúngaros y Qing en el Tíbet 1717–20|Dzungarer og Qing i Tibet 1717–20
+Dzungars to Lhasa|Dzoungars vers Lhassa|Zúngaros a Lhasa|Dzungarerne til Lhasa
+Qing from Qinghai|Les Qing depuis le Qinghai|Los Qing desde Qinghai|Qing fra Qinghai
+Qing from Sichuan|Les Qing depuis le Sichuan|Los Qing desde Sichuan|Qing fra Sichuan
+End of the Dzungars 1755–57|Fin des Dzoungars 1755–57|Fin de los zúngaros 1755–57|Dzungarernes endeligt 1755–57
+Western army|Armée de l’ouest|Ejército del oeste|Vestlig hær
+Amursana’s flight|Fuite d’Amoursana|Huida de Amursana|Amursanas flugt
+Five Years’ Campaign|Campagne de cinq ans|Campaña de Cinco Años|Femårsfelttoget
+Shah Muhammad flees|Fuite de Chah Muhammad|Huye Shah Muhammad|Shah Muhammad flygter
+Timur to Herat|Tamerlan vers Hérat|Tamerlán a Herat|Timur til Herat
+Jebe|Djebé|Jebe|Jebe
+Jochi|Djötchi|Jochi|Jochi
+Timur in Iran|Tamerlan en Iran|Tamerlán en Irán|Timur i Iran
+Black Sea crossing|Traversée de la mer Noire|Cruce del mar Negro|Over Sortehavet
+Against Chernigov|Contre Tchernihiv|Contra Chernígov|Mod Tjernihiv
+Astrakhan|Astrakhan|Astracán|Astrakhan
+Return to steppe|Retour à la steppe|Regreso a la estepa|Tilbage til steppen
+To the Sit|Vers la Sit|Al Sit|Til Sit
+Voyage to Acre|Voyage vers Acre|Viaje a Acre|Rejse til Akko
+End of Tatars|Fin des Tatars|Fin de los tártaros|Tatarernes endeligt
+Flight of Béla|Fuite de Béla|Huida de Béla|Bélas flugt
+Song court flees|La cour Song fuit|Huye la corte Song|Songhoffet flygter
+Yuan court flees|La cour Yuan fuit|Huye la corte Yuan|Yuanhoffet flygter
+Terek – Yelets|Terek – Ielets|Térek – Yelets|Terek – Jelets
+To Black Sea|Vers la mer Noire|Al mar Negro|Til Sortehavet
+Gushi Khan|Gushi Khan|Gushi Kan|Gushi Khan
+Way home|Retour|Camino a casa|Hjemvejen
+Jin court|La cour Jin|Corte Jin|Jinhoffet
+Khubilai|Khoubilaï|Kublai|Khubilai
+Ligdan Khan|Ligdan Khan|Ligdan Kan|Ligdan Khan
+Timur’s march|Marche de Tamerlan|Marcha de Tamerlán|Timurs march
+Mongol raids|Raids mongols|Incursiones mongolas|Mongolske togter
+Mongol retreat|Retraite mongole|Retirada mongola|Mongolsk tilbagetog
+Return by Volga|Retour par la Volga|Regreso por el Volga|Hjem over Volga
+Rus’ and Kipchaks|Rus’ et Kiptchaks|Rus y kipchaks|Rus og kiptjakker
+Shah Rukh|Chah Rukh|Shah Ruj|Shah Rukh
+To Sicily|Vers la Sicile|A Sicilia|Til Sicilien
+Altan Khan|Altan Khan|Altan Kan|Altan Khan
+Timur to Sivas|Tamerlan vers Sivas|Tamerlán a Sivas|Timur til Sivas
+Tokhtamysh|Tokhtamych|Toqtamish|Tokhtamysj
+Torghuts|Torgouts|Torgut|Torguuderne

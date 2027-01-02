@@ -1,0 +1,345 @@
+# French, Spanish and Danish for public/campaigns/ww2.json: English|French|Spanish|Danish.
+Deportations 1941–1945|Déportations 1941–1945|Deportaciones 1941–1945|Deportationer 1941–1945
+From Warsaw to Treblinka|De Varsovie à Treblinka|De Varsovia a Treblinka|Fra Warszawa til Treblinka
+From Lwów to Bełżec|De Lwów à Bełżec|De Lwów a Bełżec|Fra Lwów til Bełżec
+From Kraków to Bełżec|De Cracovie à Bełżec|De Cracovia a Bełżec|Fra Kraków til Bełżec
+From Łódź to Chełmno|De Łódź à Chełmno|De Łódź a Chełmno|Fra Łódź til Chełmno
+From Drancy to Auschwitz|De Drancy à Auschwitz|De Drancy a Auschwitz|Fra Drancy til Auschwitz
+From Westerbork to Auschwitz|De Westerbork à Auschwitz|De Westerbork a Auschwitz|Fra Westerbork til Auschwitz
+From Westerbork to Sobibór|De Westerbork à Sobibór|De Westerbork a Sobibór|Fra Westerbork til Sobibór
+From Mechelen to Auschwitz|De Malines à Auschwitz|De Malinas a Auschwitz|Fra Mechelen til Auschwitz
+From Thessaloniki to Auschwitz|De Thessalonique à Auschwitz|De Salónica a Auschwitz|Fra Thessaloniki til Auschwitz
+From Rome to Auschwitz|De Rome à Auschwitz|De Roma a Auschwitz|Fra Rom til Auschwitz
+From Theresienstadt to Auschwitz|De Theresienstadt à Auschwitz|De Theresienstadt a Auschwitz|Fra Theresienstadt til Auschwitz
+From Hungary to Auschwitz|De Hongrie à Auschwitz|De Hungría a Auschwitz|Fra Ungarn til Auschwitz
+From Berlin to Riga|De Berlin à Riga|De Berlín a Riga|Fra Berlin til Riga
+Volga Germans to Kazakhstan and Siberia|Allemands de la Volga vers le Kazakhstan et la Sibérie|Alemanes del Volga a Kazajistán y Siberia|Volgatyskere til Kasakhstan og Sibirien
+Chechens and Ingush to Central Asia|Tchétchènes et Ingouches vers l’Asie centrale|Chechenos e ingusetios a Asia Central|Tjetjenere og ingusjere til Centralasien
+Crimean Tatars to Uzbekistan|Tatars de Crimée vers l’Ouzbékistan|Tártaros de Crimea a Uzbekistán|Krimtatarer til Usbekistan
+Burma 1942–1945|Birmanie 1942–1945|Birmania 1942–1945|Burma 1942–1945
+Attack on Kohima|Attaque de Kohima|Ataque a Kohima|Angreb på Kohima
+Attack on Imphal|Attaque d’Imphal|Ataque a Imphal|Angreb på Imphal
+Slim to Mandalay|Slim vers Mandalay|Slim a Mandalay|Slim til Mandalay
+Through Meiktila to Rangoon|Par Meiktila vers Rangoun|Por Meiktila a Rangún|Gennem Meiktila til Rangoon
+From Ledo to the Burma Road|De Ledo à la route de Birmanie|De Ledo a la carretera de Birmania|Fra Ledo til Burmavejen
+Landing at Rangoon|Débarquement à Rangoun|Desembarco en Rangún|Landgang ved Rangoon
+Retreat to India|Retraite vers l’Inde|Retirada a la India|Tilbagetog til Indien
+First Chindit expedition|Première expédition des Chindits|Primera expedición de los chindits|Første chinditekspedition
+Chindits land behind the lines|Les Chindits atterrissent derrière les lignes|Los chindits aterrizan tras las líneas|Chinditterne lander bag linjerne
+The Hump|The Hump, pont aérien|The Hump, puente aéreo|The Hump, luftbroen
+Chinese attack across the Salween|Attaque chinoise sur la Salouen|Ataque chino por el Salween|Kinesisk angreb over Salween
+Along the Arakan coast|Le long de la côte d’Arakan|Por la costa de Arakán|Langs Arakankysten
+Iraq, Syria and Iran 1941–1945|Irak, Syrie et Iran 1941–1945|Irak, Siria e Irán 1941–1945|Irak, Syrien og Iran 1941–1945
+From Palestine to Baghdad|De la Palestine à Bagdad|De Palestina a Bagdad|Fra Palæstina til Bagdad
+From Basra up the Tigris|De Bassora en remontant le Tigre|De Basora, Tigris arriba|Fra Basra op ad Tigris
+Along the coast to Beirut|Le long de la côte vers Beyrouth|Por la costa a Beirut|Langs kysten til Beirut
+To Damascus|Vers Damas|A Damasco|Til Damaskus
+From Iraq to Palmyra and Aleppo|D’Irak à Palmyre et Alep|De Irak a Palmira y Alepo|Fra Irak til Palmyra og Aleppo
+British into southern Iran|Les Britanniques dans le sud de l’Iran|Los británicos al sur de Irán|Briterne ind i det sydlige Iran
+British to Kermanshah|Les Britanniques vers Kermanchah|Los británicos a Kermanshah|Briterne til Kermanshah
+Soviets to Tabriz and Qazvin|Les Soviétiques vers Tabriz et Qazvin|Los soviéticos a Tabriz y Qazvín|Sovjetterne til Tabriz og Qazvin
+Persian Corridor|Corridor persan|Corredor persa|Den persiske korridor
+Attack on the Netherlands|Attaque des Pays-Bas|Ataque a los Países Bajos|Angreb på Nederlandene
+Attack on Belgium|Attaque de la Belgique|Ataque a Bélgica|Angreb på Belgien
+Eastern Front 1944–1945|Front de l’Est 1944–1945|Frente oriental 1944–1945|Østfronten 1944–1945
+Relief of Leningrad|Délivrance de Léningrad|Liberación de Leningrado|Undsætning af Leningrad
+Through western Ukraine|À travers l’Ukraine occidentale|Por Ucrania occidental|Gennem det vestlige Ukraine
+To Odesa|Vers Odessa|A Odesa|Til Odesa
+Recapture of Crimea|Reconquête de la Crimée|Reconquista de Crimea|Generobring af Krim
+Attack on the Karelian Isthmus|Attaque sur l’isthme de Carélie|Ataque en el istmo de Carelia|Angreb på Det Karelske Næs
+Operation Bagration: north|Opération Bagration : nord|Operación Bagratión: norte|Operation Bagration: nord
+Operation Bagration: south|Opération Bagration : sud|Operación Bagratión: sur|Operation Bagration: syd
+From Kovel to the Vistula|De Kovel à la Vistule|De Kóvel al Vístula|Fra Kovel til Wisła
+Through Lviv to the Vistula|Par Lviv vers la Vistule|Por Leópolis al Vístula|Gennem Lviv til Wisła
+Through Romania to Bulgaria|Par la Roumanie vers la Bulgarie|Por Rumania a Bulgaria|Gennem Rumænien til Bulgarien
+Through Hungary to Vienna|Par la Hongrie vers Vienne|Por Hungría a Viena|Gennem Ungarn til Wien
+Through the Baltic states|À travers les pays baltes|Por los países bálticos|Gennem de baltiske lande
+To Memel and Courland|Vers Memel et la Courlande|A Memel y Curlandia|Til Memel og Kurland
+From Petsamo to Kirkenes|De Petsamo à Kirkenes|De Petsamo a Kirkenes|Fra Petsamo til Kirkenes
+Vistula–Oder offensive|Offensive Vistule-Oder|Ofensiva del Vístula-Óder|Wisła-Oder-offensiven
+Through Kraków to Silesia|Par Cracovie vers la Silésie|Por Cracovia a Silesia|Gennem Kraków til Schlesien
+To Danzig and Pomerania|Vers Dantzig et la Poméranie|A Dánzig y Pomerania|Til Danzig og Pommern
+To Königsberg|Vers Königsberg|A Königsberg|Til Königsberg
+Battle of Berlin: Zhukov|Bataille de Berlin : Joukov|Batalla de Berlín: Zhúkov|Slaget om Berlin: Sjukov
+Battle of Berlin: Konev|Bataille de Berlin : Koniev|Batalla de Berlín: Kónev|Slaget om Berlin: Konev
+To the Elbe at Torgau|Vers l’Elbe à Torgau|Al Elba en Torgau|Til Elben ved Torgau
+To Prague|Vers Prague|A Praga|Til Prag
+Front, 22 June 1944|Front, 22 juin 1944|Frente, 22 de junio de 1944|Fronten, 22. juni 1944
+Front, 12 January 1945|Front, 12 janvier 1945|Frente, 12 de enero de 1945|Fronten, 12. januar 1945
+Courland pocket|Poche de Courlande|Bolsa de Curlandia|Kurlandlommen
+Encirclement at Korsun|Encerclement de Korsoun|Cerco de Korsun|Omringningen ved Korsun
+Dukla Pass|Col de Dukla|Paso de Dukla|Duklapasset
+Last German offensive at Lake Balaton|Dernière offensive allemande au lac Balaton|Última ofensiva alemana en el lago Balatón|Sidste tyske offensiv ved Balatonsøen
+Flight across the Baltic|Fuite par la Baltique|Huida por el Báltico|Flugt over Østersøen
+Battle of the Atlantic 1939–1945|Bataille de l’Atlantique 1939–1945|Batalla del Atlántico 1939–1945|Slaget om Atlanten 1939–1945
+Convoys from Halifax to Liverpool|Convois d’Halifax à Liverpool|Convoyes de Halifax a Liverpool|Konvojer fra Halifax til Liverpool
+Convoys from Freetown|Convois de Freetown|Convoyes de Freetown|Konvojer fra Freetown
+Convoys to Gibraltar|Convois vers Gibraltar|Convoyes a Gibraltar|Konvojer til Gibraltar
+Arctic convoys to Murmansk|Convois arctiques vers Mourmansk|Convoyes árticos a Múrmansk|Arktiske konvojer til Murmansk
+Convoys to the Mediterranean|Convois vers la Méditerranée|Convoyes al Mediterráneo|Konvojer til Middelhavet
+U-boats from Kiel|Sous-marins de Kiel|Submarinos de Kiel|Ubåde fra Kiel
+U-boats from the French coast|Sous-marins de la côte française|Submarinos de la costa francesa|Ubåde fra den franske kyst
+U-boats off the American coast|Sous-marins devant la côte américaine|Submarinos frente a la costa americana|Ubåde ud for den amerikanske kyst
+U-boats in the Caribbean|Sous-marins aux Caraïbes|Submarinos en el Caribe|Ubåde i Caribien
+Africa 1940–1943|Afrique 1940–1943|África 1940–1943|Afrika 1940–1943
+Italian attack on Egypt|Attaque italienne de l’Égypte|Ataque italiano a Egipto|Italiensk angreb på Egypten
+Operation Compass|Opération Compass|Operación Compass|Operation Compass
+From Sudan into Eritrea|Du Soudan en Érythrée|De Sudán a Eritrea|Fra Sudan ind i Eritrea
+From Kenya to Addis Ababa|Du Kenya à Addis-Abeba|De Kenia a Adís Abeba|Fra Kenya til Addis Abeba
+Rommel's first advance|Première avance de Rommel|Primer avance de Rommel|Rommels første fremrykning
+Operation Crusader|Opération Crusader|Operación Crusader|Operation Crusader
+Rommel to El Alamein|Rommel vers El-Alamein|Rommel a El Alamein|Rommel til El Alamein
+From El Alamein to Tunisia|D’El-Alamein à la Tunisie|De El Alamein a Túnez|Fra El Alamein til Tunesien
+Torch: Western Task Force|Torch : force navale ouest|Torch: fuerza operativa occidental|Torch: den vestlige styrke
+Torch: from Britain|Torch : depuis la Grande-Bretagne|Torch: desde Gran Bretaña|Torch: fra Storbritannien
+Advance on Tunis|Avance sur Tunis|Avance hacia Túnez|Fremrykning mod Tunis
+Italian conquest of British Somaliland|Conquête italienne du Somaliland britannique|Conquista italiana de la Somalia británica|Italiensk erobring af Britisk Somaliland
+Free French and British attack on Dakar|Attaque de Dakar par la France libre et les Britanniques|Ataque de la Francia Libre y británicos a Dakar|Frie franske og briter angriber Dakar
+Leclerc from Chad to Tripoli|Leclerc du Tchad à Tripoli|Leclerc de Chad a Trípoli|Leclerc fra Tchad til Tripoli
+British landing on Madagascar|Débarquement britannique à Madagascar|Desembarco británico en Madagascar|Britisk landgang på Madagaskar
+To Tananarive|Vers Tananarive|A Tananarive|Til Tananarive
+Italy 1943–1945|Italie 1943–1945|Italia 1943–1945|Italien 1943–1945
+American landing on Sicily|Débarquement américain en Sicile|Desembarco estadounidense en Sicilia|Amerikansk landgang på Sicilien
+British landing on Sicily|Débarquement britannique en Sicile|Desembarco británico en Sicilia|Britisk landgang på Sicilien
+Patton to Palermo and Messina|Patton vers Palerme et Messine|Patton a Palermo y Mesina|Patton til Palermo og Messina
+Montgomery to Messina|Montgomery vers Messine|Montgomery a Mesina|Montgomery til Messina
+Up the toe of Italy|Remontée de la pointe de la botte|Por la punta de la bota italiana|Op gennem støvlens tå
+Landing at Salerno|Débarquement à Salerne|Desembarco en Salerno|Landgang ved Salerno
+From Salerno to Cassino|De Salerne à Cassino|De Salerno a Cassino|Fra Salerno til Cassino
+Along the Adriatic|Le long de l’Adriatique|A lo largo del Adriático|Langs Adriaterhavet
+Landing at Anzio|Débarquement à Anzio|Desembarco en Anzio|Landgang ved Anzio
+To Rome and Florence|Vers Rome et Florence|A Roma y Florencia|Til Rom og Firenze
+Ortona to Rimini|D’Ortona à Rimini|De Ortona a Rímini|Ortona til Rimini
+Spring offensive to the Brenner|Offensive de printemps vers le Brenner|Ofensiva de primavera al Brennero|Forårsoffensiv til Brenner
+To Venice and Trieste|Vers Venise et Trieste|A Venecia y Trieste|Til Venedig og Trieste
+Gustav Line|Ligne Gustave|Línea Gustav|Gustavlinjen
+Gothic Line|Ligne gothique|Línea Gótica|Den Gotiske Linje
+British landing at Taranto|Débarquement britannique à Tarente|Desembarco británico en Tarento|Britisk landgang ved Taranto
+Free French to Corsica|Français libres vers la Corse|Franceses libres a Córcega|Frie franske til Korsika
+Germans retake Kos and Leros|Les Allemands reprennent Kos et Léros|Los alemanes recuperan Cos y Leros|Tyskerne generobrer Kos og Leros
+Western Front 1944–1945|Front de l’Ouest 1944–1945|Frente occidental 1944–1945|Vestfronten 1944–1945
+American landing in Normandy|Débarquement américain en Normandie|Desembarco estadounidense en Normandía|Amerikansk landgang i Normandiet
+British and Canadian landing|Débarquement britannique et canadien|Desembarco británico y canadiense|Britisk og canadisk landgang
+Breakout to Paris|Percée vers Paris|Ruptura hacia París|Gennembrud til Paris
+Into Brittany|En Bretagne|A Bretaña|Ind i Bretagne
+From Paris to Aachen|De Paris à Aix-la-Chapelle|De París a Aquisgrán|Fra Paris til Aachen
+Patton to Metz|Patton vers Metz|Patton a Metz|Patton til Metz
+Operation Dragoon|Opération Dragoon|Operación Dragoon|Operation Dragoon
+Up the Rhône to Alsace|Par le Rhône vers l’Alsace|Ródano arriba a Alsacia|Op ad Rhône til Alsace
+Ardennes offensive|Offensive des Ardennes|Ofensiva de las Ardenas|Ardenneroffensiven
+Fifth Panzer Army at Bastogne|5e armée blindée à Bastogne|5.º Ejército Panzer en Bastoña|5. panserarmé ved Bastogne
+Bridge at Remagen|Pont de Remagen|Puente de Remagen|Broen ved Remagen
+Across the Rhine at Wesel|Passage du Rhin à Wesel|Cruce del Rin en Wesel|Over Rhinen ved Wesel
+British advance to the Baltic|Avance britannique vers la Baltique|Avance británico al Báltico|Britisk fremrykning til Østersøen
+Patton through Thuringia|Patton à travers la Thuringe|Patton por Turingia|Patton gennem Thüringen
+To the Mulde|Vers la Mulde|Al Mulde|Til Mulde
+To Munich and the Brenner|Vers Munich et le Brenner|A Múnich y el Brennero|Til München og Brenner
+Front, 15 December 1944|Front, 15 décembre 1944|Frente, 15 de diciembre de 1944|Fronten, 15. december 1944
+Line of contact with the Soviet army|Ligne de contact avec l’armée soviétique|Línea de contacto con el ejército soviético|Mødelinjen med den sovjetiske hær
+Operation Nordwind|Opération Nordwind|Operación Nordwind|Operation Nordwind
+Colmar pocket|Poche de Colmar|Bolsa de Colmar|Colmarlommen
+Closing the Ruhr pocket|Fermeture de la poche de la Ruhr|Cierre de la bolsa del Ruhr|Ruhrlommen lukkes
+Advance into Crimea|Avance en Crimée|Avance a Crimea|Fremrykning ind på Krim
+Partisans and insurgents|Partisans et insurgés|Partisanos e insurgentes|Partisaner og oprørere
+Deported people|Personnes déportées|Personas deportadas|Deporterede
+Poland and Finland 1939–1940|Pologne et Finlande 1939–1940|Polonia y Finlandia 1939–1940|Polen og Finland 1939–1940
+From Pomerania|De Poméranie|Desde Pomerania|Fra Pommern
+From East Prussia|De Prusse-Orientale|Desde Prusia Oriental|Fra Østpreussen
+From Silesia to Warsaw|De la Silésie à Varsovie|De Silesia a Varsovia|Fra Schlesien til Warszawa
+Through Kraków to Lwów|Par Cracovie vers Lwów|Por Cracovia a Lwów|Gennem Kraków til Lwów
+Soviet invasion: north|Invasion soviétique : nord|Invasión soviética: norte|Sovjetisk invasion: nord
+Soviet invasion: south|Invasion soviétique : sud|Invasión soviética: sur|Sovjetisk invasion: syd
+Attack on the Mannerheim Line|Attaque de la ligne Mannerheim|Ataque a la línea Mannerheim|Angreb på Mannerheimlinjen
+German–Soviet line in Poland|Ligne germano-soviétique en Pologne|Línea germano-soviética en Polonia|Tysk-sovjetisk linje i Polen
+Denmark and Norway 1940|Danemark et Norvège 1940|Dinamarca y Noruega 1940|Danmark og Norge 1940
+Occupation of Denmark|Occupation du Danemark|Ocupación de Dinamarca|Besættelsen af Danmark
+Landing at Narvik|Débarquement à Narvik|Desembarco en Narvik|Landgang i Narvik
+Landing at Trondheim|Débarquement à Trondheim|Desembarco en Trondheim|Landgang i Trondheim
+Landing at Bergen|Débarquement à Bergen|Desembarco en Bergen|Landgang i Bergen
+Landing at Oslo|Débarquement à Oslo|Desembarco en Oslo|Landgang i Oslo
+Advance through the valleys|Avance par les vallées|Avance por los valles|Fremrykning gennem dalene
+Allied troops to Narvik|Troupes alliées vers Narvik|Tropas aliadas a Narvik|Allierede tropper til Narvik
+Allied troops to Åndalsnes|Troupes alliées vers Åndalsnes|Tropas aliadas a Åndalsnes|Allierede tropper til Åndalsnes
+Withdrawal from Narvik|Retrait de Narvik|Retirada de Narvik|Tilbagetrækning fra Narvik
+France and the Low Countries 1940|France et Benelux 1940|Francia y Países Bajos 1940|Frankrig og Beneluxlandene 1940
+Panzers through the Ardennes|Blindés à travers les Ardennes|Panzers por las Ardenas|Panser gennem Ardennerne
+Allied advance into Belgium|Avance alliée en Belgique|Avance aliado a Bélgica|Allieret fremrykning ind i Belgien
+Evacuation from Dunkirk|Évacuation de Dunkerque|Evacuación de Dunkerque|Evakuering fra Dunkerque
+To Normandy and Brittany|Vers la Normandie et la Bretagne|A Normandía y Bretaña|Til Normandiet og Bretagne
+To the Swiss border|Vers la frontière suisse|A la frontera suiza|Til den schweiziske grænse
+From Paris to Bordeaux|De Paris à Bordeaux|De París a Burdeos|Fra Paris til Bordeaux
+Demarcation line|Ligne de démarcation|Línea de demarcación|Demarkationslinjen
+Evacuation from western France|Évacuation de l’ouest de la France|Evacuación del oeste de Francia|Evakuering fra det vestlige Frankrig
+Balkans and Crete 1940–1941|Balkans et Crète 1940–1941|Balcanes y Creta 1940–1941|Balkan og Kreta 1940–1941
+Italian attack on Greece|Attaque italienne de la Grèce|Ataque italiano a Grecia|Italiensk angreb på Grækenland
+Greek counter-attack|Contre-attaque grecque|Contraataque griego|Græsk modangreb
+From Bulgaria to Athens|De la Bulgarie à Athènes|De Bulgaria a Atenas|Fra Bulgarien til Athen
+Through Skopje to Florina|Par Skopje vers Florina|Por Skopie a Flórina|Gennem Skopje til Florina
+Attack on Belgrade|Attaque de Belgrade|Ataque a Belgrado|Angreb på Beograd
+Attack on Zagreb|Attaque de Zagreb|Ataque a Zagreb|Angreb på Zagreb
+Airborne attack on Crete|Attaque aéroportée de la Crète|Ataque aerotransportado a Creta|Luftbårent angreb på Kreta
+Evacuation from Crete|Évacuation de la Crète|Evacuación de Creta|Evakuering fra Kreta
+Hunt for the Bismarck 1941|Chasse au Bismarck 1941|Caza del Bismarck 1941|Jagten på Bismarck 1941
+Ark Royal and Renown (Force H)|Ark Royal et Renown (Force H)|Ark Royal y Renown (Fuerza H)|Ark Royal og Renown (Force H)
+Cossack and Vian’s destroyers|Cossack et destroyers de Vian|Cossack y destructores de Vian|Cossack og Vians destroyere
+Catalina flying boat|Hydravion Catalina|Hidroavión Catalina|Catalinaflyvebåden
+Eastern Front 1941|Front de l’Est 1941|Frente oriental 1941|Østfronten 1941
+Army Group North|Groupe d’armées Nord|Grupo de Ejércitos Norte|Hærgruppe Nord
+Advance to Tikhvin|Avance vers Tikhvine|Avance a Tijvin|Fremrykning til Tikhvin
+Army Group Centre: Panzer Group 2|Groupe d’armées Centre : 2e groupe blindé|Grupo de Ejércitos Centro: 2.º Grupo Panzer|Hærgruppe Midt: Pansergruppe 2
+Army Group Centre: Panzer Group 3|Groupe d’armées Centre : 3e groupe blindé|Grupo de Ejércitos Centro: 3.er Grupo Panzer|Hærgruppe Midt: Pansergruppe 3
+Army Group South|Groupe d’armées Sud|Grupo de Ejércitos Sur|Hærgruppe Syd
+Through Uman to Rostov|Par Ouman vers Rostov|Por Umán a Rostov|Gennem Uman til Rostov
+Encirclement of Kyiv|Encerclement de Kyïv|Cerco de Kiev|Omringningen af Kyiv
+Romanian and German attack to Odesa|Attaque roumaine et allemande vers Odessa|Ataque rumano y alemán a Odesa|Rumænsk og tysk angreb til Odesa
+Operation Typhoon|Opération Typhon|Operación Tifón|Operation Tyfon
+Guderian towards Tula|Guderian vers Toula|Guderian hacia Tula|Guderian mod Tula
+Finnish advance to Petrozavodsk|Avance finlandaise vers Petrozavodsk|Avance finlandés a Petrozavodsk|Finsk fremrykning til Petrozavodsk
+Soviet counter-offensive at Moscow|Contre-offensive soviétique devant Moscou|Contraofensiva soviética en Moscú|Sovjetisk modoffensiv ved Moskva
+Front, 5 December 1941|Front, 5 décembre 1941|Frente, 5 de diciembre de 1941|Fronten, 5. december 1941
+Eastern Front 1942–1943|Front de l’Est 1942–1943|Frente oriental 1942–1943|Østfronten 1942–1943
+Case Blue to Stalingrad|Plan Bleu vers Stalingrad|Plan Azul a Stalingrado|Fall Blau til Stalingrad
+Army Group A to the oilfields|Groupe d’armées A vers les champs pétrolifères|Grupo de Ejércitos A a los campos petrolíferos|Hærgruppe A til oliefelterne
+To Maikop and Novorossiysk|Vers Maïkop et Novorossiïsk|A Maikop y Novorosíisk|Til Majkop og Novorossijsk
+Uranus: northern pincer|Uranus : pince nord|Urano: pinza norte|Uranus: den nordlige knibtangsarm
+Uranus: southern pincer|Uranus : pince sud|Urano: pinza sur|Uranus: den sydlige knibtangsarm
+From Stalingrad to Rostov|De Stalingrad à Rostov|De Stalingrado a Rostov|Fra Stalingrad til Rostov
+From Voronezh to Kharkiv|De Voronej à Kharkiv|De Vorónezh a Járkov|Fra Voronezj til Kharkiv
+Manstein's counter-attack|Contre-attaque de Manstein|Contraataque de Manstein|Mansteins modangreb
+Operation Citadel: north|Opération Citadelle : nord|Operación Ciudadela: norte|Operation Citadel: nord
+Operation Citadel: south|Opération Citadelle : sud|Operación Ciudadela: sur|Operation Citadel: syd
+To the Dnieper|Vers le Dniepr|Al Dniéper|Til Dnepr
+Liberation of Kyiv|Libération de Kyïv|Liberación de Kiev|Befrielsen af Kyiv
+To Bryansk and Homel|Vers Briansk et Homiel|A Briansk y Gómel|Til Brjansk og Homel
+Recapture of Smolensk|Reprise de Smolensk|Reconquista de Smolensk|Generobringen af Smolensk
+Front, 18 November 1942|Front, 18 novembre 1942|Frente, 18 de noviembre de 1942|Fronten, 18. november 1942
+From Toropets to Velikiye Luki|De Toropets à Velikié Louki|De Toropets a Velikie Luki|Fra Toropets til Velikije Luki
+Failed offensive at Kharkiv|Offensive manquée à Kharkiv|Ofensiva fallida en Járkov|Mislykket offensiv ved Kharkiv
+Manstein on the Kerch peninsula|Manstein sur la presqu’île de Kertch|Manstein en la península de Kerch|Manstein på Kertjhalvøen
+Air war over Europe 1940–1945|Guerre aérienne en Europe 1940–1945|Guerra aérea sobre Europa 1940–1945|Luftkrigen over Europa 1940–1945
+The Blitz|Le Blitz|El Blitz|Blitzen
+Raid on Coventry|Raid sur Coventry|Ataque a Coventry|Angreb på Coventry
+Thousand bombers to Cologne|Mille bombardiers vers Cologne|Mil bombarderos a Colonia|Tusind bombefly til Köln
+Raid on the dams|Raid sur les barrages|Ataque a las presas|Angreb på dæmningerne
+Operation Gomorrah|Opération Gomorrhe|Operación Gomorra|Operation Gomorra
+Raids on Ploiești|Raids sur Ploiești|Ataques a Ploiești|Angreb på Ploiești
+Raids on Schweinfurt|Raids sur Schweinfurt|Ataques a Schweinfurt|Angreb på Schweinfurt
+Bomber offensive against Berlin|Offensive de bombardement contre Berlin|Ofensiva de bombardeo contra Berlín|Bombeoffensiven mod Berlin
+From Italy to the oilfields|De l’Italie aux champs pétrolifères|De Italia a los campos petrolíferos|Fra Italien til oliefelterne
+Raids on Dresden|Raids sur Dresde|Ataques a Dresde|Angreb på Dresden
+First US heavy bomber raid, on Rouen|Premier raid de bombardiers lourds américains, sur Rouen|Primer ataque de bombarderos pesados de EE. UU., a Ruan|Første amerikanske angreb med tunge bombefly, mod Rouen
+Raid on Nuremberg|Raid sur Nuremberg|Ataque a Núremberg|Angreb på Nürnberg
+V-2 rockets on London|Fusées V2 sur Londres|Cohetes V-2 sobre Londres|V-2-raketter mod London
+1941–42 Carriers day by day|1941–42 Porte-avions jour par jour|1941–42 Portaaviones día a día|1941–42 Hangarskibe dag for dag
+Akagi and Kaga|Akagi et Kaga|Akagi y Kaga|Akagi og Kaga
+Hiryū and Sōryū|Hiryū et Sōryū|Hiryū y Sōryū|Hiryū og Sōryū
+Shōkaku and Zuikaku|Shōkaku et Zuikaku|Shōkaku y Zuikaku|Shōkaku og Zuikaku
+Khalkhin Gol 1939|Khalkhin Gol 1939|Jaljin Gol 1939|Khalkhin Gol 1939
+Attack across the Khalkhin Gol|Attaque par-delà le Khalkhin Gol|Ataque a través del Jaljin Gol|Angreb over Khalkhin Gol
+Zhukov’s encirclement|Encerclement de Joukov|Cerco de Zhúkov|Sjukovs omringning
+Lapland and Murmansk 1941–1945|Laponie et Mourmansk 1941–1945|Laponia y Múrmansk 1941–1945|Lapland og Murmansk 1941–1945
+Mountain troops towards Murmansk|Troupes de montagne vers Mourmansk|Tropas de montaña hacia Múrmansk|Bjergtropper mod Murmansk
+Through Salla to the Murmansk railway|Par Salla vers la voie ferrée de Mourmansk|Por Salla hacia el ferrocarril de Múrmansk|Gennem Salla mod Murmanskbanen
+Finns drive the Germans out|Les Finlandais chassent les Allemands|Los finlandeses expulsan a los alemanes|Finnerne driver tyskerne ud
+German retreat to Norway|Retraite allemande vers la Norvège|Retirada alemana a Noruega|Tysk tilbagetog til Norge
+Partisans and uprisings 1941–1945|Partisans et insurrections 1941–1945|Partisanos y levantamientos 1941–1945|Partisaner og opstande 1941–1945
+Tito’s long march to Bihać|Longue marche de Tito vers Bihać|Larga marcha de Tito a Bihać|Titos lange march til Bihać
+Across the Neretva and Sutjeska|Par la Neretva et la Sutjeska|Por el Neretva y el Sutjeska|Over Neretva og Sutjeska
+Airborne raid on Drvar|Raid aéroporté sur Drvar|Ataque aerotransportado a Drvar|Luftbårent angreb på Drvar
+Partisans into Serbia|Les partisans entrent en Serbie|Partisanos a Serbia|Partisanerne ind i Serbien
+To Zagreb and Trieste|Vers Zagreb et Trieste|A Zagreb y Trieste|Til Zagreb og Trieste
+British landing in Greece|Débarquement britannique en Grèce|Desembarco británico en Grecia|Britisk landgang i Grækenland
+Suppression of the Slovak uprising|Répression du soulèvement slovaque|Represión del levantamiento eslovaco|Nedkæmpelsen af det slovakiske oprør
+Slovak insurgents withdraw to the mountains|Les insurgés slovaques se replient dans les montagnes|Los insurgentes eslovacos se retiran a las montañas|Slovakiske oprørere trækker sig op i bjergene
+German retreat|Retraite allemande|Retirada alemana|Tysk tilbagetog
+Chechens|Tchétchènes|Chechenos|Tjetjenere
+Crimean Tatars|Tatars de Crimée|Tártaros de Crimea|Krimtatarer
+Berlin – Riga|Berlin – Riga|Berlín – Riga|Berlin – Riga
+Hungary – Auschwitz|Hongrie – Auschwitz|Hungría – Auschwitz|Ungarn – Auschwitz
+Kraków – Bełżec|Cracovie – Bełżec|Cracovia – Bełżec|Kraków – Bełżec
+Mechelen – Auschwitz|Malines – Auschwitz|Malinas – Auschwitz|Mechelen – Auschwitz
+Rome – Auschwitz|Rome – Auschwitz|Roma – Auschwitz|Rom – Auschwitz
+Thessaloniki – Auschwitz|Thessalonique – Auschwitz|Salónica – Auschwitz|Thessaloniki – Auschwitz
+Warsaw – Treblinka|Varsovie – Treblinka|Varsovia – Treblinka|Warszawa – Treblinka
+Volga Germans|Allemands de la Volga|Alemanes del Volga|Volgatyskere
+Along Arakan|Le long de l’Arakan|Por Arakán|Langs Arakan
+Chinese attack|Attaque chinoise|Ataque chino|Kinesisk angreb
+Ledo – Burma Road|Ledo – route de Birmanie|Ledo – ruta de Birmania|Ledo – Burmavejen
+Through Meiktila|Par Meiktila|Por Meiktila|Gennem Meiktila
+Along Beirut|Par la côte vers Beyrouth|Por la costa a Beirut|Langs kysten til Beirut
+From Basra|Depuis Bassora|Desde Basora|Fra Basra
+Iraq – Palmyra|Irak – Palmyre|Irak – Palmira|Irak – Palmyra
+Palestine – Baghdad|Palestine – Bagdad|Palestina – Bagdad|Palæstina – Bagdad
+Soviets|Soviétiques|Soviéticos|Sovjetere
+Into the Netherlands|Aux Pays-Bas|A los Países Bajos|Ind i Nederlandene
+Karelian Isthmus|Isthme de Carélie|Istmo de Carelia|Det Karelske Næs
+Battle of Berlin|Bataille de Berlin|Batalla de Berlín|Slaget om Berlin
+Kovel – Vistula|Kovel – Vistule|Kóvel – Vístula|Kovel – Wisła
+Last German|Dernière offensive allemande|Última ofensiva alemana|Sidste tyske offensiv
+Through Kraków|Par Cracovie|Por Cracovia|Gennem Kraków
+Lviv to Vistula|De Lviv à la Vistule|Leópolis al Vístula|Lviv til Wisła
+Through Romania|Par la Roumanie|Por Rumania|Gennem Rumænien
+Baltic states|Pays baltes|Países bálticos|De baltiske lande
+To Danzig|Vers Dantzig|A Dánzig|Til Danzig
+To Memel|Vers Memel|A Memel|Til Memel
+Elbe at Torgau|L’Elbe à Torgau|Elba en Torgau|Elben ved Torgau
+Convoys|Convois|Convoyes|Konvojer
+Rhine at Wesel|Le Rhin à Wesel|Rin en Wesel|Rhinen ved Wesel
+American landing|Débarquement américain|Desembarco estadounidense|Amerikansk landgang
+British–Canadian landing|Débarquement anglo-canadien|Desembarco británico-canadiense|Britisk-canadisk landgang
+Closing|Poche de la Ruhr|Bolsa del Ruhr|Ruhrlommen
+Fifth Panzer Army|5e armée blindée|5.º Ejército Panzer|5. panserarmé
+Free French|Français libres|Franceses libres|Frie franske
+El Alamein – Tunisia|El-Alamein – Tunisie|El Alamein – Túnez|El Alamein – Tunesien
+Kenya – Addis Ababa|Kenya – Addis-Abeba|Kenia – Adís Abeba|Kenya – Addis Abeba
+Paris – Aachen|Paris – Aix-la-Chapelle|París – Aquisgrán|Paris – Aachen
+Salerno – Cassino|Salerne – Cassino|Salerno – Cassino|Salerno – Cassino
+Sudan – Eritrea|Soudan – Érythrée|Sudán – Eritrea|Sudan – Eritrea
+Italian attack|Attaque italienne|Ataque italiano|Italiensk angreb
+Italian|Conquête italienne|Conquista italiana|Italiensk erobring
+Line of contact|Ligne de contact|Línea de contacto|Mødelinjen
+Spring offensive|Offensive de printemps|Ofensiva de primavera|Forårsoffensiv
+Towards Munich|Vers Munich|Hacia Múnich|Mod München
+To Venice|Vers Venise|A Venecia|Til Venedig
+Western Task Force|Force navale ouest|Fuerza operativa occidental|Den vestlige styrke
+Up the Rhône|En remontant le Rhône|Ródano arriba|Op ad Rhône
+Toe of Italy|Pointe de la botte|Punta de Italia|Støvlens tå
+Across Neretva|Par la Neretva|Por el Neretva|Over Neretva
+Through the valleys|Par les vallées|Por los valles|Gennem dalene
+Airborne attack|Attaque aéroportée|Ataque aerotransportado|Luftbårent angreb
+Airborne raid|Raid aéroporté|Incursión aerotransportada|Luftbårent togt
+Allied troops|Troupes alliées|Tropas aliadas|Allierede tropper
+Army Group A|Groupe d’armées A|Grupo de Ejércitos A|Hærgruppe A
+Army Group Centre|Groupe d’armées Centre|Grupo de Ejércitos Centro|Hærgruppe Midt
+Mannerheim Line|Ligne Mannerheim|Línea Mannerheim|Mannerheimlinjen
+Bomber offensive|Offensive de bombardement|Ofensiva de bombardeo|Bombeoffensiv
+Case Blue|Plan Bleu|Plan Azul|Fall Blau
+Evacuation|Évacuation|Evacuación|Evakuering
+Failed|Offensive manquée|Ofensiva fallida|Mislykket offensiv
+Finnish advance|Avance finlandaise|Avance finlandés|Finsk fremrykning
+Finns|Finlandais|Finlandeses|Finnerne
+First US|Premier raid américain|Primer ataque estadounidense|Første amerikanske angreb
+Bulgaria – Athens|Bulgarie – Athènes|Bulgaria – Atenas|Bulgarien – Athen
+To the oilfields|Vers les champs pétrolifères|A los campos petrolíferos|Til oliefelterne
+Paris – Bordeaux|Paris – Bordeaux|París – Burdeos|Paris – Bordeaux
+Silesia – Warsaw|Silésie – Varsovie|Silesia – Varsovia|Schlesien – Warszawa
+Stalingrad – Rostov|Stalingrad – Rostov|Stalingrado – Rostov|Stalingrad – Rostov
+Toropets – Velikiye Luki|Toropets – Velikié Louki|Toropets – Velikie Luki|Toropets – Velikije Luki
+Voronezh – Kharkiv|Voronej – Kharkiv|Vorónezh – Járkov|Voronezj – Kharkiv
+German–Soviet line|Ligne germano-soviétique|Línea germano-soviética|Tysk-sovjetisk linje
+Mountain troops|Troupes de montagne|Tropas de montaña|Bjergtropper
+Through the Ardennes|Par les Ardennes|Por las Ardenas|Gennem Ardennerne
+Dams raid|Raid sur les barrages|Ataque a las presas|Angreb på dæmningerne
+Attack on Odesa|Attaque d’Odessa|Ataque a Odesa|Angreb på Odesa
+Slovak|Insurgés slovaques|Insurgentes eslovacos|Slovakiske oprørere
+Soviet counter-offensive|Contre-offensive soviétique|Contraofensiva soviética|Sovjetisk modoffensiv
+Suppression|Répression|Represión|Nedkæmpelse
+Thousand-bomber raid|Raid des mille bombardiers|Ataque de mil bombarderos|Tusindbomberangrebet
+Through Salla|Par Salla|Por Salla|Gennem Salla
+Through Skopje|Par Skopje|Por Skopie|Gennem Skopje
+Through Uman|Par Ouman|Por Umán|Gennem Uman
+To Bryansk|Vers Briansk|A Briansk|Til Brjansk
+To Maikop|Vers Maïkop|A Maikop|Til Majkop
+To Normandy|Vers la Normandie|A Normandía|Til Normandiet
+To Zagreb|Vers Zagreb|A Zagreb|Til Zagreb
+Swiss border|Frontière suisse|Frontera suiza|Den schweiziske grænse

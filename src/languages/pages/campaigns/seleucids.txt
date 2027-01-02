@@ -1,0 +1,51 @@
+# French, Spanish and Danish for public/campaigns/seleucids.json: English|French|Spanish|Danish.
+Antigonus and other rivals|Antigone et autres rivaux|Antígono y otros rivales|Antigonos og andre rivaler
+Ptolemies|Ptolémées|Ptolomeos|Ptolemæere
+Parthians|Parthes|Partos|Parthere
+Bactrian Greeks|Grecs de Bactriane|Griegos de Bactria|Baktriske grækere
+Wars of the Successors|Guerres des Diadoques|Guerras de los diádocos|Diadokkrigene
+Perdiccas attacks Egypt|Perdiccas attaque l’Égypte|Pérdicas ataca Egipto|Perdikkas angriber Egypten
+Antigonus against Eumenes|Antigone contre Eumène|Antígono contra Eumenes|Antigonos mod Eumenes
+Ptolemy to Gaza|Ptolémée vers Gaza|Ptolomeo a Gaza|Ptolemaios til Gaza
+Seleucus returns to Babylon|Séleucos revient à Babylone|Seleuco vuelve a Babilonia|Seleukos vender tilbage til Babylon
+Demetrius to Cyprus|Démétrios vers Chypre|Demetrio a Chipre|Demetrios til Cypern
+Seleucus to the Indus|Séleucos vers l’Indus|Seleuco al Indo|Seleukos til Indus
+Seleucus to Ipsus|Séleucos vers Ipsos|Seleuco a Ipsos|Seleukos til Ipsos
+Lysimachus to Ipsus|Lysimaque vers Ipsos|Lisímaco a Ipsos|Lysimachos til Ipsos
+Third Syrian War and the brothers’ war|Troisième guerre de Syrie et guerre des frères|Tercera guerra siria y guerra de los hermanos|Tredje syriske krig og brødrekrigen
+Ptolemy III to Babylon|Ptolémée III vers Babylone|Ptolomeo III a Babilonia|Ptolemaios III til Babylon
+Seleucus II to Ancyra|Séleucos II vers Ancyre|Seleuco II a Ancira|Seleukos II til Ankyra
+Molon, Raphia and Achaeus|Molon, Raphia et Achaios|Molón, Rafia y Aqueo|Molon, Rafia og Achaios
+Molon takes Babylonia|Molon prend la Babylonie|Molón toma Babilonia|Molon tager Babylonien
+Antiochus III against Molon|Antiochos III contre Molon|Antíoco III contra Molón|Antiochos III mod Molon
+Antiochus III to Raphia|Antiochos III vers Raphia|Antíoco III a Rafia|Antiochos III til Rafia
+Siege of Achaeus in Sardis|Siège d’Achaios à Sardes|Asedio de Aqueo en Sardes|Belejring af Achaios i Sardes
+Antiochus the Great|Antiochos le Grand|Antíoco el Grande|Antiochos den Store
+Campaign to Bactria and India|Campagne vers la Bactriane et l’Inde|Campaña a Bactriana e India|Felttog til Baktrien og Indien
+Conquest of Coele Syria|Conquête de la Cœlé-Syrie|Conquista de Celesiria|Erobring af Koilesyrien
+Along the coast to Thrace|Le long de la côte vers la Thrace|Por la costa a Tracia|Langs kysten til Thrakien
+Into Greece|En Grèce|A Grecia|Ind i Grækenland
+Romans to Magnesia|Les Romains vers Magnésie|Los romanos a Magnesia|Romerne til Magnesia
+Antiochus IV|Antiochos IV|Antíoco IV|Antiochos IV
+Antiochus IV in Egypt|Antiochos IV en Égypte|Antíoco IV en Egipto|Antiochos IV i Egypten
+Armenia, Media and Elymais|Arménie, Médie et Élymaïde|Armenia, Media y Elimaida|Armenien, Medien og Elymais
+The Maccabean revolt|La révolte des Maccabées|La revuelta de los macabeos|Makkabæeropstanden
+Gorgias to Emmaus|Gorgias vers Emmaüs|Gorgias a Emaús|Gorgias til Emmaus
+Lysias to Beth Zur|Lysias vers Beth-Zour|Lisias a Bet Sur|Lysias til Beth Zur
+Bacchides defeats Judas|Bacchidès bat Judas|Báquides vence a Judas|Bakchides slår Judas
+The empire shrinks to Syria|L’empire se réduit à la Syrie|El imperio se reduce a Siria|Riget svinder ind til Syrien
+Demetrius II is captured in Parthia|Démétrios II est capturé chez les Parthes|Demetrio II es capturado en Partia|Demetrios II fanges i Parthien
+Tigranes of Armenia takes Syria|Tigrane d’Arménie prend la Syrie|Tigranes de Armenia toma Siria|Tigranes af Armenien tager Syrien
+Pompey takes Syria and Jerusalem|Pompée prend la Syrie et Jérusalem|Pompeyo toma Siria y Jerusalén|Pompejus tager Syrien og Jerusalem
+Pompey ends the empire|Pompée met fin à l’empire|Pompeyo pone fin al imperio|Pompejus gør en ende på riget
+Towards Thrace|Vers la Thrace|Hacia Tracia|Mod Thrakien
+Antiochus III|Antiochos III|Antíoco III|Antiochos III
+Antiochus IV east|Antiochos IV à l’est|Antíoco IV al este|Antiochos IV mod øst
+Towards India|Vers l’Inde|Hacia la India|Mod Indien
+Coele Syria|Cœlé-Syrie|Celesiria|Koilesyrien
+Demetrius II|Démétrios II|Demetrio II|Demetrios II
+Ptolemy III|Ptolémée III|Ptolomeo III|Ptolemaios III
+Seleucus II|Séleucos II|Seleuco II|Seleukos II
+Seleucus to Indus|Séleucos vers l’Indus|Seleuco al Indo|Seleukos til Indus
+Against Achaeus|Contre Achaïos|Contra Aqueo|Mod Achaios
+Tigranes of Armenia|Tigrane d’Arménie|Tigranes de Armenia|Tigranes af Armenien

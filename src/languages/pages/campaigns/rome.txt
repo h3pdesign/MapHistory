@@ -1,0 +1,162 @@
+# French, Spanish and Danish for public/campaigns/rome.json: English|French|Spanish|Danish.
+Trajan takes Armenia|Trajan prend l’Arménie|Trajano toma Armenia|Trajan tager Armenien
+Down to the Persian Gulf|Jusqu’au golfe Persique|Hasta el golfo Pérsico|Ned til Den Persiske Golf
+Return and failure at Hatra|Retour et échec devant Hatra|Regreso y fracaso en Hatra|Tilbagetog og nederlag ved Hatra
+Avidius Cassius takes Ctesiphon|Avidius Cassius prend Ctésiphon|Avidio Casio toma Ctesifonte|Avidius Cassius indtager Ktesifon
+Severus sacks Ctesiphon|Sévère pille Ctésiphon|Severo saquea Ctesifonte|Severus plyndrer Ktesifon
+Shapur I captures Valerian|Chapour Ier capture Valérien|Sapor I captura a Valeriano|Shapur I tager Valerian til fange
+Batavian revolt|Révolte des Bataves|Rebelión bátava|Bataveroprøret
+Roman army|Armée romaine|Ejército romano|Romersk hær
+Opponents in civil wars and revolts|Adversaires dans les guerres civiles et révoltes|Adversarios en guerras civiles y revueltas|Modstandere i borgerkrige og oprør
+Foreign armies|Armées étrangères|Ejércitos extranjeros|Fremmede hære
+Sulla|Sylla|Sila|Sulla
+Sulla sails against Mithridates|Sylla part contre Mithridate|Sila zarpa contra Mitrídates|Sulla sejler mod Mithridates
+From Athens to Chaeronea and Orchomenus|D’Athènes à Chéronée et Orchomène|De Atenas a Queronea y Orcómeno|Fra Athen til Chaironeia og Orchomenos
+Through Thrace to the peace of Dardanus|Par la Thrace vers la paix de Dardanos|Por Tracia a la paz de Dárdano|Gennem Thrakien til freden i Dardanos
+Sulla returns to Italy|Sylla revient en Italie|Sila vuelve a Italia|Sulla vender tilbage til Italien
+Sulla marches on Rome|Sylla marche sur Rome|Sila marcha sobre Roma|Sulla marcherer mod Rom
+Samnites try to reach Rome|Les Samnites tentent d’atteindre Rome|Los samnitas intentan llegar a Roma|Samnitterne forsøger at nå Rom
+Pompey marches against Sertorius|Pompée marche contre Sertorius|Pompeyo marcha contra Sertorio|Pompejus marcherer mod Sertorius
+Spartacus marches north and turns back|Spartacus va au nord puis fait demi-tour|Espartaco marcha al norte y da la vuelta|Spartacus drager nordpå og vender om
+Lucullus invades Armenia|Lucullus envahit l’Arménie|Lúculo invade Armenia|Lucullus trænger ind i Armenien
+Pompey clears the sea of pirates|Pompée débarrasse la mer des pirates|Pompeyo limpia el mar de piratas|Pompejus rydder havet for pirater
+Pompey defeats Mithridates and Tigranes|Pompée bat Mithridate et Tigrane|Pompeyo derrota a Mitrídates y Tigranes|Pompejus slår Mithridates og Tigranes
+Pompey takes Syria and Jerusalem|Pompée prend la Syrie et Jérusalem|Pompeyo toma Siria y Jerusalén|Pompejus tager Syrien og Jerusalem
+Caesar in Gaul|César en Gaule|César en la Galia|Cæsar i Gallien
+Caesar stops the Helvetii and Ariovistus|César arrête les Helvètes et Arioviste|César detiene a los helvecios y a Ariovisto|Cæsar standser helvetierne og Ariovistus
+Helvetii set out for the west|Les Helvètes partent vers l’ouest|Los helvecios parten al oeste|Helvetierne bryder op mod vest
+March against the Belgae|Marche contre les Belges|Marcha contra los belgas|March mod belgerne
+War against the Veneti|Guerre contre les Vénètes|Guerra contra los vénetos|Krig mod veneterne
+Across the Rhine|Par-delà le Rhin|Al otro lado del Rin|Over Rhinen
+Landings in Britain|Débarquements en Bretagne insulaire|Desembarcos en Britania|Landgange i Britannien
+Winter march to Avaricum and Gergovia|Marche d’hiver vers Avaricum et Gergovie|Marcha invernal a Avárico y Gergovia|Vintermarch til Avaricum og Gergovia
+Alesia|Alésia|Alesia|Alesia
+Uxellodunum, the last siege|Uxellodunum, le dernier siège|Uxelodunum, el último asedio|Uxellodunum, den sidste belejring
+Caesar against Pompey|César contre Pompée|César contra Pompeyo|Cæsar mod Pompejus
+From the Rubicon to Brundisium|Du Rubicon à Brindes|Del Rubicón a Brindisi|Fra Rubicon til Brundisium
+Pompey escapes to Greece|Pompée s’échappe en Grèce|Pompeyo escapa a Grecia|Pompejus undslipper til Grækenland
+Caesar wins Spain|César gagne l’Espagne|César gana Hispania|Cæsar vinder Spanien
+Crossing to Epirus|Passage en Épire|Paso al Epiro|Overfart til Epirus
+Dyrrhachium and Pharsalus|Dyrrachium et Pharsale|Dirraquio y Farsalia|Dyrrhachium og Farsalos
+Pompey flees to Egypt|Pompée s’enfuit en Égypte|Pompeyo huye a Egipto|Pompejus flygter til Egypten
+Caesar follows to Alexandria|César le suit à Alexandrie|César lo sigue a Alejandría|Cæsar følger efter til Alexandria
+Through Syria to Zela|Par la Syrie vers Zéla|Por Siria a Zela|Gennem Syrien til Zela
+Landing in Africa|Débarquement en Afrique|Desembarco en África|Landgang i Afrika
+Thapsus and Utica|Thapsus et Utique|Tapso y Útica|Thapsus og Utica
+Last campaign in Spain|Dernière campagne en Espagne|Última campaña en Hispania|Sidste felttog i Spanien
+Caesar’s heirs|Les héritiers de César|Los herederos de César|Cæsars arvinger
+Octavius sails home from Apollonia|Octave rentre d’Apollonie|Octavio vuelve de Apolonia|Octavius sejler hjem fra Apollonia
+Octavian travels to Rome as Caesar's heir|Octavien va à Rome, héritier de César|Octaviano viaja a Roma como heredero de César|Octavian rejser til Rom som Cæsars arving
+Octavian gathers Caesar's veterans|Octavien rassemble les vétérans de César|Octaviano reúne a los veteranos de César|Octavian samler Cæsars veteraner
+Antony besieges Mutina|Antoine assiège Modène|Antonio asedia Módena|Antonius belejrer Mutina
+Octavian marches on Rome|Octavien marche sur Rome|Octaviano marcha sobre Roma|Octavian marcherer mod Rom
+Octavian and Antony march to Philippi|Octavien et Antoine marchent vers Philippes|Octaviano y Antonio marchan a Filipos|Octavian og Antonius marcherer til Filippi
+Brutus and Cassius march to Philippi|Brutus et Cassius marchent vers Philippes|Bruto y Casio marchan a Filipos|Brutus og Cassius marcherer til Filippi
+Parthians and Labienus overrun Syria and Asia|Les Parthes et Labienus envahissent la Syrie et l’Asie|Los partos y Labieno invaden Siria y Asia|Partherne og Labienus løber Syrien og Asien over ende
+Ventidius drives the Parthians back|Ventidius repousse les Parthes|Ventidio rechaza a los partos|Ventidius driver partherne tilbage
+Agrippa defeats Sextus Pompey|Agrippa bat Sextus Pompée|Agripa derrota a Sexto Pompeyo|Agrippa slår Sextus Pompejus
+Antony fails against Parthia|Antoine échoue contre les Parthes|Antonio fracasa contra Partia|Antonius’ nederlag mod Parthien
+Retreat through Armenia|Retraite par l’Arménie|Retirada por Armenia|Tilbagetog gennem Armenien
+Antony and Cleopatra|Antoine et Cléopâtre|Antonio y Cleopatra|Antonius og Kleopatra
+Octavian fights in Illyricum|Octavien combat en Illyrie|Octaviano lucha en Iliria|Octavian kæmper i Illyrien
+Antony annexes Armenia|Antoine annexe l’Arménie|Antonio anexiona Armenia|Antonius annekterer Armenien
+Antony and Cleopatra gather their fleet|Antoine et Cléopâtre rassemblent leur flotte|Antonio y Cleopatra reúnen su flota|Antonius og Kleopatra samler deres flåde
+Octavian lands in Epirus|Octavien débarque en Épire|Octaviano desembarca en Epiro|Octavian går i land i Epirus
+Flight to Egypt|Fuite en Égypte|Huida a Egipto|Flugt til Egypten
+Octavian takes Alexandria|Octavien prend Alexandrie|Octaviano toma Alejandría|Octavian indtager Alexandria
+Octavian returns for his triumph|Octavien revient pour son triomphe|Octaviano vuelve para su triunfo|Octavian vender hjem til sit triumftog
+Crassus reaches the lower Danube|Crassus atteint le bas Danube|Craso llega al bajo Danubio|Crassus når den nedre Donau
+War in Cantabria and Asturia|Guerre en Cantabrie et en Asturie|Guerra en Cantabria y Asturias|Krig i Kantabrien og Asturien
+Gallus marches into Arabia|Gallus marche en Arabie|Galo marcha a Arabia|Gallus marcherer ind i Arabien
+Petronius takes Napata|Petronius prend Napata|Petronio toma Napata|Petronius indtager Napata
+Drusus crosses the Alps|Drusus traverse les Alpes|Druso cruza los Alpes|Drusus krydser Alperne
+Tiberius advances from Gaul|Tibère avance depuis la Gaule|Tiberio avanza desde la Galia|Tiberius rykker frem fra Gallien
+Drusus reaches the Elbe|Drusus atteint l’Elbe|Druso llega al Elba|Drusus når Elben
+Tiberius subdues Pannonia|Tibère soumet la Pannonie|Tiberio somete Panonia|Tiberius underlægger sig Pannonien
+Tiberius winters on the Lippe|Tibère hiverne sur la Lippe|Tiberio inverna en el Lippe|Tiberius overvintrer ved Lippe
+Varus is ambushed|Varus tombe dans une embuscade|Varo cae en una emboscada|Varus falder i baghold
+Tiberius to Nero|De Tibère à Néron|De Tiberio a Nerón|Tiberius til Nero
+Germanicus crosses the Rhine|Germanicus passe le Rhin|Germánico cruza el Rin|Germanicus krydser Rhinen
+Invasion of Britain|Invasion de la Bretagne insulaire|Invasión de Britania|Invasionen af Britannien
+To Camulodunum|Vers Camulodunum|A Camuloduno|Til Camulodunum
+Vespasian in the south-west|Vespasien dans le sud-ouest|Vespasiano en el suroeste|Vespasian i sydvest
+Suetonius Paulinus crosses the Atlas|Suetonius Paulinus traverse l’Atlas|Suetonio Paulino cruza el Atlas|Suetonius Paulinus krydser Atlasbjergene
+Boudica's revolt|Révolte de Boudicca|Revuelta de Boudica|Boudicas oprør
+Corbulo in Armenia|Corbulon en Arménie|Corbulón en Armenia|Corbulo i Armenien
+Flavians|Flaviens|Flavios|Flavierne
+Vitellius' generals march on Italy|Les généraux de Vitellius marchent sur l’Italie|Los generales de Vitelio marchan sobre Italia|Vitellius’ generaler marcherer mod Italien
+Flavian army takes Cremona and Rome|L’armée flavienne prend Crémone et Rome|El ejército flavio toma Cremona y Roma|Den flaviske hær indtager Cremona og Rom
+Titus besieges Jerusalem|Titus assiège Jérusalem|Tito asedia Jerusalén|Titus belejrer Jerusalem
+Agricola reaches the far north|Agricola atteint l’extrême nord|Agrícola llega al extremo norte|Agricola når det høje nord
+Domitian against the Chatti|Domitien contre les Chattes|Domiciano contra los catos|Domitian mod chatterne
+Tettius Julianus wins at Tapae|Tettius Julianus vainc à Tapae|Tetio Juliano vence en Tapas|Tettius Julianus sejrer ved Tapae
+First Dacian War|Première guerre dacique|Primera guerra dácica|Første dakerkrig
+Second Dacian War|Seconde guerre dacique|Segunda guerra dácica|Anden dakerkrig
+Palma annexes the Nabataean kingdom|Palma annexe le royaume nabatéen|Palma anexiona el reino nabateo|Palma annekterer Nabatæerriget
+Hadrian to Commodus|D’Hadrien à Commode|De Adriano a Cómodo|Hadrian til Commodus
+Lollius Urbicus moves the frontier north|Lollius Urbicus déplace la frontière vers le nord|Lolio Úrbico lleva la frontera al norte|Lollius Urbicus flytter grænsen mod nord
+War against Bar Kokhba|Guerre contre Bar Kokhba|Guerra contra Bar Kojba|Krig mod Bar Kokhba
+Marcomanni and Quadi reach Aquileia|Marcomans et Quades atteignent Aquilée|Marcomanos y cuados llegan a Aquilea|Markomanner og kvader når Aquileia
+Marcus Aurelius crosses the Danube|Marc Aurèle passe le Danube|Marco Aurelio cruza el Danubio|Marcus Aurelius krydser Donau
+Severans|Sévères|Severos|Severerne
+Severus marches on Rome|Sévère marche sur Rome|Severo marcha sobre Roma|Severus marcherer mod Rom
+War against Pescennius Niger|Guerre contre Pescennius Niger|Guerra contra Pescenio Níger|Krig mod Pescennius Niger
+War against Clodius Albinus|Guerre contre Clodius Albinus|Guerra contra Clodio Albino|Krig mod Clodius Albinus
+Albinus crosses from Britain|Albinus vient de Bretagne insulaire|Albino cruza desde Britania|Albinus sætter over fra Britannien
+Severus in Caledonia|Sévère en Calédonie|Severo en Caledonia|Severus i Kaledonien
+Crisis of the third century|Crise du IIIe siècle|Crisis del siglo III|3. århundredes krise
+Goths cross the Danube|Les Goths passent le Danube|Los godos cruzan el Danubio|Goterne krydser Donau
+Heruli raid the Aegean|Les Hérules ravagent l’Égée|Los hérulos saquean el Egeo|Herulerne hærger Ægæerhavet
+Zenobia's army takes Egypt|L’armée de Zénobie prend l’Égypte|El ejército de Zenobia toma Egipto|Zenobias hær indtager Egypten
+Aurelian defeats Zenobia|Aurélien bat Zénobie|Aureliano derrota a Zenobia|Aurelian slår Zenobia
+Aurelian ends the Gallic Empire|Aurélien met fin à l’Empire des Gaules|Aureliano acaba con el Imperio galo|Aurelian gør en ende på Gallerriget
+Diocletian and Constantine|Dioclétien et Constantin|Diocleciano y Constantino|Diokletian og Konstantin
+Constantius sails to Britain|Constance fait voile vers la Bretagne insulaire|Constancio navega a Britania|Constantius sejler til Britannien
+Asclepiodotus evades the fleet of Allectus|Asclépiodote évite la flotte d’Allectus|Asclepiodoto elude la flota de Alecto|Asclepiodotus undgår Allectus’ flåde
+Asclepiodotus defeats Allectus|Asclépiodote bat Allectus|Asclepiodoto derrota a Alecto|Asclepiodotus slår Allectus
+Galerius defeats Narseh of Persia|Galère bat Narseh de Perse|Galerio derrota a Narsés de Persia|Galerius slår Narseh af Persien
+Constantine marches on Rome|Constantin marche sur Rome|Constantino marcha sobre Roma|Konstantin marcherer mod Rom
+Constantine defeats Licinius|Constantin bat Licinius|Constantino derrota a Licinio|Konstantin slår Licinius
+Crispus wins at the Hellespont|Crispus vainc dans l’Hellespont|Crispo vence en el Helesponto|Crispus sejrer ved Hellespont
+To Persian Gulf|Vers le golfe Persique|Al golfo Pérsico|Til Den Persiske Golf
+Return by Hatra|Retour par Hatra|Regreso por Hatra|Tilbage over Hatra
+Shapur I|Chapour Ier|Sapor I|Shapur I
+Agrippa|Agrippa|Agripa|Agrippa
+Albinus|Albinus|Albino|Albinus
+Antony|Antoine|Antonio|Antonius
+Asclepiodotus|Asclépiodote|Asclepiodoto|Asclepiodotus
+Brutus|Brutus|Bruto|Brutus
+Constantius|Constance|Constancio|Constantius
+Crassus|Crassus|Craso|Crassus
+Crispus|Crispus|Crispo|Crispus
+Domitian|Domitien|Domiciano|Domitian
+Drusus|Drusus|Druso|Drusus
+Flavian army|Armée flavienne|Ejército flavio|Flavisk hær
+Athens – Chaeronea|Athènes – Chéronée|Atenas – Queronea|Athen – Chaironeia
+Rubicon – Brundisium|Rubicon – Brindes|Rubicón – Brindisi|Rubicon – Brundisium
+Galerius|Galère|Galerio|Galerius
+Gallus|Gallus|Galo|Gallus
+Germanicus|Germanicus|Germánico|Germanicus
+Helvetii|Helvètes|Helvecios|Helvetierne
+Heruli raid|Raid des Hérules|Incursión hérula|Herulernes togt
+Munda campaign|Campagne de Munda|Campaña de Munda|Mundafelttoget
+Lollius Urbicus|Lollius Urbicus|Lolio Úrbico|Lollius Urbicus
+Against the Belgae|Contre les Belges|Contra los belgas|Mod belgerne
+Marcomanni|Marcomans|Marcomanos|Markomannerne
+Octavian|Octavien|Octaviano|Octavian
+Octavius|Octave|Octavio|Octavius
+Samnites|Samnites|Samnitas|Samnitterne
+Severus|Sévère|Severo|Severus
+Spartacus|Spartacus|Espartaco|Spartacus
+Tettius Julianus|Tettius Julianus|Tetio Juliano|Tettius Julianus
+Through Thrace|À travers la Thrace|Por Tracia|Gennem Thrakien
+Tiberius|Tibère|Tiberio|Tiberius
+Uxellodunum|Uxellodunum|Uxelodunum|Uxellodunum
+Ventidius|Ventidius|Ventidio|Ventidius
+Vitellius’ generals|Généraux de Vitellius|Generales de Vitelio|Vitellius’ generaler
+Bar Kokhba war|Guerre de Bar Kokhba|Guerra de Bar Kojba|Bar Kokhbakrigen
+Against Clodius Albinus|Contre Clodius Albinus|Contra Clodio Albino|Mod Clodius Albinus
+Against Pescennius Niger|Contre Pescennius Niger|Contra Pescenio Níger|Mod Pescennius Niger
+Against the Veneti|Contre les Vénètes|Contra los vénetos|Mod veneterne
+Cantabrian war|Guerre cantabre|Guerra cántabra|Den kantabriske krig
+Zenobia's army|Armée de Zénobie|Ejército de Zenobia|Zenobias hær

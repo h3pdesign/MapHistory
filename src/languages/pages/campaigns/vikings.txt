@@ -1,0 +1,98 @@
+# French, Spanish and Danish for public/campaigns/vikings.json: English|French|Spanish|Danish.
+England, Parliament and government|Angleterre, Parlement et gouvernement|Inglaterra, Parlamento y gobierno|England, parlamentet og regeringen
+Normans, Vikings and Bretons|Normands, Vikings et Bretons|Normandos, vikingos y bretones|Normannere, vikinger og bretonere
+John Tzimiskes to the Danube|Jean Tzimiskès vers le Danube|Juan Tzimisces al Danubio|Johannes Tzimiskes til Donau
+Missions from Rome and the Franks|Missions de Rome et des Francs|Misiones de Roma y los francos|Missioner fra Rom og frankerne
+Constantinople|Constantinople|Constantinopla|Konstantinopel
+826–854 Ansgar in the North|826–854 Anschaire dans le Nord|826–854 Óscar en el Norte|826–854 Ansgar i Norden
+With King Harald to Denmark|Avec le roi Harald au Danemark|Con el rey Harald a Dinamarca|Med kong Harald til Danmark
+To Birka on Lake Mälaren|Vers Birka sur le lac Mälar|A Birka, en el lago Mälaren|Til Birka ved Mälaren
+Hamburg becomes a see|Hambourg devient un évêché|Hamburgo se vuelve sede episcopal|Hamborg bliver bispesæde
+Second journey to Birka|Deuxième voyage à Birka|Segundo viaje a Birka|Anden rejse til Birka
+957–989 The Rus|957–989 Les Rus’|957–989 Los rus|957–989 Rus’
+Olga to Constantinople|Olga vers Constantinople|Olga a Constantinopla|Olga til Konstantinopel
+From Cherson to Kyiv|De Chersonèse à Kyiv|De Quersoneso a Kiev|Fra Cherson til Kyiv
+Kings of the Franks and of France|Rois des Francs et de France|Reyes de los francos y de Francia|Frankernes og Frankrigs konger
+Bretons|Bretons|Bretones|Bretonere
+Raids on the Seine 841–862|Raids sur la Seine 841–862|Incursiones en el Sena 841–862|Togter på Seinen 841–862
+Asgeir on the lower Seine|Asgeir sur la basse Seine|Asgeir en el bajo Sena|Asgeir ved den nedre Seine
+Asgeir burns Fontenelle and Beauvais|Asgeir brûle Fontenelle et Beauvais|Asgeir quema Fontenelle y Beauvais|Asgeir brænder Fontenelle og Beauvais
+Fleets winter at Jeufosse|Les flottes hivernent à Jeufosse|Las flotas invernan en Jeufosse|Flåderne overvintrer ved Jeufosse
+Charles the Bald at Oissel|Charles le Chauve à Oissel|Carlos el Calvo en Oissel|Karl den Skaldede ved Oissel
+Raids on the Loire 843–866|Raids sur la Loire 843–866|Incursiones en el Loira 843–866|Togter på Loire 843–866
+To Nantes and Noirmoutier|Vers Nantes et Noirmoutier|A Nantes y Noirmoutier|Til Nantes og Noirmoutier
+Up the Loire to Orléans|En remontant la Loire vers Orléans|Loira arriba a Orleans|Op ad Loire til Orléans
+March on Poitiers|Marche sur Poitiers|Marcha a Poitiers|March mod Poitiers
+Hastein at Le Mans and Brissarthe|Hasting au Mans et à Brissarthe|Hastein en Le Mans y Brissarthe|Hastein ved Le Mans og Brissarthe
+Rollo and his men 876–924|Rollon et ses hommes 876–924|Rollón y sus hombres 876–924|Rollo og hans mænd 876–924
+Arrival at the mouth of the Seine|Arrivée à l’embouchure de la Seine|Llegada a la desembocadura del Sena|Ankomst til Seinens munding
+From Paris to the west|De Paris vers l’ouest|De París al oeste|Fra Paris mod vest
+Chartres and Saint-Clair|Chartres et Saint-Clair|Chartres y Saint-Clair|Chartres og Saint-Clair
+Vikings rule Brittany 919–939|Les Vikings dominent la Bretagne 919–939|Los vikingos dominan Bretaña 919–939|Vikingerne hersker i Bretagne 919–939
+Ragnald takes Nantes|Ragnald prend Nantes|Ragnald toma Nantes|Ragnald indtager Nantes
+Ragnald raids Burgundy|Ragnald ravage la Bourgogne|Ragnald saquea Borgoña|Ragnald hærger Bourgogne
+Alan Wrybeard returns|Alain Barbetorte revient|Alano Barbatorcida regresa|Alan Skævskæg vender tilbage
+Storm on Trans|Assaut de Trans|Asalto a Trans|Stormen på Trans
+To the Danube|Vers le Danube|Al Danubio|Til Donau
+Norwegians|Norvégiens|Noruegos|Nordmænd
+Rus’|Rus’|Rus|Rus
+Trade routes and campaigns|Routes commerciales et campagnes|Rutas comerciales y campañas|Handelsruter og felttog
+750–1050 Trade across the Baltic|750–1050 Commerce à travers la Baltique|750–1050 Comercio por el Báltico|750–1050 Handel over Østersøen
+From Birka to Ladoga|De Birka à Ladoga|De Birka a Ládoga|Fra Birka til Ladoga
+From Hedeby to Birka|D’Hedeby à Birka|De Hedeby a Birka|Fra Hedeby til Birka
+From Hedeby to Truso|D’Hedeby à Truso|De Hedeby a Truso|Fra Hedeby til Truso
+From Gotland to Grobiņa|De Gotland à Grobiņa|De Gotland a Grobiņa|Fra Gotland til Grobiņa
+8th – 9th century|VIIIe – IXe siècle|siglos VIII – IX|8. – 9. årh.
+Up the Daugava to the Dnieper|Par la Daugava vers le Dniepr|Daugava arriba al Dniéper|Op ad Daugava til Dnepr
+10th – 11th century|Xe – XIe siècle|siglos X – XI|10. – 11. årh.
+750–1050 Trade on the North Sea|750–1050 Commerce en mer du Nord|750–1050 Comercio en el mar del Norte|750–1050 Handel på Nordsøen
+From Ribe to Dorestad|De Ribe à Dorestad|De Ribe a Dorestad|Fra Ribe til Dorestad
+From Dorestad to London|De Dorestad à Londres|De Dorestad a Londres|Fra Dorestad til London
+Hollingstedt to Hedeby|D’Hollingstedt à Hedeby|De Hollingstedt a Hedeby|Hollingsted til Hedeby
+9th – 11th century|IXe – XIe siècle|siglos IX – XI|9. – 11. årh.
+From the Eider to York|De l’Eider à York|Del Eider a York|Fra Ejderen til York
+860–944 The Rus’ and Constantinople|860–944 Les Rus’ et Constantinople|860–944 Los rus y Constantinopla|860–944 Rus og Konstantinopel
+Attack on Constantinople|Attaque de Constantinople|Ataque a Constantinopla|Angreb på Konstantinopel
+Oleg takes Kyiv|Oleg prend Kyïv|Oleg toma Kiev|Oleg indtager Kyiv
+882 by tradition|882 selon la tradition|882 según la tradición|882 ifølge traditionen
+Igor against Constantinople|Igor contre Constantinople|Ígor contra Constantinopla|Igor mod Konstantinopel
+881–892 Rhineland and Meuse|881–892 Rhénanie et Meuse|881–892 Renania y Mosa|881–892 Rhinlandet og Meuse
+Cologne and Bonn|Cologne et Bonn|Colonia y Bonn|Köln og Bonn
+Liège|Liège|Lieja|Liège
+To Trier|Vers Trèves|A Tréveris|Til Trier
+892–896 The last army against Alfred|892–896 La dernière armée contre Alfred|892–896 El último ejército contra Alfredo|892–896 Den sidste hær mod Alfred
+To Appledore|Vers Appledore|A Appledore|Til Appledore
+Hastein to Milton|Hasting vers Milton|Hastein a Milton|Hasting til Milton
+To Buttington|Vers Buttington|A Buttington|Til Buttington
+To Chester|Vers Chester|A Chester|Til Chester
+Back to Mersea|Retour à Mersea|De vuelta a Mersea|Tilbage til Mersea
+From the Lea to Bridgnorth|De la Lea à Bridgnorth|Del Lea a Bridgnorth|Fra Lea til Bridgnorth
+965–972 Sviatoslav|965–972 Sviatoslav|965–972 Sviatoslav|965–972 Svjatoslav
+Against the Khazars|Contre les Khazars|Contra los jázaros|Mod khazarerne
+Return and death|Retour et mort|Regreso y muerte|Hjemvejen og døden
+971 John Tzimiskes against Sviatoslav|971 Jean Tzimiskès contre Sviatoslav|971 Juan Tzimisces contra Sviatoslav|971 Johannes Tzimiskes mod Svjatoslav
+1028–1030 Olaf Haraldsson|1028–1030 Olaf Haraldsson|1028–1030 Olaf Haraldsson|1028–1030 Olav Haraldsson
+Flight to Novgorod|Fuite à Novgorod|Huida a Nóvgorod|Flugt til Novgorod
+Return to Stiklestad|Retour à Stiklestad|Regreso a Stiklestad|Hjemkomst til Stiklestad
+1098–1103 Magnus Barelegs in the west|1098–1103 Magnus aux Jambes nues à l’ouest|1098–1103 Magnus el Descalzo en el oeste|1098–1103 Magnus Barfod i vest
+To the Isles|Vers les Îles|A las Islas|Til Øerne
+To Dublin and Ulster|Vers Dublin et l’Ulster|A Dublín y el Úlster|Til Dublin og Ulster
+John Tzimiskes|Jean Tzimiskès|Juan Tzimisces|Johannes Tzimiskes
+Cherson – Kyiv|Cherson – Kyïv|Quersón – Kiev|Cherson – Kyiv
+Ansgar to Hamburg|Anschaire vers Hambourg|Anscario a Hamburgo|Ansgar til Hamborg
+Ansgar to Birka|Anschaire vers Birka|Anscario a Birka|Ansgar til Birka
+To Birka|Vers Birka|A Birka|Til Birka
+With King Harald|Avec le roi Harald|Con el rey Harald|Med kong Harald
+Rollo arrives|Arrivée de Rollon|Llega Rollón|Rollo ankommer
+Asgeir to Beauvais|Asgeir vers Beauvais|Asgeir a Beauvais|Asgeir til Beauvais
+Rollo in 911|Rollon en 911|Rollón en 911|Rollo i 911
+Winter at Jeufosse|Hiver à Jeufosse|Invierno en Jeufosse|Vinter ved Jeufosse
+Paris to Saint-Lô|De Paris à Saint-Lô|París a Saint-Lô|Paris til Saint-Lô
+Hastein|Hasting|Hastein|Hasting
+To Nantes|Vers Nantes|A Nantes|Til Nantes
+To Orléans|Vers Orléans|A Orleans|Til Orléans
+Birka – Ladoga|Birka – Ladoga|Birka – Ládoga|Birka – Ladoga
+Dorestad – London|Dorestad – Londres|Dorestad – Londres|Dorestad – London
+Eider – York|Eider – York|Eider – York|Ejderen – York
+To Dublin|Vers Dublin|A Dublín|Til Dublin
+Up Daugava|En remontant la Daugava|Daugava arriba|Op ad Daugava

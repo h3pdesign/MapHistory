@@ -31,7 +31,7 @@ test('a page with long texts of its own waits for them',()=>{
   const areasOf=module=>module==='c/page.js'?['c']:[]
   assert.equal(waiting("import('./page.js');import('./other.js')",'c/index.js',areasOf).split('\n')[0],`$with(["c"],import('./page.js'));import('./other.js')`)
   assert.equal(waiting("import('./other.js')",'c/index.js',areasOf),null)
-  for(const area of areas())assert.ok(['.js','/'].some(end=>existsSync(new URL(area+end,import.meta.url))),area+' is no page in src')
+  for(const area of areas())assert.ok([area+'.js',area+'/',`../public/${area}.json`].some(path=>existsSync(new URL(path,import.meta.url))),area+' is no page in src and no data in public')
   // What main.js imports at once opens before any page could wait. A module without words may.
   const first=[...reached('main.js',file=>existsSync(new URL(file,import.meta.url))?readFileSync(new URL(file,import.meta.url),'utf8'):'')]
   for(const area of areas())assert.ok(!first.some(file=>file===area+'.js'||file.startsWith(area+'/')&&/german|language/.test(readFileSync(new URL(file,import.meta.url),'utf8'))),area+' is open from the start')

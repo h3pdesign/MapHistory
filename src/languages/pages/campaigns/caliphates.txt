@@ -1,0 +1,129 @@
+# French, Spanish and Danish for public/campaigns/caliphates.json: English|French|Spanish|Danish.
+Armies of the caliphs|Armées des califes|Ejércitos de los califas|Kaliffernes hære
+Rival Muslim powers and rebels|Puissances musulmanes rivales et rebelles|Potencias musulmanas rivales y rebeldes|Rivaliserende muslimske magter og oprørere
+Byzantines, Persians, Franks and others|Byzantins, Perses, Francs et autres|Bizantinos, persas, francos y otros|Byzantinere, persere, frankere og andre
+Muhammad and Arabia|Mahomet et l’Arabie|Mahoma y Arabia|Muhammed og Arabien
+The Hijra from Mecca to Medina|L’Hégire de La Mecque à Médine|La Hégira de La Meca a Medina|Hijra fra Mekka til Medina
+To the wells of Badr|Vers les puits de Badr|A los pozos de Badr|Til brøndene ved Badr
+Meccans march on Uhud and the Trench|Les Mecquois marchent sur Uhud et le Fossé|Los mequíes marchan a Uhud y la Zanja|Mekkanerne drager mod Uhud og Graven
+To the oasis of Khaybar|Vers l’oasis de Khaybar|Al oasis de Jáibar|Til oasen Khaybar
+Expedition to Mu'ta|Expédition de Mu’ta|Expedición a Muta|Togt til Mu’ta
+Mecca surrenders, Hunayn and Ta'if|La Mecque se rend, Hunayn et Taëf|La Meca se rinde, Hunáin y Taif|Mekka overgiver sig, Hunayn og Ta’if
+Expedition to Tabuk|Expédition de Tabouk|Expedición a Tabuk|Togt til Tabuk
+Arabia united, raids into Iraq|L’Arabie unie, raids en Irak|Arabia unida, incursiones en Irak|Arabien samlet, togter ind i Irak
+Khalid ibn al-Walid against the tribes|Khalid ibn al-Walid contre les tribus|Jálid ibn al-Walid contra las tribus|Khalid ibn al-Walid mod stammerne
+Into Iraq, to Hira and Firaz|En Irak, vers Hira et Firaz|A Irak, a Hira y Firaz|Ind i Irak, til Hira og Firaz
+Khalid crosses the desert to Syria|Khalid traverse le désert vers la Syrie|Jálid cruza el desierto a Siria|Khalid krydser ørkenen til Syrien
+To Oman|Vers Oman|A Omán|Til Oman
+Conquest of Syria|Conquête de la Syrie|Conquista de Siria|Erobring af Syrien
+Amr ibn al-As enters Palestine|Amr ibn al-As entre en Palestine|Amr ibn al-As entra en Palestina|Amr ibn al-As går ind i Palæstina
+Army of the Balqa|Armée de la Balqa|Ejército de la Balqa|Balqahæren
+To Fahl, Damascus and Homs|Vers Fahl, Damas et Homs|A Fahl, Damasco y Homs|Til Fahl, Damaskus og Homs
+Byzantine army marches south|L’armée byzantine marche au sud|El ejército bizantino marcha al sur|Byzantinsk hær drager sydpå
+Withdrawal to the Yarmuk|Retrait vers le Yarmouk|Retirada al Yarmuk|Tilbagetog til Yarmuk
+Byzantines leave Syria|Les Byzantins quittent la Syrie|Los bizantinos dejan Siria|Byzantinerne forlader Syrien
+Umar travels to Jerusalem|Omar se rend à Jérusalem|Omar viaja a Jerusalén|Umar rejser til Jerusalem
+Into Upper Mesopotamia|En Haute-Mésopotamie|A la Alta Mesopotamia|Ind i Øvre Mesopotamien
+Conquest of Iran|Conquête de l’Iran|Conquista de Irán|Erobring af Iran
+Qadisiyya, Ctesiphon and Jalula|Qadisiyya, Ctésiphon et Jalula|Qadisiya, Ctesifonte y Jalula|Qadisiyya, Ktesifon og Jalula
+From Basra into Khuzistan|De Bassora au Khouzistan|De Basora a Juzestán|Fra Basra ind i Khuzistan
+Nahavand, Hamadan and Rayy|Nahavand, Hamadan et Rayy|Nehavand, Hamadán y Ray|Nahavand, Hamadan og Rayy
+Ibn Amir takes Fars and Khurasan|Ibn Amir prend le Fars et le Khorasan|Ibn Amir toma Fars y Jorasán|Ibn Amir tager Fars og Khurasan
+Flight of the last Persian king|Fuite du dernier roi de Perse|Huida del último rey persa|Den sidste perserkonges flugt
+Egypt and Barqa|Égypte et Barqa|Egipto y Barqa|Egypten og Barqa
+Amr ibn al-As conquers Egypt|Amr ibn al-As conquiert l’Égypte|Amr ibn al-As conquista Egipto|Amr ibn al-As erobrer Egypten
+To Barqa and Tripoli|Vers Barqa et Tripoli|A Barqa y Trípoli|Til Barqa og Tripoli
+Raid on Byzantine Africa|Raid sur l’Afrique byzantine|Incursión en el África bizantina|Togt mod det byzantinske Afrika
+March to Dongola|Marche sur Dongola|Marcha a Dongola|March til Dongola
+Civil wars|Guerres civiles|Guerras civiles|Borgerkrige
+Ali to Basra and Kufa|Ali vers Bassora et Koufa|Alí a Basora y Kufa|Ali til Basra og Kufa
+Ali to Siffin|Ali vers Siffin|Alí a Siffín|Ali til Siffin
+Mu'awiya to Siffin|Mu’awiya vers Siffin|Muawiya a Siffín|Mu’awiya til Siffin
+Husayn leaves for Kufa and dies at Karbala|Husayn part pour Koufa et meurt à Karbala|Huséin parte a Kufa y muere en Kerbala|Husayn drager mod Kufa og dør ved Karbala
+Umayyad army to Medina and Mecca|Armée omeyyade vers Médine et La Mecque|Ejército omeya a Medina y La Meca|Umayyadisk hær til Medina og Mekka
+Abd al-Malik retakes Iraq|Abd al-Malik reprend l’Irak|Abd al-Malik recupera Irak|Abd al-Malik generobrer Irak
+Al-Hajjaj besieges Mecca|Al-Hajjaj assiège La Mecque|Al-Hayyach asedia La Meca|Al-Hajjaj belejrer Mekka
+Conquest of the Maghreb|Conquête du Maghreb|Conquista del Magreb|Erobring af Maghreb
+Uqba founds Kairouan|Uqba fonde Kairouan|Uqba funda Kairuán|Uqba grundlægger Kairouan
+Uqba's ride to the Atlantic, by tradition|Chevauchée d’Uqba jusqu’à l’Atlantique, selon la tradition|Cabalgada de Uqba al Atlántico, según la tradición|Uqbas ridt til Atlanten, ifølge traditionen
+Kusayla defeats Uqba and takes Kairouan|Kusayla bat Uqba et prend Kairouan|Kusaila vence a Uqba y toma Kairuán|Kusayla slår Uqba og tager Kairouan
+Hassan ibn al-Nu'man takes Carthage|Hassan ibn al-Nu’man prend Carthage|Hassan ibn al-Numan toma Cartago|Hassan ibn al-Nu’man indtager Karthago
+Musa ibn Nusayr reaches Tangier|Musa ibn Nusayr atteint Tanger|Musa ibn Nusair llega a Tánger|Musa ibn Nusayr når Tanger
+Iberia and Gaul|Ibérie et Gaule|Iberia y Galia|Iberien og Gallien
+Tariq ibn Ziyad to Toledo|Tariq ibn Ziyad vers Tolède|Tariq ibn Ziyad a Toledo|Tariq ibn Ziyad til Toledo
+Musa ibn Nusayr to Seville and Mérida|Musa ibn Nusayr vers Séville et Mérida|Musa ibn Nusair a Sevilla y Mérida|Musa ibn Nusayr til Sevilla og Mérida
+To Narbonne and Toulouse|Vers Narbonne et Toulouse|A Narbona y Toulouse|Til Narbonne og Toulouse
+Raid up the Rhône to Autun|Raid remontant le Rhône jusqu’à Autun|Incursión Ródano arriba hasta Autun|Togt op ad Rhône til Autun
+Abd al-Rahman al-Ghafiqi to Tours|Abd al-Rahman al-Ghafiqi vers Tours|Abd al-Rahman al-Gafiqi a Tours|Abd al-Rahman al-Ghafiqi til Tours
+Charles Martel to Tours|Charles Martel vers Tours|Carlos Martel a Tours|Karl Martell til Tours
+Pepin takes Narbonne|Pépin prend Narbonne|Pipino toma Narbona|Pipin indtager Narbonne
+Transoxiana and Sind|Transoxiane et Sind|Transoxiana y Sind|Transoxanien og Sind
+Qutayba takes Bukhara and Samarkand|Qutayba prend Boukhara et Samarcande|Qutaiba toma Bujará y Samarcanda|Qutayba tager Bukhara og Samarkand
+Campaign in Khwarazm|Campagne au Khwarezm|Campaña en Corasmia|Felttog i Khwarezm
+Towards Tashkent and Isfijab|Vers Tachkent et Isfidjab|Hacia Taskent e Isfiyab|Mod Tasjkent og Isfijab
+Muhammad ibn al-Qasim in Sind|Muhammad ibn al-Qasim au Sind|Muhammad ibn al-Qasim en Sind|Muhammad ibn al-Qasim i Sind
+Abbasid army to Talas|Armée abbasside vers le Talas|Ejército abasí al Talas|Abbasidisk hær til Talas
+Tang army to Talas|Armée des Tang vers le Talas|Ejército Tang al Talas|Tanghær til Talas
+Fall of the Umayyads|Chute des Omeyyades|Caída de los omeyas|Umayyadernes fald
+The black banners from Khurasan|Les bannières noires du Khorasan|Los estandartes negros de Jorasán|De sorte bannere fra Khurasan
+To the Zab and on to Egypt|Vers le Zab puis l’Égypte|Al Zab y a Egipto|Til Zab og videre til Egypten
+Flight of Marwan II|Fuite de Marwan II|Huida de Marwan II|Marwan II’s flugt
+Abd al-Rahman I escapes to Spain|Abd al-Rahman Ier s’échappe en Espagne|Abderramán I escapa a España|Abd al-Rahman I undslipper til Spanien
+War of the brothers|Guerre des frères|Guerra de los hermanos|Brødrekrigen
+Tahir marches from Khurasan to Baghdad|Tahir marche du Khorasan à Bagdad|Tahir marcha de Jorasán a Bagdad|Tahir drager fra Khurasan til Bagdad
+Al-Amin's army marches to Rayy|L’armée d’al-Amin marche vers Rayy|El ejército de al-Amin marcha a Ray|Al-Amins hær drager til Rayy
+Al-Ma'mun moves to Baghdad|Al-Ma’mun s’installe à Bagdad|Al-Mamún se traslada a Bagdad|Al-Ma’mun flytter til Bagdad
+Sicily and Crete|Sicile et Crète|Sicilia y Creta|Sicilien og Kreta
+Exiles from Córdoba to Alexandria|Exilés de Cordoue vers Alexandrie|Exiliados de Córdoba a Alejandría|Landsforviste fra Córdoba til Alexandria
+From Alexandria to Crete|D’Alexandrie en Crète|De Alejandría a Creta|Fra Alexandria til Kreta
+The Aghlabids land in Sicily|Les Aghlabides débarquent en Sicile|Los aglabíes desembarcan en Sicilia|Aghlabiderne går i land på Sicilien
+Palermo, Syracuse and Taormina|Palerme, Syracuse et Taormine|Palermo, Siracusa y Taormina|Palermo, Syrakus og Taormina
+Rise of the Fatimids|Essor des Fatimides|Ascenso de los fatimíes|Fatimidernes fremgang
+The hidden imam travels to Sijilmasa|L’imam caché se rend à Sijilmassa|El imán oculto viaja a Siyilmasa|Den skjulte imam rejser til Sijilmasa
+The Kutama take Kairouan and free him|Les Kutama prennent Kairouan et le libèrent|Los kutama toman Kairuán y lo liberan|Kutama tager Kairouan og befrier ham
+Jawhar marches to the Atlantic|Jawhar marche vers l’Atlantique|Yauhar marcha al Atlántico|Jawhar drager til Atlanten
+Jawhar conquers Egypt and Syria|Jawhar conquiert l’Égypte et la Syrie|Yauhar conquista Egipto y Siria|Jawhar erobrer Egypten og Syrien
+The Seljuks reach Baghdad|Les Seldjoukides atteignent Bagdad|Los selyúcidas llegan a Bagdad|Seldsjukkerne når Bagdad
+Tughril Beg from Khurasan to Baghdad|Tughril Beg du Khorasan à Bagdad|Tughril Beg de Jorasán a Bagdad|Tughril Beg fra Khurasan til Bagdad
+Almoravids and Almohads|Almoravides et Almohades|Almorávides y almohades|Almoravider og almohader
+Almoravids found Marrakesh and take Fez|Les Almoravides fondent Marrakech et prennent Fès|Los almorávides fundan Marrakech y toman Fez|Almoraviderne grundlægger Marrakesh og tager Fez
+Yusuf ibn Tashfin wins at Zallaqa|Youssef ibn Tachfin vainc à Zallaqa|Yusuf ibn Tasufín vence en Zalaca|Yusuf ibn Tashfin sejrer ved Zallaqa
+Almohads take Marrakesh|Les Almohades prennent Marrakech|Los almohades toman Marrakech|Almohaderne tager Marrakesh
+Almohads reach Tunis and Mahdia|Les Almohades atteignent Tunis et Mahdia|Los almohades llegan a Túnez y Mahdía|Almohaderne når Tunis og Mahdia
+Al-Mansur wins at Alarcos|Al-Mansur vainc à Alarcos|Al-Mansur vence en Alarcos|Al-Mansur sejrer ved Alarcos
+Christian kings to Las Navas de Tolosa|Rois chrétiens vers Las Navas de Tolosa|Reyes cristianos a Las Navas de Tolosa|Kristne konger til Las Navas de Tolosa
+Muhammad al-Nasir to Las Navas de Tolosa|Muhammad al-Nasir vers Las Navas de Tolosa|Muhammad al-Nasir a Las Navas de Tolosa|Muhammad al-Nasir til Las Navas de Tolosa
+Abbasid army|Armée abbasside|Ejército abasí|Abbasidisk hær
+Al-Amin's army|Armée d’al-Amin|Ejército de al-Amin|Al-Amins hær
+Almohads|Almohades|Almohades|Almohaderne
+Almoravids|Almoravides|Almorávides|Almoraviderne
+Balqa army|Armée de la Balqa|Ejército de Balqa|Balqahæren
+Byzantine army|Armée byzantine|Ejército bizantino|Byzantinsk hær
+Charles Martel|Charles Martel|Carlos Martel|Karl Martel
+Christian kings|Rois chrétiens|Reyes cristianos|Kristne konger
+Córdoban exiles|Exilés de Cordoue|Exiliados cordobeses|Fordrevne fra Córdoba
+Flight of Marwan|Fuite de Marwan|Huida de Marwán|Marwans flugt
+Yazdegerd’s flight|Fuite de Yazdgard|Huida de Yazdegerd|Yazdegerds flugt
+Alexandria – Crete|Alexandrie – Crète|Alejandría – Creta|Alexandria – Kreta
+Basra – Khuzistan|Bassora – Khouzistan|Basora – Juzestán|Basra – Khuzestan
+Into Iraq|En Irak|A Irak|Ind i Irak
+Mecca surrenders|Reddition de La Mecque|La Meca se rinde|Mekka overgiver sig
+Meccan army|Armée mecquoise|Ejército mecano|Mekkansk hær
+Muhammad|Mahomet|Mahoma|Muhammed
+Palermo|Palerme|Palermo|Palermo
+Raid on Africa|Raid en Afrique|Incursión en África|Togt mod Afrika
+Raid on Autun|Raid sur Autun|Incursión en Autun|Togt mod Autun
+Tang army|Armée des Tang|Ejército Tang|Tanghæren
+Aghlabids|Aghlabides|Aglabíes|Aghlabiderne
+Hijra|Hégire|Hégira|Hijra
+Black banners|Bannières noires|Estandartes negros|De sorte bannere
+Hidden imam|L’imam caché|El imán oculto|Den skjulte imam
+To Barqa|Vers Barqa|A Barqa|Til Barqa
+To Fahl|Vers Fahl|A Fahl|Til Fahl
+To Narbonne|Vers Narbonne|A Narbona|Til Narbonne
+Pursuit to Egypt|Poursuite en Égypte|Persecución a Egipto|Forfølgelse til Egypten
+March to Khaybar|Marche sur Khaybar|Marcha a Jáibar|March til Khaybar
+March to Badr|Marche vers Badr|Marcha a Badr|March til Badr
+Towards Tashkent|Vers Tachkent|Hacia Taskent|Mod Tasjkent
+Umayyad army|Armée omeyyade|Ejército omeya|Umayyadisk hær
+Yarmuk withdrawal|Repli du Yarmouk|Repliegue al Yarmuk|Tilbage til Yarmuk

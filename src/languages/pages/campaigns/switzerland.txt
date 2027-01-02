@@ -1,0 +1,90 @@
+# French, Spanish and Danish for public/campaigns/switzerland.json: English|French|Spanish|Danish.
+Brune against Bern|Brune contre Berne|Brune contra Berna|Brune mod Bern
+Schauenburg against Bern|Schauenburg contre Berne|Schauenburg contra Berna|Schauenburg mod Bern
+Bourbaki to Switzerland|Bourbaki vers la Suisse|Bourbaki a Suiza|Bourbaki til Schweiz
+Swiss Confederates|Confédérés suisses|Confederados suizos|De schweiziske edsforbundne
+Duke Leopold I|Duc Léopold Ier|Duque Leopoldo I|Hertug Leopold I
+Men of Schwyz|Hommes de Schwytz|Hombres de Schwyz|Mænd fra Schwyz
+Duke Leopold III|Duc Léopold III|Duque Leopoldo III|Hertug Leopold III
+Zurich and Reformed towns|Zurich et villes réformées|Zúrich y ciudades reformadas|Zürich og de reformerte byer
+Catholic cantons|Cantons catholiques|Cantones católicos|Katolske kantoner
+Habsburg and Austria|Habsbourg et Autriche|Habsburgo y Austria|Habsburg og Østrig
+Savoy and Milan|Savoie et Milan|Saboya y Milán|Savoyen og Milano
+Helvetii and other Celts|Helvètes et autres Celtes|Helvecios y otros celtas|Helvetiere og andre keltere
+Peasants|Paysans|Campesinos|Bønder
+Federal army|Armée fédérale|Ejército federal|Forbundshæren
+Campaigns and marches|Campagnes et marches|Campañas y marchas|Felttog og marcher
+58 BCE Migration of the Helvetii|58 av. J.-C. Migration des Helvètes|58 a. C. Migración de los helvecios|58 f.Kr. Helvetiernes udvandring
+The Helvetii leave their land|Les Helvètes quittent leur pays|Los helvecios dejan su tierra|Helvetierne forlader deres land
+Caesar pursues them|César les poursuit|César los persigue|Cæsar forfølger dem
+The survivors go home|Les survivants rentrent chez eux|Los supervivientes vuelven a casa|De overlevende drager hjem
+1315–86 Morgarten and Sempach|1315–86 Morgarten et Sempach|1315–86 Morgarten y Sempach|1315–86 Morgarten og Sempach
+Bern and the valleys to Laupen|Berne et les vallées vers Laupen|Berna y los valles a Laupen|Bern og dalene til Laupen
+Fribourg and the nobles|Fribourg et les nobles|Friburgo y los nobles|Fribourg og adelen
+1375 The Gugler|1375 Les Gugler|1375 Los gugler|1375 Guglerne
+Men of Bern|Hommes de Berne|Hombres de Berna|Mænd fra Bern
+Habsburg army into Glarus|Armée des Habsbourg à Glaris|Ejército de los Habsburgo a Glaris|Habsburgsk hær ind i Glarus
+1403–08 Appenzell Wars|1403–08 Guerres d’Appenzell|1403–08 Guerras de Appenzell|1403–08 Appenzellkrigene
+Appenzell to the Stoss|Appenzell vers le Stoss|Appenzell al Stoss|Appenzell til Stoss
+Austrians from Altstätten|Autrichiens d’Altstätten|Austriacos desde Altstätten|Østrigere fra Altstätten
+League above the Lake to Bregenz|Ligue au-dessus du lac vers Brégence|Liga sobre el Lago a Bregenz|Forbundet over Søen til Bregenz
+Confederates over the Gotthard|Confédérés par le Gothard|Confederados por el Gotardo|De edsforbundne over Gotthard
+Carmagnola from Milan|Carmagnola depuis Milan|Carmagnola desde Milán|Carmagnola fra Milano
+1443–44 Old Zurich War|1443–44 Ancienne guerre de Zurich|1443–44 Antigua guerra de Zúrich|1443–44 Den gamle Zürichkrig
+Confederates to Zurich|Confédérés vers Zurich|Confederados a Zúrich|De edsforbundne til Zürich
+The dauphin and the Armagnacs|Le dauphin et les Armagnacs|El delfín y los armañacs|Dauphinen og armagnacerne
+Confederates to St. Jakob|Confédérés vers Saint-Jacques|Confederados a St. Jakob|De edsforbundne til St. Jakob
+1474–77 Burgundian Wars|1474–77 Guerres de Bourgogne|1474–77 Guerras de Borgoña|1474–77 Burgunderkrigene
+Confederates to Héricourt|Confédérés vers Héricourt|Confederados a Héricourt|De edsforbundne til Héricourt
+Charles the Bold to Grandson|Charles le Téméraire vers Grandson|Carlos el Temerario a Grandson|Karl den Dristige til Grandson
+Confederates to Grandson|Confédérés vers Grandson|Confederados a Grandson|De edsforbundne til Grandson
+Charles from Lausanne to Murten|Charles de Lausanne à Morat|Carlos de Lausana a Murten|Karl fra Lausanne til Murten
+Relief of Murten|Secours à Morat|Socorro de Murten|Undsætning af Murten
+With the duke of Lorraine to Nancy|Avec le duc de Lorraine vers Nancy|Con el duque de Lorena a Nancy|Med hertugen af Lothringen til Nancy
+Army of Milan|Armée de Milan|Ejército de Milán|Milanos hær
+1499 Swabian War|1499 Guerre de Souabe|1499 Guerra de Suabia|1499 Schwabenkrigen
+Men of the Three Leagues to the Calven|Hommes des Trois Ligues vers la Calven|Hombres de las Tres Ligas al Calven|Mænd fra De Tre Forbund til Calven
+Fürstenberg to Dornach|Fürstenberg vers Dornach|Fürstenberg a Dornach|Fürstenberg til Dornach
+Confederates to Dornach|Confédérés vers Dornach|Confederados a Dornach|De edsforbundne til Dornach
+1512–13 The Swiss in Milan|1512–13 Les Suisses à Milan|1512–13 Los suizos en Milán|1512–13 Schweizerne i Milano
+Great march to Pavia|Grande marche vers Pavie|Gran marcha a Pavía|Den store march til Pavia
+Relief of Novara|Secours à Novare|Socorro de Novara|Undsætning af Novara
+1529–31 Kappel Wars|1529–31 Guerres de Kappel|1529–31 Guerras de Kappel|1529–31 Kappelkrigene
+Zurich to Kappel|Zurich vers Kappel|Zúrich a Kappel|Zürich til Kappel
+Five Catholic cantons|Cinq cantons catholiques|Cinco cantones católicos|Fem katolske kantoner
+1536 Bern takes Vaud|1536 Berne prend le pays de Vaud|1536 Berna toma Vaud|1536 Bern tager Vaud
+Nägeli to Geneva and Chillon|Nägeli vers Genève et Chillon|Nägeli a Ginebra y Chillon|Nägeli til Genève og Chillon
+1620–37 The Grisons at war|1620–37 Les Grisons en guerre|1620–37 Los Grisones en guerra|1620–37 Graubünden i krig
+The duke of Rohan|Le duc de Rohan|El duque de Rohan|Hertugen af Rohan
+Rohan leaves the Grisons|Rohan quitte les Grisons|Rohan deja los Grisones|Rohan forlader Graubünden
+1653 Peasants’ War|1653 Guerre des Paysans|1653 Guerra de los campesinos|1653 Bondekrigen
+Leuenberger before Bern|Leuenberger devant Berne|Leuenberger ante Berna|Leuenberger foran Bern
+Peasants to Wohlenschwil|Paysans vers Wohlenschwil|Campesinos a Wohlenschwil|Bønder til Wohlenschwil
+Werdmüller’s army|Armée de Werdmüller|Ejército de Werdmüller|Werdmüllers hær
+1656 and 1712 Villmergen|1656 et 1712 Villmergen|1656 y 1712 Villmergen|1656 og 1712 Villmergen
+Bern to Villmergen|Berne vers Villmergen|Berna a Villmergen|Bern til Villmergen
+Zurich before Rapperswil|Zurich devant Rapperswil|Zúrich ante Rapperswil|Zürich foran Rapperswil
+Lucerne and the Freie Ämter|Lucerne et les Freie Ämter|Lucerna y los Freie Ämter|Luzern og Freie Ämter
+Bern to Bremgarten and Villmergen|Berne vers Bremgarten et Villmergen|Berna a Bremgarten y Villmergen|Bern til Bremgarten og Villmergen
+Zurich to Wil and St. Gallen|Zurich vers Wil et Saint-Gall|Zúrich a Wil y San Galo|Zürich til Wil og St. Gallen
+Catholics to Villmergen|Catholiques vers Villmergen|Católicos a Villmergen|Katolikkerne til Villmergen
+1798 The fall of Bern|1798 La chute de Berne|1798 La caída de Berna|1798 Berns fald
+1799 Suvorov and Masséna|1799 Souvorov et Masséna|1799 Suvórov y Masséna|1799 Suvorov og Masséna
+1802 Stick War|1802 Guerre des Bâtons|1802 Guerra de los Palos|1802 Stokkekrigen
+Rebels chase the government|Les rebelles chassent le gouvernement|Los rebeldes expulsan al gobierno|Oprørerne jager regeringen
+1847 Sonderbund War|1847 Guerre du Sonderbund|1847 Guerra del Sonderbund|1847 Sonderbundskrigen
+Dufour takes Fribourg|Dufour prend Fribourg|Dufour toma Friburgo|Dufour indtager Fribourg
+Advance on Lucerne|Avance sur Lucerne|Avance a Lucerna|Fremrykning mod Luzern
+Ochsenbein through the Entlebuch|Ochsenbein par l’Entlebuch|Ochsenbein por el Entlebuch|Ochsenbein gennem Entlebuch
+Uri over the Gotthard|Uri par le Gothard|Uri por el Gotardo|Uri over Gotthard
+1871 Bourbaki’s army|1871 L’armée de Bourbaki|1871 El ejército de Bourbaki|1871 Bourbakis hær
+Survivors|Survivants|Supervivientes|Overlevende
+Helvetii|Helvètes|Helvecios|Helvetierne
+Fribourg|Fribourg|Friburgo|Fribourg
+Great march|Grande marche|Gran marcha|Den store march
+Habsburg army|Armée des Habsbourg|Ejército de los Habsburgo|Habsburgsk hær
+League|Ligue|Liga|Forbundet
+Lucerne|Lucerne|Lucerna|Luzern
+Men|Trois Ligues|Tres Ligas|De Tre Forbund
+Dauphin|Dauphin|Delfín|Dauphinen
+Duke|Duc de Rohan|Duque de Rohan|Hertugen af Rohan

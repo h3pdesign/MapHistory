@@ -1,0 +1,70 @@
+# French, Spanish and Danish for public/campaigns/louis.json: English|French|Spanish|Danish.
+Italy 1701–06|Italie 1701–06|Italia 1701–06|Italien 1701–06
+Prince Eugene|Prince Eugène|Príncipe Eugenio|Prins Eugen
+Duke of Orléans|Duc d’Orléans|Duque de Orleans|Hertugen af Orléans
+Rhine and Danube 1702–04|Rhin et Danube 1702–04|Rin y Danubio 1702–04|Rhinen og Donau 1702–04
+Elector of Bavaria, allied with France|Électeur de Bavière, allié de la France|Elector de Baviera, aliado de Francia|Kurfyrsten af Bayern, allieret med Frankrig
+Marsin and the Elector|Marsin et l’électeur|Marsin y el elector|Marsin og kurfyrsten
+Spain 1702–10|Espagne 1702–10|España 1702–10|Spanien 1702–10
+English and Dutch under Rooke|Anglais et Néerlandais de Rooke|Ingleses y neerlandeses de Rooke|Englændere og hollændere under Rooke
+Count of Toulouse|Comte de Toulouse|Conde de Toulouse|Greven af Toulouse
+Archduke Charles and Peterborough|Archiduc Charles et Peterborough|Archiduque Carlos y Peterborough|Ærkehertug Karl og Peterborough
+Galway and Das Minas|Galway et Das Minas|Galway y Das Minas|Galway og Das Minas
+Starhemberg and Stanhope|Starhemberg et Stanhope|Starhemberg y Stanhope|Starhemberg og Stanhope
+Philip V and Vendôme|Philippe V et Vendôme|Felipe V y Vendôme|Filip V og Vendôme
+Dutch Republic|Provinces-Unies|República Neerlandesa|Den Nederlandske Republik
+England and Britain|Angleterre et Grande-Bretagne|Inglaterra y Gran Bretaña|England og Storbritannien
+Emperor and Empire|Empereur et Empire|Emperador e Imperio|Kejser og rige
+Savoy|Savoie|Saboya|Savoyen
+Rebels in France|Rebelles en France|Rebeldes en Francia|Oprørere i Frankrig
+Fronde 1650–53|Fronde 1650–53|Fronda 1650–53|Fronden 1650–53
+Turenne with the Spaniards|Turenne avec les Espagnols|Turenne con los españoles|Turenne med spanierne
+Royal army|Armée royale|Ejército real|Den kongelige hær
+Condé leaves for the Spanish army|Condé rejoint l’armée espagnole|Condé parte al ejército español|Condé går over til den spanske hær
+War with Spain 1654–58|Guerre contre l’Espagne 1654–58|Guerra con España 1654–58|Krig mod Spanien 1654–58
+Archduke Leopold and Condé|Archiduc Léopold et Condé|Archiduque Leopoldo y Condé|Ærkehertug Leopold og Condé
+Don Juan José and Condé|Don Juan José et Condé|Don Juan José y Condé|Don Juan José og Condé
+Cromwell’s troops|Troupes de Cromwell|Tropas de Cromwell|Cromwells tropper
+War of Devolution 1667–68|Guerre de Dévolution 1667–68|Guerra de Devolución 1667–68|Devolutionskrigen 1667–68
+Louis XIV and Turenne|Louis XIV et Turenne|Luis XIV y Turenne|Ludvig XIV og Turenne
+Invasion of the Dutch Republic 1672–73|Invasion des Provinces-Unies 1672–73|Invasión de la República Neerlandesa 1672–73|Invasionen af Den Nederlandske Republik 1672–73
+Bishop of Münster, allied with France|Évêque de Münster, allié de la France|Obispo de Münster, aliado de Francia|Biskoppen af Münster, allieret med Frankrig
+Luxembourg over the ice|Luxembourg sur la glace|Luxemburgo sobre el hielo|Luxembourg over isen
+Louis XIV and Vauban|Louis XIV et Vauban|Luis XIV y Vauban|Ludvig XIV og Vauban
+War at sea 1672–73|Guerre sur mer 1672–73|Guerra en el mar 1672–73|Krig til søs 1672–73
+French squadron under d’Estrées|Escadre française de d’Estrées|Escuadra francesa de d’Estrées|Fransk eskadre under d’Estrées
+English fleet|Flotte anglaise|Flota inglesa|Engelsk flåde
+Turenne on the Rhine 1674–75|Turenne sur le Rhin 1674–75|Turenne en el Rin 1674–75|Turenne ved Rhinen 1674–75
+Turenne’s winter march|Marche d’hiver de Turenne|Marcha invernal de Turenne|Turennes vintermarch
+Great Elector and Bournonville|Le Grand Électeur et Bournonville|El Gran Elector y Bournonville|Den Store Kurfyrste og Bournonville
+Franche-Comté and Flanders 1674–78|Franche-Comté et Flandre 1674–78|Franco Condado y Flandes 1674–78|Franche-Comté og Flandern 1674–78
+William III and allies|Guillaume III et alliés|Guillermo III y aliados|Vilhelm III og allierede
+Louis XIV|Louis XIV|Luis XIV|Ludvig XIV
+Fleets off Sicily 1675–76|Flottes devant la Sicile 1675–76|Flotas frente a Sicilia 1675–76|Flåder ved Sicilien 1675–76
+Reunions 1681–84|Réunions 1681–84|Reuniones 1681–84|Reunionerne 1681–84
+Boufflers and Catinat|Boufflers et Catinat|Boufflers y Catinat|Boufflers og Catinat
+Créqui and Vauban|Créqui et Vauban|Créqui y Vauban|Créqui og Vauban
+Palatinate 1688–89|Palatinat 1688–89|Palatinado 1688–89|Pfalz 1688–89
+Dauphin and Vauban|Le Dauphin et Vauban|El Delfín y Vauban|Dauphinen og Vauban
+England and Ireland 1688–91|Angleterre et Irlande 1688–91|Inglaterra e Irlanda 1688–91|England og Irland 1688–91
+James II with French ships|Jacques II avec des navires français|Jacobo II con barcos franceses|Jakob II med franske skibe
+Flanders 1690–95|Flandre 1690–95|Flandes 1690–95|Flandern 1690–95
+Piedmont 1690–93|Piémont 1690–93|Piamonte 1690–93|Piemonte 1690–93
+Victor Amadeus II|Victor-Amédée II|Víctor Amadeo II|Viktor Amadeus II
+War at sea 1690–93|Guerre sur mer 1690–93|Guerra en el mar 1690–93|Krig til søs 1690–93
+English and Dutch|Anglais et Néerlandais|Ingleses y neerlandeses|Englændere og hollændere
+Catalonia 1694–97|Catalogne 1694–97|Cataluña 1694–97|Catalonien 1694–97
+Camisards 1702–04|Camisards 1702–04|Camisardos 1702–04|Camisarderne 1702–04
+Flanders 1706–09|Flandre 1706–09|Flandes 1706–09|Flandern 1706–09
+Burgundy and Vendôme|Bourgogne et Vendôme|Borgoña y Vendôme|Bourgogne og Vendôme
+Villars and Boufflers|Villars et Boufflers|Villars y Boufflers|Villars og Boufflers
+Toulon 1707|Toulon 1707|Tolón 1707|Toulon 1707
+Prince Eugene and Victor Amadeus II|Le prince Eugène et Victor-Amédée II|El príncipe Eugenio y Víctor Amadeo II|Prins Eugen og Viktor Amadeus II
+Denain, the Rhine and Barcelona 1712–14|Denain, le Rhin et Barcelone 1712–14|Denain, el Rin y Barcelona 1712–14|Denain, Rhinen og Barcelona 1712–14
+Elector of Bavaria|Électeur de Bavière|Elector de Baviera|Kurfyrsten af Bayern
+Rooke’s fleet|Flotte de Rooke|Flota de Rooke|Rookes flåde
+Philip V|Philippe V|Felipe V|Filip V
+Archduke Leopold|Archiduc Léopold|Archiduque Leopoldo|Ærkehertug Leopold
+Bishop of Münster|Évêque de Münster|Obispo de Münster|Biskoppen af Münster
+French squadron|Escadre française|Escuadra francesa|Fransk eskadre
+Great Elector|Grand Électeur|Gran Elector|Den Store Kurfyrste

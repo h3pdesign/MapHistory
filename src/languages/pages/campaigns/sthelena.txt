@@ -1,0 +1,24 @@
+# French, Spanish and Danish for public/campaigns/sthelena.json: English|French|Spanish|Danish.
+Belle Poule sails out|La Belle Poule appareille|La Belle Poule zarpa|Belle Poule sejler ud
+Belle Poule sails home|La Belle Poule rentre|La Belle Poule vuelve a casa|Belle Poule sejler hjem
+HMS Northumberland to St Helena|Le HMS Northumberland vers Sainte-Hélène|El HMS Northumberland a Santa Elena|HMS Northumberland til Sankt Helena
+Napoleon and the French|Napoléon et les Français|Napoleón y los franceses|Napoleon og franskmændene
+Landings and journeys|Débarquements et voyages|Desembarcos y viajes|Landgange og rejser
+1672–73 The Dutch take the island|1672–73 Les Néerlandais prennent l’île|1672–73 Los neerlandeses toman la isla|1672–73 Hollænderne tager øen
+Fleet from the Cape|Flotte du Cap|Flota desde El Cabo|Flåde fra Kap
+Driven off at Lemon Valley|Repoussés à Lemon Valley|Rechazados en Lemon Valley|Drevet bort ved Lemon Valley
+Night landing and march|Débarquement de nuit et marche|Desembarco nocturno y marcha|Landgang om natten og march
+around New Year 1673|vers le Nouvel An 1673|hacia Año Nuevo de 1673|omkring nytår 1673
+1673 The English come back|1673 Les Anglais reviennent|1673 Los ingleses regresan|1673 Englænderne vender tilbage
+Keigwin’s march|Marche de Keigwin|Marcha de Keigwin|Keigwins march
+Munden’s ships|Navires de Munden|Barcos de Munden|Mundens skibe
+1815–21 Napoleon on the island|1815–21 Napoléon sur l’île|1815–21 Napoleón en la isla|1815–21 Napoleon på øen
+First visit to Longwood|Première visite à Longwood|Primera visita a Longwood|Første besøg på Longwood
+Move into Longwood|Installation à Longwood|Traslado a Longwood|Indflytning på Longwood
+Last outing|Dernière sortie|Última salida|Sidste udflugt
+Funeral|Funérailles|Funeral|Begravelse
+1840 Napoleon’s return to France|1840 Retour de Napoléon en France|1840 Regreso de Napoleón a Francia|1840 Napoleons hjemkomst til Frankrig
+From the tomb to the ship|Du tombeau au navire|De la tumba al barco|Fra graven til skibet
+Driven|Repoussés|Rechazados|Drevet bort
+Tomb – ship|Tombeau – navire|Tumba – barco|Grav – skib
+Night landing|Débarquement de nuit|Desembarco nocturno|Landgang om natten

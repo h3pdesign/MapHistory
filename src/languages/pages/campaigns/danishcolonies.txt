@@ -1,0 +1,57 @@
+# French, Spanish and Danish for public/campaigns/danishcolonies.json: English|French|Spanish|Danish.
+Denmark-Norway|Danemark-Norvège|Dinamarca-Noruega|Danmark-Norge
+Brandenburg-Prussia|Brandebourg-Prusse|Brandeburgo-Prusia|Brandenburg-Preussen
+Enslaved people|Personnes réduites en esclavage|Personas esclavizadas|Slavegjorte mennesker
+French soldiers|Soldats français|Soldados franceses|Franske soldater
+Voyages, revolts and wars|Voyages, révoltes et guerres|Viajes, revueltas y guerras|Rejser, oprør og krige
+1618–22 Expedition to Ceylon and Tranquebar|1618–22 Expédition à Ceylan et Tranquebar|1618–22 Expedición a Ceilán y Tranquebar|1618–22 Ekspeditionen til Ceylon og Trankebar
+Ove Giedde’s fleet|Flotte d’Ove Giedde|Flota de Ove Giedde|Ove Gieddes flåde
+Giedde sails home|Giedde rentre|Giedde vuelve a casa|Giedde sejler hjem
+1658 Carloff takes Carolusborg|1658 Carloff prend Carolusborg|1658 Carloff toma Carolusborg|1658 Carloff tager Carolusborg
+Carloff’s landing|Débarquement de Carloff|Desembarco de Carloff|Carloffs landgang
+1672 Settlers to St Thomas|1672 Colons à Saint-Thomas|1672 Colonos a Saint Thomas|1672 Nybyggere til Sankt Thomas
+Voyage of the Færø|Voyage du Færø|Viaje del Færø|Færøs rejse
+1680–81 Brandenburg’s first voyage to Africa|1680–81 Premier voyage brandebourgeois en Afrique|1680–81 Primer viaje de Brandeburgo a África|1680–81 Brandenburgs første rejse til Afrika
+Wappen and Morian|Wappen et Morian|Wappen y Morian|Wappen og Morian
+Morian returns alone|Le Morian revient seul|El Morian vuelve solo|Morian vender alene hjem
+1682–83 Groeben founds Groß Friedrichsburg|1682–83 Groeben fonde Groß Friedrichsburg|1682–83 Groeben funda Groß Friedrichsburg|1682–83 Groeben grundlægger Groß Friedrichsburg
+Kurprinz and Morian|Kurprinz et Morian|Kurprinz y Morian|Kurprinz og Morian
+By São Tomé home|Retour par São Tomé|A casa por Santo Tomé|Hjem over São Tomé
+1683, Emden in July|1683, Emden en juillet|1683, Emden en julio|1683, Emden i juli
+1692–93 A Brandenburg slave ship|1692–93 Un navire négrier brandebourgeois|1692–93 Un barco negrero de Brandeburgo|1692–93 Et brandenburgsk slaveskib
+Oettinger to Whydah|Oettinger vers Ouidah|Oettinger a Ouidah|Oettinger til Ouidah
+738 people in chains|738 personnes enchaînées|738 personas encadenadas|738 mennesker i lænker
+Lost to the French|Perdu face aux Français|Perdido ante los franceses|Tabt til franskmændene
+1693 Akwamu takes Christiansborg|1693 Akwamu prend Christiansborg|1693 Akwamu toma Christiansborg|1693 Akwamu tager Christiansborg
+Asameni’s men|Les hommes d’Asameni|Hombres de Asameni|Asamenis mænd
+1721 Hans Egede sails to Greenland|1721 Hans Egede part pour le Groenland|1721 Hans Egede navega a Groenlandia|1721 Hans Egede sejler til Grønland
+Voyage of the Haabet|Voyage du Haabet|Viaje del Haabet|Haabets rejse
+Colony moves inland|La colonie se déplace vers l’intérieur|La colonia se traslada al interior|Kolonien flytter ind i landet
+1733–34 Revolt on St John|1733–34 Révolte à Saint-Jean|1733–34 Revuelta en Saint John|1733–34 Oprøret på Sankt Jan
+The fort falls|Le fort tombe|Cae el fuerte|Fortet falder
+March on Durloe’s|Marche sur Durloe’s|Marcha sobre Durloe’s|March mod Durloe’s
+Help from Martinique|Secours de la Martinique|Ayuda de Martinica|Hjælp fra Martinique
+Hunt for rebels|Chasse aux rebelles|Caza de los rebeldes|Jagten på oprørerne
+1755 Colony on the Nicobars|1755 Colonie aux Nicobar|1755 Colonia en las Nicobar|1755 Koloni på Nicobarerne
+From Tranquebar to Great Nicobar|De Tranquebar à la Grande Nicobar|De Tranquebar a Gran Nicobar|Fra Trankebar til Great Nicobar
+1767–68 The slave ship Fredensborg|1767–68 Le négrier Fredensborg|1767–68 El barco negrero Fredensborg|1767–68 Slaveskibet Fredensborg
+To the Gold Coast|Vers la Côte-de-l’Or|A la Costa de Oro|Til Guldkysten
+265 people in chains|265 personnes enchaînées|265 personas encadenadas|265 mennesker i lænker
+Home, wrecked|Retour et naufrage|Regreso y naufragio|Hjemrejse og forlis
+1845–47 The corvette Galathea|1845–47 La corvette Galathea|1845–47 La corbeta Galathea|1845–47 Korvetten Galathea
+Galathea to the Pacific|La Galathea vers le Pacifique|La Galathea al Pacífico|Galathea til Stillehavet
+Galathea sails home|La Galathea rentre|La Galathea vuelve a casa|Galathea sejler hjem
+1848 Freedom on St Croix|1848 Liberté à Sainte-Croix|1848 Libertad en Santa Cruz|1848 Friheden på Sankt Croix
+March to Fort Frederik|Marche vers Fort Frederik|Marcha a Fort Frederik|March til Fort Frederik
+Von Scholten’s ride|Chevauchée de von Scholten|Cabalgada de von Scholten|Von Scholtens ridt
+1878 Fireburn on St Croix|1878 Fireburn à Sainte-Croix|1878 Fireburn en Santa Cruz|1878 Fireburn på Sankt Croix
+Revolt spreads|La révolte s’étend|La revuelta se extiende|Oprøret breder sig
+Soldiers and militia|Soldats et milice|Soldados y milicia|Soldater og milits
+By São Tomé|Par São Tomé|Por Santo Tomé|Over São Tomé
+Tranquebar – Great Nicobar|Tranquebar – Grande Nicobar|Tranquebar – Gran Nicobar|Trankebar – Store Nicobar
+Galathea returns|Retour de la Galathea|Regreso de la Galathea|Galathea vender hjem
+Lost to France|Perdu au profit de la France|Perdido ante Francia|Tabt til Frankrig
+March for freedom|Marche pour la liberté|Marcha por la libertad|March for friheden
+To Gold Coast|Vers la Côte-de-l’Or|A Costa de Oro|Til Guldkysten
+The Færø|Le Færø|El Færø|Færø
+The Haabet|Le Haabet|El Haabet|Haabet

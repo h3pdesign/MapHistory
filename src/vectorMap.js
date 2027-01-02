@@ -1,5 +1,6 @@
 import {geoNaturalEarth1Raw} from 'd3-geo'
 import {fetch} from './files.js'
+import {pageTexts} from './i18n.js'
 
 // Geometry shared by the drawn maps. Each shape becomes three numbers per point that turn
 // into screen coordinates without trigonometry, on the globe and on the flat map.
@@ -280,7 +281,7 @@ export function aside(ctx,view,draw){
 const CROWD=[45,75,120]
 export const crowded=(view,p,size)=>Boolean(view.cover)&&size<CROWD[Math.min(2,p.rank||0)]&&view.cover.has(p)
 export async function read(file){
-  const response=await fetch('./'+file+'.json')
+  const [response]=await Promise.all([fetch('./'+file+'.json'),pageTexts(file)])
   if(!response.ok)throw Error(file)
   return response.json()
 }

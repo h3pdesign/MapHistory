@@ -1,0 +1,73 @@
+# French, Spanish and Danish for public/campaigns/sevenyears.json: English|French|Spanish|Danish.
+1756–61 India|1756–61 Inde|1756–61 India|1756–61 Indien
+Siraj ud-Daula to Calcutta|Siraj ud-Daula vers Calcutta|Siraj ud-Daula a Calcuta|Siraj ud-Daula til Calcutta
+Clive and Watson to Bengal|Clive et Watson vers le Bengale|Clive y Watson a Bengala|Clive og Watson til Bengalen
+Clive to Plassey|Clive vers Plassey|Clive a Plassey|Clive til Plassey
+Forde to the Northern Circars|Forde vers les Circars du Nord|Forde a los Circars del Norte|Forde til de nordlige Circars
+Forde to Masulipatam|Forde vers Masulipatam|Forde a Masulipatam|Forde til Masulipatam
+Coote to Pondicherry|Coote vers Pondichéry|Coote a Pondicherry|Coote til Pondicherry
+1759–62 The Caribbean|1759–62 Les Caraïbes|1759–62 El Caribe|1759–62 Caribien
+Hopson and Barrington|Hopson et Barrington|Hopson y Barrington|Hopson og Barrington
+To Dominica|Vers la Dominique|A Dominica|Til Dominica
+Monckton and Rodney to Martinique|Monckton et Rodney vers la Martinique|Monckton y Rodney a Martinica|Monckton og Rodney til Martinique
+Pocock and Albemarle to Havana|Pocock et Albemarle vers La Havane|Pocock y Albemarle a La Habana|Pocock og Albemarle til Havana
+1759–62 Western Germany|1759–62 Allemagne occidentale|1759–62 Alemania occidental|1759–62 Vesttyskland
+Ferdinand to Bergen|Ferdinand vers Bergen|Fernando a Bergen|Ferdinand til Bergen
+Contades and Broglie to Minden|Contades et Broglie vers Minden|Contades y Broglie a Minden|Contades og Broglie til Minden
+French retreat from Minden|Retraite française de Minden|Retirada francesa de Minden|Fransk tilbagetog fra Minden
+Broglie into Hesse|Broglie en Hesse|Broglie a Hesse|Broglie ind i Hessen
+Ferdinand to Warburg|Ferdinand vers Warburg|Fernando a Warburg|Ferdinand til Warburg
+Soubise to Vellinghausen|Soubise vers Vellinghausen|Soubise a Vellinghausen|Soubise til Vellinghausen
+Broglie to Vellinghausen|Broglie vers Vellinghausen|Broglie a Vellinghausen|Broglie til Vellinghausen
+Ferdinand’s last campaign|Dernière campagne de Ferdinand|Última campaña de Fernando|Ferdinands sidste felttog
+Austria and the Empire|Autriche et Empire|Austria y el Imperio|Østrig og riget
+Bengal|Bengale|Bengala|Bengalen
+1757–58 Hanover and the Rhine|1757–58 Hanovre et le Rhin|1757–58 Hannover y el Rin|1757–58 Hannover og Rhinen
+D’Estrées and Richelieu|D’Estrées et Richelieu|D’Estrées y Richelieu|D’Estrées og Richelieu
+Cumberland’s retreat|Retraite de Cumberland|Retirada de Cumberland|Cumberlands tilbagetog
+Ferdinand drives the French to the Rhine|Ferdinand repousse les Français jusqu’au Rhin|Fernando expulsa a los franceses hasta el Rin|Ferdinand driver franskmændene til Rhinen
+French retreat over the Rhine|Retraite française derrière le Rhin|Retirada francesa al otro lado del Rin|Fransk tilbagetog over Rhinen
+Ferdinand across the Rhine|Ferdinand au-delà du Rhin|Fernando cruza el Rin|Ferdinand over Rhinen
+1756–61 War at sea and on the coasts|1756–61 Guerre sur mer et sur les côtes|1756–61 Guerra en el mar y en las costas|1756–61 Krig til søs og ved kysterne
+Richelieu to Minorca|Richelieu vers Minorque|Richelieu a Menorca|Richelieu til Menorca
+Raid on Rochefort|Raid sur Rochefort|Incursión en Rochefort|Angreb på Rochefort
+Raids on Cherbourg and Saint-Cast|Raids sur Cherbourg et Saint-Cast|Incursiones en Cherburgo y Saint-Cast|Angreb på Cherbourg og Saint-Cast
+Marsh to Senegal|Marsh vers le Sénégal|Marsh a Senegal|Marsh til Senegal
+Keppel to Gorée|Keppel vers Gorée|Keppel a Gorea|Keppel til Gorée
+De la Clue from Toulon|De la Clue depuis Toulon|De la Clue desde Tolón|De la Clue fra Toulon
+Boscawen to Lagos|Boscawen vers Lagos|Boscawen a Lagos|Boscawen til Lagos
+Conflans from Brest|Conflans depuis Brest|Conflans desde Brest|Conflans fra Brest
+Hawke to Quiberon Bay|Hawke vers la baie de Quiberon|Hawke a la bahía de Quiberon|Hawke til Quiberonbugten
+Keppel and Hodgson to Belle-Île|Keppel et Hodgson vers Belle-Île|Keppel y Hodgson a Belle-Île|Keppel og Hodgson til Belle-Île
+1762 Manila|1762 Manille|1762 Manila|1762 Manila
+Draper and Cornish from Madras|Draper et Cornish depuis Madras|Draper y Cornish desde Madrás|Draper og Cornish fra Madras
+Into northern Portugal|Dans le nord du Portugal|Al norte de Portugal|Ind i det nordlige Portugal
+To Almeida and the Tagus|Vers Almeida et le Tage|A Almeida y el Tajo|Til Almeida og Tejo
+Bückeburg and the British|Bückeburg et les Britanniques|Bückeburg y los británicos|Bückeburg og briterne
+Burgoyne’s raid|Raid de Burgoyne|Incursión de Burgoyne|Burgoynes togt
+1755–62 Fleets day by day|1755–62 Flottes jour par jour|1755–62 Flotas día a día|1755–62 Flåder dag for dag
+Alcide and Lys|Alcide et Lys|Alcide y Lys|Alcide og Lys
+Hawke off Rochefort|Hawke devant Rochefort|Hawke frente a Rochefort|Hawke ud for Rochefort
+Hawke in Basque Roads|Hawke en rade des Basques|Hawke en la rada de los Vascos|Hawke på Basque Roads
+Boscawen to Louisbourg|Boscawen vers Louisbourg|Boscawen a Louisbourg|Boscawen til Louisbourg
+Pocock in India|Pocock en Inde|Pocock en la India|Pocock i Indien
+Moore and Hopson|Moore et Hopson|Moore y Hopson|Moore og Hopson
+Souverain and Guerrier|Souverain et Guerrier|Souverain y Guerrier|Souverain og Guerrier
+Ships in Cadiz|Navires à Cadix|Barcos en Cádiz|Skibe i Cádiz
+Rodney off Le Havre|Rodney devant Le Havre|Rodney frente a El Havre|Rodney ud for Le Havre
+Resolution and Essex|Resolution et Essex|Resolution y Essex|Resolution og Essex
+To the Vilaine|Vers la Vilaine|Al Vilaine|Til Vilaine
+To Rochefort|Vers Rochefort|A Rochefort|Til Rochefort
+Stevens off Pondicherry|Stevens devant Pondichéry|Stevens frente a Pondicherry|Stevens ud for Pondicherry
+Lost in the cyclone|Perdus dans le cyclone|Perdidos en el ciclón|Tabt i cyklonen
+Keppel to Belle-Île|Keppel vers Belle-Île|Keppel a Belle-Île|Keppel til Belle-Île
+Bellona and Brilliant|Bellona et Brilliant|Bellona y Brilliant|Bellona og Brilliant
+Pocock to Havana|Pocock vers La Havane|Pocock a La Habana|Pocock til Havana
+Spanish ships at Havana|Navires espagnols à La Havane|Barcos españoles en La Habana|Spanske skibe i Havana
+Cornish to Manila|Cornish vers Manille|Cornish a Manila|Cornish til Manila
+Dubois de La|Dubois de La Motte|Dubois de La Motte|Dubois de La Motte
+Ferdinand|Ferdinand|Fernando|Ferdinand
+Lost|Perdus|Perdidos|Tabt
+British coastal raids|Raids côtiers britanniques|Incursiones costeras británicas|Britiske kystangreb
+Spanish ships|Navires espagnols|Barcos españoles|Spanske skibe
+Towards Almeida|Vers Almeida|Hacia Almeida|Mod Almeida

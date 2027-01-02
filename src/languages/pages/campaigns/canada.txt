@@ -1,0 +1,67 @@
+# French, Spanish and Danish for public/campaigns/canada.json: English|French|Spanish|Danish.
+Fur trade|Commerce des fourrures|Comercio de pieles|Pelshandel
+Settlers and seekers of gold|Colons et chercheurs d’or|Colonos y buscadores de oro|Nybyggere og guldgravere
+Journeys, trade and wars|Voyages, commerce et guerres|Viajes, comercio y guerras|Rejser, handel og krige
+1609–16 Champlain inland|1609–16 Champlain vers l’intérieur|1609–16 Champlain al interior|1609–16 Champlain ind i landet
+Champlain with his allies to the lake|Champlain et ses alliés vers le lac|Champlain y sus aliados al lago|Champlain og hans allierede til søen
+Champlain to the Wendat|Champlain chez les Wendats|Champlain a los wendat|Champlain til wendat
+Attack on the Haudenosaunee|Attaque contre les Haudenosaunee|Ataque a los haudenosaunee|Angreb på haudenosaunee
+1648–53 The Haudenosaunee against the Wendat|1648–53 Les Haudenosaunee contre les Wendats|1648–53 Los haudenosaunee contra los wendat|1648–53 Haudenosaunee mod wendat
+Haudenosaunee against the Wendat|Haudenosaunee contre Wendats|Haudenosaunee contra wendat|Haudenosaunee mod wendat
+Wendat to Quebec|Wendats vers Québec|Wendat a Quebec|Wendat til Quebec
+Wendat to the upper lakes|Wendats vers les Grands Lacs d’en haut|Wendat a los lagos superiores|Wendat til de øvre søer
+1673 Jolliet and Marquette|1673 Jolliet et Marquette|1673 Jolliet y Marquette|1673 Jolliet og Marquette
+Jolliet and Marquette to the Mississippi|Jolliet et Marquette vers le Mississippi|Jolliet y Marquette al Misisipi|Jolliet og Marquette til Mississippi
+Return by the Illinois River|Retour par la rivière Illinois|Regreso por el río Illinois|Hjem ad Illinoisfloden
+1686–97 War for Hudson Bay|1686–97 Guerre pour la baie d’Hudson|1686–97 Guerra por la bahía de Hudson|1686–97 Krig om Hudsonbugten
+De Troyes and Iberville to James Bay|De Troyes et Iberville vers la baie James|De Troyes e Iberville a la bahía de James|De Troyes og Iberville til James Bay
+Iberville to York Factory|Iberville vers York Factory|Iberville a York Factory|Iberville til York Factory
+1690 Phips against New France|1690 Phips contre la Nouvelle-France|1690 Phips contra Nueva Francia|1690 Phips mod Ny Frankrig
+Phips to Port-Royal|Phips vers Port-Royal|Phips a Port-Royal|Phips til Port-Royal
+Phips to Quebec|Phips vers Québec|Phips a Quebec|Phips til Quebec
+1690–1755 Ways into the prairies|1690–1755 Chemins vers les Prairies|1690–1755 Caminos a las praderas|1690–1755 Veje til prærierne
+La Vérendrye and his sons|La Vérendrye et ses fils|La Vérendrye y sus hijos|La Vérendrye og hans sønner
+Pepperrell’s New Englanders|Les Néo-Anglais de Pepperrell|Los de Nueva Inglaterra de Pepperrell|Pepperrells nyenglændere
+1779–1821 Canoes of the North West Company|1779–1821 Canots de la Compagnie du Nord-Ouest|1779–1821 Canoas de la Compañía del Noroeste|1779–1821 North West Companys kanoer
+Montreal to Lake Superior|De Montréal au lac Supérieur|De Montreal al lago Superior|Montreal til Lake Superior
+each summer from May|chaque été dès mai|cada verano desde mayo|hver sommer fra maj
+Fort William to Lake Athabasca|De Fort William au lac Athabasca|De Fort William al lago Athabasca|Fort William til Lake Athabasca
+each summer from July|chaque été dès juillet|cada verano desde julio|hver sommer fra juli
+York boats of the Hudson’s Bay Company|York boats de la Compagnie de la Baie d’Hudson|Botes York de la Compañía de la Bahía de Hudson|Hudson’s Bay Companys York-både
+1783–84 Loyalists go north|1783–84 Les loyalistes vont au nord|1783–84 Los lealistas van al norte|1783–84 Loyalisterne drager nordpå
+Loyalist fleets to Nova Scotia|Flottes loyalistes vers la Nouvelle-Écosse|Flotas lealistas a Nueva Escocia|Loyalistflåder til Nova Scotia
+Loyalists to Saint John|Loyalistes vers Saint-Jean|Lealistas a Saint John|Loyalister til Saint John
+Loyalists to the upper St Lawrence|Loyalistes vers le haut Saint-Laurent|Lealistas al alto San Lorenzo|Loyalister til øvre Saint Lawrence
+1805–11 Fraser and Thompson to the Pacific|1805–11 Fraser et Thompson vers le Pacifique|1805–11 Fraser y Thompson al Pacífico|1805–11 Fraser og Thompson til Stillehavet
+1858–65 Gold on the Fraser and in the Cariboo|1858–65 Or sur le Fraser et au Cariboo|1858–65 Oro en el Fraser y el Cariboo|1858–65 Guld ved Fraser og i Cariboo
+Miners from San Francisco|Mineurs de San Francisco|Mineros de San Francisco|Minearbejdere fra San Francisco
+Cariboo Road|Route du Cariboo|Camino de Cariboo|Cariboovejen
+Overlanders of 1862|Overlanders de 1862|Overlanders de 1862|Overlanderne i 1862
+1870 Wolseley to the Red River|1870 Wolseley vers la rivière Rouge|1870 Wolseley al río Rojo|1870 Wolseley til Red River
+1874 March of the Mounted Police|1874 Marche de la Police montée|1874 Marcha de la Policía Montada|1874 Det beredne politis march
+James Macleod and George French|James Macleod et George French|James Macleod y George French|James Macleod og George French
+1885 March to the North-West|1885 Marche vers le Nord-Ouest|1885 Marcha al Noroeste|1885 March til Nordvestterritorierne
+1896–99 Klondike Gold Rush|1896–99 Ruée vers l’or du Klondike|1896–99 Fiebre del oro del Klondike|1896–99 Guldfeberen i Klondike
+Over the Chilkoot Pass|Par le col Chilkoot|Por el paso de Chilkoot|Over Chilkootpasset
+Over the White Pass|Par le col White|Por el paso White|Over White Pass
+Steamers to Skagway|Vapeurs vers Skagway|Vapores a Skagway|Dampere til Skagway
+All-water route|Route tout par eau|Ruta toda por agua|Ruten helt ad vandvejen
+Up the Yukon|En remontant le Yukon|Yukón arriba|Op ad Yukon
+Overland from Edmonton|Par terre depuis Edmonton|Por tierra desde Edmonton|Over land fra Edmonton
+Komagata Maru to Vancouver|Le Komagata Maru vers Vancouver|El Komagata Maru a Vancouver|Komagata Maru til Vancouver
+1918 Canadians in the Hundred Days|1918 Les Canadiens dans les Cent-Jours|1918 Canadienses en los Cien Días|1918 Canadierne i De Hundrede Dage
+1942 U-boats in the Gulf of St Lawrence|1942 Sous-marins dans le golfe du Saint-Laurent|1942 Submarinos en el golfo de San Lorenzo|1942 Ubåde i Saint Lawrence-bugten
+Night ferry Caribou|Ferry de nuit Caribou|Transbordador nocturno Caribou|Natfærgen Caribou
+1980 Terry Fox’s Marathon of Hope|1980 Marathon de l’espoir de Terry Fox|1980 Maratón de la Esperanza de Terry Fox|1980 Terry Fox’ Håbets Maraton
+Champlain’s attack|Attaque de Champlain|Ataque de Champlain|Champlains angreb
+Voyageurs’ canoes|Canots des voyageurs|Canoas de los voyageurs|Voyageurernes kanoer
+Mounted Police|Police montée|Policía montada|Det ridende politi
+Jolliet and Marquette|Jolliet et Marquette|Jolliet y Marquette|Jolliet og Marquette
+Loyalist fleets|Flottes loyalistes|Flotas lealistas|Loyalistflåder
+Loyalists|Loyalistes|Lealistas|Loyalister
+Miners’ steamers|Vapeurs des mineurs|Vapores de mineros|Guldgravernes dampere
+Ferry Caribou|Ferry Caribou|Transbordador Caribou|Færgen Caribou
+Over Chilkoot Pass|Par le col Chilkoot|Por el paso Chilkoot|Over Chilkootpasset
+Over White Pass|Par le White Pass|Por el White Pass|Over White Pass
+Jolliet returns|Retour de Jolliet|Regreso de Jolliet|Jolliet vender hjem
+York boats|Bateaux York|Barcos York|Yorkbåde

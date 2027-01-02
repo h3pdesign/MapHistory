@@ -1,0 +1,44 @@
+# French, Spanish and Danish for public/campaigns/gothic.json: English|French|Spanish|Danish.
+Master builders|Maîtres d’œuvre|Maestros de obras|Bygmestre
+Relics|Reliques|Reliquias|Relikvier
+Stone|Pierre|Piedra|Sten
+Builders on the road|Bâtisseurs en route|Constructores en camino|Bygmestre på rejse
+1174 William of Sens to Canterbury|1174 Guillaume de Sens à Canterbury|1174 Guillermo de Sens a Canterbury|1174 Guillaume de Sens til Canterbury
+William of Sens brings the Gothic to England|Guillaume de Sens apporte le gothique en Angleterre|Guillermo de Sens lleva el gótico a Inglaterra|Guillaume de Sens bringer gotikken til England
+From the quarries of Caen to the coast|Des carrières de Caen à la côte|De las canteras de Caen a la costa|Fra stenbruddene i Caen til kysten
+Caen stone for Canterbury|Pierre de Caen pour Canterbury|Piedra de Caen para Canterbury|Caensten til Canterbury
+By river to Canterbury|Par la rivière jusqu’à Canterbury|Por el río a Canterbury|Ad floden til Canterbury
+c. 1220–1240 Villard de Honnecourt|v. 1220–1240 Villard de Honnecourt|c. 1220–1240 Villard de Honnecourt|ca. 1220–1240 Villard de Honnecourt
+Villard draws the cathedrals of France|Villard dessine les cathédrales de France|Villard dibuja las catedrales de Francia|Villard tegner Frankrigs katedraler
+By Lausanne to Hungary|Par Lausanne vers la Hongrie|Por Lausana a Hungría|Over Lausanne til Ungarn
+1239 The Crown of Thorns comes to Paris|1239 La couronne d’épines arrive à Paris|1239 La corona de espinas llega a París|1239 Tornekronen kommer til Paris
+The crown is pawned to Venice|La couronne est mise en gage à Venise|La corona es empeñada a Venecia|Kronen pantsættes til Venedig
+Louis IX fetches the Crown of Thorns|Louis IX va chercher la couronne d’épines|Luis IX recoge la corona de espinas|Ludvig IX henter tornekronen
+1287 Étienne de Bonneuil to Uppsala|1287 Étienne de Bonneuil à Uppsala|1287 Étienne de Bonneuil a Upsala|1287 Étienne de Bonneuil til Uppsala
+Bonneuil leaves Paris with his companions|Bonneuil quitte Paris avec ses compagnons|Bonneuil sale de París con sus compañeros|Bonneuil forlader Paris med sine svende
+By sea to Sweden|Par mer vers la Suède|Por mar a Suecia|Over havet til Sverige
+Up Lake Mälaren to Uppsala|Par le lac Mälar jusqu’à Uppsala|Por el lago Mälaren a Upsala|Op ad Mälaren til Uppsala
+1344 Matthias of Arras to Prague|1344 Matthieu d’Arras à Prague|1344 Matías de Arrás a Praga|1344 Matthias af Arras til Prag
+Matthias of Arras goes to Prague|Matthieu d’Arras va à Prague|Matías de Arrás va a Praga|Matthias af Arras drager til Prag
+1356 The Parlers spread out|1356 Les Parler se dispersent|1356 Los Parler se dispersan|1356 Parlerne spreder sig
+Peter Parler goes to Prague|Peter Parler va à Prague|Peter Parler va a Praga|Peter Parler drager til Prag
+Johann Parler to Basel and Freiburg|Johann Parler vers Bâle et Fribourg|Johann Parler a Basilea y Friburgo|Johann Parler til Basel og Freiburg
+The Prague lodge builds at Kutná Hora|La loge de Prague bâtit à Kutná Hora|El taller de Praga construye en Kutná Hora|Byggehytten fra Prag bygger i Kutná Hora
+1392–1420 Ulrich of Ensingen and his sons|1392–1420 Ulrich d’Ensingen et ses fils|1392–1420 Ulrich de Ensingen y sus hijos|1392–1420 Ulrich af Ensingen og hans sønner
+Ulrich crosses the Alps to Milan|Ulrich traverse les Alpes vers Milan|Ulrich cruza los Alpes a Milán|Ulrich over Alperne til Milano
+Ulrich builds the tower of Strasbourg|Ulrich bâtit la tour de Strasbourg|Ulrich construye la torre de Estrasburgo|Ulrich bygger tårnet i Strasbourg
+Matthäus Ensinger to Bern|Matthäus Ensinger vers Berne|Matthäus Ensinger a Berna|Matthäus Ensinger til Bern
+c. 1440 Juan de Colonia to Burgos|v. 1440 Jean de Cologne à Burgos|c. 1440 Juan de Colonia a Burgos|ca. 1440 Juan de Colonia til Burgos
+From the Rhine to Castile|Du Rhin à la Castille|Del Rin a Castilla|Fra Rhinen til Kastilien
+from 1387 Marble for Milan|dès 1387 Marbre pour Milan|desde 1387 Mármol para Milán|fra 1387 Marmor til Milano
+Marble from Candoglia by lake and canal|Marbre de Candoglia par lac et canal|Mármol de Candoglia por lago y canal|Marmor fra Candoglia ad sø og kanal
+Villard to Hungary|Villard vers la Hongrie|Villard a Hungría|Villard til Ungarn
+Caen stone|Pierre de Caen|Piedra de Caen|Caensten
+Bonneuil to Sweden|Bonneuil vers la Suède|Bonneuil a Suecia|Bonneuil til Sverige
+Crown of Thorns|Couronne d’épines|Corona de espinas|Tornekronen
+Marble of Candoglia|Marbre de Candoglia|Mármol de Candoglia|Marmor fra Candoglia
+Matthias of Arras|Matthieu d’Arras|Matías de Arrás|Matthias af Arras
+The Prague lodge|La loge de Prague|La logia de Praga|Praghytten
+Ulrich of Ensingen|Ulrich d’Ensingen|Ulrico de Ensingen|Ulrich af Ensingen
+Bonneuil to Uppsala|Bonneuil vers Uppsala|Bonneuil a Upsala|Bonneuil til Uppsala
+William of Sens|Guillaume de Sens|Guillermo de Sens|Vilhelm af Sens

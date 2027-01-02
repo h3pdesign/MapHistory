@@ -1,0 +1,47 @@
+# French, Spanish and Danish for public/campaigns/ottoman.json: English|French|Spanish|Danish.
+1396 Crusade of Nicopolis|1396 Croisade de Nicopolis|1396 Cruzada de Nicópolis|1396 Nikopoliskorstoget
+Sigismund and John of Nevers|Sigismond et Jean de Nevers|Segismundo y Juan de Nevers|Sigismund og Johan af Nevers
+1444 Crusade of Varna|1444 Croisade de Varna|1444 Cruzada de Varna|1444 Varnakorstoget
+Władysław and Hunyadi|Ladislas et Hunyadi|Ladislao y Hunyadi|Władysław og Hunyadi
+Murad II|Mourad II|Murad II|Murad II
+1521–1532 Suleiman to Vienna|1521–1532 Soliman vers Vienne|1521–1532 Solimán hacia Viena|1521–1532 Süleyman til Wien
+Fleet to Rhodes|Flotte vers Rhodes|Flota a Rodas|Flåde til Rhodos
+To Mohács and Buda|Vers Mohács et Buda|A Mohács y Buda|Til Mohács og Buda
+Withdrawal|Repli|Retirada|Tilbagetog
+Suleiman’s last campaign|Dernière campagne de Soliman|Última campaña de Solimán|Süleymans sidste felttog
+1683 Vienna|1683 Vienne|1683 Viena|1683 Wien
+John III Sobieski|Jean III Sobieski|Juan III Sobieski|Jan III Sobieski
+Charles of Lorraine withdraws|Charles de Lorraine se replie|Carlos de Lorena se repliega|Karl af Lothringen trækker sig tilbage
+Bavarians and Saxons|Bavarois et Saxons|Bávaros y sajones|Bayrere og sachsere
+Ottoman retreat|Retraite ottomane|Retirada otomana|Osmannisk tilbagetog
+To Chaldiran and Tabriz|Vers Tchaldiran et Tabriz|A Chaldirán y Tabriz|Til Chaldiran og Tabriz
+The Two Iraqs campaign|Campagne des Deux Iraks|Campaña de los Dos Iraks|Felttoget til de to Irak
+1402 Timur|1402 Tamerlan|1402 Tamerlán|1402 Timur
+Hungarians, Habsburgs and allies|Hongrois, Habsbourg et alliés|Húngaros, Habsburgo y aliados|Ungarere, habsburgere og allierede
+Holy League and Venice|Sainte Ligue et Venise|Liga Santa y Venecia|Den Hellige Liga og Venedig
+Poles and Lithuanians|Polonais et Lituaniens|Polacos y lituanos|Polakker og litauere
+1326–1371 Rise in Bithynia and Thrace|1326–1371 Essor en Bithynie et en Thrace|1326–1371 Ascenso en Bitinia y Tracia|1326–1371 Fremgang i Bithynien og Thrakien
+Crossing to Europe|Passage en Europe|Paso a Europa|Overgang til Europa
+Battle on the Maritsa|Bataille de la Maritsa|Batalla del Maritsa|Slaget ved Maritsa
+1453–1461 Mehmed the Conqueror|1453–1461 Mehmed le Conquérant|1453–1461 Mehmed el Conquistador|1453–1461 Mehmed Erobreren
+Into the Morea|En Morée|A Morea|Ind i Morea
+To Trebizond|Vers Trébizonde|A Trebisonda|Til Trapezunt
+1514–1517 Selim I|1514–1517 Sélim Ier|1514–1517 Selim I|1514–1517 Selim I
+To Syria and Egypt|Vers la Syrie et l’Égypte|A Siria y Egipto|Til Syrien og Egypten
+1538–1571 War at sea|1538–1571 Guerre sur mer|1538–1571 Guerra en el mar|1538–1571 Krig til søs
+Barbarossa to Preveza|Barberousse vers Préveza|Barbarroja a Préveza|Barbarossa til Preveza
+Armada to Malta|Armada vers Malte|Armada a Malta|Armada til Malta
+To Cyprus|Vers Chypre|A Chipre|Til Cypern
+Don John of Austria|Don Juan d’Autriche|Don Juan de Austria|Don Juan af Østrig
+Ali Pasha|Ali Pacha|Alí Pachá|Ali Pasha
+1621–1673 Podolia|1621–1673 Podolie|1621–1673 Podolia|1621–1673 Podolien
+Osman II to Khotyn|Osman II vers Khotyn|Osmán II a Jotín|Osman II til Khotyn
+Mehmed IV to Kamianets|Mehmed IV vers Kamianets|Mehmed IV a Kamianets|Mehmed IV til Kamjanets
+Sobieski to Khotyn|Sobieski vers Khotyn|Sobieski a Jotín|Sobieski til Khotyn
+Sigismund|Sigismond|Segismundo|Sigismund
+To Mohács|Vers Mohács|A Mohács|Til Mohács
+Two Iraqs campaign|Campagne des deux Irak|Campaña de los dos Irak|De to Iraks felttog
+To Chaldiran|Vers Tchaldiran|A Chaldirán|Til Chaldiran
+To the Maritsa|Vers la Maritsa|Al Maritsa|Til Maritsa
+Don John|Don Juan|Don Juan|Don Juan
+To Syria|Vers la Syrie|A Siria|Til Syrien

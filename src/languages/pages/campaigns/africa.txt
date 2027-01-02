@@ -1,0 +1,60 @@
+# French, Spanish and Danish for public/campaigns/africa.json: English|French|Spanish|Danish.
+Kush and Nubia|Koush et Nubie|Kush y Nubia|Kush og Nubien
+Aksum and Ethiopia|Axoum et Éthiopie|Axum y Etiopía|Aksum og Etiopien
+Ghana, Mali and Songhai|Ghana, Mali et Songhaï|Ghana, Malí y Songhai|Ghana, Mali og Songhai
+Swahili Coast and Zimbabwe|Côte swahilie et Zimbabwe|Costa suajili y Zimbabue|Swahilikysten og Zimbabwe
+Armies from outside|Armées venues du dehors|Ejércitos de fuera|Hære udefra
+Chapters|Chapitres|Capítulos|Kapitler
+Kush rules Egypt|Koush règne sur l’Égypte|Kush gobierna Egipto|Kush hersker over Egypten
+Piye marches to the Delta|Piyé marche vers le Delta|Piye marcha al Delta|Piye drager mod Deltaet
+Kushite and Egyptian army to Eltekeh|Armée koushite et égyptienne vers Eltékeh|Ejército kushita y egipcio a Eltequé|Kushitisk og egyptisk hær til Elteke
+Esarhaddon takes Memphis|Assarhaddon prend Memphis|Asarhadón toma Menfis|Asarhaddon indtager Memfis
+Taharqo falls back|Taharqa se replie|Taharqa se retira|Taharqa trækker sig tilbage
+Tanwetamani retakes Memphis|Tanoutamon reprend Memphis|Tanutamón recupera Menfis|Tanutamon generobrer Memfis
+Assyrians reach Thebes|Les Assyriens atteignent Thèbes|Los asirios llegan a Tebas|Assyrerne når Theben
+Meroë and its neighbours|Méroé et ses voisins|Meroe y sus vecinos|Meroë og dets naboer
+Psamtik II invades Kush|Psammétique II envahit Koush|Psamético II invade Kush|Psammetik II går ind i Kush
+Kushite raid on Aswan|Raid koushite sur Assouan|Incursión kushita en Asuán|Kushitisk angreb på Aswan
+Petronius marches on Napata|Petronius marche sur Napata|Petronio marcha sobre Napata|Petronius drager mod Napata
+Ezana marches against Meroë|Ezana marche contre Méroé|Ezana marcha contra Meroe|Ezana drager mod Meroë
+Aksum and the Red Sea|Axoum et la mer Rouge|Axum y el mar Rojo|Aksum og Det Røde Hav
+Ivory road to Adulis|Route de l’ivoire vers Adoulis|Ruta del marfil a Adulis|Elfenbensvejen til Adulis
+from the 1st century|dès le Ier siècle|desde el siglo I|fra 1. århundrede
+Ships to Roman Egypt|Navires vers l’Égypte romaine|Barcos al Egipto romano|Skibe til det romerske Egypten
+Kaleb crosses to Himyar|Kaleb passe en Himyar|Kaleb cruza a Himyar|Kaleb sætter over til Himyar
+Advance to Zafar|Avance vers Zafar|Avance a Zafar|Fremrykning mod Zafar
+Christian Nubia|Nubie chrétienne|Nubia cristiana|Det kristne Nubien
+Arab army before Dongola|Armée arabe devant Dongola|Ejército árabe ante Dongola|Arabisk hær foran Dongola
+Mamluk campaign|Campagne mamelouke|Campaña mameluca|Mamlukisk felttog
+Ghana and Mali|Ghana et Mali|Ghana y Malí|Ghana og Mali
+Almoravids against Ghana|Almoravides contre le Ghana|Almorávides contra Ghana|Almoravider mod Ghana
+Sundiata defeats Soso and takes Ghana|Soundiata bat le Sosso et prend le Ghana|Sundiata vence a Soso y toma Ghana|Sundiata slår Soso og tager Ghana
+Mansa Musa’s pilgrimage|Pèlerinage de Mansa Moussa|Peregrinación de Mansa Musa|Mansa Musas pilgrimsrejse
+Return by Gao and Timbuktu|Retour par Gao et Tombouctou|Regreso por Gao y Tombuctú|Hjemrejse over Gao og Timbuktu
+Songhai|Songhaï|Songhai|Songhai
+Sonni Ali takes Timbuktu and Djenné|Sonni Ali prend Tombouctou et Djenné|Sonni Ali toma Tombuctú y Djenné|Sonni Ali tager Timbuktu og Djenné
+Moroccan army crosses the Sahara|L’armée marocaine traverse le Sahara|El ejército marroquí cruza el Sahara|Marokkansk hær krydser Sahara
+Gold of Zimbabwe, ships of Kilwa|Or du Zimbabwe, navires de Kilwa|Oro de Zimbabue, barcos de Kilwa|Guld fra Zimbabwe, skibe fra Kilwa
+Gold to the coast|Or vers la côte|Oro a la costa|Guld til kysten
+12th–15th century|XIIe–XVe siècle|siglos XII–XV|12.–15. århundrede
+Coastal ships to Kilwa|Caboteurs vers Kilwa|Barcos costeros a Kilwa|Kystskibe til Kilwa
+Monsoon voyage to Arabia|Traversée de la mousson vers l’Arabie|Viaje del monzón a Arabia|Monsunrejse til Arabien
+11th–15th century|XIe–XVe siècle|siglos XI–XV|11.–15. århundrede
+Almeida’s fleet|Flotte d’Almeida|Flota de Almeida|Almeidas flåde
+Ethiopia and Adal|Éthiopie et Adal|Etiopía y Adal|Etiopien og Adal
+Ahmad al-Ghazi’s campaigns|Campagnes d’Ahmad al-Ghazi|Campañas de Ahmad al-Ghazi|Ahmad al-Ghazis felttog
+Portuguese ships to Massawa|Navires portugais vers Massaoua|Barcos portugueses a Masaua|Portugisiske skibe til Massawa
+Portuguese and Ethiopians to Wayna Daga|Portugais et Éthiopiens vers Wayna Daga|Portugueses y etíopes a Wayna Daga|Portugisere og etiopiere til Wayna Daga
+Arab army|Armée arabe|Ejército árabe|Arabisk hær
+Coastal ships|Navires côtiers|Barcos costeros|Kystskibe
+Gold trade|Commerce de l’or|Comercio del oro|Guldhandel
+Ivory road|Route de l’ivoire|Ruta del marfil|Elfenbensvejen
+Kushite army|Armée koushite|Ejército kushita|Kushitisk hær
+Kushite raid|Raid koushite|Incursión kushita|Kushitisk togt
+Monsoon voyage|Voyage de mousson|Viaje del monzón|Monsunrejse
+Moroccan army|Armée marocaine|Ejército marroquí|Marokkansk hær
+Petronius|Petronius|Petronio|Petronius
+Portuguese ships|Navires portugais|Barcos portugueses|Portugisiske skibe
+Psamtik II|Psammétique II|Psamético II|Psammetik II
+Mansa Musa returns|Retour de Mansa Moussa|Regreso de Mansa Musa|Mansa Musa vender hjem
+Ships to Egypt|Navires vers l’Égypte|Barcos a Egipto|Skibe til Egypten

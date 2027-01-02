@@ -1,0 +1,79 @@
+# French, Spanish and Danish for public/campaigns/modernchina.json: English|French|Spanish|Danish.
+Nationalists|Nationalistes|Nacionalistas|Nationalister
+1934–36 Long March|1934–36 Longue Marche|1934–36 Larga Marcha|1934–36 Den Lange March
+Long March of Mao’s army|Longue Marche de l’armée de Mao|Larga Marcha del ejército de Mao|Den Lange March med Maos hær
+Fourth Front Army|Quatrième armée de front|Cuarto Ejército del Frente|Fjerde Frontarmé
+Second Front Army|Deuxième armée de front|Segundo Ejército del Frente|Anden Frontarmé
+1947–50 Civil war|1947–50 Guerre civile|1947–50 Guerra civil|1947–50 Borgerkrig
+Lin Biao from Manchuria|Lin Biao depuis la Mandchourie|Lin Biao desde Manchuria|Lin Biao fra Manchuriet
+Lin Biao to Hainan|Lin Biao vers Hainan|Lin Biao a Hainan|Lin Biao til Hainan
+Third Field Army to the coast|Troisième armée de campagne vers la côte|Tercer Ejército de Campaña a la costa|Tredje Feltarmé til kysten
+Second Field Army to Sichuan|Deuxième armée de campagne vers le Sichuan|Segundo Ejército de Campaña a Sichuan|Anden Feltarmé til Sichuan
+Peng Dehuai to Xinjiang|Peng Dehuai vers le Xinjiang|Peng Dehuai a Xinjiang|Peng Dehuai til Xinjiang
+Government to Taiwan|Le gouvernement à Taïwan|El gobierno a Taiwán|Regeringen til Taiwan
+1874 and 1895 Taiwan|1874 et 1895 Taïwan|1874 y 1895 Taiwán|1874 og 1895 Taiwan
+Prince Kitashirakawa|Prince Kitashirakawa|Príncipe Kitashirakawa|Prins Kitashirakawa
+1894–95 War with China|1894–95 Guerre contre la Chine|1894–95 Guerra con China|1894–95 Krig mod Kina
+First Army, Yamagata|Première armée, Yamagata|Primer Ejército, Yamagata|Første Armé, Yamagata
+Second Army, Ōyama|Deuxième armée, Ōyama|Segundo Ejército, Ōyama|Anden Armé, Ōyama
+Second Army and Itō Sukeyuki’s fleet|Deuxième armée et flotte d’Itō Sukeyuki|Segundo Ejército y flota de Itō Sukeyuki|Anden Armé og Itō Sukeyukis flåde
+1931–33 Manchuria|1931–33 Mandchourie|1931–33 Manchuria|1931–33 Manchuriet
+Kwantung Army|Armée du Guandong|Ejército de Kwantung|Kwantunghæren
+To the southwest|Vers le sud-ouest|Al suroeste|Mod sydvest
+To Qiqihar|Vers Qiqihar|A Qiqihar|Til Qiqihar
+Qing Empire|Empire Qing|Imperio Qing|Qingriget
+Britain, France and allies|Grande-Bretagne, France et alliés|Gran Bretaña, Francia y aliados|Storbritannien, Frankrig og allierede
+Communists|Communistes|Comunistas|Kommunister
+Rebels against Yuan Shikai|Rebelles contre Yuan Shikai|Rebeldes contra Yuan Shikai|Oprørere mod Yuan Shikai
+Tibetans|Tibétains|Tibetanos|Tibetanere
+1851–55 Rise of the Taiping|1851–55 Essor des Taiping|1851–55 Auge de los taiping|1851–55 Taipings fremgang
+March to Nanjing|Marche vers Nankin|Marcha a Nankín|March til Nanjing
+Northern expedition|Expédition du Nord|Expedición al norte|Ekspeditionen mod nord
+End of the northern army|Fin de l’armée du nord|Fin del ejército del norte|Nordhærens endeligt
+Up the Yangtze again|De nouveau en remontant le Yangtsé|De nuevo Yangtsé arriba|Op ad Yangtze igen
+1854–64 Fall of the Taiping|1854–64 Chute des Taiping|1854–64 Caída de los taiping|1854–64 Taipings fald
+Zeng Guofan’s Hunan army|Armée du Hunan de Zeng Guofan|Ejército de Hunan de Zeng Guofan|Zeng Guofans Hunanhær
+Li Xiucheng’s march east|Marche de Li Xiucheng vers l’est|Marcha de Li Xiucheng al este|Li Xiuchengs march mod øst
+Li Hongzhang and Gordon|Li Hongzhang et Gordon|Li Hongzhang y Gordon|Li Hongzhang og Gordon
+1856–60 Second Opium War|1856–60 Seconde guerre de l’opium|1856–60 Segunda guerra del Opio|1856–60 Anden opiumskrig
+Fleet to the Dagu forts|Flotte vers les forts de Dagu|Flota a los fuertes de Dagu|Flåde til Daguforterne
+March to Beijing|Marche vers Pékin|Marcha a Pekín|March til Beijing
+1868–78 War in the north-west|1868–78 Guerre dans le nord-ouest|1868–78 Guerra en el noroeste|1868–78 Krig i nordvest
+Zuo Zongtang in Gansu|Zuo Zongtang au Gansu|Zuo Zongtang en Gansu|Zuo Zongtang i Gansu
+Reconquest of Xinjiang|Reconquête du Xinjiang|Reconquista de Xinjiang|Generobring af Xinjiang
+1900 Boxer Uprising|1900 Révolte des Boxers|1900 Levantamiento de los bóxers|1900 Bokseroprøret
+Relief of the legations|Secours aux légations|Socorro de las legaciones|Undsætning af legationerne
+Flight of the court|Fuite de la cour|Huida de la corte|Hoffets flugt
+1904 British march to Lhasa|1904 Marche britannique sur Lhassa|1904 Marcha británica a Lhasa|1904 Britisk march til Lhasa
+1915–16 War against Yuan Shikai|1915–16 Guerre contre Yuan Shikai|1915–16 Guerra contra Yuan Shikai|1915–16 Krig mod Yuan Shikai
+Cai E’s First Army|Première armée de Cai E|Primer Ejército de Cai E|Cai E’s Første Armé
+1926–28 Northern Expedition|1926–28 Expédition du Nord|1926–28 Expedición del Norte|1926–28 Nordekspeditionen
+Guangzhou to Wuhan|De Guangzhou à Wuhan|De Guangzhou a Wuhan|Guangzhou til Wuhan
+Through Jiangxi to Nanjing|Par le Jiangxi vers Nankin|Por Jiangxi a Nankín|Gennem Jiangxi til Nanjing
+Along the coast to Shanghai|Le long de la côte vers Shanghai|Por la costa a Shanghái|Langs kysten til Shanghai
+Nanjing to Beijing|De Nankin à Pékin|De Nankín a Pekín|Nanjing til Beijing
+1927–29 Communist risings|1927–29 Soulèvements communistes|1927–29 Levantamientos comunistas|1927–29 Kommunistiske oprør
+Nanchang army to the coast|L’armée de Nanchang vers la côte|El ejército de Nanchang a la costa|Nanchanghæren til kysten
+Mao to Jinggangshan|Mao vers Jinggangshan|Mao a Jinggangshan|Mao til Jinggangshan
+Mao and Zhu De to Ruijin|Mao et Zhu De vers Ruijin|Mao y Zhu De a Ruijin|Mao og Zhu De til Ruijin
+1950–59 Tibet|1950–59 Tibet|1950–59 Tíbet|1950–59 Tibet
+March to Lhasa|Marche vers Lhassa|Marcha a Lhasa|March til Lhasa
+Flight of the Dalai Lama|Fuite du dalaï-lama|Huida del dalái lama|Dalai Lamas flugt
+1962 War with India|1962 Guerre contre l’Inde|1962 Guerra con la India|1962 Krig mod Indien
+Advance in the east|Avance à l’est|Avance en el este|Fremrykning i øst
+1979 War with Vietnam|1979 Guerre contre le Vietnam|1979 Guerra con Vietnam|1979 Krig mod Vietnam
+To Lạng Sơn|Vers Lạng Sơn|A Lạng Sơn|Til Lạng Sơn
+To Cao Bằng|Vers Cao Bằng|A Cao Bằng|Til Cao Bằng
+To Lào Cai|Vers Lào Cai|A Lào Cai|Til Lào Cai
+Long March|Longue Marche|Larga Marcha|Den Lange March
+Second Field Army|2e armée de campagne|2.º Ejército de Campaña|Anden felthær
+Third Field Army|3e armée de campagne|3.er Ejército de Campaña|Tredje felthær
+Advance|Avance|Avance|Fremrykning
+Along Shanghai|Par la côte vers Shanghai|Por la costa a Shanghái|Langs kysten til Shanghai
+Cai E’s First|1re armée de Cai E|1.er Ejército de Cai E|Cai E’s 1. armé
+Li Xiucheng’s march|Marche de Li Xiucheng|Marcha de Li Xiucheng|Li Xiuchengs march
+Nanchang army|Armée de Nanchang|Ejército de Nanchang|Nanchanghæren
+Relief|Secours|Socorro|Undsætning
+Through Jiangxi|À travers le Jiangxi|Por Jiangxi|Gennem Jiangxi
+Up Yangtze|En remontant le Yangzi|Yangtsé arriba|Op ad Yangtze
+Zeng Guofan’s Hunan|Armée du Hunan|Ejército de Hunan|Zeng Guofans Hunanhær

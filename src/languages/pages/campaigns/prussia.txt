@@ -1,0 +1,138 @@
+# French, Spanish and Danish for public/campaigns/prussia.json: English|French|Spanish|Danish.
+1231–83 Conquest of Prussia|1231–83 Conquête de la Prusse|1231–83 Conquista de Prusia|1231–83 Erobring af Preussen
+Along the lagoon|Le long de la lagune|Por la laguna|Langs lagunen
+Ottokar of Bohemia|Ottokar de Bohême|Ottokar de Bohemia|Ottokar af Böhmen
+Against the Sudovians|Contre les Sudoviens|Contra los sudovios|Mod sudauerne
+Prussia, Austria and German allies|Prusse, Autriche et alliés allemands|Prusia, Austria y aliados alemanes|Preussen, Østrig og tyske allierede
+War of 1864|Guerre de 1864|Guerra de 1864|Krigen i 1864
+Austrians under Gablenz|Autrichiens de Gablenz|Austriacos de Gablenz|Østrigerne under Gablenz
+Huguenots|Huguenots|Hugonotes|Huguenotter
+Brandenburg and Prussia|Brandebourg et Prusse|Brandeburgo y Prusia|Brandenburg og Preussen
+Austria and German allies|Autriche et alliés allemands|Austria y aliados alemanes|Østrig og tyske allierede
+1849 Palatinate and Baden|1849 Palatinat et Bade|1849 Palatinado y Baden|1849 Pfalz og Baden
+Prince William of Prussia|Prince Guillaume de Prusse|Príncipe Guillermo de Prusia|Prins Vilhelm af Preussen
+1866 Hanover and the Main|1866 Hanovre et le Main|1866 Hannover y el Meno|1866 Hannover og Main
+Hanoverian army|Armée hanovrienne|Ejército de Hannover|Den hannoveranske hær
+Army of the Main|Armée du Main|Ejército del Meno|Mainhæren
+To Würzburg|Vers Wurtzbourg|A Wurzburgo|Til Würzburg
+1870 Metz and Sedan|1870 Metz et Sedan|1870 Metz y Sedán|1870 Metz og Sedan
+Second Army|Deuxième armée|Segundo Ejército|Anden Armé
+Third Army of the crown prince|Troisième armée du prince héritier|Tercer Ejército del príncipe heredero|Kronprinsens Tredje Armé
+Army of the Meuse|Armée de la Meuse|Ejército del Mosa|Maasarméen
+MacMahon|Mac-Mahon|MacMahon|MacMahon
+To relieve Metz|Au secours de Metz|En socorro de Metz|Til undsætning af Metz
+Bazaine into Metz|Bazaine dans Metz|Bazaine hacia Metz|Bazaine ind i Metz
+1870–71 Paris and the Loire|1870–71 Paris et la Loire|1870–71 París y el Loira|1870–71 Paris og Loire
+Third Army to Paris|Troisième armée vers Paris|Tercer Ejército a París|Tredje Armé til Paris
+Army of the Meuse to Paris|Armée de la Meuse vers Paris|Ejército del Mosa a París|Maasarméen til Paris
+Bavarians to Orléans|Bavarois vers Orléans|Bávaros a Orleans|Bayrerne til Orléans
+Army of the Loire|Armée de la Loire|Ejército del Loira|Loirearméen
+Prince Frederick Charles|Prince Frédéric-Charles|Príncipe Federico Carlos|Prins Friedrich Karl
+First Army to the north|Première armée vers le nord|Primer Ejército al norte|Første Armé mod nord
+Bourbaki’s Army of the East|Armée de l’Est de Bourbaki|Ejército del Este de Bourbaki|Bourbakis Østarmé
+Into Switzerland|En Suisse|A Suiza|Ind i Schweiz
+Manteuffel’s Army of the South|Armée du Sud de Manteuffel|Ejército del Sur de Manteuffel|Manteuffels Sydarmé
+1740–42 First Silesian War|1740–42 Première guerre de Silésie|1740–42 Primera guerra de Silesia|1740–42 Første Schlesiske Krig
+Into Moravia|En Moravie|A Moravia|Ind i Mähren
+Back to Bohemia|Retour en Bohême|De vuelta a Bohemia|Tilbage til Böhmen
+1744–45 Second Silesian War|1744–45 Deuxième guerre de Silésie|1744–45 Segunda guerra de Silesia|1744–45 Anden Schlesiske Krig
+Frederick II to Prague|Frédéric II vers Prague|Federico II a Praga|Frederik II til Prag
+Retreat to Silesia|Retraite en Silésie|Retirada a Silesia|Tilbagetog til Schlesien
+Night march|Marche de nuit|Marcha nocturna|Natmarch
+The Old Dessauer|Le Vieux Dessauer|El viejo Dessauer|Den Gamle Dessauer
+Army of the North|Armée du Nord|Ejército del Norte|Nordarméen
+1806 Jena|1806 Iéna|1806 Jena|1806 Jena
+Napoleon with the centre|Napoléon au centre|Napoleón en el centro|Napoleon i midten
+Lannes and Augereau|Lannes et Augereau|Lannes y Augereau|Lannes og Augereau
+Soult and Ney|Soult et Ney|Soult y Ney|Soult og Ney
+Murat’s pursuit|Poursuite de Murat|Persecución de Murat|Murats forfølgelse
+Lannes to the Oder|Lannes vers l’Oder|Lannes al Óder|Lannes til Oder
+1814 France|1814 France|1814 Francia|1814 Frankrig
+Napoleon in February|Napoléon en février|Napoleón en febrero|Napoleon i februar
+Napoleon in March|Napoléon en mars|Napoleón en marzo|Napoleon i marts
+Bülow and Wintzingerode|Bülow et Wintzingerode|Bülow y Wintzingerode|Bülow og Wintzingerode
+Allied march on Paris|Marche alliée sur Paris|Marcha aliada a París|De allieredes march mod Paris
+Exile to Elba|Exil à l’île d’Elbe|Exilio en Elba|Eksil på Elba
+Escape from Elba|Évasion de l’île d’Elbe|Fuga de Elba|Flugten fra Elba
+Napoleon’s march on Paris|Marche de Napoléon sur Paris|Marcha de Napoleón a París|Napoleons march mod Paris
+Wellington to Paris|Wellington vers Paris|Wellington a París|Wellington til Paris
+Blücher to Paris|Blücher vers Paris|Blücher a París|Blücher til Paris
+Charles XII rides home|Charles XII rentre à cheval|Carlos XII cabalga a casa|Karl XII rider hjem
+Prussians and Saxons|Prussiens et Saxons|Prusianos y sajones|Preussere og sachsere
+Allied landing|Débarquement allié|Desembarco aliado|De allieredes landgang
+Charles XII escapes|Charles XII s’échappe|Carlos XII escapa|Karl XII undslipper
+Poland and Lithuania|Pologne et Lituanie|Polonia y Lituania|Polen og Litauen
+Journeys and settlers|Voyages et colons|Viajes y colonos|Rejser og nybyggere
+Jagiełło and Vytautas|Jagellon et Vytautas|Jagellón y Vytautas|Jagiełło og Vytautas
+March on Marienburg|Marche sur Marienbourg|Marcha sobre Marienburg|March mod Marienburg
+1656 Warsaw|1656 Varsovie|1656 Varsovia|1656 Warszawa
+Elector Frederick William|Électeur Frédéric-Guillaume|Elector Federico Guillermo|Kurfyrst Frederik Vilhelm
+1675–79 The Great Elector|1675–79 Le Grand Électeur|1675–79 El Gran Elector|1675–79 Den Store Kurfyrste
+March from the Rhine and Main|Marche depuis le Rhin et le Main|Marcha desde el Rin y el Meno|March fra Rhinen og Main
+Conquest of Pomerania|Conquête de la Poméranie|Conquista de Pomerania|Erobring af Pommern
+Winter march on sledges|Marche d’hiver en traîneaux|Marcha invernal en trineos|Vintermarch på slæder
+1682–1732 Settlers and seafarers|1682–1732 Colons et marins|1682–1732 Colonos y marinos|1682–1732 Nybyggere og søfarere
+Von der Groeben to Africa|Von der Groeben vers l’Afrique|Von der Groeben a África|Von der Groeben til Afrika
+Salzburg exiles|Exilés de Salzbourg|Exiliados de Salzburgo|Fordrevne fra Salzburg
+By ship to Königsberg|En bateau vers Königsberg|En barco a Königsberg|Med skib til Königsberg
+To new farms|Vers de nouvelles fermes|A nuevas granjas|Til nye gårde
+1759–62 Western Germany|1759–62 Allemagne occidentale|1759–62 Alemania occidental|1759–62 Vesttyskland
+Ferdinand to Bergen|Ferdinand vers Bergen|Fernando a Bergen|Ferdinand til Bergen
+Contades and Broglie to Minden|Contades et Broglie vers Minden|Contades y Broglie a Minden|Contades og Broglie til Minden
+French retreat from Minden|Retraite française de Minden|Retirada francesa de Minden|Fransk tilbagetog fra Minden
+Broglie into Hesse|Broglie en Hesse|Broglie a Hesse|Broglie ind i Hessen
+Ferdinand to Warburg|Ferdinand vers Warburg|Fernando a Warburg|Ferdinand til Warburg
+Soubise to Vellinghausen|Soubise vers Vellinghausen|Soubise a Vellinghausen|Soubise til Vellinghausen
+Broglie to Vellinghausen|Broglie vers Vellinghausen|Broglie a Vellinghausen|Broglie til Vellinghausen
+Ferdinand’s last campaign|Dernière campagne de Ferdinand|Última campaña de Fernando|Ferdinands sidste felttog
+Eastern Front 1944–1945|Front de l’Est 1944–1945|Frente oriental 1944–1945|Østfronten 1944–1945
+Relief of Leningrad|Délivrance de Léningrad|Liberación de Leningrado|Undsætning af Leningrad
+Through western Ukraine|À travers l’Ukraine occidentale|Por Ucrania occidental|Gennem det vestlige Ukraine
+To Odesa|Vers Odessa|A Odesa|Til Odesa
+Recapture of Crimea|Reconquête de la Crimée|Reconquista de Crimea|Generobring af Krim
+Attack on the Karelian Isthmus|Attaque sur l’isthme de Carélie|Ataque en el istmo de Carelia|Angreb på Det Karelske Næs
+Operation Bagration: north|Opération Bagration : nord|Operación Bagratión: norte|Operation Bagration: nord
+Operation Bagration: south|Opération Bagration : sud|Operación Bagratión: sur|Operation Bagration: syd
+From Kovel to the Vistula|De Kovel à la Vistule|De Kóvel al Vístula|Fra Kovel til Wisła
+Through Lviv to the Vistula|Par Lviv vers la Vistule|Por Leópolis al Vístula|Gennem Lviv til Wisła
+Through Romania to Bulgaria|Par la Roumanie vers la Bulgarie|Por Rumania a Bulgaria|Gennem Rumænien til Bulgarien
+Through Hungary to Vienna|Par la Hongrie vers Vienne|Por Hungría a Viena|Gennem Ungarn til Wien
+Through the Baltic states|À travers les pays baltes|Por los países bálticos|Gennem de baltiske lande
+To Memel and Courland|Vers Memel et la Courlande|A Memel y Curlandia|Til Memel og Kurland
+From Petsamo to Kirkenes|De Petsamo à Kirkenes|De Petsamo a Kirkenes|Fra Petsamo til Kirkenes
+Vistula–Oder offensive|Offensive Vistule-Oder|Ofensiva del Vístula-Óder|Wisła-Oder-offensiven
+Through Kraków to Silesia|Par Cracovie vers la Silésie|Por Cracovia a Silesia|Gennem Kraków til Schlesien
+To Danzig and Pomerania|Vers Dantzig et la Poméranie|A Dánzig y Pomerania|Til Danzig og Pommern
+To Königsberg|Vers Königsberg|A Königsberg|Til Königsberg
+Battle of Berlin: Zhukov|Bataille de Berlin : Joukov|Batalla de Berlín: Zhúkov|Slaget om Berlin: Sjukov
+Battle of Berlin: Konev|Bataille de Berlin : Koniev|Batalla de Berlín: Kónev|Slaget om Berlin: Konev
+To the Elbe at Torgau|Vers l’Elbe à Torgau|Al Elba en Torgau|Til Elben ved Torgau
+To Prague|Vers Prague|A Praga|Til Prag
+Front, 22 June 1944|Front, 22 juin 1944|Frente, 22 de junio de 1944|Fronten, 22. juni 1944
+Front, 12 January 1945|Front, 12 janvier 1945|Frente, 12 de enero de 1945|Fronten, 12. januar 1945
+Courland pocket|Poche de Courlande|Bolsa de Curlandia|Kurlandlommen
+Encirclement at Korsun|Encerclement de Korsoun|Cerco de Korsun|Omringningen ved Korsun
+Dukla Pass|Col de Dukla|Paso de Dukla|Duklapasset
+Last German offensive at Lake Balaton|Dernière offensive allemande au lac Balaton|Última ofensiva alemana en el lago Balatón|Sidste tyske offensiv ved Balatonsøen
+Flight across the Baltic|Fuite par la Baltique|Huida por el Báltico|Flugt over Østersøen
+Loire Army|Armée de la Loire|Ejército del Loira|Loirehæren
+Main Army|Armée principale|Ejército principal|Hovedhæren
+Meuse Army|Armée de la Meuse|Ejército del Mosa|Maashæren
+Bourbaki’s Army|Armée de Bourbaki|Ejército de Bourbaki|Bourbakis hær
+Manteuffel’s Army|Armée de Manteuffel|Ejército de Manteuffel|Manteuffels hær
+Allied march|Marche alliée|Marcha aliada|Allieret march
+Napoleon’s army|Armée de Napoléon|Ejército de Napoleón|Napoleons hær
+Napoleon’s march|Marche de Napoléon|Marcha de Napoleón|Napoleons march
+Karelian Isthmus|Isthme de Carélie|Istmo de Carelia|Det Karelske Næs
+Battle of Berlin|Bataille de Berlin|Batalla de Berlín|Slaget om Berlin
+Ship to Königsberg|Bateau vers Königsberg|Barco a Königsberg|Skib til Königsberg
+Kovel – Vistula|Kovel – Vistule|Kóvel – Vístula|Kovel – Wisła
+Last German|Dernière offensive allemande|Última ofensiva alemana|Sidste tyske offensiv
+Rhine and Main|Rhin et Main|Rin y Meno|Rhinen og Main
+Through Kraków|Par Cracovie|Por Cracovia|Gennem Kraków
+Lviv to Vistula|De Lviv à la Vistule|Leópolis al Vístula|Lviv til Wisła
+Through Romania|Par la Roumanie|Por Rumania|Gennem Rumænien
+Baltic states|Pays baltes|Países bálticos|De baltiske lande
+To Danzig|Vers Dantzig|A Dánzig|Til Danzig
+To Memel|Vers Memel|A Memel|Til Memel
+Elbe at Torgau|L’Elbe à Torgau|Elba en Torgau|Elben ved Torgau

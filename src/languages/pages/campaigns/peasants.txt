@@ -1,0 +1,59 @@
+# French, Spanish and Danish for public/campaigns/peasants.json: English|French|Spanish|Danish.
+Peasants, miners and towns|Paysans, mineurs et villes|Campesinos, mineros y ciudades|Bønder, minearbejdere og byer
+Swabian League|Ligue de Souabe|Liga de Suabia|Det Schwabiske Forbund
+Princes and Austria|Princes et Autriche|Príncipes y Austria|Fyrster og Østrig
+Duchy of Lorraine|Duché de Lorraine|Ducado de Lorena|Hertugdømmet Lothringen
+Duke Ulrich of Württemberg|Duc Ulrich de Wurtemberg|Duque Ulrico de Wurtemberg|Hertug Ulrich af Württemberg
+1524 Black Forest and Hegau|1524 Forêt-Noire et Hegau|1524 Selva Negra y Hegau|1524 Schwarzwald og Hegau
+Hans Müller to Waldshut|Hans Müller vers Waldshut|Hans Müller a Waldshut|Hans Müller til Waldshut
+Black Forest band|Troupe de la Forêt-Noire|Banda de la Selva Negra|Schwarzwaldskaren
+Back to Radolfzell|Retour à Radolfzell|De vuelta a Radolfzell|Tilbage til Radolfzell
+Duke Ulrich to Stuttgart|Le duc Ulrich vers Stuttgart|El duque Ulrico a Stuttgart|Hertug Ulrich til Stuttgart
+Ulrich’s retreat|Retraite d’Ulrich|Retirada de Ulrico|Ulrichs tilbagetog
+1525 Upper Swabia|1525 Haute-Souabe|1525 Alta Suabia|1525 Øvre Schwaben
+Truchsess against the bands|Le Truchsess contre les troupes|El Truchsess contra las bandas|Truchsess mod bondeskarerne
+Lake band|Troupe du lac|Banda del Lago|Søskaren
+1525 Württemberg|1525 Wurtemberg|1525 Wurtemberg|1525 Württemberg
+Truchsess to Württemberg|Le Truchsess vers le Wurtemberg|El Truchsess a Wurtemberg|Truchsess til Württemberg
+Württemberg band|Troupe du Wurtemberg|Banda de Wurtemberg|Württembergskaren
+1525 Odenwald and Neckar|1525 Odenwald et Neckar|1525 Odenwald y Neckar|1525 Odenwald og Neckar
+Odenwald and Neckar band|Troupe de l’Odenwald et du Neckar|Banda del Odenwald y el Neckar|Odenwald- og Neckarskaren
+From Würzburg to Königshofen|De Wurtzbourg à Königshofen|De Wurzburgo a Königshofen|Fra Würzburg til Königshofen
+1525 Franconia|1525 Franconie|1525 Franconia|1525 Franken
+Truchsess to Würzburg|Le Truchsess vers Wurtzbourg|El Truchsess a Wurzburgo|Truchsess til Würzburg
+Tauber valley band|Troupe de la vallée de la Tauber|Banda del valle del Tauber|Taubertalskaren
+Franconians to Ingolstadt|Franconiens vers Ingolstadt|Franconios a Ingolstadt|Frankerne til Ingolstadt
+Margrave Kasimir|Margrave Casimir|Margrave Casimiro|Markgreve Kasimir
+1525 Palatinate|1525 Palatinat|1525 Palatinado|1525 Pfalz
+Elector Ludwig of the Palatinate|Électeur Louis du Palatinat|Elector Luis del Palatinado|Kurfyrst Ludvig af Pfalz
+Bruhrain band|Troupe du Bruhrain|Banda del Bruhrain|Bruhrainskaren
+Palatine peasants|Paysans du Palatinat|Campesinos del Palatinado|Bønder fra Pfalz
+1525 Alsace|1525 Alsace|1525 Alsacia|1525 Alsace
+Duke Antoine of Lorraine|Duc Antoine de Lorraine|Duque Antonio de Lorena|Hertug Anton af Lothringen
+Antoine’s return|Retour d’Antoine|Regreso de Antonio|Antons hjemfærd
+1525 Hesse and Thuringia|1525 Hesse et Thuringe|1525 Hesse y Turingia|1525 Hessen og Thüringen
+Landgrave Philip of Hesse|Landgrave Philippe de Hesse|Landgrave Felipe de Hesse|Landgreve Filip af Hessen
+Duke George of Saxony|Duc Georges de Saxe|Duque Jorge de Sajonia|Hertug Georg af Sachsen
+Müntzer to Frankenhausen|Müntzer vers Frankenhausen|Müntzer a Frankenhausen|Müntzer til Frankenhausen
+Mühlhausen band|Troupe de Mühlhausen|Banda de Mühlhausen|Mühlhausenskaren
+Werra band|Troupe de la Werra|Banda del Werra|Werraskaren
+Fulda band|Troupe de Fulda|Banda de Fulda|Fuldaskaren
+1525 The end in the Allgäu|1525 La fin dans l’Allgäu|1525 El final en el Allgäu|1525 Enden i Allgäu
+Truchsess to the Leubas|Le Truchsess vers la Leubas|El Truchsess al Leubas|Truchsess til Leubas
+1525 Salzburg and Styria|1525 Salzbourg et Styrie|1525 Salzburgo y Estiria|1525 Salzburg og Steiermark
+Miners and peasants to Salzburg|Mineurs et paysans vers Salzbourg|Mineros y campesinos a Salzburgo|Minearbejdere og bønder til Salzburg
+Michael Gruber to Schladming|Michael Gruber vers Schladming|Michael Gruber a Schladming|Michael Gruber til Schladming
+Dietrichstein to Schladming|Dietrichstein vers Schladming|Dietrichstein a Schladming|Dietrichstein til Schladming
+Salm to Schladming|Salm vers Schladming|Salm a Schladming|Salm til Schladming
+1526 Gaismair and Radstadt|1526 Gaismair et Radstadt|1526 Gaismair y Radstadt|1526 Gaismair og Radstadt
+Michael Gaismair to Radstadt|Michael Gaismair vers Radstadt|Michael Gaismair a Radstadt|Michael Gaismair til Radstadt
+Pinzgau peasants|Paysans du Pinzgau|Campesinos del Pinzgau|Bønder fra Pinzgau
+Gaismair to Venice|Gaismair vers Venise|Gaismair a Venecia|Gaismair til Venedig
+Duke Antoine|Duc Antoine|Duque Antonio|Hertug Anton
+Duke George|Duc Georges|Duque Jorge|Hertug Georg
+Duke Ulrich|Duc Ulrich|Duque Ulrico|Hertug Ulrich
+Elector Ludwig|Électeur Louis|Elector Luis|Kurfyrst Ludwig
+Würzburg – Königshofen|Wurtzbourg – Königshofen|Wurzburgo – Königshofen|Würzburg – Königshofen
+Landgrave Philip|Landgrave Philippe|Landgrave Felipe|Landgrev Filip
+Miners and peasants|Mineurs et paysans|Mineros y campesinos|Bjergmænd og bønder
+To the Leubas|Vers la Leubas|Al Leubas|Til Leubas

@@ -1,0 +1,78 @@
+# French, Spanish and Danish for public/campaigns/india.json: English|French|Spanish|Danish.
+Leading empire|Empire dominant|Imperio dominante|Førende rige
+Southern kingdoms|Royaumes du Sud|Reinos del sur|Sydlige kongeriger
+Invaders and rivals|Envahisseurs et rivaux|Invasores y rivales|Angribere og rivaler
+Traders and pilgrims|Marchands et pèlerins|Mercaderes y peregrinos|Handelsfolk og pilgrimme
+Indus cities|Cités de l’Indus|Ciudades del Indo|Indusbyerne
+Ships of Meluhha to Sumer|Navires de Meluhha vers Sumer|Barcos de Meluhha a Sumer|Skibe fra Meluhha til Sumer
+Lapis lazuli from the Oxus|Lapis-lazuli de l’Oxus|Lapislázuli del Oxus|Lapis lazuli fra Oxus
+River trade on the Indus|Commerce fluvial sur l’Indus|Comercio fluvial en el Indo|Flodhandel på Indus
+Time of the Buddha|Temps du Bouddha|Época de Buda|Buddhas tid
+Places of the Buddha’s life|Lieux de la vie du Bouddha|Lugares de la vida de Buda|Steder i Buddhas liv
+6th–5th century BCE, tradition|VIe–Ve siècle av. J.-C., tradition|siglos VI–V a. C., tradición|6.–5. årh. f.Kr., tradition
+Alexander in the Punjab|Alexandre au Pendjab|Alejandro en el Panyab|Alexander i Punjab
+Ashoka and the Mauryas|Ashoka et les Maurya|Ashoka y los mauryas|Ashoka og Mauryaerne
+Kalinga war|Guerre du Kalinga|Guerra de Kalinga|Kalingakrigen
+Seleucus on the Indus|Séleucos sur l’Indus|Seleuco en el Indo|Seleukos ved Indus
+Megasthenes to Pataliputra|Mégasthène vers Pataliputra|Megástenes a Pataliputra|Megasthenes til Pataliputra
+Buddhist mission to Sri Lanka|Mission bouddhiste au Sri Lanka|Misión budista a Sri Lanka|Buddhistisk mission til Sri Lanka
+Greeks, Kushans and Satavahanas|Grecs, Kouchans et Satavahana|Griegos, kushanas y satavahanas|Grækere, kushaner og satavahanaer
+Indo-Greek advance|Avance indo-grecque|Avance indogriego|Indogræsk fremrykning
+Roman ships to Muziris|Navires romains vers Muziris|Barcos romanos a Muziris|Romerske skibe til Muziris
+1st century CE|Ier siècle|siglo I|1. årh.
+Roman ships to Barygaza|Navires romains vers Barygaza|Barcos romanos a Barigaza|Romerske skibe til Barygaza
+Kushan road to Bactria|Route kouchane vers la Bactriane|Ruta kushana a Bactria|Kushanvejen til Baktrien
+2nd century CE|IIe siècle|siglo II|2. årh.
+Gupta Empire|Empire gupta|Imperio gupta|Guptariget
+Samudragupta’s march south|Marche de Samudragupta vers le sud|Marcha de Samudragupta al sur|Samudraguptas march mod syd
+Chandragupta II against the Satraps|Chandragupta II contre les satrapes|Chandragupta II contra los sátrapas|Chandragupta II mod satrapperne
+Faxian to Sri Lanka|Faxian vers le Sri Lanka|Faxian a Sri Lanka|Faxian til Sri Lanka
+Hunas|Huns blancs|Hunos blancos|Hvide hunner
+Faxian to Anuradhapura|Faxian vers Anuradhapura|Faxian a Anuradhapura|Faxian til Anuradhapura
+Harsha, Chalukyas and Pallavas|Harsha, Chalukya et Pallava|Harsha, chalukyas y pallavas|Harsha, Chalukyaer og Pallavaer
+Harsha’s march on the Deccan|Marche de Harsha sur le Deccan|Marcha de Harsha al Decán|Harshas march mod Deccan
+Pallavas take Badami|Les Pallava prennent Badami|Los pallavas toman Badami|Pallavaerne tager Badami
+Arab army in Sindh|Armée arabe au Sind|Ejército árabe en Sind|Arabisk hær i Sindh
+Cholas and Ghaznavids|Chola et Ghaznévides|Cholas y gaznávidas|Cholaer og ghaznavider
+Cholas cross to Sri Lanka|Les Chola passent au Sri Lanka|Los cholas cruzan a Sri Lanka|Cholaerne sætter over til Sri Lanka
+March to the Ganges|Marche vers le Gange|Marcha al Ganges|March til Ganges
+Raid on Srivijaya|Raid sur Srivijaya|Incursión en Srivijaya|Angreb på Srivijaya
+Mahmud to Kannauj|Mahmud vers Kannauj|Mahmud a Kannauj|Mahmud til Kannauj
+Mahmud to Somnath|Mahmud vers Somnath|Mahmud a Somnath|Mahmud til Somnath
+Cholas in Sri Lanka|Les Chola au Sri Lanka|Los cholas en Sri Lanka|Cholaerne på Sri Lanka
+Sultanate of Delhi|Sultanat de Delhi|Sultanato de Delhi|Delhisultanatet
+Muhammad of Ghor|Muhammad de Ghor|Muhammad de Gur|Muhammad af Ghor
+Bakhtiyar to Bengal|Bakhtiyar vers le Bengale|Bakhtiyar a Bengala|Bakhtiyar til Bengalen
+Malik Kafur to Warangal|Malik Kafur vers Warangal|Malik Kafur a Warangal|Malik Kafur til Warangal
+Malik Kafur to Madurai|Malik Kafur vers Madurai|Malik Kafur a Madurai|Malik Kafur til Madurai
+Court moves to Daulatabad|La cour s’installe à Daulatabad|La corte se traslada a Daulatabad|Hoffet flytter til Daulatabad
+Vijayanagara and the sultanates|Vijayanagara et les sultanats|Vijayanagara y los sultanatos|Vijayanagara og sultanaterne
+Kampana to Madurai|Kampana vers Madurai|Kampana a Madurai|Kampana til Madurai
+Ming fleet|Flotte des Ming|Flota Ming|Mingflåden
+Afanasy Nikitin|Afanassi Nikitine|Afanasi Nikitin|Afanasij Nikitin
+Portuguese to Goa|Portugais vers Goa|Portugueses a Goa|Portugiserne til Goa
+From Babur to Akbar|De Babur à Akbar|De Babur a Akbar|Fra Babur til Akbar
+Humayun’s flight|Fuite de Humayun|Huida de Humayun|Humayuns flugt
+Akbar in Gujarat|Akbar au Gujarat|Akbar en Guyarat|Akbar i Gujarat
+Mughals in Bengal|Les Moghols au Bengale|Los mogoles en Bengala|Mogulerne i Bengalen
+Akbar in the Deccan|Akbar au Deccan|Akbar en el Decán|Akbar i Deccan
+Deccan sultans to Talikota|Les sultans du Deccan vers Talikota|Los sultanes del Decán a Talikota|Deccansultanerne til Talikota
+Shah Jahan, Aurangzeb and the Marathas|Shah Jahan, Aurangzeb et les Marathes|Shah Jahan, Aurangzeb y los marathas|Shah Jahan, Aurangzeb og maratherne
+Mir Jumla in Assam|Mir Jumla en Assam|Mir Jumla en Assam|Mir Jumla i Assam
+Shivaji to Surat|Shivaji vers Surate|Shivaji a Surat|Shivaji til Surat
+Shivaji’s escape|Évasion de Shivaji|Fuga de Shivaji|Shivajis flugt
+Shivaji’s southern campaign|Campagne de Shivaji dans le sud|Campaña de Shivaji en el sur|Shivajis felttog i syd
+Aurangzeb to the Deccan|Aurangzeb vers le Deccan|Aurangzeb al Decán|Aurangzeb til Deccan
+Siege of Gingee|Siège de Gingee|Asedio de Gingee|Belejring af Gingee
+English ships to Madras and Calcutta|Navires anglais vers Madras et Calcutta|Barcos ingleses a Madrás y Calcuta|Engelske skibe til Madras og Calcutta
+Arab army|Armée arabe|Ejército árabe|Arabisk hær
+Buddhist mission|Mission bouddhique|Misión budista|Buddhistisk mission
+Court moves south|La cour va au sud|La corte va al sur|Hoffet flytter sydpå
+Deccan sultans|Sultans du Deccan|Sultanes del Decán|Deccans sultaner
+Harsha’s march|Marche de Harsha|Marcha de Harsha|Harshas march
+Kushan road|Route kouchane|Ruta kushán|Kushanvejen
+Chola march|Marche des Chola|Marcha chola|Cholamarchen
+The Buddha’s life|Vie du Bouddha|Vida de Buda|Buddhas liv
+River trade|Commerce fluvial|Comercio fluvial|Flodhandel
+Roman ships|Navires romains|Barcos romanos|Romerske skibe
+Ships of Meluhha|Navires de Meluhha|Barcos de Meluhha|Meluhhas skibe

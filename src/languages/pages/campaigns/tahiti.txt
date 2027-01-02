@@ -1,0 +1,44 @@
+# French, Spanish and Danish for public/campaigns/tahiti.json: English|French|Spanish|Danish.
+Missionaries|Missionnaires|Misioneros|Missionærer
+Followers of the old gods|Fidèles des anciens dieux|Seguidores de los antiguos dioses|De gamle guders tilhængere
+Tahitians against France|Tahitiens contre la France|Tahitianos contra Francia|Tahitianere mod Frankrig
+Workers from China|Travailleurs de Chine|Trabajadores de China|Arbejdere fra Kina
+German squadron|Escadre allemande|Escuadra alemana|Tysk eskadre
+The Blue Lagoon (fiction)|Le Lagon bleu (fiction)|La laguna azul (ficción)|Den blå lagune (fiktion)
+1796–97 The Duff|1796–97 Le Duff|1796–97 El Duff|1796–97 Duff
+The Duff brings the mission|Le Duff amène la mission|El Duff trae la misión|Duff bringer missionen
+1808–15 Pōmare II wins Tahiti|1808–15 Pōmare II gagne Tahiti|1808–15 Pōmare II gana Tahití|1808–15 Pōmare II vinder Tahiti
+Pōmare flees to Moorea|Pōmare s’enfuit à Moorea|Pōmare huye a Moorea|Pōmare flygter til Moorea
+Return from Moorea|Retour de Moorea|Regreso de Moorea|Tilbage fra Moorea
+To Punaʻauia|Vers Punaʻauia|A Punaʻauia|Til Punaʻauia
+Upufara from Papara|Upufara depuis Papara|Upufara desde Papara|Upufara fra Papara
+1844–46 War against France|1844–46 Guerre contre la France|1844–46 Guerra contra Francia|1844–46 Krig mod Frankrig
+Bruat to Mahaena|Bruat vers Mahaena|Bruat a Mahaena|Bruat til Mahaena
+March to Haʻapape|Marche vers Haʻapape|Marcha a Haʻapape|March til Haʻapape
+From Punaʻauia against Papeete|De Punaʻauia contre Papeete|De Punaʻauia contra Papeete|Fra Punaʻauia mod Papeete
+Bonard to Huahine|Bonard vers Huahine|Bonard a Huahine|Bonard til Huahine
+Night attack on Papeete|Attaque de nuit sur Papeete|Ataque nocturno a Papeete|Natangreb på Papeete
+To Papenoʻo|Vers Papenoʻo|A Papenoʻo|Til Papenoʻo
+To Punaruʻu|Vers Punaruʻu|A Punaruʻu|Til Punaruʻu
+The climb to Fautaua|La montée vers Fautaua|La subida a Fautaua|Opstigningen til Fautaua
+1865 Chinese workers|1865 Travailleurs chinois|1865 Trabajadores chinos|1865 Kinesiske arbejdere
+The Ferdinand Brumm from Hong Kong|Le Ferdinand Brumm depuis Hong Kong|El Ferdinand Brumm desde Hong Kong|Ferdinand Brumm fra Hongkong
+arrived 25 March 1865|arrivé le 25 mars 1865|llegada el 25 de marzo de 1865|ankom 25. marts 1865
+1897 War of Raiatea|1897 Guerre de Raiatea|1897 Guerra de Raiatea|1897 Krigen på Raiatea
+French ships to Raiatea|Navires français vers Raiatea|Barcos franceses a Raiatea|Franske skibe til Raiatea
+The Blue Lagoon, a novel|Le Lagon bleu, un roman|La laguna azul, una novela|Den blå lagune, en roman
+The Northumberland burns|Le Northumberland brûle|Arde el Northumberland|Northumberland brænder
+fiction, 1908|fiction, 1908|ficción, 1908|fiktion, 1908
+The children’s boat|Le canot des enfants|El bote de los niños|Børnenes båd
+The father’s search|La recherche du père|La búsqueda del padre|Faderens eftersøgning
+1914 Spee crosses the Pacific|1914 Spee traverse le Pacifique|1914 Spee cruza el Pacífico|1914 Spee krydser Stillehavet
+Scharnhorst and Gneisenau|Scharnhorst et Gneisenau|Scharnhorst y Gneisenau|Scharnhorst og Gneisenau
+1941–42 Volunteers to Bir Hakeim|1941–42 Des volontaires à Bir Hakeim|1941–42 Voluntarios a Bir Hakeim|1941–42 Frivillige til Bir Hakeim
+The Pacific Battalion|Le Bataillon du Pacifique|El Batallón del Pacífico|Stillehavsbataljonen
+To Bir Hakeim|Vers Bir Hakeim|A Bir Hakeim|Til Bir Hakeim
+1942 Convoy to Bora Bora|1942 Convoi vers Bora-Bora|1942 Convoy a Bora Bora|1942 Konvoj til Bora Bora
+Convoy of Operation Bobcat|Convoi de l’opération Bobcat|Convoy de la operación Bobcat|Operation Bobcats konvoj
+Bora Bora convoy|Convoi de Bora-Bora|Convoy de Bora Bora|Bora Bora-konvojen
+Attack from Punaʻauia|Attaque de Punaʻauia|Ataque desde Punaʻauia|Angreb fra Punaʻauia
+Night attack|Attaque de nuit|Ataque nocturno|Natangreb
+Climb|Montée|Subida|Opstigning

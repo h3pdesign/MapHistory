@@ -1,0 +1,73 @@
+# French, Spanish and Danish for public/campaigns/france.json: English|French|Spanish|Danish.
+King, royalists and Vendéans|Roi, royalistes et Vendéens|Rey, realistas y vandeanos|Kongen, royalister og vendéerne
+British, Dutch and their allies|Britanniques, Néerlandais et leurs alliés|Británicos, neerlandeses y sus aliados|Briter, hollændere og deres allierede
+Spaniards|Espagnols|Españoles|Spaniere
+Kingdom of Naples|Royaume de Naples|Reino de Nápoles|Kongeriget Napoli
+Women’s march to Versailles|Marche des femmes sur Versailles|Marcha de las mujeres a Versalles|Kvindernes march til Versailles
+Flight of the king|Fuite du roi|Huida del rey|Kongens flugt
+Return as prisoner|Retour en prisonnier|Regreso como prisionero|Tilbage som fange
+Brunswick|Brunswick|Brunswick|Braunschweig
+Prussian retreat|Retraite prussienne|Retirada prusiana|Preussisk tilbagetog
+Austrians before Lille|Autrichiens devant Lille|Austriacos ante Lille|Østrigerne foran Lille
+Custine on the Rhine|Custine sur le Rhin|Custine en el Rin|Custine ved Rhinen
+Frankfurt retaken|Francfort reprise|Fráncfort recuperada|Frankfurt generobret
+Montesquiou in Savoy|Montesquiou en Savoie|Montesquiou en Saboya|Montesquiou i Savoyen
+Anselme takes Nice|Anselme prend Nice|Anselme toma Niza|Anselme tager Nice
+1792 Belgium|1792 Belgique|1792 Bélgica|1792 Belgien
+Attack on Holland|Attaque de la Hollande|Ataque a Holanda|Angreb på Holland
+Coburg|Cobourg|Coburgo|Coburg
+French retreat|Retraite française|Retirada francesa|Fransk tilbagetog
+1793 Flanders|1793 Flandre|1793 Flandes|1793 Flandern
+Duke of York|Duc d’York|Duque de York|Hertugen af York
+Jourdan and Carnot|Jourdan et Carnot|Jourdan y Carnot|Jourdan og Carnot
+York’s retreat|Retraite d’York|Retirada de York|Yorks tilbagetog
+1793 Rhine and Alsace|1793 Rhin et Alsace|1793 Rin y Alsacia|1793 Rhinen og Alsace
+Prussians before Mainz|Prussiens devant Mayence|Prusianos ante Maguncia|Preusserne foran Mainz
+Custine’s retreat|Retraite de Custine|Retirada de Custine|Custines tilbagetog
+Brunswick in the Palatinate|Brunswick au Palatinat|Brunswick en el Palatinado|Braunschweig i Pfalz
+Wurmser in Alsace|Wurmser en Alsace|Wurmser en Alsacia|Wurmser i Alsace
+Hoche across the Vosges|Hoche à travers les Vosges|Hoche por los Vosgos|Hoche over Vogeserne
+1793 Lyon and Toulon|1793 Lyon et Toulon|1793 Lyon y Tolón|1793 Lyon og Toulon
+Federalists of Normandy|Fédéralistes de Normandie|Federalistas de Normandía|Føderalister fra Normandiet
+Siege of Lyon|Siège de Lyon|Asedio de Lyon|Belejring af Lyon
+Carteaux in Provence|Carteaux en Provence|Carteaux en Provenza|Carteaux i Provence
+Hood enters Toulon|Hood entre à Toulon|Hood entra en Tolón|Hood går ind i Toulon
+Catholic and Royal Army|Armée catholique et royale|Ejército Católico y Real|Den katolske og kongelige hær
+Kléber and the garrison of Mainz|Kléber et la garnison de Mayence|Kléber y la guarnición de Maguncia|Kléber og garnisonen fra Mainz
+March to the sea|Marche vers la mer|Marcha al mar|March til havet
+Retreat and destruction|Retraite et anéantissement|Retirada y aniquilación|Tilbagetog og tilintetgørelse
+Turreau’s columns|Colonnes de Turreau|Columnas de Turreau|Turreaus kolonner
+Émigrés to Quiberon|Émigrés à Quiberon|Emigrados a Quiberon|Emigranter til Quiberon
+1793 Pyrenees|1793 Pyrénées|1793 Pirineos|1793 Pyrenæerne
+Moncey in the Basque Country|Moncey au Pays basque|Moncey en el País Vasco|Moncey i Baskerlandet
+Coburg’s retreat|Retraite de Cobourg|Retirada de Coburgo|Coburgs tilbagetog
+York and Wallmoden|York et Wallmoden|York y Wallmoden|York og Wallmoden
+1795 Rhine|1795 Rhin|1795 Rin|1795 Rhinen
+Jourdan’s retreat|Retraite de Jourdan|Retirada de Jourdan|Jourdans tilbagetog
+1794 Riviera|1794 Riviera|1794 Riviera|1794 Rivieraen
+Masséna and Bonaparte|Masséna et Bonaparte|Masséna y Bonaparte|Masséna og Bonaparte
+Schérer and Masséna|Schérer et Masséna|Schérer y Masséna|Schérer og Masséna
+1796 Ireland|1796 Irlande|1796 Irlanda|1796 Irland
+Hoche to Bantry Bay|Hoche vers la baie de Bantry|Hoche a la bahía de Bantry|Hoche til Bantrybugten
+Humbert to Killala|Humbert vers Killala|Humbert a Killala|Humbert til Killala
+Humbert in Ireland|Humbert en Irlande|Humbert en Irlanda|Humbert i Irland
+1798 Egypt|1798 Égypte|1798 Egipto|1798 Egypten
+Nelson’s pursuit|Poursuite de Nelson|Persecución de Nelson|Nelsons forfølgelse
+March on Cairo|Marche sur Le Caire|Marcha a El Cairo|March mod Kairo
+Desaix in Upper Egypt|Desaix en Haute-Égypte|Desaix en el Alto Egipto|Desaix i Øvre Egypten
+Syrian campaign|Campagne de Syrie|Campaña de Siria|Felttoget i Syrien
+Retreat from Acre|Retraite d’Acre|Retirada de Acre|Tilbagetog fra Akko
+British advance on Cairo|Avance britannique sur Le Caire|Avance británico a El Cairo|Britisk fremrykning mod Kairo
+1798 To the Nile day by day|1798 Vers le Nil jour par jour|1798 Al Nilo día a día|1798 Til Nilen dag for dag
+Brueys with Bonaparte|Brueys avec Bonaparte|Brueys con Bonaparte|Brueys med Bonaparte
+Villeneuve’s division|Division de Villeneuve|División de Villeneuve|Villeneuves division
+1798 Sister republics|1798 Républiques sœurs|1798 Repúblicas hermanas|1798 Søsterrepublikker
+Berthier to Rome|Berthier vers Rome|Berthier a Roma|Berthier til Rom
+Brune against Bern|Brune contre Berne|Brune contra Berna|Brune mod Bern
+Schauenburg against Bern|Schauenburg contre Berne|Schauenburg contra Berna|Schauenburg mod Bern
+Neapolitans in Rome|Napolitains à Rome|Napolitanos en Roma|Napolitanere i Rom
+Championnet to Naples|Championnet vers Naples|Championnet a Nápoles|Championnet til Napoli
+Royalist army|Armée royaliste|Ejército realista|Rojalistisk hær
+King’s flight|Fuite du roi|Huida del rey|Kongens flugt
+Vendéans march north|Vendéens vers le nord|Vandeanos al norte|Vendéerne mod nord
+Women’s march|Marche des femmes|Marcha de las mujeres|Kvindernes march

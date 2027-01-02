@@ -141,12 +141,12 @@ export function languages({collect=!!process.env.COLLECT_TEXTS}={}){
     resolveId:id=>id==='virtual:texts'||id.startsWith('virtual:texts-')?'\0'+id:undefined,
     load(id){
       if(!pages)read()
-      // For each language: the texts of all pages under "", and those of single ones by their name.
-      if(id==='\0virtual:texts')return 'export default {'+others.map(tongue=>`${tongue}:{${['',...pages].map(area=>`${JSON.stringify(area)}:()=>import('virtual:texts-${tongue}${area&&'/'+area}')`)}}`)+'}'
+      if(id==='\0virtual:texts')return 'export default {'+others.map(tongue=>`${tongue}:()=>import('virtual:texts-${tongue}')`)+'}'
       const [,tongue,area]=id.match(/^\0virtual:texts-(\w\w)\/?(.*)$/)||[],at=others.indexOf(tongue)
       if(at<0)return
       const own=Object.fromEntries(Object.entries(texts(area?[`pages/${area}.txt`]:files())).map(([en,list])=>[en,list[at]]).filter(([en,text])=>text&&text!==en))
-      return 'export default JSON.parse('+JSON.stringify(JSON.stringify(own))+')'
+      // The texts of all pages bring the list of the single ones along, so that only visitors of this language load it.
+      return 'export default JSON.parse('+JSON.stringify(JSON.stringify(own))+')'+(area?'':'\nexport const areas={'+pages.map(area=>`${JSON.stringify(area)}:()=>import('virtual:texts-${tongue}/${area}')`)+'}')
     },
     transform(code,id){
       if(!/\/src\/[^?]+\.js$/.test(id)||/\/src\/(tv\/|i18n\.js)|\.test\.js$/.test(id))return

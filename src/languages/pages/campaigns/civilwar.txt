@@ -1,0 +1,63 @@
+# French, Spanish and Danish for public/campaigns/civilwar.json: English|French|Spanish|Danish.
+Union|Union|Unión|Unionen
+Confederates|Confédérés|Confederados|Konfødererede
+First Bull Run 1861|Première bataille de Bull Run 1861|Primera batalla de Bull Run 1861|Første slag ved Bull Run 1861
+Johnston joins Beauregard|Johnston rejoint Beauregard|Johnston se une a Beauregard|Johnston slutter sig til Beauregard
+Union retreat|Retraite de l’Union|Retirada de la Unión|Unionens tilbagetog
+McClellan in western Virginia|McClellan en Virginie-Occidentale|McClellan en el oeste de Virginia|McClellan i det vestlige Virginia
+Blockade and coast 1861–62|Blocus et côte 1861–62|Bloqueo y costa 1861–62|Blokade og kyst 1861–62
+Butler to Hatteras|Butler vers Hatteras|Butler a Hatteras|Butler til Hatteras
+Du Pont to Port Royal|Du Pont vers Port Royal|Du Pont a Port Royal|Du Pont til Port Royal
+Grant to Fort Donelson|Grant vers Fort Donelson|Grant a Fort Donelson|Grant til Fort Donelson
+Attack at Shiloh|Attaque à Shiloh|Ataque en Shiloh|Angreb ved Shiloh
+Halleck to Corinth|Halleck vers Corinth|Halleck a Corinth|Halleck til Corinth
+River fleet|Flotte fluviale|Flota fluvial|Flodflåde
+The West 1861–62|L’Ouest 1861–62|El Oeste 1861–62|Vesten 1861–62
+Sibley’s retreat|Retraite de Sibley|Retirada de Sibley|Sibleys tilbagetog
+Jackson in March|Jackson en mars|Jackson en marzo|Jackson i marts
+Jackson’s withdrawal|Repli de Jackson|Repliegue de Jackson|Jackson trækker sig tilbage
+Seven Days 1862|Les Sept Jours 1862|Los Siete Días 1862|De Syv Dage 1862
+McClellan’s army|Armée de McClellan|Ejército de McClellan|McClellans hær
+Jackson joins Lee|Jackson rejoint Lee|Jackson se une a Lee|Jackson slutter sig til Lee
+McClellan to the James|McClellan vers la James|McClellan al James|McClellan til James River
+Stuart rides round McClellan|Stuart contourne McClellan à cheval|Stuart cabalga alrededor de McClellan|Stuart rider uden om McClellan
+Jackson’s flank march|Marche de flanc de Jackson|Marcha de flanco de Jackson|Jacksons flankemarch
+Lee into Maryland|Lee dans le Maryland|Lee a Maryland|Lee ind i Maryland
+Jackson to Harpers Ferry|Jackson vers Harpers Ferry|Jackson a Harpers Ferry|Jackson til Harpers Ferry
+Lee withdraws|Lee se retire|Lee se retira|Lee trækker sig tilbage
+Retreat from Kentucky|Retraite du Kentucky|Retirada de Kentucky|Tilbagetog fra Kentucky
+Bragg to Tullahoma|Bragg vers Tullahoma|Bragg a Tullahoma|Bragg til Tullahoma
+Hooker’s retreat|Retraite de Hooker|Retirada de Hooker|Hookers tilbagetog
+Grant’s first advance|Première avance de Grant|Primer avance de Grant|Grants første fremrykning
+Porter passes the batteries|Porter passe les batteries|Porter pasa las baterías|Porter passerer batterierne
+Grierson’s raid|Raid de Grierson|Incursión de Grierson|Griersons togt
+Banks to Port Hudson|Banks vers Port Hudson|Banks a Port Hudson|Banks til Port Hudson
+Hooker, then Meade|Hooker, puis Meade|Hooker, luego Meade|Hooker, derefter Meade
+Lee’s retreat|Retraite de Lee|Retirada de Lee|Lees tilbagetog
+Meade follows|Meade suit|Meade lo sigue|Meade følger efter
+Bragg at Chickamauga|Bragg à Chickamauga|Bragg en Chickamauga|Bragg ved Chickamauga
+Longstreet by rail|Longstreet par le train|Longstreet en tren|Longstreet med tog
+Bragg’s defeat|Défaite de Bragg|Derrota de Bragg|Braggs nederlag
+Longstreet to Knoxville|Longstreet vers Knoxville|Longstreet a Knoxville|Longstreet til Knoxville
+Morgan’s raid|Raid de Morgan|Incursión de Morgan|Morgans togt
+Steele to Little Rock|Steele vers Little Rock|Steele a Little Rock|Steele til Little Rock
+Banks up the Red River|Banks remonte la Red River|Banks Red River arriba|Banks op ad Red River
+Banks’s retreat|Retraite de Banks|Retirada de Banks|Banks’ tilbagetog
+Steele to Camden|Steele vers Camden|Steele a Camden|Steele til Camden
+Steele’s retreat|Retraite de Steele|Retirada de Steele|Steeles tilbagetog
+Price’s raid|Raid de Price|Incursión de Price|Prices togt
+Price’s retreat|Retraite de Price|Retirada de Price|Prices tilbagetog
+Overland 1864|Campagne de l’Overland 1864|Campaña Overland 1864|Overlandfelttoget 1864
+Sheridan’s raid|Raid de Sheridan|Incursión de Sheridan|Sheridans togt
+Butler to Drewry’s Bluff|Butler vers Drewry’s Bluff|Butler a Drewry’s Bluff|Butler til Drewry’s Bluff
+Early to Washington|Early vers Washington|Early a Washington|Early til Washington
+Early’s withdrawal|Repli d’Early|Repliegue de Early|Early trækker sig tilbage
+Early at Cedar Creek|Early à Cedar Creek|Early en Cedar Creek|Early ved Cedar Creek
+Hood’s retreat|Retraite de Hood|Retirada de Hood|Hoods tilbagetog
+March to the Sea|Marche vers la mer|Marcha hacia el mar|Marchen til havet
+Right wing|Aile droite|Ala derecha|Højre fløj
+Through the Carolinas|À travers les Carolines|Por las Carolinas|Gennem Carolina-staterne
+To Fort Fisher|Vers Fort Fisher|A Fort Fisher|Til Fort Fisher
+Wilson’s raid|Raid de Wilson|Incursión de Wilson|Wilsons togt
+Richmond garrison|Garnison de Richmond|Guarnición de Richmond|Richmonds garnison
+Sherman’s March|Marche de Sherman|Marcha de Sherman|Shermans march

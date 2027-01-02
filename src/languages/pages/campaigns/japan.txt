@@ -1,0 +1,149 @@
+# French, Spanish and Danish for public/campaigns/japan.json: English|French|Spanish|Danish.
+Emperor and court|Empereur et cour|Emperador y corte|Kejser og hof
+Rivals of the court|Rivaux de la cour|Rivales de la corte|Hoffets rivaler
+Embassies and travellers|Ambassades et voyageurs|Embajadas y viajeros|Gesandtskaber og rejsende
+Imperial Japan|Japon impérial|Japón imperial|Det kejserlige Japan
+Saigō Takamori and Satsuma|Saigō Takamori et Satsuma|Saigō Takamori y Satsuma|Saigō Takamori og Satsuma
+Minamoto and Kamakura|Minamoto et Kamakura|Minamoto y Kamakura|Minamoto og Kamakura
+Ashikaga and their constables|Ashikaga et leurs gouverneurs|Ashikaga y sus gobernadores|Ashikaga og deres guvernører
+Akechi, Shibata and other rivals|Akechi, Shibata et autres rivaux|Akechi, Shibata y otros rivales|Akechi, Shibata og andre rivaler
+Toyotomi Hideyoshi and his house|Toyotomi Hideyoshi et sa maison|Toyotomi Hideyoshi y su casa|Toyotomi Hideyoshi og hans hus
+Shimazu of Satsuma|Shimazu de Satsuma|Shimazu de Satsuma|Shimazu af Satsuma
+Western army of 1600|Armée de l’Ouest de 1600|Ejército occidental de 1600|Vesthæren i 1600
+Rebels of Shimabara and Amakusa|Rebelles de Shimabara et Amakusa|Rebeldes de Shimabara y Amakusa|Oprørere fra Shimabara og Amakusa
+Western powers|Puissances occidentales|Potencias occidentales|Vestmagterne
+Emperor Meiji, Satsuma and Chōshū|Empereur Meiji, Satsuma et Chōshū|Emperador Meiji, Satsuma y Chōshū|Kejser Meiji, Satsuma og Chōshū
+630–894 Embassies to Tang China|630–894 Ambassades en Chine des Tang|630–894 Embajadas a la China Tang|630–894 Gesandtskaber til Tangkina
+Northern route|Route du nord|Ruta del norte|Nordlig rute
+7th century|VIIe siècle|siglo VII|7. årh.
+Road to the capital|Route vers la capitale|Camino a la capital|Vejen til hovedstaden
+7th–9th centuries|VIIe–IXe siècle|siglos VII–IX|7.–9. årh.
+Southern route|Route du sud|Ruta del sur|Sydlig rute
+8th–9th centuries|VIIIe–IXe siècle|siglos VIII–IX|8.–9. årh.
+672 Jinshin War|672 Guerre de Jinshin|672 Guerra Jinshin|672 Jinshinkrigen
+Prince Ōama, later Tenmu|Prince Ōama, futur Tenmu|Príncipe Ōama, futuro Tenmu|Prins Ōama, den senere Tenmu
+Ōtomo no Fukei in Yamato|Ōtomo no Fukei au Yamato|Ōtomo no Fukei en Yamato|Ōtomo no Fukei i Yamato
+774–811 War against the Emishi|774–811 Guerre contre les Emishi|774–811 Guerra contra los emishi|774–811 Krig mod emishi
+935–941 Masakado and Sumitomo|935–941 Masakado et Sumitomo|935–941 Masakado y Sumitomo|935–941 Masakado og Sumitomo
+1051–87 Wars of the north|1051–87 Guerres du Nord|1051–87 Guerras del norte|1051–87 Krigene i nord
+1180–85 Genpei War|1180–85 Guerre de Genpei|1180–85 Guerras Genpei|1180–85 Genpeikrigen
+Flight of the Taira|Fuite des Taira|Huida de los Taira|Tairaernes flugt
+Last fleet of the Taira|Dernière flotte des Taira|Última flota de los Taira|Tairaernes sidste flåde
+1189 Fall of Hiraizumi|1189 Chute de Hiraizumi|1189 Caída de Hiraizumi|1189 Hiraizumis fald
+Coastal column|Colonne côtière|Columna costera|Kystkolonnen
+1221 Jōkyū War|1221 Guerre de Jōkyū|1221 Guerra Jōkyū|1221 Jōkyūkrigen
+Hōjō Yasutoki and Tokifusa|Hōjō Yasutoki et Tokifusa|Hōjō Yasutoki y Tokifusa|Hōjō Yasutoki og Tokifusa
+Takeda and Ogasawara|Takeda et Ogasawara|Takeda y Ogasawara|Takeda og Ogasawara
+Exile of Go-Toba|Exil de Go-Toba|Exilio de Go-Toba|Go-Tobas eksil
+1331–38 Go-Daigo and Takauji|1331–38 Go-Daigo et Takauji|1331–38 Go-Daigo y Takauji|1331–38 Go-Daigo og Takauji
+Go-Daigo in exile and back|Go-Daigo en exil et de retour|Go-Daigo al exilio y de vuelta|Go-Daigo i eksil og tilbage
+Ashikaga Takauji changes sides|Ashikaga Takauji change de camp|Ashikaga Takauji cambia de bando|Ashikaga Takauji skifter side
+Ashikaga Takauji flees west|Ashikaga Takauji fuit vers l’ouest|Ashikaga Takauji huye al oeste|Ashikaga Takauji flygter mod vest
+Ashikaga Takauji returns|Ashikaga Takauji revient|Ashikaga Takauji regresa|Ashikaga Takauji vender tilbage
+Go-Daigo to Yoshino|Go-Daigo vers Yoshino|Go-Daigo a Yoshino|Go-Daigo til Yoshino
+1419 Joseon on Tsushima|1419 Joseon à Tsushima|1419 Joseon en Tsushima|1419 Joseon på Tsushima
+1467–77 Ōnin War|1467–77 Guerre d’Ōnin|1467–77 Guerra de Ōnin|1467–77 Ōninkrigen
+Ōuchi Masahiro for the West|Ōuchi Masahiro pour l’Ouest|Ōuchi Masahiro por el Oeste|Ōuchi Masahiro for Vesthæren
+Ōuchi Masahiro goes home|Ōuchi Masahiro rentre|Ōuchi Masahiro vuelve a casa|Ōuchi Masahiro drager hjem
+Asakura Takakage takes Echizen|Asakura Takakage prend Echizen|Asakura Takakage toma Echizen|Asakura Takakage tager Echizen
+1553–73 Shingen and Kenshin|1553–73 Shingen et Kenshin|1553–73 Shingen y Kenshin|1553–73 Shingen og Kenshin
+Kenshin to Odawara|Kenshin vers Odawara|Kenshin a Odawara|Kenshin til Odawara
+Shingen to Odawara|Shingen vers Odawara|Shingen a Odawara|Shingen til Odawara
+Shingen’s march to the west|Marche de Shingen vers l’ouest|Marcha de Shingen al oeste|Shingens march mod vest
+Nobunaga enters Kyoto|Nobunaga entre à Kyoto|Nobunaga entra en Kioto|Nobunaga drager ind i Kyoto
+Nobunaga to Echizen|Nobunaga vers Echizen|Nobunaga a Echizen|Nobunaga til Echizen
+Nobunaga and Ieyasu|Nobunaga et Ieyasu|Nobunaga y Ieyasu|Nobunaga og Ieyasu
+Nobunaga against Asakura and Azai|Nobunaga contre Asakura et Azai|Nobunaga contra Asakura y Azai|Nobunaga mod Asakura og Azai
+1577–90 Hideyoshi unites Japan|1577–90 Hideyoshi unifie le Japon|1577–90 Hideyoshi une Japón|1577–90 Hideyoshi samler Japan
+Hideyoshi for Nobunaga|Hideyoshi pour Nobunaga|Hideyoshi por Nobunaga|Hideyoshi for Nobunaga
+Hideyoshi’s forced march|Marche forcée de Hideyoshi|Marcha forzada de Hideyoshi|Hideyoshis ilmarch
+Hashiba Hidenaga on Shikoku|Hashiba Hidenaga à Shikoku|Hashiba Hidenaga en Shikoku|Hashiba Hidenaga på Shikoku
+Shimazu to the north|Shimazu vers le nord|Shimazu al norte|Shimazu mod nord
+Hideyoshi on Kyushu|Hideyoshi à Kyushu|Hideyoshi en Kyushu|Hideyoshi på Kyushu
+Hidenaga on Kyushu|Hidenaga à Kyushu|Hidenaga en Kyushu|Hidenaga på Kyushu
+Hideyoshi against the Hōjō|Hideyoshi contre les Hōjō|Hideyoshi contra los Hōjō|Hideyoshi mod Hōjō
+Maeda and Uesugi|Maeda et Uesugi|Maeda y Uesugi|Maeda og Uesugi
+Hideyoshi to Aizu|Hideyoshi vers Aizu|Hideyoshi a Aizu|Hideyoshi til Aizu
+1582–90 Christian boys to Rome|1582–90 De jeunes chrétiens à Rome|1582–90 Muchachos cristianos a Roma|1582–90 Kristne drenge til Rom
+Four boys from Kyushu|Quatre garçons de Kyushu|Cuatro muchachos de Kyushu|Fire drenge fra Kyushu
+Vanguard of Fukushima and Ikeda|Avant-garde de Fukushima et Ikeda|Vanguardia de Fukushima e Ikeda|Fortrop under Fukushima og Ikeda
+Tokugawa Hidetada arrives late|Tokugawa Hidetada arrive trop tard|Tokugawa Hidetada llega tarde|Tokugawa Hidetada kommer for sent
+Ishida Mitsunari and Ukita Hideie|Ishida Mitsunari et Ukita Hideie|Ishida Mitsunari y Ukita Hideie|Ishida Mitsunari og Ukita Hideie
+Naoe Kanetsugu for the Uesugi|Naoe Kanetsugu pour les Uesugi|Naoe Kanetsugu por los Uesugi|Naoe Kanetsugu for Uesugi
+1607–1811 Embassies from Korea|1607–1811 Ambassades de Corée|1607–1811 Embajadas de Corea|1607–1811 Gesandtskaber fra Korea
+Embassy of Joseon|Ambassade de Joseon|Embajada de Joseon|Joseons gesandtskab
+twelve times, 1607–1811|douze fois, 1607–1811|doce veces, 1607–1811|tolv gange, 1607–1811
+eleven times to Kyoto or Edo, 1607–1764|onze fois à Kyoto ou Edo, 1607–1764|once veces a Kioto o Edo, 1607–1764|elleve gange til Kyoto eller Edo, 1607–1764
+1609 Satsuma takes Ryukyu|1609 Satsuma prend les Ryukyu|1609 Satsuma toma Ryukyu|1609 Satsuma tager Ryukyu
+1613–20 Hasekura to Rome|1613–20 Hasekura à Rome|1613–20 Hasekura a Roma|1613–20 Hasekura til Rom
+1614–15 Sieges of Osaka|1614–15 Sièges d’Osaka|1614–15 Asedios de Osaka|1614–15 Belejringerne af Osaka
+Ieyasu and Hidetada|Ieyasu et Hidetada|Ieyasu y Hidetada|Ieyasu og Hidetada
+Gotō and Sanada|Gotō et Sanada|Gotō y Sanada|Gotō og Sanada
+1633–1862 Journeys to Edo|1633–1862 Voyages à Edo|1633–1862 Viajes a Edo|1633–1862 Rejser til Edo
+Alternate attendance: Shimazu|Résidence alternée : Shimazu|Asistencia alterna: Shimazu|Skiftevis ophold: Shimazu
+every other year, 1635–1862|un an sur deux, 1635–1862|cada dos años, 1635–1862|hvert andet år, 1635–1862
+Alternate attendance: Maeda|Résidence alternée : Maeda|Asistencia alterna: Maeda|Skiftevis ophold: Maeda
+Alternate attendance: Date|Résidence alternée : Date|Asistencia alterna: Date|Skiftevis ophold: Date
+Dutch court journey|Voyage des Néerlandais à la cour|Viaje de los neerlandeses a la corte|Hollændernes hofrejse
+yearly 1633–1790, then every fourth year to 1850|chaque année 1633–1790, puis tous les quatre ans jusqu’en 1850|cada año 1633–1790, luego cada cuatro años hasta 1850|årligt 1633–1790, derefter hvert fjerde år til 1850
+Peasants of Shimabara|Paysans de Shimabara|Campesinos de Shimabara|Bønder fra Shimabara
+1689 Bashō’s narrow road|1689 L’étroit chemin de Bashō|1689 La senda estrecha de Bashō|1689 Bashōs smalle vej
+Matsuo Bashō and Sora|Matsuo Bashō et Sora|Matsuo Bashō y Sora|Matsuo Bashō og Sora
+1800–16 Inō maps the coasts|1800–16 Inō cartographie les côtes|1800–16 Inō cartografía las costas|1800–16 Inō kortlægger kysterne
+Inō Tadataka to Ezo|Inō Tadataka vers Ezo|Inō Tadataka a Ezo|Inō Tadataka til Ezo
+Mamiya Rinzō to the Amur|Mamiya Rinzō vers l’Amour|Mamiya Rinzō al Amur|Mamiya Rinzō til Amur
+1863–66 Satsuma and Chōshū|1863–66 Satsuma et Chōshū|1863–66 Satsuma y Chōshū|1863–66 Satsuma og Chōshū
+British, French, Dutch and Americans|Britanniques, Français, Néerlandais et Américains|Británicos, franceses, neerlandeses y estadounidenses|Briter, franskmænd, hollændere og amerikanere
+Chōshū to Kyoto|Chōshū vers Kyoto|Chōshū a Kioto|Chōshū til Kyoto
+Second campaign against Chōshū|Seconde campagne contre Chōshū|Segunda campaña contra Chōshū|Andet felttog mod Chōshū
+1868–69 Boshin War|1868–69 Guerre de Boshin|1868–69 Guerra Boshin|1868–69 Boshinkrigen
+Army of the last shogun|Armée du dernier shogun|Ejército del último shogun|Den sidste shoguns hær
+Tōkaidō army|Armée du Tōkaidō|Ejército del Tōkaidō|Tōkaidōhæren
+Tōsandō army|Armée du Tōsandō|Ejército del Tōsandō|Tōsandōhæren
+Hokurikudō army|Armée du Hokurikudō|Ejército del Hokurikudō|Hokurikudōhæren
+Ōtori Keisuke and Hijikata Toshizō|Ōtori Keisuke et Hijikata Toshizō|Ōtori Keisuke y Hijikata Toshizō|Ōtori Keisuke og Hijikata Toshizō
+Enomoto’s troops on Ezo|Troupes d’Enomoto à Ezo|Tropas de Enomoto en Ezo|Enomotos tropper på Ezo
+Imperial fleet|Flotte impériale|Flota imperial|Kejserlig flåde
+Imperial army on Ezo|Armée impériale à Ezo|Ejército imperial en Ezo|Kejserlig hær på Ezo
+1868–1941 Emigrants overseas|1868–1941 Émigrants outre-mer|1868–1941 Emigrantes a ultramar|1868–1941 Udvandrere oversøisk
+Kasato Maru to Brazil|Le Kasato Maru vers le Brésil|El Kasato Maru a Brasil|Kasato Maru til Brasilien
+1871–73 Iwakura mission|1871–73 Mission Iwakura|1871–73 Misión Iwakura|1871–73 Iwakuramissionen
+1874 and 1895 Taiwan|1874 et 1895 Taïwan|1874 y 1895 Taiwán|1874 og 1895 Taiwan
+Prince Kitashirakawa|Prince Kitashirakawa|Príncipe Kitashirakawa|Prins Kitashirakawa
+1877 Satsuma Rebellion|1877 Rébellion de Satsuma|1877 Rebelión de Satsuma|1877 Satsumaoprøret
+1894–95 War with China|1894–95 Guerre contre la Chine|1894–95 Guerra con China|1894–95 Krig mod Kina
+First Army, Yamagata|Première armée, Yamagata|Primer Ejército, Yamagata|Første Armé, Yamagata
+Second Army, Ōyama|Deuxième armée, Ōyama|Segundo Ejército, Ōyama|Anden Armé, Ōyama
+Second Army and Itō Sukeyuki’s fleet|Deuxième armée et flotte d’Itō Sukeyuki|Segundo Ejército y flota de Itō Sukeyuki|Anden Armé og Itō Sukeyukis flåde
+1914–22 Tsingtao and Siberia|1914–22 Tsingtao et la Sibérie|1914–22 Tsingtao y Siberia|1914–22 Tsingtao og Sibirien
+Fleet to the South Seas|Flotte vers les mers du Sud|Flota a los mares del Sur|Flåde til Sydhavet
+Siberian intervention|Intervention en Sibérie|Intervención en Siberia|Interventionen i Sibirien
+1931–33 Manchuria|1931–33 Mandchourie|1931–33 Manchuria|1931–33 Manchuriet
+Kwantung Army|Armée du Guandong|Ejército de Kwantung|Kwantunghæren
+To the southwest|Vers le sud-ouest|Al suroeste|Mod sydvest
+To Qiqihar|Vers Qiqihar|A Qiqihar|Til Qiqihar
+Burma 1942–1945|Birmanie 1942–1945|Birmania 1942–1945|Burma 1942–1945
+Attack on Kohima|Attaque de Kohima|Ataque a Kohima|Angreb på Kohima
+Attack on Imphal|Attaque d’Imphal|Ataque a Imphal|Angreb på Imphal
+Slim to Mandalay|Slim vers Mandalay|Slim a Mandalay|Slim til Mandalay
+Through Meiktila to Rangoon|Par Meiktila vers Rangoun|Por Meiktila a Rangún|Gennem Meiktila til Rangoon
+From Ledo to the Burma Road|De Ledo à la route de Birmanie|De Ledo a la carretera de Birmania|Fra Ledo til Burmavejen
+Landing at Rangoon|Débarquement à Rangoun|Desembarco en Rangún|Landgang ved Rangoon
+Retreat to India|Retraite vers l’Inde|Retirada a la India|Tilbagetog til Indien
+First Chindit expedition|Première expédition des Chindits|Primera expedición de los chindits|Første chinditekspedition
+Chindits land behind the lines|Les Chindits atterrissent derrière les lignes|Los chindits aterrizan tras las líneas|Chinditterne lander bag linjerne
+The Hump|The Hump, pont aérien|The Hump, puente aéreo|The Hump, luftbroen
+Chinese attack across the Salween|Attaque chinoise sur la Salouen|Ataque chino por el Salween|Kinesisk angreb over Salween
+Along the Arakan coast|Le long de la côte d’Arakan|Por la costa de Arakán|Langs Arakankysten
+Along Arakan|Le long de l’Arakan|Por Arakán|Langs Arakan
+Chinese attack|Attaque chinoise|Ataque chino|Kinesisk angreb
+Enomoto’s troops|Troupes d’Enomoto|Tropas de Enomoto|Enomotos tropper
+Four|Quatre garçons|Cuatro muchachos|Fire drenge
+Ledo – Burma Road|Ledo – route de Birmanie|Ledo – ruta de Birmania|Ledo – Burmavejen
+Imperial army|Armée impériale|Ejército imperial|Kejserlig hær
+Last fleet|Dernière flotte|Última flota|Sidste flåde
+Prince Ōama|Prince Ōama|Príncipe Ōama|Prins Ōama
+Second|Seconde campagne|Segunda campaña|Andet felttog
+Shingen’s march|Marche de Shingen|Marcha de Shingen|Shingens march
+Through Meiktila|Par Meiktila|Por Meiktila|Gennem Meiktila
+Vanguard of Fukushima|Avant-garde de Fukushima|Vanguardia de Fukushima|Fukushimas fortrop

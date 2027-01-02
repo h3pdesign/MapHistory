@@ -1,0 +1,102 @@
+# French, Spanish and Danish for public/campaigns/australia.json: English|French|Spanish|Danish.
+First Peoples|Premiers peuples|Primeros pueblos|De oprindelige folk
+Makasar|Makassars|Macasares|Makassarer
+British explorers|Explorateurs britanniques|Exploradores británicos|Britiske opdagelsesrejsende
+Convicts|Forçats|Convictos|Straffefanger
+Settlers and drovers|Colons et bouviers|Colonos y arrieros|Nybyggere og kvægdrivere
+Gold seekers|Chercheurs d’or|Buscadores de oro|Guldgravere
+Pacific Islanders|Insulaires du Pacifique|Isleños del Pacífico|Stillehavsøboere
+Telegraph, railways and airlines|Télégraphe, chemins de fer et lignes aériennes|Telégrafo, ferrocarriles y aerolíneas|Telegraf, jernbaner og flyruter
+Immigrants|Immigrants|Inmigrantes|Indvandrere
+Australian forces|Forces australiennes|Fuerzas australianas|Australske styrker
+Japanese|Japonais|Japoneses|Japanere
+Voyages and routes|Voyages et itinéraires|Viajes y rutas|Rejser og ruter
+First crossing to Australia, probable routes|Première traversée vers l’Australie, routes probables|Primer cruce a Australia, rutas probables|Første overfart til Australien, sandsynlige ruter
+Southern route by Timor|Route du sud par Timor|Ruta sur por Timor|Sydlig rute over Timor
+at least 65,000 years ago|il y a au moins 65 000 ans|hace al menos 65 000 años|for mindst 65.000 år siden
+Northern route by New Guinea|Route du nord par la Nouvelle-Guinée|Ruta norte por Nueva Guinea|Nordlig rute over Ny Guinea
+1605–06 Voyage of the Duyfken|1605–06 Voyage du Duyfken|1605–06 Viaje del Duyfken|1605–06 Duyfkens rejse
+Willem Janszoon in the Duyfken|Willem Janszoon sur le Duyfken|Willem Janszoon en el Duyfken|Willem Janszoon i Duyfken
+1700–1907 Makasar trade|1700–1907 Commerce des Makassars|1700–1907 Comercio de los macasares|1700–1907 Makassarhandelen
+Makasar fleets to Arnhem Land|Flottes makassars vers la terre d’Arnhem|Flotas macasares a la Tierra de Arnhem|Makassarflåder til Arnhem Land
+every December, from about 1700|chaque décembre, dès 1700 environ|cada diciembre, desde c. 1700|hver december fra omkring 1700
+Fleets to the Kimberley|Flottes vers le Kimberley|Flotas a Kimberley|Flåder til Kimberley
+18th and 19th century|XVIIIe et XIXe siècles|siglos XVIII y XIX|18. og 19. århundrede
+1787–88 The First Fleet|1787–88 La Première Flotte|1787–88 La Primera Flota|1787–88 Den Første Flåde
+Arthur Phillip with convicts and marines|Arthur Phillip avec des forçats et des fusiliers marins|Arthur Phillip con convictos e infantes de marina|Arthur Phillip med straffefanger og marinesoldater
+1790–1868 Transportation of convicts|1790–1868 Déportation des forçats|1790–1868 Deportación de convictos|1790–1868 Deportation af straffefanger
+Convict ships to Sydney|Navires de forçats vers Sydney|Barcos de convictos a Sídney|Fangeskibe til Sydney
+Convict ships to Hobart|Navires de forçats vers Hobart|Barcos de convictos a Hobart|Fangeskibe til Hobart
+Convict ships to Fremantle|Navires de forçats vers Fremantle|Barcos de convictos a Fremantle|Fangeskibe til Fremantle
+1813–36 Into the south-east|1813–36 Vers le sud-est|1813–36 Hacia el sureste|1813–36 Ind i sydøsten
+Over the Blue Mountains|Par les montagnes Bleues|Por las montañas Azules|Over Blue Mountains
+Evans and the road to Bathurst|Evans et la route de Bathurst|Evans y el camino a Bathurst|Evans og vejen til Bathurst
+Hume and Hovell to Port Phillip|Hume et Hovell vers Port Phillip|Hume y Hovell a Port Phillip|Hume og Hovell til Port Phillip
+Charles Sturt down the Murray|Charles Sturt descend la Murray|Charles Sturt baja el Murray|Charles Sturt ned ad Murray
+Thomas Mitchell to Portland|Thomas Mitchell vers Portland|Thomas Mitchell a Portland|Thomas Mitchell til Portland
+1830 The Black Line|1830 La Ligne noire|1830 La Línea Negra|1830 Den Sorte Linje
+Northern part of the line|Partie nord de la ligne|Parte norte de la línea|Linjens nordlige del
+Eastern part of the line|Partie est de la ligne|Parte este de la línea|Linjens østlige del
+Western part of the line|Partie ouest de la ligne|Parte oeste de la línea|Linjens vestlige del
+1840–62 Across the continent|1840–62 À travers le continent|1840–62 Por el continente|1840–62 Tværs over kontinentet
+Edward Eyre and Wylie to Albany|Edward Eyre et Wylie vers Albany|Edward Eyre y Wylie a Albany|Edward Eyre og Wylie til Albany
+Ludwig Leichhardt to Port Essington|Ludwig Leichhardt vers Port Essington|Ludwig Leichhardt a Port Essington|Ludwig Leichhardt til Port Essington
+Charles Sturt into the stony desert|Charles Sturt dans le désert de pierres|Charles Sturt al desierto pedregoso|Charles Sturt ind i stenørkenen
+John McDouall Stuart to the north coast|John McDouall Stuart vers la côte nord|John McDouall Stuart a la costa norte|John McDouall Stuart til nordkysten
+1851–93 Gold rushes|1851–93 Ruées vers l’or|1851–93 Fiebres del oro|1851–93 Guldfeber
+From Melbourne to Ballarat and Bendigo|De Melbourne à Ballarat et Bendigo|De Melbourne a Ballarat y Bendigo|Fra Melbourne til Ballarat og Bendigo
+From Sydney to Ophir|De Sydney à Ophir|De Sídney a Ophir|Fra Sydney til Ophir
+Chinese miners from Robe|Mineurs chinois depuis Robe|Mineros chinos desde Robe|Kinesiske minearbejdere fra Robe
+From Cooktown to the Palmer River|De Cooktown à la Palmer River|De Cooktown al río Palmer|Fra Cooktown til Palmer River
+From Perth to Coolgardie and Kalgoorlie|De Perth à Coolgardie et Kalgoorlie|De Perth a Coolgardie y Kalgoorlie|Fra Perth til Coolgardie og Kalgoorlie
+1863–1904 Pacific Islanders for Queensland|1863–1904 Insulaires du Pacifique pour le Queensland|1863–1904 Isleños del Pacífico para Queensland|1863–1904 Stillehavsøboere til Queensland
+From the New Hebrides to Brisbane|Des Nouvelles-Hébrides à Brisbane|De las Nuevas Hébridas a Brisbane|Fra Ny Hebriderne til Brisbane
+From the Solomon Islands to Mackay|Des îles Salomon à Mackay|De las islas Salomón a Mackay|Fra Salomonøerne til Mackay
+1870–77 Telegraph lines|1870–77 Lignes télégraphiques|1870–77 Líneas telegráficas|1870–77 Telegraflinjer
+Overland Telegraph|Télégraphe transcontinental|Telégrafo transcontinental|Telegrafen over land
+Sea cable to Java|Câble sous-marin vers Java|Cable submarino a Java|Søkabel til Java
+Line to Western Australia|Ligne vers l’Australie-Occidentale|Línea a Australia Occidental|Linje til Vestaustralien
+1878–1929 Railways through the desert|1878–1929 Chemins de fer à travers le désert|1878–1929 Ferrocarriles por el desierto|1878–1929 Jernbaner gennem ørkenen
+Trans-Australian Railway|Chemin de fer transaustralien|Ferrocarril transaustraliano|Den transaustralske jernbane
+The Ghan to Alice Springs|Le Ghan vers Alice Springs|El Ghan a Alice Springs|The Ghan til Alice Springs
+1883–1931 Great stock routes|1883–1931 Grandes pistes à bétail|1883–1931 Grandes rutas ganaderas|1883–1931 Store kvægruter
+The Duracks drive cattle to the Kimberley|Les Durack mènent du bétail au Kimberley|Los Durack llevan ganado a Kimberley|Durackfamilien driver kvæg til Kimberley
+Canning Stock Route|Canning Stock Route|Ruta ganadera de Canning|Canning Stock Route
+1914–15 The Anzacs go to war|1914–15 Les Anzacs partent en guerre|1914–15 Los Anzac van a la guerra|1914–15 Anzacsoldaterne drager i krig
+Convoy from Albany to Egypt|Convoi d’Albany en Égypte|Convoy de Albany a Egipto|Konvoj fra Albany til Egypten
+To Gallipoli|Vers Gallipoli|A Galípoli|Til Gallipoli
+1914 To German New Guinea|1914 Vers la Nouvelle-Guinée allemande|1914 A la Nueva Guinea Alemana|1914 Til Tysk Ny Guinea
+Australians to New Guinea|Australiens vers la Nouvelle-Guinée|Australianos a Nueva Guinea|Australiere til Ny Guinea
+1919–47 By air to Australia|1919–47 En avion vers l’Australie|1919–47 Por aire a Australia|1919–47 Ad luftvejen til Australien
+Ross and Keith Smith from London to Darwin|Ross et Keith Smith de Londres à Darwin|Ross y Keith Smith de Londres a Darwin|Ross og Keith Smith fra London til Darwin
+Southern Cross across the Pacific|Southern Cross par-dessus le Pacifique|Southern Cross por el Pacífico|Southern Cross over Stillehavet
+First Qantas mail route|Première ligne postale de Qantas|Primera ruta postal de Qantas|Qantas’ første postrute
+1941–42 War reaches Australia|1941–42 La guerre atteint l’Australie|1941–42 La guerra llega a Australia|1941–42 Krigen når Australien
+Air raid on Darwin|Raid aérien sur Darwin|Ataque aéreo a Darwin|Luftangreb på Darwin
+Air raid on Broome|Raid aérien sur Broome|Ataque aéreo a Broome|Luftangreb på Broome
+Midget submarines in Sydney Harbour|Sous-marins de poche dans le port de Sydney|Submarinos enanos en el puerto de Sídney|Miniubåde i Sydneys havn
+The Australians retake Kokoda|Les Australiens reprennent Kokoda|Los australianos recuperan Kokoda|Australierne generobrer Kokoda
+1942 Coral Sea and Kokoda|1942 Mer de Corail et Kokoda|1942 Mar del Coral y Kokoda|1942 Koralhavet og Kokoda
+1942–45 Buna and Borneo|1942–45 Buna et Bornéo|1942–45 Buna y Borneo|1942–45 Buna og Borneo
+1947–76 New Australians|1947–76 Nouveaux Australiens|1947–76 Nuevos australianos|1947–76 Nye australiere
+Displaced people from Bremerhaven|Personnes déplacées de Bremerhaven|Desplazados de Bremerhaven|Fordrevne fra Bremerhaven
+Italians and Greeks to Melbourne|Italiens et Grecs vers Melbourne|Italianos y griegos a Melbourne|Italienere og grækere til Melbourne
+British “Ten Pound Poms”|« Ten Pound Poms » britanniques|«Ten Pound Poms» británicos|Britiske „Ten Pound Poms“
+First refugees from Vietnam to Darwin|Premiers réfugiés du Vietnam à Darwin|Primeros refugiados de Vietnam a Darwin|Første flygtninge fra Vietnam til Darwin
+1965–71 Vietnam War|1965–71 Guerre du Vietnam|1965–71 Guerra de Vietnam|1965–71 Vietnamkrigen
+HMAS Sydney to Vung Tau|HMAS Sydney vers Vung Tau|HMAS Sydney a Vung Tau|HMAS Sydney til Vung Tau
+1965 Freedom Ride|1965 Freedom Ride|1965 Viaje de la Libertad|1965 Freedom Ride
+Charles Perkins and students against segregation|Charles Perkins et des étudiants contre la ségrégation|Charles Perkins y estudiantes contra la segregación|Charles Perkins og studerende mod raceadskillelse
+Air raid|Raid aérien|Ataque aéreo|Luftangreb
+Convict ships|Navires de bagnards|Barcos de convictos|Fangeskibe
+Convoy|Convoi|Convoy|Konvoj
+Displaced|Personnes déplacées|Desplazados|Fordrevne
+Eastern|Tronçon est|Tramo este|Østlig del
+First Qantas|Première ligne Qantas|Primera línea Qantas|Første Qantaslinje
+New Hebrides – Brisbane|Nouvelles-Hébrides – Brisbane|Nuevas Hébridas – Brisbane|Ny Hebriderne – Brisbane
+Solomon Islands – Mackay|Îles Salomon – Mackay|Islas Salomón – Mackay|Salomonøerne – Mackay
+Midget|Sous-marins de poche|Minisubmarinos|Miniubåde
+Northern|Partie nord|Parte norte|Nordlig del
+Over Blue Mountains|Par les Blue Mountains|Por las Blue Mountains|Over Blue Mountains
+Southern|Route du sud|Ruta sur|Sydlig rute
+Western|Tronçon ouest|Tramo oeste|Vestlig del

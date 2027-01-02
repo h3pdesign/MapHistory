@@ -1,0 +1,77 @@
+# French, Spanish and Danish for public/campaigns/hanse.json: English|French|Spanish|Danish.
+Count's Feud 1534–36|Guerre du comte 1534–36|Guerra del Conde 1534–36|Grevens Fejde 1534–36
+Count Christopher|Comte Christophe|Conde Cristóbal|Grev Christoffer
+Christian III|Christian III|Cristián III|Christian III
+Main trade routes|Principales routes commerciales|Principales rutas comerciales|Hovedhandelsruter
+Salt, fish, grain and other goods|Sel, poisson, grain et autres marchandises|Sal, pescado, grano y otras mercancías|Salt, fisk, korn og andre varer
+Fleets and armies of the Hanse|Flottes et armées de la Hanse|Flotas y ejércitos de la Hansa|Hansens flåder og hære
+Denmark and other opponents|Danemark et autres adversaires|Dinamarca y otros adversarios|Danmark og andre modstandere
+Pirates|Pirates|Piratas|Pirater
+Trade routes and wars|Routes commerciales et guerres|Rutas comerciales y guerras|Handelsruter og krige
+1200–1500 Salt and herring|1200–1500 Sel et harengs|1200–1500 Sal y arenques|1200–1500 Salt og sild
+Old Salt Road|Vieille route du sel|Antigua ruta de la sal|Den gamle saltvej
+Stecknitz Canal|Canal de la Stecknitz|Canal de Stecknitz|Stecknitzkanalen
+Salt to Scania, herring to Lübeck|Sel vers la Scanie, harengs vers Lübeck|Sal a Escania, arenques a Lübeck|Salt til Skåne, sild til Lübeck
+Danzig to the herring fair|De Dantzig à la foire aux harengs|De Dánzig a la feria del arenque|Danzig til sildemarkedet
+1201–1500 Up the Daugava|1201–1500 En remontant la Daugava|1201–1500 Daugava arriba|1201–1500 Op ad Daugava
+Visby to Riga|De Visby à Riga|De Visby a Riga|Visby til Riga
+Riga to Polotsk and Smolensk|De Riga à Polotsk et Smolensk|De Riga a Pólotsk y Smolensk|Riga til Polotsk og Smolensk
+1250–1494 Bruges to Novgorod|1250–1494 De Bruges à Novgorod|1250–1494 De Brujas a Nóvgorod|1250–1494 Brugge til Novgorod
+Lübeck to Novgorod by Visby and Reval|De Lübeck à Novgorod par Visby et Reval|De Lübeck a Nóvgorod por Visby y Reval|Lübeck til Novgorod over Visby og Reval
+Neva and Volkhov to Novgorod|Neva et Volkhov vers Novgorod|Neva y Vóljov a Nóvgorod|Neva og Volkhov til Novgorod
+Hamburg to Lübeck by land|De Hambourg à Lübeck par terre|De Hamburgo a Lübeck por tierra|Hamborg til Lübeck over land
+Hamburg to Bruges|De Hambourg à Bruges|De Hamburgo a Brujas|Hamborg til Brugge
+Bruges to London|De Bruges à Londres|De Brujas a Londres|Brugge til London
+Cologne to Lübeck by Dortmund|De Cologne à Lübeck par Dortmund|De Colonia a Lübeck por Dortmund|Köln til Lübeck over Dortmund
+Reval to Novgorod by land|De Reval à Novgorod par terre|De Reval a Nóvgorod por tierra|Reval til Novgorod over land
+1277–1669 Stockfish from Bergen|1277–1669 Stockfisch de Bergen|1277–1669 Bacalao seco de Bergen|1277–1669 Tørfisk fra Bergen
+Grain to Bergen, stockfish to Lübeck|Grain vers Bergen, stockfisch vers Lübeck|Grano a Bergen, bacalao seco a Lübeck|Korn til Bergen, tørfisk til Lübeck
+Stockfish from Lofoten to Bergen|Stockfisch des Lofoten à Bergen|Bacalao seco de Lofoten a Bergen|Tørfisk fra Lofoten til Bergen
+Stockfish to Boston|Stockfisch vers Boston|Bacalao seco a Boston|Tørfisk til Boston
+1358–1669 Grain and timber from Danzig|1358–1669 Grain et bois de Dantzig|1358–1669 Grano y madera de Dánzig|1358–1669 Korn og tømmer fra Danzig
+Danzig to Flanders and Holland|De Dantzig à la Flandre et la Hollande|De Dánzig a Flandes y Holanda|Danzig til Flandern og Holland
+Vistula from Kraków to Danzig|La Vistule de Cracovie à Dantzig|El Vístula de Cracovia a Dánzig|Wisła fra Kraków til Danzig
+Danzig to Kaunas|De Dantzig à Kaunas|De Dánzig a Kaunas|Danzig til Kaunas
+1361–62 War over Gotland|1361–62 Guerre pour Gotland|1361–62 Guerra por Gotland|1361–62 Krig om Gotland
+Valdemar IV to Visby|Valdemar IV vers Visby|Valdemar IV a Visby|Valdemar Atterdag til Visby
+1367–70 War of the Cologne League|1367–70 Guerre de la Ligue de Cologne|1367–70 Guerra de la Liga de Colonia|1367–70 Kölnerforbundets krig
+Ships of the Dutch and Prussian towns|Navires des villes néerlandaises et prussiennes|Barcos de las ciudades neerlandesas y prusianas|Skibe fra de nederlandske og preussiske byer
+Valdemar IV leaves Denmark|Valdemar IV quitte le Danemark|Valdemar IV deja Dinamarca|Valdemar Atterdag forlader Danmark
+1370–1580 The Bay fleet|1370–1580 La flotte de la Baie|1370–1580 La flota de la Bahía|1370–1580 Bajflåden
+Sea salt from Bourgneuf to the Baltic|Sel marin de Bourgneuf vers la Baltique|Sal marina de Bourgneuf al Báltico|Havsalt fra Bourgneuf til Østersøen
+Wine and salt from La Rochelle|Vin et sel de La Rochelle|Vino y sal de La Rochelle|Vin og salt fra La Rochelle
+1392–1401 Victual Brothers|1392–1401 Frères des victuailles|1392–1401 Hermanos de las Vituallas|1392–1401 Vitaliebrødrene
+Food for besieged Stockholm|Vivres pour Stockholm assiégée|Víveres para la Estocolmo sitiada|Mad til det belejrede Stockholm
+Raid on Bergen|Raid sur Bergen|Incursión en Bergen|Angreb på Bergen
+The Teutonic Order takes Gotland|L’ordre Teutonique prend Gotland|La Orden Teutónica toma Gotland|Den Tyske Orden tager Gotland
+Hamburg fleet to Heligoland|Flotte de Hambourg vers Heligoland|Flota de Hamburgo a Heligoland|Hamborgs flåde til Helgoland
+1407–26 Veckinchusen's company|1407–26 Compagnie des Veckinchusen|1407–26 Compañía de los Veckinchusen|1407–26 Veckinchusens handelsselskab
+Bruges to Venice|De Bruges à Venise|De Brujas a Venecia|Brugge til Venedig
+Bruges to Lübeck|De Bruges à Lübeck|De Brujas a Lübeck|Brugge til Lübeck
+1426–35 War with Eric of Pomerania|1426–35 Guerre contre Éric de Poméranie|1426–35 Guerra contra Erico de Pomerania|1426–35 Krig mod Erik af Pommern
+Hanseatic fleets to the Øresund|Flottes hanséatiques vers l’Øresund|Flotas hanseáticas al Øresund|Hanseatiske flåder til Øresund
+Raids on Bergen|Raids sur Bergen|Incursiones en Bergen|Angreb på Bergen
+1470–74 War with England|1470–74 Guerre contre l’Angleterre|1470–74 Guerra con Inglaterra|1470–74 Krig mod England
+The Peter of Danzig sails west|Le Peter de Dantzig part vers l’ouest|El Peter de Dánzig navega al oeste|Peter von Danzig sejler mod vest
+Paul Beneke takes a galley|Paul Beneke prend une galère|Paul Beneke toma una galera|Paul Beneke tager en galej
+Cologne to Lübeck|De Cologne à Lübeck|Colonia a Lübeck|Köln til Lübeck
+Grain and timber|Blé et bois|Grano y madera|Korn og tømmer
+Herring fair|Foire aux harengs|Feria del arenque|Sildemarkedet
+Food for Stockholm|Vivres pour Stockholm|Víveres para Estocolmo|Fødevarer til Stockholm
+Grain and stockfish|Blé et stockfisch|Grano y bacalao|Korn og tørfisk
+Hamburg fleet|Flotte de Hambourg|Flota de Hamburgo|Hamborgs flåde
+Hamburg to Lübeck|De Hambourg à Lübeck|Hamburgo a Lübeck|Hamborg til Lübeck
+Hanseatic fleets|Flottes hanséatiques|Flotas hanseáticas|Hanseflåder
+Lübeck to Novgorod|De Lübeck à Novgorod|Lübeck a Nóvgorod|Lübeck til Novgorod
+Up the Volkhov|En remontant le Volkhov|Vóljov arriba|Op ad Volkhov
+Reval to Novgorod|De Reval à Novgorod|Reval a Nóvgorod|Reval til Novgorod
+Riga to Smolensk|De Riga à Smolensk|Riga a Smolensk|Riga til Smolensk
+Salt and herring|Sel et harengs|Sal y arenques|Salt og sild
+The Bay fleet|La flotte de la Baie|La flota de la Bahía|Bayeflåden
+Dutch, Prussian ships|Navires néerlandais et prussiens|Barcos neerlandeses y prusianos|Hollandske og preussiske skibe
+Lofoten stockfish|Stockfisch des Lofoten|Bacalao de Lofoten|Lofotens tørfisk
+Peter of Danzig|Peter de Dantzig|Peter de Dánzig|Peter von Danzig
+Valdemar IV flees|Fuite de Valdemar IV|Huye Valdemar IV|Valdemar Atterdag flygter
+Valdemar IV|Valdemar IV|Valdemar IV|Valdemar Atterdag
+Down the Vistula|En descendant la Vistule|Vístula abajo|Ned ad Wisła
+Wine and salt|Vin et sel|Vino y sal|Vin og salt

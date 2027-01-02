@@ -1,0 +1,91 @@
+# French, Spanish and Danish for public/campaigns/sagas.json: English|French|Spanish|Danish.
+Völsungs and heroes of old|Völsungs et héros d’autrefois|Volsungos y héroes de antaño|Vølsunger og oldtidshelte
+Ragnar Lodbrok and his sons|Ragnar Lodbrok et ses fils|Ragnar Lodbrok y sus hijos|Regnar Lodbrog og hans sønner
+Kings and Jomsvikings|Rois et Jomsvikings|Reyes y jomsvikingos|Konger og jomsvikinger
+Icelanders|Islandais|Islandeses|Islændinge
+Orkney and Faroes|Orcades et Féroé|Orcadas y Feroe|Orkneyøerne og Færøerne
+Journeys in the sagas|Voyages dans les sagas|Viajes en las sagas|Rejser i sagaerne
+The Völsungs|Les Völsungs|Los volsungos|Vølsungerne
+Gunnar and Högni to Atli|Gunnar et Högni chez Atli|Gunnar y Högni a Atli|Gunnar og Høgne til Atle
+Sigurd rides to Worms|Sigurd chevauche vers Worms|Sigurd cabalga a Worms|Sigurd rider til Worms
+The Niflungs in the saga of Thidrek|Les Niflungar dans la saga de Théodoric|Los niflungos en la saga de Teodorico|Niflungerne i Didriks saga
+The sword Tyrfing|L’épée Tyrfing|La espada Tyrfing|Sværdet Tyrfing
+Hlöd leads the Huns to war|Hlöd mène les Huns à la guerre|Hlöd lleva a los hunos a la guerra|Hlød fører hunnerne i krig
+Hjalmar and Örvar-Odd to Samsø|Hjalmar et Örvar-Odd vers Samsø|Hjalmar y Örvar-Odd a Samsø|Hjalmar og Ørvarodd til Samsø
+Kings of Lejre and Uppsala|Rois de Lejre et d’Uppsala|Reyes de Lejre y Upsala|Konger af Lejre og Uppsala
+Hrolf Kraki rides to Uppsala|Hrolf Kraki chevauche vers Uppsala|Hrolf Kraki cabalga a Upsala|Rolf Krake rider til Uppsala
+Harald Wartooth to Brávellir|Harald Dent-de-guerre vers Brávellir|Harald Diente de Guerra a Brávellir|Harald Hildetand til Bråvalla
+Frithiof the Bold|Frithiof le Hardi|Frithiof el Audaz|Frithjof den Frøkne
+Frithiof fetches tribute|Frithiof va chercher le tribut|Frithiof recoge el tributo|Frithjof henter skatten
+Ragnar and his sons|Ragnar et ses fils|Ragnar y sus hijos|Regnar og hans sønner
+Ragnar’s sons on the way to Rome|Les fils de Ragnar en route vers Rome|Los hijos de Ragnar camino de Roma|Regnars sønner på vej til Rom
+Ragnar to Gautland|Ragnar vers le Gautland|Ragnar a Gautland|Regnar til Götaland
+Ragnar to Spangereid|Ragnar vers Spangereid|Ragnar a Spangereid|Regnar til Spangereid
+Ragnar’s last voyage|Dernier voyage de Ragnar|Último viaje de Ragnar|Regnars sidste rejse
+Ragnar’s sons avenge him|Les fils de Ragnar le vengent|Los hijos de Ragnar lo vengan|Regnars sønner hævner ham
+Olaf Tryggvason and Olaf the Saint|Olaf Tryggvason et saint Olaf|Olaf Tryggvason y Olaf el Santo|Olav Tryggvason og Olav den Hellige
+Thorir Hund to Bjarmaland|Thorir Hund vers le Bjarmaland|Thorir Hund a Bjarmaland|Tore Hund til Bjarmeland
+Estonians capture the boy Olaf|Des Estoniens capturent le jeune Olaf|Los estonios capturan al niño Olaf|Estere fanger drengen Olav
+Olaf is brought to Novgorod|Olaf est amené à Novgorod|Olaf es llevado a Nóvgorod|Olav bringes til Novgorod
+The Jomsvikings|Les Jomsvikings|Los jomsvikingos|Jomsvikingerne
+The Jomsvikings sail to Norway|Les Jomsvikings font voile vers la Norvège|Los jomsvikingos navegan a Noruega|Jomsvikingerne sejler til Norge
+Egil is wrecked in England|Egil fait naufrage en Angleterre|Egil naufraga en Inglaterra|Egil forliser i England
+Egil leaves Norway|Egil quitte la Norvège|Egil deja Noruega|Egil forlader Norge
+Egil rides to the king|Egil chevauche chez le roi|Egil cabalga hacia el rey|Egil rider til kongen
+Egil to Vermaland|Egil vers le Värmland|Egil a Värmland|Egil til Värmland
+Höskuld and Olaf the Peacock|Höskuld et Olaf le Paon|Höskuld y Olaf el Pavo|Høskuld og Olav På
+Höskuld buys Melkorka|Höskuld achète Melkorka|Höskuld compra a Melkorka|Høskuld køber Melkorka
+Olaf the Peacock to Ireland|Olaf le Paon vers l’Irlande|Olaf el Pavo a Irlanda|Olav På til Irland
+Gunnlaug Serpent-tongue|Gunnlaug Langue-de-serpent|Gunnlaug Lengua de Serpiente|Gunnlaug Ormstunge
+Gunnlaug to London|Gunnlaug vers Londres|Gunnlaug a Londres|Gunnlaug til London
+Gunnlaug to Dublin|Gunnlaug vers Dublin|Gunnlaug a Dublín|Gunnlaug til Dublin
+Gunnlaug to Orkney and Gautland|Gunnlaug vers les Orcades et le Gautland|Gunnlaug a las Orcadas y Gautland|Gunnlaug til Orkneyøerne og Götaland
+Gunnlaug to Uppsala|Gunnlaug vers Uppsala|Gunnlaug a Upsala|Gunnlaug til Uppsala
+Gudrid the Far-travelled|Gudrid la Grande Voyageuse|Gudrid la Viajera|Gudrid den Vidtberejste
+Gudrid from Vinland to Iceland|Gudrid du Vinland à l’Islande|Gudrid de Vinland a Islandia|Gudrid fra Vinland til Island
+Gudrid’s pilgrimage to Rome|Pèlerinage de Gudrid à Rome|Peregrinación de Gudrid a Roma|Gudrids pilgrimsrejse til Rom
+Gudrid sets out for the south|Gudrid part vers le sud|Gudrid parte al sur|Gudrid drager mod syd
+After the burning of Njál|Après l’incendie de Njáll|Tras la quema de Njál|Efter Njals brand
+Flosi’s pilgrimage to Rome|Pèlerinage de Flosi à Rome|Peregrinación de Flosi a Roma|Floses pilgrimsrejse til Rom
+Flosi to Orkney and Wales|Flosi vers les Orcades et le pays de Galles|Flosi a las Orcadas y Gales|Flose til Orkneyøerne og Wales
+Kári hunts the burners|Kári traque les incendiaires|Kári persigue a los incendiarios|Kåre jager mordbrænderne
+Grettir is avenged|Grettir est vengé|Grettir es vengado|Grette hævnes
+Thorsteinn follows the killer to Constantinople|Thorsteinn suit le meurtrier à Constantinople|Thorsteinn sigue al asesino a Constantinopla|Torsten følger drabsmanden til Konstantinopel
+Thorsteinn leaves Norway|Thorsteinn quitte la Norvège|Thorsteinn deja Noruega|Torsten forlader Norge
+Saga of the Faroes|Saga des Féroïens|Saga de las Feroe|Færingesaga
+Sigmund and Thorir sold to Norway|Sigmund et Thorir vendus en Norvège|Sigmund y Thorir vendidos a Noruega|Sigmund og Tore sælges til Norge
+Sigmund brings the new faith|Sigmund apporte la foi nouvelle|Sigmund trae la nueva fe|Sigmund bringer den nye tro
+Sigmund swims to Suðuroy|Sigmund nage jusqu’à Suðuroy|Sigmund nada hasta Suðuroy|Sigmund svømmer til Suderø
+Earl Rögnvald’s crusade|La croisade du jarl Rögnvald|La cruzada del jarl Rögnvald|Ragnvald Jarls korstog
+Earl Rögnvald to the Holy Land|Le jarl Rögnvald vers la Terre sainte|El jarl Rögnvald a Tierra Santa|Ragnvald Jarl til Det Hellige Land
+Rögnvald to Constantinople|Rögnvald vers Constantinople|Rögnvald a Constantinopla|Ragnvald til Konstantinopel
+Rögnvald rides home by Rome|Rögnvald rentre à cheval par Rome|Rögnvald cabalga a casa por Roma|Ragnvald rider hjem over Rom
+Svein’s last voyage|Dernier voyage de Svein|Último viaje de Svein|Sveins sidste rejse
+Rögnvald’s crusade|Croisade de Rögnvald|Cruzada de Rögnvald|Ragnvalds korstog
+Egil to England|Egil en Angleterre|Egil a Inglaterra|Egil til England
+Egil to London|Egil vers Londres|Egil a Londres|Egil til London
+Olaf is captured|Capture d’Olaf|Olaf es capturado|Olav tages til fange
+Flosi to Wales|Flosi au pays de Galles|Flosi a Gales|Flose til Wales
+Flosi to Rome|Flosi vers Rome|Flosi a Roma|Flose til Rom
+Gudrid from Vinland|Gudrid revient du Vinland|Gudrid desde Vinland|Gudrid fra Vinland
+Gudrid goes south|Gudrid va vers le sud|Gudrid al sur|Gudrid drager mod syd
+Gudrid to Rome|Gudrid vers Rome|Gudrid a Roma|Gudrid til Rom
+Gunnar and Högni|Gunnar et Högni|Gunnar y Högni|Gunnar og Høgne
+Gunnlaug to Gautland|Gunnlaug vers le Gautland|Gunnlaug a Gautland|Gunnlaug til Götaland
+Harald Wartooth|Harald Dent-de-guerre|Harald Diente de Guerra|Harald Hildetand
+Hjalmar to Samsø|Hjalmar vers Samsø|Hjalmar a Samsø|Hjalmar til Samsø
+Hlöd’s Huns|Les Huns de Hlöd|Hunos de Hlöd|Hløds hunner
+Hrolf to Uppsala|Hrolf vers Uppsala|Hrolf a Upsala|Rolf til Uppsala
+Kári’s revenge|Vengeance de Kári|Venganza de Kári|Kåres hævn
+Olaf to Novgorod|Olaf vers Novgorod|Olaf a Nóvgorod|Olav til Novgorod
+Olaf the Peacock|Olaf le Paon|Olaf el Pavo|Olav På
+Ragnar’s sons|Fils de Ragnar|Hijos de Ragnar|Regnars sønner
+Rögnvald rides home|Rögnvald rentre|Rögnvald vuelve|Ragnvald rider hjem
+Sold to Norway|Vendus en Norvège|Vendidos a Noruega|Solgt til Norge
+Sigmund’s mission|Mission de Sigmund|Misión de Sigmund|Sigmunds mission
+Sigmund swims|Sigmund nage|Sigmund nada|Sigmund svømmer
+Sigurd to Worms|Sigurd vers Worms|Sigurd a Worms|Sigurd til Worms
+Jomsvikings|Jomsvikings|Jomsvikingos|Jomsvikingerne
+Niflungs to Soest|Niflungar vers Soest|Niflungos a Soest|Niflungerne til Soest
+Thorir Hund|Thorir Hund|Thorir Hund|Tore Hund
+Thorsteinn to Constantinople|Thorsteinn à Constantinople|Thorsteinn a Constantinopla|Torsten til Konstantinopel

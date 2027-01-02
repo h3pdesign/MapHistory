@@ -1,0 +1,136 @@
+# French, Spanish and Danish for public/campaigns/expansion.json: English|French|Spanish|Danish.
+1415–1578 Portugal in Morocco|1415–1578 Le Portugal au Maroc|1415–1578 Portugal en Marruecos|1415–1578 Portugal i Marokko
+The fleet to Ceuta|La flotte vers Ceuta|La flota a Ceuta|Flåden til Ceuta
+Afonso V to Arzila and Tangier|Alphonse V vers Arzila et Tanger|Alfonso V a Arcila y Tánger|Afonso V til Arzila og Tanger
+Sebastian lands at Arzila|Sébastien débarque à Arzila|Sebastián desembarca en Arcila|Sebastian går i land ved Arzila
+March to Alcácer Quibir|Marche vers Alcácer-Quibir|Marcha a Alcazarquivir|March til Alcácer Quibir
+Abd al-Malik from Marrakesh|Abd al-Malik depuis Marrakech|Abd al-Malik desde Marrakech|Abd al-Malik fra Marrakesh
+1505–46 Portugal in the Indian Ocean|1505–46 Le Portugal dans l’océan Indien|1505–46 Portugal en el océano Índico|1505–46 Portugal i Det Indiske Ocean
+Almeida to Diu|Almeida vers Diu|Almeida a Diu|Almeida til Diu
+The Mamluk fleet of Amir Husain|La flotte mamelouke de l’émir Husain|La flota mameluca del emir Husáin|Emir Husains mamlukiske flåde
+Albuquerque to Hormuz|Albuquerque vers Ormuz|Albuquerque a Ormuz|Albuquerque til Hormuz
+Albuquerque to Malacca|Albuquerque vers Malacca|Albuquerque a Malaca|Albuquerque til Malacca
+Abreu to the Spice Islands|Abreu vers les îles aux Épices|Abreu a las islas de las Especias|Abreu til Krydderiøerne
+Albuquerque to Aden and the Red Sea|Albuquerque vers Aden et la mer Rouge|Albuquerque a Adén y el mar Rojo|Albuquerque til Aden og Det Røde Hav
+An Ottoman fleet to Diu|Une flotte ottomane vers Diu|Una flota otomana a Diu|En osmannisk flåde til Diu
+Castro relieves Diu|Castro secourt Diu|Castro socorre Diu|Castro undsætter Diu
+1519–46 Mexico and Central America|1519–46 Mexique et Amérique centrale|1519–46 México y Centroamérica|1519–46 Mexico og Mellemamerika
+Alvarado to Guatemala|Alvarado vers le Guatemala|Alvarado a Guatemala|Alvarado til Guatemala
+Tlaxcalan and Nahua allies|Alliés tlaxcaltèques et nahuas|Aliados tlaxcaltecas y nahuas|Tlaxcalanske og nahua-allierede
+Nuño de Guzmán to Nueva Galicia|Nuño de Guzmán vers la Nouvelle-Galice|Nuño de Guzmán a Nueva Galicia|Nuño de Guzmán til Nueva Galicia
+The Montejos in Yucatán|Les Montejo au Yucatán|Los Montejo en Yucatán|Montejoerne i Yucatán
+1524–72 The Andes and Chile|1524–72 Les Andes et le Chili|1524–72 Los Andes y Chile|1524–72 Andes og Chile
+Almagro to Chile|Almagro vers le Chili|Almagro a Chile|Almagro til Chile
+Almagro’s return through the desert|Retour d’Almagro par le désert|Regreso de Almagro por el desierto|Almagros hjemvej gennem ørkenen
+Valdivia to Chile|Valdivia vers le Chili|Valdivia a Chile|Valdivia til Chile
+Lautaro’s attacks|Attaques de Lautaro|Ataques de Lautaro|Lautaros angreb
+Toledo’s troops to Vilcabamba|Troupes de Toledo vers Vilcabamba|Tropas de Toledo a Vilcabamba|Toledos tropper til Vilcabamba
+1530–1616 Brazil|1530–1616 Brésil|1530–1616 Brasil|1530–1616 Brasilien
+Tomé de Sousa to Salvador|Tomé de Sousa vers Salvador|Tomé de Sousa a Salvador|Tomé de Sousa til Salvador
+Villegagnon to Guanabara|Villegagnon vers Guanabara|Villegagnon a Guanabara|Villegagnon til Guanabara
+Mem de Sá to Rio de Janeiro|Mem de Sá vers Rio de Janeiro|Mem de Sá a Río de Janeiro|Mem de Sá til Rio de Janeiro
+Campaign against São Luís|Campagne contre São Luís|Campaña contra São Luís|Felttog mod São Luís
+Castelo Branco founds Belém|Castelo Branco fonde Belém|Castelo Branco funda Belém|Castelo Branco grundlægger Belém
+1565–1606 The Philippines|1565–1606 Les Philippines|1565–1606 Las Filipinas|1565–1606 Filippinerne
+Legazpi and Salcedo to Manila|Legazpi et Salcedo vers Manille|Legazpi y Salcedo a Manila|Legazpi og Salcedo til Manila
+Salcedo through northern Luzon|Salcedo dans le nord de Luçon|Salcedo por el norte de Luzón|Salcedo gennem det nordlige Luzon
+Acuña to Ternate|Acuña vers Ternate|Acuña a Ternate|Acuña til Ternate
+English ships from Surat|Navires anglais de Surate|Barcos ingleses de Surat|Engelske skibe fra Surat
+Imam Quli Khan from Shiraz|Imam Quli Khan depuis Chiraz|Imam Quli Kan desde Shiraz|Imam Quli Khan fra Shiraz
+Pizarro’s men|Hommes de Pizarro|Hombres de Pizarro|Pizarros mænd
+Almagro’s men|Hommes d’Almagro|Hombres de Almagro|Almagros mænd
+Conquests and wars overseas|Conquêtes et guerres outre-mer|Conquistas y guerras en ultramar|Erobringer og krige oversøisk
+1502–19 The Caribbean|1502–19 Les Caraïbes|1502–19 El Caribe|1502–19 Caribien
+Ponce de León to Puerto Rico|Ponce de León vers Porto Rico|Ponce de León a Puerto Rico|Ponce de León til Puerto Rico
+Esquivel to Jamaica|Esquivel vers la Jamaïque|Esquivel a Jamaica|Esquivel til Jamaica
+Velázquez to Cuba|Velázquez vers Cuba|Velázquez a Cuba|Velázquez til Cuba
+Conquest of Cuba|Conquête de Cuba|Conquista de Cuba|Erobring af Cuba
+Ojeda and Nicuesa to the mainland|Ojeda et Nicuesa vers le continent|Ojeda y Nicuesa al continente|Ojeda og Nicuesa til fastlandet
+Pedrarias to the Pacific|Pedrarias vers le Pacifique|Pedrarias al Pacífico|Pedrarias til Stillehavet
+1537–38 Pizarro against Almagro|1537–38 Pizarro contre Almagro|1537–38 Pizarro contra Almagro|1537–38 Pizarro mod Almagro
+Alvarado to Abancay|Alvarado vers Abancay|Alvarado a Abancay|Alvarado til Abancay
+Almagro to Abancay|Almagro vers Abancay|Almagro a Abancay|Almagro til Abancay
+Almagro to Chincha and Mala|Almagro vers Chincha et Mala|Almagro a Chincha y Mala|Almagro til Chincha og Mala
+Pizarro to Mala|Pizarro vers Mala|Pizarro a Mala|Pizarro til Mala
+Almagro’s retreat to Cusco|Retraite d’Almagro vers Cuzco|Retirada de Almagro a Cuzco|Almagros tilbagetog til Cusco
+Hernando Pizarro to Las Salinas|Hernando Pizarro vers Las Salinas|Hernando Pizarro a Las Salinas|Hernando Pizarro til Las Salinas
+1541–42 The younger Almagro|1541–42 Almagro le Jeune|1541–42 Almagro el Mozo|1541–42 Almagro den Yngre
+Vaca de Castro to Chupas|Vaca de Castro vers Chupas|Vaca de Castro a Chupas|Vaca de Castro til Chupas
+The younger Almagro to Cusco|Almagro le Jeune vers Cuzco|Almagro el Mozo a Cuzco|Almagro den Yngre til Cusco
+The younger Almagro to Chupas|Almagro le Jeune vers Chupas|Almagro el Mozo a Chupas|Almagro den Yngre til Chupas
+1599–1623 The Dutch in the Spice Islands|1599–1623 Les Néerlandais aux îles aux Épices|1599–1623 Los neerlandeses en las islas de las Especias|1599–1623 Hollænderne på Krydderiøerne
+Van Neck’s fleet to the Moluccas|Flotte de Van Neck vers les Moluques|Flota de Van Neck a las Molucas|Van Necks flåde til Molukkerne
+Van der Haghen to Ambon|Van der Haghen vers Ambon|Van der Haghen a Ambon|Van der Haghen til Ambon
+Bastiaensz to Tidore|Bastiaensz vers Tidore|Bastiaensz a Tidore|Bastiaensz til Tidore
+Coen returns to Jayakarta|Coen revient à Jayakarta|Coen vuelve a Jayakarta|Coen vender tilbage til Jayakarta
+Coen conquers the Banda Islands|Coen conquiert les îles Banda|Coen conquista las islas Banda|Coen erobrer Bandaøerne
+Reyersen to Macau and the Pescadores|Reyersen vers Macao et les Pescadores|Reyersen a Macao y las Pescadores|Reyersen til Macao og Pescadorerne
+1624–54 The Dutch war in the Atlantic|1624–54 La guerre néerlandaise dans l’Atlantique|1624–54 La guerra neerlandesa en el Atlántico|1624–54 Hollændernes krig i Atlanten
+Willekens and Hein to Salvador|Willekens et Hein vers Salvador|Willekens y Hein a Salvador|Willekens og Hein til Salvador
+Fadrique de Toledo to Salvador|Fadrique de Toledo vers Salvador|Fadrique de Toledo a Salvador|Fadrique de Toledo til Salvador
+Piet Hein to Matanzas|Piet Hein vers Matanzas|Piet Hein a Matanzas|Piet Hein til Matanzas
+Loncq to Olinda|Loncq vers Olinda|Loncq a Olinda|Loncq til Olinda
+Van Walbeeck to Curaçao|Van Walbeeck vers Curaçao|Van Walbeeck a Curazao|Van Walbeeck til Curaçao
+From Recife to Elmina|De Recife à Elmina|De Recife a Elmina|Fra Recife til Elmina
+Jol to Luanda and São Tomé|Jol vers Luanda et São Tomé|Jol a Luanda y Santo Tomé|Jol til Luanda og São Tomé
+Salvador de Sá to Luanda|Salvador de Sá vers Luanda|Salvador de Sá a Luanda|Salvador de Sá til Luanda
+Rising in Pernambuco|Soulèvement au Pernambouc|Levantamiento en Pernambuco|Oprør i Pernambuco
+The Brazil Company blockades Recife|La Compagnie du Brésil bloque Recife|La Compañía de Brasil bloquea Recife|Brasilienskompagniet blokerer Recife
+1622–98 Persia and Oman against Portugal|1622–98 La Perse et Oman contre le Portugal|1622–98 Persia y Omán contra Portugal|1622–98 Persien og Oman mod Portugal
+Sultan bin Saif to Muscat|Sultan bin Saïf vers Mascate|Sultan bin Saif a Mascate|Sultan bin Saif til Muscat
+Omani fleet to Mombasa|Flotte omanaise vers Mombasa|Flota omaní a Mombasa|Omansk flåde til Mombasa
+1638–63 Ceylon and Malabar|1638–63 Ceylan et Malabar|1638–63 Ceilán y Malabar|1638–63 Ceylon og Malabar
+Westerwold to Batticaloa|Westerwold vers Batticaloa|Westerwold a Batticaloa|Westerwold til Batticaloa
+Coster to Galle|Coster vers Galle|Coster a Galle|Coster til Galle
+Hulft to Colombo|Hulft vers Colombo|Hulft a Colombo|Hulft til Colombo
+Van Goens to Mannar and Jaffna|Van Goens vers Mannar et Jaffna|Van Goens a Mannar y Jaffna|Van Goens til Mannar og Jaffna
+Van Goens to Cochin|Van Goens vers Cochin|Van Goens a Cochín|Van Goens til Cochin
+1661–69 Taiwan and Makassar|1661–69 Taïwan et Makassar|1661–69 Taiwán y Macasar|1661–69 Taiwan og Makassar
+Koxinga to Taiwan|Koxinga vers Taïwan|Koxinga a Taiwán|Koxinga til Taiwan
+Speelman to Makassar|Speelman vers Makassar|Speelman a Macasar|Speelman til Makassar
+Arung Palakka and the Bugis|Arung Palakka et les Bugis|Arung Palakka y los bugis|Arung Palakka og bugiserne
+1628–1730 The bandeiras|1628–1730 Les bandeiras|1628–1730 Las bandeiras|1628–1730 Bandeiras
+Raposo Tavares to Guairá|Raposo Tavares vers le Guairá|Raposo Tavares a Guairá|Raposo Tavares til Guairá
+The Guaraní flee down the Paraná|Les Guaranis fuient en descendant le Paraná|Los guaraníes huyen Paraná abajo|Guaraní flygter ned ad Paraná
+Raposo Tavares to the Amazon|Raposo Tavares vers l’Amazone|Raposo Tavares al Amazonas|Raposo Tavares til Amazonas
+Fernão Dias in search of emeralds|Fernão Dias à la recherche d’émeraudes|Fernão Dias en busca de esmeraldas|Fernão Dias på jagt efter smaragder
+Jorge Velho against Palmares|Jorge Velho contre Palmares|Jorge Velho contra Palmares|Jorge Velho mod Palmares
+River convoys to the gold of Cuiabá|Convois fluviaux vers l’or de Cuiabá|Convoyes fluviales al oro de Cuiabá|Flodkonvojer til guldet i Cuiabá
+1598–1716 New Mexico and Texas|1598–1716 Nouveau-Mexique et Texas|1598–1716 Nuevo México y Texas|1598–1716 New Mexico og Texas
+Oñate to New Mexico|Oñate vers le Nouveau-Mexique|Oñate a Nuevo México|Oñate til New Mexico
+The Pueblo march on Santa Fe|Les Pueblos marchent sur Santa Fe|Los pueblo marchan sobre Santa Fe|Puebloerne marcherer mod Santa Fe
+Otermín retreats to El Paso|Otermín se replie sur El Paso|Otermín se retira a El Paso|Otermín trækker sig tilbage til El Paso
+Vargas returns|Vargas revient|Vargas regresa|Vargas vender tilbage
+Ramón to East Texas|Ramón vers l’est du Texas|Ramón al este de Texas|Ramón til det østlige Texas
+1624–74 New Netherland|1624–74 Nouvelle-Néerlande|1624–74 Nuevos Países Bajos|1624–74 Ny Nederland
+Stuyvesant to New Sweden|Stuyvesant vers la Nouvelle-Suède|Stuyvesant a Nueva Suecia|Stuyvesant til Ny Sverige
+Nicolls to New Amsterdam|Nicolls vers La Nouvelle-Amsterdam|Nicolls a Nueva Ámsterdam|Nicolls til Ny Amsterdam
+Evertsen and Binckes retake New York|Evertsen et Binckes reprennent New York|Evertsen y Binckes recuperan Nueva York|Evertsen og Binckes generobrer New York
+1739–42 War of Jenkins’ Ear|1739–42 Guerre de l’oreille de Jenkins|1739–42 Guerra del Asiento|1739–42 Krigen om Jenkins’ øre
+Vernon to Portobelo|Vernon vers Portobelo|Vernon a Portobelo|Vernon til Portobelo
+Vernon and Wentworth to Cartagena|Vernon et Wentworth vers Carthagène|Vernon y Wentworth a Cartagena|Vernon og Wentworth til Cartagena
+To Guantánamo Bay|Vers la baie de Guantánamo|A la bahía de Guantánamo|Til Guantánamobugten
+Montiano to Georgia|Montiano vers la Géorgie|Montiano a Georgia|Montiano til Georgia
+1652–1806 The Cape Colony|1652–1806 La colonie du Cap|1652–1806 La Colonia del Cabo|1652–1806 Kapkolonien
+Settlers move inland|Des colons gagnent l’intérieur|Los colonos avanzan al interior|Nybyggere drager ind i landet
+Cattle farmers move east|Des éleveurs gagnent l’est|Los ganaderos avanzan al este|Kvægbønder drager mod øst
+Van der Stel to Namaqualand|Van der Stel vers le Namaqualand|Van der Stel a Namaqualandia|Van der Stel til Namaqualand
+British landing at Simon’s Town|Débarquement britannique à Simon’s Town|Desembarco británico en Simon’s Town|Britisk landgang ved Simon’s Town
+Baird to Blaauwberg and Cape Town|Baird vers Blaauwberg et Le Cap|Baird a Blaauwberg y Ciudad del Cabo|Baird til Blaauwberg og Kapstaden
+Afonso V|Alphonse V|Alfonso V|Afonso V
+Portuguese campaign|Campagne portugaise|Campaña portuguesa|Portugisisk felttog
+Portuguese march|Marche portugaise|Marcha portuguesa|Portugisisk march
+Sebastian|Sébastien|Sebastián|Sebastian
+Mamluk fleet|Flotte mamelouke|Flota mameluca|Mamlukisk flåde
+Montejos|Les Montejo|Los Montejo|Montejoerne
+Fleet to Ceuta|Flotte vers Ceuta|Flota a Ceuta|Flåde til Ceuta
+Tlaxcalan allies|Alliés tlaxcaltèques|Aliados tlaxcaltecas|Tlaxcalanske allierede
+Toledo’s troops|Troupes de Toledo|Tropas de Toledo|Toledos tropper
+Almagro’s retreat|Retraite d’Almagro|Retirada de Almagro|Almagros tilbagetog
+Cattle farmers|Éleveurs de bétail|Ganaderos|Kvægbønder
+Omani fleet|Flotte omanaise|Flota omaní|Omansk flåde
+River convoys|Convois fluviaux|Convoyes fluviales|Flodkonvojer
+Brazil Company|Compagnie du Brésil|Compañía de Brasil|Brasilienkompagniet
+Pueblo march|Marche des Pueblos|Marcha de los pueblo|Pueblomarchen
+Younger|Almagro le Jeune|Almagro el Joven|Den unge Almagro
+Van Neck’s fleet|Flotte de Van Neck|Flota de Van Neck|Van Necks flåde
