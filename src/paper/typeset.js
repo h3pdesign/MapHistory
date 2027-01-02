@@ -1,4 +1,5 @@
 import {make,t} from '../biology/parts.js'
+import {fetch} from '../files.js'
 import {createPDF,readFont} from './pdf.js'
 
 // Turns the sheet on the screen into a PDF: the browser lays out a copy of it in the width of a newspaper page, and every word,
