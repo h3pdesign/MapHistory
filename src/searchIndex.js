@@ -38,6 +38,7 @@ const pages=[
   ['Museum of Danish history','Museum der dänischen Geschichte',links.denmark,'denmark danemark vikings wikinger 1864 schleswig christian copenhagen kopenhagen'],
   ['Expeditions and their leaders','Expeditionen und ihre Leiter',links.leaders,'explorers entdecker expeditionsleiter statistics statistik crew mannschaft supplies ausrustung proviant'],
   ['Museum of the slave trade','Museum des Sklavenhandels',links.slavetrade,'slavery sklaverei enslaved versklavte atlantic atlantik arab islam sahara zanzibar sansibar middle passage abolition statistics statistik'],
+  ['Museum of spaceflight','Museum der Raumfahrt',links.spaceflight,'space weltraum weltall rocket rakete raketen satellite satellit astronaut kosmonaut cosmonaut station iss mir apollo sojus soyuz nasa esa shuttle mars'],
   ['Museum of music','Museum der Musik',links.instruments,'musical instruments musikinstrumente instrument play spielen sound klang ton hear hören piano klavier guitar gitarre violin geige organ orgel synthesiser synthesizer drum schlagzeug'],
   ['Museum of everyday life','Museum des Alltags',links.everyday,'daily life alltagsleben food essen clothes kleidung wages lohn prices preise houses häuser wohnen kitchen küche family familie'],
   ['Napoleon museum','Napoleon-Museum',links.napoleon,'bonaparte emperor kaiser marshals marschalle ranking rangliste battles won lost schlachten gewonnen verloren grande armee josephine waterloo hat hut wars of liberation befreiungskriege freiheitskriege 1813 lutzow iron cross eisernes kreuz'],
@@ -111,6 +112,10 @@ export const sources=[
   {id:'slavetrade',name:['Museum of the slave trade','Museum des Sklavenhandels'],async load(){
     const {pieces}=await import('./slaveTradeMuseum/halls.js')
     return [...pieces.values()].map(p=>entry(p.name,p.role||p.what||both(p.painter,p.year),links.slavetrade+'?piece='+p.id,'slave trade sklavenhandel'))
+  }},
+  {id:'spaceflight',name:['Museum of spaceflight','Museum der Raumfahrt'],async load(){
+    const {items}=await import('./spaceflight/halls.js')
+    return items.map(x=>entry(x.name,both(x.when,x.who),links.spaceflight+'?item='+x.id,'space raumfahrt weltraum'))
   }},
   {id:'instruments',name:['Museum of music','Museum der Musik'],async load(){
     const {instruments}=await import('./instruments/list.js')
