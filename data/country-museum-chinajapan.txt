@@ -1,0 +1,82 @@
+# Pictures of the museum of China and Japan (src/countries/chinajapan). scripts/chinajapan_cut.py reads this.
+# NAME | number of an object in the Metropolitan Museum of Art (CC0) | 0 for its main picture, n for the nth further one | how it is freed:
+#   cut                  the object without its background, see the script
+#   frame L T R B        a painting, print or document, trimmed to these parts of the width and height, in a frame
+# NAME | address of a picture | its author or holder; its licence; the name of the file | how
+cong | 72376 | 0 | cut
+jar | 44722 | 0 | cut
+altar | 76974 | 0 | cut
+jue | 42172 | 0 | cut
+bell | 44518 | 0 | cut
+pendant | 74524 | 0 | cut
+dancer | 42178 | 0 | cut
+tower | 49520 | 0 | cut
+liubo | 50484 | 0 | cut
+dog | 42361 | 0 | cut
+maitreya | 42733 | 0 | cut
+relief | 42707 | 0 | cut
+camel | 53630 | 0 | cut
+guanyin | 42731 | 0 | cut
+horse | 42189 | 0 | cut
+official | 48790 | 0 | cut
+rider | 42379 | 0 | cut
+nightwhite | 39901 | 0 | frame 0 0 1 .985
+junbowl | 42465 | 0 | cut
+hare | 42457 | 0 | cut
+summer | 39915 | 0 | frame .027 .05 .975 .965
+luohan | 44799 | 0 | cut
+guanvase | 52611 | 0 | cut
+grooms | 40507 | 0 | frame 0 .012 .975 .985
+lacquer | 40211 | 0 | cut
+dragonjar | 39666 | 0 | cut
+burner | 40674 | 0 | cut
+garden | 39654 | 0 | frame .062 .055 .932 .935
+teapot | 42323 | 0 | cut
+zhengde | 42522 | 0 | cut
+waterjar | 629700 | 0 | cut
+robe | 70589 | 0 | cut
+southern | 49251 | 0 | frame 0 0 1 1
+jaderock | 748363 | 0 | cut
+rose | 50034 | 0 | cut
+flame | 53154 | 0 | cut
+dogu | 44824 | 0 | cut
+dotaku | 44831 | 0 | cut
+haniwa | 44833 | 0 | cut
+piglet | 44834 | 0 | cut
+sutra | 44909 | 0 | frame .04 .21 .958 .812
+zao | 39707 | 0 | cut
+king | 44839 | 0 | cut
+genji | 829390 | 0 | frame .072 .09 .932 .93
+fudo | 53176 | 0 | cut
+jizo | 53175 | 0 | cut
+yoroi | 22506 | 0 | cut
+saddle | 26572 | 0 | cut
+rikyu | 845141 | 0 | frame .08 .08 .925 .9
+shino | 53002 | 0 | cut
+raku | 62898 | 0 | cut
+kettle | 39566 | 0 | cut
+shigaraki | 44637 | 0 | cut
+surcoat | 32638 | 0 | cut
+cabinet | 44577 | 0 | cut
+armour | 22020 | 0 | cut
+tsuba | 24623 | 0 | cut
+mask | 22161 | 0 | cut
+irises | 39664 | 0 | frame .008 .012 .992 .99
+wave | 45434 | 0 | frame 0 0 1 1
+sharaku | 37358 | 0 | frame .02 .012 .99 .985
+shower | 37094 | 0 | frame .068 .068 .94 .957
+kosode | 916384 | 0 | cut
+inro | 39677 | 0 | cut
+beauty | 50339 | 0 | cut
+yokohama | 73416 | 0 | frame .012 .04 .985 .965
+railway | 55513 | 0 | frame .018 .045 .985 .885
+shinbashi | 55272 | 0 | frame .008 .02 .99 .97
+enamel | 40634 | 0 | cut
+streamliner | 646998 | 0 | cut
+archer | https://upload.wikimedia.org/wikipedia/commons/b/ba/Kneeling_archer_of_the_Terracotta_Army.jpg | Difference engine; CC BY-SA 4.0; Kneeling archer of the Terracotta Army.jpg | cut
+warrior | https://upload.wikimedia.org/wikipedia/commons/2/2d/2019_Qin_Terracotta_Warrior_02.jpg | Gary Todd; CC0 1.0; 2019 Qin Terracotta Warrior 02.jpg | cut
+giraffe | https://upload.wikimedia.org/wikipedia/commons/5/50/Tribute_Giraffe_with_Attendant.jpg | Philadelphia Museum of Art; Public domain; Tribute Giraffe with Attendant.jpg | frame 0 0 1 1
+nanjing | https://tile.loc.gov/storage-services/service/pnp/jpd/02600/02682v.jpg | Library of Congress; Public domain; jpd 02682 | frame .014 .025 .983 .972
+puyi | https://tile.loc.gov/storage-services/service/pnp/cph/3b40000/3b43000/3b43200/3b43250r.jpg | Library of Congress; Public domain; cph 3b43250 | frame .02 .065 .98 .98
+shanghai | https://tile.loc.gov/storage-services/service/pnp/stereo/1s10000/1s19000/1s19700/1s19701v.jpg | Library of Congress; Public domain; stereo 1s19701 | frame .098 .12 .495 .855
+hiroshima | https://tile.loc.gov/storage-services/service/pnp/ds/10800/10870v.jpg | Library of Congress; Public domain; ds 10870 | frame .102 .3 .918 .87

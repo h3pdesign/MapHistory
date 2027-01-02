@@ -2,13 +2,19 @@ import test from 'node:test'
 import assert from 'node:assert/strict'
 import {access,readFile,readdir} from 'node:fs/promises'
 import {countries} from './countries/index.js'
+import {inventionNames} from './countries/borrowed.js'
+import {exhibits as machines} from './exhibits.js'
 import {cityLink,links,sectionOf} from './links.js'
 import {museums} from './museums.js'
+import {journeys} from './countries/myths/journeys.js'
 import {battles} from './battles/index.js'
 import {castles3d} from './castles/index.js'
 import {landModels} from './land/register.js'
 import {planeModels} from './airRegister.js'
 import {startCities} from './startCities.js'
+import {trainModels} from './trains/data.js'
+import {byId as homes} from './everyday/homes.js'
+import {walks} from './walks/index.js'
 import {sites} from './siteMuseum/halls.js'
 import {glyph,letters} from './stones/letters.js'
 import {pieces as wars} from './worldWars/halls.js'
@@ -21,8 +27,10 @@ for(const file of await readdir(new URL('public/history/',root)))if(/^index-\d+\
   for(const row of await json('public/history/'+file))events.add(row[0]+' '+row[9])
 const areas=new Set(await Promise.all((await readdir(new URL('src/maps/',root))).map(async file=>(await import('./maps/'+file)).default.area?.id)))
 const art=new Set((await json('public/art/art.json')).works.map(w=>w.id)),has=list=>{const ids=new Set(list);return id=>ids.has(id)}
-const borrowable={ww:id=>wars.has(id),napoleon:id=>napoleon.has(id),art:id=>art.has(id),battle:has(battles.map(b=>b.id)),unit:has(landModels.map(u=>u.id)),plane:has(planeModels.map(p=>p.id.slice(4))),castle:has(castles3d.map(c=>c.id)),ruler:id=>busts.rome[id],historian:id=>busts.historians[id],site:id=>sites.has(id),city:id=>startCities.some(([link])=>link===cityLink(id))}
+const borrowable={ww:id=>wars.has(id),napoleon:id=>napoleon.has(id),art:id=>art.has(id),battle:has(battles.map(b=>b.id)),unit:has(landModels.map(u=>u.id)),plane:has(planeModels.map(p=>p.id.slice(4))),castle:has(castles3d.map(c=>c.id)),ruler:id=>busts.rome[id],historian:id=>busts.historians[id],site:id=>sites.has(id),city:id=>startCities.some(([link])=>link===cityLink(id)),
+  country:id=>exhibits.has(id),invention:id=>machines[id]&&inventionNames[id],walk:has(walks.map(w=>w.id)),train:has(trainModels.map(p=>p.id.slice(5))),home:id=>homes.has(id)}
 const busts=await json('public/lineages/cut/museum.json')
+const exhibits=new Set((await Promise.all(['egypt','denmark'].map(async id=>(await countries[id].load()).default.works.map(w=>id+'/'+w.id)))).flat())
 const both=pair=>Array.isArray(pair)&&pair.length===2&&pair.every(words=>typeof words==='string'&&words.length)
 const own=Object.entries(countries).map(([id,{title,load}])=>({id,title,load}))
 async function leads(href,where){
@@ -38,7 +46,8 @@ for(const {id,title,load} of own){
     assert.equal(country.id,id)
     assert.equal(links[id],'#'+id)
     await there(museums.find(m=>m.id===id).image)
-    assert.ok(areas.has(country.area)&&both(title)&&both(country.heading)&&both(country.intro))
+    // A is the whole world, for a museum without a region.
+    assert.ok((country.area==='A'||areas.has(country.area))&&both(title)&&both(country.heading)&&both(country.intro))
     const names=new Set(halls.map(h=>h.id))
     assert.equal(names.size,halls.length)
     for(const [to,name] of country.ways){assert.ok(to[0]==='#'||names.has(to),to);assert.ok(both(name))}
@@ -61,8 +70,9 @@ for(const {id,title,load} of own){
       for(const [words,href] of w.links||[]){assert.ok(both(words),w.id);await leads(href,w.id)}
       for(const [name,href] of w.source||[])assert.ok(name&&/^https:\/\/(?!\S*wikipedia)\S+$/.test(href),w.id)
       const [wide,high,file,,licence]=pictures[w.id]
-      // Without a file it is a model of this site, and leads to it.
-      assert.ok(wide>0&&high>0&&(file?/^(Public domain|CC0|CC BY(-SA)? )/.test(licence):w.links?.some(([,href])=>href.startsWith('#ships?ship='))),w.id)
+      // Without a file it is a model of this site, which turns on its page or is linked.
+      assert.ok(wide>0&&high>0&&(file?/^(Public domain|CC0|CC BY(-SA)? )/.test(licence):w.model||w.links?.some(([,href])=>href.startsWith('#ships?ship='))),w.id)
+      assert.ok(!w.model||country.build&&!file,w.id)
       await there(`countries/${id}/${w.id}.webp`)
       if(wide>460||high>560)await there(`countries/${id}/large/${w.id}.avif`)
     }
@@ -81,5 +91,16 @@ test('every letter of an inscription can be drawn, and every word is explained',
     const [carved,whole,en,de]=word
     assert.ok(whole&&both([en,de]),`${id}: ${carved}`)
     for(const sign of letters(carved))if(sign.c)assert.ok(glyph(sign.c)?.[1],`${id}: ${carved}`)
+  }
+})
+test('the stories of the myths have texts in two languages, real places and exhibits that exist',async()=>{
+  const {works}=(await countries.myths.load()).default,ids=new Set(works.map(w=>w.id))
+  assert.equal(new Set(journeys.map(j=>j.id)).size,journeys.length)
+  for(const j of journeys){
+    assert.ok(both(j.title)&&both(j.told)&&j.stops[0].length>2&&j.stops.at(-1).length>2,j.id)
+    for(const [lon,lat,sure,name,text,piece] of j.stops){
+      assert.ok(Math.abs(lon)<60&&lat>20&&lat<70,j.id)
+      if(name)assert.ok([0,1,2].includes(sure)&&both(name)&&both(text)&&(!piece||ids.has(piece)),`${j.id}: ${name}`)
+    }
   }
 })

@@ -1,0 +1,57 @@
+/* What can be tried in the museum of China and Japan: both lands side by side (sides.js), the kiln (kiln.js) and the armour (armour.js). */
+.countryMuseum :is(.sides,.kiln,.suit) h3{height:auto;margin:0;font:normal 21px/1.25 var(--serif);letter-spacing:-.2px}
+.sides{display:grid;grid-template-columns:1fr minmax(0,1.05fr) 1fr;gap:0 10px;max-width:940px;margin:auto;padding:16px 40px 28px;box-sizing:border-box;color:#fff}
+.sides h3{text-align:center;padding-bottom:10px}
+.sides ol{position:relative;height:1262px;margin:0;padding:0;list-style:none}
+.sides li{position:absolute;left:0;right:0}
+.sdSide a{display:flex;flex-direction:column;justify-content:center;gap:2px;box-sizing:border-box;height:100%;padding:0 14px;overflow:hidden;border-radius:5px;background:#9c2f2a;color:#fff;text-decoration:none;box-shadow:0 3px 8px #0005;transition:filter .15s}
+.sdJapan a{background:#2d4a73}
+.sdSide a:is(:hover,:focus-visible){filter:brightness(1.25)}
+.sdSide strong{font-size:15px;line-height:1.15;font-weight:620}
+.sdSide span{font-size:12.5px;line-height:1.2;font-variant-numeric:tabular-nums;opacity:.9}
+.sdThin a{flex-direction:row;align-items:center;justify-content:space-between;gap:8px}
+.sdSea ol{background:linear-gradient(90deg,#0000,#fff2 30%,#fff2 70%,#0000)}
+.sdSea a{display:block;padding:3px 16px;color:#fff;font-size:13.5px;line-height:1.3;text-align:center;text-decoration:none;border-block:1px solid #fff5;text-wrap:balance}
+.sdSea a:is(:hover,:focus-visible){background:#0003}
+.sdSea :is(.sdOver,.sdBack){position:relative}
+.sdOver::after,.sdBack::after{content:'';position:absolute;top:50%;width:7px;height:7px;margin-top:-4px;border:solid #fff;border-width:2px 2px 0 0}
+.sdOver::after{right:3px;rotate:45deg}
+.sdBack::after{left:3px;rotate:-135deg}
+.kiln,.suit{display:grid;gap:30px;align-items:center;max-width:1060px;margin:auto;padding:18px 40px 30px;box-sizing:border-box}
+.kiln{grid-template-columns:minmax(0,1fr) minmax(320px,1.25fr)}
+.klOven{display:grid;place-items:end center;height:470px;box-sizing:border-box;padding:0 20px 34px;border:14px solid #7d4632;border-bottom-width:22px;border-radius:50% 50% 6px 6px/46% 46% 6px 6px;background:radial-gradient(ellipse at 50% 78%,#8f4a22,#3a1a10 62%,#1d0d09);box-shadow:0 14px 26px -8px #000a,inset 0 0 40px #000c}
+.klShow{width:min(100%,275px)}
+.klShow svg{display:block;width:100%;height:auto}
+.klHot{animation:klCool 1.3s ease-out}
+@keyframes klCool{from{filter:brightness(1.7) sepia(1) saturate(6) hue-rotate(-18deg)}}
+.klCard,.suCard{padding:20px 22px;border-radius:12px;background:var(--surface);color:var(--text,inherit);box-shadow:0 14px 26px -10px #0009}
+.klGroup{margin-bottom:12px}
+.countryMuseum .klGroup h3{margin-bottom:5px;font:600 13px/1.3 inherit;font-family:inherit;letter-spacing:0}
+.klRow{display:flex;flex-wrap:wrap;gap:6px}
+.countryMuseum :is(.klRow,.suList) button{height:auto;min-height:34px;padding:6px 12px;border:1px solid var(--edge);border-radius:17px;background:none;font-size:13.5px;line-height:1.25}
+.countryMuseum :is(.klRow,.suList) button[aria-pressed=true]{border-color:#8f2f2a;background:#8f2f2a;color:#fff}
+.klSaid{min-height:190px;margin-top:16px;padding-top:14px;border-top:1px solid var(--line)}
+:is(.klSaid,.suSaid) p{margin:7px 0 0;font-size:15px;line-height:1.5}
+.countryMuseum .klSaid .cmLink{margin-top:12px}
+.suit{grid-template-columns:minmax(0,300px) minmax(320px,560px);justify-content:center;align-items:start;gap:44px}
+.suCard{position:sticky;top:24px}
+.suStage{position:relative}
+.suStage img{display:block;width:100%;height:auto;filter:drop-shadow(0 12px 12px #0008)}
+.countryMuseum .suMark{position:absolute;display:grid;place-items:center;width:28px;height:28px;min-width:0;min-height:0;margin:-14px 0 0 -14px;padding:0;border:2px solid #fff;border-radius:50%;background:#1d2226;color:#fff;font-size:12.5px;font-weight:650;box-shadow:0 2px 6px #0008}
+.countryMuseum .suMark::before{content:'';position:absolute;inset:-7px}
+.countryMuseum .suMark[aria-pressed=true]{z-index:1;background:#b3281d;scale:1.2}
+.suSaid{min-height:205px}
+.countryMuseum .suSaid .suName{margin-top:2px;font-style:italic;opacity:.75}
+.suSteps{display:flex;align-items:center;gap:6px;margin:10px 0 16px}
+.countryMuseum .suSteps .cmLink{margin:0 0 0 auto}
+.suList{display:flex;flex-wrap:wrap;gap:6px}
+.suList b{margin-right:6px;font-variant-numeric:tabular-nums}
+@media(max-width:800px){
+  .sides{gap:0 4px;padding:12px 10px 20px}.sdSide a{padding:0 7px}.sdSide strong{font-size:12.5px}.sdSide span{font-size:11px}.sdThin span{display:none}.sdSea a{padding:2px 11px;font-size:11.5px;line-height:1.2}
+  .countryMuseum .sides h3{font-size:16px}
+  .kiln,.suit{grid-template-columns:minmax(0,1fr);gap:16px;padding:12px 16px 22px}.klOven{width:min(100%,340px);height:210px;margin:auto;padding-bottom:12px;border-width:9px 9px 13px;position:sticky;top:6px;z-index:2}.klShow{width:118px}.suStage{width:min(64vw,230px);margin:auto}
+  /* The vase and what is said of the armour stay in sight while the rest scrolls below them. */
+  .suCard{order:-1;top:6px;z-index:2;padding:12px 16px}.suList{display:none}.suSaid p{font-size:14px;line-height:1.42}.suSteps{margin:6px 0 0}
+  .klSaid,.suSaid{min-height:0}
+}
+@media(prefers-reduced-motion:reduce){.klHot{animation:none}}

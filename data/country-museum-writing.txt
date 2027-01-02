@@ -1,0 +1,55 @@
+# Pictures of the museum of writing and books, read by scripts/writing_pictures.py: name | file on Wikimedia Commons, or met:NUMBER of an object in the Metropolitan Museum of Art (met:NUMBER/2 for its second picture) | crop as left top right bottom in parts of the picture.
+# [work]: paintings, prints, pages and documents, in frames. [cut]: things, without their background. [clear]: pictures that come without one.
+[work]
+sappho | Pompei - Sappho - MAN.jpg
+sinaiticus | Codex Sinaiticus Matthew 6,4-32.JPG
+diamond | Diamond Sutra of 868 AD - The Diamond Sutra (868), frontispiece and text - BL Or. 8210-P.2.jpg
+jikji | Jikji pages.jpg
+hunmin | Hunmin jeong-eum.jpg
+kells | KellsFol034rChiRhoMonogram.jpg
+lindisfarne | LindisfarneFol27rIncipitMatt.jpg
+mielot | Escribano.jpg
+bluequran | met:454662
+dresden | Dresden Codex pp.58-62 78.jpg
+sequoyah | Sequoyah.jpg
+bible42 | Gutenberg Bible B42 Genesis.JPG
+printer | Printer in 1568-ce.png
+relation | Relation Aller Fuernemmen und gedenckwuerdigen Historien (1609).jpg | .09 .03 .97 .95
+encyclopedie | Encyclopedie de D'Alembert et Diderot - Premiere Page - ENC 1-NA5.jpg
+voynich | Voynich Manuscript (32).jpg | .03 .02 .97 .98
+champollion | Jean-François Champollion, by Léon Cogniet.jpg
+[cut]
+scribe | met:544521
+tokens | Clay accounting tokens Susa Louvre n2.jpg
+bulla | Accountancy clay envelope Louvre Sb1932.jpg
+barley | met:329081
+letter | met:326712
+envelope | met:328897
+school | met:321985
+cone | met:327592
+flood | British Museum Flood Tablet 1.jpg
+apprentice | met:545112
+inkwell | met:556693
+rosetta | Rosetta Stone.JPG
+mesha | Mesha stele.jpg
+oinochoe | Dipylon Oinochoe.JPG
+nestor | Coupe de Nestor - musée Archéologique de Pithecusae.jpg
+odyssey | met:248134
+ivory | met:324332
+vindolanda | Vindolanda tablet 291.jpg
+oracle | Shang dynasty inscribed tortoise plastron.jpg
+bamboo | Bamboo book - binding - UCR.jpg
+writingbox | met:57184
+ogham | Ogham stone UCC 16.jpg
+quipu | Inca Quipu.jpg
+penbox | met:446994
+psalms | met:228994
+phaistos | Crete - Phaistos disk - side A.JPG
+lineara | Linear A tablets filt.jpg
+pylos | NAMA Linear B tablet of Pylos.jpg
+indus | Stamp seal and modern impression- unicorn and incense burner (?) MET DP23101 (cropped).jpg
+rongorongo | Rongorongo B-v Aruku-Kurenga (color).jpg
+steampress | Koenig's steam press - 1814.png
+sphinx | Serabit sphinx (EA41748).png
+[clear]
+complaint | Complaint tablet to Ea-Nasir, 2023 (transparent).png | 0 0 1 .922

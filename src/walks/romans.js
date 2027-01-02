@@ -3,7 +3,7 @@ const {sin,cos,PI,exp,hypot,round}=Math
 const line=(list,v)=>{let i=1;while(i<list.length-1&&list[i][0]<v)i++;const [a,...p]=list[i-1],[b,...q]=list[i],t=Math.max(0,Math.min(1,(v-a)/(b-a))),e=t*t*(3-2*t);return p.map((n,j)=>n+(q[j]-n)*e)}
 const bump=(a,b,w,h)=>exp(-((a/w)**2)-((b/h)**2))
 
-function head(k,y,{skin,hair,beard=false,veil,fine=1,x=0,bald=false,eyes='#20140f',child=0}){
+export function head(k,y,{skin,hair,beard=false,veil,fine=1,x=0,bald=false,eyes='#20140f',child=0}){
   const H=typeof hair==='string'?k.hex(hair):hair,S=k.hex(skin),from=(u,v)=>{const q=u*2-1,e=v*2-1;return [PI*(.42*q+.58*q**3),PI/2*(.72*e+.28*e**3)]}
   const locks=(a,e)=>bald?0:Math.min(1,Math.max(0,(e+Math.min(1.25,Math.abs(a))*.95-1)*7))*(e>-.75+.25*(Math.abs(a)<1.9)?1:0)
   const f=(u,v)=>{const [a,e]=from(u,v),c=cos(e)

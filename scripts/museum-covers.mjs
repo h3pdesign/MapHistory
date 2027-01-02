@@ -128,12 +128,26 @@ const rooms={
     {image:'countries/antiquity/large/hegeso.avif',x:1315,top:795,high:420,wide:300},
     {image:'art/cut/large/ancient-laocoon-and-his-sons.webp',x:800,top:800,high:620,wide:500}]},
   // Tutankhamun between Anubis, the gold Amun, the hippo of the Nile and the cat of Bastet.
+  // The plague doctor before the iron lung, the inhaler of 1846 and a pharmacy jar.
+  medicine:{wall:['#2f6a6a','#0f2428'],floor:['#5c4a38','#1f1712'],plinth:stone,light:'#fff3da',pieces:[
+    {image:'countries/medicine/large/pharmacy.avif',x:440,top:560,high:380,wide:480},
+    {image:'countries/medicine/large/lung.avif',x:1170,top:560,high:360,wide:460},
+    {image:'countries/medicine/large/inhaler.avif',x:330,top:800,high:230,wide:380},
+    {image:'countries/medicine/large/albarello.avif',x:1290,top:800,high:330,wide:230},
+    {image:'countries/medicine/large/beak.avif',x:805,top:800,high:620,wide:380}]},
   egypt:{wall:['#2f5480','#0c1a30'],floor:['#7b6038','#2a1d0e'],plinth:stone,light:'#fff0c8',pieces:[
     {image:'countries/egypt/large/anubis.avif',x:500,top:570,high:430,wide:220},
     {image:'countries/egypt/large/amun.avif',x:1105,top:570,high:450,wide:200},
     {image:'countries/egypt/large/hippo.avif',x:310,top:795,high:260,wide:380},
     {image:'countries/egypt/large/cat.avif',x:1305,top:795,high:430,wide:290},
     {image:'countries/egypt/large/tut.avif',x:800,top:790,high:540,wide:430}]},
+  // The scribe between the stone of Rosetta and the disc of Phaistos, in front a tablet with a complaint and an embroidered book of psalms.
+  writing:{wall:['#5d4a63','#1c1424'],floor:['#6b5138','#20160e'],plinth:stone,light:'#ffeccb',pieces:[
+    {image:'countries/writing/large/rosetta.avif',x:490,top:570,high:430,wide:340},
+    {image:'countries/writing/large/phaistos.avif',x:1115,top:560,high:300,wide:300},
+    {image:'countries/writing/large/complaint.avif',x:290,top:795,high:380,wide:240},
+    {image:'countries/writing/large/psalms.avif',x:1315,top:795,high:350,wide:300},
+    {image:'countries/writing/large/scribe.avif',x:800,top:785,high:500,wide:400}]},
   // The owl of Athens between Jakob Fugger, a stone of Yap, the gold of Croesus and the double eagle of 1907.
   money:{wall:['#7c2f45','#2a0d18'],floor:['#5c4327','#1e140a'],plinth:stone,light:'#ffeec6',pieces:[
     {image:'countries/money/large/fugger.avif',frame:true,x:1160,top:130,high:390},
@@ -141,6 +155,34 @@ const rooms={
     {image:'countries/money/large/croesus.avif',x:320,top:800,high:250,wide:330},
     {image:'countries/money/large/eagle.avif',x:1275,top:800,high:300,wide:340},
     {image:'countries/money/large/owl.avif',x:800,top:800,high:430,wide:470}]},
+  // Thor's hammer between Ra and the jar with Medusa, behind it Jupiter and Athena.
+  myths:{wall:['#54407a','#1b1230'],floor:['#5f5140','#1f1812'],plinth:stone,light:'#ffeccb',pieces:[
+    {image:'countries/myths/large/jupiter.avif',x:500,top:560,high:410,wide:260},
+    {image:'countries/myths/large/athena.avif',x:1110,top:560,high:440,wide:240},
+    {image:'countries/myths/large/re.avif',x:300,top:795,high:420,wide:240},
+    {image:'countries/myths/large/perseus.avif',x:1300,top:795,high:420,wide:290},
+    {image:'countries/myths/large/hammer.avif',x:800,top:800,high:560,wide:480}]},
+  // The Sun Stone between a head of the Olmecs and a bottle of the Wari, behind them the gold of Sicán.
+  americas:{wall:['#1f6a62','#0a2422'],floor:['#7a5836','#281a0e'],plinth:stone,light:'#ffecc2',pieces:[
+    {image:'countries/americas/large/tumi.avif',x:455,top:570,high:450,wide:230},
+    {image:'countries/americas/large/sican.avif',x:1150,top:560,high:300,wide:420},
+    {image:'countries/americas/large/olmechead.avif',x:285,top:795,high:350,wide:300},
+    {image:'countries/americas/large/wari.avif',x:1325,top:795,high:420,wide:280},
+    {image:'countries/americas/large/sunstone.avif',x:800,top:790,high:560,wide:590}]},
+  // The astrolabe of a prince between the lion of incense, a lamp of a mosque, the brazier of a sultan and a cock of bronze.
+  islam:{wall:['#1f6a70','#0a2230'],floor:['#7a5a36','#26180c'],plinth:stone,light:'#ffe9b8',pieces:[
+    {image:'countries/islam/large/lamp.avif',x:490,top:570,high:420,wide:280},
+    {image:'countries/islam/large/ewer.avif',x:1115,top:570,high:440,wide:230},
+    {image:'countries/islam/large/lion.avif',x:300,top:800,high:470,wide:270},
+    {image:'countries/islam/large/brazier.avif',x:1290,top:795,high:270,wide:350},
+    {image:'countries/islam/large/astrolabe.avif',x:800,top:795,high:600,wide:400}]},
+  // A samurai's armour between the kneeling archer and a horse of the Tang, behind them Guanyin and a dragon jar.
+  chinajapan:{wall:['#8c332c','#30100f'],floor:['#5f4030','#1f120d'],plinth:stone,light:'#ffeccb',pieces:[
+    {image:'countries/chinajapan/large/guanyin.avif',x:505,top:570,high:400,wide:330},
+    {image:'countries/chinajapan/large/dragonjar.avif',x:1110,top:570,high:310,wide:320},
+    {image:'countries/chinajapan/large/archer.avif',x:290,top:795,high:440,wide:280},
+    {image:'countries/chinajapan/large/horse.avif',x:1310,top:795,high:400,wide:400},
+    {image:'countries/chinajapan/large/armour.avif',x:800,top:810,high:690,wide:300}]},
   // Aristotle between a cup of Rome, the star architect of Egypt, a healer of India and a telescope of Europe.
   cultures:{wall:['#35637f','#101f33'],floor:['#6b5138','#20160e'],plinth:stone,light:'#ffeccb',pieces:[
     {image:'science/cut/large/charakas-book-of-the-healing-art.avif',x:480,top:560,high:330,wide:240},
