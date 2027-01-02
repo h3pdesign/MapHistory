@@ -5,7 +5,7 @@ import {language} from './i18n.js'
 export let current=''
 export function publicRoute(link){
   const section=sectionOf(link)
-  if(!section||['start','report','request','passport'].includes(section))return false
+  if(!section||['start','report','request','passport','guide'].includes(section))return false
   for(const [key,value] of new URLSearchParams(link.split('?')[1]||'')){
     if(/^(q|search|collection|url|file|email|note)$/i.test(key)||/[<>\x00-\x1f"\\]|:\/\/|^(javascript|data):/i.test(value))return false
   }

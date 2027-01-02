@@ -109,6 +109,8 @@ export function storyPlayer(show){
     q('.storyOn').setAttribute('aria-label',t('Go on','Weiter'))
     q('.storyOn').replaceChildren(...!last?[]:[[t('Next story: ','Nächste Geschichte: ')+following.name[i],`${links.story}?id=${following.id}`],...story.more.map(([words,link])=>[words[i],link]),[t('My passport','Mein Pass'),links.passport]].map(([textContent,link])=>
       Object.assign(document.createElement('button'),{type:'button',textContent,onclick:()=>openLink(link)})))
+    // In the middle of a tour of the guide, see src/guide/bar.js.
+    if(last&&root.classList.contains('guided'))q('.storyOn').prepend(Object.assign(document.createElement('button'),{type:'button',textContent:t('Back to your tour','Zurück zu Ihrer Tour'),onclick:close}))
     q('.storyBack').replaceChildren(createElement(Undo2),t('Back to the story: ','Zurück zur Geschichte: ')+name[i])
     sign()
   }

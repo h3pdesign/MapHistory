@@ -275,6 +275,8 @@ body.native{--head:0px}
 button.languageChoice,#atlas button.languageChoice,#battle button.languageChoice{padding:0 6px;min-width:32px;height:32px;border:1px solid var(--line);border-radius:8px;font-size:12px;font-weight:650;color:var(--accent)}
 .languageMenu{position:fixed;inset:auto;margin:0;padding:6px;border:1px solid var(--line);border-radius:12px;background:var(--surface);box-shadow:0 12px 32px #0003}
 .languageMenu:popover-open{display:grid;gap:2px}
+/* Headers that lay out their own boxes would show the closed menu. */
+.languageMenu:not(#_#_,:popover-open){display:none}
 .languageMenu button:not(#_#_){justify-content:flex-start;width:100%;min-width:130px;height:38px;padding:0 12px;border:0;border-radius:8px;background:none;color:var(--text);font-size:14px;font-weight:500;text-align:left}
 .languageMenu button:is(:hover,[aria-current=true]):not(#_#_){background:color-mix(in srgb,var(--accent) 12%,transparent);color:var(--accent)}
 #preview.imported{object-fit:contain;background:light-dark(#e4e6dc,var(--sunken))}
