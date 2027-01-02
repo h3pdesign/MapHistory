@@ -2,6 +2,9 @@ import test from 'node:test'
 import assert from 'node:assert/strict'
 import {access,readFile,readdir} from 'node:fs/promises'
 import {countries} from './countries/index.js'
+import {exhibits} from './exhibits.js'
+import {inventionNames} from './countries/borrowed.js'
+import {walks} from './walks/index.js'
 import {cityLink,links,sectionOf} from './links.js'
 import {museums} from './museums.js'
 import {battles} from './battles/index.js'
@@ -21,7 +24,7 @@ for(const file of await readdir(new URL('public/history/',root)))if(/^index-\d+\
   for(const row of await json('public/history/'+file))events.add(row[0]+' '+row[9])
 const areas=new Set(await Promise.all((await readdir(new URL('src/maps/',root))).map(async file=>(await import('./maps/'+file)).default.area?.id)))
 const art=new Set((await json('public/art/art.json')).works.map(w=>w.id)),has=list=>{const ids=new Set(list);return id=>ids.has(id)}
-const borrowable={ww:id=>wars.has(id),napoleon:id=>napoleon.has(id),art:id=>art.has(id),battle:has(battles.map(b=>b.id)),unit:has(landModels.map(u=>u.id)),plane:has(planeModels.map(p=>p.id.slice(4))),castle:has(castles3d.map(c=>c.id)),ruler:id=>busts.rome[id],historian:id=>busts.historians[id],site:id=>sites.has(id),city:id=>startCities.some(([link])=>link===cityLink(id))}
+const borrowable={ww:id=>wars.has(id),napoleon:id=>napoleon.has(id),art:id=>art.has(id),battle:has(battles.map(b=>b.id)),unit:has(landModels.map(u=>u.id)),plane:has(planeModels.map(p=>p.id.slice(4))),castle:has(castles3d.map(c=>c.id)),ruler:id=>busts.rome[id],historian:id=>busts.historians[id],site:id=>sites.has(id),city:id=>startCities.some(([link])=>link===cityLink(id)),invention:id=>exhibits[id]&&inventionNames[id],walk:has(walks.map(w=>w.id))}
 const busts=await json('public/lineages/cut/museum.json')
 const both=pair=>Array.isArray(pair)&&pair.length===2&&pair.every(words=>typeof words==='string'&&words.length)
 const own=Object.entries(countries).map(([id,{title,load}])=>({id,title,load}))
@@ -61,8 +64,9 @@ for(const {id,title,load} of own){
       for(const [words,href] of w.links||[]){assert.ok(both(words),w.id);await leads(href,w.id)}
       for(const [name,href] of w.source||[])assert.ok(name&&/^https:\/\/(?!\S*wikipedia)\S+$/.test(href),w.id)
       const [wide,high,file,,licence]=pictures[w.id]
-      // Without a file it is a model of this site, and leads to it.
-      assert.ok(wide>0&&high>0&&(file?/^(Public domain|CC0|CC BY(-SA)? )/.test(licence):w.links?.some(([,href])=>href.startsWith('#ships?ship='))),w.id)
+      // Without a file it is a model of this site, which turns on its page or is linked.
+      assert.ok(wide>0&&high>0&&(file?/^(Public domain|CC0|CC BY(-SA)? )/.test(licence):w.model||w.links?.some(([,href])=>href.startsWith('#ships?ship='))),w.id)
+      assert.ok(!w.model||country.build&&!file,w.id)
       await there(`countries/${id}/${w.id}.webp`)
       if(wide>460||high>560)await there(`countries/${id}/large/${w.id}.avif`)
     }

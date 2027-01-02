@@ -80,7 +80,11 @@ export const walks=[
   {id:'flat1960',home:true,steps:{floor:'wood',echo:.3},name:['A flat of 1960','Eine Wohnung von 1960'],when:['West Germany, around 1960','Westdeutschland, um 1960'],words:'fifties sixties fünfziger sechziger wirtschaftswunder nierentisch wohnung home everyday life alltag bathroom bad',tour:()=>import('./flat1960Tour.js'),given:()=>import('../everyday/models/index.js'),
     text:['Hall, bathroom, living room with a television, and a fitted kitchen: a new flat of the boom years.','Flur, Bad, Wohnzimmer mit Fernseher und Einbauküche: eine neue Wohnung der Wirtschaftswunderjahre.'],
     level:'reconstructed',why:['Furniture and colours follow pieces of the time. The plan of the flat, the view and the people are invented.','Möbel und Farben folgen Stücken der Zeit. Grundriss, Ausblick und Menschen sind erfunden.'],
-    more:['The house cut open','Das Haus im Schnitt','#everyday?home=flat1960']}
+    more:['The house cut open','Das Haus im Schnitt','#everyday?home=flat1960']},
+  {id:'ether',steps:{floor:'wood',echo:.55},name:['The theatre of the first ether operation','Der Saal der ersten Äther-Operation'],when:['Boston, 16 October 1846','Boston, 16. Oktober 1846'],words:'medicine medizin operation surgery chirurgie anaesthesia narkose morton hospital krankenhaus operating theatre operationssaal ether dome',tour:()=>import('./etherTour.js'),
+    text:['On the floor beside surgeon, patient and the glass globe with ether, and up the steep rows under the dome.','Auf dem Boden neben Chirurg, Krankem und der Glaskugel mit Äther und die steilen Reihen hinauf unter der Kuppel.'],
+    level:'reconstructed',why:['The room still stands. Dome, rows, stair and window follow photographs of it and descriptions of 1846; the sizes are estimated. Who stood where, furniture and most of the people are made up.','Den Raum gibt es noch. Kuppel, Reihen, Treppe und Fenster folgen Fotografien und Beschreibungen von 1846; die Maße sind geschätzt. Wer wo stand, die Möbel und die meisten Menschen sind erfunden.'],
+    more:['Museum of medicine','Museum der Medizin','#medicine?hall=ether']}
 ]
 /** Walks with a page of their own. */
 export const pages=[

@@ -114,6 +114,13 @@ const rooms={
     {image:'countries/antiquity/large/hegeso.avif',x:1315,top:795,high:420,wide:300},
     {image:'art/cut/large/ancient-laocoon-and-his-sons.webp',x:800,top:800,high:620,wide:500}]},
   // Tutankhamun between Anubis, the gold Amun, the hippo of the Nile and the cat of Bastet.
+  // The plague doctor before the iron lung, the inhaler of 1846 and a pharmacy jar.
+  medicine:{wall:['#2f6a6a','#0f2428'],floor:['#5c4a38','#1f1712'],plinth:stone,light:'#fff3da',pieces:[
+    {image:'countries/medicine/large/pharmacy.avif',x:440,top:560,high:380,wide:480},
+    {image:'countries/medicine/large/lung.avif',x:1170,top:560,high:360,wide:460},
+    {image:'countries/medicine/large/inhaler.avif',x:330,top:800,high:230,wide:380},
+    {image:'countries/medicine/large/albarello.avif',x:1290,top:800,high:330,wide:230},
+    {image:'countries/medicine/large/beak.avif',x:805,top:800,high:620,wide:380}]},
   egypt:{wall:['#2f5480','#0c1a30'],floor:['#7b6038','#2a1d0e'],plinth:stone,light:'#fff0c8',pieces:[
     {image:'countries/egypt/large/anubis.avif',x:500,top:570,high:430,wide:220},
     {image:'countries/egypt/large/amun.avif',x:1105,top:570,high:450,wide:200},

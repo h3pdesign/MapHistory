@@ -6,7 +6,8 @@ import {battles as fought} from '../src/battles/index.js'
 import {planeModels} from '../src/airRegister.js'
 import {castles3d} from '../src/castles/index.js'
 import {countries} from '../src/countries/index.js'
-import {kindOf} from '../src/countries/borrowed.js'
+import {inventionNames,kindOf} from '../src/countries/borrowed.js'
+import {exhibits} from '../src/exhibits.js'
 import {djoser,scene,steps as tombs} from '../src/countries/egypt/bench.js'
 import {landModels} from '../src/land/register.js'
 import {cityLink,cityOf} from '../src/links.js'
@@ -99,11 +100,16 @@ async function bench(out,run,sips){
   }))
 }
 
+// What only the website has: places to walk through, and the map of the cholera to try out.
+const onTV=href=>!/^#(walks|medicine\?hall=germs)/.test(href),guided=['egypt','antiquity']
 /** busts: the exhibits of the museum of rulers, from scripts/tv-museums.mjs, by KIND:ID. */
 export async function packCountries({out,save,known,busts,run,sips}){
   // The lists of pictures belong to the page and are read here from their files.
   const hooks=registerHooks({load:(url,context,next)=>url.endsWith('.css')?{format:'module',source:'',shortCircuit:true}:next(url,context)})
-  const museums=await Promise.all(Object.entries(countries).map(async([id,{title,scene,load}])=>({title,scene,...(await load()).default})))
+  const museums=await Promise.all(Object.entries(countries).map(async([id,{title,scene,load}])=>{
+    const own=(await load()).default
+    return {title,scene,...own,intro:own.tvIntro||own.intro,ways:own.ways.filter(([to])=>onTV(to)),halls:own.halls.map(h=>({...h,hang:h.hang.filter(ref=>kindOf(ref)!=='walk'),doors:h.doors?.filter(([href])=>onTV(href)),extra:guided.includes(own.id)&&h.extra})),works:own.works.map(p=>p.links?{...p,links:p.links.filter(([,href])=>onTV(href))}:p)}
+  }))
   hooks.deregister()
   const {works,people}=await json('public/art/art.json'),art=new Map(works.map(w=>[w.id,w])),warPictures=await json('src/worldWars/pictures.json'),ownPictures=await json('src/napoleonMuseum/pictures.json'),stills=await json('src/battleMuseum/stills.json')
   const by=(list,id,kind)=>{const one=list.find(x=>x.id===id);if(!one)throw Error(`No ${kind} ${id} for the museums of countries`);return one}
@@ -119,6 +125,7 @@ export async function packCountries({out,save,known,busts,run,sips}){
     city(id){const [link,,years,name]=startCities.find(([link])=>link===cityLink(id));return {picture:`museums/cities/${cityOf(link)}.webp`,ratio:1.5,name,lines:[span(years),['City in 3D','Stadt in 3D']],go:['city',cityOf(link)]}},
     ruler(id){return bust('rome:'+id)},
     historian(id){return bust('historian:'+id)},
+    invention(id){return {picture:exhibits[id].picture.slice(2),ratio:1.5,name:inventionNames[id],lines:[both(id.split(' ')[0]),model],go:wayTo('#history?event='+encodeURIComponent(id),known,'9')}},
     site(id){const s=sites.get(id);return {picture:`museums/sites/${id}.webp`,ratio:1.333,frame:'plan',name:s.name,lines:[['Ground plan','Grundriss']],go:['site',id]}}
   }
   for(const {id,title,scene:[area,from,to],area:theme,heading,intro,ways,halls,works,pictures} of museums){

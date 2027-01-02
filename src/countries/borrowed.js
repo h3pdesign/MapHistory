@@ -14,6 +14,8 @@ export function framed(src,w,h){
   return el
 }
 const model=['Model in 3D','Modell in 3D']
+// The names of the inventions that hang in these museums, without the large list of events.
+export const inventionNames={'1590 Compound microscope':['A microscope with two lenses','Ein Mikroskop mit zwei Linsen'],'1895 Röntgen discovers X-rays':['Röntgen’s apparatus','Röntgens Apparat']}
 const find=(list,id,kind)=>{const own=list.find(one=>one.id===id);if(!own)throw Error(`No ${kind} ${id}`);return own}
 export const kinds={
   // A picture of the museum of the World Wars, and one of the Napoleon museum.
@@ -58,6 +60,15 @@ export const kinds={
   async historian(){
     const [{historians:shapes},{people}]=await Promise.all([(await fetch('./lineages/cut/museum.json')).json(),(await fetch('./historians/map.json')).json()])
     return id=>{const p=people.find(([key])=>key===id),[,w,h]=shapes[id];return {name:[p[4],p[5]],lines:()=>[of(p[11].dates)],go:'#rulers?wing=historians&person='+id,thing:()=>image(`./lineages/cut/historians/${id}.webp`,w,h)}}
+  },
+  // A model of the museum of inventions, by year and title of its event, and a place to walk through.
+  async invention(){
+    const {exhibits}=await import('../exhibits.js')
+    return id=>{const own=exhibits[id],name=inventionNames[id];if(!own||!name)throw Error('No invention '+id);return {name,lines:()=>[id.split(' ')[0],of(model)],go:'#history?inventions='+encodeURIComponent(id),thing:()=>image(own.picture,528,352)}}
+  },
+  async walk(){
+    const {walks}=await import('../walks/index.js')
+    return id=>{const w=find(walks,id,'walk');return {name:w.name,lines:()=>[of(w.when),t('Walk through it in 3D','In 3D hindurchgehen')],go:'#walks?place='+id,thing:()=>framed(`./walks/${id}.webp`,960,600)}}
   },
   // The ground plan of an ancient place in the museum of sites.
   async site(){

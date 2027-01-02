@@ -24,6 +24,7 @@ Places that one can walk through at eye level, freely or on a guided tour: `#wal
 | Row house in Edo, about 1840 | Width and depth of the rooms, earthen entrance, stove, raised floor | Choice of furniture and tools, the lane, the well and people |
 | Tenement in Berlin, about 1890 | Furniture, after an account of a caster's family of that time | Wallpaper, stairwell, courtyard and people |
 | New flat in West Germany, about 1960 | Furniture and colours, after pieces of the time | Plan of the flat, the view and people |
+| Operating theatre in Boston, 16 October 1846 | The room with dome, lantern, steep half round rows, stair and large window, after descriptions and photographs; the mummy of Padihershef; who operated | All sizes, colours, furniture, where each person stood, the spectators, the painting of the coffin |
 
 The sources of the six homes are in `src/everyday/sources.js`; the [museum of everyday life](everyday-life.md) names them on the page of each home.
 

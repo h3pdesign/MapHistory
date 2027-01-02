@@ -12,8 +12,9 @@ Things shown without their background stand below [cut], people whose picture en
 The first run writes each of these photographs to FOLDER/cut/NAME-photo.png. Free it, for example with the npm package @imgly/background-removal-node,
 look at it, and put it beside as NAME.png, transparent around the thing. The next run takes that; its entry ends with "cut".
 Below [model] stands NAME | id of a model of this site, its transparent picture lies in FOLDER/cut as well.
+Below [met] and [metcut] stands NAME | number of an object of the Metropolitan Museum of Art, whose picture must be in the public domain; those of [metcut] are freed.
 """
-import json,os,sys
+import json,os,subprocess,sys
 from concurrent.futures import ThreadPoolExecutor
 from PIL import Image,ImageChops
 from portraits import FREE,ROOT,commons,fetch,plain,scan
@@ -44,6 +45,16 @@ def freed(path,bust):
         picture.putalpha(ImageChops.multiply(alpha,fade))
     return picture
 
+def curl(address,to):
+    if not os.path.exists(to):subprocess.run(['curl','-fsSL','--retry','3','-A','data-build/1.0',address,'-o',to],check=True)
+    return to
+
+def met(folder,number):
+    os.makedirs(folder,exist_ok=True)
+    about=json.load(open(curl('https://collectionapi.metmuseum.org/public/collection/v1/objects/'+number,os.path.join(folder,number+'.json')),encoding='utf-8'))
+    if not about['isPublicDomain']:raise SystemExit(number+' is not in the public domain')
+    return os.path.basename(about['primaryImage']),curl(about['primaryImage'],os.path.join(folder,number+'.jpg'))
+
 def main(folder,chosen,text='data/napoleon-museum.txt',out=OUT,table='src/napoleonMuseum/pictures.json',large=(1680,1300,56),small=(900,640,78)):
     table=os.path.join(ROOT,table)
     done=json.load(open(table)) if os.path.exists(table) else {}
@@ -62,6 +73,14 @@ def main(folder,chosen,text='data/napoleon-museum.txt',out=OUT,table='src/napole
         if kind=='model':
             picture=freed(os.path.join(folder,'cut',name+'.png'),False)
             return name,[*save(name,kind,picture),None,'','','cut'],f'{picture.size}'
+        if kind in ('met','metcut'):
+            title,path=met(os.path.join(folder,'met'),file);ready=os.path.join(folder,'cut',name+'.png');cut=kind=='metcut'
+            picture=Image.open(path).convert('RGB')
+            if crop:picture=picture.crop([round(v*(picture.width,picture.height)[i%2]) for i,v in enumerate(crop)])
+            if cut and not os.path.exists(ready):
+                os.makedirs(os.path.dirname(ready),exist_ok=True);picture.thumbnail((1920,1920));picture.save(ready[:-4]+'-photo.png')
+                return name,None,'free it from its background: '+ready[:-4]+'-photo.png'
+            return name,[*save(name,kind,freed(ready,False) if cut else picture),title,'The Metropolitan Museum of Art','CC0 1.0',*['cut']*cut],''
         info=infos.get((kind,file))
         if not info:return name,None,'not found on Commons'
         meta=info['extmetadata'];licence=plain(meta.get('LicenseShortName',{}).get('value',''))
@@ -78,7 +97,7 @@ def main(folder,chosen,text='data/napoleon-museum.txt',out=OUT,table='src/napole
                 return name,None,'free it from its background: '+ready[:-4]+'-photo.png'
         return name,[*save(name,kind,picture),info['title'],plain(meta.get('Artist',{}).get('value','')),licence,*['cut']*cut],f'{picture.size}'
     with ThreadPoolExecutor(3) as pool:
-        for name,entry,note in pool.map(one,[r for r in all_rows if (r[0]=='model' or r[0] in WIDTH) and (not chosen or r[1] in chosen)]):
+        for name,entry,note in pool.map(one,[r for r in all_rows if (r[0] in ('model','met','metcut') or r[0] in WIDTH) and (not chosen or r[1] in chosen)]):
             if entry:done[name]=entry
             print(name,note,entry[2:] if entry else '!!!')
     names={r[1] for r in all_rows}
