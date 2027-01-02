@@ -214,3 +214,20 @@ Follow the voyage|Suivre le voyage|Seguir el viaje|Følg rejsen
 Text size|Taille du texte|Tamaño del texto|Tekststørrelse
 As on this device|Comme sur cet appareil|Como en este dispositivo|Som på denne enhed
 Skip to content|Aller au contenu|Ir al contenido|Gå til indholdet
+
+# The bar of the 3D places, src/stageDock.js
+More controls|Autres commandes|Más controles|Flere knapper
+Photo: take and share|Photo : prendre et partager|Foto: hacer y compartir|Foto: tag og del
+Photo|Photo|Foto|Foto
+Further away|Plus loin|Más lejos|Længere væk
+Controls of the view|Commandes de la vue|Controles de la vista|Visningens knapper
+Smaller|Réduire|Reducir|Mindre
+Cut|Coupe|Corte|Snit
+Info|Infos|Info|Info
+Whole|Entier|Entero|Hele
+on|activé|activado|til
+Sound|Son|Sonido|Lyd
+Whole view|Vue entière|Vista completa|Hele udsigten
+off|désactivé|desactivado|fra
+Smaller: exit full screen|Réduire : quitter le plein écran|Reducir: salir de pantalla completa|Mindre: afslut fuld skærm
+Move|Déplacer|Mover|Flyt

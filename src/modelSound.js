@@ -13,7 +13,8 @@ export function modelSound(kind,id){
   function mark(on){
     const text=language==='de'?(on?'Geräusch stoppen':'Modellgeräusch abspielen'):(on?'Stop sound':'Play model sound')
     button.title=text;button.setAttribute('aria-label',text)
-    button.replaceChildren(createElement(on?Square:Volume2))
+    // The word shows in the bar of a 3D place only, see stageDock.css.
+    button.replaceChildren(createElement(on?Square:Volume2),Object.assign(document.createElement('span'),{textContent:language==='de'?'Geräusch':'Sound'}))
   }
   mark(false)
   button.onpointerenter=()=>prepare(['step','splash','sword'])
