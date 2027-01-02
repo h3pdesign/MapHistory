@@ -948,3 +948,11 @@ What and where|Quoi et où|Qué y dónde|Hvad og hvor
 What is uncertain|Ce qui est incertain|Lo que es incierto|Hvad der er usikkert
 How large it is|Quelle est sa taille|Qué tamaño tiene|Hvor stort det er
 Sources and method|Sources et méthode|Fuentes y método|Kilder og metode
+Spaceflight|Espace|Espacio|Rumfart
+Museum of spaceflight|Musée de l’exploration spatiale|Museo de los viajes espaciales|Museum for rumfart
+Off the Earth|Quitter la Terre|Lejos de la Tierra|Væk fra Jorden
+From the first rockets to Sputnik, Apollo, the space stations and Starship in nine halls, with 35 models in 3D. Build a rocket and dock a ship yourself.|Des premières fusées à Spoutnik, Apollo, les stations spatiales et Starship en neuf salles, avec 35 maquettes en 3D. Construisez une fusée et amarrez un vaisseau vous-même.|De los primeros cohetes al Sputnik, Apolo, las estaciones espaciales y Starship en nueve salas, con 35 modelos en 3D. Construye un cohete y acopla una nave tú mismo.|Fra de første raketter til Sputnik, Apollo, rumstationerne og Starship i ni sale med 35 modeller i 3D. Byg en raket, og kobl selv et skib til.
+Space stations|Stations spatiales|Estaciones espaciales|Rumstationer
+Build a rocket|Construire une fusée|Construye un cohete|Byg en raket
+Dock a ship|Amarrer un vaisseau|Acoplar una nave|Kobl et skib til
+From the first rockets to the space stations and Starship, with models to turn, a rocket to build and a ship to dock.|Des premières fusées aux stations spatiales et à Starship, avec des maquettes à tourner, une fusée à construire et un vaisseau à amarrer.|De los primeros cohetes a las estaciones espaciales y Starship, con modelos para girar, un cohete para construir y una nave para acoplar.|Fra de første raketter til rumstationerne og Starship, med modeller at dreje, en raket at bygge og et skib at koble til.
