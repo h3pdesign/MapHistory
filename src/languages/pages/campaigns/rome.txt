@@ -4,7 +4,7 @@ Down to the Persian Gulf|Jusqu’au golfe Persique|Hasta el golfo Pérsico|Ned t
 Return and failure at Hatra|Retour et échec devant Hatra|Regreso y fracaso en Hatra|Tilbagetog og nederlag ved Hatra
 Avidius Cassius takes Ctesiphon|Avidius Cassius prend Ctésiphon|Avidio Casio toma Ctesifonte|Avidius Cassius indtager Ktesifon
 Severus sacks Ctesiphon|Sévère pille Ctésiphon|Severo saquea Ctesifonte|Severus plyndrer Ktesifon
-Shapur I captures Valerian|Chapour Ier capture Valérien|Sapor I captura a Valeriano|Shapur I tager Valerian til fange
+Shapur I captures Valerian|Chapour Ier capture Valérien|Sapor I captura a Valeriano|Shapur 1. tager Valerian til fange
 Batavian revolt|Révolte des Bataves|Rebelión bátava|Bataveroprøret
 Roman army|Armée romaine|Ejército romano|Romersk hær
 Opponents in civil wars and revolts|Adversaires dans les guerres civiles et révoltes|Adversarios en guerras civiles y revueltas|Modstandere i borgerkrige og oprør
@@ -120,7 +120,7 @@ Constantine defeats Licinius|Constantin bat Licinius|Constantino derrota a Licin
 Crispus wins at the Hellespont|Crispus vainc dans l’Hellespont|Crispo vence en el Helesponto|Crispus sejrer ved Hellespont
 To Persian Gulf|Vers le golfe Persique|Al golfo Pérsico|Til Den Persiske Golf
 Return by Hatra|Retour par Hatra|Regreso por Hatra|Tilbage over Hatra
-Shapur I|Chapour Ier|Sapor I|Shapur I
+Shapur I|Chapour Ier|Sapor I|Shapur 1.
 Agrippa|Agrippa|Agripa|Agrippa
 Albinus|Albinus|Albino|Albinus
 Antony|Antoine|Antonio|Antonius

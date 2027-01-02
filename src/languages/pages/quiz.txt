@@ -3,7 +3,7 @@ All seven. The museum bows to you.|Les sept. Le musée s’incline devant vous.|
 Well done, you know your way around.|Bravo, vous vous y connaissez.|Bien hecho, te orientas bien.|Godt klaret, du kender vejen.
 A solid start. Look up what was new to you.|Un bon début. Regardez ce qui était nouveau pour vous.|Un buen comienzo. Mira lo que era nuevo para ti.|En solid begyndelse. Slå op, hvad der var nyt for dig.
 A hard day. Every answer below leads to its place in the museum.|Une dure journée. Chaque réponse ci-dessous mène à sa place dans le musée.|Un día difícil. Cada respuesta de abajo lleva a su lugar en el museo.|En svær dag. Hvert svar nedenfor fører til sit sted i museet.
-The quiz could not be loaded.|Impossible de charger le quiz.|No se pudo cargar el concurso.|Quizzen kunne ikke hentes.
+The quiz could not be loaded.|Impossible de charger le quiz.|No se pudo cargar el cuestionario.|Quizzen kunne ikke hentes.
 You had {} of 7 right. The next one comes at midnight.|Vous aviez {} bonnes réponses sur 7. Le prochain arrive à minuit.|Acertaste {} de 7. El próximo llega a medianoche.|Du havde {} af 7 rigtige. Den næste kommer ved midnat.
 day in a row|jour de suite|día seguido|dag i træk
 {} of 7|{} sur 7|{} de 7|{} af 7
@@ -25,7 +25,7 @@ a mix|un mélange|una mezcla|en blanding
 {} of {} right|{} sur {} justes|{} de {} correctas|{} af {} rigtige
 {} in a row|{} de suite|{} seguidas|{} i træk
 , your best|, votre record|, tu récord|, din bedste
-All of the quiz|Tout le quiz|Todo el concurso|Hele quizzen
+All of the quiz|Tout le quiz|Todo el cuestionario|Hele quizzen
 {} of 7 right|{} sur 7 justes|{} de 7 correctas|{} af 7 rigtige
 Orbiseum, challenge of {}: {} of 7|Orbiseum, défi du {} : {} sur 7|Orbiseum, reto del {}: {} de 7|Orbiseum, udfordring {}: {} af 7
 Copied. Paste it wherever you like.|Copié. Collez-le où vous voulez.|Copiado. Pégalo donde quieras.|Kopieret. Sæt det ind, hvor du vil.

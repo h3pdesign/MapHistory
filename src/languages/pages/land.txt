@@ -633,7 +633,6 @@ Engine|Moteur|Motor|Motor
 Length|Longueur|Longitud|Længde
 Load@Gepäck|Paquetage|Equipo|Oppakning
 Range|Autonomie|Alcance|Rækkevidde
-Size|Taille|Tamaño|Størrelse
 Top speed|Vitesse maximale|Velocidad máxima|Topfart
 Weight|Poids|Peso|Vægt
 Wing span|Envergure|Envergadura|Spændvidde

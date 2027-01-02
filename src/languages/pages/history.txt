@@ -1,6 +1,6 @@
 # French, Spanish and Danish for src/history.js: English|French|Spanish|Danish.
 Development of |Développement : |Desarrollo de |Udviklingen af 
-Nothing found for “{}”.|Rien trouvé pour « {} ».|No se encontró nada para «{}».|Intet fundet for »{}«.
+Nothing found for “{}”.|Aucun résultat pour « {} ».|No se encontró nada para «{}».|Intet fundet for »{}«.
 No events with these filters.|Aucun événement avec ces filtres.|Ningún suceso con estos filtros.|Ingen begivenheder med disse filtre.
 Search all regions and events|Chercher dans toutes les régions et tous les événements|Buscar en todas las regiones y sucesos|Søg i alle regioner og begivenheder
 Show all events|Montrer tous les événements|Mostrar todos los sucesos|Vis alle begivenheder

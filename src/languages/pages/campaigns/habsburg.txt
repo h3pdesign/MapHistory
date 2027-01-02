@@ -1,6 +1,6 @@
 # French, Spanish and Danish for public/campaigns/habsburg.json: English|French|Spanish|Danish.
 1859 Italy|1859 Italie|1859 Italia|1859 Italien
-Guard and Napoleon III to Genoa|Garde et Napoléon III vers Gênes|Guardia y Napoleón III a Génova|Garden og Napoleon III til Genova
+Guard and Napoleon III to Genoa|Garde et Napoléon III vers Gênes|Guardia y Napoleón III a Génova|Garden og Napoleon 3. til Genova
 Across the Mont Cenis|Par le Mont-Cenis|Por el Mont Cenis|Over Mont Cenis
 Magenta and Solferino|Magenta et Solférino|Magenta y Solferino|Magenta og Solferino
 Austrians to the Quadrilateral|Autrichiens vers le Quadrilatère|Austriacos al Cuadrilátero|Østrigerne til fæstningsfirkanten
@@ -12,15 +12,15 @@ Swiss Confederates|Confédérés suisses|Confederados suizos|De schweiziske edsf
 1276–78 Rudolf wins Austria|1276–78 Rodolphe gagne l’Autriche|1276–78 Rodolfo gana Austria|1276–78 Rudolf vinder Østrig
 King Rudolf to Vienna|Le roi Rodolphe vers Vienne|El rey Rodolfo a Viena|Kong Rudolf til Wien
 Rudolf to the Marchfeld|Rodolphe vers le Marchfeld|Rodolfo a Marchfeld|Rudolf til Marchfeld
-Ladislaus IV of Hungary|Ladislas IV de Hongrie|Ladislao IV de Hungría|Ladislaus IV af Ungarn
-Ottokar II of Bohemia|Ottokar II de Bohême|Ottokar II de Bohemia|Ottokar II af Böhmen
+Ladislaus IV of Hungary|Ladislas IV de Hongrie|Ladislao IV de Hungría|Ladislaus 4. af Ungarn
+Ottokar II of Bohemia|Ottokar II de Bohême|Ottokar II de Bohemia|Ottokar 2. af Böhmen
 1315–86 War with the Swiss|1315–86 Guerre contre les Suisses|1315–86 Guerra con los suizos|1315–86 Krig mod schweizerne
-Duke Leopold I|Duc Léopold Ier|Duque Leopoldo I|Hertug Leopold I
+Duke Leopold I|Duc Léopold Ier|Duque Leopoldo I|Hertug Leopold 1.
 Men of Schwyz|Hommes de Schwytz|Hombres de Schwyz|Mænd fra Schwyz
-Duke Leopold III|Duc Léopold III|Duque Leopoldo III|Hertug Leopold III
+Duke Leopold III|Duc Léopold III|Duque Leopoldo III|Hertug Leopold 3.
 1477 Maximilian rides to his bride|1477 Maximilien chevauche vers sa fiancée|1477 Maximiliano cabalga hacia su novia|1477 Maximilian rider til sin brud
 Maximilian to Ghent|Maximilien vers Gand|Maximiliano a Gante|Maximilian til Gent
-1517–56 Journeys of Charles V|1517–56 Voyages de Charles Quint|1517–56 Viajes de Carlos V|1517–56 Karl V’s rejser
+1517–56 Journeys of Charles V|1517–56 Voyages de Charles Quint|1517–56 Viajes de Carlos V|1517–56 Karl 5.s rejser
 To Spain|Vers l’Espagne|A España|Til Spanien
 To Valladolid|Vers Valladolid|A Valladolid|Til Valladolid
 Back to the Netherlands|Retour aux Pays-Bas|De vuelta a los Países Bajos|Tilbage til Nederlandene
@@ -35,7 +35,7 @@ Withdrawal|Repli|Retirada|Tilbagetog
 Ferdinand takes Buda|Ferdinand prend Buda|Fernando toma Buda|Ferdinand indtager Buda
 Salm to Tokaj|Salm vers Tokaj|Salm a Tokaj|Salm til Tokaj
 To the coronation|Vers le couronnement|A la coronación|Til kroningen
-1535 Charles V at Tunis|1535 Charles Quint à Tunis|1535 Carlos V en Túnez|1535 Karl V ved Tunis
+1535 Charles V at Tunis|1535 Charles Quint à Tunis|1535 Carlos V en Túnez|1535 Karl 5. ved Tunis
 The emperor’s fleet|Flotte de l’empereur|La flota del emperador|Kejserens flåde
 March on Tunis|Marche sur Tunis|Marcha sobre Túnez|March mod Tunis
 Return to Sicily|Retour en Sicile|Regreso a Sicilia|Tilbage til Sicilien
@@ -55,7 +55,7 @@ Relief of Sisak|Secours à Sisak|Socorro de Sisak|Undsætning af Sisak
 Sinan Pasha to Győr|Sinan Pacha vers Győr|Sinán Pachá a Győr|Sinan Pasha til Győr
 Mansfeld to Esztergom|Mansfeld vers Esztergom|Mansfeld a Esztergom|Mansfeld til Esztergom
 Michael the Brave|Michel le Brave|Miguel el Valiente|Mihai den Tapre
-Mehmed III to Eger|Mehmed III vers Eger|Mehmed III a Eger|Mehmed III til Eger
+Mehmed III to Eger|Mehmed III vers Eger|Mehmed III a Eger|Mehmed 3. til Eger
 Schwarzenberg retakes Győr|Schwarzenberg reprend Győr|Schwarzenberg recupera Győr|Schwarzenberg generobrer Győr
 Ibrahim Pasha to Kanizsa|Ibrahim Pacha vers Kanizsa|Ibrahim Pachá a Kanizsa|Ibrahim Pasha til Kanizsa
 Spinola to Twente|Spinola vers la Twente|Spínola a Twente|Spinola til Twente
@@ -72,7 +72,7 @@ Ferdinand of Hungary|Ferdinand de Hongrie|Fernando de Hungría|Ferdinand af Unga
 Bernard and Horn|Bernard et Horn|Bernardo y Horn|Bernhard og Horn
 The Cardinal-Infante|Le cardinal-infant|El cardenal-infante|Kardinalinfanten
 1683 Vienna|1683 Vienne|1683 Viena|1683 Wien
-John III Sobieski|Jean III Sobieski|Juan III Sobieski|Jan III Sobieski
+John III Sobieski|Jean III Sobieski|Juan III Sobieski|Jan 3. Sobieski
 Charles of Lorraine withdraws|Charles de Lorraine se replie|Carlos de Lorena se repliega|Karl af Lothringen trækker sig tilbage
 Bavarians and Saxons|Bavarois et Saxons|Bávaros y sajones|Bayrere og sachsere
 Ottoman retreat|Retraite ottomane|Retirada otomana|Osmannisk tilbagetog
@@ -99,7 +99,7 @@ Count of Toulouse|Comte de Toulouse|Conde de Toulouse|Greven af Toulouse
 Archduke Charles and Peterborough|Archiduc Charles et Peterborough|Archiduque Carlos y Peterborough|Ærkehertug Karl og Peterborough
 Galway and Das Minas|Galway et Das Minas|Galway y Das Minas|Galway og Das Minas
 Starhemberg and Stanhope|Starhemberg et Stanhope|Starhemberg y Stanhope|Starhemberg og Stanhope
-Philip V and Vendôme|Philippe V et Vendôme|Felipe V y Vendôme|Filip V og Vendôme
+Philip V and Vendôme|Philippe V et Vendôme|Felipe V y Vendôme|Filip 5. og Vendôme
 1716–17 Prince Eugene|1716–17 Le prince Eugène|1716–17 El príncipe Eugenio|1716–17 Prins Eugen
 Damat Ali Pasha|Damat Ali Pacha|Damat Alí Pachá|Damat Ali Pasha
 Eugene to Temesvár|Eugène vers Temesvár|Eugenio a Temesvár|Eugen til Temesvár
@@ -117,7 +117,7 @@ Charles Albert of Bavaria|Charles-Albert de Bavière|Carlos Alberto de Baviera|K
 Khevenhüller to Munich|Khevenhüller vers Munich|Khevenhüller a Múnich|Khevenhüller til München
 Belle-Isle’s retreat from Prague|Retraite de Belle-Isle de Prague|Retirada de Belle-Isle de Praga|Belle-Isles tilbagetog fra Prag
 1744–45 Second Silesian War|1744–45 Deuxième guerre de Silésie|1744–45 Segunda guerra de Silesia|1744–45 Anden Schlesiske Krig
-Frederick II to Prague|Frédéric II vers Prague|Federico II a Praga|Frederik II til Prag
+Frederick II to Prague|Frédéric II vers Prague|Federico II a Praga|Frederik 2. til Prag
 Retreat to Silesia|Retraite en Silésie|Retirada a Silesia|Tilbagetog til Schlesien
 Night march|Marche de nuit|Marcha nocturna|Natmarch
 The Old Dessauer|Le Vieux Dessauer|El viejo Dessauer|Den Gamle Dessauer
@@ -204,7 +204,7 @@ To the gates of Budapest|Aux portes de Budapest|A las puertas de Budapest|Til Bu
 Prisoner at Tihany|Prisonnier à Tihany|Prisionero en Tihany|Fange i Tihany
 To Madeira|Vers Madère|A Madeira|Til Madeira
 Mont Cenis|Mont-Cenis|Mont Cenis|Mont Cenis
-Napoleon III|Napoléon III|Napoleón III|Napoleon III
+Napoleon III|Napoléon III|Napoleón III|Napoleon 3.
 Towards Trieste|Vers Trieste|Hacia Trieste|Mod Trieste
 Alba|Albe|Alba|Alba
 Reserve Army|Armée de réserve|Ejército de reserva|Reservehæren
@@ -223,14 +223,14 @@ Halil Pasha|Halil Pacha|Halil Pachá|Halil Pasha
 Hasan Pasha|Hasan Pacha|Hasán Pachá|Hasan Pasha
 Ibrahim Pasha|Ibrahim Pacha|Ibrahim Pachá|Ibrahim Pasha
 King Rudolf|Roi Rodolphe|Rey Rodolfo|Kong Rudolf
-Ladislaus IV|Ladislas IV|Ladislao IV|Ladislaus IV
+Ladislaus IV|Ladislas IV|Ladislao IV|Ladislaus 4.
 Lefebvre’s Bavarians|Bavarois de Lefebvre|Bávaros de Lefebvre|Lefebvres bayrere
 Lorraine|Lorraine|Lorena|Lothringen
 Louis William|Louis-Guillaume|Luis Guillermo|Ludvig Vilhelm
 Max Emanuel|Maximilien-Emmanuel|Maximiliano Manuel|Max Emanuel
 Murat’s retreat|Retraite de Murat|Retirada de Murat|Murats tilbagetog
 Parma|Parme|Parma|Parma
-Philip V|Philippe V|Felipe V|Filip V
+Philip V|Philippe V|Felipe V|Filip 5.
 Romanian attack|Attaque roumaine|Ataque rumano|Rumænsk angreb
 Royal Guard|Garde royale|Guardia Real|Kongegarden
 Rudolf|Rodolphe|Rodolfo|Rudolf

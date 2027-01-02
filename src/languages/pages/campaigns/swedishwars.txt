@@ -1,19 +1,19 @@
 # French, Spanish and Danish for public/campaigns/swedishwars.json: English|French|Spanish|Danish.
 Dutch, Brandenburgers and other allies of Denmark|Néerlandais, Brandebourgeois et autres alliés du Danemark|Neerlandeses, brandeburgueses y otros aliados de Dinamarca|Hollændere, brandenburgere og Danmarks andre allierede
 Northern Seven Years' War 1563–70|Guerre nordique de Sept Ans 1563–70|Guerra Nórdica de los Siete Años 1563–70|Den Nordiske Syvårskrig 1563–70
-Frederik II|Frédéric II|Federico II|Frederik II
-Erik XIV|Éric XIV|Erico XIV|Erik XIV
+Frederik II|Frédéric II|Federico II|Frederik 2.
+Erik XIV|Éric XIV|Erico XIV|Erik 14.
 Kalmar War 1611–13|Guerre de Kalmar 1611–13|Guerra de Kalmar 1611–13|Kalmarkrigen 1611–13
 Gustavus Adolphus|Gustave II Adolphe|Gustavo Adolfo|Gustav Adolf
 Danish fleet|Flotte danoise|Flota danesa|Dansk flåde
 Torstensson War 1643–45|Guerre de Torstenson 1643–45|Guerra de Torstenson 1643–45|Torstenssonkrigen 1643–45
 Wrangel and Louis De Geer’s ships|Wrangel et les navires de Louis De Geer|Wrangel y los barcos de Louis De Geer|Wrangel og Louis De Geers skibe
 War of 1657|Guerre de 1657|Guerra de 1657|Krigen i 1657
-Charles X Gustav and Wrangel|Charles X Gustave et Wrangel|Carlos X Gustavo y Wrangel|Karl X Gustav og Wrangel
-Charles X Gustav’s march from Poland|Marche de Charles X Gustave depuis la Pologne|Marcha de Carlos X Gustavo desde Polonia|Karl X Gustavs march fra Polen
-Frederik III’s army|Armée de Frédéric III|Ejército de Federico III|Frederik III’s hær
+Charles X Gustav and Wrangel|Charles X Gustave et Wrangel|Carlos X Gustavo y Wrangel|Karl 10. Gustav og Wrangel
+Charles X Gustav’s march from Poland|Marche de Charles X Gustave depuis la Pologne|Marcha de Carlos X Gustavo desde Polonia|Karl 10. Gustavs march fra Polen
+Frederik III’s army|Armée de Frédéric III|Ejército de Federico III|Frederik 3.s hær
 March across the Belts 1658|Traversée des Belts 1658|Marcha a través de los Belts 1658|Marchen over bælterne 1658
-Charles X Gustav|Charles X Gustave|Carlos X Gustavo|Karl X Gustav
+Charles X Gustav|Charles X Gustave|Carlos X Gustavo|Karl 10. Gustav
 Siege of Copenhagen 1658–60|Siège de Copenhague 1658–60|Asedio de Copenhague 1658–60|Københavns belejring 1658–60
 Dutch fleet|Flotte néerlandaise|Flota neerlandesa|Hollandsk flåde
 Brandenburgers, Imperial troops and Poles|Brandebourgeois, Impériaux et Polonais|Brandeburgueses, imperiales y polacos|Brandenburgere, kejserlige og polakker
@@ -21,8 +21,8 @@ Wrangel on Langeland and Lolland|Wrangel sur Langeland et Lolland|Wrangel en Lan
 Liberation of Funen 1659|Libération de la Fionie 1659|Liberación de Fionia 1659|Fyns befrielse 1659
 De Ruyter’s fleet|Flotte de De Ruyter|Flota de De Ruyter|De Ruyters flåde
 Scanian War 1675–79|Guerre de Scanie 1675–79|Guerra de Escania 1675–79|Den Skånske Krig 1675–79
-Christian V|Christian V|Cristián V|Christian V
-Charles XI|Charles XI|Carlos XI|Karl XI
+Christian V|Christian V|Cristián V|Christian 5.
+Charles XI|Charles XI|Carlos XI|Karl 11.
 Niels Juel, later Cornelis Tromp|Niels Juel, puis Cornelis Tromp|Niels Juel, luego Cornelis Tromp|Niels Juel, senere Cornelis Tromp
 Frederick William of Brandenburg|Frédéric-Guillaume de Brandebourg|Federico Guillermo de Brandeburgo|Frederik Vilhelm af Brandenburg
 Svend Poulsen, the real Gøngehøvding|Svend Poulsen, le vrai chef des Gønger|Svend Poulsen, el verdadero jefe de los gønger|Svend Poulsen, den virkelige Gøngehøvding
