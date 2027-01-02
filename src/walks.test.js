@@ -28,8 +28,8 @@ test('each place has a picture, both languages and a mark of how sure it is',asy
     for(const s of stops)assert.ok([...s.at,...s.look].length===6&&[...s.at,...s.look].every(Number.isFinite),w.id)
   }
 })
-for(const {id,tour} of walks)test(`${id}: whole shapes, and a way from stop to stop`,async()=>{
-  const {build,about}=await import(`./walks/${id}.js`),place=build(plots[id]?await wonder(plots[id]):flat),{stops}=await tour(),zones=new Set(place.zones.map(z=>z.id))
+for(const {id,tour,given} of walks)test(`${id}: whole shapes, and a way from stop to stop`,async()=>{
+  const {build,about}=await import(`./walks/${id}.js`),place=build(plots[id]?await wonder(plots[id]):given?await (await given()).buildHome(id,true):flat),{stops}=await tour(),zones=new Set(place.zones.map(z=>z.id))
   for(const m of place.meshes){assert.ok(zones.has(m.zone));assert.ok(m.position.every(Number.isFinite)&&m.normal.every(Number.isFinite),m.zone+' '+m.surface);assert.ok(m.index.every(i=>i<m.position.length/3))}
   for(const z of place.zones)for(const other of z.sees||[])assert.ok(zones.has(other),`${z.id} sees ${other}`)
   const {figure,cell=.12,box,low:deep,high:tall}=about.walk||{},low=[1e9,1e9,1e9],high=[-1e9,-1e9,-1e9],parts=[...place.meshes.filter(m=>!m.ghost),...place.solid||[]]

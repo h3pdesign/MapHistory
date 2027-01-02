@@ -1,4 +1,4 @@
-import {createElement,ArrowLeft,ArrowRight,ExternalLink,Hammer,HandCoins,House,MapPin,Rotate3d,Shirt,Soup} from 'lucide'
+import {createElement,ArrowLeft,ArrowRight,ExternalLink,Footprints,Hammer,HandCoins,House,MapPin,Rotate3d,Shirt,Soup} from 'lucide'
 import {onLanguage,languageButton} from './i18n.js'
 import {musicButton} from './musicSwitch.js'
 import {leaving} from './trail.js'
@@ -9,9 +9,12 @@ import {button,make,of,plain,t} from './biology/parts.js'
 import {byId,halls,homes,subjects} from './everyday/homes.js'
 import {sources} from './everyday/sources.js'
 import {wages,without} from './everyday/wages.js'
+import {walks} from './walks/index.js'
 import './everyday.css'
 
 // The museum of everyday life: twelve homes cut open as models in 3D, each with what its people ate, wore, earned and built. docs/everyday-life.md tells how.
+// The homes that one can also walk through, in #walks.
+const open=new Set(walks.filter(w=>w.home).map(w=>w.id))
 const icons={eat:Soup,wear:Shirt,earn:HandCoins,live:House}
 const hallOf=new Map(halls.flatMap(h=>h.homes.map(id=>[id,h])))
 const picture=(id,lazy=true)=>Object.assign(new Image(),{src:`./everyday/${id}.webp`,alt:'',loading:lazy?'lazy':'eager',decoding:'async'})
@@ -81,6 +84,7 @@ export function createEverydayMuseum(leave){
     const told=make('div','edTold',
       make('div','edWays',button('edHome',front,make('i','',String(room.number)),of(room.title)),make('span','spacer'),step(homes[at-1],ArrowLeft),step(homes[at+1],ArrowRight)),
       make('h2','',of(h.name)),make('p','edWhen',of(h.when),' · ',of(h.where),make('br'),of(h.who)),make('p','edIntro',of(h.intro)),
+      open.has(h.id)?Object.assign(make('a','edInside',createElement(Footprints),t('Step inside','Hineingehen')),{href:'#walks?place='+h.id}):'',
       ...subjects.map(([id,title])=>make('section','edSubject',make('h3','',createElement(icons[id]),of(title)),make('p','',of(h[id])),
         button('edInline',()=>compare(id),t('Compare with the other homes','Mit den anderen Häusern vergleichen')))),
       make('p','edMade',createElement(Hammer),make('span','',make('b','',t('The model. ','Das Modell. ')),of(h.made),' ',t('The people in it are imagined.','Die Menschen darin sind erfunden.'))),
@@ -112,7 +116,8 @@ export function createEverydayMuseum(leave){
     })
     const door=make('section','edDoor',make('div','',make('h2','',t('At home in twelve ages','Zu Hause in zwölf Zeiten')),
       make('p','',t('What was on the table, what did people wear, what did a day’s work bring, and how was the house built? Twelve homes stand open here, from a house of the Stone Age to a new flat of 1960. They belong to farmers, craftsmen and workers, not to kings.','Was stand auf dem Tisch, was trugen die Menschen, was brachte ein Arbeitstag, und wie war das Haus gebaut? Zwölf Häuser stehen hier offen, vom Haus der Steinzeit bis zur Neubauwohnung von 1960. Sie gehören Bauern, Handwerkern und Arbeitern, nicht Königen.')),
-      subjectRow()))
+      subjectRow(),
+      make('p','edOpen',make('b','',t('Step inside: ','Hineingehen: ')),...[...open].flatMap((id,i)=>[i?', ':'',Object.assign(make('a','',of(byId.get(id).short)),{href:'#walks?place='+id})]),'.')))
     const about=make('section','edAbout',make('h2','',t('What is known and what is filled in','Was bekannt ist und was ergänzt ist')),
       make('p','',t('Each page names its sources and says what of the model was found and what we have filled in. A single home cannot stand for a whole people: the rich lived differently everywhere, and so did those who were enslaved or had no home at all.','Jede Seite nennt ihre Quellen und sagt, was am Modell gefunden und was von uns ergänzt ist. Ein einzelnes Haus steht nicht für ein ganzes Volk: Reiche lebten überall anders, und ebenso Versklavte und Menschen ohne Wohnung.')),
       make('details','',make('summary','',t('All sources','Alle Quellen')),make('ul','',...[...sources.values()].map(s=>make('li','',Object.assign(make('a','',s.name),{href:s.url,target:'_blank',rel:'noopener'}))))))

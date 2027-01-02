@@ -6,8 +6,8 @@ import {figure} from '../../land/soldiers.js'
 export const wood=['#7a5535','wood'],dark=['#4a3020','wood'],pale=['#a98355','wood'],clay=['#a5623f','paint'],iron=['#35373a','iron'],brass=['#c39a46','metal'],straw=['#c2a562','fur'],reed=['#a9925a','cloth'],linen=['#e4dccb','cloth'],wicker=['#a37c48','cloth'],stone=['#8f8a80','paint'],bread=['#a86f35','leather'],ember=['#f0702a','shade'],leaf=['#5d7a3a','cloth'],steam=['#dfe3e4','pane']
 export const PI=Math.PI,front=-PI/2,turnTo={front:-PI/2,back:PI/2,right:0,left:PI}
 
-/** A kit with larger things for homes. build(k) draws one. */
-export function home(look,build){
+/** A kit with larger things for homes. build(k) draws one. bare gives its triangles only, for the walk of src/walks/homes.js. */
+export function home(look,build,bare){
   const k=landKit(),{at,box,bar,ball,turned,pad,loft,tube,ring}=k,h={...k}
   h.roll=dice(41)
   /** A person: where the feet stand, where they look (an angle around y), dress as in src/land/unitForms.js. more: long hair (bun, loose, braid, veil, scarf, bonnet, bob), what the hands hold, size. */
@@ -82,7 +82,7 @@ export function home(look,build){
   h.thatch=(x0,x1,[y0,z0],[y1,z1],c=straw,thick=.22,rows=7)=>{for(let i=0;i<rows;i++){const a=i/rows,b=(i+1.25)/rows,p=t=>[y0+(y1-y0)*t,z0+(z1-z0)*t],[ya,za]=p(a),[yb,zb]=p(Math.min(1,b)),n=Math.round((x1-x0)/.16),l=Math.hypot(yb-ya,zb-za),s=Math.sign(z1-z0);at([(x0+x1)/2,(ya+yb)/2,(za+zb)/2],[-s*Math.atan2(yb-ya,Math.abs(zb-za)),0,0],()=>{for(let j=0;j<n;j++)pad([(j+.5-n/2)*(x1-x0)/n,(h.roll()-.5)*.025,0],[(x1-x0)/n*1.04,thick*(.8+h.roll()*.25),l*(1+h.roll()*.05)],c,[.05*s,0,0],.05)})}}
   /** Tiles on a slope: flat ones with a rounded one over each joint. */
   h.tiles=(x0,x1,[y0,z0],[y1,z1],c=['#a8573a','paint'],w=.26,rows=5,round=.05)=>{const s=Math.sign(z1-z0),slope=-s*Math.atan2(y1-y0,Math.abs(z1-z0)),l=Math.hypot(y1-y0,z1-z0)/rows,n=Math.round((x1-x0)/w);for(let i=0;i<rows;i++){const t=(i+.5)/rows;at([(x0+x1)/2,y0+(y1-y0)*t,z0+(z1-z0)*t],[slope,0,0],()=>{box([0,0,0],[x1-x0,.025,l*1.08],c,[.06*s,0,0]);if(round)for(let j=0;j<=n;j++){const x=(j-n/2)*(x1-x0)/n;tube([[x,.03,-l*.54],[x,.045,l*.54]],[round,round*.92],c,{n:10,steps:1})}else for(let j=0;j<=n;j++)box([(j-n/2+(i%2)/2)*(x1-x0)/n,.014,0],[.008,.006,l],['#4a2a20','paint'])})}}
-  build(h)
+  build(h);if(bare)return k.plain()
   const made=k.made(2)
   return {...made,look}
 }

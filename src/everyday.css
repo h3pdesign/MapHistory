@@ -73,6 +73,11 @@
 #everyday .edSubject .edInline{display:inline-block;margin-top:7px;font-size:12.5px}
 .edTold .edMade{display:flex;gap:11px;margin-top:28px;padding:13px 15px;border-radius:9px;background:var(--tint);font-size:13.5px;line-height:1.5}
 .edMade svg{flex:none;width:18px;height:18px;margin-top:1px}
+#everyday .edInside{display:inline-flex;align-items:center;gap:9px;min-height:44px;box-sizing:border-box;margin-top:16px;padding:8px 18px;border-radius:9px;background:var(--accent);color:var(--surface);font-size:15px;font-weight:620;text-decoration:none}
+#everyday .edInside:hover{filter:brightness(1.08)}
+.edInside svg{flex:none;width:19px;height:19px}
+.edDoor .edOpen{margin-top:22px;font-size:15px}
+.edDoor .edOpen a{color:inherit}
 .edLinks{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}
 #everyday .edLink{display:inline-flex;align-items:center;gap:8px;min-height:38px;box-sizing:border-box;padding:6px 13px;border:1px solid var(--edge);border-radius:9px;color:var(--accent);font-size:13px;font-weight:570;line-height:1.25;text-decoration:none}
 #everyday .edLink:hover{border-color:var(--accent);background:var(--tint)}

@@ -1,7 +1,7 @@
 import {PI,bread,clay,dark,home,leaf,linen,pale,reed,stone,turnTo,wicker,wood} from './parts.js'
 
 // A house in Çatalhöyük, about 6500 BCE: no door and no window, one climbs in through the roof. Oven below the ladder, whitened platforms, a store.
-export default ()=>home([24,24,1],h=>{
+export default bare=>home([24,24,1],h=>{
   const {box,bar,ball,at,wall,person,pad,ring,tube,turned,loft}=h,mud=['#a08260','paint'],white=['#e4dbc8','paint'],red=['#9c3426','paint'],W=6.4,D=4.2,H=2.6
   box([.0,-.15,0],[W+.9,.3,D+.9],['#8d7355','paint']);box([0,.004,0],[W,.02,D],['#cbb794','paint'])
   wall([-W/2,-D/2-.2],[W/2,-D/2-.2],H,.4,mud);wall([-W/2-.2,-D/2-.4],[-W/2-.2,D/2+.4],H,.4,mud);wall([W/2+.2,-D/2-.4],[W/2+.2,D/2+.4],.62,.4,mud);wall([-W/2,D/2+.2],[W/2,D/2+.2],.3,.4,mud)
@@ -34,4 +34,4 @@ export default ()=>home([24,24,1],h=>{
   person([-.35,.28,-1.25],turnTo.front,{...bast,pose:'ground',hold:'rest',beard:true,coat:['#7d5a3c','fur'],skirt:.45})
   person([-1.05,0,-.2],turnTo.front+.35,{...bast,hold:'give',size:.64,coat:['#a88a5e','cloth'],fringe:true})
   person([1.05,0,.1],PI*1.1,{...bast,coat:['#8a6a48','cloth'],hold:'work',loose:.3,skirt:.35,fringe:true})
-})
+},bare)

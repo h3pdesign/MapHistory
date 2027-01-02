@@ -253,5 +253,12 @@ export function landKit(fine=1){
     for(const mesh of group.children){const all=mesh.geometry.attributes.position.array;for(let i=0;i<all.length;i+=3){p.fromArray(all,i);if(!mesh.matrixAutoUpdate)p.applyMatrix4(mesh.matrix);p.multiplyScalar(scale);if(p.y<low)foot.expandByPoint(p)}}
     return {group,cycle:play,parts,muzzles,scale,props:[],box,foot,length:box.max.x-box.min.x,span:box.max.z-box.min.z,belly:0,footed:true,dispose(){for(const t of trash)t.dispose()}}
   }
-  return {fine,at,frame,pad,add,loft,rect,wedge,oval,box,bar,tube,ball,turned,ring,slides:named('barrel',slides),stays:named('ammo',stays),wheels:named('wheel',wheels),flies:named('rocket',flies),muzzle,swings,thrusts,darts,acts,cycle,rest,moves,local,made}
+  /** The bare triangles without pictures, for src/walks/homes.js: [{look:[colour,finish],position,normal,uv}], uv in metres. It needs no page, so tests can use it. */
+  function plain(){
+    return [...bins].map(([key,list])=>{
+      const all=(name,n)=>{const out=new Float32Array(list.reduce((s,g)=>s+g.attributes.position.count,0)*n);let o=0;for(const g of list){const a=g.attributes[name].array;out.set(a,o);o+=a.length}return out}
+      const of={look:JSON.parse(key).slice(0,2),position:all('position',3),normal:all('normal',3),uv:all('uv',2).map(v=>v*4)};list.forEach(g=>g.dispose());return of
+    })
+  }
+  return {fine,plain,at,frame,pad,add,loft,rect,wedge,oval,box,bar,tube,ball,turned,ring,slides:named('barrel',slides),stays:named('ammo',stays),wheels:named('wheel',wheels),flies:named('rocket',flies),muzzle,swings,thrusts,darts,acts,cycle,rest,moves,local,made}
 }
