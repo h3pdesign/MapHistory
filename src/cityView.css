@@ -8,6 +8,17 @@
 .cityScene>canvas{outline:0;opacity:0;transition:opacity .3s}
 #city3d.ready .cityScene>canvas{opacity:1}
 .cityScene>.cityNames{pointer-events:none}
+/* Then and now: the later year lies over the earlier one, and the slider sets how much of it is seen. */
+.cityNow{position:absolute;inset:0;pointer-events:none}
+#city3d .cityScene:not(.later)>.cityNow+.cityNames,#city3d .cityScene.later>.cityNames:not(.cityNow+*){opacity:0}
+.cityCompare{width:min(440px,100%);box-sizing:border-box;padding:8px 10px 10px;border-radius:12px;background:var(--surface);box-shadow:var(--floating);pointer-events:auto}
+.cityCompare[hidden],.comparing .cityYear{display:none}
+.cityCompare>div{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr) 30px;gap:8px;align-items:center}
+#atlas .cityCompare select{width:100%;height:32px;padding:0 6px;text-overflow:ellipsis}
+#atlas .cityCompare .icon{width:30px;height:30px;padding:0}
+.cityCompare input[type=range]{height:24px;margin:6px 0 0;background:linear-gradient(to right,var(--fill) var(--pct),var(--track) var(--pct)) center/100% 5px no-repeat}
+.cityCompare.waiting input[type=range]{opacity:.45}
+.cityCompare p{margin:4px 0 0;font-size:12px}
 .citySights,.cityFoot{transition:opacity .3s}
 #city3d:not(.ready) :is(.citySights,.cityFoot),#city3d.leaving :is(.citySights,.cityFoot,.cityNames){opacity:0}
 #city3d.leaving{pointer-events:none}
@@ -62,6 +73,8 @@
   .cityAbout,.cityKnown{left:8px;width:calc(100% - 62px)}
   .cityLight :is(input,output){display:none}
   .cityCard{padding:9px 12px;max-height:180px;overflow:auto}
+  /* The comparison needs the room that is left. */
+  .comparing .cityLight,#atlas .atlasMap.solid:has(.comparing) .developCity{display:none}
   .cityCard h2{font-size:16px}
   .cityCard p{font-size:12px}
   #atlas.immersive .atlasMap.solid .atlasZoom{bottom:calc(112px + env(safe-area-inset-bottom))}
