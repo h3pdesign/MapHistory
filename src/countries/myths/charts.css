@@ -1,0 +1,57 @@
+/* The family of the gods, the world tree and the table of gods, see charts.js. The step beside a drawing looks as in the guide to inscriptions (stones.css). */
+.mcChart{display:grid;grid-template-columns:minmax(0,2.1fr) minmax(280px,1fr);gap:26px;align-items:start;max-width:1360px;margin:auto;padding:6px 40px 28px;box-sizing:border-box}
+.mcFrame{overflow-x:auto;border:6px solid #17120f;box-shadow:0 14px 26px -8px #000b}
+.mcFrame:focus-visible,.mcScroll:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.mcField{position:relative}
+.mcLines{line-height:0}
+.mcLines svg{display:block;width:100%}
+.countryMuseum .mcPoint{position:absolute;display:grid;justify-items:center;gap:0;height:auto;min-height:34px;padding:4px 9px;border-radius:5px;translate:-50% -50%;text-align:center;line-height:1.2}
+.mcPoint strong{font:600 14px/1.2 var(--serif)}
+.mcPoint small{font-size:11.5px;font-style:italic;opacity:.8}
+.mcChart .cmLinks{margin-top:14px}
+.mcChart .cmLinks:empty{display:none}
+/* Black figures on terracotta, as on a vase. */
+.mcFamily .mcField{padding:26px 0;background:radial-gradient(ellipse at 50% 40%,#d07a46,#b25b2e)}
+.mcFamily .mcLines svg{height:clamp(540px,68vh,680px)}
+.mcFamily .mcField::before,.mcFamily .mcField::after{content:'';position:absolute;left:0;right:0;height:14px;background:#1d1815;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M0 14H14V3H5V10H9V7' fill='none' stroke='%23000' stroke-width='2'/%3E%3C/svg%3E") 0 0/14px 14px round}
+.mcFamily .mcField::before{top:2px}
+.mcFamily .mcField::after{bottom:2px;transform:scaleY(-1)}
+.mcFamily path{fill:none;stroke:#1d181552;stroke-width:1.5px;vector-effect:non-scaling-stroke}
+.mcFamily path.on{stroke:#fff1d6;stroke-width:3px}
+.countryMuseum .mcFamily .mcPoint{border:1.5px solid #1d1815;background:#1d1815;color:#f5c295}
+.countryMuseum .mcFamily .old{background:#8c4220;border-color:#4a1f0c;color:#ffeed8}
+.countryMuseum .mcFamily .hero{border-radius:17px}
+.countryMuseum .mcFamily .near{border-color:#fff1d6;color:#fff6e6}
+.countryMuseum .mcFamily [aria-pressed=true]{background:#fff1d6;border-color:#1d1815;color:#1d1815}
+/* All of it fits beside its text on a screen, or stands above it. */
+.mcFamily{grid-template-columns:minmax(0,1fr) 280px}
+@media(max-width:1260px){.mcFamily{grid-template-columns:minmax(0,1fr)}}
+/* Slate and bronze. */
+.mcTree .mcLines svg{height:auto;aspect-ratio:9/7}
+.mcTree .mcField{background:linear-gradient(#35505c,#25333c 55%,#161d22)}
+.mcCrown{fill:#4f7361;opacity:.55}
+.mcWood{fill:#a8763a}
+.mcGrain{fill:none;stroke:#6d4618;stroke-width:3;stroke-linecap:round}
+.mcWater{fill:#7db4c4}
+.mcSnake{fill:none;stroke:#8fc0a0;stroke-width:9;stroke-linecap:round;stroke-linejoin:round}
+.mcBeast{fill:#e3b566}
+.countryMuseum .mcTree .mcPoint{border:1.5px solid #e3b566;border-radius:17px;background:#1c272ef2;color:#ffeccb}
+.countryMuseum .mcTree .mcPoint:hover{background:#31424c}
+.countryMuseum .mcTree .mcPoint strong{font-size:15px}
+.countryMuseum .mcTree [aria-pressed=true],.countryMuseum .mcTree [aria-pressed=true]:hover{background:#ffd98f;color:#1c272e}
+.mcCompared{display:grid;grid-template-columns:minmax(0,2fr) minmax(280px,1fr);gap:26px;align-items:start;max-width:1280px;margin:auto;padding:6px 40px 30px;box-sizing:border-box}
+.mcSheet{padding:20px 24px;border-radius:14px;background:light-dark(#fbf8f1,#262320);color:light-dark(#22201c,#f1ede4);box-shadow:0 16px 30px -10px #0009}
+.mcScroll{overflow-x:auto}
+.mcSheet table{width:100%;min-width:520px;border-collapse:collapse;font-size:14.5px}
+.mcSheet caption,.countryMuseum .mcSheet h3{display:block;height:auto;margin:0 0 10px;text-align:left;font:normal 24px/1.2 var(--serif);color:inherit}
+.mcSheet caption{display:table-caption}
+.mcSheet :is(th,td){padding:7px 12px 7px 0;border-top:1px solid #8883;text-align:left;vertical-align:top;line-height:1.35}
+.mcSheet thead :is(th,td){border:0;font-size:13px;opacity:.75}
+.mcSheet tbody th{font-weight:600}
+.mcSheet tbody td{font-family:var(--serif)}
+.mcNote{margin:12px 0 0;font-size:13px;line-height:1.5;opacity:.8}
+.mcSheet dl{display:grid;grid-template-columns:max-content minmax(0,1fr);gap:8px 16px;margin:0;font-size:14.5px;line-height:1.4}
+.mcSheet dt{font-weight:600}
+.mcSheet dd{margin:0;font-family:var(--serif)}
+@media(max-width:900px){.mcChart,.mcCompared{grid-template-columns:minmax(0,1fr);gap:14px;padding:4px 14px 22px}.mcFrame{border-width:4px}.mcSheet{padding:16px}}
+@media(max-width:600px){.countryMuseum .mcTree .mcPoint{min-height:28px;padding:3px 7px}.countryMuseum .mcTree .mcPoint strong{font-size:12.5px}}

@@ -6,6 +6,7 @@ import {inventions} from './countries/borrowed.js'
 import {exhibits} from './exhibits.js'
 import {cityLink,links,sectionOf} from './links.js'
 import {museums} from './museums.js'
+import {journeys} from './countries/myths/journeys.js'
 import {battles} from './battles/index.js'
 import {castles3d} from './castles/index.js'
 import {landModels} from './land/register.js'
@@ -26,6 +27,7 @@ const art=new Set((await json('public/art/art.json')).works.map(w=>w.id)),has=li
 const borrowable={ww:id=>wars.has(id),napoleon:id=>napoleon.has(id),art:id=>art.has(id),battle:has(battles.map(b=>b.id)),unit:has(landModels.map(u=>u.id)),plane:has(planeModels.map(p=>p.id.slice(4))),castle:has(castles3d.map(c=>c.id)),ruler:id=>busts.rome[id],historian:id=>busts.historians[id],site:id=>sites.has(id),city:id=>startCities.some(([link])=>link===cityLink(id)),
   piece:id=>countries[id.split('/')[0]]&&ids.has(id),invention:id=>inventions[id]&&exhibits[inventions[id][0]]?.picture===`./inventions/models/${id}.webp`}
 const busts=await json('public/lineages/cut/museum.json')
+const exhibits=new Set((await Promise.all(['egypt','denmark'].map(async id=>(await countries[id].load()).default.works.map(w=>id+'/'+w.id)))).flat())
 const both=pair=>Array.isArray(pair)&&pair.length===2&&pair.every(words=>typeof words==='string'&&words.length)
 const own=Object.entries(countries).map(([id,{title,load}])=>({id,title,load}))
 const ids=new Set((await Promise.all(own.map(async({id,load})=>(await load()).default.works.map(w=>id+'/'+w.id)))).flat())
@@ -86,5 +88,16 @@ test('every letter of an inscription can be drawn, and every word is explained',
     const [carved,whole,en,de]=word
     assert.ok(whole&&both([en,de]),`${id}: ${carved}`)
     for(const sign of letters(carved))if(sign.c)assert.ok(glyph(sign.c)?.[1],`${id}: ${carved}`)
+  }
+})
+test('the stories of the myths have texts in two languages, real places and exhibits that exist',async()=>{
+  const {works}=(await countries.myths.load()).default,ids=new Set(works.map(w=>w.id))
+  assert.equal(new Set(journeys.map(j=>j.id)).size,journeys.length)
+  for(const j of journeys){
+    assert.ok(both(j.title)&&both(j.told)&&j.stops[0].length>2&&j.stops.at(-1).length>2,j.id)
+    for(const [lon,lat,sure,name,text,piece] of j.stops){
+      assert.ok(Math.abs(lon)<60&&lat>20&&lat<70,j.id)
+      if(name)assert.ok([0,1,2].includes(sure)&&both(name)&&both(text)&&(!piece||ids.has(piece)),`${j.id}: ${name}`)
+    }
   }
 })
