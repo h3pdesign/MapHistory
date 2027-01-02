@@ -3,6 +3,9 @@ on:
   push:
     branches: [main]
   workflow_dispatch:
+  # Each night, for the new day in the feeds of the museum newspaper (scripts/feed.mjs).
+  schedule:
+    - cron: '7 0 * * *'
 permissions:
   contents: read
   pages: write

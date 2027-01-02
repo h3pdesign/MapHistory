@@ -6,7 +6,7 @@
 #newspaper h1{margin:0;font-size:16px;font-weight:650;letter-spacing:-.3px}
 #newspaper.tabbed>header h1{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
 #newspaper :is(button,a,input):focus-visible{outline:2px solid var(--accent);outline-offset:2px}
-.npTools{flex:none;display:flex;align-items:center;gap:12px;padding:9px 20px;border-bottom:1px solid var(--line);background:var(--surface)}
+.npTools{flex:none;display:flex;flex-wrap:wrap;align-items:center;gap:12px;padding:9px 20px;border-bottom:1px solid var(--line);background:var(--surface)}
 .npTools .spacer{flex:1}
 #newspaper .npTools button{height:38px;margin:0;border:1px solid var(--edge);border-radius:9px;background:var(--surface);color:var(--text);font:600 13.5px 'Inter Variable',sans-serif;cursor:pointer}
 #newspaper .npTools button:hover{background:var(--tint)}
@@ -18,8 +18,19 @@
 .npDays{display:flex;align-items:center;gap:5px}
 #newspaper .npDays button{display:grid;place-items:center;width:38px;padding:0}
 #newspaper .npDays input{box-sizing:border-box;width:148px;height:38px;margin:0;padding:0 9px;border:1px solid var(--edge);border-radius:9px;background:var(--surface);color:var(--text);font:500 14px 'Inter Variable',sans-serif}
-#newspaper :is(.npNow,.npPrint){display:flex;align-items:center;gap:7px;width:auto;padding:0 14px}
-.npPrint svg{width:17px;height:17px}
+#newspaper :is(.npNow,.npPrint,.npFile,.npFeedKey){display:flex;align-items:center;gap:7px;width:auto;padding:0 14px}
+:is(.npPrint,.npFile,.npFeedKey,.npFeed button) svg{width:17px;height:17px}
+#newspaper .npFeedKey[aria-expanded=true]{background:var(--tint)}
+#newspaper .npFile:disabled{opacity:.6;cursor:default}
+.npFile.busy svg{animation:npTurn 1s linear infinite}
+@keyframes npTurn{to{transform:rotate(1turn)}}
+.npFeed{flex:none;display:flex;flex-wrap:wrap;align-items:center;gap:8px 18px;padding:11px 20px;border-bottom:1px solid var(--line);background:var(--surface);font-size:14px;line-height:1.4}
+.npFeed[hidden]{display:none}
+.npFeed p{margin:0}
+.npFeed div{flex:1 1 320px;display:flex;flex-wrap:wrap;align-items:center;gap:8px}
+#newspaper .npFeed input{box-sizing:border-box;flex:0 1 290px;width:0;min-width:0;height:38px;margin:0;padding:0 10px;border:1px solid var(--edge);border-radius:9px;background:var(--surface);color:var(--text);font:500 14px 'Inter Variable',sans-serif}
+#newspaper .npFeed button{display:flex;align-items:center;gap:7px;width:auto;height:38px;margin:0;padding:0 14px;border:1px solid var(--edge);border-radius:9px;background:var(--surface);color:var(--text);font:600 13.5px 'Inter Variable',sans-serif;cursor:pointer}
+.npTold{flex:none;margin:0;padding:11px 20px;border-bottom:1px solid var(--line);background:var(--surface);font-size:14px}
 .npDesk{position:relative;flex:1;min-height:0;overflow:auto;overscroll-behavior:contain;padding:26px 24px 60px;background:var(--well)}
 .npDesk:focus{outline:0}
 .npDesk[aria-busy=true] .npSheet{opacity:.55}
@@ -159,14 +170,18 @@
 @media(max-width:760px){
   .npDesk{padding:0 0 calc(80px + env(safe-area-inset-bottom))}
   .npSheet{padding:18px 18px 26px;box-shadow:none}
-  .npTools{gap:8px;padding:8px 12px;overflow-x:auto;scrollbar-width:none}
+  .npTools{gap:8px;padding:8px 12px}
   .npTools>*{flex:none}
-  .npTools .spacer{flex:1 0 0}
+  .npTools .spacer{display:none}
   #newspaper .npTools button{height:44px}
   #newspaper .npKinds button{padding:0 12px}
   #newspaper .npDays button{width:36px}
   #newspaper .npDays input{width:138px;height:44px;font-size:16px;padding:0 6px}
   .npPrint{display:none!important}
+  .npFeed{padding:11px 12px}
+  .npFeed div{flex-basis:100%}
+  #newspaper .npFeed :is(input,button){height:44px}
+  #newspaper .npFeed input{flex:1 1 200px;font-size:16px}
   #newspaper .npAges button{min-height:44px}
 }
 
@@ -199,11 +214,22 @@
   --label:650 12px var(--head);--case:none;--track:0;--rule:3px solid;--frame:1px solid;--drop:none;--initial:inherit}
 .npSheet[data-age=modern] .npDate strong{text-align:center}
 
+/* The copy of the sheet that typeset.js turns into a PDF: always light, in usual letters and without what only works on the screen. */
+.npProof{position:absolute;left:0;top:0;width:0;height:0;overflow:hidden;color-scheme:light;--text-size:1;--heading-size:1;--serif:'Paper Tinos',serif}
+#newspaper .npProof .npSheet{max-width:none;padding:26px 40px 0;box-shadow:none;--grain:none;hyphens:manual}
+.npProof :is(.npMore,.npAges p){display:none!important}
+#newspaper .npProof .npAges button{min-height:30px}
+.npProof .npAges i{background:none!important}
+.npProof .npAges u{display:block;height:100%;background:var(--red)}
+.npProof .npAges [aria-pressed=true] u{background:var(--paper)}
+.npProof .npWhere li::before{display:none}
+.npProof .npWhere li>b{display:inline-block;width:22px;text-indent:0;color:var(--red)}
+
 @media print{
   :is(html,body):has(#newspaper[open]){height:auto!important;overflow:visible!important;background:#fff!important}
   body:has(#newspaper[open])>:not(#newspaper){display:none!important}
   #newspaper[open]{position:static;display:block;width:auto;height:auto;overflow:visible;color-scheme:light;background:none}
-  #newspaper>:is(header,.npTools){display:none}
+  #newspaper>:is(header,.npTools,.npFeed,.npTold){display:none}
   .npDesk{overflow:visible;padding:0;background:none}
   .npSheet{max-width:none;padding:0;box-shadow:none;--grain:none;--paper:#fff}
   .npMore{display:none!important}

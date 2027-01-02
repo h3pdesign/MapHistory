@@ -36,3 +36,13 @@ The paper could not be loaded.|Le journal n’a pas pu être chargé.|No se pudo
 Print|Imprimer|Imprimir|Udskriv
 Day|Jour|Día|Dag
 Week|Semaine|Semana|Uge
+Download this edition as a PDF|Télécharger cette édition en PDF|Descargar esta edición en PDF|Hent denne udgave som PDF
+The PDF is being made|Le PDF est en cours de création|Se está creando el PDF|PDF’en bliver lavet
+The PDF could not be made. Please try again.|Le PDF n’a pas pu être créé. Veuillez réessayer.|No se ha podido crear el PDF. Inténtelo de nuevo.|PDF’en kunne ikke laves. Prøv igen.
+Subscribe to the daily edition by RSS|S’abonner à l’édition quotidienne par RSS|Suscribirse a la edición diaria por RSS|Abonnér på den daglige udgave via RSS
+Address of the feed|Adresse du flux|Dirección del canal|Feedets adresse
+Each day’s edition in your feed reader: add this address there.|L’édition de chaque jour dans votre lecteur de flux : ajoutez-y cette adresse. Textes en anglais.|La edición de cada día en su lector de canales: añada allí esta dirección. Textos en inglés.|Hver dags udgave i din feedlæser: tilføj denne adresse dér. Teksterne er på engelsk.
+Copy the marked address.|Copiez l’adresse sélectionnée.|Copie la dirección seleccionada.|Kopiér den markerede adresse.
+Page {}|Page {}|Página {}|Side {}
+Copy|Copier|Copiar|Kopiér
+Copied|Copié|Copiado|Kopieret

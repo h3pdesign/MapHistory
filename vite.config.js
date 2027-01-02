@@ -10,6 +10,7 @@ import {counts} from './scripts/counts.mjs'
 import {startTexts} from './scripts/start-texts.mjs'
 import {languages} from './scripts/languages.mjs'
 import {sharpPictures} from './scripts/sharp.mjs'
+import {feedOf,feeds} from './scripts/feed.mjs'
 import {textSize} from './scripts/text-size.mjs'
 
 const shipFile=name=>JSON.parse(readFileSync(new URL('./public/ships/'+name+'.json',import.meta.url),'utf8'))
@@ -67,6 +68,8 @@ export default {
       if(media)await Promise.all(media.gone.map(file=>rm(join(out,file))))
       await dropUnused(out,!!process.env.MEDIA_SITE)
       await packFolder(out)
+      // Only on the website: in an app the feed would stand still.
+      if(process.env.MEDIA_SITE)await Promise.all(feeds.map(({file,language})=>writeFile(join(out,file),feedOf(language,new Date(),media))))
     }
   }]
 }
