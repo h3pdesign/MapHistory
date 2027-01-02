@@ -25,7 +25,8 @@ import {startComputers} from './startComputers.js'
 import {exhibits} from './exhibits.js'
 import {benches} from './workshop/list.js'
 import {museums,nextMuseum} from './museums.js'
-import {mapFigure,mapModel} from './startMap.js'
+import {mapModel} from './startMap.js'
+import {smallBuilding,startMuseums} from './startMuseums.js'
 import {stories} from './stories/index.js'
 import {lessons} from './lessons/index.js'
 import {castles3d,kindOfCastle} from './castles/index.js'
@@ -176,13 +177,9 @@ export function createStart(go){
   let room=''
   const shown=new Set(),part=id=>q(id?`[data-room=${id}]`:'.home')
   const year=y=>number(Math.abs(y)).replace(/[.,]/g,'')+(y<0?t(' BCE',' v. Chr.'):t(' CE',' n. Chr.'))
-  const still=matchMedia('(prefers-reduced-motion: reduce)')
+  const still=matchMedia('(prefers-reduced-motion: reduce)'),narrow=matchMedia('(max-width:700px)')
   // Chosen once, so that they stay when the language changes or the page is drawn again.
   const shownCastles=mixCastles(castles3d)
-  // One museum opens the section with a large picture, another one on each visit.
-  let opener=nextMuseum()
-  // Below it the others fill every row: four and three abreast, or three and two on a tablet. In twelfths of the width.
-  const rest=museums.length-1,share=(k,many)=>12/(k>rest-(many-1)*((many-rest%many)%many)?many-1:many)
   let painters,today,quiz,tellModels
   const featured=document.createElement('div')
   featured.className='featured'
@@ -201,11 +198,8 @@ export function createStart(go){
     cover.querySelector('span').innerHTML=`<strong>${name}</strong> ${t(...text)}`
   }
   const setStages=stages(q('.page'))
-  const houseList=()=>[opener,...museums.filter(m=>m!==opener)].map(({id,to,image,cover=image,name,text,more},k)=>{
-    const img=`<img src="${locate('./'+cover)}" width="1600" height="1000" alt="" loading="lazy" decoding="async">`
-    return `<li style="--wide:${share(k,4)};--narrow:${share(k,3)}"><a class="house" href="${to}">${id==='maps'?mapFigure(img):img}<strong>${t(...name)}</strong><span>${t(...text)}</span></a>
-        <nav aria-label="${t(...name)}">${more.map(([name,to])=>`<a href="${to}">${t(...name)}</a>`).join('')}</nav></li>`}).join('')
   const refreshWelcome=welcome(el),refreshMap=mapModel(el),refreshScene=openingScene(el,q('.scene')),refreshDaily=startDaily(q('.daily'))
+  const halls=startMuseums(()=>{if(halls.el.isConnected)refreshMap()})
   function tellSums(){
     q('.sums dl').innerHTML=[
       ...archive?[[number(archive.count),t('events and journeys','Ereignisse und Reisen')],[archive.pages.map(p=>p.map(year)).reduce((a,b)=>[a[0],b[1]]).join(' – '),t('on one timeline','auf einer Zeitleiste')]]:[],
@@ -223,7 +217,7 @@ export function createStart(go){
     q('.scene').setAttribute('aria-label',t('Scene of the day','Szene des Tages'))
     if(links.guide)q('.newHere').textContent=t('New here? Three questions to begin','Zum ersten Mal hier? Drei Fragen zum Anfang')
     q('.ways').setAttribute('aria-label',t('Ways in','Eingänge'))
-    q('.ways').innerHTML=ways.map(({id,name,note,image})=>`<a href="${links.start}?${id}"><span class="pic" data-way="${id}"><img src="${locate('./'+image)}" alt="" decoding="async"></span><span class="words"><strong>${t(...name)}</strong><small>${t(...note)}</small></span></a>`).join('')
+    q('.ways').innerHTML=ways.map(({id,name,note,image})=>`<a href="${links.start}?${id}"><span class="pic" data-way="${id}">${id==='museums'?smallBuilding():`<img src="${locate('./'+image)}" alt="" decoding="async">`}</span><span class="words"><strong>${t(...name)}</strong><small>${t(...note)}</small></span></a>`).join('')
     tellSums()
     input.placeholder=t('Event, person or place','Ereignis, Person oder Ort')
     input.setAttribute('aria-label',t('Search the history of the world','Weltgeschichte durchsuchen'))
@@ -317,9 +311,6 @@ export function createStart(go){
         <p>${t('Ready lessons from the Nile to the Berlin Wall, each with a plan, places to look at and a sheet with tasks to print.','Fertige Stunden vom Nil bis zur Berliner Mauer, jede mit Ablauf, Stationen und einem Arbeitsblatt zum Drucken.')}</p></div></div>
       ${stage()}
       <ul class="shelf rows1 few roomy">${cards(lessons.map(({id,image,years,name,ask})=>[`${links.lessons}?id=${id}`,t(...name),spanText(years),`./${image}`,shows('./'+image,{text:t(...ask)})]))}</ul></section>`
-    const houses=`<section class="museums"><div class="head"><h2>${t('The museums','Die Museen')}</h2>
-        <p>${t('Walk through them, from hall to hall.','Gehen Sie hindurch, von Saal zu Saal.')}</p></div>
-      <ul>${houseList()}</ul></section>`
     const gallery=(to='')=>links.ships+'?view=gallery'+to
     const models=`<section class="wide cities3d row gallery"><div class="head"><div>${title({name:t('Gallery of ships and vehicles','Galerie der Schiffe und Fahrzeuge'),to:gallery()})}
         <p>${t(`All models at a glance, to search, sort and filter: thousands of ships, ${counted.planes} aircraft, ${counted.cars} cars, ${counted.trains} trains and ${counted.tanks} tanks.`,`Alle Modelle auf einen Blick, zum Suchen, Sortieren und Filtern: Tausende Schiffe, ${counted.planes} Flugzeuge, ${counted.cars} Autos, ${counted.trains} Züge und ${counted.tanks} Panzer.`)}</p></div>
@@ -401,7 +392,7 @@ export function createStart(go){
     const inside={
       explore:()=>groups('explore')+closer+world+journeys+fought+fleets+side('genealogy','research')
         +tabbed('travel',t('Flights, civilisations and the bombing war','Flüge, Kulturen und Bombenkrieg'),[[t('To the Moon','Zum Mond'),'#2c5f8a',moon],['Zeppelin'+t('s','e'),'#64509c',flyovers],[t('Civilisations','Kulturen'),'#116654',civilisations],[t('Bombing war','Bombenkrieg'),'#5d6470',raids]]),
-      museums:()=>houses+'<section class="studio"></section>'+heading('Art, music and poets','Kunst, Musik und Dichter')+side('music','weimar','enlightenment')
+      museums:()=>'<section class="studio"></section>'+heading('Art, music and poets','Kunst, Musik und Dichter')+side('music','weimar','enlightenment')
         +heading('Models to turn','Modelle zum Drehen')+models
         +tabbed('models',t('Famous ships and aircraft','Berühmte Schiffe und Flugzeuge'),[
           [t('Ships in detail','Schiffe im Detail'),'#1a6c80',shipDetails],[t('Fire the guns','Feuer frei'),'#a3402f',firing],
@@ -422,6 +413,8 @@ export function createStart(go){
     const after={
       explore(of){of.querySelector('.sailing').replaceWith(fleetsPreview(t,()=>language));signFlight()},
       museums(of){
+        of.querySelector('.roomHead').replaceWith(halls.el)
+        halls.render()
         put(of,'studio',painters??=paintersAtWork())
         of.querySelector('.featured').replaceWith(featured)
         tellModels??=showcase(el,featured)
@@ -489,6 +482,12 @@ export function createStart(go){
   el.addEventListener('click',e=>{
     const tab=e.target.closest('[role=tab]')
     if(tab)choose(tab)
+    // A wing of the small building opens the page of museums at that wing. On a phone the wings are too small to aim at.
+    const wing=e.target.closest('.ways .wing')
+    if(wing&&!narrow.matches&&!e.ctrlKey&&!e.metaKey&&!e.shiftKey){
+      e.preventDefault()
+      go('start',links.start+'?museums&wing='+wing.dataset.wing)
+    }
   })
   el.addEventListener('keydown',e=>{
     const tab=e.target.closest('[role=tab]')
@@ -504,15 +503,11 @@ export function createStart(go){
   el.visit=()=>{
     refreshWelcome()
     const key='maphistory.museum'
-    let last=opener.id
+    let last=halls.opener.id
     try{last=localStorage.getItem(key)||last}catch{}
-    opener=nextMuseum(last)
-    try{localStorage.setItem(key,opener.id)}catch{}
-    const list=q('.museums ul')
-    if(!list)return
-    list.innerHTML=houseList()
-    list.scrollLeft=0
-    refreshMap()
+    const next=nextMuseum(last)
+    try{localStorage.setItem(key,next.id)}catch{}
+    halls.change(next)
   }
   // The picture of a way in grows into the head of its page, and back again.
   const grow=way=>{
@@ -522,6 +517,8 @@ export function createStart(go){
   /** The page behind a link such as #start?museums, '' without one. */
   el.roomOf=asked=>[...ways.map(w=>w.id),'news'].find(id=>asked.has(id))||''
   Object.defineProperty(el,'room',{get:()=>room})
+  /** Opens a wing of the museums, from a link such as #start?museums&wing=science. */
+  el.showWing=id=>halls.open(id)
   /** Shows the start page itself or the page of a way in. soft: with a transition, when the start page is on the screen already. */
   el.enter=async(to,soft)=>{
     if(to===room)return

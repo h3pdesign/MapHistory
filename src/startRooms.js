@@ -13,7 +13,7 @@ const many=walks.length+walkPages.length
 export const ways=[
   {id:'explore',name:['Explore','Entdecken'],note:['Maps, journeys and battles through time','Karten, Reisen und Schlachten durch die Zeit'],image:'start/themes/mongols.avif',
     text:['The whole of history on a globe with a timeline. Choose a time, a journey or a battle, and look around.','Die ganze Geschichte auf einem Globus mit Zeitleiste. Wählen Sie eine Zeit, eine Reise oder eine Schlacht und sehen Sie sich um.']},
-  {id:'museums',name:['Museums','Museen'],note:[`${museums.length} museums, from Egypt to the World Wars`,`${museums.length} Museen, von Ägypten bis zu den Weltkriegen`],image:'start/antiquity.webp',
+  {id:'museums',name:['Museums','Museen'],note:[`${museums.length} museums in six wings`,`${museums.length} Museen in sechs Flügeln`],image:'start/antiquity.webp',
     text:['Walk through them, from hall to hall. Another museum stands in front on each visit.','Gehen Sie hindurch, von Saal zu Saal. Bei jedem Besuch steht ein anderes Museum vorn.']},
   {id:'places',name:['3D places','Orte in 3D'],note:['Walk through cities, castles and ships','Gehen Sie durch Städte, Burgen und Schiffe'],image:'start/castle-neuschwanstein.webp',
     text:['Rebuilt from surveys and plans. Fly over them, or walk in at eye level.','Nachgebaut nach Vermessungen und Plänen. Fliegen Sie darüber, oder treten Sie ein und sehen Sie alles auf Augenhöhe.']},
