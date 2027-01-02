@@ -24,7 +24,8 @@ export function planTour({likes:wished,time,age,mix=0},pro=true){
     for(let found=true;found;){
       found=false
       for(const rows of shelves){
-        const at=rows.findIndex(s=>s.minutes<=left)
+        // Ten minutes are no time for a long story alone.
+        const at=rows.findIndex(s=>s.minutes<=Math.min(left,time/2))
         if(at<0)continue
         const [stop]=rows.splice(at,1)
         tour.push(stop)
