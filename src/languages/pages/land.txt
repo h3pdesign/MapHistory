@@ -622,3 +622,20 @@ Rocket of four stages|Fusée à quatre étages|Cohete de cuatro etapas|Raket med
 Unguided anti-aircraft rocket|Roquette antiaérienne non guidée|Cohete antiaéreo no guiado|Ustyret luftværnsraket
 A9/A10 “America rocket”|A9/A10 « fusée Amérique »|A9/A10 «cohete América»|A9/A10 »Amerika-raketten«
 Rocket of two stages with a range of 5,000 km|Fusée à deux étages d’une portée de 5 000 km|Cohete de dos etapas con 5000 km de alcance|Totrinsraket med en rækkevidde på 5.000 km
+ hp| ch| CV| hk
+Armour|Blindage|Blindaje|Panser
+Arms|Armement|Armas|Våben
+Barrel|Tube|Tubo|Løb
+Calibre|Calibre|Calibre|Kaliber
+Crew|Équipage|Tripulación|Besætning
+Diameter|Diamètre|Diámetro|Diameter
+Engine|Moteur|Motor|Motor
+Length|Longueur|Longitud|Længde
+Load@Gepäck|Paquetage|Equipo|Oppakning
+Range|Autonomie|Alcance|Rækkevidde
+Size|Taille|Tamaño|Størrelse
+Top speed|Vitesse maximale|Velocidad máxima|Topfart
+Weight|Poids|Peso|Vægt
+Wing span|Envergure|Envergadura|Spændvidde
+{} m high|{} m de haut|{} m de alto|{} m høje
+{} m long|{} m de long|{} m de largo|{} m lang

@@ -49,3 +49,15 @@ in between|entre les deux|en medio|imellem
 Shogun {} in the line|Shogun n° {}|Sogún n.º {}|Shogun nr. {}
 After|Après|Después|Efter
 No rating. The marks stand for the best known {} consuls only, because too little is known of most others.|Pas de note. Les notes existent pour les {} consuls les plus connus seulement, car on sait trop peu de la plupart des autres.|Sin nota. Solo hay notas de los {} cónsules más conocidos, porque de casi todos los demás se sabe muy poco.|Ingen vurdering. Karakterer gives kun til de {} bedst kendte konsuler, for om de fleste andre vides for lidt.
+ years| ans| años| år
+Before|Avant|Antes|Før
+From hand to hand|De main en main|De mano en mano|Fra hånd til hånd
+How capable?|Que valait-il ?|¿Qué tan capaz?|Hvor dygtig?
+How this is worked out|Comment c’est calculé|Cómo se calcula|Sådan er det regnet ud
+In comparison|En comparaison|En comparación|Til sammenligning
+Likely between {} and {}|Sans doute entre {} et {}|Probablemente entre {} y {}|Sandsynligvis mellem {} og {}
+Open page|Ouvrir la page|Abrir la página|Åbn siden
+Result|Résultat|Resultado|Resultat
+What counts most?|Qu’est-ce qui compte le plus ?|¿Qué cuenta más?|Hvad tæller mest?
+born|né|nacido|født
+consul|consul|cónsul|konsul

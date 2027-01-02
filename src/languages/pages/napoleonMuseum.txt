@@ -527,3 +527,5 @@ She hung above the president in St Paul’s Church in Frankfurt, where in 1848 t
 1 Dec|1er déc.|1 dic|1. dec.
 6 Dec|6 déc.|6 dic|6. dec.
 7 Dec|7 déc.|7 dic|7. dec.
+all|tous|todos|alle
+of|sur|de|af

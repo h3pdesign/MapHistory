@@ -33,3 +33,6 @@ From the life|De sa vie|De su vida|Fra hans liv
 Events with a passage ({})|Événements avec un passage ({})|Sucesos con pasaje ({})|Begivenheder med tekststed ({})
 Show fewer|En montrer moins|Mostrar menos|Vis færre
 This happened in his lifetime. It does not mean that he saw it himself.|Cela eut lieu de son vivant. Cela ne veut pas dire qu’il le vit lui-même.|Ocurrió durante su vida. Eso no significa que lo viera él mismo.|Det skete i hans levetid. Det betyder ikke, at han selv så det.
+ years| ans| años| år
+Follow the journey|Suivre le voyage|Seguir el viaje|Følg rejsen
+Works|Œuvres|Obras|Værker

@@ -95,3 +95,4 @@ Every mole of water that forms gives 55.8 kilojoules. Do the sum: 4.18 joules wa
 none|aucun|ninguna|ingen
 Black|Noir|Negro|Sort
 old|ancien|antiguo|gammel
+Magnesium|Magnésium|Magnesio|Magnesium

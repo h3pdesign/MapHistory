@@ -71,3 +71,4 @@ Cross with a plant ff ll. The share of mixed forms is then the distance on the c
 Let F and l lie together in both parents. What changes?|Mettez F et l ensemble chez les deux parents. Qu’est-ce qui change ?|Deja que F y l vayan juntas en ambos padres. ¿Qué cambia?|Lad F og l ligge sammen hos begge forældre. Hvad ændrer sig?
 Shape of seeds|Forme des graines seule|Solo la forma de las semillas|Kun frøenes form
 Colour of seeds|Couleur des graines seule|Solo el color de las semillas|Kun frøenes farve
+Pollen|Pollen|Polen|Pollen

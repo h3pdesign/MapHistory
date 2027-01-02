@@ -30,3 +30,4 @@ Lay over the plan|Poser sur le plan|Poner sobre el plano|Læg over planen
 Known points lie up to about {} m off|Les points connus s’écartent jusqu’à {} m environ|Los puntos conocidos se desvían hasta unos {} m|Kendte punkter ligger op til omkring {} m forskudt
 Strength of the old map|Intensité de l’ancienne carte|Intensidad del mapa antiguo|Det gamle korts styrke
 Old maps and pictures|Cartes et images anciennes|Mapas e imágenes antiguos|Gamle kort og billeder
+undated|sans date|sin fecha|udateret

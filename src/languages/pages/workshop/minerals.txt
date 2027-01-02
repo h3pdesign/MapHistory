@@ -88,3 +88,4 @@ A large piece is heavier than a small one, but the weight of a cubic centimetre 
 Change the volume, write down each weight and draw a straight line through the points. What does its slope mean?|Changez le volume, notez chaque poids et tracez une droite à travers les points. Que signifie sa pente ?|Cambia el volumen, anota cada peso y traza una recta por los puntos. ¿Qué significa su pendiente?|Ændr rumfanget, notér hver vægt, og tegn en ret linje gennem punkterne. Hvad betyder dens hældning?
 Do the same with quartz. The two lines part more and more.|Faites de même avec le quartz. Les deux droites s’écartent de plus en plus.|Haz lo mismo con cuarzo. Las dos rectas se separan cada vez más.|Gør det samme med kvarts. De to linjer skilles mere og mere.
 hidden|caché|oculto|skjult
+Archimedes|Archimède|Arquímedes|Archimedes

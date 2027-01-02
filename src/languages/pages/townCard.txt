@@ -74,3 +74,8 @@ Belongs to|Fait partie de|Pertenece a|Hører til
 Not known|Inconnu|Desconocido|Ukendt
 {}{} millennium|{1}e millénaire|{1}.º milenio|{1}. årtusinde
 {}{} century|{1}e siècle|siglo {1}|{1}. århundrede
+Date|Date|Fecha|Dato
+Closed|Fermé|Cerrado|Lukket
+Historic site|Site historique|Lugar histórico|Historisk sted
+Radiocarbon dates|Dates au radiocarbone|Dataciones por radiocarbono|Kulstof 14-dateringer
+Research station|Station de recherche|Estación de investigación|Forskningsstation

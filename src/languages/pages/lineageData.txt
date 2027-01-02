@@ -1,3 +1,5 @@
 # French, Spanish and Danish for src/lineageData.js: English|French|Spanish|Danish.
 brother, who adopted him|frère, qui l’adopta|hermano, que lo adoptó|bror, som adopterede ham
 brother, whom he adopted|frère, qu’il adopta|hermano, a quien adoptó|bror, som han adopterede
+father|père|padre|fader
+son|fils|hijo|søn

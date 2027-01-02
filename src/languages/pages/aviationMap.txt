@@ -12,3 +12,5 @@ South-east Asia and Australia|Asie du Sud-Est et Australie|Sudeste Asiático y A
 Aircraft as models|Avions en modèles|Aviones como modelos|Fly som modeller
 Pioneers and records|Pionniers et records|Pioneros y récords|Pionerer og rekorder
 {} places. The card of a place leads to its aircraft, makers and airlines. Lines join their stops. The course in between is approximate, and stops changed from year to year.|{} lieux. La fiche d’un lieu mène à ses avions, constructeurs et compagnies. Les lignes relient leurs escales. Le tracé entre elles est approximatif, et les escales changeaient d’année en année.|{} lugares. La ficha de un lugar lleva a sus aviones, fabricantes y aerolíneas. Las líneas unen sus escalas. El trayecto entre ellas es aproximado, y las escalas cambiaban cada año.|{} steder. Et steds kort fører til dets fly, producenter og selskaber. Ruterne forbinder deres stop. Forløbet imellem er omtrentligt, og stoppene skiftede fra år til år.
+South America|Amérique du Sud|América del Sur|Sydamerika
+South Atlantic|Atlantique Sud|Atlántico Sur|Sydatlanten

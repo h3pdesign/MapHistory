@@ -57,3 +57,4 @@ How does a machine carry the ten?|Comment une machine reporte-t-elle la dizaine 
 What way does the current take from the key to the lamp?|Quel chemin prend le courant de la touche à la lampe ?|¿Qué camino sigue la corriente de la tecla a la lámpara?|Hvilken vej tager strømmen fra tasten til lampen?
 How can switches calculate?|Comment des interrupteurs peuvent-ils calculer ?|¿Cómo pueden calcular unos interruptores?|Hvordan kan kontakter regne?
 With what did Hooke see the first cells?|Avec quoi Hooke vit-il les premières cellules ?|¿Con qué vio Hooke las primeras células?|Hvad så Hooke de første celler med?
+Which elements were known in which year?|Quels éléments étaient connus en quelle année ?|¿Qué elementos se conocían en cada año?|Hvilke grundstoffer var kendt i hvilket år?

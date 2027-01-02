@@ -134,3 +134,8 @@ Sweyn and Canute V fought for the crown from 1146. Valdemar took the title of ki
 He and Sweyn III fought for the crown from 1146. He was murdered at a feast in Roskilde in 1157.|Lui et Sven III se disputèrent la couronne dès 1146. Il fut assassiné lors d’un festin à Roskilde en 1157.|Él y Svend III lucharon por la corona desde 1146. Fue asesinado en un banquete en Roskilde en 1157.|Han og Svend 3. kæmpede om kronen fra 1146. Han blev myrdet ved et gilde i Roskilde i 1157.
 He was a child when a count of Holstein had him made king. His reign ended in 1330, or in 1329 after the royal house.|Il était enfant quand un comte de Holstein le fit nommer roi. Son règne prit fin en 1330, ou en 1329 selon la maison royale.|Era un niño cuando un conde de Holstein lo hizo rey. Su reinado terminó en 1330, o en 1329 según la casa real.|Han var et barn, da en greve af Holsten lod ham gøre til konge. Hans regering endte i 1330, eller i 1329 efter kongehuset.
 Crowned in 1218 as king beside his father, he died before him in 1231. The usual lists of kings leave him out.|Couronné en 1218 roi aux côtés de son père, il mourut avant lui en 1231. Les listes habituelles des rois l’omettent.|Coronado en 1218 como rey junto a su padre, murió antes que él en 1231. Las listas habituales de reyes lo omiten.|Kronet i 1218 som konge ved siden af sin far døde han før ham i 1231. De sædvanlige kongerækker udelader ham.
+Born|Naissance|Nacimiento|Født
+Died|Mort|Muerte|Død
+Life|Vie|Vida|Liv
+Parents|Parents|Padres|Forældre
+marriage|mariage|matrimonio|ægteskab

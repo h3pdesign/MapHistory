@@ -1,2 +1,3 @@
 # French, Spanish and Danish for src/confessions.js: English|French|Spanish|Danish.
 Several side by side|Plusieurs côte à côte|Varias a la vez|Flere side om side
+Church of England|Église d’Angleterre|Iglesia de Inglaterra|Den engelske kirke

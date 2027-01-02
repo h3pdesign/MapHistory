@@ -22,3 +22,10 @@ Could not load timeline|La frise n’a pas pu être chargée|No se pudo cargar l
 Hide the railways|Cacher les chemins de fer|Ocultar los ferrocarriles|Skjul jernbanerne
 Could not load inventions|Les inventions n’ont pas pu être chargées|No se pudieron cargar los inventos|Opfindelserne kunne ikke indlæses
 Download failed|Échec du téléchargement|La descarga falló|Download mislykkedes
+All stops|Toutes les étapes|Todas las paradas|Alle stop
+Connected with|Lié à|Relacionado con|Forbundet med
+Follow the journey|Suivre le voyage|Seguir el viaje|Følg rejsen
+Historian|Historien|Historiador|Historiker
+Part of these themes|Fait partie de ces thèmes|Parte de estos temas|Del af disse temaer
+Simplified drawing|Dessin simplifié|Dibujo simplificado|Forenklet tegning
+What followed|Ce qui a suivi|Lo que siguió|Hvad der fulgte

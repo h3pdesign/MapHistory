@@ -20,3 +20,6 @@ gun|canon|cañón|kanon
 {}-pounder, French weight|canon de {} livres, poids français|cañón de {} libras, peso francés|{}-pundig, fransk vægt
 {}-inch {} ({} cm)|{3} cm ({1} pouces) {2}|{3} cm ({1} pulgadas) {2}|{3} cm ({1} tommer) {2}
 , number not known|, nombre inconnu|, número desconocido|, antal ukendt
+ and | et | y | og 
+in |dans |en |i 
+five|cinq|cinco|fem

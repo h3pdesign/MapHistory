@@ -14,3 +14,5 @@ Turn the rings|Tourner les anneaux|Girar los anillos|Drej ringene
 Raise the sights|Lever la visée|Subir la mira|Løft sigtet
 Another star|Une autre étoile|Otra estrella|En anden stjerne
 Show me|Montrez-moi|Muéstramelo|Vis mig det
+east|est|este|øst
+west|ouest|oeste|vest

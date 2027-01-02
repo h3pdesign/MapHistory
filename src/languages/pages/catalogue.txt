@@ -2,3 +2,4 @@
 Play only this expedition|Dérouler seulement cette expédition|Mostrar solo esta expedición|Afspil kun denne ekspedition
 No matching journeys. Try another name or period.|Aucun voyage trouvé. Essayez un autre nom ou une autre période.|Ningún viaje coincide. Prueba otro nombre o periodo.|Ingen rejser passer. Prøv et andet navn eller en anden periode.
 Archive unavailable|Archives indisponibles|Archivo no disponible|Arkivet er ikke tilgængeligt
+Download failed|Échec du téléchargement|La descarga falló|Download mislykkedes

@@ -17,3 +17,5 @@ Show the landmark in 3D|Voir le monument en 3D|Ver el monumento en 3D|Vis monume
 Show the castle in 3D|Voir le château en 3D|Ver el castillo en 3D|Vis borgen i 3D
 State in the chosen year|État à l’année choisie|Estado en el año elegido|Tilstand i det valgte år
 {} castles and palaces. Each sign shows what stands there at the end of the chosen years. More appear as you zoom in, and nearly all have a ground plan.|{} châteaux et palais. Chaque signe montre ce qui s’y dresse à la fin des années choisies. D’autres apparaissent en zoomant, et presque tous ont un plan.|{} castillos y palacios. Cada signo muestra lo que hay al final de los años elegidos. Aparecen más al acercar, y casi todos tienen planta.|{} borge og slotte. Hvert tegn viser, hvad der står der ved slutningen af de valgte år. Flere dukker op, når du zoomer ind, og næsten alle har en grundplan.
+Bavaria|Bavière|Baviera|Bayern
+Caribbean|Caraïbes|Caribe|Caribien

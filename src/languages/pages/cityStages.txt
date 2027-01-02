@@ -5,3 +5,5 @@ In the first year|La première année|En el primer año|I det første år
 The first settlement. The plan names none of its parts yet.|Le premier établissement. Le plan n’en nomme encore aucune partie.|El primer asentamiento. El plano aún no nombra ninguna parte.|Den første bebyggelse. Planen nævner endnu ingen af dens dele.
 The built-up area changes.|La zone bâtie change.|Cambia la zona edificada.|Det bebyggede område ændrer sig.
 Changes to parts without a name.|Changements de parties sans nom.|Cambios en partes sin nombre.|Ændringer i dele uden navn.
+Gone|Disparu|Desaparecido|Væk
+New|Nouveau|Nuevo|Ny

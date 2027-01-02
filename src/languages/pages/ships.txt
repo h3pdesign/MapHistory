@@ -20,3 +20,5 @@ Birchbark canoe|Canoë d’écorce de bouleau|Canoa de corteza de abedul|Birkeba
 Whaleboat with sail|Baleinière à voile|Ballenera con vela|Hvalbåd med sejl
 Launch of the Bounty|Chaloupe de la Bounty|Lancha de la Bounty|Bountys barkasse
 Destroyer|Contre-torpilleur|Destructor|Destroyer
+Andrea Doria|André Doria|Andrea Doria|Andrea Doria
+Vega|Véga|Vega|Vega

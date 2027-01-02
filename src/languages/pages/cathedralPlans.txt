@@ -100,3 +100,5 @@ Orvieto Cathedral|Cathédrale d’Orvieto|Catedral de Orvieto|Katedralen i Orvie
 Tarragona Cathedral|Cathédrale de Tarragone|Catedral de Tarragona|Katedralen i Tarragona
 St Andrews Cathedral|Cathédrale de St Andrews|Catedral de St Andrews|Katedralen i St Andrews
 Elgin Cathedral|Cathédrale d’Elgin|Catedral de Elgin|Katedralen i Elgin
+Naumburg Cathedral|Cathédrale de Naumbourg|Catedral de Naumburgo|Naumburg Domkirke
+Roskilde Cathedral|Cathédrale de Roskilde|Catedral de Roskilde|Roskilde Domkirke

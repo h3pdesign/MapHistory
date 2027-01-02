@@ -1,2 +1,4 @@
 # French, Spanish and Danish for src/models.js: English|French|Spanish|Danish.
 Flies in the battle: {}|Vole dans la bataille : {}|Vuela en la batalla: {}|Flyver i slaget: {}
+No model matches. Try another word.|Aucun modèle ne correspond. Essayez un autre mot.|Ningún modelo coincide. Prueba otra palabra.|Ingen model passer. Prøv et andet ord.
+The models could not be loaded.|Les modèles n’ont pas pu être chargés.|No se pudieron cargar los modelos.|Modellerne kunne ikke indlæses.

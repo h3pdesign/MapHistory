@@ -805,3 +805,4 @@ A mast of 49 metres of the US Navy. The place is approximate.|Un mât de 49 mèt
 Camp Lewis, later Fort Lewis|Camp Lewis, plus tard Fort Lewis|Camp Lewis, después Fort Lewis|Camp Lewis, senere Fort Lewis
 A mast of 49 metres in the north-west of the United States. The place is approximate.|Un mât de 49 mètres au nord-ouest des États-Unis. Lieu approximatif.|Un mástil de 49 metros en el noroeste de Estados Unidos. Lugar aproximado.|En mast på 49 meter i det nordvestlige USA. Stedet er omtrentligt.
 A mast of about 46 metres of the US Army’s airships. The place is approximate.|Un mât d’environ 46 mètres pour les dirigeables de l’US Army. Lieu approximatif.|Un mástil de unos 46 metros de los dirigibles del ejército de EE. UU. Lugar aproximado.|En mast på omkring 46 meter til den amerikanske hærs luftskibe. Stedet er omtrentligt.
+Name|Nom|Nombre|Navn

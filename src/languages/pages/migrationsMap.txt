@@ -2,3 +2,6 @@
 Thuringians|Thuringiens|Turingios|Thüringere
 Jutes|Jutes|Jutos|Jyder
 Kingdoms around {}|Royaumes vers {}|Reinos hacia {}|Kongeriger omkring {}
+Danes|Danois|Daneses|Danere
+Lombards|Lombards|Lombardos|Langobarderne
+Ostrogoths|Ostrogoths|Ostrogodos|Østgoterne

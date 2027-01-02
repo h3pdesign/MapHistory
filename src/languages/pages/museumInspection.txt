@@ -32,3 +32,5 @@ Armour|Blindage|Blindaje|Panser
 Schematic|Schématique|Esquemático|Skematisk
 Separation|Écartement|Separación|Afstand
 Redrawn plans may show another refit. Room widths and armour positions are schematic.|Les plans redessinés peuvent montrer une autre refonte. Largeurs des salles et places du blindage sont schématiques.|Los planos redibujados pueden mostrar otra reforma. Anchos de salas y posiciones del blindaje son esquemáticos.|Gentegnede planer kan vise en anden ombygning. Rumbredder og panserets placering er skematiske.
+Rooms|Salles|Salas|Sale
+Transverse|Transversale|Transversal|Tværsnit

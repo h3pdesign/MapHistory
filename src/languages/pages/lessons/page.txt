@@ -18,3 +18,4 @@ To print, open orbiseum.com in a browser.|Pour imprimer, ouvrez orbiseum.com dan
 Print|Imprimer|Imprimir|Print
 Next lesson|Leçon suivante|Lección siguiente|Næste lektion
 The lesson could not be loaded.|La leçon n’a pas pu être chargée.|No se pudo cargar la lección.|Lektionen kunne ikke indlæses.
+Name|Nom|Nombre|Navn

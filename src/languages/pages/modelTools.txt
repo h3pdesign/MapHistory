@@ -9,3 +9,9 @@ Found in part|Trouvé en partie|Hallado en parte|Fundet delvis
 What was found|Ce qui fut trouvé|Lo que se halló|Hvad der blev fundet
 Shoot|Tirer|Disparar|Skyd
 Attack|Attaquer|Atacar|Angrib
+Fire|Tirer|Disparar|Skyd
+Flight|Vol|Vuelo|Flyvning
+Look inside|Regarder à l’intérieur|Mirar dentro|Se indeni
+March|Marche|Marcha|March
+Run|Course|Recorrido|Løb
+Stop|Arrêter|Parar|Stop

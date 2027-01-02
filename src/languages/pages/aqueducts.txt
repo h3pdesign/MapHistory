@@ -12,3 +12,8 @@ Bridge of: |Pont de : |Puente de: |Bro på:
 Approximate line|Ligne approximative|Línea aproximada|Omtrentlig linje
 At the town, course unknown|À la ville, tracé inconnu|En la ciudad, trazado desconocido|Ved byen, forløb ukendt
 Aqueducts|Aqueducs|Acueductos|Akvædukter
+Bridge|Pont|Puente|Bro
+Constantinople|Constantinople|Constantinopla|Konstantinopel
+Course|Tracé|Trazado|Forløb
+Dashed: straight lines between known places, not the real course|Tirets : lignes droites entre lieux connus, non le vrai tracé|Discontinua: líneas rectas entre lugares conocidos, no el trazado real|Stiplet: lige linjer mellem kendte steder, ikke det virkelige forløb
+Roman|Romain|Romano|Romersk

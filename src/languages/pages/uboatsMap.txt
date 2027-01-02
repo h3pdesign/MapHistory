@@ -43,3 +43,6 @@ No. {} Squadron {}|Escadron n° {} {}|Escuadrón n.º {} {}|Eskadrille nr. {} {}
 ships hit|navires touchés|barcos alcanzados|ramte skibe
 U-boats lost|sous-marins perdus|submarinos perdidos|tabte ubåde
 Ships hit after uboat.net, boats lost after this map.|Navires touchés d’après uboat.net, sous-marins perdus d’après cette carte.|Barcos alcanzados según uboat.net, submarinos perdidos según este mapa.|Ramte skibe efter uboat.net, tabte både efter dette kort.
+Atlantic|Atlantique|Atlántico|Atlanten
+Caribbean|Caraïbes|Caribe|Caribien
+Flanders|Flandre|Flandes|Flandern

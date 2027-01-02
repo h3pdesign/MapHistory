@@ -14,3 +14,13 @@ Partner|Conjoint|Pareja|Partner
 Adopted|Adoptés|Adoptados|Adopterede
 No portrait of this person has been found that is certain and free to use.|Aucun portrait sûr et libre de cette personne n’a été trouvé.|No se ha encontrado un retrato seguro y libre de esta persona.|Der er ikke fundet et portræt af denne person, som er sikkert og frit at bruge.
 Events on the map|Événements sur la carte|Sucesos en el mapa|Begivenheder på kortet
+ people| personnes| personas| personer
+Born|Naissance|Nacimiento|Født
+Children|Enfants|Hijos|Børn
+Died|Mort|Muerte|Død
+born |né en |nacido en |født 
+child|enfant|hijo o hija|barn
+cut out|détouré|recortado|fritlagt
+died |mort en |muerto en |død 
+married|mariés|casados|gift
+through the mother|par la mère|por la madre|gennem moderen
