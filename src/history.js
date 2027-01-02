@@ -32,6 +32,7 @@ import {readingTime} from './readingTime.js'
 import './history.css'
 import {withPro} from './pro.js'
 import {introduction} from './introduction.js'
+import {moodAt,moodOf,wear} from './moods.js'
 import {fold,gatherLinks,layerRow,normalize,shorten,tabs,themeChooser} from './historyPanel.js'
 import {fetch} from './files.js'
 import {read,records} from './records.js'
@@ -120,6 +121,9 @@ export function historyLayer(el,camera,draw,journeys,clear,routes){
   ships.append(shipHead,shipControls())
   onShipSize(nameShips)
   panel.querySelector('.linkTrips').after(ships)
+  const frieze=make('div')
+  frieze.className='frieze'
+  area.after(frieze)
   const themes=themeChooser(area,()=>areaGroups,{t,spanText})
   const pages=tabs(panel,()=>t('Contents of the panel','Inhalt der Leiste'),()=>[['theme',t('Theme','Thema')],['layers',t('Layers','Ebenen')],['places',t('Places','Orte')],['events',t('Events','Ereignisse')]])
   const lens=historyLens({host:panel.querySelector('[data-pane="layers"]'),markers,draw,t,fmt,
@@ -309,7 +313,14 @@ export function historyLayer(el,camera,draw,journeys,clear,routes){
       visit(row)
     }})
   let introductions
+  // The panel and the timeline wear the mood of the theme and the visible years.
+  function dress(){
+    const mood=scope.length?moodOf(area.value,span(),(stages.plan||region()).view):''
+    wear(panel,mood)
+    wear(dock,mood)
+  }
   function introduce(){
+    dress()
     introductions??=Promise.all([read('introductions'),import('./introductionTexts.js')]).then(([all])=>all).catch(error=>{introductions=null;throw error})
     introductions.then(all=>{
       const theme=all[area.value],chapter=theme&&scope.length&&!stages.plan?chapterAt(theme.chapters,span()):null
@@ -821,6 +832,7 @@ export function historyLayer(el,camera,draw,journeys,clear,routes){
     section.innerHTML='<small></small><h2></h2><p></p><div class="tripLinks" hidden><button class="followRoute" hidden></button><a class="openRoute" hidden></a></div><a target="_blank" rel="noopener" hidden></a>'
     const c=categories[row[3]]
     section.style.setProperty('--tone',c[2])
+    wear(section,moodAt(row[0],row[5],row[6]))
     section.querySelector('small').textContent=date(row)+' · '+place(row)+' · '+t(...c)
     section.querySelector('h2').textContent=title(row)
     const p=section.querySelector('p'),a=section.querySelector('a[target]')

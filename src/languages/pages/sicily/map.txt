@@ -103,7 +103,7 @@ The castle was rebuilt around 1132 and under Frederick II. He gave the cathedral
 The Normans built the round tower, 22 metres high. The castle around it has vanished.|Les Normands bâtirent la tour ronde, haute de 22 mètres. Le château qui l’entourait a disparu.|Los normandos construyeron la torre redonda, de 22 metros de alto. El castillo que la rodeaba ha desaparecido.|Normannerne byggede det runde tårn, 22 meter højt. Borgen omkring det er forsvundet.
 Centre of Greek monks and scribes. The monastery of the Patirion nearby was founded between 1101 and 1105.|Centre de moines et copistes grecs. Le monastère du Patirion voisin fut fondé entre 1101 et 1105.|Centro de monjes y copistas griegos. El cercano monasterio del Patirion se fundó entre 1101 y 1105.|Centrum for græske munke og skrivere. Patirionklostret i nærheden blev grundlagt mellem 1101 og 1105.
 Fell in 1073 or 1074 after a long siege. The Normans built the castle.|Tombée en 1073 ou 1074 après un long siège. Les Normands bâtirent le château.|Cayó en 1073 o 1074 tras un largo sitio. Los normandos construyeron el castillo.|Faldt i 1073 eller 1074 efter en lang belejring. Normannerne byggede borgen.
-Count Roger gave Bruno of Cologne, founder of the Carthusians, land for a hermitage. Bruno died here in 1101.|Le comte Roger donna à Bruno de Cologne, fondateur des Chartreux, des terres pour un ermitage. Bruno y mourut en 1101.|El conde Roger dio a Bruno de Colonia, fundador de los cartujos, tierras para una ermita. Bruno murió aquí en 1101.|Grev Roger gav Bruno af Köln, kartheusernes grundlægger, jord til et eremitkloster. Bruno døde her i 1101.
+Count Roger gave Bruno of Cologne, founder of the Carthusians, land for a hermitage. Bruno died here in 1101.|Le comte Roger donna à Bruno de Cologne, fondateur des Chartreux, des terres pour un ermitage. Bruno y mourut en 1101.|El conde Roger dio a Bruno de Colonia, fundador de los cartujos, tierras para una ermita. Bruno murió aquí en 1101.|Grev Roger gav Bruno af Köln, karteusernes grundlægger, jord til et eremitkloster. Bruno døde her i 1101.
 The Cattolica, a small Greek church with five domes, built by monks from the east around the year 1000.|La Cattolica, petite église grecque à cinq coupoles, bâtie par des moines d’Orient vers l’an mil.|La Cattolica, pequeña iglesia griega de cinco cúpulas, construida por monjes de Oriente hacia el año 1000.|La Cattolica, en lille græsk kirke med fem kupler, bygget af munke fra øst omkring år 1000.
 The first fortress after Messina to open its gates, in 1061.|Première forteresse après Messine à ouvrir ses portes, en 1061.|La primera fortaleza tras Mesina que abrió sus puertas, en 1061.|Den første fæstning efter Messina, der åbnede portene, i 1061.
 Cerami (battle, 1063)|Cerami (bataille, 1063)|Cerami (batalla, 1063)|Cerami (slag, 1063)
@@ -146,3 +146,10 @@ Otranto, Casole Monastery|Otrante, monastère de Casole|Otranto, monasterio de C
 A Greek monastery founded in 1099, famous for its library.|Monastère grec fondé en 1099, célèbre pour sa bibliothèque.|Monasterio griego fundado en 1099, famoso por su biblioteca.|Et græsk kloster grundlagt i 1099, berømt for sit bibliotek.
 Bari Castle|Château de Bari|Castillo de Bari|Baris borg
 Built under Frederick II around an older core that may be Norman. The castle before it was destroyed in 1156.|Bâti sous Frédéric II autour d’un noyau plus ancien, peut-être normand. Le château précédent fut détruit en 1156.|Construido bajo Federico II en torno a un núcleo más antiguo, quizá normando. El castillo anterior fue destruido en 1156.|Bygget under Frederik 2. omkring en ældre kerne, der kan være normannisk. Den tidligere borg blev ødelagt i 1156.
+Palermo|Palerme|Palermo|Palermo
+Capua|Capoue|Capua|Capua
+Gaeta|Gaète|Gaeta|Gaeta
+Brindisi|Brindisi|Bríndisi|Brindisi
+Otranto|Otrante|Otranto|Otranto
+Catania|Catane|Catania|Catania
+Taormina|Taormine|Taormina|Taormina

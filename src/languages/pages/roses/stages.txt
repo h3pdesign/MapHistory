@@ -1,0 +1,24 @@
+# French, Spanish and Danish for public/roses/stages.json: English|French|Spanish|Danish.
+Lancaster, from 1485 Henry Tudor|Lancastre, dès 1485 Henri Tudor|Lancaster, desde 1485 Enrique Tudor|Lancaster, fra 1485 Henrik Tudor
+Rebels against a king of York: Warwick 1469–70, Buckingham 1483|Rebelles contre un roi d’York : Warwick 1469–1470, Buckingham 1483|Rebeldes contra un rey de York: Warwick 1469–1470, Buckingham 1483|Oprørere mod en konge af York: Warwick 1469–70, Buckingham 1483
+Strongholds of both parties at the first battle of St Albans|Places fortes des deux partis à la première bataille de St Albans|Plazas fuertes de ambos bandos en la primera batalla de St Albans|Begge parters støttepunkter ved det første slag ved St Albans
+The Yorkist leaders flee after Ludford Bridge|Les chefs yorkistes fuient après Ludford Bridge|Los jefes de York huyen tras Ludford Bridge|Yorks ledere flygter efter Ludford Bridge
+The Yorkists capture Henry VI at Northampton|Les yorkistes capturent Henri VI à Northampton|Los de York capturan a Enrique VI en Northampton|Yorks folk fanger Henrik 6. ved Northampton
+Two kings: Edward IV in London, Henry VI in the north|Deux rois : Édouard IV à Londres, Henri VI au nord|Dos reyes: Eduardo IV en Londres, Enrique VI en el norte|To konger: Edward 4. i London, Henrik 6. i nord
+After Towton Edward IV reaches Newcastle|Après Towton, Édouard IV atteint Newcastle|Tras Towton Eduardo IV llega a Newcastle|Efter Towton når Edward 4. Newcastle
+Queen Margaret garrisons the castles in the north|La reine Marguerite garnit les châteaux du Nord|La reina Margarita guarnece los castillos del norte|Dronning Margrete lægger garnisoner i borgene i nord
+Edward IV has retaken the northern castles|Édouard IV a repris les châteaux du Nord|Eduardo IV ha recuperado los castillos del norte|Edward 4. har generobret de nordlige borge
+The last Lancastrian campaign in the north|La dernière campagne des Lancastre au nord|La última campaña de Lancaster en el norte|Lancasters sidste felttog i nord
+After Hexham only Harlech holds out|Après Hexham, seule Harlech résiste|Tras Hexham solo resiste Harlech|Efter Hexham holder kun Harlech stand
+Harlech surrenders after seven years|Harlech capitule après sept ans|Harlech se rinde tras siete años|Harlech overgiver sig efter syv år
+Warwick turns against Edward IV|Warwick se retourne contre Édouard IV|Warwick se vuelve contra Eduardo IV|Warwick vender sig mod Edward 4.
+Rising in Lincolnshire, Losecoat Field|Soulèvement dans le Lincolnshire, Losecoat Field|Levantamiento en Lincolnshire, Losecoat Field|Oprør i Lincolnshire, Losecoat Field
+Henry VI is king again, Edward IV in exile|Henri VI est de nouveau roi, Édouard IV en exil|Enrique VI es rey de nuevo, Eduardo IV en el exilio|Henrik 6. er konge igen, Edward 4. i eksil
+Edward IV returns and wins at Barnet|Édouard IV revient et vainc à Barnet|Eduardo IV vuelve y vence en Barnet|Edward 4. vender tilbage og sejrer ved Barnet
+After Tewkesbury Edward IV rules again|Après Tewkesbury, Édouard IV règne de nouveau|Tras Tewkesbury Eduardo IV reina de nuevo|Efter Tewkesbury hersker Edward 4. igen
+The earl of Oxford holds St Michael’s Mount|Le comte d’Oxford tient St Michael’s Mount|El conde de Oxford tiene St Michael’s Mount|Jarlen af Oxford holder St Michael’s Mount
+Berwick is English again|Berwick est de nouveau anglaise|Berwick vuelve a ser inglesa|Berwick er engelsk igen
+Buckingham’s rebellion against Richard III|La rébellion de Buckingham contre Richard III|La rebelión de Buckingham contra Ricardo III|Buckinghams oprør mod Richard 3.
+Henry Tudor stands before Bosworth|Henri Tudor est devant Bosworth|Enrique Tudor está ante Bosworth|Henrik Tudor står foran Bosworth
+Henry VII is crowned|Henri VII est couronné|Enrique VII es coronado|Henrik 7. krones
+Lambert Simnel’s army is beaten at Stoke|L’armée de Lambert Simnel est battue à Stoke|El ejército de Lambert Simnel es derrotado en Stoke|Lambert Simnels hær slås ved Stoke

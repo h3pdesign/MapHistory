@@ -88,3 +88,1144 @@ Nanjing|Nankin|Nankín|Nanjing
 Nijmegen|Nimègue|Nimega|Nijmegen
 Tower|Tour|Torre|Tårn
 Wall|Mur|Muralla|Mur
+Town wall|Mur de la ville|Muralla urbana|Bymur
+Nave|Nef|Nave|Midterskib
+Choir|Chœur|Coro|Kor
+Its course is drawn after the streets of today, the years are approximate.|Son tracé suit les rues d’aujourd’hui, les années sont approximatives.|Su trazado sigue las calles de hoy, los años son aproximados.|Dens forløb er tegnet efter nutidens gader, årene er omtrentlige.
+Transept|Transept|Transepto|Tværskib
+West front|Façade occidentale|Fachada occidental|Vestfront
+Its plan is not drawn, only its place is known here.|Son plan n’est pas dessiné, seul son emplacement est connu ici.|Su planta no está dibujada, aquí solo se conoce su lugar.|Grundplanen er ikke tegnet, kun stedet er kendt her.
+Older castle|Château plus ancien|Castillo anterior|Ældre borg
+Market|Marché|Mercado|Torv
+South tower|Tour sud|Torre sur|Sydtårn
+North tower|Tour nord|Torre norte|Nordtårn
+Old Town|Vieille ville|Ciudad vieja|Gamle by
+Shown from the first year of the town; its building year was not read.|Montré dès la première année de la ville ; son année de construction n’a pas été relevée.|Se muestra desde el primer año de la ciudad; su año de construcción no se ha consultado.|Vist fra byens første år; byggeåret er ikke aflæst.
+City wall|Enceinte|Muralla de la ciudad|Bymur
+Town Hall|Hôtel de ville|Ayuntamiento|Rådhus
+Crossing tower|Tour de croisée|Torre del crucero|Korsskæringstårn
+Theatre|Théâtre|Teatro|Teater
+Cloister|Cloître|Claustro|Korsgang
+West tower|Tour ouest|Torre oeste|Vesttårn
+New Town|Ville neuve|Ciudad nueva|Nye by
+Old Town Hall|Ancien hôtel de ville|Ayuntamiento viejo|Gamle rådhus
+Cathedral|Cathédrale|Catedral|Domkirke
+Castle|Château|Castillo|Borg
+Orangery|Orangerie|Invernadero de naranjos|Orangeri
+Synagogue|Synagogue|Sinagoga|Synagoge
+Amphitheatre|Amphithéâtre|Anfiteatro|Amfiteater
+Outer wall|Mur extérieur|Muro exterior|Ydermur
+Citadel|Citadelle|Ciudadela|Citadel
+Stables|Écuries|Caballerizas|Stalde
+Lady Chapel|Chapelle de la Vierge|Capilla de la Virgen|Mariakapel
+Chapter house|Salle capitulaire|Sala capitular|Kapitelsal
+Bell tower|Clocher|Campanario|Klokketårn
+Moat|Douves|Foso|Voldgrav
+Refectory|Réfectoire|Refectorio|Refektorium
+Palace park|Parc du palais|Parque del palacio|Slotspark
+Abbey church|Église abbatiale|Iglesia abacial|Klosterkirke
+Ramparts|Remparts|Terraplenes|Volde
+Harbour|Port|Puerto|Havn
+Acropolis|Acropole|Acrópolis|Akropolis
+Central Station|Gare centrale|Estación central|Hovedbanegård
+Rose garden|Roseraie|Rosaleda|Rosenhave
+Sacristy|Sacristie|Sacristía|Sakristi
+Old Market|Vieux marché|Mercado viejo|Gammeltorv
+Old Synagogue|Ancienne synagogue|Sinagoga vieja|Gamle synagoge
+Wall of the New Town|Mur de la ville neuve|Muralla de la ciudad nueva|Nybyens mur
+Powder Tower|Tour poudrière|Torre de la pólvora|Krudttårn
+Church|Église|Iglesia|Kirke
+City Hall|Hôtel de ville|Ayuntamiento|Rådhus
+Great hall|Grande salle|Gran salón|Riddersal
+Court of honour|Cour d’honneur|Patio de honor|Æresgård
+Main street|Rue principale|Calle principal|Hovedgade
+Basilica|Basilique|Basílica|Basilika
+Palace garden|Jardin du palais|Jardín del palacio|Slotshave
+Library|Bibliothèque|Biblioteca|Bibliotek
+Opera House|Opéra|Ópera|Operahus
+Nile|Nil|Nilo|Nilen
+Hippodrome|Hippodrome|Hipódromo|Hippodrom
+Abbey wall|Mur de l’abbaye|Muro de la abadía|Klostermur
+Destroyed in March 1945|Détruit en mars 1945|Destruido en marzo de 1945|Ødelagt i marts 1945
+Church of the Holy Spirit|Église du Saint-Esprit|Iglesia del Espíritu Santo|Helligåndskirken
+Castle of the Order|Château de l’ordre|Castillo de la orden|Ordensborg
+Destroyed by bombs in March 1945|Détruit par des bombes en mars 1945|Destruido por las bombas en marzo de 1945|Ødelagt af bomber i marts 1945
+Monastery|Monastère|Monasterio|Kloster
+New Synagogue|Nouvelle synagogue|Sinagoga nueva|Nye synagoge
+New Town Hall|Nouvel hôtel de ville|Ayuntamiento nuevo|Nye rådhus
+Levantine Sea|Mer du Levant|Mar de Levante|Det Levantinske Hav
+St. Mary's Cathedral|Cathédrale Sainte-Marie|Catedral de Santa María|Sankt Marie Domkirke
+Botanical Garden|Jardin botanique|Jardín botánico|Botanisk have
+Lower Town|Ville basse|Ciudad baja|Nedre by
+First church|Première église|Primera iglesia|Første kirke
+Eastern transept|Transept oriental|Transepto oriental|Østre tværskib
+Arsenal|Arsenal|Arsenal|Tøjhus
+Late Roman wall|Mur du Bas-Empire|Muralla tardorromana|Senromersk mur
+Ditch|Fossé|Foso|Grav
+Danube|Danube|Danubio|Donau
+Old City|Vieille ville|Ciudad vieja|Gamle by
+Octagon|Octogone|Octógono|Oktogon
+Temple of Isis|Temple d’Isis|Templo de Isis|Isistempel
+Capitolium|Capitole|Capitolio|Capitolium
+Palace of Justice|Palais de justice|Palacio de Justicia|Justitspaladset
+Wall of the Old Town|Mur de la vieille ville|Muralla de la ciudad vieja|Gamlebyens mur
+Garrison Church|Église de la garnison|Iglesia de la guarnición|Garnisonskirken
+National Museum|Musée national|Museo Nacional|Nationalmuseet
+Inner wall|Mur intérieur|Muro interior|Indre mur
+University|Université|Universidad|Universitet
+Railway station|Gare|Estación de ferrocarril|Banegård
+First wall|Premier mur|Primer muro|Første mur
+Sea wall|Mur de mer|Muralla marítima|Havmur
+Abbey buildings|Bâtiments de l’abbaye|Edificios de la abadía|Klosterbygninger
+Golden Gate|Porte dorée|Puerta Dorada|Den Gyldne Port
+Great Market|Grand marché|Mercado grande|Store torv
+Lower town|Ville basse|Ciudad baja|Nedre by
+Spire|Flèche|Aguja|Spir
+Medieval monastery|Monastère médiéval|Monasterio medieval|Middelalderkloster
+Cathedral Close|Enclos de la cathédrale|Recinto de la catedral|Domkirkens område
+Upper Town|Ville haute|Ciudad alta|Øvre by
+Ambulatory|Déambulatoire|Girola|Koromgang
+Herb garden|Jardin d’herbes|Jardín de hierbas|Urtehave
+Clock Tower|Tour de l’horloge|Torre del reloj|Urtårn
+White Tower|Tour blanche|Torre Blanca|Hvide tårn
+East Gate|Porte de l’est|Puerta este|Østport
+West Gate|Porte de l’ouest|Puerta oeste|Vestport
+Roman wall|Mur romain|Muralla romana|Romersk mur
+Palace chapel|Chapelle du palais|Capilla del palacio|Slotskapel
+Charterhouse|Chartreuse|Cartuja|Karteuserkloster
+Gate tower|Tour-porte|Torre de la puerta|Porttårn
+Ball court|Terrain de jeu de balle|Juego de pelota|Boldbane
+Round tower|Tour ronde|Torre redonda|Rundt tårn
+Franciscan Friary|Couvent franciscain|Convento franciscano|Franciskanerkloster
+North gate|Porte nord|Puerta norte|Nordport
+West gate|Porte ouest|Puerta oeste|Vestport
+Sacred lake|Lac sacré|Lago sagrado|Hellig sø
+Fortress|Forteresse|Fortaleza|Fæstning
+East wing|Aile est|Ala este|Østfløj
+Bastions|Bastions|Baluartes|Bastioner
+Baths|Thermes|Termas|Termer
+Market Church|Église du marché|Iglesia del mercado|Torvekirken
+South Gate|Porte du sud|Puerta sur|Sydport
+Enclosure wall|Mur d’enclos|Muro del recinto|Omfangsmur
+Pond|Étang|Estanque|Dam
+Medieval cloister|Cloître médiéval|Claustro medieval|Middelalderlig korsgang
+New Palace|Nouveau palais|Palacio nuevo|Nye slot
+Long stretches still stand; the course is drawn after them.|De longs tronçons sont encore debout ; le tracé les suit.|Largos tramos siguen en pie; el trazado los sigue.|Lange stykker står endnu; forløbet er tegnet efter dem.
+Abbey garden|Jardin de l’abbaye|Jardín de la abadía|Klosterhave
+Church of Our Lady|Église Notre-Dame|Iglesia de Nuestra Señora|Vor Frue Kirke
+Well house|Maison du puits|Casa del pozo|Brøndhus
+Witches’ Tower|Tour des sorcières|Torre de las brujas|Heksetårn
+Castle court|Cour du château|Patio del castillo|Borggård
+First town wall|Premier mur de la ville|Primera muralla|Første bymur
+Mill|Moulin|Molino|Mølle
+Roman bridge|Pont romain|Puente romano|Romersk bro
+Great Plaza|Grande place|Gran Plaza|Den Store Plads
+City walls|Murs de la ville|Murallas|Bymure
+Prussian fortress|Forteresse prussienne|Fortaleza prusiana|Preussisk fæstning
+Observatory|Observatoire|Observatorio|Observatorium
+Stock Exchange|Bourse|Bolsa|Børs
+Main station|Gare principale|Estación principal|Hovedbanegård
+North Gate|Porte du nord|Puerta norte|Nordport
+Natural History Museum|Muséum d’histoire naturelle|Museo de Historia Natural|Naturhistorisk museum
+Holy Spirit|Saint-Esprit|Espíritu Santo|Helligånd
+Water tower|Château d’eau|Torre de agua|Vandtårn
+National Theatre|Théâtre national|Teatro Nacional|Nationalteatret
+North porch|Porche nord|Pórtico norte|Nordligt våbenhus
+Dominican friary|Couvent dominicain|Convento dominico|Dominikanerkloster
+Holy Cross|Sainte-Croix|Santa Cruz|Helligkors
+Market Square|Place du marché|Plaza del mercado|Torvet
+First station|Première gare|Primera estación|Første banegård
+Franciscan Church|Église franciscaine|Iglesia franciscana|Franciskanerkirken
+South gate|Porte sud|Puerta sur|Sydport
+Central Court|Cour centrale|Patio central|Centralgård
+West Court|Cour ouest|Patio oeste|Vestgård
+Destroyed in 1945|Détruit en 1945|Destruido en 1945|Ødelagt i 1945
+Jesuit Church|Église des Jésuites|Iglesia de los jesuitas|Jesuiterkirken
+Lantern tower|Tour-lanterne|Torre linterna|Lanternetårn
+Agora, later forum|Agora, puis forum|Ágora, después foro|Agora, senere forum
+Treasury|Trésor|Tesoro|Skatkammer
+Minster|Collégiale|Colegiata|Münster
+Mint|Hôtel de la monnaie|Casa de la moneda|Mønt
+Nymphaeum|Nymphée|Ninfeo|Nymfæum
+Jerusalem Church|Église de Jérusalem|Iglesia de Jerusalén|Jerusalemskirken
+Imperial Palace|Palais impérial|Palacio imperial|Kejserpalads
+Royal Palace|Palais royal|Palacio real|Kongeslot
+Old harbour|Ancien port|Puerto viejo|Gammel havn
+Second wall|Deuxième mur|Segundo muro|Anden mur
+Dome|Coupole|Cúpula|Kuppel
+Cathedral of the Holy Cross|Cathédrale de la Sainte-Croix|Catedral de la Santa Cruz|Helligkorsdomkirken
+Outer court|Cour extérieure|Patio exterior|Ydre gård
+Watchtower|Tour de guet|Atalaya|Vagttårn
+Cloister and monks’ buildings|Cloître et bâtiments des moines|Claustro y edificios de los monjes|Korsgang og munkenes bygninger
+Governor’s Palace|Palais du gouverneur|Palacio del gobernador|Guvernørens palads
+Red Tower|Tour rouge|Torre Roja|Røde tårn
+North wing|Aile nord|Ala norte|Nordfløj
+All Saints|Toussaint|Todos los Santos|Allehelgens
+House of the lay brothers|Maison des convers|Casa de los legos|Lægbrødrenes hus
+Royal palace|Palais royal|Palacio real|Kongeslot
+East gate|Porte est|Puerta este|Østport
+Gardens|Jardins|Jardines|Haver
+Ponds|Étangs|Estanques|Damme
+Royal Gate|Porte royale|Puerta Real|Kongeport
+Carmelite monastery|Couvent des Carmes|Convento carmelita|Karmeliterkloster
+Town Church|Église de la ville|Iglesia de la ciudad|Bykirken
+Monastery wall|Mur du monastère|Muro del monasterio|Klostermur
+Byzantine wall|Mur byzantin|Muralla bizantina|Byzantinsk mur
+Gate|Porte|Puerta|Port
+Baroque garden|Jardin baroque|Jardín barroco|Barokhave
+Kitchen garden|Potager|Huerto|Køkkenhave
+Kitchen|Cuisine|Cocina|Køkken
+Great Synagogue|Grande synagogue|Gran Sinagoga|Store synagoge
+Holy Trinity Church|Église de la Sainte-Trinité|Iglesia de la Santísima Trinidad|Trinitatiskirken
+Church of Saints Peter and Paul|Église Saints-Pierre-et-Paul|Iglesia de San Pedro y San Pablo|Peter og Pauls Kirke
+Katholikon (main church)|Catholicon (église principale)|Katholikón (iglesia principal)|Katholikon (hovedkirke)
+Cemetery|Cimetière|Cementerio|Kirkegård
+Great court|Grande cour|Gran patio|Store gård
+Reformed Church|Église réformée|Iglesia reformada|Reformert kirke
+Cathedral Square|Place de la Cathédrale|Plaza de la catedral|Domkirkepladsen
+Outbuildings|Communs|Dependencias|Økonomibygninger
+Palaestra|Palestre|Palestra|Palæstra
+Palace court|Cour du palais|Patio del palacio|Slotsgård
+Destroyed by bombs by 1945|Détruit par des bombes avant 1945|Destruido por las bombas hasta 1945|Ødelagt af bomber inden 1945
+Palace church|Église du palais|Iglesia del palacio|Slotskirke
+Older palace|Palais plus ancien|Palacio anterior|Ældre slot
+Porch|Porche|Pórtico|Våbenhus
+Presidential Palace|Palais présidentiel|Palacio presidencial|Præsidentpaladset
+Water Gate|Porte d’eau|Puerta del agua|Vandport
+Sacred Heart Church|Église du Sacré-Cœur|Iglesia del Sagrado Corazón|Jesu Hjerte Kirke
+Eastern terraces|Terrasses orientales|Terrazas orientales|Østlige terrasser
+Commandant’s house|Maison du commandant|Casa del comandante|Kommandantens hus
+Christ Church|Église du Christ|Iglesia de Cristo|Kristkirken
+Old Town Market|Marché de la vieille ville|Mercado de la ciudad vieja|Gamlebyens torv
+Castle Square|Place du château|Plaza del castillo|Slotspladsen
+High Gate|Haute Porte|Puerta Alta|Høje Port
+Temple of Ramesses II|Temple de Ramsès II|Templo de Ramsés II|Ramses 2.s tempel
+Causeway|Chaussée|Calzada|Dæmningsvej
+First palace|Premier palais|Primer palacio|Første palads
+Royal rooms|Appartements royaux|Salas reales|Kongelige gemakker
+Arch of Septimius Severus|Arc de Septime Sévère|Arco de Septimio Severo|Septimius Severus’ bue
+Arch of Augustus|Arc d’Auguste|Arco de Augusto|Augustusbuen
+Temple of the Sun|Temple du Soleil|Templo del Sol|Soltemplet
+Capitol|Capitole|Capitolio|Kapitol
+Medieval town wall|Mur médiéval de la ville|Muralla medieval|Middelalderlig bymur
+Aegean Sea|Mer Égée|Mar Egeo|Ægæerhavet
+Brandenburg Gate|Porte de Brandebourg|Puerta de Brandeburgo|Brandenburger Tor
+King's Gate|Porte du roi|Puerta del Rey|Kongeporten
+Ring rampart|Rempart circulaire|Terraplén circular|Ringvold
+Streets of wood|Rues de bois|Calles de madera|Gader af træ
+Gates|Portes|Puertas|Porte
+Longhouses|Maisons longues|Casas largas|Langhuse
+Burial ground|Nécropole|Campo funerario|Gravplads
+Main guardhouse|Corps de garde principal|Cuerpo de guardia principal|Hovedvagt
+King’s Gate|Porte du roi|Puerta del Rey|Kongeporten
+Temple of Olympian Zeus|Temple de Zeus olympien|Templo de Zeus Olímpico|Den olympiske Zeus’ tempel
+Town ditch|Fossé de la ville|Foso de la ciudad|Bygrav
+Franciscan monastery|Monastère franciscain|Monasterio franciscano|Franciskanerkloster
+Bethlehem Church|Église de Bethléem|Iglesia de Belén|Betlehemskirken
+Old Cathedral|Ancienne cathédrale|Catedral vieja|Gamle domkirke
+Exchange|Bourse|Lonja|Børs
+French Church|Église française|Iglesia francesa|Franske kirke
+State Library|Bibliothèque d’État|Biblioteca estatal|Statsbibliotek
+Old Jewish Cemetery|Vieux cimetière juif|Cementerio judío viejo|Gammel jødisk kirkegård
+Central station|Gare centrale|Estación central|Hovedbanegård
+Potters' quarter|Quartier des potiers|Barrio de los alfareros|Pottemagerkvarter
+Barbican|Barbacane|Barbacana|Barbakan
+Gate building|Bâtiment de la porte|Edificio de la puerta|Portbygning
+Town hall|Hôtel de ville|Ayuntamiento|Rådhus
+Cathedral quarter|Quartier de la cathédrale|Barrio de la catedral|Domkirkekvarteret
+Hospital of the Holy Spirit|Hôpital du Saint-Esprit|Hospital del Espíritu Santo|Helligåndshospitalet
+Temple of Rome and Augustus|Temple de Rome et d’Auguste|Templo de Roma y Augusto|Roma og Augustus’ tempel
+Gothic cloister|Cloître gothique|Claustro gótico|Gotisk korsgang
+Stone Gate|Porte de pierre|Puerta de piedra|Stenport
+Town Hall Square|Place de l’hôtel de ville|Plaza del ayuntamiento|Rådhuspladsen
+Alexander Nevsky Cathedral|Cathédrale Alexandre-Nevski|Catedral de Alejandro Nevski|Aleksander Nevskij-katedralen
+Fountain house|Fontaine couverte|Casa de la fuente|Brøndhus
+Convent garden|Jardin du couvent|Jardín del convento|Klosterhave
+Church of the Holy Cross|Église de la Sainte-Croix|Iglesia de la Santa Cruz|Helligkorskirken
+Granary|Grenier|Granero|Kornmagasin
+Berlin Gate|Porte de Berlin|Puerta de Berlín|Berliner Tor
+Marble Palace|Palais de marbre|Palacio de Mármol|Marmorpaladset
+Weigh House|Poids public|Casa del Peso|Vejerhus
+Fortress walls|Murs de la forteresse|Muros de la fortaleza|Fæstningsmure
+Fish Market|Marché aux poissons|Mercado del pescado|Fisketorv
+Parliament House|Parlement|Parlamento|Parlamentsbygning
+First stone church|Première église de pierre|Primera iglesia de piedra|Første stenkirke
+Baroque abbey|Abbaye baroque|Abadía barroca|Barokkloster
+Guardhouse|Corps de garde|Cuerpo de guardia|Vagthus
+Wall of the citadel|Mur de la citadelle|Muralla de la ciudadela|Citadellets mur
+Throne room|Salle du trône|Salón del trono|Tronsal
+Ezida, temple of Nabu|Ezida, temple de Nabû|Ezida, templo de Nabu|Ezida, Nabus tempel
+Great Baths|Grands Thermes|Grandes Termas|Store Termer
+South wing|Aile sud|Ala sur|Sydfløj
+Dovecote|Colombier|Palomar|Dueslag
+Old Church|Ancienne église|Iglesia vieja|Gamle kirke
+Sanctuary|Sanctuaire|Santuario|Helligdom
+Tagus|Tage|Tajo|Tajo
+Round Tower|Tour ronde|Torre redonda|Rundt tårn
+New Market|Nouveau marché|Mercado nuevo|Nytorv
+Great cloister|Grand cloître|Claustro mayor|Store korsgang
+Royal Castle|Château royal|Castillo real|Kongeslot
+Church of the Virgin|Église de la Vierge|Iglesia de la Virgen|Jomfru Marias Kirke
+French garden|Jardin à la française|Jardín francés|Fransk have
+Old Arsenal|Ancien arsenal|Arsenal viejo|Gamle tøjhus
+Thick Tower|Grosse tour|Torre gruesa|Tykke tårn
+Trinity Cathedral|Cathédrale de la Trinité|Catedral de la Trinidad|Trefoldighedskatedralen
+Power station|Centrale électrique|Central eléctrica|Kraftværk
+City moat|Fossé de la ville|Foso de la ciudad|Bygrav
+Dominican monastery|Monastère dominicain|Monasterio dominico|Dominikanerkloster
+Main Post Office|Poste principale|Oficina central de correos|Hovedpostkontor
+Jewish quarter|Quartier juif|Judería|Jødisk kvarter
+Palace tower|Tour du palais|Torre del palacio|Slotstårn
+Bridge Gate|Porte du pont|Puerta del puente|Broport
+Imperial palace|Palais impérial|Palacio imperial|Kejserpalads
+Great Mosque|Grande mosquée|Gran Mezquita|Store moské
+Palace quarter|Quartier du palais|Barrio del palacio|Paladskvarter
+Castle park|Parc du château|Parque del castillo|Slotspark
+Ruins|Ruines|Ruinas|Ruiner
+Vistula|Vistule|Vístula|Wisła
+Holy Cross Church|Église Sainte-Croix|Iglesia de la Santa Cruz|Helligkorskirken
+West harbour|Port ouest|Puerto oeste|Vesthavn
+Wall of the acropolis|Mur de l’acropole|Muralla de la acrópolis|Akropolis’ mur
+Bridge|Pont|Puente|Bro
+Friary church|Église conventuelle|Iglesia conventual|Klosterkirke
+Sea dike|Digue de mer|Dique marítimo|Havdige
+Station|Gare|Estación|Banegård
+Jewish cemetery|Cimetière juif|Cementerio judío|Jødisk kirkegård
+South Tower|Tour sud|Torre sur|Sydtårn
+Cathedral of St. Peter|Cathédrale Saint-Pierre|Catedral de San Pedro|Sankt Peters Domkirke
+Augustinian monastery|Monastère des Augustins|Monasterio agustino|Augustinerkloster
+Courtyard|Cour|Patio|Gårdsplads
+Gymnasium|Gymnase|Gimnasio|Gymnasium
+Forecourt|Avant-cour|Antepatio|Forgård
+Castle of the order|Château de l’ordre|Castillo de la orden|Ordensborg
+Women’s lodgings|Logis des femmes|Aposentos de las mujeres|Kvindernes bolig
+Custom House|Douane|Aduana|Toldbod
+Arch of Trajan|Arc de Trajan|Arco de Trajano|Trajanbuen
+North Tower|Tour nord|Torre norte|Nordtårn
+Court|Cour|Patio|Gård
+Upper Gate|Porte haute|Puerta alta|Øvre port
+Royal lodgings|Logis royal|Aposentos reales|Kongebolig
+Stadium|Stade|Estadio|Stadion
+University Church|Église de l’université|Iglesia de la universidad|Universitetskirken
+Great Harbour|Grand port|Puerto grande|Store havn
+Dry moat|Fossé sec|Foso seco|Tør grav
+Cloister garth|Jardin du cloître|Patio del claustro|Klostergård
+Castle of the Teutonic Order|Château de l’ordre Teutonique|Castillo de la Orden Teutónica|Den Tyske Ordens borg
+Rhine|Rhin|Rin|Rhinen
+Gulf of Finland|Golfe de Finlande|Golfo de Finlandia|Den Finske Bugt
+Great Square|Grande place|Plaza grande|Store plads
+Senate Square|Place du Sénat|Plaza del Senado|Senatspladsen
+Fortress moat|Fossé de la forteresse|Foso de la fortaleza|Fæstningsgrav
+Town moat|Fossé de la ville|Foso de la ciudad|Bygrav
+Swedish fortress|Forteresse suédoise|Fortaleza sueca|Svensk fæstning
+Pontoon bridge|Pont de bateaux|Puente de barcas|Pontonbro
+Buda Castle|Château de Buda|Castillo de Buda|Budaborgen
+Parliament|Parlement|Parlamento|Parlament
+Museum of Fine Arts|Musée des Beaux-Arts|Museo de Bellas Artes|Kunstmuseet
+City Park|Parc de la ville|Parque de la ciudad|Byparken
+Cathedral of the Assumption|Cathédrale de l’Assomption|Catedral de la Asunción|Marias Himmelfartskatedral
+Mausoleum of Hadrian|Mausolée d’Hadrien|Mausoleo de Adriano|Hadrians mausoleum
+Great Cloister|Grand cloître|Claustro mayor|Store korsgang
+Water channel|Canal|Canal de agua|Vandkanal
+Hospital|Hôpital|Hospital|Hospital
+Cathedral School|École cathédrale|Escuela catedralicia|Katedralskole
+Museum of Decorative Arts|Musée des Arts décoratifs|Museo de Artes Decorativas|Kunstindustrimuseet
+Museum of Art|Musée d’art|Museo de arte|Kunstmuseum
+Old Customs House|Ancienne douane|Aduana vieja|Gamle toldbod
+Small step pyramid|Petite pyramide à degrés|Pequeña pirámide escalonada|Lille trinpyramide
+Cloth Hall|Halle aux draps|Lonja de paños|Klædehal
+Late Roman fortress|Forteresse du Bas-Empire|Fortaleza tardorromana|Senromersk fæstning
+Roman theatre|Théâtre romain|Teatro romano|Romersk teater
+Palace of Ramesses III|Palais de Ramsès III|Palacio de Ramsés III|Ramses 3.s palads
+Mortuary temple|Temple funéraire|Templo funerario|Dødetempel
+Unfinished pyramid|Pyramide inachevée|Pirámide inacabada|Ufuldendt pyramide
+Processional way|Voie processionnelle|Vía procesional|Processionsvej
+Fort|Fort|Fuerte|Fort
+West Magazines|Magasins ouest|Almacenes del oeste|Vestmagasiner
+South entrance|Entrée sud|Entrada sur|Sydindgang
+Street of the Dead|Chaussée des Morts|Calzada de los Muertos|De Dødes Vej
+Central court|Cour centrale|Patio central|Centralgård
+Wilhelmshöhe Palace|Château de Wilhelmshöhe|Palacio de Wilhelmshöhe|Wilhelmshöhe Slot
+Arch of Tiberius|Arc de Tibère|Arco de Tiberio|Tiberiusbuen
+Temple of Victory|Temple de la Victoire|Templo de la Victoria|Victorias tempel
+Baths of Constantine|Thermes de Constantin|Termas de Constantino|Konstantins termer
+Baths of Diocletian|Thermes de Dioclétien|Termas de Diocleciano|Diokletians termer
+Church of the Gesù|Église du Gesù|Iglesia del Gesù|Il Gesù
+Schottentor (gate)|Schottentor (porte)|Schottentor (puerta)|Schottentor (port)
+Kärntnertor (gate)|Kärntnertor (porte)|Kärntnertor (puerta)|Kärntnertor (port)
+Stubentor (gate)|Stubentor (porte)|Stubentor (puerta)|Stubentor (port)
+Rotenturmtor (gate)|Rotenturmtor (porte)|Rotenturmtor (puerta)|Rotenturmtor (port)
+Imperial Stables|Écuries impériales|Caballerizas imperiales|Kejserlige stalde
+Schönbrunn Palace|Château de Schönbrunn|Palacio de Schönbrunn|Schönbrunn Slot
+Maria Theresa Monument|Monument à Marie-Thérèse|Monumento a María Teresa|Maria Theresia-monumentet
+Dominican Church|Église des Dominicains|Iglesia de los dominicos|Dominikanerkirken
+Church of the Teutonic Order|Église de l’ordre Teutonique|Iglesia de la Orden Teutónica|Den Tyske Ordens Kirke
+University, main building|Université, bâtiment principal|Universidad, edificio principal|Universitetet, hovedbygning
+Castle Park|Parc du château|Parque del castillo|Slotspark
+Ducal Castle|Château ducal|Castillo ducal|Hertugslottet
+Castle Church|Église du château|Iglesia del castillo|Slotskirken
+New Gate|Porte neuve|Puerta Nueva|Nyport
+Temple of the Dioscuri|Temple des Dioscures|Templo de los Dioscuros|Dioskurernes tempel
+Damaged by the air raids of 1943|Endommagé par les raids aériens de 1943|Dañado por los ataques aéreos de 1943|Beskadiget ved luftangrebene i 1943
+English Cemetery|Cimetière anglais|Cementerio inglés|Engelske kirkegård
+Basilica of the Holy Trinity|Basilique de la Sainte-Trinité|Basílica de la Santísima Trinidad|Trefoldighedsbasilikaen
+Ognissanti Church|Église Ognissanti|Iglesia de Ognissanti|Ognissanti-kirken
+St. Mary's|Sainte-Marie|Santa María|Sankt Maria
+West India Warehouse|Entrepôt des Indes occidentales|Almacén de las Indias Occidentales|Vestindisk Pakhus
+Old watertower of Flensburg|Ancien château d’eau de Flensbourg|Antigua torre de agua de Flensburgo|Flensborgs gamle vandtårn
+Damascus Gate|Porte de Damas|Puerta de Damasco|Damaskusporten
+Green Bridge|Pont vert|Puente Verde|Grønne Bro
+South Station|Gare du Sud|Estación del Sur|Sydbanegården
+Arch of Marcus Aurelius|Arc de Marc Aurèle|Arco de Marco Aurelio|Marcus Aurelius-buen
+Castle wall|Mur du château|Muro del castillo|Borgmur
+Outer ward|Basse-cour|Patio exterior|Ydre borggård
+Marked houses|Maisons marquées|Casas señaladas|Markerede huse
+Rebuilt longhouse|Maison longue reconstruite|Casa larga reconstruida|Genopført langhus
+Destroyed by bombs in 1944|Détruit par des bombes en 1944|Destruido por las bombas en 1944|Ødelagt af bomber i 1944
+Basilica of Saint Francis|Basilique Saint-François|Basílica de San Francisco|Sankt Frans’ Basilika
+Arcades|Arcades|Arcadas|Arkader
+Parade ground|Place d’armes|Plaza de armas|Paradeplads
+Citadel Church|Église de la citadelle|Iglesia de la ciudadela|Citadelkirken
+Theatre of Dionysus|Théâtre de Dionysos|Teatro de Dioniso|Dionysosteatret
+Royal Stoa|Stoa royale|Stoa Real|Kongestoaen
+Stoa of Attalos|Stoa d’Attale|Estoa de Átalo|Attalos’ stoa
+Arch of Hadrian|Arc d’Hadrien|Arco de Adriano|Hadrians bue
+Academy|Académie|Academia|Akademi
+Church of the Holy Apostles|Église des Saints-Apôtres|Iglesia de los Santos Apóstoles|Apostelkirken
+Fethiye Mosque|Mosquée Fethiye|Mezquita Fethiye|Fethiye-moskeen
+City Palace|Palais de la ville|Palacio de la ciudad|Byslottet
+Red Palace|Palais rouge|Palacio Rojo|Det Røde Slot
+Yellow Palace|Palais jaune|Palacio Amarillo|Det Gule Palæ
+Goethe and Schiller Monument|Monument à Goethe et Schiller|Monumento a Goethe y Schiller|Goethe-Schiller-monumentet
+March Dead Monument|Monument aux morts de mars|Monumento a los caídos de marzo|Monumentet for de martsfaldne
+Artificial ruin|Ruine artificielle|Ruina artificial|Kunstig ruin
+Snake stone|Pierre au serpent|Piedra de la serpiente|Slangestenen
+Thuringian Railway|Chemin de fer de Thuringe|Ferrocarril de Turingia|Den Thüringske Jernbane
+Railway viaduct over the Ilm|Viaduc ferroviaire sur l’Ilm|Viaducto del ferrocarril sobre el Ilm|Jernbaneviadukt over Ilm
+Star Bridge|Pont de l’étoile|Puente de la estrella|Sternbrücke
+Kegel Bridge|Pont Kegel|Puente Kegel|Kegelbrücke
+North suburb|Faubourg nord|Arrabal norte|Nordlig forstad
+Baptistery|Baptistère|Baptisterio|Dåbskirke
+Trinity Church (Dreifaltigkeitskirche)|Église de la Trinité (Dreifaltigkeitskirche)|Iglesia de la Trinidad (Dreifaltigkeitskirche)|Trefoldighedskirken (Dreifaltigkeitskirche)
+Dorotheenstadt Church|Église de la Dorotheenstadt|Iglesia de Dorotheenstadt|Dorotheenstadt Kirke
+Luisenstadt Church|Église de la Luisenstadt|Iglesia de Luisenstadt|Luisenstadt Kirke
+Academy of Architecture|Académie d’architecture|Academia de Arquitectura|Bygningsakademiet
+Reich Chancellery|Chancellerie du Reich|Cancillería del Reich|Rigskancelliet
+Kroll Opera House|Opéra Kroll|Ópera Kroll|Kroll-operaen
+Friedrichstraße Station|Gare de la Friedrichstraße|Estación de Friedrichstraße|Friedrichstraße Banegård
+Vltava|Vltava|Moldava|Vltava
+Vyšehrad fortress|Forteresse de Vyšehrad|Fortaleza de Vyšehrad|Vyšehrad-fæstningen
+Hunger Wall|Mur de la faim|Muro del Hambre|Sultmuren
+Stalin monument|Monument à Staline|Monumento a Stalin|Stalinmonumentet
+Spanish Synagogue|Synagogue espagnole|Sinagoga española|Den Spanske Synagoge
+High Synagogue|Haute synagogue|Sinagoga Alta|Den Høje Synagoge
+Nusle Bridge|Pont de Nusle|Puente de Nusle|Nusle-broen
+Negrelli Viaduct|Viaduc Negrelli|Viaducto Negrelli|Negrelli-viadukten
+Great keep|Grand donjon|Torre del homenaje|Store donjon
+Burnt area simplified.|Zone incendiée simplifiée.|Zona quemada simplificada.|Det brændte område er forenklet.
+Cathedral Island|Île de la cathédrale|Isla de la catedral|Domkirkeøen
+Archbishop's Palace|Palais de l’archevêque|Palacio arzobispal|Ærkebispegården
+Renaissance garden|Jardin Renaissance|Jardín renacentista|Renæssancehave
+Weigh house|Poids public|Casa del Peso|Vejerhus
+Palatine Chapel|Chapelle palatine|Capilla palatina|Pfalzkapellet
+Old Exchange|Ancienne Bourse|Bolsa vieja|Gamle børs
+Free port|Port franc|Puerto franco|Frihavn
+Mediterranean Sea|Mer Méditerranée|Mar Mediterráneo|Middelhavet
+Medieval city wall|Mur médiéval de la ville|Muralla medieval|Middelalderlig bymur
+Ship sheds|Hangars à bateaux|Cobertizos para barcos|Skibshuse
+Hellenistic baths|Bains hellénistiques|Baños helenísticos|Hellenistisk bad
+Abbey of Saint-Victor|Abbaye Saint-Victor|Abadía de San Víctor|Saint-Victor-klostret
+Holsten Gate|Porte de Holstein|Puerta de Holsten|Holstentor
+Forum Baths|Thermes du forum|Termas del foro|Forumtermerne
+House of the Dioscuri|Maison des Dioscures|Casa de los Dioscuros|Dioskurernes hus
+Christian basilica|Basilique chrétienne|Basílica cristiana|Kristen basilika
+Lighthouse|Phare|Faro|Fyrtårn
+Horse Market|Marché aux chevaux|Mercado de caballos|Hestetorv
+Path to the Holy Cave|Sentier de la sainte grotte|Camino a la Santa Cueva|Stien til den hellige hule
+House of the Blackheads|Maison des Têtes noires|Casa de los Cabezas Negras|Sorthovedernes Hus
+Visitor centre|Centre des visiteurs|Centro de visitantes|Besøgscenter
+Gate of Augustus|Porte d’Auguste|Puerta de Augusto|Augustusporten
+Trinity Chapel|Chapelle de la Trinité|Capilla de la Trinidad|Trefoldighedskapellet
+Urubamba River|Urubamba (rivière)|Río Urubamba|Urubambafloden
+Louvre Pyramid|Pyramide du Louvre|Pirámide del Louvre|Louvres pyramide
+Stone Bridge|Pont de pierre|Puente de piedra|Stenbroen
+Dormition Cathedral|Cathédrale de la Dormition|Catedral de la Dormición|Uspenskij-katedralen
+Marly Garden|Jardin de Marly|Jardín de Marly|Marlyhaven
+Windmill|Moulin à vent|Molino de viento|Vindmølle
+Babelsberg Palace|Château de Babelsberg|Palacio de Babelsberg|Babelsberg Slot
+St Catherine’s|Sainte-Catherine|Santa Catalina|Sankt Katharina
+Railway Station|Gare|Estación de ferrocarril|Banegård
+Berlin Wall|Mur de Berlin|Muro de Berlín|Berlinmuren
+Great Palace|Grand palais|Gran Palacio|Store palads
+New Mosque|Nouvelle mosquée|Mezquita Nueva|Nye moské
+Church of St. Anthony of Padua|Église Saint-Antoine-de-Padoue|Iglesia de San Antonio de Padua|Sankt Antonius af Paduas Kirke
+Sinan Pasha Mosque|Mosquée de Sinan Pacha|Mezquita de Sinán Bajá|Sinan Pashas moské
+Basilica of Saint Martin|Basilique Saint-Martin|Basílica de San Martín|Sankt Martins Basilika
+School|École|Escuela|Skole
+Main gate|Porte principale|Puerta principal|Hovedport
+Outer gate|Porte extérieure|Puerta exterior|Ydre port
+Cenacle|Cénacle|Cenáculo|Nadversalen
+New Church|Nouvelle église|Iglesia nueva|Nye kirke
+Monks’ cemetery|Cimetière des moines|Cementerio de los monjes|Munkenes kirkegård
+Medieval abbey|Abbaye médiévale|Abadía medieval|Middelalderkloster
+Parish church|Église paroissiale|Iglesia parroquial|Sognekirke
+South Wing|Aile sud|Ala sur|Sydfløj
+North Wing|Aile nord|Ala norte|Nordfløj
+Blue Tower|Tour bleue|Torre Azul|Blå tårn
+Pleasure garden|Jardin d’agrément|Jardín de recreo|Lysthave
+Dutch garden|Jardin hollandais|Jardín holandés|Hollandsk have
+Old guardhouse|Ancien corps de garde|Antiguo cuerpo de guardia|Gammelt vagthus
+Hampton Court Palace|Palais de Hampton Court|Palacio de Hampton Court|Hampton Court
+Burnt Palace|Palais brûlé|Palacio Quemado|Det Brændte Palads
+Kidmuri temple|Temple de Kidmuri|Templo de Kidmuri|Kidmuri-templet
+Bishop's palace|Palais de l’évêque|Palacio episcopal|Bispegård
+Lower gate|Porte basse|Puerta baja|Nedre port
+Great Church|Grande église|Iglesia grande|Store kirke
+University quarter|Quartier de l’université|Barrio universitario|Universitetskvarteret
+Armoury|Armurerie|Armería|Rustkammer
+Great library|Grande bibliothèque|Gran biblioteca|Store bibliotek
+Powder tower|Tour poudrière|Torre de la pólvora|Krudttårn
+Castle of the counts|Château des comtes|Castillo de los condes|Grevernes borg
+Birth house|Mammisi|Casa del nacimiento|Fødselshus
+Destroyed by bombs in February 1945|Détruit par des bombes en février 1945|Destruido por las bombas en febrero de 1945|Ødelagt af bomber i februar 1945
+Main post office|Poste principale|Oficina central de correos|Hovedpostkontor
+Bellevue Palace|Château de Bellevue|Palacio de Bellevue|Bellevue Slot
+Southern quarter|Quartier sud|Barrio sur|Sydlige kvarter
+Northern quarter|Quartier nord|Barrio norte|Nordlige kvarter
+Gate of the Sun|Porte du Soleil|Puerta del Sol|Solporten
+Broad Street Station|Gare de Broad Street|Estación de Broad Street|Broad Street Station
+West wing|Aile ouest|Ala oeste|Vestfløj
+Middle wing|Aile du milieu|Ala central|Midterfløj
+Water mill|Moulin à eau|Molino de agua|Vandmølle
+Cloister wing|Aile du cloître|Ala del claustro|Klosterfløj
+Terreiro do Paço (palace square)|Terreiro do Paço (place du palais)|Terreiro do Paço (plaza del palacio)|Terreiro do Paço (slotsplads)
+Belém Tower|Tour de Belém|Torre de Belém|Belémtårnet
+Square Tower|Tour carrée|Torre cuadrada|Firkantet tårn
+Guildhall|Maison des corporations|Casa de los gremios|Gildehus
+Temple of Merenptah|Temple de Mérenptah|Templo de Merenptah|Merenptahs tempel
+Central building|Bâtiment central|Edificio central|Centralbygning
+Castle church|Église du château|Iglesia del castillo|Slotskirke
+Curetes Street|Rue des Courètes|Calle de los Curetes|Kureternes gade
+University main building|Bâtiment principal de l’université|Edificio principal de la universidad|Universitetets hovedbygning
+Market hall|Halle du marché|Mercado cubierto|Torvehal
+State parliament|Parlement du Land|Parlamento regional|Landdag
+First monastery|Premier monastère|Primer monasterio|Første kloster
+Atlantic Ocean|Océan Atlantique|Océano Atlántico|Atlanterhavet
+Central Baths|Thermes centraux|Termas centrales|Centraltermerne
+Suburban Baths|Thermes suburbains|Termas suburbanas|Forstadstermerne
+Church of the Saviour|Église du Sauveur|Iglesia del Salvador|Frelserkirken
+Guest house|Hôtellerie|Hospedería|Gæstehus
+Home farm|Ferme du domaine|Granja del dominio|Avlsgård
+Jewish Cemetery|Cimetière juif|Cementerio judío|Jødisk kirkegård
+Nergal Gate|Porte de Nergal|Puerta de Nergal|Nergalporten
+Imperial Castle|Château impérial|Castillo imperial|Kejserborgen
+Grand Theatre|Grand théâtre|Gran Teatro|Store teater
+Wall of the civilian town|Mur de la ville civile|Muralla de la ciudad civil|Civilbyens mur
+Aqueduct|Aqueduc|Acueducto|Akvædukt
+Civilian amphitheatre|Amphithéâtre civil|Anfiteatro civil|Civilt amfiteater
+Military amphitheatre|Amphithéâtre militaire|Anfiteatro militar|Militært amfiteater
+Legionary fortress|Camp de légion|Fortaleza legionaria|Legionslejr
+Palace of the governor|Palais du gouverneur|Palacio del gobernador|Statholderens palads
+Chapel of Saint John|Chapelle Saint-Jean|Capilla de San Juan|Sankt Johannes’ Kapel
+Road to the monasteries|Route des monastères|Camino de los monasterios|Vejen til klostrene
+Wing of Francis I|Aile François-Ier|Ala de Francisco I|Frans 1.s fløj
+New Arsenal|Nouvel arsenal|Arsenal nuevo|Nye tøjhus
+Grand Canal|Grand Canal|Gran Canal|Canal Grande
+Lagoon|Lagune|Laguna|Lagune
+Doge's Palace|Palais des Doges|Palacio Ducal|Dogepaladset
+Old Jewish cemetery|Vieux cimetière juif|Cementerio judío viejo|Gammel jødisk kirkegård
+Middle gate|Porte du milieu|Puerta intermedia|Midterport
+Chapels|Chapelles|Capillas|Kapeller
+East range|Bâtiment est|Crujía este|Østfløj
+West range|Bâtiment ouest|Crujía oeste|Vestfløj
+Capuchin Friary|Couvent des Capucins|Convento capuchino|Kapucinerkloster
+Princes’ building|Bâtiment des princes|Edificio de los príncipes|Fyrstebygningen
+Stone House|Maison de pierre|Casa de Piedra|Stenhus
+Main Station|Gare principale|Estación principal|Hovedbanegård
+Städel Museum|Musée Städel|Museo Städel|Städel Museum
+Government House|Palais du gouvernement|Casa de Gobierno|Regeringsbygningen
+Mill Gate|Porte du moulin|Puerta del molino|Mølleport
+Iron Gate|Porte de fer|Puerta de Hierro|Jernport
+Northern cemetery|Cimetière nord|Cementerio norte|Nordre kirkegård
+Wawel Castle|Château du Wawel|Castillo de Wawel|Wawelborgen
+Thieves’ Tower|Tour des voleurs|Torre de los ladrones|Tyvetårnet
+Bank|Banque|Banco|Bank
+Cells|Cellules|Celdas|Celler
+White House|Maison-Blanche|Casa Blanca|Det Hvide Hus
+Old Post Office|Ancienne poste|Antiguo correo|Gamle posthus
+Kitchen Tower|Tour de la cuisine|Torre de la cocina|Køkkentårn
+Northern harbour|Port nord|Puerto norte|Nordhavn
+National Gallery|Galerie nationale|Galería Nacional|Nationalgalleriet
+Royal Observatory|Observatoire royal|Real Observatorio|Kongelige observatorium
+Rock-cut ditch|Fossé taillé dans le roc|Foso excavado en la roca|Grav hugget i klippen
+Provincial forum|Forum provincial|Foro provincial|Provinsforum
+Forum of the colony|Forum de la colonie|Foro de la colonia|Koloniens forum
+Early Christian cemetery|Cimetière paléochrétien|Cementerio paleocristiano|Oldkristen gravplads
+Fish Gate|Porte aux poissons|Puerta del pescado|Fiskeport
+Court garden|Jardin de la cour|Jardín de la corte|Hofhave
+Retrochoir|Arrière-chœur|Trascoro|Bagkor
+Orchard|Verger|Huerto de frutales|Frugthave
+Royal cemetery|Nécropole royale|Cementerio real|Kongelig gravplads
+Temple of Sety I|Temple de Séthi Ier|Templo de Seti I|Seti 1.s tempel
+Wall of Richard the Lionheart|Mur de Richard Cœur de Lion|Muralla de Ricardo Corazón de León|Richard Løvehjertes mur
+Jerusalem Gate|Porte de Jérusalem|Puerta de Jerusalén|Jerusalemporten
+Jaffa Gate|Porte de Jaffa|Puerta de Jaffa|Jaffaporten
+Gottorf Castle|Château de Gottorf|Castillo de Gottorf|Gottorp Slot
+Tahrir Square|Place Tahrir|Plaza Tahrir|Tahrirpladsen
+Side buildings|Bâtiments latéraux|Edificios laterales|Sidebygninger
+Inner City|Ville intérieure|Ciudad interior|Indre by
+Outer City|Ville extérieure|Ciudad exterior|Ydre by
+Sacred Way|Voie sacrée|Vía Sacra|Den Hellige Vej
+House of Venus|Maison de Vénus|Casa de Venus|Venus’ hus
+House of the Columns|Maison des colonnes|Casa de las columnas|Søjlernes hus
+North Sea|Mer du Nord|Mar del Norte|Nordsøen
+Precinct wall|Mur d’enceinte|Muro del recinto|Omfangsmur
+Walls of the New Town|Murs de la ville neuve|Murallas de la ciudad nueva|Nybyens mure
+Wooden church|Église en bois|Iglesia de madera|Trækirke
+Cathedral of the Dormition|Cathédrale de la Dormition|Catedral de la Dormición|Uspenskij-katedralen
+Church of John the Baptist|Église Saint-Jean-Baptiste|Iglesia de San Juan Bautista|Johannes Døbers Kirke
+Great Court|Grande cour|Gran Patio|Store gård
+West porch|Porche ouest|Pórtico oeste|Vestligt våbenhus
+Walls of the Old Town|Murs de la vieille ville|Murallas de la ciudad vieja|Gamlebyens mure
+Tomb of the Unknown Soldier|Tombe du soldat inconnu|Tumba del Soldado Desconocido|Den Ukendte Soldats Grav
+Carmelite Church|Église des Carmes|Iglesia carmelita|Karmeliterkirken
+Church of the Visitation of the Blessed Virgin Mary|Église de la Visitation|Iglesia de la Visitación|Marias Besøgelses Kirke
+Brühl Palace|Palais Brühl|Palacio Brühl|Brühls Palæ
+East harbour|Port est|Puerto este|Østhavn
+South-west tower|Tour sud-ouest|Torre suroeste|Sydvesttårn
+Frederiksberg Palace|Château de Frederiksberg|Palacio de Frederiksberg|Frederiksberg Slot
+Western Cemetery|Cimetière de l’Ouest|Cementerio del Oeste|Vestre Kirkegård
+Temple of Amenhotep II|Temple d’Amenhotep II|Templo de Amenhotep II|Amenhotep 2.s tempel
+Adad Gate|Porte d’Adad|Puerta de Adad|Adadporten
+Shamash Gate|Porte de Shamash|Puerta de Shamash|Shamashporten
+Alexander Garden|Jardin Alexandre|Jardín de Alejandro|Aleksanderhaven
+Church of the Nativity of the Virgin|Église de la Nativité de la Vierge|Iglesia de la Natividad de la Virgen|Marias Fødsels Kirke
+Kazan Cathedral|Cathédrale de Kazan|Catedral de Kazán|Kazankatedralen
+Novodevichy Cemetery|Cimetière de Novodievitchi|Cementerio Novodévichi|Novodevitjij-kirkegården
+Old Harbour|Vieux port|Puerto viejo|Gamle havn
+New Harbour|Nouveau port|Puerto nuevo|Nye havn
+Railway to Hamburg|Chemin de fer de Hambourg|Ferrocarril a Hamburgo|Jernbanen til Hamborg
+Radar tower|Tour radar|Torre de radar|Radartårn
+Spa park|Parc thermal|Parque termal|Kurpark
+Moats|Douves|Fosos|Voldgrave
+Bailiff’s house|Maison du bailli|Casa del baile|Fogedens hus
+Genoese quarter|Quartier génois|Barrio genovés|Genuesisk kvarter
+Cathedral of Notre-Dame|Cathédrale Notre-Dame|Catedral de Notre-Dame|Notre-Dame-katedralen
+Archbishop’s palace|Palais de l’archevêque|Palacio arzobispal|Ærkebispegård
+Church of Notre-Dame|Église Notre-Dame|Iglesia de Notre-Dame|Notre-Dame-kirken
+Spanish walls|Murs espagnols|Murallas españolas|Spanske mure
+Calvary Cemetery|Cimetière du Calvaire|Cementerio del Calvario|Calvary-kirkegården
+New sacristy|Nouvelle sacristie|Sacristía nueva|Nyt sakristi
+Jetties|Jetées|Espigones|Moler
+Inner town|Ville intérieure|Ciudad interior|Indre by
+Great Pyramid|Grande Pyramide|Gran Pirámide|Den Store Pyramide
+Royal Villa|Villa royale|Villa Real|Kongelige villa
+Heidelberg Castle|Château de Heidelberg|Castillo de Heidelberg|Heidelberg Slot
+Hercules Fountain|Fontaine d’Hercule|Fuente de Hércules|Herkulesbrønden
+Old University|Ancienne université|Universidad vieja|Gamle universitet
+University Library|Bibliothèque universitaire|Biblioteca universitaria|Universitetsbibliotek
+Destroyed by bombs by March 1945|Détruit par des bombes avant mars 1945|Destruido por las bombas hasta marzo de 1945|Ødelagt af bomber inden marts 1945
+Sønderborg Castle|Château de Sønderborg|Castillo de Sønderborg|Sønderborg Slot
+Later monastery buildings|Bâtiments conventuels plus récents|Edificios monásticos posteriores|Senere klosterbygninger
+St. Lawrence River|Saint-Laurent|Río San Lorenzo|Sankt Lawrence-floden
+Christiansborg Palace|Palais de Christiansborg|Palacio de Christiansborg|Christiansborg Slot
+Convent|Couvent|Convento|Kloster
+Cistercian Convent|Couvent cistercien|Convento cisterciense|Cistercienserkloster
+North-east tower|Tour nord-est|Torre noreste|Nordøsttårn
+Opera|Opéra|Ópera|Opera
+National Library|Bibliothèque nationale|Biblioteca Nacional|Nationalbiblioteket
+Altar of Zeus|Autel de Zeus|Altar de Zeus|Zeusalteret
+Sanctuary of Demeter and Kore|Sanctuaire de Déméter et Coré|Santuario de Deméter y Core|Demeters og Kores helligdom
+Castle garden|Jardin du château|Jardín del castillo|Slotshave
+Tithe barn|Grange aux dîmes|Granero del diezmo|Tiendelade
+Old town hall|Ancien hôtel de ville|Ayuntamiento viejo|Gamle rådhus
+Bridge of boats|Pont de bateaux|Puente de barcas|Skibsbro
+Inner court|Cour intérieure|Patio interior|Indre gård
+Bishop's Castle|Château de l’évêque|Castillo del obispo|Bispeborg
+Saint Sophia Cathedral|Cathédrale Sainte-Sophie|Catedral de Santa Sofía|Sofiakatedralen
+Excavated site|Site fouillé|Lugar excavado|Udgravet plads
+Bath|Bain|Baño|Bad
+Bishop’s palace|Palais de l’évêque|Palacio episcopal|Bispegård
+Viking Ship Museum|Musée des navires vikings|Museo de barcos vikingos|Vikingeskibsmuseet
+Storerooms|Magasins|Almacenes|Lagerrum
+Wall of the first town|Mur de la première ville|Muralla de la primera ciudad|Den første bys mur
+East Baths|Thermes de l’est|Termas del este|Østlige termer
+Walls|Murs|Muros|Mure
+Owl Tower|Tour du hibou|Torre del búho|Ugletårn
+Old Church of Our Lady|Ancienne église Notre-Dame|Antigua iglesia de Nuestra Señora|Gamle Vor Frue Kirke
+Burnt in 1795|Brûlé en 1795|Quemado en 1795|Brændt i 1795
+First railway station|Première gare|Primera estación de ferrocarril|Første banegård
+Rosenborg Castle|Château de Rosenborg|Castillo de Rosenborg|Rosenborg Slot
+Church of the Holy Ghost|Église du Saint-Esprit|Iglesia del Espíritu Santo|Helligåndskirken
+All Saints' Church|Église de Tous-les-Saints|Iglesia de Todos los Santos|Allehelgenskirken
+Theatral Area|Aire théâtrale|Área teatral|Teaterplads
+Later houses|Maisons plus tardives|Casas posteriores|Senere huse
+Little Venice|Petite Venise|Pequeña Venecia|Lille Venedig
+Ursuline Convent|Couvent des Ursulines|Convento de las ursulinas|Ursulinerkloster
+Town park|Parc de la ville|Parque de la ciudad|Bypark
+Blood Tower|Tour du sang|Torre de la sangre|Blodtårn
+Great Cloister with the cells|Grand cloître et cellules|Claustro mayor con las celdas|Store korsgang med cellerne
+Prison Tower|Tour de la prison|Torre de la prisión|Fangetårn
+Great Mill|Grand moulin|Molino grande|Store mølle
+Propylaea|Propylées|Propileos|Propylæer
+Old Academy|Ancienne académie|Academia vieja|Gamle akademi
+Old main synagogue|Ancienne synagogue principale|Antigua sinagoga principal|Gamle hovedsynagoge
+Munich Central Station|Gare centrale de Munich|Estación central de Múnich|Münchens hovedbanegård
+Ramparts of Maximilian I|Remparts de Maximilien Ier|Terraplenes de Maximiliano I|Maximilian 1.s volde
+Pavilions of the Place Royale|Pavillons de la place Royale|Pabellones de la Place Royale|Pavillonerne på Place Royale
+Hôtels of the Place Vendôme|Hôtels de la place Vendôme|Palacetes de la plaza Vendôme|Palæerne på Place Vendôme
+Moorish wall|Mur maure|Muralla árabe|Maurisk mur
+Lake Geneva|Lac Léman|Lago Lemán|Genfersøen
+East building|Bâtiment est|Edificio este|Østbygning
+Stair Tower|Tour d’escalier|Torre de la escalera|Trappetårn
+Treasury of Sicyon|Trésor de Sicyone|Tesoro de Sición|Sikyons skatkammer
+Bouleuterion|Bouleutérion|Buleuterio|Bouleuterion
+Greek baths|Bains grecs|Baños griegos|Græsk bad
+Rebuilt houses|Maisons reconstruites|Casas reconstruidas|Genopførte huse
+Jena Palace|Château d’Iéna|Palacio de Jena|Jena Slot
+Weigel’s house|Maison de Weigel|Casa de Weigel|Weigels hus
+University library|Bibliothèque universitaire|Biblioteca universitaria|Universitetsbibliotek
+Hanfried monument|Monument à Hanfried|Monumento a Hanfried|Hanfried-monumentet
+Napoleon’s Stone|Pierre de Napoléon|Piedra de Napoleón|Napoleonstenen
+Zeiss Building 15|Bâtiment 15 de Zeiss|Edificio 15 de Zeiss|Zeiss’ bygning 15
+Zeiss Building 36|Bâtiment 36 de Zeiss|Edificio 36 de Zeiss|Zeiss’ bygning 36
+Zeiss Building 59|Bâtiment 59 de Zeiss|Edificio 59 de Zeiss|Zeiss’ bygning 59
+Schott glass works|Verrerie Schott|Vidriería Schott|Glasværket Schott
+Zeiss main works|Usine principale Zeiss|Fábrica principal de Zeiss|Zeiss’ hovedfabrik
+Imperial Dockyard|Chantier naval impérial|Astillero imperial|Det Kejserlige Værft
+Town theatre|Théâtre municipal|Teatro municipal|Byteater
+Open place|Espace ouvert|Espacio abierto|Åben plads
+South Temple|Temple sud|Templo sur|Sydtempel
+Our Lady|Notre-Dame|Nuestra Señora|Vor Frue
+Infirmary|Infirmerie|Enfermería|Sygestue
+Bakery|Boulangerie|Panadería|Bageri
+Lower ward|Basse-cour|Recinto inferior|Nedre borggård
+Temple platform|Plateforme du temple|Plataforma del templo|Tempelplatform
+Palace of Herod|Palais d’Hérode|Palacio de Herodes|Herodes’ palads
+Granary Island|Île des Greniers|Isla de los Graneros|Speicherinsel
+Church of Saint-Symphorien|Église Saint-Symphorien|Iglesia de Saint-Symphorien|Saint-Symphorien-kirken
+Chain of the harbour|Chaîne du port|Cadena del puerto|Havnekæde
+Venetian quarter|Quartier vénitien|Barrio veneciano|Venetiansk kvarter
+Royal Road|Voie royale|Camino Real|Kongevejen
+North Palace|Palais nord|Palacio norte|Nordpaladset
+Hunting lodge of the dukes|Pavillon de chasse des ducs|Pabellón de caza de los duques|Hertugernes jagtslot
+Mill tower|Tour du moulin|Torre del molino|Mølletårn
+Third wall|Troisième mur|Tercer muro|Tredje mur
+Cathedral of Our Lady|Cathédrale Notre-Dame|Catedral de Nuestra Señora|Vor Frue Domkirke
+Inner ward|Haute cour|Recinto interior|Indre borggård
+South Bridge|Pont sud|Puente sur|Sydbroen
+Walls and cells|Murs et cellules|Muros y celdas|Mure og celler
+Refectory (trapeza)|Réfectoire (trapeza)|Refectorio (trapeza)|Refektorium (trapeza)
+Wollin Gate|Porte de Wollin|Puerta de Wollin|Wolliner Tor
+Upper court|Cour haute|Patio superior|Øvre gård
+Palace bridge|Pont du palais|Puente del palacio|Slotsbro
+Nonneseter Abbey|Abbaye de Nonneseter|Abadía de Nonneseter|Nonneseter Kloster
+Well Tower|Tour du puits|Torre del pozo|Brøndtårn
+General Post Office|Poste centrale|Oficina central de correos|Hovedpostkontor
+Blackfriars|Couvent dominicain|Convento dominico|Dominikanerkloster
+Gasworks|Usine à gaz|Fábrica de gas|Gasværk
+Royal Chapel|Chapelle royale|Capilla Real|Kongelige kapel
+North cemetery|Cimetière nord|Cementerio norte|Nordre gravplads
+Greek theatre|Théâtre grec|Teatro griego|Græsk teater
+Reformed church|Église réformée|Iglesia reformada|Reformert kirke
+Abbot’s house|Maison de l’abbé|Casa del abad|Abbedens hus
+Guest houses|Hôtelleries|Hospederías|Gæstehuse
+Church of Saint-Jean-Baptiste|Église Saint-Jean-Baptiste|Iglesia de Saint-Jean-Baptiste|Saint-Jean-Baptiste-kirken
+Old Botanical Garden|Ancien jardin botanique|Antiguo jardín botánico|Gamle botaniske have
+Franciscan friary|Couvent franciscain|Convento franciscano|Franciskanerkloster
+Charlottenburg Palace|Château de Charlottenbourg|Palacio de Charlottenburg|Charlottenburg Slot
+Prison tower|Tour de la prison|Torre de la prisión|Fangetårn
+Old Palace|Ancien palais|Palacio viejo|Gamle slot
+North Group|Groupe nord|Grupo norte|Nordgruppen
+Dresden Academy of Fine Arts|Académie des beaux-arts de Dresde|Academia de Bellas Artes de Dresde|Dresdens Kunstakademi
+Old Synagogue Dresden|Ancienne synagogue de Dresde|Antigua sinagoga de Dresde|Dresdens gamle synagoge
+St Francis Xavier Church|Église Saint-François-Xavier|Iglesia de San Francisco Javier|Sankt Frans Xavers Kirke
+Exhibition palace|Palais des expositions|Palacio de exposiciones|Udstillingspaladset
+Schinkelwache (Altstadt Guard House)|Schinkelwache (corps de garde de la vieille ville)|Schinkelwache (guardia de la ciudad vieja)|Schinkelwache (gamlebyens vagthus)
+Moretti’s theatre|Théâtre de Moretti|Teatro de Moretti|Morettis teater
+Palais Moszczyńska|Palais Moszczyńska|Palacio Moszczyńska|Palæ Moszczyńska
+Golden Rider|Cavalier d’or|Jinete Dorado|Den Gyldne Rytter
+First pylon|Premier pylône|Primer pilono|Første pylon
+Lower court|Cour basse|Patio inferior|Nedre gård
+Congress Centre|Palais des congrès|Centro de congresos|Kongrescenter
+Botanical garden|Jardin botanique|Jardín botánico|Botanisk have
+Church of Reconciliation|Église de la Réconciliation|Iglesia de la Reconciliación|Forsoningskirken
+Berlin Palace|Château de Berlin|Palacio Real de Berlín|Berlins Slot
+Green Ring|Ceinture verte|Anillo verde|Grønne ring
+Neptune Fountain|Fontaine de Neptune|Fuente de Neptuno|Neptunbrønden
+Friary of the Minorites|Couvent des Franciscains|Convento de los franciscanos|Minoritterkloster
+St. Peter|Saint-Pierre|San Pedro|Sankt Peter
+St. Mary|Sainte-Marie|Santa María|Sankt Maria
+St. John the Baptist|Saint-Jean-Baptiste|San Juan Bautista|Johannes Døber
+St. Nicholas|Saint-Nicolas|San Nicolás|Sankt Nikolaj
+Saint John's Church|Église Saint-Jean|Iglesia de San Juan|Sankt Johannes’ Kirke
+St. Michael|Saint-Michel|San Miguel|Sankt Mikael
+St. Lawrence|Saint-Laurent|San Lorenzo|Sankt Laurentius
+St. George|Saint-Georges|San Jorge|Sankt Jørgen
+St. Stephen's Basilica|Basilique Saint-Étienne|Basílica de San Esteban|Sankt Stefans Basilika
+17th century, source gives no year|XVIIe siècle, la source ne donne pas d’année|siglo XVII, la fuente no da el año|17. årh., kilden giver intet årstal
+Church of Saint Anne|Église Sainte-Anne|Iglesia de Santa Ana|Sankt Annas Kirke
+St Martin’s|Saint-Martin|San Martín|Sankt Martin
+St Olaf’s|Saint-Olaf|San Olaf|Sankt Olav
+St Clement’s|Saint-Clément|San Clemente|Sankt Clemens
+Monastery of Saint Simeon|Monastère Saint-Siméon|Monasterio de San Simeón|Sankt Simeons Kloster
+Temple of Khnum|Temple de Khnoum|Templo de Jnum|Khnums tempel
+St. Clement|Saint-Clément|San Clemente|Sankt Clemens
+St. Andrew|Saint-André|San Andrés|Sankt Andreas
+St. Catherine|Sainte-Catherine|Santa Catalina|Sankt Katharina
+St. Giles|Saint-Gilles|San Gil|Sankt Ægidius
+St. Martin|Saint-Martin|San Martín|Sankt Martin
+St. Blaise's Cathedral|Cathédrale Saint-Blaise|Catedral de San Blas|Sankt Blasius’ Domkirke
+Temple of Montu|Temple de Montou|Templo de Montu|Montus tempel
+Temple of Amun|Temple d’Amon|Templo de Amón|Amons tempel
+Temple of Serapis|Temple de Sérapis|Templo de Serapis|Serapis’ tempel
+Temple of Hathor|Temple d’Hathor|Templo de Hathor|Hathors tempel
+Temple of Osiris|Temple d’Osiris|Templo de Osiris|Osiris’ tempel
+St. James|Saint-Jacques|Santiago|Sankt Jakob
+Temple of Saturn|Temple de Saturne|Templo de Saturno|Saturns tempel
+Temple of Minerva|Temple de Minerve|Templo de Minerva|Minervas tempel
+15th century, source gives no year|XVe siècle, la source ne donne pas d’année|siglo XV, la fuente no da el año|15. årh., kilden giver intet årstal
+Temple of Diana|Temple de Diane|Templo de Diana|Dianas tempel
+Temple of Mars|Temple de Mars|Templo de Marte|Mars’ tempel
+Temple of Portunus|Temple de Portunus|Templo de Portuno|Portunus’ tempel
+St. Peter's Basilica|Basilique Saint-Pierre|Basílica de San Pedro|Sankt Peters Basilika
+9th century, source gives no year|IXe siècle, la source ne donne pas d’année|siglo IX, la fuente no da el año|9. årh., kilden giver intet årstal
+7th century, source gives no year|VIIe siècle, la source ne donne pas d’année|siglo VII, la fuente no da el año|7. årh., kilden giver intet årstal
+10th century, source gives no year|Xe siècle, la source ne donne pas d’année|siglo X, la fuente no da el año|10. årh., kilden giver intet årstal
+8th century, source gives no year|VIIIe siècle, la source ne donne pas d’année|siglo VIII, la fuente no da el año|8. årh., kilden giver intet årstal
+6th century, source gives no year|VIe siècle, la source ne donne pas d’année|siglo VI, la fuente no da el año|6. årh., kilden giver intet årstal
+13th century, source gives no year|XIIIe siècle, la source ne donne pas d’année|siglo XIII, la fuente no da el año|13. årh., kilden giver intet årstal
+5th century, source gives no year|Ve siècle, la source ne donne pas d’année|siglo V, la fuente no da el año|5. årh., kilden giver intet årstal
+Temple of Aesculapius|Temple d’Esculape|Templo de Esculapio|Æskulaps tempel
+Temple of Apollo|Temple d’Apollon|Templo de Apolo|Apollons tempel
+Temple of Vesta|Temple de Vesta|Templo de Vesta|Vestas tempel
+St. Stephen's Cathedral|Cathédrale Saint-Étienne|Catedral de San Esteban|Sankt Stefans Domkirke
+St. Peter's Church|Église Saint-Pierre|Iglesia de San Pedro|Sankt Peters Kirke
+Saint Nicholas Cathedral|Cathédrale Saint-Nicolas|Catedral de San Nicolás|Sankt Nikolaj Domkirke
+St. Michael's Church|Église Saint-Michel|Iglesia de San Miguel|Sankt Mikaels Kirke
+19th century, source gives no year|XIXe siècle, la source ne donne pas d’année|siglo XIX, la fuente no da el año|19. årh., kilden giver intet årstal
+18th century, source gives no year|XVIIIe siècle, la source ne donne pas d’année|siglo XVIII, la fuente no da el año|18. årh., kilden giver intet årstal
+St. Gertrude|Sainte-Gertrude|Santa Gertrudis|Sankt Gertrud
+Monastery of Saint Ursula|Monastère Sainte-Ursule|Monasterio de Santa Úrsula|Sankt Ursulas Kloster
+16th century, source gives no year|XVIe siècle, la source ne donne pas d’année|siglo XVI, la fuente no da el año|16. årh., kilden giver intet årstal
+11th century, source gives no year|XIe siècle, la source ne donne pas d’année|siglo XI, la fuente no da el año|11. årh., kilden giver intet årstal
+20th century, source gives no year|XXe siècle, la source ne donne pas d’année|siglo XX, la fuente no da el año|20. årh., kilden giver intet årstal
+14th century, source gives no year|XIVe siècle, la source ne donne pas d’année|siglo XIV, la fuente no da el año|14. årh., kilden giver intet årstal
+St. Nicholas'|Saint-Nicolas|San Nicolás|Sankt Nikolaj
+St. John|Saint-Jean|San Juan|Sankt Johannes
+St. John's|Saint-Jean|San Juan|Sankt Johannes
+Saint Peter Church|Église Saint-Pierre|Iglesia de San Pedro|Sankt Peters Kirke
+Temple of Ishtar|Temple d’Ishtar|Templo de Ishtar|Ishtars tempel
+Tower of Saint Catherine|Tour Sainte-Catherine|Torre de Santa Catalina|Sankt Katharinas Tårn
+St. Vincent|Saint-Vincent|San Vicente|Sankt Vincent
+St. Vitus Cathedral|Cathédrale Saint-Guy|Catedral de San Vito|Sankt Vitus’ Domkirke
+12th century, source gives no year|XIIe siècle, la source ne donne pas d’année|siglo XII, la fuente no da el año|12. årh., kilden giver intet årstal
+Cathedral of Saint Lawrence|Cathédrale Saint-Laurent|Catedral de San Lorenzo|Sankt Laurentii Domkirke
+St. Stephen's Church|Église Saint-Étienne|Iglesia de San Esteban|Sankt Stefans Kirke
+St. John's Cathedral|Cathédrale Saint-Jean|Catedral de San Juan|Sankt Johannes’ Domkirke
+St. Elizabeth|Sainte-Élisabeth|Santa Isabel|Sankt Elisabeth
+St. Peter and Paul|Saints-Pierre-et-Paul|San Pedro y San Pablo|Peter og Paul
+St. Mary Magdalene|Sainte-Marie-Madeleine|Santa María Magdalena|Maria Magdalene
+St. Peter’s Church|Église Saint-Pierre|Iglesia de San Pedro|Sankt Peters Kirke
+St. Blaise|Saint-Blaise|San Blas|Sankt Blasius
+Saint James's Church|Église Saint-Jacques|Iglesia de Santiago|Sankt Jakobs Kirke
+St. Catherine's Church|Église Sainte-Catherine|Iglesia de Santa Catalina|Sankt Katharinas Kirke
+St. Anne's Convent|Couvent Sainte-Anne|Convento de Santa Ana|Sankt Annas Kloster
+St. Gertrude's Chapel|Chapelle Sainte-Gertrude|Capilla de Santa Gertrudis|Sankt Gertruds Kapel
+St. Kilian|Saint-Kilian|San Kilian|Sankt Kilian
+Saint Catherine's Monastery|Monastère Sainte-Catherine|Monasterio de Santa Catalina|Sankt Katharinas Kloster
+St. Olaf's Church|Église Saint-Olaf|Iglesia de San Olaf|Sankt Olavs Kirke
+St. Nicholas' Church|Église Saint-Nicolas|Iglesia de San Nicolás|Sankt Nikolaj Kirke
+St. John's Church|Église Saint-Jean|Iglesia de San Juan|Sankt Johannes’ Kirke
+St. Pancras|Saint-Pancrace|San Pancracio|Sankt Pankratius
+Saint Anthony's Gate|Porte Saint-Antoine|Puerta de San Antonio|Sankt Antonius’ Port
+Chapel of Saint Catherine|Chapelle Sainte-Catherine|Capilla de Santa Catalina|Sankt Katharinas Kapel
+St. Mary's Church|Église Sainte-Marie|Iglesia de Santa María|Sankt Marie Kirke
+St Peter and Paul|Saints-Pierre-et-Paul|San Pedro y San Pablo|Peter og Paul
+Temple of Poseidon|Temple de Poséidon|Templo de Poseidón|Poseidons tempel
+Temple of Aphrodite|Temple d’Aphrodite|Templo de Afrodita|Afrodites tempel
+Temple of Artemis|Temple d’Artémis|Templo de Artemisa|Artemis’ tempel
+Temple of Athena|Temple d’Athéna|Templo de Atenea|Athenes tempel
+St. Martin's Tower|Tour Saint-Martin|Torre de San Martín|Sankt Martins Tårn
+St. Joseph Cathedral|Cathédrale Saint-Joseph|Catedral de San José|Sankt Josefs Domkirke
+St. Cecilia's Chapel|Chapelle Sainte-Cécile|Capilla de Santa Cecilia|Sankt Cæcilias Kapel
+Temple of Ninurta|Temple de Ninurta|Templo de Ninurta|Ninurtas tempel
+St. Christopher|Saint-Christophe|San Cristóbal|Sankt Christoffer
+St. Maurice|Saint-Maurice|San Mauricio|Sankt Mauritius
+St. Anne|Sainte-Anne|Santa Ana|Sankt Anna
+St. John's Hospital|Hôpital Saint-Jean|Hospital de San Juan|Sankt Johannes’ Hospital
+Temple of Horus|Temple d’Horus|Templo de Horus|Horus’ tempel
+St. Martin's Basilica|Basilique Saint-Martin|Basílica de San Martín|Sankt Martins Basilika
+St. Nicholas' Chapel|Chapelle Saint-Nicolas|Capilla de San Nicolás|Sankt Nikolaj Kapel
+St. Stephen|Saint-Étienne|San Esteban|Sankt Stefan
+St. Martin’s Church|Église Saint-Martin|Iglesia de San Martín|Sankt Martins Kirke
+St Elizabeth’s Church|Église Sainte-Élisabeth|Iglesia de Santa Isabel|Sankt Elisabeths Kirke
+Great temple of Ptah|Grand temple de Ptah|Gran templo de Ptah|Ptahs store tempel
+St. Lambert|Saint-Lambert|San Lamberto|Sankt Lambert
+St. Paul's Cathedral|Cathédrale Saint-Paul|Catedral de San Pablo|Sankt Pauls Domkirke
+St. Ludger|Saint-Ludger|San Ludgero|Sankt Ludger
+Church of St. Leonard|Église Saint-Léonard|Iglesia de San Leonardo|Sankt Leonhards Kirke
+Chapel of Saint Anne|Chapelle Sainte-Anne|Capilla de Santa Ana|Sankt Annas Kapel
+St. Gertrude Chapel|Chapelle Sainte-Gertrude|Capilla de Santa Gertrudis|Sankt Gertruds Kapel
+St. Mark's Church|Église Saint-Marc|Iglesia de San Marcos|Sankt Markus’ Kirke
+St. Michael's Cathedral|Cathédrale Saint-Michel|Catedral de San Miguel|Sankt Mikaels Domkirke
+Temple of Venus|Temple de Vénus|Templo de Venus|Venus’ tempel
+Temple of Jupiter|Temple de Jupiter|Templo de Júpiter|Jupiters tempel
+Temple of Asclepius|Temple d’Asclépios|Templo de Asclepio|Asklepios’ tempel
+Saint Joseph’s Church|Église Saint-Joseph|Iglesia de San José|Sankt Josefs Kirke
+Temple of Enlil|Temple d’Enlil|Templo de Enlil|Enlils tempel
+Temple of Inanna|Temple d’Inanna|Templo de Inanna|Inannas tempel
+Cathedral of St. Peter and St. Paul|Cathédrale Saints-Pierre-et-Paul|Catedral de San Pedro y San Pablo|Peter og Pauls Domkirke
+St. Bartholomew|Saint-Barthélemy|San Bartolomé|Sankt Bartholomæus
+Church of Saint Nicholas|Église Saint-Nicolas|Iglesia de San Nicolás|Sankt Nikolaj Kirke
+Chapel of Saint Nicholas|Chapelle Saint-Nicolas|Capilla de San Nicolás|Sankt Nikolaj Kapel
+Saint Stephen|Saint-Étienne|San Esteban|Sankt Stefan
+13th century|XIIIe siècle|siglo XIII|13. årh.
+St George's Church|Église Saint-Georges|Iglesia de San Jorge|Sankt Jørgens Kirke
+St Mark's Basilica|Basilique Saint-Marc|Basílica de San Marcos|Sankt Markus’ Basilika
+16th century|XVIe siècle|siglo XVI|16. årh.
+15th century|XVe siècle|siglo XV|15. årh.
+Church of Saint Roch|Église Saint-Roch|Iglesia de San Roque|Sankt Rochus’ Kirke
+Church of Saint Philip|Église Saint-Philippe|Iglesia de San Felipe|Sankt Filips Kirke
+St Peter’s|Saint-Pierre|San Pedro|Sankt Peter
+St Leonard’s|Saint-Léonard|San Leonardo|Sankt Leonhard
+St Paul’s Church|Église Saint-Paul|Iglesia de San Pablo|Sankt Pauls Kirke
+Church of St. John|Église Saint-Jean|Iglesia de San Juan|Sankt Johannes’ Kirke
+Chapel of Saint Paul|Chapelle Saint-Paul|Capilla de San Pablo|Sankt Pauls Kapel
+Gate of Saint George|Porte Saint-Georges|Puerta de San Jorge|Sankt Jørgens Port
+Gate of Saint Paul|Porte Saint-Paul|Puerta de San Pablo|Sankt Pauls Port
+Cathedral of St Peter|Cathédrale Saint-Pierre|Catedral de San Pedro|Sankt Peters Domkirke
+St Anne’s Chapel|Chapelle Sainte-Anne|Capilla de Santa Ana|Sankt Annas Kapel
+Church of St John the Baptist|Église Saint-Jean-Baptiste|Iglesia de San Juan Bautista|Johannes Døbers Kirke
+Church of St Stephen|Église Saint-Étienne|Iglesia de San Esteban|Sankt Stefans Kirke
+St Mary's Cathedral|Cathédrale Sainte-Marie|Catedral de Santa María|Sankt Marie Domkirke
+St Giles' Cathedral|Cathédrale Saint-Gilles|Catedral de San Gil|Sankt Ægidius’ Domkirke
+St Margaret's|Sainte-Marguerite|Santa Margarita|Sankt Margrethe
+Temple of Augustus|Temple d’Auguste|Templo de Augusto|Augustus’ tempel
+St. Peter and St. Paul's Church|Église Saints-Pierre-et-Paul|Iglesia de San Pedro y San Pablo|Peter og Pauls Kirke
+Church of Saint Joseph|Église Saint-Joseph|Iglesia de San José|Sankt Josefs Kirke
+Temple of Khonsu|Temple de Khonsou|Templo de Jonsu|Khonsus tempel
+Temple of Mut|Temple de Mout|Templo de Mut|Muts tempel
+Saint Mary’s Church|Église Sainte-Marie|Iglesia de Santa María|Sankt Marie Kirke
+Temple of Shamash|Temple de Shamash|Templo de Shamash|Shamashs tempel
+Temple of Sin|Temple de Sîn|Templo de Sin|Sins tempel
+Temple of Nabu|Temple de Nabû|Templo de Nabu|Nabus tempel
+21st century, source gives no year|XXIe siècle, la source ne donne pas d’année|siglo XXI, la fuente no da el año|21. årh., kilden giver intet årstal
+St. Anne's Church|Église Sainte-Anne|Iglesia de Santa Ana|Sankt Annas Kirke
+Cathedral of St. Mary Magdalene|Cathédrale Sainte-Marie-Madeleine|Catedral de Santa María Magdalena|Maria Magdalenes Domkirke
+St. Martin's Church|Église Saint-Martin|Iglesia de San Martín|Sankt Martins Kirke
+Saint Andrew's Cathedral|Cathédrale Saint-André|Catedral de San Andrés|Sankt Andreas’ Domkirke
+St Martin|Saint-Martin|San Martín|Sankt Martin
+St Peter|Saint-Pierre|San Pedro|Sankt Peter
+St. Christopher's Cathedral|Cathédrale Saint-Christophe|Catedral de San Cristóbal|Sankt Christoffers Domkirke
+Basilica of Saint Lawrence|Basilique Saint-Laurent|Basílica de San Lorenzo|Sankt Laurentii Basilika
+Church of Saint Mary|Église Sainte-Marie|Iglesia de Santa María|Sankt Marie Kirke
+St. Olaf|Saint-Olaf|San Olaf|Sankt Olav
+Monastery of St Michael|Monastère Saint-Michel|Monasterio de San Miguel|Sankt Mikaels Kloster
+St Anne’s Church|Église Sainte-Anne|Iglesia de Santa Ana|Sankt Annas Kirke
+St Boniface’s Church|Église Saint-Boniface|Iglesia de San Bonifacio|Sankt Bonifacius’ Kirke
+Monastery of St Stephen|Monastère Saint-Étienne|Monasterio de San Esteban|Sankt Stefans Kloster
+Temple of Mercury|Temple de Mercure|Templo de Mercurio|Merkurs tempel
+St Peter’s Church|Église Saint-Pierre|Iglesia de San Pedro|Sankt Peters Kirke
+Church of St. Giles|Église Saint-Gilles|Iglesia de San Gil|Sankt Ægidius’ Kirke
+St. Mary's Basilica|Basilique Sainte-Marie|Basílica de Santa María|Sankt Marie Basilika
+Church of St. Bartholomew|Église Saint-Barthélemy|Iglesia de San Bartolomé|Sankt Bartholomæus’ Kirke
+St. Andrew's Church|Église Saint-André|Iglesia de San Andrés|Sankt Andreas’ Kirke
+Church of St. Vincent|Église Saint-Vincent|Iglesia de San Vicente|Sankt Vincents Kirke
+Church of St. Anne|Église Sainte-Anne|Iglesia de Santa Ana|Sankt Annas Kirke
+St. Peter's Cathedral|Cathédrale Saint-Pierre|Catedral de San Pedro|Sankt Peters Domkirke
+Chapel of St. George|Chapelle Saint-Georges|Capilla de San Jorge|Sankt Jørgens Kapel
+St Mary's Church|Église Sainte-Marie|Iglesia de Santa María|Sankt Marie Kirke
+Church of Saint George|Église Saint-Georges|Iglesia de San Jorge|Sankt Jørgens Kirke
+Chapel of St. Martin|Chapelle Saint-Martin|Capilla de San Martín|Sankt Martins Kapel
+St. Peter and St. Paul|Saints-Pierre-et-Paul|San Pedro y San Pablo|Peter og Paul
+Saint Michael|Saint-Michel|San Miguel|Sankt Mikael
+Saint Severus|Saint-Sévère|San Severo|Sankt Severus
+St. Matthew|Saint-Matthieu|San Mateo|Sankt Matthæus
+Temple of Concordia|Temple de la Concorde|Templo de la Concordia|Concordias tempel
+Temple of Neptune|Temple de Neptune|Templo de Neptuno|Neptuns tempel
+St Paul's Cathedral|Cathédrale Saint-Paul|Catedral de San Pablo|Sankt Pauls Domkirke
+St Patrick's Cathedral|Cathédrale Saint-Patrick|Catedral de San Patricio|Sankt Patricks Domkirke
+Temple of Heracles|Temple d’Héraclès|Templo de Heracles|Herakles’ tempel
+St. Victor|Saint-Victor|San Víctor|Sankt Victor
+Cathedral of Saint Stephen|Cathédrale Saint-Étienne|Catedral de San Esteban|Sankt Stefans Domkirke
+Saint Mary’s Chapel|Chapelle Sainte-Marie|Capilla de Santa María|Sankt Marie Kapel
+St Andrew's Church|Église Saint-André|Iglesia de San Andrés|Sankt Andreas’ Kirke
+St. John's Gate|Porte Saint-Jean|Puerta de San Juan|Sankt Johannes’ Port
+St. George's Chapel|Chapelle Saint-Georges|Capilla de San Jorge|Sankt Jørgens Kapel
+St. Paul's Chapel|Chapelle Saint-Paul|Capilla de San Pablo|Sankt Pauls Kapel
+St. Patrick's Cathedral|Cathédrale Saint-Patrick|Catedral de San Patricio|Sankt Patricks Domkirke
+St. Bridget|Sainte-Brigitte|Santa Brígida|Sankt Birgitta
+Saint Nicholas’s|Saint-Nicolas|San Nicolás|Sankt Nikolaj
+Saint Peter’s|Saint-Pierre|San Pedro|Sankt Peter
+Saint Roch’s|Saint-Roch|San Roque|Sankt Rochus
+Saint Stephen’s|Saint-Étienne|San Esteban|Sankt Stefan
+Saint Barbara’s|Sainte-Barbe|Santa Bárbara|Sankt Barbara
+Saint Sebastian’s|Saint-Sébastien|San Sebastián|Sankt Sebastian
+Saint Luke’s|Saint-Luc|San Lucas|Sankt Lukas
+Saint James’s|Saint-Jacques|Santiago|Sankt Jakob
+Saint Lucy’s|Sainte-Lucie|Santa Lucía|Sankt Lucia
+Saint Blaise’s|Saint-Blaise|San Blas|Sankt Blasius
+Saint Margaret’s|Sainte-Marguerite|Santa Margarita|Sankt Margrethe
+Saint Vitus’s|Saint-Guy|San Vito|Sankt Vitus
+Church of St Nicholas|Église Saint-Nicolas|Iglesia de San Nicolás|Sankt Nikolaj Kirke
+Cathedral of St. Nicholas|Cathédrale Saint-Nicolas|Catedral de San Nicolás|Sankt Nikolaj Domkirke
+St. Paul's Church|Église Saint-Paul|Iglesia de San Pablo|Sankt Pauls Kirke
+St. Ansgar's Cathedral|Cathédrale Saint-Anschaire|Catedral de San Óscar|Sankt Ansgars Domkirke
+St. James's Church|Église Saint-Jacques|Iglesia de Santiago|Sankt Jakobs Kirke
+St. Alban's Church|Église Saint-Alban|Iglesia de San Albano|Sankt Albans Kirke
+Saint George's Chapel|Chapelle Saint-Georges|Capilla de San Jorge|Sankt Jørgens Kapel
+St. Thomas' Church|Église Saint-Thomas|Iglesia de Santo Tomás|Sankt Thomas’ Kirke
+Monastery of St. Peter|Monastère Saint-Pierre|Monasterio de San Pedro|Sankt Peters Kloster
+St. Severus|Saint-Sévère|San Severo|Sankt Severus
+St Leonard's Church|Église Saint-Léonard|Iglesia de San Leonardo|Sankt Leonhards Kirke
+Saint Michael’s|Saint-Michel|San Miguel|Sankt Mikael
+Saint Mark’s Cathedral|Cathédrale Saint-Marc|Catedral de San Marcos|Sankt Markus’ Domkirke
+Saint Catherine’s|Sainte-Catherine|Santa Catalina|Sankt Katharina
+Saint Anthony’s|Saint-Antoine|San Antonio|Sankt Antonius
+Church of Saint John the Baptist|Église Saint-Jean-Baptiste|Iglesia de San Juan Bautista|Johannes Døbers Kirke
+Temple of Zeus|Temple de Zeus|Templo de Zeus|Zeus’ tempel
+Temple of Hera|Temple d’Héra|Templo de Hera|Heras tempel
+St. John's Convent|Couvent Saint-Jean|Convento de San Juan|Sankt Johannes’ Kloster
+St. Catherine's Friary|Couvent Sainte-Catherine|Convento de Santa Catalina|Sankt Katharinas Kloster
+St. John's Friary|Couvent Saint-Jean|Convento de San Juan|Sankt Johannes’ Kloster
+St. Ansgar|Saint-Anschaire|San Óscar|Sankt Ansgar
+St Paul|Saint-Paul|San Pablo|Sankt Paul
+St Catherine’s Monastery|Monastère Sainte-Catherine|Monasterio de Santa Catalina|Sankt Katharinas Kloster
+Chapel of St. Vitus|Chapelle Saint-Guy|Capilla de San Vito|Sankt Vitus’ Kapel
+St. Anne’s Chapel|Chapelle Sainte-Anne|Capilla de Santa Ana|Sankt Annas Kapel
+St. James' Church|Église Saint-Jacques|Iglesia de Santiago|Sankt Jakobs Kirke
+St Michael's Abbey|Abbaye Saint-Michel|Abadía de San Miguel|Sankt Mikaels Kloster
+Chapel of Saint Michael|Chapelle Saint-Michel|Capilla de San Miguel|Sankt Mikaels Kapel
+Basilica of St. Ursula|Basilique Sainte-Ursule|Basílica de Santa Úrsula|Sankt Ursulas Basilika
+St. Cecilia's Church|Église Sainte-Cécile|Iglesia de Santa Cecilia|Sankt Cæcilias Kirke
+Temple of Allat|Temple d’Allat|Templo de Allat|Allats tempel
+St. Stephen's Abbey|Abbaye Saint-Étienne|Abadía de San Esteban|Sankt Stefans Kloster
+Basilica of St Dominic|Basilique Saint-Dominique|Basílica de Santo Domingo|Sankt Dominikus’ Basilika
+Cathedral of St. John|Cathédrale Saint-Jean|Catedral de San Juan|Sankt Johannes’ Domkirke
+Temple of Hercules|Temple d’Hercule|Templo de Hércules|Herkules’ tempel
+St. Clement's Church|Église Saint-Clément|Iglesia de San Clemente|Sankt Clemens Kirke
+St. Mary's Abbey|Abbaye Sainte-Marie|Abadía de Santa María|Sankt Marie Kloster
+St. James's Cathedral|Cathédrale Saint-Jacques|Catedral de Santiago|Sankt Jakobs Domkirke
+Saint Olaf|Saint-Olaf|San Olaf|Sankt Olav
+Saint Paul|Saint-Paul|San Pablo|Sankt Paul
+Saint Mark|Saint-Marc|San Marcos|Sankt Markus
+Saint Nicholas|Saint-Nicolas|San Nicolás|Sankt Nikolaj
+Saint John|Saint-Jean|San Juan|Sankt Johannes
+Church of Saint Lawrence|Église Saint-Laurent|Iglesia de San Lorenzo|Sankt Laurentii Kirke
+Basilica of Saint John|Basilique Saint-Jean|Basílica de San Juan|Sankt Johannes’ Basilika
+Temple of Hadrian|Temple d’Hadrien|Templo de Adriano|Hadrians tempel
+Saint Matthew's Church|Église Saint-Matthieu|Iglesia de San Mateo|Sankt Matthæus’ Kirke
+St. Margaret|Sainte-Marguerite|Santa Margarita|Sankt Margrethe
+St. Boniface’s Abbey|Abbaye Saint-Boniface|Abadía de San Bonifacio|Sankt Bonifacius’ Kloster
+St Ursula's Church|Église Sainte-Ursule|Iglesia de Santa Úrsula|Sankt Ursulas Kirke
+Temple of Mithras|Temple de Mithra|Templo de Mitra|Mithras’ tempel
+St. Anthony|Saint-Antoine|San Antonio|Sankt Antonius
+Chapel of Saint George|Chapelle Saint-Georges|Capilla de San Jorge|Sankt Jørgens Kapel
+St. Boniface|Saint-Boniface|San Bonifacio|Sankt Bonifacius
+Church of St Peter|Église Saint-Pierre|Iglesia de San Pedro|Sankt Peters Kirke
+Abbey of St. Ludger|Abbaye Saint-Ludger|Abadía de San Ludgero|Sankt Ludgers Kloster
+Saint Lawrence|Saint-Laurent|San Lorenzo|Sankt Laurentius
+Saint Thomas Church|Église Saint-Thomas|Iglesia de Santo Tomás|Sankt Thomas’ Kirke
+Saint Joseph Cathedral|Cathédrale Saint-Joseph|Catedral de San José|Sankt Josefs Domkirke
+St. James’s|Saint-Jacques|Santiago|Sankt Jakob
+St. Mary's Gate|Porte Sainte-Marie|Puerta de Santa María|Sankt Marie Port
+Cathedral of St. Peter and Paul|Cathédrale Saints-Pierre-et-Paul|Catedral de San Pedro y San Pablo|Peter og Pauls Domkirke
+St. Wenceslas|Saint-Venceslas|San Wenceslao|Sankt Václav
+St. Simeon|Saint-Siméon|San Simeón|Sankt Simeon
+St. Paul|Saint-Paul|San Pablo|Sankt Paul
+St. Paul's Friary|Couvent Saint-Paul|Convento de San Pablo|Sankt Pauls Kloster
+St. Gotthard|Saint-Gothard|San Gotardo|Sankt Gotthard
+Abbey of St. Blaise|Abbaye Saint-Blaise|Abadía de San Blas|Sankt Blasius’ Kloster
+St. Sixtus|Saint-Sixte|San Sixto|Sankt Sixtus
+St. Philip's Church|Église Saint-Philippe|Iglesia de San Felipe|Sankt Filips Kirke
+St. Thomas|Saint-Thomas|Santo Tomás|Sankt Thomas
+Saint Stephen’s Church|Église Saint-Étienne|Iglesia de San Esteban|Sankt Stefans Kirke
+Church of Saint Catherine|Église Sainte-Catherine|Iglesia de Santa Catalina|Sankt Katharinas Kirke
+St. Benedict|Saint-Benoît|San Benito|Sankt Benedikt
+St John’s Church|Église Saint-Jean|Iglesia de San Juan|Sankt Johannes’ Kirke
+St James’s Church|Église Saint-Jacques|Iglesia de Santiago|Sankt Jakobs Kirke
+St Mary’s Cathedral|Cathédrale Sainte-Marie|Catedral de Santa María|Sankt Marie Domkirke
+St James’ Church|Église Saint-Jacques|Iglesia de Santiago|Sankt Jakobs Kirke
+St. Luke's Church|Église Saint-Luc|Iglesia de San Lucas|Sankt Lukas’ Kirke
+St Matthew’s Church|Église Saint-Matthieu|Iglesia de San Mateo|Sankt Matthæus’ Kirke
+St Nicholas Gate|Porte Saint-Nicolas|Puerta de San Nicolás|Sankt Nikolaj Port
+Church of St John|Église Saint-Jean|Iglesia de San Juan|Sankt Johannes’ Kirke
+St Anthony’s Gate|Porte Saint-Antoine|Puerta de San Antonio|Sankt Antonius’ Port
+Hospital of St Anthony|Hôpital Saint-Antoine|Hospital de San Antonio|Sankt Antonius’ Hospital
+Church of St Andrew|Église Saint-André|Iglesia de San Andrés|Sankt Andreas’ Kirke
+St Elizabeth’s|Sainte-Élisabeth|Santa Isabel|Sankt Elisabeth
+St James’s|Saint-Jacques|Santiago|Sankt Jakob
+St Thomas’s|Saint-Thomas|Santo Tomás|Sankt Thomas
+St Bartholomew’s|Saint-Barthélemy|San Bartolomé|Sankt Bartholomæus
+St Matthew’s|Saint-Matthieu|San Mateo|Sankt Matthæus
+Saint Alban's Priory|Prieuré Saint-Alban|Priorato de San Albano|Sankt Albans Priorat
+St. Alban|Saint-Alban|San Albano|Sankt Alban
+St. Peter and St. Paul Church|Église Saints-Pierre-et-Paul|Iglesia de San Pedro y San Pablo|Peter og Pauls Kirke
+St. Mary Magdalene's Church|Église Sainte-Marie-Madeleine|Iglesia de Santa María Magdalena|Maria Magdalenes Kirke
+St. Francis Church|Église Saint-François|Iglesia de San Francisco|Sankt Frans’ Kirke
+Saint Bartholomew's Chapel|Chapelle Saint-Barthélemy|Capilla de San Bartolomé|Sankt Bartholomæus’ Kapel
+Basilica of Saint Mary|Basilique Sainte-Marie|Basílica de Santa María|Sankt Marie Basilika
+Church of St Anne|Église Sainte-Anne|Iglesia de Santa Ana|Sankt Annas Kirke
+St John the Baptist|Saint-Jean-Baptiste|San Juan Bautista|Johannes Døber
+Hospital of St John|Hôpital Saint-Jean|Hospital de San Juan|Sankt Johannes’ Hospital
+St Stephen’s Gate|Porte Saint-Étienne|Puerta de San Esteban|Sankt Stefans Port
+St. Patrick's Basilica|Basilique Saint-Patrick|Basílica de San Patricio|Sankt Patricks Basilika
+Cathedral of Saints Peter and Paul|Cathédrale Saints-Pierre-et-Paul|Catedral de San Pedro y San Pablo|Peter og Pauls Domkirke
+Tower of Saint George|Tour Saint-Georges|Torre de San Jorge|Sankt Jørgens Tårn
+Saint Patrick’s Chapel|Chapelle Saint-Patrick|Capilla de San Patricio|Sankt Patricks Kapel
+Saint Margaret’s Chapel|Chapelle Sainte-Marguerite|Capilla de Santa Margarita|Sankt Margrethes Kapel
+Saint John’s Church|Église Saint-Jean|Iglesia de San Juan|Sankt Johannes’ Kirke
+St Margaret|Sainte-Marguerite|Santa Margarita|Sankt Margrethe
+St John's Abbey|Abbaye Saint-Jean|Abadía de San Juan|Sankt Johannes’ Kloster
+St Mary|Sainte-Marie|Santa María|Sankt Maria
+St Mark|Saint-Marc|San Marcos|Sankt Markus
+St Clement|Saint-Clément|San Clemente|Sankt Clemens
+St Lawrence|Saint-Laurent|San Lorenzo|Sankt Laurentius
+St Catherine's Hospital|Hôpital Sainte-Catherine|Hospital de Santa Catalina|Sankt Katharinas Hospital
+St Nicholas|Saint-Nicolas|San Nicolás|Sankt Nikolaj
+St Catherine|Sainte-Catherine|Santa Catalina|Sankt Katharina
+St Michael|Saint-Michel|San Miguel|Sankt Mikael
+St John's Church|Église Saint-Jean|Iglesia de San Juan|Sankt Johannes’ Kirke
+St George's Hospital|Hôpital Saint-Georges|Hospital de San Jorge|Sankt Jørgens Hospital
+St James|Saint-Jacques|Santiago|Sankt Jakob
+Built about {} to {}|Construit vers {}–{}|Construido hacia {}–{}|Bygget ca. {}–{}
+Built about {} to {}, {} m high|Construit vers {}–{}, {} m de haut|Construido hacia {}–{}, {} m de alto|Bygget ca. {}–{}, {} m højt
+Built about {}|Construit vers {}|Construido hacia {}|Bygget ca. {}
+Built in {}|Construit en {}|Construido en {}|Bygget i {}
+Built from {} to {}|Construit de {} à {}|Construido de {} a {}|Bygget {}–{}
+Built from {} to {}.|Construit de {} à {}.|Construido de {} a {}.|Bygget {}–{}.
+Built {} to {}|Construit de {} à {}|Construido de {} a {}|Bygget {}–{}
+Rebuilt from {} to {}.|Reconstruit de {} à {}.|Reconstruido de {} a {}.|Genopført {}–{}.
+Name recorded from about {}, after place-name books.|Nom attesté dès {} environ, d’après les recueils de noms de lieux.|Nombre documentado desde hacia {}, según los libros de topónimos.|Navnet kendes fra ca. {}, efter stednavnebøger.
+Demolished about {}; the position is approximate|Démoli vers {} ; la position est approximative|Demolido hacia {}; la posición es aproximada|Nedrevet ca. {}; placeringen er omtrentlig
+Fire of {}|Incendie de {}|Incendio de {}|Branden i {}
+Great fire of {}|Grand incendie de {}|Gran incendio de {}|Den store brand i {}
+Castle fire of {}|Incendie du château de {}|Incendio del castillo de {}|Slotsbranden i {}
+Burnt in {}|Brûlé en {}|Quemado en {}|Brændt i {}
+Structure {}|Structure {}|Estructura {}|Bygning {}
+Temple {}|Temple {}|Templo {}|Tempel {}
+Basin {}|Bassin {}|Estanque {}|Bassin {}
+Gate {}|Porte {}|Puerta {}|Port {}
+German Redoubt {}|Redoute allemande {}|Reducto alemán {}|Tysk skanse {}
+{}th Street|{}e Rue|Calle {}|{}. gade
+{}rd Street|{}e Rue|Calle {}|{}. gade
+Ball court {}|Jeu de balle {}|Juego de pelota {}|Boldbane {}
+Artillery Battery {}|Batterie d’artillerie {}|Batería de artillería {}|Artilleribatteri {}
+Terrace House {}|Maison en terrasse {}|Casa en terraza {}|Terrassehus {}
+Burnt by Russian troops in {}|Brûlé par les troupes russes en {}|Quemado por tropas rusas en {}|Brændt af russiske tropper i {}
+Destroyed by bombs in {} and {}|Détruit par des bombes en {} et {}|Destruido por las bombas en {} y {}|Ødelagt af bomber i {} og {}
+Destroyed by bombs {}–{}|Détruit par des bombes {}–{}|Destruido por las bombas {}–{}|Ødelagt af bomber {}–{}
+Destroyed by bombs in April {}|Détruit par des bombes en avril {}|Destruido por las bombas en abril de {}|Ødelagt af bomber i april {}
+Destroyed by bombs on {} October {}|Détruit par des bombes le {} octobre {}|Destruido por las bombas el {} de octubre de {}|Ødelagt af bomber den {}. oktober {}
+Destroyed in the siege of {}|Détruit pendant le siège de {}|Destruido en el sitio de {}|Ødelagt under belejringen i {}
+Destroyed by the citizens in {}.|Détruit par les habitants en {}.|Destruido por los ciudadanos en {}.|Ødelagt af borgerne i {}.
+Bombarded by the French in {}|Bombardé par les Français en {}|Bombardeado por los franceses en {}|Beskudt af franskmændene i {}
+Bombed in {}|Bombardé en {}|Bombardeado en {}|Bombet i {}
+Burnt on {} June {}|Brûlé le {} juin {}|Quemado el {} de junio de {}|Brændt den {}. juni {}
+On the plan of {}|Sur le plan de {}|En el plano de {}|På planen fra {}
+Earthquake of {}|Séisme de {}|Terremoto de {}|Jordskælvet i {}
+Siege of {}|Siège de {}|Sitio de {}|Belejringen i {}
+Garden suburb begun in {}.|Cité-jardin commencée en {}.|Ciudad jardín comenzada en {}.|Haveby påbegyndt i {}.
+Estate of the London County Council, {}–{}.|Cité du London County Council, {}–{}.|Barrio del London County Council, {}–{}.|Boligkvarter af London County Council, {}–{}.
+Earthwork with a dry ditch about {} m deep and {} m wide. Taken on {} April {} at about {}:{}.|Ouvrage de terre à fossé sec d’environ {} m de profondeur et {} m de largeur. Pris le {} avril {} vers {} h {}.|Obra de tierra con foso seco de unos {} m de hondo y {} m de ancho. Tomada el {} de abril de {} hacia las {}:{}.|Jordværk med en tør grav ca. {} m dyb og {} m bred. Taget den {}. april {} ca. kl. {}.{}.

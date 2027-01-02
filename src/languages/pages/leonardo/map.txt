@@ -1,0 +1,85 @@
+# French, Spanish and Danish for public/leonardo/map.json: English|French|Spanish|Danish.
+Lordships of Romagna|Seigneuries de Romagne|Señoríos de Romaña|Herskaberne i Romagna
+Leonardo was born on 15 April 1452, by tradition in the hamlet of Anchiano, and grew up here in the house of his grandfather Antonio.|Léonard naquit le 15 avril 1452, selon la tradition au hameau d’Anchiano, et grandit ici dans la maison de son grand-père Antonio.|Leonardo nació el 15 de abril de 1452, según la tradición en la aldea de Anchiano, y creció aquí en casa de su abuelo Antonio.|Leonardo blev født den 15. april 1452, ifølge traditionen i landsbyen Anchiano, og voksede op her i sin farfar Antonios hus.
+Pupil and helper of Verrocchio until the later 1470s, then his own master until 1482. Back from 1500 to 1506, and again in the winter of 1507 to 1508.|Élève et aide de Verrocchio jusqu’à la fin des années 1470, puis maître à son compte jusqu’en 1482. De retour de 1500 à 1506, puis l’hiver de 1507 à 1508.|Alumno y ayudante de Verrocchio hasta fines de la década de 1470, después maestro por su cuenta hasta 1482. De vuelta de 1500 a 1506 y otra vez en el invierno de 1507 a 1508.|Elev og medhjælper hos Verrocchio til slutningen af 1470’erne, derefter sin egen mester til 1482. Tilbage fra 1500 til 1506 og igen i vinteren 1507 til 1508.
+At the court of Ludovico Sforza from 1482 to 1499, then in the service of the French governors from 1506 to 1513.|À la cour de Ludovic Sforza de 1482 à 1499, puis au service des gouverneurs français de 1506 à 1513.|En la corte de Ludovico Sforza de 1482 a 1499, después al servicio de los gobernadores franceses de 1506 a 1513.|Ved Ludovico Sforzas hof fra 1482 til 1499, derefter i de franske guvernørers tjeneste fra 1506 til 1513.
+Called in June 1490, with Francesco di Giorgio, to advise on the new cathedral. He used the library of the castle and later worked with the anatomist Marcantonio della Torre of the university.|Appelé en juin 1490 avec Francesco di Giorgio pour donner son avis sur la nouvelle cathédrale. Il utilisa la bibliothèque du château et travailla plus tard avec l’anatomiste Marcantonio della Torre, de l’université.|Llamado en junio de 1490, con Francesco di Giorgio, para aconsejar sobre la nueva catedral. Usó la biblioteca del castillo y después trabajó con el anatomista Marcantonio della Torre, de la universidad.|Kaldt hertil i juni 1490 sammen med Francesco di Giorgio for at rådgive om den nye domkirke. Han brugte slottets bibliotek og arbejdede senere med universitetets anatom Marcantonio della Torre.
+Guest of Isabella d’Este in the winter of 1499 to 1500. He drew her portrait in chalk but never painted it.|Hôte d’Isabelle d’Este l’hiver de 1499 à 1500. Il dessina son portrait à la craie mais ne le peignit jamais.|Huésped de Isabel de Este en el invierno de 1499 a 1500. Dibujó su retrato a tiza, pero nunca lo pintó.|Gæst hos Isabella d’Este i vinteren 1499 til 1500. Han tegnede hendes portræt i kridt, men malede det aldrig.
+Here in March 1500. For the republic he studied how to hold the River Isonzo against the Ottomans.|Ici en mars 1500. Pour la république, il étudia comment tenir l’Isonzo contre les Ottomans.|Aquí en marzo de 1500. Para la república estudió cómo defender el río Isonzo de los otomanos.|Her i marts 1500. For republikken undersøgte han, hvordan floden Isonzo kunne holdes mod osmannerne.
+In March 1501 he saw the villa of Hadrian.|En mars 1501, il vit la villa d’Hadrien.|En marzo de 1501 vio la villa de Adriano.|I marts 1501 så han Hadrians villa.
+Here on 30 July 1502 with Cesare Borgia, who had taken the duchy in June.|Ici le 30 juillet 1502 avec César Borgia, qui avait pris le duché en juin.|Aquí el 30 de julio de 1502 con César Borgia, que había tomado el ducado en junio.|Her den 30. juli 1502 med Cesare Borgia, som havde taget hertugdømmet i juni.
+Here on 1 August 1502.|Ici le 1er août 1502.|Aquí el 1 de agosto de 1502.|Her den 1. august 1502.
+Here on 8 August 1502.|Ici le 8 août 1502.|Aquí el 8 de agosto de 1502.|Her den 8. august 1502.
+Here on 10 and 15 August 1502.|Ici les 10 et 15 août 1502.|Aquí el 10 y el 15 de agosto de 1502.|Her den 10. og 15. august 1502.
+On 6 September 1502 he drew the harbour and its canal.|Le 6 septembre 1502, il dessina le port et son canal.|El 6 de septiembre de 1502 dibujó el puerto y su canal.|Den 6. september 1502 tegnede han havnen og dens kanal.
+In the autumn of 1502 he made a plan of the town as if seen straight from above, for Cesare Borgia.|À l’automne 1502, il fit pour César Borgia un plan de la ville comme vue d’en haut.|En el otoño de 1502 hizo para César Borgia un plano de la ciudad como vista justo desde arriba.|I efteråret 1502 lavede han til Cesare Borgia en plan over byen, som var den set lige ovenfra.
+Here in November 1504 to advise its lord, Jacopo IV Appiani, on the fortress.|Ici en novembre 1504 pour conseiller son seigneur, Jacopo IV Appiani, sur la forteresse.|Aquí en noviembre de 1504 para aconsejar a su señor, Jacopo IV Appiani, sobre la fortaleza.|Her i november 1504 for at rådgive byens herre, Jacopo 4. Appiani, om fæstningen.
+He had land here, and the hills above are where he hoped to see his great bird fly.|Il y possédait des terres, et c’est des collines au-dessus qu’il espérait voir voler son grand oiseau.|Tenía tierras aquí, y en las colinas de arriba esperaba ver volar su gran pájaro.|Han havde jord her, og på bakkerne over håbede han at se sin store fugl flyve.
+In July 1503 he was in the Florentine camp before the town, about turning the Arno away from it.|En juillet 1503, il était au camp florentin devant la ville, pour en détourner l’Arno.|En julio de 1503 estuvo en el campamento florentino ante la ciudad, para desviar de ella el Arno.|I juli 1503 var han i den florentinske lejr foran byen for at lede Arno væk fra den.
+Villa of the Melzi family, the home of his pupil Francesco Melzi. He drew the Adda and its canals here.|Villa de la famille Melzi, demeure de son élève Francesco Melzi. Il y dessina l’Adda et ses canaux.|Villa de la familia Melzi, hogar de su alumno Francesco Melzi. Aquí dibujó el Adda y sus canales.|Familien Melzis villa, hjem for hans elev Francesco Melzi. Her tegnede han Adda og dens kanaler.
+Lived in the Belvedere of the Vatican from the end of 1513 as a guest of Giuliano de’ Medici, brother of Pope Leo X.|Vécut au Belvédère du Vatican dès la fin de 1513, hôte de Julien de Médicis, frère du pape Léon X.|Vivió en el Belvedere del Vaticano desde fines de 1513, huésped de Juliano de Médici, hermano del papa León X.|Boede i Vatikanets Belvedere fra slutningen af 1513 som gæst hos Giuliano de’ Medici, pave Leo 10.s bror.
+Here on 25 September 1514, at the inn of the Bell.|Ici le 25 septembre 1514, à l’auberge de la Cloche.|Aquí el 25 de septiembre de 1514, en la posada de la Campana.|Her den 25. september 1514 i kroen Klokken.
+Here in December 1515, when Leo X and Francis I met.|Ici en décembre 1515, lors de la rencontre de Léon X et de François Ier.|Aquí en diciembre de 1515, cuando se encontraron León X y Francisco I.|Her i december 1515, da Leo 10. og Frans 1. mødtes.
+Last home, in the manor of Cloux, today Clos Lucé, as painter, engineer and architect of Francis I. He died here on 2 May 1519.|Dernière demeure, au manoir du Cloux, aujourd’hui le Clos Lucé, comme peintre, ingénieur et architecte de François Ier. Il y mourut le 2 mai 1519.|Último hogar, en la casa señorial de Cloux, hoy Clos Lucé, como pintor, ingeniero y arquitecto de Francisco I. Murió aquí el 2 de mayo de 1519.|Sidste hjem i herregården Cloux, i dag Clos Lucé, som Frans 1.s maler, ingeniør og arkitekt. Han døde her den 2. maj 1519.
+He planned a palace here for the king’s mother, with canals between the rivers.|Il y projeta un palais pour la mère du roi, avec des canaux entre les rivières.|Aquí planeó un palacio para la madre del rey, con canales entre los ríos.|Han planlagde et palads her til kongens mor med kanaler mellem floderne.
+Trent|Trente|Trento|Trento
+Ragusa|Raguse|Ragusa|Ragusa
+Leonardo was here (1452–1467)|Léonard était ici (1452–1467)|Leonardo estuvo aquí (1452–1467)|Leonardo var her (1452–1467)
+Leonardo was here (1467–1482, 1500–1508)|Léonard était ici (1467–1482, 1500–1508)|Leonardo estuvo aquí (1467–1482, 1500–1508)|Leonardo var her (1467–1482, 1500–1508)
+Leonardo was here (1482–1499, 1506–1513)|Léonard était ici (1482–1499, 1506–1513)|Leonardo estuvo aquí (1482–1499, 1506–1513)|Leonardo var her (1482–1499, 1506–1513)
+Leonardo was here (1490–1513)|Léonard était ici (1490–1513)|Leonardo estuvo aquí (1490–1513)|Leonardo var her (1490–1513)
+Leonardo was here (1499–1500)|Léonard était ici (1499–1500)|Leonardo estuvo aquí (1499–1500)|Leonardo var her (1499–1500)
+Leonardo was here (1500)|Léonard était ici (1500)|Leonardo estuvo aquí (1500)|Leonardo var her (1500)
+Leonardo was here (1501)|Léonard était ici (1501)|Leonardo estuvo aquí (1501)|Leonardo var her (1501)
+Leonardo was here (1502)|Léonard était ici (1502)|Leonardo estuvo aquí (1502)|Leonardo var her (1502)
+Leonardo was here (1504)|Léonard était ici (1504)|Leonardo estuvo aquí (1504)|Leonardo var her (1504)
+Leonardo was here (1503–1506)|Léonard était ici (1503–1506)|Leonardo estuvo aquí (1503–1506)|Leonardo var her (1503–1506)
+Leonardo was here (1503)|Léonard était ici (1503)|Leonardo estuvo aquí (1503)|Leonardo var her (1503)
+Leonardo was here (1507–1513)|Léonard était ici (1507–1513)|Leonardo estuvo aquí (1507–1513)|Leonardo var her (1507–1513)
+Leonardo was here (1513–1516)|Léonard était ici (1513–1516)|Leonardo estuvo aquí (1513–1516)|Leonardo var her (1513–1516)
+Leonardo was here (1514)|Léonard était ici (1514)|Leonardo estuvo aquí (1514)|Leonardo var her (1514)
+Leonardo was here (1515)|Léonard était ici (1515)|Leonardo estuvo aquí (1515)|Leonardo var her (1515)
+Leonardo was here (1516–1519)|Léonard était ici (1516–1519)|Leonardo estuvo aquí (1516–1519)|Leonardo var her (1516–1519)
+Leonardo was here (1517–1518)|Léonard était ici (1517–1518)|Leonardo estuvo aquí (1517–1518)|Leonardo var her (1517–1518)
+Poland–Lithuania|Pologne-Lituanie|Polonia-Lituania|Polen-Litauen
+Castile|Castille|Castilla|Kastilien
+Holy Roman Empire|Saint-Empire romain germanique|Sacro Imperio Romano|Det Tysk-romerske Rige
+Aragon|Aragon|Aragón|Aragonien
+Bohemia|Bohême|Bohemia|Bøhmen
+Habsburg lands|Terres des Habsbourg|Tierras de los Habsburgo|Habsburgernes lande
+Zayyanids|Zayyanides|Ziyánidas|Zayyaniderne
+Hafsids|Hafsides|Háfsidas|Hafsiderne
+Wallachia|Valachie|Valaquia|Valakiet
+Moldavia|Moldavie|Moldavia|Moldavien
+Swiss Confederation|Confédération suisse|Confederación Suiza|Det schweiziske edsforbund
+Savoy|Savoie|Saboya|Savoyen
+Crimean Khanate|Khanat de Crimée|Kanato de Crimea|Krimkhanatet
+Mantua|Mantoue|Mantua|Mantova
+Urbino|Urbin|Urbino|Urbino
+Rimini|Rimini|Rímini|Rimini
+Pisa|Pise|Pisa|Pisa
+Parma|Parme|Parma|Parma
+Constantinople|Constantinople|Constantinopla|Konstantinopel
+Ferrara|Ferrare|Ferrara|Ferrara
+Siena|Sienne|Siena|Siena
+Lucca|Lucques|Lucca|Lucca
+Perugia|Pérouse|Perugia|Perugia
+Turin|Turin|Turín|Torino
+Avignon|Avignon|Aviñón|Avignon
+Palermo|Palerme|Palermo|Palermo
+Verona|Vérone|Verona|Verona
+Augsburg|Augsbourg|Augsburgo|Augsburg
+Novara|Novare|Novara|Novara
+Bergamo|Bergame|Bérgamo|Bergamo
+Cremona|Crémone|Cremona|Cremona
+Piacenza|Plaisance|Piacenza|Piacenza
+Modena|Modène|Módena|Modena
+Reggio|Reggio|Regio de Calabria|Reggio
+Padua|Padoue|Padua|Padova
+Vicenza|Vicence|Vicenza|Vicenza
+Treviso|Trévise|Treviso|Treviso
+Ancona|Ancône|Ancona|Ancona
+Capua|Capoue|Capua|Capua
+Gaeta|Gaète|Gaeta|Gaeta
+Otranto|Otrante|Otranto|Otranto
+Orléans|Orléans|Orleans|Orléans
