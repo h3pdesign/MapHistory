@@ -3,7 +3,8 @@ import {kingdomMap} from './kingdomMap.js'
 import {peoplePanel} from './people.js'
 import {overlaps} from './campaignMap.js'
 import {bend} from './weimarMap.js'
-import {language} from './i18n.js'
+import {language,say} from './i18n.js'
+import './inventorTexts.js'
 
 // German inventors and industrialists: their workshops, works and laboratories by field, and the way of life of a chosen
 // person. scripts/inventors.py builds the data. The lands below are those of German history, which the view of all maps
@@ -63,7 +64,7 @@ export function inventorsMap(draw){
       works=data.works.map(([field,rank,from,to,lost,lon,lat,en,de,who,text,german,...source])=>({
         field,rank,who,years:[from,to||9999],spot:course([[lon,lat]]),
         place:{names:[en,de],points:[lon,lat],rank,record:[lon,lat,en,[['f',from,9,0,''],...(to?[[lost?'w':'x',to,9,0,'']]:[])],['',0,0,''],
-          data.groups[field].slice(1),[text+' '+names(who,0)+'.',german+' '+names(who,1)+'.',source],[]]}
+          data.groups[field].slice(1),Object.defineProperty(['',german+' '+names(who,1)+'.',source],0,{get:()=>say(text)+' '+names(who,0)+'.'}),[]]}
       })).sort((a,b)=>a.rank-b.rank)
       // The homes of each person, and the way between them.
       ways=data.people.map(person=>{

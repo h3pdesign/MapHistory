@@ -30,3 +30,9 @@ Stations|Étapes|Etapas|Stationer
 To the halls|Vers les salles|A las salas|Til salene
 Try it|Essayer|Pruébalo|Prøv det
 Stop|Arrêter|Parar|Stop
+Electricity and computing|Électricité et informatique|Electricidad e informática|Elektricitet og computere
+Machines and railways|Machines et chemins de fer|Máquinas y ferrocarriles|Maskiner og jernbaner
+Iron, steel and glass|Fer, acier et verre|Hierro, acero y vidrio|Jern, stål og glas
+Engines and cars|Moteurs et voitures|Motores y coches|Motorer og biler
+Optics and measuring|Optique et mesure|Óptica y medición|Optik og måling
+Flight|Vol|Vuelo|Flyvning
