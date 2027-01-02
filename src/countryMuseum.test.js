@@ -56,6 +56,7 @@ for(const {id,title,load} of own){
     assert.deepEqual(Object.keys(pictures).sort(),works.map(w=>w.id).sort())
     for(const w of works){
       assert.ok((typeof w.year==='string'||both(w.year))&&both(w.name)&&both(w.text)&&(!w.unsure||both(w.unsure)),w.id)
+      if(!['egypt','antiquity'].includes(id)||w.what)assert.ok(both(w.what)&&both(w.today||w.where),w.id+' needs what it is and where')
       if(w.event)assert.ok(events.has(w.event),`${w.id} leads to ${w.event}`)
       for(const [words,href] of w.links||[]){assert.ok(both(words),w.id);await leads(href,w.id)}
       for(const [name,href] of w.source||[])assert.ok(name&&/^https:\/\/(?!\S*wikipedia)\S+$/.test(href),w.id)
