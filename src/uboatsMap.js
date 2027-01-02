@@ -153,7 +153,7 @@ export const uboatsMap=draw=>{
         }
       }
       ctx.restore()
-      under(view)?.places(ctx,quiet(view),taken)
+      under(view)?.places(ctx,{...quiet(view),undated:own.chosen()?.days},taken)
     },
     controls(host,api){
       own.controls(host,api)

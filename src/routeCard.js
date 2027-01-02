@@ -119,14 +119,14 @@ export function eventsAlong(rows,points,[from,to]){
 //   region(id)  opens the region of a map, if that is not the one in use
 // The ships of a squadron as words, those of the register as links to their pages there.
 function crewList({count,ships},make){
-  const n=Math.max(count,ships.length),list=make('p')
-  ships.forEach(([name,guns,id],i)=>{
+  const n=Math.max(count,ships.length),list=make('p'),named=ships.filter(([name])=>name)
+  named.forEach(([name,guns,id],i)=>{
     const ship=make(id?'a':'span',guns>0?name+' '+guns:name)
     if(id)ship.href='#ships?ship='+id
     list.append(i?', ':'',ship)
   })
-  if(ships.length&&n>ships.length)list.append(t(` and ${n-ships.length} more whose names this map does not know`,` und ${n-ships.length} weitere, deren Namen diese Karte nicht kennt`))
-  return [make('div',!ships.length||ships.some(([,guns])=>guns>0)?n===1?t('1 ship, with her guns','1 Schiff, mit Zahl der Geschütze'):t(n+' ships, with their guns',n+' Schiffe, mit Zahl der Geschütze'):n===1?t('1 ship','1 Schiff'):t(n+' ships',n+' Schiffe'),'atlasHeading'),...ships.length?[list]:[]]
+  if(named.length&&n>named.length)list.append(t(` and ${n-named.length} more whose names this map does not know`,` und ${n-named.length} weitere, deren Namen diese Karte nicht kennt`))
+  return [make('div',!ships.length||ships.some(([,guns])=>guns>0)?n===1?t('1 ship, with her guns','1 Schiff, mit Zahl der Geschütze'):t(n+' ships, with their guns',n+' Schiffe, mit Zahl der Geschütze'):n===1?t('1 ship','1 Schiff'):t(n+' ships',n+' Schiffe'),'atlasHeading'),...named.length?[list]:[]]
 }
 export async function routeCard(section,{about,theme},{events,choose,row,details,follow,open,region}){
   const make=(tag,text='',name='')=>Object.assign(document.createElement(tag),{textContent:text,className:name})

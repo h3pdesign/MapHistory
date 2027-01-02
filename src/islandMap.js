@@ -173,5 +173,5 @@ export const islandMap=({file,groups,periods,places,note,prepare,ground,closing=
       make('div','atlasHeading',german?'Gebiete':'Areas'),views)
     if(ways){const list=make('div','');ways.controls(list,api);host.append(list)}
   }
-  return {load,base,places:names,controls,...ways&&{settle:ways.settle,pick:ways.pick,voyage:ways.voyage}}
+  return {load,base,places:names,controls,...ways&&{settle:ways.settle,pick:ways.pick,voyage:ways.voyage,chosen:ways.chosen}}
 }

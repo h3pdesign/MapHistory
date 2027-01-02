@@ -34,8 +34,10 @@ otherwise src/squadrons.js draws each squadron where it lay longest. A line belo
 before them the number of ships of the line if the sources name only some:
 ships 23 | Namur 90, Royal William 84
 "squadrons | played" draws them only when someone chooses or plays the campaign, not on the map at rest.
+"squadrons | played | hours" shows the hour as well, for a campaign of a few days.
 A ship whose guns do not tell her class, such as a galleon or one of steel, names her picture in src/shipSprites.js instead: Mikasa =mikasa
 A ship of the same name and navy in the register, known there at most 25 years before, gets a link to its page.
+A dash stands for the name of a ship that is not known: - =galleon
 A star keeps the link away where the register only knows an earlier ship of that name: Alexandre *80
 The times go to public/days, which loads when someone plays the campaign.
 Longitudes beyond 180 continue a route across the date line. Lines with # are comments.
@@ -88,13 +90,13 @@ sailed = leads(sorted(sailed))
 
 # The ships of the register, by name and country, as their year, guns and id.
 register = defaultdict(list)
-for s in json.loads((root/'public/ships/index.json').read_text()):register[s['n'][0],s['c']].append((s['y'],s.get('g'),s['id']))
+for s in json.loads((root/'public/ships/index.json').read_text()):register[s['n'][0],s['c']].append((s['y'],s.get('g'),s['id'],s.get('z')))
 navies = {'Britain and allies':'britain','British and allies':'britain','British, Dutch and their allies':'britain','British, Portuguese and Spanish':'britain','Entente and Allies':'britain','England, Parliament and government':'england',
     'France':'france','French':'france','French Republic':'france','French and allies':'france','Spain':'spain','Spanish':'spain','Spanish fleet':'spain','Spanish Armada':'spain',
-    'Russia':'russia','Japan and China':'japan','Japan':'japan','Central Powers':'germany','Western Allies':'usa'}
+    'Russia':'russia','Japan and China':'japan','Japan':'japan','Central Powers':'germany','Western Allies':'usa','U-boats':'germany','Their opponents':'britain'}
 def page_of(name,navy,guns,span):
     """The id of a ship in the register, the one nearest in time of those with this name."""
-    fit = [(abs(y-span[0]),ident) for y,its,ident in register[name,navy] if span[0]-25<=y<=span[1] and not (guns and its and abs(guns-its)>10)]
+    fit = [(abs(y-span[0]),ident) for y,its,ident,end in register[name,navy] if span[0]-25<=y<=span[1] and not (end and end<span[0]) and not (guns and its and abs(guns-its)>10)]
     return min(fit)[1] if fit else None
 
 files,stops = {},defaultdict(list)
@@ -122,9 +124,9 @@ for file in sorted((root/'data/campaigns').glob('*.txt')):
                 assert re.fullmatch('#[0-9a-f]{6}',colour) and len(name)==2
                 sides[head[5:]] = [colour,*name]
             elif head=='squadrons':
-                assert rest in ([],['played'])
+                assert rest in ([],['played'],['played','hours'])
                 campaigns[-1]['squadrons'] = rest[0] if rest else True
-                days[campaigns[-1]['id']].update(byDay=True,ships={})
+                days[campaigns[-1]['id']].update(**({} if 'hours' in rest else {'byDay':True}),ships={})
             elif re.fullmatch(r'ships( \d+)?',head):
                 campaign,crew = campaigns[-1],[]
                 navy = navies.get(sides[campaign['routes'][-1][0]][1])
@@ -132,7 +134,7 @@ for file in sorted((root/'data/campaigns').glob('*.txt')):
                     name,sign,guns = re.fullmatch(r'(.+) ([=*]?)(\w+)',ship).groups()
                     guns = guns if sign=='=' else int(guns)
                     known = page_of(name,navy,None if sign=='=' else guns,campaign['years']) if sign!='*' else None
-                    crew.append([name,guns,*([known] if known else [])])
+                    crew.append(['' if name=='-' else name,guns,*([known] if known else [])])
                 days[campaign['id']]['ships'][len(campaign['routes'])-1] = [int(head[6:] or 0),crew]
             elif head=='clock':
                 days[campaigns[-1]['id']]['clock'] = rest
