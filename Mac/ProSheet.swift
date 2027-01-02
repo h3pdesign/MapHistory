@@ -8,30 +8,31 @@ extension FocusedValues {
 /// The Pro entry in the app menu.
 struct ProCommands: Commands {
     @FocusedValue(\.mapSession) private var session
+    private func say(_ english: String) -> String { MacText.say(english, session?.language ?? "en") }
     var body: some Commands {
         CommandGroup(replacing: .appSettings) {
-            Button(session?.language == "de" ? "Einstellungen…" : "Settings…") { session?.send("settings") }
+            Button(say("Settings…")) { session?.send("settings") }
                 .keyboardShortcut(",")
                 .disabled(session == nil)
         }
         CommandMenu("Museum") {
             Group {
-                Button(session?.language == "de" ? "Bibliothek" : "Library") { session?.send("library") }
+                Button(say("Library")) { session?.send("library") }
                     .keyboardShortcut("l", modifiers: [.command, .shift])
-                Button(session?.language == "de" ? "Objektinformationen" : "Exhibit inspector") { session?.toggleInspector() }
+                Button(say("Exhibit inspector")) { session?.toggleInspector() }
                     .keyboardShortcut("i", modifiers: [.command, .option])
                 Divider()
-                Button(session?.language == "de" ? "Weltgeschichte" : "World history") { session?.send("historyWorld") }
+                Button(say("World history")) { session?.send("historyWorld") }
                     .keyboardShortcut("1")
-                Button(session?.language == "de" ? "Expeditionen" : "Expeditions") { session?.send("forster") }
+                Button(say("Expeditions")) { session?.send("forster") }
                     .keyboardShortcut("2")
-                Button(session?.language == "de" ? "Schlachten" : "Battles") { session?.send("waterloo") }
+                Button(say("Battles")) { session?.send("waterloo") }
                     .keyboardShortcut("3")
-                Button(session?.language == "de" ? "Forschung" : "Research") { session?.send("researchView") }
+                Button(say("Research")) { session?.send("researchView") }
                     .keyboardShortcut("4")
-                Button(session?.language == "de" ? "Genealogie" : "Genealogy") { session?.send("genealogyView") }
+                Button(say("Genealogy")) { session?.send("genealogyView") }
                     .keyboardShortcut("5")
-                Button(session?.language == "de" ? "Kunst und Musik" : "Art and music") { session?.send("artView") }
+                Button(say("Art and music")) { session?.send("artView") }
                     .keyboardShortcut("6")
             }
             .disabled(session == nil)
