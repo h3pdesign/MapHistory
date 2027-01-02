@@ -90,7 +90,7 @@ Orbiseum is an interactive atlas and a set of museums for the browser and Apple 
 <p><strong>Research.</strong> Dated sites between 4000 and 1701 BCE in seven study regions, with figures and tables ready to export, and eleven questions on social hierarchy in the Neolithic.</p>
 </td>
 <td width="50%" valign="top">
-<a href="https://orbiseum.com/"><img src="docs/images/start.webp" alt="The start page with search and a list of all sections"></a>
+<a href="https://orbiseum.com/"><img src="docs/images/start.webp" alt="The start page with a moving scene, the search and four ways in"></a>
 <p><strong>One start page.</strong> Search the whole history, or choose a theme, battle, journey or study. From here also open the <a href="https://orbiseum.com/#genealogy">family trees</a> of Europe’s rulers and more than 1,200 <a href="https://orbiseum.com/#history?inventions">inventions</a> with their <a href="https://orbiseum.com/#history?inventors">inventors</a>.</p>
 </td>
 </tr>

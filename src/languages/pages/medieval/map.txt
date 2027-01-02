@@ -1,0 +1,214 @@
+Aquitaine|Aquitaine|Aquitania|Aquitanien
+Imperial lands|Terres impériales|Tierras imperiales|Kejserlige lande
+Way of St James|Chemin de Saint-Jacques|Camino de Santiago|Jakobsvejen
+Brenner Road|Route du Brenner|Ruta del Brennero|Brennervejen
+Gotthard Road|Route du Gothard|Ruta del Gotardo|Gotthardvejen
+Mont Cenis Road|Route du Mont-Cenis|Ruta del Mont Cenis|Mont Cenis-vejen
+Ox Road|Route des bœufs|Camino de los Bueyes|Hærvejen (Oksevejen)
+Rhine Road|Route du Rhin|Ruta del Rin|Rhinvejen
+Vienna–Venice road|Route Vienne-Venise|Ruta Viena-Venecia|Vejen Wien–Venedig
+Danube road|Route du Danube|Ruta del Danubio|Donauvejen
+Imperial road|Route impériale|Camino imperial|Kejservejen
+Novgorod road|Route de Novgorod|Ruta de Nóvgorod|Novgorodvejen
+Georgia|Géorgie|Georgia|Georgien
+Serbia|Serbie|Serbia|Serbien
+Castile|Castille|Castilla|Kastilien
+Aragon|Aragon|Aragón|Aragonien
+Bosnia|Bosnie|Bosnia|Bosnien
+Bohemia|Bohême|Bohemia|Bøhmen
+Trebizond|Trébizonde|Trebisonda|Trapezunt
+Achaea|Achaïe|Acaya|Achaia
+Golden Horde|Horde d’or|Horda de Oro|Den Gyldne Horde
+Knights Hospitaller|Hospitaliers|Caballeros hospitalarios|Johanniterne
+Aydin|Aydın|Aydın|Aydın
+Wallachia|Valachie|Valaquia|Valakiet
+Moldavia|Moldavie|Moldavia|Moldavien
+Albania|Albanie|Albania|Albanien
+Swiss Confederation|Confédération suisse|Confederación Suiza|Det schweiziske edsforbund
+Savoy|Savoie|Saboya|Savoyen
+Burgundy|Bourgogne|Borgoña|Burgund
+Brittany|Bretagne|Bretaña|Bretagne
+Navarre|Navarre|Navarra|Navarra
+Novgorod|Novgorod|Nóvgorod|Novgorod
+Bavaria|Bavière|Baviera|Bayern
+Saxony|Saxe|Sajonia|Sachsen
+Moravia|Moravie|Moravia|Mähren
+Old Salt Road|Vieille route du sel|Antigua ruta de la sal|Den gamle saltvej
+Ghent|Gand|Gante|Gent
+Palermo|Palerme|Palermo|Palermo
+Valencia|Valence|Valencia|Valencia
+Constantinople|Constantinople|Constantinopla|Konstantinopel
+Thessalonica|Thessalonique|Tesalónica|Thessaloniki
+Avignon|Avignon|Aviñón|Avignon
+Bremen|Brême|Bremen|Bremen
+Danzig|Dantzig|Dánzig|Danzig
+Lüneburg|Lunebourg|Luneburgo|Lüneburg
+Uppsala|Uppsala|Upsala|Uppsala
+Trier|Trèves|Tréveris|Trier
+Aachen|Aix-la-Chapelle|Aquisgrán|Aachen
+Augsburg|Augsbourg|Augsburgo|Augsburg
+Constance|Constance|Constanza|Konstanz
+Salzburg|Salzbourg|Salzburgo|Salzburg
+Breslau|Breslau|Breslavia|Breslau
+Lviv|Lviv|Leópolis|Lviv
+Vilnius|Vilnius|Vilna|Vilnius
+Pressburg|Presbourg|Presburgo|Pressburg
+Ragusa|Raguse|Ragusa|Ragusa
+Sofia|Sofia|Sofía|Sofia
+Adrianople|Andrinople|Adrianópolis|Adrianopel
+Candia|Candie|Candía|Candia
+Rhodes|Rhodes|Rodas|Rhodos
+Famagusta|Famagouste|Famagusta|Famagusta
+Bursa|Brousse|Bursa|Bursa
+Caffa|Caffa|Cafa|Kaffa
+Padua|Padoue|Padua|Padova
+Verona|Vérone|Verona|Verona
+Ferrara|Ferrare|Ferrara|Ferrara
+Piacenza|Plaisance|Piacenza|Piacenza
+Turin|Turin|Turín|Torino
+Pisa|Pise|Pisa|Pisa
+Lucca|Lucques|Lucca|Lucca
+Siena|Sienne|Siena|Siena
+Perugia|Pérouse|Perugia|Perugia
+Ancona|Ancône|Ancona|Ancona
+Brindisi|Brindisi|Bríndisi|Brindisi
+Bordeaux|Bordeaux|Burdeos|Bordeaux
+Orléans|Orléans|Orleans|Orléans
+Rouen|Rouen|Ruan|Rouen
+Ypres|Ypres|Ypres|Ypern
+Liège|Liège|Lieja|Liège
+Saragossa|Saragosse|Zaragoza|Saragossa
+Lleida|Lérida|Lérida|Lleida
+Toledo|Tolède|Toledo|Toledo
+Córdoba|Cordoue|Córdoba|Córdoba
+Coimbra|Coimbra|Coímbra|Coimbra
+Canterbury|Cantorbéry|Canterbury|Canterbury
+Great St Bernard|Grand-Saint-Bernard|Gran San Bernardo|Store Sankt Bernhard
+Mont Cenis|Mont-Cenis|Mont Cenis|Mont Cenis
+Groningen|Groningue|Groninga|Groningen
+Aalborg|Ålborg|Aalborg|Aalborg
+Marburg|Marbourg|Marburgo|Marburg
+Leiden|Leyde|Leiden|Leiden
+Koblenz|Coblence|Coblenza|Koblenz
+Nijmegen|Nimègue|Nimega|Nijmegen
+Coburg|Cobourg|Coburgo|Coburg
+Helsingør|Elseneur|Elsinor|Helsingør
+Speyer|Spire|Espira|Speyer
+Breda|Bréda|Breda|Breda
+Göttingen|Göttingen|Gotinga|Göttingen
+Naumburg|Naumbourg|Naumburgo|Naumburg
+Segovia|Ségovie|Segovia|Segovia
+Taranto|Tarente|Tarento|Taranto
+Cremona|Crémone|Cremona|Cremona
+Parma|Parme|Parma|Parma
+Leuven|Louvain|Lovaina|Leuven
+Mechelen|Malines|Malinas|Mechelen
+Modena|Modène|Módena|Modena
+Bergamo|Bergame|Bérgamo|Bergamo
+Vicenza|Vicence|Vicenza|Vicenza
+Catania|Catane|Catania|Catania
+Rotterdam|Rotterdam|Róterdam|Rotterdam
+Merseburg|Mersebourg|Merseburgo|Merseburg
+Grave@Grave|Grave|Grave|Grave
+Quedlinburg|Quedlinbourg|Quedlinburgo|Quedlinburg
+Oostende|Ostende|Ostende|Oostende
+Tortosa|Tortose|Tortosa|Tortosa
+Battle@Battle|Battle|Battle|Battle
+Stone@Stone|Stone|Stone|Stone
+Orkney|Orcades|Orcadas|Orkneyøerne
+Rimini|Rimini|Rímini|Rimini
+Spoleto|Spolète|Spoleto|Spoleto
+Gaeta|Gaète|Gaeta|Gaeta
+Nice|Nice|Niza|Nice
+Oudenaarde|Audenarde|Oudenaarde|Oudenaarde
+Haguenau|Haguenau|Haguenau|Hagenau
+Novara|Novare|Novara|Novara
+Ljubljana|Ljubljana|Liubliana|Ljubljana
+Gap@Gap|Gap|Gap|Gap
+Benevento|Bénévent|Benevento|Benevento
+Freiburg|Fribourg-en-Brisgau|Friburgo de Brisgovia|Freiburg
+Hospital@Hospital|Hospital|Hospital|Hospital
+Alba|Albe|Alba|Alba
+Cherbourg|Cherbourg|Cherburgo|Cherbourg
+Taormina|Taormine|Taormina|Taormina
+Trento|Trente|Trento|Trento
+Pozzuoli|Pouzzoles|Pozzuoli|Pozzuoli
+Aosta|Aoste|Aosta|Aosta
+Otranto|Otrante|Otranto|Otranto
+Lens@Lens|Lens|Lens|Lens
+Zayyanids|Zayyanides|Ziyánidas|Zayyaniderne
+Shirvan|Chirvan|Shirván|Shirvan
+Hafsids|Hafsides|Háfsidas|Hafsiderne
+Sicily|Sicile|Sicilia|Sicilien
+Lorraine|Lorraine|Lorena|Lothringen
+Holy Roman Empire|Saint-Empire romain germanique|Sacro Imperio Romano|Det Tysk-romerske Rige
+Styria|Styrie|Estiria|Steiermark
+Silesia|Silésie|Silesia|Schlesien
+Wettin lands|Terres des Wettin|Tierras de los Wettin|Wettinernes lande
+Poland and Lithuania|Pologne et Lituanie|Polonia y Lituania|Polen og Litauen
+Kalmar Union|Union de Kalmar|Unión de Kalmar|Kalmarunionen
+Flanders|Flandre|Flandes|Flandern
+Greater Poland|Grande-Pologne|Gran Polonia|Storpolen
+Masovia|Mazovie|Mazovia|Masovien
+Kartids|Kartides|Kártidas|Karter
+Nizhny Novgorod|Nijni Novgorod|Nizhni Nóvgorod|Nizjnij Novgorod
+Ahis of Ankara|Ahis d’Ankara|Ahis de Ankara|Ankaras ahier
+Catalans|Catalans|Catalanes|Catalanerne
+Free County of Burgundy|Franche-Comté de Bourgogne|Condado libre de Borgoña|Frigrevskabet Burgund
+Cilicia|Cilicie|Cilicia|Kilikien
+Muzaffarids|Muzaffarides|Muzafaríes|Muzaffarider
+Mamluks|Mamelouks|Mamelucos|Mamlukker
+Eretnids|Eretnides|Erétnidas|Eretniderne
+Artuqids|Artukides|Artúquidas|Artukider
+Serbian Empire|Empire serbe|Imperio serbio|Det serbiske kejserrige
+Chobanids|Chobanides|Chobánidas|Chobanider
+Jalayirids|Djalayirides|Yalayeríes|Jalayirider
+Marinids|Mérinides|Benimerines|Meriniderne
+Sarbadars|Sarbadars|Sarbadaríes|Sarbadarer
+Genoese colonies|Colonies génoises|Colonias genovesas|Genovesiske kolonier
+Rus’|Rus’|Rus|Rus
+Norse settlements|Établissements scandinaves|Asentamientos nórdicos|Nordbobygder
+Kingdom of the Isles|Royaume des Îles|Reino de las Islas|Øernes kongerige
+Zirids|Zirides|Ziríes|Ziriderne
+Hammadids|Hammadides|Hamadíes|Hammadiderne
+Pomerania|Poméranie|Pomerania|Pommern
+Almohads|Almohades|Almohades|Almohaderne
+Vitebsk|Vitebsk|Vítebsk|Vitebsk
+Volga Bulgars|Bulgares de la Volga|Búlgaros del Volga|Volgabulgarerne
+Ryazan|Riazan|Riazán|Rjasan
+Danishmendids|Danichmendides|Danisméndidas|Danishmendiderne
+Sultanate of Rum|Sultanat de Roum|Sultanato de Rum|Sultanatet Rum
+Kiev|Kiev|Kiev|Kyiv
+Iceland|Islande|Islandia|Island
+Chernigov|Tchernigov|Chernígov|Tjernigov
+Khwarazm|Khwarezm|Corasmia|Khwarezm
+Zengids|Zengides|Zenguíes|Zengiderne
+Almoravids|Almoravides|Almorávides|Almoraviderne
+Rostov–Suzdal|Rostov-Souzdal|Rostov-Súzdal|Rostov–Suzdal
+Volhynia|Volhynie|Volinia|Volhynien
+Great Seljuks|Grands Seldjoukides|Grandes selyúcidas|Storseldsjukkerne
+Cumans|Coumans|Cumanos|Kumanerne
+Majorca|Majorque|Mallorca|Mallorca
+Galicia–Volhynia|Galicie-Volhynie|Galitzia-Volinia|Galicien-Volhynien
+Ilkhanate|Ilkhanat|Ilkanato|Ilkhanatet
+Abbasids|Abbassides|Abasíes|Abbasider
+Polotsk|Polotsk|Pólotsk|Polotsk
+Brothers of the Sword|Chevaliers Porte-Glaive|Hermanos de la Espada|Sværdbrødrene
+Empire of Nicaea|Empire de Nicée|Imperio de Nicea|Kejserriget Nikæa
+Latin Empire|Empire latin|Imperio latino|Det Latinske Kejserrige
+Ayyubids|Ayyoubides|Ayubíes|Ayyubiderne
+Khwarezmians|Khwarezmiens|Jorezmitas|Khwarezmierne
+Mongol Empire|Empire mongol|Imperio mongol|Mongolriget
+Normans|Normands|Normandos|Normannerne
+Hohenstaufen lands|Terres des Hohenstaufen|Tierras de los Hohenstaufen|Hohenstaufernes lande
+Angevin lands|Terres angevines|Tierras angevinas|Angevinske lande
+Livonia|Livonie|Livonia|Livland
+Kazan|Kazan|Kazán|Kazan
+Crimean Khanate|Khanat de Crimée|Kanato de Crimea|Krimkhanatet
+Timurids|Timourides|Timúridas|Timurider
+Nogai Horde|Horde nogaï|Horda de Nogai|Nogajhorden
+Dobruja|Dobroudja|Dobruya|Dobrudsja
+White Horde|Horde blanche|Horda Blanca|Den Hvide Horde
+Eshrefids|Eshrefides|Eshrefíes|Eshrefider
+Thessaly|Thessalie|Tesalia|Thessalien
+Syrmia|Syrmie|Sirmia|Syrmien

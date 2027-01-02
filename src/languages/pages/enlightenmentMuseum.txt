@@ -193,7 +193,6 @@ A life|Une vie|Una vida|Et liv
 In the museum of writers|Au musée des écrivains|En el museo de escritores|I forfattermuseet
 Places of a life|Lieux d’une vie|Lugares de una vida|Steder i et liv
 Elsewhere|Ailleurs|En otros lugares|Andre steder
-Stories|Récits|Historias|Historier
 People met|Personnes rencontrées|Personas conocidas|Mødte mennesker
 In the museum|Au musée|En el museo|I museet
 Portrait|Portrait|Retrato|Portræt

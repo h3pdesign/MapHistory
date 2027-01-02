@@ -31,9 +31,10 @@ export function stages(page){
       if(isIntersecting){one.changed=performance.now();show(one)}
     }
   },{root:page,rootMargin:'100px'})
-  const list=one=>one.section.querySelector(':is(ul,ol):not([hidden])')
+  // The cards of the open tab. A section may itself stand behind a tab or on a page that is hidden.
+  const list=one=>[...one.section.querySelectorAll('ul,ol')].find(row=>!one.section.contains(row.closest('[role=tabpanel][hidden]')))
   const items=one=>[...list(one).querySelectorAll('[data-large]')]
-  const key=one=>one.section.dataset.stage+'/'+(list(one).id||'')
+  const key=one=>one.section.dataset.stage+'/'+list(one).parentElement.id
   // The first picture is another one on each visit, but guided stories begin with the first.
   const at=one=>{
     const n=items(one).length

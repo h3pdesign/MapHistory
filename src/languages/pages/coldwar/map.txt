@@ -1,0 +1,177 @@
+Chad|Tchad|Chad|Tchad
+Yemen|Yémen|Yemen|Yemen
+NATO and two Germanys|L’OTAN et deux Allemagnes|La OTAN y dos Alemanias|NATO og to Tysklande
+The Warsaw Pact|Le pacte de Varsovie|El Pacto de Varsovia|Warszawapagten
+The Wall and new states of Africa|Le Mur et les nouveaux États d’Afrique|El Muro y los nuevos Estados de África|Muren og Afrikas nye stater
+War in Vietnam, détente|Guerre du Viêt Nam, détente|Guerra de Vietnam, distensión|Krig i Vietnam, afspænding
+New allies of Moscow|Nouveaux alliés de Moscou|Nuevos aliados de Moscú|Moskvas nye allierede
+Afghanistan and new armament|Afghanistan et réarmement|Afganistán y nuevo rearme|Afghanistan og ny oprustning
+The Eastern bloc breaks up|Le bloc de l’Est se disloque|El bloque del Este se disuelve|Østblokken går i opløsning
+End of the Soviet Union|Fin de l’Union soviétique|Fin de la Unión Soviética|Sovjetunionens ende
+Soviet zone|Zone soviétique|Zona soviética|Sovjetisk zone
+Azerbaijan|Azerbaïdjan|Azerbaiyán|Aserbajdsjan
+Trucial States|États de la Trêve|Estados de la Tregua|Trucialstaterne
+Palestine|Palestine|Palestina|Palæstina
+South Yemen|Yémen du Sud|Yemen del Sur|Sydyemen
+North Yemen|Yémen du Nord|Yemen del Norte|Nordyemen
+United Arab Emirates|Émirats arabes unis|Emiratos Árabes Unidos|De Forenede Arabiske Emirater
+Northern Cyprus|Chypre du Nord|Chipre del Norte|Nordcypern
+UN buffer zone|Zone tampon de l’ONU|Zona de separación de la ONU|FN’s stødpudezone
+Kazakhstan|Kazakhstan|Kazajistán|Kasakhstan
+Uzbekistan|Ouzbékistan|Uzbekistán|Usbekistan
+Tajikistan|Tadjikistan|Tayikistán|Tadsjikistan
+Moldova|Moldavie|Moldavia|Moldova
+Kyrgyzstan|Kirghizistan|Kirguistán|Kirgisistan
+Mongolia|Mongolie|Mongolia|Mongoliet
+United States and NATO|États-Unis et OTAN|Estados Unidos y la OTAN|USA og NATO
+Allied with the United States|Alliés des États-Unis|Aliados de Estados Unidos|Allieret med USA
+Allied with the Soviet Union|Alliés de l’Union soviétique|Aliados de la Unión Soviética|Allieret med Sovjetunionen
+China and its allies, from 1961|La Chine et ses alliés, à partir de 1961|China y sus aliados, desde 1961|Kina og dets allierede, fra 1961
+Non-aligned or neutral|Non-alignés ou neutres|No alineados o neutrales|Alliancefri eller neutrale
+Colony or under foreign rule|Colonie ou sous domination étrangère|Colonia o bajo dominio extranjero|Koloni eller under fremmed styre
+Zone held by United Nations troops|Zone tenue par les troupes des Nations unies|Zona ocupada por tropas de las Naciones Unidas|Zone holdt af FN-tropper
+Spanish Sahara|Sahara espagnol|Sahara Español|Spansk Sahara
+The Gambia|Gambie|Gambia|The Gambia
+French Sudan|Soudan français|Sudán Francés|Fransk Sudan
+Ivory Coast|Côte d’Ivoire|Costa de Marfil|Elfenbenskysten
+Upper Volta|Haute-Volta|Alto Volta|Øvre Volta
+Gold Coast|Côte-de-l’Or|Costa de Oro|Guldkysten
+Gabon|Gabon|Gabón|Gabon
+Central African Republic|République centrafricaine|República Centroafricana|Den Centralafrikanske Republik
+Equatorial Guinea|Guinée équatoriale|Guinea Ecuatorial|Ækvatorialguinea
+São Tomé and Príncipe|Sao Tomé-et-Principe|Santo Tomé y Príncipe|São Tomé og Príncipe
+Belgian Congo|Congo belge|Congo Belga|Belgisk Congo
+Kenya|Kenya|Kenia|Kenya
+Tanganyika|Tanganyika|Tanganica|Tanganyika
+Tanzania|Tanzanie|Tanzania|Tanzania
+Madagascar|Madagascar|Madagascar|Madagaskar
+Comoros|Comores|Comoras|Comorerne
+Seychelles|Seychelles|Seychelles|Seychellerne
+Nyasaland|Nyassaland|Nyasalandia|Nyasaland
+Northern Rhodesia|Rhodésie du Nord|Rodesia del Norte|Nordrhodesia
+Zambia|Zambie|Zambia|Zambia
+Southern Rhodesia|Rhodésie du Sud|Rodesia del Sur|Sydrhodesia
+Bechuanaland|Bechuanaland|Bechuanalandia|Bechuanaland
+South Africa|Afrique du Sud|Sudáfrica|Sydafrika
+Swaziland|Swaziland|Suazilandia|Swaziland
+Austria (occupied)|Autriche (occupée)|Austria (ocupada)|Østrig (besat)
+Western occupation zones|Zones d’occupation occidentales|Zonas de ocupación occidentales|Vestlige besættelseszoner
+Saar|Sarre|Sarre|Saar
+American zone|Zone américaine|Zona estadounidense|Amerikansk zone
+South Korea|Corée du Sud|Corea del Sur|Sydkorea
+Japan (occupied)|Japon (occupé)|Japón (ocupado)|Japan (besat)
+Vietnam (French)|Viêt Nam (français)|Vietnam (francés)|Vietnam (fransk)
+Sarawak and Sabah|Sarawak et Sabah|Sarawak y Sabah|Sarawak og Sabah
+Netherlands Indies|Indes néerlandaises|Indias Orientales Neerlandesas|Hollandsk Ostindien
+Dutch New Guinea|Nouvelle-Guinée néerlandaise|Nueva Guinea Neerlandesa|Hollandsk Ny Guinea
+East Timor|Timor oriental|Timor Oriental|Østtimor
+Papua New Guinea|Papouasie-Nouvelle-Guinée|Papúa Nueva Guinea|Papua Ny Guinea
+Bangladesh|Bangladesh|Bangladés|Bangladesh
+East Pakistan|Pakistan oriental|Pakistán Oriental|Østpakistan
+Western Sahara|Sahara occidental|Sahara Occidental|Vestsahara
+Republic of the Congo|République du Congo|República del Congo|Republikken Congo
+Rhodesia|Rhodésie|Rodesia|Rhodesia
+South West Africa|Sud-Ouest africain|África del Sudoeste|Sydvestafrika
+British Honduras|Honduras britannique|Honduras Británica|Britisk Honduras
+Dominican Republic|République dominicaine|República Dominicana|Den Dominikanske Republik
+The Bahamas|Bahamas|Las Bahamas|Bahamas
+Trinidad and Tobago|Trinité-et-Tobago|Trinidad y Tobago|Trinidad og Tobago
+Saint Lucia|Sainte-Lucie|Santa Lucía|Saint Lucia
+Saint Vincent and the Grenadines|Saint-Vincent-et-les-Grenadines|San Vicente y las Granadinas|Saint Vincent og Grenadinerne
+Antigua and Barbuda|Antigua-et-Barbuda|Antigua y Barbuda|Antigua og Barbuda
+Saint Kitts and Nevis|Saint-Christophe-et-Niévès|San Cristóbal y Nieves|Saint Kitts og Nevis
+British Guiana|Guyane britannique|Guayana Británica|Britisk Guiana
+New Hebrides|Nouvelles-Hébrides|Nuevas Hébridas|Ny Hebriderne
+Federated States of Micronesia|États fédérés de Micronésie|Estados Federados de Micronesia|Mikronesiens Forenede Stater
+Marshall Islands|Îles Marshall|Islas Marshall|Marshalløerne
+New Caledonia|Nouvelle-Calédonie|Nueva Caledonia|Ny Kaledonien
+French Polynesia|Polynésie française|Polinesia Francesa|Fransk Polynesien
+French Southern and Antarctic Lands|Terres australes et antarctiques françaises|Tierras Australes y Antárticas Francesas|De franske sydlige og antarktiske lande
+South Georgia and the South Sandwich Islands|Géorgie du Sud et îles Sandwich du Sud|Islas Georgias del Sur y Sandwich del Sur|South Georgia og South Sandwich Islands
+Baltic States|États baltes|Estados bálticos|De baltiske stater
+Manchuria|Mandchourie|Manchuria|Manchuriet
+Panama · Canal|Panama · canal|Panamá · canal|Panama · kanal
+Dhekelia (British)|Dhekelia (britannique)|Dhekelia (británica)|Dhekelia (britisk)
+Akrotiri (British)|Akrotiri (britannique)|Acrotiri (británica)|Akrotiri (britisk)
+Ethiopia|Éthiopie|Etiopía|Etiopien
+Djibouti|Djibouti|Yibuti|Djibouti
+Libya|Libye|Libia|Libyen
+United Kingdom|Royaume-Uni|Reino Unido|Storbritannien
+Armenia|Arménie|Armenia|Armenien
+Georgia|Géorgie|Georgia|Georgien
+Croatia|Croatie|Croacia|Kroatien
+Albania|Albanie|Albania|Albanien
+Czechoslovakia|Tchécoslovaquie|Checoslovaquia|Tjekkoslovakiet
+Kashmir|Cachemire|Cachemira|Kashmir
+Transylvania|Transylvanie|Transilvania|Transsylvanien
+British India|L’Inde britannique|La India británica|Britisk Indien
+Qatar|Qatar|Catar|Qatar
+Saudi Arabia|Arabie saoudite|Arabia Saudí|Saudi-Arabien
+Soviet Union and Warsaw Pact|Union soviétique et pacte de Varsovie|Unión Soviética y Pacto de Varsovia|Sovjetunionen og Warszawapagten
+Morocco|Maroc|Marruecos|Marokko
+Algeria|Algérie|Argelia|Algeriet
+Tunisia|Tunisie|Túnez|Tunesien
+Cape Verde|Cap-Vert|Cabo Verde|Kap Verde
+Mauritania|Mauritanie|Mauritania|Mauretanien
+Cameroon|Cameroun|Camerún|Cameroun
+Zimbabwe|Zimbabwe|Zimbabue|Zimbabwe
+New Zealand|Nouvelle-Zélande|Nueva Zelanda|New Zealand
+Greenland|Groenland|Groenlandia|Grønland
+Iceland|Islande|Islandia|Island
+New Guinea|Nouvelle-Guinée|Nueva Guinea|Ny Guinea
+Bolivia|Bolivie|Bolivia|Bolivia
+Mexico|Mexique|México|Mexico
+West Germany|Allemagne de l’Ouest|Alemania Occidental|Vesttyskland
+East Germany|RDA|RDA|DDR
+People’s Republic of China|République populaire de Chine|República Popular China|Folkerepublikken Kina
+Hong Kong|Hong Kong|Hong Kong|Hongkong
+North Korea|Corée du Nord|Corea del Norte|Nordkorea
+North Vietnam|Nord-Viêt Nam|Vietnam del Norte|Nordvietnam
+South Vietnam|Sud-Viêt Nam|Vietnam del Sur|Sydvietnam
+Cambodia|Cambodge|Camboya|Cambodja
+Burma|Birmanie|Birmania|Burma
+Indonesia|Indonésie|Indonesia|Indonesien
+Maldives|Maldives|Maldivas|Maldiverne
+Jamaica|Jamaïque|Jamaica|Jamaica
+Colombia|Colombie|Colombia|Colombia
+Fiji|Fidji|Fiyi|Fiji
+Solomon Islands|Îles Salomon|Islas Salomón|Salomonøerne
+Crimea|Crimée|Crimea|Krim
+Bavaria|Bavière|Baviera|Bayern
+Siberia|Sibérie|Siberia|Sibirien
+Kamchatka|Kamtchatka|Kamchatka|Kamtjatka
+Bucharest|Bucarest|Bucarest|Bukarest
+Sofia|Sofia|Sofía|Sofia
+Hanoi|Hanoï|Hanói|Hanoi
+Saigon|Saïgon|Saigón|Saigon
+Ho Chi Minh City|Hô Chi Minh-Ville|Ciudad Ho Chi Minh|Ho Chi Minh-byen
+New Delhi|New Delhi|Nueva Delhi|New Delhi
+Jakarta|Jakarta|Yakarta|Jakarta
+Kabul|Kaboul|Kabul|Kabul
+Havana|La Havane|La Habana|Havana
+Addis Ababa|Addis-Abeba|Adís Abeba|Addis Abeba
+Kinshasa|Kinshasa|Kinsasa|Kinshasa
+Pretoria|Prétoria|Pretoria|Pretoria
+Brasília|Brasilia|Brasilia|Brasília
+Leningrad|Leningrad|Leningrado|Leningrad
+Baikonur|Baïkonour|Baikonur|Bajkonur
+Semipalatinsk|Semipalatinsk|Semipalátinsk|Semipalatinsk
+Nevada Test Site|Site d’essais du Nevada|Emplazamiento de Pruebas de Nevada|Atomprøvefeltet i Nevada
+Thule|Thulé|Thule|Thule
+Vientiane|Vientiane|Vientián|Vientiane
+Phnom Penh|Phnom Penh|Nom Pen|Phnom Penh
+Lhasa|Lhassa|Lhasa|Lhasa
+Yakutsk|Iakoutsk|Yakutsk|Jakutsk
+Novosibirsk|Novossibirsk|Novosibirsk|Novosibirsk
+Tbilisi|Tbilissi|Tiflis|Tbilisi
+Baku|Bakou|Bakú|Baku
+Tashkent|Tachkent|Taskent|Tasjkent
+Kiev|Kiev|Kiev|Kyiv
+Gdańsk|Gdańsk|Gdansk|Gdańsk
+Algiers|Alger|Argel|Algier
+Aden|Aden|Adén|Aden
+Taipei|Taipei|Taipéi|Taipei
+Manila|Manille|Manila|Manila
+Mogadishu|Mogadiscio|Mogadiscio|Mogadishu
+Guatemala City|Guatemala (ville)|Ciudad de Guatemala|Guatemala City
+Glienicke Bridge|Pont de Glienicke|Puente de Glienicke|Glienicke Brücke

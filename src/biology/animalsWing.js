@@ -1,6 +1,6 @@
 import {modelSound} from '../modelSound.js'
 import {createElement,ArrowLeft,ArrowRight,Bird,ExternalLink,FastForward,Fish,Footprints,MapPin,PersonStanding,Rabbit,Sparkles} from 'lucide'
-import {exhibit,hall} from '../museum.js'
+import {exhibit,hall,keyFacts} from '../museum.js'
 import {links,openLink} from '../links.js'
 import {animals,halls} from './animals.js'
 import stills from './stills.json'
@@ -38,11 +38,12 @@ export function animalPage(id,{visit,home,rests}){
   before?.setAttribute('aria-label',of(mates[at-1].name));after?.setAttribute('aria-label',of(mates[at+1].name))
   if(before)before.title=of(mates[at-1].name)
   if(after)after.title=of(mates[at+1].name)
+  // What it was ends with its years, such as Horse of Alexander the Great, died 326 BCE.
+  const [,who,when]=/^(.*), ([^,]*\d[^,]*)$/.exec(of(own.what))||[,of(own.what)]
   const el=make('article','bioAnimal',
     make('div','bioShow',host,keys),
     make('div','bioTold',make('div','bioWays',button('bioHome',home,make('i','',String(halls.indexOf(room)+1)),of(room.title)),make('span','spacer'),before,after),
-      make('h2','',of(own.name)),make('p','bioWhat',of(own.what)),make('p','',of(own.text)),
-      make('dl','',make('dt','',t('Size','Größe')),make('dd','',of(own.size))),
+      make('h2','',of(own.name)),who&&make('p','bioWhat',who),keyFacts([t('When','Wann'),when],[t('Size','Größe'),of(own.size)]),make('p','',of(own.text)),
       own.event&&button('bioLink',()=>openLink('#history?event='+encodeURIComponent(own.event)),createElement(MapPin),t('Show on the map','Auf der Karte zeigen')),
       make('p','bioSource',t('Source: ','Quelle: '),Object.assign(make('a','',own.source,createElement(ExternalLink)),{href:own.href,target:'_blank',rel:'noopener'}),make('br'),
         t('The model is built by hand after measurements and pictures. Coat, colour and build of this single animal are approximate.','Das Modell ist von Hand nach Maßen und Bildern gebaut. Fell, Farbe und Gestalt dieses einen Tieres sind Annäherungen.'))))

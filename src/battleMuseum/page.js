@@ -5,6 +5,7 @@ import {openLink} from '../links.js'
 import {growInto} from '../grow.js'
 import {language,t as shared} from '../i18n.js'
 import {button,make,of,t} from '../biology/parts.js'
+import {keyFacts,unfold} from '../museum.js'
 import {hallOf,memorials,moments,voyages} from './halls.js'
 import stills from './stills.json'
 
@@ -18,7 +19,7 @@ export function battlePage(id,{visit,home}){
   const step=(to,icon)=>to&&Object.assign(button('icon',()=>visit(to.id),createElement(icon)),{title:of(to.name),ariaLabel:of(to.name)})
   const link=(href,icon,...words)=>Object.assign(make('a','bfLink',createElement(icon),...words),{href})
   const told=make('div','bfTold',make('div','bfWays',button('bfHome',home,make('i','',String(room.number)),of(room.title)),make('span','spacer'),modelSound(own.sea?'naval':'battle',()=>pick&&pick.value!=='-1'?id+'-'+pick.value:id),step(room.battles[at-1],ArrowLeft),step(room.battles[at+1],ArrowRight)),
-    make('h2','',title),make('p','bfWhen',of(own.date),make('br'),of(own.place),make('br'),of(own.sides)),make('p','bfOutcome',of(own.outcome)),
+    make('h2','',title),keyFacts([t('When','Wann'),of(own.date)],[t('Where','Wo'),of(own.place)],[t('Who','Wer'),of(own.sides)]),make('p','bfOutcome',of(own.outcome)),
     make('div','bfLinks',link(`#${id}-3d`,Rotate3d,own.sea?t('The battle in 3D','Die Schlacht in 3D'):t('The battlefield in 3D','Das Schlachtfeld in 3D')),link('#'+id,MapIcon,t('Plan, phase by phase','Plan, Phase für Phase')),button('bfLink',onMap,createElement(Globe),t('On the world map','Auf der Weltkarte')),voyages[id]?link(voyages[id],Ship,t('The fleets on the map, day by day','Die Flotten auf der Karte, Tag für Tag')):'',memorials[id]?link('#castles?castle='+memorials[id][0],Landmark,of(memorials[id][1])):''),
     story)
   const el=make('article','bfBattle',make('div','bfShow',host,keys),told)
@@ -41,10 +42,10 @@ export function battlePage(id,{visit,home}){
     const section=(name,...parts)=>make('section','',make('h3','',name),...parts)
     const plan=Object.assign(make('a','bfPlan',Object.assign(new Image(),{src:`./battles/${id}-thumb.webp`,alt:say(d.plan.alt),loading:'lazy',decoding:'async'}),make('small','',say(d.plan.alt))),{href:'#'+id})
     story.replaceChildren(section(t('Course of the battle','Verlauf der Schlacht'),make('p','bfHint',t('Choose a moment, and the table shows it.','Wählen Sie einen Moment, und der Tisch zeigt ihn.')),course),
-      section(t('Both sides','Beide Seiten'),make('div','bfSides',...(d.totals||[]).map(([name,strength,losses],i)=>row(name,strength,losses,i))),make('p','bfHint',t('Commanders: ','Befehlshaber: ')+d.commands.map(say).join(', '))),
-      make('section','bfArms'),section(t('Plan','Plan'),plan),
-      make('p','bfSource',own.sea?t('The ships stand closer together than they did, or they would be too small to see.','Die Schiffe stehen enger beieinander als damals, sonst wären sie zu klein.'):t('Heights are measured and raised to be seen on a table. A few tin figures stand for each formation.','Die Höhen sind gemessen und für den Tisch überhöht. Für jeden Verband stehen einige Zinnfiguren.'),' ',
-        t('Positions follow the accounts below and are partly reconstructed.','Die Aufstellung folgt den Berichten unten und ist teilweise rekonstruiert.'),make('br'),...(d.links||[]).flatMap(([name,href],i)=>[i?' · ':'',Object.assign(make('a','',say(name),createElement(ExternalLink)),{href,target:'_blank',rel:'noopener'})])))
+      unfold(t('Both sides','Beide Seiten'),make('div','bfSides',...(d.totals||[]).map(([name,strength,losses],i)=>row(name,strength,losses,i))),make('p','bfHint',t('Commanders: ','Befehlshaber: ')+d.commands.map(say).join(', '))),
+      make('section','bfArms'),unfold(t('Plan','Plan'),plan),
+      unfold(t('Sources and method','Quellen und Methode'),make('p','bfSource',own.sea?t('The ships stand closer together than they did, or they would be too small to see.','Die Schiffe stehen enger beieinander als damals, sonst wären sie zu klein.'):t('Heights are measured and raised to be seen on a table. A few tin figures stand for each formation.','Die Höhen sind gemessen und für den Tisch überhöht. Für jeden Verband stehen einige Zinnfiguren.'),' ',
+        t('Positions follow the accounts below and are partly reconstructed.','Die Aufstellung folgt den Berichten unten und ist teilweise rekonstruiert.'),make('br'),...(d.links||[]).flatMap(([name,href],i)=>[i?' · ':'',Object.assign(make('a','',say(name),createElement(ExternalLink)),{href,target:'_blank',rel:'noopener'})]))))
     mark();arms(d,say).catch(console.error)
   }
   /** Ships by name, guns, tanks and soldiers with their own pages */
