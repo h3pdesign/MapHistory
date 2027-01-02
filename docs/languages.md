@@ -14,7 +14,7 @@ Each line of `src/languages/*.txt` holds `English|French|Spanish|Danish`. The En
 
 The plugin recognises `language`, `lang`, `german` and constants made from them. A comparison with `'en'` would give other languages the German text, so always ask for `'de'`.
 
-A visitor who has not chosen a language gets that of a French, Spanish or Danish browser. The apps still start in English or German. The browser loads only the texts of the language in use. Apple TV, workers and tests know English and German only. Stories and museums are still read aloud in English.
+A visitor who has not chosen a language gets that of a French, Spanish or Danish browser. The iPhone, iPad and Vision Pro app follows the language of the device in the same way; the Mac app starts in English or German. The browser loads only the texts of the language in use. Apple TV, workers and tests know English and German only. Stories and museums are still read aloud in English.
 
 Long texts that only one page shows go into `src/languages/pages/` under the name of its module or folder: `pages/science.txt` for `src/science.js`, `pages/lessons.txt` for `src/lessons/`. They are fetched when that page is opened. Dates such as “14 October 1066” need no line.
 

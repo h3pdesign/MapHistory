@@ -64,7 +64,7 @@ struct NearPicture: Decodable {
 
 struct NearMapScreen: View {
     let map: NearMap
-    let german: Bool
+    let language: String
     let open: (String) -> Void
     @Environment(\.dismiss) private var dismiss
     @State private var position: MapCameraPosition
@@ -76,9 +76,11 @@ struct NearMapScreen: View {
     /// Degrees of latitude that the map shows.
     @State private var span: Double
 
-    init(map: NearMap, german: Bool, open: @escaping (String) -> Void) {
+    private func tr(_ texts: [String]) -> String { MapSession.text(texts, in: language) }
+
+    init(map: NearMap, language: String, open: @escaping (String) -> Void) {
         self.map = map
-        self.german = german
+        self.language = language
         self.open = open
         let wide = map.kilometres * 2100
         _span = State(initialValue: wide / 111_000)
@@ -116,10 +118,10 @@ struct NearMapScreen: View {
             .navigationBarTitleDisplayMode(.inline)
             .toolbar {
                 ToolbarItem(placement: .cancellationAction) {
-                    Button(german ? "Schließen" : "Close", systemImage: "xmark") { dismiss() }
+                    Button(tr(["Close", "Schließen", "Fermer", "Cerrar", "Luk"]), systemImage: "xmark") { dismiss() }
                 }
                 ToolbarItem(placement: .primaryAction) {
-                    Toggle(german ? "Satellit" : "Satellite", systemImage: "globe.europe.africa.fill", isOn: $satellite)
+                    Toggle(tr(["Satellite", "Satellit", "Satellite", "Satélite", "Satellit"]), systemImage: "globe.europe.africa.fill", isOn: $satellite)
                 }
             }
         }
@@ -140,11 +142,11 @@ struct NearMapScreen: View {
         VStack(alignment: .leading, spacing: 10) {
             if group.count > 1, let at = group.firstIndex(of: place.id) {
                 HStack {
-                    Button(german ? "Voriger Ort" : "Previous place", systemImage: "chevron.left") { leaf(-1) }
+                    Button(tr(["Previous place", "Voriger Ort", "Lieu précédent", "Lugar anterior", "Forrige sted"]), systemImage: "chevron.left") { leaf(-1) }
                     Spacer()
-                    Text(german ? "\(at + 1) von \(group.count) Orten hier" : "\(at + 1) of \(group.count) places here").font(.footnote).monospacedDigit()
+                    Text(tr(["\(at + 1) of \(group.count) places here", "\(at + 1) von \(group.count) Orten hier", "\(at + 1) sur \(group.count) lieux ici", "\(at + 1) de \(group.count) lugares aquí", "\(at + 1) af \(group.count) steder her"])).font(.footnote).monospacedDigit()
                     Spacer()
-                    Button(german ? "Nächster Ort" : "Next place", systemImage: "chevron.right") { leaf(1) }
+                    Button(tr(["Next place", "Nächster Ort", "Lieu suivant", "Lugar siguiente", "Næste sted"]), systemImage: "chevron.right") { leaf(1) }
                 }
                 .labelStyle(.iconOnly)
                 .buttonStyle(.bordered)
@@ -183,9 +185,9 @@ struct NearMapScreen: View {
             }
             HStack(spacing: 10) {
                 if place.links.count == 1 {
-                    Button(german ? "Öffnen" : "Open") { show(place.links[0]) }.buttonStyle(.borderedProminent)
+                    Button(tr(["Open", "Öffnen", "Ouvrir", "Abrir", "Åbn"])) { show(place.links[0]) }.buttonStyle(.borderedProminent)
                 }
-                Button(german ? "Route" : "Directions", systemImage: "arrow.triangle.turn.up.right.diamond") {
+                Button(tr(["Directions", "Route", "Itinéraire", "Cómo llegar", "Rute"]), systemImage: "arrow.triangle.turn.up.right.diamond") {
                     let item = MKMapItem(placemark: MKPlacemark(coordinate: place.spot))
                     item.name = place.name
                     item.openInMaps(launchOptions: [MKLaunchOptionsDirectionsModeKey: MKLaunchOptionsDirectionsModeDefault])

@@ -318,6 +318,9 @@
 		9C994C7E5F608736DA34AB94 /* LineageTV.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LineageTV.swift; sourceTree = "<group>"; };
 		9F1C5BAF5CC8F32D3B382C9F /* CityView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CityView.swift; sourceTree = "<group>"; };
 		9F62A76D78EA487282A96A3A /* de */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = de; path = de.lproj/InfoPlist.strings; sourceTree = "<group>"; };
+		2CD11B0CD0599BFC1FDE1901 /* da */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = da; path = da.lproj/InfoPlist.strings; sourceTree = "<group>"; };
+		22A2D507030B6F5FE36A6614 /* es */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = es; path = es.lproj/InfoPlist.strings; sourceTree = "<group>"; };
+		84F6CD4552EA7099588A9BC0 /* fr */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = fr; path = fr.lproj/InfoPlist.strings; sourceTree = "<group>"; };
 		9FDAAA8AA292E65E8C7AFD26 /* PrivacyInfo.xcprivacy */ = {isa = PBXFileReference; path = PrivacyInfo.xcprivacy; sourceTree = "<group>"; };
 		A272BEC276DCA570433A3A23 /* MapHistory.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MapHistory.swift; sourceTree = "<group>"; };
 		A52CA0A579A4D03DFDF3059F /* GunSound.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GunSound.swift; sourceTree = "<group>"; };
@@ -842,8 +845,11 @@
 			hasScannedForEncodings = 0;
 			knownRegions = (
 				Base,
+				da,
 				de,
 				en,
+				es,
+				fr,
 			);
 			mainGroup = 01FDA070393249EAEB757799;
 			minimizedProjectReferenceProxies = 1;
@@ -1288,6 +1294,9 @@
 			isa = PBXVariantGroup;
 			children = (
 				9F62A76D78EA487282A96A3A /* de */,
+				2CD11B0CD0599BFC1FDE1901 /* da */,
+				22A2D507030B6F5FE36A6614 /* es */,
+				84F6CD4552EA7099588A9BC0 /* fr */,
 				0261F268398A74B5FAD8AFE2 /* en */,
 			);
 			name = InfoPlist.strings;

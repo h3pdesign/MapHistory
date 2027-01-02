@@ -62,7 +62,7 @@ final class ProStore {
             trial=products.first { $0.id==Self.trialID }
             support=products.first { $0.id==Self.supportID }
         }catch {
-            message=["The App Store isn’t reachable right now. Try again later.","Der App Store ist gerade nicht erreichbar. Versuche es später erneut."]
+            message=["The App Store isn’t reachable right now. Try again later.","Der App Store ist gerade nicht erreichbar. Versuche es später erneut.","L’App Store n’est pas accessible pour le moment. Réessayez plus tard.","La App Store no está disponible en este momento. Inténtalo más tarde.","App Store kan ikke nås lige nu. Prøv igen senere."]
         }
     }
 
@@ -74,12 +74,12 @@ final class ProStore {
         do {
             switch try await action(product) {
             case .success(let result): await handle(result)
-            case .pending: message=["Your purchase is waiting for approval.","Dein Kauf wartet auf Genehmigung."]
+            case .pending: message=["Your purchase is waiting for approval.","Dein Kauf wartet auf Genehmigung.","Votre achat est en attente d’approbation.","Tu compra está pendiente de aprobación.","Dit køb afventer godkendelse."]
             case .userCancelled: break
             @unknown default: break
             }
         }catch {
-            message=["The purchase couldn’t be completed. ","Der Kauf konnte nicht abgeschlossen werden. "].map { $0+error.localizedDescription }
+            message=["The purchase couldn’t be completed. ","Der Kauf konnte nicht abgeschlossen werden. ","L’achat n’a pas pu être effectué. ","No se pudo completar la compra. ","Købet kunne ikke gennemføres. "].map { $0+error.localizedDescription }
         }
     }
 
@@ -88,11 +88,11 @@ final class ProStore {
         do {
             try await AppStore.sync()
             await refresh()
-            message=isUnlocked ? ["Orbiseum Pro has been restored.","Orbiseum Pro wurde wiederhergestellt."]:
-                ["No earlier Pro purchase was found for this Apple Account.","Für diesen Apple Account wurde kein früherer Pro-Kauf gefunden."]
+            message=isUnlocked ? ["Orbiseum Pro has been restored.","Orbiseum Pro wurde wiederhergestellt.","Orbiseum Pro a été restauré.","Orbiseum Pro se ha restaurado.","Orbiseum Pro er gendannet."]:
+                ["No earlier Pro purchase was found for this Apple Account.","Für diesen Apple Account wurde kein früherer Pro-Kauf gefunden.","Aucun achat de Pro n’a été trouvé pour ce compte Apple.","No se encontró ninguna compra anterior de Pro para esta cuenta de Apple.","Der blev ikke fundet et tidligere køb af Pro til denne Apple-konto."]
         }catch StoreKitError.userCancelled {
         }catch {
-            message=["Purchases couldn’t be restored. ","Käufe konnten nicht wiederhergestellt werden. "].map { $0+error.localizedDescription }
+            message=["Purchases couldn’t be restored. ","Käufe konnten nicht wiederhergestellt werden. ","Les achats n’ont pas pu être restaurés. ","No se pudieron restaurar las compras. ","Købene kunne ikke gendannes. "].map { $0+error.localizedDescription }
         }
     }
 
@@ -131,11 +131,11 @@ final class ProStore {
 
     private func handle(_ result:VerificationResult<StoreKit.Transaction>) async {
         guard case .verified(let transaction)=result else {
-            message=["A purchase couldn’t be verified and was ignored.","Ein Kauf konnte nicht bestätigt werden und wurde ignoriert."]
+            message=["A purchase couldn’t be verified and was ignored.","Ein Kauf konnte nicht bestätigt werden und wurde ignoriert.","Un achat n’a pas pu être vérifié et a été ignoré.","No se pudo verificar una compra y se ha ignorado.","Et køb kunne ikke bekræftes og blev ignoreret."]
             return
         }
         if transaction.productID==Self.supportID {
-            message=["Thank you for supporting Orbiseum!","Danke für die Unterstützung von Orbiseum!"]
+            message=["Thank you for supporting Orbiseum!","Danke für die Unterstützung von Orbiseum!","Merci de soutenir Orbiseum !","¡Gracias por apoyar Orbiseum!","Tak for din støtte til Orbiseum!"]
         }else {
             // Entitlements also cover refunds and changes in Family Sharing.
             await refresh()
@@ -143,10 +143,10 @@ final class ProStore {
                 // A new purchase can appear in currentEntitlements only a moment later.
                 if transaction.productID==Self.proID {
                     isUnlocked=true
-                    message=["Thank you! Orbiseum Pro is unlocked.","Danke! Orbiseum Pro ist freigeschaltet."]
+                    message=["Thank you! Orbiseum Pro is unlocked.","Danke! Orbiseum Pro ist freigeschaltet.","Merci ! Orbiseum Pro est débloqué.","¡Gracias! Orbiseum Pro está desbloqueado.","Tak! Orbiseum Pro er låst op."]
                 }else if transaction.productID==Self.trialID {
                     updateTrial(Self.end(of:transaction))
-                    if isTrialActive {message=["Your free trial has started.","Dein kostenloser Test hat begonnen."]}
+                    if isTrialActive {message=["Your free trial has started.","Dein kostenloser Test hat begonnen.","Votre essai gratuit a commencé.","Tu prueba gratuita ha comenzado.","Din gratis prøveperiode er begyndt."]}
                 }
             }
         }
@@ -154,7 +154,8 @@ final class ProStore {
     }
 }
 
-/// What the purchase screens of the apps say, in English and German.
+/// What the purchase screens of the apps say, in English, German, French, Spanish and Danish.
+/// Mac and Apple TV use the first two.
 @MainActor
 enum ProText {
     struct Feature:Identifiable {
@@ -163,43 +164,46 @@ enum ProText {
         var id:String {icon}
     }
     #if os(iOS) || os(visionOS)
-    private static let tools=["Import and export","Import und Export"]
+    private static let tools=["Import and export","Import und Export","Importation et exportation","Importar y exportar","Import og eksport"]
     #else
-    private static let tools=["Import and export on the Mac","Import und Export auf dem Mac"]
+    private static let tools=["Import and export on the Mac","Import und Export auf dem Mac","Importation et exportation sur le Mac","Importar y exportar en el Mac","Import og eksport på Mac"]
     #endif
-    private static let family=["One purchase for iPhone, iPad, Vision Pro, Mac and Apple TV, for the whole family","Ein Kauf für iPhone, iPad, Vision Pro, Mac und Apple TV, für die ganze Familie"]
-    static let lead=["Battles and cities in 3D. One purchase for all your devices. No subscription.","Schlachten und Städte in 3D. Ein Kauf für alle Geräte. Kein Abo."]
+    private static let family=["One purchase for iPhone, iPad, Vision Pro, Mac and Apple TV, for the whole family","Ein Kauf für iPhone, iPad, Vision Pro, Mac und Apple TV, für die ganze Familie","Un seul achat pour iPhone, iPad, Vision Pro, Mac et Apple TV, pour toute la famille","Una sola compra para iPhone, iPad, Vision Pro, Mac y Apple TV, para toda la familia","Ét køb til iPhone, iPad, Vision Pro, Mac og Apple TV, til hele familien"]
+    static let lead=["Battles and cities in 3D. One purchase for all your devices. No subscription.","Schlachten und Städte in 3D. Ein Kauf für alle Geräte. Kein Abo.","Batailles et villes en 3D. Un seul achat pour tous vos appareils. Sans abonnement.","Batallas y ciudades en 3D. Una sola compra para todos tus dispositivos. Sin suscripción.","Slag og byer i 3D. Ét køb til alle dine enheder. Intet abonnement."]
     static let features=[
-        Feature(icon:"flag.2.crossed",name:["Battles in 3D","Schlachten in 3D"],detail:["From Trafalgar to Sedan, on real terrain and at sea","Von Trafalgar bis Sedan, auf echtem Gelände und auf See"]),
-        Feature(icon:"building.columns",name:["Cities in 3D","Städte in 3D"],detail:["Walk around ancient Rome and Athens","Das antike Rom und Athen aus der Nähe"]),
-        Feature(icon:"play.circle",name:["Development of cities","Entwicklung der Städte"],detail:["See cities grow through the centuries","Städte durch die Jahrhunderte wachsen sehen"]),
-        Feature(icon:"square.and.arrow.up.on.square",name:tools,detail:["Your own maps, terrain and models, and files for GIS","Eigene Karten, Gelände und Modelle sowie Dateien für GIS"]),
-        Feature(icon:"person.2",name:["Family Sharing","Familienfreigabe"],detail:family)
+        Feature(icon:"flag.2.crossed",name:["Battles in 3D","Schlachten in 3D","Batailles en 3D","Batallas en 3D","Slag i 3D"],detail:["From Trafalgar to Sedan, on real terrain and at sea","Von Trafalgar bis Sedan, auf echtem Gelände und auf See","De Trafalgar à Sedan, sur le terrain réel et en mer","De Trafalgar a Sedán, en terreno real y en el mar","Fra Trafalgar til Sedan, i ægte terræn og til søs"]),
+        Feature(icon:"building.columns",name:["Cities in 3D","Städte in 3D","Villes en 3D","Ciudades en 3D","Byer i 3D"],detail:["Walk around ancient Rome and Athens","Das antike Rom und Athen aus der Nähe","Promenez-vous dans la Rome et l’Athènes antiques","Recorre la Roma y la Atenas antiguas","Gå rundt i oldtidens Rom og Athen"]),
+        Feature(icon:"play.circle",name:["Development of cities","Entwicklung der Städte","Développement des villes","Desarrollo de las ciudades","Byernes udvikling"],detail:["See cities grow through the centuries","Städte durch die Jahrhunderte wachsen sehen","Voyez les villes grandir au fil des siècles","Mira cómo crecen las ciudades a lo largo de los siglos","Se byer vokse gennem århundrederne"]),
+        Feature(icon:"square.and.arrow.up.on.square",name:tools,detail:["Your own maps, terrain and models, and files for GIS","Eigene Karten, Gelände und Modelle sowie Dateien für GIS","Vos propres cartes, terrains et modèles, et des fichiers pour SIG","Tus propios mapas, terrenos y modelos, y archivos para SIG","Dine egne kort, terræner og modeller samt filer til GIS"]),
+        Feature(icon:"person.2",name:["Family Sharing","Familienfreigabe","Partage familial","Compartir en familia","Familiedeling"],detail:family)
     ]
     static let free=["The whole history archive, all maps, journeys, regional maps, research and all battles on the 2D map stay free.",
-                     "Das ganze Geschichtsarchiv, alle Karten, Reisen, regionalen Karten, die Forschung und alle Schlachten auf der 2D-Karte bleiben kostenlos."]
-    static let trial=["Try free for \(ProStore.trialDays) days","\(ProStore.trialDays) Tage kostenlos testen"]
-    static let restore=["Restore purchases","Käufe wiederherstellen"]
-    static let tip=["A one-time tip supports the work on Orbiseum. It doesn’t unlock anything.","Ein einmaliges Trinkgeld unterstützt die Arbeit an Orbiseum. Es schaltet nichts frei."]
+                     "Das ganze Geschichtsarchiv, alle Karten, Reisen, regionalen Karten, die Forschung und alle Schlachten auf der 2D-Karte bleiben kostenlos.","Toutes les archives d’histoire, toutes les cartes, les voyages, les cartes régionales, la recherche et toutes les batailles sur la carte 2D restent gratuits.","Todo el archivo histórico, todos los mapas, los viajes, los mapas regionales, la investigación y todas las batallas en el mapa 2D siguen siendo gratis.","Hele det historiske arkiv, alle kort, rejser, regionale kort, forskningen og alle slag på 2D-kortet er fortsat gratis."]
+    static let trial=["Try free for \(ProStore.trialDays) days","\(ProStore.trialDays) Tage kostenlos testen","Essayer gratuitement pendant \(ProStore.trialDays) jours","Probar gratis durante \(ProStore.trialDays) días","Prøv gratis i \(ProStore.trialDays) dage"]
+    static let restore=["Restore purchases","Käufe wiederherstellen","Restaurer les achats","Restaurar compras","Gendan køb"]
+    static let tip=["A one-time tip supports the work on Orbiseum. It doesn’t unlock anything.","Ein einmaliges Trinkgeld unterstützt die Arbeit an Orbiseum. Es schaltet nichts frei.","Un pourboire unique soutient le travail sur Orbiseum. Il ne débloque rien.","Una propina única apoya el trabajo en Orbiseum. No desbloquea nada.","Drikkepenge som engangsbeløb støtter arbejdet med Orbiseum. De låser ikke noget op."]
     /// Said before the trial starts: how long it is and what follows.
     static var trialTerms:[String] {
         let price=ProStore.shared.pro?.displayPrice
         return ["All of Pro for \(ProStore.trialDays) days. The trial ends by itself and costs nothing. Afterwards, Pro features need Orbiseum Pro\(price.map { " for \($0)" } ?? ""), paid once.",
-                "Alles aus Pro für \(ProStore.trialDays) Tage. Der Test endet von selbst und kostet nichts. Danach brauchen die Pro-Funktionen Orbiseum Pro\(price.map { " für \($0)" } ?? ""), einmalig bezahlt."]
+                "Alles aus Pro für \(ProStore.trialDays) Tage. Der Test endet von selbst und kostet nichts. Danach brauchen die Pro-Funktionen Orbiseum Pro\(price.map { " für \($0)" } ?? ""), einmalig bezahlt.",
+                "Tout Pro pendant \(ProStore.trialDays) jours. L’essai se termine de lui-même et ne coûte rien. Ensuite, les fonctions Pro nécessitent Orbiseum Pro\(price.map { " pour \($0)" } ?? ""), payé une seule fois.",
+                "Todo Pro durante \(ProStore.trialDays) días. La prueba termina por sí sola y no cuesta nada. Después, las funciones Pro requieren Orbiseum Pro\(price.map { " por \($0)" } ?? ""), con un pago único.",
+                "Hele Pro i \(ProStore.trialDays) dage. Prøveperioden slutter af sig selv og koster ikke noget. Derefter kræver Pro-funktionerne Orbiseum Pro\(price.map { " til \($0)" } ?? ""), betalt én gang."]
     }
     static var unlock:[String] {
         let store=ProStore.shared
-        if let price=store.pro?.displayPrice {return ["Unlock forever for \(price)","Für immer freischalten für \(price)"]}
-        return store.isLoading ? ["Loading…","Wird geladen …"]:["Not available. Try again","Nicht verfügbar. Erneut versuchen"]
+        if let price=store.pro?.displayPrice {return ["Unlock forever for \(price)","Für immer freischalten für \(price)","Débloquer pour toujours pour \(price)","Desbloquear para siempre por \(price)","Lås op for altid for \(price)"]}
+        return store.isLoading ? ["Loading…","Wird geladen …","Chargement…","Cargando…","Indlæser …"]:["Not available. Try again","Nicht verfügbar. Erneut versuchen","Indisponible. Réessayer","No disponible. Inténtalo de nuevo","Ikke tilgængelig. Prøv igen"]
     }
-    static func support(_ price:String)->[String] {["Tip \(price)","Trinkgeld \(price)"]}
+    static func support(_ price:String)->[String] {["Tip \(price)","Trinkgeld \(price)","Pourboire de \(price)","Propina de \(price)","Drikkepenge \(price)"]}
     /// Whether Pro is unlocked or the trial runs, or nil if it was never tried.
     static var status:[String]? {
         let store=ProStore.shared
-        if store.isUnlocked {return ["Unlocked. Thank you!","Freigeschaltet. Danke!"]}
+        if store.isUnlocked {return ["Unlocked. Thank you!","Freigeschaltet. Danke!","Débloqué. Merci !","Desbloqueado. ¡Gracias!","Låst op. Tak!"]}
         guard let end=store.trialEnd else {return nil}
         func date(_ language:String)->String {end.formatted(Date.FormatStyle(date:.abbreviated,time:store.isTrialActive ? .shortened:.omitted,locale:Locale(identifier:language)))}
-        return store.isTrialActive ? ["Your free trial runs until \(date("en_GB")).","Dein kostenloser Test läuft bis \(date("de"))."]:
-            ["Your free trial ended on \(date("en_GB")).","Dein kostenloser Test endete am \(date("de"))."]
+        return store.isTrialActive ? ["Your free trial runs until \(date("en_GB")).","Dein kostenloser Test läuft bis \(date("de")).","Votre essai gratuit dure jusqu’au \(date("fr")).","Tu prueba gratuita dura hasta el \(date("es")).","Din gratis prøveperiode løber til \(date("da"))."]:
+            ["Your free trial ended on \(date("en_GB")).","Dein kostenloser Test endete am \(date("de")).","Votre essai gratuit s’est terminé le \(date("fr")).","Tu prueba gratuita terminó el \(date("es")).","Din gratis prøveperiode sluttede \(date("da"))."]
     }
 }
