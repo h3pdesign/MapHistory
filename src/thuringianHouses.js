@@ -1,5 +1,7 @@
 import {box,gable,hip,put,back,side,PLAIN,SHINGLES,WINDOWS} from './cityModel.js'
-import {PLASTER,lucarne,chimney} from './parisHouses.js'
+import {lucarne,chimney} from './parisHouses.js'
+import {FRONT,NORDIC} from './flensburgHouses.js'
+import {roofDetail,shopFront} from './streetLife.js'
 import {saxonHouse} from './saxonHouses.js'
 import {kasselHouse} from './kasselHouses.js'
 
@@ -62,7 +64,7 @@ export function thuringianHouse(m,house,ground,style,near=2,edges,mark){
     return
   }
   const cube=flat||kind===1&&first>1960,ink=mark||pick(cube?[white,...fresh]:first>1950?fresh:render,tint),bays=v=>Math.max(1,Math.round(v/(first>1950?3:2.7)))
-  const p=(a,b,q)=>put(f,a*l/2,b*w/2,q),wall=(a,b,c,d,long,plain)=>m.quad(p(a,b,low),p(c,d,low),p(c,d,top),p(a,b,top),ink,plain?PLAIN:first>1950||!near?WINDOWS:PLASTER,bays(long),storeys+(first>1950?0:10),(low-y)/storey+(first>1950?0:10),Math.floor(tint*50)*7)
+  const p=(a,b,q)=>put(f,a*l/2,b*w/2,q),wall=(a,b,c,d,long,plain)=>m.quad(p(a,b,low),p(c,d,low),p(c,d,top),p(a,b,top),ink,plain?PLAIN:first>1950||!near?WINDOWS:NORDIC,bays(long),storeys+(first>1950?0:10),(low-y)/storey+(first>1950?0:10),Math.floor(tint*50)*7+(plain||first>1950||!near?0:first>1865?FRONT.rich:FRONT.old))
   const row=kind===7&&l>4;wall(-1,1,1,1,l);wall(1,-1,-1,-1,l);wall(1,1,1,-1,w,row);wall(-1,-1,-1,1,w,row)
   if(cube){lid(mark||flatRoof);if(near)box(m,f,-l/2-.08,l/2+.08,-w/2-.08,w/2+.08,top-.25,top+.02,mark||white,null);return}
   const roof=mark||pick(first>1985?new_:tiles,luck*7%1),rise=Math.min(6.5,w*(first>1950?.42:.55)),sloping=!row&&luck<(first<1950?.45:.2)&&l<26

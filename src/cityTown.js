@@ -6,12 +6,16 @@ import {inside,random} from './cityModel.js'
 
 // A water area can enclose several islands. Match the even-odd rule used to
 // paint it, including rings that were exported as separate parts.
+// Long shores are asked about thousands of times, so their edges lie sorted in strips 20 metres deep.
+const strips=new WeakMap()
+function stripsOf(parts){
+  const edges=parts.flatMap(({ring,holes})=>[ring,...holes]).flatMap(r=>r.map((a,i)=>[a,r[i?i-1:r.length-1]])),rows=new Map()
+  for(const e of edges)for(let k=Math.floor(Math.min(e[0][1],e[1][1])/20),n=Math.floor(Math.max(e[0][1],e[1][1])/20);k<=n;k++)rows.has(k)?rows.get(k).push(e):rows.set(k,[e])
+  strips.set(parts,rows);return rows
+}
 export function inWater(parts,x,z){
   let wet=false
-  for(const {ring,holes} of parts){
-    if(inside(ring,x,z))wet=!wet
-    for(const hole of holes)if(inside(hole,x,z))wet=!wet
-  }
+  for(const [[ax,az],[bx,bz]] of (strips.get(parts)||stripsOf(parts)).get(Math.floor(z/20))||[])if(az>z!==bz>z&&x<(bx-ax)*(z-az)/(bz-az)+ax)wet=!wet
   return wet
 }
 

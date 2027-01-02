@@ -19,7 +19,7 @@ const depot=(turn,halls,fronts)=>({turn,halls,fronts}),out=['none',0]
 const inner=[[16.36265,48.21460],[16.36060,48.21450],[16.36190,48.21340],[16.36060,48.21030],[16.35850,48.20965],[16.36005,48.20905],[16.36070,48.20930],[16.36280,48.20640],[16.36720,48.20400],[16.36880,48.20360],[16.37330,48.20310],[16.37490,48.20320],[16.37840,48.20600],[16.37970,48.20710],[16.37960,48.21000],[16.37920,48.21130],[16.37500,48.21280],[16.36950,48.21560],[16.36880,48.21690]]
 const belt=[[16.3556,48.2188],[16.3556,48.2025],[16.3610,48.2003],[16.3690,48.1992],[16.3765,48.1995],[16.3830,48.2040],[16.3860,48.2085],[16.3862,48.2117],[16.3795,48.2119],[16.3738,48.2141],[16.3705,48.2176],[16.3640,48.2197]]
 export const vienna3d={
-  id:'vienna',name:['Vienna','Wien'],span:[1700,1938],usual:1913,shapes:viennaShapes,load:()=>readPark('vienna'),town:true,timed:true,fields:true,labels:'light',
+  id:'vienna',name:['Vienna','Wien'],boats:[5,24,46],hedges:true,span:[1700,1938],usual:1913,shapes:viennaShapes,load:()=>readPark('vienna'),town:true,timed:true,fields:true,labels:'light',
   ground:{file:'plans/vienna.dem',west:16.300,south:48.1745,east:16.4075,north:48.2285,nx:398,ny:300,far:{cells:72,reach:110}},
   river:156.5,water:'',waterName:['Danube Canal','Donaukanal'],waterAt:[16.3710,48.2183],beyond:'plans/vienna-river',heart:[16.3725,48.2085],country:'#a9ad6c',haze:'#d5dcd6',fog:[5500,30000],
   crossings:{},bridges:'brücke',gates:/^$/,squareGates:true,houses:()=>({kind:'northern'}),house:viennaHouse,clear:[],
@@ -126,7 +126,7 @@ export const vienna3d={
     <p><b>The great buildings</b> were drawn by hand. Their walls, eaves, ridges and domes follow the laser scan, windows, columns and figures follow photographs, simplified. Schönbrunn is the model of the castle museum. The Neue Burg, St Charles’s and the other great houses appear at once in the year when they were largely finished; building sites are not shown.</p>
     <p><b>Buildings that are gone:</b> the old Burgtheater, the Rotunda of the World’s Fair, the great railway stations and the Leopoldstadt Temple stand on estimated outlines. Heights of the stations are estimates.</p>
     <p><b>Walls and glacis:</b> the bastions follow the line of the city plan in broad strokes. Their height, the gates and the avenues on the glacis are estimated; the ditch and the outer works are missing. The River Wien follows today’s course, its width before 1899 is estimated.</p>
-    <p><b>Trees:</b> in the old parks they stand where they stand today. The Prater wood, the fields, the people and the colours are invented.</p>
+    <p><b>Trees:</b> in the old parks they stand where they stand today. The Prater wood, the fields, the people and the colours are invented. Carts, carriages, market stalls and awnings, gardens and hedges, and the boats on the river, are invented too; they only follow the customs of the time.</p>
     <p><b>Ground:</b> today’s surface without buildings, so later fillings can show.</p>`,
     `<h2>Was bekannt ist, was ergänzt ist</h2>
     <p><b>Häuser:</b> Die meisten Straßen Wiens verlaufen noch wie um 1900, und viele Häuser stehen noch. Sie haben ihren heutigen Umriss und die Höhe, die eine Laservermessung der Stadt ergab. Hohe moderne Blöcke wurden auf die Höhe der alten Bauordnung gekürzt, später entstandene Viertel weggelassen. Der Knopf „Welche Häuser sind belegt?“ färbt jedes Haus danach.</p>
@@ -134,7 +134,7 @@ export const vienna3d={
     <p><b>Die großen Bauten</b> sind von Hand gezeichnet. Mauern, Traufen, Firste und Kuppeln folgen der Laservermessung, Fenster, Säulen und Figuren folgen vereinfacht Fotografien. Schönbrunn ist das Modell des Burgenmuseums. Neue Burg, Karlskirche und die anderen großen Häuser erscheinen auf einmal in dem Jahr, in dem sie weitgehend fertig waren; Baustellen sind nicht gezeigt.</p>
     <p><b>Verschwundene Bauten:</b> Das alte Burgtheater, die Rotunde der Weltausstellung, die großen Bahnhöfe und der Leopoldstädter Tempel stehen auf geschätzten Umrissen. Die Höhen der Bahnhöfe sind Schätzungen.</p>
     <p><b>Basteien und Glacis:</b> Die Basteien folgen in groben Zügen der Linie des Stadtplans. Ihre Höhe, die Tore und die Alleen auf dem Glacis sind geschätzt; Graben und Außenwerke fehlen. Der Wienfluss folgt dem heutigen Lauf, seine Breite vor 1899 ist geschätzt.</p>
-    <p><b>Bäume:</b> In den alten Parks stehen sie, wo sie heute stehen. Der Wald des Praters, Felder, Menschen und Farben sind erfunden.</p>
+    <p><b>Bäume:</b> In den alten Parks stehen sie, wo sie heute stehen. Der Wald des Praters, Felder, Menschen und Farben sind erfunden. Auch Fuhrwerke, Kutschen, Marktstände und Markisen, Gärten und Hecken sowie die Boote auf dem Fluss sind erfunden; sie folgen nur dem Brauch der Zeit.</p>
     <p><b>Gelände:</b> die heutige Oberfläche ohne Gebäude, spätere Aufschüttungen können also sichtbar sein.</p>`],
   sources:[['BEV: laser scan of Austria, 1 m, CC BY 4.0, changed','https://data.bev.gv.at/'],['Overture Maps','https://docs.overturemaps.org/attribution/'],known.dom,known.opera,known.wheel]
 }
