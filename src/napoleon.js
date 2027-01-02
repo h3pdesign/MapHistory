@@ -4,6 +4,7 @@ import {t,language,onLanguage,languageButton} from './i18n.js'
 import {musicButton} from './musicSwitch.js'
 import {battles,loadBattle,wars,yearText} from './battles/index.js'
 import {createBattle} from './waterloo.js'
+import {growInto} from './grow.js'
 import {tonePicker} from './battles/tones.js'
 import {sectionOf} from './links.js'
 import {locate} from './files.js'
@@ -60,13 +61,17 @@ export function createNapoleon(notice,adopt){
       const {view}=current
       if(!view.open)view.showModal()
       setHash('#'+id)
+      const grown=growInto(view.querySelector('.field:not([hidden])'))
       if(phase>=0){
         const ready=view.restore({time:phase,relief})
         if(!play)return
         await ready
         if(turn===request&&view.open)view.play()
       }
-      else if(relief&&view.querySelector('.reliefField').hidden)view.querySelector('#battleMode').click()
+      else if(relief){
+        await grown
+        if(turn===request&&view.open&&view.querySelector('.reliefField').hidden)view.querySelector('#battleMode').click()
+      }
     }catch(error){
       console.error(error)
       if(current)current.view.querySelector('#battleChoice').value=current.id

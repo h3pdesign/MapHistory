@@ -31,7 +31,8 @@
 .walkCity #city3d>:not(.cityScene),.walkCity .cityScene>:not(canvas),.walkCity .cityNames{display:none!important}
 .walkCity~canvas{position:absolute;inset:0}
 .walkShade{background:#000;opacity:0;pointer-events:none}
-.walkWait{position:absolute;inset:0;display:grid;place-items:center;margin:0;padding:30px;text-align:center;font-size:16px;background:#0b0f12}
+.walkWait{position:absolute;inset:0;display:grid;place-items:center;margin:0;padding:30px;text-align:center;font-size:16px;background:linear-gradient(#0b0f12a6,#0b0f12a6),var(--picture,none) center/cover #0b0f12;transition:opacity .5s,display .5s allow-discrete}
+.walkWait[hidden]{opacity:0;pointer-events:none}
 /* On dark panes, so that the words can be read before the sea as well as in a dark room. */
 .walkWords,.walkHint{background:#0b1216e0;border:1px solid #ffffff26;border-radius:14px}
 #walks .walkWords{position:absolute;left:50%;bottom:calc(var(--dock) + 8px);transform:translateX(-50%);width:min(660px,calc(100% - 32px));padding:14px 18px 12px}

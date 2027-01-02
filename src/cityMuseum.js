@@ -3,6 +3,7 @@ import {language,onLanguage,languageButton} from './i18n.js'
 import {musicButton} from './musicSwitch.js'
 import {leaving} from './trail.js'
 import {closeButton} from './closeDetail.js'
+import {growInto} from './grow.js'
 import {openLink} from './links.js'
 import {still} from './flow.js'
 import {exhibit,hall,hallPlan,museumNav} from './museum.js'
@@ -45,6 +46,7 @@ export function createCityMuseum(leave){
     plan.el.hidden=!!city
     draw();wall.scrollTop=0
     if(!city)return tell()
+    growInto(stand,'contain')
     try{
       const whole=await (await import('./cityView.js')).cityFile(city.id)
       if(mine!==asked)return
