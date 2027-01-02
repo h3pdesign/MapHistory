@@ -1,0 +1,14 @@
+Indian Territory|Territoire indien|Territorio Indio|Indianerterritoriet
+New Mexico Territory|Territoire du Nouveau-Mexique|Territorio de Nuevo México|New Mexico-territoriet
+Arizona Territory|Territoire de l’Arizona|Territorio de Arizona|Arizona-territoriet
+Utah Territory|Territoire de l’Utah|Territorio de Utah|Utah-territoriet
+Washington Territory|Territoire de Washington|Territorio de Washington|Washington-territoriet
+Nebraska Territory|Territoire du Nebraska|Territorio de Nebraska|Nebraska-territoriet
+Colorado Territory|Territoire du Colorado|Territorio de Colorado|Colorado-territoriet
+Dakota Territory|Territoire du Dakota|Territorio de Dakota|Dakota-territoriet
+Idaho Territory|Territoire de l’Idaho|Territorio de Idaho|Idaho-territoriet
+Montana Territory|Territoire du Montana|Territorio de Montana|Montana-territoriet
+California|Californie|California|Californien
+New Orleans|La Nouvelle-Orléans|Nueva Orleans|New Orleans
+St. Louis|Saint-Louis|San Luis|St. Louis
+Corinth|Corinthe|Corinto|Korinth

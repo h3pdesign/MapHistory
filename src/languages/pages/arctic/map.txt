@@ -1,0 +1,39 @@
+Kara Sea|Mer de Kara|Mar de Kara|Karahavet
+Laptev Sea|Mer des Laptev|Mar de Láptev|Laptevhavet
+East Siberian Sea|Mer de Sibérie orientale|Mar de Siberia Oriental|Østsibiriske Hav
+Chukchi Sea|Mer des Tchouktches|Mar de Chukchi|Tjuktjerhavet
+Beaufort Sea|Mer de Beaufort|Mar de Beaufort|Beauforthavet
+Vilkitsky Strait|Détroit de Vilkitski|Estrecho de Vilkitski|Vilkitskijstrædet
+Norwegian Sea|Mer de Norvège|Mar de Noruega|Norskehavet
+Franz Josef Land|Terre François-Joseph|Tierra de Francisco José|Franz Josefs Land
+New Siberian Islands|Archipel de Nouvelle-Sibérie|Islas de Nueva Siberia|De Nysibiriske Øer
+Victoria Island|Île Victoria|Isla Victoria|Victoria Island
+Banks Island|Île Banks|Isla de Banks|Banks Island
+Melville Island|Île Melville|Isla Melville|Melville Island
+Axel Heiberg Island|Île Axel Heiberg|Isla Axel Heiberg|Axel Heiberg Island
+Taymyr|Taïmyr|Taimir|Tajmyr
+Chukchi|Tchouktches|Chukchi|Tjuktjer
+Siberian Yupik|Yupiks de Sibérie|Yupik siberianos|Sibiriske yupik
+Yukaghir|Youkaguirs|Yucaguiros|Jukagirer
+Evenki|Évenks|Evenkis|Evenker
+Nganasan|Nganassanes|Nganasán|Nganasaner
+Nenets|Nénètses|Nenezos|Nenetser
+Greenland|Groenland|Groenlandia|Grønland
+Iceland|Islande|Islandia|Island
+Baffin Island|Île de Baffin|Isla de Baffin|Baffinøen
+Ellesmere Island|Île d’Ellesmere|Isla de Ellesmere|Ellesmere Island
+Arctic Ocean|Océan Arctique|Océano Ártico|Det Arktiske Ocean
+Barents Sea|Mer de Barents|Mar de Barents|Barentshavet
+Baffin Bay|Baie de Baffin|Bahía de Baffin|Baffinbugten
+Greenland Sea|Mer du Groenland|Mar de Groenlandia|Grønlandshavet
+Fram Strait|Détroit de Fram|Estrecho de Fram|Framstrædet
+Lancaster Sound|Détroit de Lancaster|Estrecho de Lancaster|Lancaster Sund
+Bering Strait|Détroit de Béring|Estrecho de Bering|Beringstrædet
+Spitsbergen|Spitzberg|Spitsbergen|Spitsbergen
+Novaya Zemlya|Nouvelle-Zemble|Nueva Zembla|Novaja Zemlja
+Severnaya Zemlya|Severnaïa Zemlia|Sévernaya Zemliá|Severnaja Zemlja
+Wrangel Island|Île Wrangel|Isla de Wrangel|Wrangeløen
+King William Island|Île du Roi-Guillaume|Isla del Rey Guillermo|King William Island
+Bennett Island|Île Bennett|Isla Bennett|Bennettøen
+Bear Island|Île aux Ours|Isla del Oso|Bjørnøya
+Sámi|Sames|Sami|Samerne

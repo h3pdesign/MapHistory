@@ -1,0 +1,50 @@
+Benevento|Bénévent|Benevento|Benevento
+Zaragoza|Saragosse|Zaragoza|Zaragoza
+Corinth|Corinthe|Corinto|Korinth
+Sardis|Sardes|Sardes|Sardes
+Laodicea|Laodicée|Laodicea|Laodikeia
+Susa|Suse|Susa|Susa
+Mycenae|Mycènes|Micenas|Mykene
+Miletus|Milet|Mileto|Milet
+Apamea|Apamée|Apamea|Apameia
+Tivoli, Hadrian’s Villa|Tivoli, villa d’Hadrien|Tívoli, Villa Adriana|Tivoli, Hadrians Villa
+Baiae|Baïes|Bayas|Baiae
+Pozzuoli|Pouzzoles|Pozzuoli|Pozzuoli
+Capua|Capoue|Capua|Capua
+Spoleto|Spolète|Spoleto|Spoleto
+Rimini|Rimini|Rímini|Rimini
+Verona|Vérone|Verona|Verona
+Aosta|Aoste|Aosta|Aosta
+Segesta|Ségeste|Segesta|Segesta
+Taormina|Taormine|Taormina|Taormina
+Catania|Catane|Catania|Catania
+Eleusis|Éleusis|Eleusis|Eleusis
+Aegina, Aphaia|Égine, temple d’Aphaïa|Egina, templo de Afaya|Aigina, Aphaiatemplet
+Epidaurus|Épidaure|Epidauro|Epidauros
+Messene|Messène|Mesene|Messene
+Pylos, Palace of Nestor|Pylos, palais de Nestor|Pilos, palacio de Néstor|Pylos, Nestors palads
+Dodona|Dodone|Dodona|Dodona
+Pella|Pella|Pela|Pella
+Amphipolis|Amphipolis|Anfípolis|Amphipolis
+Philippi|Philippes|Filipos|Philippi
+Samothrace|Samothrace|Samotracia|Samothrake
+Delos|Délos|Delos|Delos
+Thera|Théra|Thera|Thera
+Kos, Asklepieion|Cos, Asclépiéion|Cos, Asclepeion|Kos, Asklepieion
+Samos, Heraion|Samos, Héraion|Samos, Hereo|Samos, Heraion
+Pergamon|Pergame|Pérgamo|Pergamon
+Pergamon, Asklepieion|Pergame, Asclépiéion|Pérgamo, Asclepeion|Pergamon, Asklepieion
+Smyrna, Agora|Smyrne, agora|Esmirna, ágora|Smyrna, Agora
+Priene|Priène|Priene|Priene
+Side@Side|Side|Side|Side
+Byblos|Byblos|Biblos|Byblos
+Petra|Pétra|Petra|Petra
+Masada|Massada|Masada|Masada
+Cyrene|Cyrène|Cirene|Kyrene
+Apollonia|Apollonie|Apolonia|Apollonia
+Hippo Regius|Hippone|Hipona|Hippo Regius
+Cádiz|Cadix|Cádiz|Cádiz
+Numantia|Numance|Numancia|Numantia
+Bath@Aquae Sulis|Bath|Bath|Bath
+Apollonia in Illyria|Apollonie d’Illyrie|Apolonia de Iliria|Apollonia i Illyrien
+Heraclea Lyncestis|Héraclée des Lyncestes|Heraclea Lincestis|Herakleia Lynkestis

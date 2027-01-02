@@ -1,0 +1,87 @@
+Cappadocia|Cappadoce|Capadocia|Kappadokien
+Babylonia|Babylonie|Babilonia|Babylonien
+Phrygia|Phrygie|Frigia|Frygien
+Maurya Empire|Empire maurya|Imperio maurya|Mauryariget
+Greek states|États grecs|Estados griegos|Græske stater
+Media|Médie|Media|Medien
+Parthia|Parthie|Partia|Parthien
+Sogdia|Sogdiane|Sogdiana|Sogdien
+Arachosia|Arachosie|Aracosia|Arachosien
+Gedrosia|Gédrosie|Gedrosia|Gedrosien
+Carmania|Carmanie|Carmania|Karmanien
+Macedon|Macédoine|Macedonia|Makedonien
+Odrysian Thrace|Thrace des Odryses|Tracia odrisia|Odrysernes Thrakien
+Bithynia|Bithynie|Bitinia|Bithynien
+Empire of Alexander|Empire d’Alexandre|Imperio de Alejandro|Alexanders rige
+Nanda Empire|Empire nanda|Imperio nanda|Nandariget
+Antigonus|Antigone|Antígono|Antigonos
+Cassander|Cassandre|Casandro|Kassander
+Lysimachus|Lysimaque|Lisímaco|Lysimachos
+Paphlagonia|Paphlagonie|Paflagonia|Paflagonien
+Colchis|Colchide|Cólquida|Kolchis
+Ptolemaic Kingdom|Royaume ptolémaïque|Reino ptolemaico|Det ptolemæiske rige
+Nabataeans|Nabatéens|Nabateos|Nabatæere
+Sakas|Saces|Sacas|Sakaer
+Indo-Greeks|Indo-Grecs|Indogriegos|Indo-grækere
+Hyrcania|Hyrcanie|Hircania|Hyrkanien
+Margiana|Margiane|Margiana|Margiana
+Demetrius|Démétrios|Demetrio|Demetrios
+Ionia|Ionie|Jonia|Ionien
+Chorasmia|Chorasmie|Corasmia|Chorasmien
+Aria|Arie|Aria|Aria
+Drangiana|Drangiane|Drangiana|Drangiana
+Sattagydia|Sattagydie|Sattagidia|Sattagydia
+Panjab|Pendjab|Panyab|Punjab
+Kush|Koush|Kush|Kush
+Libya|Libye|Libia|Libyen
+Thessalonica|Thessalonique|Tesalónica|Thessaloniki
+Armenia|Arménie|Armenia|Armenien
+Cilicia|Cilicie|Cilicia|Kilikien
+Rhodes|Rhodes|Rodas|Rhodos
+Judaea|Judée|Judea|Judæa
+Byzantium|Byzance|Bizancio|Byzans
+Bactria|Bactriane|Bactriana|Baktrien
+Ptolemy|Ptolémée|Ptolomeo|Ptolemaios
+Seleucus|Séleucos|Seleuco|Seleukos
+Galatia|Galatie|Galacia|Galatien
+Pontus|Pont|Ponto|Pontos
+Parthian Empire|Empire parthe|Imperio parto|Partherriget
+Coele Syria|Cœlé-Syrie|Celesiria|Koilesyrien
+Ecbatana|Ecbatane|Ecbatana|Ekbatana
+Ctesiphon|Ctésiphon|Ctesifonte|Ktesifon
+Halicarnassus|Halicarnasse|Halicarnaso|Halikarnassos
+Tarsus|Tarse|Tarso|Tarsos
+Hecatompylos|Hécatompylos|Hecatómpilos|Hekatompylos
+Pelusium|Péluse|Pelusio|Pelusium
+Corinth|Corinthe|Corinto|Korinth
+Sardis|Sardes|Sardes|Sardes
+Laodicea|Laodicée|Laodicea|Laodikeia
+Miletus|Milet|Mileto|Milet
+Nicomedia|Nicomédie|Nicomedia|Nikomedia
+Apamea|Apamée|Apamea|Apameia
+Royal Road|Voie royale|Camino Real|Kongevejen
+Susa|Suse|Susa|Susa
+Seleucia on the Tigris|Séleucie du Tigre|Seleucia del Tigris|Seleukia ved Tigris
+Pella|Pella|Pela|Pella
+Bactra|Bactres|Bactra|Bactra
+Pasargadae|Pasargades|Pasargada|Pasargadae
+Sidon|Sidon|Sidón|Sidon
+Gordion|Gordion|Gordio|Gordion
+Pergamon|Pergame|Pérgamo|Pergamon
+Cyrene|Cyrène|Cirene|Kyrene
+Thebes (Egypt)|Thèbes (Égypte)|Tebas (Egipto)|Theben (Egypten)
+Maracanda|Maracande|Maracanda|Maracanda
+Alexandria in Aria|Alexandrie d’Arie|Alejandría de Aria|Alexandria i Aria
+Ptolemais|Ptolémaïs|Ptolemaida|Ptolemais
+Side@Side|Side|Side|Side
+Trapezus|Trapézonte|Trapezunte|Trapezunt
+Amphipolis|Amphipolis|Anfípolis|Amphipolis
+Olympia|Olympie|Olimpia|Olympia
+Cnossus|Cnossos|Cnosos|Knossos
+Mytilene|Mytilène|Mitilene|Mytilene
+Seleucia Pieria|Séleucie de Piérie|Seleucia de Pieria|Seleukia Pieria
+Apamea on the Orontes|Apamée sur l’Oronte|Apamea del Orontes|Apameia ved Orontes
+Carrhae|Carrhes|Carras|Carrhae
+Nisibis|Nisibe|Nísibis|Nisibis
+Petra|Pétra|Petra|Petra
+Meroe|Méroé|Meroe|Meroe

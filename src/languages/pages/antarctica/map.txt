@@ -1,0 +1,32 @@
+Bellingshausen Sea|Mer de Bellingshausen|Mar de Bellingshausen|Bellingshausenhavet
+Amundsen Sea|Mer d’Amundsen|Mar de Amundsen|Amundsenhavet
+Cooperation Sea|Mer de la Coopération|Mar de la Cooperación|Cooperationhavet
+D’Urville Sea|Mer Dumont-d’Urville|Mar de Dumont d’Urville|D’Urville-havet
+Drake Passage|Passage de Drake|Paso Drake|Drakestrædet
+Dronning Maud Land|Terre de la Reine-Maud|Tierra de la Reina Maud|Dronning Maud Land
+Victoria Land|Terre Victoria|Tierra de Victoria|Victoria Land
+Marie Byrd Land|Terre Marie Byrd|Tierra de Marie Byrd|Marie Byrd Land
+Ellsworth Land|Terre d’Ellsworth|Tierra de Ellsworth|Ellsworth Land
+Wilhelm II Land|Terre de Guillaume II|Tierra de Guillermo II|Wilhelm 2.s Land
+Edward VII Peninsula|Péninsule Édouard VII|Península de Eduardo VII|Edward 7.s Halvø
+Transantarctic Mountains|Chaîne Transantarctique|Montes Transantárticos|De Transantarktiske Bjerge
+Vinson Massif 4,892 m|Massif Vinson 4 892 m|Macizo Vinson 4892 m|Vinson 4.892 m
+Ronne–Filchner Ice Shelf|Barrière de Ronne-Filchner|Barrera de hielo Ronne-Filchner|Ronne-Filchner-ishylden
+Larsen Ice Shelf|Barrière de Larsen|Barrera de hielo Larsen|Larsen-ishylden
+United Kingdom|Royaume-Uni|Reino Unido|Storbritannien
+New Zealand|Nouvelle-Zélande|Nueva Zelanda|New Zealand
+Weddell Sea|Mer de Weddell|Mar de Weddell|Weddellhavet
+Ross Sea|Mer de Ross|Mar de Ross|Rosshavet
+Antarctic Peninsula|Péninsule Antarctique|Península Antártica|Den Antarktiske Halvø
+Wilkes Land|Terre de Wilkes|Tierra de Wilkes|Wilkes Land
+Enderby Land|Terre d’Enderby|Tierra de Enderby|Enderby Land
+Adélie Land|Terre Adélie|Tierra Adelia|Adélieland
+Coats Land|Terre de Coats|Tierra de Coats|Coats Land
+South Georgia|Géorgie du Sud|Georgia del Sur|South Georgia
+South Sandwich Islands|Îles Sandwich du Sud|Islas Sandwich del Sur|De Sydlige Sandwichøer
+South Orkney Islands|Îles Orcades du Sud|Islas Orcadas del Sur|De Sydlige Orkneyøer
+South Shetland Islands|Îles Shetland du Sud|Islas Shetland del Sur|De Sydlige Shetlandsøer
+Peter I Island|Île Pierre-Ier|Isla Pedro I|Peter 1.s Ø
+Alexander Island|Île Alexandre|Isla Alejandro I|Alexanderøen
+Ross Ice Shelf|Barrière de Ross|Barrera de hielo de Ross|Ross-ishylden
+Amery Ice Shelf|Plateforme d’Amery|Plataforma Amery|Ameryishylden
