@@ -3734,7 +3734,7 @@ Pearl Fishery Coast|Côte de la Pêcherie (perles)|Costa de la Pesquería (perla
 San Diego Bay|Baie de San Diego|Bahía de San Diego|San Diegobugten
 Santa Barbara Channel|Chenal de Santa Barbara|Canal de Santa Bárbara|Santa Barbarakanalen
 California coast|Côte de Californie|Costa de California|Californiens kyst
-Channel Islands|Îles de la Manche de Californie|Islas del Canal de California|Channel Islands
+Channel Islands|Channel Islands (Californie)|Islas del Canal de California|Channel Islands
 Thames · Deptford|Tamise · Deptford|Támesis · Deptford|Themsen · Deptford
 Land in the east|Terre à l’est|Tierra al este|Land i øst
 Mouth of the Varzina|Embouchure de la Varzina|Desembocadura del Várzina|Varzinas munding

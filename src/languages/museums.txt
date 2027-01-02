@@ -943,6 +943,7 @@ Lived|Vie|Vivió|Levede
 Made by|Réalisé par|Hecho por|Skabt af
 Painted by|Peint par|Pintado por|Malet af
 Picture by|Image de|Imagen de|Billede af
+What|Quoi|Qué|Hvad
 What and where|Quoi et où|Qué y dónde|Hvad og hvor
 What is uncertain|Ce qui est incertain|Lo que es incierto|Hvad der er usikkert
 How large it is|Quelle est sa taille|Qué tamaño tiene|Hvor stort det er

@@ -142,3 +142,7 @@ Mesocco Castle|Château de Mesocco|Castillo de Mesocco|Borgen Mesocco
 Spiez Castle|Château de Spiez|Castillo de Spiez|Borgen Spiez
 Laupen Castle|Château de Laupen|Castillo de Laupen|Borgen Laupen
 Tourbillon Castle|Château de Tourbillon|Castillo de Tourbillon|Borgen Tourbillon
+Savoy|Savoie|Saboya|Savoyen
+Valais|Valais|Valais|Wallis
+Schaffhausen|Schaffhouse|Schaffhausen|Schaffhausen
+Thun|Thoune|Thun|Thun

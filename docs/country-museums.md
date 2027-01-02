@@ -35,7 +35,7 @@ A **hall** has `id`, `wall` (colour), `title`, `dates`, `text`, and if you like:
 - `extra`: a name; the function `extra` of the museum builds what stands there, such as the guide to inscriptions.
 - `quiet: true`: a sober hall. The tests let no soldiers, aircraft or battles stand there.
 
-An **exhibit** has `id`, `year`, `name`, `text`, and if you like `unsure` (what is uncertain), `event` (`YEAR English title` of an event on the map), `links`, `source`, `place` (where it is kept), `shot` (`[name, address]` of a picture that is not from Wikimedia Commons) and `stone` (its inscription, see below). Texts are pairs, English first.
+An **exhibit** has `id`, `year`, `name`, `text`, and if you like `unsure` (what is uncertain), `event` (`YEAR English title` of an event on the map), `links`, `source`, `what` (what it is, such as `Oil on canvas · Anton Graff`) with `today` (the museum that keeps it) or `where` (the place it stands at or shows), or both in one line as `place`, `shot` (`[name, address]` of a picture that is not from Wikimedia Commons) and `stone` (its inscription, see below). Texts are pairs, English first.
 
 **To add a picture**, write a line in `data/country-museum-ID.txt`, run `python3 scripts/country_museum.py ID FOLDER NAME`, add it to `works.js` and hang it in one hall. Only free pictures are taken; author and licence go into `pictures.json`. Only paintings, prints and documents hang in frames (`[work]`). Things, buildings and people are shown without the background of their photograph: `[cut]`, or `[bust]` for people cut off below the chest. The script puts the photograph into `FOLDER/cut`, you free it there and run the script again. If the background can't be removed, take another picture or a model of the site. A model stands below `[model]` as `NAME | id of the model`, its transparent picture lies in `FOLDER/cut` too, and the exhibit links to it (`#ships?ship=`). Photographs of a whole scene, with nothing to free, keep their frame.
 
@@ -100,6 +100,7 @@ The app has the same halls. `scripts/tv-countries.mjs` packs every museum of `sr
 
 - **General knowledge.** Exhibits without a source on their page, details beyond the source in others, and the texts of the halls outside their numbers were written from general knowledge and not compared line by line. The oldest halls and the 1950s to 1980s rest on it most.
 - **Not opened.** The pages of the Austrian Academy of Sciences, the University of Frankfurt and the Germanisches Nationalmuseum named at the Nebra disc and Behaim’s globe were found by search, but could not be read here.
+- **What and where.** What an exhibit of the German and Danish museums is and where it is kept follows the description of its picture on Wikimedia Commons and Wikidata, not each museum’s own catalogue. For photographs and scenes the place is the one they show.
 - **Later pictures.** Many scenes were painted long after the event. The label then gives both years, and the text says what is invented where that is known.
 - **Maps.** They show the borders of the map of [Germany](historical-maps.md) in that year with its simplifications. Before 843 there is none.
 - **Austria, Switzerland and Bohemia** belonged to the Empire for centuries. They appear only where German history needs them.

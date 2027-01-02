@@ -112,6 +112,7 @@
   .touchApp #start.tabbed[open]{padding-bottom:0!important}
   .touchApp #start>.page{padding-bottom:var(--tabs);scroll-padding-bottom:var(--tabs)}
   .touchApp #start>header{gap:6px;padding-inline:10px!important}
+  .touchApp .ways .words{padding-bottom:30px}
 }
 @media(max-width:510px),(min-width:901px) and (max-width:1240px){.touchApp #start>header .by{display:none}}
 @media(max-width:389px),(min-width:901px) and (max-width:1080px){.touchApp #start>header .brand{font-size:0;gap:0;padding:0}}
@@ -119,7 +120,6 @@
 @media(min-width:901px) and (max-width:1170px){.touchApp #start>header .musicChoice span{display:none}.touchApp #start>header{gap:5px}}
 @media(min-width:1440px){
   .appControls #start .wrap{width:min(1640px,100% - 8vw)}
-  .appControls #start .hero .wrap{padding-block:clamp(42px,5vh,84px)}
 }
 @media(prefers-reduced-motion:reduce){.appControls button{transition:none}}
 @media(prefers-reduced-transparency:reduce),(prefers-contrast:more),(forced-colors:active){
@@ -141,7 +141,7 @@
   position:absolute;inset:var(--statusHeight,0px) 0 auto;z-index:6;
   background:transparent;border:0;box-shadow:none
 }
-.touchApp #start .hero{padding-top:calc(var(--head) + var(--statusHeight,0px))}
+.touchApp #start :is(.scene,.roomHead) .wrap{padding-top:calc(var(--head) + var(--statusHeight,0px) + 8px)}
 .touchApp #start>.page{scroll-padding-top:calc(var(--head) + var(--statusHeight,0px))}
 .touchApp #start>header:before{
   content:'';position:absolute;pointer-events:none;inset:calc(-1 * var(--statusHeight,0px)) 0 100%;
@@ -181,7 +181,6 @@
   .touchApp .sections:not(#_#_){height:48px;max-width:390px;padding:2px 6px}
   .touchApp .sections:not(#_#_)>button{height:44px;min-height:44px}
   .touchApp .sections:not(#_#_)>button span{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
-  .touchApp #start .hero{min-height:calc(100dvh - var(--tabs))}
   .touchApp .historyPanel .yearLens{padding:5px 0}
   .touchApp #appSettings{max-height:94dvh;padding:12px 18px}
 }

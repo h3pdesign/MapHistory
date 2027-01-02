@@ -4,7 +4,7 @@ import {OrbitControls} from 'three/addons/controls/OrbitControls.js'
 import {makeTerrain} from './terrain.js'
 import {readDEM} from './geo.js'
 import {tone,onTone} from './battles/tones.js'
-import {dragMoves,trackpad} from './trackpad.js'
+import {dragMoves,trackpad,turnKeys} from './trackpad.js'
 import {fetch} from './files.js'
 import {battleGuns} from './battleGuns.js'
 import {seaLight} from './seaLight.js'
@@ -500,6 +500,7 @@ export async function battleTerrain(host,image,refresh,battle,entry,play){
   }
   trackpad(canvas,{zoom,rotate:deg=>controls.rotateLeft(-deg*Math.PI/180),
     swipe:(dx,dy)=>{controls.rotateLeft(dx*Math.PI/h);controls.rotateUp(dy*Math.PI/h)}})
+  turnKeys(canvas,{zoom,swipe(dx,dy){controls.rotateLeft(dx*Math.PI/h);controls.rotateUp(dy*Math.PI/h);request()}})
   canvas.ondblclick=()=>zoom(zoomed()>1.01?1/zoomed():2.5)
   /** whole: the landscape, otherwise the historical map on the relief. models: troops, guns and their fire */
   function set(gain,contours,whole=false,models=true){

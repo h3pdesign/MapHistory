@@ -1,5 +1,5 @@
 import {enlargeable} from './enlarge.js'
-import {createElement,ArrowLeft,ArrowUpRight,Box,Globe,Minus,Moon,Orbit,Pause,Play,Plus,Rocket,RotateCcw,Route,Tag,Search,Volume2,VolumeX} from 'lucide'
+import {createElement,ArrowLeft,ArrowUpRight,Box,Globe,Moon,Orbit,Pause,Play,Rocket,RotateCcw,Route,Tag,Search,Volume2,VolumeX} from 'lucide'
 import {sureMark} from './certainty.js'
 import {language,onLanguage,languageButton} from './i18n.js'
 import {musicButton} from './musicSwitch.js'
@@ -12,6 +12,8 @@ import {gunSound} from './gunSound.js'
 import {hearLaunch} from './moon/launchSound.js'
 import {rocketNames} from './modelsData.js'
 import {photoStage} from './photoStage.js'
+import {dockChoice,stageDock} from './stageDock.js'
+import {fullItem,wholeScreen} from './fullScreen.js'
 import './moon.css'
 
 const t=(en,de)=>language==='de'?de:en,of=pair=>t(...pair)
@@ -52,11 +54,11 @@ export function createMoon(leave){
   el.id='moon'
   el.innerHTML=`<header><button class="icon" data-back></button><h1></h1><div class="spacer"></div></header>
     <div class="moonList"><label class="moonSearch"><input type="search"></label><div class="moonSets" role="group"></div><nav></nav></div>
-    <section class="moonStage"><div class="moonView"></div><div class="moonModes" role="group"></div><div class="moonSwitches" role="group"></div><div class="moonZoom"></div><p class="moonNote"></p>
+    <section class="moonStage"><div class="moonView"></div><p class="moonNote"></p>
       <div class="moonPlayer" hidden></div></section>
     <article class="moonPage" tabindex="-1"></article>`
   document.body.append(el)
-  const q=s=>el.querySelector(s),header=q('header'),nav=q('.moonList nav'),chips=q('.moonSets'),search=q('[type=search]'),page=q('.moonPage'),stage=q('.moonView'),modes=q('.moonModes'),switches=q('.moonSwitches'),player=q('.moonPlayer'),note=q('.moonNote')
+  const q=s=>el.querySelector(s),header=q('header'),nav=q('.moonList nav'),chips=q('.moonSets'),search=q('[type=search]'),page=q('.moonPage'),stage=q('.moonView'),player=q('.moonPlayer'),note=q('.moonNote')
   musicButton(header)
   languageButton(header)
   q('[data-back]').append(icon(ArrowLeft))
@@ -125,12 +127,21 @@ export function createMoon(leave){
       make('p','moonSource',t('Source: ','Quelle: '),outward(m.src[0],m.src[1])),
       make('div','moonSteps',i>0&&step(-1),i>=0&&step(1)))
   }
+  const dock=stageDock(q('.moonStage'),{zoom:k=>scene?.zoom(k),home:()=>scene?.home()}),whole=wholeScreen(q('.moonStage'),()=>bar())
+  const views={moon:[Moon,['Moon','Mond']],earth:[Globe,['Earth','Erde']],journey:[Route,['Journeys','Reisen']],site:[Orbit,['Landing site','Landeplatz'],['Site','Platz']]}
+  let viewTray=null
+  function bar(){
+    if(!viewTray)return
+    viewTray.show(mode).querySelector('[value=site]').hidden=!current?.at
+    const layer=(id,icon,name,short)=>({id:id==='routes'?'route':id,icon,name:of(name),short:short&&of(short),on:kept[id],run(){kept[id]=!kept[id];scene?.setShow(kept);mark()}}),[sign,name,short]=views[mode]||[Moon]
+    dock.set(scene?[{id:'view',icon:sign,name:t('View','Ansicht'),value:name&&of(name),short:short&&of(short),tray:viewTray,once:true},
+      layer('craft',Box,['Spacecraft','Raumschiffe'],['Craft','Schiffe']),layer('routes',Route,['Routes','Bahnen']),layer('names',Tag,['Names','Namen']),fullItem(whole.on(),whole.toggle)]:[])
+  }
   function mark(){
     for(const b of nav.querySelectorAll('[data-mission]'))b.toggleAttribute('aria-current',b.dataset.mission===current?.id)
     const active=nav.querySelector('[aria-current]')
     if(active&&nav.scrollHeight>nav.clientHeight){const a=active.getBoundingClientRect(),n=nav.getBoundingClientRect();if(a.top<n.top||a.bottom>n.bottom)nav.scrollTop+=a.top-n.top-n.height/2}
-    for(const b of modes.children){b.setAttribute('aria-pressed',String(b.dataset.mode===mode));if(b.dataset.mode==='site')b.hidden=!current?.at}
-    for(const b of switches.children)b.setAttribute('aria-pressed',String(kept[b.dataset.show]))
+    bar()
     note.textContent={moon:t('Drag to turn, pinch or scroll to come closer. Tap a point to read about it.','Ziehen zum Drehen, zwei Finger oder Mausrad für nah und fern. Punkte antippen, um mehr zu lesen.'),earth:t('Triangles are launch sites, dots are landings on the Earth.','Dreiecke sind Startplätze, Punkte sind Landungen auf der Erde.'),journey:t('All flights to the Moon. The distance is shortened, courses are simplified.','Alle Flüge zum Mond. Der Abstand ist verkürzt, die Bahnen sind vereinfacht.'),site:t('Drag to turn, two fingers or the right mouse button to move, scroll to come closer.','Ziehen zum Drehen, zwei Finger oder rechte Maustaste zum Verschieben, Mausrad für nah und fern.'),flight:''}[mode]
     note.hidden=mode==='flight'
     player.hidden=mode!=='flight'
@@ -237,11 +248,7 @@ export function createMoon(leave){
     search.setAttribute('aria-label',t('Search the flights','Flüge durchsuchen'))
     chips.setAttribute('aria-label',t('Selection','Auswahl'))
     chips.replaceChildren(...Object.entries(sets).map(([id,[name]])=>{const b=button('',()=>{leaving();set=id;search.value='';list();if(!current&&mode!=='flight')go(id==='early'&&mode==='moon'?'earth':id==='moon'&&mode==='earth'?'moon':mode,null,false)},of(name));b.dataset.set=id;return b}))
-    modes.setAttribute('aria-label',t('What the picture shows','Was das Bild zeigt'))
-    modes.replaceChildren(...[['moon',Moon,['Moon','Mond']],['earth',Globe,['Earth','Erde']],['journey',Route,['Journeys','Reisen']],['site',Orbit,['Landing site','Landeplatz']]].map(([id,sign,name])=>{const b=button('',()=>go(id),icon(sign),make('span','',of(name)));b.dataset.mode=id;return b}))
-    switches.setAttribute('aria-label',t('Layers','Ebenen'))
-    switches.replaceChildren(...[['craft',Box,['3D spacecraft','Raumschiffe in 3D']],['routes',Route,['Routes','Bahnen']],['names',Tag,['Names','Namen']]].map(([id,sign,name])=>{const b=button('',()=>{kept[id]=!kept[id];scene?.setShow(kept);mark()},icon(sign),make('span','',of(name)));b.dataset.show=id;b.title=of(name);b.setAttribute('aria-label',of(name));return b}))
-    q('.moonZoom').replaceChildren(...[[Plus,1.5,['Closer','Näher heran']],[Minus,1/1.5,['Farther','Weiter weg']]].map(([sign,by,name])=>{const b=button('icon',()=>scene?.zoom(by),icon(sign));b.title=of(name);b.setAttribute('aria-label',of(name));return b}))
+    viewTray=dockChoice(t('What the picture shows','Was das Bild zeigt'),Object.entries(views).map(([id,[sign,name]])=>[id,of(name),sign]),id=>go(id))
     if(scene)scene.canvas.setAttribute('aria-label',t('Globes of the Moon and the Earth. Arrow keys turn them, plus and minus bring them closer.','Globen von Mond und Erde. Die Pfeiltasten drehen, Plus und Minus holen sie näher heran.'))
     if(current)story(current)
     else welcome()

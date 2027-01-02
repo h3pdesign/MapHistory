@@ -48,7 +48,6 @@ MUSEUM<PASSPORT|PASSEPORT<MUSEE|PASAPORTE<MUSEO|MUSEUMSPAS
 Each stamp bears the day on which you entered it here.|Chaque cachet porte le jour où vous l’avez inscrit ici.|Cada sello lleva el día en que lo anotaste aquí.|Hvert stempel bærer den dag, du førte det ind her.
 Your passport is still empty. Mark a castle you have visited, follow a guided story to its end or finish the challenge of the day, and the first stamp is yours.|Votre passeport est encore vide. Marquez un château que vous avez visité, suivez un récit guidé jusqu’au bout ou terminez le défi du jour, et le premier cachet est à vous.|Tu pasaporte está aún vacío. Marca un castillo que hayas visitado, sigue una historia guiada hasta el final o termina el reto del día, y el primer sello es tuyo.|Dit pas er stadig tomt. Markér en borg, du har besøgt, følg en guidet fortælling til ende, eller gennemfør dagens udfordring, så er det første stempel dit.
 Countries|Pays|Países|Lande
-Stories|Récits|Historias|Fortællinger
 Quiz days|Jours de quiz|Días de quiz|Quizdage
 In a row|De suite|Seguidos|I træk
 Badges|Badges|Insignias|Mærker
@@ -59,7 +58,6 @@ On the page of each castle stands “I have been here”. One tap puts its stamp
 To the castles|Vers les châteaux|A los castillos|Til borgene
 A story is stamped once you have reached its last step.|Un récit reçoit son cachet dès que vous avez atteint sa dernière étape.|Una historia se sella cuando has llegado a su último paso.|En fortælling stemples, når du har nået dens sidste trin.
 To the stories|Vers les récits|A las historias|Til fortællingerne
-Challenge of the day|Défi du jour|Reto del día|Dagens udfordring
 {}, {} of 7 right|{}, {} justes sur 7|{}, {} de 7 acertadas|{}, {} af 7 rigtige
 Seven questions wait each day. Finish them for a stamp with your result.|Sept questions attendent chaque jour. Terminez-les pour un cachet avec votre résultat.|Siete preguntas te esperan cada día. Termínalas y tendrás un sello con tu resultado.|Syv spørgsmål venter hver dag. Gennemfør dem, og få et stempel med dit resultat.
 To the challenge|Vers le défi|Al reto|Til udfordringen

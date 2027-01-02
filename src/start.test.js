@@ -33,6 +33,8 @@ import {exhibits} from './exhibits.js'
 import {benches} from './workshop/list.js'
 import {battles,wars} from './battles/index.js'
 import {startPeriods} from './startPeriods.js'
+import {sceneOf,scenes} from './startScene.js'
+import {tiles,ways} from './startRooms.js'
 
 test('the journeys of the start page exist with the same years',async()=>{
   const read=async name=>JSON.parse(await readFile(new URL('../public/expeditions/'+name+'.json',import.meta.url)))
@@ -208,4 +210,20 @@ test('every card below a large picture has that picture, a small one and a sente
   for(const lineage of startLineages)for(const [key] of lineage.people){await there([startLarge(lineage,key)],'scripts/lineages.py');told(lineage.file+'/'+key)}
   for(const [key] of startHistorians)told('historian/'+key)
   for(const [key] of startOrders)told('order/'+key)
+})
+test('each day opens with the next scene, which has its picture, its film and a link into the site',async()=>{
+  for(const {to,name,when,picture,film,eye} of scenes){
+    assert.ok(sectionOf(to),to)
+    for(const pair of [name,when])assert.ok(pair.length===2&&pair.every(Boolean),to)
+    assert.equal(eye.length,2)
+    for(const file of [picture,film])if(file)await stat(new URL('../public/'+file,import.meta.url))
+  }
+  const week=Array.from({length:scenes.length},(_,i)=>sceneOf(new Date(2027,2,26+i,i%2?0:23)))
+  assert.equal(new Set(week).size,scenes.length)
+})
+test('the ways in and the tiles behind them have both languages, a picture and a link into the site',async()=>{
+  const open=Object.values(tiles).flat()
+  for(const pair of [...ways.flatMap(w=>[w.name,w.note,w.text]),...open.map(g=>g.name),...open.flatMap(g=>g.tiles).flatMap(([name,note])=>[name,note])])assert.ok(pair.length===2&&pair.every(Boolean),pair[0])
+  for(const [,,to] of open.flatMap(g=>g.tiles))assert.ok(sectionOf(to),to)
+  for(const image of [...ways.map(w=>w.image),...open.flatMap(g=>g.tiles).map(([,,,image])=>image)])await stat(new URL('../public/'+image,import.meta.url))
 })

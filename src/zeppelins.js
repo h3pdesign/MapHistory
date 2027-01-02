@@ -1,5 +1,5 @@
 import {enlargeable} from './enlarge.js'
-import {createElement,ArrowLeft,ArrowUpRight,Focus,Cloud,Globe,Maximize,Minimize,Minus,Pause,Plane,Play,Plus,RotateCcw,Route,Search,Tag} from 'lucide'
+import {createElement,ArrowLeft,ArrowUpRight,Cloud,Globe,Pause,Plane,Play,RotateCcw,Route,Search,Tag,Video} from 'lucide'
 import {language,onLanguage,languageButton} from './i18n.js'
 import {sureMark} from './certainty.js'
 import {musicButton} from './musicSwitch.js'
@@ -7,9 +7,10 @@ import {openLink} from './links.js'
 import {leaving} from './trail.js'
 import {closeButton} from './closeDetail.js'
 import {fetch,locate} from './files.js'
-import {fillScreen} from './fullScreen.js'
+import {fillScreen,fullItem} from './fullScreen.js'
 import {holding} from './holding.js'
 import {photoChanged,photoStage} from './photoStage.js'
+import {dockChoice,stageDock} from './stageDock.js'
 import './zeppelins.css'
 
 const t=(en,de)=>language==='de'?de:en,of=pair=>t(...pair)
@@ -44,11 +45,11 @@ export function createZeppelins(leave){
   el.innerHTML=`<header><button class="icon" data-back></button><h1></h1><div class="spacer"></div></header>
     <div class="zepList"><div class="zepTabs" role="group"></div><label class="zepSearch"><input type="search"></label><nav></nav></div>
     <section class="zepStage"><div class="zepView"></div><div class="zepWall" hidden></div><div class="zepStand" hidden></div>
-      <div class="zepModes" role="group"></div><div class="zepSwitches" role="group"></div><div class="zepZoom"></div><p class="zepNote"></p>
+      <p class="zepNote"></p>
       <div class="zepTold" hidden></div><div class="zepPlayer" hidden></div></section>
     <article class="zepPage" tabindex="-1"></article>`
   document.body.append(el)
-  const q=s=>el.querySelector(s),header=q('header'),nav=q('.zepList nav'),tabs=q('.zepTabs'),search=q('[type=search]'),page=q('.zepPage'),stage=q('.zepView'),wall=q('.zepWall'),stand=q('.zepStand'),modes=q('.zepModes'),switches=q('.zepSwitches'),player=q('.zepPlayer'),note=q('.zepNote'),told=q('.zepTold')
+  const q=s=>el.querySelector(s),header=q('header'),nav=q('.zepList nav'),tabs=q('.zepTabs'),search=q('[type=search]'),page=q('.zepPage'),stage=q('.zepView'),wall=q('.zepWall'),stand=q('.zepStand'),player=q('.zepPlayer'),note=q('.zepNote'),told=q('.zepTold')
   musicButton(header)
   languageButton(header)
   q('[data-back]').append(icon(ArrowLeft))
@@ -61,20 +62,23 @@ export function createZeppelins(leave){
   const flying=()=>scene?.mode==='flight'
   // Full screen for the picture alone. A phone that has none for a page still gives it the whole window.
   const whole=()=>el.classList.contains('immersive')
-  function screenLabel(){
-    const b=switches.querySelector('.zepFull')
-    if(!b)return
-    b.replaceChildren(icon(whole()?Minimize:Maximize))
-    b.title=whole()?t('Exit full screen','Vollbild beenden'):t('Full screen','Vollbild')
-    b.setAttribute('aria-label',b.title)
+  const dock=stageDock(q('.zepStage'),{zoom:k=>scene?.zoom(k),home:()=>scene?.home()})
+  let viewTray=null
+  function bar(){
+    const sky=wall.hidden&&stand.hidden,going=flying()&&sky,seen=cameras.find(c=>c[0]===scene?.cameraName)
+    const layer=(id,icon,name)=>({id:id==='line'?'route':id,icon,name:of(name),on:kept[id],run(){kept[id]=!kept[id];scene?.setShow(kept);mark()}})
+    dock.hide(!sky||!scene)
+    viewTray?.show(scene?.cameraName)
+    dock.set(!scene||!viewTray||!sky?[]:[going&&{id:'view',icon:Video,name:t('View','Ansicht'),value:seen&&of(seen[1]),tray:viewTray},going&&layer('clouds',Cloud,['Clouds','Wolken']),going&&layer('line',Route,['Line','Linie']),layer('names',Tag,['Names','Namen']),
+      going&&fullItem(whole(),()=>fullscreen(!whole()))])
   }
   function fullscreen(on){
     if(on===whole())return
     el.classList.toggle('immersive',on)
-    screenLabel()
+    bar()
     fillScreen(q('.zepStage'),on,whole)
   }
-  document.addEventListener('fullscreenchange',()=>{if(!document.fullscreenElement&&whole()){el.classList.remove('immersive');screenLabel()}})
+  document.addEventListener('fullscreenchange',()=>{if(!document.fullscreenElement&&whole()){el.classList.remove('immersive');bar()}})
   el.addEventListener('cancel',e=>{if(whole()){e.preventDefault();fullscreen(false)}})
 
   const found=()=>{
@@ -98,10 +102,9 @@ export function createZeppelins(leave){
     const active=nav.querySelector('[aria-current]')
     if(active&&nav.scrollHeight>nav.clientHeight){const a=active.getBoundingClientRect(),n=nav.getBoundingClientRect();if(a.top<n.top||a.bottom>n.bottom)nav.scrollTop+=a.top-n.top-n.height/2}
     const sky=wall.hidden&&stand.hidden,going=flying()&&sky
-    modes.hidden=!going;player.hidden=!going;switches.hidden=!sky;q('.zepZoom').hidden=!sky
+    player.hidden=!going
     if(!going){told.hidden=true;fullscreen(false)}
-    for(const b of modes.children)b.setAttribute('aria-pressed',String(b.dataset.camera===scene?.cameraName))
-    for(const b of switches.children){if(b.dataset.show)b.setAttribute('aria-pressed',String(kept[b.dataset.show]));b.hidden=!going&&b.dataset.show!=='names'}
+    bar()
     note.hidden=!sky||going
     note.textContent=scene?.mode==='route'?t('Drag to turn, pinch or scroll to come closer.','Ziehen zum Drehen, zwei Finger oder Mausrad für nah und fern.'):t('Tap a line to read about the flight. Drag to turn the globe.','Eine Linie antippen, um mehr zu lesen. Ziehen dreht den Globus.')
     el.dataset.view=going?'flight':sky?'globe':stand.hidden?'wall':'stand'
@@ -287,12 +290,8 @@ export function createZeppelins(leave){
     search.setAttribute('aria-label',t('Search','Suchen'))
     tabs.setAttribute('aria-label',t('Lists','Listen'))
     tabs.replaceChildren(...Object.entries(lists).map(([id,name])=>{const b=button('',()=>open(id),of(name));b.dataset.list=id;return b}))
-    modes.setAttribute('aria-label',t('Where you look from','Blickrichtung'))
-    modes.replaceChildren(...cameras.map(([id,name,long])=>{const b=button('',()=>{scene.camera(id);mark()},make('span','',of(name)));b.dataset.camera=id;b.title=of(long);b.setAttribute('aria-label',of(long));return b}))
-    switches.setAttribute('aria-label',t('Layers','Ebenen'))
-    switches.replaceChildren(...[['clouds',Cloud,['Clouds','Wolken']],['line',Route,['Line','Linie']],['names',Tag,['Names','Namen']]].map(([id,sign,name])=>{const b=button('',()=>{kept[id]=!kept[id];scene?.setShow(kept);mark()},icon(sign),make('span','',of(name)));b.dataset.show=id;b.title=of(name);b.setAttribute('aria-label',of(name));return b}),button('zepFull',()=>fullscreen(!whole())))
-    screenLabel()
-    q('.zepZoom').replaceChildren(...[[Plus,1.4,['Closer','Näher heran']],[Minus,1/1.4,['Farther','Weiter weg']],[Focus,0,['Usual view','Übliche Ansicht']]].map(([sign,by,name])=>{const b=button('icon',()=>by?scene?.zoom(by):scene?.home(),icon(sign));b.title=of(name);b.setAttribute('aria-label',of(name));return b}))
+    viewTray=dockChoice(t('Where you look from','Blickrichtung'),cameras.map(([id,name])=>[id,of(name)]),id=>{scene.camera(id);mark()})
+    for(const b of viewTray.children){b.title=of(cameras.find(c=>c[0]===b.value)[2]);b.setAttribute('aria-label',b.title)}
     if(scene)scene.canvas.setAttribute('aria-label',t('Globe with the flights of the airships. Arrow keys turn it, plus and minus bring it closer.','Globus mit den Fahrten der Luftschiffe. Die Pfeiltasten drehen, Plus und Minus holen ihn näher heran.'))
     gallery()
     if(current)story(current)
