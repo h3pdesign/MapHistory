@@ -572,10 +572,10 @@ export const cityFile=async id=>(await ({rome:()=>import('./rome3d.js'),paris:()
 /**
  * Shows a city in 3D over the map in `host`. from is the place, scale and direction of the map, or null for the whole
  * city; setYear(year) moves the timeline, turned(degrees) reports how far the view is turned, ready() that it stands.
- * photos: the city can be photographed here. full: {on(), toggle()}, the full screen of the page around it.
+ * photos: the city can be photographed here. full: {on(), toggle()}, the full screen of the page around it. landed: a promise, the city appears only after it.
  * A city with `ages` has a town, models and sights for each of them, as in src/parisAges.js. The years between have no view.
  */
-export function openCity({host:map,id,city:whole,year,from,setYear,turned,ready,photos=false,full}){
+export function openCity({host:map,id,city:whole,year,from,setYear,turned,ready,photos=false,full,landed}){
   const {span,periods}=whole,ages=whole.ages||[whole],ageOf=y=>ages.findLast(a=>a.span[0]<=y)||ages[0]
   const el=document.createElement('section'),icon=i=>createElement(i).outerHTML
   el.id='city3d'
@@ -713,7 +713,7 @@ export function openCity({host:map,id,city:whole,year,from,setYear,turned,ready,
     .then(([[plan,town],buffer])=>({items:unpack(town?town.join(mine.moved?plan.items.filter(i=>!mine.moved.includes(`${i[5]}|${i[2]}`)):plan.items):plan.items,plan.unit),town,buffer}))
   function load(stand){
     const mine=city
-    return partsOf(mine).then(parts=>{
+    return Promise.all([partsOf(mine),landed]).then(([parts])=>{
       if(done||mine!==city)return
       world=scene({city,...parts,host,names,year:()=>year,show,from,stand,turned(degrees){turned(degrees);follow()},hidden:pair.covers,front:()=>pair.leads()&&pair.world})
       follow()

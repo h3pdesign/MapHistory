@@ -2,6 +2,7 @@ import {modelSound} from '../modelSound.js'
 import {createElement,ArrowLeft,ArrowRight,ExternalLink,Globe,Landmark,Map as MapIcon,Rotate3d,Ship,Swords} from 'lucide'
 import {battles,battleOf,loadBattle} from '../battles/index.js'
 import {openLink} from '../links.js'
+import {growInto} from '../grow.js'
 import {language,t as shared} from '../i18n.js'
 import {button,make,of,t} from '../biology/parts.js'
 import {keyFacts,unfold} from '../museum.js'
@@ -110,9 +111,10 @@ export function battlePage(id,{visit,home}){
     hidden.textContent=model.hidden>0?t(`${model.hidden} more ships fought outside this table.`,`${model.hidden} weitere Schiffe kämpften außerhalb dieses Tisches.`):''
   }
   // A frame first, so that the page is there before the table is built.
+  const grown=growInto(host,'contain')
   setTimeout(async()=>{
     try{
-      const [{diorama},{artStage}]=await Promise.all([import('./diorama.js'),import('../artStage.js')])
+      const [{diorama},{artStage}]=await Promise.all([import('./diorama.js'),import('../artStage.js'),grown])
       const made=await diorama(id,{text:()=>[title,of(own.date)]})
       if(ended)return made.dispose()
       model=made;model.ready=draw=>{redraw=draw};stage=artStage(host,model,{label:title+'. '+t('Table model to turn','Tischmodell zum Drehen')})
