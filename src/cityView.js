@@ -11,6 +11,7 @@ import {cityTrees} from './cityTrees.js'
 import {demCredit} from './export.js'
 import {still} from './flow.js'
 import {ship} from './harbour.js'
+import {layered,together} from './cityPlanes.js'
 import {drawThing,streetPlaces,when} from './streetLife.js'
 import {cityShadow,haze as haze_,inNook,nook,nooksOf,lampsOf,lights,pondOf,shine,skyOf,sunAt,water} from './cityLight.js'
 import {cityRivers,fields,fieldsOf,hedgerows,inWater,readTown} from './cityTown.js'
@@ -896,8 +897,10 @@ function scene({city,items,town,buffer,host,names,year,show,from,stand,turned,le
     Object.assign(shader.uniforms,light)
     shader.fragmentShader='uniform vec3 toSun;uniform vec3 glow;uniform float warm;uniform float dayAir;\n'+shader.fragmentShader.replace('#include <fog_fragment>',haze_)
   }
-  const beyond=new T.Mesh(new T.RingGeometry(1,60000,48).rotateX(-Math.PI/2),new T.MeshLambertMaterial({color:land.far?air:country}));beyond.position.y=land.far?-3:2
+  const beyond=new T.Mesh(new T.RingGeometry(Math.min(x1,z1)*.9,60000,48).rotateX(-Math.PI/2),new T.MeshLambertMaterial({color:land.far?air:country}));beyond.position.y=land.far?-3:2
   beyond.material.onBeforeCompile=distant
+  // Between the pieces of the ground a pixel can stay open for a moment. A dark bed below it keeps such places from sparkling.
+  const bed=new T.Mesh(new T.CircleGeometry(Math.min(x1,z1)*.95,48).rotateX(-Math.PI/2),new T.MeshBasicMaterial({color:'#5c7f86'}));bed.position.y=-4
   const stone=material({side:T.DoubleSide},null,light),plaster=material({},null,light)
   // What was built since the last year rises out of the ground, houses too.
   const clock={now:{value:1e9},spread:{value:1}},rising=material({side:T.DoubleSide},clock,light),sprouting=material({},clock,light),shadow=risingShadow(clock),fresh=new T.Mesh(new T.BufferGeometry(),rising),freshPosts=new T.Mesh(new T.BufferGeometry(),rising)
@@ -905,7 +908,7 @@ function scene({city,items,town,buffer,host,names,year,show,from,stand,turned,le
   for(const mesh of [monuments,posts,fresh,freshPosts])mesh.castShadow=true
   fresh.customDepthMaterial=freshPosts.customDepthMaterial=shadow
   monuments.receiveShadow=posts.receiveShadow=fresh.receiveShadow=freshPosts.receiveShadow=true
-  world.add(floor,beyond,monuments,posts,fresh,freshPosts,quarters)
+  world.add(floor,bed,beyond,monuments,posts,fresh,freshPosts,quarters)
   const wide_=land.far&&countryside()
   if(wide_)world.add(wide_)
   // The hills and the sea around the city, without the part that the fine ground fills.
@@ -1281,6 +1284,7 @@ function scene({city,items,town,buffer,host,names,year,show,from,stand,turned,le
         ship(mesh,b<.5?f:{...f,ux:-u,uz:-v},lift+.1,l,wide_,{year:y0,luck:c,flag:false,barge:true});moored.push([f.x,f.z]);n++
       }
     }
+    together([mesh,mesh.posts,late,late.posts])
     const swap=(object,made)=>{object.geometry.dispose();object.geometry=made}
     swap(monuments,geometry(mesh,true));touch=[[monuments,mesh.parts],[fresh,late.parts]];swap(posts,geometry(mesh.posts,city.walked))
     swap(fresh,geometry(late,true));swap(freshPosts,geometry(late.posts,city.walked));fresh.visible=late.count>0
@@ -1309,8 +1313,11 @@ function scene({city,items,town,buffer,host,names,year,show,from,stand,turned,le
           drawHouse(part,h,land.at,style,near,undefined,told&&told[h.sure])
           if(rises_&&grown.has(h))births.push([a,part.count,grown.get(h),h.h*1.4+5])
         }
+        layered(part)
         const m=new T.Mesh(geometry(part),births.length?sprouting:plaster)
         if(births.length){bear(m.geometry,births);m.customDepthMaterial=shadow}
+        // Houses on both sides of a border between squares share no plane either.
+        m.position.set(Math.floor(q.x/700)&1?.05:0,0,Math.floor(q.z/700)&1?.05:0)
         m.castShadow=m.receiveShadow=true;quarters.add(m)
         return m
       }
@@ -1643,7 +1650,8 @@ function scene({city,items,town,buffer,host,names,year,show,from,stand,turned,le
     if(camera.position.y<floor_){camera.position.y=floor_;camera.lookAt(target)}
     }
     holding=false
-    camera.near=Math.max(2,camera.position.distanceTo(target)/60);camera.updateProjectionMatrix()
+    // High above the town nothing is near, and the further away the nearest thing may be, the finer depth is told apart.
+    camera.near=Math.max(2,camera.position.distanceTo(target)/60,(camera.position.y-land.at(camera.position.x,camera.position.z)-450)*.5);camera.updateProjectionMatrix()
     turned(-heading()*180/Math.PI)
     redraw()
     clearTimeout(settle);settle=setTimeout(()=>{settle=0;if(coarse){coarse=false;renderer.setPixelRatio(sharp())}shade();sharpen();dress();redraw()},140)
@@ -1759,7 +1767,7 @@ function scene({city,items,town,buffer,host,names,year,show,from,stand,turned,le
     },
     dispose(){
       observer.disconnect();cancelAnimationFrame(pending);cancelAnimationFrame(flight);cancelAnimationFrame(climb);clearTimeout(settle);lost=true
-      controls.dispose();apron.geometry.dispose();edges.geometry.dispose();crowd.geometry.dispose();texture.dispose();closeTexture.dispose();shape.dispose();for(const tile of tiles)tile.dispose();monuments.geometry.dispose();posts.geometry.dispose();beyond.geometry.dispose();fresh.geometry.dispose();freshPosts.geometry.dispose();wide_?.geometry.dispose();wide_?.material.dispose()
+      controls.dispose();apron.geometry.dispose();bed.geometry.dispose();bed.material.dispose();edges.geometry.dispose();crowd.geometry.dispose();texture.dispose();closeTexture.dispose();shape.dispose();for(const tile of tiles)tile.dispose();monuments.geometry.dispose();posts.geometry.dispose();beyond.geometry.dispose();fresh.geometry.dispose();freshPosts.geometry.dispose();wide_?.geometry.dispose();wide_?.material.dispose()
       clearTown()
       dropOld()
       for(const m of [stone,rising,sprouting,shadow,plaster,earth,beyond.material])m.dispose()
