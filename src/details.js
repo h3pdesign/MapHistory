@@ -9,6 +9,6 @@ export const livesOfInventors=async()=>(await Promise.all([load('inventors/lives
 export const moreOnMusicians=async()=>await load('art/musicians')||{}
 /** How an invention works and, for major ones, what followed: [English,German] each. */
 export async function detailsOf(year,title){
-  const all=await load('inventions/details')
+  const [all]=await Promise.all([load('inventions/details'),import('./inventionTexts.js')])
   return (all?.inventions[year+' '+title]||[]).map(i=>all.texts[i])
 }
