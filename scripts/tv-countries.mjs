@@ -154,6 +154,8 @@ export async function packCountries({out,save,known,busts,run,sips}){
     // A cut picture stands without a frame, so its large file, which keeps the clear ground, is the only one it needs besides the small one.
     const large=p=>small(p)&&!pictures[p][5]?undefined:`${folder}large/${p}.avif`
     await Promise.all(works.flatMap(({id:p})=>[copyFile(`public/countries/${id}/${p}.webp`,`${out}/${folder}${p}.webp`),...large(p)?[copyFile(`public/countries/${id}/large/${p}.avif`,`${out}/${large(p)}`)]:[]]))
+    // The app has the drawing of the tombs and the guide to inscriptions, not the four things to use in the museum of the Islamic world.
+    const lesson=['egypt','antiquity'].includes(id)
     const mapped=halls.filter(h=>h.map!==undefined),onMap=h=>['area',h.area||theme,String(h.map)]
     await Promise.all([...new Set(mapped.map(h=>h.map))].map(year=>copyFile(`public/countries/${id}/maps/${year}.webp`,`${out}/${folder}maps/${year}.webp`)))
     const item=ref=>{

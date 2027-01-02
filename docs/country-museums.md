@@ -13,6 +13,7 @@ A museum of this kind tells the history of one country hall by hall: pictures wi
 [`#myths`](https://orbiseum.com/#myths) is the museum of myths and gods: 14 Greek, Roman, Egyptian and Norse stories told place by place on a map, then 17 halls. It has no borders, so its `index.js` gives a `door` instead, which builds what stands at the entrance.
 [`#medicine`](https://orbiseum.com/#medicine) is the museum of medicine: a subject instead of a country, so it has no maps of borders. 15 halls, 47 exhibits, 12 of them models to turn, the cholera map of 1854 to try out (`#medicine?hall=germs`) and the operating theatre of 1846 to walk into (`#walks?place=ether`).
 [`#americas`](https://orbiseum.com/#americas) is the museum of the Maya, Aztecs and Inca: 17 halls, 76 objects and three things to try. `?hall=numbers` writes a day in Maya numbers (`src/countries/americas/birthday.js`), `?hall=sunstone` leads through the rings of the Sun Stone (`stone.js`), `?hall=knots` ties a number into a khipu (`knots.js`).
+[`#islam`](https://orbiseum.com/#islam) is the museum of the Islamic world: 17 halls from Mecca to the present with 73 objects, most from the Metropolitan Museum of Art. Four of its halls have something to use, each a file in `src/countries/islam`: the Round City of Baghdad (`city.js`), a bowl to read (`bowl.js`), an astrolabe (`astrolabe.js`) and star patterns (`pattern.js`).
 
 | What | Where |
 | --- | --- |
@@ -43,6 +44,7 @@ A **hall** has `id`, `wall` (colour), `title`, `dates`, `text`, and if you like:
 - `facts`: `[number, words]`, shown large. Name the source of each below.
 - `doors`: `[link, title, line]` to a theme or another museum.
 - `area` and `frame`: the theme of History that its map shows, and the part of the world, `[west, south, east, north]`, where they differ from the museum’s own.
+- `events`: the theme whose events `span` lists, where it is not the museum’s own.
 - `span`: the first and the last year; the hall then lists every event of these years in the museum’s theme, with links to the map. The halls of one museum should follow each other without a gap.
 - `extra`: a function that gives back what stands below the text of the hall, such as the guide to inscriptions or a chart of `src/countries/money/charts.js`.
 - `extra`: a function that builds what else stands there, such as the guide to inscriptions. It gets the exhibits and a function that opens one.
@@ -59,6 +61,17 @@ An **exhibit** has `id`, `year`, `name`, `text`, and if you like `unsure` (what 
 **To add a country**, make its folder in `src/countries`, then add a line in `src/countries/index.js`, `src/links.js`, `src/museums.js`, the icons of `src/siteMenu.js`, `pages` of `src/searchIndex.js` and the table in the README. The picture for the start page comes from `node scripts/museum-covers.mjs ID`.
 
 A museum may bring its own parts in `index.js`: `entrance(visit)` stands at the entrance instead of the slider of the borders, `boxed(id)` shows an exhibit in its own way in a hall, `show(exhibit)` on its page. Where they give back nothing, the exhibit looks as usual.
+## Islamic world: sources and limits
+
+`data/country-museum-islam.txt` names every picture by its number in the Metropolitan Museum of Art or its file on Wikimedia Commons; `python3 scripts/islam_cut.py FOLDER` loads and frees them. Dates, origins and readings follow the records of the museum that keeps the object, and what it marks as uncertain is said on the page.
+
+- **Round City**: nothing of it has been excavated. The drawing follows al-Ya’qubi and al-Khatib as given by [Archnet](https://www.archnet.org/sites/3826) and [Smarthistory](https://smarthistory.org/baghdad/), with Creswell’s diameter of 2,638 m, the largest of the estimates. Houses, lanes, suburbs and the front of the palace are drawn freely.
+- **Bowl** (Metropolitan Museum 451802): `scripts/islam_strip.py` unrolls its rim from the photograph. The museum gives the translation; where each word begins and ends is our reading.
+- **Star patterns**: the method of E. H. Hankin, *The Drawing of Geometric Patterns in Saracenic Art* (1925).
+- **Astrolabe**: stereographic projection, stars of the year 2000, a short formula for the sun that is good to about half a degree.
+- **Muslims in 2020**: [Pew Research Center, 2025](https://www.pewresearch.org/religion/2025/06/09/muslim-population-change/).
+- There are no pictures of the Prophet Muhammad.
+- Apple TV shows the halls and objects, not yet the four things to use.
 
 ## Inscriptions
 
