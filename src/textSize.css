@@ -1,0 +1,28 @@
+/* Where larger text, see textSize.js, needs other limits than the rest of the page.
+   The bars at the top, and on phones at the bottom, hold as much as fits: they grow a little, and the menu in them in full. */
+:is(body,dialog)>header,.atlasBar,.battleTop,.sections{--text-size:var(--bar-text);--heading-size:1}
+.siteMenu,.languageMenu{--text-size:var(--page-text);--heading-size:var(--page-heading)}
+/* Drawings place their labels by measure, and the signs on the maps have the size of their disc. They grow by zooming. */
+svg,.historyMarkers,#markers{--text-size:1;--heading-size:1}
+@media(max-width:900px){.sections{--text-size:1}}
+/* From 130 % on, what stood side by side may stand below each other. */
+.largeText .battleKey{grid-template-columns:minmax(0,1fr)}
+.largeText #mapTimes{flex-wrap:wrap}
+#research>header{--text-size:1}
+/* The table of the elements and the cards of a family tree have a fixed measure. */
+.chemTable{--text-size:1;--heading-size:1}
+.treeDrawing{--text-size:var(--bar-text)}
+.largeText .fact{grid-template-columns:auto 1fr}
+.largeText #questions nav button{grid-template-columns:38px 1fr}
+.largeText .studies button{font-size:13px;padding:0 4px}
+.largeText #research footer{--text-size:1.15}
+/* Rows of buttons that fill their line at the plain size. */
+@media(max-width:900px){.historyDock .eraRow{--text-size:var(--bar-text);flex-wrap:wrap}}
+.largeText :is(.artModes,.zepTabs){--text-size:var(--bar-text)}
+@media(max-width:760px){.largeText .artModes{flex-wrap:wrap}.largeText #art .artModes button{flex:1 1 40%;border:1px solid var(--edge);border-radius:0}}
+.largeText :is(#navies,#armies) .navyScore h3{white-space:normal;overflow-wrap:anywhere}
+.largeText #science .sciDoor{height:auto;min-height:124px;overflow-wrap:anywhere}
+@media(max-width:760px){.largeText .sciPlan>div{grid-template-columns:minmax(0,1fr)}}
+/* Chapters of a theme: the frame keeps its height, so the text needs the room around it. */
+.largeText .introChapters select:not(#_#_){padding-block:2px}
+.largeText .siteMenu>button{min-width:0;white-space:normal}

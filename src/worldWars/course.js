@@ -91,6 +91,7 @@ export function warCourses(el){
     slider.setAttribute('aria-label',t('Day on the map','Tag auf der Karte'))
     slider.oninput=()=>{halt();show(+slider.value)}
     canvas.setAttribute('role','img')
+    canvas.setAttribute('aria-label',t('Map of the war','Karte des Krieges'))
     const frames=make('div','warFrames',[['europe',MapIcon,'Europe','Europa'],['world',Globe,'World','Welt']].map(([id,icon,...name])=>{
       const b=button('',()=>{
         state.frame=id

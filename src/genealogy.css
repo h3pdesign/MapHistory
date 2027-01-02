@@ -1,5 +1,5 @@
 #genealogy{inset:0;width:100vw;height:100dvh;max-width:none;max-height:none;margin:0;border-radius:0;background:var(--surface)}
-#genealogy[open]{display:grid;grid-template:var(--head) minmax(0,1fr)/292px minmax(0,1fr) auto}
+#genealogy[open]{display:grid;grid-template:var(--head) minmax(0,1fr)/calc(292px*var(--heading-size)) minmax(0,1fr) auto}
 #genealogy [hidden]{display:none!important}
 #genealogy header{grid-column:1/-1}
 #genealogy h1{margin:0;font-size:16px;font-weight:650;letter-spacing:-.3px}
@@ -65,7 +65,7 @@
 .person small .rings,.person.ruler small .rings{color:light-dark(#b77500,#e0a63c)}
 .person .wed i{font-style:normal}
 /* Children: gold in marriage, rose outside it, grey if unknown. Lovers stand back behind the marriages. */
-#genealogy{--wed:light-dark(#8f5b00,#e8b45c);--love:light-dark(#a02c62,#f29bc0)}
+#genealogy{--wed:light-dark(#875500,#e8b45c);--love:light-dark(#a02c62,#f29bc0)}
 .count,.person .count{display:block;flex:none;min-width:17px;padding:1px 5px;border-radius:8px;font-size:10.5px;font-weight:700;line-height:14px;text-align:center;white-space:nowrap;font-variant-numeric:tabular-nums;color:var(--tint-of);background:color-mix(in srgb,var(--tint-of) 16%,var(--surface))}
 #genealogy .count{color:var(--tint-of);font-weight:700}
 .count.married{--tint-of:var(--wed)}
@@ -154,7 +154,7 @@
 .personCard .arms a{color:inherit}
 .personCard .dispute{margin:0;padding:8px 11px;border-left:3px solid light-dark(#b77500,#e0a63c);background:light-dark(#f7f3e8,var(--sunken));border-radius:0 8px 8px 0;font-size:12.5px;line-height:1.5}
 @media(max-width:1180px){
-  #genealogy[open]{grid-template-columns:260px minmax(0,1fr)}
+  #genealogy[open]{grid-template-columns:calc(260px*var(--heading-size)) minmax(0,1fr)}
   .personCard{grid-row:auto;position:absolute;right:0;top:var(--head);bottom:0;background:var(--surface);box-shadow:var(--floating);z-index:2}
   #genealogy .personCard{bottom:var(--tabs)}
 }

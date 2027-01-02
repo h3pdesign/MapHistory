@@ -211,3 +211,7 @@ How exact this is has not been established.|On n’a pas établi à quel point c
 Model|Maquette|Maqueta|Model
 Amidships|Milieu|En el centro|Midtskibs
 Follow the voyage|Suivre le voyage|Seguir el viaje|Følg rejsen
+Text size|Taille du texte|Tamaño del texto|Tekststørrelse
+As on this device|Comme sur cet appareil|Como en este dispositivo|Som på denne enhed
+Skip to content|Aller au contenu|Ir al contenido|Gå til indholdet
+Map of the war|Carte de la guerre|Mapa de la guerra|Kort over krigen

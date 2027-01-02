@@ -9,9 +9,12 @@
   --lift:0%;--depth:80%;--serif:Georgia,'Times New Roman',serif;
   --raised:0 1px 2px #14282012,0 4px 14px #1428200f;--floating:0 2px 6px #0a20281f,0 14px 40px #0a20282e;
   font:14px 'Inter Variable',sans-serif;color:var(--text);
-  --pad:20px;--column:292px;--panel:calc(var(--column) + var(--pad));--head:64px
+  --text-size:1;--heading-size:calc(.5 + var(--text-size)/2);--page-text:var(--text-size);--page-heading:var(--heading-size);--bar-text:min(var(--text-size),1.15);
+  --pad:20px;--column:calc(292px*var(--heading-size));--panel:calc(var(--column) + var(--pad));--head:64px
 }
 *{box-sizing:border-box}
+/* The setting "Text size", see textSize.js. Sheets of paper keep their own sizes. */
+@media print{:root{--text-size:1!important}}
 @media(prefers-color-scheme:dark){:root{--lift:45%;--depth:50%}}
 /* Safari would enlarge texts on a phone held sideways. */
 html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
@@ -184,7 +187,7 @@ select:hover{border-color:#9fb0a8}
   #gain+label{margin-top:17px}
 }
 @media(max-width:1050px){
-  :root{--column:264px;--pad:16px}
+  :root{--column:calc(264px*var(--heading-size));--pad:16px}
   .tools button span{display:none}.tools button{padding:0 10px}
 }
 @media(max-width:760px){
@@ -293,3 +296,7 @@ button.languageChoice,#atlas button.languageChoice,#battle button.languageChoice
 .touchApp :is(button,summary,label,.atlasMap,.battlePlayer .transport){-webkit-user-select:none;user-select:none}
 /* In the apps, a sign on what needs Pro, see src/pro.js. */
 .needsPro .proSign::after{content:'Pro';flex:none;display:inline-block;margin-left:6px;padding:1px 5px;border-radius:99px;background:var(--fill);color:white;font:650 10px/1.4 system-ui;letter-spacing:.02em;vertical-align:middle}
+/* The first stop of the keyboard in every view, see keepFocus.js. */
+.skip:not(#_#_){position:absolute;z-index:9;top:calc(var(--head) + 8px);left:12px;width:auto;height:40px;min-height:0;padding:0 16px;border:0;border-radius:9px;background:var(--fill);color:#fff;font-size:14px;box-shadow:var(--floating)}
+.skip:not(:focus){clip-path:inset(50%);pointer-events:none}
+:is(h1,h2,h3)[tabindex="-1"]:focus{outline:0}

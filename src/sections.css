@@ -31,7 +31,7 @@
 #research.tabbed header h1,#questions.tabbed header h1{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
 @media(min-width:761px){
 #research.tabbed[open]{grid-template-rows:var(--head) minmax(0,1fr) 138px}
-#questions.tabbed[open]{grid-template:var(--head) auto minmax(0,1fr)/268px minmax(0,1fr)}
+#questions.tabbed[open]{grid-template:var(--head) auto minmax(0,1fr)/calc(268px*var(--heading-size)) minmax(0,1fr)}
 #questions.tabbed .studyHead{grid-area:2/1;border-right:1px solid var(--line)}
 #questions.tabbed>nav{grid-area:3/1}
 #questions.tabbed .page{grid-area:2/2/4/3}

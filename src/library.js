@@ -80,6 +80,7 @@ export function openLibrary(shared,link=current,edit){
   const go=to=>{dialog.close();openLink(to)}
   function render(edit){
     dialog.replaceChildren()
+    dialog.setAttribute('aria-label',t('My collections','Meine Sammlungen'))
     const head=node(dialog,'header')
     node(head,'h2',t('My collections','Meine Sammlungen'))
     button(head,t('Close','Schließen'),()=>dialog.close())

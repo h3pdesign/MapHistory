@@ -177,7 +177,7 @@ export function languageButton(host){
   return onLanguage(()=>{
     button.textContent=language.toUpperCase()
     button.title=language==='de'?'Sprache wählen':say('Choose a language')
-    button.setAttribute('aria-label',button.title)
+    button.setAttribute('aria-label',button.textContent+': '+button.title)
     for(const choice of menu.children)choice.setAttribute('aria-current',choice.lang===language)
   })
 }

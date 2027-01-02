@@ -111,8 +111,8 @@
   .sizeSlider input::-moz-range-thumb{width:20px;height:20px}
 }
 .hallPlan button{--wall:#5b6b66;flex:none;height:34px;padding:0 12px 0 5px;gap:8px;font-size:12.5px;font-weight:550;white-space:nowrap;border-radius:4px}
-.hallPlan i{display:grid;place-items:center;min-width:24px;height:24px;padding:0 4px;border-radius:2px;background:var(--wall);color:#fff;font:normal 14px/1 var(--serif)}
-.hallPlan .light i{color:#1d2523}
+.hallPlan i{display:grid;place-items:center;min-width:24px;height:24px;padding:0 4px;border-radius:2px;background:color-mix(in srgb,var(--wall),#000 14%);color:#fff;font:normal 14px/1 var(--serif)}
+.hallPlan .light i{background:var(--wall);color:#1d2523}
 .hallPlan [aria-current]{background:var(--tint);color:var(--accent)}
 
 @media(max-width:700px){
