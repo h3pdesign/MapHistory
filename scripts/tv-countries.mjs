@@ -122,7 +122,8 @@ export async function packCountries({out,save,known,busts,run,sips}){
     site(id){const s=sites.get(id);return {picture:`museums/sites/${id}.webp`,ratio:1.333,frame:'plan',name:s.name,lines:[['Ground plan','Grundriss']],go:['site',id]}}
   }
   for(const {id,title,scene:[area,from,to],area:theme,heading,intro,ways,halls,works,pictures} of museums){
-    const folder=`museums/${id}/`,own=new Map(works.map(p=>[p.id,p])),small=p=>pictures[p][5]||pictures[p][0]<=460&&pictures[p][1]<=560,number=new Map(halls.map((h,i)=>[h.id,i+1]))
+    // What extra builds in a hall has a view of its own only in these two museums. The charts of the museum of money are left out.
+    const told=id==='egypt'||id==='antiquity',folder=`museums/${id}/`,own=new Map(works.map(p=>[p.id,p])),small=p=>pictures[p][5]||pictures[p][0]<=460&&pictures[p][1]<=560,number=new Map(halls.map((h,i)=>[h.id,i+1]))
     await mkdir(`${out}/${folder}large`,{recursive:true});await mkdir(`${out}/${folder}maps`,{recursive:true})
     // A cut picture stands without a frame, so its large file, which keeps the clear ground, is the only one it needs besides the small one.
     const large=p=>small(p)&&!pictures[p][5]?undefined:`${folder}large/${p}.avif`
@@ -143,11 +144,11 @@ export async function packCountries({out,save,known,busts,run,sips}){
     const views=[{id:'halls',tab:['Halls','Säle'],title:heading,text:intro,starts:ways.filter(([to])=>number.has(to)).map(([to,name])=>({name,hall:number.get(to)})),
       ways:ways.filter(([to])=>!number.has(to)).map(([to,name])=>({name,go:wayTo(to,known,theme)})),
       halls:halls.map(h=>({id:h.id,title:h.title,dates:both(h.dates),wall:h.wall,text:h.text,facts:h.facts?.length?h.facts.map(([figure,words])=>[both(figure),words]):undefined,
-        links:h.extra?[{name:id==='egypt'?['From the bench to the pyramid','Von der Bank zur Pyramide']:['Learn to read it, step by step','Schritt für Schritt lesen lernen'],go:['museum',id,'extra']}]:undefined,
+        links:h.extra&&told?[{name:id==='egypt'?['From the bench to the pyramid','Von der Bank zur Pyramide']:['Learn to read it, step by step','Schritt für Schritt lesen lernen'],go:['museum',id,'extra']}]:undefined,
         doors:doors(h),
         hanging:[...h.map===undefined?[]:[{picture:`${folder}maps/${h.map}.webp`,ratio:1.333,frame:'dark',name:['The borders in ','Die Grenzen '].map((word,i)=>word+mapYear(h.map)[i]),lines:[['Open the map','Karte öffnen']],go:onMap(h)}],...h.hang.map(item)],standing:h.stand.map(item)}))}]
     if(mapped.length)views.push({id:'borders',tab:['Borders','Grenzen'],halls:[]})
-    if(halls.some(h=>h.extra))views.push({id:'extra',tab:id==='egypt'?['From mastaba to pyramid','Von der Mastaba zur Pyramide']:['Reading inscriptions','Inschriften lesen'],halls:[]})
+    if(told&&halls.some(h=>h.extra))views.push({id:'extra',tab:id==='egypt'?['From mastaba to pyramid','Von der Mastaba zur Pyramide']:['Reading inscriptions','Inschriften lesen'],halls:[]})
     await save('museums/'+id,{title,views,scene:{area,from,to},
       borders:mapped.length?mapped.map(h=>({year:mapYear(h.map),title:h.title,hall:number.get(h.id),picture:`${folder}maps/${h.map}.webp`,go:onMap(h)})):undefined,
       tombs:id==='egypt'?await bench(out,run,sips):undefined,

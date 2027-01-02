@@ -134,6 +134,13 @@ const rooms={
     {image:'countries/egypt/large/hippo.avif',x:310,top:795,high:260,wide:380},
     {image:'countries/egypt/large/cat.avif',x:1305,top:795,high:430,wide:290},
     {image:'countries/egypt/large/tut.avif',x:800,top:790,high:540,wide:430}]},
+  // The owl of Athens between Jakob Fugger, a stone of Yap, the gold of Croesus and the double eagle of 1907.
+  money:{wall:['#7c2f45','#2a0d18'],floor:['#5c4327','#1e140a'],plinth:stone,light:'#ffeec6',pieces:[
+    {image:'countries/money/large/fugger.avif',frame:true,x:1160,top:130,high:390},
+    {image:'countries/money/large/yap.avif',x:440,top:560,high:400,wide:400},
+    {image:'countries/money/large/croesus.avif',x:320,top:800,high:250,wide:330},
+    {image:'countries/money/large/eagle.avif',x:1275,top:800,high:300,wide:340},
+    {image:'countries/money/large/owl.avif',x:800,top:800,high:430,wide:470}]},
   // Aristotle between a cup of Rome, the star architect of Egypt, a healer of India and a telescope of Europe.
   cultures:{wall:['#35637f','#101f33'],floor:['#6b5138','#20160e'],plinth:stone,light:'#ffeccb',pieces:[
     {image:'science/cut/large/charakas-book-of-the-healing-art.avif',x:480,top:560,high:330,wide:240},
