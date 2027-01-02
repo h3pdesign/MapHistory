@@ -24,7 +24,7 @@ export function startSearch(form,go){
   // Where the entries of each group are: a list, null while they load, or false after an error.
   const entries=new Map(),loading=new Map()
   let index,turn=0
-  const show=on=>{box.hidden=!on}
+  const show=on=>{box.hidden=!on;input.setAttribute('aria-expanded',String(on))}
   show(false)
   /** The window ends above the keyboard of a phone, or above the tab bar. Without this, its last results could not be reached. */
   function fit(){
