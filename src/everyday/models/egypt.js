@@ -1,7 +1,7 @@
 import {PI,bread,clay,dark,home,leaf,linen,pale,reed,stone,turnTo,wicker,wood} from './parts.js'
 
 // A house of a craftsman in Deir el-Medina, about 1200 BCE: rooms one behind the other, shown from the street (left) to the kitchen yard (right).
-export default ()=>home([20,24,1],h=>{
+export default bare=>home([20,24,1],h=>{
   const {box,bar,ball,at,wall,person,pad,tube,turned}=h,mud=['#b0885c','paint'],white=['#ece3d0','paint'],red=['#a33a28','paint'],W=10.4,D=3.8,x0=-W/2
   box([0,-.15,0],[W+.7,.3,D+.7],['#c7a673','paint']);box([0,.004,0],[W,.02,D],['#d2b684','paint'])
   const back=-D/2-.2
@@ -30,4 +30,4 @@ export default ()=>home([20,24,1],h=>{
   person([.55,0,.55],PI*.98,{skin,hair,coat:white2,skirt:.12,flare:.03,sleeves:'bare',hold:'give',loose:.3,fringe:true,bun:false})
   person([3.3,0,.4],turnTo.right,{skin,hair,coat:white2,skirt:.35,sleeves:'bare',hold:'work',pose:'kneel',loose:.25,fringe:true})
   person([-3.3,0,.75],turnTo.right+.3,{skin,hair,coat:[skin,'skin'],skirtColour:white2,skirt:.55,sleeves:'bare',size:.62,hold:'give',braid:true})
-})
+},bare)

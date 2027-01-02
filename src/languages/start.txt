@@ -1088,6 +1088,10 @@ around the Moon in 2026|autour de la Lune en 2026|alrededor de la Luna en 2026|r
 on the way to the Moon|en route vers la Lune|camino de la Luna|på vej til Månen
 the first American in orbit|le premier Américain en orbite|el primer estadounidense en órbita|den første amerikaner i kredsløb
 ships|navires|barcos|skibe
+# Guide for first visitors
+Guide for your first visit|Guide pour votre première visite|Guía para tu primera visita|Guide til dit første besøg
+Three short questions about your interests, your time and your company, then a tour made for you.|Trois courtes questions sur vos intérêts, votre temps et votre compagnie, puis une visite faite pour vous.|Tres preguntas cortas sobre tus intereses, tu tiempo y tu compañía, y después un recorrido hecho para ti.|Tre korte spørgsmål om interesser, tid og selskab og så en tur lavet til dig.
+Back to your tour|Retour à votre visite|Volver a tu recorrido|Tilbage til din tur
 # The start page with its opening scene and the four ways in
 Scene of the day|Scène du jour|Escena del día|Dagens scene
 New here? Three questions to begin|Première visite ? Trois questions pour commencer|¿Primera vez aquí? Tres preguntas para empezar|Første gang her? Tre spørgsmål til at begynde med

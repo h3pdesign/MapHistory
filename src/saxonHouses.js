@@ -1,5 +1,7 @@
 import {box,gable,put,back,side,ASHLAR,SHINGLES} from './cityModel.js'
-import {PLASTER,MASONRY,broken,lucarne,chimney} from './parisHouses.js'
+import {broken,lucarne,chimney} from './parisHouses.js'
+import {FRONT,NORDIC} from './flensburgHouses.js'
+import {roofDetail,shopFront} from './streetLife.js'
 
 // The dwelling houses of Dresden between 1750 and 1944, also for Berlin and, in other colours, for Vienna, for src/cityView.js.
 // Place, outline and often height are known, see scripts/oldmap.py; the form follows what was usual for the year and the size of a house:
@@ -34,7 +36,7 @@ export function saxonHouse(m,house,ground,style,near=2,edges,mark,{old,sand,rend
   if(edges)m=nowhere
   const {x,z,ux,uz,h,tint,shape,sure=1,rise:known}=house,whole={x,z,ux,uz,l:house.l,w:house.w},kind=saxonKind(house),alone=sure<2,f=alone&&whole.w>whole.l?side(whole):whole,{l,w}=f
   const at=[[-.5,-.5],[.5,-.5],[.5,.5],[-.5,.5]].map(([a,b])=>{const [px,,pz]=put(f,a*l,b*w,0);return ground(px,pz)}),y=(Math.max(...at)+Math.min(...at))/2,low=Math.min(...at)-1,top=y+h,luck=tint*13%1
-  const late=kind==='tenement',villa=kind==='villa',small=kind==='low',stone=late&&shape<.62||kind==='old'&&shape>.9
+  const late=kind==='tenement',villa=kind==='villa',small=kind==='low',stone=late&&shape<.62||kind==='old'&&shape>.9,front=stone?FRONT.stone:late||villa?FRONT.rich:FRONT.old
   const wall=mark||pick(stone?sand:late&&shape>.84?brick:late||villa?render:old,tint),flat_=bent(late,shape,small)
   // Some cities kept to tiles (`tiled`), also on their tall houses. `slated`: the share of old houses without slate.
   const roof=mark||pick(house.tiled?tiles:late?slate:villa&&luck>.5||kind==='old'&&luck>(house.slated??.82)?slate:tiles,luck*7%1),storey=h/Math.max(1,Math.round(h/(late?3.5:small?2.8:3.2))),bay=late?2.7:2.6
@@ -42,7 +44,7 @@ export function saxonHouse(m,house,ground,style,near=2,edges,mark,{old,sand,rend
   const rise=Math.max(late?2.6:2,Math.min(known??(small?w*.42:late?Math.min(5,w*.36):Math.min(8,w*.5)),w*.75)),steep=flat_?Math.min(rise*.66,3.4):0,over=.35,shops=!small&&!villa&&(late?luck<.55:luck<.8)
   const bow=(late||villa)&&l>(villa?9:13)&&h>7,middle=bow?Math.min(5.6,l*.3):0
   if(edges){
-    m=edges
+    m=edges;roofDetail(m,f,l,w,y,{top,rise,ink:roof,wall,over,luck,ridge:!villa&&!(alone&&flat_)&&!flat_});if(shops)shopFront(m,f,l,w,y,storey,bay,luck)
     box(m,f,-l/2-.06,l/2+.06,-w/2-.38,w/2+.38,top-.42,top+.02,trim);if(late)box(m,f,-l/2-.03,l/2+.03,-w/2-.2,w/2+.2,top-.75,top-.42,trim,null)
     box(m,f,-l/2-.08,l/2+.08,-w/2-.08,w/2+.08,low,y+.55,trim,null);if(small)return
     box(m,f,-l/2-.09,l/2+.09,-w/2-.09,w/2+.09,y+storey-.1,y+storey+.14,trim,null);if(late)box(m,f,-l/2-.06,l/2+.06,-w/2-.06,w/2+.06,y+2*storey-.07,y+2*storey+.07,trim,null)
@@ -58,7 +60,7 @@ export function saxonHouse(m,house,ground,style,near=2,edges,mark,{old,sand,rend
     }
     return
   }
-  const p=(a,b,q)=>put(f,a*l/2,b*w/2,q),up=(q,front)=>(q-y)/storey+(shops&&front?0:10),face=(a,b,c,d,long,ends)=>m.quad(p(a,b,low),p(c,d,low),p(c,d,top),p(a,b,top),wall,stone||late?MASONRY:PLASTER,Math.max(1,Math.round(long/bay)),up(top,!ends),up(low,!ends),Math.floor(tint*50)*7)
+  const p=(a,b,q)=>put(f,a*l/2,b*w/2,q),up=(q,front)=>(q-y)/storey+(shops&&front?0:10),face=(a,b,c,d,long,ends)=>m.quad(p(a,b,low),p(c,d,low),p(c,d,top),p(a,b,top),wall,NORDIC,Math.max(1,Math.round(long/bay)),up(top,!ends),up(low,!ends),Math.floor(tint*50)*7+front)
   face(-1,1,1,1,l);face(1,-1,-1,-1,l);face(1,1,1,-1,w,true);face(-1,-1,-1,1,w,true)
   // From afar one slope stands for the two of a broken roof, and the bays are left out.
   if(!near&&(villa||alone&&flat_)){
@@ -72,8 +74,8 @@ export function saxonHouse(m,house,ground,style,near=2,edges,mark,{old,sand,rend
   else gable(m,f,-l/2,l/2,-w/2-over,w/2+over,top,rise,roof,wall,SHINGLES)
   // A bay in the middle of the front that ends in a gable above the eaves.
   if(bow)for(const g of shape<.4?[f]:[f,back(f)]){
-    const a=middle/2,b=w/2+.55,q=(u,v,e)=>put(g,u,v,e),t=top+(late?1.9:1.1),r=Math.max(.6,Math.min(middle*.52,rise*.9-t+top)),n=Math.max(1,Math.round(middle/bay)),o=stone||late?MASONRY:PLASTER
-    m.quad(q(-a,b,low),q(a,b,low),q(a,b,t),q(-a,b,t),wall,o,n,up(t,true),up(low,true),Math.floor(tint*31)*7);m.quad(q(a,b,low),q(a,w/2-3,low),q(a,w/2-3,t),q(a,b,t),wall);m.quad(q(-a,w/2-3,low),q(-a,b,low),q(-a,b,t),q(-a,w/2-3,t),wall)
+    const a=middle/2,b=w/2+.55,q=(u,v,e)=>put(g,u,v,e),t=top+(late?1.9:1.1),r=Math.max(.6,Math.min(middle*.52,rise*.9-t+top)),n=Math.max(1,Math.round(middle/bay))
+    m.quad(q(-a,b,low),q(a,b,low),q(a,b,t),q(-a,b,t),wall,NORDIC,n,up(t,true),up(low,true),Math.floor(tint*31)*7+front);m.quad(q(a,b,low),q(a,w/2-3,low),q(a,w/2-3,t),q(a,b,t),wall);m.quad(q(-a,w/2-3,low),q(-a,b,low),q(-a,b,t),q(-a,w/2-3,t),wall)
     gable(m,side({...g,l:middle,w}),.1,b+.25,-a-.2,a+.2,t,r,roof,wall,SHINGLES)
   }
   if(!shops)for(const g of [f,back(f)]){const a=(luck<.5?-1:1)*(bow?middle*.5+1.6:.0)+(bow?0:Math.round((luck-.5)*2)*bay),q=(u,v)=>put(g,a+u,w/2+.05,v);m.quad(q(-.6,y-.4),q(.6,y-.4),q(.6,y+2.3),q(-.6,y+2.3),pick(woods,luck))}

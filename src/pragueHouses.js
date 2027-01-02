@@ -1,5 +1,7 @@
 import {box,gable,hip,put,back,ASHLAR,LATTICE,SHINGLES,TILES,WINDOWS} from './cityModel.js'
-import {PLASTER,FRAMED,lucarne,chimney} from './parisHouses.js'
+import {lucarne,chimney} from './parisHouses.js'
+import {FRONT,NORDIC} from './flensburgHouses.js'
+import {roofDetail,shopFront} from './streetLife.js'
 
 // The houses of Prague between 1760 and today, for src/cityView.js. Outline, height, the rise of the roof, the run of its ridge (along
 // ux, uz) and its colour (kind) are those of the Czech survey, see registered() in scripts/cityhouses.py; the front follows the year:
@@ -29,9 +31,11 @@ export function pragueHouse(m,house,ground,style,near=2,edges,mark){
   const at=[[-.5,-.5],[.5,-.5],[.5,.5],[-.5,.5]].map(([a,b])=>{const [px,,pz]=put(f,a*l,b*w,0);return ground(px,pz)}),y=(Math.max(...at)+Math.min(...at))/2,low=Math.min(...at)-1,top=y+h,luck=tint*13%1
   const wall=mark||pick(walls[kind],tint),roof=mark||pick(roofs[house.kind]||roofs[1],luck*7%1),tiled=house.kind<3
   const floors=Math.max(1,Math.round(h/(late?3.75:old?3.35:small?2.8:3.15))),storey=h/floors,bay=late?2.7:old?2.9:kind==='late'?2.4:3,rise=house.rise??Math.min(5,w*.4),flat=rise<1.1
-  const pattern=kind==='late'?(luck<.45?LATTICE:WINDOWS):kind==='plain'?(luck<.5?LATTICE:PLASTER):late?FRAMED:PLASTER
+  const pattern=kind==='late'?(luck<.45?LATTICE:WINDOWS):kind==='plain'?(luck<.5?LATTICE:NORDIC):NORDIC,front=late?FRONT.rich:FRONT.old
   if(edges){
     m=edges
+    const sloping=shape<.3&&l>w*.9||l>w*1.5&&shape<.12
+    if(!flat)roofDetail(m,f,l,w,y,{top,rise,ink:roof,wall,over:late?.5:.35,luck,ridge:!sloping,hatch:kind!=='late'});if(late&&h>11)shopFront(m,f,l,w,y,storey,bay,luck)
     if(small)return
     // A moulding under the roof; a base of cut stone and an oriel or balconies in the tenements.
     const deep=late?.62:old?.36:.14
@@ -40,14 +44,14 @@ export function pragueHouse(m,house,ground,style,near=2,edges,mark){
       box(m,f,-l/2-.05,l/2+.05,-w/2-.12,w/2+.12,y+storey-.12,y+storey+.2,trim,null);box(m,f,-l/2-.05,l/2+.05,-w/2-.1,w/2+.1,top-storey-.1,top-storey+.14,trim,null)
       const n=Math.max(1,Math.round(l/bay)),d=l/n
       for(const g of [f,back(f)]){
-        if(l>11&&luck<.3){const a=(Math.floor(n/2)+.5)*d-l/2;box(m,g,a-1.5,a+1.5,w/2-.1,w/2+.95,y+storey*1.05,top-storey*.9,wall,roof,FRAMED,1.5,storey,y);continue}
+        if(l>11&&luck<.3){const a=(Math.floor(n/2)+.5)*d-l/2;box(m,g,a-1.5,a+1.5,w/2-.1,w/2+.95,y+storey*1.05,top-storey*.9,wall,roof,NORDIC,1.5,storey,y);continue}
         if(luck<.75)for(let k=1;k<floors-1;k+=1+(luck>.5))for(const i of n>4?[1,n-2]:[Math.floor(n/2)]){const a=-l/2+d*(i+.5),q=y+storey*k+.1;box(m,g,a-.85,a+.85,w/2,w/2+.7,q-.14,q,trim);m.quad(put(g,a-.85,w/2+.7,q),put(g,a+.85,w/2+.7,q),put(g,a+.85,w/2+.7,q+.95),put(g,a-.85,w/2+.7,q+.95),iron,LATTICE,2,1)}
       }
     }
     return
   }
   const p=(a,b,q)=>put(f,a*l/2,b*w/2,q),shops=late&&h>11,up=q=>(q-y)/storey+(shops?0:10)
-  const face=(a,b,c,d,long)=>m.quad(p(a,b,low),p(c,d,low),p(c,d,top),p(a,b,top),wall,pattern,Math.max(1,Math.round(long/bay)),pattern===PLASTER||pattern===FRAMED?up(top):floors,pattern===PLASTER||pattern===FRAMED?up(low):(low-y)/storey,Math.floor(tint*50)*7)
+  const face=(a,b,c,d,long)=>m.quad(p(a,b,low),p(c,d,low),p(c,d,top),p(a,b,top),wall,pattern,Math.max(1,Math.round(long/bay)),pattern===NORDIC?up(top):floors,pattern===NORDIC?up(low):(low-y)/storey,Math.floor(tint*50)*7+(pattern===NORDIC?front:0))
   face(-1,1,1,1,l);face(1,-1,-1,-1,l);face(1,1,1,-1,w);face(-1,-1,-1,1,w)
   if(flat){box(m,f,-l/2,l/2,-w/2,w/2,top-.05,top+(small?.1:.55),wall,roof);if(near>1&&!small&&l*w>90)box(m,f,l*.1,l*.1+3,-1.6,1.6,top,top+2.8,wall,roof);return}
   const over=near&&!late?.35:.1,cover=tiled?TILES:SHINGLES,alone=shape<.3&&l>w*.9||l>w*1.5&&shape<.12

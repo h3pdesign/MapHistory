@@ -1,5 +1,7 @@
 import {box,gable,hip,put,back,side,ASHLAR,TILES} from './cityModel.js'
-import {PLASTER,FRAMED,broken,lucarne,chimney} from './parisHouses.js'
+import {broken,lucarne,chimney} from './parisHouses.js'
+import {FRONT,NORDIC} from './flensburgHouses.js'
+import {roofDetail,shopFront} from './streetLife.js'
 
 // The dwelling houses of Lisbon between 1520 and 1910, for src/cityView.js. Place and outline are those of the houses of today, see
 // outlines() in scripts/cityhouses.py; the form follows what was usual for the year and the size of a house:
@@ -26,7 +28,9 @@ export function lisbonHouse(m,house,ground,style,near=2,edges,mark){
   if(edges){
     m=edges;if(small)return box(m,f,-l/2-.03,l/2+.03,-w/2-.03,w/2+.03,low,y+.5,mark||pick(['#8fa6bd','#d9b45e','#c7bfae'].map(hex),luck),null)
     box(m,f,-l/2-.05,l/2+.05,-w/2-.34,w/2+.34,top-.34,top+.02,trim)
+    roofDetail(m,f,l,w,y,{top,rise,ink:roof,wall,luck,ridge:!(l<w*1.25||shape<.4)&&!steep,hatch:!steep})
     if(kind==='old')return
+    if(grand||luck<.7)shopFront(m,f,l,w,y,storey,bay,luck)
     box(m,f,-l/2-.08,l/2+.08,-w/2-.08,w/2+.08,y+storey-.1,y+storey+.12,trim,null)
     for(const g of [f,back(f)])for(const s of [-1,1])box(m,g,s*(l/2-.35)-.35,s*(l/2-.35)+.35,w/2,w/2+.08,low,top-.34,trim,null,ASHLAR,1,.5)
     // Balconies: in the houses of Pombal's time only before the windows of the first floor, later also above.
@@ -39,7 +43,7 @@ export function lisbonHouse(m,house,ground,style,near=2,edges,mark){
     return
   }
   const p=(a,b,q)=>put(f,a*l/2,b*w/2,q),shops=(grand||late&&luck<.7)&&!small,up=q=>(q-y)/storey+(shops?0:10)
-  const face=(a,b,c,d,long)=>m.quad(p(a,b,low),p(c,d,low),p(c,d,top),p(a,b,top),wall,grand||late?FRAMED:PLASTER,Math.max(1,Math.round(long/bay)),up(top),up(low),Math.floor(tint*50)*7)
+  const face=(a,b,c,d,long)=>m.quad(p(a,b,low),p(c,d,low),p(c,d,top),p(a,b,top),wall,NORDIC,Math.max(1,Math.round(long/bay)),up(top),up(low),Math.floor(tint*50)*7+(late&&luck>.35?FRONT.tiled:grand||late?FRONT.framed:FRONT.old))
   face(-1,1,1,1,l);face(1,-1,-1,-1,l);face(1,1,1,-1,w);face(-1,-1,-1,1,w)
   const alone=l<w*1.25||shape<.4
   if(!near||!steep)alone&&l>w*1.02?hip(m,f,-l/2-over,l/2+over,-w/2-over,w/2+over,top,rise,roof):gable(m,f,-l/2,l/2,-w/2-over,w/2+over,top,rise,roof,wall,TILES)

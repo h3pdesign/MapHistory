@@ -17,7 +17,7 @@ const square=part=>({turn:343.6,at:[-9.136457,38.707524],part,base:4.2}),pink={i
 // The quays: first year, where they begin and end, the height of their edge, and what src/harbour.js puts on them. Their heights are estimated.
 const quays=[[1520,[-9.1440,38.7055],[-9.1290,38.7078],3.2,{rail:9999,granite:1756,ships:.8,goods:.7,flag:false}]]
 export const lisbon3d={
-  id:'lisbon',name:['Lisbon','Lissabon'],span:[1520,1910],usual:1900,shapes:{...lisbon,quay:harbourQuay},town:true,timed:true,standing:true,fields:true,labels:'light',
+  id:'lisbon',name:['Lisbon','Lissabon'],hedges:true,span:[1520,1910],usual:1900,shapes:{...lisbon,quay:harbourQuay},town:true,timed:true,standing:true,fields:true,labels:'light',
   ground:{file:'plans/lisbon.dem',west:-9.226,south:38.682,east:-9.112,north:38.734,nx:394,ny:230,far:{cells:72,reach:110}},
   river:1,water:'Tagus',waterName:['Tagus','Tejo'],waterAt:[-9.1500,38.6975],beyond:'plans/lisbon-river',heart:[-9.1375,38.7105],country:'#b0ab72',haze:'#d5dde0',fog:[5500,30000],
   // The landing of the kings before the Praça do Comércio stays free.
@@ -94,7 +94,7 @@ export const lisbon3d={
     <p><b>The lower city before 1755 is invented.</b> Old views show crooked lanes in the valley between the hills, but no plan is exact enough to follow. The palace of the kings on the river was lost in the earthquake; its place, its wing along the square and its domed tower follow old views, everything else is estimated. The opera house, opened and destroyed in 1755, is left out.</p>
     <p><b>1755:</b> earthquake, sea wave and fire. In the years after it the lower city lies empty, and the new one grows until about 1805. Ruins are only shown at the Carmo church.</p>
     <p><b>River:</b> the shore up to 1866 follows a map of 1833, to about 50 metres, and is shown alike for the centuries before. The bank by the Rua 24 de Julho and the harbour of 1887 were built into the river later.</p>
-    <p><b>Castle of São Jorge:</b> its walls and towers stand in the state of today, which goes back to the rebuilding of 1938 to 1940. <b>Trees, fields, people and the ships and goods on the quays are invented.</b></p>
+    <p><b>Castle of São Jorge:</b> its walls and towers stand in the state of today, which goes back to the rebuilding of 1938 to 1940. <b>Trees, fields, people and the ships and goods on the quays are invented.</b> Carts, carriages, market stalls and awnings, gardens and hedges are invented too; they only follow the customs of the time.</p>
     <p><b>Ground:</b> today’s surface without buildings, so later embankments can show.</p>`,
     `<h2>Was bekannt ist, was ergänzt ist</h2>
     <p><b>Straßen, Plätze und Wahrzeichen</b> stehen auf den Linien des Stadtplans. Gebäude, die noch stehen, haben ihren heutigen Umriss. Die großen sind nach Grundrissen und Bildern von Hand gezeichnet, aber vereinfacht: Fenster, Figuren und Schmuck folgen der Art des Gebäudes und sind nicht abgezählt. Die Karte eines Bauwerks nennt die Quelle seiner Höhe; Höhen ohne Quelle sind geschätzt.</p>
@@ -102,7 +102,7 @@ export const lisbon3d={
     <p><b>Die Unterstadt vor 1755 ist erfunden.</b> Alte Ansichten zeigen krumme Gassen im Tal zwischen den Hügeln, aber kein Plan ist genau genug, um ihm zu folgen. Der Königspalast am Fluss ging im Erdbeben unter; sein Ort, sein Flügel am Platz und sein Turm mit der Kuppel folgen alten Ansichten, alles andere ist geschätzt. Das Opernhaus, 1755 eröffnet und zerstört, fehlt.</p>
     <p><b>1755:</b> Erdbeben, Flutwelle und Feuer. In den Jahren danach liegt die Unterstadt leer, die neue wächst bis etwa 1805. Ruinen sind nur an der Carmo-Kirche gezeigt.</p>
     <p><b>Fluss:</b> Das Ufer bis 1866 folgt einer Karte von 1833 auf etwa 50 Meter genau und ist für die Jahrhunderte davor gleich gezeigt. Das Ufer an der Rua 24 de Julho und der Hafen von 1887 wurden später in den Fluss gebaut.</p>
-    <p><b>Burg São Jorge:</b> Mauern und Türme zeigen den heutigen Zustand, der auf den Wiederaufbau von 1938 bis 1940 zurückgeht. <b>Bäume, Felder, Menschen sowie Schiffe und Waren an den Kais sind erfunden.</b></p>
+    <p><b>Burg São Jorge:</b> Mauern und Türme zeigen den heutigen Zustand, der auf den Wiederaufbau von 1938 bis 1940 zurückgeht. <b>Bäume, Felder, Menschen sowie Schiffe und Waren an den Kais sind erfunden.</b> Auch Fuhrwerke, Kutschen, Marktstände und Markisen, Gärten und Hecken sind erfunden; sie folgen nur dem Brauch der Zeit.</p>
     <p><b>Gelände:</b> die heutige Oberfläche ohne Gebäude, spätere Aufschüttungen können also sichtbar sein.</p>`],
   sources:[['Overture Maps, OpenStreetMap (ODbL)','https://docs.overturemaps.org/attribution/'],['Copernicus DEM GLO-30','https://dataspace.copernicus.eu/explore-data/data-collections/copernicus-contributing-missions/collections-description/COP-DEM'],['UNESCO: Lisbonne Pombaline','https://whc.unesco.org/fr/listesindicatives/6226/'],['FormaUrbis Lab, Universidade de Lisboa','https://formaurbislab.fa.ulisboa.pt/the-city-lisboa'],source.palace,source.belem,source.arch,source.water],
   form(o){

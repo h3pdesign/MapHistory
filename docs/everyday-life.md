@@ -6,6 +6,7 @@
 
 - `src/everyday/homes.js`: halls, homes and all texts. `src/everyday/sources.js`: the sources. `src/everyday/wages.js`: the chart.
 - `src/everyday/models/`: one file for each home. `parts.js` has walls with holes, furniture, vessels and `person`, which uses `figure` of `src/land/soldiers.js`.
+- Six homes can also be [walked through](walks.md): Çatalhöyük, Deir el-Medina, Haithabu, Edo, Berlin and the flat of 1960. The walk uses the same model (`buildHome(id,true)`), so look at both after changing one: furniture that moves may stand in the visitor's way, which `node --test src/walks.test.js` notices.
 - `src/everyday.js` and `src/everyday.css`: the page. `scripts/tv-everyday.mjs` packs it for the Apple TV.
 - `scripts/everyday-pictures.mjs` draws `public/everyday`. Draw a picture again after changing its model (`node scripts/everyday-pictures.mjs rome`), then the cover with `node scripts/museum-covers.mjs everyday`.
 

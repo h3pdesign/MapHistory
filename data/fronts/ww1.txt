@@ -68,6 +68,7 @@ show persia | 1916-12-31
 show senussi | 1916-06-03
 show pacific1914 | 1914-12-31
 show speefleets | 1914-12-31
+show jutlandfleets | 1916-06-03
 show russia1918 | 1918-07-15
 show overseas | 1917-04-30
 
