@@ -1,7 +1,9 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
-import {access,readFile} from 'node:fs/promises'
+import {access,readdir,readFile} from 'node:fs/promises'
 import {ages,ageOf,addDays,compose,dayAt,keyOf,numberOfDay,numberOfWeek,readDay,reportOf,tally,weekOf} from './paper/edition.js'
+import {createPDF,readFont} from './paper/pdf.js'
+import {feedOf,feeds} from '../scripts/feed.mjs'
 
 const read=async name=>JSON.parse(await readFile(new URL('../'+name,import.meta.url)))
 const {pages}=await read('public/history/manifest.json')
@@ -75,4 +77,34 @@ test('ink and headings can be read in every look, by day and at night',()=>{
     const block=css.match(new RegExp(`\\.npSheet\\[data-age=${id}\\]\\{[^}]*\\}`))[0],paper=colours(block,'paper')
     for(const name of ['ink','red'])(colours(block,name)??usual).forEach((colour,i)=>assert.ok(ratio(colour,paper[i])>=4.5,`${id} ${name} ${i?'at night':'by day'}`))
   }
+})
+test('the feeds hold the last two weeks, newest first, with full addresses',()=>{
+  const now=new Date(Date.UTC(2027,0,2,0,7)),media={site:'https://media.example/',here:[]}
+  for(const {language} of feeds){
+    const feed=feedOf(language,now,media),days=[...feed.matchAll(/<guid isPermaLink="true">[^<]+day=([\d-]+)<\/guid><pubDate>([^<]+)</g)].map(([,day,date])=>[day,date])
+    assert.equal(days.length,14)
+    assert.deepEqual([days[0],days[13][0]],[['2027-01-02','Sat, 02 Jan 2027 00:00:00 GMT'],'2026-12-20'])
+    for(const [,body] of feed.matchAll(/<description>([^<]*)<\/description><\/item>/g))for(const [,address] of body.matchAll(/(?:href|src)=&quot;(.*?)&quot;/g))assert.match(address,/^https?:\/\//)
+    assert.doesNotMatch(feed,/undefined|NaN|&(?!amp;|lt;|gt;|quot;)/)
+  }
+  assert.match(feedOf('de',now),/<title>2\. Januar: /)
+})
+test('the typefaces of the PDF have every letter of the reports',async()=>{
+  const folder=new URL('./paper/pdf/',import.meta.url),files=(await readdir(folder)).filter(f=>f.endsWith('.ttf')),signs=new Set(months.flatMap(month=>Object.values(month).flat()).flatMap(row=>[1,2,3,4,7,8].flatMap(i=>[...(row[i]??'')+(row[i]??'').toUpperCase()])))
+  assert.ok(files.length>20)
+  for(const file of files){
+    const bytes=await readFile(new URL(file,folder)),font=readFont(bytes.buffer.slice(bytes.byteOffset,bytes.byteOffset+bytes.length))
+    assert.deepEqual([...signs].filter(s=>!font.letters.has(s.codePointAt(0))),[],file)
+  }
+})
+test('a PDF holds its text, its links and only the letters it needs',async()=>{
+  const bytes=await readFile(new URL('./paper/pdf/tinos-400-normal.ttf',import.meta.url)),font=readFont(bytes.buffer.slice(bytes.byteOffset,bytes.byteOffset+bytes.length))
+  const pdf=createPDF({title:'Zeitung für Łódź',language:'de',scale:.5})
+  pdf.page(1000,1400);pdf.word('Łódź',font,20,10,30,40,[0,0,0],{space:true});pdf.link(10,10,40,20,'https://orbiseum.com/#history?event=1%20(a)')
+  pdf.page(1000,1400);pdf.rect(0,0,10,10,[1,0,0])
+  const made=await pdf.bytes(),text=Buffer.from(made).toString('latin1'),start=+/startxref\n(\d+)/.exec(text)[1]
+  assert.match(text,/^%PDF-1\.7/);assert.match(text,/\/Count 2/);assert.match(text,/MediaBox\[0 0 500 700\]/);assert.match(text,/event=1%20\\\(a\\\)/)
+  assert.equal(text.slice(start,start+4),'xref')
+  for(const [i,[,at]] of [...text.slice(start).matchAll(/(\d{10}) 00000 n/g)].entries())assert.equal(text.slice(+at,+at+8).startsWith(`${i+1} 0 obj`),true)
+  assert.ok(made.length<12000)
 })

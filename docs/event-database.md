@@ -17,6 +17,8 @@ The database uses [FTS5](https://sqlite.org/fts5.html) for text and [R*Tree](htt
 - **Days.** An event stands on the day of the calendar used at its time. Julian days are marked and not converted.
 - **Typefaces.** Files from the Fontsource packages in `src/paper/fonts`, all under the SIL Open Font License, texts in `public/paper/OFL.txt`.
 - **Start page.** `src/paper/front.js` prints the upper part of today’s front page there, with the same lead, look and picture. It loads after the page itself.
+- **PDF.** The button makes an A3 page of the edition on the screen, without a server. `src/paper/typeset.js` lets the browser lay out a copy and notes where each word, rule and picture stands, `src/paper/pdf.js` writes the file. A day gets one page if it fits, a week several. Its typefaces in `src/paper/pdf` come from `python3 scripts/paper-fonts.py`; run it again if a look gets a new one.
+- **RSS.** [newspaper.xml](https://orbiseum.com/newspaper.xml) and, in German, [zeitung.xml](https://orbiseum.com/zeitung.xml) hold the daily editions of the last two weeks. `scripts/feed.mjs` writes them when the website is built, and the workflow *Publish Orbiseum* runs each night at 00:07 UTC for the new day. The apps show the address but carry no feed.
 - **Not there yet.** Apple TV has no newspaper.
 
 ## History quiz

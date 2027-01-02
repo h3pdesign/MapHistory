@@ -1,9 +1,10 @@
-import {createElement,ArrowLeft,ArrowRight,ChevronLeft,ChevronRight,Printer} from 'lucide'
+import {createElement,ArrowLeft,ArrowRight,ChevronLeft,ChevronRight,Copy,FileDown,LoaderCircle,Printer,Rss} from 'lucide'
 import {language,onLanguage,languageButton} from '../i18n.js'
 import {musicButton} from '../musicSwitch.js'
 import {setScene} from '../music.js'
 import {app} from '../app.js'
 import {locate} from '../files.js'
+import {download} from '../export.js'
 import {leaving} from '../trail.js'
 import {museums} from '../museums.js'
 import {addressOf,kindOf} from '../startToday.js'
@@ -28,9 +29,11 @@ export function createPaper(leave){
   el.id='newspaper'
   const back=button('icon',()=>leave(),createElement(ArrowLeft)),heading=make('h1'),header=make('header','',back,heading,make('div','spacer'))
   back.dataset.back=''
-  const tools=make('div','npTools'),desk=make('div','npDesk')
+  const tools=make('div','npTools'),feed=make('div','npFeed'),told=make('p','npTold'),desk=make('div','npDesk')
+  feed.hidden=told.hidden=true
+  told.setAttribute('role','alert')
   desk.tabIndex=-1
-  el.append(header,tools,desk)
+  el.append(header,tools,feed,told,desk)
   document.body.append(el)
   musicButton(header);languageButton(header)
 
@@ -62,7 +65,46 @@ export function createPaper(leave){
     const now=state.week?days.some(isToday):isToday(day)
     tools.replaceChildren(...[kinds,make('div','npDays',arrow(ChevronLeft,-step,state.week?t('Week before','Woche davor'):t('Day before','Tag davor')),pick,arrow(ChevronRight,step,state.week?t('Next week','Nächste Woche'):t('Next day','Nächster Tag'))),
       !now&&button('npNow',()=>open(new Date()),state.week?t('This week','Diese Woche'):t('Today','Heute')),make('span','spacer'),
-      !app&&button('npPrint',()=>window.print(),createElement(Printer),make('span','',t('Print','Drucken')))].filter(Boolean))
+      !app&&button('npPrint',()=>window.print(),createElement(Printer),make('span','',t('Print','Drucken'))),pdfButton(),feedButton()].filter(Boolean))
+  }
+
+  const named=(b,label)=>Object.assign(b,{title:label,ariaLabel:label})
+  let setting=false
+  function pdfButton(){
+    const b=named(button('npFile'+(setting?' busy':''),save,createElement(setting?LoaderCircle:FileDown),make('span','','PDF')),setting?t('The PDF is being made','Das PDF wird erstellt'):t('Download this edition as a PDF','Diese Ausgabe als PDF laden'))
+    b.disabled=setting||!shown
+    return b
+  }
+  const redraw=()=>tools.querySelector('.npFile')?.replaceWith(pdfButton())
+  async function save(){
+    const sheet=desk.querySelector('.npSheet'),title=of(paperName),{day,week}=shown,days=datesOf(day,week)
+    if(!sheet)return
+    setting=true;redraw();tell('')
+    try{
+      const {typeset}=await import('./typeset.js')
+      download(await typeset(sheet,`${title}, ${days}`,language),`${title} ${week?`${weekOf(day)[3].getFullYear()}-${t('week','Woche')}-${numberOfWeek(day)}`:keyOf(day)}.pdf`.replace(/[\s’]+/g,'-'),'application/pdf')
+    }catch(error){
+      console.error(error)
+      tell(t('The PDF could not be made. Please try again.','Das PDF konnte nicht erstellt werden. Bitte versuchen Sie es noch einmal.'))
+    }finally{setting=false;redraw()}
+  }
+  function tell(text){told.textContent=text;told.hidden=!text}
+
+  // The feed has an address for a feed reader. Most browsers would only show its source.
+  function feedButton(){
+    const b=named(button('npFeedKey',()=>{feed.hidden=!feed.hidden;b.ariaExpanded=String(!feed.hidden);if(!feed.hidden)feed.querySelector('input').focus()},createElement(Rss),make('span','','RSS')),t('Subscribe to the daily edition by RSS','Die Tagesausgabe per RSS abonnieren'))
+    b.ariaExpanded=String(!feed.hidden)
+    return b
+  }
+  function feedRow(){
+    const address=Object.assign(make('input'),{type:'text',readOnly:true,value:'https://orbiseum.com/'+(language==='de'?'zeitung.xml':'newspaper.xml'),ariaLabel:t('Address of the feed','Adresse des Feeds'),onfocus:()=>address.select()}),said=make('span','npSaid')
+    said.setAttribute('role','status')
+    const copy=button('',async()=>{
+      let done=true
+      try{await navigator.clipboard.writeText(address.value)}catch{address.focus();address.select();done=document.execCommand('copy')}
+      said.textContent=done?t('Copied','Kopiert'):t('Copy the marked address.','Kopieren Sie die markierte Adresse.')
+    },createElement(Copy),t('Copy','Kopieren'))
+    feed.replaceChildren(make('p','',t('Each day’s edition in your feed reader: add this address there.','Jeden Tag die neue Ausgabe im Feedreader: Fügen Sie dort diese Adresse hinzu.')),make('div','',address,copy,said))
   }
 
   const when=r=>make('span','npWhen',r.since>0&&r.since<3000?t(`${r.since} ${r.since===1?'year':'years'} ago`,`Vor ${r.since} ${r.since===1?'Jahr':'Jahren'}`):yearText(r.year))
@@ -131,19 +173,21 @@ export function createPaper(leave){
   function teaser(others,strip){
     return others.length?box('npWeek'+(strip?' npStrip':''),t('Also this week','Auch in dieser Woche'),make('ul','',others.map(r=>make('li','',make('small','',r.when.toLocaleDateString(locale(),{weekday:'long'})+', '+yearText(r.year)),link('',goTo(r),of(r.title)))))):''
   }
-  function masthead(edition,day){
-    const week=weekOf(day),many=edition.all.length,centuries=new Set(edition.all.map(r=>Math.ceil(r.year/100)-(r.year<0))).size
-    const last=week[6],first=week[0],sameYear=first.getFullYear()===last.getFullYear()
+  function datesOf(day,whole){
+    const week=weekOf(day),last=week[6],first=week[0],sameYear=first.getFullYear()===last.getFullYear()
     const span=long(first,sameYear?first.getMonth()===last.getMonth()?{month:undefined}:{}:{year:'numeric'})
     // "28 December 2026 to 3 January 2027", "7. bis 13. Dezember 2026"
     const start=language==='de'&&/^\d+$/.test(span)?span+'.':span
-    const dates=state.week?start+t(' to ',' bis ')+long(last,{year:'numeric'}):long(day,{weekday:'long',year:'numeric'})
+    return whole?start+t(' to ',' bis ')+long(last,{year:'numeric'}):long(day,{weekday:'long',year:'numeric'})
+  }
+  function masthead(edition,day){
+    const many=edition.all.length,centuries=new Set(edition.all.map(r=>Math.ceil(r.year/100)-(r.year<0))).size
     return make('div','npMast',
       make('p','npFolio',make('span','',state.week?t(`Week ${numberOfWeek(day)}`,`Woche ${numberOfWeek(day)}`):t(`No. ${numberOfDay(day)}`,`Nr. ${numberOfDay(day)}`)),make('span','',state.week?t('Weekly edition','Wochenausgabe'):t('Daily edition','Tagesausgabe')),
         make('span','',many===1?t('1 report','1 Meldung'):t(`${many} reports from ${centuries} ${centuries===1?'century':'centuries'}`,`${many} Meldungen aus ${centuries} ${centuries===1?'Jahrhundert':'Jahrhunderten'}`))),
       make('p','npTitle',t(...paperName)),
       make('p','npMotto',of(shown.age.manner)),
-      make('p','npDate',make('span','',t('News of the past','Neues von gestern')),make('strong','',dates),make('span','',of(shown.age.name))))
+      make('p','npDate',make('span','',t('News of the past','Neues von gestern')),make('strong','',datesOf(day,state.week)),make('span','',of(shown.age.name))))
   }
 
   /** Prints what is loaded, again when the look or the language changes. */
@@ -151,6 +195,7 @@ export function createPaper(leave){
     heading.textContent=t('Museum newspaper','Museumszeitung')
     el.setAttribute('aria-label',heading.textContent)
     back.setAttribute('aria-label',t('Back','Zurück'))
+    feedRow()
     controls()
     if(!shown)return
     const {edition,day,week,others,rings}=shown,{lead,side,days,notices}=edition,rest=days.flat()

@@ -67,6 +67,12 @@ export default {
       if(media)await Promise.all(media.gone.map(file=>rm(join(out,file))))
       await dropUnused(out,!!process.env.MEDIA_SITE)
       await packFolder(out)
+      // Only on the website: in an app the feed would stand still.
+      // Loaded here, as Vite would try to pack what an import above brings along.
+      if(process.env.MEDIA_SITE){
+        const {feedOf,feeds}=await import(new URL('scripts/feed.mjs',import.meta.url).href)
+        await Promise.all(feeds.map(({file,language})=>writeFile(join(out,file),feedOf(language,new Date(),media))))
+      }
     }
   }]
 }
