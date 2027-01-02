@@ -30,7 +30,7 @@ export function piecePage(country,own,{row,pieces,visit,home}){
   const text=own.stone&&country.reading(own)
   const el=make('article','cmPiece',make('div','cmShow',picture),make('div','cmTold',
     make('div','cmWays',button('cmHome',home,make('i','',String(hall.number)),of(hall.title)),make('span','spacer'),step(row[at-1],ArrowLeft),step(row[at+1],ArrowRight)),
-    make('h2','',of(own.name)),own.place?keyFacts([t('When','Wann'),yearOf(own.year)],[t('What and where','Was und wo'),of(own.place)]):make('p','cmWhat',yearOf(own.year)),make('p','',of(own.text)),
+    make('h2','',of(own.name)),keyFacts([t('When','Wann'),yearOf(own.year)],[t('What','Was'),own.what&&of(own.what)],[t('What and where','Was und wo'),own.place&&of(own.place)],own.today?[t('Today','Heute'),of(own.today)]:[t('Where','Wo'),own.where&&of(own.where)]),make('p','',of(own.text)),
     own.stone&&button('cmLink cmToText',()=>text.scrollIntoView({behavior:'smooth'}),t('Read the inscription','Die Inschrift lesen'),createElement(ArrowDown)),
     links.length>0&&make('div','cmLinks',links),
     own.unsure&&unfold(t('What is uncertain','Was unsicher ist'),make('p','',of(own.unsure))),

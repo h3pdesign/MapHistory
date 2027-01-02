@@ -1,7 +1,7 @@
 import {modelSound} from './modelSound.js'
 import * as T from 'three'
 import {OrbitControls} from 'three/addons/controls/OrbitControls.js'
-import {createElement,X,Info,Play,Pause,Sunrise,Sun,Sunset,Moon} from 'lucide'
+import {createElement,X,Footprints,History,Info,MapPin,Play,Pause,SquareSplitHorizontal,Sunrise,Sun,Sunset,Moon} from 'lucide'
 import {language,onLanguage} from './i18n.js'
 import {stands,unpack} from './plans.js'
 import {cityLink,openLink} from './links.js'
@@ -20,6 +20,9 @@ import {northernFronts} from './flensburgHouses.js'
 import './cityView.css'
 import {photoChanged,photoStage} from './photoStage.js'
 import {thenAndNow} from './cityCompare.js'
+import {fullItem} from './fullScreen.js'
+import {stageDock} from './stageDock.js'
+import {walks} from './walks/index.js'
 import {fetch} from './files.js'
 
 // An ancient city in 3D: its plan raised to buildings on the ground of its time. The city itself is described in a file
@@ -567,28 +570,27 @@ export const cityFile=async id=>(await ({rome:()=>import('./rome3d.js'),paris:()
 /**
  * Shows a city in 3D over the map in `host`. from is the place, scale and direction of the map, or null for the whole
  * city; setYear(year) moves the timeline, turned(degrees) reports how far the view is turned, ready() that it stands.
- * photos: the city can be photographed here. landed: a promise, the city appears only after it.
+ * photos: the city can be photographed here. full: {on(), toggle()}, the full screen of the page around it. landed: a promise, the city appears only after it.
  * A city with `ages` has a town, models and sights for each of them, as in src/parisAges.js. The years between have no view.
  */
-export function openCity({host:map,id,city:whole,year,from,setYear,turned,ready,photos=false,landed}){
+export function openCity({host:map,id,city:whole,year,from,setYear,turned,ready,photos=false,full,landed}){
   const {span,periods}=whole,ages=whole.ages||[whole],ageOf=y=>ages.findLast(a=>a.span[0]<=y)||ages[0]
   const el=document.createElement('section'),icon=i=>createElement(i).outerHTML
   el.id='city3d'
   el.innerHTML=`<div class="cityScene"><canvas class="cityNames"></canvas><p class="cityWait" role="status"></p>
-      <div class="citySights"><button class="icon" data-info aria-expanded="false">${icon(Info)}</button></div>
-      <div class="cityFoot"><section class="cityCard" hidden aria-live="polite"><button class="icon" data-hide>${icon(X)}</button><h2></h2><p class="cityDates"></p><p></p><p></p></section>
-      <div class="cityLine"><p class="cityYear"></p><div class="cityLight" role="group"><input type="range" min="0" max="24" step=".25"><output></output></div></div></div>
-      <section class="cityAbout" hidden></section><section class="cityKnown" hidden></section></div>
-    <div class="cityTime"><button class="icon" data-play></button><output></output><input type="range" min="${span[0]}" max="${span[1]}" step="1"><div class="cityPeriods"></div></div>`
+      <p class="cityYear"></p>
+      <div class="cityFoot"><section class="cityCard" hidden aria-live="polite"><button class="icon" data-hide>${icon(X)}</button><h2></h2><p class="cityDates"></p><p></p><p></p></section></div></div>`
   map.append(el)
-  const q=s=>el.querySelector(s),host=q('.cityScene'),names=q('.cityNames'),card=q('.cityCard'),about=q('.cityAbout'),slider=q('.cityTime input'),wait=q('.cityWait'),sights=q('.citySights'),info=q('[data-info]'),play=q('[data-play]')
+  const part=(name,inner='')=>Object.assign(document.createElement('div'),{className:name,innerHTML:inner})
+  const q=s=>el.querySelector(s),time=part('cityTime',`<button class="icon" data-play></button><output></output><input type="range" min="${span[0]}" max="${span[1]}" step="1"><div class="cityPeriods"></div>`),glow=part('cityLight','<div class="dockChoice"></div><div class="cityClock"><input type="range" min="0" max="24" step=".25"><output></output></div>'),told=part('dockWords'),host=q('.cityScene'),names=q('.cityNames'),card=q('.cityCard'),about=part('cityAbout'),slider=time.querySelector('input'),wait=q('.cityWait'),sights=part('dockList'),play=time.querySelector('[data-play]')
   const within=next=>{
     const y=Math.max(span[0],Math.min(span[1],next))||1,{span:[,last]}=ageOf(y),after=ages.find(a=>a.span[0]>y)?.span[0]
     return y<=last?y:y-last<after-y?last:after
   }
   // What is known of the houses: they take the colours of city.known, and a list says what each means and how many there are.
   let city=ageOf(within(year)),kinds=city.known||[]
-  const key=q('.cityKnown'),known=document.createElement('button')
+  const key=part('cityKnown'),known=document.createElement('button')
+  key.hidden=true;known.className='cityTell'
   known.setAttribute('aria-pressed','false')
   known.onclick=()=>{const on=key.hidden;known.setAttribute('aria-pressed',String(on));key.hidden=!on;world?.tell(on&&kinds.map(k=>k[0]));pair.world?.tell(on&&(pair.world.city.known||[]).map(k=>k[0]));shares()}
   function shares(){
@@ -601,14 +603,15 @@ export function openCity({host:map,id,city:whole,year,from,setYear,turned,ready,
     }))
   }
   // The hour of the day: four that suit every city, and a slider for all between them.
-  const latitude=(city.ground.south+city.ground.north)/2,glow=q('.cityLight'),clock_=glow.querySelector('input'),low=(from,to)=>{let a=from,b=to;for(let i=0;i<20;i++){const m=(a+b)/2;if(sunAt(m,latitude).height<9)a=m;else b=m}return Math.round(a*4)/4}
+  const latitude=(city.ground.south+city.ground.north)/2,clock_=glow.querySelector('input'),low=(from,to)=>{let a=from,b=to;for(let i=0;i<20;i++){const m=(a+b)/2;if(sunAt(m,latitude).height<9)a=m;else b=m}return Math.round(a*4)/4}
   const hours=[[Sunrise,low(3,12),'Morning','Morgen'],[Sun,city.hour??15,'Day','Tag'],[Sunset,low(24,12),'Evening','Abend'],[Moon,22,'Night','Nacht']]
-  glow.prepend(...hours.map(([i,at])=>{const b=document.createElement('button');b.append(createElement(i));b.onclick=()=>daytime(at);return b}))
+  glow.firstChild.append(...hours.map(([i,at])=>{const b=document.createElement('button');b.append(createElement(i),document.createElement('span'));b.onclick=()=>daytime(at);return b}))
   function daytime(at){
     if(at!==undefined){world?.shine(at);pair.world?.shine(at)}
     const now=at??city.hour??15
     clock_.value=now;glow.querySelector('output').textContent=`${Math.floor(now)%24}:${String(Math.round(now%1*60)).padStart(2,'0')}`
     ;[...glow.querySelectorAll('button')].forEach((b,i)=>b.setAttribute('aria-pressed',String(hours[i][1]===now)))
+    bar()
   }
   clock_.oninput=()=>daytime(Number(clock_.value))
   let world,later,playing,done=false,asked=year
@@ -616,7 +619,7 @@ export function openCity({host:map,id,city:whole,year,from,setYear,turned,ready,
   // The same city in a later year over this one. Both keep the same eye, hour and colours.
   const follow=()=>{if(world)pair.world?.stand(world.held())}
   const pair=thenAndNow({host,foot:q('.cityFoot'),periods,end:span[1],dated,year:()=>year,choose:next=>choose(next),
-    changed(on){el.classList.toggle('comparing',on);card.hidden=true;photoChanged();world?.redraw()},
+    changed(on){el.classList.toggle('comparing',on);card.hidden=true;photoChanged();bar();world?.redraw()},
     redraw(){world?.redraw();pair.world?.redraw()},
     async build(at,host,names,hidden){
       const city=ageOf(at),parts=await partsOf(city)
@@ -631,15 +634,28 @@ export function openCity({host:map,id,city:whole,year,from,setYear,turned,ready,
   // The view below has its own keys.
   el.addEventListener('keydown',e=>e.stopPropagation())
   q('[data-hide]').onclick=()=>{card.hidden=true}
-  info.onclick=()=>{about.hidden=!about.hidden;info.setAttribute('aria-expanded',String(!about.hidden))}
+  // The bar at the foot of the picture, the same as in every 3D place.
+  const sound=modelSound('city',id),dock=stageDock(host,{zoom:k=>world?.zoom(k),home:()=>world?.home()}),walk=walks.find(w=>w.more?.[2].startsWith(`#cities?city=${id}&`))
+  function bar(){
+    const now=Number(clock_.value)
+    dock.set(world?[
+      {id:'light',icon:now<hours[0][1]-1||now>hours[2][1]+1?Moon:now<=hours[0][1]?Sunrise:now>=hours[2][1]?Sunset:Sun,name:t('Light','Licht'),tray:glow},
+      {id:'year',icon:History,name:t('Year','Jahr'),value:dated(year),tray:time,shown(){const on=time.querySelector('[aria-pressed=true]');if(on)on.parentElement.scrollLeft=on.offsetLeft-on.parentElement.offsetLeft-20}},
+      {id:'compare',icon:SquareSplitHorizontal,name:t('Compare','Vergleich'),on:pair.on,run:()=>{dock.close();pair.toggle()}},
+      {id:'places',icon:MapPin,name:t('Places','Orte'),tray:sights,once:true},
+      walk&&{id:'walk',icon:Footprints,name:t('Walk','Rundgang'),run:()=>openLink('#walks?place='+walk.id)},
+      {id:'info',icon:Info,name:t('Info','Info'),tray:told},
+      {id:'sound',button:sound},
+      full&&fullItem(full.on(),full.toggle)]:[])
+  }
   function dates(){
     const german=Number(language==='de'),beyond=asked>span[1]?t(' · the 3D view ends here',' · hier endet die 3D-Ansicht'):asked<span[0]?t(' · the 3D view begins here',' · hier beginnt die 3D-Ansicht'):asked&&asked!==year?t(` · no 3D view for ${asked}`,` · keine 3D-Ansicht für ${asked}`):''
     q('.cityYear').textContent=`${city.name[german]} ${t('around','um')} ${dated(year)}${beyond}`
-    q('.cityTime output').textContent=dated(year)
+    time.querySelector('output').textContent=dated(year);bar()
     slider.value=year
     slider.setAttribute('aria-valuetext',dated(year))
     slider.style.setProperty('--pct',(year-span[0])/(span[1]-span[0])*100+'%')
-    ;[...q('.cityPeriods').children].forEach((b,i)=>b.setAttribute('aria-pressed',String(periods[i][0]===year)))
+    ;[...time.querySelector('.cityPeriods').children].forEach((b,i)=>b.setAttribute('aria-pressed',String(periods[i][0]===year)))
     pair.years()
   }
   const title=(b,text)=>{b.title=text;b.setAttribute('aria-label',text)}
@@ -647,12 +663,13 @@ export function openCity({host:map,id,city:whole,year,from,setYear,turned,ready,
   function labels(){
     el.setAttribute('aria-label',t(city.name[0]+' in 3D',city.name[1]+' in 3D'))
     slider.setAttribute('aria-label',t('Year','Jahr'))
-    title(q('[data-hide]'),t('Close','Schließen'));title(info,t('About this view','Über diese Ansicht'))
+    title(q('[data-hide]'),t('Close','Schließen'))
     title(play,playing?'Pause':t('Play the development','Entwicklung abspielen'))
-    glow.setAttribute('aria-label',t('Time of day','Tageszeit'));clock_.setAttribute('aria-label',t('Hour','Uhrzeit'));[...glow.querySelectorAll('button')].forEach((b,i)=>title(b,t(...hours[i].slice(2))))
+    glow.setAttribute('aria-label',t('Time of day','Tageszeit'));clock_.setAttribute('aria-label',t('Hour','Uhrzeit'));[...glow.querySelectorAll('button')].forEach((b,i)=>{b.lastChild.textContent=t(...hours[i].slice(2))})
     known.textContent=t('Which houses are known?','Welche Häuser sind belegt?');shares()
-    q('.cityPeriods').replaceChildren(...periods.map(([y,name])=>make(t(...name)+' · '+dated(y),()=>choose(y))))
-    sights.replaceChildren(info,modelSound('city',id),pair.button,sureMark('city','reconstructed',['The ground plans come from the plan of the city. Most heights are estimated, and columns, windows and roofs follow what was usual, not a survey. The card of a building says where its height comes from.','Die Grundrisse stammen aus dem Plan der Stadt. Die meisten Höhen sind geschätzt, Säulen, Fenster und Dächer folgen dem Üblichen, nicht einer Vermessung. Woher seine Höhe stammt, sagt die Karte eines Gebäudes.']),...city.known?[known]:[],...city.sights.map(([name,lon,lat,far,turn,first=-Infinity])=>make(t(...name),()=>{
+    time.querySelector('.cityPeriods').replaceChildren(...periods.map(([y,name])=>make(t(...name)+' · '+dated(y),()=>choose(y))))
+    told.replaceChildren(sureMark('city','reconstructed',['The ground plans come from the plan of the city. Most heights are estimated, and columns, windows and roofs follow what was usual, not a survey. The card of a building says where its height comes from.','Die Grundrisse stammen aus dem Plan der Stadt. Die meisten Höhen sind geschätzt, Säulen, Fenster und Dächer folgen dem Üblichen, nicht einer Vermessung. Woher seine Höhe stammt, sagt die Karte eines Gebäudes.']),...city.known?[known,key]:[],about)
+    sights.replaceChildren(...city.sights.map(([name,lon,lat,far,turn,first=-Infinity])=>make(t(...name),()=>{
       if(city.dated){if(first>0&&year!==first)choose(first)}else if(year<first)choose(city.usual)
       world?.look(lon,lat,far,turn)
     })))
@@ -681,7 +698,7 @@ export function openCity({host:map,id,city:whole,year,from,setYear,turned,ready,
     else step()
   }
   pause()
-  slider.oninput=()=>{pause();q('.cityTime output').textContent=dated(Number(slider.value)||1);clearTimeout(later);later=setTimeout(()=>setYear(Number(slider.value)||1),160)}
+  slider.oninput=()=>{pause();time.querySelector('output').textContent=dated(Number(slider.value)||1);clearTimeout(later);later=setTimeout(()=>setYear(Number(slider.value)||1),160)}
   daytime();labels()
   const stopLabels=onLanguage(labels)
   const failed=e=>{
@@ -700,7 +717,7 @@ export function openCity({host:map,id,city:whole,year,from,setYear,turned,ready,
       follow()
       if(clock_.value!=world.hour())world.shine(Number(clock_.value))
       wait.hidden=true
-      el.classList.add('ready')
+      el.classList.add('ready');bar()
       if(!key.hidden)world.tell(kinds.map(k=>k[0]))
       shares()
       if(!stand)ready()
@@ -716,7 +733,7 @@ export function openCity({host:map,id,city:whole,year,from,setYear,turned,ready,
     noPhoto?.()
     city=ageOf(year);kinds=city.known||[]
     held=world?.held()||held
-    world?.dispose();world=null
+    world?.dispose();world=null;bar()
     card.hidden=true;wait.hidden=false
     labels();load(held)
   }
@@ -758,6 +775,8 @@ export function openCity({host:map,id,city:whole,year,from,setYear,turned,ready,
     has:(lon,lat)=>{const {west,south,east,north}=city.ground;return lon>west&&lon<east&&lat>south&&lat<north},
     look:(lon,lat)=>world?.look(lon,lat,650),
     home:()=>world?.home(),zoom:k=>world?.zoom(k),north:()=>world?.north(),
+    // The full screen has changed.
+    bar,
     parts:()=>world?.parts(),walk:(...a)=>world?.walk(...a),
     // Centre, scale and direction of the map that shows the same.
     eye:()=>world?.eye(),
@@ -768,7 +787,7 @@ export function openCity({host:map,id,city:whole,year,from,setYear,turned,ready,
       done=true
       pair.close()
       noPhoto?.()
-      pause();clearTimeout(later);clearTimeout(building);stopLabels()
+      pause();clearTimeout(later);clearTimeout(building);stopLabels();dock.remove()
       el.classList.remove('ready')
       setTimeout(()=>{world?.dispose();el.remove()},fade?300:0)
     }
@@ -1517,7 +1536,7 @@ function scene({city,items,town,buffer,host,names,year,show,from,stand,turned,le
     marks=[]
     const boxes=[],said=new Set(),far=camera.position.distanceTo(controls.target)
     const frame=host.getBoundingClientRect()
-    for(const control of host.closest('.atlasMap')?.querySelectorAll('.atlasZoom,.developCity,.cityLight,.windRose')||[]){
+    for(const control of host.closest('.atlasMap')?.querySelectorAll('.atlasZoom,.developCity,.cityYear,.windRose,.dockBar,.dockTray,.dockZoom')||[]){
       const r=control.getBoundingClientRect()
       if(r.width&&r.height)boxes.push([r.left-frame.left,r.top-frame.top,r.right-frame.left,r.bottom-frame.top])
     }

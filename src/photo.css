@@ -2,8 +2,6 @@
 button.photoChoice:is(#_,*){display:inline-flex;align-items:center;justify-content:center;flex:none;width:32px;min-width:32px;height:32px;padding:0;border:1px solid var(--line);border-radius:8px;background:var(--surface);color:var(--accent)}
 button.photoChoice[hidden]:is(#_,*){display:none}
 button.photoChoice svg{width:17px;height:17px}
-/* The bar of a battle is full on a phone, so the camera lies on the picture there, below the heart. */
-@media(max-width:760px){#battle.tabbed .battleTop>button.photoChoice:is(#_,*){position:fixed;z-index:3;top:calc(var(--head) + 52px);left:10px;width:36px;height:36px;border-radius:18px;box-shadow:0 1px 6px #0003}}
 .photoAway:is(#_,*),.photoAway:is(#_,*) *{visibility:hidden!important}
 .photoMode{position:absolute;inset:0;z-index:50;overflow:hidden;pointer-events:none;color:#fff;font-size:14px}
 .photoMode button{pointer-events:auto}

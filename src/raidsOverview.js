@@ -227,7 +227,7 @@ export async function openRaidsOverview(root,data,options,start='cities'){
     Promise.all([import('./modelTools.js'),import('./motors.js'),import('./planeStage.js'),import('./planeModel.js')]).then(([{modelTools},{motorOf},{planeStage},{buildPlane}])=>{
       if(own!==turn||!host.isConnected)return
       stage=planeStage(host,buildPlane(p.id),{title:p.name,sub:`${t(...p.role)} · ${metres(p.span)}`,label:t(`Model of the ${p.name}. Turn it with the arrow keys, plus and minus bring it closer, Shift and the arrow keys move it.`,`Modell der ${p.name}. Mit den Pfeiltasten drehen, mit Plus und Minus heranholen, mit Umschalt und Pfeiltasten verschieben.`)})
-      host.append(modelTools(stage,{id:'air-'+p.id,drive:motorOf('air-'+p.id)}),fullScreenButton(host));host.classList.add('ready');hint.hidden=false
+      host.append(modelTools(stage,{id:'air-'+p.id,drive:motorOf('air-'+p.id),full:fullScreenButton(host)}));host.classList.add('ready');hint.hidden=false
     }).catch(error=>console.warn('The picture stays, the model cannot be shown.',error))
   }
   const visitPage=c=>{leaving();page(c)}

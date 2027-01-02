@@ -516,7 +516,7 @@ export function createShips(leave){
       host.classList.add('ready')
       if(weapons.length)host.parentElement.querySelector('figcaption').append(make('span','stageWeapons',`${t('In front','Davor')}: ${beside.map(o=>t(...o.n)).join(', ')}, ${stage.times>1?t(`drawn ${stage.times} times larger than the model`,`${stage.times}-mal größer gezeichnet als das Modell`):t('at the same scale as the model','im selben Maßstab wie das Modell')}`))
       if(longKinds.has(s.k))stage.view(18,9,1)
-      host.append(fullScreenButton(host.parentElement));host.after(modelTools(stage,{id:s.id,drive,guns:true,expected:d?.size,accuracy:!s.land&&(d.measured||measuredModels[d.model.kind])?2:!s.land&&d.size&&!d.rough?1:0}))
+      host.after(modelTools(stage,{id:s.id,full:fullScreenButton(host.parentElement),drive,guns:true,expected:d?.size,accuracy:!s.land&&(d.measured||measuredModels[d.model.kind])?2:!s.land&&d.size&&!d.rough?1:0}))
       modelParts(stage,partEntry(s,d),host.parentElement)
     }catch(e){console.warn(e);host.parentElement.classList.add('flat')}
   }

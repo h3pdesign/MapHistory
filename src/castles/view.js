@@ -754,6 +754,14 @@ bend+=up-vec3(0.,1.,0.);`,after:wave}))
     return [...region?.names||[],...[...all.values()].filter(({box})=>part==='solid'||Math.abs(clip.distanceToPoint(box.getCenter(v)))<12).map(({item,box})=>({item,at:[(box.min.x+box.max.x)/2,box.max.y+1.5,(box.min.z+box.max.z)/2]}))]
   }
   let down=null
+  canvas.addEventListener('keydown',e=>{
+    const [turn,tip]={ArrowLeft:[1,0],ArrowRight:[-1,0],ArrowUp:[0,1],ArrowDown:[0,-1]}[e.key]||[]
+    if(turn!==undefined){flight=null;controls.rotateLeft(turn*.12);controls.rotateUp(tip*.08);controls.update();ask()}
+    else if(!e.ctrlKey&&!e.metaKey&&['+','=','-'].includes(e.key))zoom(e.key==='-'?1.3:1/1.3)
+    else return
+    e.preventDefault()
+  })
+  function zoom(by){const v=camera.position.clone().sub(controls.target);v.setLength(Math.max(controls.minDistance,Math.min(controls.maxDistance,v.length()*by)));camera.position.copy(controls.target).add(v);controls.update();ask()}
   canvas.addEventListener('pointerdown',e=>{down=e.isPrimary?[e.clientX,e.clientY,performance.now()]:null})
   canvas.addEventListener('pointerup',e=>{if(!down||!e.isPrimary)return;const [x,y,at]=down;down=null;if(Math.hypot(e.clientX-x,e.clientY-y)<6&&performance.now()-at<500){const item=pick(e.clientX,e.clientY);select(item);onPick?.(item)}})
   /** view: [place [x,y,z], bearing the eye looks from, its height in degrees, distance]. */
@@ -815,7 +823,7 @@ bend+=up-vec3(0.,1.,0.);`,after:wave}))
     canvas,renderer,castle,look,get sun(){return given},setYear,setCut,select,names,setSun,setTime:id=>{setTime(id);ask()},get time(){return time},ask,paint,get chosen(){return chosen},get triangles(){return renderer.info.render.triangles},
     /** Where a place is on the picture, or null behind the eye. */
     place(p){spot.set(...p).project(camera);return spot.z>1?null:[(spot.x+1)/2*host.clientWidth,(1-spot.y)/2*host.clientHeight,camera.position.distanceTo(new T.Vector3(...p))]},
-    zoom(by){const v=camera.position.clone().sub(controls.target);v.setLength(Math.max(controls.minDistance,Math.min(controls.maxDistance,v.length()*by)));camera.position.copy(controls.target).add(v);controls.update();ask()},
+    zoom,
     state:()=>[camera.position.toArray(),controls.target.toArray()],
     restore([p,t]){flight=null;camera.position.fromArray(p);controls.target.fromArray(t);controls.update();ask()},
     /** Only the castle above the height `foot`, without land and sky, for its picture on the map. loose: with ships, people and the like. */

@@ -47,6 +47,19 @@ export function trackpad(canvas,{swipe,rotate,zoom}) {
   canvas.addEventListener('gestureend',e=>{e.preventDefault();gesture=null})
 }
 
+/** The same by key: the arrow keys turn, plus and minus bring the view closer and take it away. */
+export function turnKeys(canvas,{swipe,zoom}){
+  canvas.tabIndex=0
+  canvas.addEventListener('keydown',e=>{
+    if(e.ctrlKey||e.metaKey||e.altKey)return
+    const way={ArrowLeft:[40,0],ArrowRight:[-40,0],ArrowUp:[0,30],ArrowDown:[0,-30]}[e.key]
+    if(way)swipe(...way)
+    else if('+=-'.includes(e.key))zoom(e.key==='-'?1/1.25:1.25)
+    else return
+    e.preventDefault()
+  })
+}
+
 /**
  * A model that has been brought closer can be moved up, down and sideways: two fingers, the right button, or Shift with the left button or the arrow keys.
  * low and high are the corners of the model, far() is the distance from which all of it is seen. From there it stands in the middle again.

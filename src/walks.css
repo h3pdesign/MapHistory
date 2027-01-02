@@ -32,8 +32,8 @@
 .walkWait{position:absolute;inset:0;display:grid;place-items:center;margin:0;padding:30px;text-align:center;font-size:16px;background:linear-gradient(#0b0f12a6,#0b0f12a6),var(--picture,none) center/cover #0b0f12;transition:opacity .5s,display .5s allow-discrete}
 .walkWait[hidden]{opacity:0;pointer-events:none}
 /* On dark panes, so that the words can be read before the sea as well as in a dark room. */
-.walkWords,.walkHint,.walkStops{background:#0b1216e0;border:1px solid #ffffff26;border-radius:14px}
-#walks .walkWords{position:absolute;left:50%;bottom:calc(18px + env(safe-area-inset-bottom));transform:translateX(-50%);width:min(660px,calc(100% - 32px));padding:14px 18px 12px}
+.walkWords,.walkHint{background:#0b1216e0;border:1px solid #ffffff26;border-radius:14px}
+#walks .walkWords{position:absolute;left:50%;bottom:calc(var(--dock) + 8px);transform:translateX(-50%);width:min(660px,calc(100% - 32px));padding:14px 18px 12px}
 #walks .walkWords h2{display:block;height:auto;margin:0 0 5px;font:normal 23px/1.15 var(--serif);letter-spacing:-.3px;color:inherit}
 .walkWords p{margin:0 0 10px;font-size:14.5px;line-height:1.5;text-wrap:pretty}
 .walkWords.onWay p{display:none}
@@ -49,26 +49,13 @@
 .walkFoot small{font-size:13px;color:#c3cccd;font-variant-numeric:tabular-nums;margin-right:auto;padding-left:4px}
 .walkHint{position:absolute;left:50%;top:14px;transform:translateX(-50%);display:flex;align-items:center;gap:10px;width:max-content;max-width:min(620px,calc(100% - 560px));margin:0;padding:9px 15px;font-size:13.5px;line-height:1.4;pointer-events:none}
 .walkHint svg{flex:none;width:18px;height:18px}
-.walkMark{position:absolute;left:16px;top:16px;display:grid;justify-items:start;gap:8px}
-#walks .walkMark :is(.sureMark,a){padding:5px 11px;border:1px solid #ffffff26;border-radius:15px;background:#0b1216e0;color:#f1f3f2;font-size:12.5px;text-decoration:none}
-#walks .walkMark a:hover{background:#1d282e}
-.walkPage .seaSwitch{border:1px solid #ffffff26;background:#0b1216e0}
-.walkStops{position:absolute;right:16px;bottom:calc(18px + env(safe-area-inset-bottom));z-index:3;max-height:calc(100% - 90px);overflow:auto;margin:0;padding:8px;list-style:none;counter-reset:s}
-.walkStops button{display:flex;gap:10px;width:100%;height:auto;min-height:36px;padding:7px 12px;border:0;border-radius:8px;background:none;color:inherit;font-size:13.5px;text-align:left;white-space:normal}
-.walkStops li{counter-increment:s}
-.walkStops button::before{content:counter(s);min-width:1.4em;color:#9fb0b4;font-variant-numeric:tabular-nums}
-#walks .walkStops button:is(:hover,[aria-current]){background:#ffffff1f}
-#walks .walkPage .fullScreen{top:10px;right:62px;background:#0b1216e0;border-color:#ffffff26;color:#f1f3f2}
-#walks .walkPage.wholeScreen .fullScreen{right:14px}
-#walks .walkLoud{position:absolute;top:10px;right:110px;display:grid;place-items:center;width:40px;height:40px;padding:0;border:1px solid #ffffff26;border-radius:50%;background:#0b1216e0;color:#f1f3f2}
-#walks .wholeScreen .walkLoud{right:62px;margin-top:env(safe-area-inset-top)}
-.walkLoud svg{width:17px;height:17px}
 .mouseWalk .walkView canvas{cursor:none}
 #walks .walkPage.wholeScreen{background:#0b0f12;padding:0}
 @media(max-width:900px){.walkHall{padding:22px 16px 90px}#walks .walkIntro h2{font-size:32px}
-  .walkHint{top:62px;max-width:calc(100% - 32px)}.walkMark a{display:none}.walkPage:has(.seaSwitch:not([hidden])) .walkHint{top:106px}}
+  .walkHint{max-width:calc(100% - 84px);left:16px;transform:none}}
 /* The stick stands above the words. */
-@media(pointer:coarse){#walks .walkStick{bottom:calc(var(--words,190px) + 34px)}}
-@media(pointer:coarse) and (max-height:500px){#walks .walkStick{bottom:20px}#walks .walkWords{left:150px;right:16px;width:auto;transform:none;padding:10px 14px}.walkWords p{font-size:13px;margin-bottom:6px;max-height:5.6em;overflow:auto}}
-@media(max-width:600px){.walkWords p{font-size:13.5px;max-height:9.2em;overflow:auto}#walks .walkWords{padding:12px 14px 10px}}
-@media(max-width:600px){.walkMark{gap:16px}.walkPage:has(.seaSwitch:not([hidden])) .walkHint{top:114px}}
+@media(pointer:coarse){#walks .walkStick{bottom:calc(var(--dock) + var(--words,60px) + 26px)}}
+@media(pointer:coarse) and (max-height:500px){#walks .walkStick{bottom:20px}#walks .walkWords{left:150px;right:16px;width:auto;transform:none;padding:10px 14px}.walkWords p{font-size:13px;margin-bottom:6px;max-height:4.5em;overflow:auto}}
+/* Before the tour begins a phone shows the place, not what is said about it: that stands behind Info. */
+@media(max-width:600px){.walkWords p{font-size:13.5px;max-height:9.2em;overflow:auto}#walks .walkWords{width:calc(100% - 24px);padding:12px 14px 10px}
+  #walks .walkWords.walkIdle{padding:5px;border-radius:25px;width:auto}.walkIdle :is(h2,p,small),.walkIdle .walkFoot>.icon{display:none!important}}

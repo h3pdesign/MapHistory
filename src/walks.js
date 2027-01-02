@@ -1,4 +1,4 @@
-import {createElement,ArrowLeft,ArrowRight,Play,Pause,Footprints,ListOrdered,Volume2,VolumeX} from 'lucide'
+import {createElement,ArrowLeft,ArrowRight,Play,Pause,Footprints,Info,MapPin,Volume2,VolumeX,Waves} from 'lucide'
 import {language,onLanguage,languageButton} from './i18n.js'
 import {musicButton} from './musicSwitch.js'
 import {leaving} from './trail.js'
@@ -6,7 +6,8 @@ import {openLink} from './links.js'
 import {closeButton} from './closeDetail.js'
 import {growInto} from './grow.js'
 import {photoStage} from './photoStage.js'
-import {fullScreenButton} from './fullScreen.js'
+import {fullItem,wholeScreen} from './fullScreen.js'
+import {stageDock} from './stageDock.js'
 import {sureMark} from './certainty.js'
 import {button,make,of,t} from './biology/parts.js'
 import {pages,walks} from './walks/index.js'
@@ -24,27 +25,36 @@ export function createWalks(leave){
   const back=button('icon',()=>id?home():leave(),createElement(ArrowLeft)),heading=make('h1'),header=make('header','',back,heading,make('div','spacer'))
   back.dataset.back=''
   const hall=make('div','walkHall'),page=make('div','walkPage'),view=make('div','walkView'),shade=make('div','walkShade'),wait=make('p','walkWait')
-  const words=make('section','walkWords'),title=make('h2'),text=make('p'),count=make('small'),foot=make('div','walkFoot'),hint=make('p','walkHint'),mark=make('div','walkMark'),list=make('ol','walkStops')
-  const before=button('icon',()=>step(-1),createElement(ArrowLeft)),play=button('walkPlay',()=>walk?.state.playing?walk.pause():walk?.play()),after=button('icon',()=>step(1),createElement(ArrowRight)),stops=button('icon',()=>{list.hidden=!list.hidden;label()},createElement(ListOrdered))
+  const words=make('section','walkWords'),title=make('h2'),text=make('p'),count=make('small'),foot=make('div','walkFoot'),hint=make('p','walkHint'),mark=make('div','dockWords'),list=make('ol','dockList')
+  const before=button('icon',()=>step(-1),createElement(ArrowLeft)),play=button('walkPlay',()=>walk?.state.playing?walk.pause():walk?.play()),after=button('icon',()=>step(1),createElement(ArrowRight))
   wait.setAttribute('role','status');words.setAttribute('aria-live','polite')
-  foot.append(before,play,after,count,stops);words.append(title,text,foot);view.append(shade)
-  page.append(view,mark,hint,list,words,wait)
+  foot.append(before,play,after,count);words.append(title,text,foot);view.append(shade)
+  page.append(view,hint,words,wait)
   el.append(header,hall,page);document.body.append(el)
   musicButton(header);languageButton(header)
-  const full=fullScreenButton(page,()=>size()),loud=button('walkLoud',()=>setEffects(!effects.on));page.append(loud,full)
+  const full=wholeScreen(page,()=>{size();controls()}),dock=stageDock(page)
+  /** The bar at the foot of the picture. */
+  function controls(){
+    dock.set(live&&walk?[
+      boats&&{id:'sea',icon:Waves,name:t('Sea','Seegang'),tray:choose.el},
+      {id:'places',icon:MapPin,name:t('Places','Orte'),tray:list,once:true},
+      {id:'info',icon:Info,name:t('Info','Info'),tray:mark},
+      {id:'sound',icon:effects.on?Volume2:VolumeX,name:t('Sound','Ton'),state:effects.on?t('on','an'):t('off','aus'),run:()=>setEffects(!effects.on)},
+      fullItem(full.on(),full.toggle)]:[])
+  }
 
-  let sea='moderate',swell=null
-  const choose=seaSwitch(now=>{sea=now;choose.show(sea);swell?.()});choose.el.hidden=true
+  let sea='moderate',swell=null,boats=false
+  const choose=seaSwitch(now=>{sea=now;choose.show(sea);swell?.()})
   let id='',place=null,tour=[],walk=null,live=null,turn=0
   const tell=()=>el.dispatchEvent(new CustomEvent('walkchange',{detail:id?'place='+id:''}))
   const step=n=>{if(!walk)return;const now=walk.state.stop;walk.go(Math.max(0,Math.min(tour.length-1,now<0?0:now+n)),false)}
   function home(){leaving();enter('')}
   function enter(next,at){
-    close();id=next;place=walks.find(w=>w.id===id)||null;if(!place)id=''
+    close();if(!next&&full.on())full.toggle();id=next;place=walks.find(w=>w.id===id)||null;if(!place)id=''
     hall.hidden=!!id;page.hidden=!id;draw();tell()
     if(place)load(place,at).catch(e=>{wait.textContent=t('This place could not be opened. ','Dieser Ort ließ sich nicht öffnen. ')+e.message;wait.hidden=false})
   }
-  function close(){turn++;live?.();live=walk=swell=null;choose.el.hidden=true;list.hidden=true;shade.style.opacity=0}
+  function close(){turn++;live?.();live=walk=swell=null;boats=false;controls();shade.style.opacity=0}
   function cards(){
     hall.replaceChildren(make('div','walkIntro',make('h2','',t('Walking tours in 3D','Rundgänge in 3D')),make('p','',t('Look around, go where you like, or follow the guided tour.','Sieh dich um, geh, wohin du willst, oder folge der Führung.'))),
       make('div','walkCards',...[...walks,...pages].map(w=>{
@@ -58,18 +68,18 @@ export function createWalks(leave){
     title.textContent=of(stop?stop.title:place.name);text.textContent=of(stop?stop.text:place.text)
     words.classList.toggle('onWay',!!stop&&!s.arrived);words.classList.toggle('walkIdle',!stop);count.textContent=stop?`${s.stop+1} / ${tour.length}`:''
     play.replaceChildren(createElement(on?Pause:Play),make('span','',on?t('Pause','Pause'):stop?t('Go on','Weiter'):t('Guided tour','Führung')))
-    for(const [b,name] of [[before,t('Previous stop','Vorige Station')],[after,t('Next stop','Nächste Station')],[stops,t('All stops','Alle Stationen')]]){b.title=name;b.setAttribute('aria-label',name)}
-    stops.setAttribute('aria-expanded',!list.hidden);before.disabled=s.stop<1;after.disabled=s.stop===tour.length-1;play.disabled=!walk
+    for(const [b,name] of [[before,t('Previous stop','Vorige Station')],[after,t('Next stop','Nächste Station')]]){b.title=name;b.setAttribute('aria-label',name)}
+    before.disabled=s.stop<1;after.disabled=s.stop===tour.length-1;play.disabled=!walk
     for(const [i,b] of [...list.querySelectorAll('button')].entries())b.toggleAttribute('aria-current',i===s.stop)
   }
   function draw(){
     heading.textContent=place?of(place.name):t('Walking tours in 3D','Rundgänge in 3D');back.title=t('Back','Zurück');back.setAttribute('aria-label',back.title)
     if(!place)return cards()
     const more=place.more&&Object.assign(make('a','',of(place.more)),{href:place.more[2]})
-    mark.replaceChildren(sureMark('model',place.level,place.why),...more?[more]:[],choose.el)
+    mark.replaceChildren(sureMark('model',place.level,place.why),make('p','',of(place.text)),...more?[make('p','',more)]:[])
     hint.replaceChildren(createElement(Footprints),make('span','',small()?t('Drag to look around, tap the floor to go there, or use the stick.','Ziehen zum Umsehen, auf den Boden tippen zum Hingehen, oder den Stick benutzen.'):!mouseLook()?t('Drag to look around, click the floor to go there. W A S D or arrow keys walk, Shift runs, Space hops, C crouches.','Ziehen zum Umsehen, auf den Boden klicken zum Hingehen. W A S D oder Pfeiltasten gehen, Umschalt rennt, Leertaste springt, C duckt sich.'):t('Click to look around with the mouse, Escape frees it. W A S D or arrow keys walk, Shift runs, Space hops, C crouches. Click the floor to go there.','Klicken, um sich mit der Maus umzusehen, Escape gibt sie frei. W A S D oder Pfeiltasten gehen, Umschalt rennt, Leertaste springt, C duckt sich. Auf den Boden klicken geht dorthin.')))
-    list.replaceChildren(...tour.map((s,i)=>make('li','',button('',()=>{list.hidden=true;walk?.go(i,false)},of(s.title)))))
-    choose.show(sea);label()
+    list.replaceChildren(...tour.map((s,i)=>make('li','',button('',()=>{walk?.go(i,false)},of(s.title)))))
+    choose.show(sea);label();controls()
   }
   // Made here and not in load(), where it would keep the whole place in memory.
   const idle=()=>{}
@@ -105,7 +115,7 @@ export function createWalks(leave){
     let out=null,land=null,time=0
     // On a boat the sea can be chosen. Who walks there stays upright while she rolls; where less motion is asked for, only the sea moves.
     const boat=sky&&built.sky.sea?.hull,still_=matchMedia('(prefers-reduced-motion:reduce)').matches,lie={roll:0,pitch:0,heave:0},state={...seas[sea]}
-    if(boat){choose.el.hidden=false;swell=()=>wake()}
+    if(boat){boats=true;swell=()=>wake()}
     // Measured land outside the windows comes a little later than the rooms.
     if(about.land)import('./walks/land.js').then(m=>m.beyond(about.land,{...built.sky,fast})).then(l=>{if(gone())return l.dispose();land=l;scene.add(l.group);wake()},()=>{})
     size=()=>{const wide=view.clientWidth,high=view.clientHeight;if(!wide||!high)return;renderer.setPixelRatio(sharp);renderer.setSize(wide,high);camera.aspect=wide/high;camera.fov=wide<high?82:68;camera.updateProjectionMatrix();wake()}
@@ -125,7 +135,7 @@ export function createWalks(leave){
       if(busy||outside||boat&&!still_||still++<3)frame||=requestAnimationFrame(paint);else was=0
     }
     const floor=walkable(ground,built.links),feet=stepSound(w.steps)
-    walk=walkControl(canvas,camera,{ground:floor,start:built.start,eye:about.eye,pace:about.pace,stops:tour},{changed(s){if(s.stop>=0||s.walking)hint.hidden=true;label();wake()},step:fast=>{hint.hidden=true;feet.step(fast)},mouse:on=>{if(on)list.hidden=true;label()},fade:k=>{shade.style.opacity=k},lean:way=>boat&&!still_?new T.Vector3(...way).applyQuaternion(upright_).toArray():way,wake})
+    walk=walkControl(canvas,camera,{ground:floor,start:built.start,eye:about.eye,pace:about.pace,stops:tour},{changed(s){if(s.stop>=0||s.walking)hint.hidden=true;label();wake()},step:fast=>{hint.hidden=true;feet.step(fast)},mouse:on=>{if(on)dock.close();label()},fade:k=>{shade.style.opacity=k},lean:way=>boat&&!still_?new T.Vector3(...way).applyQuaternion(upright_).toArray():way,wake})
     const go=walk.go,put=walk.play;walk.go=(...a)=>{go(...a);wake()};walk.play=()=>{put();wake()}
     const watch=new ResizeObserver(()=>{page.style.setProperty('--words',words.offsetHeight+'px');size()});watch.observe(view);watch.observe(words);document.addEventListener('visibilitychange',wake)
     renderer.domElement.addEventListener('webglcontextlost',e=>{if(gone())return;e.preventDefault();enter(id,walk?.state.stop)},{once:true})
@@ -138,8 +148,7 @@ export function createWalks(leave){
     el.walking={walk,ground:floor,built,renderer,camera,scene,dressed,outer}
   }
   el.addEventListener('close',()=>{if(id&&!el.open)close()})
-  const hear=()=>{loud.replaceChildren(createElement(effects.on?Volume2:VolumeX));loud.title=effects.on?t('Sound off','Ton aus'):t('Sound on','Ton an');loud.setAttribute('aria-label',loud.title)}
-  onLanguage(()=>{draw();hear()});onEffects(hear)
+  onLanguage(()=>{draw();controls()});onEffects(controls)
   closeButton({name:'walks',view:el,watch:[page],open:()=>id,close:()=>enter('')})
   return Object.assign(el,{
     async start(link){

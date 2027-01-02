@@ -1,5 +1,5 @@
 import {modelSound} from './modelSound.js'
-import {createElement,ArrowLeft,ArrowUpRight,Building2,Focus,Globe,Landmark,LayoutGrid,Map as MapIcon,Maximize,Minimize,Minus,Moon,Plus,Route,Scissors,Sun,Sunrise,Sunset,Tag,X,Pause,Hammer,MapPin,BadgeCheck,CircleCheckBig,Footprints} from 'lucide'
+import {createElement,ArrowLeft,ArrowUpRight,Building2,Focus,Globe,Landmark,LayoutGrid,Map as MapIcon,Moon,Route,Scissors,Sun,Sunrise,Sunset,Tag,X,Pause,Hammer,History,MapPin,BadgeCheck,CircleCheckBig,Footprints} from 'lucide'
 import {language,onLanguage,languageButton} from './i18n.js'
 import {sureMark} from './certainty.js'
 import {musicButton} from './musicSwitch.js'
@@ -11,7 +11,8 @@ import {growInto} from './grow.js'
 import {photoStage} from './photoStage.js'
 import {setVisited,visited,visitedCastles} from './keep.js'
 import {fetch,locate} from './files.js'
-import {fillScreen} from './fullScreen.js'
+import {fillScreen,fullItem} from './fullScreen.js'
+import {dockChoice,stageDock} from './stageDock.js'
 import {alpine,beyond} from './castles/beyond.js'
 import {castles3d,planned} from './castles/index.js'
 import {hallOf,halls,parts,placeOf} from './castles/halls.js'
@@ -49,11 +50,10 @@ export function createCastles(leave){
     <div class="shipTools"><input type="search"><select></select><span role="status"></span><div class="shipPeriods" role="group"></div></div>
     <div class="shipWall" tabindex="-1"><div class="castleHalls"></div><p class="shipLead"></p><div class="shipTiles"></div><button class="shipMore"></button></div>
     <section class="castleStage"><div class="castleView"></div><div class="castleNames"></div><p class="castleWait" role="status"></p>
-      <div class="castleSwitches" role="group"></div><div class="castleZoom"></div><div class="castleLight" role="group" hidden></div>
-      <div class="castleCuts" hidden></div><div class="castleTold" hidden></div><div class="castleTimes" role="group"></div></section>
+      <div class="castleTold" hidden></div></section>
     <article class="castlePage" tabindex="-1"></article>`
   document.body.append(el)
-  const q=s=>el.querySelector(s),header=q('header'),view=q('.castleView'),names=q('.castleNames'),wait=q('.castleWait'),lights=q('.castleLight'),switches=q('.castleSwitches'),cuts=q('.castleCuts'),told=q('.castleTold'),times=q('.castleTimes'),page=q('.castlePage')
+  const q=s=>el.querySelector(s),header=q('header'),view=q('.castleView'),names=q('.castleNames'),wait=q('.castleWait'),cuts=make('div','castleCuts'),told=q('.castleTold'),times=make('div','castleTimes'),page=q('.castlePage')
   musicButton(header)
   languageButton(header)
   q('[data-back]').append(icon(ArrowLeft))
@@ -142,38 +142,39 @@ export function createCastles(leave){
 
   const tell=()=>el.dispatchEvent(new CustomEvent('castlechange',{detail:`castle=${entry.id}${castle&&year!==castle.usual?'&year='+year:''}`}))
   const stageNow=()=>castle.stages.find(s=>s[0]===year)||castle.stages[0]
+  const sound=modelSound('castle',()=>entry?.id),dock=stageDock(q('.castleStage'),{zoom:k=>stage?.zoom(1/k),home:()=>castle&&stage?.look(cut?cut[3]:castle.home)})
+  let lights,spoken
+  const walkOf=c=>walks.find(w=>w.more?.[2]==='#castles?castle='+c.id)
   function drawSwitches(){
-    const one=(sign,name,on,run)=>{const b=label(button('',run,icon(sign),make('span','',name)),name);if(on!==null)b.setAttribute('aria-pressed',String(on));return b}
-    switches.replaceChildren(
-      ...castle.cuts.length?[one(Scissors,t('Cut open','Aufschneiden'),!!cut,()=>setCut(cut?null:castle.cuts[0]))]:[],
-      one(Tag,t('Names','Namen'),named,()=>{named=!named;drawSwitches();drawNames()}),
-      one(whole()?Minimize:Maximize,whole()?t('Exit full screen','Vollbild beenden'):t('Full screen','Vollbild'),null,()=>fullscreen(!whole())))
-    switches.lastChild.classList.add('castleFull')
+    names.classList.toggle('daylight',light==='day'||light==='morning')
+    if(spoken!==language){spoken=language;lights=dockChoice(t('Time of day','Tageszeit'),Object.entries(suns).map(([id,sign])=>[id,of(hours[id].name),sign]),setLight)}
+    lights.show(light)
+    const walk=entry&&walkOf(entry)
+    dock.set(stage?[
+      {id:'light',icon:suns[light],name:t('Light','Licht'),tray:lights},
+      castle.stages.length>1&&{id:'year',icon:History,name:t('Year','Jahr'),value:dated(year),tray:times,shown:centre},
+      walk&&{id:'walk',icon:Footprints,name:t('Walk','Rundgang'),run:()=>openLink('#walks?place='+walk.id)},
+      castle.cuts.length&&{id:'cut',icon:Scissors,name:t('Cut','Schnitt'),on:!!cut,tray:cuts,run:null},
+      {id:'names',icon:Tag,name:t('Names','Namen'),on:named,run(){named=!named;drawSwitches();drawNames()}},
+      {id:'sound',button:sound},
+      fullItem(whole(),()=>fullscreen(!whole()))]:[])
   }
   /** Morning, day, evening or night. It stays from castle to castle. */
-  function setLight(id){light=id;stage?.setTime(id);drawLights()}
-  function drawLights(){
-    names.classList.toggle('daylight',light==='day'||light==='morning')
-    lights.hidden=!stage
-    lights.setAttribute('aria-label',t('Time of day','Tageszeit'))
-    lights.replaceChildren(...Object.entries(suns).map(([id,sign])=>{const b=label(button('',()=>setLight(id),icon(sign)),of(hours[id].name));b.setAttribute('aria-pressed',String(id===light));return b}))
-  }
+  function setLight(id){light=id;stage?.setTime(id);drawSwitches()}
   function setCut(next,move=true){
     // A cut may belong to a year of its own.
     if(move&&next?.[4]!==undefined&&next[4]!==year){halt();setYear(next[4])}
     cut=next
     stage?.setCut(cut&&[cut[1],cut[2]]);stage?.select(null);told.hidden=true
     if(move&&stage)stage.look(cut?cut[3]:castle.home)
-    drawSwitches();drawCuts()
+    drawCuts();drawSwitches()
     if(castle.rooms)drawNames()
   }
   function drawCuts(){
-    cuts.hidden=!cut
-    if(!cut)return
-    const reach=castle.reach||150,range=Object.assign(make('input'),{type:'range',min:-reach*.8,max:reach*.8,step:.5,value:cut[2]})
+    const reach=castle.reach||150,range=Object.assign(make('input'),{type:'range',min:-reach*.8,max:reach*.8,step:.5,value:cut?.[2]||0,disabled:!cut})
     range.setAttribute('aria-label',t('Place of the cut','Lage des Schnitts'))
     range.oninput=()=>{cut=[...cut.slice(0,2),+range.value,...cut.slice(3)];stage?.setCut([cut[1],cut[2]])}
-    cuts.replaceChildren(...castle.cuts.map(c=>{const b=button('',()=>setCut(c),of(c[0]));b.setAttribute('aria-pressed',String(c[0]===cut[0]));return b}),range)
+    cuts.replaceChildren(...[null,...castle.cuts].map(c=>{const b=button('',()=>setCut(c),c?of(c[0]):t('Whole','Ganz'));b.setAttribute('aria-pressed',String(c?.[0]===cut?.[0]));return b}),range)
   }
   /** Lets the castle rise stage by stage, from the first one again if the last is shown. */
   let rising=0
@@ -185,12 +186,14 @@ export function createCastles(leave){
     leaving();rising=setTimeout(next,4000);setYear(all[0])
   }
   function drawTimes(){
-    times.hidden=castle.stages.length<2
     times.setAttribute('aria-label',t('Building stages','Bauphasen'))
     const held=times.contains(document.activeElement)&&document.activeElement.matches('.castleRise'),rise=button('castleRise',rebuild,icon(rising?Pause:Hammer),make('span','',rising?t('Pause','Anhalten'):t('Rebuild','Aufbauen')))
     rise.title=rising?t('Pause','Anhalten'):t('Show how the castle was built, stage by stage','Zeigen, wie die Burg entstand, Phase für Phase')
     times.replaceChildren(rise,...castle.stages.map(([y,name,,when])=>{const b=button('',()=>{halt();leaving();setYear(y)},make('b','',when?of(when):dated(y)),make('span','',of(name)));b.setAttribute('aria-pressed',String(y===year));return b}))
     if(held)rise.focus({preventScroll:true})
+    centre()
+  }
+  function centre(){
     const on=times.querySelector('[aria-pressed=true]')
     if(on&&times.scrollWidth>times.clientWidth)times.scrollLeft=on.offsetLeft-(times.clientWidth-on.offsetWidth)/2
   }
@@ -199,7 +202,7 @@ export function createCastles(leave){
     stage?.setYear(y);told.hidden=true
     const now=page.querySelector('.castleNow')
     if(now)now.replaceWith(phase())
-    drawTimes();drawNames();tell()
+    drawTimes();drawSwitches();drawNames();tell()
   }
   /** Names over the parts of the castle. The nearest win where two would touch. */
   function drawNames(){
@@ -210,10 +213,10 @@ export function createCastles(leave){
   }
   function placeNames(){
     if(!labels.length)return
-    const w=view.clientWidth,h=view.clientHeight,taken=[]
+    const w=view.clientWidth,h=view.clientHeight,low=dock.el.offsetHeight+4,taken=[]
     for(const l of labels){l.spot=stage.place(l.at)}
     for(const l of [...labels].sort((a,b)=>(a.spot?.[2]??1e9)-(b.spot?.[2]??1e9))){
-      const s=l.spot,box=s&&[s[0]-l.w/2-3,s[1]-l.h-2,s[0]+l.w/2+3,s[1]+2],fits=box&&box[0]>0&&box[2]<w&&box[1]>52&&box[3]<h-70&&!taken.some(q=>box[0]<q[2]&&box[2]>q[0]&&box[1]<q[3]&&box[3]>q[1])
+      const s=l.spot,box=s&&[s[0]-l.w/2-3,s[1]-l.h-2,s[0]+l.w/2+3,s[1]+2],fits=box&&box[0]>0&&box[2]<w&&box[1]>52&&box[3]<h-low&&!taken.some(q=>box[0]<q[2]&&box[2]>q[0]&&box[1]<q[3]&&box[3]>q[1])
       l.b.style.visibility=fits?'':'hidden'
       if(fits){taken.push(box);l.b.style.transform=`translate(${s[0]-l.w/2}px,${s[1]-l.h}px)`}
     }
@@ -250,7 +253,7 @@ export function createCastles(leave){
     return el
   }
   function story(){
-    const walk=walks.find(w=>w.more?.[2]==='#castles?castle='+entry.id),room=hallOf(entry),here=room.castles.indexOf(entry),others=[...room.castles.slice(here+1),...room.castles.slice(0,here)].slice(0,4)
+    const walk=walkOf(entry),room=hallOf(entry),here=room.castles.indexOf(entry),others=[...room.castles.slice(here+1),...room.castles.slice(0,here)].slice(0,4)
     page.replaceChildren(...[make('p','castleKicker',of(entry.place)),make('h2','',of(entry.name)),castle&&make('p','',sureMark('model','reconstructed',castle.about)),make('p','castleLead',of(entry.about)),beenHere(),whereabouts(),castle&&phase(),
       castle&&make('h3','',t('Look around','Umsehen')),
       castle&&make('div','castleSights',button('',()=>visit(null),icon(Focus),t(...['towers','wonders'].includes(entry.list)?['Whole view','Ganze Ansicht']:planned[entry.list]?.whole||['Whole castle','Ganze Burg'])),onMap&&button('',toMap,icon(MapIcon),onMap.plan?t('Ground plan','Grundriss'):t('Show on the map','Auf der Karte zeigen')),walk&&button('',()=>openLink('#walks?place='+walk.id),icon(Footprints),t('Walk through it','Hindurchgehen')),...castle.sights.map(s=>button('',()=>visit(s),of(s[0])))),
@@ -291,7 +294,7 @@ export function createCastles(leave){
         mine.restore([seen.slice(0,3),seen.slice(3)])
       }})
   }
-  function clear(){noPhoto?.();noPhoto=null;halt();stage?.dispose();stage=null;labels=[];lights.hidden=true;names.replaceChildren();told.hidden=true}
+  function clear(){noPhoto?.();noPhoto=null;halt();stage?.dispose();stage=null;labels=[];dock.set([]);names.replaceChildren();told.hidden=true}
   /** Sets the castles that share their land with this one around it. Without them it stands alone, as others do. */
   async function withRegion(mine,buffer){
     try{
@@ -308,7 +311,6 @@ export function createCastles(leave){
       wait.hidden=false;wait.textContent=t('The castle is being built…','Die Burg wird gebaut…')
       view.style.backgroundImage=`url(${locate(entry.picture)})`
       const grown=growInto(view)
-      switches.replaceChildren();times.replaceChildren();cuts.hidden=true
       story();page.scrollTop=0
       const [made,buffer,{castleStage},spot,events]=await Promise.all([entry.load(),fetch(`./castles/${entry.id}.dem`).then(r=>{if(!r.ok)throw Error(t('The land could not be loaded.','Das Gelände konnte nicht geladen werden.'));return r.arrayBuffer()}),import('./castles/view.js'),import('./castleNear.js').then(m=>m.castleOnMap(next.id)).catch(console.warn),import('./castleNear.js').then(m=>m.eventsAt(next)).catch(()=>[]),grown])
       if(mine!==asked||!el.open)return
@@ -330,8 +332,10 @@ export function createCastles(leave){
           await others;if(mine!==asked||!stage)return
         }
         wait.hidden=true
-        drawSwitches();drawLights();drawNames()
+        drawCuts();drawSwitches();drawNames()
         noPhoto=forPhotos()
+        // The building stages are what such a castle is here for.
+        if(castle.stages.length>1&&view.clientWidth>900)dock.open('year')
       }catch(e){
         console.warn(e)
         wait.textContent=t('This device cannot draw the castle in 3D.','Dieses Gerät kann die Burg nicht in 3D zeichnen.')
@@ -343,13 +347,11 @@ export function createCastles(leave){
     el.setAttribute('aria-label',q('h1').textContent)
     const row=museumNav('castles');nav.replaceWith(row);nav=row
     label(q('[data-back]'),t('Back','Zurück'))
-    q('.castleZoom').replaceChildren(...[[Plus,.72,['Closer','Näher heran']],[Minus,1/.72,['Farther','Weiter weg']],[Focus,0,['Whole castle','Ganze Burg']]].map(([sign,by,name])=>label(button('icon',()=>by?stage?.zoom(by):castle&&stage?.look(cut?cut[3]:castle.home),icon(sign)),of(name))))
-    q('.castleZoom').append(modelSound('castle',()=>entry?.id))
     if(!entry)return drawWall()
     story()
     if(!castle)return
     drawTimes()
-    if(stage){drawSwitches();drawLights();drawCuts();drawNames();tellPart(stage.chosen)}
+    if(stage){drawCuts();drawSwitches();drawNames();tellPart(stage.chosen)}
   }
   onLanguage(render)
   el.addEventListener('close',()=>{asked++;fullscreen(false);clear();castle=null})

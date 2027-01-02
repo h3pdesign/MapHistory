@@ -131,7 +131,8 @@ async function take(page,{folder,id,file,sheet}){
   if(folder==='cities'){
     await page.waitForSelector('#city3d.ready',{timeout:120000})
     await page.waitForTimeout(8000)
-    await page.evaluate(name=>[...document.querySelectorAll('.citySights button')].find(b=>b.textContent.trim()===name).click(),sheet)
+    await page.locator('.dockBar').getByRole('button',{name:'Places'}).click()
+    await page.locator('.dockList').getByRole('button',{name:sheet,exact:true}).click()
     await page.waitForTimeout(12000)
   }else if(folder==='fleets'){
     await page.evaluate(({lon,lat,scale})=>{

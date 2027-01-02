@@ -1,4 +1,3 @@
-import {createElement as icon,Waves} from 'lucide'
 import {language} from './i18n.js'
 
 // The sea to choose on the ships one can walk on, from calm to storm. wave: size of the sea of src/walks/sky.js, swell: of the sea of src/seaLight.js (none
@@ -11,8 +10,8 @@ export const seas={
 }
 /** A row of buttons, one for each sea. pick(id) is called when one is pressed. */
 export function seaSwitch(pick){
-  const el=Object.assign(document.createElement('div'),{className:'seaSwitch'}),buttons=Object.keys(seas).map(id=>Object.assign(document.createElement('button'),{type:'button',value:id,onclick:()=>pick(id)}))
-  el.setAttribute('role','group');el.append(icon(Waves),...buttons)
+  const el=Object.assign(document.createElement('div'),{className:'dockChoice'}),buttons=Object.keys(seas).map(id=>Object.assign(document.createElement('button'),{type:'button',value:id,onclick:()=>pick(id)}))
+  el.setAttribute('role','group');el.append(...buttons)
   return {el,show(now){
     const de=language==='de'?1:0;el.setAttribute('aria-label',['Sea','Seegang'][de])
     for(const b of buttons){b.textContent=seas[b.value].name[de];b.setAttribute('aria-pressed',String(b.value===now))}
