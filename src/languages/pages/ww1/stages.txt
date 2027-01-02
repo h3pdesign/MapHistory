@@ -1,0 +1,42 @@
+# French, Spanish and Danish for public/ww1/stages.json: English|French|Spanish|Danish.
+Central Powers|Empires centraux|Potencias Centrales|Centralmagterne
+Russia, on the side of the Entente until 1917|Russie, du côté de l’Entente jusqu’en 1917|Rusia, del lado de la Entente hasta 1917|Rusland, på Ententens side til 1917
+Soviet Russia, out of the war|Russie soviétique, hors de la guerre|Rusia soviética, fuera de la guerra|Sovjetrusland, ude af krigen
+Opponents of the Soviets in Russia|Adversaires des Soviets en Russie|Adversarios de los sóviets en Rusia|Sovjetternes modstandere i Rusland
+Germany marches into Belgium|L’Allemagne entre en Belgique|Alemania entra en Bélgica|Tyskland marcherer ind i Belgien
+On the eve of the Marne|À la veille de la Marne|En vísperas del Marne|Lige før Marne
+Western Front|Front de l’Ouest|Frente occidental|Vestfronten
+Eastern Front|Front de l’Est|Frente oriental|Østfronten
+From the trenches in the west to the Ottoman war|Des tranchées de l’Ouest à la guerre ottomane|De las trincheras del oeste a la guerra otomana|Fra skyttegravene i vest til den osmanniske krig
+Caucasus front|Front du Caucase|Frente del Cáucaso|Kaukasusfronten
+Front in Mesopotamia|Front de Mésopotamie|Frente de Mesopotamia|Fronten i Mesopotamien
+Before the breakthrough at Gorlice|Avant la percée de Gorlice|Antes de la ruptura de Gorlice|Før gennembruddet ved Gorlice
+Front on the Sinai|Front du Sinaï|Frente del Sinaí|Fronten på Sinai
+After Russia’s Great Retreat|Après la Grande Retraite russe|Tras la Gran Retirada rusa|Efter Ruslands store tilbagetog
+Italian Front|Front italien|Frente italiano|Den italienske front
+Serbia is conquered|La Serbie est conquise|Serbia es conquistada|Serbien erobres
+Front at Salonika|Front de Salonique|Frente de Salónica|Fronten ved Saloniki
+Verdun, on the eve of the Brusilov offensive|Verdun, à la veille de l’offensive Broussilov|Verdún, en vísperas de la ofensiva Brusílov|Verdun, lige før Brusilovoffensiven
+Macedonian front|Front de Macédoine|Frente de Macedonia|Den makedonske front
+Somme, Brusilov and Romania|Somme, Broussilov et Roumanie|Somme, Brusílov y Rumania|Somme, Brusilov og Rumænien
+Front in Transylvania|Front de Transylvanie|Frente de Transilvania|Fronten i Transsylvanien
+Front in Dobruja|Front de Dobroudja|Frente de Dobruja|Fronten i Dobrudsja
+Bucharest has fallen|Bucarest est tombée|Ha caído Bucarest|Bukarest er faldet
+Romanian front|Front roumain|Frente rumano|Den rumænske front
+Hindenburg Line, Baghdad and Arras|Ligne Hindenburg, Bagdad et Arras|Línea Hindenburg, Bagdad y Arrás|Hindenburglinjen, Bagdad og Arras
+Front in Palestine|Front de Palestine|Frente de Palestina|Fronten i Palæstina
+Riga falls|Chute de Riga|Cae Riga|Riga falder
+Caporetto, Jerusalem and a truce in the east|Caporetto, Jérusalem et trêve à l’Est|Caporetto, Jerusalén y una tregua en el este|Caporetto, Jerusalem og våbenhvile i øst
+Truce line in the east|Ligne de trêve à l’Est|Línea de tregua en el este|Våbenhvilelinje i øst
+Truce line in Romania|Ligne de trêve en Roumanie|Línea de tregua en Rumania|Våbenhvilelinje i Rumænien
+Truce line in the Caucasus|Ligne de trêve au Caucase|Línea de tregua en el Cáucaso|Våbenhvilelinje i Kaukasus
+Soviet Russia|Russie soviétique|Rusia soviética|Sovjetrusland
+After the peace of Brest-Litovsk|Après la paix de Brest-Litovsk|Tras la paz de Brest-Litovsk|Efter freden i Brest-Litovsk
+Limit of the German and Austro-Hungarian occupation|Limite de l’occupation allemande et austro-hongroise|Límite de la ocupación alemana y austrohúngara|Grænsen for den tyske og østrig-ungarske besættelse
+The last German offensive|La dernière offensive allemande|La última ofensiva alemana|Den sidste tyske offensiv
+Limit of the Ottoman advance|Limite de l’avance ottomane|Límite del avance otomano|Grænsen for den osmanniske fremrykning
+The Central Powers give way|Les Empires centraux cèdent|Las Potencias Centrales ceden|Centralmagterne giver efter
+Armistice|Armistice|Armisticio|Våbenstilstand
+Western Front, 11 o’clock|Front de l’Ouest, 11 heures|Frente occidental, las 11|Vestfronten, kl. 11
+Armistice line of Villa Giusti|Ligne d’armistice de Villa Giusti|Línea de armisticio de Villa Giusti|Våbenstilstandslinjen fra Villa Giusti
+Limit of the German occupation|Limite de l’occupation allemande|Límite de la ocupación alemana|Grænsen for den tyske besættelse

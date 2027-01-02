@@ -1,0 +1,18 @@
+# French, Spanish and Danish for public/usa/monuments.json: English|French|Spanish|Danish.
+Schools, theatres and public buildings|Écoles, théâtres et bâtiments publics|Escuelas, teatros y edificios públicos|Skoler, teatre og offentlige bygninger
+Public building|Bâtiment public|Edificio público|Offentlig bygning
+Ships and lighthouses|Navires et phares|Barcos y faros|Skibe og fyrtårne
+Ship or lighthouse|Navire ou phare|Barco o faro|Skib eller fyrtårn
+Other landmarks|Autres monuments|Otros monumentos|Andre mindesmærker
+National Historic Landmark|Site historique national|Lugar histórico nacional|Nationalt historisk mindesmærke
+Houses and estates|Maisons et domaines|Casas y fincas|Huse og godser
+Historic house or estate|Maison ou domaine historique|Casa o finca histórica|Historisk hus eller gods
+Historic districts|Quartiers historiques|Distritos históricos|Historiske kvarterer
+Historic district|Quartier historique|Distrito histórico|Historisk kvarter
+Churches and missions|Églises et missions|Iglesias y misiones|Kirker og missioner
+Church, mission or synagogue|Église, mission ou synagogue|Iglesia, misión o sinagoga|Kirke, mission eller synagoge
+Industry, bridges and railways|Industrie, ponts et chemins de fer|Industria, puentes y ferrocarriles|Industri, broer og jernbaner
+Industry, bridge, railway or laboratory|Industrie, pont, chemin de fer ou laboratoire|Industria, puente, ferrocarril o laboratorio|Industri, bro, jernbane eller laboratorium
+Forts and battlefields|Forts et champs de bataille|Fuertes y campos de batalla|Forter og slagmarker
+Fort, battlefield or military site|Fort, champ de bataille ou site militaire|Fuerte, campo de batalla o sitio militar|Fort, slagmark eller militært område
+Archaeological site|Site archéologique|Yacimiento arqueológico|Arkæologisk sted
