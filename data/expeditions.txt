@@ -7620,7 +7620,7 @@ bering-1728|1725|1725–1730|land|Vitus Bering · Alexei Chirikov · Martin Span
 30.3 59.94 St Petersburg~Sankt Petersburg|1730-03|The Admiralty doubts his proof. He is sent out again and reaches Alaska in 1741.|Die Admiralität zweifelt an seinem Beweis. Er wird erneut ausgesandt und erreicht 1741 Alaska.
 
 verendrye|1731|1731–1743|river|Pierre de La Vérendrye · Louis-Joseph de La Vérendrye|Canoes to the Western Sea|Mit Kanus zum Westmeer|https://www.encyclopedia.com/science/encyclopedias-almanacs-transcripts-and-maps/explorations-pierre-gaultier-de-varennes-et-de-la-verendrye
--73.55 45.5 Montreal|1731-06-08|With three sons, a cousin and fifty men he looks for a way to the Pacific.|Mit drei Söhnen, einem Vetter und fünfzig Männern sucht er einen Weg zum Pazifik.
+-73.55 45.5 Montreal|1731-06-08|With three sons, a nephew and fifty men he looks for a way to the Pacific.|Mit drei Söhnen, einem Neffen und fünfzig Männern sucht er einen Weg zum Pazifik.
 -75.7 45.4
 -78.7 46.3
 -80.7 45.95
@@ -7629,7 +7629,7 @@ verendrye|1731|1731–1743|river|Pierre de La Vérendrye · Louis-Joseph de La V
 -87 48
 -89.68 47.97 Grand Portage|1731-08-26|The men refuse to go on. Part of the group winters here.|Die Männer weigern sich weiterzugehen. Ein Teil der Gruppe überwintert hier.
 -91.5 48.2
--93.4 48.6 Rainy Lake|1732|His cousin has built the first fort.|Sein Vetter hat das erste Fort gebaut.
+-93.4 48.6 Rainy Lake|1732|His nephew has built the first fort.|Sein Neffe hat das erste Fort gebaut.
 -95.1 49.35 Fort Saint-Charles|1732|In 1736 his eldest son and 20 men are killed near here by Sioux.|1736 töten Sioux in der Nähe seinen ältesten Sohn und 20 Männer.
 -96.3 50.6
 -97.13 49.89 The Forks, today Winnipeg~The Forks, heute Winnipeg|1738-09-24|Here the Red River and the Assiniboine meet.|Hier treffen Red River und Assiniboine zusammen.

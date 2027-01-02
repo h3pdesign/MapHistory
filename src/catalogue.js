@@ -191,7 +191,7 @@ export async function findExpedition(id){
   }
 }
 export async function loadExpedition(row,batches=new Map()){
-  if(!batches.has(row.page))batches.set(row.page,load('routes-'+row.page+'.json').then(r=>r.json()))
+  if(!batches.has(row.page))batches.set(row.page,Promise.all([load('routes-'+row.page+'.json').then(r=>r.json()),import('./journeyTexts.js')]).then(([routes])=>routes))
   return (await batches.get(row.page))[row.id]
 }
 export function localRoute(row,record){

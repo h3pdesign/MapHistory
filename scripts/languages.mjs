@@ -52,7 +52,7 @@ export function translatable(code,known){
   for(const node of all){
     if(node.type==='VariableDeclarator'&&node.id.type==='Identifier'&&node.init&&german(node.init))scopes.push({name:node.id.name,scope:scopeOf(node)})
     // A store with a place for each language, such as lands[language]??=…, keeps its own places.
-    if(node.type==='AssignmentExpression'&&node.left.type==='MemberExpression'&&node.left.object.type==='Identifier')cached.add(node.left.object.name)
+    if(node.type==='AssignmentExpression'&&node.left.type==='MemberExpression'&&node.left.computed&&named(node.left.property,'language')&&node.left.object.type==='Identifier')cached.add(node.left.object.name)
   }
   const wrap=(node,name,more='')=>{add(node.start,name+'(',0);add(node.end,more+')',1)}
   const written=(node,parent)=>parent&&(

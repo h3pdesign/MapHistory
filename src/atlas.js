@@ -83,7 +83,7 @@ function formatDate(date){
   if(!/^\d{4}(-\d{2}){0,2}$/.test(date))return dates(date)
   const [year,month,day]=date.split('-')
   if(language==='de'||!month)return date.split('-').reverse().join('.')
-  return new Intl.DateTimeFormat('en-GB',{year:'numeric',month:'short',day:day?'numeric':undefined,timeZone:'UTC'}).format(new Date(Date.UTC(+year,month-1,day||1)))
+  return new Intl.DateTimeFormat(language==='de'?'de':'en-GB',{year:'numeric',month:'short',day:day?'numeric':undefined,timeZone:'UTC'}).format(new Date(Date.UTC(+year,month-1,day||1)))
 }
 const coord=(v,digits)=>Math.abs(v).toLocaleString(language,{minimumFractionDigits:digits,maximumFractionDigits:digits})
 const east=()=>language==='de'?'O':'E'
