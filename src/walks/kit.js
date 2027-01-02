@@ -2,7 +2,7 @@
 // Every triangle belongs to a zone (a room, drawn only where it can be seen) and to a surface of src/walks/surfaces.js. light.js then works out how
 // much light of the lamps reaches each corner.
 
-const {sin,cos,PI,hypot,max,min,abs,round,ceil}=Math
+const {sin,cos,PI,hypot,max,min,abs,round,ceil,sqrt}=Math
 export const rad=PI/180
 export const lerp=(a,b,t)=>a+(b-a)*t
 /** Value at x in a list [[x,value],...]. */
@@ -59,6 +59,17 @@ export function kit({grid=.5}={}){
       q.push(...place([x,y,z]));m=q;if(f)flip=!flip
       draw();[m,flip]=was
     },
+    /**
+     * A flame on a wick or a log: an upright picture, h metres high, that always faces the viewer and flickers (`flame` in surfaces.js). All four corners
+     * lie at its foot; where they go stands in uv, in metres.
+     */
+    flame(x,y,z,h=.1,{wide=h*.42,ink:c=[4.6,2.5,.9]}={}){
+      const was=[surface,ink],size=hypot(m[1],m[4],m[7]);surface='flame';ink=c;k.ghost(()=>{for(const [u,v] of [[-.5,0],[.5,0],[.5,1],[-.5,1]])corner([x,y,z],[0,1,0],u*wide*size,v*h*size);const o=to.count-4;to.index.push(o,o+1,o+2,o,o+2,o+3)});[surface,ink]=was;pick()
+    },
+    /** The flame of a candle where a ball of light would lie, in the same words as ball(). */
+    candle(x,y,z,r,n,ry=r){const h=max(ry*2.6,r*3.4);k.flame(x,y-ry,z,h,{wide:max(r*2,h*.4),ink})},
+    /** A fire of many flames, r metres wide to each side and about h high. */
+    fire(x,y,z,r,h,{n=9,ink:c}={}){for(let i=0;i<n;i++){const a=i*2.4,q=r*sqrt((i+.3)/n),t=h*(1-.5*(q/r)**2)*(.78+.22*cos(i*5.1));k.flame(x+q*cos(a),y,z-q*sin(a),t,{wide:max(r*.85,t*.42),...c&&{ink:c}})}},
     /** A lamp: where, how bright in each colour, how large the shining body. reach ends its light. */
     lamp(x,y,z,power=[1,1,1],{size=.08,reach=9,down=0}={}){const at=place([x,y,z]),l={at,power,size,reach,down};zones.get(zone).lamps.push(l);return k},
     spot:p=>place(p),
