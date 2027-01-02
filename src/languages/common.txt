@@ -211,3 +211,35 @@ How exact this is has not been established.|On n’a pas établi à quel point c
 Model|Maquette|Maqueta|Model
 Amidships|Milieu|En el centro|Midtskibs
 Follow the voyage|Suivre le voyage|Seguir el viaje|Følg rejsen
+
+# Downloads of the apps (src/downloads.js, src/parts.js)
+Globe close up|Le globe de près|El globo de cerca|Globen tæt på
+Relief of all lands and seas|Relief de toutes les terres et mers|Relieve de todas las tierras y mares|Relief af alle lande og have
+Historical recordings by period and theme|Enregistrements historiques par époque et par thème|Grabaciones históricas por época y tema|Historiske optagelser efter tid og tema
+Paintings, sculptures and artists|Peintures, sculptures et artistes|Pinturas, esculturas y artistas|Malerier, skulpturer og kunstnere
+Landscapes and pictures of all models|Paysages et images de toutes les maquettes|Paisajes e imágenes de todas las maquetas|Landskaber og billeder af alle modeller
+Plans, terrain and pictures|Plans, relief et images|Planos, terreno e imágenes|Planer, terræn og billeder
+City plans and their surroundings|Plans de villes et leurs environs|Planos de ciudades y sus alrededores|Byplaner og deres omegn
+Pictures of the register|Images du registre|Imágenes del registro|Billeder fra registret
+Pictures of discoveries, machines and inventors|Images de découvertes, de machines et d’inventeurs|Imágenes de descubrimientos, máquinas e inventores|Billeder af opdagelser, maskiner og opfindere
+Exhibits of the countries, wars and the Enlightenment|Objets des pays, des guerres et des Lumières|Piezas de los países, las guerras y la Ilustración|Genstande fra landene, krigene og oplysningstiden
+Rulers and families|Souverains et familles|Soberanos y familias|Herskere og familier
+Portraits for the family trees|Portraits des arbres généalogiques|Retratos de los árboles genealógicos|Portrætter til stamtræerne
+Pictures of journeys and leaders|Images des voyages et de leurs chefs|Imágenes de los viajes y sus jefes|Billeder af rejser og deres ledere
+Surface, landing sites and launches|Surface, sites d’atterrissage et lancements|Superficie, lugares de alunizaje y lanzamientos|Overflade, landingssteder og opsendelser
+Old maps and terrain|Cartes anciennes et relief|Mapas antiguos y terreno|Gamle kort og terræn
+Historical sheets and elevation grids|Feuilles historiques et données d’altitude|Hojas históricas y datos de altitud|Historiske kortblade og højdedata
+On this device|Sur cet appareil|En este dispositivo|På denne enhed
+In the queue|En file d’attente|En cola|I kø
+Incomplete|Incomplet|Incompleto|Ufuldstændig
+The download waits for Wi-Fi or a connection. Tap Continue to try again.|Le téléchargement attend le Wi-Fi ou une connexion. Touchez Continuer pour réessayer.|La descarga espera una red wifi o una conexión. Toca Continuar para reintentarlo.|Overførslen venter på wi-fi eller en forbindelse. Tryk på Fortsæt for at prøve igen.
+There is not enough free space on this device.|Il n’y a pas assez d’espace libre sur cet appareil.|No hay suficiente espacio libre en este dispositivo.|Der er ikke nok ledig plads på denne enhed.
+The download failed. Please try again later.|Le téléchargement a échoué. Veuillez réessayer plus tard.|La descarga ha fallado. Inténtalo más tarde.|Overførslen mislykkedes. Prøv igen senere.
+{} of {} loaded|{} sur {} chargés|{} de {} descargados|{} af {} hentet
+Download|Télécharger|Descargar|Hent
+Continue|Continuer|Continuar|Fortsæt
+Science and inventions|Sciences et inventions|Ciencia e inventos|Videnskab og opfindelser
+Downloads for offline use|Téléchargements pour un usage hors ligne|Descargas para usar sin conexión|Overførsler til brug offline
+With a connection everything opens by itself. Download what you also want to see without one. Downloads continue while Orbiseum is open.|Avec une connexion, tout s’ouvre de lui-même. Téléchargez ce que vous voulez aussi voir hors ligne. Les téléchargements continuent tant qu’Orbiseum est ouvert.|Con conexión todo se abre solo. Descarga lo que también quieras ver sin ella. Las descargas continúan mientras Orbiseum está abierto.|Med forbindelse åbner alt af sig selv. Hent det, du også vil se uden. Overførsler fortsætter, mens Orbiseum er åben.
+Download all ({})|Tout télécharger ({})|Descargar todo ({})|Hent alt ({})
+Parts of “{}” could not be loaded. Connect to the internet, or download them under Settings for offline use.|Des éléments de « {} » n’ont pas pu être chargés. Connectez-vous à Internet ou téléchargez-les dans les Réglages pour un usage hors ligne.|No se han podido cargar partes de «{}». Conéctate a internet o descárgalas en Ajustes para usarlas sin conexión.|Dele af “{}” kunne ikke indlæses. Opret forbindelse til internettet, eller hent dem under Indstillinger til brug offline.

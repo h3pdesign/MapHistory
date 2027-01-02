@@ -76,6 +76,8 @@ struct MapScreen: View {
             .onChange(of: phase, initial: true) {
                 store.start()
                 if phase == .active { Task { await store.refreshIfLocked() } }
+                // The list of files is long, so it is not read on the main thread.
+                if phase == .active { Task.detached { await PartStore.shared.resume() } }
             }
     }
 }
@@ -263,6 +265,7 @@ final class MapSession: NSObject, WKURLSchemeHandler, WKScriptMessageHandler, WK
     /// The large map of "History near you" while it is open.
     var nearMap: NearMap?
     private let collections = CollectionStore()
+    private let parts = PartDesk()
     @ObservationIgnored private lazy var locator = Locator()
     weak var browser: WKWebView?
     /// The view that a widget asked for before the page existed.
@@ -357,12 +360,16 @@ final class MapSession: NSObject, WKURLSchemeHandler, WKScriptMessageHandler, WK
             return
         }
         let file = root.appendingPathComponent(url.path).standardizedFileURL
-        guard file.path.hasPrefix(root.path + "/"), let bytes = try? Data(contentsOf: file, options: .mappedIfSafe) else {
+        // Other files, such as the ground of the Moon, are plain data.
+        let type = mime[url.pathExtension] ?? "application/octet-stream"
+        guard file.path.hasPrefix(root.path + "/") else {
             task.didFailWithError(URLError(.fileDoesNotExist))
             return
         }
-        // Other files, such as the ground of the Moon, are plain data.
-        let type = mime[url.pathExtension] ?? "application/octet-stream"
+        guard let bytes = try? Data(contentsOf: file, options: .mappedIfSafe) else {
+            parts.serve(task, path: String(file.path.dropFirst(root.path.count + 1)), type: type, page: webView)
+            return
+        }
         // Fetch checks response.ok, which is false for a plain URLResponse with status 0.
         guard let response = HTTPURLResponse(url: url, statusCode: 200, httpVersion: nil,
                                              headerFields: ["Content-Type": type, "Content-Length": String(bytes.count)]) else {
@@ -374,7 +381,7 @@ final class MapSession: NSObject, WKURLSchemeHandler, WKScriptMessageHandler, WK
         task.didFinish()
     }
 
-    func webView(_ webView: WKWebView, stop task: WKURLSchemeTask) {}
+    func webView(_ webView: WKWebView, stop task: WKURLSchemeTask) { parts.stop(task) }
 
     func userContentController(_ controller: WKUserContentController, didReceive message: WKScriptMessage) {
         guard message.frameInfo.isMainFrame, message.frameInfo.request.url?.scheme == "maphistory",
@@ -383,7 +390,9 @@ final class MapSession: NSObject, WKURLSchemeHandler, WKScriptMessageHandler, WK
             collections.handle(value, page: browser)
             return
         }
-        if let value = data["language"], Self.languages.contains(value) {
+        if data["parts"] != nil {
+            parts.handle(data, page: browser)
+        } else if let value = data["language"], Self.languages.contains(value) {
             language = value
             UserDefaults.standard.set(value, forKey: "atlasLanguage")
         } else if let value = data["startPage"] {

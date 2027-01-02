@@ -9,7 +9,6 @@ Fire a salvo of all guns|Tirer une salve de tous les canons|Disparar una salva d
 Deck of the Bismarck in 3D. Walk with the arrow keys or W, A, S, D.|Pont du Bismarck en 3D. Marchez avec les flèches ou W, A, S, D.|Cubierta del Bismarck en 3D. Camina con las flechas o W, A, S, D.|Bismarcks dæk i 3D. Gå med piletasterne eller W, A, S, D.
 All places|Tous les lieux|Todos los lugares|Alle steder
 Previous place|Lieu précédent|Lugar anterior|Forrige sted
-Continue|Continuer|Continuar|Fortsæt
 Next place|Lieu suivant|Lugar siguiente|Næste sted
 Walk as you like|Marcher librement|Camina como quieras|Gå, som du vil
 Drag to look around, walk with the stick or tap a place on the deck. Stairs and open doors lead up to the foretop.|Faites glisser pour regarder, marchez avec le manche ou touchez un endroit du pont. Escaliers et portes ouvertes mènent à la hune avant.|Arrastra para mirar, camina con la palanca o toca un lugar de la cubierta. Escaleras y puertas abiertas suben a la cofa de proa.|Træk for at se dig om, gå med styrepinden, eller tryk på et sted på dækket. Trapper og åbne døre fører op til formærset.
