@@ -111,6 +111,7 @@ Orbiseum is an interactive atlas and a set of museums for the browser and Apple 
 | [Archaeological sites](https://orbiseum.com/#sites) | Temples, tombs and lost cities from Stonehenge to Angkor, in 3D and as 131 ground plans that grow stage by stage |
 | [Egypt](https://orbiseum.com/#egypt) | From [mastaba to pyramid](https://orbiseum.com/#egypt?hall=mastaba) in a drawing to click through, and 16 halls from the first boats on the Nile to the Suez Canal |
 | [Greece and Rome](https://orbiseum.com/#antiquity) | 16 halls from Knossos to Constantine, and 20 inscribed stones drawn letter by letter, translated, with a [guide to reading them](https://orbiseum.com/#antiquity?hall=reading) |
+| [Writing and books](https://orbiseum.com/#writing) | [Your name in 16 old scripts](https://orbiseum.com/#writing?hall=name), the way of each letter through the alphabets, a [scriptorium in 3D](https://orbiseum.com/#writing?hall=scriptorium), and 14 halls from counting stones to the press |
 | [Danish history](https://orbiseum.com/#denmark) | 18 halls from the Ice Age to today with 114 pictures, castles in 3D, maps of the borders and the wars of 1848 and 1864 |
 | [Napoleon](https://orbiseum.com/#napoleon) | Paintings, objects in 3D, the 26 marshals, the march on Moscow and the wars of liberation |
 | [Rulers and historians](https://orbiseum.com/#rulers) | Rome’s consuls and emperors, the shoguns, and the [writers from Herodotus to Procopius](https://orbiseum.com/#history?area=ģ&historians=cards) ([sources and limits](docs/historical-maps.md#greek-and-roman-historians)) |
@@ -206,7 +207,7 @@ The app has no API keys. Imports and annotations live in the current tab until a
 | [Art and music](docs/art-and-music.md) | Works, artists and musicians: choice, sources, limits and format |
 | [Museum of battles](docs/battles.md#museum-of-battles) | Table models of all battles: how they are made, halls and pictures |
 | [Napoleon museum](docs/napoleon-museum.md) | Halls from Corsica to St Helena: pictures, objects, the march on Moscow, sources, and how to add a piece |
-| [Museums of a country’s history](docs/country-museums.md) | German history, and Greece and Rome with its inscribed stones: halls, sources and limits, and how to add an exhibit, a map or another country |
+| [Museums of a country’s history](docs/country-museums.md) | German history, writing and books, and Greece and Rome with its inscribed stones: halls, sources and limits, and how to add an exhibit, a map or another country |
 | [Museum of the World Wars](docs/world-wars-museum.md) | Its halls, the numbers of the dead, sources, rules, and how to add a picture or a theme |
 | [Museum of the slave trade](docs/slave-trade-museum.md) | Numbers, their sources and ranges, how counted and estimated ones are drawn, and how to add a chart or a person |
 | [Museum of chemistry](docs/chemistry.md) | The elements, the laboratory and the table for combining: sources of all values, how the specimens are made, and how to add an experiment |
@@ -277,6 +278,7 @@ The main sources are:
 | [US Geological Survey](https://www.usgs.gov/), [Library of Congress](https://www.loc.gov/maps/), [IGN](https://geoservices.ign.fr/) and Archives nationales | Old maps of [landscapes in America and France](docs/regional-maps.md#landscapes-in-america-and-france) | Public domain, [Licence Ouverte 2.0](https://www.etalab.gouv.fr/licence-ouverte-open-licence/) |
 | [Library of Congress](https://www.loc.gov/maps/), [Internet Archive](https://archive.org/), [Geoportal Berlin](https://gdi.berlin.de/), GeoSN Saxony and Biblioteka Jagiellońska | Old maps of [Egypt, Germany, Humboldt's places and excavations](docs/regional-maps.md#landscapes-in-egypt-and-germany-humboldts-places-and-excavations) | Public domain, dl-de/zero-2-0, dl-de/by-2-0 |
 | Copernicus Sentinel-2 | Satellite pictures of the same landscapes | Contains modified Copernicus Sentinel data 2023–2025 |
+| [Noto fonts](https://github.com/notofonts) and [Google Fonts](https://github.com/google/fonts) | Signs of the old scripts in the [museum of writing](docs/country-museums.md#writing-and-books-sources-and-limits) | SIL Open Font License 1.1 |
 | [Natural Earth](https://www.naturalearthdata.com/) | Coasts, rivers, land cover | Public domain |
 
 Terrain: produced using Copernicus WorldDEM-30 © DLR e.V. 2010-2014 and © Airbus Defence and Space GmbH 2014-2018 provided under COPERNICUS by the European Union and ESA; all rights reserved.

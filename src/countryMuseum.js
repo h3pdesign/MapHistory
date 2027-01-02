@@ -89,7 +89,7 @@ export function createCountryMuseum(id,leave){
     }
     rooms=country.halls.map(room)
     door=make('section','cmDoor',make('div','cmSay',make('h2','',of(country.heading)),make('p','',of(country.intro)),
-      make('div','cmWaysIn',country.ways.map(([to,name])=>button('',()=>to[0]==='#'?openLink(to):toHall(to),of(name))))),borders(country,chart,toHall))
+      make('div','cmWaysIn',country.ways.map(([to,name])=>button('',()=>to[0]==='#'?openLink(to):toHall(to),of(name))))),country.halls.some(h=>h.map!==undefined)?borders(country,chart,toHall):'')
     wall.replaceChildren(door,...rooms.map(r=>r.el))
     plan.draw(rooms)
     filter()

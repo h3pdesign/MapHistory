@@ -8,6 +8,8 @@ A museum of this kind tells the history of one country hall by hall: pictures wi
 
 [`#egypt`](https://orbiseum.com/#egypt) is the Egyptian museum: 16 halls from the first farmers to today, 55 objects of the Metropolitan Museum of Art, and what the site has on Egypt. `#egypt?hall=mastaba` tells how the pyramid came out of the mastaba, with a drawing at one scale (`src/countries/egypt/bench.js`) and the place itself in 3D, `#castles?castle=saqqara`.
 
+[`#writing`](https://orbiseum.com/#writing) is the museum of writing and books. It follows one subject through the world instead of a country: 14 halls from counting stones to the press and the scripts nobody can read. Visitors write their name in 16 old scripts (`#writing?hall=name`), follow a letter through the alphabets (`#writing?hall=alphabet`) and watch a book being made in 3D (`#writing?hall=scriptorium`). It has no maps of borders, so the slider at the entrance is left out.
+
 | What | Where |
 | --- | --- |
 | Page of the museum, search, plan of the halls | `src/countryMuseum.js`, `src/countryMuseum.css` |
@@ -19,6 +21,7 @@ A museum of this kind tells the history of one country hall by hall: pictures wi
 | Files on Wikimedia Commons | `data/country-museum-ID.txt` |
 | Every event of a hall’s years | `src/countries/events.js` |
 | Inscriptions: letters, carved stone, reading page, guide | `src/stones` |
+| Writing table, chart of the letters, scriptorium | `src/writing`, opened by `src/countries/writing/extras.js` |
 | Pictures and maps | `public/countries/ID` |
 | Tests, for every country | `src/countryMuseum.test.js` |
 
@@ -27,7 +30,7 @@ A museum of this kind tells the history of one country hall by hall: pictures wi
 A **hall** has `id`, `wall` (colour), `title`, `dates`, `text`, and if you like:
 
 - `map`: the year of its map of the borders.
-- `hang` on the wall and `stand` on the floor: the id of an exhibit from `works.js`, or `KIND:ID` for something from another part of the site. The kinds are `ww` (World Wars), `napoleon`, `art`, `battle`, `unit`, `plane`, `castle`, `city`, `ruler` and `historian` (busts of the museum of rulers) and `site` (ground plans).
+- `hang` on the wall and `stand` on the floor: the id of an exhibit from `works.js`, or `KIND:ID` for something from another part of the site. The kinds are `ww` (World Wars), `napoleon`, `art`, `battle`, `unit`, `plane`, `castle`, `city`, `ruler` and `historian` (busts of the museum of rulers) `site` (ground plans), `piece` (an exhibit of another museum of this kind, `piece:egypt/palette`) and `invention` (a machine from the list `inventions` in `borrowed.js`).
 - `facts`: `[number, words]`, shown large. Name the source of each below.
 - `doors`: `[link, title, line]` to a theme or another museum.
 - `area` and `frame`: the theme of History that its map shows, and the part of the world, `[west, south, east, north]`, where they differ from the museum’s own.
@@ -75,6 +78,15 @@ An **exhibit** has `id`, `year`, `name`, `text`, and if you like `unsure` (what 
 - The drawing in the hall of the mastaba: tomb 3505 at Saqqara after [Emery’s sizes](https://purl.stanford.edu/gm831kt7951), Perneb after [Lythgoe and Ransom, 1916](https://archive.org/details/tombofpernebwith00metr), Djoser after [Madain Project](https://madainproject.com/pyramid_of_djoser) and [Smarthistory](https://smarthistory.org/step-pyramid-complex-saqqara/), Khufu after Petrie. The height of tomb 3505, the heights of the single steps and the place of the older stages inside are estimates.
 - Years before 700 BCE differ by some decades from book to book. The museum uses those of the events on the map.
 - Maps stand only in halls whose borders another theme draws. Before 1300 BCE the map has no borders for Egypt.
+
+## Writing and books: sources and limits
+
+- **Signs.** The outlines come from free fonts under the SIL Open Font License 1.1: Noto Sans Cuneiform, Egyptian Hieroglyphs, Linear B, Phoenician, Runic, Brahmi, Glagolitic and others, and fonts from Google Fonts. `python3 scripts/writing_signs.py FOLDER` loads them and writes `public/writing/signs.json`; its table names each font. Roman capitals, runes, ogham and Braille are drawn by `src/writing/strokes.js`. The clay, stone and papyrus are calculated.
+- **Spelling.** `src/writing/sounds.js` turns a name into sounds and `src/writing/scripts.js` spells them by the rules of each script: syllables in cuneiform, Linear B and Japanese, consonants in Phoenician and Arabic, blocks in Korean. It is a game with honest rules. Nobody wrote Wolfgang in Linear B, and a scribe might have chosen other signs. Each script says what it cannot write. `src/writing.test.js` checks known spellings, such as Alexandra as a-re-ka-sa-da-ra on a tablet from Mycenae.
+- **Letter chart.** One line of descent from Egyptian pictures through Phoenician, Greek and Latin. The first step, from picture to letter, is the accepted reading for some letters and a proposal for others; the chart writes “not settled” where there is none.
+- **Scriptorium.** The room is invented. The steps of the work follow general accounts of parchment, ruling, writing, painting and binding. To draw its picture again, photograph the model at 1280 × 640 as `public/writing/scriptorium.webp`.
+- **Objects.** `data/country-museum-writing.txt` lists the pictures, from Wikimedia Commons and the Metropolitan Museum of Art. `python3 scripts/writing_pictures.py FOLDER NAME` loads them and takes away the background. Each page names its sources.
+- **Open questions** stand on the pages: how old rongorongo is, whether the signs of the Indus are a script, whether clay tokens led to writing.
 
 ## German history: sources
 

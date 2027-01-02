@@ -6,7 +6,7 @@ import {battles as fought} from '../src/battles/index.js'
 import {planeModels} from '../src/airRegister.js'
 import {castles3d} from '../src/castles/index.js'
 import {countries} from '../src/countries/index.js'
-import {kindOf} from '../src/countries/borrowed.js'
+import {inventions,kindOf} from '../src/countries/borrowed.js'
 import {djoser,scene,steps as tombs} from '../src/countries/egypt/bench.js'
 import {landModels} from '../src/land/register.js'
 import {cityLink,cityOf} from '../src/links.js'
@@ -119,8 +119,14 @@ export async function packCountries({out,save,known,busts,run,sips}){
     city(id){const [link,,years,name]=startCities.find(([link])=>link===cityLink(id));return {picture:`museums/cities/${cityOf(link)}.webp`,ratio:1.5,name,lines:[span(years),['City in 3D','Stadt in 3D']],go:['city',cityOf(link)]}},
     ruler(id){return bust('rome:'+id)},
     historian(id){return bust('historian:'+id)},
-    site(id){const s=sites.get(id);return {picture:`museums/sites/${id}.webp`,ratio:1.333,frame:'plan',name:s.name,lines:[['Ground plan','Grundriss']],go:['site',id]}}
+    site(id){const s=sites.get(id);return {picture:`museums/sites/${id}.webp`,ratio:1.333,frame:'plan',name:s.name,lines:[['Ground plan','Grundriss']],go:['site',id]}},
+    piece(id){const [land,key]=id.split('/'),{works,pictures}=museums.find(m=>m.id===land),p=by(works,key,'exhibit');return {picture:`museums/${land}/${key}.webp`,ratio:ratio(pictures[key]),frame:pictures[key][5]?undefined:'dark',name:p.name,lines:[both(yearOf(p.year))],go:['piece',land,key]}},
+    invention(id){const [event,name]=inventions[id];return {picture:`museums/inventions/${id}.webp`,ratio:1.333,name,lines:[model],go:wayTo('#history?area=9&event='+encodeURIComponent(event),known)}}
   }
+  // The guides to the inscriptions and to the mastaba have pages in the app. The tables of the museum of writing need a keyboard and stay on the website.
+  const guides=['egypt','antiquity']
+  await mkdir(out+'/museums/inventions',{recursive:true})
+  await Promise.all(Object.keys(inventions).map(id=>copyFile(`public/inventions/models/${id}.webp`,`${out}/museums/inventions/${id}.webp`)))
   for(const {id,title,scene:[area,from,to],area:theme,heading,intro,ways,halls,works,pictures} of museums){
     const folder=`museums/${id}/`,own=new Map(works.map(p=>[p.id,p])),small=p=>pictures[p][5]||pictures[p][0]<=460&&pictures[p][1]<=560,number=new Map(halls.map((h,i)=>[h.id,i+1]))
     await mkdir(`${out}/${folder}large`,{recursive:true});await mkdir(`${out}/${folder}maps`,{recursive:true})
@@ -143,11 +149,11 @@ export async function packCountries({out,save,known,busts,run,sips}){
     const views=[{id:'halls',tab:['Halls','Säle'],title:heading,text:intro,starts:ways.filter(([to])=>number.has(to)).map(([to,name])=>({name,hall:number.get(to)})),
       ways:ways.filter(([to])=>!number.has(to)).map(([to,name])=>({name,go:wayTo(to,known,theme)})),
       halls:halls.map(h=>({id:h.id,title:h.title,dates:both(h.dates),wall:h.wall,text:h.text,facts:h.facts?.length?h.facts.map(([figure,words])=>[both(figure),words]):undefined,
-        links:h.extra?[{name:id==='egypt'?['From the bench to the pyramid','Von der Bank zur Pyramide']:['Learn to read it, step by step','Schritt für Schritt lesen lernen'],go:['museum',id,'extra']}]:undefined,
+        links:h.extra&&guides.includes(id)?[{name:id==='egypt'?['From the bench to the pyramid','Von der Bank zur Pyramide']:['Learn to read it, step by step','Schritt für Schritt lesen lernen'],go:['museum',id,'extra']}]:undefined,
         doors:doors(h),
         hanging:[...h.map===undefined?[]:[{picture:`${folder}maps/${h.map}.webp`,ratio:1.333,frame:'dark',name:['The borders in ','Die Grenzen '].map((word,i)=>word+mapYear(h.map)[i]),lines:[['Open the map','Karte öffnen']],go:onMap(h)}],...h.hang.map(item)],standing:h.stand.map(item)}))}]
     if(mapped.length)views.push({id:'borders',tab:['Borders','Grenzen'],halls:[]})
-    if(halls.some(h=>h.extra))views.push({id:'extra',tab:id==='egypt'?['From mastaba to pyramid','Von der Mastaba zur Pyramide']:['Reading inscriptions','Inschriften lesen'],halls:[]})
+    if(guides.includes(id))views.push({id:'extra',tab:id==='egypt'?['From mastaba to pyramid','Von der Mastaba zur Pyramide']:['Reading inscriptions','Inschriften lesen'],halls:[]})
     await save('museums/'+id,{title,views,scene:{area,from,to},
       borders:mapped.length?mapped.map(h=>({year:mapYear(h.map),title:h.title,hall:number.get(h.id),picture:`${folder}maps/${h.map}.webp`,go:onMap(h)})):undefined,
       tombs:id==='egypt'?await bench(out,run,sips):undefined,

@@ -2,6 +2,7 @@ import {of,t} from '../biology/parts.js'
 import {fetch} from '../files.js'
 import {language} from '../i18n.js'
 import {spanText} from '../lineageData.js'
+import {countries} from './index.js'
 
 // What a museum of a country shows of the other parts of the site, written KIND:ID in its halls. Each kind loads its list only when a hall asks for it.
 // A kind gives for an id: name, lines of the label, the link, and thing(), its picture.
@@ -63,7 +64,21 @@ export const kinds={
   async site(){
     const {sites}=await import('../siteMuseum/halls.js')
     return id=>{const s=sites.get(id);return {name:s.name,lines:()=>[t('Ground plan','Grundriss')],go:'#sites?site='+id,thing:()=>framed(s.picture,640,480)}}
+  },
+  // An exhibit of another museum of this kind, as COUNTRY/ID.
+  async piece(){
+    const own=new Map(await Promise.all(Object.entries(countries).map(async([id,{load}])=>[id,(await load()).default])))
+    return id=>{const [land,key]=id.split('/'),{works,pictures}=own.get(land),p=find(works,key,'exhibit'),[w,h,,,,cut]=pictures[key],src=`./countries/${land}/${key}.webp`;return {name:p.name,lines:()=>[typeof p.year==='string'?p.year.replace('c. ',t('c. ','um ')).replace(' BCE',t(' BCE',' v. Chr.')):of(p.year)],go:`#${land}?piece=${key}`,thing:()=>cut?image(src,w,h):framed(src,w,h)}}
+  },
+  // A machine of the museum of inventions, from the list below.
+  async invention(){
+    return id=>{const [event,name]=inventions[id];return {name,lines:()=>[t('Machine to use, in 3D','Maschine zum Ausprobieren, in 3D')],go:'#history?inventions='+encodeURIComponent(event),thing:()=>image(`./inventions/models/${id}.webp`,640,480)}}
   }
+}
+/** Name of the picture in public/inventions/models: the event of src/exhibits.js, and its name in a hall. */
+export const inventions={
+  press:['1450 Gutenberg’s printing workshop',['Gutenberg’s press','Gutenbergs Presse']],
+  typewriter:['1868 Sholes typewriter',['Typewriter of Christopher Sholes','Schreibmaschine von Christopher Sholes']]
 }
 export const kindOf=id=>id.includes(':')?id.slice(0,id.indexOf(':')):''
 /** Loads what the halls borrow and returns a Map from KIND:ID to it. A thing that is missing is left out with a message, so that the museum still opens. */
