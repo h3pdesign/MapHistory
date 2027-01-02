@@ -30,10 +30,10 @@
 .countryMuseum .amChips button{height:auto;min-height:32px;gap:5px;padding:4px 10px;border:1px solid var(--edge);border-radius:9px;background:var(--surface);color:var(--text);font-size:13px;font-weight:450}
 .countryMuseum .amChips button[aria-pressed=true]{border-color:#7a2620;background:#7a2620;color:#fff}
 .amBoard{overflow:hidden;border:6px solid #23211f;background:#efe7d6;box-shadow:0 14px 26px -8px #000b}
-.amKhipu{display:block;width:100%;height:auto;max-height:78vh}
-.amKhipu text{fill:#5a4c33;font:500 15px system-ui,sans-serif}
+.amKhipu{display:block;width:100%;height:auto}
+.amKhipu text{fill:#5a4c33;font:500 16px system-ui,sans-serif}
 .amKhipu .amSum{fill:#2b2314;font-size:23px;font-weight:650}
-.amCord{fill:none;stroke-width:6;stroke-linecap:round}
+.amCord{fill:none;stroke-width:7;stroke-linecap:round}
 .amMain{fill:none;stroke:#7b5733;stroke-width:13;stroke-linecap:round}
 .amLine{stroke:#cdbf9f;stroke-width:1.2;stroke-dasharray:3 6}
 .amKnot{filter:drop-shadow(0 1.5px 1px #2b2314b0) brightness(.9)}

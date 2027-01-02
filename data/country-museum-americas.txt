@@ -58,7 +58,7 @@ kero | 316847 | cut
 tabard | 320054 | cut
 olmechead | San Lorenzo Monument 3.jpg | cut | Maribel Ponce Ixba | CC BY 2.0
 pakal | Maya Jade Mask of Kinich Hanab Pakal, Ruler of Palenque, 615-683 AD.jpg | cut | Gary Todd | CC0 1.0
-lintel | British Museum Maya blood-letting relief.jpg | box 0 0 1 1 |  | CC0 1.0
+lintel | British Museum Maya blood-letting relief.jpg | cut |  | CC0 1.0
 dresden | Dresden Codex p09.jpg | frame .015 .01 .985 .99 |  | Public domain
 citymap | Map of Tenochtitlan, 1524.jpg | frame | Friedrich Peypus, Nuremberg | Public domain
 founding | Codex Mendoza folio 2r.jpg | frame |  | Public domain
@@ -79,5 +79,4 @@ lienzo | Cortez & La Malinche.jpg | frame | Painters of Tlaxcala | Public domain
 smallpox | FlorentineCodex BK12 F54 smallpox.jpg | frame .02 .04 .98 .96 | Bernardino de Sahagún and Nahua painters | Public domain
 atahualpa | Atawallpa Pizarro tinkuy.jpg | frame | Felipe Guaman Poma de Ayala | Public domain
 stelad | Catherwood stela d.jpg | frame | Frederick Catherwood | Public domain
-idol | Broken Idol at Copan by Frederick Catherwood.jpg | frame .1 .06 .9 .86 | Frederick Catherwood | Public domain
 bingham | Machupicchu hb10.jpg | frame | Hiram Bingham | Public domain

@@ -6,26 +6,26 @@ import {button,make,t} from '../../biology/parts.js'
 export const MOST=9999
 /** The knots of a number from the top: [place, kind, how many]. place 3 are the thousands, 0 the ones. kind: single, long or eight. */
 export const tied=n=>String(n).padStart(4,'0').split('').map((d,i)=>[3-i,i<3?'single':d==='1'?'eight':'long',+d]).filter(([,,many])=>many)
-const MAIN=250,SPOT=[590,505,420,335],cords=[[170,'#c79a5b'],[300,'#9a5a3c'],[430,'#e2cfa6']],TOP=[560,'#8d9a6b']
+const MAIN=190,SPOT=[563,463,363,268],cords=[[195,'#c79a5b'],[300,'#9a5a3c'],[405,'#dcc48f']],TOP=[490,'#7d8f58']
 function knot(x,y,kind,many,colour){
-  if(kind==='eight')return `<g class="amKnot"><path d="M${x} ${y-13}c-13 4-13 11 0 13s13 9 0 13m0-26c13 4 13 11 0 13s-13 9 0 13" fill="none" stroke="${colour}" stroke-width="6"/></g>`
-  if(kind==='long')return `<g class="amKnot">${Array.from({length:many},(_,i)=>`<rect x="${x-9}" y="${y-many*3.5+i*7}" width="18" height="7.5" rx="3.7" fill="${colour}"/>`).join('')}</g>`
-  return `<g class="amKnot">${Array.from({length:many},(_,i)=>`<ellipse cx="${x}" cy="${y+(i-(many-1)/2)*8.5}" rx="8.5" ry="5" fill="${colour}"/>`).join('')}</g>`
+  if(kind==='eight')return `<g class="amKnot"><path d="M${x} ${y-17}c-17 5-17 14 0 17s17 12 0 17m0-34c17 5 17 14 0 17s-17 12 0 17" fill="none" stroke="${colour}" stroke-width="6"/></g>`
+  if(kind==='long')return `<g class="amKnot">${Array.from({length:many},(_,i)=>`<rect x="${x-12}" y="${y-many*4.5+i*9}" width="24" height="9" rx="4.5" fill="${colour}"/>`).join('')}</g>`
+  return `<g class="amKnot">${Array.from({length:many},(_,i)=>`<ellipse cx="${x}" cy="${y+(i-(many-1)/2)*9.8}" rx="12.5" ry="4.8" fill="${colour}"/>`).join('')}</g>`
 }
 const cord=(x,colour,n,up)=>{
-  const y=p=>up?MAIN-(SPOT[p]-MAIN)*.6:SPOT[p]
-  return `<path d="M${x} ${MAIN}${up?`V22`:`C${x+6} 380 ${x-6} 520 ${x} 690`}" stroke="${colour}" class="amCord"/>`+tied(n).map(([p,kind,many])=>up?`<g transform="translate(${x} ${y(p)}) scale(1 .62)">${knot(0,0,kind,many,colour)}</g>`:knot(x,y(p),kind,many,colour)).join('')
+  const y=p=>up?MAIN-12-(SPOT[p]-SPOT[3])*.45:SPOT[p]
+  return `<path d="M${x} ${MAIN}${up?`V8`:`C${x+7} 320 ${x-7} 480 ${x} 628`}" stroke="${colour}" class="amCord"/>`+tied(n).map(([p,kind,many])=>up?`<g transform="translate(${x} ${y(p)}) scale(.8 .44)">${knot(0,0,kind,many,colour)}</g>`:knot(x,y(p),kind,many,colour)).join('')
 }
 export function drawing(numbers,hide){
   const sum=numbers.reduce((a,b)=>a+b,0),names=[t('ones','Einer'),t('tens','Zehner'),t('hundreds','Hunderter'),t('thousands','Tausender')]
-  return SPOT.map((y,p)=>`<path d="M78 ${y}H640" class="amLine"/><text x="70" y="${y+5}" text-anchor="end">${names[p]}</text>`).join('')+
-    `<path d="M40 ${MAIN-5}Q350 ${MAIN+9} 660 ${MAIN-4}" class="amMain"/>`+cords.slice(0,numbers.length).map(([x,colour],i)=>cord(x,colour,numbers[i])+(hide?'':`<text x="${x}" y="722" class="amSum" text-anchor="middle">${numbers[i]}</text>`)).join('')+
-    (numbers.length>1?cord(TOP[0],TOP[1],sum,true)+`<text x="${TOP[0]+18}" y="40" class="amSum">${sum}</text><text x="${TOP[0]+18}" y="62">${t('all together','zusammen')}</text>`:'')
+  return SPOT.map((y,p)=>`<path d="M132 ${y}H450" class="amLine"/><text x="122" y="${y+5}" text-anchor="end">${names[p]}</text>`).join('')+
+    `<path d="M120 ${MAIN-4}Q340 ${MAIN+8} 545 ${MAIN-4}" class="amMain"/>`+cords.slice(0,numbers.length).map(([x,colour],i)=>cord(x,colour,numbers[i])+(hide?'':`<text x="${x}" y="655" class="amSum" text-anchor="middle">${numbers[i]}</text>`)).join('')+
+    (numbers.length>1?cord(TOP[0],TOP[1],sum,true)+`<text x="${TOP[0]-18}" text-anchor="end" y="34" class="amSum">${sum}</text><text x="${TOP[0]-18}" text-anchor="end" y="56">${t('all together','zusammen')}</text>`:'')
 }
 const SVG='http://www.w3.org/2000/svg'
 let numbers=[1532,207,41]
 export function knots(){
-  const svg=document.createElementNS(SVG,'svg');svg.setAttribute('class','amKhipu');svg.setAttribute('viewBox','0 0 700 735');svg.setAttribute('role','img')
+  const svg=document.createElementNS(SVG,'svg');svg.setAttribute('class','amKhipu');svg.setAttribute('viewBox','0 0 580 672');svg.setAttribute('role','img')
   const fields=numbers.map((n,i)=>{
     const input=Object.assign(make('input'),{type:'number',min:0,max:3333,step:1,value:n,inputMode:'numeric'})
     input.setAttribute('aria-label',t(`Number on cord ${i+1}`,`Zahl an Schnur ${i+1}`))

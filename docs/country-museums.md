@@ -8,6 +8,8 @@ A museum of this kind tells the history of one country hall by hall: pictures wi
 
 [`#egypt`](https://orbiseum.com/#egypt) is the Egyptian museum: 16 halls from the first farmers to today, 55 objects of the Metropolitan Museum of Art, and what the site has on Egypt. `#egypt?hall=mastaba` tells how the pyramid came out of the mastaba, with a drawing at one scale (`src/countries/egypt/bench.js`) and the place itself in 3D, `#castles?castle=saqqara`.
 
+[`#americas`](https://orbiseum.com/#americas) is the museum of the Maya, Aztecs and Inca: 17 halls, 76 objects and three things to try. `?hall=numbers` writes a day in Maya numbers (`src/countries/americas/birthday.js`), `?hall=sunstone` leads through the rings of the Sun Stone (`stone.js`), `?hall=knots` ties a number into a khipu (`knots.js`).
+
 | What | Where |
 | --- | --- |
 | Page of the museum, search, plan of the halls | `src/countryMuseum.js`, `src/countryMuseum.css` |
@@ -32,6 +34,7 @@ A **hall** has `id`, `wall` (colour), `title`, `dates`, `text`, and if you like:
 - `doors`: `[link, title, line]` to a theme or another museum.
 - `area` and `frame`: the theme of History that its map shows, and the part of the world, `[west, south, east, north]`, where they differ from the museum’s own.
 - `span`: the first and the last year; the hall then lists every event of these years in the museum’s theme, with links to the map. The halls of one museum should follow each other without a gap.
+- `events`: the letters of the themes whose events `span` lists, where they differ from the museum’s own, such as `YZI` for Maya, Aztecs and Inca together.
 - `extra`: a name; the function `extra` of the museum builds what stands there, such as the guide to inscriptions.
 - `quiet: true`: a sober hall. The tests let no soldiers, aircraft or battles stand there.
 
@@ -75,6 +78,15 @@ An **exhibit** has `id`, `year`, `name`, `text`, and if you like `unsure` (what 
 - The drawing in the hall of the mastaba: tomb 3505 at Saqqara after [Emery’s sizes](https://purl.stanford.edu/gm831kt7951), Perneb after [Lythgoe and Ransom, 1916](https://archive.org/details/tombofpernebwith00metr), Djoser after [Madain Project](https://madainproject.com/pyramid_of_djoser) and [Smarthistory](https://smarthistory.org/step-pyramid-complex-saqqara/), Khufu after Petrie. The height of tomb 3505, the heights of the single steps and the place of the older stages inside are estimates.
 - Years before 700 BCE differ by some decades from book to book. The museum uses those of the events on the map.
 - Maps stand only in halls whose borders another theme draws. Before 1300 BCE the map has no borders for Egypt.
+
+## Maya, Aztecs and Inca: sources and limits
+
+- Most objects and what is said of them follow their pages at the Metropolitan Museum of Art (CC0), listed by number in `data/country-museum-americas.txt`. The others come from Wikimedia Commons and name their source on their page. `python3 scripts/americas_cut.py FOLDER NAME` takes away the background; outlines drawn by hand stand in the script.
+- The Maya calendar uses the correlation 584283. Other scholars put each date two or three days later. The test compares a date with the Smithsonian’s table. The calendar before 1582 is counted back in the Gregorian way.
+- The Sun Stone is a photograph, its rings are marked by hand. Scholars do not agree on the face in the middle, nor on what the whole stone was for; the texts say so.
+- The khipu follows the reading of Leland Locke and Marcia Ascher, which holds for numbers only. Colours and lengths are chosen freely.
+- Numbers of people before and after the conquest are estimates that differ widely.
+- `scripts/tv-countries.mjs` leaves the three things to try out on Apple TV, which has no page for them.
 
 ## German history: sources
 

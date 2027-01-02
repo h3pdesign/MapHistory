@@ -49,7 +49,8 @@ for(const [year,area,frame] of years){
   },frame)
   // The finer borders of that year come late; then the map is drawn once more.
   await page.waitForTimeout(5000)
-  await page.evaluate(()=>window.shotCamera(window.shotCamera()))
+  // A regional map that arrives late has moved the camera to its own view.
+  await page.evaluate(([lon,lat,zoom])=>window.shotCamera({lon,lat,zoom}),frame)
   await page.waitForTimeout(2500)
   const png=join(temporary,year+'.png'),file=new URL(year+'.webp',folder).pathname
   await page.screenshot({path:png,timeout:120000})

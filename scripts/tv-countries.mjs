@@ -40,6 +40,9 @@ export function wayTo(href,known,area){
   return ['area',asked.get('area')||area]
 }
 
+// The themes of a museum that tells of several peoples.
+const american={Y:['the Maya','die Maya'],Z:['the Aztecs','die Azteken'],I:['the Inca','die Inka']}
+
 /* An inscription, drawn by src/stones/stone.js into these plain objects instead of a page, and written down as paths. */
 const plain=name=>{
   const el={name,attributes:{},children:[],style:{setProperty(){}},setAttribute(key,value){el.attributes[key]=String(value)},append(...list){el.children.push(...list)}}
@@ -137,17 +140,17 @@ export async function packCountries({out,save,known,busts,run,sips}){
     }
     const door=([href,name,note])=>({name,note,go:wayTo(href,known,theme)})
     const doors=h=>{
-      const list=[...(h.doors||[]).map(door),...h.span?[{name:['Everything that happened then','Alles, was damals geschah'],note:['The events of these years, on the map','Die Ereignisse dieser Jahre auf der Karte'],go:['area',theme,...h.span.map(String)]}]:[]]
+      const list=[...(h.doors||[]).map(door),...h.span?[...h.events||theme].map((letter,i,all)=>({name:['Everything that happened then','Alles, was damals geschah'].map((x,n)=>all.length>1?`${x}: ${american[letter][n]}`:x),note:['The events of these years, on the map','Die Ereignisse dieser Jahre auf der Karte'],go:['area',letter,...h.span.map(String)]})):[]]
       return list.length?list:undefined
     }
     const views=[{id:'halls',tab:['Halls','Säle'],title:heading,text:intro,starts:ways.filter(([to])=>number.has(to)).map(([to,name])=>({name,hall:number.get(to)})),
       ways:ways.filter(([to])=>!number.has(to)).map(([to,name])=>({name,go:wayTo(to,known,theme)})),
       halls:halls.map(h=>({id:h.id,title:h.title,dates:both(h.dates),wall:h.wall,text:h.text,facts:h.facts?.length?h.facts.map(([figure,words])=>[both(figure),words]):undefined,
-        links:h.extra?[{name:id==='egypt'?['From the bench to the pyramid','Von der Bank zur Pyramide']:['Learn to read it, step by step','Schritt für Schritt lesen lernen'],go:['museum',id,'extra']}]:undefined,
+        links:h.extra&&id!=='americas'?[{name:id==='egypt'?['From the bench to the pyramid','Von der Bank zur Pyramide']:['Learn to read it, step by step','Schritt für Schritt lesen lernen'],go:['museum',id,'extra']}]:undefined,
         doors:doors(h),
         hanging:[...h.map===undefined?[]:[{picture:`${folder}maps/${h.map}.webp`,ratio:1.333,frame:'dark',name:['The borders in ','Die Grenzen '].map((word,i)=>word+mapYear(h.map)[i]),lines:[['Open the map','Karte öffnen']],go:onMap(h)}],...h.hang.map(item)],standing:h.stand.map(item)}))}]
     if(mapped.length)views.push({id:'borders',tab:['Borders','Grenzen'],halls:[]})
-    if(halls.some(h=>h.extra))views.push({id:'extra',tab:id==='egypt'?['From mastaba to pyramid','Von der Mastaba zur Pyramide']:['Reading inscriptions','Inschriften lesen'],halls:[]})
+    if(id!=='americas'&&halls.some(h=>h.extra))views.push({id:'extra',tab:id==='egypt'?['From mastaba to pyramid','Von der Mastaba zur Pyramide']:['Reading inscriptions','Inschriften lesen'],halls:[]})
     await save('museums/'+id,{title,views,scene:{area,from,to},
       borders:mapped.length?mapped.map(h=>({year:mapYear(h.map),title:h.title,hall:number.get(h.id),picture:`${folder}maps/${h.map}.webp`,go:onMap(h)})):undefined,
       tombs:id==='egypt'?await bench(out,run,sips):undefined,
