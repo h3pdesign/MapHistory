@@ -1,7 +1,7 @@
 import {PI,brass,bread,clay,dark,home,iron,leaf,linen,pale,reed,stone,turnTo,wicker,wood} from './parts.js'
 
 // A new flat in West Germany, about 1960: living room with television, and a fitted kitchen with a refrigerator.
-export default ()=>home([20,20,1],h=>{
+export default bare=>home([20,20,1],h=>{
   const {box,bar,ball,at,wall,person,pad,tube,turned,loft,ring,roll}=h,paper=['#d9d3bd','paint'],kitchen=['#cfdcd6','paint'],teak=['#8a5330','wood'],white=['#eeeee8','enamel'],chrome=['#d6dadc','chrome'],W=7.8,D=4,x0=-W/2,z0=-D/2,H=2.5,K=1.5
   box([0,-.14,0],[W+.5,.28,D+.3],['#a5a5a0','paint']);h.planks(x0,K,z0,D/2,.015,.16,[['#a87848','wood'],['#b3824f','wood'],['#9d6e41','wood']],.02);for(let i=0;i<9;i++)for(let j=0;j<16;j++)box([K+.13+i*.25,.008,z0+.125+j*.25],[.246,.014,.246],(i+j)%2?['#e4e2d8','enamel']:['#7d9aa0','enamel'])
   wall([x0,z0-.13],[W/2,z0-.13],H,.26,paper,[[1.35,3.75,.75,2.15],[6.1,7.2,1.15,2.1]]);wall([x0-.13,z0-.26],[x0-.13,D/2],H,.26,['#8fa39a','paint']);wall([W/2+.13,z0-.26],[W/2+.13,D/2],.5,.26,kitchen);wall([K,z0],[K,-.15],H,.12,kitchen);wall([K,-.15],[K,D/2],.28,.12,kitchen,[[.3,1.2,0,.28]])
@@ -30,4 +30,4 @@ export default ()=>home([20,20,1],h=>{
   person([2.5,.015,-.85],PI*.55,{...c,hold:'work',coat:['#c9513a','cloth'],half:true,skirt:.5,flare:.2,bob:true,belt:'black',hair:'#7a5532',fringe:true,apronCloth:linen,legs:'bare'})
   person([-1.55,.03,.2],turnTo.left+1.2,{...c,size:.66,pose:'ground',hold:'work',coat:['#e0b94a','cloth'],skirt:.5,hair:'#b08a50',braid:2,half:true})
   person([1.0,.015,.75],turnTo.front+2.6,{...c,size:.74,coat:['#4d7f86','cloth'],legs:'#7a6a50',skirt:.84,hair:'#8a6a40',hold:'give'})
-})
+},bare)

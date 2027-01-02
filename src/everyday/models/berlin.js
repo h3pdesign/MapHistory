@@ -1,7 +1,7 @@
 import {PI,brass,bread,clay,dark,home,iron,leaf,linen,pale,reed,stone,turnTo,wicker,wood} from './parts.js'
 
 // Room and kitchen in a back building of a Berlin tenement, about 1890, furnished after the account of a caster's family by Otto von Leixner.
-export default ()=>home([20,20,1],h=>{
+export default bare=>home([20,20,1],h=>{
   const {box,bar,ball,at,wall,person,pad,tube,turned,bricks,chair,ring}=h,brick=[['#a5563c','paint'],['#954b35','paint'],['#b06146','paint']],paper=['#a9a67c','paint'],paper2=['#8f8d63','paint'],lime=['#c7cfc9','paint'],walnut=['#5b3420','wood'],W=7.6,D=4,x0=-W/2,z0=-D/2,H=3,K=1.55
   box([0,-.14,0],[W+.7,.28,D+.5],['#77706a','paint']);h.planks(x0,K,z0,D/2,.02,.22,[['#8a5a36','wood'],['#96633c','wood'],['#7f5231','wood']],.03);for(let i=0;i<8;i++)for(let j=0;j<14;j++)box([K+.14+i*.285,.012,z0+.14+j*.286],[.278,.014,.278],(i+j)%2?['#cfc8b6','paint']:['#5d6265','paint'])
   wall([x0,z0-.15],[W/2,z0-.15],H,.3,paper,[[1.0,1.95,.85,2.5],[3.35,4.3,.85,2.5],[6.2,6.95,1.05,2.3]]);wall([x0-.15,z0-.3],[x0-.15,D/2],H,.3,paper);wall([W/2+.15,z0-.3],[W/2+.15,D/2],.5,.3,lime)
@@ -29,4 +29,4 @@ export default ()=>home([20,20,1],h=>{
   person([2.95,.02,-.75],PI/2,{...g,hold:'work',coat:['#5a6a80','cloth'],skirt:.07,flare:.06,bun:'high',apronCloth:linen})
   person([.48,.02,.45],turnTo.left,{...g,size:.74,pose:'sit',hold:'work',coat:['#7a8fa0','cloth'],skirt:.45,stockings:['#2b2624','cloth'],legs:'#2b2624',braid:2})
   person([x0+1.9,.02,.35],turnTo.front+.3,{...g,size:.62,coat:['#3f4f6a','cloth'],collar:'#e9e5da',legs:'#3a3a40',skirt:.72,hair:'#a9834c',hold:'give'})
-})
+},bare)

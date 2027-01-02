@@ -1,7 +1,7 @@
 import {PI,bread,clay,dark,home,iron,leaf,linen,pale,reed,stone,straw,turnTo,wicker,wood} from './parts.js'
 
 // Two rooms of a row house in a back lane of Edo, about 1840: each 2.7 by 3.6 m with an earthen entrance, a stove and a raised floor. Left a carpenter's family, right a seamstress.
-export default ()=>home([26,24,1],h=>{
+export default bare=>home([26,24,1],h=>{
   const {box,bar,ball,at,wall,person,pad,tube,turned,roll}=h,mud=['#b9a57c','paint'],post=['#8b6a45','wood'],paper=['#f4ecd8','shade'],mat=['#b9b278','cloth'],edge=['#2f3a34','cloth'],blue=['#2f4666','cloth'],W=5.5,D=3.64,H=2.35,x0=-W/2,z0=-D/2,F=.42
   box([0,-.13,.35],[W+.9,.26,D+1.5],['#8e7a5c','paint']);h.planks(x0,W/2,D/2+.3,D/2+.62,.02,.2,[pale,wood],.04)
   for(const [n,a] of [[0,x0],[1,0]]){
@@ -37,4 +37,4 @@ export default ()=>home([26,24,1],h=>{
   person([-1.45,y,.88],PI/2,{...e,bun:'high',size:.62,pose:'ground',hold:'give',coat:['#c08a4a','cloth'],skirt:.3,sash:'#8a3f3a'})
   person([1.55,y,-.55],turnTo.front,{...e,bun:'high',pose:'ground',hold:'work',coat:['#75607f','cloth'],skirt:.3,sash:'#d8c79a'})
   person([.05,0,2.3],PI*.9,{...e,coat:['#8d7a5a','cloth'],head:'topknot',skirt:.62,hold:'give',legs:'#39465a',sash:'#39465a',capOf:undefined,barefoot:false,sandals:true})
-})
+},bare)

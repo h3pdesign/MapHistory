@@ -18,6 +18,14 @@ Places that one can walk through at eye level, freely or on a guided tour: `#wal
 | Temple of Artemis at Ephesus, around 300 BCE | Size and columns after Pliny and the excavation | The whole hall inside; the goddess follows Roman copies, larger |
 | Mausoleum of Halicarnassus, around 340 BCE | Plan, tomb chamber and steps from the excavations | Gifts in the tomb except the jar of Xerxes, places of the statues |
 | Hanging Gardens of Babylon, around 570 BCE | Nothing was found; terraces, galleries and ceilings after Diodorus and Strabo | Everything else |
+| Çatalhöyük, about 6500 BCE | Room with oven, platforms, ladder, wall paintings and bull heads, after the finds | Neighbouring roofs, clothes and people |
+| Deir el-Medina, about 1200 BCE | Order of the rooms, shrine, column, oven and roof, after the excavated houses | Stairs, place of the furniture, neighbours, cliffs and people |
+| Haithabu, about 890 | Size, sloping posts, three rooms, hearth and oven, after an excavated house | Furnishing, neighbours, fences and people |
+| Row house in Edo, about 1840 | Width and depth of the rooms, earthen entrance, stove, raised floor | Choice of furniture and tools, the lane, the well and people |
+| Tenement in Berlin, about 1890 | Furniture, after an account of a caster's family of that time | Wallpaper, stairwell, courtyard and people |
+| New flat in West Germany, about 1960 | Furniture and colours, after pieces of the time | Plan of the flat, the view and people |
+
+The sources of the six homes are in `src/everyday/sources.js`; the [museum of everyday life](everyday-life.md) names them on the page of each home.
 
 Photographs were only looked at. None is part of the website.
 
@@ -33,6 +41,7 @@ Photographs were only looked at. None is part of the website.
 - The Forum stands in the city model of `src/cityView.js`. `romeCity.js` opens it, `rome.js` adds paving, people and stalls. The two halls lie below the city; one enters them through their doors.
 - A finer Forum than the city draws from afar: while `close.take` of `src/cityModel.js` is set, statues, capitals, reliefs and doors near the walk are handed to `romeCity.js` instead of being drawn, and `rome.js` carves them anew. `walls` in `rome.js` finds the walls of the city with level rays, so that paintings and shops hang on them.
 - The Seven Wonders are walked in their models of [castles in 3D](castles-3d.md). `wonderView.js` opens the model on the main thread, `take` in `wonders.js` hands its triangles near the walk to the worker, as what stands in the way, and its people, which the walk draws anew and finer (`folk`; while `k.folk` is set, a model leaves out what the walk draws better, such as flames). `wonderPlots.js` holds for each wonder its castle, the box one may walk in, and the room inside the model that becomes a hall with light of its own, 400 m below (`hall`, `DEEP`). Gates with a fade lead there, because the real passages are too low or not known. `kit.shape` takes triangles of a model into a room.
+- The homes of the [museum of everyday life](everyday-life.md) are walked in their cut-open models. `given` in `src/walks/index.js` names the models; `buildHome(id,true)` returns bare triangles without textures, and the worker gets them as `around`. `furnish` in `homes.js` turns their finishes into surfaces of a walk, leaves out what stands in the way (`drop`) and moves the rest (`move`). The file of each home adds the missing walls, roof, doors, light and surroundings. `given` must stay a plain `()=>import('…')`, or the Apple TV bundle cannot leave it out.
 - The legends on the walls of Neuschwanstein are in `legends.js`, the measured Alps outside its windows in `land.js`. The world map in the gymnasium of the Titanic is drawn from the coasts of [Natural Earth](https://www.naturalearthdata.com) (public domain).
 - `src/seaState.js` holds the sea to choose, from calm to storm, for the U-boat and the Bismarck. A place offers it if its `sky.sea` has a `hull`, the part that no water may fill. The boat stays where it is; sea, sky and the head of the visitor lean. With reduced motion asked for, only the sea moves.
 
@@ -43,4 +52,5 @@ Photographs were only looked at. None is part of the website.
 3. Add a line to `src/walks/index.js`, with how sure the model is, and one to `src/walks/worker.js`.
 4. Add a picture of 960 × 600 pixels, `public/walks/ID.webp`, and a large one for the start page with `node scripts/start-previews.mjs ID`.
 5. A model of `src/castles` that one walks in also needs a line in `src/walks/wonderPlots.js`, and `around` in `src/walks/index.js`.
-6. `node --test src/walks.test.js` checks the shapes, both languages, and that there is a way on foot from stop to stop.
+6. Another home of the museum of everyday life needs `home:true` and `given` in `src/walks/index.js`, and the same id as in the museum. Its link "Step inside" then appears there by itself. Six homes are still without a walk: Athens, Ostia, Kaifeng, England, Tenochtitlan, Birmingham.
+7. `node --test src/walks.test.js` checks the shapes, both languages, and that there is a way on foot from stop to stop.

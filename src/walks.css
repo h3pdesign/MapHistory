@@ -8,6 +8,8 @@
 .walkHall{flex:1;min-height:0;overflow:auto;overscroll-behavior:contain;padding:36px 24px 60px}
 .walkIntro{max-width:1240px;margin:0 auto 24px}
 #walks .walkIntro h2{display:block;height:auto;margin:0 0 8px;font:normal 42px/1.08 var(--serif);letter-spacing:-.9px;color:var(--text)}
+#walks .walkCards+.walkIntro{margin-top:44px}
+#walks .walkIntro h3{margin:0 0 6px;font:normal 30px/1.12 var(--serif);letter-spacing:-.6px;color:var(--text)}
 .walkIntro p{margin:0;font-size:15.5px;line-height:1.6;color:var(--muted)}
 .walkCards{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,420px),1fr));gap:22px;max-width:1240px;margin:auto}
 #walks .walkCard{display:grid;align-content:start;justify-items:start;gap:3px;height:auto;padding:0 0 16px;border:1px solid var(--line);border-radius:14px;overflow:hidden;background:var(--surface);color:var(--text);text-align:left;white-space:normal;line-height:1.45}
