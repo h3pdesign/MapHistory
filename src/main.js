@@ -150,6 +150,7 @@ const openers={
     start.showModal()
     if(asked.has('collection'))import('./library.js').then(m=>m.openLibrary(asked.get('collection')))
     if(asked.has('library'))import('./library.js').then(m=>m.openLibrary())
+    if(asked.has('wing'))start.showWing(asked.get('wing'))
     if(asked.has('search'))start.querySelector('[type=search]').select()
     if(asked.has('today'))start.querySelector('.daily').scrollIntoView()
     if(asked.has('author'))start.querySelector('.author').scrollIntoView({block:'center'})

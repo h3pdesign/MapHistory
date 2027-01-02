@@ -3,6 +3,7 @@ import {createElement,Landmark,MessageSquarePlus,ZoomIn,ZoomOut} from 'lucide'
 import {language} from './i18n.js'
 import {links} from './links.js'
 import {museums} from './museums.js'
+import {wings,wingOf} from './museumWings.js'
 import {app} from './app.js'
 
 const make=(tag,name,...parts)=>{
@@ -155,8 +156,11 @@ export function museumNav(current){
   nav.className='museumNav'
   const t=(en,de)=>language==='de'?de:en
   nav.setAttribute('aria-label',t('Museums','Museen'))
-  nav.innerHTML=`<a href="${links.start}?museums">${createElement(Landmark).outerHTML}${t('Museums','Museen')}</a>`
-    +museums.map(({id,to,short})=>`<a href="${to}"${id===current?' aria-current="page"':''}>${t(...short)}</a>`).join('')
+  // The way back to the plan of the building, then the museums of the same wing. A page outside the museums shows the six wings.
+  const wing=wingOf(current),plan=links.start+'?museums'
+  nav.innerHTML=`<a href="${plan}${wing?'&wing='+wing.id:''}">${createElement(Landmark).outerHTML}${t('All museums','Alle Museen')}</a>`
+    +(wing?`<span style="--tone:${wing.tone}">${t(...wing.name)}</span>`+wing.museums.map(id=>museums.find(m=>m.id===id)).map(({id,to,short})=>`<a href="${to}"${id===current?' aria-current="page"':''}>${t(...short)}</a>`).join('')
+      :wings.map(({id,name})=>`<a href="${plan}&wing=${id}">${t(...name)}</a>`).join(''))
     +(app?'':`<a href="${links.request}${museums.some(m=>m.id===current)?'?museum='+current:''}"${current==='request'?' aria-current="page"':''}>${createElement(MessageSquarePlus).outerHTML}${t('Request an exhibit','Exponat wünschen')}</a>`)
   // On a phone the row is wider than the screen. The open museum stays in view.
   requestAnimationFrame(()=>{

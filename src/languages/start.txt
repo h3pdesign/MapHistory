@@ -1115,7 +1115,7 @@ Castles, battlefields and old stones nearby.|Châteaux, champs de bataille et vi
 Explore|Explorer|Explorar|Udforsk
 Maps, journeys and battles through time|Cartes, voyages et batailles à travers le temps|Mapas, viajes y batallas a través del tiempo|Kort, rejser og slag gennem tiden
 The whole of history on a globe with a timeline. Choose a time, a journey or a battle, and look around.|Toute l’histoire sur un globe avec une frise du temps. Choisissez une époque, un voyage ou une bataille et regardez autour de vous.|Toda la historia en un globo con una línea del tiempo. Elige una época, un viaje o una batalla y mira a tu alrededor.|Hele historien på en globus med en tidslinje. Vælg en tid, en rejse eller et slag, og se dig omkring.
-{} museums, from Egypt to the World Wars|{} musées, de l’Égypte aux guerres mondiales|{} museos, de Egipto a las guerras mundiales|{} museer, fra Egypten til verdenskrigene
+{} museums in six wings|{} musées dans six ailes|{} museos en seis alas|{} museer i seks fløje
 Walk through them, from hall to hall. Another museum stands in front on each visit.|Parcourez-les, de salle en salle. À chaque visite, un autre musée se trouve en tête.|Recórrelos, de sala en sala. En cada visita hay otro museo en primer lugar.|Gå igennem dem, fra sal til sal. Ved hvert besøg står et andet museum forrest.
 3D places|Lieux en 3D|Lugares en 3D|Steder i 3D
 Walk through cities, castles and ships|Parcourez des villes, des châteaux et des navires|Recorre ciudades, castillos y barcos|Gå gennem byer, borge og skibe
@@ -1159,3 +1159,51 @@ Short tours|Visites courtes|Recorridos cortos|Korte rundture
 Flights, civilisations and the bombing war|Vols, civilisations et guerre aérienne|Vuelos, civilizaciones y guerra aérea|Flyvninger, kulturer og bombekrigen
 Machines and experiments|Machines et expériences|Máquinas y experimentos|Maskiner og eksperimenter
 Rulers, writers and wars|Souverains, auteurs et guerres|Gobernantes, autores y guerras|Herskere, forfattere og krige
+Ancient worlds|Mondes anciens|Mundos antiguos|Oldtidens verdener
+Science and nature|Sciences et nature|Ciencia y naturaleza|Viden og natur
+Countries and rulers|Pays et souverains|Países y soberanos|Lande og herskere
+Art, music and words|Arts, musique, lettres|Arte, música y letras|Kunst, musik og ord
+Life and trade|Vie et commerce|Vida y comercio|Liv og handel
+Wars and vehicles|Guerres et véhicules|Guerras y vehículos|Krige og køretøjer
+Pyramids, temples and lost cities, and the peoples who built them.|Pyramides, temples et cités perdues, et les peuples qui les ont bâtis.|Pirámides, templos y ciudades perdidas, y los pueblos que los construyeron.|Pyramider, templer og forsvundne byer, og folkene der byggede dem.
+How things were found out, from the first star charts to the space station.|Comment on a percé les secrets du monde, des premières cartes du ciel à la station spatiale.|Cómo se descubrieron las cosas, de las primeras cartas celestes a la estación espacial.|Hvordan man fandt ud af tingene, fra de første stjernekort til rumstationen.
+Crowns, castles and parliaments, and two countries from the beginning.|Couronnes, châteaux et parlements, et deux pays depuis les origines.|Coronas, castillos y parlamentos, y dos países desde el principio.|Kroner, borge og parlamenter, og to lande fra begyndelsen.
+What people painted, played, wrote and drew on maps.|Ce que les hommes ont peint, joué, écrit et dessiné sur des cartes.|Lo que la gente pintó, tocó, escribió y dibujó en mapas.|Hvad mennesker malede, spillede, skrev og tegnede på kort.
+Homes, streets and monasteries, and what was bought and sold.|Maisons, rues et monastères, et ce qui s’achetait et se vendait.|Casas, calles y monasterios, y lo que se compraba y vendía.|Hjem, gader og klostre, og hvad der blev købt og solgt.
+Battles on the table, both World Wars, and ships, aircraft and trains to turn.|Des batailles sur table, les deux guerres mondiales, et des navires, avions et trains à faire tourner.|Batallas sobre la mesa, las dos guerras mundiales, y barcos, aviones y trenes para girar.|Slag på bordet, begge verdenskrige, og skibe, fly og tog, du kan dreje.
+Choose a wing|Choisissez une aile|Elige un ala|Vælg en fløj
+{} museums in six wings. Tap one to open it.|{} musées dans six ailes. Touchez une aile pour l’ouvrir.|{} museos en seis alas. Toca una para abrirla.|{} museer i seks fløje. Tryk på en for at åbne den.
+Newly opened|Nouvellement ouverts|Recién abiertos|Nyåbnet
+Plan|Plan|Plano|Plan
+Open a mastaba|Ouvrir un mastaba|Abre una mastaba|Åbn en mastaba
+Read a Roman inscription|Lire une inscription romaine|Lee una inscripción romana|Læs en romersk indskrift
+Fire a vase in the kiln|Cuire un vase au four|Cuece un jarrón en el horno|Brænd en vase i ovnen
+Find your birthday in Maya numbers|Trouver votre anniversaire en chiffres mayas|Busca tu cumpleaños en números mayas|Find din fødselsdag i mayatal
+Turn an astrolabe|Faire tourner un astrolabe|Gira un astrolabio|Drej et astrolabium
+Sail home with Odysseus|Rentrer par mer avec Ulysse|Navega a casa con Odiseo|Sejl hjem med Odysseus
+Walk around a temple in 3D|Faire le tour d’un temple en 3D|Rodea un templo en 3D|Gå rundt om et tempel i 3D
+Split light with a prism|Décomposer la lumière avec un prisme|Descompón la luz con un prisma|Spalt lyset med et prisme
+Look inside the human body|Regarder à l’intérieur du corps humain|Mira dentro del cuerpo humano|Se ind i menneskekroppen
+Hunt the cholera on a map|Traquer le choléra sur une carte|Busca el cólera en un mapa|Find koleraen på et kort
+Visit a world’s fair|Visiter une exposition universelle|Visita una exposición universal|Besøg en verdensudstilling
+Dock a spaceship|Amarrer un vaisseau spatial|Acopla una nave espacial|Sammenkobl et rumskib
+Meet the scholars of Greece|Rencontrer les savants de la Grèce|Conoce a los sabios de Grecia|Mød Grækenlands lærde
+See how people lived in the GDR|Voir comment on vivait en RDA|Mira cómo se vivía en la RDA|Se, hvordan man levede i DDR
+Sail with the Vikings|Naviguer avec les Vikings|Navega con los vikingos|Sejl med vikingerne
+Learn what each tower was for|Découvrir à quoi servait chaque tour|Descubre para qué servía cada torre|Lær, hvad hvert tårn var til
+Meet the shoguns on their scrolls|Rencontrer les shoguns sur leurs rouleaux|Conoce a los sogunes en sus rollos|Mød shogunerne på deres rullebilleder
+March on Moscow, step by step|Marcher sur Moscou, pas à pas|Marcha sobre Moscú, paso a paso|March mod Moskva, skridt for skridt
+Step into Schiller’s room|Entrer dans la chambre de Schiller|Entra en la habitación de Schiller|Træd ind i Schillers værelse
+Step into a painting|Entrer dans un tableau|Entra en un cuadro|Træd ind i et maleri
+Play the theremin|Jouer du thérémine|Toca el theremín|Spil på theremin
+Visit Fontane in his room|Rendre visite à Fontane dans sa chambre|Visita a Fontane en su habitación|Besøg Fontane på hans værelse
+Write your name in runes|Écrire votre nom en runes|Escribe tu nombre en runas|Skriv dit navn med runer
+Lay old New York over today’s|Poser le vieux New York sur celui d’aujourd’hui|Pon la vieja Nueva York sobre la de hoy|Læg det gamle New York over nutidens
+Look into a Roman flat|Regarder dans un appartement romain|Mira dentro de un piso romano|Se ind i en romersk lejlighed
+Watch Paris grow|Voir Paris grandir|Mira crecer París|Se Paris vokse
+Hold the first coins|Tenir les premières pièces de monnaie|Sostén las primeras monedas|Hold de første mønter
+Live a monk’s day by the hour|Vivre la journée d’un moine, heure par heure|Vive el día de un monje, hora a hora|Lev en munks dag time for time
+Follow the routes on the globe|Suivre les routes sur le globe|Sigue las rutas en el globo|Følg ruterne på globussen
+Follow the fleets, day by day|Suivre les flottes, jour après jour|Sigue a las flotas, día a día|Følg flåderne dag for dag
+See what the bombing war did|Voir ce qu’a fait la guerre des bombes|Mira lo que hizo la guerra de bombardeos|Se, hvad bombekrigen gjorde
+Go aboard the Bismarck|Monter à bord du Bismarck|Sube a bordo del Bismarck|Gå om bord på Bismarck
