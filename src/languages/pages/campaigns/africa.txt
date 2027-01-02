@@ -13,7 +13,7 @@ Taharqo falls back|Taharqa se replie|Taharqa se retira|Taharqa trækker sig tilb
 Tanwetamani retakes Memphis|Tanoutamon reprend Memphis|Tanutamón recupera Menfis|Tanutamon generobrer Memfis
 Assyrians reach Thebes|Les Assyriens atteignent Thèbes|Los asirios llegan a Tebas|Assyrerne når Theben
 Meroë and its neighbours|Méroé et ses voisins|Meroe y sus vecinos|Meroë og dets naboer
-Psamtik II invades Kush|Psammétique II envahit Koush|Psamético II invade Kush|Psammetik II går ind i Kush
+Psamtik II invades Kush|Psammétique II envahit Koush|Psamético II invade Kush|Psammetik 2. går ind i Kush
 Kushite raid on Aswan|Raid koushite sur Assouan|Incursión kushita en Asuán|Kushitisk angreb på Aswan
 Petronius marches on Napata|Petronius marche sur Napata|Petronio marcha sobre Napata|Petronius drager mod Napata
 Ezana marches against Meroë|Ezana marche contre Méroé|Ezana marcha contra Meroe|Ezana drager mod Meroë
@@ -55,6 +55,6 @@ Monsoon voyage|Voyage de mousson|Viaje del monzón|Monsunrejse
 Moroccan army|Armée marocaine|Ejército marroquí|Marokkansk hær
 Petronius|Petronius|Petronio|Petronius
 Portuguese ships|Navires portugais|Barcos portugueses|Portugisiske skibe
-Psamtik II|Psammétique II|Psamético II|Psammetik II
+Psamtik II|Psammétique II|Psamético II|Psammetik 2.
 Mansa Musa returns|Retour de Mansa Moussa|Regreso de Mansa Musa|Mansa Musa vender hjem
 Ships to Egypt|Navires vers l’Égypte|Barcos a Egipto|Skibe til Egypten

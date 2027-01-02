@@ -19,13 +19,13 @@ Toulouse and Aragon|Toulouse et Aragon|Toulouse y Aragón|Toulouse og Aragonien
 To Béziers and Carcassonne|Vers Béziers et Carcassonne|A Béziers y Carcasona|Til Béziers og Carcassonne
 Simon de Montfort|Simon de Montfort|Simón de Montfort|Simon de Montfort
 To Muret|Vers Muret|A Muret|Til Muret
-Peter II of Aragon|Pierre II d’Aragon|Pedro II de Aragón|Peter II af Aragonien
-Louis VIII|Louis VIII|Luis VIII|Ludvig VIII
+Peter II of Aragon|Pierre II d’Aragon|Pedro II de Aragón|Peter 2. af Aragonien
+Louis VIII|Louis VIII|Luis VIII|Ludvig 8.
 1248 Crusade to Egypt|1248 Croisade en Égypte|1248 Cruzada a Egipto|1248 Korstog til Egypten
-Louis IX to Egypt|Louis IX vers l’Égypte|Luis IX a Egipto|Ludvig IX til Egypten
+Louis IX to Egypt|Louis IX vers l’Égypte|Luis IX a Egipto|Ludvig 9. til Egypten
 To Acre and home|Vers Acre et retour|A Acre y a casa|Til Akko og hjem
 1270 Crusade to Tunis|1270 Croisade de Tunis|1270 Cruzada a Túnez|1270 Korstog til Tunis
-Louis IX|Louis IX|Luis IX|Ludvig IX
+Louis IX|Louis IX|Luis IX|Ludvig 9.
 The army returns by Sicily|L’armée revient par la Sicile|El ejército vuelve por Sicilia|Hæren vender hjem over Sicilien
 England and allies|Angleterre et alliés|Inglaterra y aliados|England og allierede
 Emperor, Germans and Austrians|Empereur, Allemands et Autrichiens|Emperador, alemanes y austriacos|Kejseren, tyskere og østrigere
@@ -42,21 +42,21 @@ Conquest of Aquitaine|Conquête de l’Aquitaine|Conquista de Aquitania|Erobring
 Bretons to Caen|Bretons vers Caen|Bretones a Caen|Bretonerne til Caen
 To the Loire and Poitou|Vers la Loire et le Poitou|Al Loira y Poitou|Til Loire og Poitou
 John leaves Normandy|Jean quitte la Normandie|Juan deja Normandía|Johan forlader Normandiet
-Emperor Otto IV|Empereur Otton IV|Emperador Otón IV|Kejser Otto IV
+Emperor Otto IV|Empereur Otton IV|Emperador Otón IV|Kejser Otto 4.
 John of England|Jean d’Angleterre|Juan de Inglaterra|Johan af England
 Prince Louis|Prince Louis|Príncipe Luis|Prins Ludvig
 1476 Charles the Bold|1476 Charles le Téméraire|1476 Carlos el Temerario|1476 Karl den Dristige
 To Grandson and Murten|Vers Grandson et Morat|A Grandson y Murten|Til Grandson og Murten
 To Nancy|Vers Nancy|A Nancy|Til Nancy
-Louis XI takes the duchy and Artois|Louis XI prend le duché et l’Artois|Luis XI toma el ducado y Artois|Ludvig XI tager hertugdømmet og Artois
+Louis XI takes the duchy and Artois|Louis XI prend le duché et l’Artois|Luis XI toma el ducado y Artois|Ludvig 11. tager hertugdømmet og Artois
 1552 Metz and Calais|1552 Metz et Calais|1552 Metz y Calais|1552 Metz og Calais
-Henry II to the Rhine|Henri II vers le Rhin|Enrique II al Rin|Henrik II til Rhinen
-Charles V besieges Metz|Charles Quint assiège Metz|Carlos V asedia Metz|Karl V belejrer Metz
+Henry II to the Rhine|Henri II vers le Rhin|Enrique II al Rin|Henrik 2. til Rhinen
+Charles V besieges Metz|Charles Quint assiège Metz|Carlos V asedia Metz|Karl 5. belejrer Metz
 Guise takes Calais|Guise prend Calais|Guisa toma Calais|Guise indtager Calais
 1569 Coligny’s march|1569 Marche de Coligny|1569 Marcha de Coligny|1569 Colignys march
 Duke of Anjou|Duc d’Anjou|Duque de Anjou|Hertugen af Anjou
 Admiral Coligny through the south|L’amiral Coligny à travers le sud|El almirante Coligny por el sur|Admiral Coligny gennem syd
-1589 Henry IV|1589 Henri IV|1589 Enrique IV|1589 Henrik IV
+1589 Henry IV|1589 Henri IV|1589 Enrique IV|1589 Henrik 4.
 To Arques|Vers Arques|A Arques|Til Arques
 Paris, the Loire and Ivry|Paris, la Loire et Ivry|París, el Loira e Ivry|Paris, Loire og Ivry
 Siege of Paris|Siège de Paris|Asedio de París|Belejring af Paris
@@ -69,7 +69,7 @@ Brabant and the Meuse|Brabant et Meuse|Brabante y el Mosa|Brabant og Maas
 Belle Poule sails out|La Belle Poule appareille|La Belle Poule zarpa|Belle Poule sejler ud
 Belle Poule sails home|La Belle Poule rentre|La Belle Poule vuelve a casa|Belle Poule sejler hjem
 1859 Italy|1859 Italie|1859 Italia|1859 Italien
-Guard and Napoleon III to Genoa|Garde et Napoléon III vers Gênes|Guardia y Napoleón III a Génova|Garden og Napoleon III til Genova
+Guard and Napoleon III to Genoa|Garde et Napoléon III vers Gênes|Guardia y Napoleón III a Génova|Garden og Napoleon 3. til Genova
 Across the Mont Cenis|Par le Mont-Cenis|Por el Mont Cenis|Over Mont Cenis
 Magenta and Solferino|Magenta et Solférino|Magenta y Solferino|Magenta og Solferino
 Austrians to the Quadrilateral|Autrichiens vers le Quadrilatère|Austriacos al Cuadrilátero|Østrigerne til fæstningsfirkanten
@@ -85,7 +85,7 @@ Bourbaki to Switzerland|Bourbaki vers la Suisse|Bourbaki a Suiza|Bourbaki til Sc
 Captain Marchand|Capitaine Marchand|Capitán Marchand|Kaptajn Marchand
 Normandy – Paris|Normandie – Paris|Normandía – París|Normandiet – Paris
 Fezzan to Tunisia|Du Fezzan en Tunisie|De Fezán a Túnez|Fezzan til Tunesien
-Peter II|Pierre II|Pedro II|Peter II
+Peter II|Pierre II|Pedro II|Peter 2.
 Return by Sicily|Retour par la Sicile|Regreso por Sicilia|Hjem over Sicilien
 To Acre|Vers Acre|A Acre|Til Akko
 To Béziers|Vers Béziers|A Béziers|Til Béziers
@@ -95,9 +95,9 @@ Loire armies|Armées de la Loire|Ejércitos del Loira|Loirehærene
 Coronation journey|Voyage du sacre|Viaje de la coronación|Kroningsrejsen
 Two Prussian armies|Deux armées prussiennes|Dos ejércitos prusianos|To preussiske hære
 Frederick Charles|Frédéric-Charles|Federico Carlos|Frederik Karl
-Napoleon III|Napoléon III|Napoleón III|Napoleon III
-Henry II|Henri II|Enrique II|Henrik II
-Louis XI|Louis XI|Luis XI|Ludvig XI
+Napoleon III|Napoléon III|Napoleón III|Napoleon 3.
+Henry II|Henri II|Enrique II|Henrik 2.
+Louis XI|Louis XI|Luis XI|Ludvig 11.
 To Ivry|Vers Ivry|A Ivry|Til Ivry
 To Grandson|Vers Grandson|A Grandson|Til Grandson
 March on Pavia|Marche sur Pavie|Marcha sobre Pavía|March mod Pavia
