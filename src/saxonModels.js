@@ -5,6 +5,8 @@ import {georgenbau,schloss} from './schloss.js'
 import {terrace} from './augustus.js'
 import {hofkirche} from './hofkirche.js'
 import {kreuzkirche} from './kreuzkirche.js'
+import {dreikoenigskirche} from './dreikoenigskirche.js'
+import {mainStreet,marketHall,northRow,rebekka,redHouse,southRow} from './neustadtHouses.js'
 import {academy,albertinum,staendehaus} from './terraceHouses.js'
 import {zwinger} from './zwinger.js'
 import {semperoper,sempergalerie,guardhouse} from './semper.js'
@@ -137,6 +139,14 @@ const drawn={
     const g=side(back(n)),b=3.5;pane(m,g,-3.6,3.6,b,y+9.4,y+21,'shade',ARCADE);pane(m,g,-2.6,2.6,b,y,y+7,'shade');for(const a of [-5.2,5.2])for(const v of [0,9.6]){column(m,...at(g,a,b+.8),.6,y+v,y+v+8.6,ink,8);}
     const top=y+23.5;for(const a of [-2.7,-.9,.9,2.7])horse(m,{...g,...xz(move(g,a,1.6))},top,2.6,'bronze',a>0?1:0);box(m,g,-1.7,1.7,-3.4,-1,top,top+1.3,'bronze');for(const a of [-.7,.7])statue(m,...at(g,a,-2.2),top+.7,3.6,'bronze',{fine:false})
   },
+  // What stands round the church of the Epiphany, in its frame: src/neustadtHouses.js.
+  southrow:(m,parts,h,y,o)=>southRow(m,facing(o,parts),y),
+  mainstreet:(m,parts,h,y,o)=>mainStreet(m,facing(o,parts),y),
+  northrow:(m,parts,h,y,o)=>northRow(m,facing(o,parts),y),
+  redhouse:(m,parts,h,y,o)=>redHouse(m,facing(o,parts),y),
+  markethall:(m,parts,h,y,o)=>marketHall(m,facing(o,parts),y),
+  rebekka:(m,parts,h,y,o)=>rebekka(m,facing(o,parts),y),
+  dreikoenigskirche:(m,parts,h,y,o)=>dreikoenigskirche(m,facing(o,parts),y,h,o.year),
   kreuzkirche:(m,parts,h,y,o)=>kreuzkirche(m,facing(o,parts),y,h,stone(o)),
   // The Franciscan church: two naves side by side. Its open towers and the new front came in 1864 to 1868.
   sophien:(m,parts,h,y,o)=>{
