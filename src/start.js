@@ -517,9 +517,10 @@ export function createStart(go){
   el.roomOf=asked=>[...ways.map(w=>w.id),'news'].find(id=>asked.has(id))||''
   Object.defineProperty(el,'room',{get:()=>room})
   /** Opens a wing of the museums, from a link such as #start?museums&wing=science. */
-  el.showWing=id=>halls.open(id)
-  /** Shows the start page itself or the page of a way in. soft: with a transition, when the start page is on the screen already. */
-  el.enter=async(to,soft)=>{
+  el.showWing=id=>halls.open(id,{smooth:false})
+  /** Shows the start page itself or the page of a way in. soft: with a transition, when the start page is on the screen already.
+      wing: where the page of museums opens. A smooth scroll during the transition leaves the page blank on the iPhone. */
+  el.enter=async(to,soft,wing)=>{
     if(to===room)return
     const way=to||room,change=()=>{
       const from=room
@@ -529,6 +530,7 @@ export function createStart(go){
       part(room).hidden=false
       q('.page').scrollTop=0
       if(!soft)return
+      if(wing)el.showWing(wing)
       // The keyboard goes on from the new page, or from the way in that was taken.
       const next=to?part(to).querySelector('h1'):q(`.ways [href$="?${from}"]`)||q('.daily h2 a')
       next?.focus({preventScroll:true})
