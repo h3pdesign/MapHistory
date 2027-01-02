@@ -310,7 +310,7 @@ export function historyLayer(el,camera,draw,journeys,clear,routes){
     }})
   let introductions
   function introduce(){
-    introductions??=read('introductions').catch(error=>{introductions=null;throw error})
+    introductions??=Promise.all([read('introductions'),import('./introductionTexts.js')]).then(([all])=>all).catch(error=>{introductions=null;throw error})
     introductions.then(all=>{
       const theme=all[area.value],chapter=theme&&scope.length&&!stages.plan?chapterAt(theme.chapters,span()):null
       intro.show(theme,chapter)

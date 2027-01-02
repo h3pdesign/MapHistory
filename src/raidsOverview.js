@@ -176,7 +176,7 @@ export async function openRaidsOverview(root,data,options,start='cities'){
       const title=make('h3'),text=make('p')
       return {from,title,text,el:make('section','raidChapter',make('div','raidIntro',make('span','raidYear',from===to?String(from):from+'–'+String(to).slice(2)),title,text,make('small','',tons(sum)+t(' of bombs on Germany',' Bomben auf Deutschland'))),make('ol','raidList',...own.map(r=>raidRow(r))))}
     })
-    read('history/introductions').then(all=>{
+    Promise.all([read('history/introductions'),import('./introductionTexts.js')]).then(([all])=>{
       for(const {from,title,text} of parts){
         const chapter=all['ĉ'].chapters.find(({years:[lo,hi]})=>from>=lo&&from<=hi)
         title.textContent=t(...chapter.name);text.textContent=t(...chapter.text)

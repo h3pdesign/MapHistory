@@ -25,7 +25,7 @@ export function introduction(box,{t,fmt,find,line,choose,event}){
   // A chapter of a single year needs a second one to be a span on the timeline.
   const open=({years:[from,to]})=>[from,Math.max(from+1,to)]
   return {show(theme,chapter){
-    const now=theme?t('en','de')+theme.text[0]+(chapter?.years||''):''
+    const now=theme?t(...theme.text)+(chapter?.years||''):''
     if(now===shown)return
     shown=now
     box.hidden=!theme
