@@ -84,6 +84,13 @@ const rooms={
     {image:'army/models/poilu.webp',x:355,top:812,high:280},
     {image:'battles/tables/dday.webp',x:800,top:826,high:215},
     {image:'aviation/planes/camel.webp',x:1240,top:806,high:190}]},
+  // The space station above, the Saturn V in the middle, and around her Sputnik, the lunar module and Starship.
+  spaceflight:{wall:['#2c4a78','#070d1a'],floor:['#3d4452','#0e1118'],plinth:stone,light:'#dfeaff',pieces:[
+    {image:'spaceflight/iss.webp',x:370,top:520,high:330,wide:560},
+    {image:'spaceflight/hubble.webp',x:1235,top:520,high:360,wide:480},
+    {image:'spaceflight/apollo.webp',x:330,top:800,high:260,wide:400},
+    {image:'spaceflight/curiosity.webp',x:1275,top:800,high:270,wide:400},
+    {image:'spaceflight/shuttle.webp',x:800,top:822,high:700,wide:470}]},
   // The home of a metal worker in Birmingham between a Roman tenant and a family of 1960, behind them Tenochtitlan and Edo.
   everyday:{wall:['#56788a','#14232c'],floor:['#5a4636','#1c140d'],plinth:stone,light:'#ffeecb',pieces:[
     {image:'everyday/tenochtitlan.webp',x:400,top:545,high:330,wide:450},
