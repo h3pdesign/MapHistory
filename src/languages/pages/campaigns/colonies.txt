@@ -11,7 +11,7 @@ African, Asian and American peoples|Peuples d’Afrique, d’Asie et d’Amériq
 Expeditions and wars|Expéditions et guerres|Expediciones y guerras|Ekspeditioner og krige
 1415–1578 Portugal in Morocco|1415–1578 Le Portugal au Maroc|1415–1578 Portugal en Marruecos|1415–1578 Portugal i Marokko
 The fleet to Ceuta|La flotte vers Ceuta|La flota a Ceuta|Flåden til Ceuta
-Afonso V to Arzila and Tangier|Alphonse V vers Arzila et Tanger|Alfonso V a Arcila y Tánger|Afonso V til Arzila og Tanger
+Afonso V to Arzila and Tangier|Alphonse V vers Arzila et Tanger|Alfonso V a Arcila y Tánger|Afonso 5. til Arzila og Tanger
 Sebastian lands at Arzila|Sébastien débarque à Arzila|Sebastián desembarca en Arcila|Sebastian går i land ved Arzila
 March to Alcácer Quibir|Marche vers Alcácer-Quibir|Marcha a Alcazarquivir|March til Alcácer Quibir
 Abd al-Malik from Marrakesh|Abd al-Malik depuis Marrakech|Abd al-Malik desde Marrakech|Abd al-Malik fra Marrakesh
@@ -80,7 +80,7 @@ Van Swieten takes the palace|Van Swieten prend le palais|Van Swieten toma el pal
 Van Daalen in the Gayo highlands|Van Daalen dans les hautes terres gayo|Van Daalen en las tierras altas gayo|Van Daalen i Gayohøjlandet
 1874–89 Stanley on the Congo|1874–89 Stanley sur le Congo|1874–89 Stanley en el Congo|1874–89 Stanley på Congo
 Across Africa|À travers l’Afrique|A través de África|Tværs gennem Afrika
-Posts for Leopold II|Postes pour Léopold II|Puestos para Leopoldo II|Stationer til Leopold II
+Posts for Leopold II|Postes pour Léopold II|Puestos para Leopoldo II|Stationer til Leopold 2.
 Relief of Emin Pasha|Secours à Emin Pacha|Rescate de Emín Pachá|Undsætning af Emin Pasha
 1875–82 Brazza on Ogooué and Congo|1875–82 Brazza sur l’Ogooué et le Congo|1875–82 Brazza en el Ogooué y el Congo|1875–82 Brazza på Ogooué og Congo
 First journey|Premier voyage|Primer viaje|Første rejse
@@ -100,7 +100,7 @@ Courbet against China|Courbet contre la Chine|Courbet contra China|Courbet mod K
 1885–96 Italy against Ethiopia|1885–96 L’Italie contre l’Éthiopie|1885–96 Italia contra Etiopía|1885–96 Italien mod Etiopien
 From Massawa to the highlands|De Massaoua aux hautes terres|De Masaua a las tierras altas|Fra Massawa til højlandet
 Baratieri to Adwa|Baratieri vers Adoua|Baratieri a Adua|Baratieri til Adwa
-Menelik II|Ménélik II|Menelik II|Menelik II
+Menelik II|Ménélik II|Menelik II|Menelik 2.
 1890–92 Race for Katanga|1890–92 Course au Katanga|1890–92 Carrera por Katanga|1890–92 Kapløb om Katanga
 Stairs from the east coast|Stairs depuis la côte est|Stairs desde la costa este|Stairs fra østkysten
 Le Marinel from Lusambo|Le Marinel depuis Lusambo|Le Marinel desde Lusambo|Le Marinel fra Lusambo
@@ -112,7 +112,7 @@ French advance on the Mekong|Avance française sur le Mékong|Avance francés en
 Expedition from Java|Expédition de Java|Expedición desde Java|Ekspedition fra Java
 1895 Madagascar|1895 Madagascar|1895 Madagascar|1895 Madagaskar
 Duchesne to Antananarivo|Duchesne vers Antananarivo|Duchesne a Antananarivo|Duchesne til Antananarivo
-Queen Ranavalona III into exile|La reine Ranavalona III en exil|La reina Ranavalona III al exilio|Dronning Ranavalona III i eksil
+Queen Ranavalona III into exile|La reine Ranavalona III en exil|La reina Ranavalona III al exilio|Dronning Ranavalona 3. i eksil
 1898 Marchand to Fashoda|1898 Marchand vers Fachoda|1898 Marchand a Fashoda|1898 Marchand til Fashoda
 Captain Marchand across Africa|Le capitaine Marchand à travers l’Afrique|El capitán Marchand a través de África|Kaptajn Marchand tværs gennem Afrika
 Kitchener up the Nile|Kitchener remonte le Nil|Kitchener Nilo arriba|Kitchener op ad Nilen
@@ -193,7 +193,7 @@ The Green March|La Marche verte|La Marcha Verde|Den Grønne March
 Last Spanish soldiers leave|Départ des derniers soldats espagnols|Parten los últimos soldados españoles|De sidste spanske soldater rejser
 Belgian paratroopers|Parachutistes belges|Paracaidistas belgas|Belgiske faldskærmstropper
 To Katanga|Vers le Katanga|A Katanga|Til Katanga
-Afonso V|Alphonse V|Alfonso V|Afonso V
+Afonso V|Alphonse V|Alfonso V|Afonso 5.
 French airlift|Pont aérien français|Puente aéreo francés|Fransk luftbro
 Belgian advance|Avance belge|Avance belga|Belgisk fremrykning
 Portuguese campaign|Campagne portugaise|Campaña portuguesa|Portugisisk felttog

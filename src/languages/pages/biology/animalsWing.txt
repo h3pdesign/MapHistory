@@ -2,7 +2,6 @@
 Animals with a story|Animaux à histoire|Animales con historia|Dyr med en historie
 {} animals that carried kings, saved people, flew into space or are gone for ever. Each is a model that walks, swims or flies.|{} animaux qui portèrent des rois, sauvèrent des gens, volèrent dans l’espace ou ont disparu à jamais. Chacun est un modèle qui marche, nage ou vole.|{} animales que llevaron a reyes, salvaron personas, volaron al espacio o desaparecieron para siempre. Cada uno es un modelo que anda, nada o vuela.|{} dyr, der bar konger, reddede mennesker, fløj i rummet eller er borte for altid. Hvert er en model, der går, svømmer eller flyver.
 How people learned about animals|Comment on a appris à connaître les animaux|Cómo se llegó a conocer a los animales|Sådan lærte man dyrene at kende
-Size|Taille|Tamaño|Størrelse
 The model is built by hand after measurements and pictures. Coat, colour and build of this single animal are approximate.|Le modèle est fait à la main d’après des mesures et des images. Pelage, couleur et stature de cet animal précis sont approximatifs.|El modelo está hecho a mano según medidas e imágenes. El pelaje, el color y la complexión de este animal concreto son aproximados.|Modellen er bygget i hånden efter mål og billeder. Pels, farve og bygning hos netop dette dyr er omtrentlige.
 Swim|Nager|Nadar|Svøm
 Fly|Voler|Volar|Flyv

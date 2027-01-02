@@ -1,5 +1,5 @@
 # French, Spanish and Danish for public/campaigns/stuart.json: English|French|Spanish|Danish.
-Charles I|Charles Ier|Carlos I|Karl I
+Charles I|Charles Ier|Carlos I|Karl 1.
 March on London|Marche sur Londres|Marcha sobre Londres|March mod London
 Return to Oxford|Retour à Oxford|Regreso a Oxford|Tilbage til Oxford
 Earl of Essex|Comte d’Essex|Conde de Essex|Jarlen af Essex
@@ -13,7 +13,7 @@ Alasdair MacColla from Ireland|Alasdair MacColla depuis l’Irlande|Alasdair Mac
 Marquis of Montrose|Marquis de Montrose|Marqués de Montrose|Markien af Montrose
 March to the border|Marche vers la frontière|Marcha a la frontera|March mod grænsen
 Naseby and Langport 1645|Naseby et Langport 1645|Naseby y Langport 1645|Naseby og Langport 1645
-Charles I and Rupert|Charles Ier et Rupert|Carlos I y Ruperto|Karl I og Rupert
+Charles I and Rupert|Charles Ier et Rupert|Carlos I y Ruperto|Karl 1. og Rupert
 Flight into Wales|Fuite au pays de Galles|Huida a Gales|Flugt til Wales
 Fairfax and the New Model Army|Fairfax et la New Model Army|Fairfax y el Nuevo Ejército Modelo|Fairfax og New Model Army
 Fairfax in the west|Fairfax dans l’ouest|Fairfax en el oeste|Fairfax i vest
@@ -32,8 +32,8 @@ Coote to Galway|Coote vers Galway|Coote a Galway|Coote til Galway
 Dunbar and Worcester 1650–51|Dunbar et Worcester 1650–51|Dunbar y Worcester 1650–51|Dunbar og Worcester 1650–51
 Last campaign of Montrose|Dernière campagne de Montrose|Última campaña de Montrose|Montroses sidste felttog
 Cromwell to Worcester|Cromwell vers Worcester|Cromwell a Worcester|Cromwell til Worcester
-Charles II and the Scots|Charles II et les Écossais|Carlos II y los escoceses|Karl II og skotterne
-Escape of Charles II|Fuite de Charles II|Huida de Carlos II|Karl II’s flugt
+Charles II and the Scots|Charles II et les Écossais|Carlos II y los escoceses|Karl 2. og skotterne
+Escape of Charles II|Fuite de Charles II|Huida de Carlos II|Karl 2.s flugt
 Crossing to France|Traversée vers la France|Travesía a Francia|Overfart til Frankrig
 The king and his allies|Le roi et ses alliés|El rey y sus aliados|Kongen og hans allierede
 Parliament and Commonwealth|Parlement et Commonwealth|Parlamento y Commonwealth|Parlamentet og Commonwealth
@@ -60,14 +60,14 @@ End of the first war 1645–46|Fin de la première guerre 1645–46|Fin de la pr
 The king flees to the Scots|Le roi s’enfuit chez les Écossais|El rey huye con los escoceses|Kongen flygter til skotterne
 Fairfax takes the west|Fairfax prend l’ouest|Fairfax toma el oeste|Fairfax tager vest
 The captive king 1647–49|Le roi captif 1647–49|El rey cautivo 1647–49|Den fangne konge 1647–49
-Charles I as a prisoner|Charles Ier prisonnier|Carlos I prisionero|Karl I som fange
+Charles I as a prisoner|Charles Ier prisonnier|Carlos I prisionero|Karl 1. som fange
 Escape to the Isle of Wight|Évasion vers l’île de Wight|Fuga a la isla de Wight|Flugt til Isle of Wight
 To the scaffold|Vers l’échafaud|Al cadalso|Til skafottet
 Confederate War in Ireland 1642–48|Guerre confédérée en Irlande 1642–48|Guerra confederada en Irlanda 1642–48|Konføderationskrigen i Irland 1642–48
 Viscount Taaffe|Vicomte Taaffe|Vizconde Taaffe|Vicomte Taaffe
 Scottish army of Monro|Armée écossaise de Monro|Ejército escocés de Monro|Monros skotske hær
 Baron Inchiquin|Baron Inchiquin|Barón Inchiquin|Baron Inchiquin
-Charles II|Charles II|Carlos II|Karl II
+Charles II|Charles II|Carlos II|Karl 2.
 Escape of Charles|Fuite de Charles|Huida de Carlos|Karls flugt
 March|Marche|Marcha|March
 Royalists of Kent|Royalistes du Kent|Realistas de Kent|Rojalister fra Kent

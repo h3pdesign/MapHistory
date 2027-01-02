@@ -1,0 +1,210 @@
+Iberia|Ibérie|Iberia|Iberien
+Western Turks|Turcs occidentaux|Turcos occidentales|Vesttyrker
+Umayyad Caliphate|Califat omeyyade|Califato omeya|Umayyade-kalifatet
+Cappadocia|Cappadoce|Capadocia|Kappadokien
+Artuqids|Artukides|Artúquidas|Artukider
+Chobanids|Chobanides|Chobánidas|Chobanider
+Jalayirids|Djalayirides|Yalayeríes|Jalayirider
+Timurids|Timourides|Timúridas|Timurider
+Poland–Lithuania|Pologne-Lituanie|Polonia-Lituania|Polen-Litauen
+Turk Shahis|Turk-Shahis|Turkshahi|Turk-shahier
+Oghuz|Oghouzes|Oguz|Oghuzer
+Karakhanids|Qarakhanides|Karajánidas|Karakhanider
+Sajids|Sajides|Sayíes|Sajider
+Hamdanids|Hamdanides|Hamdaníes|Hamdanider
+Ziyarids|Ziyarides|Ziyaríes|Ziyarider
+Qara Khitai|Kara-Khitans|Kara Kitai|Qara Khitai
+Ghurids|Ghorides|Gúridas|Ghurider
+Yemen|Yémen|Yemen|Yemen
+Azerbaijan|Azerbaïdjan|Azerbaiyán|Aserbajdsjan
+Mughal Empire|Empire moghol|Imperio mogol|Mogulriget
+Marathas|Marathes|Marathas|Marathaerne
+Sikh Empire|Empire sikh|Imperio sij|Sikhriget
+Babylonia|Babylonie|Babilonia|Babylonien
+Phrygia|Phrygie|Frigia|Frygien
+Maurya Empire|Empire maurya|Imperio maurya|Mauryariget
+Satavahanas|Satavahana|Satavahana|Satavahanaer
+Kidarites|Kidarites|Kidaritas|Kidaritter
+Pratiharas|Pratihara|Pratihara|Pratiharaer
+Greek states|États grecs|Estados griegos|Græske stater
+Media|Médie|Media|Medien
+Parthia|Parthie|Partia|Parthien
+Sogdia|Sogdiane|Sogdiana|Sogdien
+Arachosia|Arachosie|Aracosia|Arachosien
+Gedrosia|Gédrosie|Gedrosia|Gedrosien
+Carmania|Carmanie|Carmania|Karmanien
+Macedon|Macédoine|Macedonia|Makedonien
+Odrysian Thrace|Thrace des Odryses|Tracia odrisia|Odrysernes Thrakien
+Bithynia|Bithynie|Bitinia|Bithynien
+Empire of Alexander|Empire d’Alexandre|Imperio de Alejandro|Alexanders rige
+Nanda Empire|Empire nanda|Imperio nanda|Nandariget
+Antigonus|Antigone|Antígono|Antigonos
+Cassander|Cassandre|Casandro|Kassander
+Lysimachus|Lysimaque|Lisímaco|Lysimachos
+Paphlagonia|Paphlagonie|Paflagonia|Paflagonien
+Colchis|Colchide|Cólquida|Kolchis
+Ptolemaic Kingdom|Royaume ptolémaïque|Reino ptolemaico|Det ptolemæiske rige
+Nabataeans|Nabatéens|Nabateos|Nabatæere
+Sakas|Saces|Sacas|Sakaer
+Indo-Greeks|Indo-Grecs|Indogriegos|Indo-grækere
+Hyrcania|Hyrcanie|Hircania|Hyrkanien
+Margiana|Margiane|Margiana|Margiana
+Caucasian Albania|Albanie du Caucase|Albania caucásica|Kaukasisk Albanien
+Indo-Parthians|Indo-Parthes|Indopartos|Indo-parthere
+Kushans|Kouchans|Kushán|Kushanere
+Khorasan|Khorassan|Jorasán|Khorasan
+Kushano-Sasanians|Kouchano-Sassanides|Kushano-sasánidas|Kushano-sasanider
+Chionites|Chionites|Quionitas|Chionitter
+Hephthalites|Hephtalites|Heftalitas|Hephthalitter
+Alids of Tabaristan|Alides du Tabaristan|Alíes de Tabaristán|Aliderne i Tabaristan
+Saffarids|Saffarides|Safaríes|Saffarider
+Empire of Khwarazm|Empire du Khwarezm|Imperio jorezmita|Khwarazmriget
+Yemen (Rasulids)|Yémen (Rassoulides)|Yemen (rasulíes)|Yemen (rasulider)
+Chagatai Khanate|Khanat de Djaghataï|Kanato de Chagatai|Chagatai-khanatet
+Ilkhanate|Ilkhanat|Ilkanato|Ilkhanatet
+Injuids|Injouides|Inyuíes|Injuider
+Muzaffarids|Muzaffarides|Muzafaríes|Muzaffarider
+Sarbadars|Sarbadars|Sarbadaríes|Sarbadarer
+Karts of Herat|Kartides de Hérat|Kártidas de Herat|Karterne i Herat
+Jabrids|Jabrides|Yábridas|Jabrider
+Oirats|Oïrats|Oirates|Oirater
+Yemen (Tahirids)|Yémen (Tahirides)|Yemen (tahiríes)|Yemen (tahirider)
+Khanate of Sibir|Khanat de Sibir|Kanato de Sibir|Khanatet Sibir
+Moghulistan|Moghulistan|Mogulistán|Moghulistan
+Kazakhs|Kazakhs|Kazajos|Kasakher
+Uzbeks|Ouzbeks|Uzbekos|Usbekere
+Safavid Empire|Empire safavide|Imperio safávida|Safaviderriget
+Khanate of Khiva|Khanat de Khiva|Kanato de Jiva|Khanatet Khiva
+Funj|Fundj|Funj|Funj
+Khuzestan|Khouzistan|Juzestán|Khuzestan
+Dzungars|Dzoungars|Zúngaros|Dsungarer
+Khalkha Mongols|Mongols khalkhas|Mongoles jaljas|Khalkha-mongoler
+Bani Khalid|Bani Khaled|Banu Jálid|Bani Khalid
+Kalmyks|Kalmouks|Calmucos|Kalmykker
+Yemen (Qasimids)|Yémen (Qasimides)|Yemen (qasimíes)|Yemen (qasimider)
+Hotaki Afghans|Afghans hotaki|Afganos hotaki|Hotaki-afghanere
+Empire of Nader Shah|Empire de Nader Chah|Imperio de Nader Shah|Nader Shahs rige
+Caucasian khanates|Khanats du Caucase|Kanatos del Cáucaso|Kaukasiske khanater
+Zand Persia|Perse des Zand|Persia zand|Zandernes Persien
+Saudi state|État saoudien|Estado saudí|Saudisk stat
+Kartli-Kakheti|Kartl-Kakhétie|Kartli-Kajetia|Kartli-Kakhetien
+Persia of the Qajars|Perse des Qadjars|Persia de los kayar|Qajarernes Persien
+Imamate of Shamil|Imamat de Chamil|Imamato de Shamil|Shamils imamat
+Cyprus (British)|Chypre (britannique)|Chipre (británica)|Cypern (britisk)
+Kush|Koush|Kush|Kush
+Ethiopia|Éthiopie|Etiopía|Etiopien
+Thessalonica|Thessalonique|Tesalónica|Thessaloniki
+Lazica|Lazique|Lázica|Lazika
+Vandals|Vandales|Vándalos|Vandalerne
+Armenia|Arménie|Armenia|Armenien
+Lakhmids|Lakhmides|Lájmidas|Lakhmiderne
+Sasanian Empire|Empire sassanide|Imperio sasánida|Sasanideriget
+Huns|Huns|Hunos|Hunnerne
+Roman Empire|Empire romain|Imperio romano|Romerriget
+Western Roman Empire|Empire romain d’Occident|Imperio romano de Occidente|Det Vestromerske Rige
+Eastern Roman Empire|Empire romain d’Orient|Imperio romano de Oriente|Det Østromerske Rige
+Gepids|Gépides|Gépidos|Gepiderne
+Ghassanids|Ghassanides|Gasánidas|Ghassaniderne
+Avars|Avars|Ávaros|Avarer
+Georgia|Géorgie|Georgia|Georgien
+Khazars|Khazars|Jázaros|Khazarerne
+Cyprus (shared rule)|Chypre (domination partagée)|Chipre (dominio compartido)|Cypern (delt herredømme)
+Croatia|Croatie|Croacia|Kroatien
+Serbia|Serbie|Serbia|Serbien
+Abbasid Caliphate|Califat abbasside|Califato abasí|Abbasidekalifatet
+Shirvan|Chirvan|Shirván|Shirvan
+Rus’ principalities|Principautés de la Rus’|Principados de la Rus|Rusfyrstendømmerne
+Uqaylids|Uqaylides|Uqaylíes|Uqayliderne
+Buyids|Bouyides|Buyíes|Buyiderne
+Fatimid Caliphate|Califat fatimide|Califato fatimí|Fatimidekalifatet
+Cilicia|Cilicie|Cilicia|Kilikien
+Aragon|Aragon|Aragón|Aragonien
+Danishmendids|Danichmendides|Danisméndidas|Danishmendiderne
+Sultanate of Rum|Sultanat de Roum|Sultanato de Rum|Sultanatet Rum
+Cumans|Coumans|Cumanos|Kumanerne
+Great Seljuks|Grands Seldjoukides|Grandes selyúcidas|Storseldsjukkerne
+Zengids|Zengides|Zenguíes|Zengiderne
+Bosnia|Bosnie|Bosnia|Bosnien
+Ayyubids|Ayyoubides|Ayubíes|Ayyubiderne
+Trebizond|Trébizonde|Trebisonda|Trapezunt
+Empire of Nicaea|Empire de Nicée|Imperio de Nicea|Kejserriget Nikæa
+Achaea|Achaïe|Acaya|Achaia
+Latin Empire|Empire latin|Imperio latino|Det Latinske Kejserrige
+Mamluk Sultanate|Sultanat mamelouk|Sultanato mameluco|Mamluksultanatet
+Thessaly|Thessalie|Tesalia|Thessalien
+Golden Horde|Horde d’or|Horda de Oro|Den Gyldne Horde
+Aydin|Aydın|Aydın|Aydın
+Catalans|Catalans|Catalanes|Catalanerne
+Wallachia|Valachie|Valaquia|Valakiet
+Eretnids|Eretnides|Erétnidas|Eretniderne
+Serbian Empire|Empire serbe|Imperio serbio|Det serbiske kejserrige
+Moldavia|Moldavie|Moldavia|Moldavien
+Albania|Albanie|Albania|Albanien
+Famagusta (Genoa)|Famagouste (Gênes)|Famagusta (Génova)|Famagusta (Genova)
+Nogais|Nogaïs|Nogayos|Nogaierne
+Crimean Khanate|Khanat de Crimée|Kanato de Crimea|Krimkhanatet
+Caliphate|Califat|Califato|Kalifatet
+Samanids|Samanides|Samánidas|Samaniderne
+Ghaznavids|Ghaznévides|Gaznávidas|Ghaznaviderne
+Khwarazm|Khwarezm|Corasmia|Khwarezm
+Mongol Empire|Empire mongol|Imperio mongol|Mongolriget
+Transylvania|Transylvanie|Transilvania|Transsylvanien
+British India|L’Inde britannique|La India británica|Britisk Indien
+Rhodes|Rhodes|Rodas|Rhodos
+Judaea|Judée|Judea|Judæa
+Astrakhan|Astrakhan|Astracán|Astrakhan
+Bukhara|Boukhara|Bujará|Bukhara
+Gupta Empire|Empire gupta|Imperio gupta|Guptariget
+Sultanate of Delhi|Sultanat de Delhi|Sultanato de Delhi|Delhisultanatet
+Bactria|Bactriane|Bactriana|Baktrien
+Ptolemy|Ptolémée|Ptolomeo|Ptolemaios
+Seleucus|Séleucos|Seleuco|Seleukos
+Galatia|Galatie|Galacia|Galatien
+Pontus|Pont|Ponto|Pontos
+Parthian Empire|Empire parthe|Imperio parto|Partherriget
+Coele Syria|Cœlé-Syrie|Celesiria|Koilesyrien
+Seljuks|Seldjoukides|Selyúcidas|Seldsjukkerne
+Don Cossacks|Cosaques du Don|Cosacos del Don|Donkosakkerne
+Zaporozhian Cossacks|Cosaques zaporogues|Cosacos de Zaporiyia|Zaporogkosakker
+Ecbatana|Ecbatane|Ecbatana|Ekbatana
+Hamadan|Hamadan|Hamadán|Hamadan
+Susa|Suse|Susa|Susa
+Pasargadae|Pasargades|Pasargada|Pasargadae
+Ctesiphon|Ctésiphon|Ctesifonte|Ctesiphon
+Seleucia on the Tigris|Séleucie du Tigre|Seleucia del Tigris|Seleukia ved Tigris
+Isfahan|Ispahan|Isfahán|Isfahan
+Shiraz|Chiraz|Shiraz|Shiraz
+Mashhad|Mechhed|Mashhad|Mashhad
+Constantinople|Constantinople|Constantinopla|Konstantinopel
+Hecatompylos|Hécatompylos|Hecatómpilos|Hekatompylos
+Bactra|Bactres|Bactra|Bactra
+Maracanda|Maracande|Maracanda|Maracanda
+Samarkand|Samarcande|Samarcanda|Samarkand
+Sardis|Sardes|Sardes|Sardes
+Istakhr|Istakhr|Istajr|Istakhr
+Nishapur|Nichapour|Nishapur|Nishapur
+Kerman|Kerman|Kermán|Kerman
+Qazvin|Qazvin|Qazvín|Qazvin
+Herat|Hérat|Herat|Herat
+Kabul|Kaboul|Kabul|Kabul
+Hormuz|Ormuz|Ormuz|Hormuz
+Bushehr|Bouchehr|Bushehr|Bushehr
+Erivan|Erevan|Ereván|Erivan
+Nisibis|Nisibe|Nísibis|Nisibis
+Carrhae|Carrhes|Carras|Carrhae
+Basra|Bassora|Basora|Basra
+Mosul|Mossoul|Mosul|Mosul
+Shamakhi|Chamakhi|Shamají|Sjamakhi
+Baku|Bakou|Bakú|Baku
+Khiva|Khiva|Jiva|Khiva
+Apamea|Apamée|Apamea|Apameia
+Seleucia Pieria|Séleucie de Piérie|Seleucia de Pieria|Seleukia Pieria
+Laodicea|Laodicée|Laodicea|Laodikeia
+Apamea in Phrygia|Apamée de Phrygie|Apamea de Frigia|Apameia i Frygien
+Pergamon|Pergame|Pérgamo|Pergamon
+Gordion|Gordion|Gordio|Gordion
+Miletus|Milet|Mileto|Milet
+Aleppo|Alep|Alepo|Aleppo
+Van@Van|Van|Van|Van
+Sanaa|Sanaa|Saná|Sanaa
+Aden|Aden|Adén|Aden

@@ -138,18 +138,17 @@ const loadStart=async()=>{
 const openers={
   async start(link,back){
     if(!start)await loadStart()
-    if(!back&&!start.open)start.visit()
-    start.showModal()
     const asked=query(link)
+    start.onScreen=start.open
+    if(!back&&!start.open)start.visit()
+    // On the way back the place itself opens its page.
+    if(!back)await start.enter(start.roomOf(asked),start.open)
+    start.showModal()
     if(asked.has('collection'))import('./library.js').then(m=>m.openLibrary(asked.get('collection')))
     if(asked.has('library'))import('./library.js').then(m=>m.openLibrary())
     if(asked.has('search'))start.querySelector('[type=search]').select()
-    // The menu leads to these sections, which have no view of their own.
-    for(const id of ['news','today','stories','museums','author'])if(asked.has(id)){
-      const part=start.querySelector(`.${id},[data-stage=${id}]`),closed=part?.closest('[role=tabpanel][hidden]')
-      if(closed)start.querySelector('#'+closed.getAttribute('aria-labelledby')).click()
-      part?.scrollIntoView()
-    }
+    if(asked.has('today'))start.querySelector('.daily').scrollIntoView()
+    if(asked.has('author'))start.querySelector('.author').scrollIntoView({block:'center'})
   },
   maps(link,back){
     // On the way back the place itself opens its map or the museum.
@@ -626,7 +625,7 @@ async function go(id,link=links[id],then,back=false){
   // Expeditions opens with the overview of their leaders, unless the person chose the globe. #forster?globe always shows the globe.
   if(id==='expeditions'&&link===links.expeditions&&!back&&overviewFirst())return go('leaders',links.leaders,then)
   if(id==='story')return tell(link,!then).catch(e=>notice(e.message,7000))
-  if(!then&&!(id===section&&link===links[id]&&steady.includes(id)))trail.leaving(true)
+  if(!then&&!(id===section&&link===links[id]&&steady.includes(id)&&!(id==='start'&&start?.room)))trail.leaving(true)
   if(!back)remember()
   closeHall()
   const turn=++request,previous=section,[place,eye]=partEye(link)
@@ -658,7 +657,8 @@ async function go(id,link=links[id],then,back=false){
   if(turn!==request)return
   if(newer)setTimeout(offerUpdate)
   // The options in a link describe how a view opened, not what it shows later. The museum of inventions and the overviews keep their address.
-  if(!link.startsWith('#models?space=')&&link!==links.maps+'?all'&&(!isPage(link)||query(link).has('page'))&&/^#(start|history|fleets|forster|maps|art|music|models|civilisations|request)\?/.test(link))setLink(links[id],false)
+  if(!link.startsWith('#models?space=')&&link!==links.maps+'?all'&&(!isPage(link)||query(link).has('page'))&&/^#(history|fleets|forster|maps|art|music|models|civilisations|request)\?/.test(link))setLink(links[id],false)
+  if(id==='start')setLink(links.start+(start.room&&'?'+start.room),false)
   for(const v of views())if(v.open&&!dialogs[id].includes(v.id)){
     // A gallery inside would count as open and keep the tabs of the phone away.
     for(const inner of v.querySelectorAll('dialog.inventionGallery[open],dialog.ordersOverview[open]'))inner.close()
@@ -682,7 +682,7 @@ function capture(){
   if(!section)return
   const id=section,page=alone,{region,sheet}=coming||{region:d?.id,sheet:d?.id&&{map:map?.id,compare:mapTimes?.place()}}
   const top=hallShown&&mapTimes?.hallTop()
-  const back={art:()=>art?.place(),music:()=>art?.place(),ships:()=>ships?.place(),models:()=>models?.place(),moon:()=>moon?.place(),zeppelins:()=>zeppelins?.place(),aboard:()=>aboard?.place(),worldwars:()=>worldwars?.place(),navies:()=>navies?.place(),armies:()=>armies?.place(),civilisations:()=>civilisations?.place(),science:()=>science?.place(),cities:()=>cities?.place(),castles:()=>castles?.place(),compare:()=>compare?.place(),walks:()=>walks?.place(),rulers:()=>rulers?.place(),biology:()=>biology?.place(),napoleon:()=>napoleon?.place(),chemistry:()=>chemistry?.place(),battlefields:()=>battlefields?.place(),writers:()=>writers?.place(),aufklaerung:()=>aufklaerung?.place(),slavetrade:()=>slavetrade?.place(),everyday:()=>everyday?.place(),sites:()=>siteMuseum?.place(),leaders:()=>leaders?.place(),request:()=>wishes?.place(),newspaper:()=>paper?.place(),near:()=>near?.place(),routes:()=>routes?.place(),lessons:()=>lessons?.place(),quiz:()=>quiz?.place(),passport:()=>passport?.place(),guide:()=>guide?.place(),...each((c,id)=>()=>lands[id]?.place()),genealogy:()=>genealogy?.place(),research:()=>research?.place(),heritage:()=>heritage?.place(),
+  const back={start:()=>start?.place(),art:()=>art?.place(),music:()=>art?.place(),ships:()=>ships?.place(),models:()=>models?.place(),moon:()=>moon?.place(),zeppelins:()=>zeppelins?.place(),aboard:()=>aboard?.place(),worldwars:()=>worldwars?.place(),navies:()=>navies?.place(),armies:()=>armies?.place(),civilisations:()=>civilisations?.place(),science:()=>science?.place(),cities:()=>cities?.place(),castles:()=>castles?.place(),compare:()=>compare?.place(),walks:()=>walks?.place(),rulers:()=>rulers?.place(),biology:()=>biology?.place(),napoleon:()=>napoleon?.place(),chemistry:()=>chemistry?.place(),battlefields:()=>battlefields?.place(),writers:()=>writers?.place(),aufklaerung:()=>aufklaerung?.place(),slavetrade:()=>slavetrade?.place(),everyday:()=>everyday?.place(),sites:()=>siteMuseum?.place(),leaders:()=>leaders?.place(),request:()=>wishes?.place(),newspaper:()=>paper?.place(),near:()=>near?.place(),routes:()=>routes?.place(),lessons:()=>lessons?.place(),quiz:()=>quiz?.place(),passport:()=>passport?.place(),guide:()=>guide?.place(),...each((c,id)=>()=>lands[id]?.place()),genealogy:()=>genealogy?.place(),research:()=>research?.place(),heritage:()=>heritage?.place(),
     battles:()=>battle?.place(),history:()=>atlas?.place(),expeditions:()=>atlas?.place(),maps:()=>hallShown?()=>showHall(top):()=>startMaps(region,sheet)}[id]?.()
   const scrolled=views().filter(v=>v.open).flatMap(v=>[v,...v.querySelectorAll('*')]).filter(e=>e.scrollTop||e.scrollLeft).map(e=>[e,e.scrollLeft,e.scrollTop])
   return {id,detail:detailOpen(),page:back?.page,story:teller?.place(),async restore(){

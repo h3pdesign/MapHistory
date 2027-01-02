@@ -1,0 +1,98 @@
+Ryazan|Riazan|Riazán|Rjasan
+Great Horde|Grande Horde|Gran Horda|Den Store Horde
+Imperial lands|Terres impériales|Tierras imperiales|Kejserlige lande
+Nogai Horde|Horde nogaï|Horda de Nogai|Nogajhorden
+Imereti|Iméréthie|Imericia|Imeretien
+Kakheti|Kakhétie|Kajetia|Kakhetien
+Navarre and Béarn|Navarre et Béarn|Navarra y Bearne|Navarra og Béarn
+Taxis post, 1490|Poste des Tassis, 1490|Correo de los Tasis, 1490|Taxis-posten, 1490
+Venetian galleys to Alexandria|Galères vénitiennes vers Alexandrie|Galeras venecianas a Alejandría|Venetianske galejer til Alexandria
+Venetian galleys to Beirut|Galères vénitiennes vers Beyrouth|Galeras venecianas a Beirut|Venetianske galejer til Beirut
+Venetian galleys to Flanders|Galères vénitiennes vers la Flandre|Galeras venecianas a Flandes|Venetianske galejer til Flandern
+Castile|Castille|Castilla|Kastilien
+Aragon|Aragon|Aragón|Aragonien
+Bohemia|Bohême|Bohemia|Bøhmen
+Knights Hospitaller|Hospitaliers|Caballeros hospitalarios|Johanniterne
+Wallachia|Valachie|Valaquia|Valakiet
+Moldavia|Moldavie|Moldavia|Moldavien
+Swiss Confederation|Confédération suisse|Confederación Suiza|Det schweiziske edsforbund
+Savoy|Savoie|Saboya|Savoyen
+Crimean Khanate|Khanat de Crimée|Kanato de Crimea|Krimkhanatet
+Mamluks|Mamelouks|Mamelucos|Mamlukker
+Astrakhan|Astrakhan|Astracán|Astrakhan
+Kalmar Union|Union de Kalmar|Unión de Kalmar|Kalmarunionen
+Lorraine|Lorraine|Lorena|Lothringen
+Livonia|Livonie|Livonia|Livland
+Poland and Lithuania|Pologne et Lituanie|Polonia y Lituania|Polen og Litauen
+Bavaria|Bavière|Baviera|Bayern
+Saxony|Saxe|Sajonia|Sachsen
+Kazan|Kazan|Kazán|Kazan
+Burgundian Netherlands|Pays-Bas bourguignons|Países Bajos borgoñones|De burgundiske Nederlande
+Augsburg|Augsbourg|Augsburgo|Augsburg
+Constantinople|Constantinople|Constantinopla|Konstantinopel
+Padua|Padoue|Padua|Padova
+Ferrara|Ferrare|Ferrara|Ferrara
+Mantua|Mantoue|Mantua|Mantova
+Urbino|Urbin|Urbino|Urbino
+Siena|Sienne|Siena|Siena
+Perugia|Pérouse|Perugia|Perugia
+Verona|Vérone|Verona|Verona
+Vicenza|Vicence|Vicenza|Vicenza
+Pisa|Pise|Pisa|Pisa
+Lucca|Lucques|Lucca|Lucca
+Parma|Parme|Parma|Parma
+Rimini|Rimini|Rímini|Rimini
+Palermo|Palerme|Palermo|Palermo
+Turin|Turin|Turín|Torino
+Ghent|Gand|Gante|Gent
+Louvain|Louvain|Lovaina|Leuven
+Mechelen|Malines|Malinas|Mechelen
+Leiden|Leyde|Leiden|Leiden
+Rotterdam|Rotterdam|Róterdam|Rotterdam
+’s-Hertogenbosch|Bois-le-Duc|Bolduque|’s-Hertogenbosch
+Tübingen|Tübingen|Tubinga|Tübingen
+Freiburg|Fribourg-en-Brisgau|Friburgo de Brisgovia|Freiburg
+Speyer|Spire|Espira|Speyer
+Salzburg|Salzbourg|Salzburgo|Salzburg
+Orléans|Orléans|Orleans|Orléans
+Bordeaux|Bordeaux|Burdeos|Bordeaux
+Avignon|Avignon|Aviñón|Avignon
+Rouen|Rouen|Ruan|Rouen
+Uppsala|Uppsala|Upsala|Uppsala
+Valencia|Valence|Valencia|Valencia
+Saragossa|Saragosse|Zaragoza|Saragossa
+Toledo|Tolède|Toledo|Toledo
+Coimbra|Coimbra|Coímbra|Coimbra
+Breslau|Breslau|Breslavia|Breslau
+Danzig|Dantzig|Dánzig|Danzig
+Vilnius|Vilnius|Vilna|Vilnius
+Lviv|Lviv|Leópolis|Lviv
+Pressburg|Presbourg|Presburgo|Pressburg
+Ragusa|Raguse|Ragusa|Ragusa
+Candia|Candie|Candía|Candia
+Thessalonica|Thessalonique|Tesalónica|Thessaloniki
+Adrianople|Andrinople|Adrianópolis|Adrianopel
+Famagusta|Famagouste|Famagusta|Famagusta
+Ancona|Ancône|Ancona|Ancona
+Loreto|Lorette|Loreto|Loreto
+Trent|Trente|Trento|Trento
+Bergamo|Bergame|Bérgamo|Bergamo
+Cremona|Crémone|Cremona|Cremona
+Piacenza|Plaisance|Piacenza|Piacenza
+Treviso|Trévise|Treviso|Treviso
+Capua|Capoue|Capua|Capua
+Helsingør|Elseneur|Elsinor|Helsingør
+Mingrelia|Mingrélie|Mingrelia|Mingrelien
+Khiva|Khiva|Jiva|Khiva
+Wattasids|Wattassides|Watásidas|Wattasider
+Zayyanids|Zayyanides|Ziyánidas|Zayyaniderne
+Shirvan|Chirvan|Shirván|Shirvan
+Hafsids|Hafsides|Háfsidas|Hafsiderne
+Kazakhs|Kazakhs|Kazajos|Kasakher
+Safavid Iran|Iran safavide|Irán safávida|Det safavidiske Iran
+Transylvania|Transylvanie|Transilvania|Transsylvanien
+Denmark–Norway|Danemark-Norvège|Dinamarca-Noruega|Danmark-Norge
+Tuscany|Toscane|Toscana|Toscana
+Saadis|Saadiens|Saadíes|Saadier
+Don Cossacks|Cosaques du Don|Cosacos del Don|Donkosakkerne
+Poland–Lithuania|Pologne-Lituanie|Polonia-Lituania|Polen-Litauen

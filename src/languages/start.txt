@@ -548,9 +548,9 @@ Next picture|Image suivante|Imagen siguiente|Næste billede
 Coptic monks|Moines coptes|Monjes coptos|Koptiske munke
 Orthodox monks|Moines orthodoxes|Monjes ortodoxos|Ortodokse munke
 Benedictines|Bénédictins|Benedictinos|Benediktinere
-Carthusians|Chartreux|Cartujos|Kartheusere
+Carthusians|Chartreux|Cartujos|Karteusere
 Cistercians|Cisterciens|Cistercienses|Cisterciensere
-Hospitallers|Hospitaliers|Hospitalarios|Johannitter
+Hospitallers|Hospitaliers|Hospitalarios|Johanniter
 Templars|Templiers|Templarios|Tempelriddere
 Premonstratensians|Prémontrés|Premonstratenses|Præmonstratensere
 Teutonic Order|Ordre Teutonique|Orden Teutónica|Den Tyske Orden
@@ -560,7 +560,7 @@ Poor Clares|Clarisses|Clarisas|Clarisser
 Dominicans|Dominicains|Dominicos|Dominikanere
 Jesuits|Jésuites|Jesuitas|Jesuitter
 Daughters of Charity|Filles de la Charité|Hijas de la Caridad|Barmhjertighedens Døtre
-Missionaries of Charity|Missionnaires de la Charité|Misioneras de la Caridad|Missionaries of Charity
+Missionaries of Charity|Missionnaires de la Charité|Misioneras de la Caridad|Kærlighedens Missionærer
 Cities in 3D|Villes en 3D|Ciudades en 3D|Byer i 3D
 Fly over great cities as they once stood, down to the single house, and watch them grow through the years.|Survolez de grandes villes telles qu’elles étaient, jusqu’à la moindre maison, et voyez-les grandir au fil des ans.|Sobrevuela grandes ciudades tal como fueron, hasta la última casa, y mira cómo crecen con los años.|Flyv over store byer, som de engang så ud, ned til det enkelte hus, og se dem vokse gennem årene.
 More on the cities|Plus sur les villes|Más sobre las ciudades|Mere om byerne
@@ -606,7 +606,7 @@ Sit back and be led through maps, battles, ships and cities. Stop wherever you l
 From Caesar to Augustus|De César à Auguste|De César a Augusto|Fra Cæsar til Augustus
 {} minutes · {} steps|{} minutes · {} étapes|{} minutos · {} pasos|{} minutter · {} trin
 The hunt for the Bismarck|La traque du Bismarck|La caza del Bismarck|Jagten på Bismarck
-Napoleon’s rise and fall|Ascension et chute de Napoléon|Ascenso y caída de Napoleón|Napoleons opstigning og fald
+Napoleon’s rise and fall|Ascension et chute de Napoléon|Ascenso y caída de Napoleón|Napoleons storhed og fald
 Lost at sea: the longitude|Perdus en mer : la longitude|Perdidos en el mar: la longitud|Faret vild på havet: længdegraden
 Alexander the Great|Alexandre le Grand|Alejandro Magno|Alexander den Store
 The fall of Constantinople|La chute de Constantinople|La caída de Constantinopla|Konstantinopels fald
@@ -947,7 +947,7 @@ Dardanelles|Dardanelles|Dardanelos|Dardanellerne
 Athos|Mont Athos|Monte Athos|Athos
 Zealand Point|Pointe de Seeland|Punta de Selandia|Sjællands Odde
 Loss of the Vsevolod|La perte du Vsevolod|La pérdida del Vsévolod|Tabet af Vsevolod
-Basque Roads|Île d’Aix|Rada de los Vascos|Basque Roads
+Basque Roads|Île d’Aix|Isla de Aix|Basque Roads
 Constitution against Guerriere|La Constitution contre la Guerriere|La Constitution contra la Guerriere|Constitution mod Guerriere
 United States against Macedonian|L’United States contre la Macedonian|La United States contra la Macedonian|United States mod Macedonian
 Constitution against Java|La Constitution contre la Java|La Constitution contra la Java|Constitution mod Java
@@ -1063,7 +1063,7 @@ The Fighting Temeraire|Le Dernier Voyage du Téméraire|El último viaje del Tem
 Anthony van Dyck|Antoine van Dyck|Anton van Dyck|Anthonis van Dyck
 Charles I at the Hunt|Charles Ier à la chasse|Carlos I de caza|Karl 1. på jagt
 The Poor Poet|Le Pauvre Poète|El poeta pobre|Den fattige digter
-Edward VI as a Child|Édouard VI enfant|Eduardo VI niño|Edvard 6. som barn
+Edward VI as a Child|Édouard VI enfant|Eduardo VI niño|Edward 6. som barn
 Annibale Carracci|Annibale Carrache|Annibale Carracci|Annibale Carracci
 The Bean Eater|Le Mangeur de fèves|El comedor de judías|Bønnespiseren
 The Horse Fair|Le Marché aux chevaux|La feria de caballos|Hestemarkedet
@@ -1092,3 +1092,70 @@ ships|navires|barcos|skibe
 Guide for your first visit|Guide pour votre première visite|Guía para tu primera visita|Guide til dit første besøg
 Three short questions about your interests, your time and your company, then a tour made for you.|Trois courtes questions sur vos intérêts, votre temps et votre compagnie, puis une visite faite pour vous.|Tres preguntas cortas sobre tus intereses, tu tiempo y tu compañía, y después un recorrido hecho para ti.|Tre korte spørgsmål om interesser, tid og selskab og så en tur lavet til dig.
 Back to your tour|Retour à votre visite|Volver a tu recorrido|Tilbage til din tur
+# The start page with its opening scene and the four ways in
+Scene of the day|Scène du jour|Escena del día|Dagens scene
+New here? Three questions to begin|Première visite ? Trois questions pour commencer|¿Primera vez aquí? Tres preguntas para empezar|Første gang her? Tre spørgsmål til at begynde med
+Ways in|Entrées|Entradas|Indgange
+Other ways in|Autres entrées|Otras entradas|Andre indgange
+Walk in|Entrer|Entrar|Gå ind
+Fly over it|Survoler|Sobrevolar|Flyv over den
+Play the scene|Lancer la scène|Reproducir la escena|Afspil scenen
+Pause the scene|Mettre la scène en pause|Pausar la escena|Sæt scenen på pause
+Today, {}|Aujourd’hui, {}|Hoy, {}|I dag, {}
+All that is new|Toutes les nouveautés|Todas las novedades|Alt det nye
+The newest parts of Orbiseum, the latest first.|Les nouveautés d’Orbiseum, les plus récentes d’abord.|Lo más nuevo de Orbiseum, lo último primero.|Det nyeste i Orbiseum, det seneste først.
+{} more reports in today’s newspaper.|{} autres articles dans le journal d’aujourd’hui.|{} noticias más en el periódico de hoy.|{} nyheder mere i dagens avis.
+Read it in today’s newspaper.|À lire dans le journal d’aujourd’hui.|Léelo en el periódico de hoy.|Læs det i dagens avis.
+What happened on this day, through all ages.|Ce qui s’est passé ce jour-là, à travers les âges.|Lo que ocurrió tal día como hoy, a través de los tiempos.|Hvad der skete på denne dag gennem alle tider.
+Challenge of the day|Défi du jour|Reto del día|Dagens udfordring
+Seven questions through all ages, new each day.|Sept questions à travers les âges, nouvelles chaque jour.|Siete preguntas a través de los tiempos, nuevas cada día.|Syv spørgsmål gennem alle tider, nye hver dag.
+What stood where you are?|Qu’y avait-il là où vous êtes ?|¿Qué había donde estás?|Hvad stod der, hvor du er?
+Castles, battlefields and old stones nearby.|Châteaux, champs de bataille et vieilles pierres tout près.|Castillos, campos de batalla y piedras antiguas cerca de ti.|Borge, slagmarker og gamle sten i nærheden.
+{} to today|{} à aujourd’hui|{} hasta hoy|{} til i dag
+Explore|Explorer|Explorar|Udforsk
+Maps, journeys and battles through time|Cartes, voyages et batailles à travers le temps|Mapas, viajes y batallas a través del tiempo|Kort, rejser og slag gennem tiden
+The whole of history on a globe with a timeline. Choose a time, a journey or a battle, and look around.|Toute l’histoire sur un globe avec une frise du temps. Choisissez une époque, un voyage ou une bataille et regardez autour de vous.|Toda la historia en un globo con una línea del tiempo. Elige una época, un viaje o una batalla y mira a tu alrededor.|Hele historien på en globus med en tidslinje. Vælg en tid, en rejse eller et slag, og se dig omkring.
+{} museums, from Egypt to the World Wars|{} musées, de l’Égypte aux guerres mondiales|{} museos, de Egipto a las guerras mundiales|{} museer, fra Egypten til verdenskrigene
+Walk through them, from hall to hall. Another museum stands in front on each visit.|Parcourez-les, de salle en salle. À chaque visite, un autre musée se trouve en tête.|Recórrelos, de sala en sala. En cada visita hay otro museo en primer lugar.|Gå igennem dem, fra sal til sal. Ved hvert besøg står et andet museum forrest.
+3D places|Lieux en 3D|Lugares en 3D|Steder i 3D
+Walk through cities, castles and ships|Parcourez des villes, des châteaux et des navires|Recorre ciudades, castillos y barcos|Gå gennem byer, borge og skibe
+Rebuilt from surveys and plans. Fly over them, or walk in at eye level.|Reconstruits d’après des relevés et des plans. Survolez-les, ou entrez à hauteur d’homme.|Reconstruidos a partir de mediciones y planos. Sobrevuélalos o entra a la altura de los ojos.|Genopbygget efter opmålinger og planer. Flyv over dem, eller gå ind i øjenhøjde.
+Stories|Récits|Historias|Historier
+Sit back and be led, or test yourself|Laissez-vous guider, ou testez vos connaissances|Déjate guiar o pon a prueba lo que sabes|Lad dig føre, eller test din viden
+Five to eight minutes each, through maps, battles, ships and cities. Stop wherever you like.|Cinq à huit minutes chacun, à travers cartes, batailles, navires et villes. Arrêtez-vous où vous voulez.|De cinco a ocho minutos cada una, a través de mapas, batallas, barcos y ciudades. Detente donde quieras.|Fem til otte minutter hver, gennem kort, slag, skibe og byer. Stop, hvor du vil.
+Through time|À travers le temps|A través del tiempo|Gennem tiden
+Every theme from the Ice Age to today|Tous les thèmes, de l’ère glaciaire à aujourd’hui|Todos los temas, de la Edad de Hielo a hoy|Alle temaer fra istiden til i dag
+Who ruled Europe from 324 to today|Qui a régné en Europe de 324 à aujourd’hui|Quién gobernó Europa desde 324 hasta hoy|Hvem der regerede Europa fra 324 til i dag
+Who could write, sail or cast iron, and when|Qui savait écrire, naviguer ou couler le fer, et quand|Quién sabía escribir, navegar o fundir hierro, y cuándo|Hvem der kunne skrive, sejle eller støbe jern, og hvornår
+Goods and routes since 3000 BCE|Marchandises et routes depuis 3000 av. J.-C.|Mercancías y rutas desde 3000 a. C.|Varer og ruter siden 3000 f.Kr.
+Research, the PhD project|Recherche, le projet de thèse|Investigación, el proyecto de doctorado|Forskning, ph.d.-projektet
+On the way|En route|En camino|Undervejs
+Journeys by sea, land, ice and air|Voyages par mer, terre, glace et air|Viajes por mar, tierra, hielo y aire|Rejser over hav, land og is og gennem luften
+Landings and flights in 3D|Alunissages et vols en 3D|Alunizajes y vuelos en 3D|Landinger og flyvninger i 3D
+Great journeys over mountains and seas|De grands voyages par-dessus monts et mers|Grandes viajes sobre montañas y mares|Store rejser over bjerge og have
+Castles of the Rhine or Loire, day by day|Châteaux du Rhin ou de la Loire, jour après jour|Castillos del Rin o del Loira, día a día|Borge ved Rhinen eller Loire, dag for dag
+Castles and old stones around you|Châteaux et vieilles pierres autour de vous|Castillos y piedras antiguas a tu alrededor|Borge og gamle sten omkring dig
+Battles and maps|Batailles et cartes|Batallas y mapas|Slag og kort
+{} battles, phase by phase|{} batailles, phase par phase|{} batallas, fase por fase|{} slag, fase for fase
+Squadrons at sea, day by day|Escadres en mer, jour après jour|Escuadras en el mar, día a día|Eskadrer til søs, dag for dag
+Germany’s cities, 1940 to 1945|Les villes d’Allemagne, de 1940 à 1945|Las ciudades de Alemania, de 1940 a 1945|Tysklands byer, 1940 til 1945
+Laid over the real terrain|Posées sur le relief réel|Sobre el relieve real|Lagt over det virkelige terræn
+Titanic, Forum Romanum, Hagia Sophia, {} in all|Titanic, Forum romain, Sainte-Sophie, {} en tout|Titanic, Foro Romano, Santa Sofía, {} en total|Titanic, Forum Romanum, Hagia Sophia, {} i alt
+Fourteen stops from bow to foretop|Quatorze étapes, de la proue à la hune|Catorce paradas, de la proa a la cofa|Fjorten stop fra stævn til formærs
+From Giza to the Colossus|De Gizeh au Colosse|De Guiza al Coloso|Fra Giza til Kolossen
+Hagia Sophia, Chartres, St Peter’s|Sainte-Sophie, Chartres, Saint-Pierre|Santa Sofía, Chartres, San Pedro|Hagia Sophia, Chartres, Peterskirken
+Babylon, around 570 BCE|Babylone, vers 570 av. J.-C.|Babilonia, hacia 570 a. C.|Babylon, omkring 570 f.Kr.
+Look from above|Vu d’en haut|Visto desde arriba|Set fra oven
+{} cities that grow through the years|{} villes qui grandissent au fil des années|{} ciudades que crecen con los años|{} byer, der vokser gennem årene
+{} to turn, some to cut open|{} à faire tourner, certains à ouvrir en coupe|{} para girar, algunos para abrir en corte|{} til at dreje, nogle til at skære op
+From Salamis to the Bismarck|De Salamine au Bismarck|De Salamina al Bismarck|Fra Salamis til Bismarck
+From the Atlantic to the Holy Land|De l’Atlantique à la Terre sainte|Del Atlántico a Tierra Santa|Fra Atlanterhavet til Det Hellige Land
+Learn and collect|Apprendre et collectionner|Aprender y coleccionar|Lær og saml
+{} lessons with sheets to print|{} leçons avec des fiches à imprimer|{} lecciones con hojas para imprimir|{} lektioner med ark til udskrift
+By subject, or the challenge of the day|Par thème, ou le défi du jour|Por temas, o el reto del día|Efter emne, eller dagens udfordring
+Stamps and badges|Tampons et insignes|Sellos e insignias|Stempler og mærker
+Every day a new front page|Chaque jour une nouvelle une|Cada día una portada nueva|Hver dag en ny forside
+Short tours|Visites courtes|Recorridos cortos|Korte rundture
+Flights, civilisations and the bombing war|Vols, civilisations et guerre aérienne|Vuelos, civilizaciones y guerra aérea|Flyvninger, kulturer og bombekrigen
+Machines and experiments|Machines et expériences|Máquinas y experimentos|Maskiner og eksperimenter
+Rulers, writers and wars|Souverains, auteurs et guerres|Gobernantes, autores y guerras|Herskere, forfattere og krige

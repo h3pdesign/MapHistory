@@ -60,6 +60,13 @@ Addresses that were added for stories work everywhere:
 | `#forster?route=columbus&stop=1&play` | a voyage of Discovering the World at one of its stops, counted from 0. With `play` the ship sails on to the next |
 | `#moon?mission=apollo11&fly=descent` | a flight from one of its parts on, named in [flight.js](../src/moon/flight.js). `&near=site` stands beside the craft on the Moon, `&near=earth` beside the rocket, `&spot=2` at a place of the landing site |
 
+## The start page
+
+The page opens with one scene, the search and four ways in: Explore, Museums, 3D places and Stories. Below it stand the cards of today, the figures, the support and the author. Each way in opens a page of its own, `#start?explore`, `?museums`, `?places` or `?stories`, and `#start?news` shows all that is new.
+
+- **The scene** is another one each day, in the order of `scenes` in `src/startScene.js`. `node scripts/start-films.mjs NAME` moves the camera of a walking tour and writes the film and its picture to `public/start/scenes`. It needs Playwright and ffmpeg and takes some minutes. A scene without a film drifts slowly. With reduced motion, or where data is saved, the picture stands still.
+- **The pages behind the ways in** have their tiles in `src/startRooms.js`. `src/start.js` draws the sections below them when a page is opened for the first time.
+
 ## Large pictures on the start page
 
 World history, Discovering the World, the battles, the cities in 3D, the guided stories and the rulers, historians and orders each show one of their cards in a large picture (`src/startStage.js`). It changes by itself, with the arrows, a swipe, or the card under the mouse. A picture loads only when its turn comes.
@@ -164,6 +171,15 @@ Paris opens with the link `#paris-3d` and shows two ages: 1610 to 1789, first 17
 - **Invented:** the older houses that stand until a later one replaces them. A button in the view colours the houses by all this.
 - **Weak points:** houses that disappeared for streets and parks are missing, so Paris of 1889 is too empty on the later ring road and too tidy elsewhere. Trees and most streets are those of today. The buildings of the world's fairs are missing apart from the Trocadéro Palace, the Grand Palais and the Petit Palais. The western wings of the Louvre are plain.
 - **A second age for another city** needs `ages`, `span` and `periods` as in `src/parisAges.js`. A town file can count years and sizes in other steps, see `pack` in `src/cityTown.js`, and have another name, `town_`.
+
+### Then and now in the 3D cities
+
+A button above each 3D city lays a later year over the year of the timeline, and a slider blends one into the other while the view can be moved. Jena, Weimar, Prague and Paris reach today, so their button says *Then and now*. The other cities end earlier and say *Compare two years* and where they end. Both years can be chosen among the periods of the city.
+
+- It opens with the year of the timeline and the last period. A year less than 100 years before that gives way to the first period, because too little would differ.
+- `src/cityCompare.js` holds the panel. The later city is a second `scene` of `src/cityView.js` in an element of its own, led by the camera of the first. It takes as much memory as the first and is freed when the panel closes. A scene that is fully covered or invisible is not drawn.
+- Names and taps belong to the year that is seen better. Photo mode is off meanwhile, because it would show one year only.
+- A city gets today by a last period of 2026 with its houses.
 
 ### Museum of cities in 3D
 

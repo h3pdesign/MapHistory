@@ -65,3 +65,4 @@ Pirates of Nassau|Pirates de Nassau|Piratas de Nassau|Piraterne i Nassau
 Peace of Paris|Paix de Paris|Paz de París|Freden i Paris
 New republics|Nouvelles républiques|Nuevas repúblicas|Nye republikker
 Spain withdraws|L’Espagne se retire|España se retira|Spanien trækker sig
+Bath@Bath|Bath|Bath|Bath
